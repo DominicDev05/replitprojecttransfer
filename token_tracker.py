@@ -19,6 +19,10 @@ from signal_generator import should_take_profit, should_sell
 
 logger = logging.getLogger(__name__)
 
+def is_offline_mode():
+    """Check if we're running in offline mode"""
+    return os.environ.get('SKIP_TELEGRAM') == 'true'
+
 # In-memory token tracker
 token_tracker = {}
 

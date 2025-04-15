@@ -346,6 +346,11 @@ def telegram_client_thread():
 
 def start_telegram_client():
     """Start the Telegram client in a separate thread"""
+    # Check if we're in offline mode
+    if os.environ.get('SKIP_TELEGRAM') == 'true':
+        logger.info("Running in offline mode, Telegram client not started")
+        return
+        
     thread = threading.Thread(target=telegram_client_thread)
     thread.daemon = True
     thread.start()
