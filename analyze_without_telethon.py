@@ -19,7 +19,56 @@ import matplotlib.pyplot as plt
 
 # Project modules
 from message_parser import parse_signal_message
-from solbix_simulator import SolbixSimulator
+
+# Import the simulator directly to avoid importing other modules
+import sys
+import os
+
+# Prevent any attempt to import telegram-related modules
+os.environ['SKIP_TELEGRAM'] = 'true'
+
+# Define the simulator directly to avoid import issues
+import json
+import random
+from datetime import datetime, timedelta
+
+class SolbixSimulator:
+    """Simplified SolbixSimulator for offline analysis"""
+    
+    def generate_token_name_symbol(self):
+        """Generate a random token name and symbol"""
+        prefixes = ["Moon", "Safe", "Doge", "Shib", "Pepe", "Elon", "Meta", "Sol", "Cat", "Baby"]
+        suffixes = ["Inu", "Moon", "Rocket", "Coin", "Cash", "Token", "Swap", "Floki", "AI", "Dao"]
+        
+        name = f"{random.choice(prefixes)}{random.choice(suffixes)}"
+        symbol = ''.join([c for c in name if c.isupper()]) or name[:4].upper()
+        
+        return name, symbol
+    
+    def generate_token_address(self):
+        """Generate a random Solana token address"""
+        return ''.join(random.choice('0123456789abcdef') for _ in range(44))
+        
+    def generate_creation_time(self):
+        """Generate a realistic token creation time"""
+        # Most tokens in signals are between 1 hour and 7 days old
+        hours_ago = random.randint(1, 24 * 7)
+        return datetime.now() - timedelta(hours=hours_ago)
+        
+    def generate_market_cap(self, is_successful=None):
+        """Generate a realistic market cap for a memecoin"""
+        if is_successful is None:
+            is_successful = random.random() < 0.6
+            
+        if is_successful:
+            # Successful tokens tend to have slightly higher market caps
+            return random.randint(75000, 1500000)
+        else:
+            # Less successful tokens often have very low or very high market caps
+            return random.choice([
+                random.randint(5000, 50000),
+                random.randint(1000000, 5000000)
+            ])
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, 

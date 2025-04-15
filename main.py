@@ -1,10 +1,12 @@
 from app import app  # noqa: F401
 import logging
 import os
-from telegram_client import start_telegram_client
 import ml_model
 import signal_generator
 import message_parser
+
+# Don't import telegram_client by default to avoid verification prompts
+# Telegram client will only be imported when explicitly requested by other scripts
 
 # Configure logging
 logging.basicConfig(
@@ -50,17 +52,13 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"Error starting token tracker: {e}", exc_info=True)
     
-    try:
-        # Start the Telegram client in a separate thread if credentials are available
-        if os.environ.get('TELEGRAM_API_ID') and os.environ.get('TELEGRAM_API_HASH'):
-            logger.info("Starting Telegram client...")
-            start_telegram_client()
-        else:
-            logger.warning("Telegram API credentials not available. Will use manual signal input and token tracking only.")
-            logger.info("You can still use the web interface to add signals manually.")
-    except Exception as e:
-        logger.error(f"Error starting Telegram client: {e}", exc_info=True)
-        logger.info("Continuing with automated token tracking and manual signal input only")
+    # Note: Telegram client is no longer automatically started on boot
+    # Instead, we'll use it explicitly only when needed via specific commands:
+    # 1. Use auth_telegram_once.py for first-time authentication
+    # 2. Use collect_solbix_signals.py to collect signals in non-interactive mode
+    # 3. Use analyze_without_telethon.py for offline analysis
+    logger.info("Telegram client not started automatically. Use dedicated scripts for Telegram operations.")
+    logger.info("Starting in web interface mode for manual signal analysis.")
     
     # Start the Flask web server
     app.run(host='0.0.0.0', port=5000, debug=True)

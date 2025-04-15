@@ -1,21 +1,21 @@
 # Solbix Signal Analysis Report (Simulated Data)
-Generated on: 2025-04-15 12:22:48
+Generated on: 2025-04-15 12:25:54
 
 ## Overview
 Total signals analyzed: 500
-Overall success rate: 66.40%
-Average price change: 2.45x
-Median price change: 2.37x
+Overall success rate: 66.60%
+Average price change: 2.52x
+Median price change: 2.39x
 
 ## ROI Analysis
-1-hour ROI: 20.68%
-6-hour ROI: 62.88%
-24-hour ROI: 154.93%
+1-hour ROI: 20.65%
+6-hour ROI: 63.27%
+24-hour ROI: 159.99%
 
 ## Signal Distribution by Time of Day
 Hour (UTC) | Number of Signals | Success Rate
 ------------|------------------|-------------
-12:00      |              500 | 66.40%
+12:00      |              500 | 66.60%
 
 Peak hours for signals:
 - 12:00 UTC: 500 signals
@@ -23,25 +23,25 @@ Peak hours for signals:
 ## Signal Distribution by Market Cap
 Market Cap Range | Number of Signals | Success Rate
 ----------------|------------------|-------------
-<50K           |              116 | 57.76%
-50K-200K       |              203 | 68.47%
-200K-500K      |              138 | 71.74%
-500K-1M        |               33 | 60.61%
->1M            |               10 | 70.00%
+<50K           |               72 | 0.00%
+50K-200K       |               33 | 96.97%
+200K-500K      |               77 | 90.91%
+500K-1M        |              122 | 91.80%
+>1M            |              196 | 60.71%
 
 ## Signal Distribution by Token Age
 Token Age | Number of Signals | Success Rate
 ----------|------------------|-------------
-<1h      |              178 | 69.10%
-1-6h     |               57 | 57.89%
-6-24h    |               75 | 60.00%
-1-3d     |               57 | 71.93%
->3d      |              133 | 67.67%
+<1h      |              152 | 66.45%
+1-6h     |               55 | 67.27%
+6-24h    |               90 | 70.00%
+1-3d     |               56 | 69.64%
+>3d      |              147 | 63.27%
 
 ## Key Insights and Recommendations
-- Best hour for signals: 12:00 UTC (66.40% success rate)
-- Best market cap range: 200K-500K (71.74% success rate)
-- Best token age: 1-3d (71.93% success rate)
+- Best hour for signals: 12:00 UTC (66.60% success rate)
+- Best market cap range: 50K-200K (96.97% success rate)
+- Best token age: 6-24h (70.00% success rate)
 
 ### Trading Strategy Recommendations:
 1. Focus on tokens in the optimal market cap range
