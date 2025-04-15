@@ -1,12 +1,18 @@
 import os
 
 # Telegram Configuration
+# You'll need to add your API ID and Hash as environment variables
+# or directly replace the os.getenv calls with your values
 TELEGRAM_API_ID = os.getenv('TELEGRAM_API_ID')
 TELEGRAM_API_HASH = os.getenv('TELEGRAM_API_HASH')
-TELEGRAM_BOT_TOKEN = "7776583040:AAHZw8ebLJYa11hB3Wt0CYOswtP2zafvp30"
-TELEGRAM_PHONE = os.getenv('TELEGRAM_PHONE')
-TARGET_CHANNEL = "Solbix_Bot Signals"
-NOTIFICATION_TELEGRAM_ID = 7426699378
+TELEGRAM_PHONE = os.getenv('TELEGRAM_PHONE')  # Your phone number in international format
+
+# Channel to monitor (updated with the correct channel ID)
+TARGET_CHANNEL = "solbixsignal"  # Channel username from t.me/solbixsignal
+TARGET_CHANNEL_URL = "https://t.me/solbixsignal"  # Full channel URL
+
+# Where to send notifications (you'll need to update this)
+NOTIFICATION_TELEGRAM_ID = None  # Replace with your user ID or a channel/group ID
 
 # API Keys
 BIRDEYE_API_KEY = "001d14dee7104dedb8534ccb0e0e7fd1"

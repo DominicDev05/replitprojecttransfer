@@ -3,12 +3,13 @@ import asyncio
 import threading
 from datetime import datetime
 from telethon import TelegramClient, events
-from telethon.tl.types import PeerChannel
+from telethon.tl.types import PeerChannel, InputPeerChannel
 import time
+import os
 
 from config import (
     TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_PHONE, 
-    TARGET_CHANNEL, NOTIFICATION_TELEGRAM_ID, TELEGRAM_BOT_TOKEN
+    TARGET_CHANNEL, TARGET_CHANNEL_URL, NOTIFICATION_TELEGRAM_ID
 )
 from message_parser import parse_signal_message
 from signal_generator import (
@@ -238,58 +239,99 @@ async def start_client():
     """Start the Telegram client and set up event handlers"""
     global client
     
-    # Check if we have the Bot Token
-    if not TELEGRAM_BOT_TOKEN:
-        logger.error("Missing Telegram Bot Token in configuration")
+    # Check if we have the required credentials
+    if not TELEGRAM_API_ID or not TELEGRAM_API_HASH:
+        logger.error("Missing Telegram API credentials. Please provide your API ID and Hash.")
+        logger.error("Get these from https://my.telegram.org/apps")
         return
     
     try:
-        # Create the bot client
-        client = TelegramClient('memecoin_signal_bot', TELEGRAM_API_ID, TELEGRAM_API_HASH)
+        # Create session name with a timestamp to avoid conflicts
+        session_name = f'memecoin_signal_bot_{int(time.time())}'
         
-        # Connect to Telegram using bot token
-        if TELEGRAM_BOT_TOKEN:
-            await client.start(bot_token=TELEGRAM_BOT_TOKEN)
-            logger.info("Telegram bot client connected")
-        elif TELEGRAM_PHONE:
-            await client.start(phone=TELEGRAM_PHONE)
-            logger.info("Telegram user client connected")
-        else:
-            logger.error("No bot token or phone number provided")
-            return
+        # Create the telegram client
+        logger.info(f"Creating Telegram client with API ID: {TELEGRAM_API_ID}")
+        client = TelegramClient(session_name, TELEGRAM_API_ID, TELEGRAM_API_HASH)
+        
+        # Connect to Telegram
+        logger.info("Connecting to Telegram...")
+        await client.connect()
+        
+        # Check if we need to authenticate
+        if not await client.is_user_authorized():
+            if not TELEGRAM_PHONE:
+                logger.error("Not authenticated and no phone number provided. Please provide your phone number in the config.")
+                return
+                
+            logger.info(f"Sending login code to: {TELEGRAM_PHONE}")
+            await client.send_code_request(TELEGRAM_PHONE)
             
-        # Test send a message to the configured user ID
-        try:
-            await client.send_message(NOTIFICATION_TELEGRAM_ID, "🤖 Memecoin Signal Bot is now connected and ready to provide signals!")
-            logger.info(f"Test notification sent to {NOTIFICATION_TELEGRAM_ID}")
-        except Exception as e:
-            logger.error(f"Failed to send test notification: {e}", exc_info=True)
+            # This will interactively ask for the code in the console
+            # In a production environment, you'd handle this differently
+            logger.info("Please check your Telegram app for the authentication code")
+            verification_code = input("Enter the code you received: ")
+            await client.sign_in(TELEGRAM_PHONE, verification_code)
+            logger.info("Successfully authenticated with Telegram")
         
-        # Find the target channel if monitoring is needed
-        target_channel = None
-        if TARGET_CHANNEL:
+        # Test notification if we have a notification ID
+        if NOTIFICATION_TELEGRAM_ID:
             try:
-                async for dialog in client.iter_dialogs():
-                    if dialog.name == TARGET_CHANNEL:
-                        target_channel = dialog.entity
-                        logger.info(f"Found target channel: {TARGET_CHANNEL}")
-                        break
-                else:
-                    logger.warning(f"Could not find target channel: {TARGET_CHANNEL}")
+                await client.send_message(NOTIFICATION_TELEGRAM_ID, "🤖 Memecoin Signal Bot is now connected and ready to provide signals!")
+                logger.info(f"Test notification sent to {NOTIFICATION_TELEGRAM_ID}")
             except Exception as e:
-                logger.error(f"Error finding target channel: {e}", exc_info=True)
+                logger.error(f"Failed to send test notification: {e}", exc_info=True)
+                logger.info("Please make sure you provide a valid user or chat ID for notifications")
+        else:
+            logger.warning("No notification target configured. Please set NOTIFICATION_TELEGRAM_ID in config.py")
         
-        # Register message handler for the target channel if found
-        if target_channel:
-            @client.on(events.NewMessage(chats=target_channel))
-            async def handle_new_message(event):
-                logger.info(f"New message received from {TARGET_CHANNEL}")
-                await process_signal(event.message)
+        # Set up monitoring for the Solbix channel
+        if TARGET_CHANNEL:
+            logger.info(f"Monitoring channel: {TARGET_CHANNEL}")
+            
+            try:
+                # Try to find the channel in dialogs first
+                channel_entity = None
+                async for dialog in client.iter_dialogs():
+                    if dialog.name == "Solbix Bot Signals" or dialog.entity.username == TARGET_CHANNEL:
+                        channel_entity = dialog.entity
+                        logger.info(f"Found target channel in dialogs: {dialog.name}")
+                        break
+                
+                # If not found in dialogs, try to get it from the channel username
+                if not channel_entity:
+                    logger.info(f"Attempting to use channel username: {TARGET_CHANNEL}")
+                    try:
+                        channel_entity = await client.get_entity(TARGET_CHANNEL)
+                        logger.info("Successfully found channel by username")
+                    except Exception as e:
+                        logger.error(f"Failed to get channel by username: {e}")
+                        
+                        # Try another approach with the channel URL
+                        logger.info("Trying with full channel URL...")
+                        try:
+                            channel_entity = await client.get_entity(TARGET_CHANNEL_URL)
+                            logger.info("Successfully found channel using URL")
+                        except Exception as url_e:
+                            logger.error(f"Failed to get channel by URL: {url_e}")
+                
+                # Register message handler for the target channel if found
+                if channel_entity:
+                    @client.on(events.NewMessage(chats=channel_entity))
+                    async def handle_new_message(event):
+                        logger.info(f"New message received from Solbix channel")
+                        await process_signal(event.message)
+                    
+                    logger.info("Message handler registered successfully")
+                else:
+                    logger.error(f"Could not find the Solbix channel. Please join the channel first: {TARGET_CHANNEL_URL}")
+            except Exception as e:
+                logger.error(f"Error setting up channel monitoring: {e}", exc_info=True)
         
         # Start tracking tokens
         asyncio.create_task(monitor_tracked_tokens())
         
         # Run the client until disconnected
+        logger.info("Telegram client running, waiting for signals...")
         await client.run_until_disconnected()
         
     except Exception as e:
