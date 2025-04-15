@@ -200,25 +200,33 @@ def should_take_profit(performance_data):
     price_change = performance_data.get('price_change', 0)
     volume_change = performance_data.get('volume_change', 0)
     social_score_change = performance_data.get('social_score_change', 0)
+    social_score = performance_data.get('social_score', 0)
     is_price_spiking = performance_data.get('is_price_spiking', False)
     
-    # Take profit when:
-    # 1. Token is up 50% or more
-    # 2. Price is spiking
-    # 3. Volume is up
-    # 4. Or: social hype or price strength is decreasing while in profit
+    # Based on our analysis, optimal take profit is at 100%
+    # But we'll trigger it based on multiple conditions:
     
-    # Condition 1: Token is up 50% or more with good volume
-    if price_change >= 50 and volume_change > 0:
+    # Condition 1: Token is up 100% or more (primary threshold from analysis)
+    if price_change >= 100:
         return True
     
-    # Condition 2: Price is spiking with good volume
-    if is_price_spiking and volume_change > 20:
+    # Condition 2: Token is up 70%+ and price is spiking with strong volume
+    if price_change >= 70 and is_price_spiking and volume_change > 30:
         return True
     
-    # Condition 3: In profit but social hype or price strength decreasing
-    if price_change >= 20 and (social_score_change < -10 or volume_change < -20):
+    # Condition 3: Token is up 50%+ but social metrics or volume weakening
+    # This is a defensive take profit at a lower threshold
+    if price_change >= 50 and (
+        social_score_change < -15 or 
+        (volume_change < -25 and social_score < 60)
+    ):
         return True
+    
+    # Condition 4: Large gain with high social score - wait longer
+    # Our analysis showed social score is the #1 feature for success
+    if price_change >= 80 and social_score >= 80 and social_score_change >= 0:
+        # Don't take profit yet - still has momentum
+        return False
     
     return False
 
@@ -238,21 +246,34 @@ def should_sell(performance_data):
     volume_change = performance_data.get('volume_change', 0)
     social_score = performance_data.get('social_score', 0)
     social_score_change = performance_data.get('social_score_change', 0)
+    risk_level = performance_data.get('risk_level', 3)
     
-    # Sell when:
-    # 1. Price, volume, and social score rapidly drop
-    # 2. Token shows signs of crashing
+    # Based on our analysis, optimal sell parameters are:
+    # - Price change rate: -0.5% per minute
+    # - Volume change: -10%
+    # But we'll provide multiple triggers for resilience
     
-    # Condition 1: Rapid price drop
-    if price_change_rate < -2 and volume_change < -30:  # Losing >2% per minute with volume declining
+    # Condition 1: Rapid price drop (optimized parameters from analysis)
+    if price_change_rate <= -0.5 and volume_change <= -10:
         return True
     
     # Condition 2: Price dropping with social score collapsing
-    if price_change < -10 and social_score_change < -30:
+    # Social score is our #1 feature for token success
+    if price_change < 0 and social_score_change < -20 and social_score < 50:
         return True
     
-    # Condition 3: Price strength and social score both collapsing
-    if price_change < 0 and volume_change < -40 and social_score < 20:
+    # Condition 3: High risk token showing any signs of weakness
+    # Our analysis showed risk level has high correlation with performance
+    if risk_level >= 4 and (price_change < 0 or volume_change < -15):
+        return True
+    
+    # Condition 4: Major price collapse regardless of other factors
+    if price_change_rate < -5 and price_change < -15:
+        return True
+    
+    # Condition 5: Take profits after massive gains (>10x)
+    # Lock in gains for extremely successful tokens
+    if price_change > 1000:  # 10x or more
         return True
     
     return False

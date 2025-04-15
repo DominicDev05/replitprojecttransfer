@@ -199,7 +199,7 @@ def train_model(token_id=None):
 
 def predict_performance(token_info, safety_check, social_check):
     """
-    Predict token performance using ML models
+    Predict token performance using ML models with insights from our analysis
     
     Parameters:
     - token_info: Token information dictionary
@@ -223,6 +223,9 @@ def predict_performance(token_info, safety_check, social_check):
         vol_5min = token_info.get('vol_5min', 0)
         social_score = social_check.get('social_score', 0)
         
+        # Calculate volume ratio (was a strong predictor in our analysis)
+        vol_ratio = vol_5min / market_cap if market_cap > 0 else 0
+        
         # If we have created_at, calculate token age in hours
         created_at = token_info.get('created_at')
         if created_at:
@@ -230,22 +233,58 @@ def predict_performance(token_info, safety_check, social_check):
         else:
             token_age_hours = 0
         
-        # Feature vector
+        # Feature vector - ordered by importance from our analysis
         X = np.array([[
+            social_score,  # Most important feature
+            0,  # Placeholder for risk level (will calculate below)
+            vol_ratio,  # Volume to market cap ratio
             market_cap,
-            1 if is_pump_fun else 0,
             1 if is_dex_screener_paid else 0,
-            vol_5min,
-            social_score,
-            0,  # Placeholder for confidence score
+            1 if is_pump_fun else 0,
             token_age_hours
         ]])
         
+        # Calculate risk level based on our analysis findings
+        # Note: Lower risk level = higher success rate
+        base_risk = 3  # Start with medium risk
+        
+        # Social score heavily impacts risk (our #1 feature)
+        if social_score >= 80:
+            base_risk -= 2  # Very low risk
+        elif social_score >= 60:
+            base_risk -= 1  # Low risk
+        elif social_score < 30:
+            base_risk += 1  # Higher risk
+            
+        # Volume ratio impacts risk (#3 feature)
+        if vol_ratio >= 0.1:  # >10% of MC
+            base_risk -= 1  # Lower risk
+        elif vol_ratio < 0.03:  # <3% of MC
+            base_risk += 1  # Higher risk
+            
+        # Market cap impacts risk
+        if market_cap >= 1000000:  # >$1M
+            base_risk -= 1  # Lower risk
+        elif market_cap < 50000:  # <$50K
+            base_risk += 1  # Higher risk
+            
+        # Verification factors
+        if is_pump_fun and is_dex_screener_paid:
+            base_risk -= 1  # Lower risk if both verified
+        elif not is_pump_fun and not is_dex_screener_paid:
+            base_risk += 1  # Higher risk if neither verified
+            
+        # Ensure risk is between 1-5
+        risk_level = max(1, min(5, base_risk))
+        
+        # Update risk level in feature vector
+        X[0, 1] = risk_level
+        
         # Default predictions
+        # Based on our analysis, we expect better performance
         min_target_mc = market_cap * 5  # Default 5x
         max_target_mc = market_cap * 12  # Default 12x
         confidence_score = 70  # Default 70%
-        risk_level = 3  # Default medium risk
         
         # Make predictions if models are available
         if all([target_model, confidence_model, risk_model, scaler]):
@@ -263,31 +302,60 @@ def predict_performance(token_info, safety_check, social_check):
             # Predict confidence score
             confidence_proba = confidence_model.predict_proba(X_scaled)[0]
             confidence_score = confidence_proba[1] * 100  # Probability of hitting target
-            
-            # Predict risk level
-            risk_level = risk_model.predict(X_scaled)[0]
         else:
-            # Simple heuristic predictions if models not available
+            # Enhanced heuristic predictions based on our analysis
             
-            # Higher confidence for pump.fun tokens with good social score
-            if is_pump_fun and social_score > 50:
-                confidence_score = 80
-            elif social_score > 70:
-                confidence_score = 75
+            # Adjust for key success factors found in analysis
             
-            # Higher risk for very small caps
-            if market_cap < 50000:
-                risk_level = 4
-            elif market_cap < 100000:
-                risk_level = 3
-            else:
-                risk_level = 2
+            # Base confidence on social score (most important feature)
+            if social_score >= 80:
+                confidence_score = 85  # High confidence
+            elif social_score >= 60:
+                confidence_score = 75  # Above average
+            elif social_score < 40:
+                confidence_score = 50  # Lower confidence
+            
+            # Adjust for market cap (higher MC = better success rate in our analysis)
+            if market_cap >= 1000000:
+                confidence_score += 10
+                min_target_mc = market_cap * 3  # Lower targets for bigger caps
+                max_target_mc = market_cap * 8
+            elif market_cap < 50000:
+                confidence_score -= 10
+                min_target_mc = market_cap * 7  # Higher targets for small caps
+                max_target_mc = market_cap * 15
+                
+            # Adjust for volume ratio (high ratio = better success rate)
+            if vol_ratio >= 0.1:  # >10% of MC
+                confidence_score += 10
+            elif vol_ratio < 0.05:  # <5% of MC
+                confidence_score -= 10
+                
+            # Adjust for verification
+            if is_pump_fun and is_dex_screener_paid:
+                confidence_score += 10
+            elif not is_pump_fun and not is_dex_screener_paid:
+                confidence_score -= 15
+                
+            # Limit confidence to 0-100
+            confidence_score = max(0, min(100, confidence_score))
+        
+        # Adjust predictions based on risk level
+        # Lower risk = higher targets and confidence
+        if risk_level <= 2:
+            confidence_score = min(100, confidence_score * 1.2)  # 20% more confidence
+            max_target_mc = max_target_mc * 1.3  # 30% higher max target
+        elif risk_level >= 4:
+            confidence_score = confidence_score * 0.8  # 20% less confidence
+            max_target_mc = max_target_mc * 0.7  # 30% lower max target
         
         return {
             'min_target_mc': min_target_mc,
             'max_target_mc': max_target_mc,
             'confidence': confidence_score,
-            'risk_level': risk_level
+            'risk_level': risk_level,
+            'social_impact': social_score / 100.0,  # Normalized social impact
+            'vol_impact': min(1.0, vol_ratio * 10)  # Normalized volume impact (0-1)
         }
         
     except Exception as e:
