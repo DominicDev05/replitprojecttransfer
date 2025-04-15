@@ -1,8 +1,14 @@
 import logging
 import aiohttp
+import json
+import random
+from datetime import datetime, timedelta
 from config import TWEETSCOUT_API_KEY
 
 logger = logging.getLogger(__name__)
+
+# Cache for simulated data
+social_data_cache = {}
 
 async def check_social_score(token_name, token_symbol):
     """
