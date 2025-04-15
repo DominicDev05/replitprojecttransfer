@@ -1,7 +1,18 @@
-import logging
-import re
-from datetime import datetime, timedelta
+"""
+Message Parser
 
+This module provides utility functions for parsing Solbix channel signal messages
+into structured data for analysis.
+"""
+
+import re
+import logging
+
+# Set up logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 logger = logging.getLogger(__name__)
 
 def parse_signal_message(message_text):
@@ -17,132 +28,174 @@ def parse_signal_message(message_text):
     This parser has been enhanced to handle various Solbix message formats
     and to extract all relevant token metrics needed for our analysis.
     """
+    # Initialize result dictionary
+    result = {
+        'name': None,
+        'symbol': None,
+        'address': None,
+        'market_cap': 0,
+        'vol_5min': 0,
+        'top_holder_pct': 100,
+        'liquidity_burned': False,
+        'mint_disabled': False,
+        'confidence_score': 0,
+        'social_score': 0,
+        'risk_level': 5,
+        'token_age': 'Unknown',
+        'has_viral_content': False,
+        'price_correlates_social': False
+    }
+    
     try:
-        # Initialize result dictionary
-        result = {}
-        
         # Extract token name and symbol
-        name_symbol_match = re.search(r'🪙\s*([^(]+)\s*\(([^)]+)\)', message_text)
+        name_symbol_match = re.search(r'\*([^*]+)\s+\(([^)]+)\)\*', message_text)
         if name_symbol_match:
             result['name'] = name_symbol_match.group(1).strip()
-            result['symbol'] = name_symbol_match.group(2).strip().lstrip('$')
-        else:
-            logger.warning("Failed to extract token name and symbol")
-            return None
+            result['symbol'] = name_symbol_match.group(2).strip()
         
-        # Extract token address - try multiple patterns
-        address_patterns = [
-            r'└\s*([a-zA-Z0-9]{30,})',  # Common Solbix format
-            r'Contract:[\s\n]+└\s*([a-zA-Z0-9]{30,})',  # With Contract: label
-            r'🔗\s*Contract:[\s\n]+└\s*([a-zA-Z0-9]{30,})'  # With emoji
-        ]
+        # Extract token address
+        address_match = re.search(r'`([^`]+)`', message_text)
+        if address_match:
+            result['address'] = address_match.group(1).strip()
         
-        for pattern in address_patterns:
-            address_match = re.search(pattern, message_text)
-            if address_match:
-                result['address'] = address_match.group(1).strip()
-                break
-        
-        if 'address' not in result:
-            # Try to find any long alphanumeric string that could be an address
-            address_match = re.search(r'[a-zA-Z0-9]{30,}', message_text)
-            if address_match:
-                result['address'] = address_match.group(0).strip()
-            else:
-                logger.warning("Failed to extract token address")
-                return None
-        
-        # Extract market cap - try multiple patterns
-        market_cap_patterns = [
-            r'Market Cap:?\s*\$([0-9,.]+)',  # $XXX,XXX format
-            r'Market Cap:?\s*([0-9,.]+)',     # XXX,XXX format
-            r'MC:?\s*\$([0-9,.]+)',           # MC: $XXX,XXX format
-            r'MC:?\s*([0-9,.]+)'              # MC: XXX,XXX format
-        ]
-        
-        for pattern in market_cap_patterns:
-            market_cap_match = re.search(pattern, message_text)
-            if market_cap_match:
-                market_cap_str = market_cap_match.group(1).replace(',', '')
-                result['market_cap'] = float(market_cap_str)
-                break
-        
-        # Extract token age/creation time - try multiple patterns
-        created_patterns = [
-            r'Created:?\s*([^💊\n]+)',
-            r'Age:?\s*([^💊\n]+)',
-            r'Created:?\s*(.*?)(?=\n)'
-        ]
-        
-        for pattern in created_patterns:
-            created_match = re.search(pattern, message_text)
-            if created_match:
-                created_str = created_match.group(1).strip()
-                break
-        else:
-            created_str = None
+        # Extract market cap
+        market_cap_match = re.search(r'Market\s+Cap(?:\s*[:-]?\s*|\s*:\s*)(?:[$]?)\s*([\d,]+\.?\d*[KMBkmbTt]?)', message_text, re.IGNORECASE)
+        if market_cap_match:
+            mc_str = market_cap_match.group(1).strip().replace(',', '')
+            result['market_cap'] = parse_number_with_unit(mc_str)
             
-        if created_str:
-            # Try to parse the creation time
-            try:
-                # Handle different time formats
-                if 'ago' in created_str.lower():
-                    # Calculate from relative time, e.g., "3 hours ago"
-                    time_ago = created_str.lower().replace('ago', '').strip()
-                    
-                    # Extract numbers and units
-                    time_units = {'second': 0, 'minute': 0, 'hour': 0, 'day': 0}
-                    for unit in time_units.keys():
-                        unit_match = re.search(r'(\d+)\s*' + unit, time_ago)
-                        if unit_match:
-                            time_units[unit] = int(unit_match.group(1))
-                    
-                    # Calculate the datetime
-                    delta = timedelta(
-                        days=time_units['day'],
-                        hours=time_units['hour'],
-                        minutes=time_units['minute'],
-                        seconds=time_units['second']
-                    )
-                    result['created_at'] = datetime.now() - delta
-                    result['token_age'] = created_str
-                else:
-                    # Try to parse as a specific date/time
-                    try:
-                        result['created_at'] = datetime.strptime(created_str, '%Y-%m-%d %H:%M:%S')
-                    except:
-                        # Just store the string if parsing fails
-                        pass
-                    result['token_age'] = created_str
-            except:
-                # If parsing fails, just store the string
-                result['token_age'] = created_str
+        # Extract volume
+        volume_match = re.search(r'(?:Vol(?:ume)?(?:\s+\d+min)?|5(?:\s*)min(?:\s*)vol(?:ume)?)(?:\s*[:-]?\s*|\s*:\s*)(?:[$]?)\s*([\d,]+\.?\d*[KMBkmbt]?)', message_text, re.IGNORECASE)
+        if volume_match:
+            vol_str = volume_match.group(1).strip().replace(',', '')
+            result['vol_5min'] = parse_number_with_unit(vol_str)
         
-        # Check if it's a pump.fun token (multiple indicators)
-        pump_fun_indicators = ['💊', 'pump.fun', 'VERIFIED ON PUMP']
-        result['is_pump_fun'] = any(indicator.lower() in message_text.lower() for indicator in pump_fun_indicators)
+        # Check for risk level
+        risk_match = re.search(r'Risk(?:\s+Level)?(?:\s*[:-]?\s*|\s*:\s*)(?:(\d)(?:/(\d))?)', message_text, re.IGNORECASE)
+        if risk_match:
+            result['risk_level'] = int(risk_match.group(1))
         
-        # Check if it's DexScreener Paid (multiple indicators)
-        dex_indicators = ['✅', 'DEXSCREENER PAID', 'DEX SCREENER PAID']
-        result['is_dex_screener_paid'] = any(indicator in message_text for indicator in dex_indicators)
+        # Check for top holder
+        top_holder_match = re.search(r'Top\s+Holder(?:\s*[:-]?\s*|\s*:\s*)(?:<?\s*(\d+)%|\d+\.?\d*%)', message_text, re.IGNORECASE)
+        if top_holder_match:
+            result['top_holder_pct'] = int(top_holder_match.group(1))
+            
+        # Extract token age
+        age_match = re.search(r'(?:Age|Token\s+Age)(?:\s*[:-]?\s*|\s*:\s*)(?:(\d+)\s*(hour|hr|day|min|minute|second|sec|month)s?)', message_text, re.IGNORECASE)
+        if age_match:
+            value = int(age_match.group(1))
+            unit = age_match.group(2).lower()
+            if unit in ['minute', 'min']:
+                result['token_age'] = f"{value} minutes"
+            elif unit in ['second', 'sec']:
+                result['token_age'] = f"{value} seconds"
+            elif unit in ['hour', 'hr']:
+                result['token_age'] = f"{value} hours"
+            elif unit == 'day':
+                result['token_age'] = f"{value} days"
+            elif unit == 'month':
+                result['token_age'] = f"{value} months"
         
-        # Extract 5min volume if available - try multiple patterns
-        vol_patterns = [
-            r'5min Vol:?\s*\$([0-9,.]+)',
-            r'5min Volume:?\s*\$([0-9,.]+)',
-            r'5m Vol:?\s*\$([0-9,.]+)'
-        ]
+        # Check for security features
+        result['liquidity_burned'] = 'burn' in message_text.lower() and 'liquidity' in message_text.lower()
+        result['mint_disabled'] = 'mint' in message_text.lower() and ('disabled' in message_text.lower() or 'revoked' in message_text.lower())
         
-        for pattern in vol_patterns:
-            vol_match = re.search(pattern, message_text)
-            if vol_match:
-                vol_str = vol_match.group(1).replace(',', '')
-                result['vol_5min'] = float(vol_str)
-                break
+        # Check for confidence and social score
+        confidence_match = re.search(r'Confidence(?:\s+Score)?(?:\s*[:-]?\s*|\s*:\s*)(?:(\d+\.?\d*)%?)', message_text, re.IGNORECASE)
+        if confidence_match:
+            result['confidence_score'] = float(confidence_match.group(1))
+            
+        social_match = re.search(r'Social(?:\s+Score)?(?:\s*[:-]?\s*|\s*:\s*)(?:(\d+\.?\d*)/?(?:\d+)?)', message_text, re.IGNORECASE)
+        if social_match:
+            result['social_score'] = float(social_match.group(1))
         
-        logger.info(f"Parsed token: {result['name']} ({result['symbol']})")
-        return result
+        # Check for viral content and price correlation
+        result['has_viral_content'] = 'viral' in message_text.lower()
+        result['price_correlates_social'] = 'correlation' in message_text.lower()
+        
+        # If we have a name, symbol, and address, consider it successful
+        if result['name'] and result['symbol'] and result['address']:
+            return result
+        else:
+            logger.warning(f"Could not extract key token information from message")
+            return None
+            
+    except Exception as e:
+        logger.error(f"Error parsing signal message: {e}")
+        return None
+
+def parse_number_with_unit(number_str):
+    """
+    Parse a number string with optional unit (K, M, B, T)
+    
+    Parameters:
+    - number_str: String representation of number (e.g., "1.5M", "500K")
+    
+    Returns:
+    - float: The parsed number value
+    """
+    try:
+        # Remove any remaining commas
+        number_str = number_str.replace(',', '')
+        
+        # Check if the number has a unit
+        if number_str[-1].upper() in ['K', 'M', 'B', 'T']:
+            unit = number_str[-1].upper()
+            value = float(number_str[:-1])
+            
+            if unit == 'K':
+                return value * 1_000
+            elif unit == 'M':
+                return value * 1_000_000
+            elif unit == 'B':
+                return value * 1_000_000_000
+            elif unit == 'T':
+                return value * 1_000_000_000_000
+        
+        # No unit, just parse as float
+        return float(number_str)
         
     except Exception as e:
-        logger.error(f"Error parsing signal message: {e}", exc_info=True)
-        return None
+        logger.error(f"Error parsing number with unit: {e}")
+        return 0
+
+# Test function
+def test_parser():
+    """Test the message parser with a sample message"""
+    sample_message = """
+🚨 Solbix Signal Alert 🚨
+
+Token: *MoonToken (MOON)*
+Contract: `SOLANA123456789abcdefghijklmnopqrstuvwxyz`
+
+📊 Market Stats:
+• Market Cap: $250K
+• 5min Vol: $15K
+• Age: 6 hours
+• Top Holder: <30%
+
+✅ Security Checks:
+• Liquidity Burned: Yes
+• Mint Disabled: Yes
+• Honeypot Risk: Low
+
+🔍 Analysis:
+• Risk Level: 2/5
+• Confidence Score: 75%
+• Social Score: 80/100
+• Viral Content: Detected
+• Price-Social Correlation: High
+
+🚀 Buy on Jupiter: https://jup.ag/swap/SOL-MOON
+
+Not financial advice. DYOR.
+"""
+    
+    result = parse_signal_message(sample_message)
+    print(f"Parsed result: {result}")
+    
+    return result
+
+if __name__ == "__main__":
+    # Run parser test when script is executed directly
+    test_parser()

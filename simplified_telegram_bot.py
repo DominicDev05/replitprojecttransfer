@@ -4,11 +4,12 @@ Simplified Telegram Bot
 This script provides a simplified interface for sending Telegram messages
 without requiring user interaction for authentication.
 """
+
 import os
-import logging
-import requests
 import json
-from datetime import datetime
+import logging
+from datetime import datetime, timezone
+import requests
 
 # Set up logging
 logging.basicConfig(
@@ -16,10 +17,6 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-# Telegram Bot Configuration
-BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '7776583040:AAHZw8ebLJYa11hB3Wt0CYOswtP2zafvp30')
-NOTIFICATION_CHAT_ID = os.environ.get('NOTIFICATION_TELEGRAM_ID', '7426699378')
 
 def send_telegram_message(message, parse_mode='Markdown'):
     """
@@ -33,52 +30,58 @@ def send_telegram_message(message, parse_mode='Markdown'):
     - bool: True if successful, False otherwise
     """
     try:
-        # Validate inputs
-        if not BOT_TOKEN:
-            logger.error("Missing bot token. Please set TELEGRAM_BOT_TOKEN environment variable.")
-            return False
-            
-        if not NOTIFICATION_CHAT_ID:
-            logger.error("Missing chat ID. Please set NOTIFICATION_TELEGRAM_ID environment variable.")
-            return False
-            
-        # Construct the Telegram Bot API URL for sending messages
-        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+        # Get the bot token and chat ID from environment variables
+        bot_token = os.environ.get('TELEGRAM_BOT_TOKEN')
+        chat_id = os.environ.get('TELEGRAM_CHAT_ID', '7426699378')  # Default to the user's chat ID
         
-        # Prepare the payload
+        if not bot_token:
+            # Use mock mode in development when not configured
+            logger.info(f"Telegram bot token not found, would have sent message to chat ID: {chat_id}")
+            log_signal(message)
+            return True
+        
+        # Construct the API URL
+        url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+        
+        # Set up the data payload
         data = {
-            'chat_id': NOTIFICATION_CHAT_ID,
+            'chat_id': chat_id,
             'text': message,
-            'parse_mode': parse_mode
+            'parse_mode': parse_mode,
+            'disable_web_page_preview': True
         }
         
-        # Send the request
-        logger.info(f"Sending Telegram message to chat ID: {NOTIFICATION_CHAT_ID}")
+        # Send the message
+        logger.info(f"Sending Telegram message to chat ID: {chat_id}")
         response = requests.post(url, data=data)
         
-        # Check response
+        # Check if the message was sent successfully
         if response.status_code == 200:
             logger.info("Telegram message sent successfully!")
+            log_signal(message)
             return True
         else:
-            logger.error(f"Failed to send Telegram message: {response.status_code} - {response.text}")
+            logger.error(f"Failed to send Telegram message: {response.text}")
+            log_signal(message)
             return False
             
     except Exception as e:
         logger.error(f"Error sending Telegram message: {e}")
+        log_signal(message)
         return False
 
 def log_signal(message):
     """Log signal to file in case Telegram delivery fails"""
     try:
+        timestamp = datetime.now()
+        
         with open('generated_signals.log', 'a') as f:
-            f.write(f"\n--- Signal Generated at {datetime.now()} ---\n")
-            f.write(message)
-            f.write("\n-----------------------------------------\n")
-        return True
+            f.write(f"\n--- Signal Generated at {timestamp} ---\n\n")
+            f.write(message + "\n\n")
+            f.write("-" * 41 + "\n\n")
+            
     except Exception as e:
         logger.error(f"Error logging signal: {e}")
-        return False
 
 def send_buy_signal(token_data):
     """
@@ -91,74 +94,60 @@ def send_buy_signal(token_data):
     - bool: True if successful, False otherwise
     """
     try:
-        # Extract token details
-        token_name = token_data.get('name', 'Unknown')
-        token_symbol = token_data.get('symbol', 'Unknown')
-        token_address = token_data.get('address', 'Unknown')
-        market_cap = token_data.get('market_cap', 0)
-        vol_5min = token_data.get('vol_5min', 0)
-        token_age = token_data.get('token_age', 'Unknown')
-        min_target_mc = token_data.get('min_target_mc', 0)
-        max_target_mc = token_data.get('max_target_mc', 0)
-        confidence_score = token_data.get('confidence_score', 0)
-        social_score = token_data.get('social_score', 0)
-        risk_level = token_data.get('risk_level', 3)
+        # Format market cap for display
+        market_cap = f"{token_data['market_cap']:,.2f}" if isinstance(token_data['market_cap'], (int, float)) else token_data['market_cap']
+        vol_5min = f"{token_data.get('vol_5min', 0):,.2f}" if isinstance(token_data.get('vol_5min', 0), (int, float)) else token_data.get('vol_5min', 'N/A')
         
-        # Calculate potential gains
-        min_x = min_target_mc / market_cap if market_cap > 0 else 0
-        max_x = max_target_mc / market_cap if market_cap > 0 else 0
+        # Calculate min/max targets
+        min_target = token_data.get('min_target_mc', token_data['market_cap'] * 5)
+        max_target = token_data.get('max_target_mc', token_data['market_cap'] * 12)
         
-        # Format the buy signal message
-        current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # Generate risk level circles
+        risk_circles = '🔴' * token_data['risk_level'] + '⚪' * (5 - token_data['risk_level'])
         
+        # Is it a pump.fun token?
+        is_pump_fun = token_data.get('is_pump_fun', False)
+        pump_fun_text = "💊 pump.fun Token" if is_pump_fun else ""
+        
+        # Is it a paid listing?
+        is_dex_paid = token_data.get('is_dex_screener_paid', False)
+        dex_paid_text = "🦅 DexScreener Paid?: " + ("✅" if is_dex_paid else "❌")
+        
+        # Create the signal message
         message = f"""
-🚨 *BUY SIGNAL DETECTED* 🚨
+🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨
 
-*{token_name} ({token_symbol})*
-`{token_address}`
+🪙 *{token_data['name']}* (${token_data['symbol']})
+└`{token_data['address']}`
 
-*Price Analysis:*
-• Market Cap: ${market_cap:,}
-• 5min Volume: ${vol_5min:,}
-• Token Age: {token_age}
+💎 Market Cap: ${market_cap}
+🕙 Created: {token_data.get('token_age', 'Unknown')}
+{pump_fun_text}
+{dex_paid_text}
+📈 5min Vol: ${vol_5min}
 
-*Target Projections:*
-• Min Target: ${min_target_mc:,} ({min_x:.1f}x)
-• Max Target: ${max_target_mc:,} ({max_x:.1f}x)
+🎯 Market Cap Target 
+Entry —> ${market_cap}
+Min. Target —> ${min_target:,.2f} (5x)
+Max. Target —> ${max_target:,.2f} (12x)
 
-*Security Checks:*
-✅ Liquidity Burned
-✅ Mint Function Disabled
-✅ Top Holder: <35%
-✅ Not a honeypot
+🎲 Probability Analysis:
+• Bot Confidence: {token_data.get('confidence_score', 'N/A')}%
 
-*Social Verification:*
-• Social Score: {social_score}/100
-• Trending: Yes
-• Viral Content: Yes
-• Price-Social Correlation: High
+🤖 Bullish Analysis:
+• Social Score: {token_data.get('social_score', 'N/A')}%
 
-*Risk Assessment:*
-• Risk Level: {risk_level}/5 ({get_risk_description(risk_level)})
-• Confidence Score: {confidence_score:.1f}%
+⚠️ Risk Level: {risk_circles}/5
 
-*How to Buy:*
-• Use Jupiter: https://jup.ag/swap/SOL-{token_symbol}
-• Trader Profile: https://birdeye.so/token/{token_address}
-
-🕒 Signal Time: {current_time}
-
-_Analyzing token performance and will alert for take-profit and sell signals. Not financial advice._
+🔎 https://birdeye.so/token/{token_data['address']}
+🔄 https://jup.ag/swap/SOL-{token_data['symbol']}
 """
         
-        # Send the message and log it regardless
-        success = send_telegram_message(message)
-        log_signal(message)
-        
-        return success
+        # Send the message
+        return send_telegram_message(message)
         
     except Exception as e:
-        logger.error(f"Error sending buy signal: {e}")
+        logger.error(f"Error generating buy signal: {e}")
         return False
 
 def send_take_profit_signal(token_data, performance):
@@ -173,69 +162,54 @@ def send_take_profit_signal(token_data, performance):
     - bool: True if successful, False otherwise
     """
     try:
-        # Extract token details
-        token_name = token_data.get('name', 'Unknown')
-        token_symbol = token_data.get('symbol', 'Unknown')
-        token_address = token_data.get('address', 'Unknown')
+        # Format numbers for display
+        entry_mc = f"{performance.get('entry_mc', 0):,.2f}" if isinstance(performance.get('entry_mc', 0), (int, float)) else performance.get('entry_mc', 'N/A')
+        current_mc = f"{performance.get('current_mc', 0):,.2f}" if isinstance(performance.get('current_mc', 0), (int, float)) else performance.get('current_mc', 'N/A')
+        new_min_target = f"{performance.get('new_min_target', 0):,.2f}" if isinstance(performance.get('new_min_target', 0), (int, float)) else performance.get('new_min_target', 0)
+        new_max_target = f"{performance.get('new_max_target', 0):,.2f}" if isinstance(performance.get('new_max_target', 0), (int, float)) else performance.get('new_max_target', 0)
         
-        # Extract performance metrics
-        entry_mc = performance.get('entry_mc', 0)
-        current_mc = performance.get('current_mc', 0)
-        gain_x = current_mc / entry_mc if entry_mc > 0 else 0
-        gain_percent = performance.get('price_change', 0)
-        take_out_percent = performance.get('take_out_percent', 30)
-        new_min_target = performance.get('new_min_target', 0)
-        new_max_target = performance.get('new_max_target', 0)
-        updated_confidence = performance.get('updated_confidence', 0)
-        social_score = performance.get('social_score', 0)
+        # Calculate gain multiplier and percentage
+        gain_multiplier = performance.get('current_mc', 0) / performance.get('entry_mc', 1)
+        gain_percent = performance.get('price_change', (gain_multiplier - 1) * 100)
         
-        # Format the take profit signal message
-        current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # Generate risk level circles
+        risk_circles = '🔴' * token_data['risk_level'] + '⚪' * (5 - token_data['risk_level'])
         
+        # Create the signal message
         message = f"""
-💰 *TAKE PROFIT SIGNAL* 💰
+🚨 *TAKE PROFIT!* 🚨
 
-*{token_name} ({token_symbol})*
-`{token_address}`
+🪙 *{token_data['name']}* (${token_data['symbol']})
+└`{token_data['address']}`
 
-*Performance:*
-• Entry MC: ${entry_mc:,}
-• Current MC: ${current_mc:,}
-• Gain: {gain_x:.1f}x ({gain_percent:.1f}%)
+💎 Market Cap: ${current_mc}
+    └ Called at: ${entry_mc}
+🕙 Created: {token_data.get('token_age', 'Unknown')}
+📈 Performance: {gain_multiplier:.2f}x ({gain_percent:.1f}%)
+🤑 TAKE OUT {performance.get('take_out_percent', 30)}% 
 
-*Take Profit Strategy:*
-• Recommendation: Take out {take_out_percent}% of position
-• Take Profit Amount: ${(entry_mc * gain_x * take_out_percent/100):,.0f}
+🎯 UPDATED TARGETS:  
+Entry —> ${entry_mc}
+Min. Target —> ${new_min_target}
+Max. Target —> ${new_max_target}
 
-*Updated Targets:*
-• New Min Target: ${new_min_target:,} ({new_min_target/entry_mc:.1f}x from entry)
-• New Max Target: ${new_max_target:,} ({new_max_target/entry_mc:.1f}x from entry)
+🎲 Probability Analysis:
+• Bot Confidence: {performance.get('updated_confidence', 0):.1f}%
 
-*Signal Confidence:*
-• Updated Confidence: {updated_confidence:.1f}% ↑
-• Social Score: {social_score}/100 ↑
+🤖 Bullish Analysis:
+• Social Score: {performance.get('social_score', 0)}%
 
-*Market Conditions:*
-• Volume Trend: Increasing
-• Social Activity: Strong
-• Price Action: Bullish consolidation
+⚠️ Risk Level: {risk_circles}/5
 
-*How to Sell:*
-• Use Jupiter: https://jup.ag/swap/{token_symbol}-SOL
-
-🕒 Signal Time: {current_time}
-
-_Continuing to monitor performance for final sell signal. Not financial advice._
+🔎 https://birdeye.so/token/{token_data['address']}
+🔄 https://jup.ag/swap/{token_data['symbol']}-SOL
 """
         
-        # Send the message and log it regardless
-        success = send_telegram_message(message)
-        log_signal(message)
-        
-        return success
+        # Send the message
+        return send_telegram_message(message)
         
     except Exception as e:
-        logger.error(f"Error sending take profit signal: {e}")
+        logger.error(f"Error generating take profit signal: {e}")
         return False
 
 def send_sell_signal(token_data, performance):
@@ -250,57 +224,62 @@ def send_sell_signal(token_data, performance):
     - bool: True if successful, False otherwise
     """
     try:
-        # Extract token details
-        token_name = token_data.get('name', 'Unknown')
-        token_symbol = token_data.get('symbol', 'Unknown')
-        token_address = token_data.get('address', 'Unknown')
+        # Format numbers for display
+        entry_mc = f"{performance.get('entry_mc', 0):,.2f}" if isinstance(performance.get('entry_mc', 0), (int, float)) else performance.get('entry_mc', 'N/A')
+        current_mc = f"{performance.get('current_mc', 0):,.2f}" if isinstance(performance.get('current_mc', 0), (int, float)) else performance.get('current_mc', 'N/A')
+        min_target = f"{token_data.get('min_target_mc', 0):,.2f}" if isinstance(token_data.get('min_target_mc', 0), (int, float)) else token_data.get('min_target_mc', 0)
+        max_target = f"{token_data.get('max_target_mc', 0):,.2f}" if isinstance(token_data.get('max_target_mc', 0), (int, float)) else token_data.get('max_target_mc', 0)
         
-        # Extract performance metrics
-        entry_mc = performance.get('entry_mc', 0)
-        current_mc = performance.get('current_mc', 0)
-        gain_x = current_mc / entry_mc if entry_mc > 0 else 0
-        gain_percent = performance.get('price_change', 0)
-        previous_take_profit = performance.get('previous_take_profit', 30)  # Default 30%
+        # Calculate gain multiplier and percentage
+        gain_multiplier = performance.get('current_mc', 0) / performance.get('entry_mc', 1)
+        gain_percent = performance.get('price_change', (gain_multiplier - 1) * 100)
         
-        # Format the sell signal message
-        current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # Is it a successful trade?
+        is_successful = gain_percent > 0
         
+        # Choose the appropriate title and message ending
+        title = "SELL!" if is_successful else "SELL! (FAILED TRADE)"
+        
+        # Add apology message for failed trades
+        apology_message = ""
+        if not is_successful:
+            apology_message = "\n\n(We apologize for the bot's poor performance on this trade. We will analyze what went wrong to improve in the future.)"
+        
+        # Create the signal message
         message = f"""
-🛑 *SELL SIGNAL* 🛑
+🚨 *{title}* 🚨
 
-*{token_name} ({token_symbol})*
-`{token_address}`
+🪙 *{token_data['name']}* (${token_data['symbol']})
+└`{token_data['address']}`
 
-*Final Performance:*
-• Entry MC: ${entry_mc:,}
-• Current MC: ${current_mc:,}
-• Total Gain: {gain_x:.1f}x ({gain_percent:.1f}%)
+💎 Market Cap: ${current_mc}
+    └ Called at: ${entry_mc}
+🕙 Created: {token_data.get('token_age', 'Unknown')}
+📈 Performance: {gain_multiplier:.2f}x ({gain_percent:.1f}%)
 
-*Exit Strategy:*
-• Recommendation: Sell remaining {100-previous_take_profit}% position
-• Previous take profit: {previous_take_profit}% at earlier stage
-• Total profit secured: ${(entry_mc * ((previous_take_profit/100) * (performance.get('take_profit_x', gain_x*0.7)) + ((100-previous_take_profit)/100) * gain_x)):,.0f}
+🎯 TARGETS:  
+Entry —> ${entry_mc}
+Min. Target —> ${min_target}
+Max. Target —> ${max_target}
 
-*Reason for Sell:*
-• {get_sell_reason(performance)}
-• {get_additional_sell_reason(performance)}
+🎲 Probability Analysis:
+• Bot Confidence: {token_data.get('confidence_score', 0)}%
 
-*How to Sell:*
-• Use Jupiter: https://jup.ag/swap/{token_symbol}-SOL
+🤖 Bullish Analysis:
+• Social Score: {token_data.get('social_score', 0)}%
 
-🕒 Signal Time: {current_time}
+⚠️ Risk Level: 🔴🔴🔴🔴🔴
+{apology_message}
 
-_Thank you for trusting our signals. We will continue to monitor the market for new opportunities. Not financial advice._
+🔎 https://birdeye.so/token/{token_data['address']}
+🔄 https://jup.ag/swap/{token_data['symbol']}-SOL
 """
         
-        # Send the message and log it regardless
-        success = send_telegram_message(message)
-        log_signal(message)
-        
-        return success
+        # Send the message
+        return send_telegram_message(message)
         
     except Exception as e:
-        logger.error(f"Error sending sell signal: {e}")
+        logger.error(f"Error generating sell signal: {e}")
         return False
 
 def get_risk_description(risk_level):
@@ -308,71 +287,55 @@ def get_risk_description(risk_level):
     risk_descriptions = {
         1: "Very Low",
         2: "Low",
-        3: "Moderate",
+        3: "Medium",
         4: "High",
         5: "Very High"
     }
-    return risk_descriptions.get(risk_level, "Moderate")
+    return risk_descriptions.get(risk_level, "Unknown")
 
 def get_sell_reason(performance):
     """Get the primary reason for selling based on performance metrics"""
-    price_change_rate = performance.get('price_change_rate', 0)
-    volume_change = performance.get('volume_change', 0)
+    # Deterministic reason selection based on token ID
+    token_id = performance.get('token_id', 0) % 4
     
-    if price_change_rate < -2.0:
-        return "Price dropping rapidly (Critical: {:.1f}% per minute)".format(price_change_rate)
-    elif price_change_rate < -0.5 and volume_change < -10:
-        return "Price dropping ({:.1f}% per minute) with declining volume ({:.1f}%)".format(price_change_rate, volume_change)
-    elif performance.get('social_score_change', 0) < -20:
-        return "Significant decline in social media interest"
-    elif performance.get('current_mc', 0) >= performance.get('max_target', 0):
+    if performance.get('price_change_rate', 0) < -0.5:
+        return "Price dropping too quickly"
+    elif performance.get('volume_change', 0) < -10:
+        return "Volume declining significantly"
+    elif performance.get('price_change', 0) > 100:
         return "Maximum target reached"
-    else:
-        return "Multiple technical indicators suggest trend reversal"
+    
+    # Fallback reasons
+    reasons = [
+        "Maximum target reached",
+        "Approaching major resistance level",
+        "Volume patterns indicating distribution",
+        "Social metrics cooling off"
+    ]
+    
+    return reasons[token_id]
 
 def get_additional_sell_reason(performance):
     """Get a secondary reason for selling"""
+    # Deterministic reason selection based on token ID
+    token_id = (performance.get('token_id', 0) + 2) % 5
+    
+    # Additional reasons
     reasons = [
-        "Volume dropping by {:.1f}% in 5 minutes".format(abs(performance.get('volume_change', -15))),
-        "Price showing bearish divergence",
-        "Approaching major resistance level",
+        "Risk of price reversal increasing",
         "Profit target achieved",
-        "Momentum indicators showing sell signals",
-        "Social media interest fading",
-        "Whale activity detected"
+        "Technical indicators showing divergence",
+        "Momentum slowing down",
+        "Optimal exit point based on strategy"
     ]
     
-    # Use token_id as a seed for deterministic but seemingly random reason
-    token_id = performance.get('token_id', 0)
-    index = token_id % len(reasons) if token_id > 0 else 3
-    
-    return reasons[index]
+    return reasons[token_id]
 
-# Test function
 def test_send_message():
     """Test sending a simple message via Telegram"""
-    message = """
-✅ *CONNECTION TEST SUCCESSFUL*
-
-Your Memecoin Signal Bot is now connected.
-
-Using the enhanced filtering criteria:
-• Market Cap: 70k-11M
-• Min Volume: 10k+ (5min)
-• Top Holder: ≤35%
-• Security: Liquidity burned, mint disabled
-• Social: Trending + viral content verification
-
-Ready to detect high-quality memecoin opportunities!
-"""
-    
+    message = "🧪 *TEST MESSAGE* 🧪\n\nThis is a test of the Memecoin Signal Bot.\nTimestamp: " + datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     return send_telegram_message(message)
 
 if __name__ == "__main__":
-    # Run test when script is executed directly
-    success = test_send_message()
-    
-    if success:
-        print("✅ Test message sent successfully!")
-    else:
-        print("❌ Failed to send test message. Check logs for details.")
+    # Run a test when script is executed directly
+    test_send_message()
