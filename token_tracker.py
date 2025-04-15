@@ -12,7 +12,10 @@ from tweetscout_api import check_social_score
 from ml_model import predict_performance
 from signal_generator import generate_buy_signal, generate_take_profit_signal, generate_sell_signal
 from signal_generator import should_take_profit, should_sell
-import telegram_client
+
+# Don't import telegram_client directly
+# It will be imported dynamically only when needed
+# This prevents verification prompts on startup
 
 logger = logging.getLogger(__name__)
 
