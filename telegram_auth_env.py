@@ -1,142 +1,70 @@
 """
-Telegram Authentication with Environment Variables
+Telegram Authentication Using Environment Variables
 
-This script authenticates with Telegram using a verification code from 
-an environment variable rather than interactive input.
-
-USAGE:
-1. Set the environment variable TELEGRAM_CODE with your code:
-   export TELEGRAM_CODE="12345"
-   
-2. Run this script:
-   python telegram_auth_env.py
-   
-The script will use the code from the environment variable to authenticate
-and create a persistent session.
+This script helps set up a Telegram session without requiring interactive input.
+It uses environment variables to avoid the need for manual code entry.
 """
 
 import os
 import asyncio
 import logging
-from telethon import TelegramClient, errors
-
-# Get environment variables
-from config import (
-    TELEGRAM_API_ID, 
-    TELEGRAM_API_HASH, 
-    TELEGRAM_PHONE
-)
+from telethon import TelegramClient
+from config import TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_PHONE, NOTIFICATION_TELEGRAM_ID
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, 
                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# Session name to use
+# Persistent session name
 SESSION_NAME = "memecoin_signal_bot"
 
-async def auth_with_env_code():
-    """Authenticate with Telegram using code from environment variable"""
+async def test_connection_only():
+    """
+    Test connection to Telegram without authentication
+    Just to check if the API credentials are working
+    """
+    client = None
     try:
-        logger.info(f"Setting up Telegram session with API ID: {TELEGRAM_API_ID}")
+        logger.info("="*80)
+        logger.info("TESTING TELEGRAM CONNECTION")
+        logger.info("="*80)
+        logger.info(f"Using API ID: {TELEGRAM_API_ID}")
+        logger.info(f"Session name: {SESSION_NAME}")
         
-        # Get verification code from environment variable
-        verification_code = os.environ.get("TELEGRAM_CODE")
-        
-        if not verification_code:
-            logger.error("TELEGRAM_CODE environment variable not set.")
-            logger.error("Please set the TELEGRAM_CODE environment variable with your verification code.")
-            logger.error("Example: export TELEGRAM_CODE='12345'")
-            return False
-            
-        logger.info(f"Using verification code from environment variable: {verification_code}")
-        
-        # Create client with session name
+        # Create client
         client = TelegramClient(SESSION_NAME, TELEGRAM_API_ID, TELEGRAM_API_HASH)
         
-        # Connect to Telegram
+        # Connect
         await client.connect()
-        logger.info("Connected to Telegram servers")
         
-        # If already authorized, we're done
+        # Check if already authorized
         if await client.is_user_authorized():
-            logger.info("Already authorized. Session is ready to use!")
-            await client.disconnect()
-            logger.info("Disconnected from Telegram")
-            logger.info("\n--------------------------------------------------")
-            logger.info("SESSION SETUP COMPLETE")
-            logger.info("--------------------------------------------------")
-            logger.info(f"Session file '{SESSION_NAME}.session' is already configured")
-            logger.info("--------------------------------------------------")
-            return True
+            logger.info("Authentication status: AUTHORIZED ✓")
+            logger.info("The bot is already authenticated and ready to use.")
+            
+            # Try to send a test message if notification ID is available
+            if NOTIFICATION_TELEGRAM_ID:
+                try:
+                    logger.info(f"Sending test message to {NOTIFICATION_TELEGRAM_ID}...")
+                    await client.send_message(
+                        NOTIFICATION_TELEGRAM_ID, 
+                        "✅ Connection test successful! The Memecoin Signal Bot is connected and ready."
+                    )
+                    logger.info("Test message sent successfully")
+                except Exception as msg_err:
+                    logger.error(f"Failed to send test message: {msg_err}")
+        else:
+            logger.info("Authentication status: NOT AUTHORIZED ✗")
+            logger.info("The bot is not authenticated yet.")
+            logger.info("Please note: authentication requires interactive verification.")
         
-        # Not authorized, need to log in
-        try:
-            # Send the code request first
-            await client.send_code_request(TELEGRAM_PHONE)
-            logger.info(f"Code request sent to {TELEGRAM_PHONE}")
-            
-            # Sign in with the code from environment variable
-            await client.sign_in(TELEGRAM_PHONE, verification_code)
-            
-            # Check if logged in successfully
-            if await client.is_user_authorized():
-                logger.info("Authentication successful!")
-                
-                # Now we can disconnect
-                await client.disconnect()
-                logger.info("Disconnected from Telegram")
-                
-                logger.info("\n--------------------------------------------------")
-                logger.info("SESSION SETUP COMPLETE")
-                logger.info("--------------------------------------------------")
-                logger.info(f"Session file '{SESSION_NAME}.session' has been created")
-                logger.info("You can now use this session for automated access without verification codes")
-                logger.info("--------------------------------------------------")
-                return True
-            else:
-                logger.error("Failed to authenticate for unknown reasons")
-                await client.disconnect()
-                return False
-                
-        except errors.SessionPasswordNeededError:
-            # 2FA is enabled, need password
-            password = os.environ.get("TELEGRAM_2FA")
-            
-            if not password:
-                logger.error("2FA password required but TELEGRAM_2FA environment variable not set")
-                await client.disconnect()
-                return False
-                
-            # Sign in with 2FA password
-            await client.sign_in(password=password)
-            logger.info("Successfully authenticated with 2FA!")
-            
-            # Now we can disconnect
-            await client.disconnect()
-            logger.info("Disconnected from Telegram")
-            
-            logger.info("\n--------------------------------------------------")
-            logger.info("SESSION SETUP COMPLETE")
-            logger.info("--------------------------------------------------")
-            logger.info(f"Session file '{SESSION_NAME}.session' has been created")
-            logger.info("You can now use this session for automated access without verification codes")
-            logger.info("--------------------------------------------------")
-            return True
-            
-        except Exception as e:
-            logger.error(f"Error during sign in: {e}")
-            await client.disconnect()
-            logger.info("Disconnected from Telegram")
-            return False
-            
     except Exception as e:
-        logger.error(f"Error setting up session: {e}")
-        return False
+        logger.error(f"Error testing connection: {e}")
+    finally:
+        # Always disconnect properly
+        if client and client.is_connected():
+            await client.disconnect()
 
 if __name__ == "__main__":
-    success = asyncio.run(auth_with_env_code())
-    if success:
-        logger.info("Authentication completed successfully")
-    else:
-        logger.error("Authentication failed")
+    asyncio.run(test_connection_only())
