@@ -5,6 +5,7 @@ import time
 import threading
 from datetime import datetime, timedelta
 import os
+from dotenv import load_dotenv
 
 from app import db, Token, SignalHistory
 from birdeye_api import get_token_price_data, get_token_volume_data
@@ -12,6 +13,9 @@ from tweetscout_api import check_social_score
 from ml_model import predict_performance
 from signal_generator import generate_buy_signal, generate_take_profit_signal, generate_sell_signal
 from signal_generator import should_take_profit, should_sell
+
+# Load environment variables
+load_dotenv()
 
 # Don't import telegram_client directly
 # It will be imported dynamically only when needed
@@ -314,11 +318,17 @@ async def check_signals():
                     db.session.commit()
                     
                     # Try to send via Telegram, fall back to log file if it fails
-                    try:
-                        await telegram_client.send_notification(message)
-                    except Exception as e:
-                        logger.warning(f"Telegram notification failed: {e}")
+                    if is_offline_mode():
+                        logger.info("Skipping Telegram notification (offline mode)")
                         await send_fallback_notification(message)
+                    else:
+                        try:
+                            # Dynamic import to avoid verification on startup
+                            import telegram_client
+                            await telegram_client.send_notification(message)
+                        except Exception as e:
+                            logger.warning(f"Telegram notification failed: {e}")
+                            await send_fallback_notification(message)
                 
                 # Check for sell signal
                 elif should_sell_signal(performance):
@@ -356,11 +366,17 @@ async def check_signals():
                     db.session.commit()
                     
                     # Try to send via Telegram, fall back to log file if it fails
-                    try:
-                        await telegram_client.send_notification(message)
-                    except Exception as e:
-                        logger.warning(f"Telegram notification failed: {e}")
+                    if is_offline_mode():
+                        logger.info("Skipping Telegram notification (offline mode)")
                         await send_fallback_notification(message)
+                    else:
+                        try:
+                            # Dynamic import to avoid verification on startup
+                            import telegram_client
+                            await telegram_client.send_notification(message)
+                        except Exception as e:
+                            logger.warning(f"Telegram notification failed: {e}")
+                            await send_fallback_notification(message)
                 
     except Exception as e:
         logger.error(f"Error checking signals: {e}", exc_info=True)
@@ -375,9 +391,22 @@ def should_take_profit_signal(performance):
     Returns:
     - bool: True if take profit should be triggered
     """
-    # Import and use the more advanced algorithm from signal_generator
-    from signal_generator import should_take_profit
-    return should_take_profit(performance)
+    # Check if we've reached our threshold (2x by default)
+    if performance.get('price_change', 0) >= TAKE_PROFIT_THRESHOLD:
+        return True
+    
+    # If price is very close to the threshold and still rising rapidly
+    if (performance.get('price_change', 0) >= TAKE_PROFIT_THRESHOLD * 0.9 and
+        performance.get('price_change_rate', 0) > 1.0 and
+        performance.get('is_price_spiking', False)):
+        return True
+    
+    # If we have a significant gain and social metrics are dropping
+    if (performance.get('price_change', 0) >= TAKE_PROFIT_THRESHOLD * 0.8 and
+        performance.get('social_score_change', 0) < -10):
+        return True
+    
+    return False
 
 def should_sell_signal(performance):
     """
@@ -389,48 +418,67 @@ def should_sell_signal(performance):
     Returns:
     - bool: True if sell should be triggered
     """
-    # Import and use the more advanced algorithm from signal_generator
-    from signal_generator import should_sell
-    return should_sell(performance)
+    # Check for rapid price drop
+    if performance.get('price_change_rate', 0) <= PRICE_DROP_THRESHOLD:
+        return True
+    
+    # Check for volume collapse
+    if (performance.get('volume_change', 0) <= VOLUME_DROP_THRESHOLD and
+        performance.get('price_change', 0) < 0):
+        return True
+    
+    # Check if we've taken profits but price is now dropping
+    if (performance.get('status', '') == 'take_profit' and
+        performance.get('price_change_rate', 0) < 0 and
+        performance.get('social_score_change', 0) < -20):
+        return True
+    
+    return False
 
 async def run_token_tracker():
     """Run the token tracker continuously"""
-    logger.info("Starting token tracker")
     while True:
         try:
             await check_signals()
-            
-            # Adjust sleep time based on the market conditions (shorter during market volatility)
-            volatile_market = False
-            for token_id, token_data in token_tracker.items():
-                if len(token_data['price_history']) >= 2:
-                    last_price = token_data['price_history'][-1]
-                    prev_price = token_data['price_history'][-2]
-                    if prev_price > 0:
-                        change = abs((last_price - prev_price) / prev_price) * 100
-                        if change > 10:  # 10% change between checks
-                            volatile_market = True
-                            break
-            
-            # Sleep interval - shorter for volatile markets or tokens near thresholds
-            sleep_time = CRITICAL_TRACKING_INTERVAL if volatile_market else MIN_TRACKING_INTERVAL
-            logger.info(f"Token tracker sleeping for {sleep_time} seconds")
-            await asyncio.sleep(sleep_time)
-            
         except Exception as e:
             logger.error(f"Error in token tracker: {e}", exc_info=True)
-            await asyncio.sleep(60)  # Sleep for a minute and retry
+        
+        # Determine next check interval based on criticality
+        # If any token is near threshold, check more frequently
+        critical_check_needed = False
+        for token_id, token_data in token_tracker.items():
+            # Get the latest performance data
+            if 'price_history' in token_data and len(token_data['price_history']) >= 2:
+                latest_price = token_data['price_history'][-1]
+                initial_price = token_data['initial_mc']
+                
+                # Calculate current gain
+                if initial_price > 0:
+                    gain = (latest_price - initial_price) / initial_price * 100
+                    
+                    # If we're within 10% of a take profit threshold, check more frequently
+                    if abs(gain - TAKE_PROFIT_THRESHOLD) < 10:
+                        critical_check_needed = True
+                        break
+        
+        # Sleep until next check
+        interval = CRITICAL_TRACKING_INTERVAL if critical_check_needed else MIN_TRACKING_INTERVAL
+        logger.info(f"Next token check in {interval} seconds")
+        await asyncio.sleep(interval)
 
 def start_token_tracker():
     """Start the token tracker in a background thread"""
     def _run_async_tracker():
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
         try:
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
             loop.run_until_complete(run_token_tracker())
         except Exception as e:
             logger.error(f"Error in token tracker thread: {e}", exc_info=True)
+        finally:
+            loop.close()
     
-    tracker_thread = threading.Thread(target=_run_async_tracker, daemon=True)
+    # Start in a separate thread
+    tracker_thread = threading.Thread(target=_run_async_tracker)
+    tracker_thread.daemon = True
     tracker_thread.start()
-    logger.info("Token tracker started in background thread")

@@ -4,9 +4,17 @@ import os
 import ml_model
 import signal_generator
 import message_parser
+from dotenv import load_dotenv
 
-# Don't import telegram_client by default to avoid verification prompts
-# Telegram client will only be imported when explicitly requested by other scripts
+# Load environment variables from .env file
+load_dotenv()
+
+# Set SKIP_TELEGRAM to true to run in offline mode (no Telegram connections)
+# This prevents verification prompts on startup
+if os.environ.get('SKIP_TELEGRAM') != 'true':
+    os.environ['SKIP_TELEGRAM'] = 'true'
+    print("OFFLINE MODE: Set SKIP_TELEGRAM=true to prevent Telegram verification prompts")
+    print("To enable Telegram, edit the .env file and set SKIP_TELEGRAM=false")
 
 # Configure logging
 logging.basicConfig(
