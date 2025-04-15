@@ -10,6 +10,10 @@ import json
 import logging
 from datetime import datetime, timezone
 import requests
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Set up logging
 logging.basicConfig(
