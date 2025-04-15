@@ -35,20 +35,13 @@ async def get_historical_messages(limit=1000):
     - list: Retrieved messages
     """
     logger.info(f"Retrieving the last {limit} messages from {TARGET_CHANNEL}")
+    
+    from telegram_auth import get_historical_messages as get_messages
+    
     try:
-        client = TelegramClient('solbix_history_analyzer', TELEGRAM_API_ID, TELEGRAM_API_HASH)
-        await client.start(phone=TELEGRAM_PHONE)
-        
-        # Get the target channel entity
-        channel_entity = await client.get_entity(TARGET_CHANNEL)
-        
-        # Retrieve messages
-        messages = await client.get_messages(channel_entity, limit=limit)
-        logger.info(f"Retrieved {len(messages)} messages")
-        
-        # Close the client
-        await client.disconnect()
-        
+        # Use our new authentication wrapper
+        messages = await get_messages(TARGET_CHANNEL, limit, "solbix_history_analyzer")
+        logger.info(f"Retrieved {len(messages)} messages from {TARGET_CHANNEL}")
         return messages
         
     except Exception as e:
