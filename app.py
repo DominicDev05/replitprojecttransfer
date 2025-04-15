@@ -112,5 +112,75 @@ def get_signals():
         'social_score': signal.social_score
     } for signal in signals])
 
+@app.route('/analysis')
+def analysis():
+    # Load analysis results and insights
+    return render_template('analysis.html')
+
+@app.route('/api/analysis_insights')
+def get_analysis_insights():
+    """Return key analysis insights from our simulations"""
+    insights = {
+        "feature_importance": {
+            "social_score": 39.32,
+            "risk_level": 29.12,
+            "vol_ratio": 20.53,
+            "initial_mc": 6.91,
+            "is_dex_screener_paid": 1.87,
+            "is_pump_fun": 1.27,
+            "days_old": 0.97
+        },
+        "success_by_market_cap": {
+            "under_50k": 0.0,
+            "50k_100k": 45.8,
+            "100k_500k": 32.2,
+            "500k_1m": 34.0,
+            "over_1m": 100.0
+        },
+        "success_by_verification": {
+            "pump_fun_verified": 58.8,
+            "pump_fun_not_verified": 31.5,
+            "dex_screener_paid": 58.6,
+            "dex_screener_not_paid": 24.5
+        },
+        "success_by_social_score": {
+            "very_low": 0.0,
+            "low": 0.0,
+            "medium": 36.1,
+            "high": 100.0,
+            "very_high": 100.0
+        },
+        "success_by_volume_ratio": {
+            "under_1_percent": 0.0,
+            "1_to_5_percent": 0.0,
+            "5_to_10_percent": 32.1,
+            "over_10_percent": 100.0
+        },
+        "success_by_risk_level": {
+            "risk_level_1": 100.0,
+            "risk_level_2": 83.9,
+            "risk_level_3": 21.2,
+            "risk_level_4": 0.0,
+            "risk_level_5": 0.0
+        },
+        "strategy_performance": {
+            "avg_performance": 221.15,
+            "median_performance": -28.10,
+            "profit_rate": 42.5,
+            "big_win_rate": 40.5,
+            "take_profit_rate": 42.5,
+            "sell_signal_rate": 76.5
+        },
+        "key_recommendations": [
+            "Focus on tokens with market cap above $1M for best success rate",
+            "Prioritize pump.fun verified tokens",
+            "Target tokens with high social scores",
+            "Set take profit threshold at 100%",
+            "Trigger sell when price drops at rate of -0.5% per minute with volume down -10%",
+            "Pay closest attention to social score when evaluating tokens"
+        ]
+    }
+    return jsonify(insights)
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

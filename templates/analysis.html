@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memecoin Signal Bot - Analysis</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Memecoin Signal Bot</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/analysis">Analysis</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4">Memecoin Performance Analysis</h1>
+        
+        <div class="alert alert-info">
+            <p>This page contains insights from our simulation of 500+ token performances and optimized trading strategy results. The data below represents key findings from our analysis.</p>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Feature Importance</h4>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="featureImportanceChart"></canvas>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Relative importance of different factors for token success</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Strategy Performance</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card bg-dark">
+                                    <div class="card-body text-center">
+                                        <h3 id="avgPerformance" class="text-success">-</h3>
+                                        <p class="mb-0">Average Performance</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card bg-dark">
+                                    <div class="card-body text-center">
+                                        <h3 id="profitRate" class="text-info">-</h3>
+                                        <p class="mb-0">Profit Rate</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-dark">
+                                    <div class="card-body text-center">
+                                        <h3 id="bigWinRate" class="text-warning">-</h3>
+                                        <p class="mb-0">Big Win Rate (>100%)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-dark">
+                                    <div class="card-body text-center">
+                                        <h3 id="takeProfitRate" class="text-primary">-</h3>
+                                        <p class="mb-0">Take Profit Rate</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Success by Market Cap</h4>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="marketCapChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Success by Social Score</h4>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="socialScoreChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Success by Volume Ratio</h4>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="volumeRatioChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Success by Risk Level</h4>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="riskLevelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Key Recommendations</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush" id="recommendationsList">
+                            <!-- Recommendations will be inserted here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fetch analysis data and render charts
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/analysis_insights')
+                .then(response => response.json())
+                .then(data => {
+                    renderFeatureImportance(data.feature_importance);
+                    renderPerformanceMetrics(data.strategy_performance);
+                    renderMarketCapChart(data.success_by_market_cap);
+                    renderSocialScoreChart(data.success_by_social_score);
+                    renderVolumeRatioChart(data.success_by_volume_ratio);
+                    renderRiskLevelChart(data.success_by_risk_level);
+                    renderRecommendations(data.key_recommendations);
+                })
+                .catch(error => console.error('Error loading analysis data:', error));
+        });
+
+        function renderFeatureImportance(data) {
+            const ctx = document.getElementById('featureImportanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(data).map(key => key.replace('_', ' ')),
+                    datasets: [{
+                        label: 'Importance (%)',
+                        data: Object.values(data),
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)',
+                            'rgba(255, 159, 64, 0.7)',
+                            'rgba(201, 203, 207, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Importance (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderPerformanceMetrics(data) {
+            document.getElementById('avgPerformance').textContent = data.avg_performance.toFixed(2) + '%';
+            document.getElementById('profitRate').textContent = data.profit_rate.toFixed(1) + '%';
+            document.getElementById('bigWinRate').textContent = data.big_win_rate.toFixed(1) + '%';
+            document.getElementById('takeProfitRate').textContent = data.take_profit_rate.toFixed(1) + '%';
+        }
+
+        function renderMarketCapChart(data) {
+            const ctx = document.getElementById('marketCapChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['<$50K', '$50K-$100K', '$100K-$500K', '$500K-$1M', '>$1M'],
+                    datasets: [{
+                        label: 'Success Rate (%)',
+                        data: Object.values(data),
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Success Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderSocialScoreChart(data) {
+            const ctx = document.getElementById('socialScoreChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Very Low', 'Low', 'Medium', 'High', 'Very High'],
+                    datasets: [{
+                        label: 'Success Rate (%)',
+                        data: Object.values(data),
+                        backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                        borderColor: 'rgba(255, 159, 64, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Success Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderVolumeRatioChart(data) {
+            const ctx = document.getElementById('volumeRatioChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['<1%', '1-5%', '5-10%', '>10%'],
+                    datasets: [{
+                        label: 'Success Rate (%)',
+                        data: Object.values(data),
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Success Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderRiskLevelChart(data) {
+            const ctx = document.getElementById('riskLevelChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5'],
+                    datasets: [{
+                        label: 'Success Rate (%)',
+                        data: Object.values(data),
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Success Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderRecommendations(recommendations) {
+            const list = document.getElementById('recommendationsList');
+            recommendations.forEach(rec => {
+                const item = document.createElement('li');
+                item.className = 'list-group-item';
+                item.innerHTML = `<i class="bi bi-check-circle-fill text-success me-2"></i> ${rec}`;
+                list.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>

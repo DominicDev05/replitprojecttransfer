@@ -146,7 +146,7 @@ class TradingStrategyTester:
             
             # Volume changes
             volume_change = random.normalvariate(growth_bias, risk_volatility)
-            current_volume = max(current_volume * (1 + volume_change), 0)
+            current_volume = max(current_volume * (1 + volume_change), 0.001)  # Ensure non-zero volume
             volumes.append(current_volume)
             
             # Price movement influenced by social score and volume
@@ -180,7 +180,7 @@ class TradingStrategyTester:
             # Add to trajectory with social, volume data and rate of change
             if hour > 0:
                 # Calculate rate of change (per minute)
-                mc_change = (current_mc - trajectory[-1]['market_cap']) / trajectory[-1]['market_cap']
+                mc_change = (current_mc - trajectory[-1]['market_cap']) / max(trajectory[-1]['market_cap'], 0.001)
                 price_change_rate = (mc_change * 100) / 60  # % per minute
             else:
                 price_change_rate = 0
@@ -192,7 +192,7 @@ class TradingStrategyTester:
                 'price_change_rate': price_change_rate,
                 'social_score': current_social,
                 'volume': current_volume,
-                'volume_change': ((current_volume / volumes[0]) - 1) * 100 if hour > 0 else 0,
+                'volume_change': ((current_volume / max(volumes[0], 0.001)) - 1) * 100 if hour > 0 else 0,
                 'is_price_spiking': hour >= 2 and 
                                    current_mc > trajectory[-1]['market_cap'] * 1.1 and
                                    trajectory[-1]['market_cap'] > trajectory[-2]['market_cap'] * 1.1
