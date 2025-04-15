@@ -248,8 +248,8 @@ async def start_client():
         return
     
     try:
-        # Create session name with a timestamp to avoid conflicts
-        session_name = f'memecoin_signal_bot_{int(time.time())}'
+        # Use a persistent session name instead of a timestamp
+        session_name = 'memecoin_signal_bot'
         
         # Create the telegram client with hardcoded values from the screenshot
         # Use the values from config.py
