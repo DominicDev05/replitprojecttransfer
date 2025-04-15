@@ -97,7 +97,8 @@ async def collect_market_trends():
     global market_trends
     
     try:
-        with db.app.app_context():
+        from app import app
+        with app.app_context():
             # Get active tokens from database
             tokens = Token.query.filter(Token.status.in_(["buy", "take_profit"])).all()
             
