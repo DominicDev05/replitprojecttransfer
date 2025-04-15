@@ -178,6 +178,23 @@ async def update_token_performance(token_id, token_address, initial_mc):
         logger.error(f"Error updating token performance: {e}", exc_info=True)
         return {'current_mc': initial_mc, 'price_change': 0}
 
+async def send_fallback_notification(message):
+    """Send notification when Telegram is not available"""
+    try:
+        logger.info(f"Signal generated: {message[:100]}...")
+        
+        # Save to a dedicated signal log file for manual inspection
+        with open('generated_signals.log', 'a') as f:
+            f.write(f"\n--- Signal Generated at {datetime.now()} ---\n")
+            f.write(message)
+            f.write("\n-----------------------------------------\n")
+            
+        # In the future, this could be extended to send notifications
+        # via email, SMS, or other channels if needed
+        
+    except Exception as e:
+        logger.error(f"Error sending fallback notification: {e}", exc_info=True)
+
 async def check_signals():
     """
     Check all tracked tokens for take profit and sell signals
@@ -237,8 +254,12 @@ async def check_signals():
                     # Commit changes
                     db.session.commit()
                     
-                    # Send notification
-                    await telegram_client.send_notification(message)
+                    # Try to send via Telegram, fall back to log file if it fails
+                    try:
+                        await telegram_client.send_notification(message)
+                    except Exception as e:
+                        logger.warning(f"Telegram notification failed: {e}")
+                        await send_fallback_notification(message)
                 
                 # Check for sell signal
                 elif should_sell_signal(performance):
@@ -275,8 +296,12 @@ async def check_signals():
                     # Commit changes
                     db.session.commit()
                     
-                    # Send notification
-                    await telegram_client.send_notification(message)
+                    # Try to send via Telegram, fall back to log file if it fails
+                    try:
+                        await telegram_client.send_notification(message)
+                    except Exception as e:
+                        logger.warning(f"Telegram notification failed: {e}")
+                        await send_fallback_notification(message)
                 
     except Exception as e:
         logger.error(f"Error checking signals: {e}", exc_info=True)
@@ -373,5 +398,14 @@ async def run_token_tracker():
 
 def start_token_tracker():
     """Start the token tracker in a background thread"""
-    threading.Thread(target=asyncio.run, args=(run_token_tracker(),), daemon=True).start()
+    def _run_async_tracker():
+        try:
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            loop.run_until_complete(run_token_tracker())
+        except Exception as e:
+            logger.error(f"Error in token tracker thread: {e}", exc_info=True)
+    
+    tracker_thread = threading.Thread(target=_run_async_tracker, daemon=True)
+    tracker_thread.start()
     logger.info("Token tracker started in background thread")
