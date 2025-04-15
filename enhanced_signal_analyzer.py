@@ -213,11 +213,12 @@ def generate_simulated_data(count=500):
         mint_disabled = random.random() < security_probs['mint_disabled']
         
         # Generate social score
-        social_range = random.choices(
-            [r for r, _, _ in social_score_ranges],
+        social_range_idx = random.choices(
+            range(len(social_score_ranges)),
             weights=[w for _, _, w in social_score_ranges],
             k=1
         )[0]
+        social_range = social_score_ranges[social_range_idx]
         social_score = random.uniform(social_range[0], social_range[1])
         
         # Generate confidence score similar to social score but with small variation

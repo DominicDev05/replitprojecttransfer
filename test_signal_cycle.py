@@ -1,17 +1,20 @@
 """
-Test Full Signal Cycle
+Test Signal Cycle
 
-This script tests the complete signal cycle (buy → take profit → sell)
-by sending each signal with a short delay between them.
+This script runs a full test of the signal cycle:
+1. Detects a token based on enhanced criteria
+2. Sends buy signal
+3. Tracks performance
+4. Sends take profit signal
+5. Sends sell signal
 """
-import sys
-import os
+
 import logging
-import asyncio
+import os
+import json
 import random
-from datetime import datetime
-from telethon import TelegramClient
-from config import TELEGRAM_API_ID, TELEGRAM_API_HASH, NOTIFICATION_TELEGRAM_ID
+import time
+from datetime import datetime, timedelta
 
 # Set up logging
 logging.basicConfig(
@@ -20,230 +23,260 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Sample token data
-token_name = "MoonLambo"
-token_symbol = "LAMBO"
-token_address = "LAMB0YSvDF71xCZf8oVx4rYWdKjN8JqmSixX7Hm2Taf"
-initial_mc = 720000  # $720k
-token_age = "6 hours"
+# Import the components we need
+from simplified_telegram_bot import (
+    send_buy_signal,
+    send_take_profit_signal,
+    send_sell_signal,
+    test_send_message
+)
 
-def generate_buy_signal():
-    """Generate a formatted buy signal"""
-    vol_5min = 15000  # $15k
-    min_target_mc = 2880000  # 4x
-    max_target_mc = 7200000  # 10x
-    confidence_score = 82.5
-    social_score = 76
-    risk_level = 2
-    
-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
-    message = f"""
-🚨 *BUY SIGNAL DETECTED* 🚨
-
-*{token_name} ({token_symbol})*
-`{token_address}`
-
-*Price Analysis:*
-• Market Cap: ${initial_mc:,}
-• 5min Volume: ${vol_5min:,}
-• Token Age: {token_age}
-
-*Target Projections:*
-• Min Target: ${min_target_mc:,} (4.0x)
-• Max Target: ${max_target_mc:,} (10.0x)
-
-*Security Checks:*
-✅ Liquidity Burned
-✅ Mint Function Disabled
-✅ Top Holder: 26.3%
-✅ Not a honeypot
-
-*Social Verification:*
-• Social Score: {social_score}/100
-• Trending: Yes
-• Viral Content: Yes
-• Price-Social Correlation: High
-
-*Risk Assessment:*
-• Risk Level: {risk_level}/5 (Low)
-• Confidence Score: {confidence_score}%
-
-*How to Buy:*
-• Use Jupiter: https://jup.ag/swap/SOL-{token_symbol}
-• Trader Profile: https://birdeye.so/token/{token_address}
-
-🕒 Signal Time: {current_time}
-
-_Analyzing token performance and will alert for take-profit and sell signals. Not financial advice._
-"""
-    return message
-
-def generate_take_profit_signal():
-    """Generate a formatted take profit signal"""
-    current_mc = 1584000  # $1.58M (2.2x from initial)
-    gain_x = 2.2
-    gain_percent = 120
-    take_out_percent = 30
-    new_min_target = 3740000  # Higher min target
-    new_max_target = 8640000  # Higher max target
-    updated_confidence = 88.5
-    social_score = 82
-    
-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
-    message = f"""
-💰 *TAKE PROFIT SIGNAL* 💰
-
-*{token_name} ({token_symbol})*
-`{token_address}`
-
-*Performance:*
-• Entry MC: ${initial_mc:,}
-• Current MC: ${current_mc:,}
-• Gain: {gain_x}x ({gain_percent}%)
-
-*Take Profit Strategy:*
-• Recommendation: Take out {take_out_percent}% of position
-• Take Profit Amount: ${(initial_mc * gain_x * take_out_percent/100):,.0f}
-
-*Updated Targets:*
-• New Min Target: ${new_min_target:,} (5.2x from entry)
-• New Max Target: ${new_max_target:,} (12.0x from entry)
-
-*Signal Confidence:*
-• Updated Confidence: {updated_confidence}% ↑
-• Social Score: {social_score}/100 ↑
-
-*Market Conditions:*
-• Volume Trend: Increasing
-• Social Activity: Strong
-• Price Action: Bullish consolidation
-
-*How to Sell:*
-• Use Jupiter: https://jup.ag/swap/{token_symbol}-SOL
-
-🕒 Signal Time: {current_time}
-
-_Continuing to monitor performance for final sell signal. Not financial advice._
-"""
-    return message
-
-def generate_sell_signal():
-    """Generate a formatted sell signal"""
-    current_mc = 3816000  # $3.82M (5.3x from initial)
-    gain_x = 5.3
-    gain_percent = 430
-    remaining_percentage = 70  # After taking 30% profit earlier
-    
-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
-    message = f"""
-🛑 *SELL SIGNAL* 🛑
-
-*{token_name} ({token_symbol})*
-`{token_address}`
-
-*Final Performance:*
-• Entry MC: ${initial_mc:,}
-• Current MC: ${current_mc:,}
-• Total Gain: {gain_x}x ({gain_percent}%)
-
-*Exit Strategy:*
-• Recommendation: Sell remaining {remaining_percentage}% position
-• Previous take profit: 30% at 2.2x
-• Total profit secured: ${(initial_mc * (0.3 * 2.2 + 0.7 * 5.3)):,.0f}
-
-*Reason for Sell:*
-• Volume dropping by 25% in 5 minutes
-• Price showing bearish divergence
-• Approaching major resistance level
-• Profit target achieved
-
-*How to Sell:*
-• Use Jupiter: https://jup.ag/swap/{token_symbol}-SOL
-
-🕒 Signal Time: {current_time}
-
-_Thank you for trusting our signals. We will continue to monitor the market for new opportunities. Not financial advice._
-"""
-    return message
-
-async def send_signal_cycle():
-    """
-    Send a complete cycle of signals (buy → take profit → sell)
-    """
-    # Check if we have the required credentials
-    if not TELEGRAM_API_ID or not TELEGRAM_API_HASH:
-        logger.error("Missing Telegram API credentials. Please provide your API ID and Hash.")
-        return False
-    
-    if not NOTIFICATION_TELEGRAM_ID:
-        logger.error("Missing notification target. Please set NOTIFICATION_TELEGRAM_ID in config.py")
-        return False
-    
-    # Use a persistent session
-    session_name = 'memecoin_signal_bot'
-    
+def load_token_data():
+    """Load token data from the simulated dataset"""
     try:
-        # Create client
-        logger.info(f"Creating Telegram client with API ID: {TELEGRAM_API_ID}")
-        client = TelegramClient(session_name, TELEGRAM_API_ID, TELEGRAM_API_HASH)
-        
-        # Connect to Telegram
-        logger.info("Connecting to Telegram...")
-        await client.connect()
-        
-        # Check if already authorized
-        if not await client.is_user_authorized():
-            logger.error("Not authenticated. Please run auth_telegram_once.py first.")
-            await client.disconnect()
-            return False
-        
-        # 1. Send Buy Signal
-        buy_signal = generate_buy_signal()
-        logger.info(f"Sending BUY signal to {NOTIFICATION_TELEGRAM_ID}...")
-        await client.send_message(NOTIFICATION_TELEGRAM_ID, buy_signal, parse_mode='markdown')
-        logger.info("Buy signal sent successfully")
-        
-        # Wait a few seconds before next signal
-        logger.info("Waiting 10 seconds before sending take profit signal...")
-        await asyncio.sleep(10)
-        
-        # 2. Send Take Profit Signal
-        take_profit_signal = generate_take_profit_signal()
-        logger.info(f"Sending TAKE PROFIT signal to {NOTIFICATION_TELEGRAM_ID}...")
-        await client.send_message(NOTIFICATION_TELEGRAM_ID, take_profit_signal, parse_mode='markdown')
-        logger.info("Take profit signal sent successfully")
-        
-        # Wait a few seconds before next signal
-        logger.info("Waiting 10 seconds before sending sell signal...")
-        await asyncio.sleep(10)
-        
-        # 3. Send Sell Signal
-        sell_signal = generate_sell_signal()
-        logger.info(f"Sending SELL signal to {NOTIFICATION_TELEGRAM_ID}...")
-        await client.send_message(NOTIFICATION_TELEGRAM_ID, sell_signal, parse_mode='markdown')
-        logger.info("Sell signal sent successfully")
-        
-        # Disconnect when done
-        await client.disconnect()
-        return True
-        
+        # Try to load the filtered tokens
+        if os.path.exists('data/simulated_signals.json'):
+            with open('data/simulated_signals.json', 'r') as f:
+                all_tokens = json.load(f)
+                
+            # Filter to get only the tokens that match our criteria
+            filtered_tokens = []
+            for token in all_tokens:
+                if (
+                    token['market_cap'] >= 70000 and
+                    token['market_cap'] <= 11000000 and
+                    token['vol_5min'] >= 10000 and
+                    token['top_holder_pct'] <= 35 and
+                    token['confidence_score'] >= 70 and
+                    token['social_score'] >= 50 and
+                    token['risk_level'] <= 2 and
+                    token['liquidity_burned'] and
+                    token['mint_disabled'] and
+                    token['is_successful']
+                ):
+                    filtered_tokens.append(token)
+            
+            if filtered_tokens:
+                # Randomly select one of the filtered tokens
+                return random.choice(filtered_tokens)
+            else:
+                logger.warning("No matching tokens found in the dataset")
+                return None
+        else:
+            logger.error("Simulated signals file not found. Run enhanced_signal_analyzer.py first.")
+            return None
     except Exception as e:
-        logger.error(f"Error sending signal cycle: {e}", exc_info=True)
-        return False
+        logger.error(f"Error loading token data: {e}")
+        return None
 
-async def main():
-    """Main function"""
-    success = await send_signal_cycle()
-    if success:
-        print("\n✅ Signal cycle test SUCCESSFUL!")
-        print(f"Check your Telegram account to confirm you received all three signals")
-    else:
-        print("\n❌ Signal cycle test FAILED!")
-        print("See the log output above for details on what went wrong")
+def generate_sample_token():
+    """Generate a sample token if no data is available"""
+    return {
+        'name': 'PumpRocket',
+        'symbol': 'PUMP',
+        'address': 'SOLANA1234567890abcdefghijklmnopqrstuvwxyz123456',
+        'market_cap': 500000,
+        'vol_5min': 30000,
+        'token_age': '12 hours',
+        'min_target_mc': 2000000,
+        'max_target_mc': 5000000,
+        'confidence_score': 85,
+        'social_score': 75,
+        'risk_level': 2,
+        'liquidity_burned': True,
+        'mint_disabled': True,
+        'has_viral_content': True,
+        'price_correlates_social': True
+    }
+
+def simulate_token_performance(token, hours=48):
+    """
+    Simulate token performance over time
+    
+    Parameters:
+    - token: The token data
+    - hours: Number of hours to simulate
+    
+    Returns:
+    - performance_data: List of performance data points
+    """
+    performance_data = []
+    
+    # Initial market cap
+    initial_mc = token['market_cap']
+    current_mc = initial_mc
+    
+    # Generate a realistic growth curve for a successful token
+    # Exponential growth in first phase, then stabilization or decline
+    
+    # Hours until peak (random between 6 and 24 hours)
+    peak_hour = random.randint(6, 24)
+    
+    # Target multiplier at peak (between 2x and 8x)
+    peak_multiplier = random.uniform(2.0, 8.0)
+    
+    # Take profit around 100% gain (2x)
+    take_profit_multiplier = 2.0
+    take_profit_hour = 0
+    take_profit_detected = False
+    
+    # Hourly data points
+    for hour in range(hours):
+        # Calculate market cap based on time
+        if hour <= peak_hour:
+            # Growth phase - exponential curve to peak
+            progress = hour / peak_hour
+            multiplier = 1.0 + (peak_multiplier - 1.0) * (progress ** 1.5)
+        else:
+            # Post-peak phase (random between decline, stability, or continued slower growth)
+            post_peak_scenario = random.random()
+            
+            if post_peak_scenario < 0.4:  # 40% chance of decline
+                # Decline phase, gradually dropping
+                decay_rate = random.uniform(0.97, 0.995)  # 0.5% to 3% drop per hour
+                multiplier = peak_multiplier * (decay_rate ** (hour - peak_hour))
+            elif post_peak_scenario < 0.7:  # 30% chance of stability
+                # Stability phase with minor fluctuations
+                fluctuation = random.uniform(0.98, 1.02)  # +/- 2% fluctuation
+                multiplier = peak_multiplier * fluctuation
+            else:  # 30% chance of continued growth
+                # Continued growth but at slower rate
+                extra_growth = random.uniform(0.002, 0.01) * (hour - peak_hour)  # 0.2% to 1% per hour
+                multiplier = peak_multiplier * (1.0 + extra_growth)
+        
+        # Calculate current market cap
+        current_mc = initial_mc * multiplier
+        
+        # Calculate volume (correlated with price change)
+        volume_change = (current_mc / initial_mc - 1) * 100  # percent change
+        
+        # Add some random noise to volume
+        volume_change = volume_change * random.uniform(0.8, 1.2)
+        
+        # Check for take profit condition around 2x
+        if not take_profit_detected and multiplier >= take_profit_multiplier:
+            take_profit_hour = hour
+            take_profit_detected = True
+        
+        # Generate data point
+        data_point = {
+            'hour': hour,
+            'market_cap': current_mc,
+            'price_change': (current_mc / initial_mc - 1) * 100,  # percent change
+            'volume_change': volume_change,
+            'price_change_rate': random.uniform(-0.1, 0.5) if hour < peak_hour else random.uniform(-0.5, 0.1),
+            'social_score_change': random.uniform(-5, 15) if hour < peak_hour else random.uniform(-10, 5),
+            'take_profit_point': hour == take_profit_hour
+        }
+        
+        performance_data.append(data_point)
+    
+    return performance_data
+
+def run_token_signal_cycle():
+    """Run a complete signal cycle for a token"""
+    
+    # Step 1: Check if Telegram connection is working
+    logger.info("Testing Telegram connection...")
+    if not test_send_message():
+        logger.error("Failed to connect to Telegram. Please check your API keys.")
+        return False
+    
+    # Step 2: Get a token that passes our criteria
+    logger.info("Loading token data...")
+    token = load_token_data()
+    
+    if not token:
+        logger.warning("Using sample token data since no matching token was found")
+        token = generate_sample_token()
+    
+    logger.info(f"Selected token: {token['name']} ({token['symbol']})")
+    
+    # Step 3: Send buy signal
+    logger.info("Sending buy signal...")
+    buy_signal_sent = send_buy_signal(token)
+    
+    if not buy_signal_sent:
+        logger.error("Failed to send buy signal")
+        return False
+    
+    # Step 4: Simulate token performance
+    logger.info("Simulating token performance...")
+    performance_data = simulate_token_performance(token)
+    
+    # Step 5: Find the take profit point
+    take_profit_index = -1
+    for i, data in enumerate(performance_data):
+        if data.get('take_profit_point'):
+            take_profit_index = i
+            break
+    
+    if take_profit_index < 0:
+        logger.warning("No take profit point found in simulation, using middle point")
+        take_profit_index = len(performance_data) // 2
+    
+    # Wait for 3 seconds to simulate time passing
+    logger.info("Waiting for token performance...")
+    time.sleep(3)
+    
+    # Step 6: Send take profit signal
+    take_profit_data = performance_data[take_profit_index]
+    performance = {
+        'entry_mc': token['market_cap'],
+        'current_mc': take_profit_data['market_cap'],
+        'price_change': take_profit_data['price_change'],
+        'take_out_percent': 30,  # Take out 30% at this point
+        'new_min_target': token['market_cap'] * 3,  # 3x from entry
+        'new_max_target': token['market_cap'] * 6,  # 6x from entry
+        'updated_confidence': min(100, token['confidence_score'] * 1.1),  # 10% higher confidence
+        'social_score': min(100, token['social_score'] + take_profit_data['social_score_change']),
+        'token_id': token.get('id', 1)  # For deterministic reason selection
+    }
+    
+    logger.info("Sending take profit signal...")
+    logger.info(f"Current gain: {take_profit_data['price_change']:.2f}%")
+    take_profit_sent = send_take_profit_signal(token, performance)
+    
+    if not take_profit_sent:
+        logger.error("Failed to send take profit signal")
+        return False
+    
+    # Wait for 3 more seconds
+    logger.info("Continuing to track token performance...")
+    time.sleep(3)
+    
+    # Step 7: Send sell signal
+    sell_index = len(performance_data) - 1  # Last data point
+    sell_data = performance_data[sell_index]
+    
+    performance = {
+        'entry_mc': token['market_cap'],
+        'current_mc': sell_data['market_cap'],
+        'price_change': sell_data['price_change'],
+        'volume_change': sell_data['volume_change'],
+        'price_change_rate': sell_data['price_change_rate'],
+        'social_score_change': sell_data['social_score_change'],
+        'previous_take_profit': 30,  # From above
+        'take_profit_x': take_profit_data['market_cap'] / token['market_cap'],
+        'token_id': token.get('id', 1)  # For deterministic reason selection
+    }
+    
+    logger.info("Sending sell signal...")
+    logger.info(f"Final gain: {sell_data['price_change']:.2f}%")
+    sell_sent = send_sell_signal(token, performance)
+    
+    if not sell_sent:
+        logger.error("Failed to send sell signal")
+        return False
+    
+    logger.info("Signal cycle complete!")
+    return True
 
 if __name__ == "__main__":
-    # Run the test
-    asyncio.run(main())
+    logger.info("Starting signal cycle test...")
+    result = run_token_signal_cycle()
+    
+    if result:
+        logger.info("✅ Test completed successfully!")
+    else:
+        logger.error("❌ Test failed!")
