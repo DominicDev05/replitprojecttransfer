@@ -421,15 +421,56 @@ Not financial advice. DYOR.
         """
         logger.info("Starting Solbix signal monitoring...")
         
+        # Track consecutive errors for exponential backoff
+        consecutive_errors = 0
+        max_consecutive_errors = 10
+        
         try:
             while True:
-                await self.run_monitoring_cycle()
-                await asyncio.sleep(interval)
+                try:
+                    # Run the monitoring cycle
+                    await self.run_monitoring_cycle()
+                    
+                    # Reset error counter on success
+                    consecutive_errors = 0
+                    
+                    # Sleep until next cycle
+                    await asyncio.sleep(interval)
+                    
+                except Exception as e:
+                    # Increment error counter
+                    consecutive_errors += 1
+                    
+                    # Log the error
+                    logger.error(f"Error in monitoring cycle: {e}")
+                    
+                    # Save state after error
+                    self.save_tracked_tokens()
+                    
+                    # Calculate backoff time: 30 seconds * 2^(consecutive_errors)
+                    # capped at 15 minutes (900 seconds)
+                    backoff_time = min(900, 30 * (2 ** min(consecutive_errors, 5)))
+                    
+                    # Log the backoff
+                    logger.warning(f"Backing off for {backoff_time} seconds (errors: {consecutive_errors})")
+                    
+                    # Sleep with backoff
+                    await asyncio.sleep(backoff_time)
+                    
+                    # If too many consecutive errors, restart the monitor
+                    if consecutive_errors >= max_consecutive_errors:
+                        logger.critical(f"Too many consecutive errors ({consecutive_errors}), restarting monitor")
+                        # Break out of the loop to allow the outer process to restart us
+                        break
+                    
+                # Health check log every hour
+                if datetime.now().minute == 0 and datetime.now().second < 10:
+                    logger.info("Health check: Monitor is running normally")
                 
         except KeyboardInterrupt:
             logger.info("Monitoring stopped by user")
         except Exception as e:
-            logger.error(f"Error in monitoring loop: {e}")
+            logger.error(f"Fatal error in monitoring loop: {e}")
             
         finally:
             # Save final state

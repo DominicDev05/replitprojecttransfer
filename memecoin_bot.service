@@ -1,0 +1,18 @@
+[Unit]
+Description=Memecoin Signal Bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/memecoin_signal_bot
+ExecStart=/usr/bin/python3 run_forever.py --mode monitor
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=memecoin_bot
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
