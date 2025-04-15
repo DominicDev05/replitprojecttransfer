@@ -8,7 +8,7 @@ import time
 
 from config import (
     TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_PHONE, 
-    TARGET_CHANNEL, NOTIFICATION_TELEGRAM_ID
+    TARGET_CHANNEL, NOTIFICATION_TELEGRAM_ID, TELEGRAM_BOT_TOKEN
 )
 from message_parser import parse_signal_message
 from signal_generator import (
@@ -238,34 +238,53 @@ async def start_client():
     """Start the Telegram client and set up event handlers"""
     global client
     
-    # Check if we have the required credentials
-    if not all([TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_PHONE]):
-        logger.error("Missing Telegram credentials in environment variables")
+    # Check if we have the Bot Token
+    if not TELEGRAM_BOT_TOKEN:
+        logger.error("Missing Telegram Bot Token in configuration")
         return
     
     try:
-        # Create the client
+        # Create the bot client
         client = TelegramClient('memecoin_signal_bot', TELEGRAM_API_ID, TELEGRAM_API_HASH)
         
-        # Connect to Telegram
-        await client.start(phone=TELEGRAM_PHONE)
-        logger.info("Telegram client connected")
-        
-        # Find the target channel
-        async for dialog in client.iter_dialogs():
-            if dialog.name == TARGET_CHANNEL:
-                target_channel = dialog.entity
-                logger.info(f"Found target channel: {TARGET_CHANNEL}")
-                break
+        # Connect to Telegram using bot token
+        if TELEGRAM_BOT_TOKEN:
+            await client.start(bot_token=TELEGRAM_BOT_TOKEN)
+            logger.info("Telegram bot client connected")
+        elif TELEGRAM_PHONE:
+            await client.start(phone=TELEGRAM_PHONE)
+            logger.info("Telegram user client connected")
         else:
-            logger.error(f"Could not find target channel: {TARGET_CHANNEL}")
+            logger.error("No bot token or phone number provided")
             return
+            
+        # Test send a message to the configured user ID
+        try:
+            await client.send_message(NOTIFICATION_TELEGRAM_ID, "🤖 Memecoin Signal Bot is now connected and ready to provide signals!")
+            logger.info(f"Test notification sent to {NOTIFICATION_TELEGRAM_ID}")
+        except Exception as e:
+            logger.error(f"Failed to send test notification: {e}", exc_info=True)
         
-        # Register message handler for the target channel
-        @client.on(events.NewMessage(chats=target_channel))
-        async def handle_new_message(event):
-            logger.info(f"New message received from {TARGET_CHANNEL}")
-            await process_signal(event.message)
+        # Find the target channel if monitoring is needed
+        target_channel = None
+        if TARGET_CHANNEL:
+            try:
+                async for dialog in client.iter_dialogs():
+                    if dialog.name == TARGET_CHANNEL:
+                        target_channel = dialog.entity
+                        logger.info(f"Found target channel: {TARGET_CHANNEL}")
+                        break
+                else:
+                    logger.warning(f"Could not find target channel: {TARGET_CHANNEL}")
+            except Exception as e:
+                logger.error(f"Error finding target channel: {e}", exc_info=True)
+        
+        # Register message handler for the target channel if found
+        if target_channel:
+            @client.on(events.NewMessage(chats=target_channel))
+            async def handle_new_message(event):
+                logger.info(f"New message received from {TARGET_CHANNEL}")
+                await process_signal(event.message)
         
         # Start tracking tokens
         asyncio.create_task(monitor_tracked_tokens())

@@ -10,9 +10,11 @@ dependencies = [
     "flask-sqlalchemy>=3.1.1",
     "gunicorn>=23.0.0",
     "numpy>=2.2.4",
+    "openai>=1.74.0",
     "pandas>=2.2.3",
     "psycopg2-binary>=2.9.10",
     "scikit-learn>=1.6.1",
     "sqlalchemy>=2.0.40",
     "telethon>=1.39.0",
+    "trafilatura>=2.0.0",
 ]

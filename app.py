@@ -61,6 +61,19 @@ class SignalHistory(db.Model):
 with app.app_context():
     db.create_all()
 
+# Start the Telegram bot
+from telegram_client import start_telegram_client
+import threading
+
+# Start the telegram client in a separate thread
+# Only start once when app is initialized
+if not hasattr(app, 'telegram_thread_started'):
+    app.telegram_thread_started = True
+    telegram_thread = threading.Thread(target=start_telegram_client)
+    telegram_thread.daemon = True
+    telegram_thread.start()
+    logger.info("Telegram client thread started during app initialization")
+
 # Define routes
 @app.route('/')
 def index():
