@@ -1,8 +1,8 @@
 import os
 
 # Telegram Configuration
-TELEGRAM_API_ID = "24135646"  # App api_id from my.telegram.org
-TELEGRAM_API_HASH = "d8a0f4ac5b4980025952a2e85c7e8c9"  # App api_hash from my.telegram.org
+TELEGRAM_API_ID = "24136646"  # App api_id from my.telegram.org
+TELEGRAM_API_HASH = "08afd7ec5b8ff80f0256242e66c7e8c9"  # App api_hash from my.telegram.org
 TELEGRAM_PHONE = "+491625872979"  # Your phone number in international format (no spaces)
 TELEGRAM_BOT_TOKEN = "7776583040:AAHZw8ebLJYa11hB3Wt0CYOswtP2zafvp30"  # Bot token from BotFather
 
