@@ -1,6 +1,7 @@
 import os
 import logging
-from flask import Flask, render_template, jsonify
+import asyncio
+from flask import Flask, render_template, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
 
@@ -190,15 +191,10 @@ def manual_signal():
 @app.route('/api/analyze-signal', methods=['POST'])
 def analyze_signal():
     """Analyze a manually entered signal"""
-    import asyncio
-    from flask import request
     from message_parser import parse_signal_message
     from birdeye_api import check_token_safety
     from tweetscout_api import check_social_score
     from ml_model import predict_performance
-    import logging
-    
-    logger = logging.getLogger(__name__)
     
     try:
         data = request.json
