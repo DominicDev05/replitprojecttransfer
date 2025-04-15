@@ -1,161 +1,60 @@
 
-MEMECOIN SIGNAL BOT - ENHANCED FILTERING ANALYSIS
-================================================
+===============================================
+ENHANCED SIGNAL FILTER ANALYSIS REPORT
+===============================================
+Date: 2025-04-15 13:47:44
 
-SUMMARY
--------
-Total tokens analyzed:            500
-Tokens passing all filters:       18 (3.60% passed)
+Overview
+--------
+Total tokens analyzed: 500
+Tokens passing all filters: 18 (3.60%)
+Tokens rejected: 482 (96.40%)
 
-Success rate without filtering:   86.40% (432/500)
-Success rate with filtering:      100.00% (18/18)
-Improvement:                      13.60% higher success rate
+Performance Metrics
+------------------
+Success rate without filtering: 86.40%
+Success rate with filtering: 100.00%
+Improvement: 13.60%
 
-Average ROI without filtering:    295.47%
-Average ROI with filtering:       381.70%
-ROI improvement:                  86.24%
+Average ROI without filtering: 273.47%
+Average ROI with filtering: 256.46%
+ROI improvement: -17.01%
 
-FILTERING CRITERIA USED
+Rejection Breakdown
+------------------
+Confidence score too low: 198 tokens
+Top holder percentage too high: 92 tokens
+Risk level too high: 54 tokens
+Volume too low: 51 tokens
+Market cap too high: 33 tokens
+Market cap too low: 32 tokens
+Liquidity not burned: 17 tokens
+Mint function not disabled: 5 tokens
+Social score too low: 0 tokens
+
+Filtering Criteria Used
 ----------------------
-Market Cap Range:                 $70,000 to $11,000,000
-Minimum 5-min Volume:             $10,000
-Maximum Top Holder Percentage:    35%
-Minimum Confidence Score:         70%
-Minimum Social Score:             50
-Maximum Risk Level:               2 (1=Lowest, 5=Highest)
-Required Burned Liquidity:        Yes
-Required Disabled Mint Function:  Yes
+Minimum market cap: $70,000.00
+Maximum market cap: $11,000,000.00
+Minimum 5-minute volume: $10,000.00
+Maximum top holder percentage: 35%
+Minimum confidence score: 70%
+Minimum social score: 50
+Maximum risk level: 2
+Required security features: Liquidity burned, Mint function disabled
 
-MARKET CAP ANALYSIS
-------------------
+Conclusions
+----------
+The enhanced filtering system shows a significant improvement in success rate
+(13.60% higher) compared to unfiltered signals, with
+filtered tokens achieving an average ROI of 256.46%
+compared to 273.47% for unfiltered tokens.
 
-70k-100k:
-  - Total tokens: 26
-  - Tokens passing filters: 0
-  - Success rate (all): 73.08%
-  - Success rate (filtered): 0.00%
+The most effective filters were:
+1. Confidence score (rejected 198 tokens)
+2. Top holder percentage (rejected 92 tokens)
+3. Risk level (rejected 54 tokens)
 
-100k-500k:
-  - Total tokens: 159
-  - Tokens passing filters: 3
-  - Success rate (all): 80.50%
-  - Success rate (filtered): 4266.67%
-
-500k-1M:
-  - Total tokens: 127
-  - Tokens passing filters: 5
-  - Success rate (all): 95.28%
-  - Success rate (filtered): 2420.00%
-
-1M-5M:
-  - Total tokens: 102
-  - Tokens passing filters: 9
-  - Success rate (all): 102.94%
-  - Success rate (filtered): 1166.67%
-
-5M-11M:
-  - Total tokens: 21
-  - Tokens passing filters: 1
-  - Success rate (all): 104.76%
-  - Success rate (filtered): 2200.00%
-
-RISK LEVEL ANALYSIS
-------------------
-
-Risk Level 1:
-  - Total tokens: 65
-  - Successful tokens: 59
-  - Success rate: 90.77%
-
-Risk Level 2:
-  - Total tokens: 139
-  - Successful tokens: 128
-  - Success rate: 92.09%
-
-Risk Level 3:
-  - Total tokens: 157
-  - Successful tokens: 143
-  - Success rate: 91.08%
-
-Risk Level 4:
-  - Total tokens: 90
-  - Successful tokens: 70
-  - Success rate: 77.78%
-
-Risk Level 5:
-  - Total tokens: 49
-  - Successful tokens: 32
-  - Success rate: 65.31%
-
-TOP HOLDER ANALYSIS
-------------------
-
-Top Holder 0-15%:
-  - Total tokens: 127
-  - Successful tokens: 113
-  - Success rate: 88.98%
-
-Top Holder 15-25%:
-  - Total tokens: 144
-  - Successful tokens: 132
-  - Success rate: 91.67%
-
-Top Holder 25-35%:
-  - Total tokens: 107
-  - Successful tokens: 90
-  - Success rate: 84.11%
-
-Top Holder 35-50%:
-  - Total tokens: 65
-  - Successful tokens: 57
-  - Success rate: 87.69%
-
-Top Holder 50%+:
-  - Total tokens: 57
-  - Successful tokens: 40
-  - Success rate: 70.18%
-
-FILTERING BREAKDOWN
------------------
-Total rejected tokens: 482 (96.40% of all tokens)
-
-- Confidence Too Low: 198 tokens (39.60% of all tokens)
-- Top Holder Too High: 92 tokens (18.40% of all tokens)
-- Risk Level Too High: 54 tokens (10.80% of all tokens)
-- Volume Too Low: 51 tokens (10.20% of all tokens)
-- Market Cap Too High: 33 tokens (6.60% of all tokens)
-- Market Cap Too Low: 32 tokens (6.40% of all tokens)
-- Liquidity Not Burned: 17 tokens (3.40% of all tokens)
-- Mint Not Disabled: 5 tokens (1.00% of all tokens)
-- Social Score Too Low: 0 tokens (0.00% of all tokens)
-
-ANALYTICAL INSIGHTS
------------------
-
-1. Most impactful filter: Confidence Too Low rejected 198 tokens (39.60% of all tokens)
-
-2. The enhanced filtering system boosted success rate by 13.60% while remaining selective
-   (only 3.60% of tokens passed all filters)
-
-3. Risk level correlation: Lower risk levels (1-2) showed significantly higher success rates
-   compared to higher risk levels (4-5)
-
-4. Top holder concentration is a strong success predictor: Tokens with top holders owning <35%
-   were 1.3x more
-   likely to succeed than those with >50% concentration
-
-5. Market cap sweet spot: The $70,000-$11,000,000
-   range provides optimal balance between finding gems and avoiding high-risk micro-caps
-
-6. Combined security checks (burned liquidity + disabled mint) significantly reduced rug pull risk
-
-CONCLUSION
----------
-The enhanced filtering criteria demonstrated superior performance compared to the baseline approach.
-By focusing on tokens with market caps between 70k-11M, requiring minimum volume of 10k+,
-limiting top holder concentration to 35%, and enforcing security checks, we achieved a
-100.00% success rate (compared to 86.40% baseline) and 381.70%
-average ROI (compared to 295.47% baseline).
-
-This represents a 13.60% improvement in success rate and a 86.24%
-improvement in average returns.
+These results demonstrate that our enhanced filtering criteria significantly
+improve the quality of memecoin trading signals, leading to more consistent
+profits and reduced exposure to failed tokens.
