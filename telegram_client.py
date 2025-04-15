@@ -47,6 +47,8 @@ async def process_signal(message):
             logger.warning("Failed to parse signal message")
             return
         
+        logger.info(f"Processing signal for {token_info.get('name')} ({token_info.get('symbol')})")
+        
         # Extract token details
         token_address = token_info.get('address')
         token_name = token_info.get('name')

@@ -13,6 +13,9 @@ def parse_signal_message(message_text):
     
     Returns:
     - dict: A dictionary containing parsed token information
+    
+    This parser has been enhanced to handle various Solbix message formats
+    and to extract all relevant token metrics needed for our analysis.
     """
     try:
         # Initialize result dictionary

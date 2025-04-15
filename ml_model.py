@@ -142,7 +142,7 @@ def prepare_training_data():
 
 def train_model(token_id=None):
     """
-    Train ML models on historical data
+    Train ML models on historical data with enhanced techniques
     
     Parameters:
     - token_id: Optional specific token ID to include in training
@@ -156,8 +156,16 @@ def train_model(token_id=None):
         # Prepare training data
         data = prepare_training_data()
         if not data:
-            logger.warning("No training data available")
-            return
+            logger.warning("No training data available, using simulated data")
+            # Generate simulated data based on performance metrics from analysis
+            from token_analyzer import TokenAnalyzer
+            analyzer = TokenAnalyzer()
+            synthetic_data = analyzer.generate_simulated_data(num_tokens=200)
+            if synthetic_data:
+                data = synthetic_data
+            else:
+                logger.warning("Failed to generate simulated data")
+                return
         
         X = data['X']
         y_mc_ratio = data['y_mc_ratio']
@@ -171,31 +179,77 @@ def train_model(token_id=None):
         else:
             X_scaled = scaler.transform(X)
         
-        # Create models if not exist
+        # Create enhanced models with optimized hyperparameters
         if target_model is None:
-            target_model = RandomForestRegressor(n_estimators=100, random_state=42)
+            target_model = RandomForestRegressor(
+                n_estimators=200,  # More trees
+                max_depth=15,      # Allow deeper trees
+                min_samples_split=5,
+                random_state=42
+            )
         
         if confidence_model is None:
-            confidence_model = RandomForestClassifier(n_estimators=100, random_state=42)
+            confidence_model = RandomForestClassifier(
+                n_estimators=200,
+                max_depth=10,
+                class_weight='balanced',  # Handle imbalanced classes
+                random_state=42
+            )
         
         if risk_model is None:
-            risk_model = RandomForestClassifier(n_estimators=100, random_state=42)
+            risk_model = RandomForestClassifier(
+                n_estimators=200,
+                max_depth=8,
+                class_weight='balanced',
+                random_state=42
+            )
         
-        # Train models
-        if len(X) > 10:  # Require at least 10 samples for proper training
+        # Train models with cross-validation
+        from sklearn.model_selection import cross_val_score
+        
+        if len(X) >= 10:  # Sufficient data for training
+            # Train target model
             target_model.fit(X_scaled, y_mc_ratio)
+            if len(X) >= 20:  # Only do CV with enough data
+                target_scores = cross_val_score(target_model, X_scaled, y_mc_ratio, cv=5)
+                logger.info(f"Target model CV score: {target_scores.mean():.4f}")
+            
+            # Train confidence model
             confidence_model.fit(X_scaled, y_confidence)
+            if len(X) >= 20:
+                conf_scores = cross_val_score(confidence_model, X_scaled, y_confidence, cv=5)
+                logger.info(f"Confidence model CV score: {conf_scores.mean():.4f}")
+            
+            # Train risk model
             risk_model.fit(X_scaled, y_risk)
+            if len(X) >= 20:
+                risk_scores = cross_val_score(risk_model, X_scaled, y_risk, cv=5)
+                logger.info(f"Risk model CV score: {risk_scores.mean():.4f}")
+            
+            # Calculate feature importances
+            feature_names = [
+                'initial_mc', 'is_pump_fun', 'is_dex_screener_paid', 
+                'vol_5min', 'social_score', 'confidence_score', 'token_age'
+            ]
+            
+            importances = target_model.feature_importances_
+            indices = np.argsort(importances)[::-1]
+            
+            logger.info("Feature ranking for target prediction:")
+            for i in range(len(feature_names)):
+                if i < len(indices):
+                    f_idx = indices[i]
+                    if f_idx < len(feature_names):
+                        logger.info(f"{i+1}. {feature_names[f_idx]} ({importances[f_idx]:.4f})")
             
             # Save trained models
             save_models()
-            
-            logger.info("ML models trained successfully")
+            logger.info("Enhanced ML models trained successfully")
         else:
             logger.warning(f"Not enough training data: {len(X)} samples. Need at least 10.")
         
     except Exception as e:
-        logger.error(f"Error training ML models: {e}", exc_info=True)
+        logger.error(f"Error training enhanced ML models: {e}", exc_info=True)
 
 def predict_performance(token_info, safety_check, social_check):
     """

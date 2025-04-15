@@ -1,18 +1,31 @@
 import logging
 import json
 import asyncio
-from datetime import datetime
+import time
+import threading
+from datetime import datetime, timedelta
 import os
 
 from app import db, Token, SignalHistory
 from birdeye_api import get_token_price_data, get_token_volume_data
 from tweetscout_api import check_social_score
 from ml_model import predict_performance
+from signal_generator import generate_buy_signal, generate_take_profit_signal, generate_sell_signal
+from signal_generator import should_take_profit, should_sell
+import telegram_client
 
 logger = logging.getLogger(__name__)
 
 # In-memory token tracker
 token_tracker = {}
+
+# Constants for signal thresholds based on our analysis
+TAKE_PROFIT_THRESHOLD = 100.0  # 100% gain (2x) for take profit
+TAKE_PROFIT_PERCENT = 50.0     # Take 50% profits
+PRICE_DROP_THRESHOLD = -0.5    # -0.5% per minute for sell trigger
+VOLUME_DROP_THRESHOLD = -10.0  # -10% volume change for sell trigger
+MIN_TRACKING_INTERVAL = 300    # 5 minutes between checks
+CRITICAL_TRACKING_INTERVAL = 60  # 1 minute for tokens near thresholds
 
 def add_token_to_tracker(token_id, token_address, initial_mc):
     """
@@ -164,3 +177,201 @@ async def update_token_performance(token_id, token_address, initial_mc):
     except Exception as e:
         logger.error(f"Error updating token performance: {e}", exc_info=True)
         return {'current_mc': initial_mc, 'price_change': 0}
+
+async def check_signals():
+    """
+    Check all tracked tokens for take profit and sell signals
+    """
+    try:
+        logger.info(f"Checking signals for {len(token_tracker)} tracked tokens")
+        with db.app.app_context():
+            # Get all tokens in "buy" status
+            active_tokens = Token.query.filter_by(status="buy").all()
+            
+            for token in active_tokens:
+                logger.info(f"Checking token {token.id}: {token.name} ({token.symbol})")
+                
+                # Update token performance
+                performance = await update_token_performance(
+                    token.id, token.address, token.market_cap
+                )
+                
+                if not performance:
+                    logger.warning(f"Failed to get performance data for {token.name}")
+                    continue
+                
+                # Check for take profit signal
+                if should_take_profit_signal(performance):
+                    logger.info(f"Take profit triggered for {token.name}")
+                    
+                    # Generate take profit message
+                    message = generate_take_profit_signal(
+                        token.id, token.name, token.symbol, token.address,
+                        performance['entry_mc'], performance['current_mc'],
+                        performance['token_age'], 
+                        performance['current_mc'] / performance['entry_mc'],  # X multiple
+                        performance['price_change'],  # Gain percentage
+                        performance['take_out_percent'],
+                        performance['new_min_target'],
+                        performance['new_max_target'],
+                        performance['updated_confidence'],
+                        performance['social_score'],
+                        performance['risk_level']
+                    )
+                    
+                    # Update token status
+                    token.status = "take_profit"
+                    
+                    # Log signal in history
+                    signal = SignalHistory(
+                        token_id=token.id,
+                        signal_type="take_profit",
+                        market_cap=performance['current_mc'],
+                        timestamp=datetime.now(),
+                        performance=performance['price_change'],
+                        confidence_score=performance['updated_confidence'],
+                        social_score=performance['social_score']
+                    )
+                    db.session.add(signal)
+                    
+                    # Commit changes
+                    db.session.commit()
+                    
+                    # Send notification
+                    await telegram_client.send_notification(message)
+                
+                # Check for sell signal
+                elif should_sell_signal(performance):
+                    logger.info(f"Sell triggered for {token.name}")
+                    
+                    # Generate sell message
+                    message = generate_sell_signal(
+                        token.id, token.name, token.symbol, token.address,
+                        performance['entry_mc'], performance['current_mc'],
+                        performance['token_age'],
+                        performance['current_mc'] / performance['entry_mc'],  # X multiple
+                        performance['price_change'],  # Gain percentage
+                        performance['min_target'],
+                        performance['max_target'],
+                        performance['confidence'],
+                        performance['social_score']
+                    )
+                    
+                    # Update token status
+                    token.status = "sell"
+                    
+                    # Log signal in history
+                    signal = SignalHistory(
+                        token_id=token.id,
+                        signal_type="sell",
+                        market_cap=performance['current_mc'],
+                        timestamp=datetime.now(),
+                        performance=performance['price_change'],
+                        confidence_score=performance['updated_confidence'],
+                        social_score=performance['social_score']
+                    )
+                    db.session.add(signal)
+                    
+                    # Commit changes
+                    db.session.commit()
+                    
+                    # Send notification
+                    await telegram_client.send_notification(message)
+                
+    except Exception as e:
+        logger.error(f"Error checking signals: {e}", exc_info=True)
+
+def should_take_profit_signal(performance):
+    """
+    Determine if take profit should be triggered based on our optimized parameters
+    
+    Parameters:
+    - performance: Performance metrics from update_token_performance
+    
+    Returns:
+    - bool: True if take profit should be triggered
+    """
+    # Main trigger: Price change percentage
+    if performance.get('price_change', 0) >= TAKE_PROFIT_THRESHOLD:
+        return True
+        
+    # Consider other factors for more advanced triggers
+    price_spiking = performance.get('is_price_spiking', False)
+    price_change_rate = performance.get('price_change_rate', 0)
+    social_score_change = performance.get('social_score_change', 0)
+    
+    # Dynamic trigger - take profit if price is decelerating after a big rise
+    if performance.get('price_change', 0) >= 70 and price_change_rate < -0.2:
+        return True
+        
+    # Social signal deteriorating with good gains
+    if performance.get('price_change', 0) >= 70 and social_score_change < -10:
+        return True
+        
+    return False
+
+def should_sell_signal(performance):
+    """
+    Determine if sell should be triggered based on our optimized parameters
+    
+    Parameters:
+    - performance: Performance metrics from update_token_performance
+    
+    Returns:
+    - bool: True if sell should be triggered
+    """
+    # Rapid price drop with volume decreasing
+    if (performance.get('price_change_rate', 0) <= PRICE_DROP_THRESHOLD and 
+            performance.get('volume_change', 0) <= VOLUME_DROP_THRESHOLD):
+        return True
+        
+    # Catastrophic drop trigger
+    if performance.get('price_change_rate', 0) <= -2.0:  # -2% per minute
+        return True
+        
+    # Loss prevention if price crashed below entry
+    if (performance.get('price_change', 0) < -20 and 
+            performance.get('price_change_rate', 0) < 0):
+        return True
+        
+    # Target failed - if token has been around for 7+ days and hasn't hit target
+    token_age_text = performance.get('token_age', "Unknown")
+    if "days" in token_age_text:
+        days = int(token_age_text.split()[0])
+        if days >= 7 and performance.get('price_change', 0) < 20:
+            return True
+        
+    return False
+
+async def run_token_tracker():
+    """Run the token tracker continuously"""
+    logger.info("Starting token tracker")
+    while True:
+        try:
+            await check_signals()
+            
+            # Adjust sleep time based on the market conditions (shorter during market volatility)
+            volatile_market = False
+            for token_id, token_data in token_tracker.items():
+                if len(token_data['price_history']) >= 2:
+                    last_price = token_data['price_history'][-1]
+                    prev_price = token_data['price_history'][-2]
+                    if prev_price > 0:
+                        change = abs((last_price - prev_price) / prev_price) * 100
+                        if change > 10:  # 10% change between checks
+                            volatile_market = True
+                            break
+            
+            # Sleep interval - shorter for volatile markets or tokens near thresholds
+            sleep_time = CRITICAL_TRACKING_INTERVAL if volatile_market else MIN_TRACKING_INTERVAL
+            logger.info(f"Token tracker sleeping for {sleep_time} seconds")
+            await asyncio.sleep(sleep_time)
+            
+        except Exception as e:
+            logger.error(f"Error in token tracker: {e}", exc_info=True)
+            await asyncio.sleep(60)  # Sleep for a minute and retry
+
+def start_token_tracker():
+    """Start the token tracker in a background thread"""
+    threading.Thread(target=asyncio.run, args=(run_token_tracker(),), daemon=True).start()
+    logger.info("Token tracker started in background thread")
