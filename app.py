@@ -4,6 +4,10 @@ import asyncio
 from flask import Flask, render_template, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -74,6 +78,15 @@ if not hasattr(app, 'telegram_thread_started'):
     telegram_thread.daemon = True
     telegram_thread.start()
     logger.info("Telegram client thread started during app initialization")
+    
+# Start the market trend collector in a separate thread
+from market_trend_collector import start_trend_collector
+
+# Only start once when app is initialized
+if not hasattr(app, 'trend_collector_started'):
+    app.trend_collector_started = True
+    start_trend_collector()
+    logger.info("Market trend collector thread started during app initialization")
 
 # Define routes
 @app.route('/')
@@ -112,6 +125,17 @@ def get_signals():
         'confidence_score': signal.confidence_score,
         'social_score': signal.social_score
     } for signal in signals])
+
+@app.route('/market-trends')
+def market_trends():
+    """Show real-time market trend visualization"""
+    return render_template('market_trends.html')
+
+@app.route('/api/market_trends')
+def get_market_trends():
+    """API endpoint to get market trend data"""
+    from market_trend_collector import get_trends_data
+    return jsonify(get_trends_data())
 
 @app.route('/analysis')
 def analysis():

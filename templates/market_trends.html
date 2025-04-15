@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Trends - Memecoin Signal Bot</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .token-card {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .token-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(var(--bs-primary-rgb), 0.2);
+        }
+        
+        .indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .indicator-green {
+            background-color: var(--bs-success);
+        }
+        
+        .indicator-red {
+            background-color: var(--bs-danger);
+        }
+        
+        .indicator-yellow {
+            background-color: var(--bs-warning);
+        }
+        
+        .refresh-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+        
+        .trend-overview {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .market-summary {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat-box {
+            background-color: rgba(var(--bs-secondary-rgb), 0.1);
+            border-radius: 6px;
+            padding: 10px;
+            flex: 1 1 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+            <h1>Market Trends</h1>
+            <button id="refreshBtn" class="btn btn-primary">
+                <i class="bi bi-arrow-clockwise"></i> Refresh Data
+            </button>
+        </div>
+        
+        <div class="alert alert-info" id="lastUpdated">
+            Last updated: <span id="updateTime">Loading...</span>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="trend-overview bg-dark">
+                    <h3>Market Overview</h3>
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <h5>Active Tokens</h5>
+                            <h3 id="activeTokensCount">0</h3>
+                        </div>
+                        <div class="stat-box">
+                            <h5>Average Market Cap</h5>
+                            <h3 id="avgMarketCap">$0</h3>
+                        </div>
+                        <div class="stat-box">
+                            <h5>Average 24h Volume</h5>
+                            <h3 id="avgVolume">$0</h3>
+                        </div>
+                        <div class="stat-box">
+                            <h5>Market Trend</h5>
+                            <h3 id="marketTrend"><span class="indicator indicator-yellow"></span>Neutral</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <canvas id="marketCapChart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <canvas id="volumeChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="mb-3">Token Performance</h2>
+        
+        <div class="row" id="tokenCards">
+            <!-- Token cards will be inserted here -->
+            <div class="col-12 text-center py-5" id="noTokensMessage">
+                <h3 class="text-muted">No active tokens being tracked</h3>
+                <p>Tokens will appear here once they are tracked in the system</p>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Market Trend Correlation</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="correlationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <template id="tokenCardTemplate">
+        <div class="col-md-6 col-lg-4 token-card-container">
+            <div class="card token-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 token-name">Token Name</h5>
+                    <span class="badge bg-primary token-symbol">SYMBOL</span>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <h6>Market Cap</h6>
+                            <h4 class="token-mc">$0</h4>
+                        </div>
+                        <div>
+                            <h6>24h Volume</h6>
+                            <h4 class="token-volume">$0</h4>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="height: 150px;">
+                        <canvas class="token-chart"></canvas>
+                    </div>
+                    <div class="d-flex justify-content-between mt-3">
+                        <div>
+                            <h6>Trend</h6>
+                            <p class="token-trend">
+                                <span class="indicator indicator-yellow"></span>
+                                Neutral
+                            </p>
+                        </div>
+                        <div>
+                            <h6>Performance</h6>
+                            <h5 class="token-performance">0%</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-end">
+                    <button class="btn btn-sm btn-outline-primary view-token-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <script>
+        // Charts and data structures
+        let marketCapChart = null;
+        let volumeChart = null;
+        let correlationChart = null;
+        let tokenCharts = {};
+        let marketData = {
+            timestamps: [],
+            tokens: {},
+            marketCaps: {},
+            volumes: {},
+            priceChanges: {},
+            volumeChanges: {}
+        };
+        
+        // Color palette for charts
+        const chartColors = [
+            'rgba(75, 192, 192, 0.7)', // Teal
+            'rgba(255, 159, 64, 0.7)', // Orange
+            'rgba(153, 102, 255, 0.7)', // Purple
+            'rgba(54, 162, 235, 0.7)',  // Blue
+            'rgba(255, 206, 86, 0.7)',  // Yellow
+            'rgba(255, 99, 132, 0.7)',  // Red
+            'rgba(46, 204, 113, 0.7)',  // Green
+            'rgba(231, 76, 60, 0.7)',   // Red-Orange
+            'rgba(52, 152, 219, 0.7)',  // Soft Blue
+            'rgba(155, 89, 182, 0.7)'   // Lavender
+        ];
+        
+        // Format large numbers for display
+        function formatCurrency(value) {
+            if (value >= 1000000) {
+                return '$' + (value / 1000000).toFixed(2) + 'M';
+            } else if (value >= 1000) {
+                return '$' + (value / 1000).toFixed(2) + 'K';
+            } else {
+                return '$' + value.toFixed(2);
+            }
+        }
+        
+        // Format percentage values
+        function formatPercentage(value) {
+            if (value > 0) {
+                return '+' + value.toFixed(2) + '%';
+            } else {
+                return value.toFixed(2) + '%';
+            }
+        }
+        
+        // Get trend indicator (up, down, neutral)
+        function getTrendIndicator(change) {
+            if (change > 3) {
+                return '<span class="indicator indicator-green"></span>Bullish';
+            } else if (change < -3) {
+                return '<span class="indicator indicator-red"></span>Bearish';
+            } else {
+                return '<span class="indicator indicator-yellow"></span>Neutral';
+            }
+        }
+        
+        // Initialize charts
+        function initializeCharts() {
+            // Market Cap Chart
+            const mcCtx = document.getElementById('marketCapChart').getContext('2d');
+            marketCapChart = new Chart(mcCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Market Cap Trends',
+                            font: { size: 16 }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatCurrency(context.raw);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Time'
+                            }
+                        },
+                        y: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Market Cap (USD)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Volume Chart
+            const volCtx = document.getElementById('volumeChart').getContext('2d');
+            volumeChart = new Chart(volCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '24h Volume Trends',
+                            font: { size: 16 }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatCurrency(context.raw);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Time'
+                            }
+                        },
+                        y: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Volume (USD)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Correlation Chart
+            const corrCtx = document.getElementById('correlationChart').getContext('2d');
+            correlationChart = new Chart(corrCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Volume vs. Price Change Correlation',
+                            font: { size: 16 }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ' (Vol: ' + formatPercentage(context.raw.x) + 
+                                           ', Price: ' + formatPercentage(context.raw.y) + ')';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Volume Change (%)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return formatPercentage(value);
+                                }
+                            }
+                        },
+                        y: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Price Change (%)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return formatPercentage(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Create token card
+        function createTokenCard(tokenId, tokenData) {
+            const template = document.getElementById('tokenCardTemplate');
+            const tokenCardsContainer = document.getElementById('tokenCards');
+            const clone = template.content.cloneNode(true);
+            
+            // Set token data
+            clone.querySelector('.token-name').textContent = tokenData.name;
+            clone.querySelector('.token-symbol').textContent = tokenData.symbol;
+            
+            const container = clone.querySelector('.token-card-container');
+            container.id = 'token-card-' + tokenId;
+            
+            // Set market cap and volume
+            const latestMc = marketData.marketCaps[tokenId] ? 
+                            marketData.marketCaps[tokenId][marketData.marketCaps[tokenId].length - 1] : 0;
+            const latestVol = marketData.volumes[tokenId] ?
+                            marketData.volumes[tokenId][marketData.volumes[tokenId].length - 1] : 0;
+                            
+            clone.querySelector('.token-mc').textContent = formatCurrency(latestMc);
+            clone.querySelector('.token-volume').textContent = formatCurrency(latestVol);
+            
+            // Set trend and performance
+            const latestChange = marketData.priceChanges[tokenId] && marketData.priceChanges[tokenId].length > 0 ? 
+                               marketData.priceChanges[tokenId][marketData.priceChanges[tokenId].length - 1] : 0;
+            
+            clone.querySelector('.token-trend').innerHTML = getTrendIndicator(latestChange);
+            clone.querySelector('.token-performance').textContent = formatPercentage(latestChange);
+            
+            // Set performance color
+            const performanceElement = clone.querySelector('.token-performance');
+            if (latestChange > 0) {
+                performanceElement.classList.add('text-success');
+            } else if (latestChange < 0) {
+                performanceElement.classList.add('text-danger');
+            } else {
+                performanceElement.classList.add('text-warning');
+            }
+            
+            // Set up view details button
+            const viewBtn = clone.querySelector('.view-token-btn');
+            viewBtn.addEventListener('click', () => {
+                window.location.href = '/token/' + tokenId;
+            });
+            
+            // Add the token card to the container
+            tokenCardsContainer.appendChild(clone);
+            
+            // Initialize token chart
+            const chartCanvas = document.querySelector(`#token-card-${tokenId} .token-chart`);
+            const ctx = chartCanvas.getContext('2d');
+            
+            tokenCharts[tokenId] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: marketData.timestamps,
+                    datasets: [{
+                        label: 'Market Cap',
+                        data: marketData.marketCaps[tokenId] || [],
+                        borderColor: chartColors[0],
+                        backgroundColor: chartColors[0].replace('0.7', '0.1'),
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return formatCurrency(context.raw);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false
+                        },
+                        y: {
+                            display: false,
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update charts with new data
+        function updateCharts() {
+            // Update market cap chart
+            marketCapChart.data.labels = marketData.timestamps;
+            marketCapChart.data.datasets = [];
+            
+            // Update volume chart
+            volumeChart.data.labels = marketData.timestamps;
+            volumeChart.data.datasets = [];
+            
+            // Update correlation chart
+            correlationChart.data.datasets = [];
+            
+            // Process each token
+            let tokenIndex = 0;
+            for (const tokenId in marketData.tokens) {
+                const tokenData = marketData.tokens[tokenId];
+                const colorIndex = tokenIndex % chartColors.length;
+                
+                // Add to market cap chart
+                marketCapChart.data.datasets.push({
+                    label: tokenData.symbol,
+                    data: marketData.marketCaps[tokenId] || [],
+                    borderColor: chartColors[colorIndex],
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    tension: 0.3
+                });
+                
+                // Add to volume chart
+                volumeChart.data.datasets.push({
+                    label: tokenData.symbol,
+                    data: marketData.volumes[tokenId] || [],
+                    borderColor: chartColors[colorIndex],
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    tension: 0.3
+                });
+                
+                // Add to correlation chart (if we have enough data points)
+                if (marketData.priceChanges[tokenId] && 
+                    marketData.volumeChanges[tokenId] &&
+                    marketData.priceChanges[tokenId].length > 0 &&
+                    marketData.volumeChanges[tokenId].length > 0) {
+                    
+                    // Create scatter plot data from the two arrays
+                    const scatterData = [];
+                    const priceChanges = marketData.priceChanges[tokenId];
+                    const volumeChanges = marketData.volumeChanges[tokenId];
+                    const length = Math.min(priceChanges.length, volumeChanges.length);
+                    
+                    for (let i = 0; i < length; i++) {
+                        scatterData.push({
+                            x: volumeChanges[i],
+                            y: priceChanges[i]
+                        });
+                    }
+                    
+                    correlationChart.data.datasets.push({
+                        label: tokenData.symbol,
+                        data: scatterData,
+                        backgroundColor: chartColors[colorIndex],
+                        borderColor: chartColors[colorIndex].replace('0.7', '1'),
+                        borderWidth: 1,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    });
+                }
+                
+                // Update or create token card
+                const cardElement = document.getElementById('token-card-' + tokenId);
+                if (!cardElement) {
+                    createTokenCard(tokenId, tokenData);
+                } else {
+                    // Update existing card data
+                    const latestMc = marketData.marketCaps[tokenId] ? 
+                        marketData.marketCaps[tokenId][marketData.marketCaps[tokenId].length - 1] : 0;
+                    const latestVol = marketData.volumes[tokenId] ?
+                        marketData.volumes[tokenId][marketData.volumes[tokenId].length - 1] : 0;
+                        
+                    const latestChange = marketData.priceChanges[tokenId] && marketData.priceChanges[tokenId].length > 0 ? 
+                        marketData.priceChanges[tokenId][marketData.priceChanges[tokenId].length - 1] : 0;
+                        
+                    cardElement.querySelector('.token-mc').textContent = formatCurrency(latestMc);
+                    cardElement.querySelector('.token-volume').textContent = formatCurrency(latestVol);
+                    cardElement.querySelector('.token-trend').innerHTML = getTrendIndicator(latestChange);
+                    cardElement.querySelector('.token-performance').textContent = formatPercentage(latestChange);
+                    
+                    // Update token chart
+                    if (tokenCharts[tokenId]) {
+                        tokenCharts[tokenId].data.labels = marketData.timestamps;
+                        tokenCharts[tokenId].data.datasets[0].data = marketData.marketCaps[tokenId] || [];
+                        tokenCharts[tokenId].update();
+                    }
+                }
+                
+                tokenIndex++;
+            }
+            
+            // Update charts
+            marketCapChart.update();
+            volumeChart.update();
+            correlationChart.update();
+            
+            // Update market overview stats
+            updateMarketOverview();
+        }
+        
+        // Update market overview section
+        function updateMarketOverview() {
+            const tokenCount = Object.keys(marketData.tokens).length;
+            document.getElementById('activeTokensCount').textContent = tokenCount;
+            
+            // Calculate averages
+            let totalMc = 0;
+            let totalVol = 0;
+            let latestMcChanges = [];
+            
+            for (const tokenId in marketData.tokens) {
+                if (marketData.marketCaps[tokenId] && marketData.marketCaps[tokenId].length > 0) {
+                    totalMc += marketData.marketCaps[tokenId][marketData.marketCaps[tokenId].length - 1];
+                }
+                
+                if (marketData.volumes[tokenId] && marketData.volumes[tokenId].length > 0) {
+                    totalVol += marketData.volumes[tokenId][marketData.volumes[tokenId].length - 1];
+                }
+                
+                if (marketData.priceChanges[tokenId] && marketData.priceChanges[tokenId].length > 0) {
+                    latestMcChanges.push(marketData.priceChanges[tokenId][marketData.priceChanges[tokenId].length - 1]);
+                }
+            }
+            
+            const avgMc = tokenCount > 0 ? totalMc / tokenCount : 0;
+            const avgVol = tokenCount > 0 ? totalVol / tokenCount : 0;
+            
+            document.getElementById('avgMarketCap').textContent = formatCurrency(avgMc);
+            document.getElementById('avgVolume').textContent = formatCurrency(avgVol);
+            
+            // Calculate overall market trend
+            let avgChange = 0;
+            if (latestMcChanges.length > 0) {
+                avgChange = latestMcChanges.reduce((sum, value) => sum + value, 0) / latestMcChanges.length;
+            }
+            
+            document.getElementById('marketTrend').innerHTML = getTrendIndicator(avgChange);
+            
+            // Show/hide no tokens message
+            const noTokensMessage = document.getElementById('noTokensMessage');
+            if (tokenCount > 0) {
+                noTokensMessage.style.display = 'none';
+            } else {
+                noTokensMessage.style.display = 'block';
+            }
+        }
+        
+        // Load market trend data from the server
+        async function loadMarketTrends() {
+            try {
+                const response = await fetch('/api/market_trends');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch market trends');
+                }
+                
+                const data = await response.json();
+                
+                // Update market data
+                marketData = {
+                    timestamps: data.timestamps || [],
+                    tokens: data.tokens || {},
+                    marketCaps: data.market_caps || {},
+                    volumes: data.volumes || {},
+                    priceChanges: data.price_changes || {},
+                    volumeChanges: data.volume_changes || {}
+                };
+                
+                // Update last updated time
+                document.getElementById('updateTime').textContent = new Date().toLocaleTimeString();
+                
+                // Update charts
+                updateCharts();
+                
+            } catch (error) {
+                console.error('Error loading market trends:', error);
+                document.getElementById('updateTime').textContent = 'Error loading data';
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize charts
+            initializeCharts();
+            
+            // Load initial data
+            loadMarketTrends();
+            
+            // Set up refresh button
+            document.getElementById('refreshBtn').addEventListener('click', loadMarketTrends);
+            
+            // Auto refresh every 5 minutes
+            setInterval(loadMarketTrends, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>
