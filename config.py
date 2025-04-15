@@ -24,13 +24,23 @@ MINT_AUTHORITY_REVOKED = True
 FREEZE_AUTHORITY_REVOKED = True
 BONDING_CURVE_PERCENT = 100.0
 
-# Take Profit Triggers
-TAKE_PROFIT_THRESHOLD = 50.0  # 50% gain
-TAKE_PROFIT_PERCENT_DEFAULT = 30  # Take out 30% by default
+# Take Profit and Sell Triggers (optimized based on 500 token analysis)
+TAKE_PROFIT_THRESHOLD = 100.0  # 100% gain (primary trigger)
+TAKE_PROFIT_PERCENT_DEFAULT = 50  # Take out 50% by default
+PRICE_DROP_THRESHOLD = -0.5  # -0.5% per minute price change rate
+VOLUME_DROP_THRESHOLD = -10.0  # -10% volume change
+CATASTROPHIC_DROP_THRESHOLD = -2.0  # -2% per minute (immediate sell)
 
-# ML Model Settings
+# Token Tracking Settings
+MIN_TRACKING_INTERVAL = 180  # Check every 3 minutes by default
+CRITICAL_TRACKING_INTERVAL = 60  # Check every 1 minute for volatile tokens
+
+# ML Model Settings (based on feature importance analysis)
 MODEL_CONFIDENCE_THRESHOLD = 70  # 70% confidence to trigger buy
 RISK_LEVEL_THRESHOLD = 3  # Risk level >= 3 triggers conservative strategy
+SOCIAL_SCORE_WEIGHT = 0.393  # 39.3% importance weight
+RISK_LEVEL_WEIGHT = 0.291  # 29.1% importance weight
+VOLUME_RATIO_WEIGHT = 0.205  # 20.5% importance weight
 
 # File paths
 DATABASE_PATH = "memecoin_signals.db"

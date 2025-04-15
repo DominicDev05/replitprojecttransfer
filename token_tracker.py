@@ -176,7 +176,59 @@ async def update_token_performance(token_id, token_address, initial_mc):
         
     except Exception as e:
         logger.error(f"Error updating token performance: {e}", exc_info=True)
-        return {'current_mc': initial_mc, 'price_change': 0}
+        
+        # Get basic information from token record in case API calls failed
+        with db.app.app_context():
+            token = Token.query.get(token_id)
+            if not token:
+                return {'current_mc': initial_mc, 'price_change': 0}
+            
+            # Calculate token age even if other data is missing
+            token_age = "Unknown"
+            if token.created_at:
+                delta = datetime.now() - token.created_at
+                if delta.days > 0:
+                    token_age = f"{delta.days} days"
+                elif delta.seconds // 3600 > 0:
+                    token_age = f"{delta.seconds // 3600} hours"
+                else:
+                    token_age = f"{delta.seconds // 60} minutes"
+            
+            # Return best-effort data, using historical values from tracker where available
+            try:
+                price_history = token_tracker[token_id]['price_history']
+                social_score_history = token_tracker[token_id]['social_score_history']
+                
+                # Use latest values from history if available
+                current_mc = price_history[-1] if price_history else initial_mc
+                current_social_score = social_score_history[-1] if social_score_history else token.social_score or 50
+                
+                # Calculate price change if possible
+                price_change = ((current_mc - initial_mc) / initial_mc) * 100 if initial_mc > 0 else 0
+                
+                # Return available metrics
+                return {
+                    'current_mc': current_mc,
+                    'entry_mc': initial_mc,
+                    'price_change': price_change,
+                    'volume_change': 0,  # No data available
+                    'is_price_spiking': False,  # Conservative estimate
+                    'price_change_rate': 0,  # No data available
+                    'social_score': current_social_score,
+                    'social_score_change': 0,  # No reliable data
+                    'token_age': token_age,
+                    'take_out_percent': 50,  # Conservative default
+                    'new_min_target': token.min_target_mc,
+                    'new_max_target': token.max_target_mc,
+                    'updated_confidence': token.confidence_score,
+                    'risk_level': token.risk_level or 3,
+                    'min_target': token.min_target_mc,
+                    'max_target': token.max_target_mc,
+                    'confidence': token.confidence_score
+                }
+            except Exception as inner_e:
+                logger.error(f"Error in fallback performance calculation: {inner_e}", exc_info=True)
+                return {'current_mc': initial_mc, 'price_change': 0}
 
 async def send_fallback_notification(message):
     """Send notification when Telegram is not available"""
@@ -316,24 +368,9 @@ def should_take_profit_signal(performance):
     Returns:
     - bool: True if take profit should be triggered
     """
-    # Main trigger: Price change percentage
-    if performance.get('price_change', 0) >= TAKE_PROFIT_THRESHOLD:
-        return True
-        
-    # Consider other factors for more advanced triggers
-    price_spiking = performance.get('is_price_spiking', False)
-    price_change_rate = performance.get('price_change_rate', 0)
-    social_score_change = performance.get('social_score_change', 0)
-    
-    # Dynamic trigger - take profit if price is decelerating after a big rise
-    if performance.get('price_change', 0) >= 70 and price_change_rate < -0.2:
-        return True
-        
-    # Social signal deteriorating with good gains
-    if performance.get('price_change', 0) >= 70 and social_score_change < -10:
-        return True
-        
-    return False
+    # Import and use the more advanced algorithm from signal_generator
+    from signal_generator import should_take_profit
+    return should_take_profit(performance)
 
 def should_sell_signal(performance):
     """
@@ -345,28 +382,9 @@ def should_sell_signal(performance):
     Returns:
     - bool: True if sell should be triggered
     """
-    # Rapid price drop with volume decreasing
-    if (performance.get('price_change_rate', 0) <= PRICE_DROP_THRESHOLD and 
-            performance.get('volume_change', 0) <= VOLUME_DROP_THRESHOLD):
-        return True
-        
-    # Catastrophic drop trigger
-    if performance.get('price_change_rate', 0) <= -2.0:  # -2% per minute
-        return True
-        
-    # Loss prevention if price crashed below entry
-    if (performance.get('price_change', 0) < -20 and 
-            performance.get('price_change_rate', 0) < 0):
-        return True
-        
-    # Target failed - if token has been around for 7+ days and hasn't hit target
-    token_age_text = performance.get('token_age', "Unknown")
-    if "days" in token_age_text:
-        days = int(token_age_text.split()[0])
-        if days >= 7 and performance.get('price_change', 0) < 20:
-            return True
-        
-    return False
+    # Import and use the more advanced algorithm from signal_generator
+    from signal_generator import should_sell
+    return should_sell(performance)
 
 async def run_token_tracker():
     """Run the token tracker continuously"""
