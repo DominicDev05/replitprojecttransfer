@@ -181,6 +181,93 @@ def get_analysis_insights():
         ]
     }
     return jsonify(insights)
+    
+@app.route('/manual-signal')
+def manual_signal():
+    """Page for manually entering signals for analysis"""
+    return render_template('manual_signal.html')
+    
+@app.route('/api/analyze-signal', methods=['POST'])
+def analyze_signal():
+    """Analyze a manually entered signal"""
+    from flask import request
+    from message_parser import parse_signal_message
+    from birdeye_api import check_token_safety
+    from tweetscout_api import check_social_score
+    from ml_model import predict_performance
+    
+    try:
+        data = request.json
+        message_text = data.get('message_text', '')
+        
+        # Parse the message to extract token information
+        token_info = parse_signal_message(message_text)
+        if not token_info:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to parse signal message. Please check the format.'
+            })
+        
+        # Extract token details
+        token_address = token_info.get('address')
+        token_name = token_info.get('name')
+        token_symbol = token_info.get('symbol')
+        market_cap = token_info.get('market_cap')
+        
+        # Check on-chain safety using BirdEye API
+        safety_check = asyncio.run(check_token_safety(token_address))
+        
+        # Check social metrics using TweetScout API
+        social_check = asyncio.run(check_social_score(token_name, token_symbol))
+        social_score = social_check.get('social_score', 0)
+        
+        # Use ML model to predict performance and generate confidence score
+        prediction = predict_performance(token_info, safety_check, social_check)
+        confidence_score = prediction.get('confidence', 0)
+        min_target_mc = prediction.get('min_target_mc', market_cap * 5)  # Default 5x
+        max_target_mc = prediction.get('max_target_mc', market_cap * 12)  # Default 12x
+        risk_level = prediction.get('risk_level', 3)
+        
+        # Create the analysis result
+        analysis_result = {
+            'success': True,
+            'token_info': {
+                'name': token_name,
+                'symbol': token_symbol,
+                'address': token_address,
+                'market_cap': market_cap,
+                'is_pump_fun': token_info.get('is_pump_fun', False),
+                'is_dex_screener_paid': token_info.get('is_dex_screener_paid', False),
+                'vol_5min': token_info.get('vol_5min', 0)
+            },
+            'safety_check': {
+                'is_safe': safety_check.get('is_safe', False),
+                'mint_authority_revoked': safety_check.get('mint_authority_revoked', False),
+                'freeze_authority_revoked': safety_check.get('freeze_authority_revoked', False)
+            },
+            'social_check': {
+                'social_score': social_score,
+                'twitter_followers': social_check.get('twitter_followers', 0),
+                'twitter_engagement': social_check.get('twitter_engagement', 0),
+                'telegram_members': social_check.get('telegram_members', 0)
+            },
+            'prediction': {
+                'min_target_mc': min_target_mc,
+                'max_target_mc': max_target_mc,
+                'confidence_score': confidence_score,
+                'risk_level': risk_level,
+                'social_impact': prediction.get('social_impact', 0),
+                'vol_impact': prediction.get('vol_impact', 0)
+            }
+        }
+        
+        return jsonify(analysis_result)
+    except Exception as e:
+        logger.error(f"Error analyzing signal: {e}", exc_info=True)
+        return jsonify({
+            'success': False,
+            'error': f"Error analyzing signal: {str(e)}"
+        })
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

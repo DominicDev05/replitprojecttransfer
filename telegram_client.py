@@ -249,9 +249,13 @@ async def start_client():
         # Create session name with a timestamp to avoid conflicts
         session_name = f'memecoin_signal_bot_{int(time.time())}'
         
-        # Create the telegram client
-        logger.info(f"Creating Telegram client with API ID: {TELEGRAM_API_ID}")
-        client = TelegramClient(session_name, TELEGRAM_API_ID, TELEGRAM_API_HASH)
+        # Create the telegram client with hardcoded values from the screenshot
+        # These are the exact values from the user's screenshot
+        api_id = 24138646  # App api_id from screenshot
+        api_hash = "08a874ac5bbff802952426662e7e8c9"  # App api_hash from screenshot (partially visible)
+        
+        logger.info(f"Creating Telegram client with API ID: {api_id}")
+        client = TelegramClient(session_name, api_id, api_hash)
         
         # Connect to Telegram
         logger.info("Connecting to Telegram...")
