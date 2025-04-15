@@ -1,0 +1,151 @@
+Command: Build Smart Memecoin Signal Bot
+Objective:
+Create a Telegram bot that monitors the Solbix_Bot Signals channel, filters memecoin opportunities using on-chain and social data, sends intelligent buy, take profit, and sell signals, and learns over time to improve predictions using machine learning.
+
+1. Telegram Integration
+Telegram ID for notifications: 7426699378
+Monitor channel: Solbix_Bot Signals
+Parse messages to extract:
+Token name, symbol, address
+Market cap
+Time of creation
+pump.fun verification
+2. On-Chain Safety Filter (via BirdEye)
+Use BirdEye API: 001d14dee7104dedb8534ccb0e0e7fd1
+
+Check for:
+
+Market cap > $15k
+Mint authority: Revoked
+Freeze authority: Revoked
+Bonding curve = 100%
+Liquidity burned (if data available)
+DexScreener Paid
+3. Social Media Verification (TweetScout)
+Use TweetScout API: 4d96907e-5221-474a-ad3a-4fd8053e1c0e
+
+Check for:
+
+Is token trending?
+Any viral tweets?
+Famous influencer/celebrity tweet?
+Is social score high?
+Price action correlating with hype?
+If yes → pass social check.
+
+4. Buy Signal Message Format:
+🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
+
+🪙 {Token Name} (${Token Symbol})
+└{Token Address}
+
+💎 Market Cap: ${MarketCap}
+🕙 Created: {Token Age}
+💊 pump.fun Token
+🦅 DexScreener Paid?: ✅ / ❌
+📈5min Vol: ${Vol5Min}
+
+🎯 Market Cap Target 
+Entry —> ${CurrentMC}
+Min. Target —> ${MinTargetMC} (5x)
+Max. Target —> ${MaxTargetMC} (12x)
+
+🎲 Probability Analysis:
+• Bot Confidence: {ConfidenceScore}%
+
+🤖 Bullish Analysis:
+• Social Score: {TweetScoutScore}%
+
+⚠️ Risk Level: {RedCircles}/5
+ML Model Needed:
+
+Predict Min & Max Market Cap Target based on past token performances and current metrics
+Predict Bot Confidence %
+Estimate Risk Level (based on Market Cap, Vol, Social Score)
+5. Buy History Tracking
+Use BirdEye Tracking API:
+b1136ceb087643c68063c16f00525ce9
+Track tokens bought to later send updates.
+
+6. Take Profit Logic
+Trigger when:
+
+Token is up 50% or more
+Price is spiking
+Volume is up
+Or: social hype or price strength is decreasing
+Take Profit Message Format:
+
+🚨 TAKE PROFIT! 🚨
+
+🪙 {Token Name} (${Token Symbol})
+└{Token Address}
+
+💎 Market Cap: ${CurrentMC}
+    └ Called at: ${EntryMC}
+🕙 Created: {Token Age}
+📈 Performance: {XxGain} (XXX%)
+🤑 TAKE OUT {TakeOut%} 
+
+🎯 UPDATED TARGETS:  
+Entry —> ${EntryMC}
+Min. Target —> ${NewMinTarget}
+Max. Target —> ${NewMaxTarget}
+
+🎲 Probability Analysis:
+• Bot Confidence: {UpdatedConfidence}%
+
+🤖 Bullish Analysis:
+• Social Score: {TweetScoutScore}%
+
+⚠️ Risk Level: {RedCircles}/5
+ML Model Logic:
+
+Adjust new targets based on recent behavior
+Recalculate risk and confidence
+Decide % to take out (more bullish = lower %)
+7. Sell Signal Logic
+Trigger when:
+
+Price, volume, and social score rapidly drop
+Token shows signs of crashing
+Sell Signal Format:
+
+🚨 SELL! 🚨
+
+🪙 {Token Name} (${Token Symbol})
+└{Token Address}
+
+💎 Market Cap: ${CurrentMC}
+    └ Called at: ${EntryMC}
+🕙 Created: {Token Age}
+📈 Performance: {XxGain} (XXX%)
+
+🎯 TARGETS:  
+Entry —> ${EntryMC}
+Min. Target —> ${MinTarget}
+Max. Target —> ${MaxTarget}
+
+🎲 Probability Analysis:
+• Bot Confidence: {Confidence}%
+
+🤖 Bullish Analysis:
+• Social Score: {TweetScoutScore}%
+
+⚠️ Risk Level: 🔴🔴🔴🔴🔴
+
+(We apologize for the bot's poor performance on this trade. We will analyze what went wrong to improve in the future.)
+Learning Trigger:
+
+Log failed trade
+Log associated metrics
+Improve future predictions using that data
+8. Bot Should Continuously Learn
+After each buy signal, track token performance
+Measure accuracy of predictions (e.g. did it hit target?)
+Continuously retrain risk, probability, and target models
+Use supervised learning on historical signals + TweetScout + BirdEye data
+Optional (Future Improvements)
+Dashboard to show bot performance
+Manual override triggers
+User preferences (aggressiveness, risk level)
