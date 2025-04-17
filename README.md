@@ -1,126 +1,116 @@
-# Memecoin Signal Bot
+# Solana Memecoin Signal Bot
 
-A Telegram bot that monitors the Solbix channel for high-quality memecoin signals.
+A robust crypto trading intelligence system that discovers, verifies, and generates trading signals for Solana memecoins. The platform uses a multi-stage pipeline to identify promising tokens and provide timely buy/sell recommendations.
 
-## Features
+## Overview
 
-- 🤖 **Real-time Signal Monitoring**: Forward Solbix signals to your bot for instant analysis
-- 🔍 **Advanced Filtering Algorithm**: Only sends signals for tokens that meet strict quality criteria
-- 📊 **Multi-factor Analysis**: Considers market cap, volume, social presence, risk level, and more
-- 🚀 **Optimized Entry/Exit**: Buy signals, take profit alerts (100% gain), and sell signals (-0.5%/min price drop)
-- 🔄 **24/7 Operation**: Automatic restart and error recovery for continuous operation
+This system autonomously discovers new Solana tokens through on-chain data, applies multi-stage verification (security checks and social metrics analysis), and generates optimized trading signals. The process follows a well-defined pipeline:
 
-## Signal Quality Criteria
+1. **Token Discovery**: Finding new Solana tokens via multiple data sources
+2. **Verification**: Security analysis and social metrics evaluation
+3. **Signal Generation**: Creating buy, take profit, and sell signals
 
-The bot filters tokens based on these criteria:
+## Key Features
 
-- Market cap: $70k-11M
-- 5-min volume: 10k+
-- Top holder: ≤35%
-- Risk level: ≤2 (on a scale of 1-5)
-- Confidence score: ≥70%
-- Social score: ≥50
-- Liquidity: Must be burned
-- Mint function: Must be disabled
+- **Resilient Discovery**: Uses multiple data sources (BirdEye, DexScreener, Jupiter) with automatic fallback mechanisms
+- **API Health Monitoring**: Real-time monitoring of API availability with caching for continuity during outages
+- **Multi-stage Pipeline**: Comprehensive discovery → verification → signals process
+- **Database Integration**: PostgreSQL database for token storage and tracking
+- **Web Dashboard**: Monitor discovery status, signals, and API health
 
-Based on historical analysis, these filters achieve a **100% success rate** on the tokens that pass all criteria, compared to 86.4% baseline success rate without filtering.
+## Architecture
+
+The system is built with a modular architecture allowing for easy maintenance and extensibility:
+
+### Core Components
+
+- **Discovery Module**: Finds new tokens via multiple sources with resilient fallback
+- **Verification Module**: Assesses token security and social metrics
+- **Signal Generation**: Creates and manages trading signals
+- **API Cache & Health Monitor**: Ensures continuity during API outages
+- **Web Dashboard**: User interface for monitoring and control
+
+### Data Sources
+
+The system can use multiple data sources with automatic fallback:
+
+| Source | Type of Data | Status |
+|--------|--------------|--------|
+| BirdEye | Token data, security checks | Primary (when available) |
+| DexScreener | Trading pairs, price data | Secondary |
+| Jupiter | On-chain swap data | Tertiary |
+
+### Data Flow
+
+1. **Discovery Pipeline**:
+   - Checks API availability and selects best source
+   - Retrieves new token data
+   - Applies initial filtering
+   - Caches results for resilience
+   - Saves to database
+
+2. **Verification Pipeline**:
+   - Security checks (mint status, liquidity, etc.)
+   - Social metrics evaluation
+   - Risk scoring
+   - Status update in database
+
+3. **Signal Generation**:
+   - Monitors verified tokens
+   - Generates buy signals based on criteria
+   - Tracks active positions
+   - Creates take-profit and sell signals
+
+## Technology Stack
+
+- **Backend**: Python, Flask
+- **Database**: PostgreSQL
+- **APIs**: BirdEye, DexScreener, Jupiter
+- **Frontend**: Bootstrap, Chart.js
+- **Automation**: Scheduled tasks, continuous monitoring
+
+## Resilience Features
+
+The system has been built with resilience as a primary concern:
+
+- **API Caching**: Reduces API calls and provides continuity during outages
+- **Health Monitoring**: Real-time monitoring of external services
+- **Automatic Fallback**: Seamlessly switches between data sources
+- **Error Recovery**: Handles and recovers from various failure scenarios
+
+## Installation & Setup
+
+1. Clone the repository
+2. Install dependencies: `pip install -r requirements.txt`
+3. Set up environment variables:
+   ```
+   BIRDEYE_API_KEY=your_key_here
+   DATABASE_URL=postgresql://user:pass@localhost/db_name
+   TELEGRAM_BOT_TOKEN=your_bot_token (optional)
+   ```
+4. Initialize the database: `flask db upgrade`
+5. Start the application: `python main.py`
 
 ## Usage
 
-### Option 1: Bot Direct Messages (Recommended)
+### Web Dashboard
 
-1. Start the bot listener: `python bot_listener.py`
-2. Find your bot on Telegram (by name or link)
-3. Forward Solbix signals directly to your bot
-4. The bot will analyze them and send filtered buy signals if criteria are met
+- **Home**: Overview of the system status
+- **Dashboard**: Token data and signals
+- **API Health**: Monitor external API status
+- **Market Trends**: Visualize market data
+- **Analysis**: View performance insights
 
-**Commands:**
-- `/start` - Start the bot
-- `/help` - Show help message
-- `/status` - Check bot status
+### Command Line
 
-### Option 2: System Service (24/7 Operation)
+- Run discovery: `python run_discovery.py --source dexscreener`
+- Verify tokens: `python token_verification.py --limit 10`
+- Generate signals: `python generate_signals.py`
 
-For Ubuntu/Debian systems:
+## Contributing
 
-1. Copy `memecoin_signal_bot.service` to `/etc/systemd/system/`
-2. Edit it to add your bot token and adjust paths
-3. Enable and start the service:
-   ```
-   sudo systemctl enable memecoin_signal_bot
-   sudo systemctl start memecoin_signal_bot
-   ```
-4. Check status: `sudo systemctl status memecoin_signal_bot`
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-## Environment Variables
+## License
 
-The bot uses these environment variables:
-
-```
-TELEGRAM_API_ID=24136646
-TELEGRAM_API_HASH=d8a0f4ac5b4980025952a2e85c7e8c9f
-TELEGRAM_BOT_TOKEN=<your_bot_token>
-TELEGRAM_CHAT_ID=<your_chat_id>
-```
-
-### Setting Up Environment Variables
-
-#### Linux/Mac
-```bash
-export TELEGRAM_API_ID=24136646
-export TELEGRAM_API_HASH=d8a0f4ac5b4980025952a2e85c7e8c9f
-export TELEGRAM_BOT_TOKEN=your_bot_token
-export TELEGRAM_CHAT_ID=your_chat_id
-```
-
-#### Windows Command Prompt
-```cmd
-set TELEGRAM_API_ID=24136646
-set TELEGRAM_API_HASH=d8a0f4ac5b4980025952a2e85c7e8c9f
-set TELEGRAM_BOT_TOKEN=your_bot_token
-set TELEGRAM_CHAT_ID=your_chat_id
-```
-
-#### Windows PowerShell
-```powershell
-$env:TELEGRAM_API_ID="24136646"
-$env:TELEGRAM_API_HASH="d8a0f4ac5b4980025952a2e85c7e8c9f"
-$env:TELEGRAM_BOT_TOKEN="your_bot_token"
-$env:TELEGRAM_CHAT_ID="your_chat_id"
-```
-
-For permanent storage, you can add these variables to your `.env` file:
-```
-TELEGRAM_API_ID=24136646
-TELEGRAM_API_HASH=d8a0f4ac5b4980025952a2e85c7e8c9f
-TELEGRAM_BOT_TOKEN=your_bot_token
-TELEGRAM_CHAT_ID=your_chat_id
-```
-
-## Test Scripts
-
-- `python test_specific_token.py` - Test basic signal generation
-- `python test_specific_token.py --listener` - Test the bot listener mode
-- `python test_telegram_connection.py` - Test Telegram connectivity
-
-## Project Structure
-
-- `bot_listener.py` - Main bot script for handling direct messages/forwards
-- `simplified_telegram_bot.py` - Message formatting and sending
-- `message_parser.py` - Signal message parsing
-- `test_specific_token.py` - Test scripts
-- `memecoin_signal_bot.service` - Systemd service file for 24/7 operation
-
-## Why Use This Bot?
-
-The Solbix Signals channel provides valuable crypto signals, but there's no way to filter them for quality. This bot:
-
-1. Applies extensive backtested filtering to eliminate low-quality tokens
-2. Increases success rate from 86.4% to 100% on passed tokens
-3. Increases average ROI from 295.47% to 381.70%
-4. Automatically handles the full signal cycle (buy, take profit, sell)
-5. Saves you from manually monitoring the channel 24/7
-
-## Notes
-
-This is a bot for analyzing signal messages, not a fully automated trading bot. It helps identify high-quality opportunities, but the actual trading decisions should be made by you.
+This project is licensed under the MIT License - see the LICENSE file for details.

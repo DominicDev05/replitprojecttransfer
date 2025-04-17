@@ -99,16 +99,78 @@ def get_discovery_runs():
         'error_message': run.error_message
     } for run in runs])
 
+@app.route('/api-health')
+def api_health_dashboard():
+    """Show API health dashboard"""
+    return render_template('api_health.html')
+
+@app.route('/api/api-health')
+def get_api_health():
+    """Get API health status data"""
+    try:
+        from api_cache import api_cache
+        
+        # Get health monitor data
+        health_data = api_cache.health_monitor.api_health
+        
+        # Get historical health data
+        history = []
+        try:
+            import os
+            import json
+            from datetime import datetime, timedelta
+            
+            # Look for historical data in cache directory
+            cache_dir = 'api_cache'
+            history_file = os.path.join(cache_dir, 'health_history.json')
+            
+            if os.path.exists(history_file):
+                with open(history_file, 'r') as f:
+                    history = json.load(f)
+            
+            # Limit to last 20 entries
+            history = history[-20:]
+        except Exception as e:
+            logger.error(f"Error loading health history: {e}")
+        
+        return jsonify({
+            'birdeye': health_data.get('birdeye', {}),
+            'dexscreener': health_data.get('dexscreener', {}),
+            'jupiter': health_data.get('jupiter', {}),
+            'history': history
+        })
+    except ImportError:
+        # API cache not available
+        return jsonify({
+            'birdeye': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
+            'dexscreener': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
+            'jupiter': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
+            'history': []
+        })
+
 @app.route('/api/discover', methods=['POST'])
 def start_discovery():
     """Trigger token discovery process"""
-    from dexscreener_discovery import TokenDiscovery
+    from enhanced_resilient_discovery import EnhancedTokenDiscovery
     import asyncio
     from db_integration import start_discovery_run, save_tokens, complete_discovery_run
     
     try:
         data = request.json or {}
-        source = data.get('source', 'dexscreener')
+        source = data.get('source')
+        
+        # If no source specified, use the best available based on health status
+        if not source:
+            try:
+                from api_cache import api_cache
+                preferred_apis = api_cache.get_preferred_api_order()
+                if preferred_apis:
+                    source = preferred_apis[0]  # Use highest priority API
+                    logger.info(f"Auto-selected {source} as discovery source based on health status")
+                else:
+                    source = 'dexscreener'  # Default if no health data
+            except ImportError:
+                source = 'dexscreener'  # Default if api_cache not available
         
         # Start discovery in a separate thread
         def run_discovery():
@@ -117,8 +179,8 @@ def start_discovery():
                 discovery_run = start_discovery_run(source)
                 run_id = discovery_run.id if discovery_run else None
                 
-                # Run discovery
-                discovery = TokenDiscovery()
+                # Run discovery with enhanced resilient discovery
+                discovery = EnhancedTokenDiscovery()
                 tokens = asyncio.run(discovery.discover_tokens())
                 
                 if tokens:
@@ -151,6 +213,42 @@ def start_discovery():
         return jsonify({
             'success': False,
             'error': str(e)
+        })
+
+@app.route('/api/clear-cache', methods=['POST'])
+def clear_api_cache():
+    """Clear API cache"""
+    try:
+        from api_cache import api_cache
+        api_cache.clear_cache()
+        return jsonify({
+            'success': True,
+            'message': "API cache cleared successfully"
+        })
+    except ImportError:
+        return jsonify({
+            'success': False,
+            'error': "API cache module not available"
+        })
+
+@app.route('/api/force-health-check', methods=['POST'])
+def force_health_check():
+    """Force API health check"""
+    try:
+        import asyncio
+        from api_cache import api_cache
+        
+        # Run health checks immediately
+        asyncio.run(api_cache.health_monitor._check_all_apis())
+        
+        return jsonify({
+            'success': True,
+            'message': "API health check completed"
+        })
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f"Error running health check: {str(e)}"
         })
 
 @app.route('/market-trends')
