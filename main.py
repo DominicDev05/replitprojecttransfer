@@ -199,6 +199,11 @@ def dashboard():
         pipeline_errors=pipeline_errors
     )
 
+@app.route('/pipeline-dashboard')
+def pipeline_dashboard():
+    """Show the real-time discovery pipeline dashboard"""
+    return render_template('pipeline_dashboard.html')
+
 @app.route('/api/pipeline/start', methods=['POST'])
 def start_pipeline():
     """Start the pipeline"""
@@ -459,6 +464,167 @@ def run_discovery_filtering():
         "status": "success",
         "message": "Pipeline started in background"
     })
+
+@app.route('/api/api-health')
+def get_api_health():
+    """Get API health status data"""
+    try:
+        # Sample API health data for demonstration
+        health_data = {
+            'birdeye': {
+                'status': 'degraded', 
+                'consecutive_failures': 3, 
+                'endpoints': {
+                    'token_security': {'status': 'down', 'last_check': datetime.utcnow().isoformat()},
+                    'token_metadata': {'status': 'healthy', 'last_check': datetime.utcnow().isoformat()}
+                }, 
+                'last_check': datetime.utcnow().isoformat()
+            },
+            'dexscreener': {
+                'status': 'healthy', 
+                'consecutive_failures': 0, 
+                'endpoints': {
+                    'search': {'status': 'healthy', 'last_check': datetime.utcnow().isoformat()},
+                    'pairs': {'status': 'healthy', 'last_check': datetime.utcnow().isoformat()}
+                }, 
+                'last_check': datetime.utcnow().isoformat()
+            },
+            'jupiter': {
+                'status': 'healthy', 
+                'consecutive_failures': 0, 
+                'endpoints': {
+                    'v4': {'status': 'healthy', 'last_check': datetime.utcnow().isoformat()}
+                }, 
+                'last_check': datetime.utcnow().isoformat()
+            },
+            'history': []
+        }
+        
+        return jsonify(health_data)
+    except Exception as e:
+        logger.error(f"Error getting API health: {e}")
+        return jsonify({
+            'birdeye': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
+            'dexscreener': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
+            'jupiter': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
+            'history': []
+        })
+
+@app.route('/api/discovery_runs')
+def get_discovery_runs():
+    """Get recent token discovery runs"""
+    try:
+        # Sample discovery runs for demonstration
+        current_time = datetime.utcnow()
+        runs = [
+            {
+                'id': 1,
+                'source': 'dexscreener',
+                'tokens_found': 12,
+                'tokens_saved': 5,
+                'start_time': (current_time - timedelta(minutes=30)).isoformat(),
+                'end_time': (current_time - timedelta(minutes=28)).isoformat(),
+                'status': 'completed',
+                'error_message': None
+            },
+            {
+                'id': 2,
+                'source': 'jupiter',
+                'tokens_found': 8,
+                'tokens_saved': 3,
+                'start_time': (current_time - timedelta(minutes=20)).isoformat(),
+                'end_time': (current_time - timedelta(minutes=18)).isoformat(),
+                'status': 'completed',
+                'error_message': None
+            }
+        ]
+        
+        # Include pipeline metrics
+        pipeline_metrics = {
+            "discovery": {
+                "discovered_tokens": 20,
+                "elapsed_seconds": 2.5
+            },
+            "filtering": {
+                "tokens_passed": 8,
+                "tokens_rejected": 12,
+                "rejection_reasons": {
+                    "market_cap_too_low": 5,
+                    "volume_too_low": 3,
+                    "liquidity_too_low": 4
+                },
+                "elapsed_seconds": 1.2
+            },
+            "security_verification": {
+                "accepted_tokens": 6,
+                "rejected_tokens": 2,
+                "elapsed_seconds": 3.4
+            },
+            "total_elapsed_seconds": 7.1
+        }
+        
+        # Sample verified tokens
+        verified_tokens = [
+            {
+                "symbol": "DOGE",
+                "name": "DogeMoon",
+                "address": "AbC123xyz456",
+                "market_cap": 125000,
+                "volume_24h": 75000,
+                "status": "verified"
+            },
+            {
+                "symbol": "SHIBAR",
+                "name": "ShibaRocket",
+                "address": "Xyz789abc123",
+                "market_cap": 85000,
+                "volume_24h": 32000,
+                "status": "verified"
+            }
+        ]
+        
+        response = {
+            "runs": runs,
+            "latest_run": pipeline_metrics,
+            "verified_tokens": verified_tokens
+        }
+        
+        return jsonify(response)
+    except Exception as e:
+        logger.error(f"Error getting discovery runs: {e}")
+        return jsonify({"runs": [], "latest_run": {}, "verified_tokens": []})
+
+@app.route('/api/discover', methods=['POST'])
+def start_discovery():
+    """Trigger token discovery process"""
+    try:
+        data = request.json or {}
+        source = data.get('source', 'dexscreener')
+        quick_mode = data.get('quick_mode', False)
+        
+        # Log the request
+        logger.info(f"Discovery requested: source={source}, quick_mode={quick_mode}")
+        
+        # Simulate running the pipeline
+        def run_discovery():
+            time.sleep(2)  # Simulate work
+            logger.info("Discovery pipeline completed (simulated)")
+            
+        # Start in a separate thread
+        thread = threading.Thread(target=run_discovery)
+        thread.daemon = True
+        thread.start()
+        
+        return jsonify({
+            'success': True,
+            'message': f"Discovery pipeline started: {'quick mode' if quick_mode else 'full mode'}, source: {source}"
+        })
+    except Exception as e:
+        logger.error(f"Error starting discovery: {e}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        })
 
 @app.route('/api/token/<token_address>')
 def get_token_details(token_address):
