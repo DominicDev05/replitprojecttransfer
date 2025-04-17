@@ -33,34 +33,11 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # Initialize the app with the extension
 db.init_app(app)
 
-# Define database models
-class Token(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(200), nullable=False)
-    symbol = db.Column(db.String(50), nullable=False)
-    address = db.Column(db.String(200), unique=True, nullable=False)
-    market_cap = db.Column(db.Float, nullable=True)
-    created_at = db.Column(db.DateTime, nullable=True)
-    is_pump_fun = db.Column(db.Boolean, default=False)
-    is_dex_screener_paid = db.Column(db.Boolean, default=False)
-    vol_5min = db.Column(db.Float, nullable=True)
-    min_target_mc = db.Column(db.Float, nullable=True)
-    max_target_mc = db.Column(db.Float, nullable=True)
-    confidence_score = db.Column(db.Float, nullable=True)
-    social_score = db.Column(db.Float, nullable=True)
-    risk_level = db.Column(db.Integer, nullable=True)
-    signal_date = db.Column(db.DateTime, nullable=True)
-    status = db.Column(db.String(50), default="buy")  # buy, take_profit, sell
+# Import models from models.py
+# The model classes will be imported when creating tables with db.create_all()
 
-class SignalHistory(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    token_id = db.Column(db.Integer, db.ForeignKey('token.id'), nullable=False)
-    signal_type = db.Column(db.String(50), nullable=False)  # buy, take_profit, sell
-    market_cap = db.Column(db.Float, nullable=True)
-    timestamp = db.Column(db.DateTime, nullable=False)
-    performance = db.Column(db.Float, nullable=True)  # Gain percentage
-    confidence_score = db.Column(db.Float, nullable=True)
-    social_score = db.Column(db.Float, nullable=True)
+# Import models
+from models import Token, TradingSignal, DiscoveryRun
 
 # Create database tables
 with app.app_context():
@@ -99,32 +76,82 @@ def dashboard():
 
 @app.route('/api/tokens')
 def get_tokens():
-    tokens = Token.query.all()
-    return jsonify([{
-        'id': token.id,
-        'name': token.name,
-        'symbol': token.symbol,
-        'address': token.address,
-        'market_cap': token.market_cap,
-        'created_at': token.created_at,
-        'is_pump_fun': token.is_pump_fun,
-        'is_dex_screener_paid': token.is_dex_screener_paid,
-        'status': token.status
-    } for token in tokens])
+    tokens = Token.query.order_by(Token.discovery_time.desc()).all()
+    return jsonify([token.to_dict() for token in tokens])
 
 @app.route('/api/signals')
 def get_signals():
-    signals = SignalHistory.query.all()
+    signals = TradingSignal.query.order_by(TradingSignal.created_at.desc()).all()
+    return jsonify([signal.to_dict() for signal in signals])
+
+@app.route('/api/discovery_runs')
+def get_discovery_runs():
+    """Get recent token discovery runs"""
+    runs = DiscoveryRun.query.order_by(DiscoveryRun.start_time.desc()).limit(20).all()
     return jsonify([{
-        'id': signal.id,
-        'token_id': signal.token_id,
-        'signal_type': signal.signal_type,
-        'market_cap': signal.market_cap,
-        'timestamp': signal.timestamp,
-        'performance': signal.performance,
-        'confidence_score': signal.confidence_score,
-        'social_score': signal.social_score
-    } for signal in signals])
+        'id': run.id,
+        'source': run.source,
+        'tokens_found': run.tokens_found,
+        'tokens_saved': run.tokens_saved,
+        'start_time': run.start_time.isoformat() if run.start_time else None,
+        'end_time': run.end_time.isoformat() if run.end_time else None,
+        'status': run.status,
+        'error_message': run.error_message
+    } for run in runs])
+
+@app.route('/api/discover', methods=['POST'])
+def start_discovery():
+    """Trigger token discovery process"""
+    from dexscreener_discovery import TokenDiscovery
+    import asyncio
+    from db_integration import start_discovery_run, save_tokens, complete_discovery_run
+    
+    try:
+        data = request.json or {}
+        source = data.get('source', 'dexscreener')
+        
+        # Start discovery in a separate thread
+        def run_discovery():
+            try:
+                # Start a discovery run
+                discovery_run = start_discovery_run(source)
+                run_id = discovery_run.id if discovery_run else None
+                
+                # Run discovery
+                discovery = TokenDiscovery()
+                tokens = asyncio.run(discovery.discover_tokens())
+                
+                if tokens:
+                    # Save tokens to database
+                    saved_count = save_tokens(tokens, source)
+                    
+                    # Complete the discovery run
+                    if run_id:
+                        complete_discovery_run(run_id, len(tokens), saved_count)
+                else:
+                    if run_id:
+                        complete_discovery_run(run_id, 0, 0, "No tokens found")
+            except Exception as e:
+                logger.error(f"Error in discovery process: {e}")
+                if run_id:
+                    complete_discovery_run(run_id, 0, 0, str(e))
+        
+        # Start discovery in separate thread
+        import threading
+        discovery_thread = threading.Thread(target=run_discovery)
+        discovery_thread.daemon = True
+        discovery_thread.start()
+        
+        return jsonify({
+            'success': True,
+            'message': f"Discovery process started with source: {source}"
+        })
+    except Exception as e:
+        logger.error(f"Error starting discovery: {e}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        })
 
 @app.route('/market-trends')
 def market_trends():

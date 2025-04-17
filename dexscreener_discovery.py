@@ -315,7 +315,40 @@ async def main():
     discovery = TokenDiscovery()
     
     try:
-        # Discover tokens
+        from app import app
+        from db_integration import start_discovery_run, save_tokens, complete_discovery_run
+        
+        # Start a discovery run for tracking
+        with app.app_context():
+            # Start discovery run
+            discovery_run = start_discovery_run("dexscreener")
+            run_id = discovery_run.id if discovery_run else None
+            
+            # Discover tokens
+            tokens = await discovery.discover_tokens()
+            
+            if tokens:
+                # Save to database
+                saved_count = save_tokens(tokens, "dexscreener")
+                
+                # Write results to file for backup
+                with open('discovered_tokens_dexscreener.json', 'w') as f:
+                    json.dump(tokens, f, indent=2)
+                
+                print(f"Discovery complete. Found {len(tokens)} new tokens.")
+                print(f"Saved {saved_count} tokens to database.")
+                print(f"Results also written to discovered_tokens_dexscreener.json")
+                
+                # Complete the discovery run
+                if run_id:
+                    complete_discovery_run(run_id, len(tokens), saved_count)
+            else:
+                logger.warning("No tokens discovered.")
+                if run_id:
+                    complete_discovery_run(run_id, 0, 0, "No tokens found")
+    except ImportError:
+        # Database integration not available, save to file only
+        logger.warning("Database integration not available. Saving to file only.")
         tokens = await discovery.discover_tokens()
         
         if tokens:
