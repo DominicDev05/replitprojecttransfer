@@ -35,6 +35,37 @@ def initialize_system():
         with open('generated_signals.log', 'w') as f:
             f.write("# Signal Log Started at {}\n".format(datetime.now()))
     
+    # Start the bot monitoring in a background thread
+    def start_monitor_in_background():
+        import subprocess
+        import threading
+        
+        def run_monitoring():
+            logger.info("Starting Solbix monitor in background...")
+            try:
+                # Check if bot is already running
+                if os.path.exists('bot_process.pid'):
+                    logger.info("Bot already running according to PID file")
+                    return
+                
+                # Start the bot with control script
+                command = ["python", "bot_control.py", "start", "--mode", "real"]
+                subprocess.run(command)
+                logger.info("Solbix monitor started successfully")
+            except Exception as e:
+                logger.error(f"Error starting Solbix monitor: {e}")
+        
+        # Start in a separate thread to avoid blocking the web server
+        monitor_thread = threading.Thread(target=run_monitoring)
+        monitor_thread.daemon = True  # Thread will exit when main thread exits
+        monitor_thread.start()
+    
+    # Start the monitor after a short delay (to allow web app to initialize)
+    import threading
+    startup_timer = threading.Timer(10.0, start_monitor_in_background)
+    startup_timer.daemon = True
+    startup_timer.start()
+    
     logger.info("System initialized")
     return True
 
