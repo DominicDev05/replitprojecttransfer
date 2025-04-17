@@ -20,7 +20,7 @@ logging.basicConfig(
 logger = logging.getLogger('test_birdeye_api')
 
 # API Config
-BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY', '5c7065736ea347cc930b7e5918384782')
+BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY')
 
 # Test different base URLs to find the correct one
 API_URLS = [
