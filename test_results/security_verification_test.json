@@ -4,13 +4,14 @@
     "symbol": "wSOL",
     "verification_result": {
       "passed": false,
-      "safety_score": 0,
+      "safety_score": 50,
       "mint_disabled": false,
       "liquidity_locked": false,
       "issues": [
-        "Verification error: BirdEye API error: 404"
+        "Mint function is enabled - supply can be increased",
+        "Warning: BirdEye API check failed - BirdEye API error: 404"
       ],
-      "elapsed_seconds": 0.24072980880737305
+      "elapsed_seconds": 0.7117118835449219
     }
   },
   "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
@@ -18,13 +19,13 @@
     "symbol": "USDC",
     "verification_result": {
       "passed": false,
-      "safety_score": 0,
-      "mint_disabled": false,
+      "safety_score": 50,
+      "mint_disabled": true,
       "liquidity_locked": false,
       "issues": [
-        "Verification error: BirdEye API error: 404"
+        "Warning: BirdEye API check failed - BirdEye API error: 404"
       ],
-      "elapsed_seconds": 0.20406556129455566
+      "elapsed_seconds": 0.7053725719451904
     }
   },
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
@@ -32,13 +33,13 @@
     "symbol": "BONK",
     "verification_result": {
       "passed": false,
-      "safety_score": 0,
-      "mint_disabled": false,
+      "safety_score": 50,
+      "mint_disabled": true,
       "liquidity_locked": false,
       "issues": [
-        "Verification error: BirdEye API error: 404"
+        "Warning: BirdEye API check failed - BirdEye API error: 404"
       ],
-      "elapsed_seconds": 0.21378731727600098
+      "elapsed_seconds": 0.7073221206665039
     }
   },
   "TestBadToken123456789": {
@@ -46,13 +47,14 @@
     "symbol": "TBT",
     "verification_result": {
       "passed": false,
-      "safety_score": 0,
+      "safety_score": 50,
       "mint_disabled": false,
       "liquidity_locked": false,
       "issues": [
-        "Verification error: BirdEye API error: 404"
+        "Mint function is enabled - supply can be increased",
+        "Warning: BirdEye API check failed - BirdEye API error: 404"
       ],
-      "elapsed_seconds": 0.2213594913482666
+      "elapsed_seconds": 0.7140405178070068
     }
   }
 }
