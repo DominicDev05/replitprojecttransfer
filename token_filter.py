@@ -99,13 +99,31 @@ def filter_tokens(tokens: List[Dict[str, Any]], criteria: Dict[str, Any] = None)
         
         # Age check
         if 'creation_time' in token or 'created_at' in token:
-            creation_time_str = token.get('creation_time') or token.get('created_at')
+            creation_time_value = token.get('creation_time') or token.get('created_at')
             try:
-                # Handle different format strings and timezone info
-                if 'Z' in creation_time_str:
-                    creation_time = datetime.fromisoformat(creation_time_str.replace('Z', '+00:00'))
+                # Handle different timestamp formats:
+                # 1. ISO 8601 string format (2025-01-01T00:00:00.000Z or 2025-01-01T00:00:00)
+                # 2. Unix timestamp in milliseconds (integer)
+                # 3. Unix timestamp in seconds (float)
+                
+                if isinstance(creation_time_value, str):
+                    # String timestamp - ISO format
+                    if 'Z' in creation_time_value:
+                        creation_time = datetime.fromisoformat(creation_time_value.replace('Z', '+00:00'))
+                    else:
+                        creation_time = datetime.fromisoformat(creation_time_value)
+                elif isinstance(creation_time_value, (int, float)):
+                    # Numeric timestamp - convert from milliseconds to datetime
+                    if creation_time_value > 10000000000:  # Large value indicates milliseconds
+                        creation_time = datetime.fromtimestamp(creation_time_value / 1000.0)
+                    else:  # Seconds
+                        creation_time = datetime.fromtimestamp(creation_time_value)
                 else:
-                    creation_time = datetime.fromisoformat(creation_time_str)
+                    # Unknown format
+                    logger.warning(f"Unknown timestamp format for {token.get('symbol', 'Unknown')}: {type(creation_time_value)}")
+                    filter_stats["rejection_reasons"]["missing_data"] += 1
+                    filter_stats["rejected_tokens"] += 1
+                    continue
                 
                 age_hours = (datetime.utcnow() - creation_time).total_seconds() / 3600
                 if age_hours > criteria['max_age_hours']:
@@ -113,6 +131,10 @@ def filter_tokens(tokens: List[Dict[str, Any]], criteria: Dict[str, Any] = None)
                     filter_stats["rejected_tokens"] += 1
                     logger.info(f"Rejected {token.get('symbol', 'Unknown')}: age {age_hours:.1f}h > {criteria['max_age_hours']}h")
                     continue
+                
+                # Store formatted creation time for downstream use
+                token['creation_time_formatted'] = creation_time.isoformat()
+                
             except Exception as e:
                 logger.warning(f"Token age check failed: {e} for {token.get('symbol', 'Unknown')}")
                 filter_stats["rejection_reasons"]["missing_data"] += 1

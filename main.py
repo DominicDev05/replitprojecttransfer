@@ -1,8 +1,8 @@
 """
-Flask Web Application for Solana Token Discovery
+Flask Web Application for Solana Memecoin Signal Bot
 
-Provides a web interface for monitoring the Solana token discovery pipeline
-and viewing the results.
+Provides a web interface for monitoring the Solana memecoin discovery pipeline,
+viewing token details, and tracking signals.
 """
 
 import os
@@ -13,7 +13,7 @@ import threading
 import asyncio
 from datetime import datetime
 from typing import Dict, Any, List
-from flask import render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request
 
 # Configure logging
 logging.basicConfig(
@@ -22,8 +22,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("main")
 
-# Import the Flask app from api_health_server.py
-from api_health_server import app
+# Create Flask app 
+app = Flask(__name__)
+app.secret_key = os.environ.get("SESSION_SECRET", "solana-memecoin-signal-bot-secret-key")
 
 # Import token discovery and filtering modules
 try:
@@ -175,6 +176,17 @@ def run_pipeline_thread():
             time.sleep(10)  # Sleep longer after an error
     
     logger.info("Pipeline thread stopped")
+
+@app.route('/')
+def index():
+    """Root route - redirect to dashboard"""
+    return render_template(
+        'index.html',
+        pipeline_running=pipeline_running,
+        pipeline_start_time=pipeline_start_time,
+        pipeline_iterations=pipeline_iterations,
+        pipeline_errors=pipeline_errors
+    )
 
 @app.route('/dashboard')
 def dashboard():

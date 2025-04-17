@@ -3,442 +3,448 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Health Dashboard</title>
+    <title>API Health Monitor</title>
     <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {
-            background-color: var(--bs-dark);
-            color: var(--bs-light);
+            padding-top: 20px;
+            padding-bottom: 40px;
         }
-        .card {
-            background-color: var(--bs-dark-bg-subtle);
-            border: 1px solid var(--bs-border-color);
-            margin-bottom: 20px;
-        }
-        .status-badge {
-            font-size: 1rem;
-            padding: 0.5rem 1rem;
-        }
-        .status-unknown {
-            background-color: var(--bs-gray);
-        }
-        .status-healthy {
-            background-color: var(--bs-success);
-        }
-        .status-degraded {
-            background-color: var(--bs-warning);
-        }
-        .status-down {
-            background-color: var(--bs-danger);
-        }
-        .endpoint-list {
-            max-height: 200px;
-            overflow-y: auto;
-        }
-        .discovery-count {
-            font-size: 2rem;
+        .card-header {
             font-weight: bold;
         }
-        .status-icon {
-            width: 20px;
-            height: 20px;
-            display: inline-block;
-            border-radius: 50%;
-            margin-right: 5px;
+        .api-status-healthy {
+            color: var(--bs-success);
         }
-        .refreshed-at {
-            font-size: 0.8rem;
-            color: var(--bs-gray-500);
-            margin-top: 10px;
+        .api-status-degraded {
+            color: var(--bs-warning);
+        }
+        .api-status-down {
+            color: var(--bs-danger);
+        }
+        .api-status-unknown {
+            color: var(--bs-secondary);
+        }
+        .endpoint-stats {
+            font-size: 0.85rem;
+        }
+        .timeline-item {
+            border-left: 2px solid var(--bs-secondary);
+            padding-left: 20px;
+            position: relative;
+            padding-bottom: 25px;
+        }
+        .timeline-item:last-child {
+            border-left: none;
+        }
+        .timeline-item:before {
+            content: '';
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+            top: 0;
+        }
+        .timeline-item.status-healthy:before {
+            background-color: var(--bs-success);
+        }
+        .timeline-item.status-degraded:before {
+            background-color: var(--bs-warning);
+        }
+        .timeline-item.status-down:before {
+            background-color: var(--bs-danger);
+        }
+        .timeline-item.status-unknown:before {
+            background-color: var(--bs-secondary);
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/">Solana Memecoin Signal Bot</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/dashboard">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/market-trends">Market Trends</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/analysis">Analysis</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="/api-health">API Health</a>
-                    </li>
-                </ul>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>API Health Monitor</h1>
+            <div>
+                <a href="/" class="btn btn-sm btn-secondary me-2">
+                    Back to Dashboard
+                </a>
+                <button id="force-check-btn" class="btn btn-sm btn-primary">
+                    Force Health Check
+                </button>
+                <button id="clear-cache-btn" class="btn btn-sm btn-warning">
+                    Clear API Cache
+                </button>
             </div>
         </div>
-    </nav>
-
-    <div class="container mt-4">
-        <h1 class="mb-4">API Health Dashboard</h1>
         
-        <div class="row">
+        <div class="row mb-4">
             <div class="col-md-4">
-                <div class="card">
+                <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">BirdEye API</h5>
-                        <span id="birdeye-status" class="badge status-badge status-unknown">Unknown</span>
+                        <span>BirdEye API</span>
+                        <span id="birdeye-status-badge" class="badge bg-danger">DOWN</span>
                     </div>
                     <div class="card-body">
-                        <div class="endpoint-list" id="birdeye-endpoints">
-                            <div class="text-center">
-                                <div class="spinner-border text-secondary" role="status">
-                                    <span class="visually-hidden">Loading...</span>
-                                </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 id="birdeye-status" class="mb-1 api-status-down">DOWN</h5>
+                                <div id="birdeye-failures" class="small text-muted">5 consecutive failures</div>
+                            </div>
+                            <div id="birdeye-last-check" class="small text-muted text-end">
+                                Last check: 1 minute ago
                             </div>
                         </div>
-                        <div class="text-center mt-3">
-                            <div>Consecutive Failures</div>
-                            <div id="birdeye-failures" class="discovery-count">0</div>
+                        <h6 class="mb-2">Endpoints</h6>
+                        <div id="birdeye-endpoints" class="endpoint-stats">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>/api/v1/tokens</span>
+                                <span class="badge bg-danger">DOWN</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>/api/v1/pairs</span>
+                                <span class="badge bg-danger">DOWN</span>
+                            </div>
                         </div>
-                        <div id="birdeye-refreshed" class="refreshed-at text-center"></div>
                     </div>
                 </div>
             </div>
             
             <div class="col-md-4">
-                <div class="card">
+                <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">DexScreener API</h5>
-                        <span id="dexscreener-status" class="badge status-badge status-unknown">Unknown</span>
+                        <span>DexScreener API</span>
+                        <span id="dexscreener-status-badge" class="badge bg-success">HEALTHY</span>
                     </div>
                     <div class="card-body">
-                        <div class="endpoint-list" id="dexscreener-endpoints">
-                            <div class="text-center">
-                                <div class="spinner-border text-secondary" role="status">
-                                    <span class="visually-hidden">Loading...</span>
-                                </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 id="dexscreener-status" class="mb-1 api-status-healthy">HEALTHY</h5>
+                                <div id="dexscreener-failures" class="small text-muted">0 consecutive failures</div>
+                            </div>
+                            <div id="dexscreener-last-check" class="small text-muted text-end">
+                                Last check: 1 minute ago
                             </div>
                         </div>
-                        <div class="text-center mt-3">
-                            <div>Consecutive Failures</div>
-                            <div id="dexscreener-failures" class="discovery-count">0</div>
+                        <h6 class="mb-2">Endpoints</h6>
+                        <div id="dexscreener-endpoints" class="endpoint-stats">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>/search</span>
+                                <span class="badge bg-success">HEALTHY</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>/pairs</span>
+                                <span class="badge bg-success">HEALTHY</span>
+                            </div>
                         </div>
-                        <div id="dexscreener-refreshed" class="refreshed-at text-center"></div>
                     </div>
                 </div>
             </div>
             
             <div class="col-md-4">
-                <div class="card">
+                <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">Jupiter API</h5>
-                        <span id="jupiter-status" class="badge status-badge status-unknown">Unknown</span>
+                        <span>Jupiter API</span>
+                        <span id="jupiter-status-badge" class="badge bg-warning">DEGRADED</span>
                     </div>
                     <div class="card-body">
-                        <div class="endpoint-list" id="jupiter-endpoints">
-                            <div class="text-center">
-                                <div class="spinner-border text-secondary" role="status">
-                                    <span class="visually-hidden">Loading...</span>
-                                </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 id="jupiter-status" class="mb-1 api-status-degraded">DEGRADED</h5>
+                                <div id="jupiter-failures" class="small text-muted">2 consecutive failures</div>
+                            </div>
+                            <div id="jupiter-last-check" class="small text-muted text-end">
+                                Last check: 1 minute ago
                             </div>
                         </div>
-                        <div class="text-center mt-3">
-                            <div>Consecutive Failures</div>
-                            <div id="jupiter-failures" class="discovery-count">0</div>
+                        <h6 class="mb-2">Endpoints</h6>
+                        <div id="jupiter-endpoints" class="endpoint-stats">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>/quote</span>
+                                <span class="badge bg-success">HEALTHY</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>/route</span>
+                                <span class="badge bg-warning">DEGRADED</span>
+                            </div>
                         </div>
-                        <div id="jupiter-refreshed" class="refreshed-at text-center"></div>
                     </div>
                 </div>
             </div>
         </div>
         
-        <div class="row mt-4">
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header">
-                        <h5>Discovery Pipeline</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col">
-                                <div class="text-center mb-3">
-                                    <div>Recent Runs</div>
-                                    <div id="discovery-runs" class="discovery-count">0</div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="text-center mb-3">
-                                    <div>Tokens Found</div>
-                                    <div id="tokens-found" class="discovery-count">0</div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="text-center mb-3">
-                                    <div>Tokens Saved</div>
-                                    <div id="tokens-saved" class="discovery-count">0</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <table class="table table-sm table-dark">
-                            <thead>
-                                <tr>
-                                    <th>Time</th>
-                                    <th>Source</th>
-                                    <th>Tokens</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="discovery-runs-table">
-                                <tr>
-                                    <td colspan="4" class="text-center">Loading...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header">
-                        <h5>API Health History</h5>
-                    </div>
-                    <div class="card-body">
-                        <canvas id="health-chart" height="250"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="row mt-4">
+        <div class="row mb-4">
             <div class="col-md-12">
                 <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">Manual API Actions</h5>
-                    </div>
+                    <div class="card-header">API Health History</div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h6>Run Token Discovery</h6>
-                                <div class="mb-3">
-                                    <label for="discovery-source" class="form-label">Data Source</label>
-                                    <select class="form-select" id="discovery-source">
-                                        <option value="auto" selected>Auto (Best Available)</option>
-                                        <option value="dexscreener_enhanced">DexScreener Enhanced</option>
-                                        <option value="birdeye">BirdEye</option>
-                                        <option value="dexscreener">DexScreener</option>
-                                        <option value="jupiter">Jupiter</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="batch-size" class="form-label">Batch Size (Search Terms)</label>
-                                    <input type="number" class="form-control" id="batch-size" min="1" max="10" value="3">
-                                </div>
-                                <button id="run-discovery" class="btn btn-primary">Run Discovery</button>
-                                <div id="discovery-status" class="mt-2"></div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <h6>System Actions</h6>
-                                <button id="clear-cache" class="btn btn-warning">Clear API Cache</button>
-                                <button id="force-health-check" class="btn btn-info ms-2">Force Health Check</button>
-                            </div>
+                        <div id="health-history-chart" style="height: 200px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">Health Timeline</div>
+                    <div class="card-body">
+                        <div id="health-timeline">
+                            <!-- Timeline items will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">Recent Token Discovery Runs</div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Time</th>
+                                        <th>Source</th>
+                                        <th>Tokens Found</th>
+                                        <th>Status</th>
+                                        <th>Error</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="discovery-runs-table">
+                                    <!-- Discovery runs will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-end mt-3">
+                            <button id="discover-btn" class="btn btn-primary">
+                                Run Discovery
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript at the end -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // API Health Dashboard JavaScript
-        let healthChart = null;
-        const statusColors = {
-            'unknown': 'var(--bs-gray)',
-            'healthy': 'var(--bs-success)',
-            'degraded': 'var(--bs-warning)',
-            'down': 'var(--bs-danger)'
-        };
+        let healthChart;
         
-        // Update API health status
-        function updateApiHealth() {
-            fetch('/api/api-health')
+        // Button handlers
+        document.getElementById('force-check-btn').addEventListener('click', () => {
+            fetch('/api/force-health-check', { method: 'POST' })
                 .then(response => response.json())
                 .then(data => {
-                    updateApiCard('birdeye', data.birdeye);
-                    updateApiCard('dexscreener', data.dexscreener);
-                    updateApiCard('jupiter', data.jupiter);
-                    updateHealthChart(data.history);
-                })
-                .catch(error => {
-                    console.error('Error fetching API health:', error);
+                    if (data.success) {
+                        fetchApiHealth();
+                        alert('Health check completed successfully!');
+                    }
                 });
-        }
+        });
         
-        // Update discovery runs
-        function updateDiscoveryRuns() {
-            fetch('/api/discovery_runs')
+        document.getElementById('clear-cache-btn').addEventListener('click', () => {
+            fetch('/api/clear-cache', { method: 'POST' })
                 .then(response => response.json())
                 .then(data => {
-                    // Update counts
-                    document.getElementById('discovery-runs').textContent = data.length;
-                    
-                    let tokensFound = 0;
-                    let tokensSaved = 0;
-                    
-                    // Clear table
-                    const table = document.getElementById('discovery-runs-table');
-                    table.innerHTML = '';
-                    
-                    // Add rows
-                    data.forEach(run => {
-                        tokensFound += run.tokens_found || 0;
-                        tokensSaved += run.tokens_saved || 0;
-                        
-                        const row = document.createElement('tr');
-                        
-                        // Format date
-                        const date = new Date(run.start_time);
-                        const formattedDate = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
-                        
-                        // Status class
-                        let statusClass = '';
-                        if (run.status === 'completed') {
-                            statusClass = 'text-success';
-                        } else if (run.status === 'failed') {
-                            statusClass = 'text-danger';
-                        } else {
-                            statusClass = 'text-warning';
-                        }
-                        
-                        row.innerHTML = `
-                            <td>${formattedDate}</td>
-                            <td>${run.source}</td>
-                            <td>${run.tokens_saved}/${run.tokens_found}</td>
-                            <td class="${statusClass}">${run.status}</td>
-                        `;
-                        
-                        table.appendChild(row);
-                    });
-                    
-                    // Update counts
-                    document.getElementById('tokens-found').textContent = tokensFound;
-                    document.getElementById('tokens-saved').textContent = tokensSaved;
-                })
-                .catch(error => {
-                    console.error('Error fetching discovery runs:', error);
+                    if (data.success) {
+                        alert('API cache cleared successfully!');
+                    }
                 });
-        }
+        });
         
-        // Update a single API card
-        function updateApiCard(api, data) {
-            // Update status badge
-            const statusBadge = document.getElementById(`${api}-status`);
-            statusBadge.textContent = data.status.charAt(0).toUpperCase() + data.status.slice(1);
-            statusBadge.className = `badge status-badge status-${data.status}`;
+        document.getElementById('discover-btn').addEventListener('click', () => {
+            const source = window.prompt('Enter discovery source (dexscreener_enhanced, birdeye, jupiter, auto):', 'dexscreener_enhanced');
+            if (!source) return;
             
-            // Update consecutive failures
-            document.getElementById(`${api}-failures`).textContent = data.consecutive_failures;
+            const batchSize = window.prompt('Enter batch size (1-20):', '5');
+            if (!batchSize) return;
             
-            // Update last check time
-            if (data.last_check) {
-                const date = new Date(data.last_check);
-                document.getElementById(`${api}-refreshed`).textContent = `Last checked: ${date.toLocaleTimeString()}`;
+            fetch('/api/discover', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    source: source,
+                    batch_size: parseInt(batchSize)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(`Discovery process started with ID: ${data.run_id}`);
+                    // Refresh the discovery runs table after a short delay
+                    setTimeout(fetchDiscoveryRuns, 1000);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            });
+        });
+        
+        // Helper functions
+        function updateApiStatus(api, data) {
+            // Update status display
+            const statusElement = document.getElementById(`${api}-status`);
+            const badgeElement = document.getElementById(`${api}-status-badge`);
+            const failuresElement = document.getElementById(`${api}-failures`);
+            const lastCheckElement = document.getElementById(`${api}-last-check`);
+            
+            // Status text and color
+            statusElement.textContent = data.status.toUpperCase();
+            statusElement.className = `mb-1 api-status-${data.status}`;
+            
+            // Badge
+            let badgeClass = 'bg-secondary';
+            switch (data.status) {
+                case 'healthy': badgeClass = 'bg-success'; break;
+                case 'degraded': badgeClass = 'bg-warning'; break;
+                case 'down': badgeClass = 'bg-danger'; break;
+            }
+            badgeElement.className = `badge ${badgeClass}`;
+            badgeElement.textContent = data.status.toUpperCase();
+            
+            // Failures counter
+            failuresElement.textContent = `${data.consecutive_failures} consecutive failures`;
+            
+            // Last check time
+            const lastCheckTime = new Date(data.last_check);
+            const currentTime = new Date();
+            const timeDiffMinutes = Math.floor((currentTime - lastCheckTime) / 60000);
+            
+            if (timeDiffMinutes < 1) {
+                lastCheckElement.textContent = `Last check: Just now`;
+            } else if (timeDiffMinutes === 1) {
+                lastCheckElement.textContent = `Last check: 1 minute ago`;
+            } else {
+                lastCheckElement.textContent = `Last check: ${timeDiffMinutes} minutes ago`;
             }
             
             // Update endpoints
-            const endpointsDiv = document.getElementById(`${api}-endpoints`);
-            endpointsDiv.innerHTML = '';
+            const endpointsElement = document.getElementById(`${api}-endpoints`);
+            endpointsElement.innerHTML = '';
             
-            if (Object.keys(data.endpoints).length === 0) {
-                endpointsDiv.innerHTML = '<p class="text-center text-muted">No endpoint data available</p>';
-            } else {
-                const list = document.createElement('ul');
-                list.className = 'list-group';
+            for (const [endpoint, endpointData] of Object.entries(data.endpoints)) {
+                let endpointBadgeClass = 'bg-secondary';
+                switch (endpointData.status) {
+                    case 'healthy': endpointBadgeClass = 'bg-success'; break;
+                    case 'degraded': endpointBadgeClass = 'bg-warning'; break;
+                    case 'down': endpointBadgeClass = 'bg-danger'; break;
+                }
                 
-                Object.entries(data.endpoints).forEach(([endpoint, info]) => {
-                    const item = document.createElement('li');
-                    item.className = 'list-group-item d-flex justify-content-between align-items-center p-2 bg-dark';
-                    
-                    const statusDot = document.createElement('span');
-                    statusDot.className = `status-icon bg-${info.status === 'healthy' ? 'success' : 
-                                          info.status === 'degraded' ? 'warning' : 
-                                          info.status === 'down' ? 'danger' : 'secondary'}`;
-                    
-                    const endpointText = document.createElement('span');
-                    endpointText.textContent = endpoint;
-                    endpointText.className = 'me-auto ms-2';
-                    
-                    const statusText = document.createElement('span');
-                    statusText.textContent = info.status;
-                    statusText.className = `badge bg-${info.status === 'healthy' ? 'success' : 
-                                          info.status === 'degraded' ? 'warning' : 
-                                          info.status === 'down' ? 'danger' : 'secondary'}`;
-                    
-                    item.appendChild(statusDot);
-                    item.appendChild(endpointText);
-                    item.appendChild(statusText);
-                    list.appendChild(item);
-                });
-                
-                endpointsDiv.appendChild(list);
+                endpointsElement.innerHTML += `
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>${endpoint}</span>
+                        <span class="badge ${endpointBadgeClass}">${endpointData.status.toUpperCase()}</span>
+                    </div>
+                `;
             }
         }
         
-        // Update health history chart
-        function updateHealthChart(history) {
-            if (!history || history.length === 0) {
-                return;
+        function updateHealthTimeline(history) {
+            const timelineElement = document.getElementById('health-timeline');
+            timelineElement.innerHTML = '';
+            
+            // Sort in reverse chronological order and take the last 10 entries
+            const sortedHistory = [...history].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 10);
+            
+            sortedHistory.forEach((item, index) => {
+                const timestampDate = new Date(item.timestamp);
+                const formattedTime = timestampDate.toLocaleTimeString();
+                
+                timelineElement.innerHTML += `
+                    <div class="timeline-item status-${item.birdeye}">
+                        <div class="d-flex justify-content-between">
+                            <strong>${formattedTime}</strong>
+                            <div>
+                                <span class="badge bg-${getBadgeColor(item.birdeye)}">BirdEye: ${item.birdeye.toUpperCase()}</span>
+                                <span class="badge bg-${getBadgeColor(item.dexscreener)}">DexScreener: ${item.dexscreener.toUpperCase()}</span>
+                                <span class="badge bg-${getBadgeColor(item.jupiter)}">Jupiter: ${item.jupiter.toUpperCase()}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        function getBadgeColor(status) {
+            switch (status) {
+                case 'healthy': return 'success';
+                case 'degraded': return 'warning';
+                case 'down': return 'danger';
+                default: return 'secondary';
             }
+        }
+        
+        function updateHealthChart(history) {
+            const ctx = document.getElementById('health-history-chart').getContext('2d');
             
-            const canvas = document.getElementById('health-chart');
-            const ctx = canvas.getContext('2d');
+            // Convert status to numeric value for chart
+            const statusToValue = {
+                'healthy': 3,
+                'degraded': 2,
+                'down': 1,
+                'unknown': 0
+            };
             
-            // Prepare data
-            const labels = history.map(entry => {
-                const date = new Date(entry.timestamp);
-                return date.toLocaleTimeString();
+            // Sort by timestamp
+            const sortedHistory = [...history].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            
+            // Extract data
+            const labels = sortedHistory.map(item => {
+                const date = new Date(item.timestamp);
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             });
             
-            const apis = ['birdeye', 'dexscreener', 'jupiter'];
-            const datasets = apis.map((api, index) => {
-                return {
-                    label: api.charAt(0).toUpperCase() + api.slice(1),
-                    data: history.map(entry => {
-                        // Map status to numeric value
-                        switch(entry[api]) {
-                            case 'healthy': return 3;
-                            case 'degraded': return 2;
-                            case 'down': return 1;
-                            default: return 0;
-                        }
-                    }),
-                    borderColor: index === 0 ? 'rgba(75, 192, 192, 1)' : 
-                                index === 1 ? 'rgba(255, 159, 64, 1)' : 'rgba(54, 162, 235, 1)',
-                    backgroundColor: 'rgba(0, 0, 0, 0)', // Transparent
-                    borderWidth: 2,
-                    tension: 0.1
-                };
-            });
+            const birdeyeData = sortedHistory.map(item => statusToValue[item.birdeye]);
+            const dexscreenerData = sortedHistory.map(item => statusToValue[item.dexscreener]);
+            const jupiterData = sortedHistory.map(item => statusToValue[item.jupiter]);
             
             // Create or update chart
             if (healthChart) {
                 healthChart.data.labels = labels;
-                healthChart.data.datasets = datasets;
+                healthChart.data.datasets[0].data = birdeyeData;
+                healthChart.data.datasets[1].data = dexscreenerData;
+                healthChart.data.datasets[2].data = jupiterData;
                 healthChart.update();
             } else {
                 healthChart = new Chart(ctx, {
                     type: 'line',
                     data: {
                         labels: labels,
-                        datasets: datasets
+                        datasets: [
+                            {
+                                label: 'BirdEye',
+                                data: birdeyeData,
+                                borderColor: '#dc3545',
+                                backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                                tension: 0.1,
+                                borderWidth: 2,
+                                pointRadius: 3
+                            },
+                            {
+                                label: 'DexScreener',
+                                data: dexscreenerData,
+                                borderColor: '#198754',
+                                backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                                tension: 0.1,
+                                borderWidth: 2,
+                                pointRadius: 3
+                            },
+                            {
+                                label: 'Jupiter',
+                                data: jupiterData,
+                                borderColor: '#ffc107',
+                                backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                                tension: 0.1,
+                                borderWidth: 2,
+                                pointRadius: 3
+                            }
+                        ]
                     },
                     options: {
                         scales: {
@@ -447,11 +453,12 @@
                                 max: 3,
                                 ticks: {
                                     callback: function(value) {
-                                        switch(value) {
+                                        switch (value) {
                                             case 0: return 'Unknown';
                                             case 1: return 'Down';
                                             case 2: return 'Degraded';
                                             case 3: return 'Healthy';
+                                            default: return '';
                                         }
                                     }
                                 }
@@ -463,7 +470,7 @@
                                     label: function(context) {
                                         const value = context.raw;
                                         let status = 'Unknown';
-                                        switch(value) {
+                                        switch (value) {
                                             case 1: status = 'Down'; break;
                                             case 2: status = 'Degraded'; break;
                                             case 3: status = 'Healthy'; break;
@@ -478,76 +485,74 @@
             }
         }
         
-        // Run discovery
-        document.getElementById('run-discovery').addEventListener('click', function() {
-            const source = document.getElementById('discovery-source').value;
-            const batchSize = parseInt(document.getElementById('batch-size').value, 10);
-            const statusDiv = document.getElementById('discovery-status');
+        function updateDiscoveryRuns(runs) {
+            const tableBody = document.getElementById('discovery-runs-table');
+            tableBody.innerHTML = '';
             
-            statusDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-light" role="status"></div> Running discovery...';
+            // Sort by ID in reverse order (newest first)
+            const sortedRuns = [...runs].sort((a, b) => b.id - a.id);
             
-            fetch('/api/discover', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ 
-                    source: source === 'auto' ? null : source,
-                    batch_size: batchSize
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    statusDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
-                    // Update discovery runs after a delay
-                    setTimeout(updateDiscoveryRuns, 2000);
-                } else {
-                    statusDiv.innerHTML = `<div class="alert alert-danger">Error: ${data.error}</div>`;
+            sortedRuns.forEach(run => {
+                const startTime = new Date(run.start_time);
+                const formattedStartTime = startTime.toLocaleString();
+                
+                let statusBadge = '';
+                switch (run.status) {
+                    case 'completed':
+                        statusBadge = '<span class="badge bg-success">Completed</span>';
+                        break;
+                    case 'running':
+                        statusBadge = '<span class="badge bg-primary">Running</span>';
+                        break;
+                    case 'failed':
+                        statusBadge = '<span class="badge bg-danger">Failed</span>';
+                        break;
+                    default:
+                        statusBadge = `<span class="badge bg-secondary">${run.status}</span>`;
                 }
-            })
-            .catch(error => {
-                statusDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+                
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${run.id}</td>
+                        <td>${formattedStartTime}</td>
+                        <td>${run.source}</td>
+                        <td>${run.tokens_found}</td>
+                        <td>${statusBadge}</td>
+                        <td>${run.error_message || '-'}</td>
+                    </tr>
+                `;
             });
-        });
+        }
         
-        // Clear cache
-        document.getElementById('clear-cache').addEventListener('click', function() {
-            fetch('/api/clear-cache', {
-                method: 'POST'
-            })
-            .then(response => response.json())
-            .then(data => {
-                alert(data.message);
-            })
-            .catch(error => {
-                alert(`Error: ${error.message}`);
-            });
-        });
+        // Data fetching functions
+        function fetchApiHealth() {
+            fetch('/api/api-health')
+                .then(response => response.json())
+                .then(data => {
+                    updateApiStatus('birdeye', data.birdeye);
+                    updateApiStatus('dexscreener', data.dexscreener);
+                    updateApiStatus('jupiter', data.jupiter);
+                    
+                    updateHealthTimeline(data.history);
+                    updateHealthChart(data.history);
+                });
+        }
         
-        // Force health check
-        document.getElementById('force-health-check').addEventListener('click', function() {
-            fetch('/api/force-health-check', {
-                method: 'POST'
-            })
-            .then(response => response.json())
-            .then(data => {
-                alert(data.message);
-                // Update health status after a delay
-                setTimeout(updateApiHealth, 3000);
-            })
-            .catch(error => {
-                alert(`Error: ${error.message}`);
-            });
-        });
+        function fetchDiscoveryRuns() {
+            fetch('/api/discovery_runs')
+                .then(response => response.json())
+                .then(data => {
+                    updateDiscoveryRuns(data);
+                });
+        }
         
-        // Initial updates
-        updateApiHealth();
-        updateDiscoveryRuns();
+        // Initial data load
+        fetchApiHealth();
+        fetchDiscoveryRuns();
         
-        // Refresh data periodically
-        setInterval(updateApiHealth, 30000);  // Every 30 seconds
-        setInterval(updateDiscoveryRuns, 60000);  // Every minute
+        // Set up periodic refreshes
+        setInterval(fetchApiHealth, 10000);
+        setInterval(fetchDiscoveryRuns, 10000);
     </script>
 </body>
 </html>
