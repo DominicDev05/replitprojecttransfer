@@ -6,101 +6,98 @@ API key and endpoint.
 """
 
 import os
-import sys
 import json
-import logging
 import asyncio
 import aiohttp
+import logging
+from datetime import datetime
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger('test_birdeye_api')
+logger = logging.getLogger('test_birdeye')
 
-# API Config
+# BirdEye API Constants
 BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY')
-
-# Test different base URLs to find the correct one
-API_URLS = [
-    'https://api.birdeye.so',
-    'https://public-api.birdeye.so',
-    'https://api.dexscreener.com',  # DexScreener API (no key required)
-    'https://pro-api.solscan.io',   # SolScan API (requires different API key)
-]
+BIRDEYE_BASE_URL = 'https://public-api.birdeye.so'
+ALTERNATIVE_BASE_URL = 'https://api.birdeye.so'
 
 async def test_api_url(base_url, api_key):
     """Test connectivity to a specific API URL"""
-    logger.info(f"Testing {base_url}")
+    logger.info(f"\n===== Testing BirdEye API at {base_url} =====")
     
-    # Configure based on the API being tested
-    if 'birdeye.so' in base_url:
-        endpoint = '/v2/tokens/token_info'
-        params = {
-            'address': 'So11111111111111111111111111111111111111112'  # SOL token address
-        }
-        headers = {
-            'X-API-KEY': api_key,
-            'Accept': 'application/json'
-        }
-    elif 'dexscreener.com' in base_url:
-        endpoint = '/v1/dex/tokens/solana/So11111111111111111111111111111111111111112'
-        params = {}
-        headers = {'Accept': 'application/json'}
-    elif 'solscan.io' in base_url:
-        endpoint = '/token/meta'
-        params = {
-            'tokenAddress': 'So11111111111111111111111111111111111111112'  # SOL token address
-        }
-        headers = {
-            'Accept': 'application/json',
-            'Token': os.environ.get('SOLSCAN_API_KEY', 
-                   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVhdGVkQXQiOjE3NDE4NjIwMzk3NTUsImVtYWlsIjoibm9sbGRvbWluaWNAeWFob28uY29tIiwiYWN0aW9uIjoidG9rZW4tYXBpIiwiYXBpVmVyc2lvbiI6InYyIiwiaWF0IjoxNzQxODYyMDM5fQ.HhZLDtZfeppFae9_R2sNStWpxmMDj6-mjB0RE0TyGZk')
-        }
-    else:
-        logger.error(f"Unknown API URL format: {base_url}")
-        return False
+    # Test endpoints to try
+    endpoints = [
+        ('/v1/chartdata/latest', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana', 'type': 'price'}),
+        ('/v1/token/info', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana'}),
+        ('/v1/chaindata/newest', {'chain': 'solana', 'limit': 5}),
+        ('/v1/trending/pairs', {'chain': 'solana', 'type': 'gainers', 'time': '1d', 'limit': 5})
+    ]
     
-    try:
-        async with aiohttp.ClientSession() as session:
+    headers = {
+        'Accept': 'application/json',
+        'X-API-KEY': api_key
+    }
+    
+    success_count = 0
+    
+    async with aiohttp.ClientSession(headers=headers) as session:
+        for endpoint, params in endpoints:
             url = f"{base_url}{endpoint}"
-            logger.info(f"Making request to {url}")
+            logger.info(f"Testing endpoint: {url}")
             
-            async with session.get(url, params=params, headers=headers) as response:
-                status = response.status
-                logger.info(f"Response status: {status}")
-                
-                if status == 200:
-                    data = await response.json()
-                    logger.info(f"API response: {json.dumps(data, indent=2)[:1000]}...")  # Print first 1000 chars only
-                    logger.info(f"SUCCESS: {base_url} works correctly!")
-                    return True
-                else:
-                    text = await response.text()
-                    logger.error(f"API error: {status} - {text[:1000]}...")  # Print first 1000 chars only
-                    return False
-    except Exception as e:
-        logger.error(f"Error testing {base_url}: {e}")
-        return False
+            try:
+                async with session.get(url, params=params) as response:
+                    status = response.status
+                    logger.info(f"Response status: {status}")
+                    
+                    if status == 200:
+                        data = await response.json()
+                        if data and 'data' in data:
+                            logger.info(f"✅ Endpoint {endpoint} SUCCESS")
+                            logger.info(f"Data sample: {str(data)[:200]}...")
+                            success_count += 1
+                        else:
+                            logger.error(f"❌ Endpoint {endpoint} returned invalid data structure")
+                            logger.info(f"Response: {str(data)[:200]}...")
+                    else:
+                        text = await response.text()
+                        logger.error(f"❌ Endpoint {endpoint} failed with status {status}")
+                        logger.error(f"Response: {text[:200]}...")
+            except Exception as e:
+                logger.error(f"❌ Error testing endpoint {endpoint}: {e}")
+    
+    logger.info(f"\n===== Test Summary for {base_url} =====")
+    logger.info(f"Passed: {success_count}/{len(endpoints)} tests")
+    
+    if success_count == len(endpoints):
+        logger.info("✅ All BirdEye API tests PASSED")
+    else:
+        logger.warning(f"⚠️ {len(endpoints) - success_count} BirdEye API tests FAILED")
+    
+    return success_count
 
 async def main():
     """Main test function"""
-    logger.info(f"Testing BirdEye API with key: {BIRDEYE_API_KEY[:5]}...{BIRDEYE_API_KEY[-5:]}")
+    if not BIRDEYE_API_KEY:
+        logger.error("❌ BIRDEYE_API_KEY environment variable is not set")
+        return
     
-    working_urls = []
+    logger.info(f"Using API key: {BIRDEYE_API_KEY[:5]}...{BIRDEYE_API_KEY[-5:]}")
     
-    for url in API_URLS:
-        result = await test_api_url(url, BIRDEYE_API_KEY)
-        if result:
-            working_urls.append(url)
+    # Test main URL
+    primary_success = await test_api_url(BIRDEYE_BASE_URL, BIRDEYE_API_KEY)
     
-    if working_urls:
-        logger.info(f"Working URLs: {working_urls}")
-        logger.info("BirdEye API connectivity test PASSED")
-    else:
-        logger.error("BirdEye API connectivity test FAILED for all URLs")
-        logger.error("Please check your API key or try again later")
+    # If primary URL fails, try alternative URL
+    if primary_success == 0:
+        logger.info("\nPrimary URL failed. Trying alternative URL...")
+        alternative_success = await test_api_url(ALTERNATIVE_BASE_URL, BIRDEYE_API_KEY)
+        
+        if alternative_success > 0:
+            logger.info(f"✅ Alternative URL {ALTERNATIVE_BASE_URL} works!")
+            logger.info(f"👉 Use this URL instead of {BIRDEYE_BASE_URL}")
 
 if __name__ == "__main__":
     asyncio.run(main())
