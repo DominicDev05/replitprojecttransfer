@@ -72,6 +72,7 @@ def index():
 
 @app.route('/dashboard')
 def dashboard():
+    """Show the real-time discovery pipeline dashboard"""
     return render_template('dashboard.html')
 
 @app.route('/api/tokens')
@@ -88,16 +89,44 @@ def get_signals():
 def get_discovery_runs():
     """Get recent token discovery runs"""
     runs = DiscoveryRun.query.order_by(DiscoveryRun.start_time.desc()).limit(20).all()
-    return jsonify([{
-        'id': run.id,
-        'source': run.source,
-        'tokens_found': run.tokens_found,
-        'tokens_saved': run.tokens_saved,
-        'start_time': run.start_time.isoformat() if run.start_time else None,
-        'end_time': run.end_time.isoformat() if run.end_time else None,
-        'status': run.status,
-        'error_message': run.error_message
-    } for run in runs])
+    
+    # Include pipeline metrics if available
+    pipeline_metrics = {}
+    verified_tokens = []
+    
+    try:
+        # Check for pipeline metrics file
+        metrics_file = os.path.join("data", "pipeline_metrics.json")
+        if os.path.exists(metrics_file):
+            import json
+            with open(metrics_file, "r") as f:
+                pipeline_metrics = json.load(f)
+        
+        # Check for verified tokens
+        verified_file = os.path.join("data", "verified_tokens.json")
+        if os.path.exists(verified_file):
+            with open(verified_file, "r") as f:
+                verified_tokens = json.load(f)
+    except Exception as e:
+        app.logger.error(f"Error loading pipeline metrics: {str(e)}")
+    
+    # Format the response with database runs and real-time metrics
+    response = {
+        "runs": [{
+            'id': run.id,
+            'source': run.source,
+            'tokens_found': run.tokens_found,
+            'tokens_saved': run.tokens_saved,
+            'start_time': run.start_time.isoformat() if run.start_time else None,
+            'end_time': run.end_time.isoformat() if run.end_time else None,
+            'status': run.status,
+            'error_message': run.error_message
+        } for run in runs],
+        "latest_run": pipeline_metrics,
+        "verified_tokens": verified_tokens
+    }
+    
+    return jsonify(response)
 
 @app.route('/api-health')
 def api_health_dashboard():
@@ -151,13 +180,13 @@ def get_api_health():
 @app.route('/api/discover', methods=['POST'])
 def start_discovery():
     """Trigger token discovery process"""
-    from enhanced_resilient_discovery import EnhancedTokenDiscovery
     import asyncio
-    from db_integration import start_discovery_run, save_tokens, complete_discovery_run
+    import threading
     
     try:
         data = request.json or {}
         source = data.get('source')
+        quick_mode = data.get('quick_mode', False)
         
         # If no source specified, use the best available based on health status
         if not source:
@@ -176,40 +205,58 @@ def start_discovery():
         def run_discovery():
             try:
                 # Start a discovery run
+                from db_integration import start_discovery_run, save_tokens, complete_discovery_run
                 discovery_run = start_discovery_run(source)
                 run_id = discovery_run.id if discovery_run else None
                 
-                # Run discovery with enhanced resilient discovery
-                discovery = EnhancedTokenDiscovery()
-                tokens = asyncio.run(discovery.discover_tokens())
-                
-                if tokens:
-                    # Save tokens to database
-                    saved_count = save_tokens(tokens, source)
+                # Run the discovery pipeline - use the quick version for UI tests
+                if quick_mode:
+                    # Import the quick discovery module
+                    from run_discovery_quick import run_quick_pipeline
                     
-                    # Complete the discovery run
+                    # Run the quick pipeline
+                    pipeline_results = asyncio.run(run_quick_pipeline())
+                    
+                    # Update the run in database
                     if run_id:
-                        complete_discovery_run(run_id, len(tokens), saved_count)
+                        complete_discovery_run(
+                            run_id, 
+                            pipeline_results.get('discovered', 0),
+                            pipeline_results.get('verified', 0)
+                        )
                 else:
+                    # Import the full pipeline module
+                    from run_discovery_pipeline import run_pipeline
+                    
+                    # Run the full pipeline
+                    pipeline_results = asyncio.run(run_pipeline())
+                    
+                    # Update the run in database
                     if run_id:
-                        complete_discovery_run(run_id, 0, 0, "No tokens found")
+                        complete_discovery_run(
+                            run_id, 
+                            pipeline_results.get('discovered', 0),
+                            pipeline_results.get('verified', 0)
+                        )
+                
+                logger.info(f"Discovery pipeline completed: {pipeline_results}")
+                
             except Exception as e:
-                logger.error(f"Error in discovery process: {e}")
+                logger.error(f"Error in discovery process: {e}", exc_info=True)
                 if run_id:
                     complete_discovery_run(run_id, 0, 0, str(e))
         
         # Start discovery in separate thread
-        import threading
         discovery_thread = threading.Thread(target=run_discovery)
         discovery_thread.daemon = True
         discovery_thread.start()
         
         return jsonify({
             'success': True,
-            'message': f"Discovery process started with source: {source}"
+            'message': f"Discovery pipeline started: {'quick mode' if quick_mode else 'full mode'}, source: {source}"
         })
     except Exception as e:
-        logger.error(f"Error starting discovery: {e}")
+        logger.error(f"Error starting discovery: {e}", exc_info=True)
         return jsonify({
             'success': False,
             'error': str(e)
