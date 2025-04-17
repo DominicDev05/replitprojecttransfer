@@ -1,25 +1,27 @@
 """
 Run Forever Script
 
-This script ensures the Memecoin Signal Bot runs continuously 24/7.
-It monitors the main process, automatically restarts it if it crashes,
-and logs all activity for troubleshooting.
+This script ensures the Solbix monitor bot runs continuously even if
+it crashes or encounters errors. It will automatically restart the bot
+and implement exponential backoff to avoid overwhelming the system.
+
+Usage:
+    python run_forever.py --mode real
+    python run_forever.py --mode monitor
+    python run_forever.py --mode analyze
 """
 
 import os
 import sys
 import time
-import logging
-import subprocess
 import signal
-import datetime
+import logging
 import argparse
-from dotenv import load_dotenv
+import subprocess
+import traceback
+from datetime import datetime
 
-# Load environment variables
-load_dotenv()
-
-# Set up logging with rotation
+# Set up logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
@@ -30,169 +32,150 @@ logging.basicConfig(
 )
 logger = logging.getLogger("supervisor")
 
-# Global flag for graceful shutdown
-running = True
+# Global variable to track if we should continue running
+RUNNING = True
 
 def signal_handler(sig, frame):
-    """Handle termination signals gracefully"""
-    global running
-    logger.info(f"Received signal {sig}, shutting down gracefully...")
-    running = False
+    """Handle Ctrl+C and graceful shutdown signals"""
+    global RUNNING
+    logger.info("Shutdown signal received. Stopping supervisor...")
+    RUNNING = False
+    sys.exit(0)
 
-# Register signal handlers
-signal.signal(signal.SIGINT, signal_handler)
-signal.signal(signal.SIGTERM, signal_handler)
-
-def run_command(command):
+def run_bot_process(mode="real"):
     """
-    Run a command with proper error handling
+    Run the appropriate bot script based on the mode
     
     Parameters:
-    - command: The command to run as a list of strings
+    - mode: The monitoring mode ('real', 'monitor', or 'analyze')
     
     Returns:
-    - The process object
+    - subprocess.Popen: The running process
     """
-    try:
-        process = subprocess.Popen(
-            command,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            bufsize=1,
-            universal_newlines=True
-        )
-        logger.info(f"Started process with PID {process.pid}: {' '.join(command)}")
-        return process
-    except Exception as e:
-        logger.error(f"Failed to start process: {e}")
-        return None
-
-def monitor_process(process, command):
-    """
-    Monitor a process and restart it if needed
+    if mode == "real":
+        # Run the real Solbix monitor
+        script_path = "real_solbix_monitor.py"
+    elif mode == "monitor":
+        # Run the monitoring script
+        script_path = "monitor_solbix_signals.py" 
+    elif mode == "analyze":
+        # Run the analysis script
+        script_path = "analyze_solbix_history.py"
+    else:
+        raise ValueError(f"Invalid mode: {mode}")
     
-    Parameters:
-    - process: The process object
-    - command: The command to restart if needed
-    
-    Returns:
-    - None
-    """
-    global running
-    
-    if not process:
-        time.sleep(10)  # Wait before retrying
-        return run_command(command)
-        
-    # Check if process is still running
-    returncode = process.poll()
-    
-    if returncode is not None:
-        logger.warning(f"Process exited with code {returncode}, restarting...")
-        time.sleep(10)  # Wait before restarting
-        return run_command(command)
-    
-    # Process stdout to capture any errors
-    try:
-        while True:
-            line = process.stdout.readline()
-            if not line:
-                break
-            line = line.strip()
-            if line:
-                print(f"[BOT] {line}")
-                if "error" in line.lower() or "exception" in line.lower():
-                    logger.warning(f"Detected error in output: {line}")
-    except Exception as e:
-        logger.error(f"Error reading process output: {e}")
+    # Start the process with output redirect
+    process = subprocess.Popen(
+        [sys.executable, script_path],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        universal_newlines=True
+    )
     
     return process
 
-def run_forever(command):
+def monitor_process_output(process):
     """
-    Keep a command running forever, restarting as needed
+    Monitor and log the output from the bot process
     
     Parameters:
-    - command: The command to run as a list of strings
+    - process: subprocess.Popen object
     """
-    global running
-    
-    logger.info(f"Starting eternal process: {' '.join(command)}")
-    
-    # Track consecutive failures
-    failures = 0
-    last_start_time = time.time()
-    
-    process = run_command(command)
-    
-    while running:
-        # Record time before monitoring
-        before_monitor = time.time()
+    try:
+        # Non-blocking read from stdout
+        for line in iter(process.stdout.readline, ""):
+            if line:
+                print(line.rstrip())
         
-        # Monitor and potentially restart the process
-        process = monitor_process(process, command)
-        
-        # If we're cycling too quickly, slow down with backoff
-        if process is None or process.poll() is not None:
-            failures += 1
-            since_last_start = time.time() - last_start_time
-            
-            if since_last_start < 30:  # If failing within 30 seconds
-                backoff_time = min(300, failures * 30)  # Max 5 minutes
-                logger.warning(f"Too many rapid failures ({failures}), backing off for {backoff_time} seconds")
-                time.sleep(backoff_time)
-            
-            last_start_time = time.time()
-        else:
-            failures = max(0, failures - 1)  # Reduce failure count if stable
-        
-        # Sleep briefly between checks
-        time.sleep(5)
+        # Check for errors
+        for line in iter(process.stderr.readline, ""):
+            if line:
+                logger.error(f"Bot error: {line.rstrip()}")
+    except Exception as e:
+        logger.error(f"Error monitoring process output: {e}")
+
+def supervisor_main(mode="real"):
+    """
+    Main supervisor function that keeps the bot running forever
     
-    # Graceful shutdown
-    if process and process.poll() is None:
-        logger.info("Terminating bot process for shutdown...")
-        process.terminate()
+    Parameters:
+    - mode: The monitoring mode ('real', 'monitor', or 'analyze')
+    """
+    global RUNNING
+    
+    # Register signal handlers for graceful shutdown
+    signal.signal(signal.SIGINT, signal_handler)
+    signal.signal(signal.SIGTERM, signal_handler)
+    
+    # Initialize backoff parameters
+    backoff_time = 1  # Initial backoff in seconds
+    max_backoff = 300  # Maximum backoff (5 minutes)
+    consecutive_failures = 0
+    max_consecutive_failures = 20  # After this many failures, take longer break
+    
+    logger.info(f"Starting bot supervisor in {mode} mode")
+    
+    while RUNNING:
         try:
-            process.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            logger.warning("Process didn't terminate gracefully, forcing...")
-            process.kill()
-    
-    logger.info("Supervisor exiting")
+            # Start the bot process
+            logger.info(f"Starting bot process (mode: {mode})")
+            process = run_bot_process(mode)
+            logger.info(f"Bot process started with PID {process.pid}")
+            
+            # Monitor output in real-time
+            monitor_process_output(process)
+            
+            # Wait for process to finish or be killed
+            exit_code = process.wait()
+            
+            if exit_code == 0:
+                # Normal exit, reset backoff
+                logger.info("Bot process exited normally")
+                backoff_time = 1
+                consecutive_failures = 0
+                time.sleep(1)  # Brief pause before restart
+            else:
+                # Abnormal exit, apply backoff
+                consecutive_failures += 1
+                logger.warning(f"Bot process exited with code {exit_code} (failure {consecutive_failures})")
+                
+                if consecutive_failures >= max_consecutive_failures:
+                    # Too many failures, take a longer break
+                    long_break = 900  # 15 minutes
+                    logger.warning(f"Too many consecutive failures. Taking a {long_break/60} minute break")
+                    time.sleep(long_break)
+                    consecutive_failures = 0
+                    backoff_time = 1
+                else:
+                    # Apply exponential backoff
+                    logger.info(f"Waiting {backoff_time} seconds before restart")
+                    time.sleep(backoff_time)
+                    backoff_time = min(backoff_time * 2, max_backoff)
+        
+        except Exception as e:
+            # Handle supervisor-level exceptions
+            logger.error(f"Supervisor error: {e}")
+            logger.error(traceback.format_exc())
+            time.sleep(5)  # Wait a bit before trying again
 
-def run_with_watchdog(mode):
-    """
-    Run the specified mode with watchdog protection
-    
-    Parameters:
-    - mode: The mode to run ('monitor', 'real', or 'analyze')
-    """
-    if mode == 'monitor':
-        command = ["python", "monitor_solbix_signals.py"]
-    elif mode == 'real':
-        command = ["python", "real_solbix_monitor.py"]
-    elif mode == 'analyze':
-        command = ["python", "enhanced_signal_analyzer.py"]
-    else:
-        logger.error(f"Unknown mode: {mode}")
-        return
-    
-    run_forever(command)
-
-if __name__ == "__main__":
+def main():
+    """Main entry point"""
     # Parse command-line arguments
-    parser = argparse.ArgumentParser(description='Run Memecoin Signal Bot Forever')
-    parser.add_argument('--mode', choices=['monitor', 'real', 'analyze'], default='real',
-                        help='Mode to run (real for actual Solbix channel, monitor for simulated data, analyze for periodic analysis)')
+    parser = argparse.ArgumentParser(description='Run the Solbix signal bot forever')
+    parser.add_argument('--mode', choices=['real', 'monitor', 'analyze'], default='real',
+                        help='Mode to run in (default: real)')
     args = parser.parse_args()
     
-    # Log startup
-    logger.info("=" * 50)
-    logger.info(f"Starting Memecoin Signal Bot Supervisor - Mode: {args.mode}")
-    logger.info(f"Started at: {datetime.datetime.now()}")
-    logger.info("=" * 50)
+    # Start the supervisor
+    try:
+        supervisor_main(args.mode)
+    except KeyboardInterrupt:
+        logger.info("Keyboard interrupt received. Exiting...")
+    except Exception as e:
+        logger.critical(f"Critical supervisor error: {e}")
+        logger.critical(traceback.format_exc())
     
-    # Run with watchdog
-    run_with_watchdog(args.mode)
+    logger.info("Bot supervisor has stopped")
+
+if __name__ == "__main__":
+    main()

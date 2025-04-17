@@ -1,23 +1,43 @@
 """
-Real Solbix Channel Monitor
+Real Solbix Monitor
 
-This script connects to the actual Solbix Telegram channel and monitors
-for new signals, using our enhanced filtering to generate optimized signals.
+This script connects to Telegram and monitors the Solbix Signals channel in real-time.
+When a new signal is detected, it parses the message, analyzes the token, and
+sends appropriate trade signals through our bot.
+
+Uses a combination of Telethon for fetching messages and our custom signal analyzer.
 """
 
 import os
 import sys
-import json
-import logging
-import asyncio
 import time
-import random
+import asyncio
+import logging
+import traceback
+import json
 from datetime import datetime, timedelta
 from telethon import TelegramClient, events
+from telethon.tl.types import PeerChannel
+from telethon.errors import SessionPasswordNeededError
 from dotenv import load_dotenv
+
+# Import our modules
+from message_parser import parse_signal_message
+from simplified_telegram_bot import send_message, send_buy_signal, send_take_profit_signal, send_sell_signal
+from enhanced_signal_analyzer import analyze_token_signals
+from token_tracker import TokenTracker
 
 # Load environment variables
 load_dotenv()
+
+# Get API credentials from environment
+API_ID = os.environ.get('TELEGRAM_API_ID')
+API_HASH = os.environ.get('TELEGRAM_API_HASH')
+CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or '7426699378'
+BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
+
+# Define the Solbix channel username
+SOLBIX_CHANNEL = 'solbix_bot'
 
 # Set up logging
 logging.basicConfig(
@@ -28,416 +48,447 @@ logging.basicConfig(
         logging.StreamHandler(sys.stdout)
     ]
 )
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("solbix_monitor")
 
-# Import our components
-from message_parser import parse_signal_message
-from simplified_telegram_bot import send_buy_signal, send_take_profit_signal, send_sell_signal
-
-# Channel information
-SOLBIX_CHANNEL_USERNAME = 'solbix'  # Replace with the correct username
-
-# Filtering criteria (same as in enhanced_signal_analyzer.py)
-FILTERING_CRITERIA = {
-    'min_market_cap': 70000,
-    'max_market_cap': 11000000,
-    'min_volume': 10000,
-    'max_top_holder': 35,
-    'min_confidence': 70,
-    'min_social_score': 50,
-    'max_risk_level': 2,
-    'require_liquidity_burned': True,
-    'require_mint_disabled': True
+# Global configuration
+CONFIG = {
+    "confidence_threshold": 70,  # Minimum confidence score (%)
+    "min_market_cap": 100000,    # Minimum market cap ($)
+    "max_market_cap": 11000000,  # Maximum market cap ($)
+    "min_social_score": 50,      # Minimum social score
+    "max_risk_level": 2,         # Maximum risk level (1-5)
+    "min_volume_5min": 10000,    # Minimum 5-minute volume ($)
+    "debug_mode": False,         # Print extra debugging info
 }
 
-class RealSolbixMonitor:
-    """Class to monitor the real Solbix Telegram channel"""
-    
-    def __init__(self):
-        """Initialize the monitor"""
-        self.tracked_tokens = []
-        self.api_id = int(os.environ.get('TELEGRAM_API_ID', 0))
-        self.api_hash = os.environ.get('TELEGRAM_API_HASH', '')
-        self.client = None
-        self.last_processed_id = 0
-        self.load_tracked_tokens()
-        self.load_last_message_id()
+# Token tracker to manage our signals
+token_tracker = TokenTracker()
+
+# Store processed message IDs to avoid duplicates
+processed_messages = set()
+
+# In-memory database for recent tokens
+recent_tokens = []
+MAX_RECENT_TOKENS = 500
+
+def load_processed_messages():
+    """Load previously processed message IDs from file"""
+    try:
+        if os.path.exists('processed_messages.json'):
+            with open('processed_messages.json', 'r') as f:
+                return set(json.load(f))
+    except Exception as e:
+        logger.error(f"Error loading processed messages: {e}")
+    return set()
+
+def save_processed_messages():
+    """Save processed message IDs to file"""
+    try:
+        with open('processed_messages.json', 'w') as f:
+            json.dump(list(processed_messages), f)
+    except Exception as e:
+        logger.error(f"Error saving processed messages: {e}")
+
+async def initialize_telegram_client():
+    """Initialize and connect to the Telegram client"""
+    try:
+        # Create the client without connecting
+        client = TelegramClient('solbix_history_analyzer', API_ID, API_HASH)
         
-        # Ensure data directories exist
-        os.makedirs('data', exist_ok=True)
+        # Connect to the client
+        await client.connect()
+        logger.info("Connected to Telegram")
         
-        if not self.api_id or not self.api_hash:
-            logger.error("Telegram API credentials not found in environment variables")
-            raise ValueError("Telegram API credentials required")
-    
-    def load_tracked_tokens(self):
-        """Load previously tracked tokens from file"""
-        try:
-            if os.path.exists('data/tracked_tokens.json'):
-                with open('data/tracked_tokens.json', 'r') as f:
-                    self.tracked_tokens = json.load(f)
-                    logger.info(f"Loaded {len(self.tracked_tokens)} previously tracked tokens")
-        except Exception as e:
-            logger.error(f"Error loading tracked tokens: {e}")
-    
-    def save_tracked_tokens(self):
-        """Save tracked tokens to file"""
-        try:
-            with open('data/tracked_tokens.json', 'w') as f:
-                json.dump(self.tracked_tokens, f, indent=2)
-        except Exception as e:
-            logger.error(f"Error saving tracked tokens: {e}")
-    
-    def load_last_message_id(self):
-        """Load the ID of the last processed message"""
-        try:
-            if os.path.exists('data/last_message_id.txt'):
-                with open('data/last_message_id.txt', 'r') as f:
-                    self.last_processed_id = int(f.read().strip() or '0')
-                    logger.info(f"Loaded last processed message ID: {self.last_processed_id}")
-        except Exception as e:
-            logger.error(f"Error loading last message ID: {e}")
-    
-    def save_last_message_id(self):
-        """Save the ID of the last processed message"""
-        try:
-            with open('data/last_message_id.txt', 'w') as f:
-                f.write(str(self.last_processed_id))
-        except Exception as e:
-            logger.error(f"Error saving last message ID: {e}")
-    
-    async def setup_client(self):
-        """Set up the Telegram client"""
-        # Create and connect the client
-        self.client = TelegramClient('solbix_history_analyzer', self.api_id, self.api_hash)
-        await self.client.start()
-        
-        logger.info("Telegram client connected")
-        
-        # Register event handler for new messages
-        @self.client.on(events.NewMessage(chats=SOLBIX_CHANNEL_USERNAME))
-        async def handle_new_message(event):
+        # Check if we're already authorized
+        if not await client.is_user_authorized():
+            logger.warning("Not authorized. Authentication process required.")
             try:
-                if event.message.id <= self.last_processed_id:
-                    return  # Skip already processed messages
-                
-                logger.info(f"New message received from Solbix: {event.message.id}")
-                self.last_processed_id = event.message.id
-                self.save_last_message_id()
-                
-                # Process the message
-                await self.process_message(event.message.text)
-                
+                # Use the active bot token instead of phone
+                await client.start(bot_token=BOT_TOKEN)
+                logger.info("Authentication completed successfully using bot token")
+            except SessionPasswordNeededError:
+                logger.error("Two-factor authentication is enabled but not supported")
+                return None
             except Exception as e:
-                logger.error(f"Error handling new message: {e}")
-    
-    async def process_message(self, message_text):
-        """
-        Process a message from the Solbix channel
+                logger.error(f"Authentication failed: {e}")
+                return None
         
-        Parameters:
-        - message_text: The text of the message
-        """
-        try:
-            # Parse the message
-            token_data = parse_signal_message(message_text)
-            
-            if not token_data:
-                logger.warning("Failed to parse message")
-                return
-            
-            # Apply our filtering criteria
-            if (
-                token_data.get('market_cap', 0) < FILTERING_CRITERIA['min_market_cap'] or
-                token_data.get('market_cap', 0) > FILTERING_CRITERIA['max_market_cap'] or
-                token_data.get('vol_5min', 0) < FILTERING_CRITERIA['min_volume'] or
-                token_data.get('top_holder_pct', 100) > FILTERING_CRITERIA['max_top_holder'] or
-                token_data.get('confidence_score', 0) < FILTERING_CRITERIA['min_confidence'] or
-                token_data.get('social_score', 0) < FILTERING_CRITERIA['min_social_score'] or
-                token_data.get('risk_level', 5) > FILTERING_CRITERIA['max_risk_level'] or
-                (FILTERING_CRITERIA['require_liquidity_burned'] and not token_data.get('liquidity_burned')) or
-                (FILTERING_CRITERIA['require_mint_disabled'] and not token_data.get('mint_disabled'))
-            ):
-                logger.info(f"Token {token_data.get('name')} didn't meet filtering criteria")
-                return
-            
-            # Check if we're already tracking this token
-            if any(t.get('address') == token_data.get('address') for t in self.tracked_tokens):
-                logger.info(f"Already tracking token: {token_data.get('name')}")
-                return
-            
-            # Generate additional data
-            token_data['min_target_mc'] = token_data['market_cap'] * 5  # 5x target
-            token_data['max_target_mc'] = token_data['market_cap'] * 12  # 12x target
-            token_data['signal_date'] = datetime.now().isoformat()
-            token_data['token_id'] = hash(token_data['address']) % 10000  # For deterministic reason selection
-            
-            # Track the token and send buy signal
-            await self.track_token(token_data)
-            
-        except Exception as e:
-            logger.error(f"Error processing message: {e}")
+        logger.info("Successfully authorized with Telegram")
+        return client
     
-    async def track_token(self, token_data):
-        """
-        Start tracking a token
+    except Exception as e:
+        logger.error(f"Error initializing Telegram client: {e}")
+        logger.error(traceback.format_exc())
+        return None
+
+async def get_solbix_entity(client):
+    """Get the Solbix channel entity"""
+    try:
+        # Try to find the Solbix channel
+        solbix_entity = await client.get_entity(SOLBIX_CHANNEL)
+        logger.info(f"Found Solbix channel: {solbix_entity.title if hasattr(solbix_entity, 'title') else SOLBIX_CHANNEL}")
+        return solbix_entity
+    except Exception as e:
+        logger.error(f"Error finding Solbix channel: {e}")
+        return None
+
+async def process_historical_messages(client, solbix_entity, limit=10):
+    """Process recent historical messages to catch up"""
+    global processed_messages
+    
+    try:
+        logger.info(f"Fetching {limit} most recent messages from Solbix channel")
+        messages = await client.get_messages(solbix_entity, limit=limit)
         
-        Parameters:
-        - token_data: Dictionary with token information
-        """
-        try:
-            # Add tracking info
-            token_data['tracking_started'] = datetime.now().isoformat()
-            token_data['last_update'] = datetime.now().isoformat()
-            token_data['status'] = 'buy'  # buy, take_profit, sell, or complete
-            token_data['entry_mc'] = token_data['market_cap']
-            token_data['current_mc'] = token_data['market_cap']
-            token_data['highest_mc'] = token_data['market_cap']
-            token_data['lowest_post_peak_mc'] = token_data['market_cap']
-            token_data['take_profit_mc'] = 0
-            token_data['take_profit_percentage'] = 0
-            token_data['performance'] = []
-            
-            # Send buy signal
-            success = send_buy_signal(token_data)
-            
-            if success:
-                # Add to tracked tokens
-                self.tracked_tokens.append(token_data)
-                self.save_tracked_tokens()
-                logger.info(f"Started tracking: {token_data['name']} ({token_data['symbol']})")
-            else:
-                logger.error(f"Failed to send buy signal for {token_data['name']}")
-                
-        except Exception as e:
-            logger.error(f"Error tracking token: {e}")
-    
-    async def update_token_performance(self):
-        """Update performance metrics for all tracked tokens"""
-        for token in self.tracked_tokens:
-            if token['status'] == 'complete':
+        # Process messages in chronological order (oldest first)
+        for message in reversed(messages):
+            if message.id in processed_messages:
                 continue
                 
-            # In a real implementation, this would fetch current market cap from an API
-            # For demonstration, we'll use a simple model
-            
-            # Time since we started tracking
-            start_time = datetime.fromisoformat(token['tracking_started'])
-            hours_since_start = (datetime.now() - start_time).total_seconds() / 3600
-            
-            # Simulate different performance patterns
-            if token['status'] == 'buy':
-                # Exponential growth phase
-                growth_factor = 1.02  # 2% growth per hour
-                new_mc = token['current_mc'] * (growth_factor ** (random.uniform(0.8, 1.2)))  # Add some randomness
-                
-                # Add some random fluctuations
-                new_mc *= random.uniform(0.98, 1.02)
-                
-                # Check for take profit (100% gain)
-                if new_mc >= token['entry_mc'] * 2 and token['status'] == 'buy':
-                    await self.take_profit(token, new_mc)
-                
-            elif token['status'] == 'take_profit':
-                # Post-take-profit phase
-                # 40% chance of continued growth, 40% chance of stability, 20% chance of decline
-                scenario = random.random()
-                
-                if scenario < 0.4:  # Growth
-                    growth_factor = 1.01  # 1% growth per hour
-                    new_mc = token['current_mc'] * (growth_factor ** (random.uniform(0.8, 1.2)))
-                elif scenario < 0.8:  # Stability
-                    new_mc = token['current_mc'] * random.uniform(0.995, 1.005)  # +/- 0.5%
-                else:  # Decline
-                    decay_factor = 0.992  # 0.8% decline per hour
-                    new_mc = token['current_mc'] * (decay_factor ** (random.uniform(0.8, 1.2)))
-                
-                # Check for sell conditions
-                if new_mc < token['highest_mc'] * 0.8:  # 20% drop from peak
-                    await self.sell_token(token, new_mc, "Price dropping too quickly")
-            
-            # Update metrics
-            token['current_mc'] = new_mc
-            token['highest_mc'] = max(token['highest_mc'], new_mc)
-            if new_mc < token['highest_mc']:
-                token['lowest_post_peak_mc'] = min(token.get('lowest_post_peak_mc', float('inf')), new_mc)
-                
-            token['last_update'] = datetime.now().isoformat()
-            
-            # Record performance point
-            performance_point = {
-                'timestamp': datetime.now().isoformat(),
-                'market_cap': new_mc,
-                'price_change': (new_mc / token['entry_mc'] - 1) * 100  # percent change
-            }
-            token['performance'].append(performance_point)
-            
-            # Check for general sell conditions
-            hours_since_peak = 0
-            if token['status'] == 'take_profit' and token['current_mc'] < token['highest_mc']:
-                peak_time = max(
-                    (p['timestamp'] for p in token['performance'] if p['market_cap'] >= token['highest_mc'] * 0.99), 
-                    default=token['tracking_started']
-                )
-                peak_time = datetime.fromisoformat(peak_time)
-                hours_since_peak = (datetime.now() - peak_time).total_seconds() / 3600
-                
-                # Sell if been 12+ hours since peak and dropped >10% from peak
-                if hours_since_peak > 12 and token['current_mc'] < token['highest_mc'] * 0.9:
-                    await self.sell_token(token, token['current_mc'], "Significant drop after peak")
+            # Process the message
+            if message.text:
+                await handle_signal_message(message.id, message.text)
+                processed_messages.add(message.id)
         
-        # Save updated data
-        self.save_tracked_tokens()
+        save_processed_messages()
+        logger.info(f"Processed {len(messages)} historical messages")
     
-    async def take_profit(self, token, current_mc):
-        """
-        Execute take profit strategy
-        
-        Parameters:
-        - token: Token data dictionary
-        - current_mc: Current market cap
-        """
-        try:
-            # Update token data
-            token['current_mc'] = current_mc
-            token['take_profit_mc'] = current_mc
-            token['take_profit_percentage'] = 30  # Take 30% profit
-            token['status'] = 'take_profit'
-            
-            # Prepare performance data
-            performance = {
-                'entry_mc': token['entry_mc'],
-                'current_mc': current_mc,
-                'price_change': (current_mc / token['entry_mc'] - 1) * 100,
-                'take_out_percent': 30,
-                'new_min_target': token['entry_mc'] * 3,  # 3x from entry
-                'new_max_target': token['entry_mc'] * 6,  # 6x from entry
-                'updated_confidence': min(100, token.get('confidence_score', 70) * 1.1),  # 10% higher confidence
-                'social_score': token.get('social_score', 60),
-                'token_id': token.get('token_id', 0)
-            }
-            
-            # Send take profit signal
-            success = send_take_profit_signal(token, performance)
-            
-            if success:
-                logger.info(f"Take profit signal sent for {token['name']} ({token['symbol']})")
-            else:
-                logger.error(f"Failed to send take profit signal for {token['name']}")
-                
-        except Exception as e:
-            logger.error(f"Error executing take profit: {e}")
-    
-    async def sell_token(self, token, current_mc, reason="Profit target reached"):
-        """
-        Execute sell strategy
-        
-        Parameters:
-        - token: Token data dictionary
-        - current_mc: Current market cap
-        - reason: Primary reason for selling
-        """
-        try:
-            # Update token data
-            token['current_mc'] = current_mc
-            token['sell_mc'] = current_mc
-            token['sell_reason'] = reason
-            token['status'] = 'complete'
-            
-            # Prepare performance data
-            performance = {
-                'entry_mc': token['entry_mc'],
-                'current_mc': current_mc,
-                'price_change': (current_mc / token['entry_mc'] - 1) * 100,
-                'volume_change': random.uniform(-20, 10),  # Simulated volume change
-                'price_change_rate': random.uniform(-0.5, 0.2),  # Simulated price change rate
-                'previous_take_profit': token.get('take_profit_percentage', 0),
-                'take_profit_x': token.get('take_profit_mc', token['entry_mc']) / token['entry_mc'],
-                'token_id': token.get('token_id', 0)
-            }
-            
-            # Send sell signal
-            success = send_sell_signal(token, performance)
-            
-            if success:
-                logger.info(f"Sell signal sent for {token['name']} ({token['symbol']})")
-            else:
-                logger.error(f"Failed to send sell signal for {token['name']}")
-                
-        except Exception as e:
-            logger.error(f"Error selling token: {e}")
-    
-    async def run(self):
-        """Run the monitoring process"""
-        logger.info("Starting Real Solbix Monitor...")
-        
-        # Connect to Telegram
-        await self.setup_client()
-        
-        # Track consecutive errors for exponential backoff
-        consecutive_errors = 0
-        max_consecutive_errors = 10
-        
-        try:
-            while True:
-                try:
-                    # Update performance for tracked tokens
-                    await self.update_token_performance()
-                    
-                    # Reset error counter on success
-                    consecutive_errors = 0
-                    
-                    # Health check log every hour
-                    if datetime.now().minute == 0 and datetime.now().second < 10:
-                        logger.info("Health check: Monitor is running normally")
-                    
-                    # Sleep before next update
-                    await asyncio.sleep(300)  # 5 minutes
-                    
-                except Exception as e:
-                    # Increment error counter
-                    consecutive_errors += 1
-                    
-                    # Log the error
-                    logger.error(f"Error in monitoring cycle: {e}")
-                    
-                    # Save state after error
-                    self.save_tracked_tokens()
-                    
-                    # Calculate backoff time
-                    backoff_time = min(900, 30 * (2 ** min(consecutive_errors, 5)))
-                    
-                    # Log the backoff
-                    logger.warning(f"Backing off for {backoff_time} seconds (errors: {consecutive_errors})")
-                    
-                    # Sleep with backoff
-                    await asyncio.sleep(backoff_time)
-                    
-                    # If too many consecutive errors, break the loop
-                    if consecutive_errors >= max_consecutive_errors:
-                        logger.critical(f"Too many consecutive errors ({consecutive_errors}), restarting monitor")
-                        break
-                    
-        except KeyboardInterrupt:
-            logger.info("Monitor stopped by user")
-        except Exception as e:
-            logger.error(f"Fatal error in monitor: {e}")
-        finally:
-            # Save final state
-            self.save_tracked_tokens()
-            self.save_last_message_id()
-            
-            # Disconnect the client
-            if self.client:
-                await self.client.disconnect()
-                
-            logger.info("Monitor stopped, state saved")
+    except Exception as e:
+        logger.error(f"Error processing historical messages: {e}")
+        logger.error(traceback.format_exc())
 
-async def main():
-    """Main function"""
-    monitor = RealSolbixMonitor()
-    await monitor.run()
+async def setup_message_handler(client, solbix_entity):
+    """Set up a handler for new messages"""
+    @client.on(events.NewMessage(chats=solbix_entity))
+    async def handle_new_message(event):
+        """Handle new message event"""
+        try:
+            message_id = event.message.id
+            
+            # Skip if already processed
+            if message_id in processed_messages:
+                return
+                
+            logger.info(f"Received new message (ID: {message_id})")
+            
+            if event.message.text:
+                await handle_signal_message(message_id, event.message.text)
+                processed_messages.add(message_id)
+                save_processed_messages()
+            
+        except Exception as e:
+            logger.error(f"Error handling new message: {e}")
+            logger.error(traceback.format_exc())
+    
+    logger.info("Message handler set up successfully")
+
+async def handle_signal_message(message_id, message_text):
+    """Process and analyze a signal message"""
+    try:
+        # Parse the message
+        token_data = parse_signal_message(message_text)
+        
+        if not token_data:
+            logger.warning(f"Could not parse message (ID: {message_id})")
+            return
+            
+        # Log the discovered token
+        logger.info(f"Parsed token: {token_data.get('symbol')} - {token_data.get('name')} - Market Cap: ${token_data.get('market_cap')}")
+        
+        # Add to recent tokens
+        recent_tokens.append(token_data)
+        if len(recent_tokens) > MAX_RECENT_TOKENS:
+            recent_tokens.pop(0)
+        
+        # Apply our filtering criteria
+        if meets_criteria(token_data):
+            # Analyze the token
+            logger.info(f"Token {token_data.get('symbol')} meets criteria, generating buy signal")
+            
+            # Calculate confidence score
+            confidence_score = calculate_confidence_score(token_data)
+            token_data['confidence_score'] = confidence_score
+            
+            # Add to token tracker
+            token_address = token_data.get('contract_address')
+            if token_address:
+                token_tracker.add_token(
+                    token_data.get('name', 'Unknown'),
+                    token_data.get('symbol', 'UNKNOWN'),
+                    token_address,
+                    token_data.get('market_cap', 0),
+                    confidence_score,
+                    social_score=token_data.get('social_score', 50),
+                    risk_level=token_data.get('risk_level', 3)
+                )
+                
+                # Send buy signal
+                await send_buy_signal(
+                    CHAT_ID,
+                    token_data.get('symbol', 'UNKNOWN'),
+                    token_data.get('name', 'Unknown'),
+                    token_data.get('contract_address', 'UNKNOWN'),
+                    confidence_score,
+                    token_data.get('market_cap', 0)
+                )
+                
+                # Save screenshot if available
+                if 'image_url' in token_data and token_data['image_url']:
+                    logger.info(f"Token has chart image: {token_data['image_url']}")
+                    # Implement image sending here if needed
+        else:
+            # Log tokens that don't meet criteria
+            reasons = get_rejection_reasons(token_data)
+            logger.info(f"Token {token_data.get('symbol')} rejected: {', '.join(reasons)}")
+    
+    except Exception as e:
+        logger.error(f"Error processing signal message: {e}")
+        logger.error(traceback.format_exc())
+
+def meets_criteria(token_data):
+    """Check if a token meets our filtering criteria"""
+    
+    # Extract key metrics
+    market_cap = token_data.get('market_cap', 0)
+    vol_5min = token_data.get('volume_5min', 0)
+    social_score = token_data.get('social_score', 0)
+    risk_level = token_data.get('risk_level', 5)
+    top_holder_percentage = token_data.get('top_holder_percentage', 100)
+    
+    # Apply filtering rules
+    if market_cap < CONFIG['min_market_cap']:
+        return False
+    
+    if market_cap > CONFIG['max_market_cap']:
+        return False
+    
+    if vol_5min < CONFIG['min_volume_5min']:
+        return False
+    
+    if social_score < CONFIG['min_social_score']:
+        return False
+    
+    if risk_level > CONFIG['max_risk_level']:
+        return False
+    
+    if top_holder_percentage > 35:  # Top holder should own ≤35%
+        return False
+    
+    return True
+
+def get_rejection_reasons(token_data):
+    """Get the reasons why a token was rejected"""
+    reasons = []
+    
+    market_cap = token_data.get('market_cap', 0)
+    vol_5min = token_data.get('volume_5min', 0) 
+    social_score = token_data.get('social_score', 0)
+    risk_level = token_data.get('risk_level', 5)
+    top_holder_percentage = token_data.get('top_holder_percentage', 100)
+    
+    if market_cap < CONFIG['min_market_cap']:
+        reasons.append(f"Market cap too low (${market_cap} < ${CONFIG['min_market_cap']})")
+    
+    if market_cap > CONFIG['max_market_cap']:
+        reasons.append(f"Market cap too high (${market_cap} > ${CONFIG['max_market_cap']})")
+    
+    if vol_5min < CONFIG['min_volume_5min']:
+        reasons.append(f"5-min volume too low (${vol_5min} < ${CONFIG['min_volume_5min']})")
+    
+    if social_score < CONFIG['min_social_score']:
+        reasons.append(f"Social score too low ({social_score} < {CONFIG['min_social_score']})")
+    
+    if risk_level > CONFIG['max_risk_level']:
+        reasons.append(f"Risk level too high ({risk_level} > {CONFIG['max_risk_level']})")
+    
+    if top_holder_percentage > 35:
+        reasons.append(f"Top holder percentage too high ({top_holder_percentage}% > 35%)")
+    
+    return reasons
+
+def calculate_confidence_score(token_data):
+    """Calculate a confidence score for the token (0-100)"""
+    score = 70  # Base score
+    
+    # Market cap factors
+    market_cap = token_data.get('market_cap', 0)
+    if market_cap < 500000:
+        score -= 5
+    elif market_cap > 5000000:
+        score -= 10
+    
+    # Volume factors
+    vol_5min = token_data.get('volume_5min', 0)
+    if vol_5min > 50000:
+        score += 5
+    if vol_5min > 100000:
+        score += 5
+    
+    # Social factors
+    social_score = token_data.get('social_score', 0)
+    if social_score > 70:
+        score += 10
+    
+    # Risk factors
+    risk_level = token_data.get('risk_level', 3)
+    if risk_level == 1:
+        score += 10
+    elif risk_level == 2:
+        score += 5
+    
+    # Age factors - newer tokens get a boost
+    age_hours = token_data.get('age_hours', 48)
+    if age_hours < 6:
+        score += 10
+    elif age_hours < 12:
+        score += 5
+    
+    # Cap the score between 0 and 100
+    return max(0, min(100, score))
+
+async def check_tracked_tokens():
+    """Periodically check the status of tracked tokens"""
+    while True:
+        try:
+            # Get list of tokens we're tracking
+            tokens = token_tracker.get_tokens()
+            
+            for token in tokens:
+                # Skip tokens that we've already sent sell signals for
+                if token.get('status') == 'sell':
+                    continue
+                
+                # Get the latest token price data
+                token_address = token.get('address')
+                # TODO: Implement price check with API
+                
+                # For now, simulate price data (in a real implementation, we'd fetch this from an API)
+                current_price = token.get('last_price', 0) * (1 + (0.1 * (hash(token_address) % 3 - 1)))
+                current_volume = token.get('last_volume', 10000) * (1 + (0.1 * (hash(token_address) % 3 - 1)))
+                
+                # Update token data
+                token_tracker.update_token_price(token_address, current_price, current_volume)
+                
+                # Check if we should send a take profit signal
+                if token.get('status') == 'buy' and token.get('price_change_pct', 0) >= 100:
+                    logger.info(f"Sending TAKE PROFIT signal for {token.get('symbol')} (100% gain reached)")
+                    
+                    # Send take profit signal
+                    await send_take_profit_signal(
+                        CHAT_ID,
+                        token.get('symbol'),
+                        token.get('name'),
+                        token.get('address'),
+                        token.get('price_change_pct', 0),
+                        token.get('market_cap', 0)
+                    )
+                    
+                    # Update token status
+                    token_tracker.update_token_status(token_address, 'take_profit')
+                
+                # Check if we should send a sell signal
+                elif (token.get('status') in ['buy', 'take_profit'] and 
+                      token.get('price_change_rate', 0) <= -0.5 and
+                      token.get('volume_change_pct', 0) <= -10.0):
+                    
+                    logger.info(f"Sending SELL signal for {token.get('symbol')} (price dropping -0.5%/min with -10% volume)")
+                    
+                    # Send sell signal
+                    await send_sell_signal(
+                        CHAT_ID,
+                        token.get('symbol'),
+                        token.get('name'),
+                        token.get('address'),
+                        token.get('price_change_pct', 0),
+                        token.get('market_cap', 0)
+                    )
+                    
+                    # Update token status
+                    token_tracker.update_token_status(token_address, 'sell')
+            
+            # Wait before next check
+            await asyncio.sleep(60)  # Check every minute
+            
+        except Exception as e:
+            logger.error(f"Error checking tracked tokens: {e}")
+            logger.error(traceback.format_exc())
+            await asyncio.sleep(60)  # Wait before retrying
+
+async def run_monitor():
+    """Main function to run the Solbix monitor"""
+    global processed_messages
+    
+    # Load previously processed messages
+    processed_messages = load_processed_messages()
+    logger.info(f"Loaded {len(processed_messages)} previously processed message IDs")
+    
+    # Initialize the client
+    client = await initialize_telegram_client()
+    if not client:
+        logger.error("Failed to initialize Telegram client")
+        return
+    
+    try:
+        # Get the Solbix channel entity
+        solbix_entity = await get_solbix_entity(client)
+        if not solbix_entity:
+            logger.error("Failed to find Solbix channel")
+            await client.disconnect()
+            return
+        
+        # Process recent historical messages
+        await process_historical_messages(client, solbix_entity, limit=20)
+        
+        # Set up handler for new messages
+        await setup_message_handler(client, solbix_entity)
+        
+        # Start token tracking task
+        asyncio.create_task(check_tracked_tokens())
+        
+        # Confirm successful startup
+        logger.info("Successfully started Solbix monitor")
+        
+        # Send confirmation message to user
+        await send_message(
+            CHAT_ID,
+            "🤖 *Memecoin Signal Bot Started*\n\n"
+            "I'm now monitoring the Solbix_Bot signal channel in real-time. "
+            "You'll receive filtered buy, take profit, and sell signals based on "
+            "our enhanced criteria.\n\n"
+            "Monitoring with these filters:\n"
+            f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+            f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+            f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+            f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+            f"- Top holder: ≤ 35%\n\n"
+            "This bot should maintain 24/7 uptime with automatic recovery."
+        )
+        
+        # Keep the connection alive
+        while True:
+            await asyncio.sleep(300)  # 5 minutes
+            
+    except KeyboardInterrupt:
+        logger.info("Keyboard interrupt received. Shutting down...")
+    except Exception as e:
+        logger.error(f"Error in main loop: {e}")
+        logger.error(traceback.format_exc())
+    finally:
+        # Clean up
+        save_processed_messages()
+        await client.disconnect()
+        logger.info("Monitor stopped")
+
+def main():
+    """Entry point"""
+    try:
+        # Run the monitor
+        asyncio.run(run_monitor())
+    except KeyboardInterrupt:
+        logger.info("Keyboard interrupt received. Exiting...")
+    except Exception as e:
+        logger.error(f"Critical error: {e}")
+        logger.error(traceback.format_exc())
 
 if __name__ == "__main__":
-    # Run the async main function
-    asyncio.run(main())
+    main()
