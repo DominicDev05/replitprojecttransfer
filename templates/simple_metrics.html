@@ -10,66 +10,141 @@
         body {
             padding-top: 20px;
             padding-bottom: 40px;
+            background-color: #121212;
+            color: #e1e1e1;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .card {
+            background-color: #1e1e2d;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .card-header {
+            background-color: #171723;
+            border-bottom: 1px solid #252538;
+            padding: 15px 20px;
+        }
+        .card-body {
+            padding: 25px;
+        }
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2a6ac4, #00b8e0);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #2d2d3d;
+            border: none;
+        }
+        h1, h5 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
         .pipeline {
             position: relative;
-            padding: 30px 0;
-            margin: 30px 0;
+            padding: 50px 0;
+            margin: 20px 0;
         }
         .pipeline-line {
             position: absolute;
-            height: 10px;
-            background: linear-gradient(to right, var(--bs-primary), var(--bs-info));
-            top: 90px;
+            height: 6px;
+            background: linear-gradient(90deg, #0062ff, #00d2ff, #4eda92);
+            top: 150px;
             left: 5%;
             right: 5%;
-            border-radius: 5px;
+            border-radius: 20px;
             z-index: 0;
+            box-shadow: 0 0 20px rgba(0, 194, 255, 0.3);
         }
         .pipeline-stage {
             position: relative;
             text-align: center;
             z-index: 1;
         }
-        .stage-dot {
-            width: 30px;
-            height: 30px;
-            background-color: var(--bs-info);
+        .stage-bubble {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #2d2d4a, #1e1e2d);
             border-radius: 50%;
-            margin: 0 auto 15px;
+            margin: 0 auto 20px;
             z-index: 1;
             position: relative;
-            border: 3px solid var(--bs-dark);
+            border: 3px solid #3a7bd5;
+            box-shadow: 0 5px 20px rgba(58, 123, 213, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .pipeline-stage:hover .stage-bubble {
+            transform: scale(1.1);
+            box-shadow: 0 5px 25px rgba(58, 123, 213, 0.5);
         }
         .stage-name {
             font-weight: bold;
             font-size: 1.1rem;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
+            color: #ffffff;
         }
         .tokens-count {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--bs-info);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00d2ff;
             line-height: 1;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
         }
         .tokens-unit {
             display: block;
             font-size: 0.9rem;
-            color: var(--bs-secondary);
-            margin-top: 5px;
+            color: #8a8aab;
+            margin-top: 8px;
         }
         .total-tokens {
-            font-size: 3rem;
-            font-weight: bold;
-            color: var(--bs-primary);
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0062ff, #00d2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
         }
         .tokens-per-minute {
-            font-size: 1.5rem;
-            color: var(--bs-primary);
-            font-weight: bold;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #0062ff, #60efff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            line-height: 1.2;
         }
         .refresh-btn {
             position: relative;
+            background-color: #2c2c44;
+            border: none;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .refresh-btn:hover {
+            background-color: #373756;
         }
         .refresh-btn.loading i {
             animation: spin 1s linear infinite;
@@ -81,6 +156,9 @@
         .pipeline-status {
             display: flex;
             align-items: center;
+            background-color: #2d2d4a;
+            padding: 6px 14px;
+            border-radius: 30px;
         }
         .status-indicator {
             width: 12px;
@@ -89,37 +167,81 @@
             margin-right: 8px;
         }
         .status-active {
-            background-color: var(--bs-success);
-            box-shadow: 0 0 10px var(--bs-success);
+            background-color: #4eda92;
+            box-shadow: 0 0 10px #4eda92;
             animation: pulse 2s infinite;
         }
         .status-paused {
-            background-color: var(--bs-warning);
+            background-color: #ffb822;
+            box-shadow: 0 0 10px #ffb822;
         }
         .status-stopped {
-            background-color: var(--bs-danger);
+            background-color: #f64e60;
+            box-shadow: 0 0 10px #f64e60;
         }
         @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+            0% { opacity: 1; box-shadow: 0 0 10px #4eda92; }
+            50% { opacity: 0.5; box-shadow: 0 0 20px #4eda92; }
+            100% { opacity: 1; box-shadow: 0 0 10px #4eda92; }
         }
         .token-flow {
             position: absolute;
-            width: 20px;
-            height: 20px;
-            background-color: var(--bs-light);
+            width: 14px;
+            height: 14px;
+            background-color: #4eda92;
             border-radius: 50%;
-            top: 85px;
+            top: 150px;
             z-index: 2;
             animation: flowAnimation 10s infinite;
             opacity: 0;
+            box-shadow: 0 0 15px rgba(78, 218, 146, 0.7);
         }
         @keyframes flowAnimation {
             0% { left: 5%; opacity: 0; }
             5% { opacity: 1; }
             95% { opacity: 1; }
             100% { left: 95%; opacity: 0; }
+        }
+        .summary-card {
+            background: linear-gradient(135deg, #1c1c2e, #262640);
+            border-radius: 15px;
+            padding: 25px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .summary-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8a8aab;
+            margin-bottom: 10px;
+        }
+        .stage-stats {
+            background-color: #22223a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .stage-stat-card {
+            background: linear-gradient(135deg, #1e1e2d, #252538);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            height: 100%;
+        }
+        .stage-stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #4eda92;
+            margin-bottom: 5px;
+        }
+        .stage-stat-label {
+            font-size: 0.9rem;
+            color: #8a8aab;
         }
     </style>
 </head>
@@ -142,19 +264,20 @@
         <!-- Summary Metrics -->
         <div class="row mb-5">
             <div class="col-lg-6">
-                <div class="card">
-                    <div class="card-body text-center py-4">
-                        <h6 class="text-muted">TOTAL TOKENS DISCOVERED</h6>
-                        <div class="total-tokens" id="total-discovered">0</div>
+                <div class="summary-card">
+                    <div class="summary-label">TOTAL TOKENS DISCOVERED</div>
+                    <div class="total-tokens" id="total-discovered">0</div>
+                    <div class="text-center mt-2">
+                        <span class="badge bg-dark">All Time</span>
                     </div>
                 </div>
             </div>
             <div class="col-lg-6">
-                <div class="card">
-                    <div class="card-body text-center py-4">
-                        <h6 class="text-muted">DISCOVERY RATE</h6>
-                        <div class="tokens-per-minute" id="tokens-per-minute">0</div>
-                        <span class="text-muted">tokens per minute</span>
+                <div class="summary-card">
+                    <div class="summary-label">DISCOVERY RATE</div>
+                    <div class="tokens-per-minute" id="tokens-per-minute">0</div>
+                    <div class="text-center mt-2">
+                        <span class="badge bg-dark">tokens per minute</span>
                     </div>
                 </div>
             </div>
@@ -172,67 +295,66 @@
                     
                     <div class="row">
                         <div class="col pipeline-stage">
-                            <div class="stage-dot"></div>
+                            <div class="stage-bubble">
+                                <div class="tokens-count" id="discovery-count">0</div>
+                            </div>
                             <div class="stage-name">Discovery</div>
-                            <div class="tokens-count" id="discovery-count">0</div>
                             <div class="tokens-unit">tokens/min</div>
                         </div>
                         
                         <div class="col pipeline-stage">
-                            <div class="stage-dot"></div>
+                            <div class="stage-bubble">
+                                <div class="tokens-count" id="filtering-count">0</div>
+                            </div>
                             <div class="stage-name">Initial Filtering</div>
-                            <div class="tokens-count" id="filtering-count">0</div>
                             <div class="tokens-unit">pass rate</div>
                         </div>
                         
                         <div class="col pipeline-stage">
-                            <div class="stage-dot"></div>
+                            <div class="stage-bubble">
+                                <div class="tokens-count" id="security-count">0</div>
+                            </div>
                             <div class="stage-name">Security Check</div>
-                            <div class="tokens-count" id="security-count">0</div>
                             <div class="tokens-unit">pass rate</div>
                         </div>
                         
                         <div class="col pipeline-stage">
-                            <div class="stage-dot"></div>
+                            <div class="stage-bubble">
+                                <div class="tokens-count" id="social-count">0</div>
+                            </div>
                             <div class="stage-name">Social Check</div>
-                            <div class="tokens-count" id="social-count">0</div>
                             <div class="tokens-unit">pass rate</div>
                         </div>
                         
                         <div class="col pipeline-stage">
-                            <div class="stage-dot"></div>
+                            <div class="stage-bubble">
+                                <div class="tokens-count" id="signal-count">0</div>
+                            </div>
                             <div class="stage-name">Signal Generation</div>
-                            <div class="tokens-count" id="signal-count">0</div>
                             <div class="tokens-unit">signals/hour</div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="text-center mt-4">
-                    <h5>Stage Outcomes</h5>
-                    <div class="row mt-3">
+                <div class="stage-stats mt-5">
+                    <h5 class="text-center mb-4">Stage Outcomes</h5>
+                    <div class="row g-4">
                         <div class="col-md-4">
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <h3 id="filtered-tokens">0%</h3>
-                                    <div>Pass Filtering</div>
-                                </div>
+                            <div class="stage-stat-card">
+                                <div class="stage-stat-value" id="filtered-tokens">0%</div>
+                                <div class="stage-stat-label">Pass Filtering</div>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <h3 id="verified-tokens">0%</h3>
-                                    <div>Pass Verification</div>
-                                </div>
+                            <div class="stage-stat-card">
+                                <div class="stage-stat-value" id="verified-tokens">0%</div>
+                                <div class="stage-stat-label">Pass Verification</div>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <h3 id="signal-generation">0%</h3>
-                                    <div>Generate Signals</div>
-                                </div>
+                            <div class="stage-stat-card">
+                                <div class="stage-stat-value" id="signal-generation">0%</div>
+                                <div class="stage-stat-label">Generate Signals</div>
                             </div>
                         </div>
                     </div>
