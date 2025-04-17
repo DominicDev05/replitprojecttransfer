@@ -131,8 +131,10 @@ def get_discovery_runs():
 
 @app.route('/api/discover', methods=['POST'])
 def discover_tokens():
-    """Simulate token discovery"""
+    """Run token discovery"""
     source = request.json.get('source', 'auto')
+    batch_size = int(request.json.get('batch_size', 3))
+    
     if source == 'auto':
         # Choose best source based on health
         if api_health['birdeye']['status'] == API_STATUS_HEALTHY:
@@ -144,16 +146,79 @@ def discover_tokens():
     
     # Add a new discovery run
     run_id = max([r['id'] for r in discovery_runs], default=0) + 1
-    discovery_runs.append({
-        'id': run_id,
-        'start_time': datetime.utcnow().isoformat(),
-        'end_time': datetime.utcnow().isoformat(),
-        'source': source,
-        'tokens_found': 10 + run_id,
-        'tokens_saved': 8 + run_id,
-        'status': 'completed',
-        'error_message': None
-    })
+    
+    # Start discovery process
+    if source == 'dexscreener_enhanced':
+        try:
+            # Import enhanced discovery if available
+            from enhanced_dexscreener_discovery import discover_tokens as discover_enhanced
+            import asyncio
+            
+            # Run discovery asynchronously
+            logger.info(f"Starting enhanced DexScreener discovery with batch size {batch_size}")
+            
+            # Create new discovery run record
+            new_run = {
+                'id': run_id,
+                'start_time': datetime.utcnow().isoformat(),
+                'end_time': None,
+                'source': source,
+                'tokens_found': 0,
+                'tokens_saved': 0,
+                'status': 'running',
+                'error_message': None
+            }
+            discovery_runs.append(new_run)
+            
+            # Run in a separate thread to not block the API response
+            import threading
+            
+            def run_discovery_thread():
+                try:
+                    # Run discovery
+                    tokens = asyncio.run(discover_enhanced(batch_size=batch_size))
+                    
+                    # Update discovery run record
+                    new_run['end_time'] = datetime.utcnow().isoformat()
+                    new_run['tokens_found'] = len(tokens)
+                    new_run['tokens_saved'] = len(tokens)
+                    new_run['status'] = 'completed'
+                    
+                    logger.info(f"Enhanced discovery complete. Found {len(tokens)} tokens.")
+                except Exception as e:
+                    logger.error(f"Error in discovery thread: {str(e)}")
+                    new_run['end_time'] = datetime.utcnow().isoformat()
+                    new_run['status'] = 'failed'
+                    new_run['error_message'] = str(e)
+                    
+            # Start the thread
+            thread = threading.Thread(target=run_discovery_thread)
+            thread.daemon = True
+            thread.start()
+            
+            return jsonify({
+                'success': True,
+                'message': f"Enhanced DexScreener discovery started with batch size {batch_size}",
+                'run_id': run_id
+            })
+        except Exception as e:
+            logger.error(f"Error starting enhanced discovery: {str(e)}")
+            return jsonify({
+                'success': False,
+                'message': f"Error starting enhanced discovery: {str(e)}"
+            })
+    else:
+        # Simulate discovery for other sources
+        discovery_runs.append({
+            'id': run_id,
+            'start_time': datetime.utcnow().isoformat(),
+            'end_time': datetime.utcnow().isoformat(),
+            'source': source,
+            'tokens_found': 10 + run_id,
+            'tokens_saved': 8 + run_id,
+            'status': 'completed',
+            'error_message': None
+        })
     
     # Limit to last 10 runs
     if len(discovery_runs) > 10:
@@ -161,7 +226,8 @@ def discover_tokens():
     
     return jsonify({
         'success': True,
-        'message': f"Discovery process started with source: {source}"
+        'message': f"Discovery process started with source: {source}",
+        'run_id': run_id
     })
 
 @app.route('/api/clear-cache', methods=['POST'])

@@ -230,10 +230,15 @@
                                     <label for="discovery-source" class="form-label">Data Source</label>
                                     <select class="form-select" id="discovery-source">
                                         <option value="auto" selected>Auto (Best Available)</option>
+                                        <option value="dexscreener_enhanced">DexScreener Enhanced</option>
                                         <option value="birdeye">BirdEye</option>
                                         <option value="dexscreener">DexScreener</option>
                                         <option value="jupiter">Jupiter</option>
                                     </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="batch-size" class="form-label">Batch Size (Search Terms)</label>
+                                    <input type="number" class="form-control" id="batch-size" min="1" max="10" value="3">
                                 </div>
                                 <button id="run-discovery" class="btn btn-primary">Run Discovery</button>
                                 <div id="discovery-status" class="mt-2"></div>
@@ -476,6 +481,7 @@
         // Run discovery
         document.getElementById('run-discovery').addEventListener('click', function() {
             const source = document.getElementById('discovery-source').value;
+            const batchSize = parseInt(document.getElementById('batch-size').value, 10);
             const statusDiv = document.getElementById('discovery-status');
             
             statusDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-light" role="status"></div> Running discovery...';
@@ -485,7 +491,10 @@
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ source: source === 'auto' ? null : source })
+                body: JSON.stringify({ 
+                    source: source === 'auto' ? null : source,
+                    batch_size: batchSize
+                })
             })
             .then(response => response.json())
             .then(data => {
