@@ -1,299 +1,217 @@
 """
 Token Filter Module
 
-This module filters tokens based on criteria like age, market cap, volume, etc.
-to identify potential memecoin opportunities worth verifying further.
+This module filters discovered tokens based on predefined criteria:
+1. Age < 48 hours
+2. Market cap between 50k-500k USD
+3. 24h volume > 500k
+4. Liquidity between 25k-300k
+
+This is the first stage of verification after initial token discovery.
 """
 
-import os
-import json
 import logging
-from datetime import datetime, timedelta
+import time
 from typing import List, Dict, Any
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    level=logging.INFO
 )
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("token_filter")
 
-# Filtering criteria (default values, can be overridden)
-DEFAULT_CRITERIA = {
-    # Age-related criteria
-    "max_age_hours": 48,        # Maximum token age in hours
-    
-    # Market cap criteria
-    "min_market_cap_usd": 50000,    # Minimum market cap in USD
-    "max_market_cap_usd": 500000,   # Maximum market cap in USD (to find early memecoins)
-    
-    # Volume criteria
-    "min_volume_24h_usd": 500000,   # Minimum 24h trading volume in USD
-    
-    # Liquidity criteria
-    "min_liquidity_usd": 25000,     # Minimum liquidity in USD
-    "max_liquidity_usd": 300000,    # Maximum liquidity in USD
-    
-    # Holder criteria
-    "min_holders": 5,              # Minimum number of token holders
-    "max_top_holder_percentage": 35.0,  # Maximum percentage held by top holder
-}
+# Filter criteria (configurable)
+MAX_AGE_HOURS = 48  # Maximum age in hours
+MIN_MARKET_CAP = 50000  # Minimum market cap in USD
+MAX_MARKET_CAP = 500000  # Maximum market cap in USD
+MIN_VOLUME = 500000  # Minimum 24h volume in USD
+MIN_LIQUIDITY = 25000  # Minimum liquidity in USD
+MAX_LIQUIDITY = 300000  # Maximum liquidity in USD
 
-# Filter statistics
+# Statistics for tracking filtering performance
 filter_stats = {
     "processed_tokens": 0,
     "passed_tokens": 0,
     "rejected_tokens": 0,
     "rejection_reasons": {
-        "age": 0,
+        "age_high": 0,
         "market_cap_low": 0,
         "market_cap_high": 0,
         "volume_low": 0,
         "liquidity_low": 0,
-        "liquidity_high": 0,
-        "missing_data": 0
-    },
-    "last_run": None
+        "liquidity_high": 0
+    }
 }
 
-def filter_tokens(tokens: List[Dict[str, Any]], criteria: Dict[str, Any] = None) -> List[Dict[str, Any]]:
+def filter_tokens(tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Filter tokens based on criteria
+    Filter tokens based on predefined criteria
     
-    Parameters:
-    - tokens: List of tokens to filter
-    - criteria: Filtering criteria (default: DEFAULT_CRITERIA)
-    
+    Args:
+        tokens: List of token data dictionaries
+        
     Returns:
-    - List of filtered tokens
+        List of tokens that passed the filtering criteria
     """
-    global filter_stats
+    start_time = time.time()
     
     # Reset stats
+    global filter_stats
     filter_stats = {
         "processed_tokens": 0,
         "passed_tokens": 0,
         "rejected_tokens": 0,
         "rejection_reasons": {
-            "age": 0,
+            "age_high": 0,
             "market_cap_low": 0,
             "market_cap_high": 0,
             "volume_low": 0,
             "liquidity_low": 0,
-            "liquidity_high": 0,
-            "missing_data": 0
-        },
-        "last_run": datetime.utcnow().isoformat()
+            "liquidity_high": 0
+        }
     }
-    
-    # Use default criteria if none provided
-    criteria = criteria or DEFAULT_CRITERIA
-    
-    logger.info(f"Filtering {len(tokens)} tokens")
-    filter_stats["processed_tokens"] = len(tokens)
     
     filtered_tokens = []
     
     for token in tokens:
-        # Apply each filter and track rejection reasons
+        filter_stats["processed_tokens"] += 1
         
-        # Age check
-        if 'creation_time' in token or 'created_at' in token:
-            creation_time_value = token.get('creation_time') or token.get('created_at')
-            try:
-                # Handle different timestamp formats:
-                # 1. ISO 8601 string format (2025-01-01T00:00:00.000Z or 2025-01-01T00:00:00)
-                # 2. Unix timestamp in milliseconds (integer)
-                # 3. Unix timestamp in seconds (float)
-                
-                if isinstance(creation_time_value, str):
-                    # String timestamp - ISO format
-                    if 'Z' in creation_time_value:
-                        creation_time = datetime.fromisoformat(creation_time_value.replace('Z', '+00:00'))
-                    else:
-                        creation_time = datetime.fromisoformat(creation_time_value)
-                elif isinstance(creation_time_value, (int, float)):
-                    # Numeric timestamp - convert from milliseconds to datetime
-                    if creation_time_value > 10000000000:  # Large value indicates milliseconds
-                        creation_time = datetime.fromtimestamp(creation_time_value / 1000.0)
-                    else:  # Seconds
-                        creation_time = datetime.fromtimestamp(creation_time_value)
-                else:
-                    # Unknown format
-                    logger.warning(f"Unknown timestamp format for {token.get('symbol', 'Unknown')}: {type(creation_time_value)}")
-                    filter_stats["rejection_reasons"]["missing_data"] += 1
-                    filter_stats["rejected_tokens"] += 1
-                    continue
-                
-                age_hours = (datetime.utcnow() - creation_time).total_seconds() / 3600
-                if age_hours > criteria['max_age_hours']:
-                    filter_stats["rejection_reasons"]["age"] += 1
-                    filter_stats["rejected_tokens"] += 1
-                    logger.info(f"Rejected {token.get('symbol', 'Unknown')}: age {age_hours:.1f}h > {criteria['max_age_hours']}h")
-                    continue
-                
-                # Store formatted creation time for downstream use
-                token['creation_time_formatted'] = creation_time.isoformat()
-                
-            except Exception as e:
-                logger.warning(f"Token age check failed: {e} for {token.get('symbol', 'Unknown')}")
-                filter_stats["rejection_reasons"]["missing_data"] += 1
-                filter_stats["rejected_tokens"] += 1
-                continue
-        else:
-            logger.warning(f"Token age check failed: missing creation time data for {token.get('symbol', 'Unknown')}")
-            filter_stats["rejection_reasons"]["missing_data"] += 1
+        # Check token age
+        if token.get("age_hours", 0) > MAX_AGE_HOURS:
             filter_stats["rejected_tokens"] += 1
+            filter_stats["rejection_reasons"]["age_high"] += 1
+            logger.debug(f"Token {token.get('symbol', 'unknown')} rejected: age {token.get('age_hours', 0)} > {MAX_AGE_HOURS} hours")
             continue
         
-        # Market cap check
-        if 'market_cap' in token and token['market_cap'] is not None:
-            market_cap = token['market_cap']
-            if market_cap < criteria['min_market_cap_usd']:
-                filter_stats["rejection_reasons"]["market_cap_low"] += 1
-                filter_stats["rejected_tokens"] += 1
-                logger.info(f"Rejected {token.get('symbol', 'Unknown')}: market cap ${market_cap:,.0f} < ${criteria['min_market_cap_usd']:,.0f}")
-                continue
-            if market_cap > criteria['max_market_cap_usd']:
-                filter_stats["rejection_reasons"]["market_cap_high"] += 1
-                filter_stats["rejected_tokens"] += 1
-                logger.info(f"Rejected {token.get('symbol', 'Unknown')}: market cap ${market_cap:,.0f} > ${criteria['max_market_cap_usd']:,.0f}")
-                continue
-        else:
-            logger.warning(f"Missing market cap data for {token.get('symbol', 'Unknown')}")
-            filter_stats["rejection_reasons"]["missing_data"] += 1
+        # Check market cap
+        market_cap = token.get("market_cap", 0)
+        if market_cap < MIN_MARKET_CAP:
             filter_stats["rejected_tokens"] += 1
+            filter_stats["rejection_reasons"]["market_cap_low"] += 1
+            logger.debug(f"Token {token.get('symbol', 'unknown')} rejected: market cap ${market_cap} < ${MIN_MARKET_CAP}")
+            continue
+        if market_cap > MAX_MARKET_CAP:
+            filter_stats["rejected_tokens"] += 1
+            filter_stats["rejection_reasons"]["market_cap_high"] += 1
+            logger.debug(f"Token {token.get('symbol', 'unknown')} rejected: market cap ${market_cap} > ${MAX_MARKET_CAP}")
             continue
         
-        # Volume check
-        if 'volume_24h' in token and token['volume_24h'] is not None:
-            volume_24h = token['volume_24h']
-            if volume_24h < criteria['min_volume_24h_usd']:
-                filter_stats["rejection_reasons"]["volume_low"] += 1
-                filter_stats["rejected_tokens"] += 1
-                logger.info(f"Rejected {token.get('symbol', 'Unknown')}: 24h volume ${volume_24h:,.0f} < ${criteria['min_volume_24h_usd']:,.0f}")
-                continue
-        else:
-            logger.warning(f"Missing volume data for {token.get('symbol', 'Unknown')}")
-            filter_stats["rejection_reasons"]["missing_data"] += 1
+        # Check volume
+        volume = token.get("volume_24h", 0)
+        if volume < MIN_VOLUME:
             filter_stats["rejected_tokens"] += 1
+            filter_stats["rejection_reasons"]["volume_low"] += 1
+            logger.debug(f"Token {token.get('symbol', 'unknown')} rejected: volume ${volume} < ${MIN_VOLUME}")
             continue
         
-        # Liquidity check
-        if 'liquidity_usd' in token and token['liquidity_usd'] is not None:
-            liquidity = token['liquidity_usd']
-            if liquidity < criteria['min_liquidity_usd']:
-                filter_stats["rejection_reasons"]["liquidity_low"] += 1
-                filter_stats["rejected_tokens"] += 1
-                logger.info(f"Rejected {token.get('symbol', 'Unknown')}: liquidity ${liquidity:,.0f} < ${criteria['min_liquidity_usd']:,.0f}")
-                continue
-            if liquidity > criteria['max_liquidity_usd']:
-                filter_stats["rejection_reasons"]["liquidity_high"] += 1
-                filter_stats["rejected_tokens"] += 1
-                logger.info(f"Rejected {token.get('symbol', 'Unknown')}: liquidity ${liquidity:,.0f} > ${criteria['max_liquidity_usd']:,.0f}")
-                continue
-        else:
-            logger.warning(f"Missing liquidity data for {token.get('symbol', 'Unknown')}")
-            filter_stats["rejection_reasons"]["missing_data"] += 1
+        # Check liquidity
+        liquidity = token.get("liquidity", 0)
+        if liquidity < MIN_LIQUIDITY:
             filter_stats["rejected_tokens"] += 1
+            filter_stats["rejection_reasons"]["liquidity_low"] += 1
+            logger.debug(f"Token {token.get('symbol', 'unknown')} rejected: liquidity ${liquidity} < ${MIN_LIQUIDITY}")
+            continue
+        if liquidity > MAX_LIQUIDITY:
+            filter_stats["rejected_tokens"] += 1
+            filter_stats["rejection_reasons"]["liquidity_high"] += 1
+            logger.debug(f"Token {token.get('symbol', 'unknown')} rejected: liquidity ${liquidity} > ${MAX_LIQUIDITY}")
             continue
         
-        # If token passed all checks, add to filtered list
-        filtered_tokens.append(token)
+        # Token passed all checks
         filter_stats["passed_tokens"] += 1
-        logger.info(f"Token {token.get('symbol', 'Unknown')} passed all filters")
+        filtered_tokens.append(token)
+        logger.debug(f"Token {token.get('symbol', 'unknown')} passed all filtering criteria")
     
-    logger.info(f"Filtering results: {filter_stats['passed_tokens']} passed, {filter_stats['rejected_tokens']} rejected")
-    logger.info(f"Rejection reasons: {filter_stats['rejection_reasons']}")
+    elapsed_time = time.time() - start_time
+    logger.info(f"Filtered {len(tokens)} tokens in {elapsed_time:.2f} seconds: "
+                f"{filter_stats['passed_tokens']} passed, {filter_stats['rejected_tokens']} rejected")
     
     return filtered_tokens
 
 def get_filter_stats() -> Dict[str, Any]:
-    """Get the latest filter statistics"""
-    return filter_stats
-
-def save_filtered_tokens(tokens: List[Dict[str, Any]], directory: str = "data") -> str:
     """
-    Save filtered tokens to a file
-    
-    Parameters:
-    - tokens: List of filtered tokens
-    - directory: Directory to save file in
+    Get current filtering statistics
     
     Returns:
-    - Filename where tokens were saved
+        Dictionary with filtering statistics
     """
-    # Create directory if it doesn't exist
-    os.makedirs(directory, exist_ok=True)
-    
-    # Generate filename
-    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-    filename = f"{directory}/filtered_tokens_{timestamp}.json"
-    
-    # Save to file
-    with open(filename, "w") as f:
-        json.dump({
-            "timestamp": datetime.utcnow().isoformat(),
-            "count": len(tokens),
-            "tokens": tokens,
-            "filter_stats": filter_stats
-        }, f, indent=2)
-    
-    logger.info(f"Saved {len(tokens)} filtered tokens to {filename}")
-    return filename
+    global filter_stats
+    return filter_stats
+
+def reset_filter_stats():
+    """Reset filtering statistics"""
+    global filter_stats
+    filter_stats = {
+        "processed_tokens": 0,
+        "passed_tokens": 0,
+        "rejected_tokens": 0,
+        "rejection_reasons": {
+            "age_high": 0,
+            "market_cap_low": 0,
+            "market_cap_high": 0,
+            "volume_low": 0,
+            "liquidity_low": 0,
+            "liquidity_high": 0
+        }
+    }
 
 if __name__ == "__main__":
-    # Test filter with sample data
-    import argparse
+    # Test the filter with some sample tokens
+    sample_tokens = [
+        {
+            "address": "token1",
+            "symbol": "TKN1",
+            "age_hours": 24,
+            "market_cap": 100000,
+            "volume_24h": 600000,
+            "liquidity": 50000
+        },
+        {
+            "address": "token2",
+            "symbol": "TKN2",
+            "age_hours": 72,  # Too old
+            "market_cap": 80000,
+            "volume_24h": 700000,
+            "liquidity": 40000
+        },
+        {
+            "address": "token3",
+            "symbol": "TKN3",
+            "age_hours": 12,
+            "market_cap": 30000,  # Market cap too low
+            "volume_24h": 800000,
+            "liquidity": 60000
+        },
+        {
+            "address": "token4",
+            "symbol": "TKN4",
+            "age_hours": 6,
+            "market_cap": 120000,
+            "volume_24h": 300000,  # Volume too low
+            "liquidity": 70000
+        },
+        {
+            "address": "token5",
+            "symbol": "TKN5",
+            "age_hours": 36,
+            "market_cap": 90000,
+            "volume_24h": 900000,
+            "liquidity": 15000  # Liquidity too low
+        }
+    ]
     
-    parser = argparse.ArgumentParser(description="Filter tokens")
-    parser.add_argument("input_file", help="JSON file with tokens to filter")
-    parser.add_argument("--max-age", type=int, default=DEFAULT_CRITERIA["max_age_hours"], help="Maximum token age in hours")
-    parser.add_argument("--min-mcap", type=int, default=DEFAULT_CRITERIA["min_market_cap_usd"], help="Minimum market cap in USD")
-    parser.add_argument("--max-mcap", type=int, default=DEFAULT_CRITERIA["max_market_cap_usd"], help="Maximum market cap in USD")
-    parser.add_argument("--min-volume", type=int, default=DEFAULT_CRITERIA["min_volume_24h_usd"], help="Minimum 24h volume in USD")
-    parser.add_argument("--min-liq", type=int, default=DEFAULT_CRITERIA["min_liquidity_usd"], help="Minimum liquidity in USD")
-    parser.add_argument("--max-liq", type=int, default=DEFAULT_CRITERIA["max_liquidity_usd"], help="Maximum liquidity in USD")
+    # Run the filter
+    logging.getLogger().setLevel(logging.INFO)
+    passed_tokens = filter_tokens(sample_tokens)
     
-    args = parser.parse_args()
+    # Print results
+    print(f"\nPassed {len(passed_tokens)}/{len(sample_tokens)} tokens:")
+    for token in passed_tokens:
+        print(f"  - {token['symbol']}")
     
-    # Load tokens from file
-    with open(args.input_file, "r") as f:
-        data = json.load(f)
-        
-    # Get tokens list
-    if isinstance(data, dict) and "tokens" in data:
-        tokens = data["tokens"]
-    elif isinstance(data, list):
-        tokens = data
-    else:
-        logger.error(f"Invalid input file format: {args.input_file}")
-        exit(1)
-    
-    # Create custom criteria from args
-    criteria = {
-        "max_age_hours": args.max_age,
-        "min_market_cap_usd": args.min_mcap,
-        "max_market_cap_usd": args.max_mcap,
-        "min_volume_24h_usd": args.min_volume,
-        "min_liquidity_usd": args.min_liq,
-        "max_liquidity_usd": args.max_liq,
-        "min_holders": DEFAULT_CRITERIA["min_holders"],
-        "max_top_holder_percentage": DEFAULT_CRITERIA["max_top_holder_percentage"]
-    }
-    
-    # Run filtering
-    filtered_tokens = filter_tokens(tokens, criteria)
-    output_file = save_filtered_tokens(filtered_tokens)
-    
-    # Print summary
-    print(f"\nFiltering Summary:")
-    print(f"Processed: {filter_stats['processed_tokens']} tokens")
-    print(f"Passed: {filter_stats['passed_tokens']} tokens ({filter_stats['passed_tokens']/filter_stats['processed_tokens']*100:.1f}%)")
-    print(f"Rejected: {filter_stats['rejected_tokens']} tokens")
-    print(f"\nRejection Reasons:")
-    for reason, count in filter_stats["rejection_reasons"].items():
+    print("\nRejection reasons:")
+    stats = get_filter_stats()
+    for reason, count in stats["rejection_reasons"].items():
         if count > 0:
-            print(f"  {reason}: {count} tokens")
-    
-    print(f"\nFiltered tokens saved to: {output_file}")
+            print(f"  - {reason}: {count}")

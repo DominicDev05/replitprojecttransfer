@@ -1,0 +1,58 @@
+{
+  "So11111111111111111111111111111111111111112": {
+    "name": "Wrapped SOL",
+    "symbol": "wSOL",
+    "verification_result": {
+      "passed": false,
+      "safety_score": 0,
+      "mint_disabled": false,
+      "liquidity_locked": false,
+      "issues": [
+        "Verification error: BirdEye API error: 404"
+      ],
+      "elapsed_seconds": 0.24072980880737305
+    }
+  },
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "verification_result": {
+      "passed": false,
+      "safety_score": 0,
+      "mint_disabled": false,
+      "liquidity_locked": false,
+      "issues": [
+        "Verification error: BirdEye API error: 404"
+      ],
+      "elapsed_seconds": 0.20406556129455566
+    }
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+    "name": "Bonk",
+    "symbol": "BONK",
+    "verification_result": {
+      "passed": false,
+      "safety_score": 0,
+      "mint_disabled": false,
+      "liquidity_locked": false,
+      "issues": [
+        "Verification error: BirdEye API error: 404"
+      ],
+      "elapsed_seconds": 0.21378731727600098
+    }
+  },
+  "TestBadToken123456789": {
+    "name": "Test Bad Token",
+    "symbol": "TBT",
+    "verification_result": {
+      "passed": false,
+      "safety_score": 0,
+      "mint_disabled": false,
+      "liquidity_locked": false,
+      "issues": [
+        "Verification error: BirdEye API error: 404"
+      ],
+      "elapsed_seconds": 0.2213594913482666
+    }
+  }
+}
