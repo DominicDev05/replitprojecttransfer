@@ -7,7 +7,8 @@ environment variables in a structured way using Pydantic.
 
 import os
 from typing import Dict, List, Optional, Any
-from pydantic import BaseSettings, Field
+from pydantic import Field
+from pydantic_settings import BaseSettings
 
 # Try to load .env file if it exists
 try:
@@ -20,11 +21,13 @@ class APISettings(BaseSettings):
     """API-specific settings"""
     birdeye_key: str = Field(default=os.environ.get("BIRDEYE_API_KEY", "5c7065736ea347cc930b7e5918384782"))
     birdeye_backup_key: Optional[str] = Field(default=os.environ.get("BIRDEYE_BACKUP_API_KEY"))
+    birdeye_api_key: Optional[str] = Field(default=os.environ.get("BIRDEYE_API_KEY"))
     
     solscan_key: str = Field(default=os.environ.get("SOLSCAN_API_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVhdGVkQXQiOjE3NDE4NjIwMzk3NTUsImVtYWlsIjoibm9sbGRvbWluaWNAeWFob28uY29tIiwiYWN0aW9uIjoidG9rZW4tYXBpIiwiYXBpVmVyc2lvbiI6InYyIiwiaWF0IjoxNzQxODYyMDM5fQ.HhZLDtZfeppFae9_R2sNStWpxmMDj6-mjB0RE0TyGZk"))
     solscan_backup_key: Optional[str] = Field(default=os.environ.get("SOLSCAN_BACKUP_API_KEY"))
     
     tweetscout_key: str = Field(default=os.environ.get("TWEETSCOUT_API_KEY", "4d96907e-5221-474a-ad3a-4fd8053e1c0e"))
+    tweetscout_api_key: Optional[str] = Field(default=os.environ.get("TWEETSCOUT_API_KEY"))
     
     # Rate limits (requests per minute)
     birdeye_rate_limit: int = Field(default=os.environ.get("BIRDEYE_RATE_LIMIT", 60), ge=1)
@@ -101,6 +104,8 @@ class NotificationSettings(BaseSettings):
     # Telegram
     telegram_bot_token: Optional[str] = Field(default=os.environ.get("TELEGRAM_BOT_TOKEN"))
     telegram_chat_id: Optional[str] = Field(default=os.environ.get("TELEGRAM_CHAT_ID"))
+    telegram_api_id: Optional[str] = Field(default=os.environ.get("TELEGRAM_API_ID"))
+    telegram_api_hash: Optional[str] = Field(default=os.environ.get("TELEGRAM_API_HASH"))
     
     # Email
     smtp_server: Optional[str] = Field(default=os.environ.get("SMTP_SERVER"))
@@ -133,6 +138,9 @@ class Settings(BaseSettings):
     pipeline: PipelineSettings = PipelineSettings()
     notification: NotificationSettings = NotificationSettings()
     logging: LoggingSettings = LoggingSettings()
+    
+    # Bot mode (live, test, simulate)
+    bot_mode: str = Field(default=os.environ.get("BOT_MODE", "test"))
     
     # Development mode flag
     debug: bool = Field(default=os.environ.get("DEBUG", environment == "development"))
