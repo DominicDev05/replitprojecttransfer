@@ -14,8 +14,8 @@ TARGET_CHANNEL_URL = "https://t.me/solbixsignal"  # Full channel URL
 NOTIFICATION_TELEGRAM_ID = 7426699378  # Your user ID for receiving signals
 
 # API Keys
-BIRDEYE_API_KEY = "5c7065736ea347cc930b7e5918384782"  # Updated Birdeye API key
-BIRDEYE_TRACKING_API_KEY = "5c7065736ea347cc930b7e5918384782"  # Using same key for tracking
+BIRDEYE_API_KEY = "f5abae078099498994db03fa3ecda585"  # Updated Birdeye API key
+BIRDEYE_TRACKING_API_KEY = "f5abae078099498994db03fa3ecda585"  # Using same key for tracking
 TWEETSCOUT_API_KEY = "4d96907e-5221-474a-ad3a-4fd8053e1c0e"
 
 # On-Chain Safety Filter Settings

@@ -26,7 +26,7 @@ logging.basicConfig(
 logger = logging.getLogger('birdeye_discovery')
 
 # Constants
-BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY', '5c7065736ea347cc930b7e5918384782')
+BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY', 'f5abae078099498994db03fa3ecda585')
 BIRDEYE_API_BASE_URL = 'https://api.birdeye.so'
 RATE_LIMIT_CALLS = 60  # Max calls per minute
 SAFETY_FACTOR = 0.9  # Use 90% of rate limit to be safe

@@ -28,7 +28,7 @@ logging.basicConfig(
 logger = logging.getLogger('resilient_discovery')
 
 # API Constants
-BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY')
+BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY', 'f5abae078099498994db03fa3ecda585')
 BIRDEYE_BASE_URL = 'https://public-api.birdeye.so'
 JUPITER_V6_URL = 'https://quote-api.jup.ag/v6'
 DEXSCREENER_BASE_URL = 'https://api.dexscreener.com/latest/dex'
