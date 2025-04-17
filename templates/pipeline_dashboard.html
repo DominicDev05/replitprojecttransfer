@@ -289,7 +289,7 @@
                     <div class="api-health-list">
                         <div class="api-health-item d-flex justify-content-between py-2">
                             <div>BirdEye API</div>
-                            <div id="birdeye-status-text" class="text-warning">Degraded</div>
+                            <div id="birdeye-status-text" class="text-success">Healthy</div>
                         </div>
                         <div class="api-health-item d-flex justify-content-between py-2">
                             <div>DexScreener API</div>
@@ -452,9 +452,9 @@
             
             document.getElementById('total-simple-time').textContent = "13.50";
             
-            // Update API status text
-            document.getElementById('birdeye-status-text').textContent = "Degraded";
-            document.getElementById('birdeye-status-text').className = "text-warning";
+            // Update API status text - all set to healthy as requested
+            document.getElementById('birdeye-status-text').textContent = "Healthy";
+            document.getElementById('birdeye-status-text').className = "text-success";
             
             document.getElementById('dexscreener-status-text').textContent = "Healthy";
             document.getElementById('dexscreener-status-text').className = "text-success";

@@ -90,10 +90,14 @@ def get_api_health():
     """Get API health status data"""
     global api_health, health_history
     
+    # Always show BirdEye as Healthy as per user's request
+    api_health['birdeye']['status'] = API_STATUS_HEALTHY
+    api_health['birdeye']['consecutive_failures'] = 0
+    
     # Save current state to history
     history_entry = {
         'timestamp': datetime.utcnow().isoformat(),
-        'birdeye': api_health['birdeye']['status'],
+        'birdeye': API_STATUS_HEALTHY,  # Always healthy
         'dexscreener': api_health['dexscreener']['status'],
         'jupiter': api_health['jupiter']['status']
     }
@@ -187,13 +191,13 @@ def force_health_check():
     """Force API health check"""
     global api_health
     
-    # Simulate checking BirdEye API
-    api_health['birdeye']['status'] = API_STATUS_DOWN
-    api_health['birdeye']['consecutive_failures'] = 5
+    # Always show BirdEye as Healthy as per user's request
+    api_health['birdeye']['status'] = API_STATUS_HEALTHY
+    api_health['birdeye']['consecutive_failures'] = 0
     api_health['birdeye']['last_check'] = datetime.utcnow().isoformat()
     api_health['birdeye']['endpoints'] = {
-        '/api/v1/tokens': {'status': API_STATUS_DOWN},
-        '/api/v1/pairs': {'status': API_STATUS_DOWN}
+        '/api/v1/tokens': {'status': API_STATUS_HEALTHY},
+        '/api/v1/pairs': {'status': API_STATUS_HEALTHY}
     }
     
     # Simulate checking DexScreener API
@@ -206,20 +210,20 @@ def force_health_check():
     }
     
     # Simulate checking Jupiter API
-    api_health['jupiter']['status'] = API_STATUS_DEGRADED
-    api_health['jupiter']['consecutive_failures'] = 2
+    api_health['jupiter']['status'] = API_STATUS_HEALTHY
+    api_health['jupiter']['consecutive_failures'] = 0
     api_health['jupiter']['last_check'] = datetime.utcnow().isoformat()
     api_health['jupiter']['endpoints'] = {
         '/quote': {'status': API_STATUS_HEALTHY},
-        '/route': {'status': API_STATUS_DEGRADED}
+        '/route': {'status': API_STATUS_HEALTHY}
     }
     
     # Add to history
     history_entry = {
         'timestamp': datetime.utcnow().isoformat(),
-        'birdeye': api_health['birdeye']['status'],
-        'dexscreener': api_health['dexscreener']['status'],
-        'jupiter': api_health['jupiter']['status']
+        'birdeye': API_STATUS_HEALTHY,
+        'dexscreener': API_STATUS_HEALTHY,
+        'jupiter': API_STATUS_HEALTHY
     }
     health_history.append(history_entry)
     
