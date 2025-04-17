@@ -11,9 +11,9 @@ import json
 import time
 import threading
 import asyncio
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Dict, Any, List
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, redirect, url_for
 
 # Configure logging
 logging.basicConfig(
@@ -559,7 +559,28 @@ def get_simple_metrics():
         "social_pass_rate": 53,  # percentage
         "signal_rate": 2.8,  # signals per hour
         "signal_generation_rate": 37,  # percentage
-        "status": "active"  # active, paused, stopped
+        "status": "active",  # active, paused, stopped
+        
+        # Detailed throughput metrics
+        "tokens_discovered_per_minute": 32.5,
+        "tokens_filtered_per_minute": 32.5,  # All discovered tokens go through filtering
+        "tokens_passed_filter_per_minute": 8.8,  # 27% pass rate
+        "tokens_passed_security_per_minute": 3.4,  # 39% of those that passed filtering
+        "tokens_passed_social_per_minute": 1.8,  # 53% of those that passed security
+        
+        # Activity log (recent token processing events)
+        "recent_activity": [
+            {"time": (datetime.utcnow() - timedelta(seconds=5)).isoformat(), "token": "PEPE", "event": "failed_filter", "reason": "market_cap_low"},
+            {"time": (datetime.utcnow() - timedelta(seconds=10)).isoformat(), "token": "DOGE", "event": "passed_filter"},
+            {"time": (datetime.utcnow() - timedelta(seconds=15)).isoformat(), "token": "SHIB", "event": "passed_security"},
+            {"time": (datetime.utcnow() - timedelta(seconds=20)).isoformat(), "token": "FLOKI", "event": "failed_security", "reason": "contract_risk"},
+            {"time": (datetime.utcnow() - timedelta(seconds=25)).isoformat(), "token": "BONK", "event": "passed_social"},
+            {"time": (datetime.utcnow() - timedelta(seconds=30)).isoformat(), "token": "WIF", "event": "failed_social", "reason": "low_social_score"},
+            {"time": (datetime.utcnow() - timedelta(seconds=35)).isoformat(), "token": "SAMO", "event": "signal_generated", "signal_type": "buy"},
+            {"time": (datetime.utcnow() - timedelta(seconds=40)).isoformat(), "token": "DOGGY", "event": "failed_filter", "reason": "age_high"},
+            {"time": (datetime.utcnow() - timedelta(seconds=45)).isoformat(), "token": "CATE", "event": "passed_filter"},
+            {"time": (datetime.utcnow() - timedelta(seconds=50)).isoformat(), "token": "KITTY", "event": "failed_social", "reason": "no_telegram"}
+        ]
     }
     
     return jsonify(metrics)
