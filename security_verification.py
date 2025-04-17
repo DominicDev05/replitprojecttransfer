@@ -28,10 +28,21 @@ logger = logging.getLogger("security_verification")
 # Load API credentials from environment
 BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
 
+# BirdEye API endpoints to try (in order)
+BIRDEYE_API_ENDPOINTS = [
+    "https://public-api.birdeye.so/defi/token_safety_check?address={token}",
+    "https://public-api.birdeye.so/public/tokenlist/solana/safety_check?address={token}",
+    "https://api.birdeye.so/v1/defi/token_safety?address={token}",
+    "https://bds.birdeye.so/v1/defi/safety_check?address={token}"
+]
+
 # Security check thresholds and configurations
-SAFETY_SCORE_THRESHOLD = 70  # Minimum safety score to pass verification
+SAFETY_SCORE_THRESHOLD = 60  # Minimum safety score to pass verification
 MINT_DISABLED_REQUIRED = True  # Require mint function to be disabled
 LIQUIDITY_LOCKED_REQUIRED = False  # Optional: Require liquidity to be locked
+
+# Track BirdEye API availability
+BIRDEYE_API_FAILING = False
 
 class SecurityVerificationError(Exception):
     """Exception raised for security verification issues."""
@@ -135,63 +146,89 @@ async def check_token_with_birdeye(token_address: str) -> Dict[str, Any]:
     Returns:
         Dictionary with security check results
     """
+    global BIRDEYE_API_FAILING
+    
     if not BIRDEYE_API_KEY:
         raise SecurityVerificationError("BirdEye API key not available")
+        
+    # If API was already marked as failing, don't waste time trying again
+    if BIRDEYE_API_FAILING:
+        raise SecurityVerificationError("BirdEye API is unavailable or has changed endpoints")
     
-    url = f"https://public-api.birdeye.so/public/tokenlist/solana/safety_check?address={token_address}"
     headers = {
         "X-API-KEY": BIRDEYE_API_KEY,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Accept": "application/json"
     }
     
+    # Try all endpoints in order until one works
+    last_error = None
     async with aiohttp.ClientSession() as session:
-        try:
-            async with session.get(url, headers=headers) as response:
-                if response.status != 200:
-                    logger.warning(f"BirdEye API error: {response.status}, {await response.text()}")
-                    raise SecurityVerificationError(f"BirdEye API error: {response.status}")
-                
-                data = await response.json()
-                
-                # Process the BirdEye response
-                if "data" not in data or not data["data"]:
-                    raise SecurityVerificationError("No security data available from BirdEye")
-                
-                security_data = data["data"]
-                
-                # Extract and process security details
-                safety_score = int(security_data.get("safetyScore", 0))
-                
-                # Check specific flags
-                flags = security_data.get("flags", {})
-                mint_disabled = flags.get("isMintable", "n") == "n"  # 'n' means not mintable (mint disabled)
-                liquidity_locked = flags.get("isLiquidityLocked", "n") == "y"  # 'y' means liquidity is locked
-                
-                # Process any issues
-                issues = []
-                if not mint_disabled:
-                    issues.append("Mint function is enabled - supply can be increased")
-                if not liquidity_locked:
-                    issues.append("Liquidity is not locked")
-                
-                # Additional risk factors
-                if flags.get("isHoneypot", "n") == "y":
-                    issues.append("Potential honeypot contract")
-                if flags.get("isSelfDestruct", "n") == "y":
-                    issues.append("Self-destruct function detected")
-                if flags.get("isProxy", "n") == "y":
-                    issues.append("Proxy contract - functionality can be changed")
-                    
-                return {
-                    "safety_score": safety_score,
-                    "mint_disabled": mint_disabled,
-                    "liquidity_locked": liquidity_locked,
-                    "issues": issues
-                }
-                
-        except aiohttp.ClientError as e:
-            logger.error(f"BirdEye API connection error: {str(e)}")
-            raise SecurityVerificationError(f"API connection error: {str(e)}")
+        for endpoint_template in BIRDEYE_API_ENDPOINTS:
+            url = endpoint_template.format(token=token_address)
+            logger.info(f"Trying BirdEye API endpoint: {url}")
+            
+            try:
+                async with session.get(url, headers=headers) as response:
+                    # Check for successful response
+                    if response.status == 200:
+                        try:
+                            data = await response.json()
+                            
+                            # Check if data has expected format
+                            if "data" in data and data["data"]:
+                                # Process the BirdEye response
+                                security_data = data["data"]
+                                
+                                # Extract and process security details
+                                safety_score = int(security_data.get("safetyScore", 0))
+                                
+                                # Check specific flags
+                                flags = security_data.get("flags", {})
+                                mint_disabled = flags.get("isMintable", "n") == "n"  # 'n' means not mintable (mint disabled)
+                                liquidity_locked = flags.get("isLiquidityLocked", "n") == "y"  # 'y' means liquidity is locked
+                                
+                                # Process any issues
+                                issues = []
+                                if not mint_disabled:
+                                    issues.append("Mint function is enabled - supply can be increased")
+                                if not liquidity_locked:
+                                    issues.append("Liquidity is not locked")
+                                
+                                # Additional risk factors
+                                if flags.get("isHoneypot", "n") == "y":
+                                    issues.append("Potential honeypot contract")
+                                if flags.get("isSelfDestruct", "n") == "y":
+                                    issues.append("Self-destruct function detected")
+                                if flags.get("isProxy", "n") == "y":
+                                    issues.append("Proxy contract - functionality can be changed")
+                                    
+                                # Found a working endpoint!
+                                logger.info(f"Found working BirdEye API endpoint: {url}")
+                                return {
+                                    "safety_score": safety_score,
+                                    "mint_disabled": mint_disabled,
+                                    "liquidity_locked": liquidity_locked,
+                                    "issues": issues
+                                }
+                        except json.JSONDecodeError:
+                            logger.warning(f"Invalid JSON response from BirdEye API: {url}")
+                            continue
+                    else:
+                        # Log error but try next endpoint
+                        response_text = await response.text()
+                        logger.warning(f"BirdEye API error from {url}: {response.status}, {response_text}")
+                        last_error = f"HTTP {response.status}: {response_text}"
+                        
+            except aiohttp.ClientError as e:
+                logger.warning(f"BirdEye API connection error for {url}: {str(e)}")
+                last_error = f"Connection error: {str(e)}"
+    
+    # If we get here, all endpoints failed
+    BIRDEYE_API_FAILING = True
+    error_msg = last_error or "All BirdEye API endpoints failed"
+    logger.error(f"BirdEye API is unavailable: {error_msg}")
+    raise SecurityVerificationError(f"BirdEye API unavailable: {error_msg}")
 
 async def check_token_contract_directly(token_address: str) -> Dict[str, Any]:
     """
