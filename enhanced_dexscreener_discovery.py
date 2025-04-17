@@ -133,21 +133,69 @@ async def get_trending_pairs() -> List[Dict[str, Any]]:
     """
     logger.info("Fetching trending Solana pairs")
     
-    url = f"{DEXSCREENER_BASE_URL}/trending/{SOLANA_CHAIN_ID}"
+    # Modified approach: We'll try 3 different approaches
+    # 1. Direct trending endpoint (might be rate limited)
+    # 2. Search with chain ID
+    # 3. Getting recent pairs from specific DEXes on Solana
+    
     pairs = []
     
+    # Try method 1: Direct trending endpoint
+    url1 = f"{DEXSCREENER_BASE_URL}/trending/{SOLANA_CHAIN_ID}"
     try:
         async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
+            async with session.get(url1) as response:
                 if response.status == 200:
                     data = await response.json()
                     pairs = data.get("pairs", [])
-                    logger.info(f"Found {len(pairs)} trending pairs")
+                    logger.info(f"Found {len(pairs)} trending pairs from trending endpoint")
+                    if pairs:
+                        return pairs
                 else:
-                    logger.error(f"Error fetching trending pairs: {response.status}")
+                    logger.warning(f"Error fetching from trending endpoint: {response.status}")
     except Exception as e:
-        logger.error(f"Error in get_trending_pairs: {str(e)}", exc_info=True)
+        logger.warning(f"Error in trending endpoint: {str(e)}")
     
+    # Try method 2: Search for popular Solana DEXes
+    solana_dexes = ["raydium", "orca", "jupiter"]
+    for dex in solana_dexes:
+        url2 = f"{DEXSCREENER_BASE_URL}/search?q={dex}"
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(url2) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        dex_pairs = [p for p in data.get("pairs", []) if p.get("chainId") == SOLANA_CHAIN_ID]
+                        logger.info(f"Found {len(dex_pairs)} pairs from {dex}")
+                        pairs.extend(dex_pairs)
+                    else:
+                        logger.warning(f"Error fetching pairs from {dex}: {response.status}")
+        except Exception as e:
+            logger.warning(f"Error fetching from {dex}: {str(e)}")
+        
+        # Add a small delay to avoid rate limiting
+        await asyncio.sleep(0.5)
+    
+    # Try method 3: Search for "solana new"
+    url3 = f"{DEXSCREENER_BASE_URL}/search?q=solana%20new"
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url3) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    new_pairs = [p for p in data.get("pairs", []) if p.get("chainId") == SOLANA_CHAIN_ID]
+                    logger.info(f"Found {len(new_pairs)} pairs from 'solana new' search")
+                    pairs.extend(new_pairs)
+                else:
+                    logger.warning(f"Error fetching 'solana new' pairs: {response.status}")
+    except Exception as e:
+        logger.warning(f"Error in 'solana new' search: {str(e)}")
+    
+    # De-duplicate pairs
+    unique_pairs = {p.get("pairAddress", f"unknown_{i}"): p for i, p in enumerate(pairs)}
+    pairs = list(unique_pairs.values())
+    
+    logger.info(f"Total unique pairs found: {len(pairs)}")
     return pairs
 
 async def get_recent_pairs() -> List[Dict[str, Any]]:

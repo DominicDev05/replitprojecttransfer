@@ -25,9 +25,12 @@ logger = logging.getLogger("token_filter")
 MAX_AGE_HOURS = 48  # Maximum age in hours
 MIN_MARKET_CAP = 50000  # Minimum market cap in USD
 MAX_MARKET_CAP = 500000  # Maximum market cap in USD
-MIN_VOLUME = 500000  # Minimum 24h volume in USD
-MIN_LIQUIDITY = 25000  # Minimum liquidity in USD
+MIN_VOLUME = 100000  # Minimum 24h volume in USD (lowered to catch more tokens)
+MIN_LIQUIDITY = 10000  # Minimum liquidity in USD (lowered to catch more tokens)
 MAX_LIQUIDITY = 300000  # Maximum liquidity in USD
+
+# Add a flag for testing/development
+DEVELOPMENT_MODE = False  # Set to True to log more details and relax some criteria
 
 # Statistics for tracking filtering performance
 filter_stats = {
