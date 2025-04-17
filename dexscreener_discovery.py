@@ -1,8 +1,8 @@
 """
-DexScreener Discovery Module
+DexScreener Token Discovery Module
 
 This module implements token discovery functionality using the DexScreener API.
-It searches for new token pairs on Solana DEXes and identifies potential memecoin tokens.
+It uses the search API to find new and trending memecoin tokens on Solana.
 """
 
 import os
@@ -11,6 +11,7 @@ import time
 import logging
 import asyncio
 import aiohttp
+import random
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Set
 
@@ -26,9 +27,23 @@ logging.basicConfig(
 logger = logging.getLogger('dexscreener_discovery')
 
 # Constants
-DEXSCREENER_API_BASE_URL = 'https://api.dexscreener.com'
-RATE_LIMIT_CALLS = 20  # Estimated max calls per minute
+DEXSCREENER_BASE_URL = 'https://api.dexscreener.com/latest/dex'
+RATE_LIMIT_CALLS = 30  # Estimated max calls per minute
 SAFETY_FACTOR = 0.8  # Use 80% of rate limit to be safe
+
+# Search queries for finding memecoin tokens
+MEME_SEARCH_TERMS = [
+    'meme', 'dog', 'cat', 'pepe', 'wojak', 'rare', 'elon', 'moon', 'degen',
+    'inu', 'shib', 'doge', 'coin', 'chad', 'ai', 'pump', 'fun', 'based'
+]
+
+# Common token addresses (SOL, USDC, etc.) to filter out
+COMMON_TOKENS = {
+    'SOL': 'So11111111111111111111111111111111111111112',
+    'USDC': 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+    'USDT': 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
+    'BONK': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+}
 
 class RateLimiter:
     """Simple rate limiter to avoid hitting API limits"""
@@ -58,7 +73,7 @@ class RateLimiter:
 class DexScreenerAPIClient:
     """Client for interacting with the DexScreener API"""
     
-    def __init__(self, base_url: str = DEXSCREENER_API_BASE_URL):
+    def __init__(self, base_url: str = DEXSCREENER_BASE_URL):
         """
         Initialize the DexScreener API client
         
@@ -106,7 +121,7 @@ class DexScreenerAPIClient:
                     else:
                         error_text = await response.text()
                         logger.error(f"API request failed with status {response.status}: {error_text}")
-                        raise Exception(f"API request failed with status {response.status}: {error_text}")
+                        return {}
             except Exception as e:
                 if isinstance(e, aiohttp.ClientConnectorError):
                     logger.error(f"Connection error: {e}. Retrying in 5 seconds...")
@@ -117,7 +132,8 @@ class DexScreenerAPIClient:
             
             retry_count += 1
             
-        raise Exception("Max retries reached for API request")
+        logger.error("Max retries reached for API request")
+        return {}
     
     async def close(self):
         """Close the API client session"""
@@ -125,103 +141,33 @@ class DexScreenerAPIClient:
             await self.session.close()
             self.session = None
     
-    async def search_pairs(self, query: str, chain: str = "solana") -> List[Dict[str, Any]]:
+    async def search(self, query: str) -> List[Dict[str, Any]]:
         """
-        Search for pairs matching a query
+        Search for tokens by query
         
         Args:
-            query: Search query (e.g., "new", "meme", etc.)
-            chain: Blockchain to search on
+            query: Search query (token name, symbol, etc.)
             
         Returns:
-            List of matching pairs
+            List of matching tokens/pairs
         """
-        # First try the search endpoint
-        endpoint = '/latest/dex/search'
+        endpoint = '/search'
         params = {
             'q': query
         }
         
         try:
-            response = await self._make_request(endpoint, params)
-            # Filter to only include specified chain
-            if 'pairs' in response and response['pairs']:
-                filtered_pairs = [pair for pair in response['pairs'] if pair.get('chainId') == chain]
-                if filtered_pairs:
-                    return filtered_pairs
+            result = await self._make_request(endpoint, params)
             
-            # If search didn't work, try the trending pairs
-            logger.info(f"Search didn't return pairs for {query}, trying trending...")
-            trending_endpoint = '/latest/dex/trending'
-            trending_response = await self._make_request(trending_endpoint)
-            
-            if 'pairs' in trending_response and trending_response['pairs']:
-                return [pair for pair in trending_response['pairs'] if pair.get('chainId') == chain]
+            if result and 'pairs' in result:
+                # Filter to only Solana tokens
+                solana_pairs = [p for p in result['pairs'] if p.get('chainId') == 'solana']
+                return solana_pairs
             
             return []
         except Exception as e:
-            logger.error(f"Failed to search pairs: {e}")
-            # Try the trending endpoint as fallback
-            try:
-                logger.info("Trying trending endpoint as fallback...")
-                trending_endpoint = '/latest/dex/trending'
-                trending_response = await self._make_request(trending_endpoint)
-                
-                if 'pairs' in trending_response and trending_response['pairs']:
-                    return [pair for pair in trending_response['pairs'] if pair.get('chainId') == chain]
-                
-                return []
-            except Exception as backup_error:
-                logger.error(f"Failed to get trending pairs: {backup_error}")
-                return []
-    
-    async def get_pair_info(self, pair_address: str, chain: str = "solana") -> Dict[str, Any]:
-        """
-        Get detailed information about a pair
-        
-        Args:
-            pair_address: DEX pair address
-            chain: Blockchain to search on
-            
-        Returns:
-            Pair information
-        """
-        endpoint = f'/latest/dex/pairs/{chain}/{pair_address}'
-        
-        try:
-            response = await self._make_request(endpoint)
-            if 'pair' in response:
-                return response['pair']
-            return {}
-        except Exception as e:
-            logger.error(f"Failed to get pair info for {pair_address}: {e}")
-            return {}
-    
-    async def search_newest_pairs(self, chain: str = "solana") -> List[Dict[str, Any]]:
-        """
-        Search for newest pairs on the specified chain
-        
-        Args:
-            chain: Blockchain to search on
-            
-        Returns:
-            List of newest pairs
-        """
-        # Searching for "newest" or time-based keywords can help find newly listed tokens
-        keywords = ["newest", "new", "recent", "today"]
-        all_pairs = []
-        
-        for keyword in keywords:
-            pairs = await self.search_pairs(keyword, chain)
-            all_pairs.extend(pairs)
-            
-        # Remove duplicates by pair address
-        unique_pairs = {}
-        for pair in all_pairs:
-            if pair.get('pairAddress') not in unique_pairs:
-                unique_pairs[pair.get('pairAddress')] = pair
-        
-        return list(unique_pairs.values())
+            logger.error(f"Error searching for tokens with query '{query}': {e}")
+            return []
 
 class TokenDiscovery:
     """Main token discovery class that identifies new potential memecoin tokens using DexScreener"""
@@ -232,7 +178,6 @@ class TokenDiscovery:
         """
         self.api_client = DexScreenerAPIClient()
         self.discovered_tokens = set()
-        self.processed_pairs = set()
         
         # Configuration
         self.min_liquidity_usd = 25000  # Minimum liquidity in USD
@@ -251,100 +196,115 @@ class TokenDiscovery:
         """
         logger.info("Starting token discovery process with DexScreener")
         
-        # Get recently added pairs
-        pairs = await self.api_client.search_newest_pairs()
-        logger.info(f"Retrieved {len(pairs)} pairs from DexScreener API")
+        all_tokens = []
+        known_addresses = set(COMMON_TOKENS.values())
         
-        if not pairs:
-            logger.warning("No pairs retrieved from DexScreener API")
-            return []
+        # Shuffle search terms to add variety to our discoveries
+        search_terms = MEME_SEARCH_TERMS.copy()
+        random.shuffle(search_terms)
         
-        # Current time for age calculation
-        current_time = datetime.now()
-        
-        # Track new token addresses
-        new_token_addresses = []
-        
-        # Process each pair
-        for pair in pairs:
-            # Skip already processed pairs
-            if pair.get('pairAddress') in self.processed_pairs:
+        # Only use a subset of terms to avoid too many API calls
+        for term in search_terms[:5]:
+            logger.info(f"Searching for '{term}' tokens")
+            
+            pairs = await self.api_client.search(term)
+            if not pairs:
+                logger.warning(f"No results for search term '{term}'")
                 continue
             
-            # Add to processed pairs
-            self.processed_pairs.add(pair.get('pairAddress'))
+            logger.info(f"Found {len(pairs)} pairs for term '{term}'")
             
-            # Check if the pair has enough liquidity
-            liquidity = pair.get('liquidity', {}).get('usd', 0)
-            if liquidity < self.min_liquidity_usd or liquidity > self.max_liquidity_usd:
-                continue
-            
-            # Check if the pair is new enough
-            # DexScreener often doesn't provide creation time, so we'll check by pair URL
-            pair_data = await self.api_client.get_pair_info(pair.get('pairAddress'))
-            
-            # Skip if we couldn't get detailed pair info
-            if not pair_data:
-                continue
-            
-            # Check volume
-            volume_24h = pair_data.get('volume', {}).get('h24', 0)
-            if volume_24h < self.min_volume_24h_usd:
-                continue
-            
-            # Extract token information (non-stablecoin token)
-            base_token = pair_data.get('baseToken', {})
-            quote_token = pair_data.get('quoteToken', {})
-            
-            # Check if quote token is a stablecoin
-            quote_symbol = quote_token.get('symbol', '').upper()
-            stablecoin_symbols = ['USDC', 'USDT', 'DAI', 'BUSD', 'UST', 'TUSD']
-            
-            # Choose the non-stablecoin token
-            token = None
-            if quote_symbol in stablecoin_symbols:
-                token = base_token
-            elif base_token.get('symbol', '').upper() in stablecoin_symbols:
-                token = quote_token
-            else:
-                # If neither is a stablecoin, choose the base token
-                token = base_token
-            
-            # Skip if token already discovered
-            token_address = token.get('address')
-            if token_address in self.discovered_tokens:
-                continue
-            
-            # Calculate market cap if available
-            price_usd = pair_data.get('priceUsd', 0)
-            # Note: DexScreener doesn't always provide supply data, so market cap may be estimated
-            
-            # Create token object with available information
-            token_data = {
-                "address": token_address,
-                "name": token.get('name', 'Unknown'),
-                "symbol": token.get('symbol', 'UNKNOWN'),
-                "discovery_time": datetime.now().isoformat(),
-                "discovery_source": "DexScreener API",
-                "price_usd": price_usd,
-                "liquidity_usd": liquidity,
-                "volume_24h": volume_24h,
-                "pair_address": pair.get('pairAddress'),
-                "dex_id": pair_data.get('dexId'),
-                "url": pair_data.get('url')
-            }
-            
-            # Add to discovered tokens
-            self.discovered_tokens.add(token_address)
-            new_token_addresses.append(token_data)
-            
-            # Log discovery
-            logger.info(f"Discovered new token: {token_data['symbol']} ({token_data['name']}) at {token_data['address']}")
-            logger.info(f"  Price: ${token_data['price_usd']:.10f}, Liquidity: ${token_data['liquidity_usd']:,.2f}")
-            logger.info(f"  Volume 24h: ${token_data['volume_24h']:,.2f}, Pair: {token_data['pair_address']}")
+            for pair in pairs:
+                # Apply filtering criteria
+                if not self._filter_pair(pair):
+                    continue
+                
+                # Extract token data (focusing on the base token, which is usually the memecoin)
+                base_token = pair.get('baseToken', {})
+                address = base_token.get('address')
+                
+                if not address or address in known_addresses:
+                    continue
+                
+                known_addresses.add(address)
+                
+                # Create token data structure
+                token_data = {
+                    'address': address,
+                    'name': base_token.get('name'),
+                    'symbol': base_token.get('symbol'),
+                    'dex': pair.get('dexId'),
+                    'pair_address': pair.get('pairAddress'),
+                    'quote_token': pair.get('quoteToken', {}).get('symbol'),
+                    'price_usd': pair.get('priceUsd'),
+                    'price_native': pair.get('priceNative'),
+                    'liquidity': {
+                        'usd': pair.get('liquidity', {}).get('usd'),
+                    },
+                    'volume': {
+                        '24h': pair.get('volume', {}).get('h24'),
+                    },
+                    'price_change': {
+                        '1h': pair.get('priceChange', {}).get('h1'),
+                        '6h': pair.get('priceChange', {}).get('h6'),
+                        '24h': pair.get('priceChange', {}).get('h24'),
+                    },
+                    'fdv': pair.get('fdv'),
+                    'market_cap': pair.get('marketCap'),
+                    'created_at': pair.get('pairCreatedAt'),
+                    'updated_at': datetime.now().isoformat(),
+                    'discovery_method': f"dexscreener_search_{term}"
+                }
+                
+                all_tokens.append(token_data)
+                self.discovered_tokens.add(address)
+                
+                logger.info(f"Discovered token: {base_token.get('name')} ({base_token.get('symbol')}) at {address}")
+                logger.info(f"  Price: ${pair.get('priceUsd')}, 24h Volume: ${pair.get('volume', {}).get('h24')}")
         
-        logger.info(f"Discovery complete. Found {len(new_token_addresses)} valid new tokens")
-        return new_token_addresses
+        logger.info(f"Discovery complete. Found {len(all_tokens)} tokens")
+        return all_tokens
+    
+    def _filter_pair(self, pair: Dict[str, Any]) -> bool:
+        """
+        Check if a pair meets our filtering criteria
+        
+        Args:
+            pair: Trading pair data
+            
+        Returns:
+            True if the pair is valid, False otherwise
+        """
+        # Check basic requirements
+        if not pair or 'baseToken' not in pair or 'quoteToken' not in pair:
+            return False
+        
+        # Skip pairs without USD price
+        if not pair.get('priceUsd'):
+            return False
+        
+        # Check liquidity
+        liquidity_usd = pair.get('liquidity', {}).get('usd')
+        if liquidity_usd and not (self.min_liquidity_usd <= liquidity_usd <= self.max_liquidity_usd):
+            return False
+        
+        # Check volume
+        volume_24h = pair.get('volume', {}).get('h24')
+        if volume_24h and volume_24h < self.min_volume_24h_usd:
+            return False
+        
+        # Check pair age
+        pair_created_at = pair.get('pairCreatedAt')
+        if pair_created_at:
+            try:
+                created_at = datetime.fromtimestamp(pair_created_at / 1000)
+                age_hours = (datetime.now() - created_at).total_seconds() / 3600
+                if age_hours > self.max_pair_age_hours:
+                    return False
+            except Exception:
+                pass
+        
+        return True
     
     async def close(self):
         """Close the discovery module and cleanup resources"""
@@ -358,12 +318,15 @@ async def main():
         # Discover tokens
         tokens = await discovery.discover_tokens()
         
-        # Write results to file
-        with open('discovered_tokens_dexscreener.json', 'w') as f:
-            json.dump(tokens, f, indent=2)
-        
-        print(f"Discovery complete. Found {len(tokens)} new tokens.")
-        print(f"Results written to discovered_tokens_dexscreener.json")
+        if tokens:
+            # Write results to file
+            with open('discovered_tokens_dexscreener.json', 'w') as f:
+                json.dump(tokens, f, indent=2)
+            
+            print(f"Discovery complete. Found {len(tokens)} new tokens.")
+            print(f"Results written to discovered_tokens_dexscreener.json")
+        else:
+            logger.warning("No tokens discovered.")
     except Exception as e:
         logger.error(f"Error during token discovery: {e}")
     finally:

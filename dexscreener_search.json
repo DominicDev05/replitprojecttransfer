@@ -1,0 +1,1393 @@
+[
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/h5kb8wddcrqqbtjwnd1quetwfn2yzuvmm3ect8mknsvn",
+    "pairAddress": "H5kb8wddcRQqbtJwnd1qUEtwFN2yzuvMm3ecT8MKNSVn",
+    "baseToken": {
+      "address": "BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump",
+      "name": "MEMECOIN",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000004100",
+    "priceUsd": "0.000005571",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 1,
+        "sells": 1
+      },
+      "h6": {
+        "buys": 11,
+        "sells": 30
+      },
+      "h24": {
+        "buys": 7209,
+        "sells": 6896
+      }
+    },
+    "volume": {
+      "h24": 1006936.39,
+      "h6": 1705.86,
+      "h1": 56.01,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 2.26,
+      "h6": 20.42,
+      "h24": -89.99
+    },
+    "liquidity": {
+      "usd": 7726.3,
+      "base": 689286161,
+      "quote": 28.6026
+    },
+    "fdv": 5570,
+    "marketCap": 5570,
+    "pairCreatedAt": 1744842649000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump.png?key=92f299",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump/header.png?key=92f299",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump?timestamp=1744913700000",
+      "websites": [],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/DogsCabal/status/1912634495351562446"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/96dty7w5knjjeyyjxz6ou8wmxmrgbq6jv3gfdyf8atd9",
+    "pairAddress": "96Dty7w5knJJEYYJxz6ou8WMXMrgBQ6jv3gFdYf8AtD9",
+    "baseToken": {
+      "address": "4P7RYvTWcg4jfWs684SFi9gc6YA3CaBthbCqoTyoFzKD",
+      "name": "Everything is Meme",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000005329",
+    "priceUsd": "0.000007223",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 1,
+        "sells": 4
+      },
+      "h6": {
+        "buys": 19,
+        "sells": 45
+      },
+      "h24": {
+        "buys": 1041,
+        "sells": 1187
+      }
+    },
+    "volume": {
+      "h24": 87893.79,
+      "h6": 3254.88,
+      "h1": 199.82,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": -0.83,
+      "h6": -13.36,
+      "h24": -82.54
+    },
+    "liquidity": {
+      "usd": 9543.03,
+      "base": 664248628,
+      "quote": 35.006093
+    },
+    "fdv": 7214,
+    "marketCap": 7214,
+    "pairCreatedAt": 1744799190000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/4P7RYvTWcg4jfWs684SFi9gc6YA3CaBthbCqoTyoFzKD.png?key=303f4c",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/4P7RYvTWcg4jfWs684SFi9gc6YA3CaBthbCqoTyoFzKD/header.png?key=303f4c",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/4P7RYvTWcg4jfWs684SFi9gc6YA3CaBthbCqoTyoFzKD?timestamp=1744913700000",
+      "websites": [],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/search?q=EVERYTHING%20IS%20MEME&src=typed_query"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/8yp8vn47febmolkbdp7mwswt4emdyrwu7qd7xmc83rql",
+    "pairAddress": "8yP8vN47fEBmoLKBdp7mwSwT4emdyrwu7Qd7xMc83RqL",
+    "baseToken": {
+      "address": "7cyAGa4XsNDnSgnFuwmVFgp9JGqZoZYkiVyFPSke9CuP",
+      "name": "MOST ELEGANT MONKEY EVER",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.0000007174",
+    "priceUsd": "0.00009491",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 3
+      }
+    },
+    "volume": {
+      "h24": 651.95,
+      "h6": 0,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h24": -0.72
+    },
+    "liquidity": {
+      "usd": 35364.69,
+      "base": 186320068,
+      "quote": 133.6381
+    },
+    "fdv": 94619,
+    "marketCap": 94619,
+    "pairCreatedAt": 1731683636000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7cyAGa4XsNDnSgnFuwmVFgp9JGqZoZYkiVyFPSke9CuP.png?key=78f6b0",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7cyAGa4XsNDnSgnFuwmVFgp9JGqZoZYkiVyFPSke9CuP/header.png?key=78f6b0",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7cyAGa4XsNDnSgnFuwmVFgp9JGqZoZYkiVyFPSke9CuP?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://fullsendmeme.com"
+        },
+        {
+          "label": "Coingecko",
+          "url": "https://www.coingecko.com/en/coins/most-elegant-monkey-ever"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/fullsendmeme"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/memeonpumpfun"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/6w9bw3zjcsuhwstjfbubxfuaqqdnhcdrdxtrfk1vgzer",
+    "pairAddress": "6w9BW3ZjcSuHWstJFBUBxfuAqqDNhCDRdXTrFK1vGzEr",
+    "baseToken": {
+      "address": "7Kgi4obocN6bGDTgdfLhLze5GPX8nUvjnWJGJmHopump",
+      "name": "MEME",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.000001516",
+    "priceUsd": "0.0002019",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 168,
+        "sells": 101
+      },
+      "h24": {
+        "buys": 690,
+        "sells": 370
+      }
+    },
+    "volume": {
+      "h24": 36652.47,
+      "h6": 8835.05,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h6": 3.78,
+      "h24": 17.07
+    },
+    "liquidity": {
+      "usd": 48105.63,
+      "base": 123890555,
+      "quote": 173.3204
+    },
+    "fdv": 201855,
+    "marketCap": 201855,
+    "pairCreatedAt": 1723497810000
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/fzraadfowg5b9mrh34wsanghag1djni3yksjwrwefeao",
+    "pairAddress": "FZRaADfoWG5B9mRH34wsANgHag1DJni3YksJWrweFeao",
+    "baseToken": {
+      "address": "5bpj3W9zC2Y5Zn2jDBcYVscGnCBUN5RD7152cfL9pump",
+      "name": "meme",
+      "symbol": "meme"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.0000001796",
+    "priceUsd": "0.00002438",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 2
+      },
+      "h6": {
+        "buys": 1,
+        "sells": 2
+      },
+      "h24": {
+        "buys": 6,
+        "sells": 15
+      }
+    },
+    "volume": {
+      "h24": 1147.74,
+      "h6": 85.38,
+      "h1": 72.01,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 0.65,
+      "h6": 1.37,
+      "h24": -4
+    },
+    "liquidity": {
+      "usd": 28093.15,
+      "base": 576516820,
+      "quote": 103.4022
+    },
+    "fdv": 24372,
+    "marketCap": 24372,
+    "pairCreatedAt": 1723260797000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/5bpj3W9zC2Y5Zn2jDBcYVscGnCBUN5RD7152cfL9pump.png?key=b22fb9",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/5bpj3W9zC2Y5Zn2jDBcYVscGnCBUN5RD7152cfL9pump/header.png?key=b22fb9",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5bpj3W9zC2Y5Zn2jDBcYVscGnCBUN5RD7152cfL9pump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://memeonsol.fun/"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/SimplyAMeme"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/memeonsolportal"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/4npwntkdqpeh4p8w95sewjvdzagr5zty7tjvrtfrzm2k",
+    "pairAddress": "4NpWNtKDQPEH4P8w95SEWjvdzagR5zTY7TJvrtFrZM2k",
+    "baseToken": {
+      "address": "39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump",
+      "name": "MEME",
+      "symbol": "MPX6900"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.0000001731",
+    "priceUsd": "0.00002344",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 8,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 13,
+        "sells": 7
+      },
+      "h24": {
+        "buys": 56,
+        "sells": 44
+      }
+    },
+    "volume": {
+      "h24": 128.43,
+      "h6": 22.87,
+      "h1": 6.75,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 0.11,
+      "h6": 2.22,
+      "h24": 5.42
+    },
+    "liquidity": {
+      "usd": 21312.99,
+      "base": 455133636,
+      "quote": 78.6198
+    },
+    "fdv": 23437,
+    "marketCap": 23437,
+    "pairCreatedAt": 1728454724000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump.png?key=e7c926",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump/header.png?key=e7c926",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.mpx6900.xyz/"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/MPX6900"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/mpx6900portal"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/hig4ugmvhcbazjtdmcaws2vcypahfam7xy8hvjj8wm1m",
+    "pairAddress": "HiG4UGMvHcBAzJtDmCaWs2VCyPahFam7XY8hVJj8Wm1M",
+    "baseToken": {
+      "address": "FDRk5kpZTmjDtAHbQ7p8dVbygurHij4RimobknDbpump",
+      "name": "the first ever meme",
+      "symbol": "meme"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002133",
+    "priceUsd": "0.000002841",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h24": {
+        "buys": 27,
+        "sells": 24
+      }
+    },
+    "volume": {
+      "h24": 4404.73,
+      "h6": 0.61,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h6": -0.36,
+      "h24": 6.64
+    },
+    "liquidity": {
+      "usd": 5221.53,
+      "base": 917782684,
+      "quote": 19.624
+    },
+    "fdv": 2839,
+    "marketCap": 2839,
+    "pairCreatedAt": 1731106159000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/FDRk5kpZTmjDtAHbQ7p8dVbygurHij4RimobknDbpump.png?key=1bb4be",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/FDRk5kpZTmjDtAHbQ7p8dVbygurHij4RimobknDbpump/header.png?key=1bb4be",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/FDRk5kpZTmjDtAHbQ7p8dVbygurHij4RimobknDbpump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.bbc.com/news/blogs-trending-43783521"
+        }
+      ],
+      "socials": []
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "meteora",
+    "url": "https://dexscreener.com/solana/6mdd3lqbtpnfft2mehzjwwva7yj97khzvewsgmealna4",
+    "pairAddress": "6mDd3LQbTPnFfT2MEhzjwWVA7yJ97kHzVewsGmEALNA4",
+    "labels": [
+      "DLMM"
+    ],
+    "baseToken": {
+      "address": "BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump",
+      "name": "MEMECOIN",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.0000003590",
+    "priceUsd": "0.00004730",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h24": {
+        "buys": 28,
+        "sells": 103
+      }
+    },
+    "volume": {
+      "h24": 322.34,
+      "h6": 0,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h24": -65.99
+    },
+    "liquidity": {
+      "usd": 107.63,
+      "base": 2229585,
+      "quote": 0.01654
+    },
+    "fdv": 47293,
+    "marketCap": 47293,
+    "pairCreatedAt": 1744843684000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump.png?key=92f299",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump/header.png?key=92f299",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/BMTEpjqxwMSuNmugQJv7sYjACMcvKM5UMQ4Z1MC8pump?timestamp=1744913700000",
+      "websites": [],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/DogsCabal/status/1912634495351562446"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/axwzpzjgqzmbdfevdhdtudp9gxl4pppam43on5zclyn",
+    "pairAddress": "AXWzPzJGQZmBDFEVdhdtuDP9GXL4PppaM43oN5zcLyN",
+    "baseToken": {
+      "address": "9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D",
+      "name": "MEME",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000004434",
+    "priceUsd": "0.000006013",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h6": {
+        "buys": 1,
+        "sells": 2
+      },
+      "h24": {
+        "buys": 2,
+        "sells": 15
+      }
+    },
+    "volume": {
+      "h24": 851.54,
+      "h6": 12.96,
+      "h1": 5.04,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 1.91,
+      "h6": 1.51,
+      "h24": -18.71
+    },
+    "liquidity": {
+      "usd": 8258.95,
+      "base": 686238281,
+      "quote": 30.4706
+    },
+    "fdv": 6013,
+    "marketCap": 6013,
+    "pairCreatedAt": 1744668047000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D.png?key=9fd012",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D/header.png?key=9fd012",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D?timestamp=1744913700000",
+      "websites": [],
+      "socials": []
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/3em8kgr3kjhnshetbwywk88wdbq4j3hhvpv7ydbucrh3",
+    "pairAddress": "3em8kgr3kJHnshetbWyWK88wdbq4J3HhvPV7yDBUcrh3",
+    "baseToken": {
+      "address": "Dpf6vaXi47xs3Bw81xbeVAN5EbQN8QERDpRdAfUypump",
+      "name": "meme",
+      "symbol": "coin"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000004941",
+    "priceUsd": "0.000006424",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 2
+      }
+    },
+    "volume": {
+      "h24": 17.65,
+      "h6": 0,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h24": -0.01
+    },
+    "liquidity": {
+      "usd": 11081.64,
+      "base": 862773214,
+      "quote": 42.6005
+    },
+    "fdv": 6423,
+    "marketCap": 6423,
+    "pairCreatedAt": 1740698214000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/Dpf6vaXi47xs3Bw81xbeVAN5EbQN8QERDpRdAfUypump.png?key=1439b9",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/Dpf6vaXi47xs3Bw81xbeVAN5EbQN8QERDpRdAfUypump/header.png?key=1439b9",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/Dpf6vaXi47xs3Bw81xbeVAN5EbQN8QERDpRdAfUypump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.sec.gov/newsroom/speeches-statements/staff-statement-meme-coins"
+        }
+      ],
+      "socials": []
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/ass4l85uhzagusnypwjxg86vtqabex1h6hftd25mtisj",
+    "pairAddress": "ASs4L85uHZAgusnYPWjxg86VTqaBEx1h6hfTd25MTiSJ",
+    "baseToken": {
+      "address": "4BdTknC4BHQYghhviUjgxE3M3P8r64rCgA7HuoqWpump",
+      "name": "Make Easy Money Everyday",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002442",
+    "priceUsd": "0.000003311",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 2
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 4
+      },
+      "h24": {
+        "buys": 6,
+        "sells": 23
+      }
+    },
+    "volume": {
+      "h24": 1662.79,
+      "h6": 28.65,
+      "h1": 24.53,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 1.22,
+      "h6": 0.71,
+      "h24": 5.24
+    },
+    "liquidity": {
+      "usd": 5847.58,
+      "base": 885306022,
+      "quote": 21.5083
+    },
+    "fdv": 3306,
+    "marketCap": 3306,
+    "pairCreatedAt": 1744736565000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/4BdTknC4BHQYghhviUjgxE3M3P8r64rCgA7HuoqWpump.png?key=1ffc4a",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/4BdTknC4BHQYghhviUjgxE3M3P8r64rCgA7HuoqWpump/header.png?key=1ffc4a",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/4BdTknC4BHQYghhviUjgxE3M3P8r64rCgA7HuoqWpump?timestamp=1744913700000",
+      "websites": [],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/search?q=how%20to%20trade%20memecoins&src=typed_query&f=top"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "meteora",
+    "url": "https://dexscreener.com/solana/djdq9sfezzulecdbykm6dv9cxhxu5dzucjgcyuww27sx",
+    "pairAddress": "DjDq9sFEZZULEcdBYKM6DV9cxHxU5dzucJGCyUwW27sX",
+    "labels": [
+      "DYN"
+    ],
+    "baseToken": {
+      "address": "39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump",
+      "name": "MEME",
+      "symbol": "MPX6900"
+    },
+    "quoteToken": {
+      "address": "3BeJ9zCgQhaqKMu2HgKJ79yQBChD1Pf3hPwRX44fpump",
+      "name": "Cheeseball",
+      "symbol": "CB"
+    },
+    "priceNative": "0.2699",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h24": {
+        "buys": 16,
+        "sells": 30
+      }
+    },
+    "volume": {
+      "h24": 0,
+      "h6": 0,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h24": 3.4
+    },
+    "pairCreatedAt": 1728513117000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump.png?key=e7c926",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump/header.png?key=e7c926",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.mpx6900.xyz/"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/MPX6900"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/mpx6900portal"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "meteora",
+    "url": "https://dexscreener.com/solana/f78pnhedtdmkpdcffxh1ipfadqkpxafhs1dzry9crw1u",
+    "pairAddress": "F78pNHedtdmkpdCFfXH1ipfadqKpXaFhs1dZrY9CrW1u",
+    "labels": [
+      "DYN"
+    ],
+    "baseToken": {
+      "address": "39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump",
+      "name": "MEME",
+      "symbol": "MPX6900"
+    },
+    "quoteToken": {
+      "address": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+      "name": "Moo Deng",
+      "symbol": "MOODENG"
+    },
+    "priceNative": "0.0009097",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 4
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 5
+      },
+      "h24": {
+        "buys": 2,
+        "sells": 5
+      }
+    },
+    "volume": {
+      "h24": 0,
+      "h6": 0,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": -3.43,
+      "h6": -4.98,
+      "h24": -4.08
+    },
+    "pairCreatedAt": 1728529249000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump.png?key=e7c926",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump/header.png?key=e7c926",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/39Mzpdw7NDGiXmZZGWiCdR6Nzoc7muWuYkPsVDV4pump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.mpx6900.xyz/"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/MPX6900"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/mpx6900portal"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/2jdfajolfnfjqvfzwrd1vrwxavu7uqa7aqmpgwvqdn6d",
+    "pairAddress": "2jDfaJoLFNFJQvfZWRD1vrwXaVU7UQA7AqMPgwVQdN6D",
+    "baseToken": {
+      "address": "J6oX2eqMxzTj8J8rzxx5C2xcmdn1eVtJ7hEw8VKmeme",
+      "name": "meme",
+      "symbol": "meme"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000004016",
+    "priceUsd": "0.000005338",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 1
+      }
+    },
+    "volume": {
+      "h24": 1.26,
+      "h6": 1.26,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {},
+    "liquidity": {
+      "usd": 7279.2,
+      "base": 681070671,
+      "quote": 27.4114
+    },
+    "fdv": 5120,
+    "marketCap": 5120,
+    "pairCreatedAt": 1734580509000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/J6oX2eqMxzTj8J8rzxx5C2xcmdn1eVtJ7hEw8VKmeme.png?key=03925d",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/J6oX2eqMxzTj8J8rzxx5C2xcmdn1eVtJ7hEw8VKmeme/header.png?key=03925d",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/J6oX2eqMxzTj8J8rzxx5C2xcmdn1eVtJ7hEw8VKmeme?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://t.co/1CXibrH014"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/MemeDotLive"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/264mtiadafdeatdo8cqirxhcf8rw8eyf5kt4pvnqn5dj",
+    "pairAddress": "264MtiAdaFdEAtDo8CqirxHCF8rw8EYf5Kt4pVNQN5dj",
+    "baseToken": {
+      "address": "4ohLyCgdzSw5ZEWTGE9jnBwMevCB8LoJU5kbjoaVpump",
+      "name": "sentient memes",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002627",
+    "priceUsd": "0.000003559",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 2
+      }
+    },
+    "volume": {
+      "h24": 33.46,
+      "h6": 32.65,
+      "h1": 32.65,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 0.59,
+      "h6": 0.59,
+      "h24": 0.59
+    },
+    "liquidity": {
+      "usd": 6193.97,
+      "base": 873484655,
+      "quote": 22.7642
+    },
+    "fdv": 3557,
+    "marketCap": 3557,
+    "pairCreatedAt": 1743239594000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/4ohLyCgdzSw5ZEWTGE9jnBwMevCB8LoJU5kbjoaVpump.png?key=886477",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/4ohLyCgdzSw5ZEWTGE9jnBwMevCB8LoJU5kbjoaVpump/header.png?key=886477",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/4ohLyCgdzSw5ZEWTGE9jnBwMevCB8LoJU5kbjoaVpump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "http://sentientmeme.net"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/sentientmemex"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/sentientmemes"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/2dspeamgantqveyxumxqsjwzxnzbrepzxaqvyuqng5ek",
+    "pairAddress": "2DSpeAmGAntQvEyXUMxqsjwZxnzbRePzxaqVyuQnG5eK",
+    "baseToken": {
+      "address": "7woyyqRRSNr7gtqxY5iXg9mzEC7hAjiLtxSmkAUypump",
+      "name": "Meme-backed currency",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002445",
+    "priceUsd": "0.000003257",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 1
+      }
+    },
+    "volume": {
+      "h24": 82.61,
+      "h6": 0,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {},
+    "liquidity": {
+      "usd": 5615.65,
+      "base": 873540458,
+      "quote": 20.7909
+    },
+    "fdv": 3256,
+    "marketCap": 3256,
+    "pairCreatedAt": 1734469200000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7woyyqRRSNr7gtqxY5iXg9mzEC7hAjiLtxSmkAUypump.png?key=71d7d6",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7woyyqRRSNr7gtqxY5iXg9mzEC7hAjiLtxSmkAUypump/header.png?key=71d7d6",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7woyyqRRSNr7gtqxY5iXg9mzEC7hAjiLtxSmkAUypump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.infinitebackrooms.com/dreams/conversation-1721448408-scenario-terminal-of-truths-txt"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/Memebacked"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/MemeSolCto"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/d7m2d84rw6kpxwnp6obd5gt2kuu6miqt7anewbqv3xf3",
+    "pairAddress": "D7m2d84rW6kpXWnp6obD5Gt2kuU6miQT7anewbQv3xf3",
+    "baseToken": {
+      "address": "Fwemxf4Jf5TUH7mBsQdSW1tA6G3QnMi4HiGcxjk3pump",
+      "name": "memecoin",
+      "symbol": "meme"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002307",
+    "priceUsd": "0.000003099",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 1
+      }
+    },
+    "volume": {
+      "h24": 1,
+      "h6": 1,
+      "h1": 0,
+      "m5": 0
+    },
+    "priceChange": {},
+    "liquidity": {
+      "usd": 5760.52,
+      "base": 928232773,
+      "quote": 21.4679
+    },
+    "fdv": 3092,
+    "marketCap": 3092,
+    "pairCreatedAt": 1742687926000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/Fwemxf4Jf5TUH7mBsQdSW1tA6G3QnMi4HiGcxjk3pump.png?key=223f99",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/Fwemxf4Jf5TUH7mBsQdSW1tA6G3QnMi4HiGcxjk3pump/header.png?key=223f99",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/Fwemxf4Jf5TUH7mBsQdSW1tA6G3QnMi4HiGcxjk3pump?timestamp=1744913700000",
+      "websites": [],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/memecoin_69420?s=21"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/memecoinsolport"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/cezhg4bugk3rokbm4v8fyu2suzcuxbhmcbvjrc5k7fnc",
+    "pairAddress": "CEZhG4BugK3Rokbm4V8fYU2SuZcuXbhMCbvJRc5k7FnC",
+    "labels": [
+      "CPMM"
+    ],
+    "baseToken": {
+      "address": "94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY",
+      "name": "Memefrenzy",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002722",
+    "priceUsd": "0.000003698",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h6": {
+        "buys": 3,
+        "sells": 3
+      },
+      "h24": {
+        "buys": 8,
+        "sells": 18
+      }
+    },
+    "volume": {
+      "h24": 34.59,
+      "h6": 7.6,
+      "h1": 1.32,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 0.63,
+      "h6": 1.71,
+      "h24": 4.09
+    },
+    "liquidity": {
+      "usd": 3319.92,
+      "base": 448829554,
+      "quote": 12.2172
+    },
+    "fdv": 3698,
+    "marketCap": 3698,
+    "pairCreatedAt": 1738940973000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY.png?key=94591d",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY/header.png?key=94591d",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.memefrenzy.meme/"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/memefrenzysol"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/memefrenzysol"
+        }
+      ]
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "pumpswap",
+    "url": "https://dexscreener.com/solana/7rhdpcwlgpezt183bakaprfkjo5ugyy5a8ztjfk6zntd",
+    "pairAddress": "7rHDpcwLGPEzt183BaKaprfKJo5ugyy5A8zTJFk6Zntd",
+    "baseToken": {
+      "address": "EKzksGUAip4wztK9rYk8yj434uh8Qs8wsASWq4Yppump",
+      "name": "meme coin",
+      "symbol": "meme"
+    },
+    "quoteToken": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    "priceNative": "0.00000002286",
+    "priceUsd": "0.000003083",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h6": {
+        "buys": 0,
+        "sells": 1
+      },
+      "h24": {
+        "buys": 0,
+        "sells": 5
+      }
+    },
+    "volume": {
+      "h24": 92.15,
+      "h6": 22.49,
+      "h1": 22.49,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 0.13,
+      "h6": 0.13,
+      "h24": -0.2
+    },
+    "liquidity": {
+      "usd": 5528.75,
+      "base": 899047084,
+      "quote": 20.4434
+    },
+    "fdv": 3076,
+    "marketCap": 3076,
+    "pairCreatedAt": 1744570733000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/EKzksGUAip4wztK9rYk8yj434uh8Qs8wsASWq4Yppump.png?key=ba5ce8",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/EKzksGUAip4wztK9rYk8yj434uh8Qs8wsASWq4Yppump/header.png?key=ba5ce8",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EKzksGUAip4wztK9rYk8yj434uh8Qs8wsASWq4Yppump?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://infinetebackrooms.com/conversation_17540623_scenario_terminal-of-truths-txt/"
+        }
+      ],
+      "socials": []
+    }
+  },
+  {
+    "chainId": "solana",
+    "dexId": "raydium",
+    "url": "https://dexscreener.com/solana/3rygfrxyjsgjsncah6f3twkv4sx3chfrfdymqqcwjtmd",
+    "pairAddress": "3RYGFRXyjSGjsncAH6F3tWkv4sX3chFRfdYmQqcwJTMd",
+    "baseToken": {
+      "address": "94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY",
+      "name": "Memefrenzy",
+      "symbol": "MEME"
+    },
+    "quoteToken": {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "symbol": "USDC"
+    },
+    "priceNative": "0.000003684",
+    "priceUsd": "0.000003684",
+    "txns": {
+      "m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "h1": {
+        "buys": 1,
+        "sells": 0
+      },
+      "h6": {
+        "buys": 5,
+        "sells": 3
+      },
+      "h24": {
+        "buys": 20,
+        "sells": 8
+      }
+    },
+    "volume": {
+      "h24": 37.34,
+      "h6": 10.37,
+      "h1": 1.32,
+      "m5": 0
+    },
+    "priceChange": {
+      "h1": 0.36,
+      "h6": 1.09,
+      "h24": 4.19
+    },
+    "liquidity": {
+      "usd": 1507.52,
+      "base": 204678355,
+      "quote": 753.4807
+    },
+    "fdv": 3684,
+    "marketCap": 3684,
+    "pairCreatedAt": 1739525040000,
+    "info": {
+      "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY.png?key=94591d",
+      "header": "https://dd.dexscreener.com/ds-data/tokens/solana/94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY/header.png?key=94591d",
+      "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY?timestamp=1744913700000",
+      "websites": [
+        {
+          "label": "Website",
+          "url": "https://www.memefrenzy.meme/"
+        }
+      ],
+      "socials": [
+        {
+          "type": "twitter",
+          "url": "https://x.com/memefrenzysol"
+        },
+        {
+          "type": "telegram",
+          "url": "https://t.me/memefrenzysol"
+        }
+      ]
+    }
+  }
+]
