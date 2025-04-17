@@ -541,6 +541,29 @@ def pipeline_metrics_dashboard():
     """Render the pipeline metrics dashboard page"""
     return render_template('pipeline_metrics.html')
 
+@app.route('/simple')
+def simple_metrics_dashboard():
+    """Render the simple pipeline throughput metrics page"""
+    return render_template('simple_metrics.html')
+
+@app.route('/api/simple_metrics')
+def get_simple_metrics():
+    """Get simplified pipeline throughput metrics"""
+    # In a real implementation, this would fetch actual metrics from the database
+    # For now, we return simulated metrics
+    metrics = {
+        "total_discovered": 1482,
+        "discovery_rate": 32.5,  # tokens per minute
+        "filtering_pass_rate": 27,  # percentage
+        "security_pass_rate": 39,  # percentage
+        "social_pass_rate": 53,  # percentage
+        "signal_rate": 2.8,  # signals per hour
+        "signal_generation_rate": 37,  # percentage
+        "status": "active"  # active, paused, stopped
+    }
+    
+    return jsonify(metrics)
+
 @app.route('/api/journey_stats')
 def get_journey_stats():
     """Get token journey statistics"""

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Throughput</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+        .pipeline {
+            position: relative;
+            padding: 30px 0;
+            margin: 30px 0;
+        }
+        .pipeline-line {
+            position: absolute;
+            height: 10px;
+            background: linear-gradient(to right, var(--bs-primary), var(--bs-info));
+            top: 90px;
+            left: 5%;
+            right: 5%;
+            border-radius: 5px;
+            z-index: 0;
+        }
+        .pipeline-stage {
+            position: relative;
+            text-align: center;
+            z-index: 1;
+        }
+        .stage-dot {
+            width: 30px;
+            height: 30px;
+            background-color: var(--bs-info);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            z-index: 1;
+            position: relative;
+            border: 3px solid var(--bs-dark);
+        }
+        .stage-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .tokens-count {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--bs-info);
+            line-height: 1;
+        }
+        .tokens-unit {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--bs-secondary);
+            margin-top: 5px;
+        }
+        .total-tokens {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--bs-primary);
+        }
+        .tokens-per-minute {
+            font-size: 1.5rem;
+            color: var(--bs-primary);
+            font-weight: bold;
+        }
+        .refresh-btn {
+            position: relative;
+        }
+        .refresh-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pipeline-status {
+            display: flex;
+            align-items: center;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-active {
+            background-color: var(--bs-success);
+            box-shadow: 0 0 10px var(--bs-success);
+            animation: pulse 2s infinite;
+        }
+        .status-paused {
+            background-color: var(--bs-warning);
+        }
+        .status-stopped {
+            background-color: var(--bs-danger);
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .token-flow {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bs-light);
+            border-radius: 50%;
+            top: 85px;
+            z-index: 2;
+            animation: flowAnimation 10s infinite;
+            opacity: 0;
+        }
+        @keyframes flowAnimation {
+            0% { left: 5%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { left: 95%; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Pipeline Throughput</h1>
+            <div>
+                <div class="pipeline-status me-3 d-inline-block">
+                    <div class="status-indicator status-active" id="status-indicator"></div>
+                    <span id="status-text">Active</span>
+                </div>
+                <a href="/" class="btn btn-secondary me-2">Dashboard</a>
+                <button id="refresh-btn" class="btn btn-primary refresh-btn">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+        
+        <!-- Summary Metrics -->
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body text-center py-4">
+                        <h6 class="text-muted">TOTAL TOKENS DISCOVERED</h6>
+                        <div class="total-tokens" id="total-discovered">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body text-center py-4">
+                        <h6 class="text-muted">DISCOVERY RATE</h6>
+                        <div class="tokens-per-minute" id="tokens-per-minute">0</div>
+                        <span class="text-muted">tokens per minute</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pipeline Visualization -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Pipeline Processing</h5>
+            </div>
+            <div class="card-body">
+                <div class="pipeline">
+                    <div class="pipeline-line"></div>
+                    <div class="token-flow"></div>
+                    
+                    <div class="row">
+                        <div class="col pipeline-stage">
+                            <div class="stage-dot"></div>
+                            <div class="stage-name">Discovery</div>
+                            <div class="tokens-count" id="discovery-count">0</div>
+                            <div class="tokens-unit">tokens/min</div>
+                        </div>
+                        
+                        <div class="col pipeline-stage">
+                            <div class="stage-dot"></div>
+                            <div class="stage-name">Initial Filtering</div>
+                            <div class="tokens-count" id="filtering-count">0</div>
+                            <div class="tokens-unit">pass rate</div>
+                        </div>
+                        
+                        <div class="col pipeline-stage">
+                            <div class="stage-dot"></div>
+                            <div class="stage-name">Security Check</div>
+                            <div class="tokens-count" id="security-count">0</div>
+                            <div class="tokens-unit">pass rate</div>
+                        </div>
+                        
+                        <div class="col pipeline-stage">
+                            <div class="stage-dot"></div>
+                            <div class="stage-name">Social Check</div>
+                            <div class="tokens-count" id="social-count">0</div>
+                            <div class="tokens-unit">pass rate</div>
+                        </div>
+                        
+                        <div class="col pipeline-stage">
+                            <div class="stage-dot"></div>
+                            <div class="stage-name">Signal Generation</div>
+                            <div class="tokens-count" id="signal-count">0</div>
+                            <div class="tokens-unit">signals/hour</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <h5>Stage Outcomes</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h3 id="filtered-tokens">0%</h3>
+                                    <div>Pass Filtering</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h3 id="verified-tokens">0%</h3>
+                                    <div>Pass Verification</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h3 id="signal-generation">0%</h3>
+                                    <div>Generate Signals</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to load pipeline metrics
+        function loadMetrics() {
+            const refreshBtn = document.getElementById('refresh-btn');
+            refreshBtn.classList.add('loading');
+            
+            fetch('/api/simple_metrics')
+                .then(response => response.json())
+                .then(data => {
+                    updateMetrics(data);
+                    refreshBtn.classList.remove('loading');
+                })
+                .catch(error => {
+                    console.error('Error loading metrics:', error);
+                    refreshBtn.classList.remove('loading');
+                });
+        }
+        
+        // Function to update metrics
+        function updateMetrics(data) {
+            // Update summary metrics
+            document.getElementById('total-discovered').textContent = data.total_discovered.toLocaleString();
+            document.getElementById('tokens-per-minute').textContent = data.discovery_rate.toFixed(1);
+            
+            // Update pipeline stages
+            document.getElementById('discovery-count').textContent = data.discovery_rate.toFixed(1);
+            document.getElementById('filtering-count').textContent = data.filtering_pass_rate + '%';
+            document.getElementById('security-count').textContent = data.security_pass_rate + '%';
+            document.getElementById('social-count').textContent = data.social_pass_rate + '%';
+            document.getElementById('signal-count').textContent = data.signal_rate.toFixed(1);
+            
+            // Update stage outcomes
+            document.getElementById('filtered-tokens').textContent = data.filtering_pass_rate + '%';
+            document.getElementById('verified-tokens').textContent = data.security_pass_rate + '%';
+            document.getElementById('signal-generation').textContent = data.signal_generation_rate + '%';
+            
+            // Update pipeline status
+            updatePipelineStatus(data.status);
+        }
+        
+        // Function to update pipeline status
+        function updatePipelineStatus(status) {
+            const indicator = document.getElementById('status-indicator');
+            const text = document.getElementById('status-text');
+            
+            if (status === 'active') {
+                indicator.className = 'status-indicator status-active';
+                text.textContent = 'Active';
+            } else if (status === 'paused') {
+                indicator.className = 'status-indicator status-paused';
+                text.textContent = 'Paused';
+            } else {
+                indicator.className = 'status-indicator status-stopped';
+                text.textContent = 'Stopped';
+            }
+        }
+        
+        // Refresh button handler
+        document.getElementById('refresh-btn').addEventListener('click', loadMetrics);
+        
+        // Initial load and auto-refresh
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMetrics();
+            // Auto-refresh every 30 seconds
+            setInterval(loadMetrics, 30000);
+        });
+    </script>
+</body>
+</html>
