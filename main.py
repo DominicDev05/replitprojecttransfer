@@ -7,13 +7,9 @@ and viewing the results.
 
 import os
 import logging
-import threading
-import time
 import json
 from datetime import datetime
 from typing import Dict, Any, List
-
-from flask import Flask, render_template, jsonify, request
 
 # Configure logging
 logging.basicConfig(
@@ -22,9 +18,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("main")
 
-# Create Flask app
-app = Flask(__name__)
-app.secret_key = os.environ.get("SESSION_SECRET", "solana-token-discovery-secret")
+# Import the Flask app from api_health_server.py
+from api_health_server import app
 
 # Global state for pipeline
 pipeline_thread = None
