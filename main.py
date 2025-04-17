@@ -536,6 +536,11 @@ def token_journey():
     """Render the token discovery journey map page"""
     return render_template('token_journey.html')
 
+@app.route('/metrics')
+def pipeline_metrics_dashboard():
+    """Render the pipeline metrics dashboard page"""
+    return render_template('pipeline_metrics.html')
+
 @app.route('/api/journey_stats')
 def get_journey_stats():
     """Get token journey statistics"""

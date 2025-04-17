@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Metrics</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+        .metric-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--bs-info);
+        }
+        .metric-label {
+            font-size: 1rem;
+            color: var(--bs-light);
+            font-weight: 500;
+        }
+        .metric-trend {
+            font-size: 0.9rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        .trend-up {
+            background-color: rgba(var(--bs-success-rgb), 0.2);
+            color: var(--bs-success);
+        }
+        .trend-down {
+            background-color: rgba(var(--bs-danger-rgb), 0.2);
+            color: var(--bs-danger);
+        }
+        .trend-stable {
+            background-color: rgba(var(--bs-secondary-rgb), 0.2);
+            color: var(--bs-secondary);
+        }
+        .time-series-chart {
+            height: 300px;
+        }
+        .pipeline-status {
+            display: flex;
+            align-items: center;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-active {
+            background-color: var(--bs-success);
+            box-shadow: 0 0 10px var(--bs-success);
+            animation: pulse 2s infinite;
+        }
+        .status-paused {
+            background-color: var(--bs-warning);
+        }
+        .status-stopped {
+            background-color: var(--bs-danger);
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .throughput-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: var(--bs-dark);
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .throughput-value {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--bs-info), var(--bs-primary));
+            transition: width 1s ease;
+        }
+        .refresh-btn {
+            position: relative;
+        }
+        .refresh-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pipeline-section {
+            position: relative;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(var(--bs-dark-rgb), 0.3);
+            border: 1px solid rgba(var(--bs-light-rgb), 0.1);
+            margin-bottom: 20px;
+        }
+        .stage-block {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 8px;
+            background-color: rgba(var(--bs-dark-rgb), 0.5);
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .stage-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stage-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0;
+            color: var(--bs-info);
+        }
+        .stage-label {
+            font-size: 0.8rem;
+            color: var(--bs-secondary);
+        }
+        .stage-arrow {
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--bs-secondary);
+            font-size: 16px;
+            z-index: 1;
+        }
+        .stage-block:last-child .stage-arrow {
+            display: none;
+        }
+        .token-flow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--bs-info);
+            border-radius: 50%;
+            z-index: 2;
+            animation: tokenFlow 2s linear infinite;
+            opacity: 0;
+        }
+        @keyframes tokenFlow {
+            0% {
+                top: 25px;
+                left: 12%;
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            15% {
+                top: 25px;
+                left: 12%;
+            }
+            30% {
+                top: 25px;
+                left: 28%;
+            }
+            45% {
+                top: 25px;
+                left: 45%;
+            }
+            60% {
+                top: 25px;
+                left: 62%;
+            }
+            75% {
+                top: 25px;
+                left: 78%;
+            }
+            90% {
+                top: 25px;
+                left: 88%;
+                opacity: 1;
+            }
+            100% {
+                top: 25px;
+                left: 88%;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Pipeline Metrics</h1>
+            <div>
+                <div class="pipeline-status me-3 d-inline-block">
+                    <div class="status-indicator status-active" id="status-indicator"></div>
+                    <span id="status-text">Active</span>
+                </div>
+                <a href="/" class="btn btn-secondary me-2">Dashboard</a>
+                <button id="refresh-btn" class="btn btn-primary refresh-btn">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+        
+        <!-- Summary Metrics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-value" id="discovery-rate">0</div>
+                        <div class="metric-label">Tokens / Minute</div>
+                        <div class="metric-trend trend-up" id="discovery-trend">↑ 5%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-value" id="filtering-rate">0</div>
+                        <div class="metric-label">% Pass Filtering</div>
+                        <div class="metric-trend trend-stable" id="filtering-trend">→ Stable</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-value" id="signal-rate">0</div>
+                        <div class="metric-label">Signals / Hour</div>
+                        <div class="metric-trend trend-down" id="signal-trend">↓ 3%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-value" id="error-rate">0%</div>
+                        <div class="metric-label">Error Rate</div>
+                        <div class="metric-trend trend-stable" id="error-trend">→ Stable</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pipeline Flow Visualization -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Pipeline Flow</h5>
+            </div>
+            <div class="card-body">
+                <div class="pipeline-section">
+                    <div class="token-flow"></div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="stage-block">
+                                <div class="stage-name">Discovery</div>
+                                <div class="stage-value" id="discovery-count">0</div>
+                                <div class="stage-label">tokens/min</div>
+                                <div class="stage-arrow"><i class="bi bi-arrow-down"></i></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stage-block">
+                                <div class="stage-name">Filtering</div>
+                                <div class="stage-value" id="filtering-count">0</div>
+                                <div class="stage-label">pass rate</div>
+                                <div class="stage-arrow"><i class="bi bi-arrow-down"></i></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stage-block">
+                                <div class="stage-name">Security</div>
+                                <div class="stage-value" id="security-count">0</div>
+                                <div class="stage-label">pass rate</div>
+                                <div class="stage-arrow"><i class="bi bi-arrow-down"></i></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stage-block">
+                                <div class="stage-name">Social</div>
+                                <div class="stage-value" id="social-count">0</div>
+                                <div class="stage-label">pass rate</div>
+                                <div class="stage-arrow"><i class="bi bi-arrow-down"></i></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stage-block">
+                                <div class="stage-name">Signals</div>
+                                <div class="stage-value" id="signals-count">0</div>
+                                <div class="stage-label">per hour</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Top Rejection Reasons</h6>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush" id="rejection-reasons">
+                                    <!-- Rejection reasons will be loaded here -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Pipeline Health</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>Discovery API</span>
+                                        <span id="discovery-api-status" class="badge bg-success">Healthy</span>
+                                    </div>
+                                    <div class="throughput-bar">
+                                        <div class="throughput-value" id="discovery-api-bar" style="width: 80%;"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>Verification APIs</span>
+                                        <span id="verification-api-status" class="badge bg-success">Healthy</span>
+                                    </div>
+                                    <div class="throughput-bar">
+                                        <div class="throughput-value" id="verification-api-bar" style="width: 90%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>Notification Service</span>
+                                        <span id="notification-api-status" class="badge bg-success">Healthy</span>
+                                    </div>
+                                    <div class="throughput-bar">
+                                        <div class="throughput-value" id="notification-api-bar" style="width: 95%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Metrics -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Last 24 Hours Performance</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h3 id="total-discovered">0</h3>
+                                <div>Total Tokens Discovered</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h3 id="total-passed">0</h3>
+                                <div>Tokens Passed Verification</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h3 id="total-signals">0</h3>
+                                <div>Signals Generated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Store metrics history
+        let metricsHistory = {
+            discoveryRate: [],
+            filteringRate: [],
+            signalRate: [],
+            errorRate: []
+        };
+        
+        // Function to load pipeline metrics
+        function loadPipelineMetrics() {
+            const refreshBtn = document.getElementById('refresh-btn');
+            refreshBtn.classList.add('loading');
+            
+            fetch('/api/pipeline_metrics')
+                .then(response => response.json())
+                .then(data => {
+                    updatePipelineMetrics(data);
+                    refreshBtn.classList.remove('loading');
+                })
+                .catch(error => {
+                    console.error('Error loading pipeline metrics:', error);
+                    refreshBtn.classList.remove('loading');
+                });
+        }
+        
+        // Function to update pipeline metrics
+        function updatePipelineMetrics(data) {
+            // Update summary metrics
+            document.getElementById('discovery-rate').textContent = data.discovery_rate.toFixed(0);
+            document.getElementById('filtering-rate').textContent = data.filtering_pass_rate.toFixed(0) + '%';
+            document.getElementById('signal-rate').textContent = data.signal_rate.toFixed(1);
+            document.getElementById('error-rate').textContent = data.error_rate.toFixed(1) + '%';
+            
+            // Update trends
+            updateTrend('discovery-trend', data.discovery_rate_change);
+            updateTrend('filtering-trend', data.filtering_rate_change);
+            updateTrend('signal-trend', data.signal_rate_change);
+            updateTrend('error-trend', data.error_rate_change);
+            
+            // Update pipeline flow
+            document.getElementById('discovery-count').textContent = data.discovery_rate.toFixed(0);
+            document.getElementById('filtering-count').textContent = data.filtering_pass_rate.toFixed(0) + '%';
+            document.getElementById('security-count').textContent = data.security_pass_rate.toFixed(0) + '%';
+            document.getElementById('social-count').textContent = data.social_pass_rate.toFixed(0) + '%';
+            document.getElementById('signals-count').textContent = data.signal_rate.toFixed(1);
+            
+            // Update pipeline status
+            updatePipelineStatus(data.pipeline_status);
+            
+            // Update API health
+            updateApiHealth('discovery-api', data.api_health.discovery);
+            updateApiHealth('verification-api', data.api_health.verification);
+            updateApiHealth('notification-api', data.api_health.notification);
+            
+            // Update performance metrics
+            document.getElementById('total-discovered').textContent = data.total_discovered;
+            document.getElementById('total-passed').textContent = data.total_passed_verification;
+            document.getElementById('total-signals').textContent = data.total_signals;
+            
+            // Update rejection reasons
+            updateRejectionReasons(data.top_rejection_reasons);
+        }
+        
+        // Function to update trend indicators
+        function updateTrend(elementId, change) {
+            const element = document.getElementById(elementId);
+            
+            if (change > 2) {
+                element.className = 'metric-trend trend-up';
+                element.innerHTML = `↑ ${Math.abs(change).toFixed(1)}%`;
+            } else if (change < -2) {
+                element.className = 'metric-trend trend-down';
+                element.innerHTML = `↓ ${Math.abs(change).toFixed(1)}%`;
+            } else {
+                element.className = 'metric-trend trend-stable';
+                element.innerHTML = `→ Stable`;
+            }
+        }
+        
+        // Function to update pipeline status
+        function updatePipelineStatus(status) {
+            const indicator = document.getElementById('status-indicator');
+            const text = document.getElementById('status-text');
+            
+            if (status === 'active') {
+                indicator.className = 'status-indicator status-active';
+                text.textContent = 'Active';
+            } else if (status === 'paused') {
+                indicator.className = 'status-indicator status-paused';
+                text.textContent = 'Paused';
+            } else {
+                indicator.className = 'status-indicator status-stopped';
+                text.textContent = 'Stopped';
+            }
+        }
+        
+        // Function to update API health
+        function updateApiHealth(prefix, health) {
+            const status = document.getElementById(`${prefix}-status`);
+            const bar = document.getElementById(`${prefix}-bar`);
+            
+            // Update status badge
+            if (health.status === 'healthy') {
+                status.className = 'badge bg-success';
+                status.textContent = 'Healthy';
+            } else if (health.status === 'degraded') {
+                status.className = 'badge bg-warning';
+                status.textContent = 'Degraded';
+            } else {
+                status.className = 'badge bg-danger';
+                status.textContent = 'Down';
+            }
+            
+            // Update throughput bar
+            bar.style.width = `${health.throughput_percentage}%`;
+        }
+        
+        // Function to update rejection reasons
+        function updateRejectionReasons(reasons) {
+            const container = document.getElementById('rejection-reasons');
+            container.innerHTML = '';
+            
+            reasons.forEach(reason => {
+                container.innerHTML += `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>${reason.name}</span>
+                        <span class="badge bg-primary rounded-pill">${reason.count}</span>
+                    </li>
+                `;
+            });
+        }
+        
+        // Refresh button handler
+        document.getElementById('refresh-btn').addEventListener('click', loadPipelineMetrics);
+        
+        // Initial load and auto-refresh
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPipelineMetrics();
+            // Auto-refresh every 60 seconds
+            setInterval(loadPipelineMetrics, 60000);
+        });
+    </script>
+</body>
+</html>
