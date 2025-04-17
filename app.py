@@ -72,8 +72,13 @@ def index():
 
 @app.route('/dashboard')
 def dashboard():
-    """Show the real-time discovery pipeline dashboard"""
+    """Dashboard page"""
     return render_template('dashboard.html')
+
+@app.route('/pipeline-dashboard')
+def pipeline_dashboard():
+    """Show the real-time discovery pipeline dashboard"""
+    return render_template('pipeline_dashboard.html')
 
 @app.route('/api/tokens')
 def get_tokens():
