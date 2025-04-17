@@ -167,10 +167,12 @@ def run_with_watchdog(mode):
     Run the specified mode with watchdog protection
     
     Parameters:
-    - mode: The mode to run ('monitor' or 'analyze')
+    - mode: The mode to run ('monitor', 'real', or 'analyze')
     """
     if mode == 'monitor':
         command = ["python", "monitor_solbix_signals.py"]
+    elif mode == 'real':
+        command = ["python", "real_solbix_monitor.py"]
     elif mode == 'analyze':
         command = ["python", "enhanced_signal_analyzer.py"]
     else:
@@ -182,8 +184,8 @@ def run_with_watchdog(mode):
 if __name__ == "__main__":
     # Parse command-line arguments
     parser = argparse.ArgumentParser(description='Run Memecoin Signal Bot Forever')
-    parser.add_argument('--mode', choices=['monitor', 'analyze'], default='monitor',
-                        help='Mode to run (monitor for continuous monitoring, analyze for periodic analysis)')
+    parser.add_argument('--mode', choices=['monitor', 'real', 'analyze'], default='real',
+                        help='Mode to run (real for actual Solbix channel, monitor for simulated data, analyze for periodic analysis)')
     args = parser.parse_args()
     
     # Log startup
