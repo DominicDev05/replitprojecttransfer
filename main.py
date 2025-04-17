@@ -8,8 +8,11 @@ and viewing the results.
 import os
 import logging
 import json
+import time
+import threading
 from datetime import datetime
 from typing import Dict, Any, List
+from flask import render_template, jsonify, request
 
 # Configure logging
 logging.basicConfig(
@@ -158,8 +161,8 @@ def run_pipeline_thread():
     
     logger.info("Pipeline thread stopped")
 
-@app.route('/')
-def index():
+@app.route('/dashboard')
+def dashboard():
     """Render the dashboard page"""
     return render_template(
         'index.html',
