@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Discovery Journey Map</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+        .journey-map {
+            position: relative;
+            padding: 40px 0;
+        }
+        .journey-connector {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 4px;
+            background-color: var(--bs-secondary);
+            z-index: 0;
+        }
+        .journey-stage {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .journey-stage:hover {
+            transform: translateY(-5px);
+        }
+        .journey-stage .card {
+            border: 2px solid var(--bs-secondary);
+            overflow: hidden;
+        }
+        .journey-stage.active .card {
+            border-color: var(--bs-primary);
+        }
+        .journey-stage.highlighted .card {
+            box-shadow: 0 0 15px rgba(var(--bs-info-rgb), 0.5);
+        }
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stage-progress {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .token-bubble {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--bs-primary);
+            color: var(--bs-light);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        .bubble-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .stage-flow {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .flow-arrow {
+            flex: 1;
+            height: 2px;
+            background-color: var(--bs-secondary);
+            position: relative;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            border-width: 5px 0 5px 8px;
+            border-style: solid;
+            border-color: transparent transparent transparent var(--bs-secondary);
+        }
+        .rejected-bubble {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bs-danger);
+            color: var(--bs-light);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+        .rejection-list {
+            font-size: 0.85rem;
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+        .token-list {
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+        .token-item {
+            border: 1px solid var(--bs-dark);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: rgba(var(--bs-dark-rgb), 0.2);
+            transition: all 0.2s ease;
+        }
+        .token-item:hover {
+            background-color: rgba(var(--bs-primary-rgb), 0.1);
+            border-color: var(--bs-primary);
+        }
+        .token-symbol {
+            font-weight: bold;
+            color: var(--bs-info);
+        }
+        .token-details {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        .token-detail {
+            margin-right: 15px;
+            font-size: 0.8rem;
+            color: var(--bs-secondary);
+        }
+        .token-detail strong {
+            color: var(--bs-light);
+        }
+        .stage-status {
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+        .status-active {
+            background-color: rgba(var(--bs-success-rgb), 0.2);
+            color: var(--bs-success);
+        }
+        .status-paused {
+            background-color: rgba(var(--bs-warning-rgb), 0.2);
+            color: var(--bs-warning);
+        }
+        .status-stopped {
+            background-color: rgba(var(--bs-danger-rgb), 0.2);
+            color: var(--bs-danger);
+        }
+        .journey-details {
+            background-color: rgba(var(--bs-dark-rgb), 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Token Discovery Journey Map</h1>
+            <div>
+                <a href="/" class="btn btn-secondary me-2">Dashboard</a>
+                <a href="/api-health" class="btn btn-secondary me-2">API Health</a>
+                <button id="refresh-btn" class="btn btn-primary">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh Data
+                </button>
+            </div>
+        </div>
+        
+        <div class="alert alert-info">
+            <strong>Pipeline Overview:</strong> This map shows the journey of tokens through our discovery pipeline, from initial discovery to signal generation and tracking.
+            Click on any stage to view tokens currently at that stage.
+        </div>
+        
+        <div class="journey-map">
+            <div class="journey-connector"></div>
+            
+            <div class="row">
+                <!-- Stage 1: Discovery -->
+                <div class="col-md-4 mb-4">
+                    <div id="stage-discovery" class="journey-stage" data-stage="discovery">
+                        <div class="card h-100">
+                            <div class="card-header stage-header">
+                                <h5 class="mb-0">1. Discovery</h5>
+                                <span id="discovery-status" class="stage-status status-active">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="bubble-container">
+                                    <div id="discovery-bubble" class="token-bubble">0</div>
+                                    <div>
+                                        <div class="stage-description">New tokens discovered from DEX APIs</div>
+                                        <div id="discovery-time" class="text-muted small">Last updated: Just now</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stage-flow mt-3 mb-2">
+                                    <div class="flow-arrow"></div>
+                                </div>
+                                
+                                <div id="discovery-tokens" class="token-list d-none">
+                                    <!-- Tokens will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stage 2: Initial Filtering -->
+                <div class="col-md-4 mb-4">
+                    <div id="stage-initial_filtering" class="journey-stage" data-stage="initial_filtering">
+                        <div class="card h-100">
+                            <div class="card-header stage-header">
+                                <h5 class="mb-0">2. Initial Filtering</h5>
+                                <span id="initial_filtering-status" class="stage-status status-active">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div class="bubble-container">
+                                        <div id="initial_filtering-bubble" class="token-bubble">0</div>
+                                        <div>
+                                            <div class="stage-description">Basic criteria filtering</div>
+                                            <div id="initial_filtering-time" class="text-muted small">Last updated: Just now</div>
+                                        </div>
+                                    </div>
+                                    <div class="rejected-bubble" id="initial_filtering-rejected">0</div>
+                                </div>
+                                
+                                <div id="initial_filtering-reasons" class="rejection-list d-none">
+                                    <div><strong>Rejection reasons:</strong></div>
+                                    <ul class="ps-3 mb-0">
+                                        <!-- Rejection reasons will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="stage-flow mt-3 mb-2">
+                                    <div class="flow-arrow"></div>
+                                </div>
+                                
+                                <div id="initial_filtering-tokens" class="token-list d-none">
+                                    <!-- Tokens will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stage 3: Security Verification -->
+                <div class="col-md-4 mb-4">
+                    <div id="stage-security_verification" class="journey-stage" data-stage="security_verification">
+                        <div class="card h-100">
+                            <div class="card-header stage-header">
+                                <h5 class="mb-0">3. Security Verification</h5>
+                                <span id="security_verification-status" class="stage-status status-active">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div class="bubble-container">
+                                        <div id="security_verification-bubble" class="token-bubble">0</div>
+                                        <div>
+                                            <div class="stage-description">Security and risk analysis</div>
+                                            <div id="security_verification-time" class="text-muted small">Last updated: Just now</div>
+                                        </div>
+                                    </div>
+                                    <div class="rejected-bubble" id="security_verification-rejected">0</div>
+                                </div>
+                                
+                                <div id="security_verification-reasons" class="rejection-list d-none">
+                                    <div><strong>Rejection reasons:</strong></div>
+                                    <ul class="ps-3 mb-0">
+                                        <!-- Rejection reasons will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="stage-flow mt-3 mb-2">
+                                    <div class="flow-arrow"></div>
+                                </div>
+                                
+                                <div id="security_verification-tokens" class="token-list d-none">
+                                    <!-- Tokens will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stage 4: Social Verification -->
+                <div class="col-md-4 mb-4">
+                    <div id="stage-social_verification" class="journey-stage" data-stage="social_verification">
+                        <div class="card h-100">
+                            <div class="card-header stage-header">
+                                <h5 class="mb-0">4. Social Verification</h5>
+                                <span id="social_verification-status" class="stage-status status-active">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div class="bubble-container">
+                                        <div id="social_verification-bubble" class="token-bubble">0</div>
+                                        <div>
+                                            <div class="stage-description">Social media analysis</div>
+                                            <div id="social_verification-time" class="text-muted small">Last updated: Just now</div>
+                                        </div>
+                                    </div>
+                                    <div class="rejected-bubble" id="social_verification-rejected">0</div>
+                                </div>
+                                
+                                <div id="social_verification-reasons" class="rejection-list d-none">
+                                    <div><strong>Rejection reasons:</strong></div>
+                                    <ul class="ps-3 mb-0">
+                                        <!-- Rejection reasons will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="stage-flow mt-3 mb-2">
+                                    <div class="flow-arrow"></div>
+                                </div>
+                                
+                                <div id="social_verification-tokens" class="token-list d-none">
+                                    <!-- Tokens will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stage 5: Signal Generation -->
+                <div class="col-md-4 mb-4">
+                    <div id="stage-signal_generation" class="journey-stage" data-stage="signal_generation">
+                        <div class="card h-100">
+                            <div class="card-header stage-header">
+                                <h5 class="mb-0">5. Signal Generation</h5>
+                                <span id="signal_generation-status" class="stage-status status-active">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div class="bubble-container">
+                                        <div id="signal_generation-bubble" class="token-bubble">0</div>
+                                        <div>
+                                            <div class="stage-description">Buy/hold signal decisions</div>
+                                            <div id="signal_generation-time" class="text-muted small">Last updated: Just now</div>
+                                        </div>
+                                    </div>
+                                    <div class="rejected-bubble" id="signal_generation-rejected">0</div>
+                                </div>
+                                
+                                <div id="signal_generation-reasons" class="rejection-list d-none">
+                                    <div><strong>Signal breakdown:</strong></div>
+                                    <ul id="signal_generation-breakdown" class="ps-3 mb-0">
+                                        <!-- Signal breakdown will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="stage-flow mt-3 mb-2">
+                                    <div class="flow-arrow"></div>
+                                </div>
+                                
+                                <div id="signal_generation-tokens" class="token-list d-none">
+                                    <!-- Tokens will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stage 6: Post-Signal Tracking -->
+                <div class="col-md-4 mb-4">
+                    <div id="stage-post_signal_tracking" class="journey-stage" data-stage="post_signal_tracking">
+                        <div class="card h-100">
+                            <div class="card-header stage-header">
+                                <h5 class="mb-0">6. Post-Signal Tracking</h5>
+                                <span id="post_signal_tracking-status" class="stage-status status-active">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="bubble-container">
+                                    <div id="post_signal_tracking-bubble" class="token-bubble">0</div>
+                                    <div>
+                                        <div class="stage-description">Take profit/sell monitoring</div>
+                                        <div id="post_signal_tracking-time" class="text-muted small">Last updated: Just now</div>
+                                    </div>
+                                </div>
+                                
+                                <div id="post_signal_tracking-reasons" class="rejection-list d-none">
+                                    <div><strong>Signal breakdown:</strong></div>
+                                    <ul id="post_signal_tracking-breakdown" class="ps-3 mb-0">
+                                        <!-- Signal breakdown will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div id="post_signal_tracking-tokens" class="token-list d-none">
+                                    <!-- Tokens will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="journey-details mt-4 d-none" id="selected-stage-details">
+            <h4 id="selected-stage-title">Stage Details</h4>
+            <div id="selected-stage-content">
+                <!-- Stage details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript at the end -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Current selected stage
+        let selectedStage = null;
+        
+        // Store the journey stats
+        let journeyStats = {};
+        
+        // Function to format time difference
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const past = new Date(timestamp);
+            const diffMs = now - past;
+            
+            // Convert to seconds
+            const diffSec = Math.floor(diffMs / 1000);
+            
+            if (diffSec < 60) {
+                return 'Just now';
+            } else if (diffSec < 3600) {
+                const minutes = Math.floor(diffSec / 60);
+                return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+            } else if (diffSec < 86400) {
+                const hours = Math.floor(diffSec / 3600);
+                return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+            } else {
+                const days = Math.floor(diffSec / 86400);
+                return `${days} day${days > 1 ? 's' : ''} ago`;
+            }
+        }
+        
+        // Function to format currency (USD)
+        function formatCurrency(value) {
+            if (value === undefined || value === null) return 'N/A';
+            
+            if (value < 0.000001) {
+                return '$' + value.toExponential(3);
+            } else if (value < 1) {
+                return '$' + value.toFixed(8);
+            } else if (value < 1000) {
+                return '$' + value.toFixed(2);
+            } else if (value < 1000000) {
+                return '$' + (value / 1000).toFixed(2) + 'K';
+            } else {
+                return '$' + (value / 1000000).toFixed(2) + 'M';
+            }
+        }
+        
+        // Function to load and display journey stats
+        function loadJourneyStats() {
+            fetch('/api/journey_stats')
+                .then(response => response.json())
+                .then(data => {
+                    journeyStats = data;
+                    updateJourneyVisuals(data);
+                })
+                .catch(error => {
+                    console.error('Error loading journey stats:', error);
+                });
+        }
+        
+        // Function to load tokens for a specific stage
+        function loadStageTokens(stage) {
+            fetch(`/api/journey_tokens/${stage}`)
+                .then(response => response.json())
+                .then(data => {
+                    displayStageTokens(stage, data.tokens);
+                })
+                .catch(error => {
+                    console.error(`Error loading tokens for stage ${stage}:`, error);
+                });
+        }
+        
+        // Function to update journey visualizations
+        function updateJourneyVisuals(data) {
+            // Reset highlights
+            document.querySelectorAll('.journey-stage').forEach(elem => {
+                elem.classList.remove('highlighted');
+            });
+            
+            // Update each stage
+            for (const [stage, stageData] of Object.entries(data)) {
+                // Update token count
+                const bubbleElem = document.getElementById(`${stage}-bubble`);
+                if (bubbleElem) {
+                    bubbleElem.textContent = stageData.tokens_count;
+                }
+                
+                // Update last updated time
+                const timeElem = document.getElementById(`${stage}-time`);
+                if (timeElem && stageData.last_updated) {
+                    timeElem.textContent = `Last updated: ${formatTimeAgo(stageData.last_updated)}`;
+                }
+                
+                // Update status
+                const statusElem = document.getElementById(`${stage}-status`);
+                if (statusElem) {
+                    statusElem.textContent = stageData.status.charAt(0).toUpperCase() + stageData.status.slice(1);
+                    statusElem.className = `stage-status status-${stageData.status}`;
+                }
+                
+                // Update rejected count if applicable
+                const rejectedElem = document.getElementById(`${stage}-rejected`);
+                if (rejectedElem && 'rejected_count' in stageData) {
+                    rejectedElem.textContent = stageData.rejected_count;
+                }
+                
+                // Update rejection reasons
+                const reasonsElem = document.getElementById(`${stage}-reasons`);
+                if (reasonsElem) {
+                    // Hide by default
+                    reasonsElem.classList.add('d-none');
+                    
+                    if ('rejection_reasons' in stageData) {
+                        const reasonsList = reasonsElem.querySelector('ul');
+                        if (reasonsList) {
+                            reasonsList.innerHTML = '';
+                            
+                            for (const [reason, count] of Object.entries(stageData.rejection_reasons)) {
+                                // Format the reason text
+                                const formattedReason = reason
+                                    .replace(/_/g, ' ')
+                                    .replace(/\b\w/g, l => l.toUpperCase());
+                                
+                                const li = document.createElement('li');
+                                li.textContent = `${formattedReason}: ${count}`;
+                                reasonsList.appendChild(li);
+                            }
+                            
+                            reasonsElem.classList.remove('d-none');
+                        }
+                    }
+                    
+                    // Signal breakdown for signal_generation and post_signal_tracking
+                    if (['signal_generation', 'post_signal_tracking'].includes(stage) && 'signals' in stageData) {
+                        const breakdownList = document.getElementById(`${stage}-breakdown`);
+                        if (breakdownList) {
+                            breakdownList.innerHTML = '';
+                            
+                            for (const [signal, count] of Object.entries(stageData.signals)) {
+                                // Format the signal text
+                                const formattedSignal = signal
+                                    .replace(/_/g, ' ')
+                                    .replace(/\b\w/g, l => l.toUpperCase());
+                                
+                                const li = document.createElement('li');
+                                li.textContent = `${formattedSignal}: ${count}`;
+                                breakdownList.appendChild(li);
+                            }
+                            
+                            reasonsElem.classList.remove('d-none');
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Function to display tokens for a stage
+        function displayStageTokens(stage, tokens) {
+            const tokenListElem = document.getElementById(`${stage}-tokens`);
+            if (!tokenListElem) return;
+            
+            // Clear existing tokens
+            tokenListElem.innerHTML = '';
+            
+            if (tokens.length === 0) {
+                tokenListElem.innerHTML = '<p class="text-muted">No tokens at this stage</p>';
+                return;
+            }
+            
+            // Add tokens
+            tokens.forEach(token => {
+                const tokenElem = document.createElement('div');
+                tokenElem.className = 'token-item';
+                
+                // Basic token info
+                tokenElem.innerHTML = `
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span class="token-symbol">${token.symbol}</span>
+                            <span class="text-muted ms-2">${token.name}</span>
+                        </div>
+                        <div>
+                            <span class="token-price">${formatCurrency(token.price_usd)}</span>
+                        </div>
+                    </div>
+                    <div class="token-details">
+                        <div class="token-detail">
+                            <strong>MCap:</strong> ${formatCurrency(token.market_cap)}
+                        </div>
+                        <div class="token-detail">
+                            <strong>Vol:</strong> ${formatCurrency(token.volume_24h)}
+                        </div>
+                        <div class="token-detail">
+                            <strong>Liq:</strong> ${formatCurrency(token.liquidity_usd)}
+                        </div>
+                        <div class="token-detail">
+                            <strong>Age:</strong> ${token.age_hours}h
+                        </div>
+                        ${token.social_score ? `<div class="token-detail"><strong>Social:</strong> ${token.social_score}</div>` : ''}
+                        ${token.security_score ? `<div class="token-detail"><strong>Security:</strong> ${token.security_score}</div>` : ''}
+                    </div>
+                `;
+                
+                tokenListElem.appendChild(tokenElem);
+            });
+            
+            // Show the token list
+            tokenListElem.classList.remove('d-none');
+        }
+        
+        // Function to handle stage selection
+        function selectStage(stage) {
+            // Remove highlight from previously selected stage
+            if (selectedStage) {
+                const prevStageElem = document.getElementById(`stage-${selectedStage}`);
+                if (prevStageElem) {
+                    prevStageElem.classList.remove('highlighted');
+                }
+                
+                // Hide token list
+                const prevTokenList = document.getElementById(`${selectedStage}-tokens`);
+                if (prevTokenList) {
+                    prevTokenList.classList.add('d-none');
+                }
+            }
+            
+            // If clicking the same stage, deselect it
+            if (selectedStage === stage) {
+                selectedStage = null;
+                document.getElementById('selected-stage-details').classList.add('d-none');
+                return;
+            }
+            
+            // Set new selected stage
+            selectedStage = stage;
+            
+            // Highlight selected stage
+            const stageElem = document.getElementById(`stage-${stage}`);
+            if (stageElem) {
+                stageElem.classList.add('highlighted');
+            }
+            
+            // Load tokens for this stage
+            loadStageTokens(stage);
+            
+            // Show detailed info
+            updateSelectedStageDetails(stage);
+        }
+        
+        // Function to update selected stage details
+        function updateSelectedStageDetails(stage) {
+            const detailsElem = document.getElementById('selected-stage-details');
+            const titleElem = document.getElementById('selected-stage-title');
+            const contentElem = document.getElementById('selected-stage-content');
+            
+            // Stage titles for display
+            const stageTitles = {
+                'discovery': 'Discovery',
+                'initial_filtering': 'Initial Filtering',
+                'security_verification': 'Security Verification',
+                'social_verification': 'Social Verification',
+                'signal_generation': 'Signal Generation',
+                'post_signal_tracking': 'Post-Signal Tracking'
+            };
+            
+            // Stage descriptions
+            const stageDescriptions = {
+                'discovery': 'The discovery phase finds new tokens from DEX APIs and on-chain data. Tokens are identified based on new pair creations, trading volume increases, and other signals.',
+                'initial_filtering': 'Initial filtering applies basic criteria to filter out tokens that don\'t meet our minimum requirements for age, market cap, volume, and liquidity.',
+                'security_verification': 'Security verification performs deeper analysis on contract security, ownership status, liquidity locking, and other risk factors.',
+                'social_verification': 'Social verification analyzes social media presence, community engagement, and sentiment to gauge potential growth and authenticity.',
+                'signal_generation': 'Signal generation applies our proprietary algorithm to determine which tokens to issue buy/hold signals for based on comprehensive analysis.',
+                'post_signal_tracking': 'Post-signal tracking monitors tokens we've issued signals for, generating take profit and sell signals based on price movement.'
+            };
+            
+            // Show the details container
+            detailsElem.classList.remove('d-none');
+            
+            // Update title
+            titleElem.textContent = stageTitles[stage] || stage;
+            
+            // Get stage data
+            const stageData = journeyStats[stage] || {};
+            
+            // Build content HTML
+            let contentHTML = `
+                <div class="mb-3">${stageDescriptions[stage] || ''}</div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h3>${stageData.tokens_count || 0}</h3>
+                                <div>Active Tokens</div>
+                            </div>
+                        </div>
+                    </div>
+            `;
+            
+            // Add rejected count if applicable
+            if ('rejected_count' in stageData) {
+                contentHTML += `
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h3>${stageData.rejected_count}</h3>
+                                <div>Rejected Tokens</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Add conversion rate if applicable
+            if (stage !== 'discovery' && stage !== 'post_signal_tracking') {
+                const prevStage = getPreviousStage(stage);
+                const prevStageData = journeyStats[prevStage] || {};
+                const prevCount = prevStageData.tokens_count || 1; // Avoid division by zero
+                const conversionRate = ((stageData.tokens_count / prevCount) * 100).toFixed(1);
+                
+                contentHTML += `
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h3>${conversionRate}%</h3>
+                                <div>Conversion Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            contentHTML += `</div>`; // Close row
+            
+            // Add tokens that have passed this stage
+            contentHTML += `
+                <div class="mt-3">
+                    <h5>Current Tokens at This Stage</h5>
+                    <div id="detailed-token-list">
+                        <p class="text-muted">Loading tokens...</p>
+                    </div>
+                </div>
+            `;
+            
+            // Update content
+            contentElem.innerHTML = contentHTML;
+        }
+        
+        // Helper function to get previous stage
+        function getPreviousStage(stage) {
+            const stages = [
+                'discovery',
+                'initial_filtering',
+                'security_verification',
+                'social_verification',
+                'signal_generation',
+                'post_signal_tracking'
+            ];
+            
+            const currentIndex = stages.indexOf(stage);
+            if (currentIndex <= 0) return null;
+            
+            return stages[currentIndex - 1];
+        }
+        
+        // Refresh button handler
+        document.getElementById('refresh-btn').addEventListener('click', () => {
+            loadJourneyStats();
+            if (selectedStage) {
+                loadStageTokens(selectedStage);
+            }
+        });
+        
+        // Add click handlers to all journey stages
+        document.querySelectorAll('.journey-stage').forEach(elem => {
+            elem.addEventListener('click', () => {
+                const stage = elem.dataset.stage;
+                selectStage(stage);
+            });
+        });
+        
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadJourneyStats();
+        });
+    </script>
+</body>
+</html>

@@ -531,6 +531,110 @@ def get_token_details(token_address):
         "audit_logs": audit_logs
     })
 
+@app.route('/journey')
+def token_journey():
+    """Render the token discovery journey map page"""
+    return render_template('token_journey.html')
+
+@app.route('/api/journey_stats')
+def get_journey_stats():
+    """Get token journey statistics"""
+    # In a real implementation, this would fetch actual stats from the database
+    # For now, we'll return mock data for UI demonstration
+    journey_stats = {
+        "discovery": {
+            "tokens_count": 140,
+            "last_updated": datetime.utcnow().isoformat(),
+            "status": "active"
+        },
+        "initial_filtering": {
+            "tokens_count": 38,
+            "rejected_count": 102,
+            "rejection_reasons": {
+                "age": 65,
+                "market_cap_low": 15,
+                "market_cap_high": 0,
+                "volume_low": 10,
+                "liquidity_low": 12,
+                "liquidity_high": 0
+            },
+            "last_updated": datetime.utcnow().isoformat(),
+            "status": "active"
+        },
+        "security_verification": {
+            "tokens_count": 15,
+            "rejected_count": 23,
+            "rejection_reasons": {
+                "contract_risk": 14,
+                "ownership_renounced": 5,
+                "liquidity_locked": 4
+            },
+            "last_updated": datetime.utcnow().isoformat(),
+            "status": "active"
+        },
+        "social_verification": {
+            "tokens_count": 8,
+            "rejected_count": 7,
+            "rejection_reasons": {
+                "low_social_score": 5,
+                "no_telegram": 2
+            },
+            "last_updated": datetime.utcnow().isoformat(),
+            "status": "active"
+        },
+        "signal_generation": {
+            "tokens_count": 3,
+            "rejected_count": 5,
+            "signals": {
+                "buy": 2,
+                "hold": 1,
+                "rejected": 5
+            },
+            "last_updated": datetime.utcnow().isoformat(),
+            "status": "active"
+        },
+        "post_signal_tracking": {
+            "tokens_count": 5,
+            "signals": {
+                "take_profit": 2,
+                "sell": 1,
+                "holding": 2
+            },
+            "last_updated": datetime.utcnow().isoformat(),
+            "status": "active"
+        }
+    }
+    
+    return jsonify(journey_stats)
+
+@app.route('/api/journey_tokens/<stage>')
+def get_journey_tokens(stage):
+    """Get tokens at a specific stage of the journey"""
+    limit = int(request.args.get('limit', 5))
+    
+    # In a real implementation, this would fetch actual tokens from the database
+    # For now, we'll return mock data for UI demonstration
+    token_templates = [
+        {
+            "address": f"Solana{i}abc{i*100}xyz",
+            "name": f"Memecoin {i}",
+            "symbol": f"MEME{i}",
+            "price_usd": 0.0000123 * (i + 1),
+            "market_cap": 75000 * (i + 1),
+            "volume_24h": 35000 * (i + 1),
+            "liquidity_usd": 28000 * (i + 1),
+            "age_hours": 24 + i,
+            "social_score": 60 + (i * 5),
+            "security_score": 70 + (i * 3),
+            "updated_at": datetime.utcnow().isoformat()
+        } for i in range(1, limit + 1)
+    ]
+    
+    return jsonify({
+        "stage": stage,
+        "tokens": token_templates
+    })
+
 def init_system():
     """Initialize the system on startup"""
     logger.info("System initialized")
