@@ -42,25 +42,29 @@ last_discovery_stats = {
 # Enhanced memecoin search terms
 # Using a variety of terms to increase chances of finding new memecoins
 MEMECOIN_SEARCH_TERMS = [
-    # Animal and meme-related terms
-    "pepe", "shiba", "doge", "cat", "dog", "elon", "musk", "wojak", "moon", 
-    "rocket", "ape", "monkey", "frog", "wojak", "chad", "toad", 
+    # Recent trends and new token indicators
+    "new", "launch", "presale", "airdrop", "just", "pump", "moon", "gem", "early",
     
-    # Popular culture
-    "ai", "gpt", "trump", "biden", "crypto", "meme", "nft", "meta", 
+    # Time-related terms to find newest memecoins
+    "today", "hour", "minute", "second", "now", "fresh", "latest",
     
-    # Solana-specific
-    "sol", "solana", "bonk", "samo", "cope", "wif", "banana",
+    # Animal and meme-related terms still popular for new launches
+    "pepe", "shib", "doge", "cat", "frog", "toad", "ape", "monkey", "wojak", 
     
-    # Emotions and states
-    "happy", "sad", "based", "bullish", "gm", "gn",
+    # Current viral trends (April 2025)
+    "ai", "gpt", "crypto", "meme", "viral", "trend", "hype", 
     
-    # Success indicators
-    "rich", "wealth", "money", "lambo", "moon", "mars", "1000x", "100x", "10x",
+    # Specific Solana memecoin terminology
+    "solana", "sol", "bonk", "pump", "pamp", "100x", "1000x", "x", "gains",
     
-    # Newly added terms targeting recent trends
-    "turbo", "floki", "pepsi", "coca", "pepecoin", "giga", "mega", "alpha", 
-    "beta", "sigma", "delta", "gamma", "omega", "baby", "daddy", "gamer"
+    # Derivatives of popular terms 
+    "baby", "mini", "mega", "giga", "king", "queen", "god", "verse", "turbo",
+    
+    # Newest naming patterns
+    "inu", "coin", "token", "network", "protocol", "dao", "labs", "finance",
+    
+    # Internet and social media references 
+    "viral", "twitter", "x", "tiktok", "instagram", "youtube", "telegram"
 ]
 
 class DexScreenerClient:

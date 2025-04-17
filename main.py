@@ -10,6 +10,7 @@ import logging
 import json
 import time
 import threading
+import asyncio
 from datetime import datetime
 from typing import Dict, Any, List
 from flask import render_template, jsonify, request
@@ -23,6 +24,20 @@ logger = logging.getLogger("main")
 
 # Import the Flask app from api_health_server.py
 from api_health_server import app
+
+# Import token discovery and filtering modules
+try:
+    from enhanced_dexscreener_discovery import discover_tokens as discover_dexscreener
+except ImportError:
+    logger.warning("Cannot import enhanced_dexscreener_discovery module")
+    discover_dexscreener = None
+
+try:
+    from token_filter import filter_tokens, get_filter_stats
+    has_token_filter = True
+except ImportError:
+    logger.warning("Cannot import token_filter module")
+    has_token_filter = False
 
 # Global state for pipeline
 pipeline_thread = None
@@ -339,6 +354,99 @@ def run_once():
             "status": "error",
             "message": f"Error running pipeline: {str(e)}"
         })
+
+@app.route('/api/run_discovery_filtering', methods=['POST'])
+def run_discovery_filtering():
+    """Run the discovery and filtering pipeline"""
+    if not discover_dexscreener or not has_token_filter:
+        return jsonify({
+            "status": "error",
+            "message": "Discovery or filtering modules not available"
+        })
+    
+    # Get parameters from request
+    batch_size = int(request.json.get('batch_size', 5))
+    
+    # Create a background task to run the pipeline
+    async def run_pipeline():
+        try:
+            # 1. Discovery stage
+            logger.info(f"Starting discovery stage with batch size {batch_size}")
+            discovery_start = time.time()
+            discovered_tokens = await discover_dexscreener(batch_size=batch_size)
+            discovery_elapsed = time.time() - discovery_start
+            
+            if not discovered_tokens:
+                return {
+                    "status": "error",
+                    "message": "No tokens discovered",
+                    "results": {
+                        "discovery": {
+                            "tokens_found": 0,
+                            "elapsed_seconds": discovery_elapsed
+                        }
+                    }
+                }
+            
+            # 2. Filtering stage
+            logger.info(f"Starting filtering stage for {len(discovered_tokens)} tokens")
+            filter_start = time.time()
+            filtered_tokens = filter_tokens(discovered_tokens)
+            filter_elapsed = time.time() - filter_start
+            
+            # Get filter stats
+            filter_stats = get_filter_stats()
+            
+            # 3. Return results
+            results = {
+                "status": "success",
+                "message": f"Pipeline found {len(discovered_tokens)} tokens, {len(filtered_tokens)} passed filtering",
+                "results": {
+                    "discovery": {
+                        "tokens_found": len(discovered_tokens),
+                        "elapsed_seconds": discovery_elapsed
+                    },
+                    "filtering": {
+                        "tokens_passed": filter_stats["passed_tokens"],
+                        "tokens_rejected": filter_stats["rejected_tokens"],
+                        "rejection_reasons": filter_stats["rejection_reasons"],
+                        "elapsed_seconds": filter_elapsed
+                    },
+                    "total_elapsed_seconds": discovery_elapsed + filter_elapsed,
+                    "tokens": discovered_tokens[:10],  # Include first 10 tokens for preview
+                    "filtered_tokens": filtered_tokens[:10]  # Include first 10 filtered tokens
+                }
+            }
+            
+            global pipeline_iterations
+            pipeline_iterations += 1
+            
+            return results
+            
+        except Exception as e:
+            logger.error(f"Error in discovery-filtering pipeline: {str(e)}", exc_info=True)
+            return {
+                "status": "error",
+                "message": f"Error running pipeline: {str(e)}"
+            }
+    
+    # Run the async task in a thread
+    def run_async_task():
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        result = loop.run_until_complete(run_pipeline())
+        loop.close()
+        return result
+    
+    # Run in a thread and return immediately
+    thread = threading.Thread(target=run_async_task)
+    thread.daemon = True
+    thread.start()
+    
+    return jsonify({
+        "status": "success",
+        "message": "Pipeline started in background"
+    })
 
 @app.route('/api/token/<token_address>')
 def get_token_details(token_address):
