@@ -31,8 +31,8 @@ async def run_discovery(batch_size: int = 10) -> List[Dict[str, Any]]:
     print(f"Starting token discovery with batch size {batch_size}...")
     
     # Use EnhancedDexScreenerDiscovery as our main discovery method
-    dexscreener = EnhancedDexScreenerDiscovery(batch_size=batch_size)
-    discovered_tokens = await dexscreener.discover_tokens()
+    dexscreener = EnhancedDexScreenerDiscovery()
+    discovered_tokens = await dexscreener.discover_tokens(batch_size=batch_size)
     await dexscreener.close()
     
     print(f"Discovery found {len(discovered_tokens)} tokens")

@@ -105,8 +105,8 @@ async def run_discovery(discovery_source: str, batch_size: int = 10) -> List[Dic
             await birdeye.close()
         elif discovery_source == "dexscreener_enhanced":
             logger.info(f"Using enhanced DexScreener discovery with batch size {batch_size}")
-            dexscreener = EnhancedDexScreenerDiscovery(batch_size=batch_size)
-            discovered_tokens = await dexscreener.discover_tokens()
+            dexscreener = EnhancedDexScreenerDiscovery()
+            discovered_tokens = await dexscreener.discover_tokens(batch_size=batch_size)
             await dexscreener.close()
         elif discovery_source == "auto":
             logger.info("Using resilient discovery with fallback")
