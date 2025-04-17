@@ -5,7 +5,7 @@ After=network.target
 [Service]
 User=ubuntu
 WorkingDirectory=/home/ubuntu/memecoin_signal_bot
-ExecStart=/usr/bin/python3 run_forever.py --mode real
+ExecStart=/usr/bin/python3 bot_listener.py
 Restart=always
 RestartSec=10
 Environment=PYTHONUNBUFFERED=1

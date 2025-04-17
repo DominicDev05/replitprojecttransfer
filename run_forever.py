@@ -1,25 +1,18 @@
 """
 Run Forever Script
 
-This script ensures the Solbix monitor bot runs continuously even if
-it crashes or encounters errors. It will automatically restart the bot
-and implement exponential backoff to avoid overwhelming the system.
-
-Usage:
-    python run_forever.py --mode real
-    python run_forever.py --mode monitor
-    python run_forever.py --mode analyze
+This script runs the bot with automatic restart and crash handling.
+It ensures 24/7 operation with exponential backoff for error recovery.
 """
 
 import os
 import sys
 import time
-import signal
 import logging
 import argparse
 import subprocess
+import random
 import traceback
-from datetime import datetime
 
 # Set up logging
 logging.basicConfig(
@@ -32,150 +25,138 @@ logging.basicConfig(
 )
 logger = logging.getLogger("supervisor")
 
-# Global variable to track if we should continue running
-RUNNING = True
+# Constants
+MAX_RETRIES = 10000  # Effectively infinite
+INITIAL_RETRY_DELAY = 5  # seconds
+MAX_RETRY_DELAY = 300  # 5 minutes in seconds
+RETRY_BACKOFF_FACTOR = 2  # Exponential backoff factor
+JITTER_FACTOR = 0.1  # Random jitter to prevent synchronized retries
 
-def signal_handler(sig, frame):
-    """Handle Ctrl+C and graceful shutdown signals"""
-    global RUNNING
-    logger.info("Shutdown signal received. Stopping supervisor...")
-    RUNNING = False
-    sys.exit(0)
-
-def run_bot_process(mode="real"):
+def run_bot_with_restart(mode="real"):
     """
-    Run the appropriate bot script based on the mode
+    Run the bot with automatic restart on crashes
     
     Parameters:
-    - mode: The monitoring mode ('real', 'monitor', or 'analyze')
-    
-    Returns:
-    - subprocess.Popen: The running process
+    - mode: The mode to run in ('real', 'monitor', or 'analyze')
     """
-    if mode == "real":
-        # Run the real Solbix monitor
-        script_path = "real_solbix_monitor.py"
-    elif mode == "monitor":
-        # Run the monitoring script
-        script_path = "monitor_solbix_signals.py" 
-    elif mode == "analyze":
-        # Run the analysis script
-        script_path = "analyze_solbix_history.py"
-    else:
-        raise ValueError(f"Invalid mode: {mode}")
-    
-    # Start the process with output redirect
-    process = subprocess.Popen(
-        [sys.executable, script_path],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        universal_newlines=True
-    )
-    
-    return process
-
-def monitor_process_output(process):
-    """
-    Monitor and log the output from the bot process
-    
-    Parameters:
-    - process: subprocess.Popen object
-    """
-    try:
-        # Non-blocking read from stdout
-        for line in iter(process.stdout.readline, ""):
-            if line:
-                print(line.rstrip())
-        
-        # Check for errors
-        for line in iter(process.stderr.readline, ""):
-            if line:
-                logger.error(f"Bot error: {line.rstrip()}")
-    except Exception as e:
-        logger.error(f"Error monitoring process output: {e}")
-
-def supervisor_main(mode="real"):
-    """
-    Main supervisor function that keeps the bot running forever
-    
-    Parameters:
-    - mode: The monitoring mode ('real', 'monitor', or 'analyze')
-    """
-    global RUNNING
-    
-    # Register signal handlers for graceful shutdown
-    signal.signal(signal.SIGINT, signal_handler)
-    signal.signal(signal.SIGTERM, signal_handler)
-    
-    # Initialize backoff parameters
-    backoff_time = 1  # Initial backoff in seconds
-    max_backoff = 300  # Maximum backoff (5 minutes)
-    consecutive_failures = 0
-    max_consecutive_failures = 20  # After this many failures, take longer break
+    retry_count = 0
+    retry_delay = INITIAL_RETRY_DELAY
     
     logger.info(f"Starting bot supervisor in {mode} mode")
     
-    while RUNNING:
+    while retry_count < MAX_RETRIES:
+        bot_process = None
+        start_time = time.time()
+        
         try:
+            # Determine which script to run based on mode
+            if mode == "real":
+                script = "bot_listener.py"
+            elif mode == "monitor":
+                script = "webhook_monitor.py"
+            elif mode == "analyze":
+                script = "test_specific_token.py"
+            else:
+                logger.error(f"Invalid mode: {mode}")
+                break
+            
             # Start the bot process
             logger.info(f"Starting bot process (mode: {mode})")
-            process = run_bot_process(mode)
-            logger.info(f"Bot process started with PID {process.pid}")
             
-            # Monitor output in real-time
-            monitor_process_output(process)
+            # Run the bot process
+            bot_process = subprocess.Popen(
+                [sys.executable, script],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                bufsize=1,
+                universal_newlines=True
+            )
             
-            # Wait for process to finish or be killed
-            exit_code = process.wait()
+            # Monitor output in real-time using a separate thread
+            def monitor_output():
+                while bot_process.poll() is None:
+                    # Read error output
+                    error_line = bot_process.stderr.readline()
+                    if error_line:
+                        logger.error(f"Bot error: {error_line.strip()}")
+                    
+                    # Read standard output
+                    output_line = bot_process.stdout.readline()
+                    if output_line:
+                        logger.info(f"Bot output: {output_line.strip()}")
+                    
+                    # Small sleep to prevent CPU hogging
+                    time.sleep(0.1)
+            
+            # Start monitoring in a separate thread
+            import threading
+            monitor_thread = threading.Thread(target=monitor_output)
+            monitor_thread.daemon = True
+            monitor_thread.start()
+            
+            # Wait for completion
+            exit_code = bot_process.wait()
+            
+            # Check runtime
+            runtime = time.time() - start_time
             
             if exit_code == 0:
-                # Normal exit, reset backoff
-                logger.info("Bot process exited normally")
-                backoff_time = 1
-                consecutive_failures = 0
-                time.sleep(1)  # Brief pause before restart
-            else:
-                # Abnormal exit, apply backoff
-                consecutive_failures += 1
-                logger.warning(f"Bot process exited with code {exit_code} (failure {consecutive_failures})")
+                # Process completed successfully
+                logger.info(f"Bot process completed successfully after {runtime:.1f} seconds")
+                if mode == "analyze":
+                    # If in analyze mode, just run once and exit
+                    logger.info("Analysis complete, exiting supervisor")
+                    break
                 
-                if consecutive_failures >= max_consecutive_failures:
-                    # Too many failures, take a longer break
-                    long_break = 900  # 15 minutes
-                    logger.warning(f"Too many consecutive failures. Taking a {long_break/60} minute break")
-                    time.sleep(long_break)
-                    consecutive_failures = 0
-                    backoff_time = 1
-                else:
-                    # Apply exponential backoff
-                    logger.info(f"Waiting {backoff_time} seconds before restart")
-                    time.sleep(backoff_time)
-                    backoff_time = min(backoff_time * 2, max_backoff)
+                # Reset retry parameters on successful completion
+                retry_count = 0
+                retry_delay = INITIAL_RETRY_DELAY
+            else:
+                # Process crashed or exited with error
+                logger.error(f"Bot process exited with code {exit_code} after {runtime:.1f} seconds")
+                
+                if runtime < 5:
+                    # If it crashed very quickly, increase retry delay more aggressively
+                    logger.warning("Bot crashed too quickly, increasing retry delay")
+                    retry_delay = min(retry_delay * RETRY_BACKOFF_FACTOR * 2, MAX_RETRY_DELAY)
+                
+                retry_count += 1
         
+        except KeyboardInterrupt:
+            logger.info("Bot supervisor stopped by user")
+            
+            # Clean up the bot process if it's still running
+            if bot_process and bot_process.poll() is None:
+                bot_process.terminate()
+                logger.info("Bot process terminated")
+            
+            # Exit the supervisor
+            break
+            
         except Exception as e:
-            # Handle supervisor-level exceptions
-            logger.error(f"Supervisor error: {e}")
+            logger.error(f"Error running bot process: {e}")
             logger.error(traceback.format_exc())
-            time.sleep(5)  # Wait a bit before trying again
+            retry_count += 1
+        
+        # Apply exponential backoff with jitter
+        jitter = random.uniform(-JITTER_FACTOR, JITTER_FACTOR)
+        adjusted_delay = retry_delay * (1 + jitter)
+        
+        logger.info(f"Restarting bot in {adjusted_delay:.1f} seconds (retry {retry_count}/{MAX_RETRIES})")
+        time.sleep(adjusted_delay)
+        
+        # Increase delay for next retry using exponential backoff
+        retry_delay = min(retry_delay * RETRY_BACKOFF_FACTOR, MAX_RETRY_DELAY)
 
 def main():
-    """Main entry point"""
-    # Parse command-line arguments
-    parser = argparse.ArgumentParser(description='Run the Solbix signal bot forever')
-    parser.add_argument('--mode', choices=['real', 'monitor', 'analyze'], default='real',
-                        help='Mode to run in (default: real)')
+    """Main function"""
+    parser = argparse.ArgumentParser(description='Run the Memecoin Signal Bot forever')
+    parser.add_argument('--mode', type=str, choices=['real', 'monitor', 'analyze'], 
+                       default='real', help='Bot mode')
     args = parser.parse_args()
     
-    # Start the supervisor
-    try:
-        supervisor_main(args.mode)
-    except KeyboardInterrupt:
-        logger.info("Keyboard interrupt received. Exiting...")
-    except Exception as e:
-        logger.critical(f"Critical supervisor error: {e}")
-        logger.critical(traceback.format_exc())
-    
-    logger.info("Bot supervisor has stopped")
+    run_bot_with_restart(args.mode)
 
 if __name__ == "__main__":
     main()

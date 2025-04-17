@@ -1,14 +1,16 @@
 """
 Start Bot
 
-This script starts the Memecoin Signal Bot to monitor Solbix signals.
+This script provides a simple way to start the Memecoin Signal Bot.
 """
 
 import os
 import sys
 import logging
 import argparse
-import asyncio
+import time
+import subprocess
+from bot_control import start_bot, stop_bot, is_bot_running
 
 # Set up logging
 logging.basicConfig(
@@ -21,52 +23,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("bot_starter")
 
-def start_monitor():
-    """Start the Solbix monitor"""
-    logger.info("Starting Solbix monitor...")
-    try:
-        # Test Telegram connection first
-        logger.info("Testing Telegram connection...")
-        import test_telegram_connection
-        asyncio.run(test_telegram_connection.test_bot_messaging())
-        
-        # Start the real monitor
-        logger.info("Starting real Solbix monitor...")
-        import real_solbix_monitor
-        real_solbix_monitor.main()
-        
-        return True
-    except KeyboardInterrupt:
-        logger.info("Monitoring stopped by user")
-        return False
-    except Exception as e:
-        logger.error(f"Error starting monitor: {e}")
-        return False
-
-def start_24_7_monitor():
-    """Start the Solbix monitor in 24/7 mode with auto-restart"""
-    logger.info("Starting Solbix monitor in 24/7 mode with auto-restart...")
-    try:
-        # Run the monitor using run_forever.py
-        import subprocess
-        subprocess.run(["python", "run_forever.py", "--mode", "real"])
-        return True
-    except KeyboardInterrupt:
-        logger.info("Startup cancelled by user")
-        return False
-    except Exception as e:
-        logger.error(f"Error starting 24/7 monitor: {e}")
-        return False
-
-def main():
-    """Main function"""
-    # Parse command-line arguments
-    parser = argparse.ArgumentParser(description="Start the Memecoin Signal Bot")
-    parser.add_argument("--mode", choices=["direct", "forever"], default="forever",
-                      help="How to run the bot (direct=one-time, forever=24/7 with auto-restart)")
-    args = parser.parse_args()
-    
-    # Print welcome message
+def print_banner():
+    """Print bot banner"""
     print("""
 ╭──────────────────────────────────────────────────╮
 │                                                  │
@@ -88,20 +46,52 @@ def main():
 │                                                  │
 ╰──────────────────────────────────────────────────╯
     """)
+
+def main():
+    """Main function"""
+    parser = argparse.ArgumentParser(description='Start the Memecoin Signal Bot')
+    parser.add_argument('--mode', type=str, choices=['forever', 'listener', 'test'], 
+                       default='listener', help='Bot mode')
+    args = parser.parse_args()
     
-    print(f"Starting in {args.mode} mode...\n")
+    print_banner()
     
-    # Start the bot based on the selected mode
-    if args.mode == "direct":
-        if start_monitor():
-            print("Successfully started Solbix monitor.")
-        else:
-            print("Failed to start Solbix monitor. Check logs for details.")
-    else:
-        if start_24_7_monitor():
-            print("Successfully started Solbix monitor in 24/7 mode.")
-        else:
-            print("Failed to start Solbix monitor. Check logs for details.")
+    # Check for required environment variables
+    if not os.environ.get('TELEGRAM_BOT_TOKEN'):
+        logger.error("TELEGRAM_BOT_TOKEN not set in environment")
+        print("❌ Error: TELEGRAM_BOT_TOKEN not set in environment")
+        print("Please set the environment variable and try again.")
+        return False
+    
+    print(f"Starting in {args.mode} mode...")
+    
+    if args.mode == 'test':
+        # Run test mode
+        logger.info("Running in test mode...")
+        subprocess.run([sys.executable, 'test_specific_token.py'])
+        
+    elif args.mode == 'listener':
+        # Start the bot listener
+        logger.info("Starting bot in listener mode...")
+        
+        # Check if bot is already running
+        if is_bot_running():
+            logger.warning("Bot is already running, stopping first...")
+            stop_bot()
+            time.sleep(1)
+        
+        # Start bot listener
+        try:
+            subprocess.run([sys.executable, 'bot_listener.py'])
+        except KeyboardInterrupt:
+            logger.info("Bot listener stopped by user")
+        
+    elif args.mode == 'forever':
+        # Start the bot in 24/7 mode with auto-restart
+        logger.info("Starting Solbix monitor in 24/7 mode with auto-restart...")
+        start_bot(mode='real')
+    
+    return True
 
 if __name__ == "__main__":
     main()

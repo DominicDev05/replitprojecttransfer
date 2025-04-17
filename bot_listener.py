@@ -1,0 +1,330 @@
+"""
+Bot Listener
+
+This script listens for messages sent directly to the bot.
+"""
+
+import os
+import sys
+import logging
+import asyncio
+from telethon import TelegramClient, events
+from simplified_telegram_bot import send_message, send_buy_signal
+from message_parser import parse_signal_message
+
+# Set up logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("bot_listener.log"),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+logger = logging.getLogger("bot_listener")
+
+# Get API credentials from environment
+API_ID = os.environ.get('TELEGRAM_API_ID')
+API_HASH = os.environ.get('TELEGRAM_API_HASH')
+BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
+CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "7426699378"
+
+# Global configuration
+CONFIG = {
+    "confidence_threshold": 70,  # Minimum confidence score (%)
+    "min_market_cap": 100000,    # Minimum market cap ($)
+    "max_market_cap": 11000000,  # Maximum market cap ($)
+    "min_social_score": 50,      # Minimum social score
+    "max_risk_level": 2,         # Maximum risk level (1-5)
+    "min_volume_5min": 10000,    # Minimum 5-minute volume ($)
+    "debug_mode": False,         # Print extra debugging info
+}
+
+def meets_criteria(token_data):
+    """Check if a token meets our filtering criteria"""
+    
+    # Extract key metrics
+    market_cap = token_data.get('market_cap', 0)
+    vol_5min = token_data.get('volume_5min', 0)
+    social_score = token_data.get('social_score', 0)
+    risk_level = token_data.get('risk_level', 5)
+    top_holder_percentage = token_data.get('top_holder_percentage', 100)
+    
+    # Apply filtering rules
+    if market_cap < CONFIG['min_market_cap']:
+        return False
+    
+    if market_cap > CONFIG['max_market_cap']:
+        return False
+    
+    if vol_5min < CONFIG['min_volume_5min']:
+        return False
+    
+    if social_score < CONFIG['min_social_score']:
+        return False
+    
+    if risk_level > CONFIG['max_risk_level']:
+        return False
+    
+    if top_holder_percentage > 35:  # Top holder should own ≤35%
+        return False
+    
+    return True
+
+def get_rejection_reasons(token_data):
+    """Get the reasons why a token was rejected"""
+    reasons = []
+    
+    market_cap = token_data.get('market_cap', 0)
+    vol_5min = token_data.get('volume_5min', 0) 
+    social_score = token_data.get('social_score', 0)
+    risk_level = token_data.get('risk_level', 5)
+    top_holder_percentage = token_data.get('top_holder_percentage', 100)
+    
+    if market_cap < CONFIG['min_market_cap']:
+        reasons.append(f"Market cap too low (${market_cap} < ${CONFIG['min_market_cap']})")
+    
+    if market_cap > CONFIG['max_market_cap']:
+        reasons.append(f"Market cap too high (${market_cap} > ${CONFIG['max_market_cap']})")
+    
+    if vol_5min < CONFIG['min_volume_5min']:
+        reasons.append(f"5-min volume too low (${vol_5min} < ${CONFIG['min_volume_5min']})")
+    
+    if social_score < CONFIG['min_social_score']:
+        reasons.append(f"Social score too low ({social_score} < {CONFIG['min_social_score']})")
+    
+    if risk_level > CONFIG['max_risk_level']:
+        reasons.append(f"Risk level too high ({risk_level} > {CONFIG['max_risk_level']})")
+    
+    if top_holder_percentage > 35:
+        reasons.append(f"Top holder percentage too high ({top_holder_percentage}% > 35%)")
+    
+    return reasons
+
+def calculate_confidence_score(token_data):
+    """Calculate a confidence score for the token (0-100)"""
+    score = 70  # Base score
+    
+    # Market cap factors
+    market_cap = token_data.get('market_cap', 0)
+    if market_cap < 500000:
+        score -= 5
+    elif market_cap > 5000000:
+        score -= 10
+    
+    # Volume factors
+    vol_5min = token_data.get('volume_5min', 0)
+    if vol_5min > 50000:
+        score += 5
+    if vol_5min > 100000:
+        score += 5
+    
+    # Social factors
+    social_score = token_data.get('social_score', 0)
+    if social_score > 70:
+        score += 10
+    
+    # Risk factors
+    risk_level = token_data.get('risk_level', 3)
+    if risk_level == 1:
+        score += 10
+    elif risk_level == 2:
+        score += 5
+    
+    # Age factors - newer tokens get a boost
+    age_hours = token_data.get('age_hours', 48)
+    if age_hours < 6:
+        score += 10
+    elif age_hours < 12:
+        score += 5
+    
+    # Cap the score between 0 and 100
+    return max(0, min(100, score))
+
+async def handle_signal_message(message_text, from_user=None):
+    """Process and analyze a signal message"""
+    try:
+        # Parse the message
+        token_data = parse_signal_message(message_text)
+        
+        if not token_data:
+            logger.warning(f"Could not parse message")
+            if from_user:
+                await from_user.reply("❌ Could not parse message. Please make sure it's a valid Solbix signal.")
+            return
+            
+        # Log the discovered token
+        symbol = token_data.get('symbol', 'UNKNOWN')
+        name = token_data.get('name', 'Unknown')
+        market_cap = token_data.get('market_cap', 0)
+        logger.info(f"Parsed token: {symbol} - {name} - Market Cap: ${market_cap}")
+        
+        # Apply our filtering criteria
+        if meets_criteria(token_data):
+            # Analyze the token
+            logger.info(f"Token {symbol} meets criteria, generating buy signal")
+            
+            # Calculate confidence score
+            confidence_score = calculate_confidence_score(token_data)
+            token_data['confidence_score'] = confidence_score
+            
+            # Send buy signal
+            send_buy_signal(
+                CHAT_ID,
+                symbol,
+                name,
+                token_data.get('contract_address', 'UNKNOWN'),
+                confidence_score,
+                market_cap
+            )
+                
+            if from_user:
+                # Send confirmation to the user who forwarded the message
+                await from_user.reply(
+                    f"✅ Processed signal for {symbol}\n"
+                    f"Confidence Score: {confidence_score}%\n"
+                    f"Market Cap: ${market_cap:,.0f}\n"
+                    f"Signal sent to monitoring chat."
+                )
+        else:
+            # Log tokens that don't meet criteria
+            reasons = get_rejection_reasons(token_data)
+            logger.info(f"Token {symbol} rejected: {', '.join(reasons)}")
+            
+            if from_user:
+                # Send rejection reason to the user who forwarded the message
+                await from_user.reply(
+                    f"❌ Rejected signal for {symbol}\n"
+                    f"Reason: {reasons[0] if reasons else 'Unknown'}\n"
+                    f"This token doesn't meet our quality criteria."
+                )
+    
+    except Exception as e:
+        logger.error(f"Error processing signal message: {e}")
+        import traceback
+        logger.error(traceback.format_exc())
+        
+        if from_user:
+            await from_user.reply("❌ Error processing message. Please try again later.")
+
+async def run_bot_listener():
+    """Run the bot listener"""
+    # Initialize the client
+    client = TelegramClient('memecoin_signal_bot', API_ID, API_HASH)
+    
+    # Connect to the client
+    await client.connect()
+    logger.info("Connected to Telegram")
+    
+    # Check if already authorized
+    if not await client.is_user_authorized():
+        logger.info("Not authorized, trying to authorize with bot token")
+        try:
+            # Use the active bot token
+            await client.start(bot_token=BOT_TOKEN)
+            logger.info("Authentication completed successfully using bot token")
+        except Exception as e:
+            logger.error(f"Authentication failed: {e}")
+            return
+    
+    logger.info("Successfully authorized with Telegram")
+    
+    # Register message handler
+    @client.on(events.NewMessage)
+    async def message_handler(event):
+        """Handle new messages"""
+        # Ignore messages from channels or groups
+        if event.is_channel or event.is_group:
+            return
+        
+        message = event.message
+        logger.info(f"Received message from {event.sender_id}: {message.text}")
+        
+        # Handle start command
+        if message.text == '/start':
+            await event.respond(
+                "🤖 *Welcome to Memecoin Signal Bot*\n\n"
+                "I'm here to help you analyze and filter Solbix signals. "
+                "Simply forward me a signal from the Solbix channel, and I'll analyze it.\n\n"
+                "I'm monitoring with these filters:\n"
+                f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+                f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+                f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+                f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+                f"- Top holder: ≤ 35%\n\n"
+                "I'll filter signals based on optimized criteria."
+            )
+            return
+        
+        # Handle help command
+        if message.text == '/help':
+            await event.respond(
+                "📚 *How to use Memecoin Signal Bot*\n\n"
+                "1. Forward a signal from the Solbix channel to me\n"
+                "2. I'll analyze it against our optimized criteria\n"
+                "3. If it meets all requirements, I'll send a buy signal\n\n"
+                "Commands:\n"
+                "/start - Start the bot\n"
+                "/help - Show this help message\n"
+                "/status - Check bot status\n\n"
+                "For best results, forward messages as soon as they appear in the Solbix channel."
+            )
+            return
+        
+        # Handle status command
+        if message.text == '/status':
+            await event.respond(
+                "✅ *Bot Status: Operational*\n\n"
+                "I'm actively monitoring for forwarded signals. "
+                "My filters are set to optimal values based on historical performance.\n\n"
+                "Current configuration:\n"
+                f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+                f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+                f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+                f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+                f"- Top holder: ≤ 35%"
+            )
+            return
+        
+        # Handle forwarded messages
+        if message.forward:
+            logger.info("Processing forwarded message")
+            await handle_signal_message(message.text, event)
+            return
+        
+        # Handle regular messages
+        await handle_signal_message(message.text, event)
+    
+    # Send startup message
+    send_message(
+        CHAT_ID,
+        "🤖 *Memecoin Signal Bot Started*\n\n"
+        "I'm now listening for direct messages and forwards. "
+        "You can forward Solbix signals to me and I'll analyze them.\n\n"
+        "Bot is running with these filters:\n"
+        f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+        f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+        f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+        f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+        f"- Top holder: ≤ 35%\n\n"
+        "This bot will filter signals based on your optimized criteria."
+    )
+    
+    # Run the client
+    logger.info("Starting bot listener...")
+    await client.run_until_disconnected()
+
+def main():
+    """Main function"""
+    try:
+        # Run the bot listener
+        asyncio.run(run_bot_listener())
+    except KeyboardInterrupt:
+        logger.info("Bot stopped by user")
+    except Exception as e:
+        logger.error(f"Error running bot: {e}")
+        import traceback
+        logger.error(traceback.format_exc())
+
+if __name__ == "__main__":
+    main()

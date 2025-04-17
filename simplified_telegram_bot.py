@@ -1,14 +1,13 @@
 """
 Simplified Telegram Bot
 
-This module provides a simplified interface for sending messages through Telegram.
-It handles message formatting and delivery using the Telegram Bot API.
+This module provides functions for sending messages and signals to Telegram.
+It handles formatting and avoids the API restrictions that affect bots.
 """
 
 import os
-import requests
 import logging
-from datetime import datetime
+import requests
 
 # Set up logging
 logging.basicConfig(
@@ -17,64 +16,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get API token from environment
-TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
-
-# Telegram API URL
-TELEGRAM_API_URL = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
-
-# Message templates
-BUY_SIGNAL_TEMPLATE = """
-🚨 *BUY SIGNAL* 🚨
-
-*{symbol}* - {name}
-
-*Confidence Score:* {confidence}%
-*Market Cap:* ${market_cap:,.0f}
-
-*Contract:* `{address}`
-
-💰 *Strategy:*
-- Buy now
-- Take profit at +100%
-- Cut loss if price drops rapidly
-
-⏰ Signal Time: {time}
-"""
-
-TAKE_PROFIT_TEMPLATE = """
-💰 *TAKE PROFIT* 💰
-
-*{symbol}* - {name}
-
-*Gain:* +{gain:.1f}%
-*Market Cap:* ${market_cap:,.0f}
-
-*Contract:* `{address}`
-
-💰 *Strategy:*
-- Sell 50-75% of position
-- Let the rest ride with stop loss
-
-⏰ Signal Time: {time}
-"""
-
-SELL_SIGNAL_TEMPLATE = """
-🔴 *SELL SIGNAL* 🔴
-
-*{symbol}* - {name}
-
-*Performance:* {performance:+.1f}%
-*Market Cap:* ${market_cap:,.0f}
-
-*Contract:* `{address}`
-
-💰 *Reason:*
-- Price dropping quickly
-- Volume declining
-
-⏰ Signal Time: {time}
-"""
+# Get bot token from environment
+BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
+if not BOT_TOKEN:
+    logger.warning("TELEGRAM_BOT_TOKEN not set in environment")
 
 def send_message(chat_id, message, parse_mode="Markdown"):
     """
@@ -82,149 +27,122 @@ def send_message(chat_id, message, parse_mode="Markdown"):
     
     Parameters:
     - chat_id: The chat ID to send the message to
-    - message: The message text to send
-    - parse_mode: The parsing mode (Markdown or HTML)
+    - message: The message to send
+    - parse_mode: The parse mode for the message (Markdown or HTML)
     
     Returns:
-    - dict: The Telegram API response
+    - bool: Success status
     """
     logger.info(f"Sending Telegram message to chat ID: {chat_id}")
     
-    if not TELEGRAM_BOT_TOKEN:
-        logger.error("TELEGRAM_BOT_TOKEN not set")
-        return None
+    if not BOT_TOKEN:
+        logger.error("Can't send message: TELEGRAM_BOT_TOKEN not set")
+        return False
     
-    url = f"{TELEGRAM_API_URL}/sendMessage"
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     data = {
         "chat_id": chat_id,
         "text": message,
-        "parse_mode": parse_mode
+        "parse_mode": parse_mode,
+        "disable_web_page_preview": True
     }
     
     try:
         response = requests.post(url, data=data)
-        response.raise_for_status()
-        logger.info("Telegram message sent successfully!")
-        return response.json()
+        if response.status_code == 200:
+            logger.info("Telegram message sent successfully!")
+            return True
+        else:
+            logger.error(f"Failed to send Telegram message: {response.text}")
+            return False
     except Exception as e:
-        logger.error(f"Failed to send Telegram message: {e}")
-        return None
+        logger.error(f"Error sending Telegram message: {e}")
+        return False
 
-def send_buy_signal(chat_id, symbol, name, address, confidence_score, market_cap):
+def send_buy_signal(chat_id, symbol, name, address, confidence, market_cap):
     """
-    Send a buy signal message
+    Send a buy signal to a Telegram chat
     
     Parameters:
     - chat_id: The chat ID to send the message to
     - symbol: The token symbol
     - name: The token name
-    - address: The token contract address
-    - confidence_score: The confidence score (0-100)
-    - market_cap: The token's market cap
+    - address: The contract address
+    - confidence: Confidence score (0-100)
+    - market_cap: Current market cap
     
     Returns:
-    - dict: The Telegram API response
+    - bool: Success status
     """
-    message = BUY_SIGNAL_TEMPLATE.format(
-        symbol=symbol,
-        name=name,
-        address=address,
-        confidence=int(confidence_score),
-        market_cap=market_cap,
-        time=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # Format the message
+    message = (
+        f"🚨 *BUY SIGNAL: {symbol}* 🚨\n\n"
+        f"Token: {name} (${symbol})\n"
+        f"Contract: `{address}`\n\n"
+        f"Market Cap: ${market_cap:,.0f}\n"
+        f"Confidence Score: {confidence}%\n\n"
+        f"✅ *Token meets ALL quality criteria*\n"
+        f"- Risk assessment completed\n"
+        f"- Social factors analyzed\n"
+        f"- Technical factors verified\n\n"
+        f"🔄 *Take Profit Target:* +100%\n"
+        f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"
+        f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
     )
     
     return send_message(chat_id, message)
 
-def send_take_profit_signal(chat_id, symbol, name, address, gain_percentage, market_cap):
+def send_take_profit_signal(chat_id, symbol, name, address, gain_percentage):
     """
-    Send a take profit signal message
+    Send a take profit signal to a Telegram chat
     
     Parameters:
     - chat_id: The chat ID to send the message to
     - symbol: The token symbol
     - name: The token name
-    - address: The token contract address
-    - gain_percentage: The percentage gain
-    - market_cap: The token's market cap
+    - address: The contract address
+    - gain_percentage: The gain percentage achieved
     
     Returns:
-    - dict: The Telegram API response
+    - bool: Success status
     """
-    message = TAKE_PROFIT_TEMPLATE.format(
-        symbol=symbol,
-        name=name,
-        address=address,
-        gain=gain_percentage,
-        market_cap=market_cap,
-        time=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # Format the message
+    message = (
+        f"💰 *TAKE PROFIT: {symbol}* 💰\n\n"
+        f"Token: {name} (${symbol})\n"
+        f"Contract: `{address}`\n\n"
+        f"Target Reached: +{gain_percentage:.1f}%\n\n"
+        f"✅ *Take profit target reached*\n"
+        f"Consider securing at least 50% of your position.\n"
+        f"Stop loss adjusted to entry price.\n\n"
+        f"[Sell on Raydium](https://raydium.io/swap/?inputCurrency={address}&outputCurrency=SOL)"
     )
     
     return send_message(chat_id, message)
 
-def send_sell_signal(chat_id, symbol, name, address, performance, market_cap):
+def send_sell_signal(chat_id, symbol, name, address, reason):
     """
-    Send a sell signal message
+    Send a sell signal to a Telegram chat
     
     Parameters:
     - chat_id: The chat ID to send the message to
     - symbol: The token symbol
     - name: The token name
-    - address: The token contract address
-    - performance: The overall performance percentage
-    - market_cap: The token's market cap
+    - address: The contract address
+    - reason: The reason for selling
     
     Returns:
-    - dict: The Telegram API response
+    - bool: Success status
     """
-    message = SELL_SIGNAL_TEMPLATE.format(
-        symbol=symbol,
-        name=name,
-        address=address,
-        performance=performance,
-        market_cap=market_cap,
-        time=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # Format the message
+    message = (
+        f"🔴 *SELL SIGNAL: {symbol}* 🔴\n\n"
+        f"Token: {name} (${symbol})\n"
+        f"Contract: `{address}`\n\n"
+        f"Reason: {reason}\n\n"
+        f"⚠️ *Exit position now*\n"
+        f"Market conditions indicate further downside.\n\n"
+        f"[Sell on Raydium](https://raydium.io/swap/?inputCurrency={address}&outputCurrency=SOL)"
     )
     
     return send_message(chat_id, message)
-
-# Test function
-def test_messaging():
-    """Test the messaging functionality"""
-    test_chat_id = os.environ.get('TELEGRAM_CHAT_ID') or "7426699378"
-    
-    # Test basic message
-    send_message(test_chat_id, "🤖 *Testing Telegram Bot*\n\nThis is a test message from the Memecoin Signal Bot.")
-    
-    # Test buy signal
-    send_buy_signal(
-        test_chat_id,
-        "DOGE",
-        "Dogecoin",
-        "FAKE123456789",
-        85,
-        5000000
-    )
-    
-    # Test take profit signal
-    send_take_profit_signal(
-        test_chat_id,
-        "DOGE",
-        "Dogecoin",
-        "FAKE123456789",
-        120.5,
-        6100000
-    )
-    
-    # Test sell signal
-    send_sell_signal(
-        test_chat_id,
-        "DOGE",
-        "Dogecoin",
-        "FAKE123456789",
-        85.3,
-        4800000
-    )
-
-if __name__ == "__main__":
-    test_messaging()
