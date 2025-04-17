@@ -1,279 +1,498 @@
-import logging
-from datetime import datetime
+"""
+Trading Signal Generator
 
+This module generates trading signals (buy/sell/take profit) based on verified tokens.
+It uses a combination of token metrics and machine learning to make trading decisions.
+"""
+
+import os
+import json
+import logging
+import asyncio
+import pickle
+import numpy as np
+from datetime import datetime, timedelta
+from typing import List, Dict, Any, Optional, Tuple
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler("signals.log")
+    ]
+)
 logger = logging.getLogger(__name__)
 
-def format_market_cap(market_cap):
-    """Format market cap with appropriate suffix (K, M, B)"""
-    if market_cap >= 1_000_000_000:
-        return f"${market_cap / 1_000_000_000:.2f}B"
-    elif market_cap >= 1_000_000:
-        return f"${market_cap / 1_000_000:.2f}M"
-    elif market_cap >= 1_000:
-        return f"${market_cap / 1_000:.2f}K"
-    else:
-        return f"${market_cap:.2f}"
+# Load configuration
+from config import (
+    MODEL_CONFIDENCE_THRESHOLD, 
+    TAKE_PROFIT_THRESHOLD,
+    TAKE_PROFIT_PERCENT_DEFAULT,
+    PRICE_DROP_THRESHOLD,
+    VOLUME_DROP_THRESHOLD,
+    CATASTROPHIC_DROP_THRESHOLD
+)
 
-def generate_risk_circles(risk_level):
-    """Generate red circle emojis based on risk level (1-5)"""
-    return "🔴" * min(5, max(1, risk_level))
+# Path to ML model file
+ML_MODEL_PATH = os.environ.get("ML_MODEL_PATH", "ml_model.pkl")
 
-def generate_buy_signal(
-    token_name, token_symbol, token_address, market_cap, token_age,
-    is_pump_fun, is_dex_screener_paid, vol_5min, min_target_mc, max_target_mc,
-    confidence_score, social_score, risk_level
-):
+# Signal statistics
+signal_stats = {
+    "buy_signals": 0,
+    "sell_signals": 0,
+    "take_profit_signals": 0,
+    "rejected_tokens": 0,
+    "total_processed": 0,
+    "last_run": None
+}
+
+class SignalGenerator:
     """
-    Generate a buy signal message
-    
-    Parameters:
-    - Various token details and targets
-    
-    Returns:
-    - str: Formatted buy signal message
+    Generates trading signals based on token metrics and ML predictions
     """
-    try:
-        # Format market caps
-        formatted_mc = format_market_cap(market_cap)
-        formatted_min_target = format_market_cap(min_target_mc)
-        formatted_max_target = format_market_cap(max_target_mc)
+    
+    def __init__(self, ml_model_path: str = ML_MODEL_PATH):
+        """
+        Initialize the signal generator
         
-        # Format risk circles
-        risk_circles = generate_risk_circles(risk_level)
+        Parameters:
+        - ml_model_path: Path to saved ML model
+        """
+        self.ml_model_path = ml_model_path
+        self.ml_model = self._load_model()
+        self.reset_stats()
+    
+    def reset_stats(self):
+        """Reset signal statistics for a new run"""
+        global signal_stats
+        signal_stats = {
+            "buy_signals": 0,
+            "sell_signals": 0,
+            "take_profit_signals": 0,
+            "rejected_tokens": 0,
+            "total_processed": 0,
+            "last_run": datetime.utcnow().isoformat()
+        }
+    
+    def _load_model(self):
+        """
+        Load the machine learning model
         
-        # Build the message
-        message = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
-
-🪙 {token_name} (${token_symbol})
-└{token_address}
-
-💎 Market Cap: {formatted_mc}
-🕙 Created: {token_age}"""
-
-        if is_pump_fun:
-            message += "\n💊 pump.fun Token"
+        Returns:
+        - Loaded ML model or None if not available
+        """
+        try:
+            if os.path.exists(self.ml_model_path):
+                with open(self.ml_model_path, "rb") as f:
+                    model = pickle.load(f)
+                logger.info(f"Loaded ML model from {self.ml_model_path}")
+                return model
+            else:
+                logger.warning(f"ML model file not found at {self.ml_model_path}, using rule-based signals only")
+                return None
+        except Exception as e:
+            logger.error(f"Error loading ML model: {e}")
+            return None
+    
+    async def generate_signals(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Generate trading signals for verified tokens
+        
+        Parameters:
+        - tokens: List of verified tokens
+        
+        Returns:
+        - List of tokens with signals
+        """
+        if not tokens:
+            logger.warning("No tokens provided for signal generation")
+            return []
+        
+        self.reset_stats()
+        signals = []
+        
+        logger.info(f"Generating signals for {len(tokens)} tokens")
+        signal_stats["total_processed"] = len(tokens)
+        
+        for token in tokens:
+            # Generate signal for this token
+            signal = await self._generate_signal_for_token(token)
             
-        message += f"\n🦅 DexScreener Paid?: {'✅' if is_dex_screener_paid else '❌'}"
+            if signal:
+                signals.append(signal)
+                
+                # Update stats based on signal type
+                if signal.get("signal_type") == "buy":
+                    signal_stats["buy_signals"] += 1
+                elif signal.get("signal_type") == "sell":
+                    signal_stats["sell_signals"] += 1
+                elif signal.get("signal_type") == "take_profit":
+                    signal_stats["take_profit_signals"] += 1
+            else:
+                signal_stats["rejected_tokens"] += 1
         
-        if vol_5min:
-            message += f"\n📈5min Vol: ${vol_5min:,.2f}"
+        # Log signal results
+        logger.info(f"Signal generation results: "
+                   f"{signal_stats['buy_signals']} buy, "
+                   f"{signal_stats['sell_signals']} sell, "
+                   f"{signal_stats['take_profit_signals']} take profit")
         
-        message += f"""
-
-🎯 Market Cap Target 
-Entry —> {formatted_mc}
-Min. Target —> {formatted_min_target} (5x)
-Max. Target —> {formatted_max_target} (12x)
-
-🎲 Probability Analysis:
-• Bot Confidence: {confidence_score:.1f}%
-
-🤖 Bullish Analysis:
-• Social Score: {social_score:.1f}%
-
-⚠️ Risk Level: {risk_circles}/5"""
-
-        return message
+        return signals
     
-    except Exception as e:
-        logger.error(f"Error generating buy signal: {e}", exc_info=True)
-        return "Error generating buy signal"
+    async def _generate_signal_for_token(self, token: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Generate a trading signal for a single token
+        
+        Parameters:
+        - token: Token data
+        
+        Returns:
+        - Signal data or None if no signal
+        """
+        # Check if token has all required data
+        required_fields = ['address', 'name', 'symbol', 'security_score', 'social_score', 
+                          'risk_level', 'market_cap', 'price_usd', 'liquidity_usd']
+        
+        for field in required_fields:
+            if field not in token or token[field] is None:
+                logger.warning(f"Token {token.get('symbol', 'Unknown')} missing required field: {field}")
+                return None
+        
+        # Get token metrics
+        security_score = token.get('security_score', 0)
+        social_score = token.get('social_score', 0)
+        risk_level = token.get('risk_level', 5)  # Default to highest risk
+        market_cap = token.get('market_cap', 0)
+        volume_24h = token.get('volume_24h', 0)
+        liquidity_usd = token.get('liquidity_usd', 0)
+        
+        # Calculate trading metrics
+        volume_to_mcap_ratio = volume_24h / market_cap if market_cap else 0
+        liquidity_to_mcap_ratio = liquidity_usd / market_cap if market_cap else 0
+        
+        # Calculate confidence score using ML model (if available)
+        if self.ml_model:
+            # Prepare features for model
+            features = self._prepare_features(token)
+            
+            # Get prediction confidence
+            confidence = self._predict_confidence(features)
+            
+            # Store confidence in token data
+            token['ml_confidence'] = confidence
+        else:
+            # Rule-based confidence calculation
+            confidence = self._calculate_rule_based_confidence(
+                security_score=security_score,
+                social_score=social_score,
+                risk_level=risk_level,
+                volume_to_mcap_ratio=volume_to_mcap_ratio,
+                liquidity_to_mcap_ratio=liquidity_to_mcap_ratio
+            )
+            token['rule_based_confidence'] = confidence
+        
+        # Generate signal based on confidence
+        if confidence >= MODEL_CONFIDENCE_THRESHOLD:
+            # Generate buy signal
+            signal_data = self._create_buy_signal(token, confidence)
+            logger.info(f"Generated BUY signal for {token['symbol']} with {confidence:.1f}% confidence")
+            return signal_data
+        else:
+            logger.info(f"No signal generated for {token['symbol']} due to low confidence: {confidence:.1f}%")
+            return None
+    
+    def _prepare_features(self, token: Dict[str, Any]) -> np.ndarray:
+        """
+        Prepare features for ML model
+        
+        Parameters:
+        - token: Token data
+        
+        Returns:
+        - Feature array for model
+        """
+        # Extract relevant features (ensure same order as during training)
+        features = [
+            token.get('security_score', 0),
+            token.get('social_score', 0),
+            token.get('risk_level', 5),
+            token.get('market_cap', 0),
+            token.get('volume_24h', 0),
+            token.get('liquidity_usd', 0),
+            token.get('volume_24h', 0) / token.get('market_cap', 1),  # Volume to market cap ratio
+            token.get('liquidity_usd', 0) / token.get('market_cap', 1),  # Liquidity to market cap ratio
+            token.get('top_holder_percentage', 0),
+            token.get('top_10_holders_percentage', 0),
+            token.get('volume_change_24h', 0)
+        ]
+        
+        return np.array(features).reshape(1, -1)
+    
+    def _predict_confidence(self, features: np.ndarray) -> float:
+        """
+        Predict confidence score using ML model
+        
+        Parameters:
+        - features: Feature array
+        
+        Returns:
+        - Confidence score (0-100)
+        """
+        try:
+            if hasattr(self.ml_model, 'predict_proba'):
+                # Use probability for positive class (likely to be a profitable trade)
+                probabilities = self.ml_model.predict_proba(features)
+                confidence = probabilities[0][1] * 100  # Convert to percentage
+            else:
+                # If model doesn't support probabilities, use decision function
+                decision_scores = self.ml_model.decision_function(features)
+                # Convert decision score to a confidence value between 0-100
+                confidence = min(100, max(0, (decision_scores[0] + 2) * 25))  # Scale from [-2, 2] to [0, 100]
+                
+            return round(confidence, 2)
+        except Exception as e:
+            logger.error(f"Error predicting confidence: {e}")
+            return 0.0
+    
+    def _calculate_rule_based_confidence(self, security_score: float, social_score: float,
+                                        risk_level: int, volume_to_mcap_ratio: float,
+                                        liquidity_to_mcap_ratio: float) -> float:
+        """
+        Calculate confidence score using rule-based approach
+        
+        Parameters:
+        - security_score: Security score (0-100)
+        - social_score: Social score (0-100)
+        - risk_level: Risk level (1-5)
+        - volume_to_mcap_ratio: 24h volume to market cap ratio
+        - liquidity_to_mcap_ratio: Liquidity to market cap ratio
+        
+        Returns:
+        - Confidence score (0-100)
+        """
+        # Convert risk level to a score (1=highest risk, 5=lowest risk)
+        risk_score = (6 - risk_level) * 20  # Convert to 0-100 scale
+        
+        # Calculate volume/market cap score (higher is better)
+        volume_score = min(100, volume_to_mcap_ratio * 100)
+        
+        # Calculate liquidity/market cap score (higher is better up to a point)
+        liquidity_score = min(100, liquidity_to_mcap_ratio * 200)
+        
+        # Calculate weighted confidence score
+        confidence = (
+            security_score * 0.25 +
+            social_score * 0.25 +
+            risk_score * 0.20 +
+            volume_score * 0.20 +
+            liquidity_score * 0.10
+        )
+        
+        return round(confidence, 2)
+    
+    def _create_buy_signal(self, token: Dict[str, Any], confidence: float) -> Dict[str, Any]:
+        """
+        Create a buy signal
+        
+        Parameters:
+        - token: Token data
+        - confidence: Confidence score
+        
+        Returns:
+        - Buy signal data
+        """
+        # Copy token data
+        signal = token.copy()
+        
+        # Add signal data
+        signal["signal_type"] = "buy"
+        signal["confidence"] = confidence
+        signal["signal_time"] = datetime.utcnow().isoformat()
+        signal["reasoning"] = self._generate_signal_reasoning(token, confidence)
+        
+        # Add take profit targets (base + variable based on confidence)
+        base_target = 50  # Base 50% profit target
+        confidence_boost = (confidence - MODEL_CONFIDENCE_THRESHOLD) / (100 - MODEL_CONFIDENCE_THRESHOLD) * 100
+        profit_target = base_target + confidence_boost
+        
+        signal["profit_targets"] = [
+            {
+                "percent": profit_target / 2,
+                "price": token["price_usd"] * (1 + profit_target / 200),
+                "action": "partial_take_profit"
+            },
+            {
+                "percent": profit_target,
+                "price": token["price_usd"] * (1 + profit_target / 100),
+                "action": "full_take_profit"
+            }
+        ]
+        
+        # Add stop loss
+        max_loss = 20 if confidence >= 90 else 15 if confidence >= 80 else 10
+        signal["stop_loss"] = {
+            "percent": -max_loss,
+            "price": token["price_usd"] * (1 - max_loss / 100),
+            "action": "sell"
+        }
+        
+        return signal
+    
+    def _generate_signal_reasoning(self, token: Dict[str, Any], confidence: float) -> str:
+        """
+        Generate reasoning for a signal
+        
+        Parameters:
+        - token: Token data
+        - confidence: Confidence score
+        
+        Returns:
+        - Signal reasoning
+        """
+        reasons = []
+        
+        # Security score reasoning
+        security_score = token.get('security_score', 0)
+        if security_score >= 90:
+            reasons.append(f"Excellent security profile ({security_score:.1f}/100)")
+        elif security_score >= 75:
+            reasons.append(f"Good security profile ({security_score:.1f}/100)")
+        elif security_score >= 60:
+            reasons.append(f"Acceptable security profile ({security_score:.1f}/100)")
+        
+        # Social score reasoning
+        social_score = token.get('social_score', 0)
+        if social_score >= 90:
+            reasons.append(f"Exceptional social activity ({social_score:.1f}/100)")
+        elif social_score >= 75:
+            reasons.append(f"Strong social momentum ({social_score:.1f}/100)")
+        elif social_score >= 60:
+            reasons.append(f"Positive social indicators ({social_score:.1f}/100)")
+        
+        # Risk level reasoning
+        risk_level = token.get('risk_level', 5)
+        risk_terms = {1: "Very Low", 2: "Low", 3: "Medium", 4: "High", 5: "Very High"}
+        reasons.append(f"{risk_terms.get(risk_level, 'Unknown')} risk level")
+        
+        # Volume reasoning
+        volume_24h = token.get('volume_24h', 0)
+        market_cap = token.get('market_cap', 0)
+        volume_mcap_ratio = volume_24h / market_cap if market_cap else 0
+        
+        if volume_mcap_ratio >= 1.0:
+            reasons.append(f"Exceptional 24h volume: ${volume_24h:,.0f} ({volume_mcap_ratio:.2f}x market cap)")
+        elif volume_mcap_ratio >= 0.5:
+            reasons.append(f"High 24h volume: ${volume_24h:,.0f} ({volume_mcap_ratio:.2f}x market cap)")
+        else:
+            reasons.append(f"24h volume: ${volume_24h:,.0f} ({volume_mcap_ratio:.2f}x market cap)")
+        
+        # Liquidity reasoning
+        liquidity = token.get('liquidity_usd', 0)
+        
+        if liquidity >= 200000:
+            reasons.append(f"Excellent liquidity: ${liquidity:,.0f}")
+        elif liquidity >= 100000:
+            reasons.append(f"Good liquidity: ${liquidity:,.0f}")
+        else:
+            reasons.append(f"Liquidity: ${liquidity:,.0f}")
+        
+        # Market cap reasoning
+        if market_cap:
+            reasons.append(f"Market cap: ${market_cap:,.0f}")
+        
+        # Combine reasons
+        reasoning = f"Buy signal triggered with {confidence:.1f}% confidence. " + " | ".join(reasons)
+        
+        return reasoning
 
-def generate_take_profit_signal(
-    token_id, token_name, token_symbol, token_address, entry_mc, current_mc,
-    token_age, gain_x, gain_percent, take_out_percent, new_min_target, new_max_target,
-    updated_confidence, social_score, risk_level
-):
+def get_signal_stats() -> Dict[str, Any]:
+    """Get the latest signal statistics"""
+    return signal_stats
+
+async def generate_signals(tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Generate a take profit signal message
+    Generate signals using default generator
     
     Parameters:
-    - Various token details and performance metrics
+    - tokens: List of token data
     
     Returns:
-    - str: Formatted take profit signal message
+    - List of signals
     """
-    try:
-        # Format market caps
-        formatted_entry_mc = format_market_cap(entry_mc)
-        formatted_current_mc = format_market_cap(current_mc)
-        formatted_new_min_target = format_market_cap(new_min_target)
-        formatted_new_max_target = format_market_cap(new_max_target)
-        
-        # Format risk circles
-        risk_circles = generate_risk_circles(risk_level)
-        
-        # Build the message
-        message = f"""🚨 TAKE PROFIT! 🚨
+    generator = SignalGenerator()
+    return await generator.generate_signals(tokens)
 
-🪙 {token_name} (${token_symbol})
-└{token_address}
-
-💎 Market Cap: {formatted_current_mc}
-    └ Called at: {formatted_entry_mc}
-🕙 Created: {token_age}
-📈 Performance: {gain_x:.2f}x ({gain_percent:.1f}%)
-🤑 TAKE OUT {take_out_percent}% 
-
-🎯 UPDATED TARGETS:  
-Entry —> {formatted_entry_mc}
-Min. Target —> {formatted_new_min_target}
-Max. Target —> {formatted_new_max_target}
-
-🎲 Probability Analysis:
-• Bot Confidence: {updated_confidence:.1f}%
-
-🤖 Bullish Analysis:
-• Social Score: {social_score:.1f}%
-
-⚠️ Risk Level: {risk_circles}/5"""
-
-        return message
-    
-    except Exception as e:
-        logger.error(f"Error generating take profit signal: {e}", exc_info=True)
-        return "Error generating take profit signal"
-
-def generate_sell_signal(
-    token_id, token_name, token_symbol, token_address, entry_mc, current_mc,
-    token_age, gain_x, gain_percent, min_target, max_target, confidence, social_score
-):
+def save_signals(signals: List[Dict[str, Any]], directory: str = "data") -> str:
     """
-    Generate a sell signal message
+    Save signals to a file
     
     Parameters:
-    - Various token details and performance metrics
+    - signals: List of signals
+    - directory: Directory to save file in
     
     Returns:
-    - str: Formatted sell signal message
+    - Filename where signals were saved
     """
-    try:
-        # Format market caps
-        formatted_entry_mc = format_market_cap(entry_mc)
-        formatted_current_mc = format_market_cap(current_mc)
-        formatted_min_target = format_market_cap(min_target)
-        formatted_max_target = format_market_cap(max_target)
+    # Create directory if it doesn't exist
+    os.makedirs(directory, exist_ok=True)
+    
+    # Generate filename
+    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    filename = f"{directory}/signals_{timestamp}.json"
+    
+    # Save to file
+    with open(filename, "w") as f:
+        json.dump({
+            "timestamp": datetime.utcnow().isoformat(),
+            "count": len(signals),
+            "signals": signals,
+            "stats": signal_stats
+        }, f, indent=2)
+    
+    logger.info(f"Saved {len(signals)} signals to {filename}")
+    return filename
+
+if __name__ == "__main__":
+    # Test signal generator with verified tokens
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="Generate trading signals for verified tokens")
+    parser.add_argument("input_file", help="JSON file with verified tokens")
+    
+    args = parser.parse_args()
+    
+    # Load tokens from file
+    with open(args.input_file, "r") as f:
+        data = json.load(f)
         
-        # Build the message
-        message = f"""🚨 SELL! 🚨
-
-🪙 {token_name} (${token_symbol})
-└{token_address}
-
-💎 Market Cap: {formatted_current_mc}
-    └ Called at: {formatted_entry_mc}
-🕙 Created: {token_age}
-📈 Performance: {gain_x:.2f}x ({gain_percent:.1f}%)
-
-🎯 TARGETS:  
-Entry —> {formatted_entry_mc}
-Min. Target —> {formatted_min_target}
-Max. Target —> {formatted_max_target}
-
-🎲 Probability Analysis:
-• Bot Confidence: {confidence:.1f}%
-
-🤖 Bullish Analysis:
-• Social Score: {social_score:.1f}%
-
-⚠️ Risk Level: 🔴🔴🔴🔴🔴
-
-(We apologize for the bot's poor performance on this trade. We will analyze what went wrong to improve in the future.)"""
-
-        return message
+    # Get tokens list
+    if isinstance(data, dict) and "tokens" in data:
+        tokens = data["tokens"]
+    elif isinstance(data, list):
+        tokens = data
+    else:
+        logger.error(f"Invalid input file format: {args.input_file}")
+        exit(1)
     
-    except Exception as e:
-        logger.error(f"Error generating sell signal: {e}", exc_info=True)
-        return "Error generating sell signal"
-
-def should_take_profit(performance_data):
-    """
-    Determine if take profit should be triggered
+    # Run signal generation
+    async def run_signal_generation():
+        signals = await generate_signals(tokens)
+        output_file = save_signals(signals)
+        
+        # Print summary
+        print(f"\nSignal Generation Summary:")
+        print(f"Processed: {signal_stats['total_processed']} tokens")
+        print(f"Generated {signal_stats['buy_signals']} buy signals")
+        print(f"Generated {signal_stats['sell_signals']} sell signals")
+        print(f"Generated {signal_stats['take_profit_signals']} take profit signals")
+        print(f"Rejected: {signal_stats['rejected_tokens']} tokens")
+        
+        print(f"\nSignals saved to: {output_file}")
+        
+        return signals
     
-    Parameters:
-    - performance_data: Dictionary with token performance metrics
-    
-    Returns:
-    - bool: True if take profit should be triggered
-    """
-    # Get relevant metrics
-    price_change = performance_data.get('price_change', 0)
-    volume_change = performance_data.get('volume_change', 0)
-    social_score_change = performance_data.get('social_score_change', 0)
-    social_score = performance_data.get('social_score', 0)
-    is_price_spiking = performance_data.get('is_price_spiking', False)
-    
-    # Based on our analysis, optimal take profit is at 100%
-    # But we'll trigger it based on multiple conditions:
-    
-    # Condition 1: Token is up 100% or more (primary threshold from analysis)
-    if price_change >= 100:
-        return True
-    
-    # Condition 2: Token is up 70%+ and price is spiking with strong volume
-    if price_change >= 70 and is_price_spiking and volume_change > 30:
-        return True
-    
-    # Condition 3: Token is up 50%+ but social metrics or volume weakening
-    # This is a defensive take profit at a lower threshold
-    if price_change >= 50 and (
-        social_score_change < -15 or 
-        (volume_change < -25 and social_score < 60)
-    ):
-        return True
-    
-    # Condition 4: Large gain with high social score - wait longer
-    # Our analysis showed social score is the #1 feature for success
-    if price_change >= 80 and social_score >= 80 and social_score_change >= 0:
-        # Don't take profit yet - still has momentum
-        return False
-    
-    return False
-
-def should_sell(performance_data):
-    """
-    Determine if sell should be triggered
-    
-    Parameters:
-    - performance_data: Dictionary with token performance metrics
-    
-    Returns:
-    - bool: True if sell should be triggered
-    """
-    # Get relevant metrics
-    price_change = performance_data.get('price_change', 0)
-    price_change_rate = performance_data.get('price_change_rate', 0)  # % change per minute
-    volume_change = performance_data.get('volume_change', 0)
-    social_score = performance_data.get('social_score', 0)
-    social_score_change = performance_data.get('social_score_change', 0)
-    risk_level = performance_data.get('risk_level', 3)
-    
-    # Based on our analysis, optimal sell parameters are:
-    # - Price change rate: -0.5% per minute
-    # - Volume change: -10%
-    # But we'll provide multiple triggers for resilience
-    
-    # Condition 1: Rapid price drop (optimized parameters from analysis)
-    if price_change_rate <= -0.5 and volume_change <= -10:
-        return True
-    
-    # Condition 2: Price dropping with social score collapsing
-    # Social score is our #1 feature for token success
-    if price_change < 0 and social_score_change < -20 and social_score < 50:
-        return True
-    
-    # Condition 3: High risk token showing any signs of weakness
-    # Our analysis showed risk level has high correlation with performance
-    if risk_level >= 4 and (price_change < 0 or volume_change < -15):
-        return True
-    
-    # Condition 4: Major price collapse regardless of other factors
-    if price_change_rate < -5 and price_change < -15:
-        return True
-    
-    # Condition 5: Take profits after massive gains (>10x)
-    # Lock in gains for extremely successful tokens
-    if price_change > 1000:  # 10x or more
-        return True
-    
-    return False
+    # Run signal generation
+    loop = asyncio.get_event_loop()
+    signals = loop.run_until_complete(run_signal_generation())
