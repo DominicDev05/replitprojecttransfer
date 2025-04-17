@@ -1,103 +1,108 @@
-"""
-Test BirdEye API Connectivity
-
-This script tests connectivity to the BirdEye API to ensure we're using the correct
-API key and endpoint.
-"""
-
 import os
-import json
-import asyncio
 import aiohttp
-import logging
-from datetime import datetime
+import asyncio
+import json
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger('test_birdeye')
+"""
+BirdEye API Endpoint Tester
 
-# BirdEye API Constants
-BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY')
-BIRDEYE_BASE_URL = 'https://public-api.birdeye.so'
-ALTERNATIVE_BASE_URL = 'https://api.birdeye.so'
+This script tests multiple BirdEye API endpoints to find one that works consistently.
+"""
 
-async def test_api_url(base_url, api_key):
-    """Test connectivity to a specific API URL"""
-    logger.info(f"\n===== Testing BirdEye API at {base_url} =====")
-    
-    # Test endpoints to try
-    endpoints = [
-        ('/v1/chartdata/latest', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana', 'type': 'price'}),
-        ('/v1/token/info', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana'}),
-        ('/v1/chaindata/newest', {'chain': 'solana', 'limit': 5}),
-        ('/v1/trending/pairs', {'chain': 'solana', 'type': 'gainers', 'time': '1d', 'limit': 5})
-    ]
-    
-    headers = {
-        'Accept': 'application/json',
-        'X-API-KEY': api_key
-    }
-    
-    success_count = 0
-    
-    async with aiohttp.ClientSession(headers=headers) as session:
-        for endpoint, params in endpoints:
-            url = f"{base_url}{endpoint}"
-            logger.info(f"Testing endpoint: {url}")
-            
-            try:
-                async with session.get(url, params=params) as response:
-                    status = response.status
-                    logger.info(f"Response status: {status}")
-                    
-                    if status == 200:
-                        data = await response.json()
-                        if data and 'data' in data:
-                            logger.info(f"✅ Endpoint {endpoint} SUCCESS")
-                            logger.info(f"Data sample: {str(data)[:200]}...")
-                            success_count += 1
-                        else:
-                            logger.error(f"❌ Endpoint {endpoint} returned invalid data structure")
-                            logger.info(f"Response: {str(data)[:200]}...")
-                    else:
-                        text = await response.text()
-                        logger.error(f"❌ Endpoint {endpoint} failed with status {status}")
-                        logger.error(f"Response: {text[:200]}...")
-            except Exception as e:
-                logger.error(f"❌ Error testing endpoint {endpoint}: {e}")
-    
-    logger.info(f"\n===== Test Summary for {base_url} =====")
-    logger.info(f"Passed: {success_count}/{len(endpoints)} tests")
-    
-    if success_count == len(endpoints):
-        logger.info("✅ All BirdEye API tests PASSED")
-    else:
-        logger.warning(f"⚠️ {len(endpoints) - success_count} BirdEye API tests FAILED")
-    
-    return success_count
-
-async def main():
-    """Main test function"""
+async def test_birdeye_endpoints():
+    BIRDEYE_API_KEY = os.environ.get('BIRDEYE_API_KEY')
     if not BIRDEYE_API_KEY:
-        logger.error("❌ BIRDEYE_API_KEY environment variable is not set")
+        print("Error: BIRDEYE_API_KEY environment variable is not set")
         return
     
-    logger.info(f"Using API key: {BIRDEYE_API_KEY[:5]}...{BIRDEYE_API_KEY[-5:]}")
+    # Test token address (Solana)
+    test_token = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU" # SAMO
     
-    # Test main URL
-    primary_success = await test_api_url(BIRDEYE_BASE_URL, BIRDEYE_API_KEY)
+    # List of endpoints to test - trying v3 API endpoints
+    endpoints = [
+        # V3 API endpoints - newest versions
+        {
+            "name": "V3 API - Token List",
+            "url": "https://public-api.birdeye.so/v3/tokens?chain=solana",
+        },
+        {
+            "name": "V3 API - Token Details",
+            "url": f"https://public-api.birdeye.so/v3/token?chain=solana&address={test_token}",
+        },
+        {
+            "name": "V3 API - Token Security",
+            "url": f"https://public-api.birdeye.so/v3/token/security?chain=solana&address={test_token}",
+        },
+        {
+            "name": "V3 API - Token Metadata",
+            "url": f"https://public-api.birdeye.so/v3/token/metadata?chain=solana&address={test_token}",
+        },
+        {
+            "name": "V3 API - New Tokens",
+            "url": "https://public-api.birdeye.so/v3/tokens/newest?chain=solana",
+        },
+        {
+            "name": "V3 API - Top Tokens",
+            "url": "https://public-api.birdeye.so/v3/tokens/top?chain=solana",
+        },
+        {
+            "name": "V3 API - Search",
+            "url": "https://public-api.birdeye.so/v3/search?chain=solana&q=SAMO",
+        },
+        # Same V3 API but at the api.birdeye.so domain
+        {
+            "name": "V3 API (alt) - Token Details",
+            "url": f"https://api.birdeye.so/v3/token?chain=solana&address={test_token}",
+        },
+        {
+            "name": "V3 API (alt) - Token Security",
+            "url": f"https://api.birdeye.so/v3/token/security?chain=solana&address={test_token}",
+        },
+        # Different URL formats
+        {
+            "name": "Direct URL format",
+            "url": f"https://public-api.birdeye.so/token/{test_token}?chain=solana",
+        },
+        {
+            "name": "CDN URL format",
+            "url": f"https://cdn.birdeye.so/api/token?address={test_token}&chain=solana",
+        },
+        # One last attempt with completely different domain
+        {
+            "name": "App API - Token Details",
+            "url": f"https://app.birdeye.so/api/v1/token?address={test_token}&chain=solana",
+        }
+    ]
     
-    # If primary URL fails, try alternative URL
-    if primary_success == 0:
-        logger.info("\nPrimary URL failed. Trying alternative URL...")
-        alternative_success = await test_api_url(ALTERNATIVE_BASE_URL, BIRDEYE_API_KEY)
-        
-        if alternative_success > 0:
-            logger.info(f"✅ Alternative URL {ALTERNATIVE_BASE_URL} works!")
-            logger.info(f"👉 Use this URL instead of {BIRDEYE_BASE_URL}")
+    # Headers for API requests
+    headers = {
+        'X-API-KEY': BIRDEYE_API_KEY,
+        'Accept': 'application/json'
+    }
+    
+    # Test each endpoint
+    async with aiohttp.ClientSession() as session:
+        for endpoint in endpoints:
+            try:
+                print(f"\nTesting {endpoint['name']}...")
+                print(f"URL: {endpoint['url']}")
+                
+                async with session.get(endpoint['url'], headers=headers, timeout=10) as response:
+                    status = response.status
+                    print(f"Status: {status}")
+                    
+                    if status == 200:
+                        result = await response.json()
+                        print("Response: SUCCESS")
+                        print(f"Has data? {'Yes' if 'data' in result else 'No'}")
+                        if 'data' in result:
+                            sample_data = json.dumps(result['data'], indent=2)[:200] + "..."
+                            print(f"Sample data: {sample_data}")
+                    else:
+                        text = await response.text()
+                        print(f"Error response: {text[:100]}...")
+            except Exception as e:
+                print(f"Error testing endpoint: {str(e)}")
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(test_birdeye_endpoints())
