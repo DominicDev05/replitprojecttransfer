@@ -21,7 +21,20 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # API Key from environment
-BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
+# First try loading from .env.birdeye file
+BIRDEYE_API_KEY = None
+try:
+    with open(".env.birdeye", "r") as f:
+        for line in f:
+            if line.startswith("BIRDEYE_API_KEY="):
+                BIRDEYE_API_KEY = line.strip().split("=", 1)[1]
+                break
+except:
+    pass
+
+# Fallback to environment variable if file doesn't exist or key not found
+if not BIRDEYE_API_KEY:
+    BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
 
 # Constants
 API_NAME = "birdeye"
