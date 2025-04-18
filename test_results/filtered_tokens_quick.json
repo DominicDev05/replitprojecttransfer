@@ -1,0 +1,58 @@
+[
+  {
+    "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+    "name": "Italian Brainrot",
+    "symbol": "Italianrot",
+    "age_hours": 12.0000000025,
+    "created_at": "2025-04-18T00:13:14.983176",
+    "market_cap": 4210359.0,
+    "liquidity": 330754.92,
+    "volume_24h": 5746889.89,
+    "price_usd": 0.00421,
+    "pair_address": "2baC5JL75NosEr2oLJZ14gbNjWDuUq3ui33ZPLZTgCEA",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:13:14.983202"
+  },
+  {
+    "address": "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+    "name": "Bitcoin Printer",
+    "symbol": "BRRR",
+    "age_hours": 12.0000000025,
+    "created_at": "2025-04-18T00:13:15.984835",
+    "market_cap": 540746.0,
+    "liquidity": 61177.14,
+    "volume_24h": 1453205.74,
+    "price_usd": 0.0005407,
+    "pair_address": "6Tqn57Y6jJyur6E7Y7jrubKz6mhZ5v1fCFUc9xE4RHJc",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:13:15.984861"
+  },
+  {
+    "address": "UbESBaztbkxJRWxPcfDeK8Fft15igTbrv3sed1bsegM",
+    "name": "GORECATS",
+    "symbol": "GCATS",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-04-18T00:13:16.985990",
+    "market_cap": 2278622.0,
+    "liquidity": 203025.12,
+    "volume_24h": 6250504.62,
+    "price_usd": 0.002278,
+    "pair_address": "DBY5ybagyefFTQ6DS3PiGLVL7ock6imLsDf5Hvc6Trem",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:13:16.986022"
+  },
+  {
+    "address": "13TVvChoA7S2qdB7GhP8sDret3aPBetBjvWHtL3Ymeme",
+    "name": "Manipulated Time",
+    "symbol": "TIME",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-04-18T00:13:18.987822",
+    "market_cap": 1769733.0,
+    "liquidity": 220482.22,
+    "volume_24h": 8254825.83,
+    "price_usd": 0.001769,
+    "pair_address": "EmHeAVsEgT3Ja9r84yAnMz2ut7hAa43gHrbrPa4wnchX",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:13:18.987851"
+  }
+]

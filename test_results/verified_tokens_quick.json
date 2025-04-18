@@ -1,0 +1,16 @@
+[
+  {
+    "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+    "name": "Italian Brainrot",
+    "symbol": "Italianrot",
+    "age_hours": 12.0000000025,
+    "created_at": "2025-04-18T00:13:14.983176",
+    "market_cap": 4210359.0,
+    "liquidity": 330754.92,
+    "volume_24h": 5746889.89,
+    "price_usd": 0.00421,
+    "pair_address": "2baC5JL75NosEr2oLJZ14gbNjWDuUq3ui33ZPLZTgCEA",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:13:14.983202"
+  }
+]

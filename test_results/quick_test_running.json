@@ -1,0 +1,57 @@
+{
+  "status": "filtering_completed",
+  "results": {
+    "test_time": "2025-04-18 12:13:12",
+    "phases": {
+      "discovery": {
+        "tokens_found": 5,
+        "time_taken": 7.475465297698975
+      },
+      "filtering": {
+        "tokens_input": 5,
+        "tokens_passed": 4,
+        "rejection_reasons": {
+          "age_high": 0,
+          "market_cap_low": 0,
+          "market_cap_high": 1,
+          "volume_low": 0,
+          "liquidity_low": 0,
+          "liquidity_high": 0
+        },
+        "time_taken": 6.747245788574219e-05
+      },
+      "security": {
+        "tokens_input": 0,
+        "tokens_passed": 0,
+        "rejection_reasons": {},
+        "time_taken": 0
+      }
+    },
+    "sample_tokens": [
+      {
+        "symbol": "Italianrot",
+        "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+        "age_hours": 12.0000000025,
+        "market_cap": 4210359.0,
+        "volume_24h": 5746889.89,
+        "liquidity": 330754.92
+      },
+      {
+        "symbol": "BRRR",
+        "address": "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+        "age_hours": 12.0000000025,
+        "market_cap": 540746.0,
+        "volume_24h": 1453205.74,
+        "liquidity": 61177.14
+      },
+      {
+        "symbol": "Fartcoin ",
+        "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "age_hours": 12.000000002777778,
+        "market_cap": 756061473.0,
+        "volume_24h": 16895832.54,
+        "liquidity": 18874193.63
+      }
+    ]
+  }
+}
