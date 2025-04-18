@@ -1,0 +1,19 @@
+{
+  "total_time": 22.91968560218811,
+  "discovery": {
+    "time": 22.918960094451904,
+    "tokens": 20
+  },
+  "filtering": {
+    "time": 6.794929504394531e-05,
+    "input": 20,
+    "passed": 0,
+    "pass_rate": 0.0
+  },
+  "security": {
+    "time": 0,
+    "input": 0,
+    "passed": 0,
+    "pass_rate": 0
+  }
+}
