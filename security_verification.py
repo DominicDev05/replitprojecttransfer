@@ -284,7 +284,7 @@ if __name__ == "__main__":
             reason = f" - {result['rejection_reason']}" if not result["passed"] else ""
             logger.info(f"{address}: {status}{reason}")
             logger.info(f"  Risk Level: {result['risk_level']}/5, Score: {result['risk_score']}/100")
-            logger.info(f"  Honeypot: {result['is_honeypot']}, Liquidity Locked: {result['liquidity_locked']}")
+            logger.info(f"  Liquidity Locked: {result['liquidity_locked']}")
             logger.info(f"  Issues Found: {result['issues_found']}")
     
     asyncio.run(run_test())
