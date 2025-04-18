@@ -4,8 +4,9 @@ import os
 import json
 import random
 from datetime import datetime, timedelta
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 from config import BIRDEYE_API_KEY, BIRDEYE_TRACKING_API_KEY, MIN_MARKET_CAP, MINT_AUTHORITY_REVOKED, FREEZE_AUTHORITY_REVOKED, BONDING_CURVE_PERCENT
+from rate_limited_api import rate_limited_request
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +15,7 @@ sample_data_cache = {}
 
 # Constants
 DEFAULT_LIMIT = 100  # Default number of tokens to fetch
+API_NAME = "birdeye"  # API name for rate limiting
 
 async def check_token_safety(token_address):
     """
@@ -100,7 +102,7 @@ async def get_token_details(token_address):
     """
     try:
         # Use the working tokenlist endpoint
-        url = f"https://public-api.birdeye.so/defi/tokenlist"
+        url = "https://public-api.birdeye.so/defi/tokenlist"
         headers = {
             "X-API-KEY": BIRDEYE_API_KEY,
             "Content-Type": "application/json"
@@ -110,30 +112,36 @@ async def get_token_details(token_address):
             "address": token_address
         }
         
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=headers, params=params) as response:
-                if response.status != 200:
-                    logger.error(f"BirdEye API error: {response.status} - {await response.text()}")
-                    return None
+        # Use rate-limited request with caching
+        success, data = await rate_limited_request(
+            api_name=API_NAME,
+            url=url,
+            method="GET",
+            headers=headers,
+            params=params,
+            cache_ttl=300  # Cache for 5 minutes
+        )
+        
+        if not success:
+            logger.error(f"BirdEye API error: {data.get('error', 'Unknown error')}")
+            return None
+        
+        if not data.get('success', False):
+            logger.error(f"BirdEye API error: {data.get('message', 'Unknown error')}")
+            return None
+        
+        # Extract token from list, if available
+        tokens = data.get('data', {}).get('tokens', [])
+        
+        # Find the token with the matching address
+        for token in tokens:
+            if token.get('address') == token_address:
+                return token
+        
+        # If we searched by address and still didn't find it
+        logger.warning(f"Token address not found in BirdEye response: {token_address}")
+        return None
                 
-                data = await response.json()
-                
-                if not data.get('success', False):
-                    logger.error(f"BirdEye API error: {data.get('message', 'Unknown error')}")
-                    return None
-                
-                # Extract token from list, if available
-                tokens = data.get('data', {}).get('tokens', [])
-                
-                # Find the token with the matching address
-                for token in tokens:
-                    if token.get('address') == token_address:
-                        return token
-                
-                # If we searched by address and still didn't find it
-                logger.warning(f"Token address not found in BirdEye response: {token_address}")
-                return None
-                    
     except Exception as e:
         logger.error(f"Error getting token details: {e}", exc_info=True)
         return None
@@ -322,21 +330,32 @@ async def get_token_price_data(token_address):
             }
             
         # If no data from get_token_details, try the legacy endpoint as fallback
-        url = f"https://public-api.birdeye.so/public/price?address={token_address}"
+        url = f"https://public-api.birdeye.so/public/price"
         headers = {
             "X-API-KEY": BIRDEYE_API_KEY,
             "Content-Type": "application/json"
         }
         
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=headers) as response:
-                if response.status != 200:
-                    logger.error(f"BirdEye API price error: {response.status} - {await response.text()}")
-                    # Use sample data when API fails
-                    return _get_sample_price_data(token_address)
-                
-                data = await response.json()
-                return data.get('data', {})
+        params = {
+            "address": token_address
+        }
+        
+        # Use rate-limited request with caching
+        success, data = await rate_limited_request(
+            api_name=API_NAME,
+            url=url,
+            method="GET",
+            headers=headers,
+            params=params,
+            cache_ttl=300  # Cache for 5 minutes
+        )
+        
+        if not success:
+            logger.error(f"BirdEye API price error: {data.get('error', 'Unknown error')}")
+            # Use sample data when API fails
+            return _get_sample_price_data(token_address)
+        
+        return data.get('data', {})
                 
     except Exception as e:
         logger.error(f"Error getting token price data: {e}", exc_info=True)
@@ -419,21 +438,32 @@ async def get_token_volume_data(token_address):
             }
             
         # If no data from get_token_details, try the legacy endpoint as fallback
-        url = f"https://public-api.birdeye.so/public/token_volume?address={token_address}"
+        url = "https://public-api.birdeye.so/public/token_volume"
         headers = {
             "X-API-KEY": BIRDEYE_API_KEY,
             "Content-Type": "application/json"
         }
         
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=headers) as response:
-                if response.status != 200:
-                    logger.error(f"BirdEye API volume error: {response.status} - {await response.text()}")
-                    # Use sample data when API fails
-                    return _get_sample_volume_data(token_address)
-                
-                data = await response.json()
-                return data.get('data', {})
+        params = {
+            "address": token_address
+        }
+        
+        # Use rate-limited request with caching
+        success, data = await rate_limited_request(
+            api_name=API_NAME,
+            url=url,
+            method="GET",
+            headers=headers,
+            params=params,
+            cache_ttl=300  # Cache for 5 minutes
+        )
+        
+        if not success:
+            logger.error(f"BirdEye API volume error: {data.get('error', 'Unknown error')}")
+            # Use sample data when API fails
+            return _get_sample_volume_data(token_address)
+        
+        return data.get('data', {})
                 
     except Exception as e:
         logger.error(f"Error getting token volume data: {e}", exc_info=True)
@@ -468,43 +498,49 @@ async def get_recent_tokens(limit: int = DEFAULT_LIMIT,
             "limit": limit
         }
         
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=headers, params=params) as response:
-                if response.status != 200:
-                    logger.error(f"BirdEye API error: {response.status} - {await response.text()}")
-                    return []
-                
-                data = await response.json()
-                
-                if not data.get('success', False):
-                    logger.error(f"BirdEye API error: {data.get('message', 'Unknown error')}")
-                    return []
-                
-                # Extract tokens from response
-                tokens = data.get('data', {}).get('tokens', [])
-                
-                # Process tokens for our specific needs
-                processed_tokens = []
-                for token in tokens:
-                    # Format in our standard token structure
-                    processed_token = {
-                        "address": token.get("address"),
-                        "symbol": token.get("symbol"),
-                        "name": token.get("name"),
-                        "price": token.get("price", 0),
-                        "market_cap": token.get("mc", 0),
-                        "volume_24h": token.get("v24hUSD", 0),
-                        "volume_change_24h": token.get("v24hChangeUSD", 0),
-                        "price_change_24h": token.get("priceChange24h", 0),
-                        "price_change_7d": token.get("priceChange7d", 0),
-                        "liquidity": token.get("liquidity", 0),
-                        "last_trade_time": token.get("lastTradeUnixTime", 0),
-                        "logo": token.get("logoURI", ""),
-                        "decimals": token.get("decimals", 9)
-                    }
-                    processed_tokens.append(processed_token)
-                
-                return processed_tokens
+        # Use rate-limited request with caching
+        success, data = await rate_limited_request(
+            api_name=API_NAME,
+            url=url,
+            method="GET",
+            headers=headers,
+            params=params,
+            cache_ttl=300  # Cache for 5 minutes
+        )
+        
+        if not success:
+            logger.error(f"BirdEye API error: {data.get('error', 'Unknown error')}")
+            return []
+        
+        if not data.get('success', False):
+            logger.error(f"BirdEye API error: {data.get('message', 'Unknown error')}")
+            return []
+        
+        # Extract tokens from response
+        tokens = data.get('data', {}).get('tokens', [])
+        
+        # Process tokens for our specific needs
+        processed_tokens = []
+        for token in tokens:
+            # Format in our standard token structure
+            processed_token = {
+                "address": token.get("address"),
+                "symbol": token.get("symbol"),
+                "name": token.get("name"),
+                "price": token.get("price", 0),
+                "market_cap": token.get("mc", 0),
+                "volume_24h": token.get("v24hUSD", 0),
+                "volume_change_24h": token.get("v24hChangeUSD", 0),
+                "price_change_24h": token.get("priceChange24h", 0),
+                "price_change_7d": token.get("priceChange7d", 0),
+                "liquidity": token.get("liquidity", 0),
+                "last_trade_time": token.get("lastTradeUnixTime", 0),
+                "logo": token.get("logoURI", ""),
+                "decimals": token.get("decimals", 9)
+            }
+            processed_tokens.append(processed_token)
+        
+        return processed_tokens
                 
     except Exception as e:
         logger.error(f"Error getting recent tokens: {e}", exc_info=True)
@@ -522,8 +558,11 @@ async def get_newest_tokens(max_age_hours: int = 48, limit: int = DEFAULT_LIMIT)
     - List of token data dictionaries
     """
     try:
-        # Get a larger list of tokens sorted by trading activity
-        all_tokens = await get_recent_tokens(limit=500)
+        # Ensure limit is within API constraints (1-50)
+        api_limit = min(50, max(1, limit))
+        
+        # Get tokens sorted by activity, using a valid API limit
+        all_tokens = await get_recent_tokens(limit=api_limit)
         
         # Calculate the Unix timestamp for the cutoff time
         current_time = int(datetime.now().timestamp())
@@ -546,7 +585,50 @@ async def get_newest_tokens(max_age_hours: int = 48, limit: int = DEFAULT_LIMIT)
             if len(new_tokens) >= limit:
                 break
                 
-        return new_tokens
+        # If we need more tokens and didn't find enough with the first API call
+        if len(new_tokens) < limit and len(all_tokens) == api_limit:
+            logger.info(f"Found {len(new_tokens)} tokens, getting more batches to reach target of {limit}")
+            
+            # Make a series of additional API calls with pagination
+            # This is a simplified approach, as BirdEye API doesn't have direct pagination support
+            for offset in range(1, 5):  # Try up to 5 additional pages (be conservative with API calls)
+                # Use offset in sort to get different tokens
+                additional_tokens = await get_recent_tokens(
+                    limit=api_limit, 
+                    sort_by="v24hUSD",  # Use volume as sorting to get potentially different tokens
+                    sort_type="desc" if offset % 2 == 0 else "asc"  # Alternate sort direction
+                )
+                
+                if not additional_tokens:
+                    break
+                    
+                # Process this batch
+                for token in additional_tokens:
+                    # Skip tokens we already have
+                    if any(existing['address'] == token['address'] for existing in new_tokens):
+                        continue
+                        
+                    # Skip tokens with no trading data
+                    if not token.get("last_trade_time"):
+                        continue
+                        
+                    # Check age
+                    last_trade_time = token.get("last_trade_time", 0)
+                    if last_trade_time >= cutoff_time:
+                        new_tokens.append(token)
+                    
+                    # Stop if we have enough
+                    if len(new_tokens) >= limit:
+                        break
+                        
+                # Stop batching if we have enough tokens or no more are available
+                if len(new_tokens) >= limit or len(additional_tokens) < api_limit:
+                    break
+                    
+                # Add a small delay between requests to avoid rate limits
+                await asyncio.sleep(1)
+                
+        return new_tokens[:limit]  # Ensure we don't return more than requested
                 
     except Exception as e:
         logger.error(f"Error getting newest tokens: {e}", exc_info=True)
