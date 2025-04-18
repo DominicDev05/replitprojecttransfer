@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Test Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .metric-card {
+            background-color: var(--bs-dark);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--bs-gray-700);
+        }
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--bs-info);
+        }
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--bs-gray-500);
+        }
+        .token-card {
+            background-color: var(--bs-gray-800);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--bs-gray-700);
+        }
+        .token-name {
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+        .token-detail {
+            font-size: 0.8rem;
+            color: var(--bs-gray-500);
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .status-healthy {
+            background-color: var(--bs-success);
+        }
+        .status-warning {
+            background-color: var(--bs-warning);
+        }
+        .status-error {
+            background-color: var(--bs-danger);
+        }
+        .section-title {
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--bs-gray-400);
+            font-weight: 600;
+        }
+        .chart-container {
+            position: relative;
+            height: 240px;
+            margin-bottom: 1.5rem;
+        }
+        .action-button {
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        #messageOutput {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: var(--bs-gray-800);
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">Pipeline Test Dashboard</h1>
+            <div>
+                <button id="startPipelineBtn" class="btn btn-success action-button">Start Pipeline</button>
+                <button id="refreshDataBtn" class="btn btn-primary action-button">Refresh Data</button>
+                <span class="ms-3" id="lastUpdated">Last updated: Never</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="discoveriesTotal">-</div>
+                    <div class="metric-label">Total Tokens Discovered</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="filteredTotal">-</div>
+                    <div class="metric-label">Tokens Passed Filtering</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="securityVerifiedTotal">-</div>
+                    <div class="metric-label">Tokens Passed Security</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="socialVerifiedTotal">-</div>
+                    <div class="metric-label">Tokens Passed Social</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="section-title">Processing Metrics</h2>
+                <div class="chart-container">
+                    <canvas id="pipelineChart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h2 class="section-title">Filtering Pass Rates</h2>
+                <div class="chart-container">
+                    <canvas id="passRateChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Latest Tokens</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h3 class="h5 mb-3">Security Verified Tokens</h3>
+                <div id="securityVerifiedTokens" class="mb-4">
+                    <div class="alert alert-info">No tokens available</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="h5 mb-3">Social Verified Tokens</h3>
+                <div id="socialVerifiedTokens" class="mb-4">
+                    <div class="alert alert-info">No tokens available</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Pipeline Status</h2>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <div id="messageOutput" class="text-light">Waiting for pipeline updates...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Charts
+        let pipelineChart;
+        let passRateChart;
+
+        // Initialize charts
+        function initCharts() {
+            // Pipeline chart
+            const pipelineCtx = document.getElementById('pipelineChart').getContext('2d');
+            pipelineChart = new Chart(pipelineCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Discovery', 'Filtering', 'Security', 'Social'],
+                    datasets: [{
+                        label: 'Tokens at Each Stage',
+                        data: [0, 0, 0, 0],
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(75, 192, 192, 0.5)', 
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)'
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Tokens'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Pass rate chart
+            const passRateCtx = document.getElementById('passRateChart').getContext('2d');
+            passRateChart = new Chart(passRateCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Filtering', 'Security', 'Social'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)'
+                        ],
+                        borderColor: [
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw.toFixed(1)}% pass rate`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update pipeline statistics
+        async function updatePipelineStats() {
+            try {
+                // Update timestamp
+                document.getElementById('lastUpdated').textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+                
+                // Fetch statistics
+                const statsResponse = await fetch('/api/pipeline_statistics');
+                
+                if (!statsResponse.ok) {
+                    addMessage('Failed to fetch pipeline statistics', 'error');
+                    return;
+                }
+                
+                const stats = await statsResponse.json();
+                
+                if (stats.status === 'error') {
+                    addMessage(`Error: ${stats.message}`, 'error');
+                    return;
+                }
+                
+                // Update metrics
+                document.getElementById('discoveriesTotal').textContent = stats.discoveries?.total || 0;
+                document.getElementById('filteredTotal').textContent = stats.filtered?.total_passed || 0;
+                document.getElementById('securityVerifiedTotal').textContent = stats.verified?.total_passed || 0;
+                document.getElementById('socialVerifiedTotal').textContent = stats.social_verified?.total_passed || 0;
+                
+                // Update pipeline chart
+                if (pipelineChart) {
+                    pipelineChart.data.datasets[0].data = [
+                        stats.latest_counts?.discovered || 0,
+                        stats.latest_counts?.filtered || 0,
+                        stats.latest_counts?.security_verified || 0,
+                        stats.latest_counts?.social_verified || 0
+                    ];
+                    pipelineChart.update();
+                }
+                
+                // Update pass rate chart
+                if (passRateChart) {
+                    passRateChart.data.datasets[0].data = [
+                        stats.filtered?.pass_rate || 0,
+                        stats.verified?.pass_rate || 0,
+                        stats.social_verified?.pass_rate || 0
+                    ];
+                    passRateChart.update();
+                }
+                
+                addMessage(`Pipeline has completed ${stats.iterations || 0} iterations so far`);
+                
+                // Fetch latest tokens
+                await updateLatestTokens();
+                
+            } catch (error) {
+                console.error('Error updating pipeline stats:', error);
+                addMessage(`Error updating stats: ${error.message}`, 'error');
+            }
+        }
+        
+        // Update latest tokens
+        async function updateLatestTokens() {
+            try {
+                const tokensResponse = await fetch('/api/latest_tokens');
+                
+                if (!tokensResponse.ok) {
+                    addMessage('Failed to fetch latest tokens', 'error');
+                    return;
+                }
+                
+                const tokens = await tokensResponse.json();
+                
+                // Update security verified tokens
+                const securityVerifiedContainer = document.getElementById('securityVerifiedTokens');
+                if (tokens.verified && tokens.verified.length > 0) {
+                    securityVerifiedContainer.innerHTML = '';
+                    tokens.verified.slice(0, 5).forEach(token => {
+                        securityVerifiedContainer.innerHTML += createTokenCard(token);
+                    });
+                } else {
+                    securityVerifiedContainer.innerHTML = '<div class="alert alert-info">No security verified tokens available</div>';
+                }
+                
+                // Update socially verified tokens
+                const socialVerifiedContainer = document.getElementById('socialVerifiedTokens');
+                if (tokens.social_verified && tokens.social_verified.length > 0) {
+                    socialVerifiedContainer.innerHTML = '';
+                    tokens.social_verified.slice(0, 5).forEach(token => {
+                        socialVerifiedContainer.innerHTML += createTokenCard(token);
+                    });
+                } else {
+                    socialVerifiedContainer.innerHTML = '<div class="alert alert-info">No socially verified tokens available</div>';
+                }
+                
+            } catch (error) {
+                console.error('Error updating latest tokens:', error);
+                addMessage(`Error updating tokens: ${error.message}`, 'error');
+            }
+        }
+        
+        // Create a token card HTML
+        function createTokenCard(token) {
+            return `
+                <div class="token-card">
+                    <div class="d-flex justify-content-between">
+                        <div class="token-name">${token.name} (${token.symbol})</div>
+                        <div class="token-detail">MCap: $${formatNumber(token.market_cap || 0)}</div>
+                    </div>
+                    <div class="token-detail">Address: ${formatAddress(token.address)}</div>
+                    <div class="d-flex justify-content-between">
+                        <div class="token-detail">Liquidity: $${formatNumber(token.liquidity || 0)}</div>
+                        <div class="token-detail">Vol 24h: $${formatNumber(token.volume_24h || 0)}</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Format an address for display
+        function formatAddress(address) {
+            if (!address) return 'Unknown';
+            return address.substring(0, 6) + '...' + address.substring(address.length - 4);
+        }
+        
+        // Format a number for display
+        function formatNumber(num) {
+            if (num === undefined || num === null) return '0';
+            
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(2) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(2) + 'K';
+            } else {
+                return num.toFixed(2);
+            }
+        }
+        
+        // Add a message to the output
+        function addMessage(message, type = 'info') {
+            const output = document.getElementById('messageOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const cssClass = type === 'error' ? 'text-danger' : 'text-info';
+            
+            output.innerHTML += `<div class="${cssClass}">[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        // Start the pipeline
+        async function startPipeline() {
+            try {
+                const response = await fetch('/api/start_continuous_pipeline', {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    addMessage('Pipeline started successfully');
+                    document.getElementById('startPipelineBtn').disabled = true;
+                    setTimeout(() => {
+                        document.getElementById('startPipelineBtn').disabled = false;
+                    }, 5000);
+                } else {
+                    addMessage(`Failed to start pipeline: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error starting pipeline:', error);
+                addMessage(`Error starting pipeline: ${error.message}`, 'error');
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            updatePipelineStats();
+            
+            // Set up refresh interval
+            setInterval(updatePipelineStats, 30000); // Every 30 seconds
+            
+            // Set up button handlers
+            document.getElementById('startPipelineBtn').addEventListener('click', startPipeline);
+            document.getElementById('refreshDataBtn').addEventListener('click', updatePipelineStats);
+            
+            addMessage('Dashboard initialized');
+        });
+    </script>
+</body>
+</html>

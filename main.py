@@ -11,6 +11,8 @@ import json
 import time
 import threading
 import asyncio
+import subprocess
+import sys
 from datetime import datetime, timedelta
 from typing import Dict, Any, List
 from flask import Flask, render_template, jsonify, request, redirect, url_for
@@ -203,6 +205,11 @@ def dashboard():
 def pipeline_dashboard():
     """Show the real-time discovery pipeline dashboard"""
     return render_template('pipeline_dashboard.html')
+
+@app.route('/pipeline-test')
+def pipeline_test():
+    """Show the pipeline test dashboard with hourly metrics"""
+    return render_template('pipeline_test.html')
 
 @app.route('/api/pipeline/start', methods=['POST'])
 def start_pipeline():
