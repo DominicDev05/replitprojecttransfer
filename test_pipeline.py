@@ -1,185 +1,71 @@
 """
-Test Pipeline Script
+Simple Pipeline Tester
 
-This script runs a single iteration of the token discovery pipeline and
-displays the results without sending any signals.
+This script runs a single iteration of the pipeline stages for testing.
 """
 
-import os
-import json
 import asyncio
-import argparse
+import logging
+import time
+import json
+import os
 from datetime import datetime
-from typing import List, Dict, Any, Optional
 
-# Import discovery and filtering components
-from enhanced_dexscreener_discovery import EnhancedDexScreenerDiscovery
-from token_filter import filter_tokens, get_filter_stats
-from token_verification import verify_tokens
-from signal_generator import generate_signals, get_signal_stats
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler("test_pipeline.log"),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger("test_pipeline")
 
-async def run_discovery(batch_size: int = 10) -> List[Dict[str, Any]]:
-    """
-    Run token discovery
-    
-    Parameters:
-    - batch_size: Batch size for enhanced DexScreener discovery
-    
-    Returns:
-    - List of discovered tokens
-    """
-    print(f"Starting token discovery with batch size {batch_size}...")
-    
-    # Use EnhancedDexScreenerDiscovery as our main discovery method
-    dexscreener = EnhancedDexScreenerDiscovery()
-    discovered_tokens = await dexscreener.discover_tokens(batch_size=batch_size)
-    await dexscreener.close()
-    
-    print(f"Discovery found {len(discovered_tokens)} tokens")
-    return discovered_tokens
+# Import pipeline functions
+from enhanced_dexscreener_discovery import discover_tokens
+from token_filter import filter_tokens
+from security_verification import verify_batch_tokens
 
-async def run_test_pipeline(batch_size: int = 10, save_results: bool = True) -> None:
-    """
-    Run a test of the full pipeline
+async def run_test_pipeline():
+    """Run a single iteration of the pipeline for testing"""
     
-    Parameters:
-    - batch_size: Batch size for discovery
-    - save_results: Whether to save results to files
-    """
-    # Start timer
-    start_time = datetime.now()
-    print(f"Starting test pipeline run at {start_time}")
+    # Stage 1: Discovery
+    logger.info("Stage 1: Discovery")
+    start_time = time.time()
+    discovered_tokens = await discover_tokens(max_tokens=50, max_age_hours=48)
+    discovery_time = time.time() - start_time
     
-    # Step 1: Discovery
-    discovery_start = datetime.now()
-    discovered_tokens = await run_discovery(batch_size)
-    discovery_end = datetime.now()
-    discovery_duration = (discovery_end - discovery_start).total_seconds()
+    logger.info(f"Found {len(discovered_tokens)} tokens in {discovery_time:.2f}s")
     
-    print(f"Discovery completed in {discovery_duration:.2f} seconds, found {len(discovered_tokens)} tokens")
-    
-    if save_results:
-        os.makedirs("test_results", exist_ok=True)
-        with open("test_results/discovered_tokens.json", "w") as f:
-            json.dump(discovered_tokens, f, indent=2)
-    
-    # Step 2: Filtering
-    filtering_start = datetime.now()
+    # Stage 2: Filtering
+    logger.info("Stage 2: Filtering")
+    start_time = time.time()
     filtered_tokens = filter_tokens(discovered_tokens)
-    filter_stats = get_filter_stats()
-    filtering_end = datetime.now()
-    filtering_duration = (filtering_end - filtering_start).total_seconds()
+    filter_time = time.time() - start_time
     
-    print(f"Filtering completed in {filtering_duration:.2f} seconds")
-    print(f"Filtered {len(discovered_tokens)} tokens down to {len(filtered_tokens)}")
-    print(f"Rejection reasons: {filter_stats['rejection_reasons']}")
+    logger.info(f"Filtered to {len(filtered_tokens)} tokens in {filter_time:.2f}s")
     
-    if save_results:
-        with open("test_results/filtered_tokens.json", "w") as f:
-            json.dump({
-                "tokens": filtered_tokens,
-                "stats": filter_stats
-            }, f, indent=2)
-    
-    # Step 3: Verification
-    verification_start = datetime.now()
-    verified_tokens = await verify_tokens(filtered_tokens)
-    verification_end = datetime.now()
-    verification_duration = (verification_end - verification_start).total_seconds()
-    
-    print(f"Verification completed in {verification_duration:.2f} seconds")
-    print(f"Verified {len(filtered_tokens)} tokens down to {len(verified_tokens)}")
-    
-    if save_results:
-        with open("test_results/verified_tokens.json", "w") as f:
-            json.dump(verified_tokens, f, indent=2)
-    
-    # Step 4: Signal Generation
-    if verified_tokens:
-        signal_start = datetime.now()
-        signals = await generate_signals(verified_tokens)
-        signal_stats = get_signal_stats()
-        signal_end = datetime.now()
-        signal_duration = (signal_end - signal_start).total_seconds()
-        
-        print(f"Signal generation completed in {signal_duration:.2f} seconds")
-        print(f"Generated {len(signals)} signals from {len(verified_tokens)} verified tokens")
-        print(f"Signal types: {signal_stats['buy_signals']} buy, {signal_stats['sell_signals']} sell, {signal_stats['take_profit_signals']} take profit")
-        
-        if save_results:
-            with open("test_results/generated_signals.json", "w") as f:
-                json.dump({
-                    "signals": signals,
-                    "stats": signal_stats
-                }, f, indent=2)
-        
-        # Display signal details
-        if signals:
-            print("\nTop Signals Generated:")
-            sorted_signals = sorted(signals, key=lambda s: s.get('confidence', 0), reverse=True)
-            for i, signal in enumerate(sorted_signals[:3]):  # Show top 3 signals
-                symbol = signal.get('symbol', 'Unknown')
-                confidence = signal.get('confidence', 0)
-                price = signal.get('price_usd', 0)
-                market_cap = signal.get('market_cap', 0)
-                volume_24h = signal.get('volume_24h', 0)
-                
-                print(f"\n{i+1}. {symbol} - {confidence:.1f}% confidence")
-                print(f"   Price: ${price:.10f}")
-                print(f"   Market Cap: ${market_cap:,.0f}")
-                print(f"   24h Volume: ${volume_24h:,.0f}")
-                
-                # Show profit targets
-                profit_targets = signal.get('profit_targets', [])
-                if profit_targets:
-                    print("   Profit Targets:")
-                    for j, target in enumerate(profit_targets):
-                        print(f"     Target {j+1}: +{target.get('percent', 0):.1f}% (${target.get('price', 0):.10f})")
-                
-                # Show stop loss
-                stop_loss = signal.get('stop_loss', {})
-                if stop_loss:
-                    print(f"   Stop Loss: {stop_loss.get('percent', 0):.1f}% (${stop_loss.get('price', 0):.10f})")
+    # Stage 3: Security verification
+    logger.info("Stage 3: Security Verification")
+    if not filtered_tokens:
+        logger.info("No tokens to verify")
     else:
-        print("No verified tokens found, skipping signal generation")
+        start_time = time.time()
+        token_addresses = [token["address"] for token in filtered_tokens]
+        verification_results = await verify_batch_tokens(token_addresses)
+        security_time = time.time() - start_time
+        
+        # Count verified tokens
+        verified_count = 0
+        for token in filtered_tokens:
+            address = token["address"]
+            if address in verification_results and verification_results[address]["passed"]:
+                verified_count += 1
+        
+        logger.info(f"Verified {verified_count}/{len(filtered_tokens)} tokens as safe in {security_time:.2f}s")
     
-    # Total pipeline stats
-    end_time = datetime.now()
-    total_duration = (end_time - start_time).total_seconds()
-    
-    print(f"\nTotal pipeline duration: {total_duration:.2f} seconds")
-    print(f"Discovery: {discovery_duration:.2f}s, Filtering: {filtering_duration:.2f}s, Verification: {verification_duration:.2f}s")
-    if verified_tokens:
-        print(f"Signal Generation: {signal_duration:.2f}s")
-    
-    print("\nPipeline summary:")
-    print(f"Discovered: {len(discovered_tokens)} tokens")
-    print(f"Filtered: {len(filtered_tokens)}/{len(discovered_tokens)} tokens passed ({len(filtered_tokens)/len(discovered_tokens)*100:.1f}%)")
-    print(f"Verified: {len(verified_tokens)}/{len(filtered_tokens)} tokens passed ({len(verified_tokens)/len(filtered_tokens)*100:.1f}% of filtered, {len(verified_tokens)/len(discovered_tokens)*100:.1f}% of discovered)")
-    if verified_tokens:
-        print(f"Signals: {len(signals)}/{len(verified_tokens)} signals generated ({len(signals)/len(verified_tokens)*100:.1f}% of verified, {len(signals)/len(discovered_tokens)*100:.1f}% of discovered)")
-    
-    if save_results:
-        print(f"\nResults saved to test_results/ directory")
+    logger.info("Test pipeline complete")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run a test of the token discovery pipeline")
-    parser.add_argument(
-        "--batch_size",
-        type=int,
-        default=20,
-        help="Batch size for enhanced DexScreener discovery (default: 20)"
-    )
-    parser.add_argument(
-        "--no-save",
-        action="store_true",
-        help="Don't save results to files"
-    )
-    
-    args = parser.parse_args()
-    
-    # Run the test pipeline
-    asyncio.run(run_test_pipeline(
-        batch_size=args.batch_size,
-        save_results=not args.no_save
-    ))
+    asyncio.run(run_test_pipeline())
