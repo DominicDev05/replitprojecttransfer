@@ -1,0 +1,16 @@
+[Unit]
+Description=Memecoin Discovery Pipeline Service
+After=network.target
+
+[Service]
+User=runner
+WorkingDirectory=/home/runner/workspace
+ExecStart=/bin/bash -c "python run_discovery_pipeline.py"
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/runner/workspace/logs/pipeline_service.log
+StandardError=append:/home/runner/workspace/logs/pipeline_error.log
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

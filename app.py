@@ -93,52 +93,68 @@ def save_pipeline_state():
         logger.error(f"Error saving pipeline state: {e}")
 
 def start_pipeline_process():
-    """Start the pipeline process in the background"""
-    global pipeline_process, pipeline_state
+    """Start the pipeline process using our improved launcher"""
+    global pipeline_state
     
-    if pipeline_process is not None:
-        logger.info("Pipeline already running")
-        return
+    logger.info("Starting pipeline with forever runner...")
     
     try:
-        # Start the pipeline in a separate process
-        pipeline_process = subprocess.Popen(
-            ["python", "run_discovery_pipeline.py"],
-            stdout=open("logs/pipeline_stdout.log", "a"),
-            stderr=open("logs/pipeline_stderr.log", "a")
-        )
+        # Start a separate script that will manage the pipeline process
+        subprocess.run(["python", "run_pipeline_forever.py"], check=True)
         
-        # Update state
-        pipeline_state["running"] = True
-        pipeline_state["start_time"] = datetime.datetime.now().isoformat()
-        save_pipeline_state()
+        # The launcher script will start the pipeline and create a PID file
+        # We'll check if that was successful
+        time.sleep(2)  # Give it a moment to start
         
-        logger.info(f"Started pipeline process (PID: {pipeline_process.pid})")
+        # Check for PID file
+        pid_file = "pipeline.pid"
+        if os.path.exists(pid_file):
+            try:
+                with open(pid_file, "r") as f:
+                    pid = int(f.read().strip())
+                    logger.info(f"Pipeline started with PID {pid}")
+                    pipeline_state["running"] = True
+                    pipeline_state["start_time"] = datetime.datetime.now().isoformat()
+                    save_pipeline_state()
+                    return True
+            except (ValueError, IOError) as e:
+                logger.error(f"Error reading PID file: {e}")
+        else:
+            logger.warning("Pipeline may not have started correctly (no PID file found)")
+        
+        return False
     except Exception as e:
-        logger.error(f"Failed to start pipeline: {e}")
-        pipeline_process = None
+        logger.error(f"Failed to start pipeline launcher: {e}")
+        return False
 
 def check_pipeline_process():
     """Check if the pipeline process is still running"""
-    global pipeline_process, pipeline_state
+    global pipeline_state
     
-    if pipeline_process is None:
-        return False
+    # Check for PID file
+    pid_file = "pipeline.pid"
+    if os.path.exists(pid_file):
+        try:
+            with open(pid_file, "r") as f:
+                pid = int(f.read().strip())
+            
+            # Check if process is running
+            try:
+                os.kill(pid, 0)  # Signal 0 checks if process exists
+                return True
+            except OSError:
+                logger.warning(f"Pipeline process (PID {pid}) is not running")
+                pipeline_state["running"] = False
+                save_pipeline_state()
+        except (ValueError, IOError) as e:
+            logger.error(f"Error checking pipeline: {e}")
     
-    # Check if process is still running
-    if pipeline_process.poll() is not None:
-        logger.warning(f"Pipeline process exited with code {pipeline_process.returncode}")
-        pipeline_process = None
-        pipeline_state["running"] = False
-        save_pipeline_state()
-        return False
-    
-    return True
+    return False
 
 def restart_pipeline_if_needed():
     """Restart the pipeline if it's not running"""
     if not check_pipeline_process() and pipeline_state["running"]:
-        logger.info("Restarting pipeline process")
+        logger.info("Pipeline not running but should be. Restarting...")
         start_pipeline_process()
 
 # Monitor thread to check and restart pipeline if needed

@@ -1,141 +1,136 @@
 """
-Simplified Pipeline Runner - Forever Mode
+Discovery Pipeline Launcher
 
-This script runs the token discovery and analysis pipeline in a continuous loop
-with proper error handling. It's designed for maximum reliability in a 24/7 operation.
+This script starts the discovery pipeline in a subprocess and ensures it 
+stays running. It's designed to be called from the web app.
 """
 
-import asyncio
-import logging
-import time
-import json
 import os
-from datetime import datetime
+import subprocess
+import sys
+import time
+import signal
+import logging
+import atexit
+from pathlib import Path
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     handlers=[
-        logging.FileHandler("pipeline_forever.log"),
+        logging.FileHandler("pipeline_launcher.log"),
         logging.StreamHandler()
     ]
 )
-logger = logging.getLogger("pipeline_forever")
+logger = logging.getLogger("pipeline_launcher")
 
-# Import pipeline components
-from enhanced_dexscreener_discovery import discover_tokens
-from token_filter import filter_tokens
-from security_verification import verify_batch_tokens
+# Constants
+PIPELINE_SCRIPT = "run_discovery_pipeline.py"
+PID_FILE = "pipeline.pid"
+PIPELINE_LOG = os.path.join("logs", "pipeline_output.log")
+PIPELINE_ERROR = os.path.join("logs", "pipeline_error.log")
 
-# Stats tracking
-stats = {
-    "start_time": datetime.now().isoformat(),
-    "iterations": 0,
-    "tokens_discovered": 0,
-    "tokens_filtered": 0,
-    "tokens_verified": 0,
-    "last_run": None
-}
+# Ensure log directories exist
+os.makedirs("logs", exist_ok=True)
 
-# Make sure we have a place to save data
-os.makedirs("data", exist_ok=True)
-
-async def run_iteration():
-    """Run a single complete iteration of the pipeline"""
-    global stats
-    
+def read_pid_file():
+    """Read the PID file if it exists"""
     try:
-        # Stage 1: Discovery
-        logger.info("Stage 1: Discovering tokens...")
-        discovered_tokens = await discover_tokens(max_tokens=100, max_age_hours=48)
-        logger.info(f"Discovered {len(discovered_tokens)} tokens")
-        stats["tokens_discovered"] += len(discovered_tokens)
-        
-        # Save discovered tokens
-        with open("data/latest_discovered.json", "w") as f:
-            json.dump(discovered_tokens, f, indent=2)
-        
-        # Stage 2: Filtering
-        logger.info("Stage 2: Filtering tokens...")
-        filtered_tokens = filter_tokens(discovered_tokens)
-        logger.info(f"Filtered to {len(filtered_tokens)} tokens")
-        stats["tokens_filtered"] += len(filtered_tokens)
-        
-        # Save filtered tokens
-        with open("data/latest_filtered.json", "w") as f:
-            json.dump(filtered_tokens, f, indent=2)
-        
-        # Stage 3: Security verification
-        if filtered_tokens:
-            logger.info("Stage 3: Verifying token security...")
-            token_addresses = [token["address"] for token in filtered_tokens]
-            verification_results = await verify_batch_tokens(token_addresses)
-            
-            # Count verified tokens
-            verified_count = 0
-            verified_tokens = []
-            
-            for token in filtered_tokens:
-                address = token["address"]
-                if address in verification_results and verification_results[address]["passed"]:
-                    verified_count += 1
-                    token["security_verified"] = True
-                    verified_tokens.append(token)
-            
-            logger.info(f"Verified {verified_count} tokens as safe")
-            stats["tokens_verified"] += verified_count
-            
-            # Save verified tokens
-            with open("data/latest_verified.json", "w") as f:
-                json.dump(verified_tokens, f, indent=2)
-        else:
-            logger.info("Stage 3: Skipped (no tokens to verify)")
-        
-        # Update stats
-        stats["iterations"] += 1
-        stats["last_run"] = datetime.now().isoformat()
-        
-        # Save stats
-        with open("data/pipeline_stats.json", "w") as f:
-            json.dump(stats, f, indent=2)
-        
+        if os.path.exists(PID_FILE):
+            with open(PID_FILE, "r") as f:
+                return int(f.read().strip())
+        return None
+    except (ValueError, OSError) as e:
+        logger.error(f"Error reading PID file: {e}")
+        return None
+
+def is_process_running(pid):
+    """Check if a process with the given PID is running"""
+    try:
+        # Sending signal 0 checks if the process exists without killing it
+        os.kill(pid, 0)
         return True
-    
-    except Exception as e:
-        logger.error(f"Pipeline iteration failed: {e}", exc_info=True)
+    except OSError:
         return False
 
-async def main():
-    """Main pipeline loop - run forever"""
-    logger.info("=" * 50)
-    logger.info("STARTING PIPELINE - FOREVER MODE")
-    logger.info("=" * 50)
-    
-    while True:
+def stop_pipeline():
+    """Stop the pipeline if it's running"""
+    pid = read_pid_file()
+    if pid is not None and is_process_running(pid):
+        logger.info(f"Stopping pipeline process with PID {pid}")
         try:
-            logger.info(f"Starting iteration #{stats['iterations'] + 1}")
-            success = await run_iteration()
-            
-            if success:
-                logger.info("Iteration completed successfully")
+            os.kill(pid, signal.SIGTERM)
+            # Wait for the process to exit
+            for _ in range(10):
+                if not is_process_running(pid):
+                    logger.info(f"Pipeline process {pid} stopped")
+                    break
+                time.sleep(1)
             else:
-                logger.warning("Iteration failed, will retry after delay")
-            
-            # Sleep between iterations to avoid API rate limits
-            sleep_time = 60  # 1 minute between iterations
-            logger.info(f"Waiting {sleep_time} seconds before next iteration...")
-            await asyncio.sleep(sleep_time)
-            
-        except Exception as e:
-            logger.error(f"Unexpected error in main loop: {e}", exc_info=True)
-            logger.info("Waiting 60 seconds before retrying...")
-            await asyncio.sleep(60)
+                # Force kill if it didn't exit gracefully
+                logger.warning(f"Pipeline process {pid} did not exit, sending SIGKILL")
+                os.kill(pid, signal.SIGKILL)
+        except OSError as e:
+            logger.error(f"Error stopping pipeline process: {e}")
+    
+    # Remove PID file if it exists
+    if os.path.exists(PID_FILE):
+        os.remove(PID_FILE)
+        logger.info("Removed PID file")
+
+def start_pipeline():
+    """Start the pipeline and return its process ID"""
+    # Stop any existing pipeline first
+    stop_pipeline()
+    
+    # Clear the PID file if it exists
+    if os.path.exists(PID_FILE):
+        os.remove(PID_FILE)
+    
+    # Start the pipeline in a new process
+    logger.info(f"Starting pipeline process: {PIPELINE_SCRIPT}")
+    
+    with open(PIPELINE_LOG, "a") as out_file, open(PIPELINE_ERROR, "a") as err_file:
+        process = subprocess.Popen(
+            [sys.executable, PIPELINE_SCRIPT],
+            stdout=out_file,
+            stderr=err_file,
+            preexec_fn=os.setsid  # Creates a new process group
+        )
+    
+    logger.info(f"Pipeline process started with PID {process.pid}")
+    return process.pid
+
+def cleanup():
+    """Cleanup function to stop pipeline on exit"""
+    logger.info("Cleanup: Stopping pipeline process")
+    stop_pipeline()
+
+def main():
+    """Main function to start and monitor the pipeline"""
+    # Register cleanup handler
+    atexit.register(cleanup)
+    
+    logger.info("=" * 80)
+    logger.info("PIPELINE LAUNCHER STARTED")
+    logger.info("=" * 80)
+    
+    # Start the pipeline
+    pid = start_pipeline()
+    
+    # Wait for the PID file to appear
+    for _ in range(10):
+        if os.path.exists(PID_FILE):
+            logger.info(f"PID file created: {PID_FILE}")
+            break
+        time.sleep(1)
+    else:
+        logger.warning("PID file was not created, pipeline may not be running properly")
+    
+    logger.info(f"Pipeline started with PID {pid}")
+    logger.info(f"Logging to: {PIPELINE_LOG}")
+    logger.info("Pipeline launcher completed")
 
 if __name__ == "__main__":
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        logger.info("Pipeline stopped by keyboard interrupt")
-    except Exception as e:
-        logger.error(f"Fatal error: {e}", exc_info=True)
+    main()
