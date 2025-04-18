@@ -386,6 +386,153 @@ class EnhancedBirdEyeClient:
                 
         return filtered
         
+    async def _get_alternative_token_discovery(self, limit: int, max_age_hours: int) -> List[Dict]:
+        """
+        Get token discovery data from alternative sources
+        
+        Parameters:
+        - limit: Maximum number of tokens to return
+        - max_age_hours: Maximum age of tokens in hours
+        
+        Returns:
+        - List of token data from alternative sources
+        """
+        try:
+            # Try DexScreener as an alternative (implemented elsewhere in the codebase)
+            logger.info("Attempting to discover tokens using DexScreener API")
+            
+            # Import here to avoid circular imports
+            try:
+                from enhanced_dexscreener_discovery import get_newest_tokens as dexscreener_get_newest
+                
+                # Get tokens from DexScreener
+                tokens = await dexscreener_get_newest(limit=limit, max_age_hours=max_age_hours)
+                
+                # Map DexScreener response to our format
+                if tokens:
+                    logger.info(f"Successfully retrieved {len(tokens)} tokens from DexScreener")
+                    # Normalize the token data to match our expected format
+                    normalized_tokens = [
+                        {
+                            "address": token.get("tokenAddress") or "",
+                            "name": token.get("tokenName") or "",
+                            "symbol": token.get("tokenSymbol") or "",
+                            "price": token.get("priceUsd") or 0,
+                            "market_cap": token.get("marketCap") or 0,
+                            "liquidity": token.get("liquidity") or 0,
+                            "volume_24h": token.get("volume24h") or 0,
+                            "price_change_24h": token.get("priceChange24h") or 0,
+                            "created_at": token.get("pairCreatedAt") or ""
+                        }
+                        for token in tokens if token.get("tokenAddress")
+                    ]
+                    
+                    return normalized_tokens
+            except ImportError:
+                logger.warning("DexScreener fallback not available - enhanced_dexscreener_discovery module not found")
+            except Exception as e:
+                logger.error(f"Error using DexScreener fallback: {e}")
+            
+            # Try another alternative source (Jupiter) if available
+            try:
+                from jupiter_discovery import discover_newest_tokens as jupiter_discover_newest
+                
+                # Get tokens from Jupiter
+                tokens = await jupiter_discover_newest(limit=limit)
+                
+                # Map Jupiter response to our format
+                if tokens:
+                    logger.info(f"Successfully retrieved {len(tokens)} tokens from Jupiter")
+                    # Normalize the token data to match our expected format
+                    normalized_tokens = [
+                        {
+                            "address": token.get("address") or token.get("mint") or "",
+                            "name": token.get("name") or "",
+                            "symbol": token.get("symbol") or "",
+                            "price": token.get("price") or 0,
+                            "market_cap": 0,  # Jupiter doesn't provide market cap
+                            "liquidity": token.get("liquidity") or 0,
+                            "volume_24h": 0,  # Jupiter doesn't provide volume
+                            "price_change_24h": 0,  # Jupiter doesn't provide price change
+                            "created_at": ""  # Jupiter doesn't provide creation time
+                        }
+                        for token in tokens if token.get("address") or token.get("mint")
+                    ]
+                    
+                    return normalized_tokens
+            except ImportError:
+                logger.warning("Jupiter fallback not available - jupiter_discovery module not found")
+            except Exception as e:
+                logger.error(f"Error using Jupiter fallback: {e}")
+            
+        except Exception as e:
+            logger.error(f"Error getting tokens from alternative sources: {e}")
+            
+        # If we get here, all alternative sources failed
+        return []
+        
+    def _generate_simulated_tokens(self, count: int) -> List[Dict]:
+        """
+        Generate simulated token data for testing and continuity
+        This is used only as a last resort during API outages
+        
+        Parameters:
+        - count: Number of tokens to generate
+        
+        Returns:
+        - List of simulated token data
+        """
+        import random
+        import string
+        from datetime import datetime, timedelta
+        
+        logger.warning("Generating simulated token data as fallback - this should be temporary")
+        
+        tokens = []
+        now = datetime.now()
+        
+        # Use some real token name prefixes to make the data more realistic
+        token_prefixes = ["SOL", "BONK", "PEPE", "DOGE", "CAT", "SHIB", "MEME", "WOJAK", "ELON", "MOON"]
+        token_suffixes = ["INU", "MOON", "COIN", "TOKEN", "MEME", "SOL", "FLOKI", "VERSE", "KING", "LEGEND"]
+        
+        for i in range(count):
+            # Generate random token data with more realistic names
+            prefix = random.choice(token_prefixes)
+            suffix = random.choice(token_suffixes) if random.random() > 0.5 else ""
+            token_name = f"{prefix}{suffix}"
+            symbol = token_name
+            
+            # Generate random address (Solana address format)
+            address = ''.join(random.choices(string.ascii_letters + string.digits, k=43))
+            
+            # Creation time within the last 48 hours
+            hours_ago = random.uniform(1, 47)
+            created_at = (now - timedelta(hours=hours_ago)).isoformat()
+            
+            # Price and market metrics
+            price = round(random.uniform(0.00001, 0.1), 8)
+            market_cap = round(random.uniform(50000, 500000), 2)
+            liquidity = round(random.uniform(10000, 100000), 2)
+            volume_24h = round(random.uniform(1000, 50000), 2)
+            price_change_24h = round(random.uniform(-50, 100), 2)
+            
+            token = {
+                "address": address,
+                "name": f"{token_name} Token",
+                "symbol": symbol,
+                "price": price,
+                "market_cap": market_cap,
+                "liquidity": liquidity,
+                "volume_24h": volume_24h,
+                "price_change_24h": price_change_24h,
+                "created_at": created_at,
+                "_simulated": True  # Mark as simulated for transparency
+            }
+            
+            tokens.append(token)
+            
+        return tokens
+        
     async def get_token_details(self, token_address: str) -> Dict:
         """
         Get token details
@@ -527,6 +674,115 @@ class EnhancedBirdEyeClient:
         
         return normalized
         
+    def _normalize_security_data(self, security_data: Dict) -> Dict:
+        """
+        Normalize security data from BirdEye API
+        
+        Parameters:
+        - security_data: Raw security data from API
+        
+        Returns:
+        - Normalized security data
+        """
+        # Extract risk level and score
+        risk_level = 3  # Default medium risk
+        risk_score = 50  # Default neutral score
+        
+        # Extract security checks
+        checks = []
+        issues_found = 0
+        rejection_reasons = []
+        
+        # Process the various security check fields if present
+        try:
+            # Extract overall risk assessment
+            if "riskLevel" in security_data:
+                risk_level_raw = security_data["riskLevel"]
+                if isinstance(risk_level_raw, (int, float)):
+                    risk_level = min(max(int(risk_level_raw), 1), 5)  # Convert to 1-5 scale
+                
+            if "riskScore" in security_data:
+                risk_score_raw = security_data["riskScore"]
+                if isinstance(risk_score_raw, (int, float)):
+                    risk_score = min(max(int(risk_score_raw), 0), 100)  # Convert to 0-100 scale
+                    
+            # Extract detailed checks if available
+            if "checks" in security_data and isinstance(security_data["checks"], list):
+                for check in security_data["checks"]:
+                    if isinstance(check, dict):
+                        check_name = check.get("name", "")
+                        check_passed = check.get("passed", None)
+                        check_details = check.get("details", "")
+                        
+                        checks.append({
+                            "name": check_name,
+                            "passed": check_passed,
+                            "details": check_details
+                        })
+                        
+                        if check_passed is False:
+                            issues_found += 1
+                            rejection_reasons.append(check_name)
+            
+            # Extract key security indicators
+            contract_verified = security_data.get("contractVerified", True)
+            liquidity_locked = security_data.get("liquidityLocked", True)
+            is_honeypot = security_data.get("isHoneypot", False)
+            owner_balance_percent = security_data.get("ownerBalancePercent", 0)
+            has_mint_function = security_data.get("hasMintFunction", False)
+            is_blacklisted = security_data.get("isBlacklisted", False)
+            
+            # Calculate risk factors that aren't directly provided
+            if owner_balance_percent > 50:
+                issues_found += 1
+                rejection_reasons.append("Owner holds >50% of supply")
+                
+            if has_mint_function:
+                issues_found += 1
+                rejection_reasons.append("Token has mint function")
+                
+            if is_blacklisted:
+                issues_found += 1
+                rejection_reasons.append("Token is blacklisted")
+                
+            # Determine pass/fail status (pass if risk level <= 3)
+            passed = risk_level <= 3 and not is_honeypot and not is_blacklisted
+            
+            # Return normalized security data
+            return {
+                "passed": passed,
+                "risk_level": risk_level,
+                "risk_score": risk_score,
+                "issues_found": issues_found,
+                "contract_verified": contract_verified,
+                "is_honeypot": is_honeypot,
+                "is_blacklisted": is_blacklisted,
+                "liquidity_locked": liquidity_locked,
+                "has_mint_function": has_mint_function,
+                "owner_balance_percent": owner_balance_percent,
+                "checks": checks,
+                "rejection_reason": " & ".join(rejection_reasons) if rejection_reasons else None
+            }
+            
+        except Exception as e:
+            logger.error(f"Error normalizing security data: {e}")
+            
+            # Return a default conservative result
+            return {
+                "passed": False,
+                "risk_level": 4,
+                "risk_score": 70,
+                "issues_found": 1,
+                "contract_verified": None,
+                "is_honeypot": None,
+                "is_blacklisted": None,
+                "liquidity_locked": None,
+                "has_mint_function": None,
+                "owner_balance_percent": None,
+                "checks": [],
+                "rejection_reason": "Error processing security data"
+            }
+        
     async def check_token_safety(self, token_address: str) -> Dict:
         """
         Check token safety using various signals
@@ -538,18 +794,79 @@ class EnhancedBirdEyeClient:
         - Safety check results
         """
         try:
+            # Try BirdEye direct security endpoint first
+            for base_url in self.base_urls:
+                url = f"{base_url}/public/tokenSecurity"
+                params = {"address": token_address}
+                
+                try:
+                    # Use API cache with longer TTL for safety checks
+                    success, data = await rate_limited_request(
+                        api_name=API_NAME,
+                        url=url,
+                        method="GET",
+                        headers={"X-API-KEY": self.api_key},
+                        params=params,
+                        cache_ttl=1800  # 30 minutes
+                    )
+                    
+                    if success and isinstance(data, dict) and data.get("success", False) and "data" in data:
+                        # Use the official security data
+                        security_data = data["data"]
+                        if isinstance(security_data, dict):
+                            result = self._normalize_security_data(security_data)
+                            logger.info(f"Got official security data for {token_address}")
+                            return result
+                    
+                except Exception as e:
+                    logger.error(f"Error in direct security check: {e}")
+            
+            # Fall back to analyzing token details if security endpoint failed
+            logger.info(f"No official security data found, using token details for {token_address}")
+            
             # Get token details first
             token_details = await self.get_token_details(token_address)
             
             if not token_details:
                 logger.warning(f"No token details found for safety check: {token_address}")
-                return {
-                    "passed": False,
-                    "risk_level": 5,
-                    "risk_score": 80,
-                    "issues_found": 1,
-                    "rejection_reason": "Token not found in BirdEye API"
-                }
+                
+                # Try to get token details from alternative sources
+                try:
+                    # Check if DexScreener fallback is available
+                    try:
+                        from enhanced_dexscreener_discovery import get_token_details as dexscreener_get_details
+                        
+                        alt_details = await dexscreener_get_details(token_address)
+                        if alt_details:
+                            logger.info(f"Using DexScreener data for token safety check: {token_address}")
+                            token_details = {
+                                "market_cap": alt_details.get("marketCap", 0),
+                                "liquidity": alt_details.get("liquidity", 0),
+                                "volume_24h": alt_details.get("volume24h", 0),
+                                "holders": 0,  # DexScreener doesn't provide holder count
+                                "mint_authority": None,  # DexScreener doesn't provide mint authority
+                                "freeze_authority": None  # DexScreener doesn't provide freeze authority
+                            }
+                    except ImportError:
+                        logger.warning("DexScreener details fallback not available")
+                except Exception as e:
+                    logger.error(f"Error getting alternative token details: {e}")
+                
+                # If still no details, return a conservative safety check
+                if not token_details:
+                    return {
+                        "token_address": token_address,
+                        "passed": False,
+                        "risk_level": 4,
+                        "risk_score": 70,
+                        "issues_found": 1,
+                        "is_honeypot": False,  # We don't actually detect honeypots
+                        "liquidity_locked": None,  # Unknown
+                        "contract_verified": None,  # Unknown
+                        "has_many_holders": None,  # Unknown
+                        "ownership_renounced": None,  # Unknown 
+                        "rejection_reason": "Could not retrieve token data from any source"
+                    }
                 
             # Extract relevant safety signals
             market_cap = token_details.get("market_cap", 0)
@@ -579,19 +896,19 @@ class EnhancedBirdEyeClient:
                 rejection_reasons.append("Market cap too low")
                 
             # Mint authority check
-            if not is_mint_revoked:
+            if is_mint_revoked is False:  # Explicitly False, not None
                 risk_score += 25
                 issues_found += 1
                 rejection_reasons.append("Mint authority not revoked")
                 
             # Freeze authority check
-            if not is_freeze_revoked:
+            if is_freeze_revoked is False:  # Explicitly False, not None
                 risk_score += 15
                 issues_found += 1
                 rejection_reasons.append("Freeze authority not revoked")
                 
             # Holder count check
-            if holder_count < 50:
+            if holder_count > 0 and holder_count < 50:  # Only penalize if we have data
                 risk_score += 10
                 issues_found += 1
                 rejection_reasons.append("Too few holders")
@@ -621,8 +938,8 @@ class EnhancedBirdEyeClient:
                 "is_honeypot": False,  # We don't actually detect honeypots
                 "liquidity_locked": True,  # Assume true as we can't reliably check
                 "contract_verified": True,  # Assume true as we can't reliably check
-                "has_many_holders": holder_count >= 50,
-                "ownership_renounced": is_mint_revoked and is_freeze_revoked,
+                "has_many_holders": None if holder_count == 0 else holder_count >= 50,
+                "ownership_renounced": None if is_mint_revoked is None else is_mint_revoked and is_freeze_revoked,
                 "issues_found": issues_found,
                 "rejection_reason": " & ".join(rejection_reasons) if rejection_reasons else None
             }
@@ -638,6 +955,11 @@ class EnhancedBirdEyeClient:
                 "risk_score": 70,
                 "risk_level": 4,
                 "issues_found": 1,
+                "is_honeypot": False,
+                "liquidity_locked": None,
+                "contract_verified": None,
+                "has_many_holders": None,
+                "ownership_renounced": None,
                 "rejection_reason": f"Error checking token safety: {str(e)}"
             }
             

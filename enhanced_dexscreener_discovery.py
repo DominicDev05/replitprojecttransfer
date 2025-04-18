@@ -28,6 +28,9 @@ SOLANA_CHAIN_ID = "solana"
 MAX_REQUESTS_PER_MINUTE = 60
 REQUEST_DELAY = 60 / MAX_REQUESTS_PER_MINUTE  # seconds between requests
 
+# Request timeout
+DEFAULT_TIMEOUT = 10.0  # seconds
+
 # Cache directory
 CACHE_DIR = "api_cache"
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -405,6 +408,113 @@ async def check_api_connectivity():
     except Exception as e:
         logger.error(f"DexScreener API connection error: {str(e)}")
         return False
+
+async def get_newest_tokens(limit: int = 100, max_age_hours: int = 48) -> List[Dict]:
+    """
+    Get the newest tokens from DexScreener
+    
+    This function is used by other modules for API fallback
+    
+    Parameters:
+    - limit: Maximum number of tokens to return
+    - max_age_hours: Maximum age of tokens in hours
+    
+    Returns:
+    - List of token data
+    """
+    logger.info(f"Discovering newest tokens via DexScreener fallback (limit: {limit}, max age: {max_age_hours}h)")
+    
+    # Use the existing discover_tokens function
+    tokens = await discover_tokens(max_tokens=limit, max_age_hours=max_age_hours)
+    
+    # Map to standardized format for interoperability with other modules
+    standardized_tokens = []
+    for token in tokens:
+        # Skip tokens without address
+        if not token.get("address"):
+            continue
+            
+        standardized_token = {
+            "tokenAddress": token.get("address", ""),
+            "tokenName": token.get("name", ""),
+            "tokenSymbol": token.get("symbol", ""),
+            "priceUsd": token.get("price_usd", 0),
+            "marketCap": token.get("market_cap", 0),
+            "liquidity": token.get("liquidity", 0),
+            "volume24h": token.get("volume_24h", 0),
+            "priceChange24h": token.get("price_change_24h", 0),
+            "pairCreatedAt": token.get("created_at", ""),
+            "sourceChain": "solana"
+        }
+        
+        standardized_tokens.append(standardized_token)
+    
+    logger.info(f"Found {len(standardized_tokens)} newest tokens via DexScreener fallback")
+    return standardized_tokens
+
+async def get_token_details(token_address: str) -> Dict:
+    """
+    Get token details from DexScreener
+    
+    This function is used by other modules for API fallback
+    
+    Parameters:
+    - token_address: Token address to get details for
+    
+    Returns:
+    - Token details dictionary
+    """
+    logger.info(f"Getting token details from DexScreener fallback: {token_address}")
+    
+    try:
+        # Get token data from existing function
+        token_data = await get_token_data(token_address)
+        
+        # If no data found, return empty dict
+        if not token_data:
+            logger.warning(f"No token data found in DexScreener for {token_address}")
+            return {}
+            
+        # Use existing pricing URL to get market data
+        url = f"{DEXSCREENER_BASE_URL}/tokens/{token_address}"
+        
+        # Use aiohttp to make request
+        async with aiohttp.ClientSession() as session:
+            try:
+                async with session.get(url, timeout=DEFAULT_TIMEOUT) as response:
+                    if response.status != 200:
+                        logger.warning(f"DexScreener API error: {response.status}")
+                        return token_data
+                        
+                    # Parse response
+                    data = await response.json()
+                    
+                    # Check if we have pairs data
+                    if not data.get("pairs"):
+                        logger.warning("No pairs data in DexScreener response")
+                        return token_data
+                        
+                    # Get the largest pair by liquidity
+                    best_pair = max(data["pairs"], key=lambda p: p.get("liquidity", {}).get("usd", 0) or 0)
+                    
+                    # Enhance token data with pair info
+                    token_data.update({
+                        "marketCap": best_pair.get("fdv", 0),
+                        "liquidity": best_pair.get("liquidity", {}).get("usd", 0),
+                        "volume24h": best_pair.get("volume", {}).get("h24", 0),
+                        "priceUsd": best_pair.get("priceUsd", 0),
+                        "priceChange24h": best_pair.get("priceChange", {}).get("h24", 0)
+                    })
+                    
+                    return token_data
+                    
+            except Exception as e:
+                logger.error(f"Error getting token details from DexScreener: {e}")
+                return token_data
+                
+    except Exception as e:
+        logger.error(f"Error in get_token_details: {e}")
+        return {}
 
 if __name__ == "__main__":
     # Check API connectivity
