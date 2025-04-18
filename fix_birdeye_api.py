@@ -21,8 +21,10 @@ logger = logging.getLogger("birdeye_fix")
 # Load environment variables
 dotenv.load_dotenv()
 
-# API keys
-BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
+# API keys - we have two different BirdEye keys to try
+BIRDEYE_API_KEY1 = "5c7065736ea347cc930b7e5918384782"  # From .env line 14
+BIRDEYE_API_KEY2 = "92bffd0284fa49a183d9fbabcaa71b83"  # From .env line 28 and .env.birdeye
+BIRDEYE_API_KEYS = [BIRDEYE_API_KEY1, BIRDEYE_API_KEY2]
 
 # Test token
 TEST_TOKEN_ADDRESS = "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE"  # BRRR token
@@ -30,16 +32,13 @@ TEST_TOKEN_ADDRESS = "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE"  # BRRR toke
 def test_birdeye_endpoints():
     """Test different BirdEye API endpoints to find a working configuration"""
     
-    if not BIRDEYE_API_KEY:
-        logger.error("BirdEye API key not set")
-        return None
-    
     # Test variations of the API
     base_urls = [
         "https://public-api.birdeye.so",
         "https://api.birdeye.so", 
         "https://public-api.birdeye.so/public",
-        "https://pro-api.birdeye.so"
+        "https://pro-api.birdeye.so",
+        "https://api.birdeye.io"  # Try alternative domain
     ]
     
     endpoints = [
@@ -48,34 +47,42 @@ def test_birdeye_endpoints():
         "/token_list",
         "/tokens",
         "/defi/tokens",
-        "/recently_added"
-    ]
-    
-    headers_variations = [
-        {"X-API-KEY": BIRDEYE_API_KEY},
-        {"x-api-key": BIRDEYE_API_KEY},
-        {"x-api-token": BIRDEYE_API_KEY},
-        {"apikey": BIRDEYE_API_KEY},
-        {"api_key": BIRDEYE_API_KEY},
-        {"Authorization": f"Bearer {BIRDEYE_API_KEY}"}
+        "/recently_added",
+        "/v1/token/list",  # Try additional endpoint variations
+        "/v2/token/list",
+        "/tokens/list",
+        "/markets/tokens"
     ]
     
     working_config = None
     
-    # Try different combinations
-    for base_url in base_urls:
-        for endpoint in endpoints:
-            for headers in headers_variations:
-                try:
-                    url = f"{base_url}{endpoint}"
-                    logger.info(f"Trying: {url} with headers {headers}")
-                    
-                    response = requests.get(
-                        url,
-                        params={"offset": 0, "limit": 10},
-                        headers=headers,
-                        timeout=10
-                    )
+    # Try all API keys
+    for api_key in BIRDEYE_API_KEYS:
+        logger.info(f"Trying with API key: {api_key[:5]}...{api_key[-5:]}")
+        
+        headers_variations = [
+            {"X-API-KEY": api_key},
+            {"x-api-key": api_key},
+            {"x-api-token": api_key},
+            {"apikey": api_key},
+            {"api_key": api_key},
+            {"Authorization": f"Bearer {api_key}"}
+        ]
+        
+        # Try different combinations with this API key
+        for base_url in base_urls:
+            for endpoint in endpoints:
+                for headers in headers_variations:
+                    try:
+                        url = f"{base_url}{endpoint}"
+                        logger.info(f"Trying: {url} with headers {headers}")
+                        
+                        response = requests.get(
+                            url,
+                            params={"offset": 0, "limit": 10},
+                            headers=headers,
+                            timeout=10
+                        )
                     
                     # Check if response is valid
                     if response.status_code == 200:
@@ -100,32 +107,45 @@ def test_birdeye_endpoints():
         f"https://public-api.birdeye.so/public/tokenInfo?address={TEST_TOKEN_ADDRESS}",
         f"https://api.birdeye.so/public/tokenInfo?address={TEST_TOKEN_ADDRESS}",
         f"https://public-api.birdeye.so/defi/token_info?address={TEST_TOKEN_ADDRESS}",
-        f"https://api.birdeye.so/defi/token_info?address={TEST_TOKEN_ADDRESS}"
+        f"https://api.birdeye.so/defi/token_info?address={TEST_TOKEN_ADDRESS}",
+        f"https://api.birdeye.io/token?address={TEST_TOKEN_ADDRESS}",
+        f"https://public-api.birdeye.so/token?address={TEST_TOKEN_ADDRESS}"
     ]
     
-    for token_url in token_urls:
-        for headers in headers_variations:
-            try:
-                logger.info(f"Trying token URL: {token_url} with headers {headers}")
-                response = requests.get(token_url, headers=headers, timeout=10)
-                
-                if response.status_code == 200:
-                    try:
-                        data = response.json()
-                        if data:
-                            logger.info(f"Success! Found working token info configuration: {token_url} with {headers}")
-                            print(f"Response sample: {str(data)[:100]}...")
-                            base_url, path = token_url.split("?")[0].rsplit("/", 1)
-                            working_config = {
-                                "base_url": base_url,
-                                "endpoint": f"/{path}",
-                                "headers": headers
-                            }
-                            return working_config
-                    except Exception as e:
-                        logger.warning(f"Error parsing token response: {str(e)}")
-            except Exception as e:
-                logger.warning(f"Error with token URL {token_url}: {str(e)}")
+    # Try both API keys for token info endpoints
+    for api_key in BIRDEYE_API_KEYS:
+        headers_variations = [
+            {"X-API-KEY": api_key},
+            {"x-api-key": api_key},
+            {"x-api-token": api_key},
+            {"apikey": api_key},
+            {"api_key": api_key},
+            {"Authorization": f"Bearer {api_key}"}
+        ]
+        
+        for token_url in token_urls:
+            for headers in headers_variations:
+                try:
+                    logger.info(f"Trying token URL: {token_url} with headers {headers}")
+                    response = requests.get(token_url, headers=headers, timeout=10)
+                    
+                    if response.status_code == 200:
+                        try:
+                            data = response.json()
+                            if data:
+                                logger.info(f"Success! Found working token info configuration: {token_url} with {headers}")
+                                print(f"Response sample: {str(data)[:100]}...")
+                                base_url, path = token_url.split("?")[0].rsplit("/", 1)
+                                working_config = {
+                                    "base_url": base_url,
+                                    "endpoint": f"/{path}",
+                                    "headers": headers
+                                }
+                                return working_config
+                        except Exception as e:
+                            logger.warning(f"Error parsing token response: {str(e)}")
+                except Exception as e:
+                    logger.warning(f"Error with token URL {token_url}: {str(e)}")
     
     logger.warning("All BirdEye API tests failed")
     return None
