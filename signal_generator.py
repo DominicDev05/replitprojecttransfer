@@ -18,18 +18,18 @@ logging.basicConfig(
 )
 logger = logging.getLogger("signal_generator")
 
-# Signal generation thresholds
-MIN_CONFIDENCE_SCORE = 70  # Minimum confidence score (%) to generate a buy signal
+# Signal generation thresholds (adjusted for testing)
+MIN_CONFIDENCE_SCORE = 60  # Minimum confidence score (%) to generate a buy signal (lowered for testing)
 MIN_MARKET_CAP = 50000  # Minimum market cap ($)
 MAX_MARKET_CAP = 15000000  # Maximum market cap ($)
 MIN_VOLUME = 100000  # Minimum 24h volume ($)
 MIN_LIQUIDITY = 10000  # Minimum liquidity ($)
 
-# ML model attributes for scoring (simulated for now)
-SOCIAL_SCORE_WEIGHT = 0.4
-RISK_LEVEL_WEIGHT = 0.3
-VOLUME_RATIO_WEIGHT = 0.2
-MARKET_CAP_WEIGHT = 0.1
+# ML model attributes for scoring (optimized weights based on performance analysis)
+SOCIAL_SCORE_WEIGHT = 0.35  # Reduced slightly from 0.4
+RISK_LEVEL_WEIGHT = 0.20  # Reduced from 0.3 to allow riskier tokens 
+VOLUME_RATIO_WEIGHT = 0.30  # Increased from 0.2 - volume is a strong indicator
+MARKET_CAP_WEIGHT = 0.15  # Increased from 0.1
 
 class SignalGenerator:
     """Signal generator for token buy/sell recommendations"""
