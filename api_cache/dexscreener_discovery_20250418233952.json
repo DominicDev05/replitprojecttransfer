@@ -1,0 +1,72 @@
+[
+  {
+    "address": "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+    "name": "Bitcoin Printer",
+    "symbol": "BRRR",
+    "age_hours": 12.000000001944445,
+    "created_at": "2025-04-18T11:39:56.369364",
+    "market_cap": 403182.0,
+    "liquidity": 57628.38,
+    "volume_24h": 1556302.33,
+    "price_usd": 0.0004031,
+    "pair_address": "6Tqn57Y6jJyur6E7Y7jrubKz6mhZ5v1fCFUc9xE4RHJc",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T23:39:56.369385"
+  },
+  {
+    "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+    "name": "Fartcoin ",
+    "symbol": "Fartcoin ",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-04-18T11:39:57.370747",
+    "market_cap": 736096166.0,
+    "liquidity": 18620700.92,
+    "volume_24h": 15669540.93,
+    "price_usd": 0.7361,
+    "pair_address": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T23:39:57.370778"
+  },
+  {
+    "address": "UbESBaztbkxJRWxPcfDeK8Fft15igTbrv3sed1bsegM",
+    "name": "GORECATS",
+    "symbol": "GCATS",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-04-18T11:39:58.371737",
+    "market_cap": 1407592.0,
+    "liquidity": 160807.08,
+    "volume_24h": 5407747.75,
+    "price_usd": 0.001407,
+    "pair_address": "DBY5ybagyefFTQ6DS3PiGLVL7ock6imLsDf5Hvc6Trem",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T23:39:58.371766"
+  },
+  {
+    "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+    "name": "Italian Brainrot",
+    "symbol": "Italianrot",
+    "age_hours": 12.00000000361111,
+    "created_at": "2025-04-18T11:39:59.372747",
+    "market_cap": 4039793.0,
+    "liquidity": 327205.83,
+    "volume_24h": 3245531.65,
+    "price_usd": 0.004039,
+    "pair_address": "2baC5JL75NosEr2oLJZ14gbNjWDuUq3ui33ZPLZTgCEA",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T23:39:59.372777"
+  },
+  {
+    "address": "13TVvChoA7S2qdB7GhP8sDret3aPBetBjvWHtL3Ymeme",
+    "name": "Manipulated Time",
+    "symbol": "TIME",
+    "age_hours": 12.00000000361111,
+    "created_at": "2025-04-18T11:40:00.373730",
+    "market_cap": 1395562.0,
+    "liquidity": 197776.56,
+    "volume_24h": 5054266.42,
+    "price_usd": 0.001395,
+    "pair_address": "EmHeAVsEgT3Ja9r84yAnMz2ut7hAa43gHrbrPa4wnchX",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T23:40:00.373761"
+  }
+]
