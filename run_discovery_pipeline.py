@@ -28,6 +28,7 @@ logger = logging.getLogger("discovery_pipeline")
 from enhanced_dexscreener_discovery import discover_tokens
 from token_filter import filter_tokens
 from security_verification import verify_batch_tokens
+from social_verification import verify_batch_social_signals
 
 # Create directories
 os.makedirs("data", exist_ok=True)
