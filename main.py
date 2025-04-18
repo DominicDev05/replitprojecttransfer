@@ -211,6 +211,11 @@ def pipeline_test():
     """Show the pipeline test dashboard with hourly metrics"""
     return render_template('pipeline_test.html')
 
+@app.route('/realtime-test')
+def realtime_test():
+    """Show the real-time pipeline test dashboard"""
+    return render_template('realtime_test.html')
+
 @app.route('/api/pipeline/start', methods=['POST'])
 def start_pipeline():
     """Start the pipeline"""
@@ -515,6 +520,73 @@ def get_api_health():
             'dexscreener': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
             'jupiter': {'status': 'unknown', 'consecutive_failures': 0, 'endpoints': {}, 'last_check': None},
             'history': []
+        })
+
+@app.route('/api/pipeline-test-summary')
+def get_pipeline_test_summary():
+    """Get the pipeline test summary from the summary file"""
+    try:
+        with open('pipeline_summary.txt', 'r') as f:
+            summary = f.read()
+        
+        # Parse the summary file to extract structured data
+        summary_data = {
+            'raw_text': summary,
+            'status': 'unknown',
+            'metrics': {}
+        }
+        
+        # Check if test is running
+        if 'Pipeline test is still running' in summary:
+            summary_data['status'] = 'running'
+        elif 'Pipeline test has completed' in summary:
+            summary_data['status'] = 'completed'
+        
+        # Extract token discovery count
+        import re
+        token_match = re.search(r'Found (\d+) unique pairs', summary)
+        if token_match:
+            summary_data['metrics']['tokens_discovered'] = int(token_match.group(1))
+        
+        # Extract pipeline metrics
+        metrics_match = re.search(r'Tokens discovered:\s+(\d+)', summary)
+        if metrics_match:
+            summary_data['metrics']['total_tokens'] = int(metrics_match.group(1))
+            
+        filtered_match = re.search(r'Tokens after filtering:\s+(\d+)', summary)
+        if filtered_match:
+            summary_data['metrics']['filtered_tokens'] = int(filtered_match.group(1))
+            
+        security_match = re.search(r'Tokens passed security:\s+(\d+)', summary)
+        if security_match:
+            summary_data['metrics']['security_verified'] = int(security_match.group(1))
+            
+        social_match = re.search(r'Tokens social verified:\s+(\d+)', summary)
+        if social_match:
+            summary_data['metrics']['social_verified'] = int(social_match.group(1))
+            
+        signals_match = re.search(r'Signals generated:\s+(\d+)', summary)
+        if signals_match:
+            summary_data['metrics']['signals'] = int(signals_match.group(1))
+        
+        # Extract last update time
+        time_match = re.search(r'Generated at: (.+)', summary)
+        if time_match:
+            summary_data['last_update'] = time_match.group(1)
+        
+        return jsonify(summary_data)
+    except FileNotFoundError:
+        return jsonify({
+            'status': 'not_started',
+            'raw_text': 'Pipeline test has not been started or summary file not found.',
+            'metrics': {}
+        })
+    except Exception as e:
+        logger.error(f"Error reading pipeline test summary: {e}")
+        return jsonify({
+            'status': 'error',
+            'raw_text': f'Error reading pipeline test summary: {str(e)}',
+            'metrics': {}
         })
 
 @app.route('/api/discovery_runs')
