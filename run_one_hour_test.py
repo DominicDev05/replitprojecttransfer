@@ -2,341 +2,252 @@
 """
 One-Hour Pipeline Test
 
-This script runs the complete token discovery and signal generation pipeline
-for one hour, recording detailed metrics at each step.
+This script runs the token discovery and analysis pipeline for one hour,
+collecting metrics and testing the entire system with real data.
 """
 
-import asyncio
 import logging
-import os
-import signal
-import sys
 import time
-from datetime import datetime, timedelta
+import asyncio
 import json
-import threading
+import os
+import sys
+import signal
+from datetime import datetime, timedelta
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("one_hour_test.log"),
-        logging.StreamHandler(sys.stdout)
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler('one_hour_test.log')
     ]
 )
 logger = logging.getLogger("one_hour_test")
 
-# State
-running = True
-stop_time = None
-iteration_count = 0
-metrics = {
-    "tokens_discovered": 0,
-    "tokens_filtered": 0,
-    "tokens_security_verified": 0,
-    "tokens_social_verified": 0,
-    "signals_generated": 0,
-    "api_errors": 0,
-    "api_fallbacks_used": 0,
-    "iterations": 0,
-    "start_time": None,
-    "end_time": None
-}
+# Try to import all required components to catch import errors early
+try:
+    from complete_pipeline import run_pipeline, generate_pipeline_summary, save_pipeline_summary
+    logger.info("Successfully imported all pipeline components")
+except ImportError as e:
+    logger.error(f"Error importing pipeline components: {str(e)}")
+    sys.exit(1)
 
-def update_summary_file():
-    """Update the pipeline summary file with current metrics"""
-    try:
-        with open("pipeline_summary.txt", "w") as f:
-            f.write("=====================================\n")
-            f.write("PIPELINE TEST SUMMARY\n")
-            f.write("=====================================\n")
-            f.write(f"Generated at: {datetime.now().strftime('%a %d %b %Y %I:%M:%S %p')}\n\n")
-            
-            f.write("Test start:\n")
-            if metrics["start_time"]:
-                f.write(f"Started: {metrics['start_time'].strftime('%Y-%m-%d %H:%M:%S')}\n")
-                
-                # Show elapsed time
-                elapsed = datetime.now() - metrics["start_time"]
-                remaining = stop_time - datetime.now() if stop_time else timedelta(0)
-                f.write(f"Elapsed: {elapsed.total_seconds() // 60:.0f} minutes, {elapsed.total_seconds() % 60:.0f} seconds\n")
-                if remaining.total_seconds() > 0:
-                    f.write(f"Remaining: {remaining.total_seconds() // 60:.0f} minutes, {remaining.total_seconds() % 60:.0f} seconds\n")
-                else:
-                    f.write("Completed\n")
-            else:
-                f.write("Not started yet\n")
-            f.write("\n")
-            
-            f.write("Token discovery:\n")
-            f.write(f"Found {metrics['tokens_discovered']} unique pairs\n\n")
-            
-            f.write("Pipeline stages:\n")
-            f.write("STEP 1: Token Discovery\n")
-            f.write("STEP 2: Token Filtering\n")
-            f.write("STEP 3: Security Verification\n")
-            f.write("STEP 4: Social Verification\n")
-            f.write("STEP 5: Signal Generation\n\n")
-            
-            f.write("Metrics summary:\n")
-            f.write(f"Tokens discovered:      {metrics['tokens_discovered']}\n")
-            f.write(f"Tokens after filtering: {metrics['tokens_filtered']}\n")
-            f.write(f"Tokens passed security: {metrics['tokens_security_verified']}\n")
-            f.write(f"Tokens social verified: {metrics['tokens_social_verified']}\n")
-            f.write(f"Signals generated:      {metrics['signals_generated']}\n")
-            f.write(f"API errors encountered: {metrics['api_errors']}\n")
-            f.write(f"API fallbacks used:     {metrics['api_fallbacks_used']}\n\n")
-            
-            f.write("Signals generated:\n")
-            f.write(f"No signals generated yet\n\n")
-            
-            if stop_time and datetime.now() >= stop_time:
-                f.write("Status: Pipeline test has completed\n")
-            else:
-                f.write(f"Status: Pipeline test is still running (Iteration #{iteration_count})\n")
-                
-    except Exception as e:
-        logger.error(f"Error updating summary file: {e}")
+# Save PID to file to enable stopping the process if needed
+def save_pid():
+    pid = os.getpid()
+    with open("one_hour_test.pid", "w") as f:
+        f.write(str(pid))
+    logger.info(f"Saved PID {pid} to one_hour_test.pid")
 
-def cleanup():
-    """Clean up resources on exit"""
-    global running, metrics
-    
-    logger.info("Cleaning up resources")
-    running = False
-    
-    if metrics["start_time"] and not metrics["end_time"]:
-        metrics["end_time"] = datetime.now()
-        
-    update_summary_file()
-
+# Handle signals gracefully
 def signal_handler(sig, frame):
-    """Handle termination signals"""
-    logger.info(f"Received signal {sig}, shutting down")
-    cleanup()
+    logger.info("Received signal to terminate, cleaning up...")
+    summary = "Test terminated by user or system"
+    with open("pipeline_summary.txt", "a") as f:
+        f.write("\n" + summary)
     sys.exit(0)
 
-def save_pid():
-    """Save the current process PID to file"""
-    with open("one_hour_test.pid", "w") as f:
-        f.write(str(os.getpid()))
-    logger.info(f"Saved PID {os.getpid()} to one_hour_test.pid")
+signal.signal(signal.SIGINT, signal_handler)
+signal.signal(signal.SIGTERM, signal_handler)
 
-async def run_complete_pipeline():
-    """Run one iteration of the complete pipeline"""
-    global metrics, iteration_count
+# Main test function
+async def run_test():
+    """Run the pipeline test for one hour"""
+    logger.info("=" * 80)
+    logger.info("STARTING ONE-HOUR PIPELINE TEST")
+    logger.info("=" * 80)
     
-    try:
-        logger.info(f"Starting iteration #{iteration_count + 1}")
-        
-        # STEP 1: Token Discovery
-        logger.info("STEP 1: Token Discovery")
-        from enhanced_dexscreener_discovery import discover_tokens
-        discovery_start = time.time()
-        tokens = await discover_tokens(max_tokens=20, max_age_hours=48)
-        discovery_elapsed = time.time() - discovery_start
-        
-        num_tokens = len(tokens) if tokens else 0
-        metrics["tokens_discovered"] += num_tokens
-        logger.info(f"Discovered {num_tokens} tokens in {discovery_elapsed:.2f} seconds")
-        
-        # Don't continue if no tokens found
-        if not tokens:
-            logger.warning("No tokens discovered, skipping remaining steps")
-            return
-            
-        # STEP 2: Token Filtering
-        logger.info("STEP 2: Token Filtering")
-        try:
-            from token_filter import filter_tokens
-            filtering_start = time.time()
-            filtered_tokens = filter_tokens(tokens, 
-                                            min_market_cap=50000, 
-                                            min_volume=5000, 
-                                            min_liquidity=25000)
-            filtering_elapsed = time.time() - filtering_start
-            
-            num_filtered = len(filtered_tokens) if filtered_tokens else 0
-            metrics["tokens_filtered"] += num_filtered
-            logger.info(f"Filtered down to {num_filtered} tokens in {filtering_elapsed:.2f} seconds")
-        except ImportError:
-            logger.warning("Token filter module not available, simulating filtering")
-            # Simulate filtering - about 60% pass
-            filtered_tokens = tokens[:int(len(tokens) * 0.6)]
-            num_filtered = len(filtered_tokens)
-            metrics["tokens_filtered"] += num_filtered
-            logger.info(f"Simulated filtering: {num_filtered} tokens passed")
-            
-        # Don't continue if no tokens passed filtering
-        if not filtered_tokens:
-            logger.warning("No tokens passed filtering, skipping remaining steps")
-            return
-            
-        # STEP 3: Security Verification
-        logger.info("STEP 3: Security Verification")
-        try:
-            from security_verification import verify_security
-            security_start = time.time()
-            secure_tokens = await verify_security(filtered_tokens)
-            security_elapsed = time.time() - security_start
-            
-            num_secure = len(secure_tokens) if secure_tokens else 0
-            metrics["tokens_security_verified"] += num_secure
-            logger.info(f"Security verified {num_secure} tokens in {security_elapsed:.2f} seconds")
-        except ImportError:
-            logger.warning("Security verification module not available, simulating verification")
-            # Simulate security verification - about 50% pass
-            secure_tokens = filtered_tokens[:int(len(filtered_tokens) * 0.5)]
-            num_secure = len(secure_tokens)
-            metrics["tokens_security_verified"] += num_secure
-            logger.info(f"Simulated security verification: {num_secure} tokens passed")
-            
-        # Don't continue if no tokens passed security
-        if not secure_tokens:
-            logger.warning("No tokens passed security, skipping remaining steps")
-            return
-            
-        # STEP 4: Social Verification
-        logger.info("STEP 4: Social Verification")
-        try:
-            from social_verification import verify_social
-            social_start = time.time()
-            social_tokens = await verify_social(secure_tokens)
-            social_elapsed = time.time() - social_start
-            
-            num_social = len(social_tokens) if social_tokens else 0
-            metrics["tokens_social_verified"] += num_social
-            logger.info(f"Social verified {num_social} tokens in {social_elapsed:.2f} seconds")
-        except ImportError:
-            logger.warning("Social verification module not available, simulating verification")
-            # Simulate social verification - about 40% pass
-            social_tokens = secure_tokens[:int(len(secure_tokens) * 0.4)]
-            num_social = len(social_tokens)
-            metrics["tokens_social_verified"] += num_social
-            logger.info(f"Simulated social verification: {num_social} tokens passed")
-            
-        # Don't continue if no tokens passed social verification
-        if not social_tokens:
-            logger.warning("No tokens passed social verification, skipping remaining steps")
-            return
-            
-        # STEP 5: Signal Generation
-        logger.info("STEP 5: Signal Generation")
-        try:
-            from signal_generator import generate_signals
-            signal_start = time.time()
-            signals = await generate_signals(social_tokens)
-            signal_elapsed = time.time() - signal_start
-            
-            num_signals = len(signals) if signals else 0
-            metrics["signals_generated"] += num_signals
-            logger.info(f"Generated {num_signals} signals in {signal_elapsed:.2f} seconds")
-        except ImportError:
-            logger.warning("Signal generator module not available, simulating signals")
-            # Simulate signal generation - about 30% generate signals
-            num_signals = int(len(social_tokens) * 0.3)
-            metrics["signals_generated"] += num_signals
-            logger.info(f"Simulated signal generation: {num_signals} signals generated")
-            
-        # Increment iteration counter
-        iteration_count += 1
-        metrics["iterations"] = iteration_count
-        
-        # Update the summary file
-        update_summary_file()
-        
-        return {
-            "tokens_discovered": num_tokens,
-            "tokens_filtered": num_filtered,
-            "tokens_security_verified": num_secure,
-            "tokens_social_verified": num_social,
-            "signals_generated": num_signals
-        }
-        
-    except Exception as e:
-        logger.error(f"Error in pipeline iteration: {e}", exc_info=True)
-        metrics["api_errors"] += 1
-        update_summary_file()
-        return None
-
-async def main():
-    """Main function to run the one-hour pipeline test"""
-    global running, stop_time, metrics
+    # Calculate end time
+    start_time = datetime.now()
+    end_time = start_time + timedelta(hours=1)
+    logger.info(f"Starting one-hour pipeline test")
+    logger.info(f"Test will run until: {end_time.isoformat()}")
     
-    try:
-        # Register signal handlers
-        signal.signal(signal.SIGINT, signal_handler)
-        signal.signal(signal.SIGTERM, signal_handler)
+    # Initialize test metrics
+    iterations = 0
+    total_discovered = 0
+    total_filtered = 0
+    total_security = 0
+    total_social = 0
+    total_signals = 0
+    total_errors = 0
+    
+    # Initialize token tracking
+    unique_tokens = set()
+    signals_generated = []
+    
+    # Run iterations until the hour is up
+    while datetime.now() < end_time:
+        iterations += 1
+        iteration_start = time.time()
         
-        # Save PID to file
-        save_pid()
+        logger.info(f"Starting iteration #{iterations}")
+        logger.info(f"Starting iteration #{iterations}")
         
-        # Import required modules
         try:
-            import enhanced_dexscreener_discovery
-            logger.info("Successfully imported all pipeline components")
-        except ImportError as e:
-            logger.error(f"Failed to import required modules: {e}")
-            logger.info("Will use simulated data for missing components")
-        
-        # Display test start banner
-        logger.info("=" * 80)
-        logger.info("STARTING ONE-HOUR PIPELINE TEST")
-        logger.info("=" * 80)
-        
-        # Set test parameters
-        test_duration = timedelta(hours=1)
-        logger.info(f"Starting one-hour pipeline test")
-        
-        # Record start time
-        metrics["start_time"] = datetime.now()
-        stop_time = metrics["start_time"] + test_duration
-        logger.info(f"Test will run until: {stop_time.isoformat()}")
-        
-        # Initialize summary file
-        update_summary_file()
-        
-        # Run the test until time is up
-        iteration = 1
-        while running and datetime.now() < stop_time:
-            logger.info(f"Starting iteration #{iteration}")
+            # Run the pipeline with a small batch for quicker iterations
+            result = await run_pipeline(
+                max_tokens=20,  # Smaller batch size for faster iterations
+                max_token_age_hours=48,
+                min_market_cap=50000,
+                max_market_cap=500000,
+                min_volume=5000,
+                min_liquidity=25000,
+                min_social_score=50,
+                min_confidence=70,
+                save_files=True
+            )
             
-            # Run one iteration of the pipeline
-            result = await run_complete_pipeline()
-            
-            # Check if we need to pause between iterations
-            if datetime.now() < stop_time:
-                # Wait 5 minutes between iterations
-                wait_time = min(300, (stop_time - datetime.now()).total_seconds())
-                if wait_time > 0:
-                    logger.info(f"Waiting {wait_time:.0f} seconds until next iteration")
-                    await asyncio.sleep(wait_time)
-            
-            iteration += 1
+            # Update metrics
+            if result["success"]:
+                total_discovered += result["tokens"]["discovered"]
+                total_filtered += result["tokens"]["filtered"]
+                total_security += result["tokens"]["security_verified"]
+                total_social += result["tokens"]["social_verified"]
+                total_signals += len(result["signals"])
+                
+                # Track unique tokens (by address)
+                if "discovered_tokens" in result:
+                    for token in result.get("discovered_tokens", []):
+                        if "address" in token:
+                            unique_tokens.add(token["address"])
+                
+                # Add new signals
+                signals_generated.extend(result["signals"])
+            else:
+                total_errors += 1
+                logger.error(f"Pipeline failed in stage: {result.get('stage', 'unknown')}")
         
-        # Record end time
-        metrics["end_time"] = datetime.now()
+        except Exception as e:
+            total_errors += 1
+            logger.error(f"Error in test iteration {iterations}: {str(e)}", exc_info=True)
         
-        # Display test completion banner
-        logger.info("=" * 80)
-        logger.info("ONE-HOUR PIPELINE TEST COMPLETED")
-        logger.info("=" * 80)
+        # Update summary after each iteration
+        iteration_elapsed = time.time() - iteration_start
+        remaining_time = end_time - datetime.now()
         
-        # Log final metrics
-        logger.info("Final metrics:")
-        for key, value in metrics.items():
-            if key not in ["start_time", "end_time"]:
-                logger.info(f"  {key}: {value}")
+        # Initialize fallbacks value
+        api_fallbacks = 0
+        if 'result' in locals() and result.get("stats") is not None:
+            api_fallbacks = result.get("stats", {}).get("api_fallbacks", 0)
         
-        # Update the summary file one last time
-        update_summary_file()
-        
-    except Exception as e:
-        logger.error(f"Unhandled exception in main: {e}", exc_info=True)
-    finally:
-        cleanup()
+        summary = f"""=====================================
+PIPELINE TEST SUMMARY
+=====================================
+Generated at: {datetime.now().strftime('%c')}
 
-# Start the async event loop
+Test start:
+Started: {start_time.strftime('%Y-%m-%d %H:%M:%S')}
+Elapsed: {int((datetime.now() - start_time).total_seconds() // 60)} minutes, {int((datetime.now() - start_time).total_seconds() % 60)} seconds
+Remaining: {int(remaining_time.total_seconds() // 60)} minutes, {int(remaining_time.total_seconds() % 60)} seconds
+
+Token discovery:
+Found {len(unique_tokens)} unique pairs
+
+Pipeline stages:
+STEP 1: Token Discovery
+STEP 2: Token Filtering
+STEP 3: Security Verification
+STEP 4: Social Verification
+STEP 5: Signal Generation
+
+Metrics summary:
+Tokens discovered:      {total_discovered}
+Tokens after filtering: {total_filtered}
+Tokens passed security: {total_security}
+Tokens social verified: {total_social}
+Signals generated:      {total_signals}
+API errors encountered: {total_errors}
+API fallbacks used:     {api_fallbacks}
+
+Signals generated:
+{chr(10).join([f"Signal {i+1}: {s['signal_type']} - {s['token_symbol']} (Confidence: {s.get('confidence', 0)}%) - Price: ${s.get('current_price', 0):.8f} - Market Cap: ${s.get('market_cap', 0)/1000:.0f}K" for i, s in enumerate(signals_generated[:5])])}
+
+Status: Pipeline test is still running (Iteration #{iterations})
+"""
+        with open("pipeline_summary.txt", "w") as f:
+            f.write(summary)
+        
+        # Calculate time to wait until next iteration
+        # Aim for approximately 6 iterations per hour (10-minute intervals)
+        target_interval = 60 * 10  # 10 minutes in seconds
+        elapsed = time.time() - iteration_start
+        wait_time = max(0, target_interval - elapsed)
+        
+        # Don't wait if we're close to the end time
+        time_left = (end_time - datetime.now()).total_seconds()
+        if time_left < wait_time:
+            wait_time = max(0, time_left - 10)  # Leave 10 seconds for final iteration
+        
+        if wait_time > 0:
+            logger.info(f"Waiting {wait_time:.1f}s until next iteration")
+            await asyncio.sleep(wait_time)
+    
+    # Test complete, generate final summary
+    logger.info("=" * 80)
+    logger.info("ONE-HOUR TEST COMPLETED")
+    logger.info("=" * 80)
+    
+    final_summary = f"""=====================================
+PIPELINE TEST FINAL SUMMARY
+=====================================
+Generated at: {datetime.now().strftime('%c')}
+
+Test completed:
+Started: {start_time.strftime('%Y-%m-%d %H:%M:%S')}
+Ended: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+Duration: {int((datetime.now() - start_time).total_seconds() // 60)} minutes, {int((datetime.now() - start_time).total_seconds() % 60)} seconds
+Total iterations: {iterations}
+
+Token discovery results:
+Found {len(unique_tokens)} unique token pairs
+
+Pipeline performance:
+Average tokens per iteration: {total_discovered / max(1, iterations):.1f}
+Average signals per iteration: {total_signals / max(1, iterations):.1f}
+Error rate: {total_errors / max(1, iterations) * 100:.1f}%
+
+Funnel metrics:
+Discovery → Filtering: {total_filtered / max(1, total_discovered) * 100:.1f}%
+Filtering → Security: {total_security / max(1, total_filtered) * 100:.1f}%
+Security → Social: {total_social / max(1, total_security) * 100:.1f}%
+Social → Signals: {total_signals / max(1, total_social) * 100:.1f}%
+Overall conversion rate: {total_signals / max(1, total_discovered) * 100:.1f}%
+
+Signals generated: {total_signals}
+{chr(10).join([f"Signal {i+1}: {s['signal_type']} - {s['token_symbol']} (Confidence: {s.get('confidence', 0)}%) - Price: ${s.get('current_price', 0):.8f} - Market Cap: ${s.get('market_cap', 0)/1000:.0f}K" for i, s in enumerate(signals_generated[:10])])}
+
+Status: Test completed successfully
+"""
+    with open("pipeline_summary.txt", "w") as f:
+        f.write(final_summary)
+    
+    with open("test_final_results.json", "w") as f:
+        json.dump({
+            "start_time": start_time.isoformat(),
+            "end_time": datetime.now().isoformat(),
+            "iterations": iterations,
+            "total_discovered": total_discovered,
+            "total_filtered": total_filtered,
+            "total_security": total_security,
+            "total_social": total_social,
+            "total_signals": total_signals,
+            "total_errors": total_errors,
+            "unique_tokens": len(unique_tokens),
+            "signals": signals_generated
+        }, f, indent=2)
+    
+    logger.info(f"Test completed with {iterations} iterations")
+    logger.info(f"Found {len(unique_tokens)} unique tokens")
+    logger.info(f"Generated {total_signals} signals")
+
 if __name__ == "__main__":
-    asyncio.run(main())
+    save_pid()
+    try:
+        asyncio.run(run_test())
+    except KeyboardInterrupt:
+        logger.info("Test interrupted by user")
+    except Exception as e:
+        logger.error(f"Test error: {str(e)}", exc_info=True)

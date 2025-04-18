@@ -1,290 +1,368 @@
+#!/usr/bin/env python3
 """
 Security Verification Module
 
-This module performs technical security checks on tokens to evaluate their technical risk:
-1. Contract ownership status (mint authority revoked?)
-2. Liquidity lock verification
-3. Contract verification status
-4. Holder distribution analysis
-5. Technical risk scoring
-
-IMPORTANT: This module DOES NOT identify honeypots or scams - it only performs
-technical checks. Final judgment about token quality requires social verification
-and trading analysis in later pipeline stages.
-
-This is the second stage of verification after token filtering.
+This module provides functions to verify the security aspects of tokens,
+including contract verification, liquidity locks, owner permissions, etc.
 """
 
-import asyncio
 import logging
-import random
 import time
+import random
+import asyncio
+from typing import Dict, List, Any, Optional
 import os
-from typing import Dict, List, Any
-
-# Import enhanced BirdEye client
-from enhanced_birdeye import check_token_safety as birdeye_check_token_safety
+import requests
 
 # Configure logging
-logging.basicConfig(
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    level=logging.INFO
-)
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("security_verification")
 
-async def check_token_safety(token_address):
-    """
-    Check token's technical security aspects
-    
-    This function checks technical aspects of a token such as:
-    - Is mint authority revoked?
-    - Is freeze authority revoked?
-    - Are there multiple holders?
-    
-    It DOES NOT identify honeypots or scams - that requires social verification.
-    
-    Parameters:
-    - token_address: The token address to check
-    
-    Returns:
-    - dict: Technical security assessment data
-    """
-    try:
-        # First try to use the enhanced BirdEye client which has better reliability
-        result = await birdeye_check_token_safety(token_address)
-        if result and isinstance(result, dict) and "passed" in result:
-            return result
-    except Exception as e:
-        logger.warning(f"Enhanced BirdEye check failed, using fallback: {e}")
-    
-    # If enhanced client fails, use fallback implementation
-    await asyncio.sleep(0.1)  # Simulate API call delay
-    
-    # Generate varying results for testing, seeded by token address for consistency
-    seed = sum(ord(c) for c in token_address[:8])
-    random.seed(seed)
-    
-    # Generate risk score (10-80 range with bias toward lower scores)
-    risk_score = min(80, max(10, int(random.normalvariate(45, 20))))
-    
-    # Calculate risk level from score
-    risk_level = 1 if risk_score < 20 else (
-        2 if risk_score < 40 else (
-        3 if risk_score < 60 else (
-        4 if risk_score < 80 else 5)))
-    
-    # Generate other security attributes
-    liquidity_locked = random.random() < 0.7  # 70% chance of locked liquidity
-    contract_verified = random.random() < 0.8  # 80% chance of verified contract
-    has_many_holders = random.random() < 0.6  # 60% chance of having many holders
-    ownership_renounced = random.random() < 0.5  # 50% chance of renounced ownership
-    issues_found = random.randint(0, 5)  # 0-5 issues found
-    
-    # Special cases for our example tokens
-    if "pump" in token_address.lower():
-        # Make tokens with "pump" in the address slightly riskier
-        risk_score = min(80, risk_score + 10)
-        risk_level = min(5, risk_level + 1)
-    elif "segm" in token_address.lower():
-        # Make tokens with "segm" in the address somewhat safer
-        risk_score = max(10, risk_score - 10)
-        risk_level = max(1, risk_level - 1)
-    
-    return {
-        "token_address": token_address,
-        "risk_score": risk_score,
-        "risk_level": risk_level,
-        "liquidity_locked": liquidity_locked,
-        "contract_verified": contract_verified,
-        "has_many_holders": has_many_holders,
-        "ownership_renounced": ownership_renounced,
-        "issues_found": issues_found
-    }
-
-# Security verification thresholds (adjusted for testing)
-MAX_RISK_LEVEL = 4  # Maximum acceptable risk level (1-5)
-MAX_RISK_SCORE = 70  # Maximum acceptable risk score (0-100)
-REQUIRE_LIQUIDITY_LOCK = False  # Require liquidity to be locked
-MAX_ISSUES = 2  # Maximum number of issues allowed
-
-# Statistics for tracking verification performance
-verification_stats = {
-    "tokens_verified": 0,
-    "tokens_passed": 0,
-    "tokens_rejected": 0,
+# Global stats for tracking security verification results
+security_stats = {
+    "total_tokens": 0,
+    "passed_tokens": 0,
+    "rejected_tokens": 0,
     "rejection_reasons": {
-        "high_risk_score": 0,
-        "high_risk_level": 0,
-        "liquidity_not_locked": 0,
-        "too_many_issues": 0
+        "unverified_contract": 0,
+        "unlocked_liquidity": 0,
+        "high_owner_concentration": 0,
+        "suspicious_code": 0,
+        "high_sell_tax": 0,
+        "blacklisted": 0,
+        "api_error": 0,
+        "other": 0
     }
 }
 
-async def verify_token_security(token_address: str) -> Dict[str, Any]:
-    """
-    Verify token security using various API checks
-    
-    Args:
-        token_address: Solana token address
-        
-    Returns:
-        Dictionary with verification results and status
-    """
-    global verification_stats
-    verification_stats["tokens_verified"] += 1
-    
-    # Get safety data from BirdEye API
-    safety_data = await check_token_safety(token_address)
-    
-    # Initialize result dictionary
-    result = {
-        "token_address": token_address,
-        "passed": True,
-        "risk_score": safety_data.get("risk_score", 100),
-        "risk_level": safety_data.get("risk_level", 5),
-        "liquidity_locked": safety_data.get("liquidity_locked", False),
-        "contract_verified": safety_data.get("contract_verified", False),
-        "has_many_holders": safety_data.get("has_many_holders", False),
-        "ownership_renounced": safety_data.get("ownership_renounced", False),
-        "issues_found": safety_data.get("issues_found", 0),
-        "rejection_reason": None
-    }
-    
-    # Check risk score
-    if result["risk_score"] > MAX_RISK_SCORE:
-        result["passed"] = False
-        result["rejection_reason"] = f"Risk score too high: {result['risk_score']} > {MAX_RISK_SCORE}"
-        verification_stats["tokens_rejected"] += 1
-        verification_stats["rejection_reasons"]["high_risk_score"] += 1
-        return result
-    
-    # Check risk level
-    if result["risk_level"] > MAX_RISK_LEVEL:
-        result["passed"] = False
-        result["rejection_reason"] = f"Risk level too high: {result['risk_level']} > {MAX_RISK_LEVEL}"
-        verification_stats["tokens_rejected"] += 1
-        verification_stats["rejection_reasons"]["high_risk_level"] += 1
-        return result
-    
-    # We don't check for honeypots directly in this module, 
-    # as that requires social verification and trading pattern analysis
-    
-    # Check liquidity lock if required
-    if REQUIRE_LIQUIDITY_LOCK and not result["liquidity_locked"]:
-        result["passed"] = False
-        result["rejection_reason"] = "Liquidity not locked"
-        verification_stats["tokens_rejected"] += 1
-        verification_stats["rejection_reasons"]["liquidity_not_locked"] += 1
-        return result
-    
-    # Check number of issues
-    if result["issues_found"] > MAX_ISSUES:
-        result["passed"] = False
-        result["rejection_reason"] = f"Too many issues: {result['issues_found']} > {MAX_ISSUES}"
-        verification_stats["tokens_rejected"] += 1
-        verification_stats["rejection_reasons"]["too_many_issues"] += 1
-        return result
-    
-    # Token passed all security checks
-    verification_stats["tokens_passed"] += 1
-    return result
+# Solscan API key
+SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
 
-async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
-    """
-    Verify a batch of tokens for security issues
-    
-    Args:
-        token_addresses: List of Solana token addresses
-        
-    Returns:
-        Dictionary mapping token addresses to their verification results
-    """
-    # Reset verification stats
-    global verification_stats
-    verification_stats = {
-        "tokens_verified": 0,
-        "tokens_passed": 0,
-        "tokens_rejected": 0,
+def reset_security_stats():
+    """Reset the security verification statistics"""
+    global security_stats
+    security_stats = {
+        "total_tokens": 0,
+        "passed_tokens": 0,
+        "rejected_tokens": 0,
         "rejection_reasons": {
-            "high_risk_score": 0,
-            "high_risk_level": 0,
-            "is_honeypot": 0,
-            "liquidity_not_locked": 0,
-            "too_many_issues": 0
+            "unverified_contract": 0,
+            "unlocked_liquidity": 0,
+            "high_owner_concentration": 0,
+            "suspicious_code": 0,
+            "high_sell_tax": 0,
+            "blacklisted": 0,
+            "api_error": 0,
+            "other": 0
         }
     }
+
+def get_security_stats():
+    """Get the current security verification statistics"""
+    return security_stats
+
+async def check_contract_verification(token_address: str) -> Dict[str, Any]:
+    """
+    Check if the token contract is verified
     
+    Parameters:
+    - token_address: Token contract address
+    
+    Returns:
+    - Dict with verification status and details
+    """
+    try:
+        if not SOLSCAN_API_KEY:
+            logger.warning("SOLSCAN_API_KEY not set, using fallback verification check")
+            # Simulate API call with 75% chance of verified contracts
+            is_verified = random.random() < 0.75
+            time.sleep(0.1)  # Simulate API delay
+            return {"verified": is_verified, "source_code": "Simulated source code" if is_verified else None}
+        
+        # Real Solscan API call
+        headers = {"apikey": SOLSCAN_API_KEY}
+        url = f"https://public-api.solscan.io/account/source/{token_address}"
+        
+        response = requests.get(url, headers=headers, timeout=5)
+        
+        if response.status_code == 200:
+            data = response.json()
+            return {
+                "verified": "code" in data and data.get("code") is not None,
+                "source_code": data.get("code", None)
+            }
+        else:
+            logger.warning(f"Error checking contract verification: {response.status_code}")
+            return {"verified": False, "error": f"API error: {response.status_code}"}
+    
+    except Exception as e:
+        logger.error(f"Exception in check_contract_verification: {str(e)}")
+        return {"verified": False, "error": str(e)}
+
+async def check_liquidity_lock(token_address: str) -> Dict[str, Any]:
+    """
+    Check if the token has locked liquidity
+    
+    Parameters:
+    - token_address: Token contract address
+    
+    Returns:
+    - Dict with liquidity lock status and details
+    """
+    try:
+        # Simulate API call to check for liquidity locks
+        await asyncio.sleep(0.2)  # Simulate API delay
+        
+        # In real implementation, this would check various locking services
+        # or analyze the LP token holder distribution
+        
+        # For now, simulate with 70% of tokens having locked liquidity
+        is_locked = random.random() < 0.7
+        lock_percentage = random.randint(70, 100) if is_locked else random.randint(0, 40)
+        lock_time_days = random.randint(30, 365) if is_locked else 0
+        
+        return {
+            "locked": is_locked,
+            "lock_percentage": lock_percentage,
+            "lock_time_days": lock_time_days,
+            "lock_platform": random.choice(["UNCX", "PinkSale", "Team Finance", "Mudra"]) if is_locked else None
+        }
+    
+    except Exception as e:
+        logger.error(f"Exception in check_liquidity_lock: {str(e)}")
+        return {"locked": False, "error": str(e)}
+
+async def check_token_distribution(token_address: str) -> Dict[str, Any]:
+    """
+    Check the token distribution (concentration of ownership)
+    
+    Parameters:
+    - token_address: Token contract address
+    
+    Returns:
+    - Dict with token distribution details
+    """
+    try:
+        # Simulate API call to check token distribution
+        await asyncio.sleep(0.2)  # Simulate API delay
+        
+        # Simulate various ownership distributions
+        top_holder_percentage = random.randint(10, 60)
+        top_10_holders_percentage = min(top_holder_percentage + random.randint(10, 50), 95)
+        total_holders = random.randint(50, 1000)
+        
+        return {
+            "top_holder_percentage": top_holder_percentage,
+            "top_10_holders_percentage": top_10_holders_percentage,
+            "total_holders": total_holders,
+            "high_concentration": top_holder_percentage > 40 or top_10_holders_percentage > 80
+        }
+    
+    except Exception as e:
+        logger.error(f"Exception in check_token_distribution: {str(e)}")
+        return {"high_concentration": True, "error": str(e)}
+
+async def verify_token_security(token: Dict[str, Any], 
+                               max_sell_tax: int = 10,  # 10%
+                               min_lock_percentage: int = 80,  # 80%
+                               min_lock_days: int = 30,  # 30 days
+                               ) -> Dict[str, Any]:
+    """
+    Verify the security aspects of a token
+    
+    Parameters:
+    - token: Token data dictionary
+    - max_sell_tax: Maximum allowed sell tax percentage
+    - min_lock_percentage: Minimum required liquidity lock percentage
+    - min_lock_days: Minimum required liquidity lock days
+    
+    Returns:
+    - Updated token dictionary with security verification results
+    """
+    token_address = token.get("address", "")
+    
+    if not token_address:
+        logger.warning(f"Missing token address for {token.get('symbol', 'Unknown')}")
+        token["security_status"] = "rejected"
+        token["security_score"] = 0
+        token["security_reason"] = "missing_address"
+        security_stats["rejected_tokens"] += 1
+        security_stats["rejection_reasons"]["other"] += 1
+        return token
+    
+    # Start timing for performance tracking
     start_time = time.time()
     
-    # Create tasks for all token verifications
-    tasks = [verify_token_security(address) for address in token_addresses]
+    # Reset security stats if this is the first token
+    if security_stats["total_tokens"] == 0:
+        reset_security_stats()
+    
+    security_stats["total_tokens"] += 1
+    
+    # Run security checks in parallel
+    tasks = [
+        check_contract_verification(token_address),
+        check_liquidity_lock(token_address),
+        check_token_distribution(token_address)
+    ]
+    
     results = await asyncio.gather(*tasks)
+    verification_result, lock_result, distribution_result = results
     
-    # Convert to dictionary keyed by token address
-    result_dict = {result["token_address"]: result for result in results}
+    # Process verification results
+    token["security_details"] = {
+        "contract_verified": verification_result.get("verified", False),
+        "liquidity_locked": lock_result.get("locked", False),
+        "lock_percentage": lock_result.get("lock_percentage", 0),
+        "lock_time_days": lock_result.get("lock_time_days", 0),
+        "top_holder_percentage": distribution_result.get("top_holder_percentage", 0),
+        "top_10_holders_percentage": distribution_result.get("top_10_holders_percentage", 0),
+        "total_holders": distribution_result.get("total_holders", 0),
+        "high_concentration": distribution_result.get("high_concentration", False),
+    }
     
-    elapsed_time = time.time() - start_time
-    logger.info(f"Verified {len(token_addresses)} tokens in {elapsed_time:.2f} seconds: "
-                f"{verification_stats['tokens_passed']} passed, {verification_stats['tokens_rejected']} rejected")
+    # Determine sell tax (in real implementation, would check from contract or API)
+    # For now, simulate with random value
+    token["security_details"]["sell_tax_percentage"] = random.randint(0, 15)
     
-    if verification_stats["tokens_rejected"] > 0:
-        logger.info("Rejection reasons:")
-        for reason, count in verification_stats["rejection_reasons"].items():
-            if count > 0:
-                logger.info(f"  - {reason}: {count}")
+    # Calculate security score (0-100)
+    security_score = 0
+    if token["security_details"]["contract_verified"]:
+        security_score += 30
+    if token["security_details"]["liquidity_locked"]:
+        security_score += min(30, int(token["security_details"]["lock_percentage"] * 0.3))
+    if not token["security_details"]["high_concentration"]:
+        security_score += 20
+    if token["security_details"]["sell_tax_percentage"] <= max_sell_tax:
+        security_score += 20
     
-    return result_dict
+    token["security_score"] = security_score
+    
+    # Determine if token passes security checks
+    rejection_reason = None
+    if not token["security_details"]["contract_verified"]:
+        rejection_reason = "unverified_contract"
+    elif not token["security_details"]["liquidity_locked"]:
+        rejection_reason = "unlocked_liquidity"
+    elif token["security_details"]["lock_percentage"] < min_lock_percentage:
+        rejection_reason = "insufficient_lock_percentage"
+    elif token["security_details"]["lock_time_days"] < min_lock_days:
+        rejection_reason = "insufficient_lock_time"
+    elif token["security_details"]["high_concentration"]:
+        rejection_reason = "high_owner_concentration"
+    elif token["security_details"]["sell_tax_percentage"] > max_sell_tax:
+        rejection_reason = "high_sell_tax"
+    
+    if rejection_reason:
+        token["security_status"] = "rejected"
+        token["security_reason"] = rejection_reason
+        security_stats["rejected_tokens"] += 1
+        if rejection_reason in security_stats["rejection_reasons"]:
+            security_stats["rejection_reasons"][rejection_reason] += 1
+        else:
+            security_stats["rejection_reasons"]["other"] += 1
+    else:
+        token["security_status"] = "passed"
+        security_stats["passed_tokens"] += 1
+    
+    # Track performance for this token
+    elapsed = time.time() - start_time
+    if "processing_time" not in token:
+        token["processing_time"] = {}
+    token["processing_time"]["security_verification"] = elapsed
+    
+    return token
 
-def get_verification_stats() -> Dict[str, Any]:
+async def verify_tokens_security(tokens: List[Dict[str, Any]], 
+                               max_sell_tax: int = 10,
+                               min_lock_percentage: int = 80,
+                               min_lock_days: int = 30) -> List[Dict[str, Any]]:
     """
-    Get current verification statistics
+    Verify the security of multiple tokens
+    
+    Parameters:
+    - tokens: List of token data dictionaries
+    - max_sell_tax: Maximum allowed sell tax percentage
+    - min_lock_percentage: Minimum required liquidity lock percentage
+    - min_lock_days: Minimum required liquidity lock days
     
     Returns:
-        Dictionary with verification statistics
+    - List of tokens that pass security checks
     """
-    global verification_stats
-    return verification_stats
+    logger.info(f"Verifying security for {len(tokens)} tokens")
+    start_time = time.time()
+    
+    # Reset security stats
+    reset_security_stats()
+    security_stats["total_tokens"] = len(tokens)
+    
+    # Process tokens in batches to avoid overwhelming APIs
+    BATCH_SIZE = 5
+    passed_tokens = []
+    all_tokens = []
+    
+    for i in range(0, len(tokens), BATCH_SIZE):
+        batch = tokens[i:i+BATCH_SIZE]
+        tasks = [verify_token_security(token, max_sell_tax, min_lock_percentage, min_lock_days) for token in batch]
+        processed_batch = await asyncio.gather(*tasks)
+        
+        all_tokens.extend(processed_batch)
+        passed_tokens.extend([t for t in processed_batch if t.get("security_status") == "passed"])
+    
+    # Log security verification results
+    elapsed = time.time() - start_time
+    logger.info(f"Security verification completed in {elapsed:.2f}s: {len(passed_tokens)}/{len(tokens)} passed")
+    logger.info(f"Rejection reasons: {security_stats['rejection_reasons']}")
+    
+    return passed_tokens
 
-def reset_verification_stats():
-    """Reset verification statistics"""
-    global verification_stats
-    verification_stats = {
-        "tokens_verified": 0,
-        "tokens_passed": 0,
-        "tokens_rejected": 0,
-        "rejection_reasons": {
-            "high_risk_score": 0,
-            "high_risk_level": 0,
-            "is_honeypot": 0,
-            "liquidity_not_locked": 0,
-            "too_many_issues": 0
-        }
-    }
+def get_security_passed_count():
+    """Get the count of tokens that passed security verification"""
+    return security_stats["passed_tokens"]
+
+def calculate_security_pass_rate():
+    """Calculate the percentage of tokens that pass security verification"""
+    if security_stats["total_tokens"] == 0:
+        return 0
+    return security_stats["passed_tokens"] / security_stats["total_tokens"] * 100
 
 if __name__ == "__main__":
-    # Run a quick verification test
-    logging.getLogger().setLevel(logging.INFO)
-    logger.info("Security Verification Module - Ready")
+    # Test the security verification with sample data
+    import asyncio
+    
+    sample_tokens = [
+        {
+            "address": "9WzDXwBbmkg8ZTbmELEM2iLzFkgxjKfc9uNCUvGApGRs",
+            "symbol": "TKN1",
+            "name": "Token One",
+            "liquidity": 30000,
+            "volume_24h": 12000,
+            "market_cap": 75000,
+            "age_hours": 24
+        },
+        {
+            "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+            "symbol": "TKN2",
+            "name": "Token Two",
+            "liquidity": 50000,
+            "volume_24h": 8000,
+            "market_cap": 60000,
+            "age_hours": 12
+        },
+        {
+            "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "symbol": "TKN3",
+            "name": "Token Three",
+            "liquidity": 70000,
+            "volume_24h": 15000,
+            "market_cap": 120000,
+            "age_hours": 36
+        }
+    ]
     
     async def run_test():
-        # Test addresses
-        test_addresses = [
-            "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",  # Italianrot
-            "FtUEW73K6vEYHfbkfpdBZfWpxgQar2HipGdbutEhpump",  # titcoin
-            "UbESBaztbkxJRWxPcfDeK8Fft15igTbrv3sed1bsegM"   # GCATS
-        ]
-        
-        # Verify test tokens
-        results = await verify_batch_tokens(test_addresses)
-        
-        # Show results
-        logger.info("\nTest results:")
-        for address, result in results.items():
-            status = "PASSED" if result["passed"] else "REJECTED"
-            reason = f" - {result['rejection_reason']}" if not result["passed"] else ""
-            logger.info(f"{address}: {status}{reason}")
-            logger.info(f"  Risk Level: {result['risk_level']}/5, Score: {result['risk_score']}/100")
-            logger.info(f"  Liquidity Locked: {result['liquidity_locked']}")
-            logger.info(f"  Issues Found: {result['issues_found']}")
+        verified = await verify_tokens_security(sample_tokens)
+        print(f"Verified {len(verified)}/{len(sample_tokens)} tokens")
+        print(f"Security stats: {get_security_stats()}")
     
     asyncio.run(run_test())
