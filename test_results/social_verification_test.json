@@ -1,0 +1,49 @@
+{
+  "test_time": "2025-04-18 12:25:04",
+  "tokens_tested": 4,
+  "tokens_passed": 4,
+  "tokens_failed": 0,
+  "test_duration": 0.0014216899871826172,
+  "token_results": [
+    {
+      "symbol": "Italianrot",
+      "name": "Italian Brainrot",
+      "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+      "passed": true,
+      "social_score": 60,
+      "has_viral_content": true,
+      "is_trending": true,
+      "has_price_correlation": true
+    },
+    {
+      "symbol": "BRRR",
+      "name": "Bitcoin Printer",
+      "address": "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+      "passed": true,
+      "social_score": 60,
+      "has_viral_content": true,
+      "is_trending": true,
+      "has_price_correlation": true
+    },
+    {
+      "symbol": "GCATS",
+      "name": "GORECATS",
+      "address": "UbESBaztbkxJRWxPcfDeK8Fft15igTbrv3sed1bsegM",
+      "passed": true,
+      "social_score": 60,
+      "has_viral_content": true,
+      "is_trending": true,
+      "has_price_correlation": true
+    },
+    {
+      "symbol": "TIME",
+      "name": "Manipulated Time",
+      "address": "13TVvChoA7S2qdB7GhP8sDret3aPBetBjvWHtL3Ymeme",
+      "passed": true,
+      "social_score": 60,
+      "has_viral_content": true,
+      "is_trending": true,
+      "has_price_correlation": true
+    }
+  ]
+}
