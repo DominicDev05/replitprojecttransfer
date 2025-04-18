@@ -1,18 +1,21 @@
 [Unit]
-Description=Memecoin Signal Bot (Solbix Monitor)
+Description=Continuous Memecoin Signal Bot Pipeline
 After=network.target
 
 [Service]
-User=ubuntu
-WorkingDirectory=/home/ubuntu/memecoin_signal_bot
-ExecStart=/usr/bin/python3 bot_listener.py
+Type=simple
+User=runner
+WorkingDirectory=/home/runner/workspace
+ExecStart=/usr/bin/python3 run_continuous_pipeline.py --run
 Restart=always
-RestartSec=10
-Environment=PYTHONUNBUFFERED=1
-Environment=TELEGRAM_API_ID=24136646
-Environment=TELEGRAM_API_HASH=d8a0f4ac5b4980025952a2e85c7e8c9f
-Environment=TELEGRAM_BOT_TOKEN=<add_token_here>
-Environment=TELEGRAM_CHAT_ID=7426699378
+RestartSec=60
+StandardOutput=append:/home/runner/workspace/pipeline_service.log
+StandardError=append:/home/runner/workspace/pipeline_service_error.log
+
+# Ensure graceful shutdown
+KillSignal=SIGTERM
+KillMode=process
+TimeoutStopSec=60
 
 [Install]
 WantedBy=multi-user.target
