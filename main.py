@@ -181,14 +181,8 @@ def run_pipeline_thread():
 
 @app.route('/')
 def index():
-    """Root route - redirect to dashboard"""
-    return render_template(
-        'index.html',
-        pipeline_running=pipeline_running,
-        pipeline_start_time=pipeline_start_time,
-        pipeline_iterations=pipeline_iterations,
-        pipeline_errors=pipeline_errors
-    )
+    """Root route - redirect to real-time dashboard"""
+    return redirect('/realtime-test')
 
 @app.route('/dashboard')
 def dashboard():

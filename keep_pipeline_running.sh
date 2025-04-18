@@ -1,59 +1,53 @@
 #!/bin/bash
-# Keep Pipeline Running
-# This script ensures the pipeline daemon keeps running by monitoring and restarting it if needed
 
-LOG_FILE="logs/pipeline_supervisor.log"
-MAX_RESTARTS=10
-RESTART_COUNT=0
-BACKOFF_TIME=300  # 5 minutes in seconds
+# This script ensures the pipeline monitoring process stays running
+# It checks if the process is running and restarts it if necessary
 
-mkdir -p logs
+# Configuration
+MONITOR_SCRIPT="continuous_pipeline.py"
+PID_FILE="continuous_pipeline.pid"
+RESTART_DELAY=30
+CHECK_INTERVAL=300  # Check every 5 minutes
+LOG_FILE="pipeline_monitor.log"
 
-log() {
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
+# Function to start the monitoring process
+start_monitor() {
+  echo "$(date) - Starting pipeline monitoring process" >> "$LOG_FILE"
+  python3 "$MONITOR_SCRIPT" &
+  MONITOR_PID=$!
+  echo $MONITOR_PID > "$PID_FILE"
+  echo "$(date) - Started monitoring process with PID $MONITOR_PID" >> "$LOG_FILE"
 }
 
-check_pid() {
-    if [ -f "pipeline.pid" ]; then
-        PID=$(cat pipeline.pid)
-        if ps -p $PID > /dev/null; then
-            return 0  # Process is running
-        fi
-    fi
+# Function to check if process is running
+is_running() {
+  if [ ! -f "$PID_FILE" ]; then
+    return 1  # PID file doesn't exist
+  fi
+  
+  PID=$(cat "$PID_FILE")
+  if [ -z "$PID" ]; then
+    return 1  # PID file is empty
+  fi
+  
+  if ps -p "$PID" > /dev/null; then
+    return 0  # Process is running
+  else
     return 1  # Process is not running
+  fi
 }
 
-start_pipeline() {
-    log "Starting pipeline daemon..."
-    python run_pipeline_daemon.py $@ >> logs/pipeline_stdout.log 2>> logs/pipeline_stderr.log &
-    sleep 5
-    if check_pid; then
-        PID=$(cat pipeline.pid)
-        log "Pipeline daemon started with PID: $PID"
-    else
-        log "Failed to start pipeline daemon"
-    fi
-}
+# Main loop
+echo "$(date) - Starting pipeline monitor watchdog" >> "$LOG_FILE"
 
-log "Starting pipeline supervisor"
-
-# Start the pipeline initially
-start_pipeline $@
-
-# Monitor and restart if needed
 while true; do
-    if ! check_pid; then
-        RESTART_COUNT=$((RESTART_COUNT + 1))
-        
-        if [ $RESTART_COUNT -gt $MAX_RESTARTS ]; then
-            log "Too many restarts ($RESTART_COUNT). Backing off for $BACKOFF_TIME seconds."
-            sleep $BACKOFF_TIME
-            RESTART_COUNT=0
-        fi
-        
-        log "Pipeline daemon not running. Restarting (attempt $RESTART_COUNT of $MAX_RESTARTS)..."
-        start_pipeline $@
-    fi
-    
-    sleep 60  # Check every minute
+  if is_running; then
+    echo "$(date) - Monitoring process is running (PID: $(cat $PID_FILE))" >> "$LOG_FILE"
+  else
+    echo "$(date) - Monitoring process is not running, restarting it" >> "$LOG_FILE"
+    start_monitor
+    sleep $RESTART_DELAY  # Give it time to start properly
+  fi
+  
+  sleep $CHECK_INTERVAL
 done
