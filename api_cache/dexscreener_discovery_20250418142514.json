@@ -1,0 +1,72 @@
+[
+  {
+    "address": "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+    "name": "Bitcoin Printer",
+    "symbol": "BRRR",
+    "age_hours": 12.000000001944445,
+    "created_at": "2025-04-18T02:25:17.776105",
+    "market_cap": 592538.0,
+    "liquidity": 64351.37,
+    "volume_24h": 1640454.47,
+    "price_usd": 0.0005925,
+    "pair_address": "6Tqn57Y6jJyur6E7Y7jrubKz6mhZ5v1fCFUc9xE4RHJc",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T14:25:17.776127"
+  },
+  {
+    "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+    "name": "Italian Brainrot",
+    "symbol": "Italianrot",
+    "age_hours": 12.000000003055554,
+    "created_at": "2025-04-18T02:25:18.777267",
+    "market_cap": 3285101.0,
+    "liquidity": 293150.3,
+    "volume_24h": 5662012.06,
+    "price_usd": 0.003285,
+    "pair_address": "2baC5JL75NosEr2oLJZ14gbNjWDuUq3ui33ZPLZTgCEA",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T14:25:18.777295"
+  },
+  {
+    "address": "13TVvChoA7S2qdB7GhP8sDret3aPBetBjvWHtL3Ymeme",
+    "name": "Manipulated Time",
+    "symbol": "TIME",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-04-18T02:25:21.780023",
+    "market_cap": 1649317.0,
+    "liquidity": 213590.12,
+    "volume_24h": 7073805.05,
+    "price_usd": 0.001649,
+    "pair_address": "EmHeAVsEgT3Ja9r84yAnMz2ut7hAa43gHrbrPa4wnchX",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T14:25:21.780052"
+  },
+  {
+    "address": "UbESBaztbkxJRWxPcfDeK8Fft15igTbrv3sed1bsegM",
+    "name": "GORECATS",
+    "symbol": "GCATS",
+    "age_hours": 12.000000004166665,
+    "created_at": "2025-04-18T02:25:19.778017",
+    "market_cap": 2286572.0,
+    "liquidity": 207362.13,
+    "volume_24h": 6698223.97,
+    "price_usd": 0.002286,
+    "pair_address": "DBY5ybagyefFTQ6DS3PiGLVL7ock6imLsDf5Hvc6Trem",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T14:25:19.778053"
+  },
+  {
+    "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+    "name": "Fartcoin ",
+    "symbol": "Fartcoin ",
+    "age_hours": 12.000000004166665,
+    "created_at": "2025-04-18T02:25:20.779055",
+    "market_cap": 758868552.0,
+    "liquidity": 18910014.9,
+    "volume_24h": 17011035.89,
+    "price_usd": 0.7588,
+    "pair_address": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T14:25:20.779091"
+  }
+]

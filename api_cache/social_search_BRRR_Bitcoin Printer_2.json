@@ -1,5 +1,5 @@
 {
-  "error": "API request failed with status 404",
+  "error": "Expecting value: line 1 column 1 (char 0)",
   "search_terms": [
     "BRRR",
     "Bitcoin Printer",
