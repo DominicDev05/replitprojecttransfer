@@ -229,6 +229,11 @@ def api_health_dashboard():
     """Show API health dashboard"""
     return render_template('api_health.html')
 
+@app.route('/api-dashboard')
+def api_dashboard():
+    """Show enhanced API dashboard"""
+    return render_template('api_dashboard.html')
+
 @app.route('/api/api-health')
 def get_api_health():
     """Get API health status data"""
@@ -250,6 +255,175 @@ def get_api_health():
         },
         "preferred_order": health_monitor.get_preferred_api_order()
     })
+
+@app.route('/api/cache-stats')
+def get_cache_stats():
+    """Get API cache statistics"""
+    from rate_limited_api import get_cache_stats
+    
+    try:
+        stats = get_cache_stats()
+        return jsonify({
+            "status": "success",
+            "data": stats
+        })
+    except Exception as e:
+        logger.error(f"Error getting cache stats: {e}")
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        })
+
+@app.route('/api/rate-limit-stats')
+def get_rate_limit_stats():
+    """Get API rate limit statistics"""
+    from rate_limited_api import get_rate_limit_stats
+    
+    try:
+        stats = get_rate_limit_stats()
+        return jsonify({
+            "status": "success",
+            "data": stats
+        })
+    except Exception as e:
+        logger.error(f"Error getting rate limit stats: {e}")
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        })
+        
+@app.route('/api/test-api-call')
+def test_api_call():
+    """Test an API call through our rate-limited system"""
+    import time
+    from rate_limited_api import rate_limited_request
+    from birdeye_api import API_NAME as BIRDEYE_API_NAME, BIRDEYE_API_KEY
+    import asyncio
+    
+    api = request.args.get('api', '')
+    endpoint = request.args.get('endpoint', '')
+    token = request.args.get('token', '')
+    
+    if not api or not endpoint:
+        return jsonify({
+            "success": False,
+            "message": "Missing required parameters: api and endpoint"
+        })
+    
+    async def make_test_request():
+        start_time = time.time()
+        
+        try:
+            if api == 'birdeye':
+                headers = {
+                    "X-API-KEY": BIRDEYE_API_KEY,
+                    "Content-Type": "application/json"
+                }
+                
+                if endpoint == 'tokenlist':
+                    url = "https://public-api.birdeye.so/defi/tokenlist"
+                    params = {"limit": 5}
+                    
+                    if token:
+                        params["address"] = token
+                        
+                    success, result = await rate_limited_request(
+                        api_name=BIRDEYE_API_NAME,
+                        url=url,
+                        method="GET",
+                        headers=headers,
+                        params=params
+                    )
+                elif endpoint == 'token_detail':
+                    if not token:
+                        return {
+                            "success": False,
+                            "message": "Token address is required for this endpoint"
+                        }
+                        
+                    url = "https://public-api.birdeye.so/defi/tokenlist"
+                    params = {"address": token}
+                    
+                    success, result = await rate_limited_request(
+                        api_name=BIRDEYE_API_NAME,
+                        url=url,
+                        method="GET",
+                        headers=headers,
+                        params=params
+                    )
+                elif endpoint == 'token_price':
+                    if not token:
+                        return {
+                            "success": False,
+                            "message": "Token address is required for this endpoint"
+                        }
+                        
+                    url = "https://public-api.birdeye.so/public/price"
+                    params = {"address": token}
+                    
+                    success, result = await rate_limited_request(
+                        api_name=BIRDEYE_API_NAME,
+                        url=url,
+                        method="GET",
+                        headers=headers,
+                        params=params
+                    )
+                elif endpoint == 'token_volume':
+                    if not token:
+                        return {
+                            "success": False,
+                            "message": "Token address is required for this endpoint"
+                        }
+                        
+                    url = "https://public-api.birdeye.so/public/token_volume"
+                    params = {"address": token}
+                    
+                    success, result = await rate_limited_request(
+                        api_name=BIRDEYE_API_NAME,
+                        url=url,
+                        method="GET",
+                        headers=headers,
+                        params=params
+                    )
+                else:
+                    return {
+                        "success": False,
+                        "message": f"Unknown endpoint: {endpoint}"
+                    }
+            else:
+                return {
+                    "success": False,
+                    "message": f"API '{api}' is not implemented in test interface yet"
+                }
+                
+            end_time = time.time()
+            response_time = int((end_time - start_time) * 1000)  # milliseconds
+            
+            if success:
+                return {
+                    "success": True,
+                    "responseTime": response_time,
+                    "result": result
+                }
+            else:
+                return {
+                    "success": False,
+                    "responseTime": response_time,
+                    "message": "API request failed",
+                    "error": result
+                }
+        except Exception as e:
+            end_time = time.time()
+            response_time = int((end_time - start_time) * 1000)
+            
+            return {
+                "success": False,
+                "responseTime": response_time,
+                "message": f"Error making request: {str(e)}"
+            }
+    
+    result = asyncio.run(make_test_request())
+    return jsonify(result)
 
 @app.route('/start-discovery', methods=['POST'])
 def start_discovery():
