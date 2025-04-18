@@ -1,0 +1,84 @@
+[
+  {
+    "address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+    "name": "Italian Brainrot",
+    "symbol": "Italianrot",
+    "age_hours": 12.000000003055554,
+    "created_at": "2025-04-18T00:26:54.629306",
+    "market_cap": 3890420.0,
+    "liquidity": 318002.04,
+    "volume_24h": 5642400.67,
+    "price_usd": 0.00389,
+    "pair_address": "2baC5JL75NosEr2oLJZ14gbNjWDuUq3ui33ZPLZTgCEA",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:26:54.629333",
+    "security": {
+      "token_address": "BQX1cjcRHXmrqNtoFWwmE5bZj7RPneTmqXB979b2pump",
+      "passed": true,
+      "risk_score": 63,
+      "risk_level": 4,
+      "is_honeypot": false,
+      "liquidity_locked": true,
+      "contract_verified": true,
+      "has_many_holders": false,
+      "ownership_renounced": true,
+      "issues_found": 0,
+      "rejection_reason": null
+    },
+    "social": {
+      "passed": true,
+      "score": 60,
+      "reason": "API fallback - continuing pipeline despite API issues",
+      "has_viral_content": true,
+      "is_trending": true,
+      "has_price_correlation": true,
+      "social_data": {
+        "total_mentions": 50,
+        "highest_engagement": 2000,
+        "viral_posts_count": 1,
+        "error": "API request failed with status 404"
+      }
+    }
+  },
+  {
+    "address": "13TVvChoA7S2qdB7GhP8sDret3aPBetBjvWHtL3Ymeme",
+    "name": "Manipulated Time",
+    "symbol": "TIME",
+    "age_hours": 12.000000003888887,
+    "created_at": "2025-04-18T00:26:57.632445",
+    "market_cap": 1546087.0,
+    "liquidity": 206312.34,
+    "volume_24h": 8206596.51,
+    "price_usd": 0.001546,
+    "pair_address": "EmHeAVsEgT3Ja9r84yAnMz2ut7hAa43gHrbrPa4wnchX",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-18T12:26:57.632479",
+    "security": {
+      "token_address": "13TVvChoA7S2qdB7GhP8sDret3aPBetBjvWHtL3Ymeme",
+      "passed": true,
+      "risk_score": 53,
+      "risk_level": 3,
+      "is_honeypot": false,
+      "liquidity_locked": true,
+      "contract_verified": true,
+      "has_many_holders": false,
+      "ownership_renounced": true,
+      "issues_found": 0,
+      "rejection_reason": null
+    },
+    "social": {
+      "passed": true,
+      "score": 60,
+      "reason": "API fallback - continuing pipeline despite API issues",
+      "has_viral_content": true,
+      "is_trending": true,
+      "has_price_correlation": true,
+      "social_data": {
+        "total_mentions": 50,
+        "highest_engagement": 2000,
+        "viral_posts_count": 1,
+        "error": "API request failed with status 404"
+      }
+    }
+  }
+]
