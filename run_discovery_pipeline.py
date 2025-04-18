@@ -162,11 +162,48 @@ async def run_pipeline():
     except Exception as e:
         logger.error(f"Fatal error in pipeline: {e}", exc_info=True)
 
-if __name__ == "__main__":
+def write_pid_file():
+    """Write the current process ID to a file"""
     try:
-        # Run the pipeline
+        with open("pipeline.pid", "w") as f:
+            f.write(str(os.getpid()))
+        logger.info(f"Wrote PID {os.getpid()} to pipeline.pid")
+    except Exception as e:
+        logger.error(f"Failed to write PID file: {e}")
+
+def remove_pid_file():
+    """Remove the PID file if it exists"""
+    try:
+        if os.path.exists("pipeline.pid"):
+            os.remove("pipeline.pid")
+            logger.info("Removed pipeline.pid file")
+    except Exception as e:
+        logger.error(f"Failed to remove PID file: {e}")
+
+if __name__ == "__main__":
+    # Create required directories
+    os.makedirs("data", exist_ok=True)
+    os.makedirs("logs", exist_ok=True)
+    
+    # Write PID file
+    write_pid_file()
+    
+    try:
+        logger.info("=" * 80)
+        logger.info("STARTING 24/7 PIPELINE - THIS WILL RUN CONTINUOUSLY")
+        logger.info("=" * 80)
+        logger.info(f"Process ID: {os.getpid()}")
+        logger.info(f"Start time: {datetime.now().isoformat()}")
+        logger.info(f"Logs written to: {os.path.abspath('discovery.log')}")
+        logger.info("-" * 80)
+        
+        # Start the pipeline
         asyncio.run(run_pipeline())
     except KeyboardInterrupt:
         logger.info("Pipeline stopped by user")
     except Exception as e:
         logger.error(f"Unhandled exception: {e}", exc_info=True)
+    finally:
+        # Always clean up
+        remove_pid_file()
+        logger.info("Pipeline process terminated")
