@@ -13,6 +13,10 @@ import asyncio
 from typing import Dict, List, Any, Optional
 import os
 import requests
+import dotenv
+
+# Load environment variables from .env file
+dotenv.load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -37,6 +41,7 @@ security_stats = {
 
 # Solscan API key
 SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
+logger.info(f"Loaded Solscan API key: {'YES' if SOLSCAN_API_KEY else 'NO'}")
 
 def reset_security_stats():
     """Reset the security verification statistics"""
