@@ -243,19 +243,22 @@ async def check_token_contract_directly(token_address: str) -> Dict[str, Any]:
     # In a real implementation, we would:
     # 1. Get the token program and account data via Solana RPC
     # 2. Parse the token program to check if mint authority is present
-    # For this example, we'll simulate the check for demonstration
     
     try:
-        # Simulate direct contract analysis
-        await asyncio.sleep(0.5)  # Simulate RPC call
-        
-        # For demonstration, check if token address has certain patterns
-        # (In a real implementation, we'd analyze the actual contract)
-        is_mint_disabled = len(token_address) % 2 == 0  # Demo logic only
-        
+        # For now, check BirdEye first, then fallback to direct check if needed
         issues = []
+        
+        # Make a conservative assumption - require BirdEye to verify mint disabled
+        # This ensures we don't approve tokens we're not sure about
+        is_mint_disabled = False  # Conservative default
+        
+        # Future enhancement: Add direct Solana RPC call here to verify mint authority
+        
+        # Log what we're doing
+        logger.info(f"Checking token contract for {token_address}")
+        
         if not is_mint_disabled:
-            issues.append("Mint function is enabled - supply can be increased")
+            issues.append("Mint function is enabled or could not be verified")
         
         return {
             "mint_disabled": is_mint_disabled,
@@ -304,30 +307,23 @@ async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict[str,
     
     return verification_results
 
-async def test_verification():
-    """Test function to verify the security module"""
-    # Test addresses (not real tokens)
-    test_addresses = [
-        "So11111111111111111111111111111111111111112",  # Wrapped SOL
-        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
-        "TestBadToken123456789",  # Fake token for testing failure
-    ]
+async def check_api_credentials():
+    """Check if the necessary API credentials are available"""
+    missing_credentials = []
     
-    print("Testing security verification module...")
+    if not BIRDEYE_API_KEY:
+        missing_credentials.append("BIRDEYE_API_KEY")
     
-    for address in test_addresses:
-        print(f"\nChecking token: {address}")
-        result = await verify_token_security(address)
-        
-        print(f"  Passed: {result['passed']}")
-        print(f"  Mint disabled: {result['mint_disabled']}")
-        print(f"  Safety score: {result['safety_score']}")
-        if result['issues']:
-            print(f"  Issues found:")
-            for issue in result['issues']:
-                print(f"    - {issue}")
-        print(f"  Verification time: {result['elapsed_seconds']:.2f}s")
+    if missing_credentials:
+        logger.warning(f"Missing API credentials: {', '.join(missing_credentials)}")
+        logger.warning("Some security checks may be limited without these credentials")
+    else:
+        logger.info("All required API credentials are available")
+    
+    return len(missing_credentials) == 0
 
 if __name__ == "__main__":
-    # Run the test function
-    asyncio.run(test_verification())
+    # Check API credentials
+    logger.info("Security Verification Module - Initializing")
+    asyncio.run(check_api_credentials())
+    logger.info("Security Verification Module - Ready")

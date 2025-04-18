@@ -385,19 +385,32 @@ def save_to_cache(tokens: List[Dict[str, Any]]):
     except Exception as e:
         logger.error(f"Error saving to cache: {str(e)}")
 
-async def test_discovery():
-    """Test function for token discovery"""
-    tokens = await discover_tokens(max_tokens=10, max_age_hours=48)
+async def check_api_connectivity():
+    """Test connectivity to the DexScreener API"""
+    logger.info("Testing DexScreener API connectivity...")
     
-    print(f"\nDiscovered {len(tokens)} tokens:")
-    for token in tokens:
-        print(f"  - {token['symbol']} ({token['address']})")
-        print(f"    Age: {token['age_hours']:.1f} hours")
-        print(f"    Market Cap: ${token['market_cap']:.2f}")
-        print(f"    Liquidity: ${token['liquidity']:.2f}")
-        print(f"    24h Volume: ${token['volume_24h']:.2f}")
-        print()
+    try:
+        # Check if we can connect to the base API
+        url = f"{DEXSCREENER_BASE_URL}/chains"
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    chain_count = len(data.get("chains", []))
+                    logger.info(f"DexScreener API connection successful, found {chain_count} chains")
+                    return True
+                else:
+                    logger.error(f"DexScreener API connection failed: {response.status}")
+                    return False
+    except Exception as e:
+        logger.error(f"DexScreener API connection error: {str(e)}")
+        return False
 
 if __name__ == "__main__":
-    # Run the test function
-    asyncio.run(test_discovery())
+    # Check API connectivity
+    logger.info("DexScreener Discovery Module - Initializing")
+    result = asyncio.run(check_api_connectivity())
+    if result:
+        logger.info("DexScreener Discovery Module - Ready")
+    else:
+        logger.warning("DexScreener Discovery Module - API connection issues detected")

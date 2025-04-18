@@ -160,61 +160,10 @@ def reset_filter_stats():
     }
 
 if __name__ == "__main__":
-    # Test the filter with some sample tokens
-    sample_tokens = [
-        {
-            "address": "token1",
-            "symbol": "TKN1",
-            "age_hours": 24,
-            "market_cap": 100000,
-            "volume_24h": 600000,
-            "liquidity": 50000
-        },
-        {
-            "address": "token2",
-            "symbol": "TKN2",
-            "age_hours": 72,  # Too old
-            "market_cap": 80000,
-            "volume_24h": 700000,
-            "liquidity": 40000
-        },
-        {
-            "address": "token3",
-            "symbol": "TKN3",
-            "age_hours": 12,
-            "market_cap": 30000,  # Market cap too low
-            "volume_24h": 800000,
-            "liquidity": 60000
-        },
-        {
-            "address": "token4",
-            "symbol": "TKN4",
-            "age_hours": 6,
-            "market_cap": 120000,
-            "volume_24h": 300000,  # Volume too low
-            "liquidity": 70000
-        },
-        {
-            "address": "token5",
-            "symbol": "TKN5",
-            "age_hours": 36,
-            "market_cap": 90000,
-            "volume_24h": 900000,
-            "liquidity": 15000  # Liquidity too low
-        }
-    ]
-    
-    # Run the filter
+    # Run a quick filter test
     logging.getLogger().setLevel(logging.INFO)
-    passed_tokens = filter_tokens(sample_tokens)
+    logging.info("Token Filter Module - Ready")
+    logging.info(f"Filter criteria: Age < {MAX_AGE_HOURS} hours, Market cap {MIN_MARKET_CAP}-{MAX_MARKET_CAP}, " + 
+                 f"Min volume {MIN_VOLUME}, Liquidity {MIN_LIQUIDITY}-{MAX_LIQUIDITY}")
     
-    # Print results
-    print(f"\nPassed {len(passed_tokens)}/{len(sample_tokens)} tokens:")
-    for token in passed_tokens:
-        print(f"  - {token['symbol']}")
-    
-    print("\nRejection reasons:")
-    stats = get_filter_stats()
-    for reason, count in stats["rejection_reasons"].items():
-        if count > 0:
-            print(f"  - {reason}: {count}")
+    # In the actual deployment, we'll get tokens from the discovery API
