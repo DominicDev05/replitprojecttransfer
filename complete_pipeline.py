@@ -1,370 +1,421 @@
+#!/usr/bin/env python3
 """
-Complete Discovery Pipeline
+Complete Memecoin Discovery Pipeline
 
-This module integrates all the pipeline stages:
-1. Token Discovery
-2. Filtering
-3. Security Verification
-4. Social Verification
-
-The complete pipeline can be run once or in continuous mode.
+This module integrates all pipeline components with enhanced API resilience:
+1. Token Discovery - Finding new tokens from multiple sources
+2. Token Filtering - Filtering based on market metrics
+3. Security Verification - Verifying token security
+4. Social Verification - Analyzing social signals
+5. Signal Generation - Generating trading signals
 """
 
 import asyncio
-import time
 import logging
-import json
 import os
+import sys
+import time
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler("pipeline.log"),
+        logging.StreamHandler(sys.stdout)
+    ]
 )
-logger = logging.getLogger("discovery_pipeline")
+logger = logging.getLogger("complete_pipeline")
 
-# Make sure output directories exist
-os.makedirs("data", exist_ok=True)
+# Pipeline metrics
+pipeline_metrics = {
+    "tokens_discovered": 0,
+    "tokens_filtered": 0,
+    "tokens_security_passed": 0,
+    "tokens_social_verified": 0,
+    "signals_generated": 0,
+    "api_errors": 0,
+    "api_fallbacks_used": 0
+}
 
-async def run_pipeline_once(
-    max_tokens: int = 50,
+async def run_complete_pipeline(
+    discovery_limit: int = 100,
     max_age_hours: int = 48,
-    save_results: bool = True
-):
+    min_market_cap: int = 50000,
+    min_liquidity: int = 25000,
+    min_volume: int = 5000,
+    track_metrics: bool = True
+) -> Dict[str, Any]:
     """
-    Run the complete pipeline once
+    Run the complete token discovery pipeline
     
     Parameters:
-    - max_tokens: Maximum tokens to discover
-    - max_age_hours: Maximum token age in hours
-    - save_results: Whether to save results to files
+    - discovery_limit: Maximum number of tokens to discover
+    - max_age_hours: Maximum age of tokens in hours
+    - min_market_cap: Minimum market cap in USD
+    - min_liquidity: Minimum liquidity in USD
+    - min_volume: Minimum 24h volume in USD
+    - track_metrics: Whether to track pipeline metrics
     
     Returns:
-    - dict: Pipeline results
+    - Pipeline results including metrics
     """
-    from enhanced_dexscreener_discovery import discover_tokens
-    from token_filter import filter_tokens, get_filter_stats, reset_filter_stats
-    from security_verification import verify_batch_tokens, get_verification_stats as get_security_stats, reset_verification_stats as reset_security_stats
-    from social_verification import verify_batch_social_signals, get_verification_stats as get_social_stats, reset_verification_stats as reset_social_stats
+    # Reset metrics if tracking
+    if track_metrics:
+        reset_metrics()
     
-    # Record start time
+    logger.info("Starting complete pipeline")
     start_time = time.time()
     
-    # Pipeline results
+    # Step 1: Token Discovery
+    logger.info("STEP 1: Token Discovery")
+    discovered_tokens = await discover_tokens(limit=discovery_limit, max_age_hours=max_age_hours)
+    logger.info(f"Discovered {len(discovered_tokens)} tokens")
+    
+    if track_metrics:
+        pipeline_metrics["tokens_discovered"] = len(discovered_tokens)
+    
+    # Step 2: Token Filtering
+    logger.info("STEP 2: Token Filtering")
+    filtered_tokens = filter_tokens(
+        discovered_tokens,
+        min_market_cap=min_market_cap,
+        min_liquidity=min_liquidity,
+        min_volume=min_volume
+    )
+    logger.info(f"Filtered to {len(filtered_tokens)} tokens meeting criteria")
+    
+    if track_metrics:
+        pipeline_metrics["tokens_filtered"] = len(filtered_tokens)
+    
+    # Step 3: Security Verification
+    logger.info("STEP 3: Security Verification")
+    secure_tokens = await verify_token_security(filtered_tokens)
+    logger.info(f"Found {len(secure_tokens)} tokens passing security checks")
+    
+    if track_metrics:
+        pipeline_metrics["tokens_security_passed"] = len(secure_tokens)
+    
+    # Step 4: Social Verification
+    logger.info("STEP 4: Social Verification")
+    validated_tokens = await verify_social_signals(secure_tokens)
+    logger.info(f"Found {len(validated_tokens)} tokens with positive social signals")
+    
+    if track_metrics:
+        pipeline_metrics["tokens_social_verified"] = len(validated_tokens)
+    
+    # Step 5: Signal Generation
+    logger.info("STEP 5: Signal Generation")
+    signals = generate_signals(validated_tokens)
+    logger.info(f"Generated {len(signals)} trading signals")
+    
+    if track_metrics:
+        pipeline_metrics["signals_generated"] = len(signals)
+    
+    # Log pipeline metrics
+    elapsed_time = time.time() - start_time
+    logger.info(f"Pipeline completed in {elapsed_time:.2f} seconds")
+    
+    if track_metrics:
+        logger.info("Pipeline metrics:")
+        for key, value in pipeline_metrics.items():
+            logger.info(f"- {key}: {value}")
+    
+    # Return results including metrics
     results = {
-        "run_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "phases": {
-            "discovery": {
-                "tokens_found": 0,
-                "time_taken": 0
-            },
-            "filtering": {
-                "tokens_input": 0,
-                "tokens_passed": 0,
-                "rejection_reasons": {},
-                "time_taken": 0 
-            },
-            "security": {
-                "tokens_input": 0,
-                "tokens_passed": 0,
-                "rejection_reasons": {},
-                "time_taken": 0
-            },
-            "social": {
-                "tokens_input": 0,
-                "tokens_passed": 0,
-                "rejection_reasons": {},
-                "time_taken": 0
-            }
-        },
-        "final_signals": [],
-        "total_time": 0
+        "tokens": validated_tokens,
+        "signals": signals,
+        "elapsed_time": elapsed_time
     }
     
-    logger.info("Starting complete discovery pipeline")
-    logger.info("=" * 50)
-    
-    try:
-        # Phase 1: Discovery
-        logger.info(f"Phase 1: Discovery (max tokens: {max_tokens}, max age: {max_age_hours}h)")
-        discovery_start = time.time()
-        
-        tokens = await discover_tokens(max_tokens=max_tokens, max_age_hours=max_age_hours)
-        discovery_time = time.time() - discovery_start
-        
-        # Update results
-        results["phases"]["discovery"]["tokens_found"] = len(tokens)
-        results["phases"]["discovery"]["time_taken"] = discovery_time
-        
-        logger.info(f"Found {len(tokens)} tokens in {discovery_time:.2f} seconds")
-        
-        # Save discovered tokens
-        if save_results:
-            discovered_file = f"data/discovered_tokens_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-            with open(discovered_file, "w") as f:
-                json.dump(tokens, f, indent=2)
-            logger.info(f"Saved discovered tokens to {discovered_file}")
-        
-        # Phase 2: Filtering
-        logger.info("\nPhase 2: Filtering")
-        reset_filter_stats()
-        filter_start = time.time()
-        filtered_tokens = filter_tokens(tokens)
-        filter_time = time.time() - filter_start
-        
-        # Get filter stats
-        filter_stats = get_filter_stats()
-        
-        # Update results
-        results["phases"]["filtering"]["tokens_input"] = len(tokens)
-        results["phases"]["filtering"]["tokens_passed"] = len(filtered_tokens)
-        results["phases"]["filtering"]["rejection_reasons"] = filter_stats["rejection_reasons"]
-        results["phases"]["filtering"]["time_taken"] = filter_time
-        
-        # Calculate pass rate
-        filter_pass_rate = len(filtered_tokens) / len(tokens) * 100 if tokens else 0
-        
-        logger.info(f"Filtered {len(tokens)} tokens: {len(filtered_tokens)} passed, " + 
-                    f"{len(tokens) - len(filtered_tokens)} rejected " +
-                    f"({filter_pass_rate:.1f}% pass rate)")
-        
-        # Log rejection reasons
-        logger.info("Filtering rejection reasons:")
-        for reason, count in sorted(filter_stats["rejection_reasons"].items(), key=lambda x: x[1], reverse=True):
-            if count > 0:
-                logger.info(f"  - {reason}: {count}")
-        
-        # Save filtered tokens
-        if save_results and filtered_tokens:
-            filtered_file = f"data/filtered_tokens_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-            with open(filtered_file, "w") as f:
-                json.dump(filtered_tokens, f, indent=2)
-            logger.info(f"Saved filtered tokens to {filtered_file}")
-        
-        # Phase 3: Security Verification
-        logger.info("\nPhase 3: Security Verification")
-        
-        if not filtered_tokens:
-            logger.info("No tokens to verify (all were filtered out)")
-            results["phases"]["security"]["tokens_input"] = 0
-            results["phases"]["security"]["tokens_passed"] = 0
-            results["phases"]["security"]["time_taken"] = 0
-            security_verified_tokens = []
-        else:
-            reset_security_stats()
-            security_start = time.time()
-            
-            # Extract token addresses
-            token_addresses = [token["address"] for token in filtered_tokens]
-            
-            # Verify tokens
-            security_results = await verify_batch_tokens(token_addresses)
-            security_time = time.time() - security_start
-            
-            # Count verified tokens
-            security_verified_tokens = []
-            for token in filtered_tokens:
-                address = token["address"]
-                if address in security_results and security_results[address]["passed"]:
-                    # Add security results to token data
-                    token_with_security = token.copy()
-                    token_with_security["security"] = security_results[address]
-                    security_verified_tokens.append(token_with_security)
-            
-            # Get security stats
-            security_stats = get_security_stats()
-            
-            # Update results
-            results["phases"]["security"]["tokens_input"] = len(token_addresses)
-            results["phases"]["security"]["tokens_passed"] = len(security_verified_tokens)
-            results["phases"]["security"]["rejection_reasons"] = security_stats["rejection_reasons"]
-            results["phases"]["security"]["time_taken"] = security_time
-            
-            # Calculate security pass rate
-            security_pass_rate = len(security_verified_tokens) / len(token_addresses) * 100 if token_addresses else 0
-            
-            logger.info(f"Security verified {len(token_addresses)} tokens: {len(security_verified_tokens)} passed, " + 
-                        f"{len(token_addresses) - len(security_verified_tokens)} rejected " +
-                        f"({security_pass_rate:.1f}% pass rate)")
-            
-            # Log rejection reasons
-            logger.info("Security rejection reasons:")
-            for reason, count in sorted(security_stats["rejection_reasons"].items(), key=lambda x: x[1], reverse=True):
-                if count > 0:
-                    logger.info(f"  - {reason}: {count}")
-            
-            # Save security verified tokens
-            if save_results and security_verified_tokens:
-                security_file = f"data/security_verified_tokens_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-                with open(security_file, "w") as f:
-                    json.dump(security_verified_tokens, f, indent=2)
-                logger.info(f"Saved security verified tokens to {security_file}")
-        
-        # Phase 4: Social Verification
-        logger.info("\nPhase 4: Social Verification")
-        
-        if not security_verified_tokens:
-            logger.info("No tokens to verify social signals (all were rejected in security)")
-            results["phases"]["social"]["tokens_input"] = 0
-            results["phases"]["social"]["tokens_passed"] = 0
-            results["phases"]["social"]["time_taken"] = 0
-            social_verified_tokens = []
-        else:
-            reset_social_stats()
-            social_start = time.time()
-            
-            # Verify social signals
-            social_results = await verify_batch_social_signals(security_verified_tokens)
-            social_time = time.time() - social_start
-            
-            # Count tokens that passed social verification
-            social_verified_tokens = []
-            for token in security_verified_tokens:
-                address = token["address"]
-                if address in social_results and social_results[address]["passed"]:
-                    # Add social results to token data
-                    token_with_social = token.copy()
-                    token_with_social["social"] = social_results[address]
-                    social_verified_tokens.append(token_with_social)
-            
-            # Get social stats
-            social_stats = get_social_stats()
-            
-            # Update results
-            results["phases"]["social"]["tokens_input"] = len(security_verified_tokens)
-            results["phases"]["social"]["tokens_passed"] = len(social_verified_tokens)
-            results["phases"]["social"]["rejection_reasons"] = social_stats["rejection_reasons"]
-            results["phases"]["social"]["time_taken"] = social_time
-            
-            # Calculate social pass rate
-            social_pass_rate = len(social_verified_tokens) / len(security_verified_tokens) * 100 if security_verified_tokens else 0
-            
-            logger.info(f"Social verified {len(security_verified_tokens)} tokens: {len(social_verified_tokens)} passed, " + 
-                        f"{len(security_verified_tokens) - len(social_verified_tokens)} rejected " +
-                        f"({social_pass_rate:.1f}% pass rate)")
-            
-            # Log rejection reasons
-            logger.info("Social rejection reasons:")
-            for reason, count in sorted(social_stats["rejection_reasons"].items(), key=lambda x: x[1], reverse=True):
-                if count > 0:
-                    logger.info(f"  - {reason}: {count}")
-            
-            # Save social verified tokens
-            if save_results and social_verified_tokens:
-                social_file = f"data/social_verified_tokens_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-                with open(social_file, "w") as f:
-                    json.dump(social_verified_tokens, f, indent=2)
-                logger.info(f"Saved social verified tokens to {social_file}")
-        
-        # Final tokens (passed all verification)
-        results["final_signals"] = [
-            {
-                "symbol": token.get("symbol", ""),
-                "name": token.get("name", ""),
-                "address": token.get("address", ""),
-                "market_cap": token.get("market_cap", 0),
-                "volume_24h": token.get("volume_24h", 0),
-                "price_usd": token.get("price_usd", 0),
-                "security_score": token.get("security", {}).get("risk_score", 0),
-                "social_score": token.get("social", {}).get("score", 0),
-                "discovery_time": token.get("discovery_time", "")
-            }
-            for token in social_verified_tokens
-        ]
-        
-        # Calculate total time
-        total_time = time.time() - start_time
-        results["total_time"] = total_time
-        
-        # Display summary
-        logger.info("\nPipeline Summary:")
-        logger.info(f"Total time: {total_time:.2f} seconds")
-        logger.info(f"Discovery: {results['phases']['discovery']['tokens_found']} tokens found")
-        logger.info(f"Filtering: {results['phases']['filtering']['tokens_passed']}/{results['phases']['filtering']['tokens_input']} passed")
-        logger.info(f"Security: {results['phases']['security']['tokens_passed']}/{results['phases']['security']['tokens_input']} passed")
-        logger.info(f"Social: {results['phases']['social']['tokens_passed']}/{results['phases']['social']['tokens_input']} passed")
-        logger.info(f"Final signals: {len(results['final_signals'])} tokens")
-        
-        # Show final signals
-        if results["final_signals"]:
-            logger.info("\nFinal Token Signals:")
-            for i, token in enumerate(results["final_signals"]):
-                logger.info(f"  {i+1}. {token['symbol']} - {token['address']}")
-                logger.info(f"     Market Cap: ${token['market_cap']:.2f}")
-                logger.info(f"     Price: ${token['price_usd']:.6f}")
-                logger.info(f"     Security Score: {100 - token['security_score']}/100")
-                logger.info(f"     Social Score: {token['social_score']}/100")
-        
-        # Save final pipeline results
-        if save_results:
-            pipeline_file = f"data/pipeline_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-            with open(pipeline_file, "w") as f:
-                json.dump(results, f, indent=2)
-            logger.info(f"\nSaved pipeline results to {pipeline_file}")
-    
-    except Exception as e:
-        logger.error(f"Error running pipeline: {e}", exc_info=True)
-        results["error"] = str(e)
-        
-        # Save error results
-        if save_results:
-            error_file = f"data/pipeline_error_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-            with open(error_file, "w") as f:
-                json.dump(results, f, indent=2)
-            logger.error(f"Saved error details to {error_file}")
-    
-    logger.info("=" * 50)
+    if track_metrics:
+        results.update(pipeline_metrics)
     
     return results
 
-async def run_continuous_pipeline(
-    interval_minutes: int = 30,
-    max_tokens: int = 50,
-    max_age_hours: int = 48
-):
+def reset_metrics():
+    """Reset pipeline metrics"""
+    for key in pipeline_metrics:
+        pipeline_metrics[key] = 0
+
+async def discover_tokens(limit: int = 100, max_age_hours: int = 48) -> List[Dict]:
     """
-    Run the pipeline continuously at specified intervals
+    Discover tokens from multiple sources
     
     Parameters:
-    - interval_minutes: Interval between pipeline runs in minutes
-    - max_tokens: Maximum tokens to discover per run
-    - max_age_hours: Maximum token age in hours
+    - limit: Maximum number of tokens to discover
+    - max_age_hours: Maximum age of tokens in hours
+    
+    Returns:
+    - List of discovered tokens
     """
-    logger.info(f"Starting continuous pipeline (interval: {interval_minutes} minutes)")
-    
-    run_count = 0
-    
     try:
-        while True:
-            run_count += 1
-            logger.info(f"\nPipeline Run #{run_count}")
-            logger.info(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-            
-            # Run the pipeline once
-            await run_pipeline_once(max_tokens, max_age_hours)
-            
-            # Wait for the next interval
-            logger.info(f"Waiting {interval_minutes} minutes until next run...")
-            await asyncio.sleep(interval_minutes * 60)
-    
-    except KeyboardInterrupt:
-        logger.info("Pipeline stopped by user")
+        # Import enhanced BirdEye client
+        from enhanced_birdeye import discover_tokens as birdeye_discover_tokens
+        
+        # Start with BirdEye discovery
+        tokens = await birdeye_discover_tokens(limit=limit, max_age_hours=max_age_hours)
+        
+        # If BirdEye returned tokens, use them
+        if tokens:
+            logger.info(f"BirdEye discovery found {len(tokens)} tokens")
+            return tokens
+        
+        # If BirdEye failed, try DexScreener as fallback
+        logger.warning("BirdEye discovery failed, using DexScreener fallback")
+        pipeline_metrics["api_fallbacks_used"] += 1
+        
+        from enhanced_dexscreener_discovery import get_newest_tokens as dexscreener_get_newest
+        
+        tokens = await dexscreener_get_newest(limit=limit, max_age_hours=max_age_hours)
+        
+        if tokens:
+            logger.info(f"DexScreener fallback found {len(tokens)} tokens")
+            return tokens
+        
+        # If both failed, return empty list
+        logger.error("All discovery sources failed")
+        pipeline_metrics["api_errors"] += 1
+        return []
+        
     except Exception as e:
-        logger.error(f"Continuous pipeline error: {e}", exc_info=True)
+        logger.error(f"Error in token discovery: {e}", exc_info=True)
+        pipeline_metrics["api_errors"] += 1
+        return []
 
-async def run_test():
-    """Run a test of the complete pipeline with minimal tokens"""
-    # Run with smaller limits for quick testing
-    return await run_pipeline_once(max_tokens=10, max_age_hours=48)
+def filter_tokens(
+    tokens: List[Dict],
+    min_market_cap: int = 50000,
+    min_liquidity: int = 25000,
+    min_volume: int = 5000
+) -> List[Dict]:
+    """
+    Filter tokens based on market metrics
+    
+    Parameters:
+    - tokens: List of tokens to filter
+    - min_market_cap: Minimum market cap in USD
+    - min_liquidity: Minimum liquidity in USD
+    - min_volume: Minimum 24h volume in USD
+    
+    Returns:
+    - Filtered list of tokens
+    """
+    filtered = []
+    
+    for token in tokens:
+        # Extract metrics with fallbacks for missing data
+        market_cap = token.get("market_cap", 0)
+        liquidity = token.get("liquidity", 0)
+        volume_24h = token.get("volume_24h", 0)
+        
+        # Apply filters
+        if market_cap >= min_market_cap and liquidity >= min_liquidity and volume_24h >= min_volume:
+            # Token passes all filters
+            filtered.append(token)
+            
+    return filtered
+
+async def verify_token_security(tokens: List[Dict]) -> List[Dict]:
+    """
+    Verify token security
+    
+    Parameters:
+    - tokens: List of tokens to verify
+    
+    Returns:
+    - List of tokens that pass security checks
+    """
+    secure_tokens = []
+    
+    for token in tokens:
+        # Get token address
+        token_address = token.get("address")
+        if not token_address:
+            continue
+        
+        try:
+            # Import enhanced BirdEye client
+            from enhanced_birdeye import check_token_safety
+            
+            # Check token security
+            security_result = await check_token_safety(token_address)
+            
+            # Add security data to token
+            token["security"] = security_result
+            
+            # Check if token passed security checks
+            if security_result.get("passed", False):
+                # Token passed security checks
+                secure_tokens.append(token)
+            else:
+                logger.info(f"Token failed security: {token.get('symbol')} ({token_address})")
+                logger.info(f"Reason: {security_result.get('rejection_reason', 'Unknown')}")
+                
+        except Exception as e:
+            logger.error(f"Error in security verification for {token_address}: {e}")
+            pipeline_metrics["api_errors"] += 1
+            
+    return secure_tokens
+
+async def verify_social_signals(tokens: List[Dict]) -> List[Dict]:
+    """
+    Verify social signals for tokens
+    
+    Parameters:
+    - tokens: List of tokens to verify
+    
+    Returns:
+    - List of tokens with positive social signals
+    """
+    validated_tokens = []
+    
+    for token in tokens:
+        # Get token data
+        token_symbol = token.get("symbol", "")
+        token_name = token.get("name", "")
+        
+        try:
+            # Import enhanced TweetScout client
+            from enhanced_tweetscout import EnhancedTweetScoutClient
+            
+            # Create social analysis
+            async with EnhancedTweetScoutClient() as client:
+                # Check social mentions using both symbol and name
+                social_data = await client.search_social_mentions(
+                    token_symbol=token_symbol,
+                    token_name=token_name,
+                    days=2  # Check last 2 days of social activity
+                )
+                
+                # Get trending data using symbol
+                trending_data = await client.get_trending_analysis(token_symbol=token_symbol)
+                
+                # Add social data to token
+                token["social"] = {
+                    "mentions": social_data,
+                    "trending": trending_data
+                }
+                
+                # Determine if token has positive social signals
+                has_positive_signals = (
+                    social_data 
+                    and not social_data.get("error") 
+                    and social_data.get("total_mentions", 0) > 5
+                ) or (
+                    trending_data 
+                    and not trending_data.get("error") 
+                    and trending_data.get("is_trending", False)
+                )
+                
+                if has_positive_signals:
+                    # Token has positive social signals
+                    validated_tokens.append(token)
+                else:
+                    logger.info(f"Token failed social verification: {token_symbol}")
+                    
+        except Exception as e:
+            logger.error(f"Error in social verification for {token_symbol}: {e}")
+            pipeline_metrics["api_errors"] += 1
+            
+    return validated_tokens
+
+def generate_signals(tokens: List[Dict]) -> List[Dict]:
+    """
+    Generate trading signals for tokens
+    
+    Parameters:
+    - tokens: List of tokens to generate signals for
+    
+    Returns:
+    - List of trading signals
+    """
+    signals = []
+    
+    for token in tokens:
+        # Extract token data
+        token_address = token.get("address", "")
+        token_symbol = token.get("symbol", "")
+        token_name = token.get("name", "")
+        
+        # Calculate confidence score based on available metrics
+        market_cap = token.get("market_cap", 0)
+        liquidity = token.get("liquidity", 0)
+        volume_24h = token.get("volume_24h", 0)
+        
+        # Extract social data if available
+        social_data = token.get("social", {})
+        mentions_data = social_data.get("mentions", {})
+        trending_data = social_data.get("trending", {})
+        
+        # Calculate simple confidence score
+        confidence_score = 0
+        
+        # Market metrics contribute up to 50 points
+        if market_cap > 500000:
+            confidence_score += 20
+        elif market_cap > 100000:
+            confidence_score += 10
+            
+        if liquidity > 100000:
+            confidence_score += 15
+        elif liquidity > 50000:
+            confidence_score += 10
+            
+        if volume_24h > 50000:
+            confidence_score += 15
+        elif volume_24h > 10000:
+            confidence_score += 10
+            
+        # Social metrics contribute up to 40 points
+        mentions_count = mentions_data.get("total_mentions", 0)
+        if mentions_count > 20:
+            confidence_score += 20
+        elif mentions_count > 10:
+            confidence_score += 10
+            
+        is_trending = trending_data.get("is_trending", False)
+        if is_trending:
+            confidence_score += 20
+            
+        # Security metrics contribute up to 10 points
+        security_data = token.get("security", {})
+        if security_data.get("risk_level", 5) <= 2:
+            confidence_score += 10
+        elif security_data.get("risk_level", 5) <= 3:
+            confidence_score += 5
+            
+        # Generate signal if confidence score is high enough
+        if confidence_score >= 70:  # 70% confidence threshold
+            signal = {
+                "token_address": token_address,
+                "token_symbol": token_symbol,
+                "token_name": token_name,
+                "signal_type": "BUY",
+                "confidence_score": confidence_score,
+                "price": token.get("price", 0),
+                "market_cap": market_cap,
+                "liquidity": liquidity,
+                "volume_24h": volume_24h,
+                "timestamp": datetime.now().isoformat(),
+                "risk_level": security_data.get("risk_level", 3),
+                "take_profit_target": token.get("price", 0) * 2.0,  # 100% gain
+                "stop_loss": token.get("price", 0) * 0.8,  # 20% loss
+                "social_metrics": {
+                    "mentions": mentions_count,
+                    "is_trending": is_trending,
+                    "trend_score": trending_data.get("trend_score", 0)
+                }
+            }
+            
+            signals.append(signal)
+            
+    return signals
 
 if __name__ == "__main__":
-    # Check if "continuous" argument is provided
-    import sys
-    if len(sys.argv) > 1 and sys.argv[1] == "continuous":
-        # Run in continuous mode
-        asyncio.run(run_continuous_pipeline())
-    else:
-        # Run once
-        asyncio.run(run_test())
+    # Test the pipeline
+    logger.info("Testing complete pipeline")
+    results = asyncio.run(run_complete_pipeline(discovery_limit=10))
+    logger.info(f"Pipeline test completed with {len(results.get('signals', []))} signals generated")
