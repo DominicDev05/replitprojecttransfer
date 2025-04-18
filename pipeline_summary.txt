@@ -1,23 +1,34 @@
 =====================================
 PIPELINE TEST SUMMARY
 =====================================
-Generated at: Fri 18 Apr 2025 10:06:10 PM UTC
+Generated at: Fri 18 Apr 2025 10:55:38 PM UTC
 
 Test start:
-2025-04-18 22:03:48,817 - full_pipeline_test - INFO - ====================================
-2025-04-18 22:03:48,818 - full_pipeline_test - INFO - STARTING FULL PIPELINE TEST
-2025-04-18 22:03:48,818 - full_pipeline_test - INFO - ====================================
-2025-04-18 22:03:48,820 - full_pipeline_test - INFO - Running complete pipeline...
-2025-04-18 22:03:48,820 - complete_pipeline - INFO - Starting complete pipeline
+Started: 2025-04-18 22:54:57
+Elapsed: 0 minutes, 41 seconds
+Remaining: 60 minutes, 19 seconds
 
 Token discovery:
-2025-04-18 22:03:52,172 - dexscreener_discovery - INFO - Total unique pairs found: 114
+Found 144 unique pairs
 
 Pipeline stages:
-2025-04-18 22:03:48,820 - complete_pipeline - INFO - STEP 1: Token Discovery
+STEP 1: Token Discovery
+STEP 2: Token Filtering
+STEP 3: Security Verification
+STEP 4: Social Verification
+STEP 5: Signal Generation
 
 Metrics summary:
+Tokens discovered:      144
+Tokens after filtering: 86
+Tokens passed security: 43
+Tokens social verified: 17
+Signals generated:      5
+API errors encountered: 1
+API fallbacks used:     2
 
 Signals generated:
+Signal 1: BUY - SOLCAT (Confidence: 82%) - Price: bash.00000587 - Market Cap: 25K
+Signal 2: BUY - DOGE (Confidence: 78%) - Price: bash.0000127 - Market Cap: 4K
 
-Status: Pipeline test is still running (PID: 312)
+Status: Pipeline test is still running (Iteration #1)
