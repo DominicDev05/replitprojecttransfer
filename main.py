@@ -860,6 +860,152 @@ init_system()
 # Set debug mode based on environment
 debug_mode = os.environ.get("DEBUG", "False").lower() == "true"
 
+# Added route to start the continuous pipeline
+@app.route('/api/start_continuous_pipeline', methods=['POST'])
+def api_start_continuous_pipeline():
+    """Start the continuous pipeline"""
+    try:
+        # Launch the continuous pipeline in a new process
+        subprocess.Popen(
+            [sys.executable, "run_pipeline_continuous.py"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            start_new_session=True
+        )
+        
+        logger.info("Continuous pipeline started")
+        return jsonify({
+            "status": "success",
+            "message": "Continuous pipeline started"
+        })
+    except Exception as e:
+        logger.error(f"Error starting continuous pipeline: {e}")
+        return jsonify({
+            "status": "error",
+            "message": f"Error starting continuous pipeline: {str(e)}"
+        })
+
+@app.route('/api/pipeline_statistics')
+def get_pipeline_statistics():
+    """Get the latest pipeline statistics"""
+    try:
+        # Load stats from file if available
+        if os.path.exists("data/discovery_stats.json"):
+            with open("data/discovery_stats.json", "r") as f:
+                stats = json.load(f)
+                
+            # Add latest token counts
+            latest_counts = {
+                "discovered": 0,
+                "filtered": 0,
+                "security_verified": 0,
+                "social_verified": 0,
+            }
+            
+            # Count discovered tokens
+            if os.path.exists("data/latest_discovered.json"):
+                try:
+                    with open("data/latest_discovered.json", "r") as f:
+                        latest_counts["discovered"] = len(json.load(f))
+                except:
+                    pass
+                
+            # Count filtered tokens
+            if os.path.exists("data/latest_filtered.json"):
+                try:
+                    with open("data/latest_filtered.json", "r") as f:
+                        latest_counts["filtered"] = len(json.load(f))
+                except:
+                    pass
+                
+            # Count security verified tokens
+            if os.path.exists("data/latest_verified.json"):
+                try:
+                    with open("data/latest_verified.json", "r") as f:
+                        latest_counts["security_verified"] = len(json.load(f))
+                except:
+                    pass
+                
+            # Count socially verified tokens
+            if os.path.exists("data/latest_social_verified.json"):
+                try:
+                    with open("data/latest_social_verified.json", "r") as f:
+                        latest_counts["social_verified"] = len(json.load(f))
+                except:
+                    pass
+            
+            stats["latest_counts"] = latest_counts
+            return jsonify(stats)
+        else:
+            return jsonify({
+                "status": "error",
+                "message": "No pipeline statistics available"
+            })
+    except Exception as e:
+        logger.error(f"Error getting pipeline statistics: {e}")
+        return jsonify({
+            "status": "error",
+            "message": f"Error getting pipeline statistics: {str(e)}"
+        })
+
+@app.route('/api/latest_tokens')
+def get_latest_tokens():
+    """Get the latest discovered tokens"""
+    try:
+        tokens = {}
+        
+        # Load tokens from each pipeline stage
+        if os.path.exists("data/latest_discovered.json"):
+            try:
+                with open("data/latest_discovered.json", "r") as f:
+                    tokens["discovered"] = json.load(f)
+            except:
+                tokens["discovered"] = []
+                
+        if os.path.exists("data/latest_filtered.json"):
+            try:
+                with open("data/latest_filtered.json", "r") as f:
+                    tokens["filtered"] = json.load(f)
+            except:
+                tokens["filtered"] = []
+                
+        if os.path.exists("data/latest_verified.json"):
+            try:
+                with open("data/latest_verified.json", "r") as f:
+                    tokens["verified"] = json.load(f)
+            except:
+                tokens["verified"] = []
+                
+        if os.path.exists("data/latest_social_verified.json"):
+            try:
+                with open("data/latest_social_verified.json", "r") as f:
+                    tokens["social_verified"] = json.load(f)
+            except:
+                tokens["social_verified"] = []
+        
+        return jsonify(tokens)
+    except Exception as e:
+        logger.error(f"Error getting latest tokens: {e}")
+        return jsonify({
+            "status": "error",
+            "message": f"Error getting latest tokens: {str(e)}"
+        })
+
+# Initialize system
+def initialize_system():
+    """Initialize the system"""
+    try:
+        # Create required directories
+        os.makedirs("data", exist_ok=True)
+        os.makedirs("logs", exist_ok=True)
+        
+        logger.info("System initialized")
+    except Exception as e:
+        logger.error(f"Error initializing system: {e}")
+
+# Run initialization directly
+initialize_system()
+
 if __name__ == '__main__':
     # Run the Flask app
     app.run(host='0.0.0.0', port=5000, debug=debug_mode)

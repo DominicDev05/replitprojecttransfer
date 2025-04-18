@@ -51,6 +51,11 @@ pipeline_stats = {
         "total_passed": 0,
         "pass_rate": 0
     },
+    "social_verified": {
+        "total_input": 0,
+        "total_passed": 0,
+        "pass_rate": 0
+    },
     "last_run": None
 }
 
@@ -132,8 +137,41 @@ async def run_pipeline():
                     # Save verified tokens
                     with open("data/latest_verified.json", "w") as f:
                         json.dump(verified_tokens, f, indent=2)
+                    
+                    # Stage 4: Social verification (only if we have tokens that passed security)
+                    if verified_tokens:
+                        logger.info("Stage 4: Social Verification")
+                        social_results = await verify_batch_social_signals(verified_tokens)
+                        
+                        # Count socially verified tokens
+                        social_verified_count = 0
+                        social_verified_tokens = []
+                        for token in verified_tokens:
+                            address = token["address"]
+                            if address in social_results and social_results[address]["passed"]:
+                                social_verified_count += 1
+                                token["social_verified"] = True
+                                token["social_score"] = social_results[address].get("score", 0)
+                                social_verified_tokens.append(token)
+                        
+                        logger.info(f"Socially verified {social_verified_count} tokens with good signals")
+                        pipeline_stats["social_verified"]["total_input"] += len(verified_tokens)
+                        pipeline_stats["social_verified"]["total_passed"] += social_verified_count
+                        
+                        # Calculate social verification pass rate
+                        if pipeline_stats["social_verified"]["total_input"] > 0:
+                            pipeline_stats["social_verified"]["pass_rate"] = (
+                                pipeline_stats["social_verified"]["total_passed"] / 
+                                pipeline_stats["social_verified"]["total_input"] * 100
+                            )
+                        
+                        # Save socially verified tokens
+                        with open("data/latest_social_verified.json", "w") as f:
+                            json.dump(social_verified_tokens, f, indent=2)
+                    else:
+                        logger.info("Stage 4: Social Verification skipped (no tokens passed security verification)")
                 else:
-                    logger.info("Stage 3: Skipped (no tokens to verify)")
+                    logger.info("Stages 3-4: Skipped (no tokens to verify)")
                 
                 # Update iteration count and timestamp
                 pipeline_stats["iterations"] += 1
