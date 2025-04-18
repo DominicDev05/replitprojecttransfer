@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Memecoin Discovery - Real-time Pipeline Test</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <style>
+        .token-metric-card {
+            transition: all 0.3s ease;
+        }
+        .token-metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .chart-container {
+            height: 250px;
+            margin-bottom: 1rem;
+        }
+        .stage-card {
+            border-left: 4px solid var(--bs-primary);
+        }
+        .discovery-stage {
+            border-color: var(--bs-primary);
+        }
+        .filtering-stage {
+            border-color: var(--bs-success);
+        }
+        .security-stage {
+            border-color: var(--bs-warning);
+        }
+        .social-stage {
+            border-color: var(--bs-info);
+        }
+        .signal-stage {
+            border-color: var(--bs-danger);
+        }
+        .pipeline-summary {
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+        .healthy {
+            color: var(--bs-success);
+        }
+        .degraded {
+            color: var(--bs-warning);
+        }
+        .down {
+            color: var(--bs-danger);
+        }
+        .pipeline-status {
+            position: relative;
+        }
+        .status-indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .status-running {
+            background-color: var(--bs-success);
+        }
+        .status-completed {
+            background-color: var(--bs-info);
+        }
+        .status-error {
+            background-color: var(--bs-danger);
+        }
+        .token-item {
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        .token-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--bs-primary);
+        }
+        .blink {
+            animation: blink-animation 1s steps(5, start) infinite;
+        }
+        @keyframes blink-animation {
+            to {
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <header class="d-flex flex-wrap justify-content-between align-items-center py-3 mb-4 border-bottom">
+            <div class="d-flex align-items-center">
+                <h1 class="h3 me-3 mb-0">Real-time Pipeline Test Dashboard</h1>
+                <div class="pipeline-status">
+                    <span class="status-indicator" id="statusIndicator"></span>
+                    <span id="statusText">Checking status...</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <strong>Last update:</strong> <span id="lastUpdateTime">-</span>
+                </div>
+                <button class="btn btn-primary" id="refreshBtn">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Refresh Now
+                </button>
+            </div>
+        </header>
+
+        <div class="row g-4 mb-4">
+            <!-- Pipeline Overview -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Pipeline Overview</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <span class="display-5" id="tokensDiscovered">-</span>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-0">Discovered Tokens</h6>
+                                        <small class="text-muted" id="discoveryRate">-</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <span class="display-5" id="tokensFiltered">-</span>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-0">Filtered Tokens</h6>
+                                        <small class="text-muted" id="filterRate">-</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <span class="display-5" id="tokensSecurity">-</span>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-0">Security Verified</h6>
+                                        <small class="text-muted" id="securityRate">-</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <span class="display-5" id="tokensSocial">-</span>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-0">Social Verified</h6>
+                                        <small class="text-muted" id="socialRate">-</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress mt-3" style="height: 25px;">
+                            <div class="progress-bar bg-primary" id="discoveryProgress" role="progressbar" style="width: 25%;">Discovery</div>
+                            <div class="progress-bar bg-success" id="filteringProgress" role="progressbar" style="width: 25%;">Filtering</div>
+                            <div class="progress-bar bg-warning" id="securityProgress" role="progressbar" style="width: 20%;">Security</div>
+                            <div class="progress-bar bg-info" id="socialProgress" role="progressbar" style="width: 15%;">Social</div>
+                            <div class="progress-bar bg-danger" id="signalProgress" role="progressbar" style="width: 15%;">Signals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Status -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">API Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body text-center py-3">
+                                        <h6>BirdEye</h6>
+                                        <span class="d-block mb-2 fs-2 down" id="birdeyeStatus">
+                                            <i class="bi bi-x-circle"></i>
+                                        </span>
+                                        <div class="badge bg-danger" id="birdeyeBadge">Down</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body text-center py-3">
+                                        <h6>DexScreener</h6>
+                                        <span class="d-block mb-2 fs-2 degraded" id="dexscreenerStatus">
+                                            <i class="bi bi-exclamation-triangle"></i>
+                                        </span>
+                                        <div class="badge bg-warning" id="dexscreenerBadge">Degraded</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body text-center py-3">
+                                        <h6>Jupiter</h6>
+                                        <span class="d-block mb-2 fs-2 healthy" id="jupiterStatus">
+                                            <i class="bi bi-check-circle"></i>
+                                        </span>
+                                        <div class="badge bg-success" id="jupiterBadge">Healthy</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <div>
+                                <span class="badge bg-secondary me-2">API Errors: <span id="apiErrors">0</span></span>
+                                <span class="badge bg-secondary">Fallbacks Used: <span id="apiFallbacks">0</span></span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary" id="refreshApiStatusBtn">
+                                Refresh API Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <!-- Pipeline Metrics -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Metrics</h5>
+                        <span class="badge bg-primary">Last 30 min</span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Total Tokens Discovered
+                                <span class="badge bg-primary rounded-pill" id="metricTotalDiscovered">-</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Pass Rate: Discovery → Filtering
+                                <span class="badge bg-success rounded-pill" id="metricFilterPassRate">-%</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Pass Rate: Filtering → Security
+                                <span class="badge bg-warning rounded-pill" id="metricSecurityPassRate">-%</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Pass Rate: Security → Social
+                                <span class="badge bg-info rounded-pill" id="metricSocialPassRate">-%</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Signals Generated
+                                <span class="badge bg-danger rounded-pill" id="metricSignalsGenerated">-</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Signal Conversion Rate
+                                <span class="badge bg-danger rounded-pill" id="metricSignalRate">-%</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signals Generated -->
+            <div class="col-md-8">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Generated Signals</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Token</th>
+                                        <th>Signal Type</th>
+                                        <th>Confidence</th>
+                                        <th>Price</th>
+                                        <th>Market Cap</th>
+                                        <th>Risk Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="signalsTableBody">
+                                    <tr>
+                                        <td colspan="6" class="text-center">No signals generated yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Pipeline Log -->
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Pipeline Summary</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary" id="expandSummaryBtn">
+                                Expand
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <pre class="pipeline-summary" id="pipelineSummary">Loading pipeline summary...</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+        const lastUpdateTime = document.getElementById('lastUpdateTime');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const refreshApiStatusBtn = document.getElementById('refreshApiStatusBtn');
+        const expandSummaryBtn = document.getElementById('expandSummaryBtn');
+        const pipelineSummary = document.getElementById('pipelineSummary');
+        const signalsTableBody = document.getElementById('signalsTableBody');
+
+        // State
+        let expanded = false;
+        let refreshInterval;
+        let currentSummary = {};
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPipelineData();
+            refreshInterval = setInterval(loadPipelineData, 10000); // Refresh every 10 seconds
+            
+            refreshBtn.addEventListener('click', loadPipelineData);
+            refreshApiStatusBtn.addEventListener('click', loadPipelineData);
+            expandSummaryBtn.addEventListener('click', toggleSummaryExpand);
+        });
+
+        // Toggle summary expand/collapse
+        function toggleSummaryExpand() {
+            expanded = !expanded;
+            pipelineSummary.style.maxHeight = expanded ? 'none' : '400px';
+            expandSummaryBtn.textContent = expanded ? 'Collapse' : 'Expand';
+        }
+
+        // Load pipeline data
+        function loadPipelineData() {
+            fetch('/api/pipeline-test-summary')
+                .then(response => response.json())
+                .then(data => {
+                    updatePipelineStatus(data);
+                    updatePipelineMetrics(data);
+                    updatePipelineSummary(data);
+                    lastUpdateTime.textContent = new Date().toLocaleTimeString();
+                    currentSummary = data;
+                })
+                .catch(error => {
+                    console.error('Error fetching pipeline data:', error);
+                    statusText.textContent = 'Error fetching data';
+                    statusIndicator.className = 'status-indicator status-error';
+                });
+        }
+
+        // Update pipeline status UI
+        function updatePipelineStatus(data) {
+            if (data.status === 'running') {
+                statusIndicator.className = 'status-indicator status-running';
+                statusText.textContent = 'Pipeline running';
+                statusText.className = 'blink';
+            } else if (data.status === 'completed') {
+                statusIndicator.className = 'status-indicator status-completed';
+                statusText.textContent = 'Pipeline completed';
+                statusText.className = '';
+            } else {
+                statusIndicator.className = 'status-indicator';
+                statusText.textContent = data.status || 'Unknown status';
+                statusText.className = '';
+            }
+        }
+
+        // Update pipeline metrics UI
+        function updatePipelineMetrics(data) {
+            const metrics = data.metrics || {};
+            
+            // Update overview metrics
+            document.getElementById('tokensDiscovered').textContent = metrics.tokens_discovered || '-';
+            document.getElementById('tokensFiltered').textContent = metrics.filtered_tokens || '-';
+            document.getElementById('tokensSecurity').textContent = metrics.security_verified || '-';
+            document.getElementById('tokensSocial').textContent = metrics.social_verified || '-';
+            
+            // Calculate and update rates if we have the data
+            if (metrics.tokens_discovered) {
+                const filterRate = metrics.filtered_tokens ? (metrics.filtered_tokens / metrics.tokens_discovered * 100).toFixed(1) : '-';
+                const securityRate = metrics.security_verified ? (metrics.security_verified / metrics.tokens_discovered * 100).toFixed(1) : '-';
+                const socialRate = metrics.social_verified ? (metrics.social_verified / metrics.tokens_discovered * 100).toFixed(1) : '-';
+                const signalRate = metrics.signals ? (metrics.signals / metrics.tokens_discovered * 100).toFixed(1) : '-';
+                
+                document.getElementById('filterRate').textContent = `${filterRate}% pass rate`;
+                document.getElementById('securityRate').textContent = `${securityRate}% pass rate`;
+                document.getElementById('socialRate').textContent = `${socialRate}% pass rate`;
+                
+                // Update detailed metrics
+                document.getElementById('metricTotalDiscovered').textContent = metrics.tokens_discovered || '-';
+                document.getElementById('metricFilterPassRate').textContent = `${filterRate}%`;
+                document.getElementById('metricSecurityPassRate').textContent = `${securityRate}%`;
+                document.getElementById('metricSocialPassRate').textContent = `${socialRate}%`;
+                document.getElementById('metricSignalsGenerated').textContent = metrics.signals || '0';
+                document.getElementById('metricSignalRate').textContent = `${signalRate}%`;
+                
+                // Update progress bars based on percentages of the pipeline
+                if (metrics.tokens_discovered > 0) {
+                    const total = 100;
+                    const filterWidth = (metrics.filtered_tokens / metrics.tokens_discovered) * 25;
+                    const securityWidth = (metrics.security_verified / metrics.tokens_discovered) * 25;
+                    const socialWidth = (metrics.social_verified / metrics.tokens_discovered) * 25;
+                    const signalWidth = (metrics.signals / metrics.tokens_discovered) * 25;
+                    
+                    document.getElementById('discoveryProgress').style.width = '25%';
+                    document.getElementById('filteringProgress').style.width = `${filterWidth}%`;
+                    document.getElementById('securityProgress').style.width = `${securityWidth}%`;
+                    document.getElementById('socialProgress').style.width = `${socialWidth}%`;
+                    document.getElementById('signalProgress').style.width = `${signalWidth}%`;
+                }
+            }
+            
+            // Update API errors and fallbacks
+            document.getElementById('apiErrors').textContent = metrics.api_errors || '0';
+            document.getElementById('apiFallbacks').textContent = metrics.api_fallbacks_used || '0';
+        }
+
+        // Update pipeline summary UI
+        function updatePipelineSummary(data) {
+            pipelineSummary.textContent = data.raw_text || 'No summary available';
+        }
+    </script>
+</body>
+</html>
