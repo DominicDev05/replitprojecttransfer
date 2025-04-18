@@ -152,31 +152,22 @@ async def discover_tokens(limit: int = 100, max_age_hours: int = 48) -> List[Dic
     - List of discovered tokens
     """
     try:
-        # Import enhanced BirdEye client
-        from enhanced_birdeye import discover_tokens as birdeye_discover_tokens
-        
-        # Start with BirdEye discovery
-        tokens = await birdeye_discover_tokens(limit=limit, max_age_hours=max_age_hours)
-        
-        # If BirdEye returned tokens, use them
-        if tokens:
-            logger.info(f"BirdEye discovery found {len(tokens)} tokens")
-            return tokens
-        
-        # If BirdEye failed, try DexScreener as fallback
-        logger.warning("BirdEye discovery failed, using DexScreener fallback")
+        # Skip BirdEye for now and directly use DexScreener due to ongoing API permission issues
+        logger.info("Using DexScreener for token discovery (skipping BirdEye)")
         pipeline_metrics["api_fallbacks_used"] += 1
         
-        from enhanced_dexscreener_discovery import get_newest_tokens as dexscreener_get_newest
+        # Import DexScreener discovery
+        from enhanced_dexscreener_discovery import discover_tokens as dexscreener_discover_tokens
         
-        tokens = await dexscreener_get_newest(limit=limit, max_age_hours=max_age_hours)
+        # Get tokens from DexScreener
+        tokens = await dexscreener_discover_tokens(max_tokens=limit, max_age_hours=max_age_hours)
         
         if tokens:
-            logger.info(f"DexScreener fallback found {len(tokens)} tokens")
+            logger.info(f"DexScreener discovery found {len(tokens)} tokens")
             return tokens
         
-        # If both failed, return empty list
-        logger.error("All discovery sources failed")
+        # If DexScreener failed, return empty list
+        logger.error("DexScreener discovery failed")
         pipeline_metrics["api_errors"] += 1
         return []
         
@@ -228,6 +219,8 @@ async def verify_token_security(tokens: List[Dict]) -> List[Dict]:
     Returns:
     - List of tokens that pass security checks
     """
+    # For now, we're implementing a simplified security check since we can't access BirdEye API
+    logger.info("Using simplified security verification (skipping BirdEye)")
     secure_tokens = []
     
     for token in tokens:
@@ -237,18 +230,38 @@ async def verify_token_security(tokens: List[Dict]) -> List[Dict]:
             continue
         
         try:
-            # Import enhanced BirdEye client
-            from enhanced_birdeye import check_token_safety
+            # Perform basic checks based on available data
+            market_cap = token.get("market_cap", 0)
+            liquidity = token.get("liquidity", 0)
+            volume_24h = token.get("volume_24h", 0)
+            age_hours = token.get("age_hours", 0)
             
-            # Check token security
-            security_result = await check_token_safety(token_address)
+            # Calculate risk level
+            risk_level = 3  # Default medium risk
+            
+            # Lower risk for tokens with higher market cap, liquidity, and older age
+            if market_cap > 500000 and liquidity > 100000 and age_hours > 24:
+                risk_level = 2  # Lower risk
+            
+            # Higher risk for very new tokens with low liquidity
+            if age_hours < 6 and liquidity < 50000:
+                risk_level = 4  # Higher risk
+            
+            # Generate security result
+            security_result = {
+                "risk_level": risk_level,
+                "passed": risk_level <= 3,  # Pass tokens with risk level 3 or lower
+                "liquidity_check": liquidity >= 25000,
+                "market_cap_check": market_cap >= 50000,
+                "age_check": age_hours <= 48,
+                "rejection_reason": "High risk token" if risk_level > 3 else None
+            }
             
             # Add security data to token
             token["security"] = security_result
             
-            # Check if token passed security checks
-            if security_result.get("passed", False):
-                # Token passed security checks
+            # Add to secure tokens if it passed
+            if security_result["passed"]:
                 secure_tokens.append(token)
             else:
                 logger.info(f"Token failed security: {token.get('symbol')} ({token_address})")

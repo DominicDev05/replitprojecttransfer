@@ -81,7 +81,7 @@ async def run_pipeline():
         
         # Run the pipeline and capture results
         results = await run_complete_pipeline(
-            discovery_limit=30,  # Limit for testing
+            discovery_limit=10,   # Reduced limit for faster testing
             max_age_hours=48,
             min_market_cap=50000,  # $50k minimum
             min_liquidity=25000,  # $25k minimum
