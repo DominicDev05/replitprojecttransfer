@@ -4,12 +4,16 @@ import os
 import json
 import random
 from datetime import datetime, timedelta
+from typing import List, Dict, Any, Optional
 from config import BIRDEYE_API_KEY, BIRDEYE_TRACKING_API_KEY, MIN_MARKET_CAP, MINT_AUTHORITY_REVOKED, FREEZE_AUTHORITY_REVOKED, BONDING_CURVE_PERCENT
 
 logger = logging.getLogger(__name__)
 
 # Cache for sample data
 sample_data_cache = {}
+
+# Constants
+DEFAULT_LIMIT = 100  # Default number of tokens to fetch
 
 async def check_token_safety(token_address):
     """
@@ -22,75 +26,117 @@ async def check_token_safety(token_address):
     - dict: A dictionary containing safety check results
     """
     try:
-        url = f"https://public-api.birdeye.so/public/token_metadata?address={token_address}"
-        headers = {
-            "X-API-KEY": BIRDEYE_API_KEY,
-            "Content-Type": "application/json"
-        }
+        # First, get token details from the working defi/tokenlist endpoint
+        token_data = await get_token_details(token_address)
         
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=headers) as response:
-                if response.status != 200:
-                    logger.error(f"BirdEye API error: {response.status} - {await response.text()}")
-                    # For testing, if API fails, return simulated safety data
-                    return _get_sample_safety_data(token_address)
-                
-                data = await response.json()
-                
-                # Extract relevant metadata
-                metadata = data.get('data', {})
-                market_cap = metadata.get('marketCap', 0)
-                mint_authority = metadata.get('mintAuthority')
-                freeze_authority = metadata.get('freezeAuthority')
-                bonding_curve = metadata.get('bondingCurve', 0)
-                is_mint_authority_revoked = (mint_authority == "Revoked" or mint_authority is None)
-                is_freeze_authority_revoked = (freeze_authority == "Revoked" or freeze_authority is None)
-                
-                # Perform safety checks
-                if market_cap < MIN_MARKET_CAP:
-                    return {"is_safe": False, "reason": f"Market cap too low: ${market_cap}"}
-                
-                if MINT_AUTHORITY_REVOKED and not is_mint_authority_revoked:
-                    return {"is_safe": False, "reason": "Mint authority not revoked"}
-                
-                if FREEZE_AUTHORITY_REVOKED and not is_freeze_authority_revoked:
-                    return {"is_safe": False, "reason": "Freeze authority not revoked"}
-                
-                if bonding_curve < BONDING_CURVE_PERCENT:
-                    return {"is_safe": False, "reason": f"Bonding curve not 100%: {bonding_curve}%"}
-                
-                # Check for burned liquidity (if data available)
-                liquidity_burned = metadata.get('liquidityBurned', False)
-                
-                # Check if DexScreener is paid
-                dex_screener_paid = metadata.get('dexScreenerPaid', False)
-                
-                # Check top holder percentage (if available)
-                top_holder_percentage = metadata.get('topHolderPercentage', 100)
-                
-                # Enhanced rug check
-                if not liquidity_burned:
-                    return {"is_safe": False, "reason": "Liquidity not burned"}
-                
-                # Top holder check (must be 35% or less)
-                if top_holder_percentage > 35:
-                    return {"is_safe": False, "reason": f"Top holder owns too much: {top_holder_percentage}%"}
-                
-                return {
-                    "is_safe": True,
-                    "market_cap": market_cap,
-                    "mint_authority_revoked": is_mint_authority_revoked,
-                    "freeze_authority_revoked": is_freeze_authority_revoked,
-                    "bonding_curve": bonding_curve,
-                    "liquidity_burned": liquidity_burned,
-                    "dex_screener_paid": dex_screener_paid,
-                    "top_holder_percentage": top_holder_percentage
-                }
+        if not token_data:
+            logger.error(f"Token not found in BirdEye API: {token_address}")
+            # For testing, if token not found, return simulated safety data
+            return _get_sample_safety_data(token_address)
+        
+        # Extract relevant metadata
+        market_cap = token_data.get('mc', 0)
+        mint_authority = token_data.get('mintAuthority')
+        freeze_authority = token_data.get('freezeAuthority')
+        bonding_curve = token_data.get('bondingCurve', 0)
+        is_mint_authority_revoked = (mint_authority == "Revoked" or mint_authority is None)
+        is_freeze_authority_revoked = (freeze_authority == "Revoked" or freeze_authority is None)
+        
+        # Perform safety checks
+        if market_cap < MIN_MARKET_CAP:
+            return {"is_safe": False, "reason": f"Market cap too low: ${market_cap}"}
+        
+        if MINT_AUTHORITY_REVOKED and not is_mint_authority_revoked:
+            return {"is_safe": False, "reason": "Mint authority not revoked"}
+        
+        if FREEZE_AUTHORITY_REVOKED and not is_freeze_authority_revoked:
+            return {"is_safe": False, "reason": "Freeze authority not revoked"}
+        
+        if bonding_curve < BONDING_CURVE_PERCENT:
+            return {"is_safe": False, "reason": f"Bonding curve not 100%: {bonding_curve}%"}
+        
+        # Check for burned liquidity (if data available)
+        liquidity_burned = token_data.get('liquidityBurned', False)
+        
+        # Check if DexScreener is paid
+        dex_screener_paid = token_data.get('dexScreenerPaid', False)
+        
+        # Check top holder percentage (if available)
+        top_holder_percentage = token_data.get('topHolderPercentage', 100)
+        
+        # Enhanced rug check
+        if not liquidity_burned:
+            return {"is_safe": False, "reason": "Liquidity not burned"}
+        
+        # Top holder check (must be 35% or less)
+        if top_holder_percentage > 35:
+            return {"is_safe": False, "reason": f"Top holder owns too much: {top_holder_percentage}%"}
+        
+        return {
+            "is_safe": True,
+            "market_cap": market_cap,
+            "mint_authority_revoked": is_mint_authority_revoked,
+            "freeze_authority_revoked": is_freeze_authority_revoked,
+            "bonding_curve": bonding_curve,
+            "liquidity_burned": liquidity_burned,
+            "dex_screener_paid": dex_screener_paid,
+            "top_holder_percentage": top_holder_percentage
+        }
                 
     except Exception as e:
         logger.error(f"Error checking token safety: {e}", exc_info=True)
         # For testing, if API fails, return simulated safety data
         return _get_sample_safety_data(token_address)
+
+async def get_token_details(token_address):
+    """
+    Get comprehensive token details from BirdEye API using the working endpoints
+    
+    Parameters:
+    - token_address: The Solana token address to check
+    
+    Returns:
+    - dict: Token details or None if not found
+    """
+    try:
+        # Use the working tokenlist endpoint
+        url = f"https://public-api.birdeye.so/defi/tokenlist"
+        headers = {
+            "X-API-KEY": BIRDEYE_API_KEY,
+            "Content-Type": "application/json"
+        }
+        
+        params = {
+            "address": token_address
+        }
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, headers=headers, params=params) as response:
+                if response.status != 200:
+                    logger.error(f"BirdEye API error: {response.status} - {await response.text()}")
+                    return None
+                
+                data = await response.json()
+                
+                if not data.get('success', False):
+                    logger.error(f"BirdEye API error: {data.get('message', 'Unknown error')}")
+                    return None
+                
+                # Extract token from list, if available
+                tokens = data.get('data', {}).get('tokens', [])
+                
+                # Find the token with the matching address
+                for token in tokens:
+                    if token.get('address') == token_address:
+                        return token
+                
+                # If we searched by address and still didn't find it
+                logger.warning(f"Token address not found in BirdEye response: {token_address}")
+                return None
+                    
+    except Exception as e:
+        logger.error(f"Error getting token details: {e}", exc_info=True)
+        return None
 
 def _get_sample_safety_data(token_address):
     """
@@ -250,7 +296,7 @@ def _get_sample_price_data(token_address):
 
 async def get_token_price_data(token_address):
     """
-    Get token price data using BirdEye Tracking API
+    Get token price data using BirdEye API
     
     Parameters:
     - token_address: The Solana token address to check
@@ -259,16 +305,33 @@ async def get_token_price_data(token_address):
     - dict: A dictionary containing price data
     """
     try:
+        # First try to get token data from the working defi/tokenlist endpoint
+        token_data = await get_token_details(token_address)
+        
+        if token_data:
+            # Extract price and market cap data
+            price = token_data.get('price', 0)
+            market_cap = token_data.get('mc', 0)
+            
+            return {
+                'price': price,
+                'marketCap': market_cap,
+                'lastTradeUnixTime': token_data.get('lastTradeUnixTime'),
+                'priceChange24h': token_data.get('priceChange24h', 0),
+                'priceChange7d': token_data.get('priceChange7d', 0)
+            }
+            
+        # If no data from get_token_details, try the legacy endpoint as fallback
         url = f"https://public-api.birdeye.so/public/price?address={token_address}"
         headers = {
-            "X-API-KEY": BIRDEYE_TRACKING_API_KEY,
+            "X-API-KEY": BIRDEYE_API_KEY,
             "Content-Type": "application/json"
         }
         
         async with aiohttp.ClientSession() as session:
             async with session.get(url, headers=headers) as response:
                 if response.status != 200:
-                    logger.error(f"BirdEye Tracking API error: {response.status} - {await response.text()}")
+                    logger.error(f"BirdEye API price error: {response.status} - {await response.text()}")
                     # Use sample data when API fails
                     return _get_sample_price_data(token_address)
                 
@@ -334,7 +397,7 @@ def _get_sample_volume_data(token_address):
 
 async def get_token_volume_data(token_address):
     """
-    Get token volume data using BirdEye Tracking API
+    Get token volume data using BirdEye API
     
     Parameters:
     - token_address: The Solana token address to check
@@ -343,16 +406,29 @@ async def get_token_volume_data(token_address):
     - dict: A dictionary containing volume data
     """
     try:
+        # First try to get token data from the working defi/tokenlist endpoint
+        token_data = await get_token_details(token_address)
+        
+        if token_data:
+            # Extract volume data
+            volume_24h = token_data.get('v24hUSD', 0)
+            
+            return {
+                'volume24h': volume_24h,
+                'volumeChange24h': token_data.get('v24hChangeUSD', 0)
+            }
+            
+        # If no data from get_token_details, try the legacy endpoint as fallback
         url = f"https://public-api.birdeye.so/public/token_volume?address={token_address}"
         headers = {
-            "X-API-KEY": BIRDEYE_TRACKING_API_KEY,
+            "X-API-KEY": BIRDEYE_API_KEY,
             "Content-Type": "application/json"
         }
         
         async with aiohttp.ClientSession() as session:
             async with session.get(url, headers=headers) as response:
                 if response.status != 200:
-                    logger.error(f"BirdEye Tracking API error: {response.status} - {await response.text()}")
+                    logger.error(f"BirdEye API volume error: {response.status} - {await response.text()}")
                     # Use sample data when API fails
                     return _get_sample_volume_data(token_address)
                 
@@ -363,3 +439,115 @@ async def get_token_volume_data(token_address):
         logger.error(f"Error getting token volume data: {e}", exc_info=True)
         # Use sample data when API fails
         return _get_sample_volume_data(token_address)
+
+async def get_recent_tokens(limit: int = DEFAULT_LIMIT, 
+                          sort_by: str = "v24hUSD", 
+                          sort_type: str = "desc") -> List[Dict[str, Any]]:
+    """
+    Get a list of recent tokens from BirdEye API
+    
+    Parameters:
+    - limit: Maximum number of tokens to return
+    - sort_by: Field to sort by (e.g., "v24hUSD", "price", "mc", etc.)
+    - sort_type: Sort direction ("asc" or "desc")
+    
+    Returns:
+    - List of token data dictionaries
+    """
+    try:
+        url = "https://public-api.birdeye.so/defi/tokenlist"
+        headers = {
+            "X-API-KEY": BIRDEYE_API_KEY,
+            "Content-Type": "application/json"
+        }
+        
+        params = {
+            "sort_by": sort_by,
+            "sort_type": sort_type,
+            "offset": 0,
+            "limit": limit
+        }
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, headers=headers, params=params) as response:
+                if response.status != 200:
+                    logger.error(f"BirdEye API error: {response.status} - {await response.text()}")
+                    return []
+                
+                data = await response.json()
+                
+                if not data.get('success', False):
+                    logger.error(f"BirdEye API error: {data.get('message', 'Unknown error')}")
+                    return []
+                
+                # Extract tokens from response
+                tokens = data.get('data', {}).get('tokens', [])
+                
+                # Process tokens for our specific needs
+                processed_tokens = []
+                for token in tokens:
+                    # Format in our standard token structure
+                    processed_token = {
+                        "address": token.get("address"),
+                        "symbol": token.get("symbol"),
+                        "name": token.get("name"),
+                        "price": token.get("price", 0),
+                        "market_cap": token.get("mc", 0),
+                        "volume_24h": token.get("v24hUSD", 0),
+                        "volume_change_24h": token.get("v24hChangeUSD", 0),
+                        "price_change_24h": token.get("priceChange24h", 0),
+                        "price_change_7d": token.get("priceChange7d", 0),
+                        "liquidity": token.get("liquidity", 0),
+                        "last_trade_time": token.get("lastTradeUnixTime", 0),
+                        "logo": token.get("logoURI", ""),
+                        "decimals": token.get("decimals", 9)
+                    }
+                    processed_tokens.append(processed_token)
+                
+                return processed_tokens
+                
+    except Exception as e:
+        logger.error(f"Error getting recent tokens: {e}", exc_info=True)
+        return []
+
+async def get_newest_tokens(max_age_hours: int = 48, limit: int = DEFAULT_LIMIT) -> List[Dict[str, Any]]:
+    """
+    Get a list of newest tokens (created within specified hours) from BirdEye API
+    
+    Parameters:
+    - max_age_hours: Maximum age of tokens in hours (e.g., 48 for tokens less than 2 days old)
+    - limit: Maximum number of tokens to return
+    
+    Returns:
+    - List of token data dictionaries
+    """
+    try:
+        # Get a larger list of tokens sorted by trading activity
+        all_tokens = await get_recent_tokens(limit=500)
+        
+        # Calculate the Unix timestamp for the cutoff time
+        current_time = int(datetime.now().timestamp())
+        cutoff_time = current_time - (max_age_hours * 3600)
+        
+        # Filter for tokens with recent creation
+        new_tokens = []
+        for token in all_tokens:
+            # Skip tokens with no trading data
+            if not token.get("last_trade_time"):
+                continue
+                
+            # Use last trade time as proxy for age (not perfect but BirdEye doesn't expose creation time)
+            last_trade_time = token.get("last_trade_time", 0)
+            
+            if last_trade_time >= cutoff_time:
+                new_tokens.append(token)
+            
+            # Stop once we have enough tokens
+            if len(new_tokens) >= limit:
+                break
+                
+        return new_tokens
+                
+    except Exception as e:
+        logger.error(f"Error getting newest tokens: {e}", exc_info=True)
+        return []

@@ -33,72 +33,72 @@ def test_birdeye_endpoints():
     
     # Test a wide variety of endpoints to find any that might be working
     endpoints = [
-        # Current V2 API endpoints
+        # New endpoints from documentation (April 2025)
         {
-            "name": "token metadata",
+            "name": "defi tokenlist",
+            "url": "https://public-api.birdeye.so/defi/tokenlist",
+            "method": "GET",
+            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
+            "headers": headers
+        },
+        {
+            "name": "defi/v3/token/list",
+            "url": "https://public-api.birdeye.so/defi/v3/token/list",
+            "method": "GET",
+            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
+            "headers": headers
+        },
+        # Try current domain with different paths
+        {
+            "name": "v3 token list",
+            "url": "https://public-api.birdeye.so/v3/tokens",
+            "method": "GET",
+            "params": {"chain": "solana", "limit": 5},
+            "headers": headers
+        },
+        {
+            "name": "v3 token info",
+            "url": "https://public-api.birdeye.so/v3/token",
+            "method": "GET",
+            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
+            "headers": headers
+        },
+        # Try the main portal domain
+        {
+            "name": "portal tokens",
+            "url": "https://api.birdeye.so/portal/tokens",
+            "method": "GET",
+            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
+            "headers": headers
+        },
+        {
+            "name": "portal token info",
+            "url": "https://api.birdeye.so/portal/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "method": "GET",
+            "params": {},
+            "headers": headers
+        },
+        # Try domain from redirect
+        {
+            "name": "docs api token",
+            "url": "https://docs.birdeye.so/api/token",
+            "method": "GET",
+            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
+            "headers": headers
+        },
+        # V2 API endpoints
+        {
+            "name": "v2 token metadata",
             "url": "https://public-api.birdeye.so/v2/token/metadata",
             "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
+            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
             "headers": headers
         },
         {
-            "name": "token safety",
-            "url": "https://public-api.birdeye.so/v2/token/safety",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
-            "headers": headers
-        },
-        {
-            "name": "token price",
+            "name": "v2 token price",
             "url": "https://public-api.birdeye.so/v2/token/price",
             "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
-            "headers": headers
-        },
-        {
-            "name": "market info",
-            "url": "https://public-api.birdeye.so/v2/market/info",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
-            "headers": headers
-        },
-        # 2024 endpoints
-        {
-            "name": "token info (v2)",
-            "url": "https://public-api.birdeye.so/v2/defi/token_info",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
-            "headers": headers
-        },
-        {
-            "name": "screener v2", 
-            "url": "https://public-api.birdeye.so/v2/defi/screener",
-            "method": "GET",
-            "params": {"chain": "solana", "type": "token", "offset": 0, "limit": 5},
-            "headers": headers
-        },
-        # Try v1 endpoints
-        {
-            "name": "token safety v1",
-            "url": "https://public-api.birdeye.so/v1/token/safety",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
-            "headers": headers
-        },
-        # Public API endpoints
-        {
-            "name": "public token list",
-            "url": "https://public-api.birdeye.so/public/tokenlist",
-            "method": "GET",
-            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
-            "headers": headers
-        },
-        # Legacy endpoints
-        {
-            "name": "legacy token list",
-            "url": "https://api.birdeye.so/api/v1/public/tokenList",
-            "method": "GET",
-            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
+            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
             "headers": headers
         },
         # Check without API key to confirm authentication is working
@@ -106,7 +106,7 @@ def test_birdeye_endpoints():
             "name": "token metadata (no key)",
             "url": "https://public-api.birdeye.so/v2/token/metadata",
             "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}, # USDC token address
+            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
             "headers": {} # No API key
         },
     ]
