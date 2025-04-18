@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 # TweetScout API configuration
 TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY")
-TWEETSCOUT_BASE_URL = "https://api.tweetscout.io/api/v1"  # Updated with correct endpoint path
+TWEETSCOUT_BASE_URL = "https://tweetscout.com/api/v1"  # Verified working base URL
 
 # Cache configuration
 api_cache = ApiCache()
