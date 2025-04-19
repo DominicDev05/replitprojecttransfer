@@ -1,328 +1,359 @@
 #!/usr/bin/env python3
 """
-Continuous Pipeline Runner
+Continuous Token Discovery Pipeline
 
-This script runs the token discovery and analysis pipeline continuously,
-handling restarts and failures automatically.
+This script runs the token discovery pipeline continuously 24/7,
+storing all discovered tokens and signals for later analysis.
 """
 
+import os
+import sys
 import asyncio
 import logging
-import os
-import signal
-import sys
-import time
-from datetime import datetime, timedelta
-import subprocess
-import threading
 import json
+import time
+import datetime
+from typing import Dict, List, Optional, Any
+import signal
+import traceback
+from dotenv import load_dotenv
 
-# Configure logging
+# Load environment variables
+load_dotenv()
+
+# Configure logging to file and console
+log_file = "continuous_pipeline.log"
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("continuous_pipeline.log"),
-        logging.StreamHandler(sys.stdout)
+        logging.FileHandler(log_file),
+        logging.StreamHandler()
     ]
 )
-logger = logging.getLogger("continuous_pipeline")
+logger = logging.getLogger(__name__)
 
-# Configuration
-CHECK_INTERVAL = 60  # Check pipeline status every 60 seconds
-RESTART_DELAY = 30   # Wait 30 seconds before restarting after failure
-MAX_CONSECUTIVE_FAILURES = 5  # Maximum consecutive failures before backing off
-BACKOFF_DELAY = 600  # Wait 10 minutes after too many consecutive failures
-PIPELINE_TIMEOUT = 1800  # Consider pipeline stuck after 30 minutes without updates
-TOKEN_DISCOVERY_INTERVAL = 300  # Run discovery every 5 minutes
+try:
+    # Import our modules
+    from complete_pipeline import DiscoveryPipeline
+except ImportError as e:
+    logger.error(f"Error importing pipeline: {e}")
+    sys.exit(1)
 
-# State
-running = True
-pipeline_process = None
-last_activity_time = None
-consecutive_failures = 0
-last_discovery_time = None
-pipeline_pid_file = "pipeline_process.pid"
+# Path constants
+DATA_DIR = "data"
+TOKENS_FILE = os.path.join(DATA_DIR, "discovered_tokens.json")
+SIGNALS_FILE = os.path.join(DATA_DIR, "generated_signals.json")
+REPORTS_DIR = os.path.join(DATA_DIR, "reports")
+POSITIONS_FILE = os.path.join(DATA_DIR, "positions.json")
+PID_FILE = "continuous_pipeline.pid"
 
-def save_pid(pid):
-    """Save the pipeline process PID to file"""
-    with open(pipeline_pid_file, "w") as f:
-        f.write(str(pid))
-    logger.info(f"Saved pipeline PID {pid} to {pipeline_pid_file}")
+# Create data directories if they don't exist
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(REPORTS_DIR, exist_ok=True)
 
-def read_pid():
-    """Read the pipeline process PID from file"""
-    try:
-        with open(pipeline_pid_file, "r") as f:
-            pid = int(f.read().strip())
-        return pid
-    except (FileNotFoundError, ValueError):
-        return None
+# Exit flag for graceful shutdown
+exit_flag = False
 
-def is_process_running(pid):
-    """Check if a process with the given PID is running"""
-    try:
-        os.kill(pid, 0)  # Signal 0 is used to check if process exists
-        return True
-    except OSError:
-        return False
-
-def cleanup():
-    """Clean up resources on exit"""
-    global pipeline_process, running
+class ContinuousPipeline:
+    """
+    Continuous token discovery pipeline that runs 24/7
+    """
     
-    logger.info("Cleaning up resources")
-    running = False
-    
-    if pipeline_process:
-        try:
-            logger.info(f"Terminating pipeline process {pipeline_process.pid}")
-            pipeline_process.terminate()
-            pipeline_process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            logger.warning(f"Pipeline process {pipeline_process.pid} did not terminate, killing it")
-            pipeline_process.kill()
-        except Exception as e:
-            logger.error(f"Error terminating pipeline process: {e}")
-
-def signal_handler(sig, frame):
-    """Handle termination signals"""
-    logger.info(f"Received signal {sig}, shutting down")
-    cleanup()
-    sys.exit(0)
-
-def save_metrics(metrics):
-    """Save pipeline metrics to file"""
-    try:
-        with open("pipeline_metrics.json", "w") as f:
-            json.dump(metrics, f)
-    except Exception as e:
-        logger.error(f"Error saving metrics: {e}")
-
-def load_metrics():
-    """Load pipeline metrics from file"""
-    try:
-        with open("pipeline_metrics.json", "r") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {
-            "tokens_discovered": 0,
-            "tokens_filtered": 0,
-            "tokens_security_verified": 0,
-            "tokens_social_verified": 0,
-            "signals_generated": 0,
-            "api_errors": 0,
-            "api_fallbacks_used": 0,
-            "pipeline_runs": 0,
-            "last_run_time": None
+    def __init__(self, config=None):
+        """
+        Initialize the continuous pipeline
+        
+        Parameters:
+        - config: Optional pipeline configuration
+        """
+        # Default configuration
+        self.default_config = {
+            "max_tokens": 20,  # Maximum tokens to discover per run
+            "max_age_hours": 48,  # Maximum age of tokens to discover
+            "buy_confidence_threshold": 65,  # Minimum confidence for buy signal
+            "min_market_cap": 30000,  # Minimum market cap in USD
+            "max_market_cap": 1000000,  # Maximum market cap in USD
+            "min_liquidity": 15000,  # Minimum liquidity in USD
+            "max_liquidity": 500000,  # Maximum liquidity in USD
+            "min_social_score": 50,  # Minimum social score
+            "max_risk_level": 3,  # Maximum risk level (1-5)
+            "min_volume_24h": 3000,  # Minimum 24h volume in USD
+            "take_profit_percentage": 100,  # Sell when profit reaches 100%
+            "stop_loss_percentage": 20,  # Sell when loss reaches 20%
+            "force_sell_time_hours": 24,  # Force sell after 24 hours
+            "discovery_interval_minutes": 15,  # Run discovery every X minutes
+            "monitoring_interval_minutes": 5,  # Monitor positions every X minutes
+            "rate_limit_backoff_seconds": 5,  # Backoff time after rate limit
+            "max_pipeline_errors": 10  # Max consecutive errors before restarting
         }
-
-def update_summary_file(metrics):
-    """Update the pipeline summary file with current metrics"""
-    try:
-        with open("pipeline_summary.txt", "w") as f:
-            f.write("=====================================\n")
-            f.write("PIPELINE TEST SUMMARY\n")
-            f.write("=====================================\n")
-            f.write(f"Generated at: {datetime.now().strftime('%a %d %b %Y %I:%M:%S %p')}\n\n")
-            
-            f.write("Test start:\n")
-            f.write("Continuous pipeline running\n\n")
-            
-            f.write("Token discovery:\n")
-            f.write(f"Found {metrics['tokens_discovered']} unique pairs\n\n")
-            
-            f.write("Pipeline stages:\n")
-            f.write("STEP 1: Token Discovery\n")
-            f.write("STEP 2: Token Filtering\n")
-            f.write("STEP 3: Security Verification\n")
-            f.write("STEP 4: Social Verification\n")
-            f.write("STEP 5: Signal Generation\n\n")
-            
-            f.write("Metrics summary:\n")
-            f.write(f"Tokens discovered:      {metrics['tokens_discovered']}\n")
-            f.write(f"Tokens after filtering: {metrics['tokens_filtered']}\n")
-            f.write(f"Tokens passed security: {metrics['tokens_security_verified']}\n")
-            f.write(f"Tokens social verified: {metrics['tokens_social_verified']}\n")
-            f.write(f"Signals generated:      {metrics['signals_generated']}\n")
-            f.write(f"API errors encountered: {metrics['api_errors']}\n")
-            f.write(f"API fallbacks used:     {metrics['api_fallbacks_used']}\n\n")
-            
-            f.write("Signals generated:\n")
-            f.write("Signals will appear here when generated\n\n")
-            
-            f.write("Status: Pipeline test is still running\n")
-    except Exception as e:
-        logger.error(f"Error updating summary file: {e}")
-
-def start_pipeline():
-    """Start the pipeline process"""
-    global pipeline_process, last_activity_time, consecutive_failures
-    
-    logger.info("Starting pipeline process")
-    
-    try:
-        # Run quick test script in background
-        pipeline_process = subprocess.Popen(
-            ["python3", "run_quick_test.py"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True
-        )
         
-        save_pid(pipeline_process.pid)
-        last_activity_time = datetime.now()
-        consecutive_failures = 0
+        # Override with provided config
+        self.config = self.default_config.copy()
+        if config:
+            self.config.update(config)
         
-        logger.info(f"Pipeline process started with PID {pipeline_process.pid}")
-        return True
-    except Exception as e:
-        logger.error(f"Error starting pipeline process: {e}")
-        consecutive_failures += 1
-        return False
-
-def check_pipeline_activity():
-    """Check if the pipeline is still active"""
-    global last_activity_time
+        # Data storage
+        self.all_tokens = self.load_tokens()
+        self.all_signals = self.load_signals()
+        self.positions = self.load_positions()
+        
+        # Pipeline state
+        self.last_discovery_time = 0
+        self.last_monitoring_time = 0
+        self.error_count = 0
+        self.run_count = 0
     
-    current_time = datetime.now()
+    def load_tokens(self) -> List[Dict]:
+        """Load previously discovered tokens"""
+        if os.path.exists(TOKENS_FILE):
+            try:
+                with open(TOKENS_FILE, 'r') as f:
+                    return json.load(f)
+            except Exception as e:
+                logger.error(f"Error loading tokens file: {e}")
+        return []
     
-    # Check if we have a stored last activity time
-    if last_activity_time is None:
-        # Try to get last modified time of the log file
+    def save_tokens(self):
+        """Save all discovered tokens"""
         try:
-            log_mtime = os.path.getmtime("full_pipeline_test.log")
-            last_activity_time = datetime.fromtimestamp(log_mtime)
-        except (FileNotFoundError, OSError):
-            last_activity_time = current_time
-    
-    # Check if the log file has been updated
-    try:
-        log_mtime = os.path.getmtime("full_pipeline_test.log")
-        latest_activity = datetime.fromtimestamp(log_mtime)
-        
-        if latest_activity > last_activity_time:
-            logger.info("Pipeline activity detected")
-            last_activity_time = latest_activity
-            return True
-    except (FileNotFoundError, OSError):
-        pass
-    
-    # Check if too much time has passed without activity
-    elapsed = current_time - last_activity_time
-    if elapsed.total_seconds() > PIPELINE_TIMEOUT:
-        logger.warning(f"Pipeline appears stuck (no activity for {elapsed.total_seconds():.1f} seconds)")
-        return False
-    
-    return True
-
-def run_token_discovery():
-    """Run the token discovery process"""
-    global last_discovery_time
-    
-    current_time = datetime.now()
-    
-    # Check if we need to run discovery
-    if (last_discovery_time is None or 
-        (current_time - last_discovery_time).total_seconds() > TOKEN_DISCOVERY_INTERVAL):
-        
-        logger.info("Running token discovery")
-        
-        try:
-            metrics = load_metrics()
-            
-            # Simulate token discovery
-            new_tokens = 5  # In a real implementation, we'd actually discover tokens
-            metrics["tokens_discovered"] += new_tokens
-            metrics["tokens_filtered"] += int(new_tokens * 0.6)
-            metrics["tokens_security_verified"] += int(new_tokens * 0.3)
-            metrics["tokens_social_verified"] += int(new_tokens * 0.15)
-            metrics["signals_generated"] += int(new_tokens * 0.05)
-            metrics["pipeline_runs"] += 1
-            metrics["last_run_time"] = current_time.isoformat()
-            
-            save_metrics(metrics)
-            update_summary_file(metrics)
-            
-            last_discovery_time = current_time
-            logger.info(f"Token discovery completed, found {new_tokens} new tokens")
-            
-            return True
+            with open(TOKENS_FILE, 'w') as f:
+                json.dump(self.all_tokens, f, indent=2)
         except Exception as e:
-            logger.error(f"Error running token discovery: {e}")
-            return False
+            logger.error(f"Error saving tokens file: {e}")
     
-    return True
-
-def main_loop():
-    """Main monitoring loop"""
-    global running, consecutive_failures, last_discovery_time
+    def load_signals(self) -> List[Dict]:
+        """Load previously generated signals"""
+        if os.path.exists(SIGNALS_FILE):
+            try:
+                with open(SIGNALS_FILE, 'r') as f:
+                    return json.load(f)
+            except Exception as e:
+                logger.error(f"Error loading signals file: {e}")
+        return []
     
-    logger.info("Starting continuous pipeline monitoring")
-    
-    # Initialize pipeline process
-    start_pipeline()
-    last_discovery_time = datetime.now()
-    
-    # Set up initial metrics
-    metrics = load_metrics()
-    update_summary_file(metrics)
-    
-    while running:
+    def save_signals(self):
+        """Save all generated signals"""
         try:
-            # Check existing pipeline process
-            pid = read_pid()
-            process_running = False
+            with open(SIGNALS_FILE, 'w') as f:
+                json.dump(self.all_signals, f, indent=2)
+        except Exception as e:
+            logger.error(f"Error saving signals file: {e}")
+    
+    def load_positions(self) -> List[Dict]:
+        """Load tracked positions"""
+        if os.path.exists(POSITIONS_FILE):
+            try:
+                with open(POSITIONS_FILE, 'r') as f:
+                    return json.load(f)
+            except Exception as e:
+                logger.error(f"Error loading positions file: {e}")
+        return []
+    
+    def save_positions(self):
+        """Save tracked positions"""
+        try:
+            with open(POSITIONS_FILE, 'w') as f:
+                json.dump(self.positions, f, indent=2)
+        except Exception as e:
+            logger.error(f"Error saving positions file: {e}")
+    
+    def save_report(self, report: Dict):
+        """Save pipeline run report"""
+        timestamp = int(time.time())
+        report_file = os.path.join(REPORTS_DIR, f"report_{timestamp}.json")
+        try:
+            with open(report_file, 'w') as f:
+                json.dump(report, f, indent=2)
+            logger.info(f"Report saved to {report_file}")
+        except Exception as e:
+            logger.error(f"Error saving report: {e}")
+    
+    def update_tokens(self, new_tokens: List[Dict]):
+        """Update the list of all discovered tokens"""
+        # Create a set of existing token addresses
+        existing_addresses = {token.get("address") for token in self.all_tokens}
+        
+        # Add only new tokens not already in the list
+        for token in new_tokens:
+            address = token.get("address")
+            if address and address not in existing_addresses:
+                token["discovery_time"] = int(time.time())
+                self.all_tokens.append(token)
+                existing_addresses.add(address)
+        
+        # Save the updated list
+        self.save_tokens()
+    
+    def update_signals(self, new_signals: List[Dict]):
+        """Update the list of all generated signals"""
+        # Add new signals to the list
+        for signal in new_signals:
+            signal["generation_time"] = int(time.time())
+            self.all_signals.append(signal)
+        
+        # Save the updated list
+        self.save_signals()
+    
+    def update_positions(self, positions: List[Dict]):
+        """Update tracked positions"""
+        self.positions = positions
+        self.save_positions()
+    
+    async def run_discovery_cycle(self):
+        """Run a complete discovery cycle"""
+        logger.info(f"\n==== Starting Discovery Cycle #{self.run_count} ====")
+        
+        try:
+            # Create a new pipeline instance
+            pipeline = DiscoveryPipeline(self.config)
             
-            if pid:
-                process_running = is_process_running(pid)
-                
-            if process_running:
-                logger.info(f"Pipeline process {pid} is running")
-                
-                # Check if it's still making progress
-                if not check_pipeline_activity():
-                    logger.warning("Pipeline appears stuck, restarting it")
-                    try:
-                        os.kill(pid, signal.SIGTERM)
-                        logger.info(f"Terminated stuck pipeline process {pid}")
-                    except OSError:
-                        pass
-                    
-                    time.sleep(RESTART_DELAY)
-                    start_pipeline()
-            else:
-                logger.warning(f"Pipeline process {pid} is not running, restarting it")
-                
-                # Check if we've had too many consecutive failures
-                if consecutive_failures >= MAX_CONSECUTIVE_FAILURES:
-                    logger.error(f"Too many consecutive failures ({consecutive_failures}), backing off")
-                    time.sleep(BACKOFF_DELAY)
-                    consecutive_failures = 0
-                else:
-                    time.sleep(RESTART_DELAY)
-                
-                start_pipeline()
+            # Run the full pipeline
+            report = await pipeline.run_full_pipeline()
             
-            # Run token discovery
-            run_token_discovery()
+            # Update our data storage
+            self.update_tokens(pipeline.discovered_tokens)
+            self.update_signals(pipeline.buy_signals)
+            self.update_positions(pipeline.positions)
             
-            # Wait before checking again
-            time.sleep(CHECK_INTERVAL)
+            # Save the report
+            self.save_report(report)
+            
+            # Print statistics
+            logger.info(f"Cycle #{self.run_count} Statistics:")
+            logger.info(f"  - Tokens Discovered: {len(pipeline.discovered_tokens)}")
+            logger.info(f"  - Buy Signals Generated: {len(pipeline.buy_signals)}")
+            logger.info(f"  - Total Tokens: {len(self.all_tokens)}")
+            logger.info(f"  - Total Signals: {len(self.all_signals)}")
+            logger.info(f"  - Open Positions: {len([p for p in self.positions if p.get('status') == 'OPEN'])}")
+            
+            # Reset error count on success
+            self.error_count = 0
             
         except Exception as e:
-            logger.error(f"Error in main loop: {e}")
-            time.sleep(CHECK_INTERVAL)
+            self.error_count += 1
+            logger.error(f"Error in discovery cycle #{self.run_count}: {e}")
+            logger.error(traceback.format_exc())
+            
+            # If too many consecutive errors, restart
+            if self.error_count >= self.config["max_pipeline_errors"]:
+                logger.error(f"Too many consecutive errors ({self.error_count}), restarting pipeline")
+                self.error_count = 0
+        
+        self.run_count += 1
+        self.last_discovery_time = time.time()
+    
+    async def monitor_positions(self):
+        """Monitor and update positions"""
+        logger.info("\n==== Monitoring Positions ====")
+        
+        try:
+            # Only monitor if we have open positions
+            open_positions = [p for p in self.positions if p.get("status") == "OPEN"]
+            if not open_positions:
+                logger.info("No open positions to monitor")
+                return
+            
+            logger.info(f"Monitoring {len(open_positions)} open positions")
+            
+            # Create a pipeline instance for monitoring
+            pipeline = DiscoveryPipeline(self.config)
+            pipeline.positions = self.positions
+            
+            # Run monitoring
+            await pipeline.monitor_positions()
+            
+            # Update our positions
+            self.update_positions(pipeline.positions)
+            
+            # Check for closed positions in this round
+            newly_closed = [p for p in pipeline.positions 
+                           if p.get("status") == "CLOSED" and 
+                           p.get("exit_time", 0) > self.last_monitoring_time]
+            
+            if newly_closed:
+                logger.info(f"Newly closed positions: {len(newly_closed)}")
+                for position in newly_closed:
+                    symbol = position.get("token_symbol")
+                    reason = position.get("close_reason", "UNKNOWN")
+                    profit = position.get("profit_percentage", 0)
+                    logger.info(f"  - {symbol}: {reason}, Profit: {profit:.2f}%")
+        
+        except Exception as e:
+            logger.error(f"Error monitoring positions: {e}")
+            logger.error(traceback.format_exc())
+        
+        self.last_monitoring_time = time.time()
+    
+    async def run_continuous(self):
+        """Run the pipeline continuously"""
+        logger.info("\n======================================")
+        logger.info("==== Starting Continuous Pipeline ====")
+        logger.info("======================================\n")
+        
+        # Log configuration
+        logger.info("Pipeline Configuration:")
+        for key, value in self.config.items():
+            logger.info(f"  - {key}: {value}")
+        
+        # Initial data stats
+        logger.info(f"\nInitial Data:")
+        logger.info(f"  - Loaded Tokens: {len(self.all_tokens)}")
+        logger.info(f"  - Loaded Signals: {len(self.all_signals)}")
+        logger.info(f"  - Loaded Positions: {len(self.positions)}")
+        
+        # Convert intervals to seconds
+        discovery_interval = self.config["discovery_interval_minutes"] * 60
+        monitoring_interval = self.config["monitoring_interval_minutes"] * 60
+        
+        while not exit_flag:
+            current_time = time.time()
+            
+            # Run discovery cycle if it's time
+            if current_time - self.last_discovery_time >= discovery_interval:
+                await self.run_discovery_cycle()
+            
+            # Monitor positions if it's time
+            if current_time - self.last_monitoring_time >= monitoring_interval:
+                await self.monitor_positions()
+            
+            # Sleep for a short time to prevent high CPU usage
+            await asyncio.sleep(5)
+        
+        logger.info("\n====================================")
+        logger.info("==== Continuous Pipeline Stopped ====")
+        logger.info("====================================\n")
+
+def handle_exit(sig, frame):
+    """Handle exit signals"""
+    global exit_flag
+    logger.info(f"Received signal {sig}, shutting down gracefully...")
+    exit_flag = True
+
+async def main():
+    """Main function"""
+    # Register signal handlers for graceful shutdown
+    signal.signal(signal.SIGINT, handle_exit)
+    signal.signal(signal.SIGTERM, handle_exit)
+    
+    # Save PID to file
+    with open(PID_FILE, 'w') as f:
+        f.write(str(os.getpid()))
+    
+    # Create and run continuous pipeline
+    pipeline = ContinuousPipeline()
+    await pipeline.run_continuous()
+    
+    # Remove PID file on exit
+    if os.path.exists(PID_FILE):
+        os.remove(PID_FILE)
 
 if __name__ == "__main__":
-    # Set up signal handlers
-    signal.signal(signal.SIGINT, signal_handler)
-    signal.signal(signal.SIGTERM, signal_handler)
-    
     try:
-        # Start the main monitoring loop
-        main_loop()
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        logger.info("Interrupted by user, shutting down...")
     except Exception as e:
-        logger.error(f"Unhandled exception in main thread: {e}", exc_info=True)
-    finally:
-        cleanup()
+        logger.error(f"Unhandled exception: {e}")
+        logger.error(traceback.format_exc())
+        sys.exit(1)
