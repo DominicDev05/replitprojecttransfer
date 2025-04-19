@@ -1,0 +1,29 @@
+{
+  "timestamp": 1745024186,
+  "date": "2025-04-19 00:56:26",
+  "pipeline_config": {
+    "max_tokens": 5,
+    "max_age_hours": null,
+    "buy_confidence_threshold": 50,
+    "min_market_cap": 0,
+    "max_market_cap": Infinity,
+    "min_liquidity": 0,
+    "max_liquidity": Infinity,
+    "min_social_score": 40,
+    "max_risk_level": 4,
+    "min_volume_24h": 0,
+    "take_profit_percentage": 100,
+    "stop_loss_percentage": 20,
+    "force_sell_time_hours": 24
+  },
+  "metrics": {
+    "discovered_tokens": 2,
+    "buy_signals": 0,
+    "open_positions": 0,
+    "closed_positions": 0,
+    "avg_profit_percentage": 0,
+    "win_rate": 0
+  },
+  "positions": [],
+  "buy_signals": []
+}

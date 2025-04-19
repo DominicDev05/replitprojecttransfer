@@ -1,0 +1,17 @@
+{
+  "tokens": [
+    {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "price": 134.15
+    },
+    {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "price": 1.0
+    }
+  ],
+  "timestamp": 1745024138
+}
