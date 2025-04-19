@@ -43,7 +43,8 @@ async def rate_limited_request(
     params: Optional[Dict] = None, 
     data: Optional[Dict] = None,
     method: str = "GET",
-    cache_ttl: int = DEFAULT_CACHE_TTL
+    cache_ttl: int = DEFAULT_CACHE_TTL,
+    max_retries: int = 1
 ) -> Tuple[bool, Any]:
     """
     Make a rate-limited request to an API with caching
@@ -56,6 +57,7 @@ async def rate_limited_request(
     - data: Optional request body (for POST)
     - method: HTTP method (GET, POST, etc.)
     - cache_ttl: Cache time-to-live in seconds
+    - max_retries: Maximum number of retry attempts
     
     Returns:
     - Tuple of (success, response)
@@ -101,7 +103,7 @@ async def rate_limited_request(
                     backoff = rate_limit * 2 + random.uniform(0, 1)
                     logger.warning(f"Rate limited by {api_name} API. Backing off for {backoff:.2f} seconds.")
                     await asyncio.sleep(backoff)
-                    return await rate_limited_request(api_name, url, headers, params, data, method, cache_ttl)
+                    return await rate_limited_request(api_name, url, headers, params, data, method, cache_ttl, max_retries)
                 
                 # Handle other errors
                 if response.status != 200:
