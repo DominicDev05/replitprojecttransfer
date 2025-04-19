@@ -1,0 +1,101 @@
+{
+  "timestamp": "20250419_013954",
+  "run_id": 1,
+  "new_tokens_discovered": 10,
+  "tokens_filtered": 7,
+  "security_verified": 3,
+  "social_verified": 2,
+  "total_discovered": 10,
+  "total_filtered": 7,
+  "total_security_verified": 3,
+  "total_social_verified": 2,
+  "api_status": {
+    "birdeye": "healthy",
+    "dexscreener": "down",
+    "jupiter": "degraded",
+    "solscan": "healthy"
+  },
+  "newest_tokens": [
+    {
+      "name": "ELONSWAP",
+      "symbol": "ELON",
+      "address": "Vb7W2eEvV5...",
+      "age_hours": 7,
+      "market_cap": 796255.5173001094,
+      "created": "2025-04-18 18:39"
+    },
+    {
+      "name": "MOONDEGEN",
+      "symbol": "MOON",
+      "address": "A6yMFXnwZy...",
+      "age_hours": 3,
+      "market_cap": 223103.3866738096,
+      "created": "2025-04-18 22:39"
+    },
+    {
+      "name": "SAFEMOON",
+      "symbol": "SAFE",
+      "address": "P7SvCFsS6d...",
+      "age_hours": 28,
+      "market_cap": 937880.5787893512,
+      "created": "2025-04-17 21:39"
+    },
+    {
+      "name": "PEPEKITTIE",
+      "symbol": "PEPE",
+      "address": "gDUCe5uT4U...",
+      "age_hours": 28,
+      "market_cap": 787808.1407849565,
+      "created": "2025-04-17 21:39"
+    },
+    {
+      "name": "FLOKITOKEN",
+      "symbol": "FLOK",
+      "address": "7S6dXhSF8f...",
+      "age_hours": 71,
+      "market_cap": 271048.70546240086,
+      "created": "2025-04-16 02:39"
+    },
+    {
+      "name": "SHIBPROTOCOL",
+      "symbol": "SHIB",
+      "address": "ihjm3urTrh...",
+      "age_hours": 16,
+      "market_cap": 417786.61017135193,
+      "created": "2025-04-18 09:39"
+    },
+    {
+      "name": "PEPESWAP",
+      "symbol": "PEPE",
+      "address": "pCMvRa5QcY...",
+      "age_hours": 63,
+      "market_cap": 416682.86316694185,
+      "created": "2025-04-16 10:39"
+    },
+    {
+      "name": "DOGECASH",
+      "symbol": "DOGE",
+      "address": "3kHfZDhvAm...",
+      "age_hours": 29,
+      "market_cap": 477615.1504974032,
+      "created": "2025-04-17 20:39"
+    },
+    {
+      "name": "PEPECOIN",
+      "symbol": "PEPE",
+      "address": "4FugwmcGS6...",
+      "age_hours": 70,
+      "market_cap": 725265.9025709805,
+      "created": "2025-04-16 03:39"
+    },
+    {
+      "name": "APEPROTOCOL",
+      "symbol": "APEP",
+      "address": "CpoW7CG86f...",
+      "age_hours": 5,
+      "market_cap": 392388.30794173584,
+      "created": "2025-04-18 20:39"
+    }
+  ],
+  "uptime_seconds": 0.008647441864013672
+}

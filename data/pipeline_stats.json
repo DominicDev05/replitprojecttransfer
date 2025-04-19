@@ -1,0 +1,28 @@
+{
+  "total_discovered": 10,
+  "total_filtered": 7,
+  "total_security_verified": 3,
+  "total_social_verified": 2,
+  "api_success_counts": {
+    "birdeye": {
+      "success": 1,
+      "failure": 0
+    },
+    "dexscreener": {
+      "success": 0,
+      "failure": 1
+    },
+    "jupiter": {
+      "success": 0,
+      "failure": 1
+    },
+    "solscan": {
+      "success": 1,
+      "failure": 0
+    }
+  },
+  "run_count": 1,
+  "start_time": 1745026794.921819,
+  "last_updated": 1745026794.9287271,
+  "uptime_seconds": 0.006908416748046875
+}
