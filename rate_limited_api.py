@@ -1,285 +1,154 @@
+#!/usr/bin/env python3
 """
-Rate Limited API
+Rate Limited API Client
 
-This module provides a rate limited request function that handles API caching and rate limiting.
+This module provides functions for rate-limited API requests with caching.
 """
 
 import os
-import logging
-import json
+import sys
 import time
+import json
+import logging
+import random
 import asyncio
-import hashlib
-from typing import Dict, Any, Tuple, Optional, List
 import aiohttp
+from typing import Dict, Optional, Tuple, Any, List, Callable
 
 # Configure logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.INFO, 
+                   format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 # Constants
-CACHE_DIR = "api_cache"
-DEFAULT_TIMEOUT = 10.0  # seconds
+DEFAULT_TIMEOUT = 30  # seconds
+DEFAULT_CACHE_TTL = 300  # 5 minutes
+RATE_LIMIT_TIMERS = {
+    "birdeye": 1.5,     # 1.5 seconds between requests for BirdEye API
+    "solscan": 1.0,     # 1.0 seconds between requests for Solscan API
+    "dexscreener": 1.0, # 1.0 seconds between requests for DexScreener API
+    "jupiter": 1.0,     # 1.0 seconds between requests for Jupiter API
+    "tweetscout": 1.0,  # 1.0 seconds between requests for TweetScout API
+    "default": 0.5      # 0.5 seconds for other APIs
+}
 
-# Rate limiting state
-rate_limits = {}  # API name -> {last_request_time, min_interval}
-
-# Create cache directory if it doesn't exist
-os.makedirs(CACHE_DIR, exist_ok=True)
-
-def get_cache_key(url: str, params: Dict = None, data: Dict = None) -> str:
-    """
-    Generate a cache key from URL and parameters
-    
-    Parameters:
-    - url: API URL
-    - params: URL parameters
-    - data: Request data
-    
-    Returns:
-    - Cache key string
-    """
-    # Combine URL and parameters
-    key_parts = [url]
-    
-    if params:
-        # Sort params to ensure consistent ordering
-        key_parts.extend([f"{k}={v}" for k, v in sorted(params.items())])
-        
-    if data:
-        # Convert data to sorted JSON
-        key_parts.append(json.dumps(data, sort_keys=True))
-        
-    # Join and hash
-    key_str = "|".join(key_parts)
-    return hashlib.md5(key_str.encode()).hexdigest()
-
-def get_cache_file(cache_key: str) -> str:
-    """
-    Get cache file path for a cache key
-    
-    Parameters:
-    - cache_key: Cache key
-    
-    Returns:
-    - Cache file path
-    """
-    return os.path.join(CACHE_DIR, f"{cache_key}.json")
-
-def is_cache_valid(cache_file: str, ttl: int) -> bool:
-    """
-    Check if cache is still valid
-    
-    Parameters:
-    - cache_file: Cache file path
-    - ttl: Cache TTL in seconds
-    
-    Returns:
-    - True if cache is valid, False otherwise
-    """
-    if not os.path.exists(cache_file):
-        return False
-        
-    # Check file age
-    file_age = time.time() - os.path.getmtime(cache_file)
-    return file_age < ttl
-
-def load_from_cache(cache_file: str) -> Tuple[bool, Any]:
-    """
-    Load data from cache
-    
-    Parameters:
-    - cache_file: Cache file path
-    
-    Returns:
-    - Tuple of (success, data)
-    """
-    try:
-        with open(cache_file, "r") as f:
-            data = json.load(f)
-            return True, data
-    except Exception as e:
-        logger.warning(f"Failed to load from cache: {e}")
-        return False, None
-
-def save_to_cache(cache_file: str, data: Any) -> bool:
-    """
-    Save data to cache
-    
-    Parameters:
-    - cache_file: Cache file path
-    - data: Data to save
-    
-    Returns:
-    - True if saved successfully, False otherwise
-    """
-    try:
-        with open(cache_file, "w") as f:
-            json.dump(data, f)
-        return True
-    except Exception as e:
-        logger.warning(f"Failed to save to cache: {e}")
-        return False
-
-async def check_rate_limit(api_name: str, min_interval: float = 1.0) -> None:
-    """
-    Check rate limit and wait if necessary
-    
-    Parameters:
-    - api_name: API name
-    - min_interval: Minimum interval between requests in seconds
-    """
-    # Get current time
-    now = time.time()
-    
-    # BirdEye API needs special handling with longer delays
-    if api_name.lower() == "birdeye":
-        # Using a longer delay for BirdEye API to avoid 429 rate limits
-        min_interval = max(min_interval, 2.0)  # Force at least 2 seconds between requests
-    
-    # If API not in rate_limits, add it
-    if api_name not in rate_limits:
-        rate_limits[api_name] = {
-            "last_request_time": 0,
-            "min_interval": min_interval,
-            "consecutive_429": 0  # Track consecutive 429 errors
-        }
-        
-    # Check rate limit
-    api_state = rate_limits[api_name]
-    elapsed = now - api_state["last_request_time"]
-    
-    # If elapsed time is less than min_interval, wait
-    if elapsed < api_state["min_interval"]:
-        wait_time = api_state["min_interval"] - elapsed
-        logger.info(f"Rate limiting {api_name} API: waiting {wait_time:.2f} seconds")
-        await asyncio.sleep(wait_time)
-        
-    # Update last request time
-    rate_limits[api_name]["last_request_time"] = time.time()
+# In-memory cache for API responses
+API_CACHE = {}
+LAST_REQUEST_TIME = {}
 
 async def rate_limited_request(
-    api_name: str,
-    url: str,
+    api_name: str, 
+    url: str, 
+    headers: Optional[Dict] = None, 
+    params: Optional[Dict] = None, 
+    data: Optional[Dict] = None,
     method: str = "GET",
-    headers: Dict = None,
-    params: Dict = None,
-    data: Dict = None,
-    cache_ttl: int = 0,
-    max_retries: int = 3,
-    retry_codes: List[int] = [429, 500, 502, 503, 504]
+    cache_ttl: int = DEFAULT_CACHE_TTL
 ) -> Tuple[bool, Any]:
     """
-    Make a rate-limited request with caching and retry logic
+    Make a rate-limited request to an API with caching
     
     Parameters:
-    - api_name: API name for rate limiting
-    - url: Request URL
-    - method: HTTP method
-    - headers: Request headers
-    - params: URL parameters
-    - data: Request data
-    - cache_ttl: Cache TTL in seconds (0 to disable caching)
-    - max_retries: Maximum number of retries on failure
-    - retry_codes: HTTP status codes to retry on
+    - api_name: Name of the API for rate limiting (birdeye, solscan, etc.)
+    - url: URL to request
+    - headers: Optional request headers
+    - params: Optional query parameters
+    - data: Optional request body (for POST)
+    - method: HTTP method (GET, POST, etc.)
+    - cache_ttl: Cache time-to-live in seconds
     
     Returns:
-    - Tuple of (success, data)
+    - Tuple of (success, response)
     """
-    # Check cache if GET request and cache_ttl > 0
-    if method.upper() == "GET" and cache_ttl > 0:
-        cache_key = get_cache_key(url, params, data)
-        cache_file = get_cache_file(cache_key)
-        
-        if is_cache_valid(cache_file, cache_ttl):
-            success, cached_data = load_from_cache(cache_file)
-            if success:
-                logger.debug(f"Using cached response for {url}")
-                return True, cached_data
+    headers = headers or {}
+    params = params or {}
+    data = data or {}
     
-    # Get API state
-    if api_name not in rate_limits:
-        rate_limits[api_name] = {
-            "last_request_time": 0,
-            "min_interval": 1.0 if api_name.lower() != "birdeye" else 2.0,
-            "consecutive_429": 0
-        }
+    # Create cache key from URL, params, and data
+    cache_key = f"{url}_{json.dumps(params, sort_keys=True)}_{json.dumps(data, sort_keys=True)}"
     
-    api_state = rate_limits[api_name]
+    # Check if response is in cache
+    cache_entry = API_CACHE.get(cache_key)
+    if cache_entry and time.time() - cache_entry["timestamp"] < cache_ttl:
+        return True, cache_entry["data"]
     
-    # Make request with retries
-    for attempt in range(max_retries + 1):  # +1 for initial attempt
-        # Check rate limit before making request
-        await check_rate_limit(api_name)
-        
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.request(
-                    method=method,
-                    url=url,
-                    headers=headers,
-                    params=params,
-                    json=data,
-                    timeout=DEFAULT_TIMEOUT
-                ) as response:
-                    # Read response
-                    try:
-                        response_data = await response.json()
-                    except:
-                        # If not JSON, get text
-                        response_data = await response.text()
-                        try:
-                            # Try to parse as JSON again
-                            response_data = json.loads(response_data)
-                        except:
-                            pass
-                    
-                    # Handle 429 rate limit errors specially
-                    if response.status == 429:
-                        # Increment consecutive 429 counter
-                        api_state["consecutive_429"] += 1
-                        
-                        # Exponential backoff based on consecutive 429s
-                        backoff = min(30, 2 ** api_state["consecutive_429"])
-                        
-                        if attempt < max_retries:
-                            logger.warning(f"Rate limited ({response.status}). Retrying in {backoff} seconds. Attempt {attempt+1}/{max_retries}")
-                            await asyncio.sleep(backoff)
-                            continue
-                    elif response.status in retry_codes:
-                        # For other retry-able errors
-                        if attempt < max_retries:
-                            backoff = min(10, 2 ** attempt)
-                            logger.warning(f"Request failed with {response.status}. Retrying in {backoff} seconds. Attempt {attempt+1}/{max_retries}")
-                            await asyncio.sleep(backoff)
-                            continue
-                    elif response.status < 400:
-                        # Success - reset consecutive 429 counter
-                        api_state["consecutive_429"] = 0
-                        
-                        # Cache response if GET and cache_ttl > 0
-                        if method.upper() == "GET" and cache_ttl > 0:
-                            cache_key = get_cache_key(url, params, data)
-                            cache_file = get_cache_file(cache_key)
-                            save_to_cache(cache_file, response_data)
-                        
-                        return True, response_data
-                    
-                    # If we get here, it's a non-retryable error or we've exhausted retries
-                    logger.warning(f"Request failed: {url} - Status: {response.status}")
-                    return False, {"error": f"HTTP error {response.status}", "response": response_data}
-                    
-        except Exception as e:
-            logger.warning(f"Request exception: {url} - {str(e)}")
-            
-            if attempt < max_retries:
-                backoff = min(5, 2 ** attempt)
-                logger.warning(f"Network error, retrying in {backoff} seconds. Attempt {attempt+1}/{max_retries}")
-                await asyncio.sleep(backoff)
-                continue
+    # Apply rate limiting
+    rate_limit = RATE_LIMIT_TIMERS.get(api_name, RATE_LIMIT_TIMERS["default"])
+    last_time = LAST_REQUEST_TIME.get(api_name, 0)
+    current_time = time.time()
+    time_since_last = current_time - last_time
+    
+    if time_since_last < rate_limit:
+        sleep_time = rate_limit + random.uniform(0, 0.2)  # Add jitter
+        logger.info(f"Rate limiting {api_name} API: waiting {sleep_time:.2f} seconds")
+        await asyncio.sleep(sleep_time)
+    
+    LAST_REQUEST_TIME[api_name] = time.time()
+    
+    # Make the request
+    try:
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT)) as session:
+            async with session.request(
+                method=method,
+                url=url,
+                headers=headers,
+                params=params,
+                json=data if method != "GET" else None
+            ) as response:
+                # Check if rate limited
+                if response.status == 429:
+                    # Exponential backoff (2x the normal rate limit)
+                    backoff = rate_limit * 2 + random.uniform(0, 1)
+                    logger.warning(f"Rate limited by {api_name} API. Backing off for {backoff:.2f} seconds.")
+                    await asyncio.sleep(backoff)
+                    return await rate_limited_request(api_name, url, headers, params, data, method, cache_ttl)
                 
-            # If we've exhausted retries
-            return False, {"error": str(e)}
+                # Handle other errors
+                if response.status != 200:
+                    logger.warning(f"Request failed: {url} - Status: {response.status}")
+                    return False, {"error": f"HTTP {response.status}", "url": url}
+                
+                # Parse response
+                try:
+                    result = await response.json()
+                    
+                    # Cache successful response
+                    API_CACHE[cache_key] = {
+                        "timestamp": time.time(),
+                        "data": result
+                    }
+                    
+                    return True, result
+                except Exception as parse_error:
+                    logger.error(f"Failed to parse response: {parse_error}")
+                    return False, {"error": "Failed to parse response", "details": str(parse_error)}
     
-    # If we somehow get here (shouldn't happen)
-    return False, {"error": "Max retries exceeded"}
+    except aiohttp.ClientError as client_error:
+        logger.error(f"Request error: {client_error}")
+        return False, {"error": "Request failed", "details": str(client_error)}
+    
+    except asyncio.TimeoutError:
+        logger.error(f"Request timeout: {url}")
+        return False, {"error": "Request timeout", "url": url}
+    
+    except Exception as e:
+        logger.error(f"Unexpected error: {e}")
+        return False, {"error": "Unexpected error", "details": str(e)}
+
+def clear_cache(api_name: Optional[str] = None):
+    """
+    Clear the API cache
+    
+    Parameters:
+    - api_name: Optional API name to clear cache for. If None, clear all.
+    """
+    global API_CACHE
+    
+    if api_name:
+        # Clear cache for specific API
+        API_CACHE = {k: v for k, v in API_CACHE.items() if api_name not in k}
+        logger.info(f"Cache cleared for {api_name} API")
+    else:
+        # Clear all cache
+        API_CACHE = {}
+        logger.info("All API cache cleared")
