@@ -3,586 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solana Memecoin Signal Bot</title>
+    <title>Solana Memecoin Discovery</title>
     <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
     <style>
-        body {
-            padding-top: 20px;
-            padding-bottom: 40px;
+        .card {
+            transition: transform 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .dashboard-card {
+            height: 100%;
         }
         .status-indicator {
-            display: inline-block;
             width: 12px;
             height: 12px;
             border-radius: 50%;
+            display: inline-block;
             margin-right: 5px;
         }
-        .status-running {
+        .status-active {
             background-color: var(--bs-success);
         }
-        .status-stopped {
+        .status-inactive {
             background-color: var(--bs-danger);
-        }
-        .pipeline-stats {
-            font-size: 0.9rem;
-        }
-        .card-header {
-            font-weight: bold;
-        }
-        .token-card {
-            margin-bottom: 1rem;
-        }
-        .token-symbol {
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        .token-name {
-            font-size: 0.9rem;
-            color: var(--bs-secondary);
-        }
-        .token-price {
-            font-weight: bold;
-        }
-        .stage-badge {
-            margin-right: 5px;
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1>Solana Memecoin Signal Bot</h1>
-            <div>
-                <a href="/simple" class="btn btn-primary me-2">Pipeline Throughput</a>
-                <a href="/journey" class="btn btn-info me-2">Token Journey Map</a>
-                <a href="/api-health" class="btn btn-secondary">API Health</a>
+<body class="bg-dark text-light">
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h1 class="display-4">Solana Memecoin Discovery</h1>
+                <p class="lead">Advanced multi-stage pipeline for discovering, analyzing, and monitoring Solana memecoins</p>
             </div>
         </div>
-        
+
         <div class="row mb-4">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        Pipeline Control
-                    </div>
+            <div class="col-md-6">
+                <div class="card bg-body-secondary dashboard-card">
                     <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <span id="pipeline-status-indicator" class="status-indicator {{ 'status-running' if pipeline_running else 'status-stopped' }}"></span>
-                                <span id="pipeline-status-text">{{ 'Running' if pipeline_running else 'Stopped' }}</span>
-                            </div>
-                            <div>
-                                <button id="start-btn" class="btn btn-success me-2" {{ 'disabled' if pipeline_running else '' }}>
-                                    Start Pipeline
-                                </button>
-                                <button id="stop-btn" class="btn btn-danger me-2" {{ 'disabled' if not pipeline_running else '' }}>
-                                    Stop Pipeline
-                                </button>
-                                <button id="run-once-btn" class="btn btn-primary">
-                                    Run Once
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <div class="pipeline-stats mt-3">
-                            <div class="row">
-                                <div class="col-md-3">
-                                    <strong>Start Time:</strong>
-                                    <span id="start-time">{{ pipeline_start_time if pipeline_start_time else 'N/A' }}</span>
-                                </div>
-                                <div class="col-md-3">
-                                    <strong>Uptime:</strong>
-                                    <span id="uptime">N/A</span>
-                                </div>
-                                <div class="col-md-3">
-                                    <strong>Iterations:</strong>
-                                    <span id="iterations">{{ pipeline_iterations }}</span>
-                                </div>
-                                <div class="col-md-3">
-                                    <strong>Errors:</strong>
-                                    <span id="errors">{{ pipeline_errors }}</span>
-                                </div>
-                            </div>
-                        </div>
+                        <h5 class="card-title">Real-time Pipeline Dashboard</h5>
+                        <p class="card-text">Monitor token discovery, filtering, security verification, and social analysis in real-time.</p>
+                        <a href="/realtime-test" class="btn btn-primary">View Dashboard</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-body-secondary dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title">API Health Monitor</h5>
+                        <p class="card-text">View the current status and performance of all external APIs used by the pipeline.</p>
+                        <a href="#" class="btn btn-secondary">View API Status</a>
                     </div>
                 </div>
             </div>
         </div>
-        
+
         <div class="row mb-4">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        Discovery & Token Data
-                    </div>
+            <div class="col-md-4">
+                <div class="card bg-body-secondary dashboard-card">
                     <div class="card-body">
-                        <ul class="nav nav-tabs" id="discovery-tabs" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="last-run-tab" data-bs-toggle="tab" data-bs-target="#last-run" type="button" role="tab" aria-controls="last-run" aria-selected="true">Last Run</button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tokens-tab" data-bs-toggle="tab" data-bs-target="#tokens" type="button" role="tab" aria-controls="tokens" aria-selected="false">Recent Tokens</button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="signals-tab" data-bs-toggle="tab" data-bs-target="#signals" type="button" role="tab" aria-controls="signals" aria-selected="false">Signals</button>
-                            </li>
-                        </ul>
-                        <div class="tab-content p-3" id="discovery-tabs-content">
-                            <div class="tab-pane fade show active" id="last-run" role="tabpanel" aria-labelledby="last-run-tab">
-                                <div id="last-run-data">
-                                    <p>No pipeline run data available yet.</p>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="tokens" role="tabpanel" aria-labelledby="tokens-tab">
-                                <div id="tokens-data">
-                                    <div class="row" id="token-list">
-                                        <!-- Tokens will be loaded here -->
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="signals" role="tabpanel" aria-labelledby="signals-tab">
-                                <div id="signals-data">
-                                    <div class="row" id="signal-list">
-                                        <!-- Signals will be loaded here -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <h5 class="card-title">Signal History</h5>
+                        <p class="card-text">Browse historical signals and performance data.</p>
+                        <a href="#" class="btn btn-secondary">View Signals</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-body-secondary dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Analytics Dashboard</h5>
+                        <p class="card-text">Advanced analytics on token performance and pipeline effectiveness.</p>
+                        <a href="#" class="btn btn-secondary">View Analytics</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-body-secondary dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Configuration</h5>
+                        <p class="card-text">Configure pipeline parameters and signal thresholds.</p>
+                        <a href="#" class="btn btn-secondary">Settings</a>
                     </div>
                 </div>
             </div>
         </div>
-        
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        API Health Status
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="card border-0">
-                                    <div class="card-body">
-                                        <h5 class="card-title">BirdEye API</h5>
-                                        <p id="birdeye-status" class="card-text">
-                                            <span class="badge bg-danger">DOWN</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="card border-0">
-                                    <div class="card-body">
-                                        <h5 class="card-title">DexScreener API</h5>
-                                        <p id="dexscreener-status" class="card-text">
-                                            <span class="badge bg-success">HEALTHY</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="card border-0">
-                                    <div class="card-body">
-                                        <h5 class="card-title">Jupiter API</h5>
-                                        <p id="jupiter-status" class="card-text">
-                                            <span class="badge bg-warning">DEGRADED</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-end">
-                            <button id="force-check-btn" class="btn btn-sm btn-secondary">
-                                Force Health Check
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
+
         <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        Quick Pipeline Run
-                    </div>
+            <div class="col">
+                <div class="card bg-body-secondary">
                     <div class="card-body">
-                        <form id="discovery-form" class="row g-3">
-                            <div class="col-md-6">
-                                <label for="discovery-source" class="form-label">Discovery Source</label>
-                                <select class="form-select" id="discovery-source">
-                                    <option value="auto">Auto (Best Available)</option>
-                                    <option value="dexscreener_enhanced" selected>Enhanced DexScreener</option>
-                                    <option value="birdeye">BirdEye API</option>
-                                    <option value="jupiter">Jupiter API</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="batch-size" class="form-label">Batch Size</label>
-                                <select class="form-select" id="batch-size">
-                                    <option value="3">Small (3)</option>
-                                    <option value="5" selected>Medium (5)</option>
-                                    <option value="10">Large (10)</option>
-                                    <option value="20">Very Large (20)</option>
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary">Run Discovery</button>
-                            </div>
-                        </form>
+                        <h5 class="card-title">Pipeline Status</h5>
+                        <div id="pipeline-status">
+                            <span class="status-indicator status-active"></span> Pipeline is active
+                        </div>
+                        <div class="mt-3">
+                            <button id="start-pipeline" class="btn btn-success me-2">Start Pipeline</button>
+                            <button id="stop-pipeline" class="btn btn-danger me-2">Stop Pipeline</button>
+                            <button id="restart-pipeline" class="btn btn-warning">Restart Pipeline</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript at the end -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Pipeline control
-        document.getElementById('start-btn').addEventListener('click', () => {
-            fetch('/api/pipeline/start', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.status === 'success') {
-                        updatePipelineStatus(true);
-                    } else {
-                        alert(data.message);
-                    }
-                });
-        });
-
-        document.getElementById('stop-btn').addEventListener('click', () => {
-            fetch('/api/pipeline/stop', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.status === 'success') {
-                        updatePipelineStatus(false);
-                    } else {
-                        alert(data.message);
-                    }
-                });
-        });
-
-        document.getElementById('run-once-btn').addEventListener('click', () => {
-            fetch('/api/run_once', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.status === 'success') {
-                        updateLastRunData(data.results);
-                        document.getElementById('iterations').textContent = parseInt(document.getElementById('iterations').textContent) + 1;
-                    } else {
-                        alert(data.message);
-                    }
-                });
-        });
-
-        // Discovery form
-        document.getElementById('discovery-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const source = document.getElementById('discovery-source').value;
-            const batchSize = parseInt(document.getElementById('batch-size').value);
-            
-            fetch('/api/run_discovery_filtering', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    source: source,
-                    batch_size: batchSize
-                })
-            })
+        // Set pipeline status based on actual state
+        fetch('/api/stats')
             .then(response => response.json())
             .then(data => {
-                alert(data.message);
-            });
-        });
-
-        // Health check
-        document.getElementById('force-check-btn').addEventListener('click', () => {
-            fetch('/api/force-health-check', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        fetchApiHealth();
-                    }
-                });
-        });
-
-        // Helper functions
-        function updatePipelineStatus(isRunning) {
-            const indicator = document.getElementById('pipeline-status-indicator');
-            const text = document.getElementById('pipeline-status-text');
-            const startBtn = document.getElementById('start-btn');
-            const stopBtn = document.getElementById('stop-btn');
-            
-            if (isRunning) {
-                indicator.className = 'status-indicator status-running';
-                text.textContent = 'Running';
-                startBtn.disabled = true;
-                stopBtn.disabled = false;
-            } else {
-                indicator.className = 'status-indicator status-stopped';
-                text.textContent = 'Stopped';
-                startBtn.disabled = false;
-                stopBtn.disabled = true;
-            }
-        }
-
-        function updateLastRunData(results) {
-            if (!results) return;
-            
-            let html = '<h5>Pipeline Results</h5>';
-            html += '<div class="table-responsive"><table class="table table-sm">';
-            html += '<thead><tr><th>Stage</th><th>Results</th><th>Time (s)</th></tr></thead><tbody>';
-            
-            for (const [stage, data] of Object.entries(results)) {
-                if (stage === 'total_elapsed_seconds') continue;
+                const statusIndicator = document.querySelector('.status-indicator');
+                const statusText = document.querySelector('#pipeline-status');
                 
-                let resultsText = '';
-                if ('discovered_tokens' in data) {
-                    resultsText = `Found ${data.discovered_tokens} tokens`;
-                } else if ('accepted_tokens' in data && 'rejected_tokens' in data) {
-                    resultsText = `${data.accepted_tokens} accepted, ${data.rejected_tokens} rejected`;
-                } else if ('signals_generated' in data) {
-                    resultsText = `${data.signals_generated} signals generated`;
-                } else if ('take_profit_signals' in data || 'sell_signals' in data) {
-                    resultsText = `${data.take_profit_signals || 0} TP, ${data.sell_signals || 0} sell signals`;
-                } else if ('notifications_sent' in data) {
-                    resultsText = `${data.notifications_sent} notifications sent`;
+                if (data.pipeline_status === 'active') {
+                    statusIndicator.classList.add('status-active');
+                    statusIndicator.classList.remove('status-inactive');
+                    statusText.innerHTML = '<span class="status-indicator status-active"></span> Pipeline is active';
+                } else {
+                    statusIndicator.classList.add('status-inactive');
+                    statusIndicator.classList.remove('status-active');
+                    statusText.innerHTML = '<span class="status-indicator status-inactive"></span> Pipeline is inactive';
                 }
-                
-                html += `<tr>
-                    <td>${formatStageName(stage)}</td>
-                    <td>${resultsText}</td>
-                    <td>${data.elapsed_seconds.toFixed(2)}</td>
-                </tr>`;
-            }
-            
-            html += `<tr class="table-secondary">
-                <td colspan="2"><strong>Total Time</strong></td>
-                <td><strong>${results.total_elapsed_seconds.toFixed(2)}</strong></td>
-            </tr>`;
-            
-            html += '</tbody></table></div>';
-            
-            document.getElementById('last-run-data').innerHTML = html;
-        }
-
-        function formatStageName(stage) {
-            // Convert camelCase or snake_case to Title Case with spaces
-            return stage.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1')
-                .replace(/^./, str => str.toUpperCase());
-        }
-
-        function formatTimestamp(timestamp) {
-            const date = new Date(timestamp);
-            return date.toLocaleString();
-        }
-
-        function formatCurrency(amount) {
-            if (amount === null || amount === undefined) return 'N/A';
-            
-            if (amount < 0.000001) {
-                return '$' + amount.toExponential(4);
-            } else if (amount < 1) {
-                return '$' + amount.toFixed(8);
-            } else if (amount < 1000) {
-                return '$' + amount.toFixed(2);
-            } else if (amount < 1000000) {
-                return '$' + (amount / 1000).toFixed(2) + 'K';
-            } else {
-                return '$' + (amount / 1000000).toFixed(2) + 'M';
-            }
-        }
-
-        // Data fetching functions
-        function fetchPipelineStatus() {
-            fetch('/api/pipeline/status')
-                .then(response => response.json())
-                .then(data => {
-                    updatePipelineStatus(data.running);
-                    
-                    if (data.start_time) {
-                        document.getElementById('start-time').textContent = formatTimestamp(data.start_time);
-                        document.getElementById('uptime').textContent = formatUptime(data.uptime_seconds);
-                    }
-                    
-                    document.getElementById('iterations').textContent = data.iterations;
-                    document.getElementById('errors').textContent = data.errors;
-                    
-                    if (data.last_results && Object.keys(data.last_results).length > 0) {
-                        updateLastRunData(data.last_results);
-                    }
-                });
-        }
-
-        function formatUptime(seconds) {
-            if (seconds < 60) {
-                return `${Math.floor(seconds)} seconds`;
-            } else if (seconds < 3600) {
-                const minutes = Math.floor(seconds / 60);
-                return `${minutes} minute${minutes > 1 ? 's' : ''}`;
-            } else {
-                const hours = Math.floor(seconds / 3600);
-                const minutes = Math.floor((seconds % 3600) / 60);
-                return `${hours} hour${hours > 1 ? 's' : ''} ${minutes} minute${minutes > 1 ? 's' : ''}`;
-            }
-        }
-
-        function fetchTokens() {
-            fetch('/api/tokens')
-                .then(response => response.json())
-                .then(data => {
-                    const tokenList = document.getElementById('token-list');
-                    tokenList.innerHTML = '';
-                    
-                    if (data.tokens.length === 0) {
-                        tokenList.innerHTML = '<p>No tokens found.</p>';
-                        return;
-                    }
-                    
-                    data.tokens.forEach(token => {
-                        const tokenCard = document.createElement('div');
-                        tokenCard.className = 'col-md-4';
-                        
-                        tokenCard.innerHTML = `
-                            <div class="card token-card">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2">
-                                        <div>
-                                            <div class="token-symbol">${token.symbol}</div>
-                                            <div class="token-name">${token.name}</div>
-                                        </div>
-                                        <span class="badge ${getStatusBadgeClass(token.status)}">${formatStatus(token.status)}</span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <div class="token-price">${formatCurrency(token.price_usd)}</div>
-                                        <small class="text-muted">MCap: ${formatCurrency(token.market_cap)}</small>
-                                    </div>
-                                    <div class="d-flex justify-content-between">
-                                        <small class="text-muted">Vol: ${formatCurrency(token.volume_24h)}</small>
-                                        <small class="text-muted">Liq: ${formatCurrency(token.liquidity_usd)}</small>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                        
-                        tokenList.appendChild(tokenCard);
-                    });
-                });
-        }
-
-        function getStatusBadgeClass(status) {
-            switch (status) {
-                case 'discovered': return 'bg-info';
-                case 'tentative': return 'bg-warning';
-                case 'fully_verified': return 'bg-success';
-                case 'tracking': return 'bg-primary';
-                case 'rejected': return 'bg-danger';
-                default: return 'bg-secondary';
-            }
-        }
-
-        function formatStatus(status) {
-            return status.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        }
-
-        function fetchSignals() {
-            fetch('/api/signals')
-                .then(response => response.json())
-                .then(data => {
-                    const signalList = document.getElementById('signal-list');
-                    signalList.innerHTML = '';
-                    
-                    if (data.signals.length === 0) {
-                        signalList.innerHTML = '<p>No signals found.</p>';
-                        return;
-                    }
-                    
-                    data.signals.forEach(signal => {
-                        const signalCard = document.createElement('div');
-                        signalCard.className = 'col-md-6';
-                        
-                        signalCard.innerHTML = `
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2">
-                                        <div>
-                                            <div class="token-symbol">${signal.token_symbol}</div>
-                                            <div class="token-name">${signal.token_name}</div>
-                                        </div>
-                                        <span class="badge ${getSignalBadgeClass(signal.signal_type)}">${formatSignalType(signal.signal_type)}</span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <div class="token-price">${formatCurrency(signal.price_usd)}</div>
-                                        <div class="text-muted">Confidence: ${signal.confidence_score}%</div>
-                                    </div>
-                                    <div class="signal-justification">
-                                        <small>${signal.justification}</small>
-                                    </div>
-                                    <div class="mt-2 text-end">
-                                        <small class="text-muted">${formatTimestamp(signal.timestamp)}</small>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                        
-                        signalList.appendChild(signalCard);
-                    });
-                });
-        }
-
-        function getSignalBadgeClass(signalType) {
-            switch (signalType) {
-                case 'buy': return 'bg-success';
-                case 'sell': return 'bg-danger';
-                case 'take_profit': return 'bg-warning';
-                default: return 'bg-info';
-            }
-        }
-
-        function formatSignalType(signalType) {
-            return signalType.replace(/_/g, ' ').toUpperCase();
-        }
-
-        function fetchApiHealth() {
-            fetch('/api/api-health')
-                .then(response => response.json())
-                .then(data => {
-                    updateApiStatus('birdeye', data.birdeye.status);
-                    updateApiStatus('dexscreener', data.dexscreener.status);
-                    updateApiStatus('jupiter', data.jupiter.status);
-                });
-        }
-
-        function updateApiStatus(api, status) {
-            const statusElement = document.getElementById(`${api}-status`);
-            let badgeClass = 'bg-secondary';
-            
-            switch (status) {
-                case 'healthy': badgeClass = 'bg-success'; break;
-                case 'degraded': badgeClass = 'bg-warning'; break;
-                case 'down': badgeClass = 'bg-danger'; break;
-            }
-            
-            statusElement.innerHTML = `<span class="badge ${badgeClass}">${status.toUpperCase()}</span>`;
-        }
-
-        // Tab switching
-        document.getElementById('tokens-tab').addEventListener('click', fetchTokens);
-        document.getElementById('signals-tab').addEventListener('click', fetchSignals);
-
-        // Initial data load
-        fetchPipelineStatus();
-        fetchApiHealth();
-        
-        // Set up periodic refreshes
-        setInterval(fetchPipelineStatus, 5000);
-        setInterval(fetchApiHealth, 30000);
+            })
+            .catch(error => {
+                console.error('Error fetching pipeline status:', error);
+            });
     </script>
 </body>
 </html>

@@ -1,57 +1,55 @@
 #!/bin/bash
-# Script to keep the pipeline running continuously
 
-LOG_FILE="pipeline_supervisor.log"
+# This script starts the continuous pipeline in the background
+# and restarts it if it stops running.
+
+LOG_FILE="continuous_pipeline.log"
 PID_FILE="continuous_pipeline.pid"
+PIPELINE_SCRIPT="continuous_pipeline.py"
 
-log() {
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
-}
+# Make the pipeline script executable
+chmod +x "$PIPELINE_SCRIPT"
 
-check_running() {
+# Function to check if the pipeline is running
+function is_pipeline_running() {
     if [ -f "$PID_FILE" ]; then
         PID=$(cat "$PID_FILE")
         if ps -p "$PID" > /dev/null; then
-            log "Pipeline is already running with PID $PID"
-            return 0
-        else
-            log "PID file exists but process is not running (PID: $PID)"
-            rm -f "$PID_FILE"
+            return 0  # Pipeline is running
         fi
     fi
-    return 1
+    return 1  # Pipeline is not running
 }
 
-start_pipeline() {
-    log "Starting pipeline..."
-    nohup python continuous_pipeline.py > continuous_pipeline_output.log 2>&1 &
-    sleep 5
-    if [ -f "$PID_FILE" ]; then
-        PID=$(cat "$PID_FILE")
-        log "Pipeline started with PID $PID"
-    else
-        log "WARNING: Pipeline started but no PID file was created"
+# Function to start the pipeline
+function start_pipeline() {
+    echo "Starting pipeline at $(date)" >> "$LOG_FILE"
+    python "$PIPELINE_SCRIPT" > /dev/null 2>&1 &
+    echo "Pipeline started with PID $!" >> "$LOG_FILE"
+    sleep 2  # Give the pipeline time to initialize
+}
+
+# Main loop
+echo "Starting pipeline monitor at $(date)" >> "$LOG_FILE"
+
+# Always start fresh
+if is_pipeline_running; then
+    PID=$(cat "$PID_FILE")
+    echo "Stopping existing pipeline process (PID: $PID)" >> "$LOG_FILE"
+    kill -TERM "$PID" 2>/dev/null
+    sleep 2
+fi
+
+# Start the pipeline
+start_pipeline
+
+# Continuous monitoring
+while true; do
+    if ! is_pipeline_running; then
+        echo "Pipeline is not running at $(date), restarting..." >> "$LOG_FILE"
+        start_pipeline
     fi
-}
-
-monitor_pipeline() {
-    log "Starting pipeline monitor..."
     
-    while true; do
-        if ! check_running; then
-            log "Pipeline is not running, restarting..."
-            start_pipeline
-        else
-            log "Pipeline is running correctly"
-        fi
-        
-        # Check every 5 minutes
-        sleep 300
-    done
-}
-
-# Create log directory if it doesn't exist
-mkdir -p data
-
-# Start the pipeline monitor
-monitor_pipeline
+    # Check again in 5 minutes
+    sleep 300
+done
