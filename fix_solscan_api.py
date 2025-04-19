@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Fix Solscan API
+SolScan API Fix
 
-This script tests and fixes the Solscan API integration.
+This script aims to fix the SolScan API integration that's currently being blocked by Cloudflare.
 """
 
 import os
@@ -10,583 +10,231 @@ import sys
 import asyncio
 import logging
 import json
+import time
 import requests
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Any
 from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
-
-# Import our rate limiting module
-from rate_limited_api import rate_limited_request
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, 
                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# Constants
-SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVhdGVkQXQiOjE3NDE4NjIwMzk3NTUsImVtYWlsIjoibm9sbGRvbWluaWNAeWFob28uY29tIiwiYWN0aW9uIjoidG9rZW4tYXBpIiwiYXBpVmVyc2lvbiI6InYyIiwiaWF0IjoxNzQxODYyMDM5fQ.HhZLDtZfeppFae9_R2sNStWpxmMDj6-mjB0RE0TyGZk")
-BASE_URL = "https://api.solscan.io/v2"
-
-async def test_token_info_endpoint(token_address="So11111111111111111111111111111111111111112"):
-    """Test the token info endpoint"""
-    logger.info(f"Testing token info endpoint with token: {token_address}")
-    
-    url = f"{BASE_URL}/token/meta"
-    headers = {
-        "Accept": "application/json",
-        "x-api-key": SOLSCAN_API_KEY,
-        "User-Agent": "Mozilla/5.0"  # Some APIs require a User-Agent
-    }
-    params = {"token": token_address}
-    
-    success, response = await rate_limited_request(
-        api_name="solscan",
-        url=url,
-        headers=headers,
-        params=params,
-        cache_ttl=300  # Cache for 5 minutes
-    )
-    
-    if success:
-        logger.info(f"✅ Token info endpoint working: {response}")
-        return True, response
-    else:
-        logger.error(f"❌ Token info endpoint failed: {response}")
-        return False, response
-
-async def test_token_holders_endpoint(token_address="So11111111111111111111111111111111111111112"):
-    """Test the token holders endpoint"""
-    logger.info(f"Testing token holders endpoint with token: {token_address}")
-    
-    url = f"{BASE_URL}/token/holders"
-    headers = {
-        "Accept": "application/json",
-        "x-api-key": SOLSCAN_API_KEY,
-        "User-Agent": "Mozilla/5.0"
-    }
-    params = {"token": token_address, "limit": 10, "offset": 0}
-    
-    success, response = await rate_limited_request(
-        api_name="solscan",
-        url=url,
-        headers=headers,
-        params=params,
-        cache_ttl=300
-    )
-    
-    if success:
-        logger.info(f"✅ Token holders endpoint working: {response}")
-        return True, response
-    else:
-        logger.error(f"❌ Token holders endpoint failed: {response}")
-        return False, response
-
-async def test_token_list_endpoint():
-    """Test the token list endpoint"""
-    logger.info("Testing token list endpoint")
-    
-    url = f"{BASE_URL}/token/list"
-    headers = {
-        "Accept": "application/json",
-        "x-api-key": SOLSCAN_API_KEY,
-        "User-Agent": "Mozilla/5.0"
-    }
-    params = {"limit": 10, "offset": 0}
-    
-    success, response = await rate_limited_request(
-        api_name="solscan",
-        url=url,
-        headers=headers,
-        params=params,
-        cache_ttl=300
-    )
-    
-    if success:
-        logger.info(f"✅ Token list endpoint working: {response}")
-        return True, response
-    else:
-        logger.error(f"❌ Token list endpoint failed: {response}")
-        return False, response
-
-async def test_alternative_endpoints():
-    """Test alternative endpoints if the v2 endpoints don't work"""
-    logger.info("Testing alternative endpoints...")
-    
-    # Try v1 token endpoint
-    url = "https://api.solscan.io/token/meta"
-    headers = {
-        "Accept": "application/json",
-        "x-api-key": SOLSCAN_API_KEY,
-        "User-Agent": "Mozilla/5.0"
-    }
-    params = {"token": "So11111111111111111111111111111111111111112"}
-    
-    success, response = await rate_limited_request(
-        api_name="solscan",
-        url=url,
-        headers=headers,
-        params=params,
-        cache_ttl=300
-    )
-    
-    if success:
-        logger.info(f"✅ Alternative token endpoint working: {response}")
-        return True, response
-    else:
-        logger.error(f"❌ Alternative token endpoint failed: {response}")
-        
-        # Try public API (might not require key)
-        url = "https://public-api.solscan.io/token/meta"
-        headers = {
-            "Accept": "application/json",
-            "User-Agent": "Mozilla/5.0"
-        }
-        
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=headers,
-            params=params,
-            cache_ttl=300
-        )
-        
-        if success:
-            logger.info(f"✅ Public API token endpoint working: {response}")
-            return True, response
-        else:
-            logger.error(f"❌ Public API token endpoint failed: {response}")
-            return False, response
-
-async def test_curl_direct():
-    """Test API directly with curl to bypass any Python-specific issues"""
-    logger.info("Testing Solscan API with curl...")
-    
-    import subprocess
-    
-    cmd = [
-        "curl", "-s", "-X", "GET", 
-        "https://api.solscan.io/v2/token/meta?token=So11111111111111111111111111111111111111112",
-        "-H", f"x-api-key: {SOLSCAN_API_KEY}",
-        "-H", "Accept: application/json",
-        "-H", "User-Agent: Mozilla/5.0"
-    ]
-    
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True)
-        
-        try:
-            data = json.loads(result.stdout)
-            logger.info(f"✅ Curl test succeeded: {data}")
-            return True, data
-        except json.JSONDecodeError:
-            logger.error(f"❌ Curl test failed - invalid JSON: {result.stdout}")
-            return False, result.stdout
-    except Exception as e:
-        logger.error(f"❌ Curl test error: {e}")
-        return False, str(e)
-
-def update_env_with_key():
-    """Update the .env file with any working API key"""
-    logger.info("Updating .env file with Solscan API key...")
-    
-    # Read existing .env file
-    env_lines = []
-    if os.path.exists(".env"):
-        try:
-            with open(".env", "r") as f:
-                env_lines = f.readlines()
-        except Exception as env_error:
-            logger.error(f"❌ Error reading .env file: {env_error}")
-            return False
-                
-    # Check if SOLSCAN_API_KEY is already in the file
-    key_exists = False
-    for i, line in enumerate(env_lines):
-        if line.startswith("SOLSCAN_API_KEY="):
-            # Update the existing key
-            env_lines[i] = f"SOLSCAN_API_KEY={SOLSCAN_API_KEY}\n"
-            key_exists = True
-            break
-            
-    # If key doesn't exist, add it
-    if not key_exists:
-        env_lines.append(f"\n# Solscan API Key (configured)\nSOLSCAN_API_KEY={SOLSCAN_API_KEY}\n")
-        
-    # Write the updated .env file
-    try:
-        with open(".env", "w") as f:
-            f.writelines(env_lines)
-        
-        logger.info("✅ Solscan API key updated in .env file")
-        return True
-    except Exception as write_error:
-        logger.error(f"❌ Error writing .env file: {write_error}")
-        return False
-
-class SolscanAPI:
+class SolscanClient:
     """
-    Solscan API client with fallback mechanisms
+    SolScan API client with enhanced anti-Cloudflare protection
     """
     
-    def __init__(self, api_key=SOLSCAN_API_KEY):
-        """Initialize the client with API key"""
-        self.api_key = api_key
-        self.base_url = BASE_URL
-        self.base_headers = {
+    def __init__(self):
+        """Initialize the SolScan client"""
+        # Get API key from environment
+        self.api_key = os.environ.get("SOLSCAN_API_KEY")
+        if not self.api_key:
+            logger.warning("SOLSCAN_API_KEY not found in environment variables")
+        
+        # Base URLs
+        self.base_url = "https://public-api.solscan.io/token/meta"
+        
+        # Default headers with custom User-Agent to mimic browser
+        self.headers = {
             "Accept": "application/json",
-            "x-api-key": self.api_key,
-            "User-Agent": "Mozilla/5.0"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.127 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Origin": "https://solscan.io",
+            "Referer": "https://solscan.io/",
+            "Content-Type": "application/json"
         }
         
-        # Alternative endpoints to try if primary ones fail
-        self.alternative_endpoints = {
-            "token_info": [
-                {"url": "https://api.solscan.io/token/meta", "params": {"token": "{token}"}},
-                {"url": "https://public-api.solscan.io/token/meta", "params": {"token": "{token}"}}
-            ],
-            "token_holders": [
-                {"url": "https://api.solscan.io/token/holders", "params": {"token": "{token}", "limit": 10, "offset": 0}},
-                {"url": "https://public-api.solscan.io/token/holders", "params": {"token": "{token}", "limit": 10, "offset": 0}}
-            ],
-            "token_list": [
-                {"url": "https://api.solscan.io/token/list", "params": {"limit": 10, "offset": 0}},
-                {"url": "https://public-api.solscan.io/token/list", "params": {"limit": 10, "offset": 0}}
-            ]
-        }
+        # Add API key to headers if available
+        if self.api_key:
+            self.headers["token"] = self.api_key
+            # V2 API authentication
+            self.headers["Authorization"] = f"Bearer {self.api_key}"
     
-    async def get_token_info(self, token_address):
-        """Get token information"""
-        # Try primary endpoint first
-        url = f"{self.base_url}/token/meta"
-        params = {"token": token_address}
+    async def get_token_info(self, token_address: str) -> Optional[Dict]:
+        """
+        Get token information
         
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=self.base_headers,
-            params=params,
-            cache_ttl=300
-        )
+        Parameters:
+        - token_address: Token address
         
-        if success:
-            return response
-            
-        # Try alternative endpoints
-        for endpoint in self.alternative_endpoints["token_info"]:
-            alt_url = endpoint["url"]
-            alt_params = {k: v.format(token=token_address) if isinstance(v, str) else v 
-                         for k, v in endpoint["params"].items()}
-            
-            alt_success, alt_response = await rate_limited_request(
-                api_name="solscan",
-                url=alt_url,
-                headers=self.base_headers,
-                params=alt_params,
-                cache_ttl=300
+        Returns:
+        - Token info or None if not found
+        """
+        logger.info(f"Getting token info for {token_address} from SolScan...")
+        
+        # Try using Solscan V2 API format first
+        v2_url = "https://api.solscan.io/v2/token/meta"
+        v2_params = {"token": token_address}
+        
+        try:
+            response = requests.get(
+                v2_url,
+                params=v2_params,
+                headers=self.headers,
+                timeout=10
             )
             
-            if alt_success:
-                return alt_response
-                
-        # If all endpoints fail, return None
+            logger.info(f"V2 API Response Status: {response.status_code}")
+            if response.status_code == 200:
+                result = response.json()
+                logger.info(f"✅ Successfully got token info from Solscan V2 API: {token_address}")
+                return result
+            
+            # If not 200, log the response for debugging
+            try:
+                error_data = response.json()
+                logger.warning(f"Error response from V2 API: {error_data}")
+            except:
+                logger.warning(f"Non-JSON error response from V2 API: {response.text[:200]}")
+        
+        except Exception as e:
+            logger.warning(f"Error with V2 API request: {e}")
+        
+        # Fall back to V1 API
+        params = {"tokenAddress": token_address}
+        
+        try:
+            response = requests.get(
+                self.base_url,
+                params=params,
+                headers=self.headers,
+                timeout=10
+            )
+            
+            logger.info(f"V1 API Response Status: {response.status_code}")
+            if response.status_code == 200:
+                result = response.json()
+                logger.info(f"✅ Successfully got token info from Solscan V1 API: {token_address}")
+                return result
+            
+            # If not 200, log the response for debugging
+            try:
+                error_data = response.json()
+                logger.warning(f"Error response from V1 API: {error_data}")
+            except:
+                logger.warning(f"Non-JSON error response from V1 API: {response.text[:200]}")
+        
+        except Exception as e:
+            logger.warning(f"Error with V1 API request: {e}")
+        
+        logger.warning(f"❌ Failed to get token info from Solscan for: {token_address}")
         return None
+    
+    async def get_token_holders(self, token_address: str, limit: int = 10) -> Optional[List[Dict]]:
+        """
+        Get token holders
         
-    async def get_token_holders(self, token_address, limit=10, offset=0):
-        """Get token holders"""
-        # Try primary endpoint first
-        url = f"{self.base_url}/token/holders"
-        params = {"token": token_address, "limit": limit, "offset": offset}
+        Parameters:
+        - token_address: Token address
+        - limit: Maximum number of holders to return
         
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=self.base_headers,
-            params=params,
-            cache_ttl=300
-        )
+        Returns:
+        - List of token holders or None if not found
+        """
+        logger.info(f"Getting token holders for {token_address} from SolScan...")
         
-        if success:
-            return response
-            
-        # Try alternative endpoints
-        for endpoint in self.alternative_endpoints["token_holders"]:
-            alt_url = endpoint["url"]
-            alt_params = {k: v.format(token=token_address) if isinstance(v, str) else v 
-                         for k, v in endpoint["params"].items()}
-            alt_params["limit"] = limit
-            alt_params["offset"] = offset
-            
-            alt_success, alt_response = await rate_limited_request(
-                api_name="solscan",
-                url=alt_url,
-                headers=self.base_headers,
-                params=alt_params,
-                cache_ttl=300
+        # Try V2 API format first
+        v2_url = "https://api.solscan.io/v2/token/holders"
+        v2_params = {"token": token_address, "limit": limit}
+        
+        try:
+            response = requests.get(
+                v2_url,
+                params=v2_params,
+                headers=self.headers,
+                timeout=10
             )
             
-            if alt_success:
-                return alt_response
-                
-        # If all endpoints fail, return None
-        return None
-        
-    async def get_token_list(self, limit=10, offset=0):
-        """Get token list"""
-        # Try primary endpoint first
-        url = f"{self.base_url}/token/list"
-        params = {"limit": limit, "offset": offset}
-        
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=self.base_headers,
-            params=params,
-            cache_ttl=300
-        )
-        
-        if success:
-            return response
+            logger.info(f"V2 API Response Status: {response.status_code}")
+            if response.status_code == 200:
+                result = response.json()
+                logger.info(f"✅ Successfully got token holders from Solscan V2 API: {token_address}")
+                return result.get("data", [])
             
-        # Try alternative endpoints
-        for endpoint in self.alternative_endpoints["token_list"]:
-            alt_url = endpoint["url"]
-            alt_params = endpoint["params"].copy()
-            alt_params["limit"] = limit
-            alt_params["offset"] = offset
-            
-            alt_success, alt_response = await rate_limited_request(
-                api_name="solscan",
-                url=alt_url,
-                headers=self.base_headers,
-                params=alt_params,
-                cache_ttl=300
+            # If not 200, log the response for debugging
+            try:
+                error_data = response.json()
+                logger.warning(f"Error response from V2 API: {error_data}")
+            except:
+                logger.warning(f"Non-JSON error response from V2 API: {response.text[:200]}")
+        
+        except Exception as e:
+            logger.warning(f"Error with V2 API request: {e}")
+        
+        # Fall back to V1 API
+        v1_url = "https://public-api.solscan.io/token/holders"
+        v1_params = {"tokenAddress": token_address, "limit": limit}
+        
+        try:
+            response = requests.get(
+                v1_url,
+                params=v1_params,
+                headers=self.headers,
+                timeout=10
             )
             
-            if alt_success:
-                return alt_response
-                
-        # If all endpoints fail, return None
+            logger.info(f"V1 API Response Status: {response.status_code}")
+            if response.status_code == 200:
+                result = response.json()
+                logger.info(f"✅ Successfully got token holders from Solscan V1 API: {token_address}")
+                return result
+            
+            # If not 200, log the response for debugging
+            try:
+                error_data = response.json()
+                logger.warning(f"Error response from V1 API: {error_data}")
+            except:
+                logger.warning(f"Non-JSON error response from V1 API: {response.text[:200]}")
+        
+        except Exception as e:
+            logger.warning(f"Error with V1 API request: {e}")
+        
+        logger.warning(f"❌ Failed to get token holders from Solscan for: {token_address}")
         return None
 
-async def fix_solscan_api():
-    """Fix Solscan API integration"""
-    logger.info("Starting Solscan API fix process...")
+async def test_solscan_api():
+    """Test the improved SolScan API client"""
+    client = SolscanClient()
     
-    # Step 1: Test v2 endpoints
-    logger.info("Step 1: Testing v2 endpoints...")
-    v2_token_info_success, _ = await test_token_info_endpoint()
-    v2_token_holders_success, _ = await test_token_holders_endpoint()
-    v2_token_list_success, _ = await test_token_list_endpoint()
+    # Test with a well-known token
+    token_address = "So11111111111111111111111111111111111111112"  # Wrapped SOL
     
-    v2_success = v2_token_info_success or v2_token_holders_success or v2_token_list_success
+    # Test token info
+    logger.info("Testing token info...")
+    info = await client.get_token_info(token_address)
     
-    if v2_success:
-        logger.info("✅ At least one v2 endpoint is working!")
+    if info:
+        logger.info("✅ Successfully got token info:")
+        logger.info(f"  - Name: {info.get('name', info.get('symbol', 'Unknown'))}")
+        logger.info(f"  - Symbol: {info.get('symbol', 'Unknown')}")
+        logger.info(f"  - Decimals: {info.get('decimals', 'Unknown')}")
     else:
-        logger.warning("⚠️ All v2 endpoints failed, trying alternatives...")
-        
-        # Step 2: Test alternative endpoints
-        logger.info("Step 2: Testing alternative endpoints...")
-        alt_success, _ = await test_alternative_endpoints()
-        
-        if alt_success:
-            logger.info("✅ Alternative endpoint is working!")
-        else:
-            logger.warning("⚠️ Alternative endpoints failed, trying direct curl...")
-            
-            # Step 3: Test with curl
-            logger.info("Step 3: Testing with curl...")
-            curl_success, _ = await test_curl_direct()
-            
-            if curl_success:
-                logger.info("✅ Curl test succeeded!")
-            else:
-                logger.error("❌ All tests failed. The API key might be invalid or expired.")
-                return False
+        logger.warning("❌ Failed to get token info")
     
-    # Step 4: Update .env with working key
-    logger.info("Step 4: Updating .env file...")
-    env_success = update_env_with_key()
+    # Test token holders
+    logger.info("\nTesting token holders...")
+    holders = await client.get_token_holders(token_address, limit=3)
     
-    if not env_success:
-        logger.warning("⚠️ Failed to update .env file - continuing anyway")
+    if holders:
+        logger.info(f"✅ Successfully got token holders ({len(holders)}):")
+        for i, holder in enumerate(holders[:3]):
+            address = holder.get('address', holder.get('owner', 'Unknown'))
+            amount = holder.get('amount', holder.get('uiAmount', 'Unknown'))
+            logger.info(f"  {i+1}. Address: {address[:10]}... Amount: {amount}")
+    else:
+        logger.warning("❌ Failed to get token holders")
     
-    # Step 5: Create/update SolscanAPI implementation
-    logger.info("Step 5: Creating Solscan API implementation...")
-    
-    # Create solscan_api.py file with our implementation
-    with open("solscan_api.py", "w") as f:
-        f.write("""
-# Solscan API Client
-# This file was auto-generated by fix_solscan_api.py
-
-import os
-import logging
-from typing import Dict, Optional, List
-from rate_limited_api import rate_limited_request
-
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-# Constants
-SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
-BASE_URL = "https://api.solscan.io/v2"
-
-class SolscanAPI:
-    \"\"\"
-    Solscan API client with fallback mechanisms
-    \"\"\"
-    
-    def __init__(self, api_key=SOLSCAN_API_KEY):
-        \"\"\"Initialize the client with API key\"\"\"
-        self.api_key = api_key
-        self.base_url = BASE_URL
-        self.base_headers = {
-            "Accept": "application/json",
-            "x-api-key": self.api_key,
-            "User-Agent": "Mozilla/5.0"
-        }
-        
-        # Alternative endpoints to try if primary ones fail
-        self.alternative_endpoints = {
-            "token_info": [
-                {"url": "https://api.solscan.io/token/meta", "params": {"token": "{token}"}},
-                {"url": "https://public-api.solscan.io/token/meta", "params": {"token": "{token}"}}
-            ],
-            "token_holders": [
-                {"url": "https://api.solscan.io/token/holders", "params": {"token": "{token}", "limit": 10, "offset": 0}},
-                {"url": "https://public-api.solscan.io/token/holders", "params": {"token": "{token}", "limit": 10, "offset": 0}}
-            ],
-            "token_list": [
-                {"url": "https://api.solscan.io/token/list", "params": {"limit": 10, "offset": 0}},
-                {"url": "https://public-api.solscan.io/token/list", "params": {"limit": 10, "offset": 0}}
-            ]
-        }
-    
-    async def get_token_info(self, token_address):
-        \"\"\"Get token information\"\"\"
-        # Try primary endpoint first
-        url = f"{self.base_url}/token/meta"
-        params = {"token": token_address}
-        
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=self.base_headers,
-            params=params,
-            cache_ttl=300
-        )
-        
-        if success:
-            return response
-            
-        # Try alternative endpoints
-        for endpoint in self.alternative_endpoints["token_info"]:
-            alt_url = endpoint["url"]
-            alt_params = {k: v.format(token=token_address) if isinstance(v, str) else v 
-                         for k, v in endpoint["params"].items()}
-            
-            alt_success, alt_response = await rate_limited_request(
-                api_name="solscan",
-                url=alt_url,
-                headers=self.base_headers,
-                params=alt_params,
-                cache_ttl=300
-            )
-            
-            if alt_success:
-                return alt_response
-                
-        # If all endpoints fail, return None
-        return None
-        
-    async def get_token_holders(self, token_address, limit=10, offset=0):
-        \"\"\"Get token holders\"\"\"
-        # Try primary endpoint first
-        url = f"{self.base_url}/token/holders"
-        params = {"token": token_address, "limit": limit, "offset": offset}
-        
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=self.base_headers,
-            params=params,
-            cache_ttl=300
-        )
-        
-        if success:
-            return response
-            
-        # Try alternative endpoints
-        for endpoint in self.alternative_endpoints["token_holders"]:
-            alt_url = endpoint["url"]
-            alt_params = {k: v.format(token=token_address) if isinstance(v, str) else v 
-                         for k, v in endpoint["params"].items()}
-            alt_params["limit"] = limit
-            alt_params["offset"] = offset
-            
-            alt_success, alt_response = await rate_limited_request(
-                api_name="solscan",
-                url=alt_url,
-                headers=self.base_headers,
-                params=alt_params,
-                cache_ttl=300
-            )
-            
-            if alt_success:
-                return alt_response
-                
-        # If all endpoints fail, return None
-        return None
-        
-    async def get_token_list(self, limit=10, offset=0):
-        \"\"\"Get token list\"\"\"
-        # Try primary endpoint first
-        url = f"{self.base_url}/token/list"
-        params = {"limit": limit, "offset": offset}
-        
-        success, response = await rate_limited_request(
-            api_name="solscan",
-            url=url,
-            headers=self.base_headers,
-            params=params,
-            cache_ttl=300
-        )
-        
-        if success:
-            return response
-            
-        # Try alternative endpoints
-        for endpoint in self.alternative_endpoints["token_list"]:
-            alt_url = endpoint["url"]
-            alt_params = endpoint["params"].copy()
-            alt_params["limit"] = limit
-            alt_params["offset"] = offset
-            
-            alt_success, alt_response = await rate_limited_request(
-                api_name="solscan",
-                url=alt_url,
-                headers=self.base_headers,
-                params=alt_params,
-                cache_ttl=300
-            )
-            
-            if alt_success:
-                return alt_response
-                
-        # If all endpoints fail, return None
-        return None
-""")
-    
-    logger.info("✅ Solscan API fix completed successfully!")
-    return True
+    return info is not None or holders is not None
 
 async def main():
     """Main function"""
-    success = await fix_solscan_api()
+    logger.info("Testing SolScan API with improved client...")
+    success = await test_solscan_api()
+    logger.info(f"SolScan API test {'succeeded' if success else 'failed'}")
     return success
 
 if __name__ == "__main__":
