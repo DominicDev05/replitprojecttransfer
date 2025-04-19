@@ -1,174 +1,156 @@
+#!/usr/bin/env python3
 """
-BirdEye API Test Script
+Test BirdEye API
 
-This script tests the BirdEye API to verify it's working correctly.
-It provides detailed testing of each endpoint and diagnostic information.
+This script tests the BirdEye API with our improved rate limiting and retry logic.
 """
 
 import os
-import requests
-import json
+import sys
+import asyncio
 import logging
+import json
+from typing import Dict, List, Optional
 
 # Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
-logger = logging.getLogger("birdeye_tester")
+logging.basicConfig(level=logging.INFO, 
+                   format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
-# BirdEye API Key
-BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
-if not BIRDEYE_API_KEY:
-    logger.error("BIRDEYE_API_KEY not found in environment variables")
-    exit(1)
+# Constants
+API_KEY = os.environ.get("BIRDEYE_API_KEY", "92bffd0284fa49a183d9fbabcaa71b83")
+BASE_URL = "https://public-api.birdeye.so"
+ENDPOINT = "/defi/price"
 
-def test_birdeye_endpoints():
-    """Test all BirdEye API endpoints"""
-    logger.info("Testing BirdEye API with key: " + BIRDEYE_API_KEY[:4] + "..." + BIRDEYE_API_KEY[-4:])
+# Test tokens
+TEST_TOKENS = [
+    # BRRR token
+    "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+    # BONK
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    # SAMO
+    "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+]
+
+async def test_price_lookup():
+    """Test price lookup for multiple tokens with rate limiting"""
+    logger.info("Testing token price lookup with rate limiting...")
     
-    headers = {
-        "X-API-KEY": BIRDEYE_API_KEY
-    }
+    # Import our rate limited API module
+    from rate_limited_api import rate_limited_request
     
-    # Test a wide variety of endpoints to find any that might be working
-    endpoints = [
-        # New endpoints from documentation (April 2025)
-        {
-            "name": "defi tokenlist",
-            "url": "https://public-api.birdeye.so/defi/tokenlist",
-            "method": "GET",
-            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
-            "headers": headers
-        },
-        {
-            "name": "defi/v3/token/list",
-            "url": "https://public-api.birdeye.so/defi/v3/token/list",
-            "method": "GET",
-            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
-            "headers": headers
-        },
-        # Try current domain with different paths
-        {
-            "name": "v3 token list",
-            "url": "https://public-api.birdeye.so/v3/tokens",
-            "method": "GET",
-            "params": {"chain": "solana", "limit": 5},
-            "headers": headers
-        },
-        {
-            "name": "v3 token info",
-            "url": "https://public-api.birdeye.so/v3/token",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
-            "headers": headers
-        },
-        # Try the main portal domain
-        {
-            "name": "portal tokens",
-            "url": "https://api.birdeye.so/portal/tokens",
-            "method": "GET",
-            "params": {"sort_by": "v24hUSD", "sort_type": "desc", "offset": 0, "limit": 5},
-            "headers": headers
-        },
-        {
-            "name": "portal token info",
-            "url": "https://api.birdeye.so/portal/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-            "method": "GET",
-            "params": {},
-            "headers": headers
-        },
-        # Try domain from redirect
-        {
-            "name": "docs api token",
-            "url": "https://docs.birdeye.so/api/token",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
-            "headers": headers
-        },
-        # V2 API endpoints
-        {
-            "name": "v2 token metadata",
-            "url": "https://public-api.birdeye.so/v2/token/metadata",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
-            "headers": headers
-        },
-        {
-            "name": "v2 token price",
-            "url": "https://public-api.birdeye.so/v2/token/price",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
-            "headers": headers
-        },
-        # Check without API key to confirm authentication is working
-        {
-            "name": "token metadata (no key)",
-            "url": "https://public-api.birdeye.so/v2/token/metadata",
-            "method": "GET",
-            "params": {"address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},
-            "headers": {} # No API key
-        },
-    ]
-    
-    success_count = 0
-    successful_endpoints = []
-    
-    for endpoint in endpoints:
-        try:
-            logger.info(f"Testing endpoint: {endpoint['name']}")
-            logger.info(f"URL: {endpoint['url']}")
-            logger.info(f"Params: {endpoint['params']}")
-            
-            response = requests.request(
-                method=endpoint["method"],
-                url=endpoint["url"],
-                params=endpoint["params"],
-                headers=endpoint["headers"],
-                timeout=10
-            )
-            
-            if response.status_code == 200:
-                logger.info(f"✅ {endpoint['name']} - Success (HTTP 200)")
-                try:
-                    # First, check if there's content
-                    if response.text and len(response.text.strip()) > 0:
-                        logger.info(f"Response Content Type: {response.headers.get('Content-Type', 'unknown')}")
-                        logger.info(f"Raw response text: {response.text[:200]}...")
-                        
-                        # Try to parse as JSON if possible
-                        if 'application/json' in response.headers.get('Content-Type', '').lower():
-                            json_data = response.json()
-                            logger.info(f"Sample response (JSON): {json.dumps(json_data, indent=2)[:500]}...")
-                    else:
-                        logger.info(f"Empty response body")
-                except Exception as e:
-                    logger.warning(f"Could not parse response: {str(e)}")
-                    logger.info(f"Raw response text: {response.text[:200]}...")
-                
-                success_count += 1
-                successful_endpoints.append(endpoint)
-            else:
-                logger.error(f"❌ {endpoint['name']} - Failed (HTTP {response.status_code})")
-                logger.error(f"Error response: {response.text[:500]}")
+    results = []
+    for i, token in enumerate(TEST_TOKENS):
+        logger.info(f"Looking up price for token {i+1}/{len(TEST_TOKENS)}: {token}")
         
-        except Exception as e:
-            logger.error(f"❌ {endpoint['name']} - Exception: {str(e)}")
+        url = f"{BASE_URL}{ENDPOINT}"
+        headers = {"x-api-key": API_KEY}
+        params = {"address": token}
+        
+        success, data = await rate_limited_request(
+            api_name="birdeye",
+            url=url,
+            headers=headers,
+            params=params,
+            cache_ttl=300,  # Cache for 5 minutes
+            max_retries=3
+        )
+        
+        if success and "data" in data:
+            price = data["data"].get("value", "N/A")
+            logger.info(f"✅ Token price: ${price}")
+            results.append((token, True, price))
+        else:
+            error = data.get("error", "Unknown error")
+            logger.error(f"❌ Failed to get price: {error}")
+            results.append((token, False, None))
     
-    # Display summary
-    logger.info("\nBirdEye API Test Summary:")
-    logger.info(f"Endpoints tested: {len(endpoints)}")
-    logger.info(f"Endpoints working: {success_count}")
+    # Report results
+    logger.info("\nResults summary:")
+    success_count = sum(1 for _, success, _ in results if success)
+    logger.info(f"Successfully retrieved {success_count}/{len(TEST_TOKENS)} token prices")
     
-    if success_count > 0:
-        logger.info("\nWorking endpoints:")
-        for endpoint in successful_endpoints:
-            logger.info(f"- {endpoint['name']}: {endpoint['url']}")
-            
+    for token, success, price in results:
+        status = "✅" if success else "❌"
+        price_str = f"${price}" if price else "Failed"
+        logger.info(f"{status} {token}: {price_str}")
+    
+    return success_count == len(TEST_TOKENS)
+
+async def test_cached_responses():
+    """Test that cached responses are being used"""
+    logger.info("\nTesting cached responses...")
+    
+    # Import our rate limited API module
+    from rate_limited_api import rate_limited_request
+    
+    # Use the first test token
+    token = TEST_TOKENS[0]
+    
+    # First request to ensure it's cached
+    url = f"{BASE_URL}{ENDPOINT}"
+    headers = {"x-api-key": API_KEY}
+    params = {"address": token}
+    
+    logger.info("Making initial request to cache response...")
+    success1, data1 = await rate_limited_request(
+        api_name="birdeye",
+        url=url,
+        headers=headers,
+        params=params,
+        cache_ttl=300  # Cache for 5 minutes
+    )
+    
+    if not success1:
+        logger.error("❌ First request failed, can't test caching")
+        return False
+    
+    # Second request should use cache
+    logger.info("Making second request which should use cache...")
+    before = asyncio.get_event_loop().time()
+    success2, data2 = await rate_limited_request(
+        api_name="birdeye",
+        url=url,
+        headers=headers,
+        params=params,
+        cache_ttl=300
+    )
+    after = asyncio.get_event_loop().time()
+    
+    # Should be very fast if using cache
+    response_time = (after - before) * 1000  # Convert to ms
+    
+    if success2 and response_time < 50:  # Less than 50ms means it's likely cached
+        logger.info(f"✅ Response time ({response_time:.2f}ms) indicates cached response was used")
         return True
     else:
-        logger.error("No working endpoints found. Please check your API key and try again.")
+        logger.warning(f"⚠️ Response time ({response_time:.2f}ms) is longer than expected for a cached response")
+        return False
+
+async def main():
+    """Main function"""
+    logger.info("Starting BirdEye API test with improved rate limiting...")
+    
+    # Test price lookup with rate limiting
+    price_success = await test_price_lookup()
+    
+    # Test cached responses
+    cache_success = await test_cached_responses()
+    
+    # Overall success
+    if price_success and cache_success:
+        logger.info("\n✅ All tests passed!")
+        return True
+    else:
+        failed_tests = []
+        if not price_success:
+            failed_tests.append("price lookup")
+        if not cache_success:
+            failed_tests.append("caching")
+            
+        logger.error(f"\n❌ Some tests failed: {', '.join(failed_tests)}")
         return False
 
 if __name__ == "__main__":
-    test_birdeye_endpoints()
+    success = asyncio.run(main())
+    sys.exit(0 if success else 1)

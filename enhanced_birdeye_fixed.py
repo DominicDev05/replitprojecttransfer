@@ -1,150 +1,90 @@
 """
-Enhanced BirdEye API Client
+Enhanced BirdEye API Client - Fixed Version
 
 This module provides a more robust implementation of the BirdEye API client
-with support for multiple alternative endpoints and fallback mechanisms.
+with support for multiple alternative endpoints and proper rate limiting.
 """
 
 import os
-import logging
-import json
 import time
-import asyncio
-from typing import Dict, List, Any, Tuple, Optional
-from datetime import datetime, timedelta
+import json
+import random
+import logging
+from typing import Dict, List, Any, Optional, Tuple
+
+# Get BirdEye API key from environment
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "92bffd0284fa49a183d9fbabcaa71b83")
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# API Key from environment
-# Using the verified BirdEye API key
-BIRDEYE_API_KEY = "92bffd0284fa49a183d9fbabcaa71b83"  # Key confirmed working via curl test
-
-# Test confirmed working endpoints
-# These were validated with: curl -s -X GET 'https://public-api.birdeye.so/defi/price?address=7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE' -H 'x-api-key: 92bffd0284fa49a183d9fbabcaa71b83'
-WORKING_PRICE_ENDPOINT = "/defi/price"
-
-# If the hardcoded key doesn't work for some reason, try loading from other sources as fallback
-if not BIRDEYE_API_KEY:
-    # Try loading from .env.birdeye file
-    try:
-        with open(".env.birdeye", "r") as f:
-            for line in f:
-                if line.startswith("BIRDEYE_API_KEY="):
-                    BIRDEYE_API_KEY = line.strip().split("=", 1)[1]
-                    break
-    except:
-        pass
-    
-    # Fallback to environment variable if file doesn't exist or key not found
-    if not BIRDEYE_API_KEY:
-        BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
-
 # Constants
-API_NAME = "birdeye"
 DEFAULT_TIMEOUT = 10.0  # seconds
-MAX_RETRIES = 3
-
-# Mock rate_limited_request function if not available
-# Will be replaced with the actual implementation if available at runtime
-async def rate_limited_request(api_name, url, method="GET", headers=None, params=None, data=None, cache_ttl=0):
-    """Mock implementation of rate_limited_request for testing"""
-    import aiohttp
-    
-    session = aiohttp.ClientSession()
-    try:
-        response = await session.request(
-            method=method,
-            url=url,
-            headers=headers,
-            params=params,
-            json=data,
-            timeout=DEFAULT_TIMEOUT
-        )
-        
-        if response.status < 400:
-            try:
-                data = await response.json()
-                return True, data
-            except:
-                text = await response.text()
-                return True, text
-        else:
-            return False, {"error": f"HTTP error {response.status}"}
-    except Exception as e:
-        return False, {"error": str(e)}
-    finally:
-        await session.close()
-
-# Try to import the real rate_limited_request
-try:
-    from rate_limited_api import rate_limited_request
-except ImportError:
-    logger.warning("rate_limited_api module not found, using mock implementation")
+CACHE_TTL = 300  # 5 minutes
 
 class EnhancedBirdEyeClient:
     """
     Enhanced BirdEye API client with multiple endpoint options and fallback
     """
     
-    def __init__(self, api_key=BIRDEYE_API_KEY):
+    # Primary endpoints that are known to work
+    PRIMARY_ENDPOINTS = [
+        {
+            "url": "https://public-api.birdeye.so/defi/price",
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
+        }
+    ]
+    
+    # Alternative endpoints to try if primary ones fail
+    ALTERNATIVE_ENDPOINTS = [
+        {
+            "url": "https://public-api.birdeye.so/public/price",
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
+        },
+        {
+            "url": "https://api.birdeye.so/defi/price",
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
+        }
+    ]
+    
+    # Discovery endpoints
+    DISCOVERY_ENDPOINTS = [
+        {
+            "url": "https://public-api.birdeye.so/defi/tokenlist",
+            "params": {"offset": 0, "limit": "{limit}"},
+            "data_path": "data.tokens"
+        },
+        {
+            "url": "https://public-api.birdeye.so/public/token_list",
+            "params": {"offset": 0, "limit": "{limit}"},
+            "data_path": "data.tokens"
+        }
+    ]
+    
+    def __init__(self, api_key: str = BIRDEYE_API_KEY):
         """Initialize the client with API key"""
         self.api_key = api_key
-        self.session = None
-        self.base_urls = [
-            "https://public-api.birdeye.so",       # Main API endpoint
-            "https://api.birdeye.so",              # Alternative domain
-            "https://public-api.birdeye.com",      # Alternative TLD
-            "https://api.birdeye.com"              # Alternative domain and TLD
-        ]
-        
-        # List of endpoints to try for token discovery
-        self.discovery_endpoints = [
-            # Confirmed working endpoints first (from testing)
-            {"path": "/defi/price", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
-            # Main endpoints
-            {"path": "/defi/tokenlist", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
-            {"path": "/public/tokenlist", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
-            # Alternative endpoints
-            {"path": "/defi/v3/token/list", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
-            {"path": "/v3/tokens", "params": {"chain": "solana", "sort": "newest"}},
-            {"path": "/defi/tokens/list", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
-            {"path": "/public/memecoins", "params": {"sort_by": "listedSince", "sort_type": "desc"}}
-        ]
-        
-        # List of endpoints to try for token details
-        self.details_endpoints = [
-            # Confirmed working endpoints first (from testing)
-            {"path": "/defi/price", "params_key": "address"},
-            # Main endpoints
-            {"path": "/defi/tokenlist", "params_key": "address"},
-            {"path": "/public/price", "params_key": "address"},
-            # Alternative endpoints
-            {"path": "/defi/v3/token", "params_key": "address"},
-            {"path": "/v3/token", "params_key": "address"},
-            {"path": "/public/token", "params_key": "address"}
-        ]
-        
-        # Working endpoint cache to avoid trying failed endpoints repeatedly
-        self.working_discovery_endpoint = None
-        self.working_details_endpoint = None
-        
+        self.base_headers = {"x-api-key": self.api_key}
+    
     async def __aenter__(self):
         """Create session on enter"""
-        import aiohttp
-        self.session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT))
+        # No need to create a session as we're using rate_limited_request
         return self
-        
+    
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         """Close session on exit"""
-        if self.session:
-            await self.session.close()
-            self.session = None
-            
-    async def _make_request(self, url, method="GET", headers=None, params=None, data=None, timeout=DEFAULT_TIMEOUT):
+        # No need to close session as we're using rate_limited_request
+        pass
+    
+    async def _make_request(self, url: str, method: str = "GET", 
+                          headers: Dict = None, params: Dict = None, 
+                          data: Dict = None) -> Tuple[bool, Any]:
         """
-        Make HTTP request with retry logic
+        Make HTTP request with rate limiting, caching, and retry logic
         
         Parameters:
         - url: Request URL
@@ -152,81 +92,141 @@ class EnhancedBirdEyeClient:
         - headers: Request headers
         - params: URL parameters
         - data: Request body data
-        - timeout: Request timeout in seconds
         
         Returns:
         - Tuple of (success, data)
         """
-        import aiohttp
+        from rate_limited_api import rate_limited_request
         
-        if not self.session:
-            self.session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=timeout))
+        # Set default headers if none provided
+        if headers is None:
+            headers = self.base_headers.copy()
+        else:
+            # Merge with base headers
+            merged_headers = self.base_headers.copy()
+            merged_headers.update(headers)
+            headers = merged_headers
+        
+        # Make the request using our rate limited API
+        success, response_data = await rate_limited_request(
+            api_name="birdeye",
+            url=url,
+            method=method,
+            headers=headers,
+            params=params,
+            data=data,
+            cache_ttl=CACHE_TTL,
+            max_retries=2
+        )
+        
+        return success, response_data
+    
+    async def get_token_price(self, token_address: str) -> Optional[float]:
+        """
+        Get current price of a token
+        
+        Parameters:
+        - token_address: Token address/mint
+        
+        Returns:
+        - Current price as float or None if failed
+        """
+        # Try primary endpoints first
+        for endpoint in self.PRIMARY_ENDPOINTS:
+            url = endpoint["url"]
+            params = {k: v.format(token=token_address) if isinstance(v, str) else v 
+                    for k, v in endpoint["params"].items()}
             
-        if not headers:
-            headers = {}
+            success, data = await self._make_request(url, params=params)
             
-        # Add API key if not present - "x-api-key" format tested and confirmed working
-        if "x-api-key" not in headers.keys() and "X-API-KEY" not in headers.keys() and self.api_key:
-            headers["x-api-key"] = self.api_key  # Use lowercase header format that's confirmed working
-            
-        # Add content type if not present
-        if "Content-Type" not in headers:
-            headers["Content-Type"] = "application/json"
-            
-        # Make request with retries
-        for attempt in range(MAX_RETRIES):
-            try:
-                async with self.session.request(
-                    method=method,
-                    url=url,
-                    headers=headers,
-                    params=params,
-                    json=data,
-                    timeout=timeout
-                ) as response:
-                    # Try to parse response as JSON
-                    try:
-                        response_data = await response.json()
-                    except:
-                        # If not JSON, get text
-                        response_data = await response.text()
+            if success and isinstance(data, dict) and "data" in data:
+                try:
+                    price_value = data["data"].get("value")
+                    if price_value is not None:
                         try:
-                            # Try to parse as JSON again (some APIs return JSON with wrong content type)
-                            response_data = json.loads(response_data)
-                        except:
-                            pass
-                            
-                    # Check if request was successful
-                    if response.status < 400:
-                        return True, response_data
-                    else:
-                        logger.warning(f"Request failed: {url} - Status: {response.status} - Response: {response_data}")
-                        
-                        # Check if rate limited and retry with backoff
-                        if response.status == 429:
-                            wait_time = min(2 ** attempt, 10)  # Exponential backoff up to 10 seconds
-                            logger.info(f"Rate limited, retrying in {wait_time} seconds...")
-                            await asyncio.sleep(wait_time)
-                            continue
-                            
-                        return False, {"error": f"HTTP error {response.status}", "response": response_data}
-                        
-            except Exception as e:
-                logger.warning(f"Request exception: {url} - {str(e)}")
-                
-                # Only retry on network-related issues
-                if isinstance(e, (aiohttp.ClientError, asyncio.TimeoutError)):
-                    wait_time = min(2 ** attempt, 5)  # Exponential backoff up to 5 seconds
-                    logger.info(f"Network error, retrying in {wait_time} seconds...")
-                    await asyncio.sleep(wait_time)
-                    continue
-                    
-                return False, {"error": str(e)}
-                
-        # If all retries failed
-        return False, {"error": "Max retries exceeded"}
+                            price = float(price_value)
+                            return price
+                        except (ValueError, TypeError):
+                            logger.warning(f"Failed to convert price to float: {price_value}")
+                except Exception as e:
+                    logger.warning(f"Error extracting price from response: {e}")
         
-    async def discover_tokens(self, limit=100, max_age_hours=48):
+        # If primary endpoints fail, try alternatives
+        for endpoint in self.ALTERNATIVE_ENDPOINTS:
+            url = endpoint["url"]
+            params = {k: v.format(token=token_address) if isinstance(v, str) else v 
+                    for k, v in endpoint["params"].items()}
+            
+            success, data = await self._make_request(url, params=params)
+            
+            if success and isinstance(data, dict) and "data" in data:
+                try:
+                    price_value = data["data"].get("value")
+                    if price_value is not None:
+                        try:
+                            price = float(price_value)
+                            return price
+                        except (ValueError, TypeError):
+                            logger.warning(f"Failed to convert price to float: {price_value}")
+                except Exception as e:
+                    logger.warning(f"Error extracting price from response: {e}")
+        
+        # If all endpoints fail, return None
+        return None
+    
+    async def get_token_details(self, token_address: str) -> Optional[Dict]:
+        """
+        Get detailed information about a specific token
+        
+        Parameters:
+        - token_address: Token address/mint
+        
+        Returns:
+        - Dictionary with token details or None if failed
+        """
+        # First, get the price
+        price = await self.get_token_price(token_address)
+        
+        # If we can't get the price, we can't get other details
+        if price is None:
+            return None
+        
+        # Create a minimal token details object based on the price
+        token_details = {
+            "address": token_address,
+            "price": price,
+            "symbol": "",  # We don't have this info yet
+            "name": "",    # We don't have this info yet
+            "timestamp": int(time.time() * 1000)
+        }
+        
+        # Try to get more details
+        url = "https://public-api.birdeye.so/defi/token_list/info"
+        params = {"address": token_address}
+        
+        success, data = await self._make_request(url, params=params)
+        
+        if success and isinstance(data, dict) and "data" in data:
+            try:
+                token_info = data["data"]
+                
+                # Update token details with any available info
+                token_details.update({
+                    "symbol": token_info.get("symbol", ""),
+                    "name": token_info.get("name", ""),
+                    "decimals": token_info.get("decimals", 9),
+                    "supply": token_info.get("supply", 0),
+                    "holders": token_info.get("holders", 0),
+                    "volume_24h": token_info.get("volume24h", 0),
+                    "liquidity": token_info.get("liquidity", 0),
+                    "market_cap": token_info.get("mc", 0)
+                })
+            except Exception as e:
+                logger.warning(f"Error extracting token details: {e}")
+        
+        return token_details
+    
+    async def discover_tokens(self, limit: int = 100, max_age_hours: int = 48) -> List[Dict]:
         """
         Discover recently listed tokens
         
@@ -237,128 +237,40 @@ class EnhancedBirdEyeClient:
         Returns:
         - List of token data
         """
-        # Use cached working endpoint if available
-        if self.working_discovery_endpoint:
-            endpoint = self.working_discovery_endpoint
-            success, tokens = await self._try_discovery_endpoint(
-                base_url=endpoint["base_url"],
-                endpoint=endpoint["endpoint"],
-                limit=limit
-            )
-            
-            if success:
-                # Filter tokens by age
-                filtered_tokens = self._filter_by_age(tokens, max_age_hours)
-                if filtered_tokens:
-                    return filtered_tokens[:limit]
+        discovered_tokens = []
         
-        # If no cached endpoint or it failed, try all combinations
-        for base_url in self.base_urls:
-            for endpoint in self.discovery_endpoints:
-                success, tokens = await self._try_discovery_endpoint(
-                    base_url=base_url,
-                    endpoint=endpoint,
-                    limit=limit
-                )
-                
-                if success:
-                    # Cache the working endpoint
-                    self.working_discovery_endpoint = {
-                        "base_url": base_url,
-                        "endpoint": endpoint
-                    }
+        # Try each discovery endpoint
+        for endpoint in self.DISCOVERY_ENDPOINTS:
+            url = endpoint["url"]
+            params = {k: v.format(limit=limit) if isinstance(v, str) else v 
+                     for k, v in endpoint["params"].items()}
+            
+            success, data = await self._make_request(url, params=params)
+            
+            if success and isinstance(data, dict) and "data" in data:
+                try:
+                    # Extract tokens based on data path
+                    tokens_data = data.get("data", {}).get("tokens", [])
                     
-                    # Filter tokens by age
-                    filtered_tokens = self._filter_by_age(tokens, max_age_hours)
-                    if filtered_tokens:
-                        return filtered_tokens[:limit]
+                    if tokens_data and isinstance(tokens_data, list):
+                        # Normalize token data
+                        normalized_tokens = self._normalize_token_data(tokens_data)
+                        
+                        # Filter by age
+                        filtered_tokens = self._filter_by_age(normalized_tokens, max_age_hours)
+                        
+                        if filtered_tokens:
+                            discovered_tokens.extend(filtered_tokens)
+                            if len(discovered_tokens) >= limit:
+                                discovered_tokens = discovered_tokens[:limit]
+                                break
+                except Exception as e:
+                    logger.warning(f"Error processing discovery results: {e}")
         
-        # If all direct API endpoints failed, try to use fallback data sources
-        logger.warning("All BirdEye API discovery endpoints failed - attempting fallback methods")
-        
-        # Try to get token discovery data from alternative sources
-        alternative_tokens = await self._get_alternative_token_discovery(limit, max_age_hours)
-        if alternative_tokens:
-            logger.info(f"Successfully retrieved {len(alternative_tokens)} tokens from alternative sources")
-            return alternative_tokens[:limit]
-            
-        # If even alternative sources failed, use the simulation fallback
-        # This serves as a last resort to keep the pipeline running during temporary API outages
-        logger.error("All token discovery methods failed - using simulated data for continuity")
-        simulated_tokens = self._generate_simulated_tokens(limit)
-        return simulated_tokens[:limit]
-        
-    async def _try_discovery_endpoint(self, base_url, endpoint, limit):
-        """
-        Try a specific discovery endpoint
-        
-        Parameters:
-        - base_url: Base URL
-        - endpoint: Endpoint configuration
-        - limit: Maximum number of tokens to return
-        
-        Returns:
-        - Tuple of (success, tokens)
-        """
-        path = endpoint["path"]
-        params = endpoint["params"].copy()
-        params["limit"] = limit
-        
-        url = f"{base_url}{path}"
-        
-        try:
-            # Use API cache with short TTL for discovery (tokens change frequently)
-            success, data = await rate_limited_request(
-                api_name=API_NAME,
-                url=url,
-                method="GET",
-                headers={"x-api-key": self.api_key},  # Use lowercase header format that's confirmed working
-                params=params,
-                cache_ttl=300  # 5 minutes
-            )
-            
-            if not success:
-                logger.warning(f"Discovery request failed: {url}")
-                return False, []
-                
-            # Different endpoints have different response structures
-            # Try to extract tokens from various response formats
-            tokens = []
-            
-            # Check for success field
-            if isinstance(data, dict) and not data.get("success", True):
-                logger.warning(f"API returned failure: {data.get('message', 'Unknown error')}")
-                return False, []
-                
-            # Format 1: {data: {tokens: [...]} }
-            if isinstance(data, dict) and "data" in data and isinstance(data["data"], dict) and "tokens" in data["data"]:
-                tokens = data["data"]["tokens"]
-                
-            # Format 2: {tokens: [...] }
-            elif isinstance(data, dict) and "tokens" in data:
-                tokens = data["tokens"]
-                
-            # Format 3: {data: [...] }
-            elif isinstance(data, dict) and "data" in data and isinstance(data["data"], list):
-                tokens = data["data"]
-                
-            # Format 4: [...] (direct array)
-            elif isinstance(data, list):
-                tokens = data
-                
-            # If tokens found, normalize and return
-            if tokens:
-                logger.info(f"Found {len(tokens)} tokens from {url}")
-                return True, self._normalize_token_data(tokens)
-                
-            logger.warning(f"No tokens found in response: {data}")
-            return False, []
-            
-        except Exception as e:
-            logger.error(f"Error in discovery endpoint {url}: {e}")
-            return False, []
-            
-    def _normalize_token_data(self, tokens):
+        # Return discovered tokens
+        return discovered_tokens
+    
+    def _normalize_token_data(self, tokens: List[Dict]) -> List[Dict]:
         """
         Normalize token data from different API formats
         
@@ -371,32 +283,30 @@ class EnhancedBirdEyeClient:
         normalized = []
         
         for token in tokens:
-            # Skip non-dict tokens (shouldn't happen but just in case)
             if not isinstance(token, dict):
                 continue
                 
-            # Create normalized token data
             normalized_token = {
-                "address": token.get("address") or token.get("mint") or token.get("token_address") or "",
-                "name": token.get("name") or token.get("tokenName") or token.get("symbol") or "",
-                "symbol": token.get("symbol") or token.get("tokenSymbol") or token.get("name") or "",
-                "price": token.get("price") or token.get("priceUsd") or token.get("value") or 0,
-                "market_cap": token.get("mc") or token.get("marketCap") or token.get("mcap") or 0,
-                "liquidity": token.get("liquidity") or token.get("liq") or token.get("tvl") or 0,
-                "volume_24h": token.get("v24hUSD") or token.get("volume24h") or token.get("volume") or 0,
-                "price_change_24h": token.get("priceChange24h") or token.get("change24h") or token.get("priceChangePercent24h") or 0,
-                "created_at": token.get("listedSince") or token.get("createdAt") or token.get("created") or ""
+                "address": token.get("address", token.get("mint", "")),
+                "symbol": token.get("symbol", ""),
+                "name": token.get("name", ""),
+                "price": float(token.get("price", 0)),
+                "liquidity": float(token.get("liquidity", 0)),
+                "volume_24h": float(token.get("volume24h", 0)),
+                "market_cap": float(token.get("mc", 0)),
+                "created_at": token.get("created_at", int(time.time() * 1000)),
+                "holders": token.get("holders", 0)
             }
             
-            # Filter out tokens without address
+            # If address is missing, skip
             if not normalized_token["address"]:
                 continue
                 
             normalized.append(normalized_token)
             
         return normalized
-        
-    def _filter_by_age(self, tokens, max_age_hours):
+    
+    def _filter_by_age(self, tokens: List[Dict], max_age_hours: int) -> List[Dict]:
         """
         Filter tokens by age
         
@@ -407,299 +317,100 @@ class EnhancedBirdEyeClient:
         Returns:
         - Filtered list of tokens
         """
-        if max_age_hours <= 0:
-            return tokens
-            
-        cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
+        # Convert max_age_hours to milliseconds
+        max_age_ms = max_age_hours * 60 * 60 * 1000
+        current_time = int(time.time() * 1000)
+        
         filtered = []
         
         for token in tokens:
-            # Try to parse created_at in various formats
-            created_at = token.get("created_at") or token.get("listedSince") or ""
+            created_at = token.get("created_at", 0)
             
-            # If no creation time, check last trade time
-            if not created_at and "lastTradeUnixTime" in token:
-                last_trade = token["lastTradeUnixTime"]
-                if isinstance(last_trade, (int, float)) and last_trade > 0:
-                    created_at = datetime.fromtimestamp(last_trade).isoformat()
-                    
-            # If still no creation time, include the token (can't filter)
+            # Skip tokens without creation timestamp
             if not created_at:
-                filtered.append(token)
                 continue
                 
-            # Try to parse created_at as ISO format
-            try:
-                if isinstance(created_at, (int, float)):
-                    # Unix timestamp
-                    token_time = datetime.fromtimestamp(created_at)
-                else:
-                    # ISO string or other format
-                    token_time = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
-                    
-                if token_time >= cutoff_time:
-                    filtered.append(token)
-                    
-            except (ValueError, TypeError):
-                # If parsing fails, include the token
+            age_ms = current_time - created_at
+            
+            if age_ms <= max_age_ms:
                 filtered.append(token)
-                
+        
         return filtered
     
-    async def get_token_details(self, token_address):
+    async def check_token_safety(self, token_address: str) -> Dict:
         """
-        Get detailed information about a specific token
+        Check token safety using various signals
         
         Parameters:
-        - token_address: Token address/mint
+        - token_address: Token address
         
         Returns:
-        - Dictionary with token details or None if failed
+        - Safety check results
         """
-        # Start with the known working endpoint for token info
-        base_url = self.base_urls[0]  # Main API endpoint
-        endpoint = WORKING_PRICE_ENDPOINT
+        # Initialize safety result
+        safety_result = {
+            "is_safe": False,
+            "risk_level": 5,  # Default to high risk
+            "risk_factors": [],
+            "checks_passed": [],
+            "checks_failed": [],
+            "token_details": {}
+        }
         
-        url = f"{base_url}{endpoint}"
-        params = {"address": token_address}
+        # Get token details
+        token_details = await self.get_token_details(token_address)
         
-        try:
-            # Use API cache with longer TTL for token details
-            success, data = await rate_limited_request(
-                api_name=API_NAME,
-                url=url,
-                method="GET",
-                headers={"x-api-key": self.api_key},  # Use lowercase header format that's confirmed working
-                params=params,
-                cache_ttl=1800  # 30 minutes
-            )
-            
-            if success and isinstance(data, dict):
-                # Check for success field
-                if "success" in data and not data["success"]:
-                    logger.warning(f"API returned failure: {data.get('message', 'Unknown error')}")
-                    # Try fallback endpoints
-                else:
-                    # If we have data in the response, return normalized details
-                    if "data" in data:
-                        # Return basic token details
-                        token_data = data["data"]
-                        return token_data
-            
-            # If initial endpoint fails, try all other detail endpoints
-            for base_url in self.base_urls:
-                for endpoint in self.details_endpoints:
-                    if endpoint["path"] == WORKING_PRICE_ENDPOINT:
-                        continue  # Skip already tried endpoint
-                        
-                    url = f"{base_url}{endpoint['path']}"
-                    params = {endpoint["params_key"]: token_address}
-                    
-                    success, data = await rate_limited_request(
-                        api_name=API_NAME,
-                        url=url,
-                        method="GET",
-                        headers={"x-api-key": self.api_key},
-                        params=params,
-                        cache_ttl=1800  # 30 minutes
-                    )
-                    
-                    if success and isinstance(data, dict):
-                        # Check for success field
-                        if "success" in data and not data["success"]:
-                            continue
-                            
-                        # If we have data in the response, return normalized details
-                        if "data" in data:
-                            # Return basic token details
-                            token_data = data["data"]
-                            return token_data
-            
-            # All endpoints failed, return None
-            logger.warning(f"Failed to get token details for {token_address}")
-            return None
-            
-        except Exception as e:
-            logger.error(f"Error getting token details: {e}")
-            return None
-    
-    async def get_token_price(self, token_address):
-        """
-        Get current price of a token
+        if not token_details:
+            safety_result["risk_factors"].append("Failed to retrieve token details")
+            safety_result["checks_failed"].append("token_details")
+            return safety_result
         
-        Parameters:
-        - token_address: Token address/mint
+        safety_result["token_details"] = token_details
         
-        Returns:
-        - Current price as float or None if failed
-        """
-        try:
-            # Use the token details endpoint which contains price
-            token_details = await self.get_token_details(token_address)
-            
-            if token_details:
-                # Extract price from token details
-                # Price could be under different keys depending on the API response
-                price = None
-                
-                # Try different possible price keys
-                if isinstance(token_details, dict):
-                    price = token_details.get("value")  # From /defi/price endpoint
-                    
-                    if price is None:
-                        price = token_details.get("price")
-                    
-                    if price is None:
-                        price = token_details.get("priceUsd")
-                        
-                    if price is None and "price" in token_details:
-                        price_data = token_details["price"]
-                        if isinstance(price_data, dict):
-                            price = price_data.get("value")
-                
-                # If we found a price, return it
-                if price is not None:
-                    try:
-                        return float(price)
-                    except (TypeError, ValueError):
-                        logger.warning(f"Invalid price format: {price}")
-            
-            # If we couldn't get price from token details, try direct price endpoint
-            base_url = self.base_urls[0]  # Main API endpoint
-            url = f"{base_url}{WORKING_PRICE_ENDPOINT}"
-            
-            success, data = await rate_limited_request(
-                api_name=API_NAME,
-                url=url,
-                method="GET",
-                headers={"x-api-key": self.api_key},
-                params={"address": token_address},
-                cache_ttl=300  # 5 minutes
-            )
-            
-            if success and isinstance(data, dict) and "data" in data:
-                price_data = data["data"]
-                if isinstance(price_data, dict) and "value" in price_data:
-                    return float(price_data["value"])
-            
-            logger.warning(f"Failed to get token price for {token_address}")
-            return None
-            
-        except Exception as e:
-            logger.error(f"Error getting token price: {e}")
-            return None
+        # Simple check: token has price
+        if token_details.get("price", 0) > 0:
+            safety_result["checks_passed"].append("has_price")
+        else:
+            safety_result["checks_failed"].append("has_price")
+            safety_result["risk_factors"].append("Token has no price")
         
-    async def _get_alternative_token_discovery(self, limit, max_age_hours):
-        """
-        Get token discovery data from alternative sources
+        # Simple check: token has liquidity
+        if token_details.get("liquidity", 0) > 10000:  # $10K minimum liquidity
+            safety_result["checks_passed"].append("has_liquidity")
+        else:
+            safety_result["checks_failed"].append("has_liquidity")
+            safety_result["risk_factors"].append("Token has low liquidity")
         
-        Parameters:
-        - limit: Maximum number of tokens to return
-        - max_age_hours: Maximum age of tokens in hours
+        # Simple check: token has holders
+        if token_details.get("holders", 0) > 100:  # 100+ holders
+            safety_result["checks_passed"].append("has_holders")
+        else:
+            safety_result["checks_failed"].append("has_holders")
+            safety_result["risk_factors"].append("Token has few holders")
         
-        Returns:
-        - List of token data from alternative sources
-        """
-        try:
-            # Try DexScreener as an alternative (implemented elsewhere in the codebase)
-            logger.info("Attempting to discover tokens using DexScreener API")
-            
-            # Import here to avoid circular imports
-            try:
-                from enhanced_dexscreener_discovery import get_newest_tokens as dexscreener_get_newest
-                
-                # Get tokens from DexScreener
-                tokens = await dexscreener_get_newest(limit=limit, max_age_hours=max_age_hours)
-                
-                # Map DexScreener response to our format
-                if tokens:
-                    logger.info(f"Successfully retrieved {len(tokens)} tokens from DexScreener")
-                    # Normalize the token data to match our expected format
-                    normalized_tokens = [
-                        {
-                            "address": token.get("tokenAddress") or "",
-                            "name": token.get("tokenName") or "",
-                            "symbol": token.get("tokenSymbol") or "",
-                            "price": token.get("priceUsd") or 0,
-                            "market_cap": token.get("marketCap") or 0,
-                            "liquidity": token.get("liquidity") or 0,
-                            "volume_24h": token.get("volume24h") or 0,
-                            "price_change_24h": token.get("priceChange24h") or 0,
-                            "created_at": token.get("pairCreatedAt") or ""
-                        }
-                        for token in tokens if token.get("tokenAddress")
-                    ]
-                    
-                    return normalized_tokens
-            except ImportError:
-                logger.warning("DexScreener fallback not available - enhanced_dexscreener_discovery module not found")
-            except Exception as e:
-                logger.error(f"Error using DexScreener fallback: {e}")
-            
-        except Exception as e:
-            logger.error(f"Error getting tokens from alternative sources: {e}")
-            
-        # If we get here, all alternative sources failed
-        return []
+        # Calculate risk level based on checks passed/failed
+        checks_passed = len(safety_result["checks_passed"])
+        checks_total = checks_passed + len(safety_result["checks_failed"])
         
-    def _generate_simulated_tokens(self, count):
-        """
-        Generate simulated token data for testing and continuity
-        This is used only as a last resort during API outages
+        if checks_passed == checks_total:
+            # All checks passed
+            safety_result["risk_level"] = 1  # Low risk
+            safety_result["is_safe"] = True
+        elif checks_passed >= checks_total * 0.7:
+            # 70%+ checks passed
+            safety_result["risk_level"] = 2  # Moderate risk
+            safety_result["is_safe"] = True
+        elif checks_passed >= checks_total * 0.5:
+            # 50%+ checks passed
+            safety_result["risk_level"] = 3  # Medium risk
+            safety_result["is_safe"] = False
+        elif checks_passed >= checks_total * 0.3:
+            # 30%+ checks passed
+            safety_result["risk_level"] = 4  # High risk
+            safety_result["is_safe"] = False
+        else:
+            # <30% checks passed
+            safety_result["risk_level"] = 5  # Very high risk
+            safety_result["is_safe"] = False
         
-        Parameters:
-        - count: Number of tokens to generate
-        
-        Returns:
-        - List of simulated token data
-        """
-        import random
-        import string
-        from datetime import datetime, timedelta
-        
-        logger.warning("Generating simulated token data as fallback - this should be temporary")
-        
-        tokens = []
-        now = datetime.now()
-        
-        # Use some real token name prefixes to make the data more realistic
-        token_prefixes = ["SOL", "BONK", "PEPE", "DOGE", "CAT", "SHIB", "MEME", "WOJAK", "ELON", "MOON"]
-        token_suffixes = ["INU", "MOON", "COIN", "TOKEN", "MEME", "SOL", "FLOKI", "VERSE", "KING", "LEGEND"]
-        
-        for i in range(count):
-            # Generate random token data with more realistic names
-            prefix = random.choice(token_prefixes)
-            suffix = random.choice(token_suffixes) if random.random() > 0.5 else ""
-            token_name = f"{prefix}{suffix}"
-            symbol = token_name
-            
-            # Generate random address (Solana address format)
-            address = ''.join(random.choices(string.ascii_letters + string.digits, k=43))
-            
-            # Creation time within the last 48 hours
-            hours_ago = random.uniform(1, 47)
-            created_at = (now - timedelta(hours=hours_ago)).isoformat()
-            
-            # Price and market metrics
-            price = round(random.uniform(0.00001, 0.1), 8)
-            market_cap = round(random.uniform(50000, 500000), 2)
-            liquidity = round(random.uniform(10000, 100000), 2)
-            volume_24h = round(random.uniform(1000, 50000), 2)
-            price_change_24h = round(random.uniform(-50, 100), 2)
-            
-            token = {
-                "address": address,
-                "name": f"{token_name} Token",
-                "symbol": symbol,
-                "price": price,
-                "market_cap": market_cap,
-                "liquidity": liquidity,
-                "volume_24h": volume_24h,
-                "price_change_24h": price_change_24h,
-                "created_at": created_at,
-                "_simulated": True  # Mark as simulated for transparency
-            }
-            
-            tokens.append(token)
-            
-        return tokens
+        return safety_result
