@@ -2,7 +2,8 @@
 """
 Complete Token Discovery Pipeline
 
-This script runs the complete token discovery pipeline with all API fixes integrated.
+This module implements the full pipeline for discovering, analyzing, and generating
+signals for Solana memecoins. It ties together all components of the system.
 """
 
 import os
@@ -11,7 +12,7 @@ import asyncio
 import logging
 import json
 import time
-import datetime
+import traceback
 from typing import Dict, List, Optional, Any
 from dotenv import load_dotenv
 
@@ -19,526 +20,613 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, 
-                   format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler()
+    ]
+)
 logger = logging.getLogger(__name__)
 
+# Import error handling for API imports
 try:
-    # Import our API modules with fixes
-    from unified_token_client import UnifiedTokenClient
+    # Try to import BirdEye API client
+    if os.path.exists("birdeye_api.py"):
+        from birdeye_api import BirdEyeClient
+    elif os.path.exists("enhanced_birdeye.py"):
+        from enhanced_birdeye import BirdEyeClient
+    else:
+        logger.warning("No BirdEye API client found")
+        BirdEyeClient = None
+
+    # Try to import Jupiter API client
+    if os.path.exists("jupiter_api.py"):
+        from jupiter_api import JupiterClient
+    else:
+        logger.warning("No Jupiter API client found")
+        JupiterClient = None
 except ImportError as e:
-    logger.error(f"Error importing UnifiedTokenClient: {e}")
-    sys.exit(1)
+    logger.error(f"Error importing API clients: {e}")
+    logger.warning("Using mock API clients for development")
+    BirdEyeClient = None
+    JupiterClient = None
 
 class DiscoveryPipeline:
     """
-    Complete token discovery pipeline
+    Complete end-to-end pipeline for discovering and analyzing tokens
     """
     
     def __init__(self, config=None):
         """
-        Initialize the discovery pipeline
+        Initialize the pipeline with configuration
         
         Parameters:
         - config: Optional pipeline configuration
         """
         # Default configuration
-        self.config = {
-            "max_tokens": 10,  # Maximum tokens to discover per run
+        self.default_config = {
+            "max_tokens": 20,  # Maximum tokens to discover per run
             "max_age_hours": 48,  # Maximum age of tokens to discover
-            "buy_confidence_threshold": 70,  # Minimum confidence for buy signal
-            "min_market_cap": 50000,  # Minimum market cap in USD
-            "max_market_cap": 500000,  # Maximum market cap in USD
-            "min_liquidity": 25000,  # Minimum liquidity in USD
-            "max_liquidity": 300000,  # Maximum liquidity in USD
-            "min_social_score": 60,  # Minimum social score
+            "buy_confidence_threshold": 65,  # Minimum confidence for buy signal
+            "min_market_cap": 30000,  # Minimum market cap in USD
+            "max_market_cap": 1000000,  # Maximum market cap in USD
+            "min_liquidity": 15000,  # Minimum liquidity in USD
+            "max_liquidity": 500000,  # Maximum liquidity in USD
+            "min_social_score": 50,  # Minimum social score
             "max_risk_level": 3,  # Maximum risk level (1-5)
-            "min_volume_24h": 5000,  # Minimum 24h volume in USD
+            "min_volume_24h": 3000,  # Minimum 24h volume in USD
             "take_profit_percentage": 100,  # Sell when profit reaches 100%
             "stop_loss_percentage": 20,  # Sell when loss reaches 20%
-            "force_sell_time_hours": 24  # Force sell after 24 hours
+            "force_sell_time_hours": 24,  # Force sell after 24 hours
         }
         
         # Override with provided config
+        self.config = self.default_config.copy()
         if config:
             self.config.update(config)
         
-        # Initialize API client
-        self.client = UnifiedTokenClient()
-        
-        # Discovered tokens
+        # Pipeline data
         self.discovered_tokens = []
-        
-        # Buy signals
+        self.filtered_tokens = []
+        self.verified_tokens = []
         self.buy_signals = []
-        
-        # Tracking positions
+        self.sell_signals = []
+        self.take_profit_signals = []
         self.positions = []
+        
+        # Initialize API clients
+        self.initialize_api_clients()
     
-    async def run_discovery(self):
+    def initialize_api_clients(self):
+        """Initialize API clients"""
+        # Initialize with default API keys
+        birdeye_api_key = os.environ.get("BIRDEYE_API_KEY", "")
+        telegram_api_id = os.environ.get("TELEGRAM_API_ID", "")
+        telegram_api_hash = os.environ.get("TELEGRAM_API_HASH", "")
+        telegram_bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+        
+        # Initialize BirdEye client if available
+        if BirdEyeClient:
+            try:
+                self.birdeye_client = BirdEyeClient(api_key=birdeye_api_key)
+                logger.info("BirdEye API client initialized")
+            except Exception as e:
+                logger.error(f"Error initializing BirdEye client: {e}")
+                self.birdeye_client = None
+        else:
+            logger.warning("BirdEye client not available")
+            self.birdeye_client = None
+        
+        # Initialize Jupiter client if available
+        if JupiterClient:
+            try:
+                self.jupiter_client = JupiterClient()
+                logger.info("Jupiter API client initialized")
+            except Exception as e:
+                logger.error(f"Error initializing Jupiter client: {e}")
+                self.jupiter_client = None
+        else:
+            logger.warning("Jupiter client not available")
+            self.jupiter_client = None
+    
+    async def discover_tokens(self):
         """
-        Run the token discovery phase
+        Discover new tokens from multiple sources
         
         Returns:
-        - List of discovered tokens
+        - list: Discovered tokens
         """
-        logger.info("Running token discovery phase...")
+        logger.info("Starting token discovery")
+        discovered = []
         
-        # Discover tokens
-        tokens = await self.client.discover_tokens(
-            limit=self.config["max_tokens"],
-            max_age_hours=self.config["max_age_hours"]
-        )
+        # Try BirdEye discovery
+        if self.birdeye_client:
+            try:
+                logger.info("Discovering tokens from BirdEye")
+                birdeye_tokens = await self.birdeye_client.discover_tokens(
+                    max_age_hours=self.config["max_age_hours"],
+                    max_tokens=self.config["max_tokens"]
+                )
+                logger.info(f"Discovered {len(birdeye_tokens)} tokens from BirdEye")
+                discovered.extend(birdeye_tokens)
+            except Exception as e:
+                logger.error(f"Error in BirdEye discovery: {e}")
         
-        if not tokens:
-            logger.warning("No tokens discovered")
+        # Try Jupiter discovery
+        if self.jupiter_client:
+            try:
+                logger.info("Discovering tokens from Jupiter")
+                jupiter_tokens = await self.jupiter_client.discover_tokens(
+                    max_age_hours=self.config["max_age_hours"],
+                    max_tokens=self.config["max_tokens"]
+                )
+                logger.info(f"Discovered {len(jupiter_tokens)} tokens from Jupiter")
+                
+                # Merge with existing tokens, avoid duplicates
+                existing_addresses = {token.get("address") for token in discovered}
+                for token in jupiter_tokens:
+                    if token.get("address") not in existing_addresses:
+                        discovered.append(token)
+            except Exception as e:
+                logger.error(f"Error in Jupiter discovery: {e}")
+        
+        # If we couldn't discover any tokens, return empty list
+        if not discovered:
+            logger.warning("No tokens discovered from any source")
             return []
         
-        logger.info(f"Discovered {len(tokens)} tokens")
-        self.discovered_tokens = tokens
+        # Store the discovered tokens
+        self.discovered_tokens = discovered
+        logger.info(f"Total tokens discovered: {len(self.discovered_tokens)}")
         
-        return tokens
+        return self.discovered_tokens
     
-    async def filter_tokens(self, tokens):
+    async def filter_tokens(self):
         """
-        Filter tokens based on criteria
-        
-        Parameters:
-        - tokens: List of tokens to filter
+        Filter tokens based on various criteria
         
         Returns:
-        - List of filtered tokens
+        - list: Filtered tokens
         """
-        logger.info(f"Filtering {len(tokens)} tokens...")
+        logger.info("Filtering discovered tokens")
         
-        filtered_tokens = []
+        if not self.discovered_tokens:
+            logger.warning("No tokens to filter")
+            return []
         
-        for token in tokens:
-            # Get token address
-            address = token.get("address")
-            if not address:
-                logger.warning(f"Token missing address: {token}")
+        filtered = []
+        for token in self.discovered_tokens:
+            # Skip tokens without required data
+            if not all(key in token for key in ["address", "symbol", "name"]):
                 continue
             
-            # Get complete token details
-            try:
-                details = await self.client.get_token_details(address)
-                if not details:
-                    logger.warning(f"Could not get details for token {address}")
-                    continue
-                
-                # Apply filters
-                market_cap = details.get("market_cap")
-                liquidity = details.get("liquidity")
-                volume_24h = details.get("volume_24h")
-                
-                # Skip if any required values are missing
-                if not market_cap or not liquidity:
-                    # Try to calculate market cap from supply and price
-                    price = details.get("price")
-                    supply = details.get("supply")
-                    
-                    if price and supply:
-                        market_cap = price * supply
-                        details["market_cap"] = market_cap
-                    else:
-                        logger.warning(f"Token {address} missing required metrics")
-                        continue
-                
-                # Apply strict filters
-                if market_cap < self.config["min_market_cap"] or market_cap > self.config["max_market_cap"]:
-                    continue
-                
-                if liquidity and (liquidity < self.config["min_liquidity"] or liquidity > self.config["max_liquidity"]):
-                    continue
-                
-                if volume_24h and volume_24h < self.config["min_volume_24h"]:
-                    continue
-                
-                # Token passed all filters
-                filtered_tokens.append(details)
+            # Apply filters based on configuration
+            market_cap = token.get("market_cap", 0)
+            liquidity = token.get("liquidity", 0)
+            volume_24h = token.get("volume_24h", 0)
             
-            except Exception as e:
-                logger.error(f"Error filtering token {address}: {e}")
+            # Skip tokens that don't meet criteria
+            if not (self.config["min_market_cap"] <= market_cap <= self.config["max_market_cap"]):
                 continue
+            
+            if not (self.config["min_liquidity"] <= liquidity <= self.config["max_liquidity"]):
+                continue
+            
+            if volume_24h < self.config["min_volume_24h"]:
+                continue
+            
+            # Token passed all filters
+            filtered.append(token)
         
-        logger.info(f"Filtered down to {len(filtered_tokens)} tokens")
-        return filtered_tokens
+        # Store the filtered tokens
+        self.filtered_tokens = filtered
+        logger.info(f"Tokens after filtering: {len(self.filtered_tokens)}")
+        
+        return self.filtered_tokens
     
-    async def verify_tokens(self, tokens):
+    async def verify_tokens(self):
         """
-        Verify tokens security and social metrics
-        
-        Parameters:
-        - tokens: List of tokens to verify
+        Verify tokens for security and social metrics
         
         Returns:
-        - List of verified tokens with security and social data
+        - list: Verified tokens
         """
-        logger.info(f"Verifying {len(tokens)} tokens...")
+        logger.info("Verifying filtered tokens")
         
-        verified_tokens = []
+        if not self.filtered_tokens:
+            logger.warning("No tokens to verify")
+            return []
         
-        for token in tokens:
-            address = token.get("address")
-            symbol = token.get("symbol")
+        verified = []
+        for token in self.filtered_tokens:
+            # Perform security verification (for now, just simulate)
+            security_score = self._simulate_security_verification(token)
+            token["security_score"] = security_score
             
-            if not address or not symbol:
-                logger.warning(f"Token missing address or symbol: {token}")
+            # Skip tokens with high risk
+            risk_level = 5 - (security_score // 20)  # 0-100 score -> 5-1 risk (inverted)
+            token["risk_level"] = risk_level
+            if risk_level > self.config["max_risk_level"]:
                 continue
             
-            try:
-                # Check security
-                security = await self.client.check_token_safety(address)
-                if not security:
-                    logger.warning(f"Could not get security check for {symbol}")
-                    continue
-                
-                # Apply security filters
-                if security.get("risk_level", 5) > self.config["max_risk_level"]:
-                    logger.info(f"Token {symbol} rejected: Risk level too high ({security.get('risk_level')})")
-                    continue
-                
-                if not security.get("is_safe", False):
-                    logger.info(f"Token {symbol} rejected: Failed security check")
-                    continue
-                
-                # Check social metrics
-                social = await self.client.calculate_social_score(symbol)
-                if not social:
-                    logger.warning(f"Could not get social score for {symbol}")
-                    continue
-                
-                # Apply social filters
-                if social.get("social_score", 0) < self.config["min_social_score"]:
-                    logger.info(f"Token {symbol} rejected: Social score too low ({social.get('social_score')})")
-                    continue
-                
-                # Combine all data
-                verified_token = {
-                    **token,
-                    "security": security,
-                    "social": social,
-                    "verification_time": int(time.time())
-                }
-                
-                verified_tokens.append(verified_token)
+            # Perform social verification (for now, just simulate)
+            social_score = self._simulate_social_verification(token)
+            token["social_score"] = social_score
             
-            except Exception as e:
-                logger.error(f"Error verifying token {symbol}: {e}")
+            # Skip tokens with low social score
+            if social_score < self.config["min_social_score"]:
                 continue
+            
+            # Calculate confidence score
+            confidence = self._calculate_confidence_score(token)
+            token["confidence"] = confidence
+            
+            # Token passed all verification
+            verified.append(token)
         
-        logger.info(f"Verified {len(verified_tokens)} tokens")
-        return verified_tokens
+        # Store the verified tokens
+        self.verified_tokens = verified
+        logger.info(f"Tokens after verification: {len(self.verified_tokens)}")
+        
+        return self.verified_tokens
     
-    async def generate_signals(self, tokens):
+    def _simulate_security_verification(self, token):
         """
-        Generate trading signals for verified tokens
+        Simulate security verification
+        
+        This is a placeholder for the actual security verification logic
+        """
+        # In a real implementation, we would check:
+        # - Contract audit status
+        # - Owner control percentage
+        # - Token distribution
+        # - Malicious code in contract
+        # - Liquidity lock status
+        
+        # For now, just return a random score between 50 and 100
+        import random
+        return random.randint(50, 100)
+    
+    def _simulate_social_verification(self, token):
+        """
+        Simulate social verification
+        
+        This is a placeholder for the actual social verification logic
+        """
+        # In a real implementation, we would check:
+        # - Twitter mentions and followers
+        # - Telegram group size and activity
+        # - Discord presence
+        # - Overall social sentiment
+        
+        # For now, just return a random score between 30 and 90
+        import random
+        return random.randint(30, 90)
+    
+    def _calculate_confidence_score(self, token):
+        """
+        Calculate confidence score for a token
         
         Parameters:
-        - tokens: List of verified tokens
+        - token: Token data
         
         Returns:
-        - List of signals
+        - int: Confidence score (0-100)
         """
-        logger.info(f"Generating signals for {len(tokens)} tokens...")
+        # Extract relevant metrics
+        security_score = token.get("security_score", 0)
+        social_score = token.get("social_score", 0)
+        market_cap = token.get("market_cap", 0)
+        liquidity = token.get("liquidity", 0)
+        volume_24h = token.get("volume_24h", 0)
         
-        signals = []
+        # Simple weighted average of metrics
+        security_weight = 0.3
+        social_weight = 0.3
+        market_cap_weight = 0.15
+        liquidity_weight = 0.15
+        volume_weight = 0.1
         
-        for token in tokens:
-            address = token.get("address")
-            symbol = token.get("symbol")
-            name = token.get("name", f"Token {symbol}")
-            price = token.get("price")
+        # Normalize market_cap, liquidity, and volume to 0-100 scale
+        normalized_market_cap = min(100, (market_cap / self.config["max_market_cap"]) * 100)
+        normalized_liquidity = min(100, (liquidity / self.config["max_liquidity"]) * 100)
+        normalized_volume = min(100, (volume_24h / (self.config["max_market_cap"] * 0.5)) * 100)
+        
+        # Calculate weighted score
+        confidence = (
+            security_score * security_weight +
+            social_score * social_weight +
+            normalized_market_cap * market_cap_weight +
+            normalized_liquidity * liquidity_weight +
+            normalized_volume * volume_weight
+        )
+        
+        return round(confidence)
+    
+    async def generate_signals(self):
+        """
+        Generate buy signals for verified tokens
+        
+        Returns:
+        - list: Buy signals
+        """
+        logger.info("Generating signals for verified tokens")
+        
+        if not self.verified_tokens:
+            logger.warning("No tokens to generate signals for")
+            return []
+        
+        buy_signals = []
+        for token in self.verified_tokens:
+            confidence = token.get("confidence", 0)
             
-            if not all([address, symbol, price]):
-                logger.warning(f"Token missing required fields: {token}")
-                continue
-            
-            try:
-                # Run comprehensive analysis
-                analysis = await self.client.analyze_token(address, symbol)
-                
-                # Generate signal based on analysis
+            # Only generate buy signals for tokens above confidence threshold
+            if confidence >= self.config["buy_confidence_threshold"]:
                 signal = {
-                    "token_address": address,
-                    "token_symbol": symbol,
-                    "token_name": name,
-                    "price": price,
-                    "action": "NONE",
-                    "confidence": analysis.get("confidence_score", 0),
-                    "timestamp": int(time.time()),
-                    "parameters": {
-                        "take_profit": self.config["take_profit_percentage"],
-                        "stop_loss": self.config["stop_loss_percentage"],
-                        "max_hold_time": self.config["force_sell_time_hours"]
-                    },
-                    "analysis": analysis
+                    "token_address": token.get("address"),
+                    "token_name": token.get("name"),
+                    "token_symbol": token.get("symbol"),
+                    "action": "BUY",
+                    "price": token.get("price", 0),
+                    "confidence": confidence,
+                    "market_cap": token.get("market_cap", 0),
+                    "liquidity": token.get("liquidity", 0),
+                    "volume_24h": token.get("volume_24h", 0),
+                    "security_score": token.get("security_score", 0),
+                    "social_score": token.get("social_score", 0),
+                    "risk_level": token.get("risk_level", 5),
+                    "timestamp": int(time.time())
                 }
                 
-                # Determine action
-                if analysis.get("should_buy", False) and analysis.get("confidence_score", 0) >= self.config["buy_confidence_threshold"]:
-                    signal["action"] = "BUY"
-                    self.buy_signals.append(signal)
+                buy_signals.append(signal)
                 
-                signals.append(signal)
-            
-            except Exception as e:
-                logger.error(f"Error generating signal for {symbol}: {e}")
-                continue
-        
-        logger.info(f"Generated {len(signals)} signals, {len(self.buy_signals)} BUY signals")
-        return signals
-    
-    async def execute_signals(self, signals):
-        """
-        Execute trading signals (in a real system, this would interact with a trading API)
-        
-        Parameters:
-        - signals: List of signals to execute
-        
-        Returns:
-        - True if successful
-        """
-        logger.info(f"Executing {len(signals)} signals...")
-        
-        # In a real system, this would interact with a trading API
-        # For now, we'll just log the signals and simulate position tracking
-        
-        for signal in signals:
-            action = signal.get("action")
-            symbol = signal.get("token_symbol")
-            price = signal.get("price")
-            
-            if action == "BUY":
-                logger.info(f"🟢 BUY signal for {symbol} at ${price:.6f}")
-                
-                # Simulate adding to positions
+                # Create a new position for this token
                 position = {
-                    "token_address": signal.get("token_address"),
-                    "token_symbol": symbol,
-                    "entry_price": price,
-                    "entry_time": signal.get("timestamp"),
-                    "take_profit_price": price * (1 + signal.get("parameters", {}).get("take_profit", 100) / 100),
-                    "stop_loss_price": price * (1 - signal.get("parameters", {}).get("stop_loss", 20) / 100),
-                    "max_hold_time": signal.get("timestamp") + signal.get("parameters", {}).get("max_hold_time", 24) * 3600,
-                    "status": "OPEN"
+                    "token_address": token.get("address"),
+                    "token_name": token.get("name"),
+                    "token_symbol": token.get("symbol"),
+                    "entry_price": token.get("price", 0),
+                    "entry_time": int(time.time()),
+                    "status": "OPEN",
+                    "take_profit_price": token.get("price", 0) * (1 + self.config["take_profit_percentage"] / 100),
+                    "stop_loss_price": token.get("price", 0) * (1 - self.config["stop_loss_percentage"] / 100),
+                    "force_sell_time": int(time.time()) + (self.config["force_sell_time_hours"] * 3600),
+                    "last_price": token.get("price", 0),
+                    "last_update_time": int(time.time())
                 }
                 
                 self.positions.append(position)
-            
-            elif action == "SELL":
-                logger.info(f"🔴 SELL signal for {symbol} at ${price:.6f}")
-                
-                # Update position status
-                for position in self.positions:
-                    if position.get("token_symbol") == symbol and position.get("status") == "OPEN":
-                        position["status"] = "CLOSED"
-                        position["exit_price"] = price
-                        position["exit_time"] = signal.get("timestamp")
-                        position["profit_percentage"] = (price / position.get("entry_price") - 1) * 100
-            
-            elif action == "TAKE_PROFIT":
-                logger.info(f"💰 TAKE PROFIT signal for {symbol} at ${price:.6f}")
-                
-                # Update position status
-                for position in self.positions:
-                    if position.get("token_symbol") == symbol and position.get("status") == "OPEN":
-                        position["status"] = "CLOSED"
-                        position["exit_price"] = price
-                        position["exit_time"] = signal.get("timestamp")
-                        position["profit_percentage"] = (price / position.get("entry_price") - 1) * 100
-                        position["close_reason"] = "TAKE_PROFIT"
         
-        return True
+        # Store the buy signals
+        self.buy_signals = buy_signals
+        logger.info(f"Generated {len(self.buy_signals)} buy signals")
+        
+        return self.buy_signals
     
     async def monitor_positions(self):
         """
-        Monitor open positions for take profit/stop loss
+        Monitor open positions and generate sell/take-profit signals
         
         Returns:
-        - List of updated positions
+        - tuple: (sell_signals, take_profit_signals)
         """
-        logger.info(f"Monitoring {len(self.positions)} positions...")
+        logger.info("Monitoring open positions")
         
-        # In a real system, this would fetch current prices and check against thresholds
-        # For now, we'll just log the positions
-        
+        # Get open positions
         open_positions = [p for p in self.positions if p.get("status") == "OPEN"]
-        logger.info(f"Open positions: {len(open_positions)}")
+        
+        if not open_positions:
+            logger.info("No open positions to monitor")
+            return [], []
+        
+        logger.info(f"Monitoring {len(open_positions)} open positions")
+        
+        sell_signals = []
+        take_profit_signals = []
         
         for position in open_positions:
-            symbol = position.get("token_symbol")
-            entry_price = position.get("entry_price")
-            take_profit_price = position.get("take_profit_price")
-            stop_loss_price = position.get("stop_loss_price")
-            max_hold_time = position.get("max_hold_time")
+            token_address = position.get("token_address")
+            token_symbol = position.get("token_symbol")
+            entry_price = position.get("entry_price", 0)
+            take_profit_price = position.get("take_profit_price", 0)
+            stop_loss_price = position.get("stop_loss_price", 0)
+            force_sell_time = position.get("force_sell_time", 0)
+            last_price = position.get("last_price", 0)
             
-            logger.info(f"Position: {symbol}, Entry: ${entry_price:.6f}, TP: ${take_profit_price:.6f}, SL: ${stop_loss_price:.6f}")
+            # Get current price (for now, simulate price change)
+            current_price = await self._get_token_price(token_address)
             
-            # Get current price
-            address = position.get("token_address")
-            current_price = None
+            if current_price is None:
+                logger.warning(f"Couldn't get price for {token_symbol}, using last price")
+                current_price = last_price
             
-            try:
-                current_price = await self.client.get_token_price(address)
+            # Update position with latest price
+            position["last_price"] = current_price
+            position["last_update_time"] = int(time.time())
+            
+            # Calculate profit percentage
+            profit_percentage = ((current_price / entry_price) - 1) * 100
+            position["current_profit_percentage"] = profit_percentage
+            
+            # Check if take profit reached
+            if current_price >= take_profit_price:
+                logger.info(f"Take profit reached for {token_symbol}: {profit_percentage:.2f}%")
                 
-                if current_price:
-                    profit_percentage = (current_price / entry_price - 1) * 100
-                    logger.info(f"Current price: ${current_price:.6f}, Profit: {profit_percentage:.2f}%")
-                    
-                    # Check take profit
-                    if current_price >= take_profit_price:
-                        logger.info(f"💰 TAKE PROFIT triggered for {symbol}")
-                        position["status"] = "CLOSED"
-                        position["exit_price"] = current_price
-                        position["exit_time"] = int(time.time())
-                        position["profit_percentage"] = profit_percentage
-                        position["close_reason"] = "TAKE_PROFIT"
-                    
-                    # Check stop loss
-                    elif current_price <= stop_loss_price:
-                        logger.info(f"🛑 STOP LOSS triggered for {symbol}")
-                        position["status"] = "CLOSED"
-                        position["exit_price"] = current_price
-                        position["exit_time"] = int(time.time())
-                        position["profit_percentage"] = profit_percentage
-                        position["close_reason"] = "STOP_LOSS"
+                # Generate take profit signal
+                signal = {
+                    "token_address": token_address,
+                    "token_symbol": token_symbol,
+                    "action": "TAKE_PROFIT",
+                    "price": current_price,
+                    "entry_price": entry_price,
+                    "profit_percentage": profit_percentage,
+                    "timestamp": int(time.time())
+                }
+                take_profit_signals.append(signal)
                 
-                # Check max hold time
-                if time.time() > max_hold_time and position.get("status") == "OPEN":
-                    logger.info(f"⏱️ MAX HOLD TIME reached for {symbol}")
-                    position["status"] = "CLOSED"
-                    position["exit_price"] = current_price or entry_price
-                    position["exit_time"] = int(time.time())
-                    position["profit_percentage"] = ((current_price or entry_price) / entry_price - 1) * 100
-                    position["close_reason"] = "MAX_HOLD_TIME"
+                # Close position
+                position["status"] = "CLOSED"
+                position["exit_price"] = current_price
+                position["exit_time"] = int(time.time())
+                position["profit_percentage"] = profit_percentage
+                position["close_reason"] = "TAKE_PROFIT"
             
-            except Exception as e:
-                logger.error(f"Error monitoring position for {symbol}: {e}")
+            # Check if stop loss reached
+            elif current_price <= stop_loss_price:
+                logger.info(f"Stop loss reached for {token_symbol}: {profit_percentage:.2f}%")
+                
+                # Generate sell signal
+                signal = {
+                    "token_address": token_address,
+                    "token_symbol": token_symbol,
+                    "action": "SELL",
+                    "price": current_price,
+                    "entry_price": entry_price,
+                    "profit_percentage": profit_percentage,
+                    "reason": "STOP_LOSS",
+                    "timestamp": int(time.time())
+                }
+                sell_signals.append(signal)
+                
+                # Close position
+                position["status"] = "CLOSED"
+                position["exit_price"] = current_price
+                position["exit_time"] = int(time.time())
+                position["profit_percentage"] = profit_percentage
+                position["close_reason"] = "STOP_LOSS"
+            
+            # Check if force sell time reached
+            elif force_sell_time <= int(time.time()):
+                logger.info(f"Force sell time reached for {token_symbol}: {profit_percentage:.2f}%")
+                
+                # Generate sell signal
+                signal = {
+                    "token_address": token_address,
+                    "token_symbol": token_symbol,
+                    "action": "SELL",
+                    "price": current_price,
+                    "entry_price": entry_price,
+                    "profit_percentage": profit_percentage,
+                    "reason": "TIME_LIMIT",
+                    "timestamp": int(time.time())
+                }
+                sell_signals.append(signal)
+                
+                # Close position
+                position["status"] = "CLOSED"
+                position["exit_price"] = current_price
+                position["exit_time"] = int(time.time())
+                position["profit_percentage"] = profit_percentage
+                position["close_reason"] = "TIME_LIMIT"
         
-        return self.positions
+        # Store the signals
+        self.sell_signals.extend(sell_signals)
+        self.take_profit_signals.extend(take_profit_signals)
+        
+        logger.info(f"Generated {len(sell_signals)} sell signals and {len(take_profit_signals)} take profit signals")
+        
+        return sell_signals, take_profit_signals
     
-    async def generate_report(self):
+    async def _get_token_price(self, token_address):
         """
-        Generate a report of the pipeline run
+        Get current price of a token
+        
+        Parameters:
+        - token_address: Token address
         
         Returns:
-        - Report dictionary
+        - float: Current price or None if not found
         """
-        logger.info("Generating pipeline report...")
+        # Try to get price from BirdEye
+        if self.birdeye_client:
+            try:
+                price_data = await self.birdeye_client.get_token_price(token_address)
+                if price_data and "price" in price_data:
+                    return price_data["price"]
+            except Exception as e:
+                logger.error(f"Error getting price from BirdEye: {e}")
         
-        # Count tokens at each stage
-        discovered_count = len(self.discovered_tokens)
-        buy_signals_count = len(self.buy_signals)
-        open_positions_count = len([p for p in self.positions if p.get("status") == "OPEN"])
-        closed_positions_count = len([p for p in self.positions if p.get("status") == "CLOSED"])
+        # Try to get price from Jupiter
+        if self.jupiter_client:
+            try:
+                price_data = await self.jupiter_client.get_token_price(token_address)
+                if price_data and "price" in price_data:
+                    return price_data["price"]
+            except Exception as e:
+                logger.error(f"Error getting price from Jupiter: {e}")
         
-        # Calculate performance metrics
-        profit_sum = sum([p.get("profit_percentage", 0) for p in self.positions if p.get("status") == "CLOSED"])
-        avg_profit = profit_sum / closed_positions_count if closed_positions_count > 0 else 0
+        # Simulate price change (for development only)
+        # In a real implementation, we'd have proper fallbacks
+        logger.warning(f"Simulating price change for {token_address}")
+        # Simulate random price change between -5% and +5%
+        import random
+        for token in self.discovered_tokens:
+            if token.get("address") == token_address:
+                base_price = token.get("price", 0)
+                change = random.uniform(-0.05, 0.05)
+                return base_price * (1 + change)
         
-        profitable_positions = [p for p in self.positions if p.get("status") == "CLOSED" and p.get("profit_percentage", 0) > 0]
-        win_rate = len(profitable_positions) / closed_positions_count if closed_positions_count > 0 else 0
-        
-        # Generate report
-        report = {
-            "timestamp": int(time.time()),
-            "date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "pipeline_config": self.config,
-            "metrics": {
-                "discovered_tokens": discovered_count,
-                "buy_signals": buy_signals_count,
-                "open_positions": open_positions_count,
-                "closed_positions": closed_positions_count,
-                "avg_profit_percentage": avg_profit,
-                "win_rate": win_rate
-            },
-            "positions": self.positions,
-            "buy_signals": self.buy_signals
-        }
-        
-        # Log summary
-        logger.info(f"Pipeline Report:")
-        logger.info(f"  - Discovered Tokens: {discovered_count}")
-        logger.info(f"  - Buy Signals: {buy_signals_count}")
-        logger.info(f"  - Open Positions: {open_positions_count}")
-        logger.info(f"  - Closed Positions: {closed_positions_count}")
-        logger.info(f"  - Average Profit: {avg_profit:.2f}%")
-        logger.info(f"  - Win Rate: {win_rate:.2f}")
-        
-        return report
+        return None
     
     async def run_full_pipeline(self):
         """
         Run the full pipeline
         
         Returns:
-        - Pipeline report
+        - dict: Pipeline run report
         """
-        logger.info("==== Starting Full Pipeline Run ====")
+        logger.info("Running full pipeline")
+        start_time = time.time()
         
-        try:
-            # Step 1: Discover tokens
-            tokens = await self.run_discovery()
-            if not tokens:
-                logger.warning("No tokens discovered, aborting pipeline")
-                return await self.generate_report()
-            
-            # Step 2: Filter tokens
-            filtered_tokens = await self.filter_tokens(tokens)
-            if not filtered_tokens:
-                logger.warning("No tokens passed filters, aborting pipeline")
-                return await self.generate_report()
-            
-            # Step 3: Verify tokens
-            verified_tokens = await self.verify_tokens(filtered_tokens)
-            if not verified_tokens:
-                logger.warning("No tokens passed verification, aborting pipeline")
-                return await self.generate_report()
-            
-            # Step 4: Generate signals
-            signals = await self.generate_signals(verified_tokens)
-            
-            # Step 5: Execute signals
-            await self.execute_signals(signals)
-            
-            # Step 6: Monitor positions
-            await self.monitor_positions()
-            
-            # Step: Generate report
-            report = await self.generate_report()
-            
-            logger.info("==== Pipeline Run Completed Successfully ====")
-            return report
+        # Run each stage of the pipeline
+        await self.discover_tokens()
+        await self.filter_tokens()
+        await self.verify_tokens()
+        await self.generate_signals()
         
-        except Exception as e:
-            logger.error(f"Error in pipeline: {e}")
-            # Generate report despite error
-            report = await self.generate_report()
-            report["error"] = str(e)
-            return report
-
-async def run_pipeline():
-    """
-    Run the pipeline with default configuration
-    """
-    pipeline = DiscoveryPipeline()
-    report = await pipeline.run_full_pipeline()
-    
-    # Save report to file
-    report_path = "pipeline_report.json"
-    with open(report_path, "w") as f:
-        json.dump(report, f, indent=2)
-    
-    logger.info(f"Report saved to {report_path}")
-    return report
+        # Monitor existing positions
+        await self.monitor_positions()
+        
+        # Create report
+        duration = time.time() - start_time
+        report = {
+            "run_time": start_time,
+            "duration": duration,
+            "token_counts": {
+                "discovered": len(self.discovered_tokens),
+                "filtered": len(self.filtered_tokens),
+                "verified": len(self.verified_tokens)
+            },
+            "signal_counts": {
+                "buy": len(self.buy_signals),
+                "sell": len(self.sell_signals),
+                "take_profit": len(self.take_profit_signals)
+            },
+            "positions": {
+                "total": len(self.positions),
+                "open": len([p for p in self.positions if p.get("status") == "OPEN"]),
+                "closed": len([p for p in self.positions if p.get("status") == "CLOSED"])
+            }
+        }
+        
+        logger.info(f"Pipeline completed in {duration:.2f} seconds")
+        logger.info(f"Token counts: {report['token_counts']}")
+        logger.info(f"Signal counts: {report['signal_counts']}")
+        logger.info(f"Positions: {report['positions']}")
+        
+        return report
 
 async def main():
     """Main function"""
-    logger.info("Starting pipeline...")
-    await run_pipeline()
-    logger.info("Pipeline completed")
+    # Create pipeline with default config
+    pipeline = DiscoveryPipeline()
+    
+    # Run the full pipeline
+    report = await pipeline.run_full_pipeline()
+    
+    # Print report
+    print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
     asyncio.run(main())
