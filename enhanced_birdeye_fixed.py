@@ -200,29 +200,47 @@ class EnhancedBirdEyeClient:
             "timestamp": int(time.time() * 1000)
         }
         
-        # Try to get more details
-        url = "https://public-api.birdeye.so/defi/token_list/info"
-        params = {"address": token_address}
+        # Try to get more details from different endpoints
+        detail_endpoints = [
+            {"url": "https://public-api.birdeye.so/defi/token_list/info", "params": {"address": token_address}},
+            {"url": "https://public-api.birdeye.so/public/token_info", "params": {"address": token_address}},
+            {"url": "https://public-api.birdeye.so/defi/token", "params": {"address": token_address}}
+        ]
         
-        success, data = await self._make_request(url, params=params)
-        
-        if success and isinstance(data, dict) and "data" in data:
+        for endpoint in detail_endpoints:
+            url = endpoint["url"]
+            params = endpoint["params"]
+            
             try:
-                token_info = data["data"]
+                success, data = await self._make_request(url, params=params)
                 
-                # Update token details with any available info
-                token_details.update({
-                    "symbol": token_info.get("symbol", ""),
-                    "name": token_info.get("name", ""),
-                    "decimals": token_info.get("decimals", 9),
-                    "supply": token_info.get("supply", 0),
-                    "holders": token_info.get("holders", 0),
-                    "volume_24h": token_info.get("volume24h", 0),
-                    "liquidity": token_info.get("liquidity", 0),
-                    "market_cap": token_info.get("mc", 0)
-                })
+                if success and isinstance(data, dict) and "data" in data:
+                    token_info = data.get("data", {})
+                    
+                    if token_info and isinstance(token_info, dict):
+                        # Update token details with any available info
+                        token_details.update({
+                            "symbol": token_info.get("symbol", token_details.get("symbol", "")),
+                            "name": token_info.get("name", token_details.get("name", "")),
+                            "decimals": token_info.get("decimals", token_details.get("decimals", 9)),
+                            "supply": token_info.get("supply", token_details.get("supply", 0)),
+                            "holders": token_info.get("holders", token_details.get("holders", 0)),
+                            "volume_24h": token_info.get("volume24h", token_details.get("volume_24h", 0)),
+                            "liquidity": token_info.get("liquidity", token_details.get("liquidity", 0)),
+                            "market_cap": token_info.get("mc", token_details.get("market_cap", 0))
+                        })
+                        
+                        # If we got some basic info, consider it a success
+                        if token_details.get("symbol") or token_details.get("name"):
+                            break
             except Exception as e:
-                logger.warning(f"Error extracting token details: {e}")
+                logger.warning(f"Error fetching token details from {url}: {e}")
+                
+        # If we couldn't get symbol or name, try to extract from on-chain data (this would require solana APIs)
+        # For now, we'll just use the token address to create a basic identifier
+        if not token_details.get("symbol") and not token_details.get("name"):
+            token_details["symbol"] = token_address[:4]  # First 4 chars of address
+            token_details["name"] = f"Token {token_address[:8]}"  # First 8 chars of address
         
         return token_details
     
