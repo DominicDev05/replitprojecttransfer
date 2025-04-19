@@ -20,53 +20,60 @@ async def test_birdeye_api():
     
     try:
         # Import the enhanced BirdEye client
-        from enhanced_birdeye import EnhancedBirdEyeClient
+        from enhanced_birdeye_fixed import EnhancedBirdEyeClient
         
         logger.info("Testing BirdEye API client with confirmed working API key and endpoints")
         
         # Initialize the client
-        async with EnhancedBirdEyeClient() as client:
-            # Test token discovery
-            logger.info("Testing token discovery...")
-            tokens = await client.discover_tokens(limit=5)
+        client = EnhancedBirdEyeClient()
+        
+        # Test token price lookup for a well-known token first as a simple test
+        logger.info("\nTesting token price lookup...")
+        test_token = "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE"  # BRRR token
+        price_info = await client.get_token_price(test_token)
+        
+        if price_info is not None:
+            logger.info(f"✅ Successfully got price for token {test_token}!")
+            logger.info(f"Current price: ${price_info:,.8f}")
             
-            if tokens:
-                logger.info(f"✅ Successfully discovered {len(tokens)} tokens!")
-                logger.info("Sample token data:")
-                for i, token in enumerate(tokens[:3], 1):
-                    logger.info(f"{i}. {token.get('name')} ({token.get('symbol')}): ${token.get('price'):,.8f}")
-            else:
-                logger.error("❌ Token discovery failed - no tokens returned")
-                
+            # Now try more comprehensive tests
+            
             # Test token details
             logger.info("\nTesting token details...")
-            test_token = "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE"  # BRRR token
             token_details = await client.get_token_details(test_token)
             
             if token_details:
                 logger.info(f"✅ Successfully got details for token {test_token}!")
                 logger.info("Token details:")
-                for key, value in token_details.items():
-                    if key not in ["holders", "transactions"]:  # Skip large arrays
+                if isinstance(token_details, dict):
+                    for key, value in list(token_details.items())[:5]:  # Show first 5 items only
                         logger.info(f"{key}: {value}")
+                else:
+                    logger.info(f"Unexpected token details format: {type(token_details)}")
+                    
+                # Test token discovery
+                logger.info("\nTesting token discovery...")
+                tokens = await client.discover_tokens(limit=5)
+                
+                if tokens and len(tokens) > 0:
+                    logger.info(f"✅ Successfully discovered {len(tokens)} tokens!")
+                    logger.info("Sample token data:")
+                    for i, token in enumerate(tokens[:3], 1):
+                        logger.info(f"{i}. {token.get('name')} ({token.get('symbol')}): ${token.get('price'):,.8f}")
+                    return True
+                else:
+                    logger.error("❌ Token discovery failed - no tokens returned")
+                    return False
             else:
                 logger.error(f"❌ Failed to get details for token {test_token}")
-                
-            # Test price lookup
-            logger.info("\nTesting token price lookup...")
-            price_info = await client.get_token_price(test_token)
-            
-            if price_info is not None:
-                logger.info(f"✅ Successfully got price for token {test_token}!")
-                logger.info(f"Current price: ${price_info:,.8f}")
-                return True
-            else:
-                logger.error(f"❌ Failed to get price for token {test_token}")
                 return False
+        else:
+            logger.error(f"❌ Failed to get price for token {test_token}")
+            return False
                 
     except ImportError as e:
         logger.error(f"Import error: {e}")
-        logger.error("Make sure enhanced_birdeye.py exists and all requirements are installed")
+        logger.error("Make sure enhanced_birdeye_fixed.py exists and all requirements are installed")
         return False
     except Exception as e:
         logger.error(f"Error testing BirdEye API: {e}")

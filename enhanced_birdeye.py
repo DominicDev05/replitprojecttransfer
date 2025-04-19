@@ -496,6 +496,149 @@ class EnhancedBirdEyeClient:
         # If we get here, all alternative sources failed
         return []
         
+    async def get_token_details(self, token_address: str) -> Optional[Dict]:
+        """
+        Get detailed information about a specific token
+        
+        Parameters:
+        - token_address: Token address/mint
+        
+        Returns:
+        - Dictionary with token details or None if failed
+        """
+        # Start with the known working endpoint for token info
+        base_url = self.base_urls[0]  # Main API endpoint
+        endpoint = WORKING_PRICE_ENDPOINT
+        
+        url = f"{base_url}{endpoint}"
+        params = {"address": token_address}
+        
+        try:
+            # Use API cache with longer TTL for token details
+            success, data = await rate_limited_request(
+                api_name=API_NAME,
+                url=url,
+                method="GET",
+                headers={"x-api-key": self.api_key},  # Use lowercase header format that's confirmed working
+                params=params,
+                cache_ttl=1800  # 30 minutes
+            )
+            
+            if success and isinstance(data, dict):
+                # Check for success field
+                if "success" in data and not data["success"]:
+                    logger.warning(f"API returned failure: {data.get('message', 'Unknown error')}")
+                    # Try fallback endpoints
+                else:
+                    # If we have data in the response, return normalized details
+                    if "data" in data:
+                        # Return basic token details
+                        token_data = data["data"]
+                        return token_data
+            
+            # If initial endpoint fails, try all other detail endpoints
+            for base_url in self.base_urls:
+                for endpoint in self.details_endpoints:
+                    if endpoint["path"] == WORKING_PRICE_ENDPOINT:
+                        continue  # Skip already tried endpoint
+                        
+                    url = f"{base_url}{endpoint['path']}"
+                    params = {endpoint["params_key"]: token_address}
+                    
+                    success, data = await rate_limited_request(
+                        api_name=API_NAME,
+                        url=url,
+                        method="GET",
+                        headers={"x-api-key": self.api_key},
+                        params=params,
+                        cache_ttl=1800  # 30 minutes
+                    )
+                    
+                    if success and isinstance(data, dict):
+                        # Check for success field
+                        if "success" in data and not data["success"]:
+                            continue
+                            
+                        # If we have data in the response, return normalized details
+                        if "data" in data:
+                            # Return basic token details
+                            token_data = data["data"]
+                            return token_data
+            
+            # All endpoints failed, return None
+            logger.warning(f"Failed to get token details for {token_address}")
+            return None
+            
+        except Exception as e:
+            logger.error(f"Error getting token details: {e}")
+            return None
+    
+    async def get_token_price(self, token_address: str) -> Optional[float]:
+        """
+        Get current price of a token
+        
+        Parameters:
+        - token_address: Token address/mint
+        
+        Returns:
+        - Current price as float or None if failed
+        """
+        try:
+            # Use the token details endpoint which contains price
+            token_details = await self.get_token_details(token_address)
+            
+            if token_details:
+                # Extract price from token details
+                # Price could be under different keys depending on the API response
+                price = None
+                
+                # Try different possible price keys
+                if isinstance(token_details, dict):
+                    price = token_details.get("value")  # From /defi/price endpoint
+                    
+                    if price is None:
+                        price = token_details.get("price")
+                    
+                    if price is None:
+                        price = token_details.get("priceUsd")
+                        
+                    if price is None and "price" in token_details:
+                        price_data = token_details["price"]
+                        if isinstance(price_data, dict):
+                            price = price_data.get("value")
+                
+                # If we found a price, return it
+                if price is not None:
+                    try:
+                        return float(price)
+                    except (TypeError, ValueError):
+                        logger.warning(f"Invalid price format: {price}")
+            
+            # If we couldn't get price from token details, try direct price endpoint
+            base_url = self.base_urls[0]  # Main API endpoint
+            url = f"{base_url}{WORKING_PRICE_ENDPOINT}"
+            
+            success, data = await rate_limited_request(
+                api_name=API_NAME,
+                url=url,
+                method="GET",
+                headers={"x-api-key": self.api_key},
+                params={"address": token_address},
+                cache_ttl=300  # 5 minutes
+            )
+            
+            if success and isinstance(data, dict) and "data" in data:
+                price_data = data["data"]
+                if isinstance(price_data, dict) and "value" in price_data:
+                    return float(price_data["value"])
+            
+            logger.warning(f"Failed to get token price for {token_address}")
+            return None
+            
+        except Exception as e:
+            logger.error(f"Error getting token price: {e}")
+            return None
+    
     def _generate_simulated_tokens(self, count: int) -> List[Dict]:
         """
         Generate simulated token data for testing and continuity
@@ -558,91 +701,7 @@ class EnhancedBirdEyeClient:
             
         return tokens
         
-    async def get_token_details(self, token_address: str) -> Dict:
-        """
-        Get token details
-        
-        Parameters:
-        - token_address: Token address
-        
-        Returns:
-        - Token details or empty dict if not found
-        """
-        # Use cached working endpoint if available
-        if self.working_details_endpoint:
-            endpoint = self.working_details_endpoint
-            success, details = await self._try_details_endpoint(
-                base_url=endpoint["base_url"],
-                endpoint=endpoint["endpoint"],
-                token_address=token_address
-            )
-            
-            if success:
-                return details
-        
-        # If no cached endpoint or it failed, try all combinations
-        for base_url in self.base_urls:
-            for endpoint in self.details_endpoints:
-                success, details = await self._try_details_endpoint(
-                    base_url=base_url,
-                    endpoint=endpoint,
-                    token_address=token_address
-                )
-                
-                if success:
-                    # Cache the working endpoint
-                    self.working_details_endpoint = {
-                        "base_url": base_url,
-                        "endpoint": endpoint
-                    }
-                    
-                    return details
-        
-        # If all endpoints failed
-        logger.error(f"All details endpoints failed for token {token_address}")
-        return {}
-        
-    async def _try_details_endpoint(self, base_url: str, endpoint: Dict, token_address: str) -> Tuple[bool, Dict]:
-        """
-        Try a specific details endpoint
-        
-        Parameters:
-        - base_url: Base URL
-        - endpoint: Endpoint configuration
-        - token_address: Token address
-        
-        Returns:
-        - Tuple of (success, details)
-        """
-        path = endpoint["path"]
-        params_key = endpoint["params_key"]
-        
-        url = f"{base_url}{path}"
-        params = {params_key: token_address}
-        
-        try:
-            # Use API cache with longer TTL for token details
-            success, data = await rate_limited_request(
-                api_name=API_NAME,
-                url=url,
-                method="GET",
-                headers={"X-API-KEY": self.api_key},
-                params=params,
-                cache_ttl=600  # 10 minutes
-            )
-            
-            if not success:
-                logger.warning(f"Details request failed: {url}")
-                return False, {}
-                
-            # Different endpoints have different response structures
-            # Try to extract token details from various response formats
-            token_details = {}
-            
-            # Check for success field
-            if isinstance(data, dict) and not data.get("success", True):
-                logger.warning(f"API returned failure: {data.get('message', 'Unknown error')}")
-                return False, {}
+# Original implementation was replaced with the improved version at the top
                 
             # Format 1: {data: {tokens: [{...}]} }
             if (isinstance(data, dict) and "data" in data and
