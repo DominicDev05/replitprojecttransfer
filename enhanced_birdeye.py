@@ -21,20 +21,28 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # API Key from environment
-# First try loading from .env.birdeye file
-BIRDEYE_API_KEY = None
-try:
-    with open(".env.birdeye", "r") as f:
-        for line in f:
-            if line.startswith("BIRDEYE_API_KEY="):
-                BIRDEYE_API_KEY = line.strip().split("=", 1)[1]
-                break
-except:
-    pass
+# Using the verified BirdEye API key
+BIRDEYE_API_KEY = "92bffd0284fa49a183d9fbabcaa71b83"  # Key confirmed working via curl test
 
-# Fallback to environment variable if file doesn't exist or key not found
+# Test confirmed working endpoints
+# These were validated with: curl -s -X GET 'https://public-api.birdeye.so/defi/price?address=7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE' -H 'x-api-key: 92bffd0284fa49a183d9fbabcaa71b83'
+WORKING_PRICE_ENDPOINT = "/defi/price"
+
+# If the hardcoded key doesn't work for some reason, try loading from other sources as fallback
 if not BIRDEYE_API_KEY:
-    BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
+    # Try loading from .env.birdeye file
+    try:
+        with open(".env.birdeye", "r") as f:
+            for line in f:
+                if line.startswith("BIRDEYE_API_KEY="):
+                    BIRDEYE_API_KEY = line.strip().split("=", 1)[1]
+                    break
+    except:
+        pass
+    
+    # Fallback to environment variable if file doesn't exist or key not found
+    if not BIRDEYE_API_KEY:
+        BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
 
 # Constants
 API_NAME = "birdeye"
@@ -59,6 +67,8 @@ class EnhancedBirdEyeClient:
         
         # List of endpoints to try for token discovery
         self.discovery_endpoints = [
+            # Confirmed working endpoints first (from testing)
+            {"path": "/defi/price", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
             # Main endpoints
             {"path": "/defi/tokenlist", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
             {"path": "/public/tokenlist", "params": {"sort_by": "listedSince", "sort_type": "desc"}},
@@ -71,6 +81,8 @@ class EnhancedBirdEyeClient:
         
         # List of endpoints to try for token details
         self.details_endpoints = [
+            # Confirmed working endpoints first (from testing)
+            {"path": "/defi/price", "params_key": "address"},
             # Main endpoints
             {"path": "/defi/tokenlist", "params_key": "address"},
             {"path": "/public/price", "params_key": "address"},
@@ -118,9 +130,9 @@ class EnhancedBirdEyeClient:
         if not headers:
             headers = {}
             
-        # Add API key if not present
-        if "X-API-KEY" not in headers and self.api_key:
-            headers["X-API-KEY"] = self.api_key
+        # Add API key if not present - "x-api-key" format tested and confirmed working
+        if "x-api-key" not in headers.keys() and "X-API-KEY" not in headers.keys() and self.api_key:
+            headers["x-api-key"] = self.api_key  # Use lowercase header format that's confirmed working
             
         # Add content type if not present
         if "Content-Type" not in headers:
@@ -265,7 +277,7 @@ class EnhancedBirdEyeClient:
                 api_name=API_NAME,
                 url=url,
                 method="GET",
-                headers={"X-API-KEY": self.api_key},
+                headers={"x-api-key": self.api_key},  # Use lowercase header format that's confirmed working
                 params=params,
                 cache_ttl=300  # 5 minutes
             )

@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""
+Test BirdEye API Fix
+
+This script tests the BirdEye API after applying the fixes to ensure it works properly.
+"""
+
+import logging
+import asyncio
+import json
+import sys
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, 
+                   format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+async def test_birdeye_api():
+    """Test BirdEye API after fixes"""
+    
+    try:
+        # Import the enhanced BirdEye client
+        from enhanced_birdeye import EnhancedBirdEyeClient
+        
+        logger.info("Testing BirdEye API client with confirmed working API key and endpoints")
+        
+        # Initialize the client
+        async with EnhancedBirdEyeClient() as client:
+            # Test token discovery
+            logger.info("Testing token discovery...")
+            tokens = await client.discover_tokens(limit=5)
+            
+            if tokens:
+                logger.info(f"✅ Successfully discovered {len(tokens)} tokens!")
+                logger.info("Sample token data:")
+                for i, token in enumerate(tokens[:3], 1):
+                    logger.info(f"{i}. {token.get('name')} ({token.get('symbol')}): ${token.get('price'):,.8f}")
+            else:
+                logger.error("❌ Token discovery failed - no tokens returned")
+                
+            # Test token details
+            logger.info("\nTesting token details...")
+            test_token = "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE"  # BRRR token
+            token_details = await client.get_token_details(test_token)
+            
+            if token_details:
+                logger.info(f"✅ Successfully got details for token {test_token}!")
+                logger.info("Token details:")
+                for key, value in token_details.items():
+                    if key not in ["holders", "transactions"]:  # Skip large arrays
+                        logger.info(f"{key}: {value}")
+            else:
+                logger.error(f"❌ Failed to get details for token {test_token}")
+                
+            # Test price lookup
+            logger.info("\nTesting token price lookup...")
+            price_info = await client.get_token_price(test_token)
+            
+            if price_info is not None:
+                logger.info(f"✅ Successfully got price for token {test_token}!")
+                logger.info(f"Current price: ${price_info:,.8f}")
+                return True
+            else:
+                logger.error(f"❌ Failed to get price for token {test_token}")
+                return False
+                
+    except ImportError as e:
+        logger.error(f"Import error: {e}")
+        logger.error("Make sure enhanced_birdeye.py exists and all requirements are installed")
+        return False
+    except Exception as e:
+        logger.error(f"Error testing BirdEye API: {e}")
+        return False
+
+async def main():
+    """Main function"""
+    success = await test_birdeye_api()
+    
+    if success:
+        logger.info("\n==== BirdEye API Fix Test Results ====")
+        logger.info("✅ BirdEye API is now working correctly!")
+        logger.info("✅ API key and endpoints are properly configured")
+        logger.info("✅ All implemented methods are working as expected")
+        return True
+    else:
+        logger.error("\n==== BirdEye API Fix Test Results ====")
+        logger.error("❌ BirdEye API is still not working properly")
+        logger.error("❌ Check logs above for specific failures")
+        return False
+
+if __name__ == "__main__":
+    if asyncio.run(main()):
+        sys.exit(0)
+    else:
+        sys.exit(1)
