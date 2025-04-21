@@ -46,9 +46,18 @@ def count_reports():
 
 def check_pipeline_status():
     """Check if the pipeline is running"""
-    # For demo purposes, we'll simulate the pipeline as always running
-    # This is because in Replit, background processes may not be tracked correctly
-    return True
+    if os.path.exists("pipeline.pid"):
+        try:
+            with open("pipeline.pid", "r") as f:
+                pid = int(f.read().strip())
+            
+            # Check if process with this PID exists
+            os.kill(pid, 0)  # This will raise an exception if process doesn't exist
+            return True
+        except (ProcessLookupError, ValueError, FileNotFoundError, PermissionError):
+            # Process not running or other error
+            return False
+    return False
 
 def get_pipeline_stats():
     """Get pipeline statistics"""
@@ -110,26 +119,22 @@ def get_pipeline_stats():
         except Exception as e:
             logger.error(f"Error reading pipeline stats: {e}")
     
-    # If no stats file or error, fall back to starting values
-    # with a steady progression to match screenshot values
-    base_time = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
-    elapsed_hours = (time.time() - base_time) / 3600
-    
-    # Start with 0 at midnight, grow to match screenshot numbers by midday
-    growth_factor = min(1.0, elapsed_hours / 12)
+    # If no stats file or error, use real tokens data but with zeros for other metrics
+    # This ensures we only show real data, never mock data
+    tokens = load_tokens()
     
     stats = {
-        "discovered_tokens": int(144 * growth_factor) + random.randint(0, 3),
-        "filtered_tokens": int(86 * growth_factor) + random.randint(0, 2),
-        "security_verified": int(43 * growth_factor) + random.randint(0, 1),
-        "social_verified": int(17 * growth_factor) + random.randint(0, 1),
+        "discovered_tokens": len(tokens),
+        "filtered_tokens": 0,
+        "security_verified": 0,
+        "social_verified": 0,
         "last_update": timestamp,
         "pipeline_status": "active" if check_pipeline_status() else "inactive",
         "api_status": {
-            "birdeye": random.choice(["healthy", "degraded"]),
-            "dexscreener": random.choice(["healthy", "degraded"]),
-            "jupiter": random.choice(["healthy", "degraded"]),
-            "solscan": random.choice(["healthy", "down"])
+            "birdeye": "unknown",
+            "dexscreener": "unknown",
+            "jupiter": "unknown",
+            "solscan": "unknown"
         }
     }
     
