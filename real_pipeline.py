@@ -17,6 +17,10 @@ import atexit
 import aiohttp
 import asyncio
 from typing import Dict, List, Any, Optional
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(
@@ -42,12 +46,17 @@ DISCOVERY_INTERVAL = 900  # 15 minutes between runs
 
 # API endpoints and keys
 BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
-BIRDEYE_BASE_URL = "https://public-api.birdeye.so/public"
+BIRDEYE_BASE_URL = "https://public-api.birdeye.so"
 SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY")
 SOLSCAN_BASE_URL = "https://api.solscan.io"
 DEXSCREENER_BASE_URL = "https://api.dexscreener.com/latest/dex"
 TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY")
 TWEETSCOUT_BASE_URL = "https://api.tweetscout.io"
+
+# Log environment variables (masked)
+logger.info(f"BIRDEYE_API_KEY: {'*' * 8 + BIRDEYE_API_KEY[-4:] if BIRDEYE_API_KEY else 'Not set'}")
+logger.info(f"SOLSCAN_API_KEY: {'*' * 8 + SOLSCAN_API_KEY[-4:] if SOLSCAN_API_KEY else 'Not set'}")
+logger.info(f"TWEETSCOUT_API_KEY: {'*' * 8 + TWEETSCOUT_API_KEY[-4:] if TWEETSCOUT_API_KEY else 'Not set'}")
 
 # Ensure data directories exist
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -151,7 +160,7 @@ class TokenDiscoveryPipeline:
             self.api_success_counts["birdeye"]["failure"] += 1
             return None
         
-        url = f"{BIRDEYE_BASE_URL}/new_token_listing"
+        url = f"{BIRDEYE_BASE_URL}/public/solana/new_token_listing"
         headers = {
             "X-API-KEY": BIRDEYE_API_KEY,
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
