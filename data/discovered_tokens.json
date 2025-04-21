@@ -301,5 +301,2166 @@
     "discovery_time": 1745026794.9279847,
     "confidence_score": 50,
     "discovery_source": "birdeye"
+  },
+  {
+    "name": "NEW SOLANA PUPPY",
+    "symbol": "TEDDY",
+    "address": "FnEWN3gQbDFy4R3StYTws1HbihSA7WZxkq1PzRrQ2VhS",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 7.487e-06,
+    "market_cap": 7488.0,
+    "volume_24h": 293.91,
+    "liquidity": 11901.37,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/giuce5cncikmkevus4rmrjsgvdeur6qgteevayrmqsnm",
+      "pairAddress": "GiuCe5CNcikmkEvuS4RmrjSGvDEuR6QgTEEVaYrMQsnM",
+      "baseToken": {
+        "address": "FnEWN3gQbDFy4R3StYTws1HbihSA7WZxkq1PzRrQ2VhS",
+        "name": "NEW SOLANA PUPPY",
+        "symbol": "TEDDY"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000005432",
+      "priceUsd": "0.000007487",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 1,
+          "sells": 3
+        },
+        "h24": {
+          "buys": 4,
+          "sells": 6
+        }
+      },
+      "volume": {
+        "h24": 293.91,
+        "h6": 56.71,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h6": -0.09,
+        "h24": -3.47
+      },
+      "liquidity": {
+        "usd": 11901.37,
+        "base": 794748557,
+        "quote": 43.1771
+      },
+      "fdv": 7488,
+      "marketCap": 7488,
+      "pairCreatedAt": 1742352428000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/FnEWN3gQbDFy4R3StYTws1HbihSA7WZxkq1PzRrQ2VhS.png?key=9d0dcd",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/FnEWN3gQbDFy4R3StYTws1HbihSA7WZxkq1PzRrQ2VhS/header.png?key=9d0dcd",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/FnEWN3gQbDFy4R3StYTws1HbihSA7WZxkq1PzRrQ2VhS?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://teddythepup.com"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/teddythepupX"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/teddythepup"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana Consol",
+    "symbol": "SolConsol",
+    "address": "3U855g5j7Px6bfHneWJGhJubPoS4zGrYEAwo5xPJpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 3.353e-06,
+    "market_cap": 3354.0,
+    "volume_24h": 7.53,
+    "liquidity": 5760.31,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/5ntfjnzkd2yvppiqubq9kyrpd7eablxejwd6r1m4ykzq",
+      "pairAddress": "5NTFJnZkD2yVPpiquBq9kyRPd7eabLxEJWd6r1M4YKZQ",
+      "baseToken": {
+        "address": "3U855g5j7Px6bfHneWJGhJubPoS4zGrYEAwo5xPJpump",
+        "name": "Solana Consol",
+        "symbol": "SolConsol"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000002418",
+      "priceUsd": "0.000003353",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 1,
+          "sells": 1
+        },
+        "h24": {
+          "buys": 3,
+          "sells": 4
+        }
+      },
+      "volume": {
+        "h24": 7.53,
+        "h6": 1.38,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h6": -1.21,
+        "h24": 1.18
+      },
+      "liquidity": {
+        "usd": 5760.31,
+        "base": 857832626,
+        "quote": 20.7963
+      },
+      "fdv": 3354,
+      "marketCap": 3354,
+      "pairCreatedAt": 1743027791000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/3U855g5j7Px6bfHneWJGhJubPoS4zGrYEAwo5xPJpump.png?key=ebe937",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/3U855g5j7Px6bfHneWJGhJubPoS4zGrYEAwo5xPJpump/header.png?key=ebe937",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/3U855g5j7Px6bfHneWJGhJubPoS4zGrYEAwo5xPJpump?timestamp=1745247600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/consolsola50126?s=21"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana New Pay System",
+    "symbol": "SolanaPay",
+    "address": "65s7NPBFvriZabUe3NygF3Eq2Jk6G9WZY4Sqx7mGpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 6.768e-06,
+    "market_cap": 6767.0,
+    "volume_24h": 143.57,
+    "liquidity": 8336.28,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/cgjptbtudooio5ok1ma7enjxggahjxvfkjsyto4a7qfx",
+      "pairAddress": "CgjptbTUdooio5oK1ma7EnjXGgAhjxVfKjsYto4a7qfX",
+      "baseToken": {
+        "address": "65s7NPBFvriZabUe3NygF3Eq2Jk6G9WZY4Sqx7mGpump",
+        "name": "Solana New Pay System",
+        "symbol": "SolanaPay"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000004846",
+      "priceUsd": "0.000006768",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h24": {
+          "buys": 2,
+          "sells": 1
+        }
+      },
+      "volume": {
+        "h24": 143.57,
+        "h6": 2.87,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h6": 0.42,
+        "h24": 3.69
+      },
+      "liquidity": {
+        "usd": 8336.28,
+        "base": 615221793,
+        "quote": 29.8719
+      },
+      "fdv": 6767,
+      "marketCap": 6767,
+      "pairCreatedAt": 1738366056000
+    }
+  },
+  {
+    "name": "Solana New Mascot",
+    "symbol": "SOLLAMA",
+    "address": "9sjFHv77NrsB5hnGWtnruxxjsoiNk49mr7YJe7Ujpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 2.604e-06,
+    "market_cap": 2599.0,
+    "volume_24h": 10.66,
+    "liquidity": 5119.75,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/86ldtl4t6nt1lgtggyh3kudou3txeqcbp4wunwxkmtx2",
+      "pairAddress": "86LdtL4T6Nt1LgtgGYh3kudou3tXEqcbp4WUnWxKMTx2",
+      "baseToken": {
+        "address": "9sjFHv77NrsB5hnGWtnruxxjsoiNk49mr7YJe7Ujpump",
+        "name": "Solana New Mascot",
+        "symbol": "SOLLAMA"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000001870",
+      "priceUsd": "0.000002604",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 1,
+          "sells": 1
+        },
+        "h6": {
+          "buys": 2,
+          "sells": 2
+        },
+        "h24": {
+          "buys": 3,
+          "sells": 2
+        }
+      },
+      "volume": {
+        "h24": 10.66,
+        "h6": 2.23,
+        "h1": 1.11,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": -0.71,
+        "h6": -1.02,
+        "h24": -1.02
+      },
+      "liquidity": {
+        "usd": 5119.75,
+        "base": 981920282,
+        "quote": 18.4056
+      },
+      "fdv": 2599,
+      "marketCap": 2599,
+      "pairCreatedAt": 1743277056000
+    }
+  },
+  {
+    "name": "NEW SOLANA MASCOT",
+    "symbol": "SOLXAR",
+    "address": "9ta3KoiXyG9zwkDghXySmgfSPc93kB1VnB1rGj1spump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 2.293e-06,
+    "market_cap": 2291.0,
+    "volume_24h": 0.68,
+    "liquidity": 4548.51,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/f5xtqq9zxuvsjjtu3yjj5ghv9jeaot5u5wxgmtek5tid",
+      "pairAddress": "F5xtqQ9zxUVSJjtu3yjj5gHV9jEAoT5u5wxgMTEk5Tid",
+      "baseToken": {
+        "address": "9ta3KoiXyG9zwkDghXySmgfSPc93kB1VnB1rGj1spump",
+        "name": "NEW SOLANA MASCOT",
+        "symbol": "SOLXAR"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000001683",
+      "priceUsd": "0.000002293",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 0,
+          "sells": 1
+        }
+      },
+      "volume": {
+        "h24": 0.68,
+        "h6": 0,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {},
+      "liquidity": {
+        "usd": 4548.51,
+        "base": 990622053,
+        "quote": 16.7126
+      },
+      "fdv": 2291,
+      "marketCap": 2291,
+      "pairCreatedAt": 1731594601000
+    }
+  },
+  {
+    "name": "NEW POPE",
+    "symbol": "PIETRO",
+    "address": "89jrQKVof1GLrLNz7NdHNRKnwy66w82KSi2x6CKepump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 7.293e-05,
+    "market_cap": 72909.0,
+    "volume_24h": 2397014.94,
+    "liquidity": 30284.48,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/cq9hzqgdwpkv71yll9athltjtg8znvg3d77d8yz9m37d",
+      "pairAddress": "CQ9hzqGdWpKV71yLL9aTHLtjTG8znvG3D77d8Yz9M37D",
+      "baseToken": {
+        "address": "89jrQKVof1GLrLNz7NdHNRKnwy66w82KSi2x6CKepump",
+        "name": "NEW POPE",
+        "symbol": "PIETRO"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000005221",
+      "priceUsd": "0.00007293",
+      "txns": {
+        "m5": {
+          "buys": 30,
+          "sells": 21
+        },
+        "h1": {
+          "buys": 322,
+          "sells": 296
+        },
+        "h6": {
+          "buys": 4129,
+          "sells": 3482
+        },
+        "h24": {
+          "buys": 12064,
+          "sells": 10869
+        }
+      },
+      "volume": {
+        "h24": 2397014.94,
+        "h6": 771811.04,
+        "h1": 57229.21,
+        "m5": 4284.13
+      },
+      "priceChange": {
+        "m5": -6.63,
+        "h1": -2.46,
+        "h6": -47.25,
+        "h24": 27.26
+      },
+      "liquidity": {
+        "usd": 30284.48,
+        "base": 207570474,
+        "quote": 108.4082
+      },
+      "fdv": 72909,
+      "marketCap": 72909,
+      "pairCreatedAt": 1745222510000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/89jrQKVof1GLrLNz7NdHNRKnwy66w82KSi2x6CKepump.png?key=a4bd1f",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/89jrQKVof1GLrLNz7NdHNRKnwy66w82KSi2x6CKepump/header.png?key=a4bd1f",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/89jrQKVof1GLrLNz7NdHNRKnwy66w82KSi2x6CKepump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.thetrumpet.com/29643-cardinal-pietro-parolin-a-man-to-watch"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/search?q=(%24PIETRO%20OR%2089jrQKVof1GLrLNz7NdHNRKnwy66w82KSi2x6CKepump)"
+          }
+        ]
+      },
+      "boosts": {
+        "active": 10
+      }
+    }
+  },
+  {
+    "name": "NEW VINE",
+    "symbol": "XORIGINALS",
+    "address": "4hybryA7PCCqSvnoaisyF2cMz13NNqcXoxNBoGvnpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0001151,
+    "market_cap": 115168.0,
+    "volume_24h": 405816.08,
+    "liquidity": 45837.74,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/bd1dmonknkcvmxsrpzeik1aojsjt6othtjbcknqc6zn",
+      "pairAddress": "BD1dmonknKCVMXSrPZEik1aojSJt6otHTjbCkNqc6Zn",
+      "baseToken": {
+        "address": "4hybryA7PCCqSvnoaisyF2cMz13NNqcXoxNBoGvnpump",
+        "name": "NEW VINE",
+        "symbol": "XORIGINALS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000008241",
+      "priceUsd": "0.0001151",
+      "txns": {
+        "m5": {
+          "buys": 5,
+          "sells": 3
+        },
+        "h1": {
+          "buys": 49,
+          "sells": 51
+        },
+        "h6": {
+          "buys": 265,
+          "sells": 261
+        },
+        "h24": {
+          "buys": 4401,
+          "sells": 1799
+        }
+      },
+      "volume": {
+        "h24": 405816.08,
+        "h6": 64464.2,
+        "h1": 15518.23,
+        "m5": 2037.39
+      },
+      "priceChange": {
+        "m5": -7.02,
+        "h1": -5.52,
+        "h6": -20.11,
+        "h24": 3.32
+      },
+      "liquidity": {
+        "usd": 45837.74,
+        "base": 199182828,
+        "quote": 163.8402
+      },
+      "fdv": 115168,
+      "marketCap": 115168,
+      "pairCreatedAt": 1745007316000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/4hybryA7PCCqSvnoaisyF2cMz13NNqcXoxNBoGvnpump.png?key=bd8a9e",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/4hybryA7PCCqSvnoaisyF2cMz13NNqcXoxNBoGvnpump/header.png?key=bd8a9e",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/4hybryA7PCCqSvnoaisyF2cMz13NNqcXoxNBoGvnpump?timestamp=1745247600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/xoriginalssol/status/1913363253067173903?s=46"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/XoriginalsOG"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Trenches News Network",
+    "symbol": "TNN",
+    "address": "DzvWsz4eLG2i2326E81rFxjTqaa476khgPRpRzrcpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 4.758e-05,
+    "market_cap": 47586.0,
+    "volume_24h": 1618486.35,
+    "liquidity": 23472.54,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/8taq3nqdtal8v6nsgp2v36djwftvknb62ja6mz7ibasa",
+      "pairAddress": "8TAq3NqDTaL8v6NSGP2V36dJwftVKNb62jA6MZ7ibAsa",
+      "baseToken": {
+        "address": "DzvWsz4eLG2i2326E81rFxjTqaa476khgPRpRzrcpump",
+        "name": "Trenches News Network",
+        "symbol": "TNN"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000003406",
+      "priceUsd": "0.00004758",
+      "txns": {
+        "m5": {
+          "buys": 31,
+          "sells": 28
+        },
+        "h1": {
+          "buys": 875,
+          "sells": 779
+        },
+        "h6": {
+          "buys": 11050,
+          "sells": 9910
+        },
+        "h24": {
+          "buys": 11050,
+          "sells": 9910
+        }
+      },
+      "volume": {
+        "h24": 1618486.35,
+        "h6": 1618486.35,
+        "h1": 94551.78,
+        "m5": 3624.3
+      },
+      "priceChange": {
+        "m5": -4.67,
+        "h1": -38.12,
+        "h6": -17.8,
+        "h24": -17.8
+      },
+      "liquidity": {
+        "usd": 23472.54,
+        "base": 246387138,
+        "quote": 84.09428
+      },
+      "fdv": 47586,
+      "marketCap": 47586,
+      "pairCreatedAt": 1745238725000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DzvWsz4eLG2i2326E81rFxjTqaa476khgPRpRzrcpump.png?key=b3f464",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DzvWsz4eLG2i2326E81rFxjTqaa476khgPRpRzrcpump/header.png?key=b3f464",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DzvWsz4eLG2i2326E81rFxjTqaa476khgPRpRzrcpump?timestamp=1745247600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/trenchnewsn"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana Social Explorer",
+    "symbol": "SSE",
+    "address": "H4phNbsqjV5rqk8u6FUACTLB6rNZRTAPGnBb8KXJpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.008107,
+    "market_cap": 8106864.0,
+    "volume_24h": 462370.19,
+    "liquidity": 813484.89,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/hdt4asuvnjwn1y5mv2r3spxf54hc911anyihu8htmk7z",
+      "pairAddress": "HDt4asuvNjWn1Y5mV2R3sPXf54hC911ANYihU8HtmK7z",
+      "baseToken": {
+        "address": "H4phNbsqjV5rqk8u6FUACTLB6rNZRTAPGnBb8KXJpump",
+        "name": "Solana Social Explorer",
+        "symbol": "SSE"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00005802",
+      "priceUsd": "0.008107",
+      "txns": {
+        "m5": {
+          "buys": 1,
+          "sells": 2
+        },
+        "h1": {
+          "buys": 168,
+          "sells": 69
+        },
+        "h6": {
+          "buys": 397,
+          "sells": 338
+        },
+        "h24": {
+          "buys": 1157,
+          "sells": 1238
+        }
+      },
+      "volume": {
+        "h24": 462370.19,
+        "h6": 134335.07,
+        "h1": 46155.73,
+        "m5": 406.85
+      },
+      "priceChange": {
+        "m5": -0.21,
+        "h1": -1.86,
+        "h6": -4.65,
+        "h24": 0.2
+      },
+      "liquidity": {
+        "usd": 813484.89,
+        "base": 50111402,
+        "quote": 2914.8266
+      },
+      "fdv": 8106864,
+      "marketCap": 8106864,
+      "pairCreatedAt": 1738734380000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/H4phNbsqjV5rqk8u6FUACTLB6rNZRTAPGnBb8KXJpump.png?key=cb2b4a",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/H4phNbsqjV5rqk8u6FUACTLB6rNZRTAPGnBb8KXJpump/header.png?key=cb2b4a",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/H4phNbsqjV5rqk8u6FUACTLB6rNZRTAPGnBb8KXJpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.sse.gg/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/usetapestry?lang=en"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "New Ancient DNA Cloned Wolf",
+    "symbol": "REMUS",
+    "address": "EiKZAWphC65hFKz9kygWgKGcRZUGgdMmH2zSPtbGpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0005961,
+    "market_cap": 595806.0,
+    "volume_24h": 248755.86,
+    "liquidity": 152046.43,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/8zxvpu1es6qzt71ae3uujyndgjpdtpiaw6nu5q7lbuac",
+      "pairAddress": "8zxvpU1es6qzt71AE3UUJyNdgJPDtPiAW6nu5Q7Lbuac",
+      "baseToken": {
+        "address": "EiKZAWphC65hFKz9kygWgKGcRZUGgdMmH2zSPtbGpump",
+        "name": "New Ancient DNA Cloned Wolf",
+        "symbol": "REMUS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.000004267",
+      "priceUsd": "0.0005961",
+      "txns": {
+        "m5": {
+          "buys": 1,
+          "sells": 4
+        },
+        "h1": {
+          "buys": 31,
+          "sells": 38
+        },
+        "h6": {
+          "buys": 216,
+          "sells": 209
+        },
+        "h24": {
+          "buys": 838,
+          "sells": 725
+        }
+      },
+      "volume": {
+        "h24": 248755.86,
+        "h6": 64296.76,
+        "h1": 12350.25,
+        "m5": 605.91
+      },
+      "priceChange": {
+        "m5": -0.65,
+        "h1": 5.49,
+        "h6": -11.21,
+        "h24": 0.6
+      },
+      "liquidity": {
+        "usd": 152046.43,
+        "base": 127387399,
+        "quote": 544.6926
+      },
+      "fdv": 595806,
+      "marketCap": 595806,
+      "pairCreatedAt": 1744026364000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/EiKZAWphC65hFKz9kygWgKGcRZUGgdMmH2zSPtbGpump.png?key=75c883",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/EiKZAWphC65hFKz9kygWgKGcRZUGgdMmH2zSPtbGpump/header.png?key=75c883",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EiKZAWphC65hFKz9kygWgKGcRZUGgdMmH2zSPtbGpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://remuscto.com"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/remusnarrative"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/remuscommunity"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana Printer",
+    "symbol": "SRRR",
+    "address": "8AWMz4wrT7UXSYoshVAFZAEPLZ7E9N1mkLcoago49oUc",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 2.027e-05,
+    "market_cap": 20276.0,
+    "volume_24h": 70510.52,
+    "liquidity": 5532.18,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/9c2q94jjy4x39ncrplzpy2vsyeo8z3wfojafwqhav2t3",
+      "pairAddress": "9c2Q94JjY4x39NCRpLZPy2vsyEo8Z3wFojafWQhav2t3",
+      "labels": [
+        "CPMM"
+      ],
+      "baseToken": {
+        "address": "8AWMz4wrT7UXSYoshVAFZAEPLZ7E9N1mkLcoago49oUc",
+        "name": "Solana Printer",
+        "symbol": "SRRR"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000001451",
+      "priceUsd": "0.00002027",
+      "txns": {
+        "m5": {
+          "buys": 98,
+          "sells": 2
+        },
+        "h1": {
+          "buys": 1295,
+          "sells": 16
+        },
+        "h6": {
+          "buys": 7868,
+          "sells": 108
+        },
+        "h24": {
+          "buys": 11897,
+          "sells": 661
+        }
+      },
+      "volume": {
+        "h24": 70510.52,
+        "h6": 6716.04,
+        "h1": 1281.28,
+        "m5": 620.07
+      },
+      "priceChange": {
+        "m5": -19.94,
+        "h1": -32.66,
+        "h6": -31.53,
+        "h24": 4097
+      },
+      "liquidity": {
+        "usd": 5532.18,
+        "base": 136424566,
+        "quote": 19.7987
+      },
+      "fdv": 20276,
+      "marketCap": 20276,
+      "pairCreatedAt": 1745188433000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/8AWMz4wrT7UXSYoshVAFZAEPLZ7E9N1mkLcoago49oUc.png?key=393a6a",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/8AWMz4wrT7UXSYoshVAFZAEPLZ7E9N1mkLcoago49oUc/header.png?key=393a6a",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8AWMz4wrT7UXSYoshVAFZAEPLZ7E9N1mkLcoago49oUc?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://srrr.site/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/Srrrtoken?t=kWEE2ilbWjIvsk9R935T7g&s=09"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/Srrrportal"
+          }
+        ]
+      },
+      "boosts": {
+        "active": 40
+      }
+    }
+  },
+  {
+    "name": "griffain new hedge fund",
+    "symbol": "Citadail",
+    "address": "7h5AzpYTAnh4Gyux8Gqko5Fvx4AYQBZdkzHZ2CsBudvJ",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.002457,
+    "market_cap": 2457290.0,
+    "volume_24h": 241504.02,
+    "liquidity": 382857.07,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/d6d2dywntg2qwlyedkviluk6pnkqiioaij2mahgwoeag",
+      "pairAddress": "D6D2dywntG2QwLyEDKViLuK6pNKqiioaiJ2maHgWoEag",
+      "baseToken": {
+        "address": "7h5AzpYTAnh4Gyux8Gqko5Fvx4AYQBZdkzHZ2CsBudvJ",
+        "name": "griffain new hedge fund",
+        "symbol": "Citadail"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00001760",
+      "priceUsd": "0.002457",
+      "txns": {
+        "m5": {
+          "buys": 4,
+          "sells": 4
+        },
+        "h1": {
+          "buys": 101,
+          "sells": 194
+        },
+        "h6": {
+          "buys": 203,
+          "sells": 390
+        },
+        "h24": {
+          "buys": 744,
+          "sells": 1226
+        }
+      },
+      "volume": {
+        "h24": 241504.02,
+        "h6": 74053.72,
+        "h1": 42267.58,
+        "m5": 1594.29
+      },
+      "priceChange": {
+        "m5": 0.02,
+        "h1": 21.49,
+        "h6": 40.55,
+        "h24": 96.56
+      },
+      "liquidity": {
+        "usd": 382857.07,
+        "base": 77810824,
+        "quote": 1373.2441
+      },
+      "fdv": 2457290,
+      "marketCap": 2457290,
+      "pairCreatedAt": 1734141261000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7h5AzpYTAnh4Gyux8Gqko5Fvx4AYQBZdkzHZ2CsBudvJ.png?key=715c5d",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7h5AzpYTAnh4Gyux8Gqko5Fvx4AYQBZdkzHZ2CsBudvJ/header.png?key=715c5d",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7h5AzpYTAnh4Gyux8Gqko5Fvx4AYQBZdkzHZ2CsBudvJ?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://Www.citadail.ai"
+          },
+          {
+            "label": "CoinGecko",
+            "url": "https://www.coingecko.com/en/coins/griffain-new-hedge-fund"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/Citadailhedge"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/CitadailHedgeFund"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "New X Streaming Service",
+    "symbol": "XORIGINALS",
+    "address": "HJDWjuLCt8QpZARvJUm7JDxXz9WFPY4o6E4QtDHWpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 9.134e-05,
+    "market_cap": 91230.0,
+    "volume_24h": 207704.02,
+    "liquidity": 34304.39,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/eawmarzcmkdvxk7rzk3wkueduxutyjkj3wpcp6uff4qq",
+      "pairAddress": "EAWMarZcmkDvxk7rZK3wKUEDuXUtyJKJ3wpcP6ufF4qQ",
+      "baseToken": {
+        "address": "HJDWjuLCt8QpZARvJUm7JDxXz9WFPY4o6E4QtDHWpump",
+        "name": "New X Streaming Service",
+        "symbol": "XORIGINALS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000006547",
+      "priceUsd": "0.00009134",
+      "txns": {
+        "m5": {
+          "buys": 1,
+          "sells": 3
+        },
+        "h1": {
+          "buys": 20,
+          "sells": 18
+        },
+        "h6": {
+          "buys": 109,
+          "sells": 78
+        },
+        "h24": {
+          "buys": 827,
+          "sells": 672
+        }
+      },
+      "volume": {
+        "h24": 207704.02,
+        "h6": 27500.96,
+        "h1": 4836.58,
+        "m5": 321.4
+      },
+      "priceChange": {
+        "m5": 0.01,
+        "h1": 9.65,
+        "h6": 22.69,
+        "h24": -53.65
+      },
+      "liquidity": {
+        "usd": 34304.39,
+        "base": 187879868,
+        "quote": 122.8727
+      },
+      "fdv": 91230,
+      "marketCap": 91230,
+      "pairCreatedAt": 1745008700000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/HJDWjuLCt8QpZARvJUm7JDxXz9WFPY4o6E4QtDHWpump.png?key=0be504",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/HJDWjuLCt8QpZARvJUm7JDxXz9WFPY4o6E4QtDHWpump/header.png?key=0be504",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HJDWjuLCt8QpZARvJUm7JDxXz9WFPY4o6E4QtDHWpump?timestamp=1745247600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/i/communities/1914254801640083740"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "ChatGPT created new rage face",
+    "symbol": "AI DO WORK",
+    "address": "2ZPQnEDgsvsCSkgTLYUxFKpv8QHQmdNNBAUHzchopump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 6.574e-06,
+    "market_cap": 6574.0,
+    "volume_24h": 1957295.31,
+    "liquidity": 9177.58,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/gi7nn8elmuspa8sste3wyjjf8yku6dm2yt25a9sr9vp5",
+      "pairAddress": "Gi7Nn8ELMuSpA8ssTe3wYJjF8YKu6DM2yt25a9sr9Vp5",
+      "baseToken": {
+        "address": "2ZPQnEDgsvsCSkgTLYUxFKpv8QHQmdNNBAUHzchopump",
+        "name": "ChatGPT created new rage face",
+        "symbol": "AI DO WORK"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000004708",
+      "priceUsd": "0.000006574",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h1": {
+          "buys": 2,
+          "sells": 16
+        },
+        "h6": {
+          "buys": 73,
+          "sells": 148
+        },
+        "h24": {
+          "buys": 10769,
+          "sells": 10026
+        }
+      },
+      "volume": {
+        "h24": 1957295.31,
+        "h6": 9252.92,
+        "h1": 620.52,
+        "m5": 2.97
+      },
+      "priceChange": {
+        "m5": -0.28,
+        "h1": -20.54,
+        "h6": -52.33,
+        "h24": -88.62
+      },
+      "liquidity": {
+        "usd": 9177.58,
+        "base": 697316673,
+        "quote": 32.8967
+      },
+      "fdv": 6574,
+      "marketCap": 6574,
+      "pairCreatedAt": 1745204344000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/2ZPQnEDgsvsCSkgTLYUxFKpv8QHQmdNNBAUHzchopump.png?key=4c0556",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/2ZPQnEDgsvsCSkgTLYUxFKpv8QHQmdNNBAUHzchopump/header.png?key=4c0556",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2ZPQnEDgsvsCSkgTLYUxFKpv8QHQmdNNBAUHzchopump?timestamp=1745247600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/FutureMemeArt/status/1914150260286636421"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "NPC Solana",
+    "symbol": "NPCS",
+    "address": "5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.006826,
+    "market_cap": 6812530.0,
+    "volume_24h": 65148.98,
+    "liquidity": 463714.4,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/4bkrq2il3rv8mspdsfm5fnkz9sgq4iaqrytgnwjge3s4",
+      "pairAddress": "4BKRQ2iL3Rv8mSpDsFM5FNkZ9SGq4iaqrYtgNWjGE3s4",
+      "baseToken": {
+        "address": "5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK",
+        "name": "NPC Solana",
+        "symbol": "NPCS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00004943",
+      "priceUsd": "0.006826",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 2,
+          "sells": 2
+        },
+        "h6": {
+          "buys": 47,
+          "sells": 31
+        },
+        "h24": {
+          "buys": 145,
+          "sells": 116
+        }
+      },
+      "volume": {
+        "h24": 65148.98,
+        "h6": 13072.86,
+        "h1": 133.91,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": 0.52,
+        "h6": 0.93,
+        "h24": 6.33
+      },
+      "liquidity": {
+        "usd": 463714.4,
+        "base": 33922679,
+        "quote": 1680.9966
+      },
+      "fdv": 6812530,
+      "marketCap": 6812530,
+      "pairCreatedAt": 1718879321000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK.png?key=f456a8",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK/header.png?key=f456a8",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.solananpc.com"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/npcsolananews"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/NPCSOLANAOFFICIAL"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "The Prize Solana",
+    "symbol": "PRIZE",
+    "address": "DBW4topT6adDEvSkHAyTKurDbj9GNoPqch8XW7hBK1b4",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0001262,
+    "market_cap": 126239.0,
+    "volume_24h": 41291.81,
+    "liquidity": 39388.64,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/aukwuhkzn4macby2bwubiotcsd38rg7da7rhwm82ukhy",
+      "pairAddress": "AukwuhkzN4MaCBy2BWUBioTcSD38Rg7Da7RhWM82UKhy",
+      "labels": [
+        "CPMM"
+      ],
+      "baseToken": {
+        "address": "DBW4topT6adDEvSkHAyTKurDbj9GNoPqch8XW7hBK1b4",
+        "name": "The Prize Solana",
+        "symbol": "PRIZE"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000009048",
+      "priceUsd": "0.0001262",
+      "txns": {
+        "m5": {
+          "buys": 1,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 3,
+          "sells": 7
+        },
+        "h6": {
+          "buys": 31,
+          "sells": 52
+        },
+        "h24": {
+          "buys": 286,
+          "sells": 241
+        }
+      },
+      "volume": {
+        "h24": 41291.81,
+        "h6": 3435.65,
+        "h1": 295.97,
+        "m5": 2.26
+      },
+      "priceChange": {
+        "m5": 0.29,
+        "h1": -0.76,
+        "h6": -8.26,
+        "h24": -49.43
+      },
+      "liquidity": {
+        "usd": 39388.64,
+        "base": 156008096,
+        "quote": 141.1678
+      },
+      "fdv": 126239,
+      "marketCap": 126239,
+      "pairCreatedAt": 1744746853000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DBW4topT6adDEvSkHAyTKurDbj9GNoPqch8XW7hBK1b4.png?key=1047df",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DBW4topT6adDEvSkHAyTKurDbj9GNoPqch8XW7hBK1b4/header.png?key=1047df",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DBW4topT6adDEvSkHAyTKurDbj9GNoPqch8XW7hBK1b4?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.theprizesol.com/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/thePrizeonSOL"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/theprizesol"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Johnny Suede",
+    "symbol": "SUEDE",
+    "address": "2nCeHpECQvnMfzjU5fDMAKws1vBxMzxvWr6qqLpApump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.007862,
+    "market_cap": 7862002.0,
+    "volume_24h": 161916.55,
+    "liquidity": 298509.81,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/81btnebmhfzdvmhfkhhqkanewggptnbmj1fezsbujtkg",
+      "pairAddress": "81BTnebmHFZdVMhFKHhQKAnEwgGPTNbMj1fezsbUjtkG",
+      "baseToken": {
+        "address": "2nCeHpECQvnMfzjU5fDMAKws1vBxMzxvWr6qqLpApump",
+        "name": "Johnny Suede",
+        "symbol": "SUEDE"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00005628",
+      "priceUsd": "0.007862",
+      "txns": {
+        "m5": {
+          "buys": 6,
+          "sells": 7
+        },
+        "h1": {
+          "buys": 76,
+          "sells": 84
+        },
+        "h6": {
+          "buys": 447,
+          "sells": 521
+        },
+        "h24": {
+          "buys": 2119,
+          "sells": 2437
+        }
+      },
+      "volume": {
+        "h24": 161916.55,
+        "h6": 25999.44,
+        "h1": 3352.34,
+        "m5": 237.86
+      },
+      "priceChange": {
+        "m5": 0.11,
+        "h1": 2.01,
+        "h6": 2.82,
+        "h24": 4.18
+      },
+      "liquidity": {
+        "usd": 298509.81,
+        "base": 18961780,
+        "quote": 1069.7388
+      },
+      "fdv": 7862002,
+      "marketCap": 7862002,
+      "pairCreatedAt": 1733073924000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/2nCeHpECQvnMfzjU5fDMAKws1vBxMzxvWr6qqLpApump.png?key=6b2b60",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/2nCeHpECQvnMfzjU5fDMAKws1vBxMzxvWr6qqLpApump/header.png?key=6b2b60",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2nCeHpECQvnMfzjU5fDMAKws1vBxMzxvWr6qqLpApump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://linktree.com/suedeai"
+          },
+          {
+            "label": "Informational",
+            "url": "https://SuedeAI.org"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/aisuede"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/SUEDEAI"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana Spaces",
+    "symbol": "STORE",
+    "address": "FLJYGHpCCcfYUdzhcfHSeSd2peb5SMajNWaCsRnhpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.002062,
+    "market_cap": 2006961.0,
+    "volume_24h": 26246.32,
+    "liquidity": 188462.32,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/3rzcrvdu4osdjkdmhcykqhu5ef8f8lsy9bdgham8rmva",
+      "pairAddress": "3RZcRvdU4osDJKDmhCyKqhU5eF8F8Lsy9BDghAM8RmvA",
+      "baseToken": {
+        "address": "FLJYGHpCCcfYUdzhcfHSeSd2peb5SMajNWaCsRnhpump",
+        "name": "Solana Spaces",
+        "symbol": "STORE"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00001476",
+      "priceUsd": "0.002062",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 8,
+          "sells": 7
+        },
+        "h6": {
+          "buys": 53,
+          "sells": 29
+        },
+        "h24": {
+          "buys": 170,
+          "sells": 64
+        }
+      },
+      "volume": {
+        "h24": 26246.32,
+        "h6": 13431.19,
+        "h1": 3027.42,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": 5.08,
+        "h6": 2.93,
+        "h24": 3.85
+      },
+      "liquidity": {
+        "usd": 188462.32,
+        "base": 45628028,
+        "quote": 675.4595
+      },
+      "fdv": 2006961,
+      "marketCap": 2006961,
+      "pairCreatedAt": 1737656443000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/FLJYGHpCCcfYUdzhcfHSeSd2peb5SMajNWaCsRnhpump.png?key=751fae",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/FLJYGHpCCcfYUdzhcfHSeSd2peb5SMajNWaCsRnhpump/header.png?key=751fae",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/FLJYGHpCCcfYUdzhcfHSeSd2peb5SMajNWaCsRnhpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://solanaspaces.com"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/solanaspaces"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Meta's New Next-Gen AIv",
+    "symbol": "LLAMA4",
+    "address": "6Nx39faxjVoXuFFjGNJNxEwg3AUkhGS7fKk9QEDxpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0001754,
+    "market_cap": 175392.0,
+    "volume_24h": 10683.92,
+    "liquidity": 49165.24,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/n2hyqvi5fvqqjptxeykunqzjbvcznnxvwdqm1ok9q91",
+      "pairAddress": "N2hyqVi5FvqqjPTxEYKUNqzjBVczNNxVWDQm1oK9Q91",
+      "baseToken": {
+        "address": "6Nx39faxjVoXuFFjGNJNxEwg3AUkhGS7fKk9QEDxpump",
+        "name": "Meta's New Next-Gen AIv",
+        "symbol": "LLAMA4"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.000001254",
+      "priceUsd": "0.0001754",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 10,
+          "sells": 4
+        },
+        "h6": {
+          "buys": 25,
+          "sells": 16
+        },
+        "h24": {
+          "buys": 82,
+          "sells": 63
+        }
+      },
+      "volume": {
+        "h24": 10683.92,
+        "h6": 3460.96,
+        "h1": 1308.35,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": 9.1,
+        "h6": 14.05,
+        "h24": 31.32
+      },
+      "liquidity": {
+        "usd": 49165.24,
+        "base": 139995379,
+        "quote": 175.9731
+      },
+      "fdv": 175392,
+      "marketCap": 175392,
+      "pairCreatedAt": 1738085404000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/6Nx39faxjVoXuFFjGNJNxEwg3AUkhGS7fKk9QEDxpump.png?key=3f2c48",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/6Nx39faxjVoXuFFjGNJNxEwg3AUkhGS7fKk9QEDxpump/header.png?key=3f2c48",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/6Nx39faxjVoXuFFjGNJNxEwg3AUkhGS7fKk9QEDxpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "http://llama4cto.com"
+          },
+          {
+            "label": "Docs",
+            "url": "https://www.llama.com/docs/overview/"
+          },
+          {
+            "label": "Mark Zuckerberg",
+            "url": "https://www.instagram.com/p/DDPm9gqv2cW/?hl=bg"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/Llama4__"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/llama4cto"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Me Gusta",
+    "symbol": "MEGUSTA",
+    "address": "GMJwimJ3xmXV7fgaKE9Pquyu9XqEGE9bCE1y9sApump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 7.474e-06,
+    "market_cap": 7475.0,
+    "volume_24h": 147250.22,
+    "liquidity": 8707.24,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/72qhnewryw4ukqjppghuaqcrblbmojfr7ptvsjruglbw",
+      "pairAddress": "72qHnEwryW4ukqjPpgHuaqCrbLbMoJfR7pTVsjrUGLbW",
+      "baseToken": {
+        "address": "GMJwimJ3xmXV7fgaKE9Pquyu9XqEGE9bCE1y9sApump",
+        "name": "Me Gusta",
+        "symbol": "MEGUSTA"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000005353",
+      "priceUsd": "0.000007474",
+      "txns": {
+        "m5": {
+          "buys": 5,
+          "sells": 3
+        },
+        "h1": {
+          "buys": 48,
+          "sells": 39
+        },
+        "h6": {
+          "buys": 3730,
+          "sells": 3875
+        },
+        "h24": {
+          "buys": 3730,
+          "sells": 3875
+        }
+      },
+      "volume": {
+        "h24": 147250.22,
+        "h6": 147250.22,
+        "h1": 5326.27,
+        "m5": 619.14
+      },
+      "priceChange": {
+        "m5": 11.92,
+        "h1": 58.04,
+        "h6": -87.68,
+        "h24": -87.68
+      },
+      "liquidity": {
+        "usd": 8707.24,
+        "base": 574263044,
+        "quote": 31.6179
+      },
+      "fdv": 7475,
+      "marketCap": 7475,
+      "pairCreatedAt": 1745233071000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/GMJwimJ3xmXV7fgaKE9Pquyu9XqEGE9bCE1y9sApump.png?key=3d8f7d",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/GMJwimJ3xmXV7fgaKE9Pquyu9XqEGE9bCE1y9sApump/header.png?key=3d8f7d",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/GMJwimJ3xmXV7fgaKE9Pquyu9XqEGE9bCE1y9sApump?timestamp=1745247600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/i/communities/1914242659239047233"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/megustanews"
+          }
+        ]
+      },
+      "boosts": {
+        "active": 30
+      }
+    }
+  },
+  {
+    "name": "New Doge ",
+    "symbol": "GNOCCHI",
+    "address": "HHcsLmPyZoVpHP6pVNyBf2vzxpeMkxgaZw9NJZyWpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0001693,
+    "market_cap": 169291.0,
+    "volume_24h": 4050.99,
+    "liquidity": 64624.31,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/2rspwqskc7p5nnzgts7w24phfbxvty9futxjzcrsrtpx",
+      "pairAddress": "2rspwqSkc7p5nnzGts7W24phFBXvtY9FUtXJZCRSrtPX",
+      "baseToken": {
+        "address": "HHcsLmPyZoVpHP6pVNyBf2vzxpeMkxgaZw9NJZyWpump",
+        "name": "New Doge ",
+        "symbol": "GNOCCHI"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.000001212",
+      "priceUsd": "0.0001693",
+      "txns": {
+        "m5": {
+          "buys": 3,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 4,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 4,
+          "sells": 8
+        },
+        "h24": {
+          "buys": 28,
+          "sells": 30
+        }
+      },
+      "volume": {
+        "h24": 4050.99,
+        "h6": 365.17,
+        "h1": 100.5,
+        "m5": 24.08
+      },
+      "priceChange": {
+        "m5": 0.91,
+        "h1": 2.18,
+        "h6": -1.66,
+        "h24": -4.4
+      },
+      "liquidity": {
+        "usd": 64624.31,
+        "base": 191033928,
+        "quote": 231.05607
+      },
+      "fdv": 169291,
+      "marketCap": 169291,
+      "pairCreatedAt": 1738988309000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/HHcsLmPyZoVpHP6pVNyBf2vzxpeMkxgaZw9NJZyWpump.png?key=c6246e",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/HHcsLmPyZoVpHP6pVNyBf2vzxpeMkxgaZw9NJZyWpump/header.png?key=c6246e",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HHcsLmPyZoVpHP6pVNyBf2vzxpeMkxgaZw9NJZyWpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://gnocchimeme.com/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/GnocchiCTO"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/GnocchiSOL"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Official Strategic Solana Res",
+    "symbol": "SSR",
+    "address": "7d5uLATMiAoRC1n9yNc7VCrhx44H6bjEzDx7Gxuhpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0004174,
+    "market_cap": 417369.0,
+    "volume_24h": 11775.92,
+    "liquidity": 112811.38,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/7hk7msb6oet1ww7brufqjbz5kdpo62yk4sjqtgqdt77p",
+      "pairAddress": "7Hk7MSB6oeT1ww7brufQjBZ5KDpo62YK4sJqtgQdt77p",
+      "baseToken": {
+        "address": "7d5uLATMiAoRC1n9yNc7VCrhx44H6bjEzDx7Gxuhpump",
+        "name": "Official Strategic Solana Res",
+        "symbol": "SSR"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.000002989",
+      "priceUsd": "0.0004174",
+      "txns": {
+        "m5": {
+          "buys": 7,
+          "sells": 7
+        },
+        "h1": {
+          "buys": 84,
+          "sells": 86
+        },
+        "h6": {
+          "buys": 510,
+          "sells": 514
+        },
+        "h24": {
+          "buys": 2037,
+          "sells": 2040
+        }
+      },
+      "volume": {
+        "h24": 11775.92,
+        "h6": 3379.38,
+        "h1": 983.49,
+        "m5": 38.45
+      },
+      "priceChange": {
+        "m5": 0.13,
+        "h1": 0.62,
+        "h6": -2.78,
+        "h24": 0.05
+      },
+      "liquidity": {
+        "usd": 112811.38,
+        "base": 135294297,
+        "quote": 403.4718
+      },
+      "fdv": 417369,
+      "marketCap": 417369,
+      "pairCreatedAt": 1737279748000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7d5uLATMiAoRC1n9yNc7VCrhx44H6bjEzDx7Gxuhpump.png?key=800454",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7d5uLATMiAoRC1n9yNc7VCrhx44H6bjEzDx7Gxuhpump/header.png?key=800454",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7d5uLATMiAoRC1n9yNc7VCrhx44H6bjEzDx7Gxuhpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://strategic-solana-reserve.com/"
+          },
+          {
+            "label": "Dev x account",
+            "url": "http://www.x.com/enigmafund"
+          },
+          {
+            "label": "Trade on GATE",
+            "url": "https://www.gate.io/pilot/solana/official-strategic-solana-res-ssr"
+          },
+          {
+            "label": "EARN $SSR",
+            "url": "https://zealy.io/cw/strategicsolanareserve"
+          },
+          {
+            "label": "CoinGecko",
+            "url": "https://www.coingecko.com/en/coins/strategic-solana-reserve "
+          },
+          {
+            "label": "Everything $SSR",
+            "url": "https://linktr.ee/StrategicSolanaReserve"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/OfficialSolanaR"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/Strategic_Solana_Reserve"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "XRP on Solana",
+    "symbol": "XRP",
+    "address": "AZZyEKLE288XgF795nkktMC9poBgsq93mkcZQxRrpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.0001107,
+    "market_cap": 110657.0,
+    "volume_24h": 532.72,
+    "liquidity": 59366.99,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/5iktvxj3dckq8huws7nxzqjzwkhigwy8josg3rguxk5g",
+      "pairAddress": "5iKtVxj3dCkQ8hUws7NxZQjZWkHigWY8JoSg3Rguxk5g",
+      "baseToken": {
+        "address": "AZZyEKLE288XgF795nkktMC9poBgsq93mkcZQxRrpump",
+        "name": "XRP on Solana",
+        "symbol": "XRP"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000008058",
+      "priceUsd": "0.0001107",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 6
+        },
+        "h24": {
+          "buys": 8,
+          "sells": 19
+        }
+      },
+      "volume": {
+        "h24": 532.72,
+        "h6": 89.82,
+        "h1": 0.09,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": -0.44,
+        "h6": -3.03,
+        "h24": 0.59
+      },
+      "liquidity": {
+        "usd": 59366.99,
+        "base": 267597482,
+        "quote": 216.1812
+      },
+      "fdv": 110657,
+      "marketCap": 110657,
+      "pairCreatedAt": 1732996079000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/AZZyEKLE288XgF795nkktMC9poBgsq93mkcZQxRrpump.png?key=dbddbd",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/AZZyEKLE288XgF795nkktMC9poBgsq93mkcZQxRrpump/header.png?key=dbddbd",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/AZZyEKLE288XgF795nkktMC9poBgsq93mkcZQxRrpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://xrpinsol.xyz/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/xrpinsol"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/xrpinsol"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana ID",
+    "symbol": "SOLID",
+    "address": "SoLiDMWBct5TurG1LNcocemBK7QmTn4P33GSrRrcd2n",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 0.003272,
+    "market_cap": 3272346.0,
+    "volume_24h": 1864.21,
+    "liquidity": 118692.62,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/4vlwqsgwf5wcc7pg9huct3domqzhyvony5gvcbhducwv",
+      "pairAddress": "4VLWQsgWF5WcC7pG9huCT3domqzhYVonY5GvcbHduCWv",
+      "labels": [
+        "CPMM"
+      ],
+      "baseToken": {
+        "address": "SoLiDMWBct5TurG1LNcocemBK7QmTn4P33GSrRrcd2n",
+        "name": "Solana ID",
+        "symbol": "SOLID"
+      },
+      "quoteToken": {
+        "address": "3dQTr7ror2QPKQ3GbBCokJUmjErGg8kTJzdnYjNfvi3Z",
+        "name": "SwissBorg Token",
+        "symbol": "BORG"
+      },
+      "priceNative": "0.01530",
+      "priceUsd": "0.003272",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h6": {
+          "buys": 15,
+          "sells": 25
+        },
+        "h24": {
+          "buys": 22,
+          "sells": 67
+        }
+      },
+      "volume": {
+        "h24": 1864.21,
+        "h6": 1309.45,
+        "h1": 9.81,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": 0.97,
+        "h6": 3.34,
+        "h24": 6.51
+      },
+      "liquidity": {
+        "usd": 118692.62,
+        "base": 18135697,
+        "quote": 277489
+      },
+      "fdv": 3272346,
+      "marketCap": 1363678,
+      "pairCreatedAt": 1734632409000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/SoLiDMWBct5TurG1LNcocemBK7QmTn4P33GSrRrcd2n.png?key=3085b6",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/SoLiDMWBct5TurG1LNcocemBK7QmTn4P33GSrRrcd2n/header.png?key=3085b6",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/SoLiDMWBct5TurG1LNcocemBK7QmTn4P33GSrRrcd2n?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.solana.id/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/solanaidentity"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/solanaidofficial"
+          },
+          {
+            "type": "discord",
+            "url": "https://discord.gg/MrBjuQy53Q"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "New Vatican Holy Father",
+    "symbol": "PIETRO",
+    "address": "GiZ2rqvsXKVyKZ4EVywRq2nGT3NbXNRn1fmWC4Kcpump",
+    "creation_time": 1745074870.6551242,
+    "age_hours": 48,
+    "price": 3.607e-05,
+    "market_cap": 34285.0,
+    "volume_24h": 247743.08,
+    "liquidity": 20219.69,
+    "discovery_time": 1745247670.6551242,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/grdz3w8w9au1hybjpn21wma8tuhvhur2zdqqgdslw4sy",
+      "pairAddress": "GRdZ3W8W9Au1hYbjPN21WmA8TuHVHUR2zdqqGdSLW4sy",
+      "baseToken": {
+        "address": "GiZ2rqvsXKVyKZ4EVywRq2nGT3NbXNRn1fmWC4Kcpump",
+        "name": "New Vatican Holy Father",
+        "symbol": "PIETRO"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000002582",
+      "priceUsd": "0.00003607",
+      "txns": {
+        "m5": {
+          "buys": 5,
+          "sells": 5
+        },
+        "h1": {
+          "buys": 42,
+          "sells": 52
+        },
+        "h6": {
+          "buys": 538,
+          "sells": 512
+        },
+        "h24": {
+          "buys": 1250,
+          "sells": 1180
+        }
+      },
+      "volume": {
+        "h24": 247743.08,
+        "h6": 98639.97,
+        "h1": 11226.77,
+        "m5": 3248.94
+      },
+      "priceChange": {
+        "m5": 5.52,
+        "h1": -32.02,
+        "h6": -14.46,
+        "h24": 432
+      },
+      "liquidity": {
+        "usd": 20219.69,
+        "base": 294649140,
+        "quote": 68.6571
+      },
+      "fdv": 34285,
+      "marketCap": 34285,
+      "pairCreatedAt": 1737049347000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/GiZ2rqvsXKVyKZ4EVywRq2nGT3NbXNRn1fmWC4Kcpump.png?key=dfee3a",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/GiZ2rqvsXKVyKZ4EVywRq2nGT3NbXNRn1fmWC4Kcpump/header.png?key=dfee3a",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/GiZ2rqvsXKVyKZ4EVywRq2nGT3NbXNRn1fmWC4Kcpump?timestamp=1745247600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://en.wikipedia.org/wiki/Pietro_Parolin"
+          }
+        ],
+        "socials": []
+      }
+    }
   }
 ]
