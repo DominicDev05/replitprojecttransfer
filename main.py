@@ -3,6 +3,7 @@ import json
 import time
 import random
 import logging
+import signal
 from datetime import datetime
 from flask import Flask, render_template, jsonify
 
@@ -49,13 +50,20 @@ def check_pipeline_status():
     if os.path.exists("pipeline.pid"):
         try:
             with open("pipeline.pid", "r") as f:
-                pid = int(f.read().strip())
+                pid_str = f.read().strip()
+                if not pid_str:
+                    return False
+                pid = int(pid_str)
             
             # Check if process with this PID exists
-            os.kill(pid, 0)  # This will raise an exception if process doesn't exist
-            return True
-        except (ProcessLookupError, ValueError, FileNotFoundError, PermissionError):
-            # Process not running or other error
+            try:
+                os.kill(pid, 0)  # This will raise an exception if process doesn't exist
+                return True
+            except OSError:
+                # Process not running
+                return False
+        except (ValueError, FileNotFoundError):
+            # Process ID invalid or file issues
             return False
     return False
 
