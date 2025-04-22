@@ -1,15 +1,15 @@
 {
-  "total_discovered": 44,
-  "total_filtered": 14,
+  "total_discovered": 45,
+  "total_filtered": 15,
   "total_security_verified": 3,
   "total_social_verified": 2,
   "api_success_counts": {
     "birdeye": {
       "success": 1,
-      "failure": 9
+      "failure": 10
     },
     "dexscreener": {
-      "success": 9,
+      "success": 10,
       "failure": 1
     },
     "jupiter": {
@@ -18,11 +18,11 @@
     },
     "solscan": {
       "success": 1,
-      "failure": 7
+      "failure": 8
     }
   },
-  "run_count": 10,
+  "run_count": 11,
   "start_time": 1745026794.921819,
-  "last_updated": 1745346276.64698,
-  "uptime_seconds": 319481.725161314
+  "last_updated": 1745352802.4168532,
+  "uptime_seconds": 326007.49503445625
 }

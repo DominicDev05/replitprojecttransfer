@@ -66,7 +66,7 @@ def start_pipeline():
         # Start the pipeline
         logger.info("Starting pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "real_pipeline.py"],
+            ["python", "run_discovery_pipeline.py"],
             stdout=open("pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )

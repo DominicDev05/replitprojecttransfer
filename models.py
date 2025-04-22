@@ -1,121 +1,86 @@
 """
-Database models for the Solana token discovery system
+Database Models for the Memecoin Signal Bot
+
+This module defines the database models used to store token data, signals, and pipeline metrics.
 """
 
 from datetime import datetime
-from app import db
+from main import db
 
 class Token(db.Model):
-    """
-    Token model representing a discovered Solana token
-    """
+    """Token model for storing discovered tokens"""
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(200), nullable=True)
-    symbol = db.Column(db.String(50), nullable=True)
-    address = db.Column(db.String(200), unique=True, nullable=False)
-    price_usd = db.Column(db.Float, nullable=True)
+    address = db.Column(db.String(64), unique=True, nullable=False)
+    name = db.Column(db.String(128), nullable=True)
+    symbol = db.Column(db.String(32), nullable=True)
+    creation_time = db.Column(db.DateTime, nullable=True)
+    discovery_time = db.Column(db.DateTime, default=datetime.utcnow)
     market_cap = db.Column(db.Float, nullable=True)
-    liquidity_usd = db.Column(db.Float, nullable=True)
+    liquidity = db.Column(db.Float, nullable=True)
+    price = db.Column(db.Float, nullable=True)
     volume_24h = db.Column(db.Float, nullable=True)
-    price_change_24h = db.Column(db.Float, nullable=True)
-    created_at = db.Column(db.DateTime, nullable=True)
-    discovery_time = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-    discovery_source = db.Column(db.String(100), nullable=True)
+    holders = db.Column(db.Integer, nullable=True)
+    creator_address = db.Column(db.String(64), nullable=True)
+    security_score = db.Column(db.Integer, nullable=True)
+    social_score = db.Column(db.Integer, nullable=True)
+    risk_level = db.Column(db.Integer, nullable=True)
+    is_filtered = db.Column(db.Boolean, default=False)
+    is_security_verified = db.Column(db.Boolean, default=False)
+    is_social_verified = db.Column(db.Boolean, default=False)
+    has_buy_signal = db.Column(db.Boolean, default=False)
+    has_sell_signal = db.Column(db.Boolean, default=False)
+    has_take_profit_signal = db.Column(db.Boolean, default=False)
+    confidence_score = db.Column(db.Integer, nullable=True)
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    
-    # Security and verification metrics
-    verified = db.Column(db.Boolean, default=False)
-    security_score = db.Column(db.Integer, nullable=True)  # 0-100
-    social_score = db.Column(db.Integer, nullable=True)    # 0-100
-    liquidity_locked = db.Column(db.Boolean, nullable=True)
-    mint_disabled = db.Column(db.Boolean, nullable=True)
-    
-    # Trading signals status
-    signal_status = db.Column(db.String(50), default="discovered")  # discovered, verified, buy, take_profit, sell
-    confidence_score = db.Column(db.Integer, nullable=True)  # 0-100
-    risk_level = db.Column(db.Integer, nullable=True)  # 1-5
-    price_target_min = db.Column(db.Float, nullable=True)
-    price_target_max = db.Column(db.Float, nullable=True)
-    signal_time = db.Column(db.DateTime, nullable=True)
-    
-    # JSON fields for complex data
-    metrics_data = db.Column(db.JSON, nullable=True)  # Detailed metrics
-    security_data = db.Column(db.JSON, nullable=True)  # Detailed security data
-    social_data = db.Column(db.JSON, nullable=True)  # Social metrics
-    
-    def __repr__(self):
-        return f"<Token {self.symbol} ({self.address[:10]}...)>"
-    
-    def to_dict(self):
-        """Convert token to dictionary for API responses"""
-        return {
-            'id': self.id,
-            'name': self.name,
-            'symbol': self.symbol,
-            'address': self.address,
-            'price_usd': self.price_usd,
-            'market_cap': self.market_cap,
-            'liquidity_usd': self.liquidity_usd,
-            'volume_24h': self.volume_24h,
-            'price_change_24h': self.price_change_24h,
-            'discovery_time': self.discovery_time.isoformat() if self.discovery_time else None,
-            'discovery_source': self.discovery_source,
-            'security_score': self.security_score,
-            'social_score': self.social_score,
-            'signal_status': self.signal_status,
-            'confidence_score': self.confidence_score,
-            'risk_level': self.risk_level
-        }
 
-class TradingSignal(db.Model):
-    """
-    Trading signal model representing buy/sell/take_profit signals for tracked tokens
-    """
+    def __repr__(self):
+        return f"<Token {self.symbol} ({self.address[:8]}...)>"
+
+class Signal(db.Model):
+    """Signal model for storing buy/sell/take profit signals"""
     id = db.Column(db.Integer, primary_key=True)
     token_id = db.Column(db.Integer, db.ForeignKey('token.id'), nullable=False)
     token = db.relationship('Token', backref=db.backref('signals', lazy=True))
-    
-    signal_type = db.Column(db.String(50), nullable=False)  # buy, take_profit, sell
-    price_usd = db.Column(db.Float, nullable=True)
-    market_cap = db.Column(db.Float, nullable=True)
-    confidence_score = db.Column(db.Integer, nullable=True)  # 0-100
-    reason = db.Column(db.String(255), nullable=True)
-    metrics_data = db.Column(db.JSON, nullable=True)  # Detailed metrics at signal time
-    
+    signal_type = db.Column(db.String(16), nullable=False)  # BUY, SELL, TAKE_PROFIT
+    confidence = db.Column(db.Integer, nullable=True)
+    price_at_signal = db.Column(db.Float, nullable=True)
+    market_cap_at_signal = db.Column(db.Float, nullable=True)
+    volume_at_signal = db.Column(db.Float, nullable=True)
+    risk_level = db.Column(db.Integer, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    sent = db.Column(db.Boolean, default=False)
+    sent_to_telegram = db.Column(db.Boolean, default=False)
+    message_id = db.Column(db.Integer, nullable=True)  # Telegram message ID if sent
+
+    def __repr__(self):
+        return f"<Signal {self.signal_type} for {self.token.symbol} @ {self.price_at_signal}>"
+
+class PipelineMetric(db.Model):
+    """Pipeline metrics for tracking performance"""
+    id = db.Column(db.Integer, primary_key=True)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    tokens_discovered = db.Column(db.Integer, default=0)
+    tokens_filtered = db.Column(db.Integer, default=0)
+    tokens_security_verified = db.Column(db.Integer, default=0)
+    tokens_social_verified = db.Column(db.Integer, default=0)
+    signals_generated = db.Column(db.Integer, default=0)
+    api_errors = db.Column(db.Integer, default=0)
+    api_fallbacks_used = db.Column(db.Integer, default=0)
+    birdeye_status = db.Column(db.String(16), default="unknown")
+    dexscreener_status = db.Column(db.String(16), default="unknown")
+    jupiter_status = db.Column(db.String(16), default="unknown")
+    pipeline_iteration = db.Column(db.Integer, default=0)
     
     def __repr__(self):
-        return f"<TradingSignal {self.signal_type} for {self.token_id} at {self.created_at}>"
-    
-    def to_dict(self):
-        """Convert signal to dictionary for API responses"""
-        return {
-            'id': self.id,
-            'token_id': self.token_id,
-            'token_symbol': self.token.symbol if self.token else None,
-            'token_address': self.token.address if self.token else None,
-            'signal_type': self.signal_type,
-            'price_usd': self.price_usd,
-            'market_cap': self.market_cap,
-            'confidence_score': self.confidence_score,
-            'reason': self.reason,
-            'created_at': self.created_at.isoformat() if self.created_at else None,
-            'sent': self.sent
-        }
+        return f"<PipelineMetric {self.timestamp} - {self.tokens_discovered} discovered>"
 
-class DiscoveryRun(db.Model):
-    """
-    Record of token discovery pipeline runs
-    """
+class ApiHealthLog(db.Model):
+    """API health log for monitoring API status"""
     id = db.Column(db.Integer, primary_key=True)
-    source = db.Column(db.String(100), nullable=False)  # birdeye, dexscreener, jupiter, etc.
-    tokens_found = db.Column(db.Integer, default=0)
-    tokens_saved = db.Column(db.Integer, default=0)  # Tokens that passed filtering
-    start_time = db.Column(db.DateTime, default=datetime.utcnow)
-    end_time = db.Column(db.DateTime, nullable=True)
-    status = db.Column(db.String(50), default="running")  # running, completed, failed
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    api_name = db.Column(db.String(32), nullable=False)
+    status = db.Column(db.String(16), nullable=False)  # healthy, degraded, down
+    response_time_ms = db.Column(db.Integer, nullable=True)
     error_message = db.Column(db.Text, nullable=True)
     
     def __repr__(self):
-        return f"<DiscoveryRun {self.source} at {self.start_time}>"
+        return f"<ApiHealthLog {self.api_name} ({self.status}) @ {self.timestamp}>"

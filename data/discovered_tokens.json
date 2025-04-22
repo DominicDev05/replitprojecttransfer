@@ -3150,5 +3150,86 @@
         ]
       }
     }
+  },
+  {
+    "name": "New Slang",
+    "symbol": "SLANG",
+    "address": "685S6486PRpGPZLmLwi7bQ623p56CDSgg7tvm9FVpump",
+    "creation_time": 1745180002.3252096,
+    "age_hours": 48,
+    "price": 5.814e-05,
+    "market_cap": 58141.0,
+    "volume_24h": 346623.93,
+    "liquidity": 24969.49,
+    "discovery_time": 1745352802.3252096,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/j3b65tfsaxfpbc3q34t7tvdiqmotm6a159dofmvhk9vp",
+      "pairAddress": "J3b65tFSAxFpbC3q34t7TvdiqMoTM6A159dofMvhK9Vp",
+      "baseToken": {
+        "address": "685S6486PRpGPZLmLwi7bQ623p56CDSgg7tvm9FVpump",
+        "name": "New Slang",
+        "symbol": "SLANG"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000004042",
+      "priceUsd": "0.00005814",
+      "txns": {
+        "m5": {
+          "buys": 18,
+          "sells": 17
+        },
+        "h1": {
+          "buys": 624,
+          "sells": 641
+        },
+        "h6": {
+          "buys": 2780,
+          "sells": 2718
+        },
+        "h24": {
+          "buys": 2780,
+          "sells": 2718
+        }
+      },
+      "volume": {
+        "h24": 346623.93,
+        "h6": 346623.93,
+        "h1": 130247.98,
+        "m5": 3061.79
+      },
+      "priceChange": {
+        "m5": 27.71,
+        "h1": -20.44,
+        "h6": -3.6,
+        "h24": -3.6
+      },
+      "liquidity": {
+        "usd": 24969.49,
+        "base": 211266055,
+        "quote": 88.2071
+      },
+      "fdv": 58141,
+      "marketCap": 58141,
+      "pairCreatedAt": 1745347611000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/685S6486PRpGPZLmLwi7bQ623p56CDSgg7tvm9FVpump.png?key=5a65f0",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/685S6486PRpGPZLmLwi7bQ623p56CDSgg7tvm9FVpump/header.png?key=5a65f0",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/685S6486PRpGPZLmLwi7bQ623p56CDSgg7tvm9FVpump?timestamp=1745352900000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.tiktok.com/search?q=new%20slang"
+          }
+        ],
+        "socials": []
+      }
+    }
   }
 ]
