@@ -2462,5 +2462,545 @@
         "socials": []
       }
     }
+  },
+  {
+    "name": "Solana News Network",
+    "symbol": "SNN",
+    "address": "DUQEQS8TYPAT1D2vgtNdFMhe4FaSQv4m27efiRF3pump",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 3.235e-06,
+    "market_cap": 3008.0,
+    "volume_24h": 136.36,
+    "liquidity": 5837.46,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/5bhcturxskk6b6wehh2wpwufzvgkks6pp9r6fkenpung",
+      "pairAddress": "5BHCtURXSkk6b6wEHH2WpwufZVgkkS6pP9R6fkENPUng",
+      "baseToken": {
+        "address": "DUQEQS8TYPAT1D2vgtNdFMhe4FaSQv4m27efiRF3pump",
+        "name": "Solana News Network",
+        "symbol": "SNN"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000002364",
+      "priceUsd": "0.000003235",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 1,
+          "sells": 1
+        }
+      },
+      "volume": {
+        "h24": 136.36,
+        "h6": 0,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h24": -0.33
+      },
+      "liquidity": {
+        "usd": 5837.46,
+        "base": 911496981,
+        "quote": 21.1118
+      },
+      "fdv": 3008,
+      "marketCap": 3008,
+      "pairCreatedAt": 1718325247000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DUQEQS8TYPAT1D2vgtNdFMhe4FaSQv4m27efiRF3pump.png?key=610113",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DUQEQS8TYPAT1D2vgtNdFMhe4FaSQv4m27efiRF3pump/header.png?key=610113",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DUQEQS8TYPAT1D2vgtNdFMhe4FaSQv4m27efiRF3pump?timestamp=1745313600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://snn.lol/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/SNN_LOL"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/+aZdlxra_o8Q1MGYx"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Solana News Network",
+    "symbol": "SNN",
+    "address": "7pYLGJDjcpx7TQ4J2z6BggRsu96PrAceZcUQACdEpump",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 2.533e-06,
+    "market_cap": 2482.0,
+    "volume_24h": 136.38,
+    "liquidity": 4814.69,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/djnng3ijx1kunohplurtnrffba7jnek5brgcz1r3qtvj",
+      "pairAddress": "DjNnG3ijX1KUnohPLURTnRffBA7Jnek5bRGCz1r3qTvJ",
+      "baseToken": {
+        "address": "7pYLGJDjcpx7TQ4J2z6BggRsu96PrAceZcUQACdEpump",
+        "name": "Solana News Network",
+        "symbol": "SNN"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000001852",
+      "priceUsd": "0.000002533",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 1,
+          "sells": 1
+        }
+      },
+      "volume": {
+        "h24": 136.38,
+        "h6": 0,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h24": -0.35
+      },
+      "liquidity": {
+        "usd": 4814.69,
+        "base": 962330389,
+        "quote": 17.3692
+      },
+      "fdv": 2482,
+      "marketCap": 2482,
+      "pairCreatedAt": 1719540453000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7pYLGJDjcpx7TQ4J2z6BggRsu96PrAceZcUQACdEpump.png?key=6c4952",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7pYLGJDjcpx7TQ4J2z6BggRsu96PrAceZcUQACdEpump/header.png?key=6c4952",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7pYLGJDjcpx7TQ4J2z6BggRsu96PrAceZcUQACdEpump?timestamp=1745313600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://solnewsnetwork.com/"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/TheOfficialSNN"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/TheSolanaNewsNetwork"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "New Solana Cat",
+    "symbol": "Adalet",
+    "address": "CPcWeSvSzyMDvyDMBckyM37LxXmivC34gF6MwZvz8kuN",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 0.0009293,
+    "market_cap": 928393.0,
+    "volume_24h": 2939.35,
+    "liquidity": 45629.86,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "fluxbeam",
+      "url": "https://dexscreener.com/solana/emapwbqdeqql5m2fscvc1fty7pwpnyk3mjajvptnbkvx",
+      "pairAddress": "EMApwBqDEQqL5m2FscvC1FtY7PWpNYk3MJAJVpTnBKvX",
+      "baseToken": {
+        "address": "CPcWeSvSzyMDvyDMBckyM37LxXmivC34gF6MwZvz8kuN",
+        "name": "New Solana Cat",
+        "symbol": "Adalet"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.000006715",
+      "priceUsd": "0.0009293",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 11,
+          "sells": 0
+        }
+      },
+      "volume": {
+        "h24": 2939.35,
+        "h6": 0,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h24": 222
+      },
+      "liquidity": {
+        "usd": 45629.86,
+        "base": 44444078,
+        "quote": 31.25
+      },
+      "fdv": 928393,
+      "marketCap": 928393,
+      "pairCreatedAt": 1745249905000
+    }
+  },
+  {
+    "name": "New Solana Cat",
+    "symbol": "Adalet",
+    "address": "EzyC9Y4qcFbgXheDnKCvRyWgspXfMxA578nD9w2Upump",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 3.217e-06,
+    "market_cap": 3217.0,
+    "volume_24h": 254504.89,
+    "liquidity": 5758.1,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/fclpp5dpkpx5pepabw4pjilycgvrwlmkksyntrghznf1",
+      "pairAddress": "FCLPp5DpkpX5PEPABW4PJiLYCgvRwLMKkSyNTrghZnf1",
+      "baseToken": {
+        "address": "EzyC9Y4qcFbgXheDnKCvRyWgspXfMxA578nD9w2Upump",
+        "name": "New Solana Cat",
+        "symbol": "Adalet"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000002319",
+      "priceUsd": "0.000003217",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 1409,
+          "sells": 1567
+        }
+      },
+      "volume": {
+        "h24": 254504.89,
+        "h6": 0,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h24": -94.43
+      },
+      "liquidity": {
+        "usd": 5758.1,
+        "base": 894382152,
+        "quote": 20.769
+      },
+      "fdv": 3217,
+      "marketCap": 3217,
+      "pairCreatedAt": 1745249918000
+    }
+  },
+  {
+    "name": "New Solana Cat",
+    "symbol": "Adalet",
+    "address": "BBZz1YExgHBQNZnoXMEciGFoYz64Fj8RbLZrwAVwBJN1",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 1.143e-11,
+    "market_cap": 0.0,
+    "volume_24h": 26.22,
+    "liquidity": 0.0,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/gp8fyejyrw2cnxseejzyjevdm5smyejjmmjnq4rxz1xb",
+      "pairAddress": "Gp8fyEjYRW2cnXsEejZyjEVdm5SMyEjJmmjnQ4RXz1xb",
+      "baseToken": {
+        "address": "BBZz1YExgHBQNZnoXMEciGFoYz64Fj8RbLZrwAVwBJN1",
+        "name": "New Solana Cat",
+        "symbol": "Adalet"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000000000008317",
+      "priceUsd": "0.00000000001143",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 13,
+          "sells": 2
+        }
+      },
+      "volume": {
+        "h24": 26.22,
+        "h6": 0,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {
+        "h24": -100
+      },
+      "liquidity": {
+        "usd": 0,
+        "base": 908605,
+        "quote": 7e-09
+      },
+      "pairCreatedAt": 1745250223000
+    }
+  },
+  {
+    "name": "The Next Pope",
+    "symbol": "NEWPOPE",
+    "address": "XtDogYrM7TfveLxQUvb4XatAE9LJSMiiWSFndvrpump",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 3.451e-06,
+    "market_cap": 3451.0,
+    "volume_24h": 1253799.03,
+    "liquidity": 6076.39,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/8us3bkja297nxc3rthvnusyehbpr57zkfnib9hchvu54",
+      "pairAddress": "8Us3bkjA297NxC3RtHvnUsyEhBPR57zKfNib9HCHvu54",
+      "baseToken": {
+        "address": "XtDogYrM7TfveLxQUvb4XatAE9LJSMiiWSFndvrpump",
+        "name": "The Next Pope",
+        "symbol": "NEWPOPE"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000002475",
+      "priceUsd": "0.000003451",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 8,
+          "sells": 4
+        },
+        "h6": {
+          "buys": 9,
+          "sells": 7
+        },
+        "h24": {
+          "buys": 3002,
+          "sells": 2053
+        }
+      },
+      "volume": {
+        "h24": 1253799.03,
+        "h6": 566,
+        "h1": 431.7,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": 16.81,
+        "h6": 7.29,
+        "h24": -97.4
+      },
+      "liquidity": {
+        "usd": 6076.39,
+        "base": 884878162,
+        "quote": 21.6699
+      },
+      "fdv": 3451,
+      "marketCap": 3451,
+      "pairCreatedAt": 1745252932000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/XtDogYrM7TfveLxQUvb4XatAE9LJSMiiWSFndvrpump.png?key=3b35e3",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/XtDogYrM7TfveLxQUvb4XatAE9LJSMiiWSFndvrpump/header.png?key=3b35e3",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/XtDogYrM7TfveLxQUvb4XatAE9LJSMiiWSFndvrpump?timestamp=1745313600000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/nypost/status/1914242842601435561?s=46"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/whonextpope"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "NEW COLOUR",
+    "symbol": "OLO",
+    "address": "Cqx6P2wKbuf9Q4u4d9cBc2kH8wJt4mKw24WfqWTdpump",
+    "creation_time": 1745140870.4126048,
+    "age_hours": 48,
+    "price": 4.188e-05,
+    "market_cap": 41878.0,
+    "volume_24h": 196479.65,
+    "liquidity": 23658.84,
+    "discovery_time": 1745313670.4126048,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/25ubtrbe69t3wcrqqakatpjwn45hp1bhtgz1qymuybnr",
+      "pairAddress": "25ubTrBe69t3WCRQqAkaTPJWn45hP1BhTgZ1qymuYBnR",
+      "baseToken": {
+        "address": "Cqx6P2wKbuf9Q4u4d9cBc2kH8wJt4mKw24WfqWTdpump",
+        "name": "NEW COLOUR",
+        "symbol": "OLO"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000003012",
+      "priceUsd": "0.00004188",
+      "txns": {
+        "m5": {
+          "buys": 7,
+          "sells": 3
+        },
+        "h1": {
+          "buys": 20,
+          "sells": 26
+        },
+        "h6": {
+          "buys": 186,
+          "sells": 193
+        },
+        "h24": {
+          "buys": 993,
+          "sells": 870
+        }
+      },
+      "volume": {
+        "h24": 196479.65,
+        "h6": 40077.62,
+        "h1": 3636.24,
+        "m5": 446.14
+      },
+      "priceChange": {
+        "m5": 6.17,
+        "h1": -5.28,
+        "h6": -63.61,
+        "h24": 223
+      },
+      "liquidity": {
+        "usd": 23658.84,
+        "base": 282554182,
+        "quote": 85.04346
+      },
+      "fdv": 41878,
+      "marketCap": 41878,
+      "pairCreatedAt": 1745024548000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/Cqx6P2wKbuf9Q4u4d9cBc2kH8wJt4mKw24WfqWTdpump.png?key=12e9ca",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/Cqx6P2wKbuf9Q4u4d9cBc2kH8wJt4mKw24WfqWTdpump/header.png?key=12e9ca",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/Cqx6P2wKbuf9Q4u4d9cBc2kH8wJt4mKw24WfqWTdpump?timestamp=1745313600000",
+        "websites": [
+          {
+            "label": "Website",
+            "url": "https://www.theguardian.com/science/2025/apr/18/scientists-claim-to-have-found-colour-no-one-has-seen-before"
+          }
+        ],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/i/communities/1913578462402564169"
+          }
+        ]
+      }
+    }
   }
 ]

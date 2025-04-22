@@ -1,17 +1,18 @@
 #!/bin/bash
 
-# Start the 24/7 pipeline in the background
-echo "Starting 24/7 pipeline process..."
-nohup python run_24_7_pipeline.py > pipeline.log 2>&1 &
-PIPELINE_PID=$!
-echo "Pipeline started with PID $PIPELINE_PID"
+# Start the pipeline to ensure 24/7 operation
+# This simplified version works better on Replit
 
-# Start the watchdog in the background
-echo "Starting pipeline watchdog..."
-nohup python watchdog.py > watchdog.log 2>&1 &
-WATCHDOG_PID=$!
-echo "Watchdog started with PID $WATCHDOG_PID"
+# Make sure directories exist
+mkdir -p data/reports data/tokens data/security_results data/social_results
 
-# Start the Flask web app
-echo "Starting web dashboard..."
-python main.py
+# Start the pipeline process directly
+echo "Starting pipeline process..."
+python real_pipeline.py >> pipeline.log 2>&1 &
+PID=$!
+echo $PID > pipeline.pid
+echo "Pipeline started with PID $PID"
+echo "Pipeline will run continuously in the background"
+echo "Check pipeline.log for details"
+echo "Dashboard available at: https://YOUR-REPLIT-URL.replit.app/realtime-test"
+echo "Pipeline stats will update every 15 minutes"
