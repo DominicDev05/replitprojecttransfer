@@ -6,10 +6,10 @@
   "api_success_counts": {
     "birdeye": {
       "success": 1,
-      "failure": 4
+      "failure": 5
     },
     "dexscreener": {
-      "success": 4,
+      "success": 5,
       "failure": 1
     },
     "jupiter": {
@@ -21,8 +21,8 @@
       "failure": 7
     }
   },
-  "run_count": 5,
+  "run_count": 6,
   "start_time": 1745026794.921819,
-  "last_updated": 1745313851.608135,
-  "uptime_seconds": 287056.68631625175
+  "last_updated": 1745314755.05936,
+  "uptime_seconds": 287960.1375410557
 }
