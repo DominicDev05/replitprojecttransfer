@@ -671,3 +671,31 @@ if __name__ == "__main__":
         print(f"Social stats: {get_social_stats()}")
     
     asyncio.run(run_test())
+
+# Compatibility wrapper for the discovery pipeline
+async def verify_batch_social_signals(tokens: List[Dict]) -> Dict[str, Dict]:
+    """
+    Compatibility wrapper for the discovery pipeline
+    
+    Parameters:
+    - tokens: List of token dictionaries with address, name, and symbol
+    
+    Returns:
+    - Dictionary of address -> verification results
+    """
+    # Process tokens through the social verification function
+    results = await verify_tokens_social(tokens)
+    
+    # Convert to the format expected by the discovery pipeline
+    output = {}
+    for token in results:
+        address = token.get('address')
+        if address:
+            output[address] = {
+                'passed': token.get('social_status') == 'passed',
+                'score': token.get('social_score', 0),
+                'twitter_score': token.get('twitter_score', 0),
+                'telegram_score': token.get('telegram_score', 0)
+            }
+    
+    return output
