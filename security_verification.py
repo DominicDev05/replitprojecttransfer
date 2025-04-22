@@ -772,3 +772,23 @@ if __name__ == "__main__":
         print(f"Security stats: {get_security_stats()}")
     
     asyncio.run(run_test())
+
+# Compatibility wrapper for the discovery pipeline
+async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict]:
+    """
+    Compatibility wrapper for the discovery pipeline
+    
+    Parameters:
+    - token_addresses: List of token addresses to verify
+    
+    Returns:
+    - Dictionary of address -> verification results
+    """
+    # Convert addresses to token objects
+    tokens = [{"address": address} for address in token_addresses]
+    
+    # Use the actual verification function
+    results = await verify_tokens_security(tokens)
+    
+    # Return the results
+    return results
