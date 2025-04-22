@@ -788,7 +788,19 @@ async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict]:
     tokens = [{"address": address} for address in token_addresses]
     
     # Use the actual verification function
-    results = await verify_tokens_security(tokens)
+    verified_tokens = await verify_tokens_security(tokens)
     
-    # Return the results
-    return results
+    # Convert to the format expected by the discovery pipeline
+    output = {}
+    for token in verified_tokens:
+        address = token.get('address')
+        if address:
+            output[address] = {
+                'passed': token.get('security_status') == 'passed',
+                'contract_verified': token.get('contract_verified', False),
+                'liquidity_locked': token.get('liquidity_locked', False),
+                'lock_percentage': token.get('lock_percentage', 0),
+                'lock_days': token.get('lock_days', 0)
+            }
+    
+    return output
