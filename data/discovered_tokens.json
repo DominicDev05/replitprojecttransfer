@@ -3002,5 +3002,153 @@
         ]
       }
     }
+  },
+  {
+    "name": "NEW SOLANA DOG",
+    "symbol": "LUCY",
+    "address": "9KyEELfeJEL3wFgL1jGhGRWjdxMihozLncC13p9pump",
+    "creation_time": 1745173191.271715,
+    "age_hours": 48,
+    "price": 2.538e-06,
+    "market_cap": 2538.0,
+    "volume_24h": 1.55,
+    "liquidity": 5021.44,
+    "discovery_time": 1745345991.271715,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/3nfejldyujx9aa1ojyunqquu7l8ncx1ffirf7jrfckh8",
+      "pairAddress": "3nFEJLdYUJx9aA1ojyUNqQUu7L8Ncx1FFiRf7JRfCKH8",
+      "baseToken": {
+        "address": "9KyEELfeJEL3wFgL1jGhGRWjdxMihozLncC13p9pump",
+        "name": "NEW SOLANA DOG",
+        "symbol": "LUCY"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000001760",
+      "priceUsd": "0.000002538",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 1,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 1,
+          "sells": 0
+        }
+      },
+      "volume": {
+        "h24": 1.55,
+        "h6": 1.55,
+        "h1": 0,
+        "m5": 0
+      },
+      "priceChange": {},
+      "liquidity": {
+        "usd": 5021.44,
+        "base": 990179067,
+        "quote": 17.3974
+      },
+      "fdv": 2538,
+      "marketCap": 2538,
+      "pairCreatedAt": 1741875948000
+    }
+  },
+  {
+    "name": "Solana Summer",
+    "symbol": "SUMMER",
+    "address": "6BQjp7nPMZNkstxdw2UFH1gf76cGmNuR3bTmSbgxpump",
+    "creation_time": 1745173191.271715,
+    "age_hours": 48,
+    "price": 0.0001108,
+    "market_cap": 90579.0,
+    "volume_24h": 4699.42,
+    "liquidity": 43136.56,
+    "discovery_time": 1745345991.271715,
+    "discovery_source": "dexscreener",
+    "raw_data": {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "url": "https://dexscreener.com/solana/5b51wlva2qudcz7z4qffwkkamze4xfpgg4mhpbdpnm3z",
+      "pairAddress": "5B51WLvA2QudCz7Z4qfFwkKAmZE4XFpGg4mhpbdPNm3z",
+      "baseToken": {
+        "address": "6BQjp7nPMZNkstxdw2UFH1gf76cGmNuR3bTmSbgxpump",
+        "name": "Solana Summer",
+        "symbol": "SUMMER"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000007658",
+      "priceUsd": "0.0001108",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 1,
+          "sells": 1
+        },
+        "h6": {
+          "buys": 9,
+          "sells": 8
+        },
+        "h24": {
+          "buys": 18,
+          "sells": 16
+        }
+      },
+      "volume": {
+        "h24": 4699.42,
+        "h6": 2453.72,
+        "h1": 225.95,
+        "m5": 0
+      },
+      "priceChange": {
+        "h1": -0.15,
+        "h6": 12.63,
+        "h24": 16.79
+      },
+      "liquidity": {
+        "usd": 43136.56,
+        "base": 195024926,
+        "quote": 148.6562
+      },
+      "fdv": 90579,
+      "marketCap": 90579,
+      "pairCreatedAt": 1717521180000,
+      "info": {
+        "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/6BQjp7nPMZNkstxdw2UFH1gf76cGmNuR3bTmSbgxpump.png?key=62e5a4",
+        "header": "https://dd.dexscreener.com/ds-data/tokens/solana/6BQjp7nPMZNkstxdw2UFH1gf76cGmNuR3bTmSbgxpump/header.png?key=62e5a4",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/6BQjp7nPMZNkstxdw2UFH1gf76cGmNuR3bTmSbgxpump?timestamp=1745346000000",
+        "websites": [],
+        "socials": [
+          {
+            "type": "twitter",
+            "url": "https://x.com/SolSummerCTO"
+          },
+          {
+            "type": "telegram",
+            "url": "https://t.me/CTOSolSummer"
+          }
+        ]
+      }
+    }
   }
 ]

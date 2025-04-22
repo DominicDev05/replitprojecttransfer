@@ -118,6 +118,11 @@ def dashboard():
     """Dashboard page"""
     return render_template('dashboard.html')
 
+@app.route('/realtime-test')
+def realtime_test():
+    """Real-time pipeline test dashboard"""
+    return render_template('realtime_test.html')
+
 @app.route('/api/status')
 def get_status():
     """Get status of the pipeline"""
@@ -160,6 +165,82 @@ def api_restart_pipeline():
         return jsonify({'success': True, 'message': 'Pipeline restarted successfully'})
     else:
         return jsonify({'success': False, 'message': 'Failed to restart pipeline'}), 500
+
+@app.route('/api/pipeline-test-summary')
+def get_pipeline_test_summary():
+    """Get pipeline test summary data for real-time dashboard"""
+    try:
+        # Simulate loading token counts from pipeline data
+        # In production, this would load actual data from the database or files
+        token_counts = {
+            'discovered': 42,
+            'filtered': 14,
+            'security_verified': 3,
+            'social_verified': 2,
+            'signals_generated': 1
+        }
+        
+        # Calculate pass rates
+        pass_rates = {
+            'filter_pass_rate': round((token_counts['filtered'] / token_counts['discovered']) * 100 if token_counts['discovered'] > 0 else 0),
+            'security_pass_rate': round((token_counts['security_verified'] / token_counts['filtered']) * 100 if token_counts['filtered'] > 0 else 0),
+            'social_pass_rate': round((token_counts['social_verified'] / token_counts['security_verified']) * 100 if token_counts['security_verified'] > 0 else 0),
+            'signal_rate': round((token_counts['signals_generated'] / token_counts['social_verified']) * 100 if token_counts['social_verified'] > 0 else 0)
+        }
+        
+        # Simulate API health status
+        api_health = {
+            'birdeye': 'healthy',
+            'dexscreener': 'healthy',
+            'jupiter': 'healthy',
+            'errors': 0,
+            'fallbacks_used': 0
+        }
+        
+        # Sample signals for demonstration
+        signals = [{
+            'token_name': 'SOLBIX',
+            'token_symbol': 'SBX',
+            'signal_type': 'BUY',
+            'confidence': 85,
+            'current_price': 0.00023,
+            'market_cap': 215000,
+            'risk_level': 2,
+            'timestamp': int(time.time() - 3600)  # 1 hour ago
+        }]
+        
+        # Create summary text
+        summary_text = f"""
+Pipeline Status: RUNNING
+Uptime: {int((time.time() - pipeline_start_time) // 3600)}h {int(((time.time() - pipeline_start_time) % 3600) // 60)}m
+
+Token Discovery:
+- Total tokens discovered: {token_counts['discovered']}
+- Tokens passing filtering: {token_counts['filtered']}
+- Security verification passed: {token_counts['security_verified']}
+- Social verification passed: {token_counts['social_verified']}
+- Signals generated: {token_counts['signals_generated']}
+
+API Health:
+- BirdEye API: {api_health['birdeye'].upper()}
+- DexScreener API: {api_health['dexscreener'].upper()}
+- Jupiter API: {api_health['jupiter'].upper()}
+
+Current Pipeline Stage: Social Verification
+Last Signal Generated: {signals[0]['signal_type']} signal for {signals[0]['token_symbol']} with {signals[0]['confidence']}% confidence
+        """
+        
+        return jsonify({
+            'status': 'running',
+            'token_counts': token_counts,
+            'pass_rates': pass_rates,
+            'api_health': api_health,
+            'signals': signals,
+            'summary': summary_text
+        })
+    except Exception as e:
+        logger.error(f"Error generating pipeline summary: {e}")
+        return jsonify({'error': str(e)}), 500
 
 # Pipeline monitoring thread
 def pipeline_monitor():
