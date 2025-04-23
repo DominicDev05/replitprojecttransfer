@@ -141,6 +141,11 @@ def dashboard():
 def realtime_test():
     """Real-time pipeline test dashboard"""
     return render_template('realtime_test.html')
+
+@app.route('/test')
+def test_page():
+    """API test page"""
+    return render_template('simple_test.html')
     
 @app.route('/api/stats')
 def get_stats():

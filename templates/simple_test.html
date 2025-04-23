@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test Page</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <style>
+        .log-area {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        .endpoint {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+        .success {
+            color: #48bb78;
+        }
+        .error {
+            color: #f56565;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <h1 class="mb-4">API Test Page</h1>
+        
+        <div class="endpoint">
+            <h3>/api/status</h3>
+            <button class="btn btn-primary test-btn" data-endpoint="/api/status">Test Endpoint</button>
+            <div class="log-area mt-3" id="status-log">Click button to test...</div>
+        </div>
+        
+        <div class="endpoint">
+            <h3>/api/stats</h3>
+            <button class="btn btn-primary test-btn" data-endpoint="/api/stats">Test Endpoint</button>
+            <div class="log-area mt-3" id="stats-log">Click button to test...</div>
+        </div>
+        
+        <div class="endpoint">
+            <h3>/api/pipeline-status</h3>
+            <button class="btn btn-primary test-btn" data-endpoint="/api/pipeline-status">Test Endpoint</button>
+            <div class="log-area mt-3" id="pipeline-status-log">Click button to test...</div>
+        </div>
+        
+        <div class="endpoint">
+            <h3>/api/pipeline-logs</h3>
+            <button class="btn btn-primary test-btn" data-endpoint="/api/pipeline-logs">Test Endpoint</button>
+            <div class="log-area mt-3" id="pipeline-logs-log">Click button to test...</div>
+        </div>
+        
+        <div class="endpoint">
+            <h3>/api/latest-log-entries</h3>
+            <button class="btn btn-primary test-btn" data-endpoint="/api/latest-log-entries">Test Endpoint</button>
+            <div class="log-area mt-3" id="latest-log-entries-log">Click button to test...</div>
+        </div>
+        
+        <div class="endpoint">
+            <h3>/api/pipeline-test-summary</h3>
+            <button class="btn btn-primary test-btn" data-endpoint="/api/pipeline-test-summary">Test Endpoint</button>
+            <div class="log-area mt-3" id="pipeline-test-summary-log">Click button to test...</div>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.test-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const endpoint = this.getAttribute('data-endpoint');
+                const logElement = document.getElementById(endpoint.replace(/\//g, '').replace(/-/g, '-') + '-log');
+                
+                logElement.textContent = 'Testing...';
+                logElement.className = 'log-area mt-3';
+                
+                fetch(endpoint)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Status: ${response.status}`);
+                        }
+                        
+                        const contentType = response.headers.get('content-type');
+                        if (contentType && contentType.includes('application/json')) {
+                            return response.json().then(data => {
+                                logElement.textContent = JSON.stringify(data, null, 2);
+                                logElement.classList.add('success');
+                            });
+                        } else {
+                            return response.text().then(text => {
+                                logElement.textContent = text;
+                                logElement.classList.add('success');
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        logElement.textContent = `Error: ${error.message}`;
+                        logElement.classList.add('error');
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

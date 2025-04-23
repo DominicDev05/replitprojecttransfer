@@ -1,0 +1,164 @@
+[
+  {
+    "address": "DzvWsz4eLG2i2326E81rFxjTqaa476khgPRpRzrcpump",
+    "name": "Trenches News Network",
+    "symbol": "TNN",
+    "age_hours": 12.0000000025,
+    "created_at": "2025-04-22T09:05:52.919232",
+    "market_cap": 450192.0,
+    "liquidity": 84327.12,
+    "volume_24h": 3217086.78,
+    "price_usd": 0.0004502,
+    "pair_address": "8TAq3NqDTaL8v6NSGP2V36dJwftVKNb62jA6MZ7ibAsa",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:05:52.919257",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 2.86102294921875e-06
+    }
+  },
+  {
+    "address": "7dGEYMPsAVxJY3qQJaCHwLPkCCx9SSE52H4k1wF617uE",
+    "name": "Bitcoin Printer",
+    "symbol": "BRRR",
+    "age_hours": 12.000000003055554,
+    "created_at": "2025-04-22T09:04:36.843356",
+    "market_cap": 250591.0,
+    "liquidity": 49780.54,
+    "volume_24h": 99830.52,
+    "price_usd": 0.0002505,
+    "pair_address": "6Tqn57Y6jJyur6E7Y7jrubKz6mhZ5v1fCFUc9xE4RHJc",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:36.843384",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.430511474609375e-06
+    }
+  },
+  {
+    "address": "57LY5XaC9gVNxeqEUSANUpSwgdkGwULiZLZ5b95qpump",
+    "name": "RIP POPE FRANCIS",
+    "symbol": "RIP POPE",
+    "age_hours": 12.000000003055554,
+    "created_at": "2025-04-22T09:04:38.845195",
+    "market_cap": 126462.0,
+    "liquidity": 52793.77,
+    "volume_24h": 360022.15,
+    "price_usd": 0.0001264,
+    "pair_address": "8vjTVH3wzwMU2da53fZkTzLaJKfMuTpqvjowZLhBQrxm",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:38.845222",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.6689300537109375e-06
+    }
+  },
+  {
+    "address": "CxhtjfG3M45tiMHa2KE6dXiHmpTSnz3x1JvA5WfKpump",
+    "name": "LeGlaze",
+    "symbol": "LeGlaze",
+    "age_hours": 12.000000003055554,
+    "created_at": "2025-04-22T09:04:41.848222",
+    "market_cap": 381868.0,
+    "liquidity": 66535.81,
+    "volume_24h": 115501.7,
+    "price_usd": 0.0003818,
+    "pair_address": "CYjCPZXh8GNbe2s2PxJxx2gRiJ231BftMjLHvVsMxEfp",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:41.848249",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.430511474609375e-06
+    }
+  },
+  {
+    "address": "mNKXd51Ropo9mzEQJtSzebQ1CeVFDVPokCsToSL7GFM",
+    "name": "SNIFFCHAIN",
+    "symbol": "SNIFF",
+    "age_hours": 12.000000003055554,
+    "created_at": "2025-04-22T09:05:04.871207",
+    "market_cap": 231845.0,
+    "liquidity": 35840.42,
+    "volume_24h": 70462.41,
+    "price_usd": 0.0002318,
+    "pair_address": "9E2mhUamFbM9GJcnq7r5RTP9fQEPzxuU5Pamt2FprLsn",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:05:04.871234",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.9073486328125e-06
+    }
+  },
+  {
+    "address": "3zJ7RxtzPahndBTEn5PGUyo9xBMv6MJP9J4TPqdFpump",
+    "name": "encryptSIM",
+    "symbol": "ESIM",
+    "age_hours": 12.00000000361111,
+    "created_at": "2025-04-22T09:04:37.844489",
+    "market_cap": 466677.0,
+    "liquidity": 117716.08,
+    "volume_24h": 895501.23,
+    "price_usd": 0.0004666,
+    "pair_address": "BPEdq1thPJoTUpbQGQQpSA2ehADAwTKQFwVyobbSV921",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:37.844518",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.9073486328125e-06
+    }
+  },
+  {
+    "address": "8btUuvx2Bu4zTd8g1tN5wCKMULyPgqiPaDiJbFbWkFUN",
+    "name": "ELI5",
+    "symbol": "ELI5",
+    "age_hours": 12.000000004166665,
+    "created_at": "2025-04-22T09:04:20.825439",
+    "market_cap": 452866.0,
+    "liquidity": 88109.12,
+    "volume_24h": 2310642.26,
+    "price_usd": 0.0004528,
+    "pair_address": "FCe2fD8WW65oFaL9yvogJtekCfPcDJFsKg31egNZPa79",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:20.825475",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 7.152557373046875e-07
+    }
+  },
+  {
+    "address": "9YnfbEaXPaPmoXnKZFmNH8hzcLyjbRf56MQP7oqGpump",
+    "name": "Physical Gold",
+    "symbol": "GOLD",
+    "age_hours": 12.000000004166665,
+    "created_at": "2025-04-22T09:04:29.836215",
+    "market_cap": 330891.0,
+    "liquidity": 122884.6,
+    "volume_24h": 1641182.72,
+    "price_usd": 0.0003308,
+    "pair_address": "8n1LYpyMePFzf2kXueHvXtqve6J53wBW4oG9vincr3x7",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:29.836248",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.1920928955078125e-06
+    }
+  },
+  {
+    "address": "EyzgnBfHGe9hh169B8993muBVcoeURCnSgPbddBeSybo",
+    "name": "Infinite Price Liquidity Rocket ",
+    "symbol": "IPLR",
+    "age_hours": 12.000000004444445,
+    "created_at": "2025-04-22T09:04:45.852228",
+    "market_cap": 307098.0,
+    "liquidity": 103830.39,
+    "volume_24h": 37645.97,
+    "price_usd": 0.000307,
+    "pair_address": "CLhjQNAdhn6qZiCpDmiQFVNrhfMumDGEGMBrnVmk7wTR",
+    "source": "dexscreener",
+    "discovery_time": "2025-04-22T21:04:45.852266",
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.9073486328125e-06
+    }
+  }
+]
