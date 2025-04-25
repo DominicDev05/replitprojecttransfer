@@ -14,9 +14,17 @@ import asyncio
 import logging
 import random
 from datetime import datetime, timezone, timedelta
+from typing import Dict, List, Any, Optional
+from dotenv import load_dotenv
 
 # Import our unified token discovery
 from unified_token_discovery import UnifiedTokenDiscovery
+
+# Import our simplified Telegram bot for sending signals
+from simplified_telegram_bot import send_message, send_buy_signal
+
+# Load environment variables
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(
@@ -28,6 +36,9 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger(__name__)
+
+# Telegram chat ID for sending notifications
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "7426699378"
 
 # Pipeline configuration
 TOKEN_DISCOVERY_INTERVAL = 60 * 10  # Run token discovery every 10 minutes
@@ -167,7 +178,118 @@ class DiscoveryPipeline:
         
         logger.info(f"Filter results breakdown: {filter_results}")
         
+        # Send buy signals for tokens that pass all filters
+        for token in filtered:
+            if token["filter_status"] in ["passed_all", "passed_dexscreener"]:
+                self._send_buy_signal(token)
+        
         return filtered
+        
+    def _send_buy_signal(self, token):
+        """
+        Send a buy signal for a token
+        
+        Parameters:
+        - token: Token information
+        """
+        try:
+            symbol = token.get("symbol", "UNKNOWN")
+            name = token.get("name", "Unknown")
+            address = token.get("address", "UNKNOWN")
+            market_cap = token.get("market_cap", 0)
+            
+            # Calculate confidence score (0-100)
+            confidence_score = 70  # Base score
+            
+            # Market cap factors
+            if market_cap < 100000:
+                confidence_score += 10  # Small cap, higher potential
+            elif market_cap > 300000:
+                confidence_score -= 5
+                
+            # Volume factors
+            volume_24h = token.get("volume_24h", 0)
+            if volume_24h > 25000:
+                confidence_score += 5
+            
+            # Liquidity factors
+            liquidity = token.get("liquidity", 0)
+            if liquidity > 50000:
+                confidence_score += 5
+                
+            # Cap the score between 0 and 100
+            confidence_score = max(0, min(100, confidence_score))
+            
+            logger.info(f"🚨 Sending BUY SIGNAL for {symbol} with confidence {confidence_score}%")
+            
+            # Send buy signal via Telegram
+            success = send_buy_signal(
+                TELEGRAM_CHAT_ID,
+                symbol,
+                name,
+                address,
+                confidence_score,
+                market_cap
+            )
+            
+            if success:
+                logger.info(f"✅ BUY signal sent successfully for {symbol}")
+            else:
+                logger.error(f"❌ Failed to send BUY signal for {symbol}")
+                
+            # Save token to a list of signaled tokens
+            self._save_signaled_token(token, confidence_score)
+            
+        except Exception as e:
+            logger.error(f"Error sending buy signal: {e}")
+            
+    def _save_signaled_token(self, token, confidence_score):
+        """
+        Save a token that we've sent a signal for
+        
+        Parameters:
+        - token: Token information
+        - confidence_score: Calculated confidence score
+        """
+        try:
+            token_info = {
+                "timestamp": time.time(),
+                "symbol": token.get("symbol", "UNKNOWN"),
+                "name": token.get("name", "Unknown"),
+                "address": token.get("address", "UNKNOWN"),
+                "market_cap": token.get("market_cap", 0),
+                "volume_24h": token.get("volume_24h", 0),
+                "liquidity": token.get("liquidity", 0),
+                "confidence_score": confidence_score,
+                "data_source": token.get("data_source", "unknown")
+            }
+            
+            # Ensure the signals directory exists
+            os.makedirs("data/signals", exist_ok=True)
+            
+            # Save to signals file
+            signals_file = "data/signals/buy_signals.json"
+            signals = []
+            
+            # Load existing signals if available
+            if os.path.exists(signals_file):
+                try:
+                    with open(signals_file, "r") as f:
+                        signals = json.load(f)
+                except Exception:
+                    signals = []
+            
+            # Add new signal
+            signals.append(token_info)
+            
+            # Save back to file
+            with open(signals_file, "w") as f:
+                json.dump(signals, f, indent=2)
+                
+            logger.info(f"Saved signal for {token_info['symbol']} to {signals_file}")
+        except Exception as e:
+            logger.error(f"Error saving signaled token: {e}")
+            
     
     def save_results(self, filepath="discovered_tokens.json"):
         """
