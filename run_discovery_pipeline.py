@@ -109,32 +109,63 @@ class DiscoveryPipeline:
             # For tokens without price data, we'll include them by default
             # since they might be very new
             if not token.get("has_price_data", False):
+                token["filter_status"] = "included_new"
                 filtered.append(token)
                 continue
                 
             try:
+                token["filter_status"] = "analyzing"
+                
                 # Apply filtering criteria
                 market_cap = token.get("market_cap", 0)
                 volume_24h = token.get("volume_24h", 0) 
                 liquidity = token.get("liquidity", 0)
+                data_source = token.get("data_source", "unknown")
+                
+                # If we have data from DexScreener, apply more flexible criteria
+                # since DexScreener might report different metrics
+                if data_source == "dexscreener":
+                    # More flexible criteria for DexScreener data
+                    if liquidity and liquidity > MIN_LIQUIDITY / 2:
+                        token["filter_status"] = "passed_dexscreener"
+                        filtered.append(token)
+                        continue
+                    
+                    if volume_24h and volume_24h > MIN_VOLUME_24H / 2:
+                        token["filter_status"] = "passed_dexscreener"
+                        filtered.append(token)
+                        continue
                 
                 # Skip tokens that don't meet our criteria
                 if market_cap < MIN_MARKET_CAP or market_cap > MAX_MARKET_CAP:
+                    token["filter_status"] = "failed_market_cap"
                     continue
                     
                 if liquidity < MIN_LIQUIDITY or liquidity > MAX_LIQUIDITY:
+                    token["filter_status"] = "failed_liquidity"
                     continue
                     
                 if volume_24h < MIN_VOLUME_24H:
+                    token["filter_status"] = "failed_volume"
                     continue
                 
                 # Add the token if it passes all filters
+                token["filter_status"] = "passed_all"
                 filtered.append(token)
             except Exception as e:
                 logger.error(f"Error filtering token {token.get('symbol')}: {e}")
+                token["filter_status"] = f"error_{str(e)[:20]}"
         
         self.filtered_tokens = filtered
         logger.info(f"After filtering: {len(filtered)} tokens remain")
+        
+        # Log breakdown of filter results
+        filter_results = {}
+        for token in tokens:
+            status = token.get("filter_status", "unknown")
+            filter_results[status] = filter_results.get(status, 0) + 1
+        
+        logger.info(f"Filter results breakdown: {filter_results}")
         
         return filtered
     

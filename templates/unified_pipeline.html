@@ -3,108 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unified Token Discovery Dashboard</title>
-    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <title>Unified Token Discovery Pipeline - MemeBot Control Panel</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        .token-card {
-            margin-bottom: 1rem;
-        }
-        .refresh-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
         .status-badge {
             font-size: 0.8rem;
-            padding: 0.25rem 0.5rem;
+            padding: 5px 8px;
         }
-        .status-indicator {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 5px;
-        }
-        .status-active {
+        .status-healthy {
             background-color: var(--bs-success);
         }
-        .status-inactive {
+        .status-degraded {
+            background-color: var(--bs-warning);
+        }
+        .status-down {
             background-color: var(--bs-danger);
         }
-        .pipeline-controls {
-            margin-bottom: 1.5rem;
+        .terminal {
+            background-color: #1e1e1e;
+            color: #ddd;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
         }
-        .token-address {
-            font-size: 0.75rem;
-            word-break: break-all;
+        .token-card {
+            border-left: 4px solid var(--bs-primary);
+            transition: all 0.2s;
         }
-        .created-time {
-            font-size: 0.8rem;
-            color: #a0aec0;
+        .token-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
     </style>
 </head>
 <body>
-    <div class="container py-4">
-        <div class="row mb-4">
-            <div class="col">
-                <h1>Unified Token Discovery Dashboard</h1>
-                <p class="lead">View the latest discovered tokens using our multi-source approach</p>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <img src="/static/images/logo.svg" alt="MemeBot" width="30" height="30" class="d-inline-block align-text-top me-2">
+                MemeBot Control Panel
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/unified-pipeline">Unified Pipeline</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1>Unified Token Discovery Pipeline</h1>
+                    <div>
+                        <button id="startBtn" class="btn btn-success me-2">Start Pipeline</button>
+                        <button id="stopBtn" class="btn btn-danger me-2">Stop Pipeline</button>
+                        <button id="refreshBtn" class="btn btn-secondary">
+                            <i class="bi bi-arrow-repeat"></i> Refresh
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
+        <!-- Pipeline Status -->
         <div class="row mb-4">
-            <div class="col">
-                <div class="card">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Pipeline Status</h5>
+                        <span id="statusBadge" class="badge status-badge">Unknown</span>
+                    </div>
                     <div class="card-body">
-                        <div class="refresh-container">
-                            <h5 class="card-title">Pipeline Status</h5>
-                            <button id="refresh-btn" class="btn btn-primary">Refresh Data</button>
-                        </div>
-                        
-                        <div id="pipeline-status" class="mb-3">
-                            <span class="status-indicator status-inactive"></span> Pipeline is inactive
-                        </div>
-                        
-                        <div class="pipeline-controls">
-                            <button id="start-pipeline" class="btn btn-success me-2">Start Pipeline</button>
-                            <button id="stop-pipeline" class="btn btn-danger me-2">Stop Pipeline</button>
-                            <button id="restart-pipeline" class="btn btn-warning">Restart Pipeline</button>
-                        </div>
-                        
                         <div class="row">
-                            <div class="col-md-3">
-                                <div class="card">
-                                    <div class="card-body text-center">
-                                        <h3 id="discovered-count">0</h3>
-                                        <p>Discovered Tokens</p>
-                                    </div>
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <strong>Uptime:</strong>
+                                    <div id="uptime">00:00:00</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Last Run:</strong>
+                                    <div id="lastRun">Never</div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
-                                <div class="card">
-                                    <div class="card-body text-center">
-                                        <h3 id="filtered-count">0</h3>
-                                        <p>Filtered Tokens</p>
-                                    </div>
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <strong>Current Stage:</strong>
+                                    <div id="currentStage">N/A</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Last Signal:</strong>
+                                    <div id="lastSignal">None</div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
-                                <div class="card">
-                                    <div class="card-body text-center">
-                                        <h3 id="birdeye-status">Unknown</h3>
-                                        <p>BirdEye API</p>
-                                    </div>
-                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">API Health</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-4 text-center">
+                                <div class="mb-2">BirdEye API</div>
+                                <span id="birdeyeStatus" class="badge status-badge">Unknown</span>
                             </div>
-                            <div class="col-md-3">
-                                <div class="card">
-                                    <div class="card-body text-center">
-                                        <h3 id="jupiter-status">Unknown</h3>
-                                        <p>Jupiter API</p>
-                                    </div>
-                                </div>
+                            <div class="col-4 text-center">
+                                <div class="mb-2">DexScreener API</div>
+                                <span id="dexscreenerStatus" class="badge status-badge">Unknown</span>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="mb-2">Jupiter API</div>
+                                <span id="jupiterStatus" class="badge status-badge">Unknown</span>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-6 text-center">
+                                <div class="mb-2">Errors Detected</div>
+                                <h4 id="errorCount">0</h4>
+                            </div>
+                            <div class="col-6 text-center">
+                                <div class="mb-2">Fallbacks Used</div>
+                                <h4 id="fallbackCount">0</h4>
                             </div>
                         </div>
                     </div>
@@ -112,210 +151,448 @@
             </div>
         </div>
 
+        <!-- Pipeline Metrics -->
         <div class="row mb-4">
-            <div class="col">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
-                        <h5>Latest Logs</h5>
+                        <h5 class="mb-0">Pipeline Metrics</h5>
                     </div>
                     <div class="card-body">
-                        <pre id="log-container" class="bg-dark p-3" style="max-height: 200px; overflow-y: auto;">No logs available</pre>
+                        <canvas id="pipelineMetricsChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">Pass Rates</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Filtering Pass Rate</label>
+                            <div class="progress">
+                                <div id="filterPassRate" class="progress-bar bg-info" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Security Verification Pass Rate</label>
+                            <div class="progress">
+                                <div id="securityPassRate" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Social Verification Pass Rate</label>
+                            <div class="progress">
+                                <div id="socialPassRate" class="progress-bar bg-warning" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Signal Generation Rate</label>
+                            <div class="progress">
+                                <div id="signalRate" class="progress-bar bg-danger" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col">
-                <h3>Discovered Tokens</h3>
-                <div id="tokens-container" class="row">
-                    <div class="col-12 text-center py-5">
-                        <div class="spinner-border" role="status">
-                            <span class="visually-hidden">Loading...</span>
+        <!-- Latest Tokens -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Latest Discovered Tokens</h5>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary" id="viewAll">All</button>
+                            <button class="btn btn-sm btn-outline-secondary" id="viewFiltered">Filtered</button>
                         </div>
-                        <p class="mt-3">Loading tokens...</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="tokensList" class="row">
+                            <div class="col-12 text-center py-5">
+                                <div class="spinner-border text-secondary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-3">Loading tokens...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipeline Summary & Logs -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">Pipeline Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="pipelineSummary" class="terminal">Waiting for data...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Latest Logs</h5>
+                        <button id="refreshLogs" class="btn btn-sm btn-outline-secondary">Refresh</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="pipelineLogs" class="terminal">Waiting for logs...</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Function to update the dashboard data
-        function updateDashboard() {
-            // Update pipeline status
-            fetch('/api/status')
-                .then(response => response.json())
-                .then(data => {
-                    const statusIndicator = document.querySelector('.status-indicator');
-                    const statusText = document.querySelector('#pipeline-status');
-                    
-                    if (data.status === 'running') {
-                        statusIndicator.classList.add('status-active');
-                        statusIndicator.classList.remove('status-inactive');
-                        statusText.innerHTML = '<span class="status-indicator status-active"></span> Pipeline is running for ' + data.uptime_formatted;
-                    } else {
-                        statusIndicator.classList.add('status-inactive');
-                        statusIndicator.classList.remove('status-active');
-                        statusText.innerHTML = '<span class="status-indicator status-inactive"></span> Pipeline is inactive';
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching pipeline status:', error);
-                });
-            
-            // Update discovery stats
-            fetch('/api/pipeline-status')
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('discovered-count').textContent = data.discovery.total_tokens;
-                    document.getElementById('filtered-count').textContent = data.filtering.total_passed;
-                })
-                .catch(error => {
-                    console.error('Error fetching pipeline stats:', error);
-                });
-            
-            // Update logs
-            fetch('/api/latest-log-entries')
-                .then(response => response.json())
-                .then(data => {
-                    const logContainer = document.getElementById('log-container');
-                    if (data.entries && data.entries.length > 0) {
-                        logContainer.textContent = data.entries.join('');
-                        logContainer.scrollTop = logContainer.scrollHeight; // Auto-scroll to bottom
-                    } else {
-                        logContainer.textContent = 'No logs available';
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching logs:', error);
-                });
-            
-            // Update token list
-            fetch('/api/tokens')
-                .then(response => response.json())
-                .then(data => {
-                    const tokensContainer = document.getElementById('tokens-container');
-                    
-                    if (data.tokens && data.tokens.length > 0) {
-                        let html = '';
-                        
-                        data.tokens.forEach(token => {
-                            const hasPrice = token.has_price_data ? 
-                                `<span class="badge bg-success">Has Price Data</span>` : 
-                                `<span class="badge bg-warning">No Price Data</span>`;
-                            
-                            const priceDisplay = token.price > 0 ? 
-                                `$${token.price.toFixed(8)}` : 
-                                'Unknown';
-                            
-                            const priceChange = token.price_change_24h ? 
-                                (token.price_change_24h > 0 ? 
-                                    `<span class="text-success">+${token.price_change_24h.toFixed(2)}%</span>` : 
-                                    `<span class="text-danger">${token.price_change_24h.toFixed(2)}%</span>`) : 
-                                'N/A';
-                            
-                            html += `
-                                <div class="col-md-4">
-                                    <div class="card token-card">
-                                        <div class="card-header d-flex justify-content-between align-items-center">
-                                            <h5 class="mb-0">${token.symbol}</h5>
-                                            ${hasPrice}
-                                        </div>
-                                        <div class="card-body">
-                                            <h6>${token.name}</h6>
-                                            <div class="token-address mb-2">
-                                                <small class="text-muted">Address:</small><br>
-                                                ${token.address}
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-6">
-                                                    <small class="text-muted">Price:</small><br>
-                                                    ${priceDisplay}
-                                                </div>
-                                                <div class="col-6">
-                                                    <small class="text-muted">24h Change:</small><br>
-                                                    ${priceChange}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        });
-                        
-                        tokensContainer.innerHTML = html;
-                    } else {
-                        tokensContainer.innerHTML = '<div class="col-12 text-center py-5"><p>No tokens discovered yet</p></div>';
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching tokens:', error);
-                    document.getElementById('tokens-container').innerHTML = '<div class="col-12 text-center py-5"><p>Error loading tokens</p></div>';
-                });
+<script>
+    // Chart initialization
+    let metricsChart = null;
+
+    // Get elements
+    const statusBadge = document.getElementById('statusBadge');
+    const uptime = document.getElementById('uptime');
+    const lastRun = document.getElementById('lastRun');
+    const currentStage = document.getElementById('currentStage');
+    const lastSignal = document.getElementById('lastSignal');
+    const birdeyeStatus = document.getElementById('birdeyeStatus');
+    const dexscreenerStatus = document.getElementById('dexscreenerStatus');
+    const jupiterStatus = document.getElementById('jupiterStatus');
+    const errorCount = document.getElementById('errorCount');
+    const fallbackCount = document.getElementById('fallbackCount');
+    const filterPassRate = document.getElementById('filterPassRate');
+    const securityPassRate = document.getElementById('securityPassRate');
+    const socialPassRate = document.getElementById('socialPassRate');
+    const signalRate = document.getElementById('signalRate');
+    const pipelineSummary = document.getElementById('pipelineSummary');
+    const pipelineLogs = document.getElementById('pipelineLogs');
+    const tokensList = document.getElementById('tokensList');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const refreshLogs = document.getElementById('refreshLogs');
+    const viewAll = document.getElementById('viewAll');
+    const viewFiltered = document.getElementById('viewFiltered');
+
+    // Set up the metrics chart
+    function setupMetricsChart(discovered, filtered, securityVerified, socialVerified) {
+        const ctx = document.getElementById('pipelineMetricsChart').getContext('2d');
+        
+        if (metricsChart) {
+            metricsChart.destroy();
         }
         
-        // Initial update
-        updateDashboard();
-        
-        // Set interval for auto-refresh
-        setInterval(updateDashboard, 10000);
-        
-        // Manual refresh
-        document.getElementById('refresh-btn').addEventListener('click', updateDashboard);
-        
-        // Pipeline control buttons
-        document.getElementById('start-pipeline').addEventListener('click', function() {
-            fetch('/api/start-pipeline', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Pipeline started successfully');
-                        updateDashboard();
-                    } else {
-                        alert('Failed to start pipeline: ' + data.message);
+        metricsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Discovered', 'Filtered', 'Security Verified', 'Social Verified'],
+                datasets: [{
+                    label: 'Token Counts',
+                    data: [discovered, filtered, securityVerified, socialVerified],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',  // Blue
+                        'rgba(75, 192, 192, 0.7)',  // Teal
+                        'rgba(255, 206, 86, 0.7)',  // Yellow
+                        'rgba(255, 99, 132, 0.7)'   // Red
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
                     }
-                })
-                .catch(error => {
-                    console.error('Error starting pipeline:', error);
-                    alert('Error starting pipeline');
-                });
+                }
+            }
         });
+    }
+
+    // Update status indicators
+    function updateStatusBadge(status) {
+        statusBadge.textContent = status.toUpperCase();
+        statusBadge.className = 'badge status-badge';
         
-        document.getElementById('stop-pipeline').addEventListener('click', function() {
-            fetch('/api/stop-pipeline', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Pipeline stopped successfully');
-                        updateDashboard();
-                    } else {
-                        alert('Failed to stop pipeline: ' + data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error stopping pipeline:', error);
-                    alert('Error stopping pipeline');
-                });
-        });
+        if (status === 'running') {
+            statusBadge.classList.add('status-healthy');
+        } else {
+            statusBadge.classList.add('status-down');
+        }
+    }
+
+    function updateApiStatus(element, status) {
+        element.textContent = status.toUpperCase();
+        element.className = 'badge status-badge';
         
-        document.getElementById('restart-pipeline').addEventListener('click', function() {
-            fetch('/api/restart-pipeline', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Pipeline restarted successfully');
-                        updateDashboard();
-                    } else {
-                        alert('Failed to restart pipeline: ' + data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error restarting pipeline:', error);
-                    alert('Error restarting pipeline');
-                });
+        if (status === 'healthy') {
+            element.classList.add('status-healthy');
+        } else if (status === 'degraded') {
+            element.classList.add('status-degraded');
+        } else {
+            element.classList.add('status-down');
+        }
+    }
+
+    // Fetch pipeline data
+    function fetchPipelineData() {
+        fetch('/api/pipeline-test-summary')
+            .then(response => response.json())
+            .then(data => {
+                // Update status indicators
+                updateStatusBadge(data.status);
+                updateApiStatus(birdeyeStatus, data.api_health.birdeye);
+                updateApiStatus(dexscreenerStatus, data.api_health.dexscreener);
+                updateApiStatus(jupiterStatus, data.api_health.jupiter);
+                
+                // Update metrics
+                errorCount.textContent = data.api_health.errors;
+                fallbackCount.textContent = data.api_health.fallbacks_used;
+                
+                // Update pass rates
+                filterPassRate.style.width = `${data.pass_rates.filter_pass_rate}%`;
+                filterPassRate.textContent = `${data.pass_rates.filter_pass_rate}%`;
+                
+                securityPassRate.style.width = `${data.pass_rates.security_pass_rate}%`;
+                securityPassRate.textContent = `${data.pass_rates.security_pass_rate}%`;
+                
+                socialPassRate.style.width = `${data.pass_rates.social_pass_rate}%`;
+                socialPassRate.textContent = `${data.pass_rates.social_pass_rate}%`;
+                
+                signalRate.style.width = `${data.pass_rates.signal_rate}%`;
+                signalRate.textContent = `${data.pass_rates.signal_rate}%`;
+                
+                // Update the chart
+                setupMetricsChart(
+                    data.token_counts.discovered,
+                    data.token_counts.filtered,
+                    data.token_counts.security_verified,
+                    data.token_counts.social_verified
+                );
+                
+                // Update summary
+                pipelineSummary.textContent = data.summary;
+                
+                // Extract stage and signal info
+                const stageMatch = data.summary.match(/Current Pipeline Stage: (.+?)$/m);
+                if (stageMatch) {
+                    currentStage.textContent = stageMatch[1].trim();
+                }
+                
+                if (data.signals && data.signals.length > 0) {
+                    const signal = data.signals[0];
+                    const signalTime = new Date(signal.timestamp * 1000).toLocaleTimeString();
+                    lastSignal.textContent = `${signal.signal_type} ${signal.token_symbol} (${signal.confidence}%) at ${signalTime}`;
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching pipeline data:', error);
+            });
+    }
+
+    // Fetch pipeline status
+    function fetchPipelineStatus() {
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                // Convert seconds to hours:minutes:seconds
+                const hours = Math.floor(data.uptime / 3600);
+                const minutes = Math.floor((data.uptime % 3600) / 60);
+                const seconds = Math.floor(data.uptime % 60);
+                uptime.textContent = `${hours}h ${minutes}m ${seconds}s`;
+                
+                // Update last run time
+                lastRun.textContent = new Date().toLocaleString();
+            })
+            .catch(error => {
+                console.error('Error fetching pipeline status:', error);
+            });
+    }
+
+    // Fetch pipeline logs
+    function fetchPipelineLogs() {
+        fetch('/api/latest-log-entries')
+            .then(response => response.json())
+            .then(data => {
+                if (data.entries && data.entries.length > 0) {
+                    pipelineLogs.textContent = data.entries.join('');
+                    // Auto scroll to bottom
+                    pipelineLogs.scrollTop = pipelineLogs.scrollHeight;
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching pipeline logs:', error);
+            });
+    }
+
+    // Fetch and display tokens
+    let currentTokenType = 'filtered';
+    
+    function fetchTokens(type = currentTokenType) {
+        currentTokenType = type;
+        tokensList.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-secondary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3">Loading tokens...</p>
+            </div>
+        `;
+        
+        fetch(`/api/tokens?type=${type}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.tokens && data.tokens.length > 0) {
+                    displayTokens(data.tokens);
+                } else {
+                    tokensList.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <p>No tokens found.</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching tokens:', error);
+                tokensList.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <p>Error loading tokens: ${error.message}</p>
+                    </div>
+                `;
+            });
+    }
+
+    function displayTokens(tokens) {
+        tokensList.innerHTML = '';
+        
+        tokens.slice(0, 9).forEach(token => {
+            const tokenCard = document.createElement('div');
+            tokenCard.className = 'col-md-4 mb-3';
+            
+            // Format price with appropriate decimals
+            let formattedPrice = parseFloat(token.price);
+            if (formattedPrice < 0.01) {
+                formattedPrice = formattedPrice.toExponential(2);
+            } else {
+                formattedPrice = formattedPrice.toFixed(4);
+            }
+            
+            // Format the market cap
+            const marketCap = token.market_cap ? 
+                new Intl.NumberFormat('en-US', { 
+                    style: 'currency', 
+                    currency: 'USD',
+                    maximumFractionDigits: 0
+                }).format(token.market_cap) : 'N/A';
+            
+            // Format the price change
+            const priceChangeClass = token.price_change_24h >= 0 ? 'text-success' : 'text-danger';
+            const priceChangeSymbol = token.price_change_24h >= 0 ? '▲' : '▼';
+            const priceChange = token.price_change_24h ? 
+                `${priceChangeSymbol} ${Math.abs(token.price_change_24h).toFixed(2)}%` : 'N/A';
+            
+            tokenCard.innerHTML = `
+                <div class="card token-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title">${token.symbol}</h5>
+                            <span class="badge bg-secondary">${token.source || 'unknown'}</span>
+                        </div>
+                        <h6 class="card-subtitle mb-3 text-muted">${token.name}</h6>
+                        <div class="mb-2">
+                            <strong>Price:</strong> $${formattedPrice}
+                            <span class="${priceChangeClass} ms-2">${priceChange}</span>
+                        </div>
+                        <div class="mb-2">
+                            <strong>Market Cap:</strong> ${marketCap}
+                        </div>
+                        <div class="mb-2">
+                            <strong>Address:</strong> 
+                            <small class="text-muted">${token.address.substring(0, 8)}...${token.address.slice(-4)}</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            tokensList.appendChild(tokenCard);
         });
-    </script>
+    }
+
+    // Control pipeline
+    function startPipeline() {
+        fetch('/api/start-pipeline', {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Pipeline started successfully');
+                fetchPipelineData();
+                fetchPipelineStatus();
+            } else {
+                alert('Failed to start pipeline: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error starting pipeline:', error);
+            alert('Error starting pipeline: ' + error.message);
+        });
+    }
+
+    function stopPipeline() {
+        fetch('/api/stop-pipeline', {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Pipeline stopped successfully');
+                fetchPipelineData();
+                fetchPipelineStatus();
+            } else {
+                alert('Failed to stop pipeline: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error stopping pipeline:', error);
+            alert('Error stopping pipeline: ' + error.message);
+        });
+    }
+
+    // Event listeners
+    startBtn.addEventListener('click', startPipeline);
+    stopBtn.addEventListener('click', stopPipeline);
+    refreshBtn.addEventListener('click', () => {
+        fetchPipelineData();
+        fetchPipelineStatus();
+        fetchPipelineLogs();
+        fetchTokens();
+    });
+    refreshLogs.addEventListener('click', fetchPipelineLogs);
+    viewAll.addEventListener('click', () => fetchTokens('all'));
+    viewFiltered.addEventListener('click', () => fetchTokens('filtered'));
+
+    // Initial data fetch
+    fetchPipelineData();
+    fetchPipelineStatus();
+    fetchPipelineLogs();
+    fetchTokens();
+
+    // Set up polling
+    setInterval(fetchPipelineData, 10000);  // Every 10 seconds
+    setInterval(fetchPipelineStatus, 10000);  // Every 10 seconds
+    setInterval(fetchPipelineLogs, 30000);  // Every 30 seconds
+</script>
 </body>
 </html>

@@ -282,6 +282,16 @@ class UnifiedTokenDiscovery:
         self.birdeye_client = BirdEyeClient(api_key=birdeye_api_key)
         self.jupiter_client = JupiterClient()
         
+        # Initialize DexScreener client if available
+        try:
+            from dexscreener_api import DexScreenerClient
+            self.dexscreener_client = DexScreenerClient()
+            self.has_dexscreener = True
+            logger.info("DexScreener API client initialized")
+        except ImportError:
+            self.has_dexscreener = False
+            logger.warning("DexScreener API client not available")
+        
         # Cache for token data
         self.tokens_cache = {}
         self.cache_expiry = {}
@@ -300,6 +310,50 @@ class UnifiedTokenDiscovery:
         """
         logger.info(f"Discovering tokens using unified approach (max count: {max_tokens})")
         
+        # List to store discovered tokens from all sources
+        all_discovered_tokens = []
+        
+        # Try to get tokens from Jupiter first
+        jupiter_tokens = await self._discover_from_jupiter(max_tokens=max_tokens)
+        if jupiter_tokens:
+            all_discovered_tokens.extend(jupiter_tokens)
+            logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
+        
+        # If we have DexScreener available and we need more tokens, try that too
+        if self.has_dexscreener and len(all_discovered_tokens) < max_tokens:
+            try:
+                dexscreener_tokens = await self._discover_from_dexscreener(
+                    max_tokens=max_tokens - len(all_discovered_tokens)
+                )
+                if dexscreener_tokens:
+                    all_discovered_tokens.extend(dexscreener_tokens)
+                    logger.info(f"Found {len(dexscreener_tokens)} additional tokens from DexScreener")
+            except Exception as e:
+                logger.error(f"Error discovering tokens from DexScreener: {e}")
+        
+        # Deduplicate by address
+        unique_tokens = {}
+        for token in all_discovered_tokens:
+            if token.get("address") not in unique_tokens:
+                unique_tokens[token.get("address")] = token
+        
+        # Convert back to list and limit to max tokens
+        result_tokens = list(unique_tokens.values())
+        result_tokens = result_tokens[:max_tokens]
+        
+        logger.info(f"Successfully discovered {len(result_tokens)} unique tokens from all sources")
+        return result_tokens
+    
+    async def _discover_from_jupiter(self, max_tokens=20):
+        """
+        Discover tokens from Jupiter token list and enrich with BirdEye price data
+        
+        Parameters:
+        - max_tokens: Maximum number of tokens to return
+        
+        Returns:
+        - List of discovered tokens
+        """
         # Get token list from Jupiter
         tokens = await self.jupiter_client.get_token_list()
         
@@ -341,15 +395,32 @@ class UnifiedTokenDiscovery:
             if len(candidate_tokens) >= max_tokens * 2:
                 break
         
-        logger.info(f"Found {len(candidate_tokens)} potential memecoin candidates")
+        logger.info(f"Found {len(candidate_tokens)} potential memecoin candidates from Jupiter")
         
-        # Get price data from BirdEye for each token
+        # Get price data for each token
         discovered_tokens = []
         for token in candidate_tokens[:max_tokens * 2]:  # Try more candidates to get enough valid ones
             token_address = token["address"]
             
-            # Get price data from BirdEye
+            # First try to get price data from BirdEye (primary source)
             price_data = await self.birdeye_client.get_token_price(token_address)
+            
+            # If BirdEye fails and we have DexScreener, try that as a fallback
+            if not price_data and self.has_dexscreener:
+                try:
+                    dex_token_data = await self.dexscreener_client.get_token_by_address(token_address)
+                    if dex_token_data:
+                        price_data = {
+                            "price": dex_token_data.get("price", 0),
+                            "price_change_24h": dex_token_data.get("price_change_24h", 0),
+                            "liquidity": dex_token_data.get("liquidity", 0),
+                            "volume_24h": dex_token_data.get("volume_24h", 0),
+                            "market_cap": dex_token_data.get("market_cap", 0),
+                            "source": "dexscreener"
+                        }
+                        logger.info(f"Using DexScreener as fallback for {token['symbol']} price data")
+                except Exception as e:
+                    logger.warning(f"DexScreener fallback also failed for {token_address}: {e}")
             
             # Even if we don't get price data, we'll still include the token with default values
             # This ensures we don't miss new tokens that might not have pricing data yet
@@ -360,7 +431,8 @@ class UnifiedTokenDiscovery:
                 "price": 0,
                 "price_change_24h": 0,
                 "timestamp": int(time.time()),
-                "source": "unified"
+                "source": "unified",
+                "has_price_data": False
             }
             
             # Update with price data if available
@@ -368,10 +440,12 @@ class UnifiedTokenDiscovery:
                 token_entry.update({
                     "price": price_data.get("price", 0),
                     "price_change_24h": price_data.get("price_change_24h", 0),
+                    "liquidity": price_data.get("liquidity", 0),
+                    "volume_24h": price_data.get("volume_24h", 0),
+                    "market_cap": price_data.get("market_cap", 0),
+                    "data_source": price_data.get("source", "birdeye"),
                     "has_price_data": True
                 })
-            else:
-                token_entry["has_price_data"] = False
                 
             discovered_tokens.append(token_entry)
             
@@ -382,8 +456,60 @@ class UnifiedTokenDiscovery:
             # Add small delay between requests to avoid rate limiting
             await asyncio.sleep(0.5)
         
-        logger.info(f"Successfully discovered {len(discovered_tokens)} tokens with price data")
         return discovered_tokens
+    
+    async def _discover_from_dexscreener(self, max_tokens=20):
+        """
+        Discover tokens directly from DexScreener
+        
+        Parameters:
+        - max_tokens: Maximum number of tokens to return
+        
+        Returns:
+        - List of discovered tokens
+        """
+        if not self.has_dexscreener:
+            logger.warning("DexScreener client not available")
+            return []
+        
+        try:
+            # Get tokens directly from DexScreener
+            dex_tokens = await self.dexscreener_client.discover_new_tokens(max_tokens=max_tokens)
+            
+            if not dex_tokens:
+                logger.warning("No tokens found from DexScreener")
+                return []
+            
+            logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
+            
+            # Format tokens to match our standard format
+            formatted_tokens = []
+            for token in dex_tokens:
+                if not token.get("address"):
+                    continue
+                    
+                formatted_token = {
+                    "address": token.get("address"),
+                    "name": token.get("name", "Unknown"),
+                    "symbol": token.get("symbol", "????"),
+                    "price": token.get("price", 0),
+                    "price_change_24h": token.get("price_change_24h", 0),
+                    "liquidity": token.get("liquidity", 0),
+                    "volume_24h": token.get("volume_24h", 0),
+                    "market_cap": token.get("market_cap", 0),
+                    "timestamp": int(time.time()),
+                    "source": "dexscreener",
+                    "dex_id": token.get("dex_id"),
+                    "has_price_data": bool(token.get("price"))
+                }
+                
+                formatted_tokens.append(formatted_token)
+            
+            return formatted_tokens
+            
+        except Exception as e:
+            logger.error(f"Error discovering tokens from DexScreener: {e}")
+            return []
 
 async def test_discovery():
     """Test the unified token discovery"""

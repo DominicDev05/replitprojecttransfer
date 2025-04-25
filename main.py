@@ -170,6 +170,11 @@ def realtime_test():
 def test_page():
     """API test page"""
     return render_template('simple_test.html')
+
+@app.route('/unified-pipeline')
+def unified_pipeline():
+    """Unified pipeline dashboard"""
+    return render_template('unified_pipeline.html')
     
 @app.route('/api/stats')
 def get_stats():
@@ -364,6 +369,66 @@ def get_latest_log_entries():
     except Exception as e:
         logger.error(f"Error fetching log entries: {e}")
         return jsonify({'error': str(e)}), 500
+
+@app.route('/api/tokens')
+def get_tokens():
+    """API endpoint for getting discovered tokens"""
+    token_type = request.args.get("type", "filtered")
+    
+    try:
+        # Try to get tokens from the discovered_tokens.json file first
+        if os.path.exists('discovered_tokens.json'):
+            with open('discovered_tokens.json', 'r') as f:
+                data = json.load(f)
+                
+                if token_type == "all":
+                    tokens = data.get("discovered_tokens", [])
+                else:
+                    tokens = data.get("filtered_tokens", [])
+                    
+                return jsonify({
+                    "tokens": tokens,
+                    "count": len(tokens),
+                    "timestamp": data.get("timestamp", datetime.now().timestamp()),
+                    "source": "file"
+                })
+        
+        # Check the data directory as fallback
+        if os.path.exists('data/latest_discovered.json') and token_type == "all":
+            with open('data/latest_discovered.json', 'r') as f:
+                tokens = json.load(f)
+                return jsonify({
+                    "tokens": tokens,
+                    "count": len(tokens),
+                    "timestamp": datetime.now().timestamp(),
+                    "source": "legacy_file"
+                })
+        elif os.path.exists('data/latest_filtered.json') and token_type != "all":
+            with open('data/latest_filtered.json', 'r') as f:
+                tokens = json.load(f)
+                return jsonify({
+                    "tokens": tokens,
+                    "count": len(tokens),
+                    "timestamp": datetime.now().timestamp(),
+                    "source": "legacy_file"
+                })
+        
+        # Return empty list as last resort
+        return jsonify({
+            "tokens": [],
+            "count": 0,
+            "timestamp": datetime.now().isoformat(),
+            "source": "empty",
+            "message": "No token data available yet"
+        })
+    except Exception as e:
+        logger.error(f"Error retrieving tokens: {e}")
+        return jsonify({
+            "tokens": [],
+            "count": 0,
+            "timestamp": datetime.now().isoformat(),
+            "error": str(e)
+        }), 500
 
 @app.route('/api/start-pipeline', methods=['POST'])
 def api_start_pipeline():
