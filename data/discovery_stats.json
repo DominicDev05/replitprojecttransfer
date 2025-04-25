@@ -1,8 +1,8 @@
 {
   "discoveries": {
-    "total": 42,
+    "total": 31,
     "by_source": {
-      "birdeye": 42,
+      "birdeye": 31,
       "dexscreener": 0,
       "jupiter": 0
     }
@@ -10,10 +10,10 @@
   "filtered": {
     "total_passed": 14,
     "rejected_by_criteria": {
-      "market_cap": 1,
+      "market_cap": 14,
       "age": 0,
-      "liquidity": 0,
-      "volume": 42
+      "liquidity": 1,
+      "volume": 31
     }
   },
   "verified": {
@@ -38,5 +38,5 @@
       "take_profit": 0
     }
   },
-  "last_update": "2025-04-25T19:43:41.838899"
+  "last_update": "2025-04-25T20:02:26.508472"
 }

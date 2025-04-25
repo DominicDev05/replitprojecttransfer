@@ -1,12 +1,12 @@
 [
   {
-    "token_name": "Memecoin 2",
-    "token_symbol": "MEME2",
+    "token_name": "Mock Token 2",
+    "token_symbol": "MOCK2",
     "signal_type": "BUY",
     "confidence": 85,
-    "current_price": 1.1000000000000001e-05,
-    "market_cap": 110000,
+    "current_price": 0.00019799935997597473,
+    "market_cap": 380876.359428553,
     "risk_level": 2,
-    "timestamp": 1745610161
+    "timestamp": 1745611346
   }
 ]
