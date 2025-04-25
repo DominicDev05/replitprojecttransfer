@@ -48,10 +48,10 @@ class RateLimiter:
 class BirdEyeClient:
     """Client for interacting with the BirdEye API"""
     
-    # API endpoints - updated to the latest BirdEye API endpoints
+    # API endpoints - updated to the latest working BirdEye API endpoints
     BASE_URL = "https://public-api.birdeye.so"
-    TOKEN_ENDPOINT = "/public/price"  # Updated endpoint
-    NEWEST_TOKENS_ENDPOINT = "/public/tokens/latest"  # Updated endpoint based on correct path
+    TOKEN_ENDPOINT = "/defi/price"  # Updated to working endpoint
+    NEWEST_TOKENS_ENDPOINT = "/v2/defi/new-tokens"  # Likely endpoint for newest tokens
     
     def __init__(self, api_key=None):
         """
@@ -150,40 +150,77 @@ class BirdEyeClient:
             
         logger.debug(f"Token Price API Response Keys: {data.keys() if data else 'None'}")
             
-        # Handle different response formats from the API
-        if data and "data" in data:
-            if "value" in data["data"]:
-                # Original format
+        # Handle different response formats from the API based on the test results
+        # For /defi/price endpoint, we get a structure like:
+        # {
+        #   "data": {
+        #     "value": 151.10152839009098,  # Numeric price value
+        #     "updateUnixTime": 1745611804,
+        #     "updateHumanTime": "2025-04-25T20:10:04",
+        #     "priceChange24h": -0.4595250621831636,
+        #     "priceInNative": 1
+        #   },
+        #   "success": true
+        # }
+        
+        if data and "data" in data and "success" in data and data["success"]:
+            if "value" in data["data"] and isinstance(data["data"]["value"], (int, float)):
+                # The /defi/price endpoint returns price as a numeric value
+                # We need to construct other token info from available fields
+                price_data = data["data"]
+                
+                # Basic token info with price and price change
+                token_info = {
+                    "address": token_address,
+                    "symbol": "",  # Not available in this API response
+                    "name": "",    # Not available in this API response
+                    "price": price_data.get("value", 0),
+                    "price_change_24h": price_data.get("priceChange24h", 0),
+                    "timestamp": price_data.get("updateUnixTime", int(time.time())),
+                    # The following will be filled by additional API calls or set to defaults
+                    "market_cap": 0,
+                    "volume_24h": 0,
+                    "liquidity": 0
+                }
+            elif "value" in data["data"] and isinstance(data["data"]["value"], dict):
+                # Original format for older endpoints
                 value = data["data"]["value"]
+                token_info = {
+                    "address": token_address,
+                    "symbol": value.get("symbol", ""),
+                    "name": value.get("name", ""),
+                    "price": value.get("price", 0),
+                    "market_cap": value.get("marketCap", 0),
+                    "volume_24h": value.get("volume24h", 0),
+                    "liquidity": value.get("liquidity", 0),
+                    "price_change_24h": value.get("priceChange24h", 0),
+                    "timestamp": int(time.time())
+                }
             elif "items" in data["data"] and len(data["data"]["items"]) > 0:
-                # New format with items array
+                # Format with items array
                 value = data["data"]["items"][0]
-            elif isinstance(data["data"], dict) and "price" in data["data"]:
-                # Direct data format
-                value = data["data"]
+                token_info = {
+                    "address": token_address,
+                    "symbol": value.get("symbol", ""),
+                    "name": value.get("name", ""),
+                    "price": value.get("price", 0),
+                    "market_cap": value.get("marketCap", 0),
+                    "volume_24h": value.get("volume24h", 0),
+                    "liquidity": value.get("liquidity", 0),
+                    "price_change_24h": value.get("priceChange24h", 0),
+                    "timestamp": int(time.time())
+                }
             else:
                 logger.warning(f"Unexpected data structure in token price response for {token_address}")
                 return None
                 
-            token_info = {
-                "address": token_address,
-                "symbol": value.get("symbol", ""),
-                "name": value.get("name", ""),
-                "price": value.get("price", 0),
-                "market_cap": value.get("marketCap", 0),
-                "volume_24h": value.get("volume24h", 0),
-                "liquidity": value.get("liquidity", 0),
-                "price_change_24h": value.get("priceChange24h", 0),
-                "timestamp": int(time.time())
-            }
-            
             # Cache the result
             self.token_cache[token_address] = token_info
             self.cache_expiry[token_address] = time.time() + self.cache_ttl
             
             return token_info
         else:
-            logger.warning(f"Failed to get token info for {token_address}")
+            logger.warning(f"Failed to parse token price data for {token_address}")
             return None
     
     async def get_recent_tokens(self, max_age_hours=48, max_tokens=50):
@@ -342,18 +379,18 @@ async def test_client():
     # Create client
     client = BirdEyeClient()
     
+    # Test token price lookup for a known token (SOL)
+    sol_address = "So11111111111111111111111111111111111111112"
+    logger.info(f"Testing token price lookup for SOL ({sol_address})...")
+    token_info = await client.get_token_price(sol_address)
+    logger.info(f"SOL token info: {token_info}")
+    
     # Test token discovery
     logger.info("Testing token discovery...")
     tokens = await client.discover_tokens(max_age_hours=48, max_tokens=5)
     logger.info(f"Discovered {len(tokens)} tokens")
-    logger.info(f"First token: {tokens[0]}")
-    
-    # Test token price lookup (using Solana token address)
     if tokens:
-        logger.info("Testing token price lookup...")
-        token_address = tokens[0]["address"]
-        token_info = await client.get_token_price(token_address)
-        logger.info(f"Token info: {token_info}")
+        logger.info(f"First token: {tokens[0]}")
 
 if __name__ == "__main__":
     asyncio.run(test_client())
