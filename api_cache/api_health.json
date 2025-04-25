@@ -1,45 +1,45 @@
 {
   "birdeye": {
     "status": "down",
-    "last_check": "2025-04-25T20:24:19.251297",
-    "consecutive_failures": 11,
+    "last_check": "2025-04-25T20:26:59.696341",
+    "consecutive_failures": 12,
     "endpoints": {
       "/v1/token/info": {
         "status": "down",
-        "last_check": "2025-04-25T20:24:19.027897",
+        "last_check": "2025-04-25T20:26:59.474432",
         "error": "200, message='Attempt to decode JSON with unexpected mimetype: text/html; charset=utf-8', url='https://docs.birdeye.so'"
       },
       "/v1/chaindata/newest": {
         "status": "down",
-        "last_check": "2025-04-25T20:24:19.251147",
+        "last_check": "2025-04-25T20:26:59.696035",
         "error": "200, message='Attempt to decode JSON with unexpected mimetype: text/html; charset=utf-8', url='https://docs.birdeye.so'"
       }
     }
   },
   "dexscreener": {
     "status": "degraded",
-    "last_check": "2025-04-25T20:24:19.814117",
+    "last_check": "2025-04-25T20:27:00.054977",
     "consecutive_failures": 0,
     "endpoints": {
       "/search": {
         "status": "healthy",
-        "last_check": "2025-04-25T20:24:19.784865"
+        "last_check": "2025-04-25T20:27:00.030765"
       },
       "/pairs/solana": {
         "status": "down",
-        "last_check": "2025-04-25T20:24:19.813882",
+        "last_check": "2025-04-25T20:27:00.054813",
         "status_code": 404
       }
     }
   },
   "jupiter": {
     "status": "healthy",
-    "last_check": "2025-04-25T20:24:20.025852",
+    "last_check": "2025-04-25T20:27:00.260867",
     "consecutive_failures": 0,
     "endpoints": {
       "/quote": {
         "status": "healthy",
-        "last_check": "2025-04-25T20:24:20.025712"
+        "last_check": "2025-04-25T20:27:00.260653"
       }
     }
   }
