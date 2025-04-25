@@ -135,10 +135,10 @@ class ApiHealthMonitor:
             import aiohttp
             base_url = 'https://public-api.birdeye.so'
             
-            # Define endpoints to check
+            # Define endpoints to check - using updated endpoints that work
             endpoints = [
-                ('/v1/token/info', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana'}),
-                ('/v1/chaindata/newest', {'chain': 'solana', 'limit': 1})
+                ('/defi/price', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana'}),
+                ('/defi/popular_token', {'chain': 'solana', 'limit': 1})
             ]
             
             # Check each endpoint
