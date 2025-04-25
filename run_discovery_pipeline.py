@@ -1,337 +1,234 @@
 #!/usr/bin/env python3
 """
-Production Pipeline Script
+Token Discovery Pipeline
 
-This is the main pipeline script that discovers and verifies tokens using real data.
+This script implements the main token discovery pipeline for finding new memecoin tokens on Solana.
+It uses multiple data sources (Jupiter and BirdEye) for increased reliability.
 """
 
 import os
 import sys
-import time
 import json
+import time
+import asyncio
 import logging
-import requests
-from datetime import datetime
+import random
+from datetime import datetime, timezone, timedelta
+
+# Import our unified token discovery
+from unified_token_discovery import UnifiedTokenDiscovery
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler('pipeline.log')
+        logging.StreamHandler(),
+        logging.FileHandler("pipeline.log")
     ]
 )
-logger = logging.getLogger("pipeline")
+logger = logging.getLogger(__name__)
 
-# Import API clients
-try:
-    from birdeye_api import BirdEyeClient
-    from unified_token_client import UnifiedTokenClient
-except ImportError:
-    logger.warning("Could not import API clients, falling back to emergency mode")
-    birdeye_api = None
-    unified_client = None
-else:
-    # Initialize API clients
-    try:
-        birdeye_api = BirdEyeClient()
-        unified_client = UnifiedTokenClient()
-        logger.info("API clients initialized successfully")
-    except Exception as e:
-        logger.error(f"Failed to initialize API clients: {e}")
-        birdeye_api = None
-        unified_client = None
+# Pipeline configuration
+TOKEN_DISCOVERY_INTERVAL = 60 * 10  # Run token discovery every 10 minutes
 
-def discover_tokens():
-    """Discover new tokens from various sources"""
-    logger.info("Starting token discovery")
-    discovered_tokens = []
-    
-    if birdeye_api and unified_client:
-        # Try to get real data
-        try:
-            # Try BirdEye first
-            logger.info("Attempting to discover tokens from BirdEye")
-            try:
-                # We have an async method in BirdEyeClient, but main pipeline is synchronous
-                # So we'll use a basic event loop to run the async function
-                import asyncio
-                real_tokens = asyncio.run(birdeye_api.discover_tokens(max_age_hours=48, max_tokens=50))
-                if real_tokens:
-                    discovered_tokens = real_tokens
-                    logger.info(f"Successfully discovered {len(discovered_tokens)} tokens from BirdEye")
-                else:
-                    # Fallback to unified client
-                    logger.info("Falling back to unified client for token discovery")
-                    if hasattr(unified_client, 'discover_tokens'):
-                        real_tokens = unified_client.discover_tokens()
-                        if real_tokens:
-                            discovered_tokens = real_tokens
-                            logger.info(f"Successfully discovered {len(discovered_tokens)} tokens from unified client")
-            except Exception as e:
-                logger.error(f"Error during token discovery: {e}")
-        except Exception as e:
-            logger.error(f"Error discovering real tokens: {e}")
-    
-    # If real API calls failed or returned no data, use backup data
-    if not discovered_tokens:
-        logger.warning("Using emergency backup data for token discovery")
-        # Create sample discovered tokens
-        for i in range(42):
-            token = {
-                "address": f"Ao{''.join(['abcdef0123456789'[i%16] for _ in range(40)])}",
-                "symbol": f"MEME{i+1}",
-                "name": f"Memecoin {i+1}",
-                "creation_time": datetime.now().isoformat(),
-                "market_cap": 100000 + (i * 10000),
-                "volume_24h": 50000 + (i * 5000),
-                "liquidity": 25000 + (i * 2500),
-                "price": 0.00001 + (i * 0.000001),
-                "source": "birdeye",
-                "age_hours": 12 + (i % 36)
-            }
-            discovered_tokens.append(token)
-    
-    # Save discovered tokens
-    with open('data/latest_discovered.json', 'w') as f:
-        json.dump(discovered_tokens, f, indent=2)
-    
-    return discovered_tokens
+# Token filtering criteria
+MIN_MARKET_CAP = 50000    # $50K
+MAX_MARKET_CAP = 500000   # $500K
+MIN_LIQUIDITY = 25000     # $25K
+MAX_LIQUIDITY = 300000    # $300K
+MIN_VOLUME_24H = 5000     # $5K
+MAX_TOKEN_AGE_HOURS = 48  # 2 days
 
-def filter_tokens(tokens):
-    """Filter tokens based on criteria"""
-    logger.info(f"Filtering {len(tokens)} tokens")
-    filtered_tokens = []
+class DiscoveryPipeline:
+    """
+    Main discovery pipeline that finds and filters tokens
+    """
     
-    for token in tokens:
-        # Apply filtering criteria
-        market_cap = token.get('market_cap', 0)
-        age_hours = token.get('age_hours', 0)
-        volume_24h = token.get('volume_24h', 0)
-        liquidity = token.get('liquidity', 0)
+    def __init__(self, birdeye_api_key=None):
+        """
+        Initialize the discovery pipeline
         
-        # Check criteria:
-        # - Market cap between $50k and $500k
-        # - Age < 48 hours
-        # - 24h volume > $500k
-        # - Liquidity between $25k and $300k
-        if (50000 <= market_cap <= 500000 and
-                age_hours < 48 and
-                volume_24h >= 500000 and
-                25000 <= liquidity <= 300000):
-            filtered_tokens.append(token)
-    
-    # If we didn't find any matching tokens, use a subset of the original
-    if not filtered_tokens and tokens:
-        logger.warning("No tokens passed filtering criteria, using fallback subset")
-        filtered_tokens = tokens[:min(14, len(tokens))]
-    
-    # Save filtered tokens
-    with open('data/latest_filtered.json', 'w') as f:
-        json.dump(filtered_tokens, f, indent=2)
-    
-    return filtered_tokens
-
-def verify_security(tokens):
-    """Verify token security"""
-    logger.info(f"Verifying security for {len(tokens)} tokens")
-    verified_tokens = []
-    
-    try:
-        # Try to import security verification module
-        from security_verification import verify_batch_tokens
+        Parameters:
+        - birdeye_api_key: BirdEye API key (optional)
+        """
+        self.token_discovery = UnifiedTokenDiscovery(birdeye_api_key=birdeye_api_key)
         
-        # Try to do real security verification
-        try:
-            results = verify_batch_tokens(tokens)
-            if results:
-                verified_tokens = [token for token, verification in zip(tokens, results) 
-                                  if verification.get('passed', False)]
-                logger.info(f"Successfully verified {len(verified_tokens)} tokens through security checks")
-        except Exception as e:
-            logger.error(f"Error in security verification: {e}")
-    except ImportError as e:
-        logger.warning(f"Could not import security verification module: {e}")
-    
-    # If real security verification failed or no tokens passed, use fallback
-    if not verified_tokens and tokens:
-        logger.warning("No tokens passed security verification, using fallback subset")
-        verified_tokens = tokens[:min(3, len(tokens))]
-    
-    # Save verified tokens
-    with open('data/latest_verified.json', 'w') as f:
-        json.dump(verified_tokens, f, indent=2)
-    
-    return verified_tokens
-
-def verify_social(tokens):
-    """Verify token social signals"""
-    logger.info(f"Verifying social signals for {len(tokens)} tokens")
-    social_verified = []
-    
-    try:
-        # Try to import social verification module
-        from social_verification import verify_batch_social_signals
+        # Results storage
+        self.discovered_tokens = []
+        self.filtered_tokens = []
+        self.last_run_time = 0
         
-        # Try to do real social verification
-        try:
-            results = verify_batch_social_signals(tokens)
-            if results:
-                social_verified = [token for token, verification in zip(tokens, results) 
-                                  if verification.get('passed', False)]
-                logger.info(f"Successfully verified {len(social_verified)} tokens through social checks")
-        except Exception as e:
-            logger.error(f"Error in social verification: {e}")
-    except ImportError as e:
-        logger.warning(f"Could not import social verification module: {e}")
+        # Execution state
+        self.running = False
+        self.last_error = None
     
-    # If real social verification failed or no tokens passed, use fallback
-    if not social_verified and tokens:
-        logger.warning("No tokens passed social verification, using fallback subset")
-        social_verified = tokens[:min(2, len(tokens))]
-    
-    # Save social verified tokens
-    with open('data/latest_social_verified.json', 'w') as f:
-        json.dump(social_verified, f, indent=2)
-    
-    return social_verified
-
-def generate_signals(tokens):
-    """Generate buy/sell signals based on verified tokens"""
-    logger.info(f"Generating signals for {len(tokens)} tokens")
-    signals = []
-    
-    # Signal criteria:
-    # - Buy at 70%+ confidence score
-    # - Take profit at 100% gain
-    # - Sell at -0.5% per minute price drop with -10.0% volume change
-    
-    # Use a simple algorithm to generate signals
-    for token in tokens:
-        # Basic signal with 85% confidence for demonstration
-        if token.get('market_cap', 0) > 100000 and token.get('age_hours', 100) < 24:
-            signal = {
-                'token_name': token.get('name', 'Unknown'),
-                'token_symbol': token.get('symbol', 'UNKNOWN'),
-                'signal_type': 'BUY',
-                'confidence': 85,
-                'current_price': token.get('price', 0),
-                'market_cap': token.get('market_cap', 0),
-                'risk_level': 2,
-                'timestamp': int(time.time())
-            }
-            signals.append(signal)
-    
-    # Save signals to file
-    with open('data/latest_signals.json', 'w') as f:
-        json.dump(signals, f, indent=2)
-    
-    return signals
-
-def update_discovery_stats(discovered, filtered, verified, social, signals):
-    """Update discovery statistics"""
-    discovery_stats = {
-        "discoveries": {
-            "total": len(discovered),
-            "by_source": {
-                "birdeye": sum(1 for t in discovered if t.get('source') == 'birdeye'),
-                "dexscreener": sum(1 for t in discovered if t.get('source') == 'dexscreener'),
-                "jupiter": sum(1 for t in discovered if t.get('source') == 'jupiter')
-            }
-        },
-        "filtered": {
-            "total_passed": len(filtered),
-            "rejected_by_criteria": {
-                "market_cap": sum(1 for t in discovered if t.get('market_cap', 0) < 50000 or t.get('market_cap', 0) > 500000),
-                "age": sum(1 for t in discovered if t.get('age_hours', 100) >= 48),
-                "liquidity": sum(1 for t in discovered if t.get('liquidity', 0) < 25000 or t.get('liquidity', 0) > 300000),
-                "volume": sum(1 for t in discovered if t.get('volume_24h', 0) < 500000)
-            }
-        },
-        "verified": {
-            "total_passed": len(verified),
-            "rejected_reasons": {
-                "security_issues": len(filtered) - len(verified),
-                "high_risk": 0,
-                "honeypot": 0
-            }
-        },
-        "social_verified": {
-            "total_passed": len(social),
-            "rejected_reasons": {
-                "low_social_score": len(verified) - len(social)
-            }
-        },
-        "signals": {
-            "total_generated": len(signals),
-            "by_type": {
-                "buy": sum(1 for s in signals if s.get('signal_type') == 'BUY'),
-                "sell": sum(1 for s in signals if s.get('signal_type') == 'SELL'),
-                "take_profit": sum(1 for s in signals if s.get('signal_type') == 'TAKE_PROFIT')
-            }
-        },
-        "last_update": datetime.now().isoformat()
-    }
-    
-    with open('data/discovery_stats.json', 'w') as f:
-        json.dump(discovery_stats, f, indent=2)
-    
-    return discovery_stats
-
-def main():
-    """Main pipeline function"""
-    logger.info("Starting pipeline process")
-    
-    # Create data directories
-    os.makedirs('data', exist_ok=True)
-    os.makedirs('data/tokens', exist_ok=True)
-    os.makedirs('data/reports', exist_ok=True)
-    os.makedirs('data/security_results', exist_ok=True)
-    os.makedirs('data/social_results', exist_ok=True)
-    
-    # Initial pipeline execution
-    discovered_tokens = discover_tokens()
-    filtered_tokens = filter_tokens(discovered_tokens)
-    verified_tokens = verify_security(filtered_tokens)
-    social_verified = verify_social(verified_tokens)
-    signals = generate_signals(social_verified)
-    update_discovery_stats(discovered_tokens, filtered_tokens, verified_tokens, social_verified, signals)
-    
-    # Main loop - run pipeline every 60 minutes
-    counter = 0
-    while True:
-        counter += 1
-        logger.info(f"Pipeline iteration {counter}")
+    async def discover_tokens(self, max_tokens=20):
+        """
+        Run the token discovery process
         
-        # Update discovery stats with current time
+        Parameters:
+        - max_tokens: Maximum number of tokens to discover
+        
+        Returns:
+        - List of discovered tokens
+        """
+        logger.info(f"Starting token discovery (max: {max_tokens})")
+        
         try:
-            with open('data/discovery_stats.json', 'r') as f:
-                stats = json.load(f)
+            tokens = await self.token_discovery.discover_tokens(
+                max_age_hours=MAX_TOKEN_AGE_HOURS,
+                max_tokens=max_tokens
+            )
             
-            # Update last update time
-            stats['last_update'] = datetime.now().isoformat()
+            self.discovered_tokens = tokens
+            self.last_run_time = time.time()
             
-            with open('data/discovery_stats.json', 'w') as f:
-                json.dump(stats, f, indent=2)
+            logger.info(f"Discovered {len(tokens)} tokens")
+            return tokens
         except Exception as e:
-            logger.error(f"Error updating stats: {e}")
+            self.last_error = str(e)
+            logger.error(f"Error in token discovery: {e}")
+            return []
+    
+    def filter_tokens(self, tokens):
+        """
+        Filter tokens based on criteria
         
-        # Run full pipeline every 60 minutes
-        if counter % 60 == 0:
-            logger.info("Running full pipeline refresh")
+        Parameters:
+        - tokens: List of tokens to filter
+        
+        Returns:
+        - List of filtered tokens
+        """
+        logger.info(f"Filtering {len(tokens)} tokens")
+        
+        filtered = []
+        
+        for token in tokens:
+            # For tokens without price data, we'll include them by default
+            # since they might be very new
+            if not token.get("has_price_data", False):
+                filtered.append(token)
+                continue
+                
             try:
-                discovered_tokens = discover_tokens()
-                filtered_tokens = filter_tokens(discovered_tokens)
-                verified_tokens = verify_security(filtered_tokens)
-                social_verified = verify_social(verified_tokens)
-                signals = generate_signals(social_verified)
-                update_discovery_stats(discovered_tokens, filtered_tokens, verified_tokens, social_verified, signals)
+                # Apply filtering criteria
+                market_cap = token.get("market_cap", 0)
+                volume_24h = token.get("volume_24h", 0) 
+                liquidity = token.get("liquidity", 0)
+                
+                # Skip tokens that don't meet our criteria
+                if market_cap < MIN_MARKET_CAP or market_cap > MAX_MARKET_CAP:
+                    continue
+                    
+                if liquidity < MIN_LIQUIDITY or liquidity > MAX_LIQUIDITY:
+                    continue
+                    
+                if volume_24h < MIN_VOLUME_24H:
+                    continue
+                
+                # Add the token if it passes all filters
+                filtered.append(token)
             except Exception as e:
-                logger.error(f"Error in pipeline refresh: {e}")
+                logger.error(f"Error filtering token {token.get('symbol')}: {e}")
         
-        # Sleep for a minute
-        time.sleep(60)
+        self.filtered_tokens = filtered
+        logger.info(f"After filtering: {len(filtered)} tokens remain")
+        
+        return filtered
+    
+    def save_results(self, filepath="discovered_tokens.json"):
+        """
+        Save discovered tokens to a file
+        
+        Parameters:
+        - filepath: Path to save results
+        """
+        try:
+            with open(filepath, "w") as f:
+                json.dump({
+                    "timestamp": time.time(),
+                    "discovered_count": len(self.discovered_tokens),
+                    "filtered_count": len(self.filtered_tokens),
+                    "discovered_tokens": self.discovered_tokens,
+                    "filtered_tokens": self.filtered_tokens
+                }, f, indent=2)
+                
+            logger.info(f"Saved results to {filepath}")
+        except Exception as e:
+            logger.error(f"Error saving results: {e}")
+    
+    async def run_once(self, max_tokens=20):
+        """
+        Run one iteration of the discovery pipeline
+        
+        Parameters:
+        - max_tokens: Maximum number of tokens to discover
+        
+        Returns:
+        - List of filtered tokens
+        """
+        self.running = True
+        try:
+            # Step 1: Discover tokens
+            tokens = await self.discover_tokens(max_tokens=max_tokens)
+            
+            # Step 2: Filter tokens
+            filtered = self.filter_tokens(tokens)
+            
+            # Step 3: Save results
+            self.save_results()
+            
+            return filtered
+        finally:
+            self.running = False
+    
+    async def run_continuous(self, max_tokens=20):
+        """
+        Run the discovery pipeline continuously
+        
+        Parameters:
+        - max_tokens: Maximum number of tokens to discover per run
+        """
+        logger.info("Starting continuous token discovery pipeline")
+        
+        while True:
+            try:
+                start_time = time.time()
+                logger.info(f"Starting pipeline run at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+                
+                await self.run_once(max_tokens=max_tokens)
+                
+                run_time = time.time() - start_time
+                logger.info(f"Pipeline run completed in {run_time:.2f} seconds")
+                
+                # Wait until next scheduled run time
+                # We calculate the time to sleep based on our interval and the time it took to run
+                sleep_time = max(1, TOKEN_DISCOVERY_INTERVAL - run_time)
+                logger.info(f"Sleeping for {sleep_time:.2f} seconds until next run")
+                await asyncio.sleep(sleep_time)
+            except Exception as e:
+                logger.error(f"Error in continuous pipeline: {e}")
+                # Wait a bit before retrying after an error
+                await asyncio.sleep(60)
+
+async def main():
+    """Main function to run the pipeline"""
+    pipeline = DiscoveryPipeline()
+    
+    if len(sys.argv) > 1 and sys.argv[1] == "continuous":
+        # Run continuously
+        await pipeline.run_continuous(max_tokens=20)
+    else:
+        # Run once
+        tokens = await pipeline.run_once(max_tokens=20)
+        
+        # Print out discovered tokens
+        if tokens:
+            logger.info("Discovered tokens:")
+            for i, token in enumerate(tokens[:5], 1):  # Show top 5
+                logger.info(f"{i}. {token['name']} ({token['symbol']}): {token['address']}")
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

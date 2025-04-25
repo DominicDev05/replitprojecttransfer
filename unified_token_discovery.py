@@ -68,8 +68,8 @@ class BirdEyeClient:
         if not self.api_key:
             logger.warning("No BirdEye API key provided")
         
-        # Use a very conservative rate limit to prevent API bans - 1 call per 2 seconds
-        self.rate_limiter = RateLimiter(calls_per_second=1)
+        # Ultra conservative rate limit - 1 call per 5 seconds
+        self.rate_limiter = RateLimiter(calls_per_second=0.2)
         
         # Cache for token information
         self.token_cache = {}

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Token Discovery Dashboard</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <style>
+        .token-card {
+            margin-bottom: 1rem;
+        }
+        .refresh-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .status-badge {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .status-active {
+            background-color: var(--bs-success);
+        }
+        .status-inactive {
+            background-color: var(--bs-danger);
+        }
+        .pipeline-controls {
+            margin-bottom: 1.5rem;
+        }
+        .token-address {
+            font-size: 0.75rem;
+            word-break: break-all;
+        }
+        .created-time {
+            font-size: 0.8rem;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h1>Unified Token Discovery Dashboard</h1>
+                <p class="lead">View the latest discovered tokens using our multi-source approach</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="refresh-container">
+                            <h5 class="card-title">Pipeline Status</h5>
+                            <button id="refresh-btn" class="btn btn-primary">Refresh Data</button>
+                        </div>
+                        
+                        <div id="pipeline-status" class="mb-3">
+                            <span class="status-indicator status-inactive"></span> Pipeline is inactive
+                        </div>
+                        
+                        <div class="pipeline-controls">
+                            <button id="start-pipeline" class="btn btn-success me-2">Start Pipeline</button>
+                            <button id="stop-pipeline" class="btn btn-danger me-2">Stop Pipeline</button>
+                            <button id="restart-pipeline" class="btn btn-warning">Restart Pipeline</button>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h3 id="discovered-count">0</h3>
+                                        <p>Discovered Tokens</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h3 id="filtered-count">0</h3>
+                                        <p>Filtered Tokens</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h3 id="birdeye-status">Unknown</h3>
+                                        <p>BirdEye API</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h3 id="jupiter-status">Unknown</h3>
+                                        <p>Jupiter API</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Latest Logs</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre id="log-container" class="bg-dark p-3" style="max-height: 200px; overflow-y: auto;">No logs available</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <h3>Discovered Tokens</h3>
+                <div id="tokens-container" class="row">
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3">Loading tokens...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to update the dashboard data
+        function updateDashboard() {
+            // Update pipeline status
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    const statusIndicator = document.querySelector('.status-indicator');
+                    const statusText = document.querySelector('#pipeline-status');
+                    
+                    if (data.status === 'running') {
+                        statusIndicator.classList.add('status-active');
+                        statusIndicator.classList.remove('status-inactive');
+                        statusText.innerHTML = '<span class="status-indicator status-active"></span> Pipeline is running for ' + data.uptime_formatted;
+                    } else {
+                        statusIndicator.classList.add('status-inactive');
+                        statusIndicator.classList.remove('status-active');
+                        statusText.innerHTML = '<span class="status-indicator status-inactive"></span> Pipeline is inactive';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching pipeline status:', error);
+                });
+            
+            // Update discovery stats
+            fetch('/api/pipeline-status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('discovered-count').textContent = data.discovery.total_tokens;
+                    document.getElementById('filtered-count').textContent = data.filtering.total_passed;
+                })
+                .catch(error => {
+                    console.error('Error fetching pipeline stats:', error);
+                });
+            
+            // Update logs
+            fetch('/api/latest-log-entries')
+                .then(response => response.json())
+                .then(data => {
+                    const logContainer = document.getElementById('log-container');
+                    if (data.entries && data.entries.length > 0) {
+                        logContainer.textContent = data.entries.join('');
+                        logContainer.scrollTop = logContainer.scrollHeight; // Auto-scroll to bottom
+                    } else {
+                        logContainer.textContent = 'No logs available';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching logs:', error);
+                });
+            
+            // Update token list
+            fetch('/api/tokens')
+                .then(response => response.json())
+                .then(data => {
+                    const tokensContainer = document.getElementById('tokens-container');
+                    
+                    if (data.tokens && data.tokens.length > 0) {
+                        let html = '';
+                        
+                        data.tokens.forEach(token => {
+                            const hasPrice = token.has_price_data ? 
+                                `<span class="badge bg-success">Has Price Data</span>` : 
+                                `<span class="badge bg-warning">No Price Data</span>`;
+                            
+                            const priceDisplay = token.price > 0 ? 
+                                `$${token.price.toFixed(8)}` : 
+                                'Unknown';
+                            
+                            const priceChange = token.price_change_24h ? 
+                                (token.price_change_24h > 0 ? 
+                                    `<span class="text-success">+${token.price_change_24h.toFixed(2)}%</span>` : 
+                                    `<span class="text-danger">${token.price_change_24h.toFixed(2)}%</span>`) : 
+                                'N/A';
+                            
+                            html += `
+                                <div class="col-md-4">
+                                    <div class="card token-card">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <h5 class="mb-0">${token.symbol}</h5>
+                                            ${hasPrice}
+                                        </div>
+                                        <div class="card-body">
+                                            <h6>${token.name}</h6>
+                                            <div class="token-address mb-2">
+                                                <small class="text-muted">Address:</small><br>
+                                                ${token.address}
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <small class="text-muted">Price:</small><br>
+                                                    ${priceDisplay}
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted">24h Change:</small><br>
+                                                    ${priceChange}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        tokensContainer.innerHTML = html;
+                    } else {
+                        tokensContainer.innerHTML = '<div class="col-12 text-center py-5"><p>No tokens discovered yet</p></div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching tokens:', error);
+                    document.getElementById('tokens-container').innerHTML = '<div class="col-12 text-center py-5"><p>Error loading tokens</p></div>';
+                });
+        }
+        
+        // Initial update
+        updateDashboard();
+        
+        // Set interval for auto-refresh
+        setInterval(updateDashboard, 10000);
+        
+        // Manual refresh
+        document.getElementById('refresh-btn').addEventListener('click', updateDashboard);
+        
+        // Pipeline control buttons
+        document.getElementById('start-pipeline').addEventListener('click', function() {
+            fetch('/api/start-pipeline', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Pipeline started successfully');
+                        updateDashboard();
+                    } else {
+                        alert('Failed to start pipeline: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error starting pipeline:', error);
+                    alert('Error starting pipeline');
+                });
+        });
+        
+        document.getElementById('stop-pipeline').addEventListener('click', function() {
+            fetch('/api/stop-pipeline', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Pipeline stopped successfully');
+                        updateDashboard();
+                    } else {
+                        alert('Failed to stop pipeline: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error stopping pipeline:', error);
+                    alert('Error stopping pipeline');
+                });
+        });
+        
+        document.getElementById('restart-pipeline').addEventListener('click', function() {
+            fetch('/api/restart-pipeline', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Pipeline restarted successfully');
+                        updateDashboard();
+                    } else {
+                        alert('Failed to restart pipeline: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error restarting pipeline:', error);
+                    alert('Error restarting pipeline');
+                });
+        });
+    </script>
+</body>
+</html>

@@ -88,10 +88,10 @@ def start_pipeline():
     os.makedirs('data/social_results', exist_ok=True)
     
     try:
-        # Start the pipeline
+        # Start the pipeline with our new unified discovery
         logger.info("Starting pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "run_discovery_pipeline.py"],
+            ["python", "run_discovery_pipeline.py", "continuous"],
             stdout=open("pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
