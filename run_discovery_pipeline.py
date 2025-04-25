@@ -26,7 +26,7 @@ logger = logging.getLogger("pipeline")
 
 # Import API clients
 try:
-    from birdeye_api import BirdEyeAPI
+    from birdeye_api import BirdEyeClient
     from unified_token_client import UnifiedTokenClient
 except ImportError:
     logger.warning("Could not import API clients, falling back to emergency mode")
@@ -35,7 +35,7 @@ except ImportError:
 else:
     # Initialize API clients
     try:
-        birdeye_api = BirdEyeAPI()
+        birdeye_api = BirdEyeClient()
         unified_client = UnifiedTokenClient()
         logger.info("API clients initialized successfully")
     except Exception as e:

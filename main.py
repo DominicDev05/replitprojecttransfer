@@ -465,14 +465,36 @@ def get_pipeline_test_summary():
             'signal_rate': round((token_counts['signals_generated'] / token_counts['social_verified']) * 100 if token_counts['social_verified'] > 0 else 0)
         }
         
-        # Check real API health if available, otherwise use safe defaults
+        # Get real API health status
         api_health = {
-            'birdeye': 'healthy',
-            'dexscreener': 'degraded',
-            'jupiter': 'healthy',
+            'birdeye': 'unknown',
+            'dexscreener': 'unknown',
+            'jupiter': 'unknown',
             'errors': 0,
             'fallbacks_used': 0
         }
+        
+        try:
+            # Try to import ApiHealthMonitor
+            from api_cache import ApiHealthMonitor
+            
+            # Get real health status
+            api_monitor = ApiHealthMonitor()
+            api_monitor.load_health_state()
+            
+            # Update health status with real values
+            api_health['birdeye'] = api_monitor.get_health_status('birdeye')
+            api_health['dexscreener'] = api_monitor.get_health_status('dexscreener')
+            api_health['jupiter'] = api_monitor.get_health_status('jupiter')
+            
+            # Log current API health
+            logger.info(f"Current API health: BirdEye: {api_health['birdeye']}, DexScreener: {api_health['dexscreener']}, Jupiter: {api_health['jupiter']}")
+            
+            # Count errors and fallbacks
+            api_health['errors'] = sum(1 for status in [api_health['birdeye'], api_health['dexscreener'], api_health['jupiter']] if status == 'down')
+            api_health['fallbacks_used'] = sum(1 for status in [api_health['birdeye'], api_health['dexscreener'], api_health['jupiter']] if status == 'degraded')
+        except Exception as e:
+            logger.error(f"Error getting API health status: {e}")
         
         # Real signals if available, otherwise sample data
         signals = []
