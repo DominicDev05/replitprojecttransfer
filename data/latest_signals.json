@@ -1,0 +1,12 @@
+[
+  {
+    "token_name": "Memecoin 2",
+    "token_symbol": "MEME2",
+    "signal_type": "BUY",
+    "confidence": 85,
+    "current_price": 1.1000000000000001e-05,
+    "market_cap": 110000,
+    "risk_level": 2,
+    "timestamp": 1745609937
+  }
+]
