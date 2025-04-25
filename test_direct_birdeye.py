@@ -62,19 +62,31 @@ async def main():
     
     # List of endpoints to test with their parameters
     endpoints = [
-        # Core endpoints
-        ("/defi/tokens", {"limit": 5, "offset": 0}),
-        ("/defi/tokensv2", {"limit": 5, "offset": 0}),
-        ("/public/tokenlist", {"chain": "solana", "limit": 5}),
-        ("/public/token_list", {"chain": "solana", "limit": 5}),
-        ("/public/price", {"address": "So11111111111111111111111111111111111111112", "chain": "solana"}),  # SOL token address
+        # Core price endpoints - already tested and working
         ("/defi/price", {"address": "So11111111111111111111111111111111111111112"}),  # SOL token address
-        ("/defi/hot_collections", {"limit": 5}),
+
+        # List and discovery endpoints to test
+        ("/defi/tokenlist", {"offset": 0, "limit": 5}),
+        ("/defi/token_list", {"offset": 0, "limit": 5}),
+        ("/v2/defi/tokenlist", {"offset": 0, "limit": 5}),
+        ("/v2/defi/token_list", {"offset": 0, "limit": 5}),
+        ("/defi/top_tokens", {"offset": 0, "limit": 5}),
+        ("/v2/defi/top_tokens", {"offset": 0, "limit": 5}),
+        ("/defi/top_sol_tokens", {"offset": 0, "limit": 5}),
+        ("/v2/defi/top_sol_tokens", {"offset": 0, "limit": 5}),
+        ("/defi/gainers", {"offset": 0, "limit": 5}),
+        ("/v2/defi/gainers", {"offset": 0, "limit": 5}),
+        ("/defi/losers", {"offset": 0, "limit": 5}),
+        ("/v2/defi/losers", {"offset": 0, "limit": 5}),
+        ("/defi/new", {"offset": 0, "limit": 5}),
+        ("/v2/defi/new", {"offset": 0, "limit": 5}),
+        ("/defi/new_listings", {"offset": 0, "limit": 5}),
+        ("/v2/defi/new_listings", {"offset": 0, "limit": 5}),
+        ("/v2/defi/newListings", {"offset": 0, "limit": 5}),
+        
+        # Additional trending endpoints
         ("/defi/trending", {"limit": 5}),
-        # V2 API endpoints
-        ("/v2/defi/tokens", {"limit": 5, "offset": 0}),
-        ("/v2/defi/trending", {"limit": 5}),
-        ("/v2/defi/new-tokens", {"limit": 5})
+        ("/v2/defi/trending", {"limit": 5})
     ]
     
     for endpoint, params in endpoints:
