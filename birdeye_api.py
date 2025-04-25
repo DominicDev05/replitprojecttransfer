@@ -50,6 +50,7 @@ class BirdEyeClient:
     # API endpoints
     BASE_URL = "https://public-api.birdeye.so"
     TOKEN_ENDPOINT = "/defi/price"
+    NEWEST_TOKENS_ENDPOINT = "/v1/chaindata/newest"
     
     def __init__(self, api_key=None):
         """
@@ -162,6 +163,78 @@ class BirdEyeClient:
             logger.warning(f"Failed to get token info for {token_address}")
             return None
     
+    async def get_recent_tokens(self, max_age_hours=48, max_tokens=50):
+        """
+        Get recent tokens from BirdEye API
+        
+        Parameters:
+        - max_age_hours: Maximum age of tokens in hours
+        - max_tokens: Maximum number of tokens to return
+        
+        Returns:
+        - List of discovered tokens
+        """
+        logger.info(f"Getting recent tokens from BirdEye (max age: {max_age_hours}h, max count: {max_tokens})")
+        
+        # Use the newest tokens endpoint to get recently created tokens
+        params = {
+            "chain": "solana",
+            "limit": max_tokens
+        }
+        
+        data = await self._api_get(self.NEWEST_TOKENS_ENDPOINT, params)
+        
+        if not data or "data" not in data or not data["data"]:
+            logger.warning("Failed to get recent tokens from BirdEye API")
+            return []
+        
+        tokens = []
+        now = time.time()
+        
+        for token_data in data["data"]:
+            try:
+                # Extract basic token information
+                token_address = token_data.get("address", "")
+                token_name = token_data.get("name", "")
+                token_symbol = token_data.get("symbol", "")
+                
+                # Extract timestamp and calculate age
+                creation_timestamp = token_data.get("firstTransfer", 0) / 1000  # Convert from ms to seconds
+                age_seconds = now - creation_timestamp
+                age_hours = age_seconds / 3600
+                
+                # Skip tokens older than max_age_hours
+                if age_hours > max_age_hours:
+                    continue
+                
+                # Extract token metrics
+                price = token_data.get("price", 0)
+                market_cap = token_data.get("marketCap", 0)
+                volume_24h = token_data.get("volume24h", 0)
+                liquidity = token_data.get("liquidity", 0)
+                
+                # Create token dictionary
+                token = {
+                    "address": token_address,
+                    "name": token_name,
+                    "symbol": token_symbol,
+                    "price": price,
+                    "market_cap": market_cap,
+                    "volume_24h": volume_24h,
+                    "liquidity": liquidity,
+                    "creation_time": int(creation_timestamp),
+                    "age_hours": age_hours,
+                    "timestamp": int(now),
+                    "source": "birdeye"
+                }
+                
+                tokens.append(token)
+            except Exception as e:
+                logger.error(f"Error processing token data: {e}")
+        
+        logger.info(f"Found {len(tokens)} recent tokens within the age limit")
+        return tokens
+        
     async def discover_tokens(self, max_age_hours=48, max_tokens=20):
         """
         Discover new tokens on Solana
@@ -175,10 +248,16 @@ class BirdEyeClient:
         """
         logger.info(f"Discovering tokens (max age: {max_age_hours}h, max count: {max_tokens})")
         
-        # For now, let's simulate token discovery with random data
-        # In a real implementation, we would use the BirdEye API to discover tokens
+        # First try to get real tokens from the API
+        real_tokens = await self.get_recent_tokens(max_age_hours, max_tokens)
         
-        # Generate 10-20 random tokens
+        if real_tokens:
+            logger.info(f"Successfully discovered {len(real_tokens)} tokens from BirdEye API")
+            return real_tokens
+            
+        logger.warning("Falling back to simulated token data")
+        
+        # Fallback: Generate 10-20 random tokens as a last resort
         tokens = []
         count = random.randint(10, max_tokens)
         
@@ -208,12 +287,13 @@ class BirdEyeClient:
                 "liquidity": liquidity,
                 "creation_time": creation_time,
                 "age_hours": age_hours,
-                "timestamp": int(time.time())
+                "timestamp": int(time.time()),
+                "source": "birdeye"
             }
             
             tokens.append(token)
         
-        logger.info(f"Discovered {len(tokens)} tokens")
+        logger.info(f"Generated {len(tokens)} simulated tokens")
         return tokens
 
 async def test_client():

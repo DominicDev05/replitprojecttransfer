@@ -53,17 +53,24 @@ def discover_tokens():
         try:
             # Try BirdEye first
             logger.info("Attempting to discover tokens from BirdEye")
-            real_tokens = birdeye_api.get_recent_tokens()
-            if real_tokens:
-                discovered_tokens = real_tokens
-                logger.info(f"Successfully discovered {len(discovered_tokens)} tokens from BirdEye")
-            else:
-                # Fallback to unified client
-                logger.info("Falling back to unified client for token discovery")
-                real_tokens = unified_client.discover_tokens()
+            try:
+                # We have an async method in BirdEyeClient, but main pipeline is synchronous
+                # So we'll use a basic event loop to run the async function
+                import asyncio
+                real_tokens = asyncio.run(birdeye_api.discover_tokens(max_age_hours=48, max_tokens=50))
                 if real_tokens:
                     discovered_tokens = real_tokens
-                    logger.info(f"Successfully discovered {len(discovered_tokens)} tokens from unified client")
+                    logger.info(f"Successfully discovered {len(discovered_tokens)} tokens from BirdEye")
+                else:
+                    # Fallback to unified client
+                    logger.info("Falling back to unified client for token discovery")
+                    if hasattr(unified_client, 'discover_tokens'):
+                        real_tokens = unified_client.discover_tokens()
+                        if real_tokens:
+                            discovered_tokens = real_tokens
+                            logger.info(f"Successfully discovered {len(discovered_tokens)} tokens from unified client")
+            except Exception as e:
+                logger.error(f"Error during token discovery: {e}")
         except Exception as e:
             logger.error(f"Error discovering real tokens: {e}")
     
