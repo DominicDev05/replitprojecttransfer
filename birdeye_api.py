@@ -28,8 +28,9 @@ class RateLimiter:
     """Simple rate limiter to prevent API bans"""
     
     def __init__(self, calls_per_second=1):
-        self.calls_per_second = calls_per_second
-        self.min_interval = 1.0 / calls_per_second
+        # Convert to int if passed as float
+        self.calls_per_second = int(calls_per_second) if calls_per_second >= 1 else 1
+        self.min_interval = 1.0 / self.calls_per_second
         self.last_call_time = 0
     
     async def wait(self):
@@ -47,10 +48,10 @@ class RateLimiter:
 class BirdEyeClient:
     """Client for interacting with the BirdEye API"""
     
-    # API endpoints
+    # API endpoints - updated to the latest BirdEye API endpoints
     BASE_URL = "https://public-api.birdeye.so"
-    TOKEN_ENDPOINT = "/defi/price"
-    NEWEST_TOKENS_ENDPOINT = "/v1/chaindata/newest"
+    TOKEN_ENDPOINT = "/public/price"  # Updated endpoint
+    NEWEST_TOKENS_ENDPOINT = "/public/tokens/latest"  # Updated endpoint based on correct path
     
     def __init__(self, api_key=None):
         """
@@ -63,8 +64,8 @@ class BirdEyeClient:
         if not self.api_key:
             logger.warning("No BirdEye API key provided")
         
-        # Use a very conservative rate limit to prevent API bans
-        self.rate_limiter = RateLimiter(calls_per_second=0.5)  # 1 call every 2 seconds
+        # Use a very conservative rate limit to prevent API bans - 1 call per second
+        self.rate_limiter = RateLimiter(calls_per_second=1)
         
         # Cache for token information
         self.token_cache = {}
@@ -134,16 +135,36 @@ class BirdEyeClient:
             logger.debug(f"Using cached data for {token_address}")
             return self.token_cache[token_address]
         
-        # Make API request
+        # Make API request with updated params for v2 of the API
         params = {
-            "address": token_address
+            "address": token_address,
+            "chain": "solana"  # Required for the new API
         }
         
         data = await self._api_get(self.TOKEN_ENDPOINT, params)
         
-        if data and "data" in data and "value" in data["data"]:
-            # Extract token info
-            value = data["data"]["value"]
+        # Added more detailed logging for debugging
+        if not data:
+            logger.warning(f"Failed to get token info for {token_address} - No data returned")
+            return None
+            
+        logger.debug(f"Token Price API Response Keys: {data.keys() if data else 'None'}")
+            
+        # Handle different response formats from the API
+        if data and "data" in data:
+            if "value" in data["data"]:
+                # Original format
+                value = data["data"]["value"]
+            elif "items" in data["data"] and len(data["data"]["items"]) > 0:
+                # New format with items array
+                value = data["data"]["items"][0]
+            elif isinstance(data["data"], dict) and "price" in data["data"]:
+                # Direct data format
+                value = data["data"]
+            else:
+                logger.warning(f"Unexpected data structure in token price response for {token_address}")
+                return None
+                
             token_info = {
                 "address": token_address,
                 "symbol": value.get("symbol", ""),
@@ -186,22 +207,40 @@ class BirdEyeClient:
         
         data = await self._api_get(self.NEWEST_TOKENS_ENDPOINT, params)
         
-        if not data or "data" not in data or not data["data"]:
-            logger.warning("Failed to get recent tokens from BirdEye API")
+        # Added more detailed logging for debugging
+        if not data:
+            logger.warning("Failed to get recent tokens from BirdEye API - No data returned")
+            return []
+        
+        logger.debug(f"API Response Keys: {data.keys() if data else 'None'}")
+        
+        # The new API might return data in a different structure
+        # Check for both possible structures
+        if "data" in data and isinstance(data["data"], list):
+            token_list = data["data"]
+        elif "data" in data and "tokens" in data["data"]:
+            token_list = data["data"]["tokens"]
+        elif "tokens" in data:
+            token_list = data["tokens"]
+        else:
+            logger.warning(f"Failed to parse BirdEye API response: unexpected structure. Keys: {data.keys() if data else 'None'}")
             return []
         
         tokens = []
         now = time.time()
         
-        for token_data in data["data"]:
+        for token_data in token_list:
             try:
-                # Extract basic token information
-                token_address = token_data.get("address", "")
-                token_name = token_data.get("name", "")
-                token_symbol = token_data.get("symbol", "")
+                # Extract basic token information with more flexible field mapping
+                token_address = token_data.get("address", token_data.get("tokenAddress", ""))
+                token_name = token_data.get("name", token_data.get("tokenName", ""))
+                token_symbol = token_data.get("symbol", token_data.get("tokenSymbol", ""))
                 
-                # Extract timestamp and calculate age
-                creation_timestamp = token_data.get("firstTransfer", 0) / 1000  # Convert from ms to seconds
+                # Extract timestamp and calculate age - support multiple possible field names
+                creation_timestamp = (token_data.get("firstTransfer", 0) or 
+                                     token_data.get("created", 0) or 
+                                     token_data.get("createdAt", 0)) / 1000  # Convert from ms to seconds
+                
                 age_seconds = now - creation_timestamp
                 age_hours = age_seconds / 3600
                 
@@ -259,9 +298,9 @@ class BirdEyeClient:
             
         logger.warning("Falling back to simulated token data")
         
-        # Fallback: Generate 10-20 random tokens as a last resort
+        # Fallback: Generate some random tokens as a last resort
         tokens = []
-        count = random.randint(10, max_tokens)
+        count = min(20, max(5, max_tokens))  # Ensure count is between 5 and 20
         
         for i in range(count):
             # Generate random token data

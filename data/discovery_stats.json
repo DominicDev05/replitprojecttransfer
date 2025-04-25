@@ -1,25 +1,25 @@
 {
   "discoveries": {
-    "total": 11,
+    "total": 20,
     "by_source": {
-      "birdeye": 11,
+      "birdeye": 20,
       "dexscreener": 0,
       "jupiter": 0
     }
   },
   "filtered": {
-    "total_passed": 11,
+    "total_passed": 14,
     "rejected_by_criteria": {
-      "market_cap": 5,
+      "market_cap": 9,
       "age": 0,
-      "liquidity": 1,
-      "volume": 11
+      "liquidity": 2,
+      "volume": 20
     }
   },
   "verified": {
     "total_passed": 3,
     "rejected_reasons": {
-      "security_issues": 8,
+      "security_issues": 11,
       "high_risk": 0,
       "honeypot": 0
     }
@@ -38,5 +38,5 @@
       "take_profit": 0
     }
   },
-  "last_update": "2025-04-25T20:07:21.497910"
+  "last_update": "2025-04-25T20:09:22.608843"
 }
