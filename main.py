@@ -41,6 +41,37 @@ os.makedirs('logs', exist_ok=True)
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "birdeyetweetscoutsolbix"
 
+# Configure database
+try:
+    # Check if PostgreSQL is available 
+    if os.environ.get("DATABASE_URL"):
+        app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+        app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+            "pool_recycle": 300,
+            "pool_pre_ping": True
+        }
+        app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+        
+        # Import the SQLAlchemy instance from models
+        from models import db
+        
+        # Initialize the app with the db
+        db.init_app(app)
+        
+        # Create tables
+        with app.app_context():
+            db.create_all()
+            
+        logger.info("Database connection successful")
+        emergency_mode = False
+    else:
+        logger.warning("DATABASE_URL not set, operating in emergency mode")
+        emergency_mode = True
+except Exception as e:
+    logger.error(f"Database connection failed: {e}")
+    logger.warning("Continuing in emergency mode without database")
+    emergency_mode = True
+
 # Global variables for pipeline management
 pipeline_process = None
 pipeline_running = False
@@ -506,8 +537,8 @@ def pipeline_monitor():
         time.sleep(60)  # Check every minute
 
 # Start the pipeline when the app starts
-# Skip database initialization in emergency mode
-logger.info("Database connection skipped in emergency mode")
+# Start pipeline monitoring thread
+logger.info("Starting pipeline monitoring thread")
 
 # Start the pipeline when app starts
 try:

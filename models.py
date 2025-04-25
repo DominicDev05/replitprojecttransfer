@@ -5,7 +5,10 @@ This module defines the database models used to store token data, signals, and p
 """
 
 from datetime import datetime
-from main import db
+from flask_sqlalchemy import SQLAlchemy
+
+# This will be initialized in main.py
+db = SQLAlchemy()
 
 class Token(db.Model):
     """Token model for storing discovered tokens"""
