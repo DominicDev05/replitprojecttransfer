@@ -178,9 +178,9 @@ class DiscoveryPipeline:
         
         logger.info(f"Filter results breakdown: {filter_results}")
         
-        # Send buy signals for tokens that pass all filters
+        # Send buy signals for tokens that pass all filters or are very new
         for token in filtered:
-            if token["filter_status"] in ["passed_all", "passed_dexscreener"]:
+            if token["filter_status"] in ["passed_all", "passed_dexscreener", "included_new"]:
                 self._send_buy_signal(token)
         
         return filtered
