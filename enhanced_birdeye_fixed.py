@@ -252,9 +252,6 @@ class EnhancedBirdEyeClient:
         # BirdEye token discovery is not working with current API version
         # Fall back to empty list - the caller should use DexScreener or Jupiter instead
         return []
-        
-        # Return discovered tokens
-        return discovered_tokens
     
     def _normalize_token_data(self, tokens: List[Dict]) -> List[Dict]:
         """

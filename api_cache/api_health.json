@@ -1,8 +1,8 @@
 {
   "birdeye": {
-    "status": "down",
-    "last_check": "2025-04-25T20:26:59.696341",
-    "consecutive_failures": 12,
+    "status": "degraded",
+    "last_check": "2025-04-25T20:55:11.654602",
+    "consecutive_failures": 0,
     "endpoints": {
       "/v1/token/info": {
         "status": "down",
@@ -13,33 +13,38 @@
         "status": "down",
         "last_check": "2025-04-25T20:26:59.696035",
         "error": "200, message='Attempt to decode JSON with unexpected mimetype: text/html; charset=utf-8', url='https://docs.birdeye.so'"
+      },
+      "/defi/price": {
+        "status": "down",
+        "last_check": "2025-04-25T20:55:11.654378",
+        "status_code": 429
       }
     }
   },
   "dexscreener": {
     "status": "degraded",
-    "last_check": "2025-04-25T20:27:00.054977",
+    "last_check": "2025-04-25T20:55:12.514106",
     "consecutive_failures": 0,
     "endpoints": {
       "/search": {
         "status": "healthy",
-        "last_check": "2025-04-25T20:27:00.030765"
+        "last_check": "2025-04-25T20:55:12.482998"
       },
       "/pairs/solana": {
         "status": "down",
-        "last_check": "2025-04-25T20:27:00.054813",
+        "last_check": "2025-04-25T20:55:12.513930",
         "status_code": 404
       }
     }
   },
   "jupiter": {
     "status": "healthy",
-    "last_check": "2025-04-25T20:27:00.260867",
+    "last_check": "2025-04-25T20:55:12.714870",
     "consecutive_failures": 0,
     "endpoints": {
       "/quote": {
         "status": "healthy",
-        "last_check": "2025-04-25T20:27:00.260653"
+        "last_check": "2025-04-25T20:55:12.714712"
       }
     }
   }
