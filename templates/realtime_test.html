@@ -360,9 +360,32 @@
             fetch('/api/pipeline-test-summary')
                 .then(response => response.json())
                 .then(data => {
+                    console.log("Pipeline data received:", data);
                     updatePipelineStatus(data);
-                    updatePipelineMetrics(data);
-                    updatePipelineSummary(data);
+                    
+                    // Create metrics object in expected format for updatePipelineMetrics
+                    const metrics = {
+                        tokens_discovered: data.token_counts.discovered,
+                        filtered_tokens: data.token_counts.filtered, 
+                        security_verified: data.token_counts.security_verified,
+                        social_verified: data.token_counts.social_verified,
+                        signals: data.token_counts.signals_generated || 0,
+                        api_errors: data.api_health ? data.api_health.errors : 0,
+                        api_fallbacks_used: data.api_health ? data.api_health.fallbacks_used : 0
+                    };
+                    
+                    // Update API status indicators
+                    updateApiStatus(data.api_health);
+                    
+                    // Update metrics with our reformatted data
+                    updatePipelineMetrics({metrics: metrics});
+                    
+                    // Update signals table
+                    updateSignalsTable(data.signals);
+                    
+                    // Update summary
+                    updatePipelineSummary({raw_text: data.summary});
+                    
                     lastUpdateTime.textContent = new Date().toLocaleTimeString();
                     currentSummary = data;
                 })
@@ -443,6 +466,104 @@
         // Update pipeline summary UI
         function updatePipelineSummary(data) {
             pipelineSummary.textContent = data.raw_text || 'No summary available';
+        }
+        
+        // Update API status indicators
+        function updateApiStatus(apiHealth) {
+            if (!apiHealth) return;
+            
+            // Update BirdEye status
+            if (apiHealth.birdeye) {
+                const birdeyeStatus = document.getElementById('birdeyeStatus');
+                const birdeyeBadge = document.getElementById('birdeyeBadge');
+                
+                birdeyeStatus.className = `d-block mb-2 fs-2 ${apiHealth.birdeye}`;
+                birdeyeStatus.innerHTML = apiHealth.birdeye === 'healthy' ? 
+                    '<i class="bi bi-check-circle"></i>' : 
+                    (apiHealth.birdeye === 'degraded' ? 
+                        '<i class="bi bi-exclamation-triangle"></i>' : 
+                        '<i class="bi bi-x-circle"></i>');
+                
+                birdeyeBadge.className = `badge ${apiHealth.birdeye === 'healthy' ? 
+                    'bg-success' : (apiHealth.birdeye === 'degraded' ? 
+                        'bg-warning' : 'bg-danger')}`;
+                
+                birdeyeBadge.textContent = apiHealth.birdeye.charAt(0).toUpperCase() + 
+                    apiHealth.birdeye.slice(1);
+            }
+            
+            // Update DexScreener status
+            if (apiHealth.dexscreener) {
+                const dexscreenerStatus = document.getElementById('dexscreenerStatus');
+                const dexscreenerBadge = document.getElementById('dexscreenerBadge');
+                
+                dexscreenerStatus.className = `d-block mb-2 fs-2 ${apiHealth.dexscreener}`;
+                dexscreenerStatus.innerHTML = apiHealth.dexscreener === 'healthy' ? 
+                    '<i class="bi bi-check-circle"></i>' : 
+                    (apiHealth.dexscreener === 'degraded' ? 
+                        '<i class="bi bi-exclamation-triangle"></i>' : 
+                        '<i class="bi bi-x-circle"></i>');
+                
+                dexscreenerBadge.className = `badge ${apiHealth.dexscreener === 'healthy' ? 
+                    'bg-success' : (apiHealth.dexscreener === 'degraded' ? 
+                        'bg-warning' : 'bg-danger')}`;
+                
+                dexscreenerBadge.textContent = apiHealth.dexscreener.charAt(0).toUpperCase() + 
+                    apiHealth.dexscreener.slice(1);
+            }
+            
+            // Update Jupiter status
+            if (apiHealth.jupiter) {
+                const jupiterStatus = document.getElementById('jupiterStatus');
+                const jupiterBadge = document.getElementById('jupiterBadge');
+                
+                jupiterStatus.className = `d-block mb-2 fs-2 ${apiHealth.jupiter}`;
+                jupiterStatus.innerHTML = apiHealth.jupiter === 'healthy' ? 
+                    '<i class="bi bi-check-circle"></i>' : 
+                    (apiHealth.jupiter === 'degraded' ? 
+                        '<i class="bi bi-exclamation-triangle"></i>' : 
+                        '<i class="bi bi-x-circle"></i>');
+                
+                jupiterBadge.className = `badge ${apiHealth.jupiter === 'healthy' ? 
+                    'bg-success' : (apiHealth.jupiter === 'degraded' ? 
+                        'bg-warning' : 'bg-danger')}`;
+                
+                jupiterBadge.textContent = apiHealth.jupiter.charAt(0).toUpperCase() + 
+                    apiHealth.jupiter.slice(1);
+            }
+        }
+        
+        // Update signals table
+        function updateSignalsTable(signals) {
+            if (!signals || !Array.isArray(signals) || signals.length === 0) {
+                signalsTableBody.innerHTML = '<tr><td colspan="6" class="text-center">No signals generated yet</td></tr>';
+                return;
+            }
+            
+            // Clear existing rows
+            signalsTableBody.innerHTML = '';
+            
+            // Add each signal to the table
+            signals.forEach(signal => {
+                const row = document.createElement('tr');
+                
+                const riskClasses = ['success', 'success', 'warning', 'warning', 'danger'];
+                const riskClass = riskClasses[Math.min(signal.risk_level - 1, 4)];
+                
+                const signalTypeClass = signal.signal_type === 'BUY' ? 'success' : 
+                    (signal.signal_type === 'SELL' ? 'danger' : 'warning');
+                
+                row.innerHTML = `
+                    <td><strong>${signal.token_symbol}</strong> <small class="text-muted">${signal.token_name}</small></td>
+                    <td><span class="badge bg-${signalTypeClass}">${signal.signal_type}</span></td>
+                    <td>${signal.confidence}%</td>
+                    <td>$${signal.current_price.toFixed(6)}</td>
+                    <td>$${(signal.market_cap / 1000).toFixed(1)}K</td>
+                    <td><span class="badge bg-${riskClass}">Risk ${signal.risk_level}</span></td>
+                `;
+                
+                signalsTableBody.appendChild(row);
+            });
         }
     </script>
 </body>
