@@ -196,8 +196,7 @@ def force_health_check():
     api_health['birdeye']['consecutive_failures'] = 0
     api_health['birdeye']['last_check'] = datetime.utcnow().isoformat()
     api_health['birdeye']['endpoints'] = {
-        '/api/v1/tokens': {'status': API_STATUS_HEALTHY},
-        '/api/v1/pairs': {'status': API_STATUS_HEALTHY}
+        '/defi/price': {'status': API_STATUS_HEALTHY}
     }
     
     # Simulate checking DexScreener API

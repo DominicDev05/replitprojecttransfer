@@ -52,18 +52,9 @@ class EnhancedBirdEyeClient:
     ]
     
     # Discovery endpoints
-    DISCOVERY_ENDPOINTS = [
-        {
-            "url": "https://public-api.birdeye.so/defi/tokenlist",
-            "params": {"offset": 0, "limit": "{limit}"},
-            "data_path": "data.tokens"
-        },
-        {
-            "url": "https://public-api.birdeye.so/public/token_list",
-            "params": {"offset": 0, "limit": "{limit}"},
-            "data_path": "data.tokens"
-        }
-    ]
+    # Note: Most discovery endpoints are currently not available or returning 301 redirects
+    # We'll rely on fallback to DexScreener and Jupiter for discovery
+    DISCOVERY_ENDPOINTS = []
     
     def __init__(self, api_key: str = BIRDEYE_API_KEY):
         """Initialize the client with API key"""
@@ -255,35 +246,12 @@ class EnhancedBirdEyeClient:
         Returns:
         - List of token data
         """
-        discovered_tokens = []
+        logger.warning("BirdEye discovery endpoints are currently unavailable - returning empty list")
+        logger.info("Use DexScreener or Jupiter discovery instead")
         
-        # Try each discovery endpoint
-        for endpoint in self.DISCOVERY_ENDPOINTS:
-            url = endpoint["url"]
-            params = {k: v.format(limit=limit) if isinstance(v, str) else v 
-                     for k, v in endpoint["params"].items()}
-            
-            success, data = await self._make_request(url, params=params)
-            
-            if success and isinstance(data, dict) and "data" in data:
-                try:
-                    # Extract tokens based on data path
-                    tokens_data = data.get("data", {}).get("tokens", [])
-                    
-                    if tokens_data and isinstance(tokens_data, list):
-                        # Normalize token data
-                        normalized_tokens = self._normalize_token_data(tokens_data)
-                        
-                        # Filter by age
-                        filtered_tokens = self._filter_by_age(normalized_tokens, max_age_hours)
-                        
-                        if filtered_tokens:
-                            discovered_tokens.extend(filtered_tokens)
-                            if len(discovered_tokens) >= limit:
-                                discovered_tokens = discovered_tokens[:limit]
-                                break
-                except Exception as e:
-                    logger.warning(f"Error processing discovery results: {e}")
+        # BirdEye token discovery is not working with current API version
+        # Fall back to empty list - the caller should use DexScreener or Jupiter instead
+        return []
         
         # Return discovered tokens
         return discovered_tokens

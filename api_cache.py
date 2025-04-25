@@ -136,9 +136,10 @@ class ApiHealthMonitor:
             base_url = 'https://public-api.birdeye.so'
             
             # Define endpoints to check - using updated endpoints that work
+            # Currently only /defi/price is reliably working
             endpoints = [
                 ('/defi/price', {'address': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'chain': 'solana'}),
-                ('/defi/popular_token', {'chain': 'solana', 'limit': 1})
+                ('/defi/price', {'address': 'So11111111111111111111111111111111111111112', 'chain': 'solana'})
             ]
             
             # Check each endpoint
