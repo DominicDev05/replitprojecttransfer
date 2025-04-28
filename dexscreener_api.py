@@ -101,9 +101,19 @@ class DexScreenerClient:
                     elif response.status == 429:
                         logger.warning(f"Rate limited by DexScreener API, status: {response.status}")
                         # Exponential backoff
-                        backoff = random.uniform(2, 5)
+                        backoff = random.uniform(5, 10)  # Longer backoff
                         logger.info(f"Backing off for {backoff:.2f} seconds")
                         await asyncio.sleep(backoff)
+                        return None
+                    elif response.status == 403:
+                        logger.warning(f"Access forbidden (403) from DexScreener API")
+                        # Try alternative approach - make note in logs
+                        logger.info("Will try alternative endpoint in discovery pipeline")
+                        return None
+                    elif response.status == 404:
+                        logger.warning(f"Resource not found (404) from DexScreener API")
+                        # Resource might be temporarily unavailable
+                        logger.info("Will try alternative endpoint in discovery pipeline")
                         return None
                     else:
                         logger.error(f"DexScreener API error: {response.status}")

@@ -76,52 +76,98 @@ async def check_contract_verification(token_address: str) -> Dict[str, Any]:
     Returns:
     - Dict with verification status and details
     """
+    # Try multiple verification sources
+    verification_result = None
+    
     try:
-        # Try multiple verification sources
-        # 1. First try Solscan API
+        # 1. First try Solscan API with multiple endpoints
         if SOLSCAN_API_KEY:
-            try:
-                # Real Solscan API call
-                headers = {"apikey": SOLSCAN_API_KEY}
-                url = f"https://public-api.solscan.io/account/source/{token_address}"
-                
-                response = requests.get(url, headers=headers, timeout=5)
-                
-                if response.status_code == 200:
-                    data = response.json()
-                    return {
-                        "verified": "code" in data and data.get("code") is not None,
-                        "source_code": data.get("code", None),
-                        "source": "solscan_api"
-                    }
-                else:
-                    logger.warning(f"Solscan API error: {response.status_code}")
-                    # Continue to alternative methods
-            except Exception as e:
-                logger.warning(f"Solscan API exception: {str(e)}")
-                # Continue to alternative methods
-        
-        # 2. Try alternative source: Solana Explorer API
-        try:
-            # This is a public API that doesn't require an API key
-            explorer_url = f"https://explorer-api.mainnet-beta.solana.com/account/{token_address}"
-            explorer_response = requests.get(explorer_url, timeout=5)
+            solscan_endpoints = [
+                # Standard endpoint
+                f"https://public-api.solscan.io/account/source/{token_address}",
+                # Alternative endpoints
+                f"https://api.solscan.io/v2/token/meta?token={token_address}",
+                f"https://api.solscan.io/token/meta?tokenAddress={token_address}",
+                f"https://public-api.solscan.io/token/meta?tokenAddress={token_address}"
+            ]
             
-            if explorer_response.status_code == 200:
-                explorer_data = explorer_response.json()
-                # Check if program info is available
-                is_verified = "data" in explorer_data and "programInfo" in explorer_data.get("data", {})
-                return {
-                    "verified": is_verified,
-                    "source_code": "Program info available" if is_verified else None,
-                    "source": "solana_explorer"
-                }
-            else:
-                logger.warning(f"Solana Explorer API error: {explorer_response.status_code}")
-                # Continue to alternative methods
-        except Exception as e:
-            logger.warning(f"Solana Explorer API exception: {str(e)}")
-            # Continue to alternative methods
+            for endpoint in solscan_endpoints:
+                try:
+                    # Real Solscan API call
+                    headers = {"apikey": SOLSCAN_API_KEY}
+                    response = requests.get(endpoint, headers=headers, timeout=5)
+                    
+                    if response.status_code == 200:
+                        data = response.json()
+                        
+                        # Different responses based on endpoint
+                        if "code" in data:
+                            verification_result = {
+                                "verified": data.get("code") is not None,
+                                "source_code": data.get("code", None),
+                                "source": "solscan_api"
+                            }
+                            break
+                        elif "isVerified" in data:
+                            verification_result = {
+                                "verified": data.get("isVerified", False),
+                                "source": "solscan_api_meta"
+                            }
+                            break
+                        elif "success" in data and data["success"] and "data" in data:
+                            token_data = data["data"]
+                            verification_result = {
+                                "verified": token_data.get("isVerified", False),
+                                "source": "solscan_api_v2"
+                            }
+                            break
+                            
+                    else:
+                        logger.debug(f"Solscan API endpoint {endpoint} error: {response.status_code}")
+                        # Continue to next endpoint
+                except Exception as e:
+                    logger.debug(f"Solscan API endpoint {endpoint} exception: {str(e)}")
+                    # Continue to next endpoint
+            
+            if verification_result:
+                return verification_result
+    except Exception as e:
+        logger.warning(f"Solscan verification process exception: {str(e)}")
+    
+    # 2. Try alternative source: Solana Explorer API with multiple approaches
+    try:        
+        explorer_endpoints = [
+            f"https://explorer-api.mainnet-beta.solana.com/account/{token_address}",
+            f"https://api.mainnet-beta.solana.com/account/{token_address}/tokens"
+        ]
+        
+        for endpoint in explorer_endpoints:
+            try:
+                # This is a public API that doesn't require an API key
+                explorer_response = requests.get(endpoint, timeout=5)
+                
+                if explorer_response.status_code == 200:
+                    explorer_data = explorer_response.json()
+                    # Check if program info is available (depends on endpoint format)
+                    if "data" in explorer_data and "programInfo" in explorer_data.get("data", {}):
+                        return {
+                            "verified": True,
+                            "source_code": "Program info available from Solana Explorer",
+                            "source": "solana_explorer"
+                        }
+                    elif "result" in explorer_data and explorer_data.get("result"):
+                        return {
+                            "verified": True,
+                            "source_code": "Token info available from Solana Explorer",
+                            "source": "solana_explorer_alt"
+                        }
+                    
+                else:
+                    logger.debug(f"Solana Explorer API endpoint {endpoint} error: {explorer_response.status_code}")
+            except Exception as e:
+                logger.debug(f"Solana Explorer API endpoint {endpoint} exception: {str(e)}")
+    except Exception as e:
+        logger.warning(f"Explorer verification process exception: {str(e)}")
         
         # 3. Try direct on-chain check using the SOL token supply - not simulated data
         # If token supply is high with many holders, it's a reasonable sign

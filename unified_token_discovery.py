@@ -150,7 +150,7 @@ class BirdEyeClient:
     
     async def get_token_price(self, token_address):
         """
-        Get token price and information using the working /defi/price endpoint
+        Get token price and information using multiple alternative endpoints
         
         Parameters:
         - token_address: Solana token address
@@ -163,43 +163,94 @@ class BirdEyeClient:
             logger.debug(f"Using cached price data for {token_address}")
             return self.token_cache[token_address]
         
-        # Make API request with params for the working endpoint
-        params = {
-            "address": token_address
-        }
-        
-        data = await self._api_get(self.TOKEN_PRICE_ENDPOINT, params)
-        
-        # Handle errors
-        if not data:
-            logger.warning(f"Failed to get token price for {token_address} - No data returned")
-            return None
+        # Try all PRIMARY_ENDPOINTS first
+        for endpoint in self.PRIMARY_ENDPOINTS:
+            params = {}
+            for key, value in endpoint["params"].items():
+                if isinstance(value, str) and "{token}" in value:
+                    params[key] = value.replace("{token}", token_address)
+                else:
+                    params[key] = value
+                    
+            data = await self._api_get(endpoint["url"], params)
             
-        logger.debug(f"Token Price API Response Keys: {data.keys() if data else 'None'}")
-            
-        # Handle response format from the /defi/price endpoint
-        if data and "data" in data and "success" in data and data["success"]:
-            if "value" in data["data"] and isinstance(data["data"]["value"], (int, float)):
-                # The /defi/price endpoint returns price as a numeric value
-                # We need to construct other token info from available fields
-                price_data = data["data"]
+            # Handle errors
+            if not data:
+                logger.debug(f"Failed to get token price from {endpoint['url']} for {token_address}")
+                continue
                 
-                # Basic token info with price and price change
-                token_info = {
-                    "address": token_address,
-                    "price": price_data.get("value", 0),
-                    "price_change_24h": price_data.get("priceChange24h", 0),
-                    "timestamp": price_data.get("updateUnixTime", int(time.time())),
-                    "source": "birdeye"
-                }
+            logger.debug(f"Token Price API Response Keys: {data.keys() if data else 'None'}")
                 
-                # Cache the result
-                self.token_cache[token_address] = token_info
-                self.cache_expiry[token_address] = time.time() + self.cache_ttl
-                
-                return token_info
+            # Handle response format
+            if data and "data" in data and "success" in data and data["success"]:
+                if "value" in data["data"] and isinstance(data["data"]["value"], (int, float)):
+                    # The endpoint returns price as a numeric value
+                    price_data = data["data"]
+                    
+                    # Basic token info with price and price change
+                    token_info = {
+                        "address": token_address,
+                        "price": price_data.get("value", 0),
+                        "price_change_24h": price_data.get("priceChange24h", 0),
+                        "timestamp": price_data.get("updateUnixTime", int(time.time())),
+                        "source": "birdeye"
+                    }
+                    
+                    # Cache the result
+                    self.token_cache[token_address] = token_info
+                    self.cache_expiry[token_address] = time.time() + self.cache_ttl
+                    
+                    return token_info
         
-        logger.warning(f"Failed to parse token price data for {token_address}")
+        # If primary endpoints fail, try ALTERNATIVE_ENDPOINTS
+        for endpoint in self.ALTERNATIVE_ENDPOINTS:
+            params = {}
+            for key, value in endpoint["params"].items():
+                if isinstance(value, str) and "{token}" in value:
+                    params[key] = value.replace("{token}", token_address)
+                else:
+                    params[key] = value
+                    
+            data = await self._api_get(endpoint["url"], params)
+            
+            # Handle errors
+            if not data:
+                logger.debug(f"Failed to get token price from alternative endpoint {endpoint['url']} for {token_address}")
+                continue
+                
+            # Handle response format
+            if data and "data" in data:
+                # Check if we have value in the data
+                price_value = None
+                
+                if isinstance(data["data"], dict) and "value" in data["data"]:
+                    price_value = data["data"]["value"]
+                elif isinstance(data["data"], dict) and "price" in data["data"]:
+                    price_value = data["data"]["price"]
+                    
+                if price_value is not None and isinstance(price_value, (int, float)):
+                    # Build token info from available fields
+                    token_info = {
+                        "address": token_address,
+                        "price": price_value,
+                        "price_change_24h": data["data"].get("priceChange24h", 0),
+                        "timestamp": data["data"].get("updateUnixTime", int(time.time())),
+                        "source": "birdeye"
+                    }
+                    
+                    # Add other available fields
+                    if "symbol" in data["data"]:
+                        token_info["symbol"] = data["data"]["symbol"]
+                    if "name" in data["data"]:
+                        token_info["name"] = data["data"]["name"]
+                        
+                    # Cache the result
+                    self.token_cache[token_address] = token_info
+                    self.cache_expiry[token_address] = time.time() + self.cache_ttl
+                    
+                    return token_info
+        
+        logger.warning(f"Failed to get token price for {token_address} from all endpoints")
         return None
 
 class JupiterClient:
