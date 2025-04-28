@@ -1,181 +1,84 @@
 """
-Test DexScreener API
-
-This script tests connectivity to the DexScreener API for Solana token data.
-DexScreener is a DEX aggregator that provides token and pair data across multiple chains.
+Quick test for DexScreener API with browser-like headers
 """
 
-import json
 import asyncio
-import aiohttp
 import logging
-from datetime import datetime
+import json
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger('test_dexscreener')
+logger = logging.getLogger(__name__)
 
-# DexScreener API URL
-DEXSCREENER_BASE_URL = 'https://api.dexscreener.com/latest/dex'
+# Import our modules
+from dexscreener_api import DexScreenerClient
+from dexscreener_trending import TrendingFetcher
 
-async def test_recent_pairs():
-    """Test getting recent Solana pairs from DexScreener"""
-    logger.info("\n===== Testing DexScreener Recent Pairs API =====")
-    endpoint = '/pairs/solana'
-    url = f"{DEXSCREENER_BASE_URL}{endpoint}"
+async def test_dexscreener_api():
+    """Test DexScreener API with browser-like headers"""
+    logger.info("=== Testing DexScreener API ===")
     
-    try:
-        logger.info(f"Testing DexScreener recent pairs API: {url}")
-        
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
-                logger.info(f"Response status: {response.status}")
-                
-                if response.status == 200:
-                    data = await response.json()
-                    
-                    if 'pairs' in data:
-                        pairs = data['pairs']
-                        logger.info(f"SUCCESS! Got {len(pairs)} pairs")
-                        
-                        if pairs:
-                            # Show details of first pair
-                            first_pair = pairs[0]
-                            logger.info("\nFirst pair details:")
-                            logger.info(f"  Pair address: {first_pair.get('pairAddress')}")
-                            logger.info(f"  DEX: {first_pair.get('dexId')}")
-                            logger.info(f"  Base token: {first_pair.get('baseToken', {}).get('name')} ({first_pair.get('baseToken', {}).get('symbol')})")
-                            logger.info(f"  Quote token: {first_pair.get('quoteToken', {}).get('name')} ({first_pair.get('quoteToken', {}).get('symbol')})")
-                            logger.info(f"  Price USD: ${first_pair.get('priceUsd')}")
-                            logger.info(f"  24h volume: ${first_pair.get('volume', {}).get('h24')}")
-                            
-                            # Write the results to a file for inspection
-                            with open('dexscreener_pairs.json', 'w') as f:
-                                json.dump(pairs[:20], f, indent=2)
-                            logger.info("\nSaved 20 pairs to dexscreener_pairs.json")
-                        
-                        logger.info("\n✅ DexScreener Recent Pairs API test PASSED")
-                        return True
-                    else:
-                        logger.error("Invalid response format - 'pairs' field missing")
-                else:
-                    logger.error(f"API request failed with status {response.status}")
-        
-        logger.error("\n❌ DexScreener Recent Pairs API test FAILED")
-        return False
-    except Exception as e:
-        logger.error(f"Error testing DexScreener pairs API: {e}")
-        logger.error("\n❌ DexScreener Recent Pairs API test FAILED")
+    # Initialize client
+    client = DexScreenerClient()
+    
+    # Test with a known token (Wrapped SOL)
+    token_address = "So11111111111111111111111111111111111111112"
+    
+    # Test token lookup
+    logger.info(f"Looking up token by address: {token_address}")
+    token_info = await client.get_token_by_address(token_address)
+    
+    if token_info:
+        logger.info(f"Successfully got token info: {token_info.get('symbol')}")
+        logger.info(f"Token price: ${token_info.get('price', 0)}")
+        logger.info(f"Token info: {json.dumps(token_info, indent=2)}")
+        return True
+    else:
+        logger.error("Failed to get token info from DexScreener API")
         return False
 
-async def test_search_api():
-    """Test the DexScreener search API"""
-    logger.info("\n===== Testing DexScreener Search API =====")
-    endpoint = '/search'
-    url = f"{DEXSCREENER_BASE_URL}{endpoint}"
-    query = "meme"  # Search for meme tokens
+async def test_dexscreener_trending():
+    """Test DexScreener trending with improved headers"""
+    logger.info("=== Testing DexScreener Trending API ===")
     
-    try:
-        logger.info(f"Testing DexScreener search API with query '{query}': {url}?q={query}")
-        
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, params={'q': query}) as response:
-                logger.info(f"Response status: {response.status}")
-                
-                if response.status == 200:
-                    data = await response.json()
-                    
-                    if 'pairs' in data:
-                        pairs = data['pairs']
-                        solana_pairs = [p for p in pairs if p.get('chainId') == 'solana']
-                        logger.info(f"SUCCESS! Got {len(pairs)} pairs total, {len(solana_pairs)} on Solana")
-                        
-                        if solana_pairs:
-                            # Write the results to a file for inspection
-                            with open('dexscreener_search.json', 'w') as f:
-                                json.dump(solana_pairs[:20], f, indent=2)
-                            logger.info("\nSaved Solana results to dexscreener_search.json")
-                        
-                        logger.info("\n✅ DexScreener Search API test PASSED")
-                        return True
-                    else:
-                        logger.error("Invalid response format - 'pairs' field missing")
-                else:
-                    logger.error(f"API request failed with status {response.status}")
-        
-        logger.error("\n❌ DexScreener Search API test FAILED")
-        return False
-    except Exception as e:
-        logger.error(f"Error testing DexScreener search API: {e}")
-        logger.error("\n❌ DexScreener Search API test FAILED")
-        return False
-
-async def test_token_pairs():
-    """Test getting pairs for a specific token"""
-    logger.info("\n===== Testing DexScreener Token Pairs API =====")
+    # Initialize trending fetcher
+    fetcher = TrendingFetcher(chain="solana")
     
-    # Test with BONK token address
-    token_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
-    endpoint = f'/pairs/solana/{token_address}'
-    url = f"{DEXSCREENER_BASE_URL}{endpoint}"
+    # Get trending pairs
+    logger.info("Getting trending pairs...")
+    pairs = await fetcher.get_trending_pairs()
     
-    try:
-        logger.info(f"Testing DexScreener token pairs API: {url}")
-        
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
-                logger.info(f"Response status: {response.status}")
-                
-                if response.status == 200:
-                    data = await response.json()
-                    
-                    if 'pairs' in data:
-                        pairs = data['pairs']
-                        logger.info(f"SUCCESS! Got {len(pairs)} pairs for token {token_address}")
-                        
-                        if pairs:
-                            # Write the results to a file for inspection
-                            with open('dexscreener_token_pairs.json', 'w') as f:
-                                json.dump(pairs, f, indent=2)
-                            logger.info("\nSaved pairs to dexscreener_token_pairs.json")
-                        
-                        logger.info("\n✅ DexScreener Token Pairs API test PASSED")
-                        return True
-                    else:
-                        logger.error("Invalid response format - 'pairs' field missing")
-                else:
-                    logger.error(f"API request failed with status {response.status}")
-        
-        logger.error("\n❌ DexScreener Token Pairs API test FAILED")
-        return False
-    except Exception as e:
-        logger.error(f"Error testing DexScreener token pairs API: {e}")
-        logger.error("\n❌ DexScreener Token Pairs API test FAILED")
+    if pairs and len(pairs) > 0:
+        logger.info(f"Successfully got {len(pairs)} trending pairs")
+        # Show first pair details
+        if len(pairs) > 0:
+            pair = pairs[0]
+            base_token = pair.get("baseToken", {})
+            quote_token = pair.get("quoteToken", {})
+            logger.info(f"Top pair: {base_token.get('symbol')}/{quote_token.get('symbol')}")
+            logger.info(f"Price: ${pair.get('priceUsd')}")
+            logger.info(f"Volume 24h: ${pair.get('volume', {}).get('h24')}")
+        return True
+    else:
+        logger.error("Failed to get trending pairs")
         return False
 
 async def main():
-    """Run all DexScreener API tests"""
-    logger.info("Testing DexScreener API connectivity...")
+    """Run both tests"""
+    logger.info("Starting DexScreener tests...")
     
-    tests = [
-        test_recent_pairs(),
-        test_search_api(),
-        test_token_pairs()
-    ]
+    # Test regular API
+    api_result = await test_dexscreener_api()
+    logger.info(f"DexScreener API test {'succeeded' if api_result else 'failed'}")
     
-    results = await asyncio.gather(*tests)
-    passed = sum(1 for r in results if r)
+    # Test trending API
+    trending_result = await test_dexscreener_trending()
+    logger.info(f"DexScreener Trending API test {'succeeded' if trending_result else 'failed'}")
     
-    logger.info("\n===== Test Summary =====")
-    logger.info(f"Passed: {passed}/{len(tests)} tests")
-    
-    if passed == len(tests):
-        logger.info("✅ All DexScreener API tests PASSED")
-    else:
-        logger.warning(f"⚠️ {len(tests) - passed} DexScreener API tests FAILED")
+    return api_result and trending_result
 
 if __name__ == "__main__":
     asyncio.run(main())
