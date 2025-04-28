@@ -89,10 +89,10 @@ def start_pipeline():
     os.makedirs('data/social_results', exist_ok=True)
     
     try:
-        # Start the pipeline with our new unified discovery
+        # Start the pipeline with our new monitored pipeline for continuous operation
         logger.info("Starting pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "run_discovery_pipeline.py", "continuous"],
+            ["python", "run_monitored_pipeline.py"],  # Use the monitored pipeline which has continuous mode built-in
             stdout=open("pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
