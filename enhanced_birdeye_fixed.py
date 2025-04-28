@@ -34,6 +34,11 @@ class EnhancedBirdEyeClient:
             "url": "https://public-api.birdeye.so/defi/price",
             "params": {"address": "{token}"},
             "data_path": "data.value"
+        },
+        {
+            "url": "https://public-api.birdeye.so/defi/token_price_v2", 
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
         }
     ]
     
@@ -48,6 +53,11 @@ class EnhancedBirdEyeClient:
             "url": "https://api.birdeye.so/defi/price",
             "params": {"address": "{token}"},
             "data_path": "data.value"
+        },
+        {
+            "url": "https://public-api.birdeye.so/defi/token_metadata",
+            "params": {"address": "{token}"},
+            "data_path": "data"
         }
     ]
     
