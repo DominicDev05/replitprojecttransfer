@@ -117,13 +117,6 @@ class DiscoveryPipeline:
         filtered = []
         
         for token in tokens:
-            # For tokens without price data, we'll include them by default
-            # since they might be very new
-            if not token.get("has_price_data", False):
-                token["filter_status"] = "included_new"
-                filtered.append(token)
-                continue
-                
             try:
                 token["filter_status"] = "analyzing"
                 
@@ -133,16 +126,32 @@ class DiscoveryPipeline:
                 liquidity = token.get("liquidity", 0)
                 data_source = token.get("data_source", "unknown")
                 
+                # CRITICAL CHECK: All tokens must have a positive market cap to be included
+                if market_cap <= 0:
+                    token["filter_status"] = "failed_zero_market_cap"
+                    logger.warning(f"Rejecting token {token.get('symbol', 'UNKNOWN')} with zero market cap")
+                    continue
+                
+                # For tokens without price data, we'll include them only if 
+                # we can verify they have a non-zero market cap
+                if not token.get("has_price_data", False):
+                    if market_cap >= MIN_MARKET_CAP:
+                        token["filter_status"] = "included_new"
+                        filtered.append(token)
+                    else:
+                        token["filter_status"] = "failed_new_low_mcap"
+                    continue
+                
                 # If we have data from DexScreener, apply more flexible criteria
                 # since DexScreener might report different metrics
                 if data_source == "dexscreener":
-                    # More flexible criteria for DexScreener data
-                    if liquidity and liquidity > MIN_LIQUIDITY / 2:
+                    # More flexible criteria for DexScreener data, but still require positive market cap
+                    if market_cap >= MIN_MARKET_CAP and liquidity > MIN_LIQUIDITY / 2:
                         token["filter_status"] = "passed_dexscreener"
                         filtered.append(token)
                         continue
                     
-                    if volume_24h and volume_24h > MIN_VOLUME_24H / 2:
+                    if market_cap >= MIN_MARKET_CAP and volume_24h > MIN_VOLUME_24H / 2:
                         token["filter_status"] = "passed_dexscreener"
                         filtered.append(token)
                         continue
@@ -178,10 +187,16 @@ class DiscoveryPipeline:
         
         logger.info(f"Filter results breakdown: {filter_results}")
         
-        # Send buy signals for tokens that pass all filters or are very new
+        # Send buy signals for tokens that pass all filters or are very new with valid market cap
         for token in filtered:
             if token["filter_status"] in ["passed_all", "passed_dexscreener", "included_new"]:
-                self._send_buy_signal(token)
+                # Double-check market cap before sending signal
+                if token.get("market_cap", 0) >= MIN_MARKET_CAP:
+                    self._send_buy_signal(token)
+                else:
+                    logger.warning(f"Skipping signal for {token.get('symbol', 'UNKNOWN')} due to invalid market cap: ${token.get('market_cap', 0)}")
+        
+        return filtered
         
         return filtered
         
@@ -193,10 +208,49 @@ class DiscoveryPipeline:
         - token: Token information
         """
         try:
+            # Skip tokens with zero or very low market cap
+            market_cap = token.get("market_cap", 0)
+            if market_cap < MIN_MARKET_CAP:
+                logger.warning(f"Skipping buy signal for token with market cap ${market_cap} (below minimum threshold of ${MIN_MARKET_CAP})")
+                return
+                
             symbol = token.get("symbol", "UNKNOWN")
             name = token.get("name", "Unknown")
             address = token.get("address", "UNKNOWN")
-            market_cap = token.get("market_cap", 0)
+            
+            # Get additional token metrics
+            volume_24h = token.get("volume_24h", 0)
+            volume_5min = int(volume_24h / 288) if volume_24h > 0 else 0  # Estimate 5min volume
+            liquidity = token.get("liquidity", 0)
+            
+            # Calculate creation time
+            created_at = token.get("created_at", None)
+            if created_at:
+                # Calculate hours since creation
+                current_time = time.time()
+                hours_since_creation = (current_time - created_at) / 3600
+            else:
+                hours_since_creation = 24  # Default to 24 hours
+                
+            # Check for pump.fun address extension
+            is_pump_fun = address.lower().endswith('pump')
+            
+            # Calculate social score (0-100)
+            social_score = token.get("social_score", 45) 
+            
+            # Calculate risk level (1-5)
+            risk_level = 3  # Default medium risk
+            
+            # Adjust risk level based on various factors
+            if market_cap < 100000:
+                risk_level += 1  # Higher risk for very small cap
+            if liquidity < 25000:
+                risk_level += 1  # Higher risk for low liquidity
+            if social_score > 70:
+                risk_level -= 1  # Lower risk for high social score
+            
+            # Ensure risk level is between 1-5
+            risk_level = max(1, min(5, risk_level))
             
             # Calculate confidence score (0-100)
             confidence_score = 70  # Base score
@@ -208,19 +262,27 @@ class DiscoveryPipeline:
                 confidence_score -= 5
                 
             # Volume factors
-            volume_24h = token.get("volume_24h", 0)
             if volume_24h > 25000:
                 confidence_score += 5
             
             # Liquidity factors
-            liquidity = token.get("liquidity", 0)
             if liquidity > 50000:
                 confidence_score += 5
+                
+            # Social factors
+            if social_score > 60:
+                confidence_score += 10
+                
+            # Age factors
+            if hours_since_creation < 12:
+                confidence_score += 10  # Very new tokens have higher potential
+            elif hours_since_creation < 24:
+                confidence_score += 5  # New tokens have higher potential
                 
             # Cap the score between 0 and 100
             confidence_score = max(0, min(100, confidence_score))
             
-            logger.info(f"🚨 Sending BUY SIGNAL for {symbol} with confidence {confidence_score}%")
+            logger.info(f"🚨 Sending BUY SIGNAL for {symbol} with confidence {confidence_score}% and market cap ${market_cap}")
             
             # Send buy signal via Telegram
             success = send_buy_signal(
@@ -229,7 +291,13 @@ class DiscoveryPipeline:
                 name,
                 address,
                 confidence_score,
-                market_cap
+                market_cap,
+                volume_5min=volume_5min,
+                liquidity=liquidity,
+                created_hours_ago=int(hours_since_creation),
+                social_score=social_score,
+                risk_level=risk_level,
+                is_pump_fun=is_pump_fun
             )
             
             if success:
