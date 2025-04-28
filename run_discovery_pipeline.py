@@ -254,17 +254,20 @@ class TokenDiscoveryPipeline:
             logger.info("Running API health check...")
             await self.health_checker.check_all_apis()
         
-        # Try BirdEye discovery if available
-        if self.birdeye_client:
+        # IMPORTANT: We've changed the order to prioritize DexScreener for token discovery
+        # since it's more reliable, and BirdEye for price data
+        
+        # Try DexScreener discovery first if available (more reliable for discovery)
+        if self.dexscreener_client:
+            logger.info("Using DexScreener as primary discovery source")
+            dexscreener_tokens = await self.discover_with_dexscreener(max_tokens=max_tokens)
+            all_tokens.extend(dexscreener_tokens)
+        
+        # Try BirdEye discovery only if we don't have enough tokens from DexScreener
+        if self.birdeye_client and (not all_tokens or len(all_tokens) < max_tokens):
+            logger.info("Using BirdEye as secondary discovery source")
             birdeye_tokens = await self.discover_with_birdeye(max_tokens=max_tokens, max_age_hours=max_age_hours)
             all_tokens.extend(birdeye_tokens)
-        
-        # Try DexScreener discovery if available
-        if self.dexscreener_client:
-            # If we don't have enough tokens from BirdEye, try DexScreener
-            if not all_tokens or len(all_tokens) < max_tokens:
-                dexscreener_tokens = await self.discover_with_dexscreener(max_tokens=max_tokens)
-                all_tokens.extend(dexscreener_tokens)
         
         # Deduplicate and sort tokens
         unique_tokens = self._deduplicate_tokens(all_tokens)
@@ -278,10 +281,70 @@ class TokenDiscoveryPipeline:
         logger.info(f"Discovery completed in {elapsed_time:.2f} seconds")
         logger.info(f"Found {len(result_tokens)} unique tokens")
         
+        # Enhance token data with price information from BirdEye if available
+        if self.birdeye_client and result_tokens:
+            logger.info("Enhancing token data with BirdEye price information")
+            enhanced_tokens = await self._enhance_with_price_data(result_tokens)
+            result_tokens = enhanced_tokens
+        
         # Save results
         self._save_discovery_results(result_tokens)
         
         return result_tokens
+        
+    async def _enhance_with_price_data(self, tokens):
+        """
+        Enhance token data with price information from BirdEye
+        
+        Parameters:
+        - tokens: List of tokens to enhance
+        
+        Returns:
+        - Enhanced tokens
+        """
+        if not self.birdeye_client:
+            return tokens
+            
+        enhanced_tokens = []
+        
+        for token in tokens:
+            try:
+                token_address = token.get("address")
+                if not token_address:
+                    enhanced_tokens.append(token)
+                    continue
+                    
+                # Get price data from BirdEye
+                price_data = await self.birdeye_client.get_token_price(token_address)
+                
+                if price_data:
+                    # If token has no price, update it from BirdEye
+                    if not token.get("price") and price_data.get("price"):
+                        token["price"] = price_data.get("price")
+                        
+                    # Update other fields if not present in original data
+                    if not token.get("market_cap") and price_data.get("market_cap"):
+                        token["market_cap"] = price_data.get("market_cap")
+                    
+                    if not token.get("volume_24h") and price_data.get("volume_24h"):
+                        token["volume_24h"] = price_data.get("volume_24h")
+                        
+                    if not token.get("liquidity") and price_data.get("liquidity"):
+                        token["liquidity"] = price_data.get("liquidity")
+                        
+                    if not token.get("price_change_24h") and price_data.get("price_change_24h"):
+                        token["price_change_24h"] = price_data.get("price_change_24h")
+                        
+                    # Mark as enhanced
+                    token["enhanced_data"] = True
+                    
+                    logger.debug(f"Enhanced token data for {token.get('symbol')}")
+            except Exception as e:
+                logger.error(f"Error enhancing token data: {e}")
+                
+            enhanced_tokens.append(token)
+            
+        return enhanced_tokens
     
     async def run_with_fallbacks(self, max_tokens=DEFAULT_TOKEN_COUNT, max_age_hours=DEFAULT_TOKEN_AGE_HOURS):
         """
