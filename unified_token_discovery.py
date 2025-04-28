@@ -34,8 +34,8 @@ class RateLimiter:
         Parameters:
         - calls_per_second: Number of calls allowed per second (can be fractional)
         """
-        self.calls_per_second = float(calls_per_second)
-        self.min_interval = 1.0 / self.calls_per_second
+        self.calls_per_second = calls_per_second  # Can be int or float
+        self.min_interval = 1.0 / float(self.calls_per_second)
         self.last_call_time = 0
     
     async def wait(self):
@@ -361,46 +361,101 @@ class UnifiedTokenDiscovery:
             logger.warning("No tokens in Jupiter token list")
             return []
         
-        # Shuffle tokens to get a random selection each time
-        random.shuffle(tokens)
-        
-        # We'll focus on tokens with complete metadata first
-        candidate_tokens = []
+        # We'll focus on newer potential tokens first (based on token address patterns)
+        # First, group by first character of address to get some spreading
+        grouped_tokens = {}
         for token in tokens:
             # Skip tokens without required data
             if not all(key in token for key in ["address", "symbol", "name"]):
                 continue
                 
             # Skip wrapped SOL and well-known tokens
-            if token.get("symbol") in ["SOL", "USDC", "USDT", "BTC", "ETH"]:
-                continue
-                
-            # Skip tokens that don't look like memecoins (simple heuristic)
             symbol = token.get("symbol", "").upper()
-            name = token.get("name", "").upper()
+            if symbol in ["SOL", "USDC", "USDT", "BTC", "ETH"]:
+                continue
             
-            # Simple memecoin heuristic - short symbol, possibly contains "MEME", "DOG", "CAT", etc.
-            memecoin_keywords = ["MEME", "DOG", "CAT", "PEPE", "FROG", "SHIB", "APE", "MOON", "ELON", "DOGE"]
-            looks_like_memecoin = len(symbol) <= 10 and (
-                any(keyword in symbol for keyword in memecoin_keywords) or
-                any(keyword in name for keyword in memecoin_keywords)
-            )
-            
-            if not looks_like_memecoin:
+            # Get the first character of the address (helps identify newer tokens)
+            if not token.get("address"):
                 continue
                 
-            candidate_tokens.append(token)
-            
-            # Limit the number of candidates
-            if len(candidate_tokens) >= max_tokens * 2:
-                break
+            first_char = token["address"][0] if token["address"] else "0"
+            if first_char not in grouped_tokens:
+                grouped_tokens[first_char] = []
+            grouped_tokens[first_char].append(token)
         
-        logger.info(f"Found {len(candidate_tokens)} potential memecoin candidates from Jupiter")
+        # Next, sort each group to get newest tokens per group (heuristic)
+        for key in grouped_tokens:
+            grouped_tokens[key] = sorted(grouped_tokens[key], 
+                                         key=lambda t: t.get("address", ""), 
+                                         reverse=True)
         
-        # Get price data for each token
+        # Now select most promising tokens from each group
+        candidate_tokens = []
+        
+        # Get high quality memecoin candidates based on multiple criteria
+        # First pass: Get tokens that look like memecoins
+        for key in sorted(grouped_tokens.keys()):
+            for token in grouped_tokens[key][:10]:  # Top 10 from each group
+                # Skip tokens without required data
+                if not all(key in token for key in ["address", "symbol", "name"]):
+                    continue
+                    
+                symbol = token.get("symbol", "").upper()
+                name = token.get("name", "").upper()
+                address = token.get("address", "").lower()
+                
+                # Quality signals:
+                # 1. Likely a pump.fun token
+                is_pump_fun = address.endswith('pump')
+                
+                # 2. Has memecoin keywords
+                memecoin_keywords = ["MEME", "DOG", "CAT", "PEPE", "FROG", "SHIB", "APE", "MOON", 
+                                     "ELON", "DOGE", "WOJAK", "CHAD", "TRUMP", "BIDEN", "MONKEY"]
+                                     
+                # 3. Name pattern indicates potential legitimate token
+                has_memecoin_keyword = (
+                    any(keyword in symbol for keyword in memecoin_keywords) or
+                    any(keyword in name for keyword in memecoin_keywords)
+                )
+                
+                # 4. Short symbol is more likely to be promotional token
+                has_short_symbol = len(symbol) <= 6
+                
+                # 5. Symbol pattern looks like an established token (e.g. all caps)
+                has_clean_symbol = symbol.isalpha() and symbol.isupper() and len(symbol) <= 6
+                
+                # Calculate a quality score for this token
+                quality_score = 0
+                if is_pump_fun:
+                    quality_score += 5  # pump.fun tokens are more likely new
+                if has_memecoin_keyword:
+                    quality_score += 3  # Memecoin keywords indicate target tokens
+                if has_short_symbol:
+                    quality_score += 2  # Short symbols are more memecoin-like
+                if has_clean_symbol:
+                    quality_score += 2  # Clean symbols suggest better quality
+                
+                # Add high-quality candidates
+                if quality_score >= 3:
+                    candidate_tokens.append((token, quality_score))
+        
+        # Sort by quality score, descending
+        candidate_tokens.sort(key=lambda x: x[1], reverse=True)
+        
+        # Take top candidates
+        top_candidates = [token for token, score in candidate_tokens[:max_tokens * 3]]
+        logger.info(f"Found {len(top_candidates)} potential high-quality memecoin candidates from Jupiter")
+        
+        # Get price data for each token, focusing on ones most likely to have meaningful data
         discovered_tokens = []
-        for token in candidate_tokens[:max_tokens * 2]:  # Try more candidates to get enough valid ones
+        discovered_addresses = set()  # Track to avoid duplicates
+        
+        for token in top_candidates:
             token_address = token["address"]
+            if token_address in discovered_addresses:
+                continue
+                
+            discovered_addresses.add(token_address)
             
             # First try to get price data from BirdEye (primary source)
             price_data = await self.birdeye_client.get_token_price(token_address)
@@ -422,8 +477,7 @@ class UnifiedTokenDiscovery:
                 except Exception as e:
                     logger.warning(f"DexScreener fallback also failed for {token_address}: {e}")
             
-            # Even if we don't get price data, we'll still include the token with default values
-            # This ensures we don't miss new tokens that might not have pricing data yet
+            # Create token entry
             token_entry = {
                 "address": token["address"],
                 "name": token["name"],
@@ -432,26 +486,34 @@ class UnifiedTokenDiscovery:
                 "price_change_24h": 0,
                 "timestamp": int(time.time()),
                 "source": "unified",
-                "has_price_data": False
+                "has_price_data": False,
+                "created_at": time.time() - (24 * 3600)  # Default to 24 hours ago
             }
             
             # Update with price data if available
+            has_non_zero_market_cap = False
             if price_data:
+                market_cap = price_data.get("market_cap", 0)
+                has_non_zero_market_cap = market_cap > 0
+                
                 token_entry.update({
                     "price": price_data.get("price", 0),
                     "price_change_24h": price_data.get("price_change_24h", 0),
                     "liquidity": price_data.get("liquidity", 0),
                     "volume_24h": price_data.get("volume_24h", 0),
-                    "market_cap": price_data.get("market_cap", 0),
+                    "market_cap": market_cap,
                     "data_source": price_data.get("source", "birdeye"),
                     "has_price_data": True
                 })
-                
-            discovered_tokens.append(token_entry)
             
-            # Limit to requested token count
-            if len(discovered_tokens) >= max_tokens:
-                break
+            # Only include tokens with non-zero market cap or no price data yet (might be very new)
+            # If we find it has zero market cap, we skip early to save time
+            if has_non_zero_market_cap or not token_entry["has_price_data"]:
+                discovered_tokens.append(token_entry)
+                
+                # Limit to requested token count
+                if len(discovered_tokens) >= max_tokens:
+                    break
                 
             # Add small delay between requests to avoid rate limiting
             await asyncio.sleep(0.5)
@@ -460,7 +522,7 @@ class UnifiedTokenDiscovery:
     
     async def _discover_from_dexscreener(self, max_tokens=20):
         """
-        Discover tokens directly from DexScreener
+        Discover tokens directly from DexScreener, with improved quality filtering
         
         Parameters:
         - max_tokens: Maximum number of tokens to return
@@ -473,38 +535,105 @@ class UnifiedTokenDiscovery:
             return []
         
         try:
-            # Get tokens directly from DexScreener
-            dex_tokens = await self.dexscreener_client.discover_new_tokens(max_tokens=max_tokens)
+            # Get tokens directly from DexScreener with enhanced focus on quality tokens
+            dex_tokens = await self.dexscreener_client.discover_new_tokens(max_tokens=max_tokens*3)
             
             if not dex_tokens:
                 logger.warning("No tokens found from DexScreener")
                 return []
             
-            logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
+            logger.info(f"Found {len(dex_tokens)} raw tokens from DexScreener")
             
-            # Format tokens to match our standard format
+            # Format tokens to match our standard format and apply quality filters
             formatted_tokens = []
+            quality_scored_tokens = []
+            
             for token in dex_tokens:
                 if not token.get("address"):
                     continue
-                    
+                
+                symbol = token.get("symbol", "").upper()
+                name = token.get("name", "").upper()
+                address = token.get("address", "").lower()
+                market_cap = token.get("market_cap", 0)
+                liquidity = token.get("liquidity", 0)
+                volume_24h = token.get("volume_24h", 0)
+                
+                # Skip tokens with zero market cap early
+                if market_cap <= 0:
+                    continue
+                
+                # Quality signals:
+                # 1. Likely a pump.fun token
+                is_pump_fun = address.endswith('pump')
+                
+                # 2. Has memecoin keywords
+                memecoin_keywords = ["MEME", "DOG", "CAT", "PEPE", "FROG", "SHIB", "APE", "MOON", 
+                                     "ELON", "DOGE", "WOJAK", "CHAD", "TRUMP", "BIDEN", "MONKEY"]
+                                     
+                has_memecoin_keyword = (
+                    any(keyword in symbol for keyword in memecoin_keywords) or
+                    any(keyword in name for keyword in memecoin_keywords)
+                )
+                
+                # 3. Short symbol is more likely to be promotional token
+                has_short_symbol = len(symbol) <= 6
+                
+                # 4. Symbol pattern looks like an established token (e.g. all caps)
+                has_clean_symbol = symbol.isalpha() and symbol.isupper() and len(symbol) <= 6
+                
+                # 5. Market metrics indicate traction
+                has_liquidity = liquidity >= 10000  # At least $10k liquidity
+                has_volume = volume_24h >= 5000     # At least $5k 24h volume
+                has_good_mcap = 25000 <= market_cap <= 1000000  # $25k-$1M market cap
+                
+                # Calculate quality score
+                quality_score = 0
+                
+                if is_pump_fun:
+                    quality_score += 5  # pump.fun tokens are more likely new
+                if has_memecoin_keyword:
+                    quality_score += 3  # Memecoin keywords indicate target tokens
+                if has_short_symbol:
+                    quality_score += 2  # Short symbols are more memecoin-like
+                if has_clean_symbol:
+                    quality_score += 2  # Clean symbols suggest better quality
+                if has_liquidity:
+                    quality_score += 3  # Having liquidity is critical
+                if has_volume:
+                    quality_score += 3  # Trading volume indicates interest
+                if has_good_mcap:
+                    quality_score += 5  # Market cap in our target range is ideal
+                
+                # Create the formatted token with all fields
                 formatted_token = {
                     "address": token.get("address"),
                     "name": token.get("name", "Unknown"),
                     "symbol": token.get("symbol", "????"),
                     "price": token.get("price", 0),
                     "price_change_24h": token.get("price_change_24h", 0),
-                    "liquidity": token.get("liquidity", 0),
-                    "volume_24h": token.get("volume_24h", 0),
-                    "market_cap": token.get("market_cap", 0),
+                    "liquidity": liquidity,
+                    "volume_24h": volume_24h,
+                    "market_cap": market_cap,
                     "timestamp": int(time.time()),
                     "source": "dexscreener",
                     "dex_id": token.get("dex_id"),
-                    "has_price_data": bool(token.get("price"))
+                    "has_price_data": True,
+                    "data_source": "dexscreener",
+                    "created_at": time.time() - (24 * 3600)  # Default to 24 hours ago
                 }
                 
-                formatted_tokens.append(formatted_token)
+                # Only consider tokens with a minimum quality score
+                if quality_score >= 5:
+                    quality_scored_tokens.append((formatted_token, quality_score))
             
+            # Sort by quality score, highest first
+            quality_scored_tokens.sort(key=lambda x: x[1], reverse=True)
+            
+            # Take top quality tokens
+            formatted_tokens = [token for token, _ in quality_scored_tokens[:max_tokens]]
+            
+            logger.info(f"Selected {len(formatted_tokens)} high-quality tokens from DexScreener")
             return formatted_tokens
             
         except Exception as e:
