@@ -38,6 +38,7 @@ def reset_filter_stats():
         "passed_tokens": 0,
         "rejected_tokens": 0,
         "rejection_reasons": {
+            "zero_market_cap": 0,
             "market_cap_too_low": 0,
             "market_cap_too_high": 0,
             "volume_too_low": 0,
@@ -92,18 +93,30 @@ def filter_tokens(
         required_fields = ["address", "symbol", "name", "liquidity", "volume_24h", "market_cap", "age_hours"]
         missing_fields = [field for field in required_fields if field not in token or token[field] is None]
         
+        # Extract key metrics with safer defaults
+        market_cap = token.get("market_cap", 0)
+        volume_24h = token.get("volume_24h", 0)
+        liquidity = token.get("liquidity", 0)
+        age_hours = token.get("age_hours", 999)
+        
+        # First check for missing fields
         if missing_fields:
             logger.info(f"Token {token.get('symbol', 'Unknown')} missing fields: {missing_fields}")
             rejection_reason = "missing_data"
-        elif token["market_cap"] < min_market_cap:
+        # Explicitly check for zero market cap as first priority
+        elif market_cap == 0:
+            logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero market cap")
+            rejection_reason = "zero_market_cap"
+        # Then check other criteria in order of importance
+        elif market_cap < min_market_cap:
             rejection_reason = "market_cap_too_low"
-        elif token["market_cap"] > max_market_cap:
+        elif market_cap > max_market_cap:
             rejection_reason = "market_cap_too_high"
-        elif token["volume_24h"] < min_volume:
+        elif volume_24h < min_volume:
             rejection_reason = "volume_too_low"
-        elif token["liquidity"] < min_liquidity:
+        elif liquidity < min_liquidity:
             rejection_reason = "liquidity_too_low"
-        elif token.get("age_hours", 999) > max_age_hours:
+        elif age_hours > max_age_hours:
             rejection_reason = "age_too_high"
         
         # Process the result
