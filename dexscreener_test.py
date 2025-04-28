@@ -21,19 +21,35 @@ async def main():
     # Initialize the fetcher
     fetcher = EnhancedTrendingFetcher(chain="solana")
     
-    # Test getting pairs from a specific DEX
     try:
-        logger.info("Getting pairs from raydium...")
-        pairs = await fetcher.get_dex_pairs("raydium", per_page=5)
-        logger.info(f"Got {len(pairs) if pairs else 0} pairs from raydium")
+        # Test the search endpoint with a popular term
+        logger.info("Testing search for 'pepe'...")
+        search_pairs = await fetcher._search_for_pairs("pepe")
+        logger.info(f"Got {len(search_pairs) if search_pairs else 0} pairs from search")
         
-        if pairs:
-            for i, pair in enumerate(pairs[:2]):
+        if search_pairs:
+            for i, pair in enumerate(search_pairs[:3]):
                 base_token = pair.get("baseToken", {})
                 quote_token = pair.get("quoteToken", {})
                 logger.info(f"{i+1}. {base_token.get('symbol', 'Unknown')}/{quote_token.get('symbol', 'Unknown')}")
+        
+        # Now test the get_all_trending_dex_pairs function
+        logger.info("\nTesting get_all_trending_dex_pairs (which tries all methods)...")
+        all_pairs = await fetcher.get_all_trending_dex_pairs()
+        logger.info(f"Got {len(all_pairs) if all_pairs else 0} total pairs")
+        
+        if all_pairs:
+            for i, pair in enumerate(all_pairs[:5]):
+                base_token = pair.get("baseToken", {})
+                quote_token = pair.get("quoteToken", {})
+                logger.info(f"{i+1}. {base_token.get('symbol', 'Unknown')}/{quote_token.get('symbol', 'Unknown')}")
+                logger.info(f"   DEX: {pair.get('dexId', 'N/A')}")
+                logger.info(f"   Volume: ${pair.get('volume', {}).get('h24', 'N/A')}")
+        
     except Exception as e:
-        logger.error(f"Error getting pairs from raydium: {e}")
+        logger.error(f"Error during testing: {e}")
+        import traceback
+        traceback.print_exc()
     
     # Ensure we close the session
     await fetcher.close()

@@ -32,8 +32,10 @@ class EnhancedTrendingFetcher:
     # The correct trending endpoint URL
     TRENDING_URL = "https://api.dexscreener.com/latest/dex/trending"
     
-    # Alternative endpoint (in case trending doesn't work)
-    PAIRS_URL = "https://api.dexscreener.com/latest/dex/tokens/solana"
+    # Alternative endpoints (in case trending doesn't work)
+    TOKENS_URL = "https://api.dexscreener.com/latest/dex/tokens/solana"
+    SEARCH_URL = "https://api.dexscreener.com/latest/dex/search"
+    PAIRS_URL = "https://api.dexscreener.com/latest/dex/tokens/solana" # Kept for backward compatibility
     
     # Known working DEXes for Solana
     SOLANA_DEXES = ["raydium", "orca", "phoenixdex", "meteora", "tensor", "dooar", "lifinity"]
@@ -257,9 +259,23 @@ class EnhancedTrendingFetcher:
                 logger.error(f"Error getting pairs from {dex}: {str(e)}")
                 logger.exception("Full exception details:")
         
-        # If we still couldn't get any pairs, try the direct pairs endpoint
+        # If we still couldn't get any pairs, try the search endpoint with common keywords
         if not all_pairs:
-            logger.info("Trying direct pairs endpoint as last resort")
+            logger.info("Trying search endpoint with common keywords")
+            search_terms = ["meme", "solana", "sol", "doge", "pepe", "bonk", "memecoin"]
+            for term in search_terms:
+                search_pairs = await self._search_for_pairs(term)
+                if search_pairs:
+                    logger.info(f"Found {len(search_pairs)} pairs searching for '{term}'")
+                    all_pairs.extend(search_pairs)
+                    # If we have enough pairs, no need to continue searching
+                    if len(all_pairs) >= 20:
+                        break
+                await asyncio.sleep(1)  # Small delay between searches
+        
+        # If searching didn't work either, try the direct tokens endpoint as last resort
+        if not all_pairs:
+            logger.info("Trying tokens endpoint as absolute last resort")
             all_pairs = await self._get_all_solana_pairs()
         
         # Remove duplicates and sort by volume
@@ -390,6 +406,52 @@ class EnhancedTrendingFetcher:
         
         return []
     
+    async def _search_for_pairs(self, query: str) -> List[Dict[str, Any]]:
+        """
+        Search for pairs using the search endpoint
+        
+        Parameters:
+        - query: Search query string
+        
+        Returns:
+        - List of pairs matching the search query
+        """
+        await self._ensure_session()
+        await self._wait_for_rate_limit()
+        
+        params = {"q": query}
+        
+        for attempt in range(self.max_retries):
+            # Get a fresh set of headers
+            headers = self._get_next_headers()
+            
+            try:
+                async with self.session.get(self.SEARCH_URL, params=params, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        all_pairs = data.get("pairs", [])
+                        
+                        if all_pairs is None:
+                            all_pairs = []
+                            
+                        # Filter to just the chain we want
+                        pairs = [p for p in all_pairs if p.get("chainId") == self.chain]
+                        logger.info(f"Successfully searched for '{query}' and found {len(pairs)} {self.chain} pairs")
+                        return pairs
+                    else:
+                        logger.error(f"Error searching for pairs with query '{query}': HTTP {response.status}")
+            
+            except Exception as e:
+                logger.error(f"Exception searching for pairs with query '{query}': {str(e)}")
+            
+            # Wait before retry (with exponential backoff)
+            wait_time = self.base_delay * (2 ** attempt) + random.uniform(0.1, 1.0)
+            logger.info(f"Retrying search for '{query}' in {wait_time:.2f} seconds...")
+            await asyncio.sleep(wait_time)
+        
+        logger.error(f"Failed to search for pairs with query '{query}' after all retries")
+        return []
+        
     async def get_all_trending_dex_pairs(self) -> List[Dict[str, Any]]:
         """
         Get trending pairs by combining trending endpoint and top DEXes
