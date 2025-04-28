@@ -33,7 +33,7 @@ class EnhancedTrendingFetcher:
     TRENDING_URL = "https://api.dexscreener.com/latest/dex/trending"
     
     # Alternative endpoint (in case trending doesn't work)
-    PAIRS_URL = "https://api.dexscreener.com/latest/dex/pairs/solana"
+    PAIRS_URL = "https://api.dexscreener.com/latest/dex/tokens/solana"
     
     # Known working DEXes for Solana
     SOLANA_DEXES = ["raydium", "orca", "phoenixdex", "meteora", "tensor", "dooar", "lifinity"]
@@ -233,17 +233,29 @@ class EnhancedTrendingFetcher:
         all_pairs = []
         
         # Try to get pairs from top DEXes
+        dexes_tried = 0
         for dex in self.SOLANA_DEXES:
             try:
+                logger.info(f"Trying to get pairs from {dex}...")
                 dex_pairs = await self.get_dex_pairs(dex, sort="volume24h", per_page=10)
-                if dex_pairs:
+                
+                if dex_pairs and len(dex_pairs) > 0:
                     logger.info(f"Got {len(dex_pairs)} pairs from {dex}")
                     all_pairs.extend(dex_pairs)
+                    dexes_tried += 1
+                    
+                    # If we have enough pairs already, we can stop
+                    if len(all_pairs) >= 20 and dexes_tried >= 2:
+                        logger.info(f"Already have {len(all_pairs)} pairs from {dexes_tried} DEXes, enough data collected")
+                        break
+                else:
+                    logger.warning(f"No pairs found from {dex}")
                 
                 # Add a small delay between requests
                 await asyncio.sleep(1)
             except Exception as e:
                 logger.error(f"Error getting pairs from {dex}: {str(e)}")
+                logger.exception("Full exception details:")
         
         # If we still couldn't get any pairs, try the direct pairs endpoint
         if not all_pairs:
@@ -303,6 +315,8 @@ class EnhancedTrendingFetcher:
                     if response.status == 200:
                         data = await response.json()
                         pairs = data.get("pairs", [])
+                        if pairs is None:
+                            pairs = []
                         logger.info(f"Successfully fetched {len(pairs)} pairs from {dex_id}")
                         return pairs
                     else:
@@ -338,9 +352,33 @@ class EnhancedTrendingFetcher:
                 async with self.session.get(self.PAIRS_URL, headers=headers) as response:
                     if response.status == 200:
                         data = await response.json()
-                        pairs = data.get("pairs", [])
-                        logger.info(f"Successfully fetched {len(pairs)} Solana pairs")
-                        return pairs
+                        tokens = data.get("tokens", [])
+                        
+                        if tokens:
+                            logger.info(f"Successfully fetched {len(tokens)} Solana tokens")
+                            
+                            # Convert token data to pair-like format
+                            pairs = []
+                            for token in tokens:
+                                # Create pair-like structure with baseToken
+                                pair = {
+                                    "pairAddress": token.get("id"),
+                                    "baseToken": {
+                                        "address": token.get("address"),
+                                        "name": token.get("name"),
+                                        "symbol": token.get("symbol")
+                                    },
+                                    "quoteToken": {
+                                        "symbol": "SOL"
+                                    },
+                                    "priceUsd": token.get("priceUsd"),
+                                    "volume": {"h24": token.get("volume", {}).get("h24")},
+                                    "liquidity": {"usd": token.get("liquidity", {}).get("usd")},
+                                    "dexId": token.get("dexId", "multiple")
+                                }
+                                pairs.append(pair)
+                            
+                            return pairs
                     else:
                         logger.error(f"Error fetching Solana pairs: HTTP {response.status}")
             except Exception as e:
