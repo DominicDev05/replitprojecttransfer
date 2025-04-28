@@ -111,11 +111,11 @@ class EnhancedBirdEyeClient:
         if not self.api_key:
             logger.warning("No BirdEye API key provided")
         
-        # Use adaptive rate limiting with conservative defaults
+        # Use adaptive rate limiting with very conservative defaults to avoid rate limiting
         self.rate_limiter = AdaptiveRateLimiter(
-            initial_calls_per_minute=20,  # Start conservatively
-            min_calls_per_minute=5,       # Very conservative when rate limited
-            max_calls_per_minute=40       # Maximum when all is well
+            initial_calls_per_minute=10,  # Start very conservatively
+            min_calls_per_minute=3,       # Extremely conservative when rate limited
+            max_calls_per_minute=20       # Limited maximum even when all is well
         )
         
         # Cache for token information

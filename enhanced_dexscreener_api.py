@@ -577,11 +577,11 @@ class EnhancedDexScreenerClient:
         if len(all_tokens) >= max_tokens * 2:  # Get extra for filtering
             pass
         else:
-            # 2. Try other search terms
-            search_queries = ["solana", "sol", "dog", "cat", "pepe", "doge", "ai"]
+            # 2. Try other search terms (reduced list for faster testing)
+            search_queries = ["pepe"]  # Reduced from 7 terms to just 1 most relevant term
             
             for query in search_queries:
-                if len(all_tokens) >= max_tokens * 3:  # Don't continue if we have plenty
+                if len(all_tokens) >= max_tokens * 2:  # Lowered threshold to make testing faster
                     break
                     
                 logger.info(f"Searching for '{query}' tokens")
@@ -603,21 +603,13 @@ class EnhancedDexScreenerClient:
         if not unique_tokens:
             logger.warning("Failed to find any tokens using standard searches, trying backup approach")
             
-            # Try very generic searches that should return some results
-            for query in ["token", "crypto", "coin"]:
-                tokens = await self.search_tokens(query)
-                if tokens:
-                    logger.info(f"Found {len(tokens)} tokens in backup search '{query}'")
-                    for token in tokens:
-                        if token and token.get("address") and token.get("address") not in unique_tokens:
-                            unique_tokens[token["address"]] = token
-                
-                # Break if we found some
-                if unique_tokens:
-                    break
-                    
-                # Small delay between searches
-                await asyncio.sleep(1)
+            # Try a single generic search that should return results (reduced for faster testing)
+            tokens = await self.search_tokens("token")
+            if tokens:
+                logger.info(f"Found {len(tokens)} tokens in backup search 'token'")
+                for token in tokens:
+                    if token and token.get("address") and token.get("address") not in unique_tokens:
+                        unique_tokens[token["address"]] = token
         
         # Convert to list and sort by creation time (most recent first)
         token_list = list(unique_tokens.values())

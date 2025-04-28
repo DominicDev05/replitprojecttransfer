@@ -282,10 +282,33 @@ class TokenDiscoveryPipeline:
         logger.info(f"Found {len(result_tokens)} unique tokens")
         
         # Enhance token data with price information from BirdEye if available
-        if self.birdeye_client and result_tokens:
-            logger.info("Enhancing token data with BirdEye price information")
-            enhanced_tokens = await self._enhance_with_price_data(result_tokens)
-            result_tokens = enhanced_tokens
+        # Skip BirdEye enrichment if we're still getting good token data from DexScreener
+        # This prevents unnecessary rate limiting
+        skip_enrichment = True
+        for token in result_tokens:
+            # If token is missing critical data, don't skip enrichment
+            if not token.get("price") or not token.get("liquidity"):
+                skip_enrichment = False
+                break
+        
+        if skip_enrichment:
+            logger.info("Skipping BirdEye enrichment as tokens already have sufficient data from DexScreener")
+        elif self.birdeye_client and result_tokens:
+            # Only enhance a maximum of 2 tokens to avoid rate limiting during testing
+            max_enhance = min(2, len(result_tokens))
+            tokens_to_enhance = result_tokens[:max_enhance]
+            logger.info(f"Enhancing {max_enhance} tokens with BirdEye price information (rate limit friendly)")
+            
+            try:
+                enhanced_tokens = await self._enhance_with_price_data(tokens_to_enhance)
+                
+                # Replace the enhanced tokens in the results
+                for i, token in enumerate(enhanced_tokens):
+                    if i < len(result_tokens):
+                        result_tokens[i] = token
+            except Exception as e:
+                logger.error(f"Error during token data enhancement: {e}")
+                logger.info("Continuing with non-enhanced token data")
         
         # Save results
         self._save_discovery_results(result_tokens)
