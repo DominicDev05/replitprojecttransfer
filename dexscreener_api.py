@@ -34,6 +34,8 @@ class RateLimiter:
         Parameters:
         - calls_per_second: Number of calls allowed per second (can be fractional)
         """
+        # Convert to int if needed to avoid type errors, but store as float for calculations
+        self._calls_per_second = float(calls_per_second)
         self.calls_per_second = float(calls_per_second)
         self.min_interval = 1.0 / self.calls_per_second
         self.last_call_time = 0

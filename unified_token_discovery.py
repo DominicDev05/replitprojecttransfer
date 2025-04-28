@@ -34,6 +34,8 @@ class RateLimiter:
         Parameters:
         - calls_per_second: Number of calls allowed per second (can be fractional)
         """
+        # Convert to int if needed to avoid type errors, but store as float for calculations
+        self._calls_per_second = float(calls_per_second)
         self.calls_per_second = calls_per_second  # Can be int or float
         self.min_interval = 1.0 / float(self.calls_per_second)
         self.last_call_time = 0
@@ -92,7 +94,7 @@ class BirdEyeClient:
             logger.warning("No BirdEye API key provided")
         
         # Ultra conservative rate limit - 1 call per 5 seconds
-        self.rate_limiter = RateLimiter(calls_per_second=0.2)
+        self.rate_limiter = RateLimiter(calls_per_second=0.2)  # Passing 0.2 as float
         
         # Cache for token information
         self.token_cache = {}
