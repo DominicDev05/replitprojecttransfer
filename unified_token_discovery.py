@@ -133,12 +133,23 @@ class BirdEyeClient:
                         data = await response.json()
                         return data
                     elif response.status == 429:
-                        logger.warning(f"Rate limited by BirdEye API, status: {response.status}")
-                        # Exponential backoff
-                        backoff = random.uniform(2, 5)
-                        logger.info(f"Backing off for {backoff:.2f} seconds")
-                        await asyncio.sleep(backoff)
-                        return None
+                        # Implement proper exponential backoff with retry
+                        retry_attempts = getattr(self, '_retry_count', 0) + 1
+                        setattr(self, '_retry_count', retry_attempts)
+                        
+                        if retry_attempts <= 5:  # Maximum 5 retries
+                            # Exponential backoff: 2^retry_attempt seconds (plus small random factor)
+                            backoff = (2 ** retry_attempts) + random.uniform(0.1, 0.5)
+                            logger.warning(f"Rate limited by BirdEye API. Attempt {retry_attempts}/5. Retrying after {backoff:.2f} seconds...")
+                            await asyncio.sleep(backoff)
+                            
+                            # Retry the same request after backoff
+                            return await self._api_get(endpoint, params)
+                        else:
+                            # Reset retry counter after reaching max attempts
+                            setattr(self, '_retry_count', 0)
+                            logger.error("BirdEye API failed after maximum retries")
+                            return None
                     else:
                         logger.error(f"BirdEye API error: {response.status}")
                         error_text = await response.text()
@@ -296,12 +307,23 @@ class JupiterClient:
                             logger.error(f"Failed to parse JSON response: {text[:100]}...")
                             return None
                     elif response.status == 429:
-                        logger.warning(f"Rate limited by API, status: {response.status}")
-                        # Exponential backoff
-                        backoff = random.uniform(2, 5)
-                        logger.info(f"Backing off for {backoff:.2f} seconds")
-                        await asyncio.sleep(backoff)
-                        return None
+                        # Implement proper exponential backoff with retry
+                        retry_attempts = getattr(self, '_retry_count', 0) + 1
+                        setattr(self, '_retry_count', retry_attempts)
+                        
+                        if retry_attempts <= 5:  # Maximum 5 retries
+                            # Exponential backoff: 2^retry_attempt seconds (plus small random factor)
+                            backoff = (2 ** retry_attempts) + random.uniform(0.1, 0.5)
+                            logger.warning(f"Rate limited by Jupiter API. Attempt {retry_attempts}/5. Retrying after {backoff:.2f} seconds...")
+                            await asyncio.sleep(backoff)
+                            
+                            # Retry the same request after backoff
+                            return await self._api_get(url, params)
+                        else:
+                            # Reset retry counter after reaching max attempts
+                            setattr(self, '_retry_count', 0)
+                            logger.error("Jupiter API failed after maximum retries")
+                            return None
                     else:
                         logger.error(f"API error: {response.status}")
                         logger.error(await response.text())
@@ -362,8 +384,19 @@ class UnifiedTokenDiscovery:
             self.dexscreener_client = DexScreenerClient()
             self.has_dexscreener = True
             logger.info("DexScreener API client initialized")
+            
+            # Also initialize the enhanced trending fetcher if available
+            try:
+                from dexscreener_trending import TrendingFetcher
+                self.trending_fetcher = TrendingFetcher(chain="solana")
+                self.has_trending_fetcher = True
+                logger.info("DexScreener Trending fetcher initialized")
+            except ImportError:
+                self.has_trending_fetcher = False
+                logger.warning("DexScreener Trending fetcher not available")
         except ImportError:
             self.has_dexscreener = False
+            self.has_trending_fetcher = False
             logger.warning("DexScreener API client not available")
         
         # Cache for token data
@@ -607,6 +640,28 @@ class UnifiedTokenDiscovery:
         if not self.has_dexscreener:
             logger.warning("DexScreener client not available")
             return []
+            
+        # Try to use the trending fetcher if available (more resilient against 403 errors)
+        if self.has_trending_fetcher:
+            logger.info("Using enhanced DexScreener trending fetcher")
+            try:
+                # Get trending pairs
+                pairs = await self.trending_fetcher.get_all_trending_dex_pairs()
+                if not pairs:
+                    logger.warning("No trending pairs found from enhanced fetcher")
+                    pairs = []
+                else:
+                    logger.info(f"Found {len(pairs)} trending pairs from enhanced fetcher")
+            except Exception as e:
+                logger.error(f"Error using enhanced trending fetcher: {e}")
+                pairs = []
+        else:
+            # Fallback to the regular DexScreener client
+            logger.info("Using regular DexScreener discovery")
+            pairs = await self.dexscreener_client.discover_new_tokens(max_tokens=max_tokens*2)
+            if not pairs:
+                logger.warning("No new tokens discovered from DexScreener")
+                return []
         
         try:
             # Get tokens directly from DexScreener with enhanced focus on quality tokens

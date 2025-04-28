@@ -86,9 +86,18 @@ class DexScreenerClient:
         # Build URL
         url = f"{self.BASE_URL}{endpoint}"
         
+        # Add browser-like headers to avoid 403 errors
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://dexscreener.com/",
+            "Origin": "https://dexscreener.com"
+        }
+        
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.get(url, params=params) as response:
+                async with session.get(url, params=params, headers=headers) as response:
                     if response.status == 200:
                         # Try to parse as JSON
                         try:
