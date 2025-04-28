@@ -1,0 +1,47 @@
+[
+  {
+    "address": "5q43Zu5SyV1E9V4ozq2kxXk1mc1d75uyA83Gn81gGREV",
+    "name": "meme economy mutual earnings",
+    "symbol": "MEME",
+    "price": "0.00002229",
+    "price_change_24h": 861,
+    "liquidity": 10717.15,
+    "volume_24h": 94264.53,
+    "fdv": 22297,
+    "created_at": 1745858444000,
+    "dex_id": "raydium",
+    "pair_address": "6EcEDLDJMT8269DBJ86TV6ighcwQ9tuu3Cmim3Excoqd",
+    "source": "dexscreener-search",
+    "memecoin_score": 10
+  },
+  {
+    "address": "4P7RYvTWcg4jfWs684SFi9gc6YA3CaBthbCqoTyoFzKD",
+    "name": "Everything is Meme",
+    "symbol": "MEME",
+    "price": "0.000004550",
+    "price_change_24h": -3.76,
+    "liquidity": 7916.07,
+    "volume_24h": 130.25,
+    "fdv": 4539,
+    "created_at": 1744799190000,
+    "dex_id": "pumpswap",
+    "pair_address": "96Dty7w5knJJEYYJxz6ou8WMXMrgBQ6jv3gFdYf8AtD9",
+    "source": "dexscreener-search",
+    "memecoin_score": 7
+  },
+  {
+    "address": "4BdTknC4BHQYghhviUjgxE3M3P8r64rCgA7HuoqWpump",
+    "name": "Make Easy Money Everyday",
+    "symbol": "MEME",
+    "price": "0.000003101",
+    "price_change_24h": -1.62,
+    "liquidity": 5935.53,
+    "volume_24h": 36.23,
+    "fdv": 3097,
+    "created_at": 1744736565000,
+    "dex_id": "pumpswap",
+    "pair_address": "ASs4L85uHZAgusnYPWjxg86VTqaBEx1h6hfTd25MTiSJ",
+    "source": "dexscreener-search",
+    "memecoin_score": 7
+  }
+]
