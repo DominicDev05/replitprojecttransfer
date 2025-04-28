@@ -240,5 +240,27 @@
     "liquidity": 0,
     "confidence_score": 80,
     "data_source": "unknown"
+  },
+  {
+    "timestamp": 1745834046.9864028,
+    "symbol": "VLD",
+    "name": "Valid Token",
+    "address": "ValidTokenAddress123456789",
+    "market_cap": 250000,
+    "volume_24h": 100000,
+    "liquidity": 50000,
+    "confidence_score": 75,
+    "data_source": "birdeye"
+  },
+  {
+    "timestamp": 1745834047.4513254,
+    "symbol": "NEW",
+    "name": "New Token No Price",
+    "address": "NewTokenAddress123456789pump",
+    "market_cap": 100000,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "confidence_score": 70,
+    "data_source": "jupiter"
   }
 ]

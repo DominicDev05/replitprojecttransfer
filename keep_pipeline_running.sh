@@ -1,55 +1,30 @@
 #!/bin/bash
+# This script ensures the discovery pipeline runs 24/7
+# It will automatically restart the pipeline if it crashes
 
-# This script starts the continuous pipeline in the background
-# and restarts it if it stops running.
+# Log file
+LOG_FILE="pipeline_watchdog.log"
 
-LOG_FILE="continuous_pipeline.log"
-PID_FILE="continuous_pipeline.pid"
-PIPELINE_SCRIPT="continuous_pipeline.py"
+echo "$(date) - Starting pipeline watchdog" >> $LOG_FILE
 
-# Make the pipeline script executable
-chmod +x "$PIPELINE_SCRIPT"
-
-# Function to check if the pipeline is running
-function is_pipeline_running() {
-    if [ -f "$PID_FILE" ]; then
-        PID=$(cat "$PID_FILE")
-        if ps -p "$PID" > /dev/null; then
-            return 0  # Pipeline is running
-        fi
-    fi
-    return 1  # Pipeline is not running
-}
-
-# Function to start the pipeline
-function start_pipeline() {
-    echo "Starting pipeline at $(date)" >> "$LOG_FILE"
-    python "$PIPELINE_SCRIPT" > /dev/null 2>&1 &
-    echo "Pipeline started with PID $!" >> "$LOG_FILE"
-    sleep 2  # Give the pipeline time to initialize
-}
-
-# Main loop
-echo "Starting pipeline monitor at $(date)" >> "$LOG_FILE"
-
-# Always start fresh
-if is_pipeline_running; then
-    PID=$(cat "$PID_FILE")
-    echo "Stopping existing pipeline process (PID: $PID)" >> "$LOG_FILE"
-    kill -TERM "$PID" 2>/dev/null
-    sleep 2
-fi
-
-# Start the pipeline
-start_pipeline
-
-# Continuous monitoring
 while true; do
-    if ! is_pipeline_running; then
-        echo "Pipeline is not running at $(date), restarting..." >> "$LOG_FILE"
-        start_pipeline
-    fi
+  # Check if the pipeline is running
+  if ! pgrep -f "run_discovery_pipeline.py continuous" > /dev/null; then
+    echo "$(date) - Pipeline not running. Starting..." >> $LOG_FILE
     
-    # Check again in 5 minutes
-    sleep 300
+    # Kill any zombie processes
+    pkill -f "run_discovery_pipeline.py" || true
+    
+    # Start the pipeline in the background
+    python run_discovery_pipeline.py continuous &
+    
+    # Save the PID
+    echo $! > pipeline.pid
+    echo "$(date) - Started pipeline with PID $(cat pipeline.pid)" >> $LOG_FILE
+  else
+    echo "$(date) - Pipeline running normally" >> $LOG_FILE
+  fi
+  
+  # Wait for 5 minutes before checking again
+  sleep 300
 done
