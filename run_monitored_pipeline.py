@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+"""
+Monitored Pipeline Runner
+
+This script runs the token discovery pipeline with API health monitoring to ensure 24/7 operation.
+It automatically handles API failures and uses the most reliable APIs at any given time.
+"""
+
+import os
+import sys
+import time
+import json
+import signal
+import asyncio
+import logging
+import argparse
+import subprocess
+from datetime import datetime
+from typing import Dict, List, Optional, Any
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler("monitored_pipeline.log")
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# Import our API health checker
+try:
+    from api_health_checker import ApiHealthChecker, ApiStatus
+    HAVE_HEALTH_CHECKER = True
+except ImportError:
+    HAVE_HEALTH_CHECKER = False
+    logger.warning("API health checker not available, will run without monitoring")
+
+# Import enhanced clients
+try:
+    from enhanced_birdeye_fixed import EnhancedBirdEyeClient
+    HAVE_ENHANCED_BIRDEYE = True
+except ImportError:
+    HAVE_ENHANCED_BIRDEYE = False
+    logger.warning("Enhanced BirdEye client not available")
+
+try:
+    from enhanced_dexscreener_api import EnhancedDexScreenerClient
+    HAVE_ENHANCED_DEXSCREENER = True
+except ImportError:
+    HAVE_ENHANCED_DEXSCREENER = False
+    logger.warning("Enhanced DexScreener client not available")
+
+# Constants
+DEFAULT_DISCOVERY_INTERVAL = 900  # 15 minutes between discovery runs
+MAX_TOKENS = 20
+API_CHECK_INTERVAL = 300  # 5 minutes between API health checks
+PIPELINE_STATUS_FILE = "pipeline_status.json"
+DISCOVERY_RESULTS_FILE = "discovered_tokens.json"
+
+class MonitoredPipelineRunner:
+    """
+    Pipeline runner with API health monitoring
+    
+    This class runs the token discovery pipeline with health monitoring to ensure
+    continuous operation even when some APIs are experiencing issues.
+    """
+    
+    def __init__(self):
+        """Initialize the monitored pipeline runner"""
+        # Set up health checker if available
+        self.health_checker = ApiHealthChecker() if HAVE_HEALTH_CHECKER else None
+        
+        # Initialize clients
+        birdeye_api_key = os.environ.get("BIRDEYE_API_KEY")
+        self.birdeye_client = EnhancedBirdEyeClient(api_key=birdeye_api_key) if HAVE_ENHANCED_BIRDEYE else None
+        self.dexscreener_client = EnhancedDexScreenerClient() if HAVE_ENHANCED_DEXSCREENER else None
+        
+        # Pipeline state
+        self.running = False
+        self.last_discovery_time = 0
+        self.last_api_check_time = 0
+        self.discovery_count = 0
+        self.successful_discoveries = 0
+        
+        # Load previous state if available
+        self._load_state()
+    
+    def _load_state(self):
+        """Load pipeline state from file if available"""
+        try:
+            if os.path.exists(PIPELINE_STATUS_FILE):
+                with open(PIPELINE_STATUS_FILE, "r") as f:
+                    state_data = json.load(f)
+                    
+                    # Check for valid data
+                    if isinstance(state_data, dict):
+                        self.last_discovery_time = state_data.get("last_discovery_time", 0)
+                        self.last_api_check_time = state_data.get("last_api_check_time", 0)
+                        self.discovery_count = state_data.get("discovery_count", 0)
+                        self.successful_discoveries = state_data.get("successful_discoveries", 0)
+                        
+                        logger.info("Loaded pipeline state from file")
+                        logger.info(f"Last discovery: {datetime.fromtimestamp(self.last_discovery_time).strftime('%Y-%m-%d %H:%M:%S')}")
+                        logger.info(f"Discovery count: {self.discovery_count} (successful: {self.successful_discoveries})")
+        except Exception as e:
+            logger.error(f"Error loading pipeline state: {e}")
+    
+    def _save_state(self):
+        """Save current pipeline state to file"""
+        try:
+            state_data = {
+                "last_discovery_time": self.last_discovery_time,
+                "last_api_check_time": self.last_api_check_time,
+                "discovery_count": self.discovery_count,
+                "successful_discoveries": self.successful_discoveries,
+                "last_updated": int(time.time())
+            }
+            
+            with open(PIPELINE_STATUS_FILE, "w") as f:
+                json.dump(state_data, f, indent=2)
+                
+            logger.debug("Saved pipeline state to file")
+        except Exception as e:
+            logger.error(f"Error saving pipeline state: {e}")
+    
+    def _save_discovery_results(self, tokens):
+        """
+        Save discovery results to file
+        
+        Parameters:
+        - tokens: List of discovered tokens
+        """
+        try:
+            # Generate a timestamped filename
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = f"discovered_tokens_{timestamp}.json"
+            
+            # Save to timestamped file
+            with open(filename, "w") as f:
+                json.dump(tokens, f, indent=2)
+                
+            logger.info(f"Saved {len(tokens)} discovered tokens to {filename}")
+            
+            # Also save to standard output file
+            with open(DISCOVERY_RESULTS_FILE, "w") as f:
+                json.dump(tokens, f, indent=2)
+                
+            logger.info(f"Also saved to {DISCOVERY_RESULTS_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving discovery results: {e}")
+    
+    def _get_preferred_discovery_source(self):
+        """
+        Get the preferred source for token discovery based on API health
+        
+        Returns:
+        - Name of the preferred discovery source
+        """
+        if not self.health_checker:
+            # Default to BirdEye if available, otherwise DexScreener
+            return "birdeye" if HAVE_ENHANCED_BIRDEYE else "dexscreener"
+        
+        # Check API health status
+        birdeye_status = self.health_checker.get_status("birdeye")
+        dexscreener_status = self.health_checker.get_status("dexscreener")
+        
+        # Prefer healthy APIs
+        if birdeye_status == ApiStatus.HEALTHY and HAVE_ENHANCED_BIRDEYE:
+            return "birdeye"
+        elif dexscreener_status == ApiStatus.HEALTHY and HAVE_ENHANCED_DEXSCREENER:
+            return "dexscreener"
+        
+        # If no API is healthy, try degraded ones
+        if birdeye_status == ApiStatus.DEGRADED and HAVE_ENHANCED_BIRDEYE:
+            return "birdeye"
+        elif dexscreener_status == ApiStatus.DEGRADED and HAVE_ENHANCED_DEXSCREENER:
+            return "dexscreener"
+        
+        # Default to BirdEye if available, otherwise DexScreener
+        return "birdeye" if HAVE_ENHANCED_BIRDEYE else "dexscreener"
+    
+    async def check_apis(self):
+        """Check API health"""
+        if not self.health_checker:
+            logger.warning("Health checker not available, skipping API health check")
+            return
+        
+        # Check if it's time for an API health check
+        current_time = time.time()
+        if current_time - self.last_api_check_time < API_CHECK_INTERVAL:
+            logger.debug("Skipping API health check, not due yet")
+            return
+        
+        logger.info("Running API health check...")
+        
+        # Check all APIs
+        await self.health_checker.check_all_apis()
+        
+        # Update last check time
+        self.last_api_check_time = current_time
+        self._save_state()
+    
+    async def discover_tokens_with_birdeye(self):
+        """
+        Discover tokens using the BirdEye API
+        
+        Returns:
+        - List of discovered tokens
+        """
+        if not self.birdeye_client:
+            logger.error("BirdEye client not initialized")
+            return []
+        
+        logger.info("Discovering tokens with BirdEye API...")
+        
+        try:
+            # Get recent tokens
+            tokens = await self.birdeye_client.get_recent_tokens(max_age_hours=48, max_tokens=MAX_TOKENS)
+            
+            if tokens and len(tokens) > 0:
+                logger.info(f"Successfully discovered {len(tokens)} tokens with BirdEye")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("birdeye", True)
+                
+                return tokens
+            else:
+                logger.warning("BirdEye API returned no tokens")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("birdeye", False)
+                
+                return []
+        except Exception as e:
+            logger.error(f"Error discovering tokens with BirdEye: {e}")
+            
+            # Update API health if checker is available
+            if self.health_checker:
+                self.health_checker.update_status("birdeye", False)
+            
+            return []
+    
+    async def discover_tokens_with_dexscreener(self):
+        """
+        Discover tokens using the DexScreener API
+        
+        Returns:
+        - List of discovered tokens
+        """
+        if not self.dexscreener_client:
+            logger.error("DexScreener client not initialized")
+            return []
+        
+        logger.info("Discovering tokens with DexScreener API...")
+        
+        try:
+            # Discover new tokens
+            tokens = await self.dexscreener_client.discover_new_tokens(max_tokens=MAX_TOKENS)
+            
+            if tokens and len(tokens) > 0:
+                logger.info(f"Successfully discovered {len(tokens)} tokens with DexScreener")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("dexscreener", True)
+                
+                return tokens
+            else:
+                logger.warning("DexScreener API returned no tokens")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("dexscreener", False)
+                
+                return []
+        except Exception as e:
+            logger.error(f"Error discovering tokens with DexScreener: {e}")
+            
+            # Update API health if checker is available
+            if self.health_checker:
+                self.health_checker.update_status("dexscreener", False)
+            
+            return []
+    
+    async def discover_tokens(self):
+        """
+        Discover tokens using the best available source
+        
+        Returns:
+        - List of discovered tokens
+        """
+        # Increment discovery count
+        self.discovery_count += 1
+        
+        # Determine the best source for discovery
+        preferred_source = self._get_preferred_discovery_source()
+        logger.info(f"Using {preferred_source} as preferred discovery source")
+        
+        # Try preferred source first
+        tokens = []
+        if preferred_source == "birdeye":
+            tokens = await self.discover_tokens_with_birdeye()
+            
+            # If birdeye fails, try dexscreener as fallback
+            if (not tokens or len(tokens) == 0) and HAVE_ENHANCED_DEXSCREENER:
+                logger.warning("BirdEye discovery failed, trying DexScreener fallback")
+                tokens = await self.discover_tokens_with_dexscreener()
+        else:
+            tokens = await self.discover_tokens_with_dexscreener()
+            
+            # If dexscreener fails, try birdeye as fallback
+            if (not tokens or len(tokens) == 0) and HAVE_ENHANCED_BIRDEYE:
+                logger.warning("DexScreener discovery failed, trying BirdEye fallback")
+                tokens = await self.discover_tokens_with_birdeye()
+        
+        # Update state
+        self.last_discovery_time = int(time.time())
+        if tokens and len(tokens) > 0:
+            self.successful_discoveries += 1
+            self._save_discovery_results(tokens)
+        
+        self._save_state()
+        
+        return tokens
+    
+    async def run_pipeline(self, interval=DEFAULT_DISCOVERY_INTERVAL):
+        """
+        Run the discovery pipeline continuously
+        
+        Parameters:
+        - interval: Time between discovery runs in seconds
+        """
+        logger.info(f"Starting monitored pipeline (interval: {interval}s)")
+        self.running = True
+        
+        # Set up signal handlers
+        def handle_stop_signal(sig, frame):
+            """Handle signals to gracefully stop the pipeline"""
+            logger.info(f"Received signal {sig}, stopping pipeline...")
+            self.running = False
+            self._save_state()
+        
+        # Register signal handlers
+        signal.signal(signal.SIGINT, handle_stop_signal)
+        signal.signal(signal.SIGTERM, handle_stop_signal)
+        
+        # Run the pipeline
+        while self.running:
+            try:
+                # Check API health
+                await self.check_apis()
+                
+                # Check if it's time for a discovery run
+                current_time = time.time()
+                time_since_last_discovery = current_time - self.last_discovery_time
+                
+                if time_since_last_discovery >= interval:
+                    logger.info(f"Starting discovery run #{self.discovery_count + 1}")
+                    tokens = await self.discover_tokens()
+                    
+                    logger.info(f"Discovery run completed, found {len(tokens) if tokens else 0} tokens")
+                    logger.info(f"Next discovery run in {interval} seconds")
+                else:
+                    remaining_time = interval - time_since_last_discovery
+                    logger.info(f"Waiting for next discovery run (in {int(remaining_time)} seconds)")
+                
+                # Wait a bit to avoid tight loop
+                await asyncio.sleep(min(60, interval / 6))
+            except Exception as e:
+                logger.error(f"Error in pipeline run: {e}")
+                await asyncio.sleep(60)  # Wait before retrying
+
+
+async def run_pipeline(interval=DEFAULT_DISCOVERY_INTERVAL, one_time=False):
+    """
+    Run the pipeline
+    
+    Parameters:
+    - interval: Time between discovery runs in seconds
+    - one_time: Whether to run once or continuously
+    """
+    runner = MonitoredPipelineRunner()
+    
+    if one_time:
+        logger.info("Running one-time discovery")
+        await runner.discover_tokens()
+    else:
+        logger.info("Starting continuous pipeline")
+        await runner.run_pipeline(interval=interval)
+
+
+def main():
+    """Main entry point"""
+    parser = argparse.ArgumentParser(description="Monitored Pipeline Runner")
+    parser.add_argument("--once", action="store_true", help="Run a single discovery and exit")
+    parser.add_argument("--interval", type=int, default=DEFAULT_DISCOVERY_INTERVAL, 
+                      help=f"Interval between discovery runs in seconds (default: {DEFAULT_DISCOVERY_INTERVAL})")
+    args = parser.parse_args()
+    
+    asyncio.run(run_pipeline(interval=args.interval, one_time=args.once))
+
+
+if __name__ == "__main__":
+    main()
