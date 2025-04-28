@@ -92,12 +92,12 @@ class EnhancedBirdEyeClient:
     # API endpoints
     BASE_URL = "https://public-api.birdeye.so"
     TOKEN_ENDPOINT = "/defi/price"
-    NEWEST_TOKENS_ENDPOINT = "/v2/defi/new-tokens"
-    NEWEST_TOKENS_ALT_ENDPOINT = "/v2/nfts/tokens"
+    NEWEST_TOKENS_ENDPOINT = "/public/multi_chain/all_tokens"  # Most reliable endpoint
+    NEWEST_TOKENS_ALT_ENDPOINT = "/v2/tokens/solana/new"  # Alternative endpoint
     TOKEN_INFO_ENDPOINT = "/v2/defi/token_info"
     
     # The latest working endpoints - updated as a fallback
-    FALLBACK_NEW_TOKENS = "/public/multi_chain/all_tokens"
+    FALLBACK_NEW_TOKENS = "/public/multi_chain/tokens"
     FALLBACK_TOKEN_ENDPOINT = "/public/price"
     
     def __init__(self, api_key=None):
@@ -463,10 +463,12 @@ class EnhancedBirdEyeClient:
         """
         logger.info(f"Getting recent tokens from BirdEye (max age: {max_age_hours}h, max count: {max_tokens})")
         
-        # Try primary endpoint first
+        # Try primary endpoint first with updated parameters for the recent_tokens endpoint
         params = {
             "chain": "solana",
-            "limit": max_tokens
+            "type": "all",  # Look for all token types
+            "page": 1,
+            "pageSize": max_tokens
         }
         
         success, data = await self._api_get(self.NEWEST_TOKENS_ENDPOINT, params)
@@ -474,19 +476,25 @@ class EnhancedBirdEyeClient:
         # If primary endpoint fails, try alternative endpoints
         if not success or not data:
             logger.warning("Primary new tokens endpoint failed, trying alternative...")
-            success, data = await self._api_get(self.NEWEST_TOKENS_ALT_ENDPOINT, params)
+            
+            # Alternative endpoint uses different parameters
+            alt_params = {
+                "chain": "solana",
+                "limit": max_tokens
+            }
+            success, data = await self._api_get(self.NEWEST_TOKENS_ALT_ENDPOINT, alt_params)
             
             # If that also fails, try fallback
             if not success or not data:
                 logger.warning("Alternative endpoint failed, trying fallback...")
                 
                 # For the fallback endpoint, use different parameters
-                params = {
+                fallback_params = {
                     "chain": "solana",
                     "pageSize": max_tokens,
                     "page": 1
                 }
-                success, data = await self._api_get(self.FALLBACK_NEW_TOKENS, params)
+                success, data = await self._api_get(self.FALLBACK_NEW_TOKENS, fallback_params)
         
         # Parse token data
         if success and data:

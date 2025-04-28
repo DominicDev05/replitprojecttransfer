@@ -1,0 +1,13 @@
+{
+  "api_status": {
+    "birdeye": "healthy",
+    "dexscreener": "healthy",
+    "solscan": "unknown"
+  },
+  "last_success": {
+    "birdeye": 1745874324,
+    "dexscreener": 1745874324,
+    "solscan": 0
+  },
+  "last_updated": 1745874324
+}

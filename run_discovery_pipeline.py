@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Token Discovery Pipeline
+Solana Token Discovery Pipeline
 
-This script implements the main token discovery pipeline for finding new memecoin tokens on Solana.
-It uses multiple data sources (Jupiter and BirdEye) for increased reliability.
+This script runs a reliable token discovery pipeline that integrates multiple sources
+with comprehensive error handling and fallbacks to ensure 24/7 operation.
 """
 
 import os
@@ -12,19 +12,9 @@ import json
 import time
 import asyncio
 import logging
-import random
-from datetime import datetime, timezone, timedelta
-from typing import Dict, List, Any, Optional
-from dotenv import load_dotenv
-
-# Import our unified token discovery
-from unified_token_discovery import UnifiedTokenDiscovery
-
-# Import our simplified Telegram bot for sending signals
-from simplified_telegram_bot import send_message, send_buy_signal
-
-# Load environment variables
-load_dotenv()
+import argparse
+from datetime import datetime
+from typing import Dict, List, Optional, Any
 
 # Configure logging
 logging.basicConfig(
@@ -32,51 +22,176 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler("pipeline.log")
+        logging.FileHandler("discovery_pipeline.log")
     ]
 )
 logger = logging.getLogger(__name__)
 
-# Telegram chat ID for sending notifications
-TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "7426699378"
+# Import enhanced clients
+try:
+    from enhanced_birdeye_fixed import EnhancedBirdEyeClient
+    HAVE_ENHANCED_BIRDEYE = True
+except ImportError:
+    HAVE_ENHANCED_BIRDEYE = False
+    logger.warning("Enhanced BirdEye client not available")
 
-# Pipeline configuration
-TOKEN_DISCOVERY_INTERVAL = 60 * 10  # Run token discovery every 10 minutes
+try:
+    from enhanced_dexscreener_api import EnhancedDexScreenerClient
+    HAVE_ENHANCED_DEXSCREENER = True
+except ImportError:
+    HAVE_ENHANCED_DEXSCREENER = False
+    logger.warning("Enhanced DexScreener client not available")
 
-# Token filtering criteria
-MIN_MARKET_CAP = 50000    # $50K
-MAX_MARKET_CAP = 500000   # $500K
-MIN_LIQUIDITY = 25000     # $25K
-MAX_LIQUIDITY = 300000    # $300K
-MIN_VOLUME_24H = 5000     # $5K
-MAX_TOKEN_AGE_HOURS = 48  # 2 days
+try:
+    from api_health_checker import ApiHealthChecker, ApiStatus
+    HAVE_HEALTH_CHECKER = True
+except ImportError:
+    HAVE_HEALTH_CHECKER = False
+    logger.warning("API health checker not available")
 
-class DiscoveryPipeline:
+# Constants
+DEFAULT_TOKEN_COUNT = 20
+DEFAULT_TOKEN_AGE_HOURS = 48
+DISCOVERY_RESULTS_FILE = "discovered_tokens.json"
+
+class TokenDiscoveryPipeline:
     """
-    Main discovery pipeline that finds and filters tokens
+    Reliable token discovery pipeline with multiple sources and fallbacks
+    
+    This class implements a robust token discovery mechanism that uses multiple
+    sources with comprehensive error handling to ensure continuous operation.
     """
     
-    def __init__(self, birdeye_api_key=None):
+    def __init__(self):
+        """Initialize the token discovery pipeline"""
+        # Initialize enhanced clients
+        birdeye_api_key = os.environ.get("BIRDEYE_API_KEY")
+        self.birdeye_client = EnhancedBirdEyeClient(api_key=birdeye_api_key) if HAVE_ENHANCED_BIRDEYE else None
+        self.dexscreener_client = EnhancedDexScreenerClient() if HAVE_ENHANCED_DEXSCREENER else None
+        
+        # Initialize health checker if available
+        self.health_checker = ApiHealthChecker() if HAVE_HEALTH_CHECKER else None
+        
+        # Check that at least one client is available
+        if not self.birdeye_client and not self.dexscreener_client:
+            logger.error("No API clients available, cannot run discovery pipeline")
+            raise RuntimeError("No API clients available")
+    
+    def _save_discovery_results(self, tokens, filename=None):
         """
-        Initialize the discovery pipeline
+        Save discovery results to file
         
         Parameters:
-        - birdeye_api_key: BirdEye API key (optional)
+        - tokens: List of discovered tokens
+        - filename: Custom filename (optional)
         """
-        self.token_discovery = UnifiedTokenDiscovery(birdeye_api_key=birdeye_api_key)
-        
-        # Results storage
-        self.discovered_tokens = []
-        self.filtered_tokens = []
-        self.last_run_time = 0
-        
-        # Execution state
-        self.running = False
-        self.last_error = None
+        try:
+            # Generate a timestamped filename if none provided
+            if not filename:
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                filename = f"discovered_tokens_{timestamp}.json"
+            
+            # Save to file
+            with open(filename, "w") as f:
+                json.dump(tokens, f, indent=2)
+                
+            logger.info(f"Saved {len(tokens)} discovered tokens to {filename}")
+            
+            # Also save to standard output file
+            with open(DISCOVERY_RESULTS_FILE, "w") as f:
+                json.dump(tokens, f, indent=2)
+                
+            logger.info(f"Also saved to {DISCOVERY_RESULTS_FILE}")
+            
+            return True
+        except Exception as e:
+            logger.error(f"Error saving discovery results: {e}")
+            return False
     
-    async def discover_tokens(self, max_tokens=20):
+    def _deduplicate_tokens(self, all_tokens):
         """
-        Run the token discovery process
+        Deduplicate tokens by address
+        
+        Parameters:
+        - all_tokens: List of tokens to deduplicate
+        
+        Returns:
+        - Deduplicated list of tokens
+        """
+        unique_tokens = {}
+        for token in all_tokens:
+            if token and "address" in token and token["address"]:
+                unique_tokens[token["address"]] = token
+        
+        return list(unique_tokens.values())
+    
+    def _sort_tokens_by_recency(self, tokens):
+        """
+        Sort tokens by most recent creation time
+        
+        Parameters:
+        - tokens: List of tokens to sort
+        
+        Returns:
+        - Sorted list of tokens
+        """
+        # Try different creation time fields
+        def get_creation_time(token):
+            """Extract creation time from token data"""
+            return (token.get("creation_time", 0) or 
+                   token.get("created_at", 0) or 
+                   token.get("timestamp", 0))
+        
+        return sorted(tokens, key=get_creation_time, reverse=True)
+    
+    async def discover_with_birdeye(self, max_tokens=DEFAULT_TOKEN_COUNT, max_age_hours=DEFAULT_TOKEN_AGE_HOURS):
+        """
+        Discover tokens using BirdEye API
+        
+        Parameters:
+        - max_tokens: Maximum number of tokens to discover
+        - max_age_hours: Maximum age of tokens in hours
+        
+        Returns:
+        - List of discovered tokens
+        """
+        if not self.birdeye_client:
+            logger.warning("BirdEye client not available")
+            return []
+        
+        logger.info(f"Discovering tokens with BirdEye (max: {max_tokens}, age: {max_age_hours}h)")
+        
+        try:
+            tokens = await self.birdeye_client.get_recent_tokens(max_age_hours=max_age_hours, max_tokens=max_tokens)
+            
+            if tokens:
+                logger.info(f"Successfully discovered {len(tokens)} tokens with BirdEye")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("birdeye", True)
+                
+                return tokens
+            else:
+                logger.warning("No tokens found with BirdEye")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("birdeye", False)
+                
+                return []
+        except Exception as e:
+            logger.error(f"Error discovering tokens with BirdEye: {e}")
+            
+            # Update API health if checker is available
+            if self.health_checker:
+                self.health_checker.update_status("birdeye", False)
+            
+            return []
+    
+    async def discover_with_dexscreener(self, max_tokens=DEFAULT_TOKEN_COUNT):
+        """
+        Discover tokens using DexScreener API
         
         Parameters:
         - max_tokens: Maximum number of tokens to discover
@@ -84,372 +199,216 @@ class DiscoveryPipeline:
         Returns:
         - List of discovered tokens
         """
-        logger.info(f"Starting token discovery (max: {max_tokens})")
+        if not self.dexscreener_client:
+            logger.warning("DexScreener client not available")
+            return []
+        
+        logger.info(f"Discovering tokens with DexScreener (max: {max_tokens})")
         
         try:
-            tokens = await self.token_discovery.discover_tokens(
-                max_age_hours=MAX_TOKEN_AGE_HOURS,
-                max_tokens=max_tokens
-            )
+            tokens = await self.dexscreener_client.discover_new_tokens(max_tokens=max_tokens)
             
-            self.discovered_tokens = tokens
-            self.last_run_time = time.time()
-            
-            logger.info(f"Discovered {len(tokens)} tokens")
-            return tokens
+            if tokens:
+                logger.info(f"Successfully discovered {len(tokens)} tokens with DexScreener")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("dexscreener", True)
+                
+                return tokens
+            else:
+                logger.warning("No tokens found with DexScreener")
+                
+                # Update API health if checker is available
+                if self.health_checker:
+                    self.health_checker.update_status("dexscreener", False)
+                
+                return []
         except Exception as e:
-            self.last_error = str(e)
-            logger.error(f"Error in token discovery: {e}")
+            logger.error(f"Error discovering tokens with DexScreener: {e}")
+            
+            # Update API health if checker is available
+            if self.health_checker:
+                self.health_checker.update_status("dexscreener", False)
+            
             return []
     
-    def filter_tokens(self, tokens):
+    async def run_discovery(self, max_tokens=DEFAULT_TOKEN_COUNT, max_age_hours=DEFAULT_TOKEN_AGE_HOURS):
         """
-        Filter tokens based on criteria
-        
-        Parameters:
-        - tokens: List of tokens to filter
-        
-        Returns:
-        - List of filtered tokens
-        """
-        logger.info(f"Filtering {len(tokens)} tokens")
-        
-        filtered = []
-        
-        for token in tokens:
-            try:
-                token["filter_status"] = "analyzing"
-                
-                # Apply filtering criteria
-                market_cap = token.get("market_cap", 0)
-                volume_24h = token.get("volume_24h", 0) 
-                liquidity = token.get("liquidity", 0)
-                data_source = token.get("data_source", "unknown")
-                
-                # CRITICAL CHECK: All tokens must have a positive market cap to be included
-                if market_cap <= 0:
-                    token["filter_status"] = "failed_zero_market_cap"
-                    logger.warning(f"Rejecting token {token.get('symbol', 'UNKNOWN')} with zero market cap")
-                    continue
-                
-                # For tokens without price data, we'll include them only if 
-                # we can verify they have a non-zero market cap
-                if not token.get("has_price_data", False):
-                    if market_cap >= MIN_MARKET_CAP:
-                        token["filter_status"] = "included_new"
-                        filtered.append(token)
-                    else:
-                        token["filter_status"] = "failed_new_low_mcap"
-                    continue
-                
-                # If we have data from DexScreener, apply more flexible criteria
-                # since DexScreener might report different metrics
-                if data_source == "dexscreener":
-                    # More flexible criteria for DexScreener data, but still require positive market cap
-                    if market_cap >= MIN_MARKET_CAP and liquidity > MIN_LIQUIDITY / 2:
-                        token["filter_status"] = "passed_dexscreener"
-                        filtered.append(token)
-                        continue
-                    
-                    if market_cap >= MIN_MARKET_CAP and volume_24h > MIN_VOLUME_24H / 2:
-                        token["filter_status"] = "passed_dexscreener"
-                        filtered.append(token)
-                        continue
-                
-                # Skip tokens that don't meet our criteria
-                if market_cap < MIN_MARKET_CAP or market_cap > MAX_MARKET_CAP:
-                    token["filter_status"] = "failed_market_cap"
-                    continue
-                    
-                if liquidity < MIN_LIQUIDITY or liquidity > MAX_LIQUIDITY:
-                    token["filter_status"] = "failed_liquidity"
-                    continue
-                    
-                if volume_24h < MIN_VOLUME_24H:
-                    token["filter_status"] = "failed_volume"
-                    continue
-                
-                # Add the token if it passes all filters
-                token["filter_status"] = "passed_all"
-                filtered.append(token)
-            except Exception as e:
-                logger.error(f"Error filtering token {token.get('symbol')}: {e}")
-                token["filter_status"] = f"error_{str(e)[:20]}"
-        
-        self.filtered_tokens = filtered
-        logger.info(f"After filtering: {len(filtered)} tokens remain")
-        
-        # Log breakdown of filter results
-        filter_results = {}
-        for token in tokens:
-            status = token.get("filter_status", "unknown")
-            filter_results[status] = filter_results.get(status, 0) + 1
-        
-        logger.info(f"Filter results breakdown: {filter_results}")
-        
-        # Send buy signals for tokens that pass all filters or are very new with valid market cap
-        for token in filtered:
-            if token["filter_status"] in ["passed_all", "passed_dexscreener", "included_new"]:
-                # Double-check market cap before sending signal
-                if token.get("market_cap", 0) >= MIN_MARKET_CAP:
-                    self._send_buy_signal(token)
-                else:
-                    logger.warning(f"Skipping signal for {token.get('symbol', 'UNKNOWN')} due to invalid market cap: ${token.get('market_cap', 0)}")
-        
-        return filtered
-        
-        return filtered
-        
-    def _send_buy_signal(self, token):
-        """
-        Send a buy signal for a token
-        
-        Parameters:
-        - token: Token information
-        """
-        try:
-            # Skip tokens with zero or very low market cap
-            market_cap = token.get("market_cap", 0)
-            if market_cap < MIN_MARKET_CAP:
-                logger.warning(f"Skipping buy signal for token with market cap ${market_cap} (below minimum threshold of ${MIN_MARKET_CAP})")
-                return
-                
-            symbol = token.get("symbol", "UNKNOWN")
-            name = token.get("name", "Unknown")
-            address = token.get("address", "UNKNOWN")
-            
-            # Get additional token metrics
-            volume_24h = token.get("volume_24h", 0)
-            volume_5min = int(volume_24h / 288) if volume_24h > 0 else 0  # Estimate 5min volume
-            liquidity = token.get("liquidity", 0)
-            
-            # Calculate creation time
-            created_at = token.get("created_at", None)
-            if created_at:
-                # Calculate hours since creation
-                current_time = time.time()
-                hours_since_creation = (current_time - created_at) / 3600
-            else:
-                hours_since_creation = 24  # Default to 24 hours
-                
-            # Check for pump.fun address extension
-            is_pump_fun = address.lower().endswith('pump')
-            
-            # Calculate social score (0-100)
-            social_score = token.get("social_score", 45) 
-            
-            # Calculate risk level (1-5)
-            risk_level = 3  # Default medium risk
-            
-            # Adjust risk level based on various factors
-            if market_cap < 100000:
-                risk_level += 1  # Higher risk for very small cap
-            if liquidity < 25000:
-                risk_level += 1  # Higher risk for low liquidity
-            if social_score > 70:
-                risk_level -= 1  # Lower risk for high social score
-            
-            # Ensure risk level is between 1-5
-            risk_level = max(1, min(5, risk_level))
-            
-            # Calculate confidence score (0-100)
-            confidence_score = 70  # Base score
-            
-            # Market cap factors
-            if market_cap < 100000:
-                confidence_score += 10  # Small cap, higher potential
-            elif market_cap > 300000:
-                confidence_score -= 5
-                
-            # Volume factors
-            if volume_24h > 25000:
-                confidence_score += 5
-            
-            # Liquidity factors
-            if liquidity > 50000:
-                confidence_score += 5
-                
-            # Social factors
-            if social_score > 60:
-                confidence_score += 10
-                
-            # Age factors
-            if hours_since_creation < 12:
-                confidence_score += 10  # Very new tokens have higher potential
-            elif hours_since_creation < 24:
-                confidence_score += 5  # New tokens have higher potential
-                
-            # Cap the score between 0 and 100
-            confidence_score = max(0, min(100, confidence_score))
-            
-            logger.info(f"🚨 Sending BUY SIGNAL for {symbol} with confidence {confidence_score}% and market cap ${market_cap}")
-            
-            # Send buy signal via Telegram
-            success = send_buy_signal(
-                TELEGRAM_CHAT_ID,
-                symbol,
-                name,
-                address,
-                confidence_score,
-                market_cap,
-                volume_5min=volume_5min,
-                liquidity=liquidity,
-                created_hours_ago=int(hours_since_creation),
-                social_score=social_score,
-                risk_level=risk_level,
-                is_pump_fun=is_pump_fun
-            )
-            
-            if success:
-                logger.info(f"✅ BUY signal sent successfully for {symbol}")
-            else:
-                logger.error(f"❌ Failed to send BUY signal for {symbol}")
-                
-            # Save token to a list of signaled tokens
-            self._save_signaled_token(token, confidence_score)
-            
-        except Exception as e:
-            logger.error(f"Error sending buy signal: {e}")
-            
-    def _save_signaled_token(self, token, confidence_score):
-        """
-        Save a token that we've sent a signal for
-        
-        Parameters:
-        - token: Token information
-        - confidence_score: Calculated confidence score
-        """
-        try:
-            token_info = {
-                "timestamp": time.time(),
-                "symbol": token.get("symbol", "UNKNOWN"),
-                "name": token.get("name", "Unknown"),
-                "address": token.get("address", "UNKNOWN"),
-                "market_cap": token.get("market_cap", 0),
-                "volume_24h": token.get("volume_24h", 0),
-                "liquidity": token.get("liquidity", 0),
-                "confidence_score": confidence_score,
-                "data_source": token.get("data_source", "unknown")
-            }
-            
-            # Ensure the signals directory exists
-            os.makedirs("data/signals", exist_ok=True)
-            
-            # Save to signals file
-            signals_file = "data/signals/buy_signals.json"
-            signals = []
-            
-            # Load existing signals if available
-            if os.path.exists(signals_file):
-                try:
-                    with open(signals_file, "r") as f:
-                        signals = json.load(f)
-                except Exception:
-                    signals = []
-            
-            # Add new signal
-            signals.append(token_info)
-            
-            # Save back to file
-            with open(signals_file, "w") as f:
-                json.dump(signals, f, indent=2)
-                
-            logger.info(f"Saved signal for {token_info['symbol']} to {signals_file}")
-        except Exception as e:
-            logger.error(f"Error saving signaled token: {e}")
-            
-    
-    def save_results(self, filepath="discovered_tokens.json"):
-        """
-        Save discovered tokens to a file
-        
-        Parameters:
-        - filepath: Path to save results
-        """
-        try:
-            with open(filepath, "w") as f:
-                json.dump({
-                    "timestamp": time.time(),
-                    "discovered_count": len(self.discovered_tokens),
-                    "filtered_count": len(self.filtered_tokens),
-                    "discovered_tokens": self.discovered_tokens,
-                    "filtered_tokens": self.filtered_tokens
-                }, f, indent=2)
-                
-            logger.info(f"Saved results to {filepath}")
-        except Exception as e:
-            logger.error(f"Error saving results: {e}")
-    
-    async def run_once(self, max_tokens=20):
-        """
-        Run one iteration of the discovery pipeline
+        Run the discovery pipeline with all available sources
         
         Parameters:
         - max_tokens: Maximum number of tokens to discover
+        - max_age_hours: Maximum age of tokens in hours
         
         Returns:
-        - List of filtered tokens
+        - List of discovered tokens
         """
-        self.running = True
-        try:
-            # Step 1: Discover tokens
-            tokens = await self.discover_tokens(max_tokens=max_tokens)
-            
-            # Step 2: Filter tokens
-            filtered = self.filter_tokens(tokens)
-            
-            # Step 3: Save results
-            self.save_results()
-            
-            return filtered
-        finally:
-            self.running = False
+        logger.info(f"Starting token discovery pipeline (max: {max_tokens}, age: {max_age_hours}h)")
+        
+        start_time = time.time()
+        all_tokens = []
+        
+        # Run API health check if available
+        if self.health_checker:
+            logger.info("Running API health check...")
+            await self.health_checker.check_all_apis()
+        
+        # Try BirdEye discovery if available
+        if self.birdeye_client:
+            birdeye_tokens = await self.discover_with_birdeye(max_tokens=max_tokens, max_age_hours=max_age_hours)
+            all_tokens.extend(birdeye_tokens)
+        
+        # Try DexScreener discovery if available
+        if self.dexscreener_client:
+            # If we don't have enough tokens from BirdEye, try DexScreener
+            if not all_tokens or len(all_tokens) < max_tokens:
+                dexscreener_tokens = await self.discover_with_dexscreener(max_tokens=max_tokens)
+                all_tokens.extend(dexscreener_tokens)
+        
+        # Deduplicate and sort tokens
+        unique_tokens = self._deduplicate_tokens(all_tokens)
+        sorted_tokens = self._sort_tokens_by_recency(unique_tokens)
+        
+        # Limit to requested count
+        result_tokens = sorted_tokens[:max_tokens]
+        
+        # Calculate elapsed time
+        elapsed_time = time.time() - start_time
+        logger.info(f"Discovery completed in {elapsed_time:.2f} seconds")
+        logger.info(f"Found {len(result_tokens)} unique tokens")
+        
+        # Save results
+        self._save_discovery_results(result_tokens)
+        
+        return result_tokens
     
-    async def run_continuous(self, max_tokens=20):
+    async def run_with_fallbacks(self, max_tokens=DEFAULT_TOKEN_COUNT, max_age_hours=DEFAULT_TOKEN_AGE_HOURS):
         """
-        Run the discovery pipeline continuously
+        Run the discovery pipeline with fallback mechanisms
         
         Parameters:
-        - max_tokens: Maximum number of tokens to discover per run
-        """
-        logger.info("Starting continuous token discovery pipeline")
+        - max_tokens: Maximum number of tokens to discover
+        - max_age_hours: Maximum age of tokens in hours
         
-        while True:
-            try:
-                start_time = time.time()
-                logger.info(f"Starting pipeline run at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        Returns:
+        - List of discovered tokens
+        """
+        try:
+            # Try to run the main discovery process
+            tokens = await self.run_discovery(max_tokens=max_tokens, max_age_hours=max_age_hours)
+            
+            if tokens and len(tokens) > 0:
+                return tokens
+            
+            # If no tokens found, try alternative approaches
+            logger.warning("Main discovery process found no tokens, trying fallbacks...")
+            
+            # Try with extended token age if initial search failed
+            if max_age_hours < 72:
+                logger.info("Trying with extended token age (72 hours)...")
+                tokens = await self.run_discovery(max_tokens=max_tokens, max_age_hours=72)
                 
-                await self.run_once(max_tokens=max_tokens)
+                if tokens and len(tokens) > 0:
+                    logger.info(f"Found {len(tokens)} tokens with extended age search")
+                    return tokens
+            
+            # If still no tokens, try individual sources directly
+            logger.warning("Extended age search found no tokens, trying individual sources directly...")
+            
+            # Try BirdEye with direct call
+            if self.birdeye_client:
+                logger.info("Trying BirdEye direct call...")
+                birdeye_tokens = await self.birdeye_client.get_recent_tokens(max_age_hours=96, max_tokens=max_tokens*2)
                 
-                run_time = time.time() - start_time
-                logger.info(f"Pipeline run completed in {run_time:.2f} seconds")
+                if birdeye_tokens and len(birdeye_tokens) > 0:
+                    logger.info(f"Found {len(birdeye_tokens)} tokens with BirdEye direct call")
+                    return birdeye_tokens[:max_tokens]
+            
+            # Try DexScreener with search instead of discovery
+            if self.dexscreener_client:
+                logger.info("Trying DexScreener search fallback...")
+                tokens = []
                 
-                # Wait until next scheduled run time
-                # We calculate the time to sleep based on our interval and the time it took to run
-                sleep_time = max(1, TOKEN_DISCOVERY_INTERVAL - run_time)
-                logger.info(f"Sleeping for {sleep_time:.2f} seconds until next run")
-                await asyncio.sleep(sleep_time)
-            except Exception as e:
-                logger.error(f"Error in continuous pipeline: {e}")
-                # Wait a bit before retrying after an error
-                await asyncio.sleep(60)
+                # Use multiple search terms for better coverage
+                for term in ["meme", "solana", "pepe", "dog"]:
+                    search_tokens = await self.dexscreener_client.search_tokens(term)
+                    if search_tokens:
+                        tokens.extend(search_tokens)
+                
+                # Deduplicate and sort
+                if tokens:
+                    unique_tokens = self._deduplicate_tokens(tokens)
+                    sorted_tokens = self._sort_tokens_by_recency(unique_tokens)
+                    result = sorted_tokens[:max_tokens]
+                    
+                    logger.info(f"Found {len(result)} tokens with DexScreener search fallback")
+                    return result
+            
+            # If all attempts failed, return an empty list
+            logger.error("All discovery methods failed, no tokens found")
+            return []
+            
+        except Exception as e:
+            logger.error(f"Error in discovery pipeline with fallbacks: {e}")
+            
+            # Log full error info
+            import traceback
+            logger.error(traceback.format_exc())
+            
+            return []
+
 
 async def main():
-    """Main function to run the pipeline"""
-    pipeline = DiscoveryPipeline()
+    """Main function"""
+    parser = argparse.ArgumentParser(description='Solana Token Discovery Pipeline')
+    parser.add_argument('--count', type=int, default=DEFAULT_TOKEN_COUNT,
+                        help=f'Maximum number of tokens to discover (default: {DEFAULT_TOKEN_COUNT})')
+    parser.add_argument('--age', type=int, default=DEFAULT_TOKEN_AGE_HOURS,
+                        help=f'Maximum age of tokens in hours (default: {DEFAULT_TOKEN_AGE_HOURS})')
+    parser.add_argument('--output', type=str, default=None,
+                        help='Custom output filename (default: timestamped file)')
+    args = parser.parse_args()
     
-    if len(sys.argv) > 1 and sys.argv[1] == "continuous":
-        # Run continuously
-        await pipeline.run_continuous(max_tokens=20)
-    else:
-        # Run once
-        tokens = await pipeline.run_once(max_tokens=20)
+    try:
+        # Create and run the pipeline
+        pipeline = TokenDiscoveryPipeline()
+        tokens = await pipeline.run_with_fallbacks(max_tokens=args.count, max_age_hours=args.age)
         
-        # Print out discovered tokens
+        # Report results
         if tokens:
-            logger.info("Discovered tokens:")
-            for i, token in enumerate(tokens[:5], 1):  # Show top 5
-                logger.info(f"{i}. {token['name']} ({token['symbol']}): {token['address']}")
+            logger.info(f"Successfully discovered {len(tokens)} tokens")
+            
+            # Save to custom output file if specified
+            if args.output:
+                pipeline._save_discovery_results(tokens, filename=args.output)
+            
+            # Print a summary of the first few tokens
+            logger.info("\nTop discovered tokens:")
+            for i, token in enumerate(tokens[:5]):
+                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name', '')}")
+                logger.info(f"   Address: {token.get('address', 'Unknown')}")
+                logger.info(f"   Price: ${token.get('price', 0)}")
+                if 'age_hours' in token:
+                    logger.info(f"   Age: {token.get('age_hours', 0):.1f} hours")
+                logger.info(f"   Source: {token.get('source', 'unknown')}")
+                logger.info("")
+            
+            return 0
+        else:
+            logger.error("No tokens discovered")
+            return 1
+    
+    except Exception as e:
+        logger.error(f"Error in discovery pipeline: {e}")
+        
+        # Log full error info
+        import traceback
+        logger.error(traceback.format_exc())
+        
+        return 1
+
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    exit_code = asyncio.run(main())
+    sys.exit(exit_code)
