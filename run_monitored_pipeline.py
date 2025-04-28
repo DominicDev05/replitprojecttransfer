@@ -159,27 +159,31 @@ class MonitoredPipelineRunner:
         - Name of the preferred discovery source
         """
         if not self.health_checker:
-            # Default to BirdEye if available, otherwise DexScreener
-            return "birdeye" if HAVE_ENHANCED_BIRDEYE else "dexscreener"
+            # Default to DexScreener if available (more reliable for discovery)
+            return "dexscreener" if HAVE_ENHANCED_DEXSCREENER else "birdeye"
         
         # Check API health status
         birdeye_status = self.health_checker.get_status("birdeye")
         dexscreener_status = self.health_checker.get_status("dexscreener")
         
+        # UPDATED: Changed priority to prefer DexScreener for discovery
+        # New priority order: DexScreener > BirdEye
+        # This is based on our testing where DexScreener proved more reliable for token discovery
+        
         # Prefer healthy APIs
-        if birdeye_status == ApiStatus.HEALTHY and HAVE_ENHANCED_BIRDEYE:
-            return "birdeye"
-        elif dexscreener_status == ApiStatus.HEALTHY and HAVE_ENHANCED_DEXSCREENER:
+        if dexscreener_status == ApiStatus.HEALTHY and HAVE_ENHANCED_DEXSCREENER:
             return "dexscreener"
+        elif birdeye_status == ApiStatus.HEALTHY and HAVE_ENHANCED_BIRDEYE:
+            return "birdeye"
         
         # If no API is healthy, try degraded ones
-        if birdeye_status == ApiStatus.DEGRADED and HAVE_ENHANCED_BIRDEYE:
-            return "birdeye"
-        elif dexscreener_status == ApiStatus.DEGRADED and HAVE_ENHANCED_DEXSCREENER:
+        if dexscreener_status == ApiStatus.DEGRADED and HAVE_ENHANCED_DEXSCREENER:
             return "dexscreener"
+        elif birdeye_status == ApiStatus.DEGRADED and HAVE_ENHANCED_BIRDEYE:
+            return "birdeye"
         
-        # Default to BirdEye if available, otherwise DexScreener
-        return "birdeye" if HAVE_ENHANCED_BIRDEYE else "dexscreener"
+        # Default to DexScreener if available, otherwise BirdEye
+        return "dexscreener" if HAVE_ENHANCED_DEXSCREENER else "birdeye"
     
     async def check_apis(self):
         """Check API health"""
