@@ -55,7 +55,30 @@ class BirdEyeClient:
     
     # API endpoints
     BASE_URL = "https://public-api.birdeye.so"
-    TOKEN_PRICE_ENDPOINT = "/defi/price"  # Working endpoint
+    PRIMARY_ENDPOINTS = [
+        {
+            "url": "/defi/price",
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
+        },
+        {
+            "url": "/defi/token_price_v2", 
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
+        }
+    ]
+    ALTERNATIVE_ENDPOINTS = [
+        {
+            "url": "/public/price",
+            "params": {"address": "{token}"},
+            "data_path": "data.value"
+        },
+        {
+            "url": "/defi/token_metadata",
+            "params": {"address": "{token}"},
+            "data_path": "data"
+        }
+    ]
     
     def __init__(self, api_key=None):
         """
