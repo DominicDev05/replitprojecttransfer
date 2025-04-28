@@ -1,5 +1,5 @@
 {
-  "timestamp": 1745852048.333097,
+  "timestamp": 1745853554.8232753,
   "discovered_count": 20,
   "filtered_count": 0,
   "discovered_tokens": [
@@ -9,10 +9,10 @@
       "symbol": "SPED",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851632,
+      "timestamp": 1745853139,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765232.9782681,
+      "created_at": 1745766739.6740918,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -21,10 +21,10 @@
       "symbol": "CIA",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851657,
+      "timestamp": 1745853164,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765257.9545317,
+      "created_at": 1745766764.439875,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -33,10 +33,10 @@
       "symbol": "Dog",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851677,
+      "timestamp": 1745853184,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765277.9868214,
+      "created_at": 1745766784.3821383,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -45,10 +45,10 @@
       "symbol": "mdog",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851698,
+      "timestamp": 1745853204,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765298.0068548,
+      "created_at": 1745766804.439141,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -57,10 +57,10 @@
       "symbol": "ACATO",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851718,
+      "timestamp": 1745853224,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765318.0482864,
+      "created_at": 1745766824.4922016,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -69,10 +69,10 @@
       "symbol": "TWC",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851738,
+      "timestamp": 1745853244,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765338.0336685,
+      "created_at": 1745766844.4864957,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -81,10 +81,10 @@
       "symbol": "DD",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851758,
+      "timestamp": 1745853264,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765358.0882735,
+      "created_at": 1745766864.5310283,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -93,10 +93,10 @@
       "symbol": "Chii",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851778,
+      "timestamp": 1745853284,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765378.0939157,
+      "created_at": 1745766884.5391521,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -105,10 +105,10 @@
       "symbol": "COWBOY",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851803,
+      "timestamp": 1745853309,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765403.0703866,
+      "created_at": 1745766909.653295,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -117,10 +117,10 @@
       "symbol": "ramen",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851823,
+      "timestamp": 1745853329,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765423.1321893,
+      "created_at": 1745766929.5743153,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -129,10 +129,10 @@
       "symbol": "PEPE",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851843,
+      "timestamp": 1745853349,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765443.1622863,
+      "created_at": 1745766949.6271226,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -141,10 +141,10 @@
       "symbol": "CARDS",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851868,
+      "timestamp": 1745853374,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765468.2031248,
+      "created_at": 1745766974.9376407,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -153,10 +153,10 @@
       "symbol": "Wshiba",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851888,
+      "timestamp": 1745853394,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765488.1848156,
+      "created_at": 1745766994.6037192,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -165,10 +165,10 @@
       "symbol": "PSI",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851908,
+      "timestamp": 1745853414,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765508.2153137,
+      "created_at": 1745767014.6111908,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -177,10 +177,10 @@
       "symbol": "hippy",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851928,
+      "timestamp": 1745853434,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765528.26938,
+      "created_at": 1745767034.695734,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -189,10 +189,10 @@
       "symbol": "Royale",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851948,
+      "timestamp": 1745853454,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765548.5477374,
+      "created_at": 1745767054.7237782,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -201,10 +201,10 @@
       "symbol": "GCATS",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851968,
+      "timestamp": 1745853474,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765568.3148994,
+      "created_at": 1745767074.7448907,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -213,10 +213,10 @@
       "symbol": "PTB",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745851993,
+      "timestamp": 1745853499,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765593.3385463,
+      "created_at": 1745767099.769121,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -225,10 +225,10 @@
       "symbol": "COPPY",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745852028,
+      "timestamp": 1745853535,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765628.3886075,
+      "created_at": 1745767135.2506223,
       "filter_status": "failed_zero_market_cap"
     },
     {
@@ -237,10 +237,10 @@
       "symbol": "FSBC",
       "price": 0,
       "price_change_24h": 0,
-      "timestamp": 1745852048,
+      "timestamp": 1745853554,
       "source": "unified",
       "has_price_data": false,
-      "created_at": 1745765648.329504,
+      "created_at": 1745767154.8139658,
       "filter_status": "failed_zero_market_cap"
     }
   ],
