@@ -389,10 +389,18 @@ class UnifiedTokenDiscovery:
             
             # Also initialize the enhanced trending fetcher if available
             try:
-                from dexscreener_trending import TrendingFetcher
-                self.trending_fetcher = TrendingFetcher(chain="solana")
-                self.has_trending_fetcher = True
-                logger.info("DexScreener Trending fetcher initialized")
+                # Try to use the enhanced version first
+                try:
+                    from enhanced_dexscreener_trending import EnhancedTrendingFetcher
+                    self.trending_fetcher = EnhancedTrendingFetcher(chain="solana")
+                    self.has_trending_fetcher = True
+                    logger.info("Enhanced DexScreener Trending fetcher initialized")
+                except ImportError:
+                    # Fall back to the basic version if enhanced isn't available
+                    from dexscreener_trending import TrendingFetcher
+                    self.trending_fetcher = TrendingFetcher(chain="solana")
+                    self.has_trending_fetcher = True
+                    logger.info("Basic DexScreener Trending fetcher initialized")
             except ImportError:
                 self.has_trending_fetcher = False
                 logger.warning("DexScreener Trending fetcher not available")

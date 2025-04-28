@@ -36,7 +36,7 @@ class EnhancedTrendingFetcher:
     PAIRS_URL = "https://api.dexscreener.com/latest/dex/pairs/solana"
     
     # Known working DEXes for Solana
-    SOLANA_DEXES = ["raydium", "orca", "jupiter", "meteora", "openbook"]
+    SOLANA_DEXES = ["raydium", "orca", "phoenixdex", "meteora", "tensor", "dooar", "lifinity"]
     
     def __init__(self, chain="solana", max_retries=7, base_delay=2):
         """
@@ -193,11 +193,12 @@ class EnhancedTrendingFetcher:
                     elif response.status == 403:  # Forbidden
                         logger.warning(f"Received 403 Forbidden from DexScreener (attempt {attempt+1}/{self.max_retries})")
                         
-                        # Try a different approach on later attempts
-                        if attempt >= 3:
+                        # Try a different approach after the first attempt
+                        if attempt >= 1:
                             logger.info("Trying alternative approach to get trending data...")
                             alternative_pairs = await self._get_trending_alternative()
                             if alternative_pairs:
+                                logger.info(f"Successfully got {len(alternative_pairs)} pairs using alternative method")
                                 return alternative_pairs
                     
                     else:
@@ -284,7 +285,7 @@ class EnhancedTrendingFetcher:
         await self._ensure_session()
         await self._wait_for_rate_limit()
         
-        url = f"https://api.dexscreener.com/latest/dex/dexes/{dex_id}/pairs"
+        url = f"https://api.dexscreener.com/latest/dex/pairs/{self.chain}/{dex_id}"
         params = {
             "chain": self.chain,
             "sort": sort,
