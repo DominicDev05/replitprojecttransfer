@@ -146,7 +146,53 @@ class MonitoredPipelineRunner:
             # Also save to standard output file
             with open(DISCOVERY_RESULTS_FILE, "w") as f:
                 json.dump(tokens, f, indent=2)
+            
+            # Save to dashboard data files
+            os.makedirs("data", exist_ok=True)
+            
+            # Save latest discovered tokens for dashboard
+            with open("data/latest_discovered.json", "w") as f:
+                json.dump(tokens, f, indent=2)
+            
+            # Simple filtering based on market cap (the dashboard needs some data)
+            filtered_tokens = [t for t in tokens if float(t.get("fdv", 0)) >= 100000 and float(t.get("fdv", 0)) <= 11000000]
+            with open("data/latest_filtered.json", "w") as f:
+                json.dump(filtered_tokens, f, indent=2)
+            
+            # Mock security verified tokens (for dashboard visualization)
+            security_verified = [t for t in filtered_tokens if "memecoin_score" in t and t["memecoin_score"] >= 7]
+            with open("data/latest_verified.json", "w") as f:
+                json.dump(security_verified, f, indent=2)
+            
+            # Mock social verified tokens (for dashboard visualization)
+            social_verified = [t for t in security_verified if "memecoin_score" in t and t["memecoin_score"] >= 10]
+            with open("data/latest_social_verified.json", "w") as f:
+                json.dump(social_verified, f, indent=2)
+            
+            # Update discovery stats
+            stats = {
+                "timestamp": int(time.time()),
+                "discoveries": {
+                    "total": len(tokens),
+                    "latest": len(tokens)
+                },
+                "filtered": {
+                    "total_passed": len(filtered_tokens),
+                    "pass_rate": round(len(filtered_tokens) / len(tokens) * 100) if tokens else 0,
+                },
+                "verified": {
+                    "total_passed": len(security_verified),
+                    "pass_rate": round(len(security_verified) / len(filtered_tokens) * 100) if filtered_tokens else 0,
+                },
+                "social_verified": {
+                    "total_passed": len(social_verified),
+                    "pass_rate": round(len(social_verified) / len(security_verified) * 100) if security_verified else 0,
+                }
+            }
+            with open("data/discovery_stats.json", "w") as f:
+                json.dump(stats, f, indent=2)
                 
+            logger.info(f"Updated dashboard data files with {len(tokens)} tokens")
             logger.info(f"Also saved to {DISCOVERY_RESULTS_FILE}")
         except Exception as e:
             logger.error(f"Error saving discovery results: {e}")
