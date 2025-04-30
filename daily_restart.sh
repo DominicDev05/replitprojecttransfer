@@ -1,21 +1,51 @@
 #!/bin/bash
-# This script performs a daily restart of the pipeline
-# to ensure it runs with a fresh state
 
-LOG_FILE="daily_restart.log"
+# Daily System Restart Script
+# This script performs a clean restart of the entire system to ensure maximum reliability
 
-echo "$(date) - Running daily restart" >> $LOG_FILE
+echo "Starting daily system restart at $(date)"
 
-# Kill any existing pipeline processes
-pkill -f "run_discovery_pipeline.py" || true
+# Log directory
+LOGS_DIR="./logs"
+mkdir -p "$LOGS_DIR"
 
-echo "$(date) - Killed existing pipeline processes" >> $LOG_FILE
+# Kill all running processes
+echo "Shutting down all components..."
+pkill -f "python bot_listener.py" || echo "Bot was not running"
+pkill -f "run_monitored_pipeline.py" || echo "Pipeline was not running"
 
-# Wait for processes to die
+# Cleanup any old PID files
+rm -f bot_process.pid pipeline.pid
+
+# Wait a moment for processes to fully terminate
 sleep 5
 
-# Restart the pipeline watchdog
-pkill -f "keep_pipeline_running.sh" || true
-./keep_pipeline_running.sh &
+# Archive logs
+echo "Archiving logs..."
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+LOG_ARCHIVE="$LOGS_DIR/logs_$TIMESTAMP.tar.gz"
+tar -czf "$LOG_ARCHIVE" *.log || echo "No logs to archive"
 
-echo "$(date) - Restarted pipeline watchdog with PID $!" >> $LOG_FILE
+# Truncate large log files
+echo "Truncating logs..."
+for logfile in *.log; do
+    if [ -f "$logfile" ] && [ $(stat -c%s "$logfile") -gt 1048576 ]; then
+        echo "Truncating $logfile ($(stat -c%s "$logfile") bytes)"
+        tail -n 1000 "$logfile" > "$logfile.tmp" && mv "$logfile.tmp" "$logfile"
+    fi
+done
+
+# Restart the main application
+echo "Restarting main application..."
+REPLIT_WORKFLOW="Start application"
+python -c '
+import os
+import time
+print("Restarting workflow...")
+os.system("pkill gunicorn || true")  # Try to kill gunicorn if running
+time.sleep(2)  # Wait for processes to exit
+os.system("gunicorn --bind 0.0.0.0:5000 --reuse-port --reload main:app &")
+print("Workflow restarted successfully!")
+'
+
+echo "Daily system restart completed at $(date)"
