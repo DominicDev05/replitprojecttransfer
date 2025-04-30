@@ -404,6 +404,9 @@ class MonitoredPipelineRunner:
                 # Check API health
                 await self.check_apis()
                 
+                # Get current time
+                current_time = time.time()
+                
                 # Check if manual trigger file exists
                 trigger_file = "trigger_discovery.flag"
                 manual_trigger = False
@@ -428,7 +431,6 @@ class MonitoredPipelineRunner:
                         logger.error(f"Error processing trigger file: {e}")
                 
                 # Check if it's time for a discovery run or manual trigger
-                current_time = time.time()
                 time_since_last_discovery = current_time - self.last_discovery_time
                 
                 if manual_trigger or time_since_last_discovery >= interval:
