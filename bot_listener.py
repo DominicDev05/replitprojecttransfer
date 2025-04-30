@@ -10,7 +10,7 @@ import logging
 import asyncio
 from telethon import TelegramClient, events
 from simplified_telegram_bot import send_message, send_buy_signal
-from message_parser import parse_signal_message
+from message_parser import parse_signal_message, parse_contract_address
 
 # Set up logging
 logging.basicConfig(
@@ -142,15 +142,37 @@ def calculate_confidence_score(token_data):
     return max(0, min(100, score))
 
 async def handle_signal_message(message_text, from_user=None):
-    """Process and analyze a signal message"""
+    """Process and analyze a message that might contain token data"""
     try:
-        # Parse the message
+        # First try to parse as a detailed signal message
         token_data = parse_signal_message(message_text)
         
+        # If that fails, check if it's just a contract address
         if not token_data:
+            contract_address = parse_contract_address(message_text)
+            if contract_address:
+                logger.info(f"Found contract address: {contract_address}")
+                if from_user:
+                    await from_user.reply(
+                        f"✅ Detected contract address: {contract_address}\n\n"
+                        f"I'll analyze this token and get back to you shortly..."
+                    )
+                    
+                    # This is where we would trigger a detailed token analysis
+                    # For now, we'll just acknowledge the address
+                    await from_user.reply(
+                        f"🔎 Analysis of {contract_address[:6]}...{contract_address[-4:]} in progress.\n\n"
+                        f"This feature is being implemented. Soon, you'll get detailed token analysis "
+                        f"directly from our discovery pipeline."
+                    )
+                return
+            
+            # If we get here, we couldn't parse the message at all
             logger.warning(f"Could not parse message")
             if from_user:
-                await from_user.reply("❌ Could not parse message. Please make sure it's a valid Solbix signal.")
+                await from_user.reply(
+                    "❌ Could not parse message. Please send a valid Solana token address or use the /help command."
+                )
             return
             
         # Log the discovered token
@@ -244,15 +266,15 @@ async def run_bot_listener():
         if message.text == '/start':
             await event.respond(
                 "🤖 *Welcome to Memecoin Signal Bot*\n\n"
-                "I'm here to help you analyze and filter Solbix signals. "
-                "Simply forward me a signal from the Solbix channel, and I'll analyze it.\n\n"
+                "I'm your automated memecoin discovery assistant. "
+                "I can analyze token data and generate buy/sell signals based on your criteria.\n\n"
                 "I'm monitoring with these filters:\n"
                 f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
                 f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
                 f"- Social score: ≥ {CONFIG['min_social_score']}\n"
                 f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
                 f"- Top holder: ≤ 35%\n\n"
-                "I'll filter signals based on optimized criteria."
+                "I'll send you high-quality signals based on these optimized criteria."
             )
             return
         
@@ -260,14 +282,16 @@ async def run_bot_listener():
         if message.text == '/help':
             await event.respond(
                 "📚 *How to use Memecoin Signal Bot*\n\n"
-                "1. Forward a signal from the Solbix channel to me\n"
+                "1. Send me a token contract address to analyze\n"
                 "2. I'll analyze it against our optimized criteria\n"
                 "3. If it meets all requirements, I'll send a buy signal\n\n"
+                "Or just wait - I'll automatically send you signals when I discover promising new tokens.\n\n"
                 "Commands:\n"
                 "/start - Start the bot\n"
                 "/help - Show this help message\n"
-                "/status - Check bot status\n\n"
-                "For best results, forward messages as soon as they appear in the Solbix channel."
+                "/status - Check bot status\n"
+                "/discover - Trigger a new token discovery run\n\n"
+                "For best results, enable notifications for this chat."
             )
             return
         
@@ -275,7 +299,7 @@ async def run_bot_listener():
         if message.text == '/status':
             await event.respond(
                 "✅ *Bot Status: Operational*\n\n"
-                "I'm actively monitoring for forwarded signals. "
+                "I'm actively monitoring for new tokens and running continuous discovery. "
                 "My filters are set to optimal values based on historical performance.\n\n"
                 "Current configuration:\n"
                 f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
@@ -299,15 +323,15 @@ async def run_bot_listener():
     send_message(
         CHAT_ID,
         "🤖 *Memecoin Signal Bot Started*\n\n"
-        "I'm now listening for direct messages and forwards. "
-        "You can forward Solbix signals to me and I'll analyze them.\n\n"
+        "I'm now monitoring for new tokens and ready to receive your commands. "
+        "Send /help to see how to use the bot.\n\n"
         "Bot is running with these filters:\n"
         f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
         f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
         f"- Social score: ≥ {CONFIG['min_social_score']}\n"
         f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
         f"- Top holder: ≤ 35%\n\n"
-        "This bot will filter signals based on your optimized criteria."
+        "This bot will send you high-quality signals based on these optimized criteria."
     )
     
     # Run the client

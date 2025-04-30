@@ -1,7 +1,7 @@
 """
 Message Parser
 
-This module provides functions for parsing Solbix signal messages.
+This module provides functions for parsing token data from messages.
 """
 
 import re
@@ -14,9 +14,33 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+def parse_contract_address(message_text):
+    """
+    Parse a simple contract address input
+    
+    Parameters:
+    - message_text: Raw message text that might contain a contract address
+    
+    Returns:
+    - str: Contract address or None if not found
+    """
+    # Clean up the message
+    message_text = message_text.strip()
+    
+    # Check if it's a simple Solana address - a base58 string of 32-44 chars
+    if re.match(r'^[1-9A-HJ-NP-Za-km-z]{32,44}$', message_text):
+        return message_text
+    
+    # Check for address in the message with or without prefix
+    address_match = re.search(r'(?:CA:?\s*)?([1-9A-HJ-NP-Za-km-z]{32,44})', message_text)
+    if address_match:
+        return address_match.group(1).strip()
+    
+    return None
+
 def parse_signal_message(message_text):
     """
-    Parse a Solbix signal message into a structured format
+    Parse a formatted token message into structured data
     
     Parameters:
     - message_text: The raw message text
