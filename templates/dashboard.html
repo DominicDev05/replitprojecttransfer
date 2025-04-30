@@ -123,7 +123,10 @@
         <div class="header-bar">
             <div>
                 <h1>Solana Memecoin Discovery Dashboard <span class="status-indicator status-active"></span></h1>
-                <p>Last update: <span id="last-update">{{ stats.last_update }}</span> <button id="refresh-btn" class="btn btn-primary btn-sm ms-3">Refresh Now</button></p>
+                <p>Last update: <span id="last-update">{{ stats.last_update }}</span> 
+                   <button id="refresh-btn" class="btn btn-primary btn-sm ms-3">Refresh Now</button>
+                   <button id="discover-btn" class="btn btn-success btn-sm ms-2">Run Discovery</button>
+                </p>
             </div>
         </div>
 
@@ -210,9 +213,27 @@
     <script>
         // Function to update dashboard with fresh data
         function updateDashboard() {
-            fetch('/api/stats')
-                .then(response => response.json())
+            // Get the full URL for the API endpoint
+            const apiUrl = window.location.origin + '/api/stats';
+            console.log('Fetching from:', apiUrl);
+            
+            fetch(apiUrl, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                // Include credentials for cookie-based authentication if needed
+                credentials: 'same-origin'
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
                 .then(data => {
+                    console.log('Received data:', data);
+                    
                     // Update stats
                     document.getElementById('discovered-count').textContent = data.discovered_tokens;
                     document.getElementById('filtered-count').textContent = data.filtered_tokens;
@@ -267,8 +288,47 @@
         updateApiStatus('jupiter', '{{ stats.api_status.jupiter }}');
         updateApiStatus('solscan', '{{ stats.api_status.solscan }}');
         
+        // Function to trigger a new discovery
+        function triggerDiscovery() {
+            const discoverBtn = document.getElementById('discover-btn');
+            discoverBtn.disabled = true;
+            discoverBtn.textContent = 'Running...';
+            
+            fetch(window.location.origin + '/api/run-discovery', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Discovery triggered:', data);
+                
+                // Show toast notification
+                alert('Discovery process triggered! Check back in a few minutes for new tokens.');
+                
+                // Re-enable button after 5 seconds
+                setTimeout(() => {
+                    discoverBtn.disabled = false;
+                    discoverBtn.textContent = 'Run Discovery';
+                    // Update the dashboard
+                    updateDashboard();
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('Error triggering discovery:', error);
+                discoverBtn.disabled = false;
+                discoverBtn.textContent = 'Run Discovery';
+                alert('Failed to trigger discovery process. Please try again.');
+            });
+        }
+        
         // Refresh button
         document.getElementById('refresh-btn').addEventListener('click', updateDashboard);
+        
+        // Discovery button
+        document.getElementById('discover-btn').addEventListener('click', triggerDiscovery);
         
         // Auto-refresh every 10 seconds
         setInterval(updateDashboard, 10000);

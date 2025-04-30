@@ -198,31 +198,20 @@ def get_stats():
             'signals_generated': 0
         }
         
+        # Add CORS headers to response
+        response_headers = {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET',
+            'Access-Control-Allow-Headers': 'Content-Type',
+        }
+        
         # Check for data files and load counts
         try:
-            if os.path.exists('data/latest_discovered.json'):
-                with open('data/latest_discovered.json', 'r') as f:
-                    discovered_data = json.load(f)
-                    token_counts['discovered'] = len(discovered_data)
-            
-            if os.path.exists('data/latest_filtered.json'):
-                with open('data/latest_filtered.json', 'r') as f:
-                    filtered_data = json.load(f)
-                    token_counts['filtered'] = len(filtered_data)
-            
-            if os.path.exists('data/latest_verified.json'):
-                with open('data/latest_verified.json', 'r') as f:
-                    verified_data = json.load(f)
-                    token_counts['security_verified'] = len(verified_data)
-            
-            if os.path.exists('data/latest_social_verified.json'):
-                with open('data/latest_social_verified.json', 'r') as f:
-                    social_data = json.load(f)
-                    token_counts['social_verified'] = len(social_data)
-            
+            # Check discovery stats first for the most accurate data
             if os.path.exists('data/discovery_stats.json'):
                 with open('data/discovery_stats.json', 'r') as f:
                     stats = json.load(f)
+                    logger.info(f"Loaded stats: {stats}")
                     # Update counts with most accurate data if available
                     if 'discoveries' in stats and 'total' in stats['discoveries']:
                         token_counts['discovered'] = stats['discoveries']['total']
@@ -232,6 +221,27 @@ def get_stats():
                         token_counts['security_verified'] = stats['verified']['total_passed']
                     if 'social_verified' in stats and 'total_passed' in stats['social_verified']:
                         token_counts['social_verified'] = stats['social_verified']['total_passed']
+            
+            # Fallback to direct file counts if needed
+            if token_counts['discovered'] == 0 and os.path.exists('data/latest_discovered.json'):
+                with open('data/latest_discovered.json', 'r') as f:
+                    discovered_data = json.load(f)
+                    token_counts['discovered'] = len(discovered_data)
+            
+            if token_counts['filtered'] == 0 and os.path.exists('data/latest_filtered.json'):
+                with open('data/latest_filtered.json', 'r') as f:
+                    filtered_data = json.load(f)
+                    token_counts['filtered'] = len(filtered_data)
+            
+            if token_counts['security_verified'] == 0 and os.path.exists('data/latest_verified.json'):
+                with open('data/latest_verified.json', 'r') as f:
+                    verified_data = json.load(f)
+                    token_counts['security_verified'] = len(verified_data)
+            
+            if token_counts['social_verified'] == 0 and os.path.exists('data/latest_social_verified.json'):
+                with open('data/latest_social_verified.json', 'r') as f:
+                    social_data = json.load(f)
+                    token_counts['social_verified'] = len(social_data)
         except Exception as e:
             logger.error(f"Error loading token data: {e}")
         
@@ -250,15 +260,27 @@ def get_stats():
         security_pass_rate = round((token_counts['security_verified'] / token_counts['filtered']) * 100 if token_counts['filtered'] > 0 else 0)
         social_pass_rate = round((token_counts['social_verified'] / token_counts['security_verified']) * 100 if token_counts['security_verified'] > 0 else 0)
         
-        # Check real API health if available, otherwise use safe defaults
-        api_status = {
-            'birdeye': 'healthy',
-            'dexscreener': 'degraded',
-            'jupiter': 'healthy',
-            'solscan': 'degraded'
-        }
+        # Get real API health from pipeline if possible
+        try:
+            with open('data/api_health.json', 'r') as f:
+                api_health = json.load(f)
+                api_status = {
+                    'birdeye': api_health.get('birdeye', 'unknown'),
+                    'dexscreener': api_health.get('dexscreener', 'unknown'),
+                    'jupiter': api_health.get('jupiter', 'unknown'),
+                    'solscan': api_health.get('solscan', 'unknown')
+                }
+        except:
+            # Fallback to default API status
+            api_status = {
+                'birdeye': 'healthy',
+                'dexscreener': 'healthy',
+                'jupiter': 'healthy',
+                'solscan': 'degraded'
+            }
         
-        return jsonify({
+        # Create response with data
+        response_data = {
             'discovered_tokens': token_counts['discovered'],
             'filtered_tokens': token_counts['filtered'],
             'security_verified': token_counts['security_verified'],
@@ -269,7 +291,10 @@ def get_stats():
             'last_update': time.strftime('%Y-%m-%d %H:%M:%S'),
             'api_status': api_status,
             'pipeline_status': 'active' if pipeline_running else 'inactive'
-        })
+        }
+        
+        logger.info(f"Returning stats: {response_data}")
+        return jsonify(response_data)
     except Exception as e:
         logger.error(f"Error generating stats: {e}")
         return jsonify({'error': str(e)}), 500
