@@ -111,15 +111,25 @@ class ImprovedTokenDiscovery:
             List of newly discovered token data
         """
         # Use a variety of search terms to find more diverse tokens
-        search_terms = [
-            "meme", "pepe", "doge", "shib", "cat", "elon", "moon", "inu", 
-            "chad", "wojak", "giga", "beta", "defi", "coin", "token", "ai",
-            "solana", "sol", "crypto", "based", "tele", "froge", "soltama",
-            "pump", "fun", "frog", "gpt", "space", "wizard", "magic"
+        # Prioritize meme-related terms first as they're more likely to find relevant tokens
+        primary_search_terms = [
+            "pepe", "doge", "shib", "cat", "elon", "moon", "inu", "chad", 
+            "wojak", "giga", "frog", "meme"
+        ]
+        
+        # Secondary terms to try if we need more tokens
+        secondary_search_terms = [
+            "beta", "defi", "coin", "token", "ai", "solana", "sol", 
+            "crypto", "based", "tele", "froge", "soltama", "pump", 
+            "fun", "gpt", "space", "wizard", "magic"
         ]
         
         # Shuffle terms to get different results each time
-        random.shuffle(search_terms)
+        random.shuffle(primary_search_terms)
+        random.shuffle(secondary_search_terms)
+        
+        # Combine terms, prioritizing primary ones first
+        search_terms = primary_search_terms[:4] + secondary_search_terms[:4]
         
         # Keep track of new tokens discovered in this run
         newly_discovered_tokens = []
@@ -137,38 +147,47 @@ class ImprovedTokenDiscovery:
             
             logger.info(f"Searching for '{term}' tokens")
             
-            search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana")
-            if not search_tokens:
-                logger.warning(f"No tokens found for search term '{term}'")
-                continue
-            
-            logger.info(f"Found {len(search_tokens)} tokens for term '{term}'")
-            
-            # Process tokens, adding only new ones
-            for token in search_tokens:
-                # Skip if already discovered in current run
-                address = token.get('address')
-                if not address or address in newly_discovered_addresses:
+            try:
+                search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana")
+                if not search_tokens:
+                    logger.warning(f"No tokens found for search term '{term}'")
                     continue
                 
-                # Skip if previously discovered in past runs
-                if address in self.known_token_addresses:
-                    continue
+                logger.info(f"Found {len(search_tokens)} tokens for term '{term}'")
                 
-                # We found a new token
-                # Standardize token format
-                token_data = self._standardize_token_data(token)
+                # Process tokens, adding only new ones
+                for token in search_tokens:
+                    # Skip if already discovered in current run
+                    address = token.get('address')
+                    if not address or address in newly_discovered_addresses:
+                        continue
+                    
+                    # Skip if previously discovered in past runs
+                    if address in self.known_token_addresses:
+                        continue
+                    
+                    # We found a new token
+                    # Standardize token format
+                    token_data = self._standardize_token_data(token)
+                    
+                    # Add to discovered tokens
+                    newly_discovered_tokens.append(token_data)
+                    newly_discovered_addresses.add(address)
+                    
+                    if len(newly_discovered_tokens) >= max_tokens:
+                        break
                 
-                # Add to discovered tokens
-                newly_discovered_tokens.append(token_data)
-                newly_discovered_addresses.add(address)
-                
+                # If we found enough tokens, stop searching
                 if len(newly_discovered_tokens) >= max_tokens:
+                    logger.info(f"Found enough tokens ({len(newly_discovered_tokens)}), stopping search")
                     break
                     
-            # Add a delay between search terms
-            if len(newly_discovered_tokens) < max_tokens and len(search_terms) > 1:
-                await asyncio.sleep(1)
+                # Add a shorter delay between search terms
+                await asyncio.sleep(0.5)
+                
+            except Exception as e:
+                logger.error(f"Error searching for '{term}' tokens: {e}")
+                # Continue with next term on error
         
         logger.info(f"Discovered {len(newly_discovered_tokens)} new tokens")
         
