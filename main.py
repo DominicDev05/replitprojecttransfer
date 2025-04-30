@@ -628,13 +628,23 @@ def pipeline_monitor():
 # Start pipeline monitoring thread
 logger.info("Starting pipeline monitoring thread")
 
-# Start the pipeline when app starts
+# Start the pipeline and bot when app starts
 try:
+    # Start the pipeline
     start_pipeline()
     
-    # Start the monitoring thread
-    monitor_thread = threading.Thread(target=pipeline_monitor, daemon=True)
-    monitor_thread.start()
+    # Start the pipeline monitoring thread
+    pipeline_monitor_thread = threading.Thread(target=pipeline_monitor, daemon=True)
+    pipeline_monitor_thread.start()
+    
+    # Initialize bot monitoring (if available)
+    try:
+        from bot_integration import init_bot_monitoring
+        init_bot_monitoring()
+        logger.info("Bot monitoring initialized")
+    except Exception as bot_e:
+        logger.warning(f"Failed to initialize bot monitoring: {bot_e}")
+        
 except Exception as e:
     logger.error(f"Error starting pipeline: {e}")
 
