@@ -17,11 +17,13 @@ from datetime import datetime
 try:
     from flask import Flask, render_template, jsonify, request
     from werkzeug.middleware.proxy_fix import ProxyFix
+    from flask_cors import CORS
 except ImportError:
     logging.error("Flask import failed - installing...")
-    os.system('pip install flask')
+    os.system('pip install flask flask-cors')
     from flask import Flask, render_template, jsonify, request
     from werkzeug.middleware.proxy_fix import ProxyFix
+    from flask_cors import CORS
 
 # Configure logging
 logging.basicConfig(
@@ -45,6 +47,8 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "birdeyetweetscoutsolbix"
 # Apply ProxyFix middleware to handle SSL properly
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1, x_prefix=1)
+# Enable CORS for all routes
+CORS(app)
 
 # Configure database
 try:
