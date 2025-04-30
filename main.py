@@ -495,6 +495,52 @@ def api_restart_pipeline():
         return jsonify({'success': True, 'message': 'Pipeline restarted successfully'})
     else:
         return jsonify({'success': False, 'message': 'Failed to restart pipeline'}), 500
+        
+@app.route('/api/run-discovery', methods=['POST'])
+def api_run_discovery():
+    """Manually trigger a new token discovery run"""
+    try:
+        # First check if the pipeline is running
+        if not pipeline_running:
+            logger.warning("Pipeline not running. Attempting to start it first.")
+            start_pipeline()
+            time.sleep(2)  # Give it time to start
+        
+        logger.info("Manually triggering token discovery run")
+        
+        # Create a marker file to signal the discovery process to run immediately
+        trigger_file = "trigger_discovery.flag"
+        with open(trigger_file, "w") as f:
+            f.write(str(int(time.time())))
+        logger.info(f"Created trigger file: {trigger_file}")
+        
+        # Update discovery timestamp in the discovery stats file
+        try:
+            if os.path.exists('data/discovery_stats.json'):
+                with open('data/discovery_stats.json', 'r') as f:
+                    stats = json.load(f)
+                
+                # Update the timestamp
+                stats['timestamp'] = int(time.time())
+                
+                with open('data/discovery_stats.json', 'w') as f:
+                    json.dump(stats, f, indent=2)
+                
+                logger.info("Updated discovery stats timestamp")
+        except Exception as e:
+            logger.error(f"Error updating discovery stats: {e}")
+        
+        return jsonify({
+            'success': True,
+            'message': 'Discovery triggered successfully',
+            'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        })
+    except Exception as e:
+        logger.error(f"Error triggering discovery: {e}")
+        return jsonify({
+            'success': False,
+            'message': f'Failed to trigger discovery: {str(e)}'
+        }), 500
 
 @app.route('/api/pipeline-test-summary')
 def get_pipeline_test_summary():

@@ -404,12 +404,38 @@ class MonitoredPipelineRunner:
                 # Check API health
                 await self.check_apis()
                 
-                # Check if it's time for a discovery run
+                # Check if manual trigger file exists
+                trigger_file = "trigger_discovery.flag"
+                manual_trigger = False
+                
+                if os.path.exists(trigger_file):
+                    try:
+                        # Check how old the trigger file is
+                        trigger_time = os.path.getmtime(trigger_file)
+                        trigger_age = current_time - trigger_time
+                        
+                        # Only consider triggers less than 5 minutes old
+                        if trigger_age < 300:
+                            logger.info(f"Manual discovery trigger detected (created {trigger_age:.1f}s ago)")
+                            manual_trigger = True
+                        else:
+                            logger.warning(f"Ignoring stale trigger file (created {trigger_age:.1f}s ago)")
+                        
+                        # Remove the trigger file
+                        os.remove(trigger_file)
+                        logger.info(f"Removed trigger file: {trigger_file}")
+                    except Exception as e:
+                        logger.error(f"Error processing trigger file: {e}")
+                
+                # Check if it's time for a discovery run or manual trigger
                 current_time = time.time()
                 time_since_last_discovery = current_time - self.last_discovery_time
                 
-                if time_since_last_discovery >= interval:
-                    logger.info(f"Starting discovery run #{self.discovery_count + 1}")
+                if manual_trigger or time_since_last_discovery >= interval:
+                    if manual_trigger:
+                        logger.info(f"Starting manually triggered discovery run #{self.discovery_count + 1}")
+                    else:
+                        logger.info(f"Starting scheduled discovery run #{self.discovery_count + 1}")
                     tokens = await self.discover_tokens()
                     
                     logger.info(f"Discovery run completed, found {len(tokens) if tokens else 0} tokens")
