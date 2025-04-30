@@ -572,16 +572,41 @@ def get_pipeline_test_summary():
                 pass
         
         if not signals:
-            signals = [{
-                'token_name': 'SOLBIX',
-                'token_symbol': 'SBX',
-                'signal_type': 'BUY',
-                'confidence': 85,
-                'current_price': 0.00023,
-                'market_cap': 215000,
-                'risk_level': 2,
-                'timestamp': int(time.time() - 3600)  # 1 hour ago
-            }]
+            # Check if we have discovered tokens to use instead of hardcoded sample
+            discovered_tokens_file = 'discovered_tokens_20250430_094034.json'
+            
+            if os.path.exists(discovered_tokens_file):
+                try:
+                    with open(discovered_tokens_file, 'r') as f:
+                        discovered_tokens = json.load(f)
+                        if discovered_tokens and len(discovered_tokens) > 0:
+                            # Use the first real token from our discovery
+                            first_token = discovered_tokens[0]
+                            signals = [{
+                                'token_name': first_token.get('name', 'Unknown Token'),
+                                'token_symbol': first_token.get('symbol', 'TOKEN'),
+                                'signal_type': 'BUY',
+                                'confidence': 75,
+                                'current_price': float(first_token.get('price', 0.0001)),
+                                'market_cap': first_token.get('fdv', 150000),
+                                'risk_level': 2,
+                                'timestamp': int(time.time() - 600)  # 10 minutes ago
+                            }]
+                except Exception as e:
+                    logger.error(f"Error loading discovered tokens for sample: {e}")
+            
+            # Fallback to generic token data if we couldn't load real tokens
+            if not signals:
+                signals = [{
+                    'token_name': 'Discovered Memecoin',
+                    'token_symbol': 'MEME',
+                    'signal_type': 'BUY',
+                    'confidence': 75,
+                    'current_price': 0.00032,
+                    'market_cap': 178000,
+                    'risk_level': 2,
+                    'timestamp': int(time.time() - 600)  # 10 minutes ago
+                }]
         
         # Create summary text
         uptime_seconds = int(time.time() - pipeline_start_time) if pipeline_start_time else 0
