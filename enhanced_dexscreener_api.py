@@ -407,20 +407,21 @@ class EnhancedDexScreenerClient:
             # Reset if it's been a while
             self.rate_limited_duration = 60
     
-    async def search_tokens(self, query):
+    async def search_tokens(self, query, chain_id=None):
         """
         Search for tokens by name or symbol with improved error handling
         
         Parameters:
         - query: Search query (token name or symbol)
+        - chain_id: Optional blockchain chain ID (e.g., "solana")
         
         Returns:
         - List of matching tokens or empty list on failure
         """
         # Check cache first
-        cache_key = f"search_{query}"
+        cache_key = f"search_{query}_{chain_id or 'all'}"
         if cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
-            logger.debug(f"Using cached search results for '{query}'")
+            logger.debug(f"Using cached search results for '{query}' on chain {chain_id or 'all'}")
             return self.cache[cache_key]
         
         # Make API request
@@ -436,22 +437,29 @@ class EnhancedDexScreenerClient:
         if "pairs" in data and isinstance(data["pairs"], list):
             # Process pairs to extract token information
             for pair in data["pairs"]:
-                if pair.get("chainId") == "solana":  # Only Solana tokens
-                    base_token = {
-                        "address": pair.get("baseToken", {}).get("address"),
-                        "name": pair.get("baseToken", {}).get("name"),
-                        "symbol": pair.get("baseToken", {}).get("symbol"),
-                        "price": pair.get("priceUsd"),
-                        "price_change_24h": pair.get("priceChange", {}).get("h24"),
-                        "liquidity": pair.get("liquidity", {}).get("usd"),
-                        "volume_24h": pair.get("volume", {}).get("h24"),
-                        "fdv": pair.get("fdv"),  # Fully Diluted Valuation
-                        "created_at": pair.get("pairCreatedAt"),
-                        "dex_id": pair.get("dexId"),
-                        "pair_address": pair.get("pairAddress"),
-                        "source": "dexscreener-search"
-                    }
-                    tokens.append(base_token)
+                # Filter by chain_id if specified
+                if chain_id and pair.get("chainId") != chain_id:
+                    continue
+                    
+                # For backward compatibility, default to Solana if no chain_id specified
+                if not chain_id and pair.get("chainId") != "solana":
+                    continue
+                
+                base_token = {
+                    "address": pair.get("baseToken", {}).get("address"),
+                    "name": pair.get("baseToken", {}).get("name"),
+                    "symbol": pair.get("baseToken", {}).get("symbol"),
+                    "price": pair.get("priceUsd"),
+                    "price_change_24h": pair.get("priceChange", {}).get("h24"),
+                    "liquidity": pair.get("liquidity", {}).get("usd"),
+                    "volume_24h": pair.get("volume", {}).get("h24"),
+                    "fdv": pair.get("fdv"),  # Fully Diluted Valuation
+                    "created_at": pair.get("pairCreatedAt"),
+                    "dex_id": pair.get("dexId"),
+                    "pair_address": pair.get("pairAddress"),
+                    "source": "dexscreener-search"
+                }
+                tokens.append(base_token)
         
         # Cache the result
         self.cache[cache_key] = tokens
