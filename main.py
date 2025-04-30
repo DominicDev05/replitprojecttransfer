@@ -16,10 +16,12 @@ import json
 from datetime import datetime
 try:
     from flask import Flask, render_template, jsonify, request
+    from werkzeug.middleware.proxy_fix import ProxyFix
 except ImportError:
     logging.error("Flask import failed - installing...")
     os.system('pip install flask')
     from flask import Flask, render_template, jsonify, request
+    from werkzeug.middleware.proxy_fix import ProxyFix
 
 # Configure logging
 logging.basicConfig(
@@ -41,6 +43,8 @@ os.makedirs('logs', exist_ok=True)
 # Create Flask application
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "birdeyetweetscoutsolbix"
+# Apply ProxyFix middleware to handle SSL properly
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1, x_prefix=1)
 
 # Configure database
 try:
@@ -675,4 +679,4 @@ except Exception as e:
 
 # Run the app if executed directly
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True, ssl_context=None)
