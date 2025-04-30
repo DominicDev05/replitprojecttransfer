@@ -46,7 +46,7 @@
                     <div class="card-body">
                         <h5 class="card-title">Real-time Pipeline Dashboard</h5>
                         <p class="card-text">Monitor token discovery, filtering, security verification, and social analysis in real-time.</p>
-                        <a href="/realtime-test" class="btn btn-primary">View Dashboard</a>
+                        <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
                     </div>
                 </div>
             </div>
@@ -55,7 +55,7 @@
                     <div class="card-body">
                         <h5 class="card-title">API Health Monitor</h5>
                         <p class="card-text">View the current status and performance of all external APIs used by the pipeline.</p>
-                        <a href="#" class="btn btn-secondary">View API Status</a>
+                        <a href="/api_dashboard.html" class="btn btn-secondary">View API Status</a>
                     </div>
                 </div>
             </div>
@@ -113,25 +113,85 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Set pipeline status based on actual state
-        fetch('/api/stats')
-            .then(response => response.json())
-            .then(data => {
-                const statusIndicator = document.querySelector('.status-indicator');
-                const statusText = document.querySelector('#pipeline-status');
-                
-                if (data.pipeline_status === 'active') {
-                    statusIndicator.classList.add('status-active');
-                    statusIndicator.classList.remove('status-inactive');
-                    statusText.innerHTML = '<span class="status-indicator status-active"></span> Pipeline is active';
-                } else {
-                    statusIndicator.classList.add('status-inactive');
-                    statusIndicator.classList.remove('status-active');
-                    statusText.innerHTML = '<span class="status-indicator status-inactive"></span> Pipeline is inactive';
-                }
-            })
-            .catch(error => {
-                console.error('Error fetching pipeline status:', error);
-            });
+        function updatePipelineStatus() {
+            fetch('/api/stats')
+                .then(response => response.json())
+                .then(data => {
+                    const statusIndicator = document.querySelector('.status-indicator');
+                    const statusText = document.querySelector('#pipeline-status');
+                    
+                    if (data.pipeline_status === 'active') {
+                        statusIndicator.classList.add('status-active');
+                        statusIndicator.classList.remove('status-inactive');
+                        statusText.innerHTML = '<span class="status-indicator status-active"></span> Pipeline is active';
+                    } else {
+                        statusIndicator.classList.add('status-inactive');
+                        statusIndicator.classList.remove('status-active');
+                        statusText.innerHTML = '<span class="status-indicator status-inactive"></span> Pipeline is inactive';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching pipeline status:', error);
+                });
+        }
+        
+        // Initial status update
+        updatePipelineStatus();
+        
+        // Add event listeners for pipeline control buttons
+        document.getElementById('start-pipeline').addEventListener('click', function() {
+            fetch('/api/start-pipeline', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Pipeline started successfully!');
+                        updatePipelineStatus();
+                    } else {
+                        alert('Failed to start pipeline: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error starting pipeline:', error);
+                    alert('Error starting pipeline. See console for details.');
+                });
+        });
+        
+        document.getElementById('stop-pipeline').addEventListener('click', function() {
+            fetch('/api/stop-pipeline', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Pipeline stopped successfully!');
+                        updatePipelineStatus();
+                    } else {
+                        alert('Failed to stop pipeline: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error stopping pipeline:', error);
+                    alert('Error stopping pipeline. See console for details.');
+                });
+        });
+        
+        document.getElementById('restart-pipeline').addEventListener('click', function() {
+            fetch('/api/restart-pipeline', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Pipeline restarted successfully!');
+                        updatePipelineStatus();
+                    } else {
+                        alert('Failed to restart pipeline: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error restarting pipeline:', error);
+                    alert('Error restarting pipeline. See console for details.');
+                });
+        });
+        
+        // Update status every 15 seconds
+        setInterval(updatePipelineStatus, 15000);
     </script>
 </body>
 </html>
