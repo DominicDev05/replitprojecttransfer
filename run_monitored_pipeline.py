@@ -154,20 +154,151 @@ class MonitoredPipelineRunner:
             with open("data/latest_discovered.json", "w") as f:
                 json.dump(tokens, f, indent=2)
             
-            # Simple filtering based on market cap (the dashboard needs some data)
+            # Process the tokens through the simplified pipeline
+            # Simple filtering based on market cap
             filtered_tokens = [t for t in tokens if float(t.get("fdv", 0)) >= 100000 and float(t.get("fdv", 0)) <= 11000000]
+            logger.info(f"Filter passed: {len(filtered_tokens)}/{len(tokens)} tokens (basic filter)")
             with open("data/latest_filtered.json", "w") as f:
                 json.dump(filtered_tokens, f, indent=2)
             
-            # Mock security verified tokens (for dashboard visualization)
-            security_verified = [t for t in filtered_tokens if "memecoin_score" in t and t["memecoin_score"] >= 7]
-            with open("data/latest_verified.json", "w") as f:
-                json.dump(security_verified, f, indent=2)
+            # Schedule the full pipeline processing as a separate task
+            logger.info("Scheduling full pipeline processing for discovered tokens")
             
-            # Mock social verified tokens (for dashboard visualization)
-            social_verified = [t for t in security_verified if "memecoin_score" in t and t["memecoin_score"] >= 10]
+            # Create a script to run the pipeline asynchronously
+            pipeline_script = """
+import asyncio
+import json
+import logging
+import sys
+import time
+from typing import List, Dict, Any
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler("pipeline_processing.log")
+    ]
+)
+logger = logging.getLogger("pipeline_processing")
+
+async def process_pipeline():
+    try:
+        logger.info("Starting full pipeline processing")
+        
+        # Load discovered tokens
+        with open("data/latest_discovered.json", "r") as f:
+            tokens = json.load(f)
+        
+        if not tokens:
+            logger.warning("No tokens to process")
+            return
+            
+        # Import pipeline components
+        from token_filter import filter_tokens
+        from security_verification import verify_batch_tokens
+        from social_verification import verify_batch_social_signals
+        
+        # Step 1: Apply filters
+        logger.info(f"Applying filters to {len(tokens)} discovered tokens")
+        filtered_tokens = await filter_tokens(tokens)
+        logger.info(f"Filter passed: {len(filtered_tokens)}/{len(tokens)} tokens")
+        with open("data/latest_filtered.json", "w") as f:
+            json.dump(filtered_tokens, f, indent=2)
+        
+        if not filtered_tokens:
+            logger.warning("No tokens passed filtering")
+            with open("data/latest_verified.json", "w") as f:
+                json.dump([], f, indent=2)
             with open("data/latest_social_verified.json", "w") as f:
-                json.dump(social_verified, f, indent=2)
+                json.dump([], f, indent=2)
+            return
+        
+        # Step 2: Security verification
+        logger.info(f"Performing security verification on {len(filtered_tokens)} tokens")
+        token_addresses = [t["address"] for t in filtered_tokens if "address" in t]
+        security_results = await verify_batch_tokens(token_addresses)
+        
+        # Extract tokens that passed security verification
+        security_verified = []
+        for token in filtered_tokens:
+            if token.get("address") in security_results and security_results[token.get("address")].get("passed", False):
+                security_verified.append(token)
+        
+        logger.info(f"Security verification passed: {len(security_verified)}/{len(filtered_tokens)} tokens")
+        with open("data/latest_verified.json", "w") as f:
+            json.dump(security_verified, f, indent=2)
+        
+        if not security_verified:
+            logger.warning("No tokens passed security verification")
+            with open("data/latest_social_verified.json", "w") as f:
+                json.dump([], f, indent=2)
+            return
+        
+        # Step 3: Social verification
+        logger.info(f"Performing social verification on {len(security_verified)} tokens")
+        social_results = await verify_batch_social_signals(security_verified)
+        
+        # Extract tokens that passed social verification
+        social_verified = []
+        for token in security_verified:
+            if token.get("address") in social_results and social_results[token.get("address")].get("passed", False):
+                social_data = social_results[token.get("address")]
+                # Add social data to token
+                token["social_score"] = social_data.get("score", 0)
+                token["twitter_score"] = social_data.get("twitter_score", 0)
+                token["telegram_score"] = social_data.get("telegram_score", 0)
+                social_verified.append(token)
+        
+        logger.info(f"Social verification passed: {len(social_verified)}/{len(security_verified)} tokens")
+        with open("data/latest_social_verified.json", "w") as f:
+            json.dump(social_verified, f, indent=2)
+        
+        # Update discovery stats
+        stats = {
+            "timestamp": int(time.time()),
+            "discoveries": {
+                "total": len(tokens),
+                "latest": len(tokens)
+            },
+            "filtered": {
+                "total_passed": len(filtered_tokens),
+                "pass_rate": round(len(filtered_tokens) / len(tokens) * 100) if tokens else 0,
+            },
+            "verified": {
+                "total_passed": len(security_verified),
+                "pass_rate": round(len(security_verified) / len(filtered_tokens) * 100) if filtered_tokens else 0,
+            },
+            "social_verified": {
+                "total_passed": len(social_verified),
+                "pass_rate": round(len(social_verified) / len(security_verified) * 100) if security_verified else 0,
+            }
+        }
+        with open("data/discovery_stats.json", "w") as f:
+            json.dump(stats, f, indent=2)
+            
+        logger.info("Full pipeline processing completed successfully")
+    except Exception as e:
+        logger.error(f"Error during pipeline processing: {e}")
+        logger.exception("Details:")
+
+if __name__ == "__main__":
+    asyncio.run(process_pipeline())
+"""
+            
+            # Write script to file
+            with open("run_pipeline_processing.py", "w") as f:
+                f.write(pipeline_script)
+            
+            # Execute the script in a separate process
+            import subprocess
+            subprocess.Popen(["python", "run_pipeline_processing.py"])
+            
+            # Create placeholder results for now
+            security_verified = []
+            social_verified = []
             
             # Update discovery stats
             stats = {
