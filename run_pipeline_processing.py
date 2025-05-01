@@ -1,9 +1,9 @@
-
 import asyncio
 import json
 import logging
 import sys
 import time
+import os
 from typing import List, Dict, Any
 
 # Configure logging
@@ -63,10 +63,6 @@ async def process_pipeline():
             logger.warning("No tokens to process")
             return
             
-        # Import pipeline components
-        from token_filter import filter_tokens
-        from social_verification import verify_batch_social_signals, verify_tokens_social
-        
         # Preprocess tokens to add missing fields
         current_time = time.time()
         for token in tokens:
@@ -82,7 +78,6 @@ async def process_pipeline():
         
         # For testing, let's adjust the age_hours value to ensure tokens pass filtering
         # This is just for testing purposes to see if the rest of the pipeline works
-        current_time = time.time()
         max_token_age = 0
         for token in tokens:
             if "age_hours" in token:
@@ -90,7 +85,12 @@ async def process_pipeline():
         
         # Use the maximum age as a reference, plus some buffer
         age_limit = max_token_age + 24 if max_token_age > 0 else 9999
+            
+        # Import pipeline components
+        from token_filter import filter_tokens
+        from social_verification import verify_batch_social_signals, verify_tokens_social
         
+        # Step 1: Apply filters - note that filter_tokens is not async
         logger.info(f"Applying filters to {len(tokens)} discovered tokens (max observed age: {max_token_age} hours)")
         # Use more relaxed criteria for testing
         filtered_tokens = filter_tokens(
