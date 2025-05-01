@@ -300,28 +300,59 @@ if __name__ == "__main__":
             security_verified = []
             social_verified = []
             
-            # Update discovery stats
+            # For dashboard display, directly count the tokens in the latest files
+            discovered_count = 0
+            filtered_count = 0
+            security_verified_count = 0
+            social_verified_count = 0
+            
+            # Count tokens from latest discovery files
+            try:
+                if os.path.exists("data/latest_discovered.json"):
+                    with open("data/latest_discovered.json", "r") as f:
+                        discovered_data = json.load(f)
+                        discovered_count = len(discovered_data)
+                
+                if os.path.exists("data/latest_filtered.json"):
+                    with open("data/latest_filtered.json", "r") as f:
+                        filtered_data = json.load(f)
+                        filtered_count = len(filtered_data)
+                
+                if os.path.exists("data/latest_verified.json"):
+                    with open("data/latest_verified.json", "r") as f:
+                        verified_data = json.load(f)
+                        security_verified_count = len(verified_data)
+                
+                if os.path.exists("data/latest_social_verified.json"):
+                    with open("data/latest_social_verified.json", "r") as f:
+                        social_data = json.load(f)
+                        social_verified_count = len(social_data)
+            except Exception as e:
+                logger.error(f"Error counting tokens from files: {e}")
+            
+            # Update discovery stats with real data from files
             stats = {
                 "timestamp": int(time.time()),
                 "discoveries": {
-                    "total": len(tokens),
-                    "latest": len(tokens)
+                    "total": discovered_count,
+                    "latest": discovered_count
                 },
                 "filtered": {
-                    "total_passed": len(filtered_tokens),
-                    "pass_rate": round(len(filtered_tokens) / len(tokens) * 100) if tokens else 0,
+                    "total_passed": filtered_count,
+                    "pass_rate": round(filtered_count / discovered_count * 100) if discovered_count else 0,
                 },
                 "verified": {
-                    "total_passed": len(security_verified),
-                    "pass_rate": round(len(security_verified) / len(filtered_tokens) * 100) if filtered_tokens else 0,
+                    "total_passed": security_verified_count,
+                    "pass_rate": round(security_verified_count / filtered_count * 100) if filtered_count else 0,
                 },
                 "social_verified": {
-                    "total_passed": len(social_verified),
-                    "pass_rate": round(len(social_verified) / len(security_verified) * 100) if security_verified else 0,
+                    "total_passed": social_verified_count,
+                    "pass_rate": round(social_verified_count / security_verified_count * 100) if security_verified_count else 0,
                 }
             }
             with open("data/discovery_stats.json", "w") as f:
                 json.dump(stats, f, indent=2)
+            logger.info(f"Updated discovery stats with file-based counts: {stats}")
                 
             logger.info(f"Updated dashboard data files with {len(tokens)} tokens")
             logger.info(f"Also saved to {DISCOVERY_RESULTS_FILE}")
