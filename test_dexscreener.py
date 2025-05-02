@@ -1,10 +1,14 @@
+#!/usr/bin/env python3
 """
-Quick test for DexScreener API with browser-like headers
+Test script to directly check DexScreener API functionality
 """
 
+import os
+import sys
+import time
+import json
 import asyncio
 import logging
-import json
 
 # Configure logging
 logging.basicConfig(
@@ -13,72 +17,116 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Import our modules
-from dexscreener_api import DexScreenerClient
-from dexscreener_trending import TrendingFetcher
+# Import our enhanced clients
+from enhanced_dexscreener_api import EnhancedDexScreenerClient
 
-async def test_dexscreener_api():
-    """Test DexScreener API with browser-like headers"""
-    logger.info("=== Testing DexScreener API ===")
+async def test_search():
+    """Test basic search functionality"""
+    client = EnhancedDexScreenerClient()
     
-    # Initialize client
-    client = DexScreenerClient()
+    # Test searching for tokens
+    logger.info("Testing search for 'meme' tokens...")
+    meme_tokens = await client.search_tokens("meme")
+    logger.info(f"Found {len(meme_tokens)} meme tokens")
     
-    # Test with a known token (Wrapped SOL)
-    token_address = "So11111111111111111111111111111111111111112"
+    # Print first 2 tokens
+    if meme_tokens and len(meme_tokens) > 0:
+        logger.info("Sample tokens:")
+        for i, token in enumerate(meme_tokens[:2]):
+            logger.info(f"Token {i+1}: {token.get('name')} ({token.get('symbol')}) - {token.get('address')}")
     
-    # Test token lookup
-    logger.info(f"Looking up token by address: {token_address}")
-    token_info = await client.get_token_by_address(token_address)
-    
-    if token_info:
-        logger.info(f"Successfully got token info: {token_info.get('symbol')}")
-        logger.info(f"Token price: ${token_info.get('price', 0)}")
-        logger.info(f"Token info: {json.dumps(token_info, indent=2)}")
-        return True
-    else:
-        logger.error("Failed to get token info from DexScreener API")
-        return False
+    # Test searching for other common tokens
+    for query in ["pepe", "token", "inu"]:
+        logger.info(f"Testing search for '{query}' tokens...")
+        tokens = await client.search_tokens(query)
+        logger.info(f"Found {len(tokens)} {query} tokens")
 
-async def test_dexscreener_trending():
-    """Test DexScreener trending with improved headers"""
-    logger.info("=== Testing DexScreener Trending API ===")
+async def test_discovery():
+    """Test token discovery"""
+    client = EnhancedDexScreenerClient()
     
-    # Initialize trending fetcher
-    fetcher = TrendingFetcher(chain="solana")
+    # Test token discovery
+    logger.info("Testing token discovery...")
+    tokens = await client.discover_new_tokens(max_tokens=5)
+    logger.info(f"Discovered {len(tokens)} tokens")
     
-    # Get trending pairs
-    logger.info("Getting trending pairs...")
-    pairs = await fetcher.get_trending_pairs()
+    # Print discovered tokens
+    if tokens and len(tokens) > 0:
+        logger.info("Discovered tokens:")
+        for i, token in enumerate(tokens):
+            logger.info(f"Token {i+1}: {token.get('name')} ({token.get('symbol')}) - {token.get('address')}")
+            if "created_at" in token:
+                logger.info(f"  Created at: {token.get('created_at')}")
     
-    if pairs and len(pairs) > 0:
-        logger.info(f"Successfully got {len(pairs)} trending pairs")
-        # Show first pair details
-        if len(pairs) > 0:
-            pair = pairs[0]
-            base_token = pair.get("baseToken", {})
-            quote_token = pair.get("quoteToken", {})
-            logger.info(f"Top pair: {base_token.get('symbol')}/{quote_token.get('symbol')}")
-            logger.info(f"Price: ${pair.get('priceUsd')}")
-            logger.info(f"Volume 24h: ${pair.get('volume', {}).get('h24')}")
-        return True
-    else:
-        logger.error("Failed to get trending pairs")
-        return False
+    # Save to file for inspection
+    with open("dexscreener_test.json", "w") as f:
+        json.dump(tokens, f, indent=2)
+    logger.info("Saved discovered tokens to dexscreener_test.json")
+
+async def test_api_directly():
+    """Test the DexScreener API directly using requests"""
+    import aiohttp
+    
+    async with aiohttp.ClientSession() as session:
+        # Set headers similar to a browser
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+            "Accept-Encoding": "gzip, deflate, br",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://dexscreener.com/",
+            "Origin": "https://dexscreener.com"
+        }
+        
+        # Try direct search API
+        url = "https://api.dexscreener.com/latest/dex/search"
+        params = {"q": "meme"}
+        
+        logger.info(f"Testing direct DexScreener API call to {url}...")
+        async with session.get(url, params=params, headers=headers) as response:
+            logger.info(f"Response status: {response.status}")
+            
+            if response.status == 200:
+                data = await response.json()
+                
+                # Log pair count
+                if "pairs" in data and isinstance(data["pairs"], list):
+                    logger.info(f"Found {len(data['pairs'])} pairs in response")
+                    
+                    # Count solana pairs specifically
+                    solana_pairs = [p for p in data["pairs"] if p.get("chainId") == "solana"]
+                    logger.info(f"Found {len(solana_pairs)} Solana pairs")
+                    
+                    # Log first 3 Solana pairs
+                    if solana_pairs:
+                        logger.info("Sample Solana pairs:")
+                        for i, pair in enumerate(solana_pairs[:3]):
+                            base_token = pair.get("baseToken", {})
+                            logger.info(f"Pair {i+1}: {base_token.get('name')} ({base_token.get('symbol')})")
+                            logger.info(f"  Created at: {pair.get('pairCreatedAt')}")
+                else:
+                    logger.warning("No pairs found in response")
+            else:
+                try:
+                    error_text = await response.text()
+                    logger.error(f"API error: {error_text[:500]}")
+                except:
+                    logger.error("Could not read error response")
 
 async def main():
-    """Run both tests"""
-    logger.info("Starting DexScreener tests...")
+    """Run all tests"""
+    logger.info("Starting DexScreener API tests...")
     
-    # Test regular API
-    api_result = await test_dexscreener_api()
-    logger.info(f"DexScreener API test {'succeeded' if api_result else 'failed'}")
+    # Test direct API call first
+    await test_api_directly()
     
-    # Test trending API
-    trending_result = await test_dexscreener_trending()
-    logger.info(f"DexScreener Trending API test {'succeeded' if trending_result else 'failed'}")
+    # Test search functionality
+    await test_search()
     
-    return api_result and trending_result
+    # Test discovery
+    await test_discovery()
+    
+    logger.info("DexScreener API tests completed")
 
 if __name__ == "__main__":
     asyncio.run(main())
