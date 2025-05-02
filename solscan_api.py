@@ -30,7 +30,7 @@ except ImportError:
 class SolscanClient:
     """Client for verifying Solana tokens using Solscan API with enhanced error handling"""
     
-    # Primary API endpoints
+    # Primary API endpoints with multiple mirrors
     PRIMARY_ENDPOINTS = [
         {
             "url": "https://api.solscan.io/token/meta",
@@ -41,10 +41,15 @@ class SolscanClient:
             "url": "https://public-api.solscan.io/token/meta",
             "params_key": "tokenAddress",
             "data_paths": ["data", "tokenInfo"]
+        },
+        {
+            "url": "https://api-mainnet.solscan.io/token/meta",
+            "params_key": "token",
+            "data_paths": ["data", "tokenInfo"]
         }
     ]
     
-    # Alternative (fallback) endpoints
+    # Alternative (fallback) endpoints with multiple approaches
     FALLBACK_ENDPOINTS = [
         {
             "url": "https://api.solscan.io/account",
@@ -55,6 +60,22 @@ class SolscanClient:
             "url": "https://public-api.solscan.io/account",
             "params_key": "address",
             "data_paths": ["data", "tokenInfo"]
+        },
+        {
+            "url": "https://api-mainnet.solscan.io/account",
+            "params_key": "address",
+            "data_paths": ["data", "tokenInfo"]
+        },
+        # Extended fallbacks
+        {
+            "url": "https://api.solscan.io/token",
+            "params_key": "token",
+            "data_paths": ["data"]
+        },
+        {
+            "url": "https://public-api.solscan.io/token",
+            "params_key": "tokenAddress",
+            "data_paths": ["data"]
         }
     ]
     
@@ -72,28 +93,48 @@ class SolscanClient:
         self.last_request_time = 0
         self.min_request_interval = 1.0  # seconds
         
-        # Retry configuration
-        self.max_retries = 3
+        # Retry configuration - increase max retries and randomize backoff
+        self.max_retries = 5
         self.retry_delay_base = 2
+        self.max_retry_delay = 15  # Maximum retry delay in seconds
         
         # Cache for token data
         self.token_cache = {}
         self.cache_expiry = {}
         self.cache_ttl = 300  # 5 minutes
     
-    def _make_headers(self):
-        """Create headers for API requests"""
+    def _make_headers(self, randomize=False):
+        """
+        Create headers for API requests
+        
+        Parameters:
+        - randomize: Whether to randomize the User-Agent
+        
+        Returns:
+        - Dict of headers
+        """
+        # Base headers
+        chrome_version = 120 + random.randint(0, 20) if randomize else 120
+        
         headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "application/json",
+            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_version}.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9",
             "Origin": "https://solscan.io",
-            "Referer": "https://solscan.io/"
+            "Referer": "https://solscan.io/",
+            "Connection": "keep-alive",
+            "sec-ch-ua": f'"Google Chrome";v="{chrome_version}", "Not(A:Brand";v="8", "Chromium";v="{chrome_version}"',
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-site"
         }
         
         # Add API key if available
         if self.api_key:
             headers["token"] = self.api_key
-        
+            
         return headers
     
     async def _rate_limit(self):
@@ -170,25 +211,103 @@ class SolscanClient:
                             logger.error(f"Max retries reached after access forbidden (403)")
                             return None
                     
+                    elif response.status == 522:  # Connection timed out (Cloudflare error)
+                        logger.warning(f"Connection timeout (522) from Solscan API")
+                        if retry_count < self.max_retries:
+                            # Use a more aggressive backoff with jitter for 522 errors
+                            wait_time = min(
+                                self.max_retry_delay,
+                                self.retry_delay_base ** (retry_count + 1) + random.uniform(1.0, 3.0)
+                            )
+                            logger.warning(f"Retrying after timeout in {wait_time:.2f}s (attempt {retry_count + 1}/{self.max_retries})")
+                            await asyncio.sleep(wait_time)
+                            # Use randomized headers to avoid rate limiting
+                            new_headers = self._make_headers(randomize=True)
+                            return await self._api_get(url, params, new_headers, retry_count + 1)
+                        else:
+                            logger.error(f"Max retries reached after connection timeouts (522)")
+                            return None
+                            
                     else:
                         logger.error(f"API error: {response.status}")
                         error_text = await response.text()
                         logger.error(f"Error response: {error_text[:200]}")
                         
                         if retry_count < self.max_retries:
-                            wait_time = self.retry_delay_base ** (retry_count + 1)
+                            # Apply a randomized backoff with jitter
+                            base_wait = self.retry_delay_base ** (retry_count + 1)
+                            jitter = random.uniform(0.5, 1.5)
+                            wait_time = min(self.max_retry_delay, base_wait * jitter)
                             logger.warning(f"Retrying in {wait_time:.2f}s (attempt {retry_count + 1}/{self.max_retries})")
                             await asyncio.sleep(wait_time)
-                            return await self._api_get(url, params, headers, retry_count + 1)
+                            # Use randomized headers for consecutive failures
+                            new_headers = self._make_headers(randomize=True) if retry_count > 0 else headers
+                            return await self._api_get(url, params, new_headers, retry_count + 1)
                         else:
                             logger.error(f"Max retries reached")
                             return None
         
-        except Exception as e:
-            logger.error(f"Exception in API call: {str(e)}")
+        except aiohttp.ClientConnectorError as e:
+            # Network connectivity issues
+            logger.error(f"Connection error to {url}: {str(e)}")
             
             if retry_count < self.max_retries:
-                wait_time = self.retry_delay_base ** (retry_count + 1)
+                # Aggressive backoff with jitter for connection errors
+                base_wait = self.retry_delay_base ** (retry_count + 1)
+                jitter = random.uniform(1.0, 2.0)
+                wait_time = min(self.max_retry_delay, base_wait * jitter)
+                logger.warning(f"Retrying connection in {wait_time:.2f}s (attempt {retry_count + 1}/{self.max_retries})")
+                await asyncio.sleep(wait_time)
+                # Use randomized headers for network issues
+                new_headers = self._make_headers(randomize=True)
+                return await self._api_get(url, params, new_headers, retry_count + 1)
+            else:
+                logger.error(f"Max retries reached after connection errors")
+                return None
+                
+        except aiohttp.ClientResponseError as e:
+            # HTTP error responses
+            logger.error(f"Response error from {url}: {e.status} - {e.message}")
+            
+            if retry_count < self.max_retries:
+                wait_time = min(
+                    self.max_retry_delay,
+                    self.retry_delay_base ** (retry_count + 1) + random.uniform(0.5, 1.5)
+                )
+                logger.warning(f"Retrying after response error in {wait_time:.2f}s (attempt {retry_count + 1}/{self.max_retries})")
+                await asyncio.sleep(wait_time)
+                return await self._api_get(url, params, headers, retry_count + 1)
+            else:
+                logger.error(f"Max retries reached after response errors")
+                return None
+                
+        except aiohttp.ClientTimeout as e:
+            # Timeout errors - similar to 522 but from the client side
+            logger.error(f"Timeout error to {url}: {str(e)}")
+            
+            if retry_count < self.max_retries:
+                wait_time = min(
+                    self.max_retry_delay,
+                    self.retry_delay_base ** (retry_count + 1) + random.uniform(1.0, 3.0)
+                )
+                logger.warning(f"Retrying after timeout in {wait_time:.2f}s (attempt {retry_count + 1}/{self.max_retries})")
+                await asyncio.sleep(wait_time)
+                # Use randomized headers for timeout issues
+                new_headers = self._make_headers(randomize=True)
+                return await self._api_get(url, params, new_headers, retry_count + 1)
+            else:
+                logger.error(f"Max retries reached after timeouts")
+                return None
+                
+        except Exception as e:
+            # General exception handling
+            logger.error(f"Unexpected exception in API call to {url}: {str(e)}")
+            
+            if retry_count < self.max_retries:
+                # Apply a randomized backoff with jitter for general errors
+                base_wait = self.retry_delay_base ** (retry_count + 1)
+                jitter = random.uniform(0.5, 1.5)
+                wait_time = min(self.max_retry_delay, base_wait * jitter)
                 logger.warning(f"Retrying after error in {wait_time:.2f}s (attempt {retry_count + 1}/{self.max_retries})")
                 await asyncio.sleep(wait_time)
                 return await self._api_get(url, params, headers, retry_count + 1)
