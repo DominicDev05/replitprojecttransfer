@@ -1,0 +1,4 @@
+  File "/home/runner/workspace/run_monitored_pipeline.py", line 205
+    """Custom batch security verification using the available verify_token function"""
+       ^^^^^^
+SyntaxError: invalid syntax
