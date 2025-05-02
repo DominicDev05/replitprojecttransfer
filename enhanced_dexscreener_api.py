@@ -407,20 +407,21 @@ class EnhancedDexScreenerClient:
             # Reset if it's been a while
             self.rate_limited_duration = 60
     
-    async def search_tokens(self, query, chain_id=None):
+    async def search_tokens(self, query, chain_id=None, force_refresh=False):
         """
         Search for tokens by name or symbol with improved error handling
         
         Parameters:
         - query: Search query (token name or symbol)
         - chain_id: Optional blockchain chain ID (e.g., "solana")
+        - force_refresh: Force refresh instead of using cache
         
         Returns:
         - List of matching tokens or empty list on failure
         """
-        # Check cache first
+        # Check cache first (unless force refresh)
         cache_key = f"search_{query}_{chain_id or 'all'}"
-        if cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
+        if not force_refresh and cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
             logger.debug(f"Using cached search results for '{query}' on chain {chain_id or 'all'}")
             return self.cache[cache_key]
         
@@ -482,19 +483,20 @@ class EnhancedDexScreenerClient:
         
         return tokens
     
-    async def get_token_by_address(self, address):
+    async def get_token_by_address(self, address, force_refresh=False):
         """
         Get token information by address with improved error handling
         
         Parameters:
         - address: Token address
+        - force_refresh: Force refresh instead of using cache
         
         Returns:
         - Token information or empty dict on failure
         """
-        # Check cache first
+        # Check cache first (unless force refresh)
         cache_key = f"token_{address}"
-        if cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
+        if not force_refresh and cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
             logger.debug(f"Using cached token data for {address}")
             return self.cache[cache_key]
         
@@ -555,19 +557,20 @@ class EnhancedDexScreenerClient:
         
         return token_info
     
-    async def get_token_pairs(self, address):
+    async def get_token_pairs(self, address, force_refresh=False):
         """
         Get all pairs for a token address with improved error handling
         
         Parameters:
         - address: Token address
+        - force_refresh: Force refresh instead of using cache
         
         Returns:
         - List of pairs or empty list on failure
         """
-        # Check cache first
+        # Check cache first (unless force refresh)
         cache_key = f"pairs_{address}"
-        if cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
+        if not force_refresh and cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
             logger.debug(f"Using cached pairs data for {address}")
             return self.cache[cache_key]
         
@@ -590,12 +593,13 @@ class EnhancedDexScreenerClient:
         
         return pairs
     
-    async def discover_new_tokens(self, max_tokens=20):
+    async def discover_new_tokens(self, max_tokens=20, force_refresh=True):
         """
         Discover recent new tokens with improved search strategy
         
         Parameters:
         - max_tokens: Maximum number of tokens to return
+        - force_refresh: Force refresh cache to get latest tokens (default: True)
         
         Returns:
         - List of discovered tokens or empty list on failure
@@ -605,8 +609,8 @@ class EnhancedDexScreenerClient:
         all_tokens = []
         
         # 1. First try 'meme' search which often returns recent tokens
-        logger.info("Searching for 'meme' tokens")
-        meme_tokens = await self.search_tokens("meme")
+        logger.info("Searching for 'meme' tokens with force_refresh=" + str(force_refresh))
+        meme_tokens = await self.search_tokens("meme", force_refresh=force_refresh)
         if meme_tokens:
             logger.info(f"Found {len(meme_tokens)} meme tokens")
             all_tokens.extend(meme_tokens)
@@ -615,15 +619,15 @@ class EnhancedDexScreenerClient:
         if len(all_tokens) >= max_tokens * 2:  # Get extra for filtering
             pass
         else:
-            # 2. Try other search terms (reduced list for faster testing)
-            search_queries = ["pepe"]  # Reduced from 7 terms to just 1 most relevant term
+            # 2. Try other search terms (adding more search terms for better discovery)
+            search_queries = ["pepe", "doge", "inu", "ai", "sol"]
             
             for query in search_queries:
-                if len(all_tokens) >= max_tokens * 2:  # Lowered threshold to make testing faster
+                if len(all_tokens) >= max_tokens * 2:
                     break
                     
-                logger.info(f"Searching for '{query}' tokens")
-                tokens = await self.search_tokens(query)
+                logger.info(f"Searching for '{query}' tokens with force_refresh={str(force_refresh)}")
+                tokens = await self.search_tokens(query, force_refresh=force_refresh)
                 if tokens:
                     logger.info(f"Found {len(tokens)} {query} tokens")
                     all_tokens.extend(tokens)
@@ -641,8 +645,8 @@ class EnhancedDexScreenerClient:
         if not unique_tokens:
             logger.warning("Failed to find any tokens using standard searches, trying backup approach")
             
-            # Try a single generic search that should return results (reduced for faster testing)
-            tokens = await self.search_tokens("token")
+            # Try a single generic search that should return results
+            tokens = await self.search_tokens("token", force_refresh=force_refresh)
             if tokens:
                 logger.info(f"Found {len(tokens)} tokens in backup search 'token'")
                 for token in tokens:
