@@ -53,7 +53,7 @@ except ImportError:
     logger.warning("Enhanced DexScreener client not available")
 
 # Constants
-DEFAULT_DISCOVERY_INTERVAL = 900  # 15 minutes between discovery runs
+DEFAULT_DISCOVERY_INTERVAL = 0  # Run immediately after previous cycle completes
 MAX_TOKENS = 500  # Increase maximum tokens to discover
 API_CHECK_INTERVAL = 300  # 5 minutes between API health checks
 PIPELINE_STATUS_FILE = "pipeline_status.json"
