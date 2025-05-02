@@ -445,6 +445,19 @@ class EnhancedDexScreenerClient:
                 if not chain_id and pair.get("chainId") != "solana":
                     continue
                 
+                # Get fdv and convert it to proper market cap in USD
+                raw_fdv = pair.get("fdv", 0)
+                
+                # Convert to float if it's a string
+                if isinstance(raw_fdv, str):
+                    try:
+                        raw_fdv = float(raw_fdv)
+                    except (ValueError, TypeError):
+                        raw_fdv = 0
+                
+                # Convert to proper market cap in USD (not in thousands)
+                market_cap = raw_fdv * 1000
+                
                 base_token = {
                     "address": pair.get("baseToken", {}).get("address"),
                     "name": pair.get("baseToken", {}).get("name"),
@@ -453,7 +466,8 @@ class EnhancedDexScreenerClient:
                     "price_change_24h": pair.get("priceChange", {}).get("h24"),
                     "liquidity": pair.get("liquidity", {}).get("usd"),
                     "volume_24h": pair.get("volume", {}).get("h24"),
-                    "fdv": pair.get("fdv"),  # Fully Diluted Valuation
+                    "fdv": raw_fdv,  # Original FDV for reference
+                    "market_cap": market_cap,  # Properly scaled market cap in USD
                     "created_at": pair.get("pairCreatedAt"),
                     "dex_id": pair.get("dexId"),
                     "pair_address": pair.get("pairAddress"),
