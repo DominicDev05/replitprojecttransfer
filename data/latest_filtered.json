@@ -14,10 +14,10 @@
     "pair_address": "AkvPrNjm9DCruRmr29uZB7LDmhcoQnf9HfNZnyYdQeXv",
     "source": "dexscreener-search",
     "memecoin_score": 10,
-    "age_hours": 18.98030812005202,
+    "age_hours": 19.046496790117686,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.1205673217773438e-05
+      "filtering": 1.1920928955078125e-05
     }
   },
   {
@@ -35,10 +35,10 @@
     "pair_address": "ABg3jXLLbfjSpv6SAyX1Rsaj4MwJg6kpZZNAbV7JKBhC",
     "source": "dexscreener-search",
     "memecoin_score": 12,
-    "age_hours": 41.18669701211982,
+    "age_hours": 41.252885682251716,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.2159347534179688e-05
+      "filtering": 5.7220458984375e-06
     }
   }
 ]
