@@ -56,9 +56,9 @@ def get_filter_stats():
 def filter_tokens(
     tokens: List[Dict[str, Any]],
     min_market_cap: int = 70000,  # $70K
-    max_market_cap: int = 11000000000,  # $11B - Adjusted to match real token values
-    min_volume: int = 10000,       # $10K
-    min_liquidity: int = 25000,   # $25K
+    max_market_cap: int = 11000000000,  # $11B - Adjusted for real token values
+    min_volume: int = 1,          # Minimal volume requirement for testing
+    min_liquidity: int = 1000,    # Lowered liquidity requirement for testing
     max_age_hours: int = 48       # 48 hours
 ) -> List[Dict[str, Any]]:
     """
