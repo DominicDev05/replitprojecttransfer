@@ -86,7 +86,14 @@ async def process_pipeline():
         # Step 2: Security verification
         logger.info(f"Performing security verification on {len(filtered_tokens)} tokens")
         token_addresses = [t["address"] for t in filtered_tokens if "address" in t]
-        security_results = await verify_batch_tokens_custom(token_addresses)
+        
+        # Use the actual verify_batch_tokens function from security_verification instead of custom one
+        try:
+            from security_verification import verify_batch_tokens
+            security_results = await verify_batch_tokens(token_addresses)
+        except ImportError:
+            logger.warning("Falling back to custom security verification")
+            security_results = await verify_batch_tokens_custom(token_addresses)
         
         # Extract tokens that passed security verification
         security_verified = []

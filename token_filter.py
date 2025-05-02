@@ -89,7 +89,19 @@ def filter_tokens(
         token_start_time = time.time()
         rejection_reason = None
         
-        # Check for required fields
+        # Convert token data format from DexScreener to our expected format
+        # Map fdv → market_cap
+        if "fdv" in token and "market_cap" not in token:
+            token["market_cap"] = token["fdv"]
+            
+        # Calculate age_hours from created_at timestamp (milliseconds since epoch)
+        if "created_at" in token and "age_hours" not in token:
+            created_at = token.get("created_at", 0) / 1000  # Convert ms to seconds
+            current_time = time.time()
+            age_seconds = max(0, current_time - created_at)
+            token["age_hours"] = age_seconds / 3600
+            
+        # Check for required fields after mapping
         required_fields = ["address", "symbol", "name", "liquidity", "volume_24h", "market_cap", "age_hours"]
         missing_fields = [field for field in required_fields if field not in token or token[field] is None]
         

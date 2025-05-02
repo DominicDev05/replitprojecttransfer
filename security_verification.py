@@ -5,6 +5,8 @@ This module provides functions for verifying Solana tokens for security risks
 using multiple data sources including Solscan API.
 """
 
+# Add batch verification support for compatibility with pipeline processor
+
 import os
 import time
 import asyncio
@@ -172,6 +174,44 @@ class SecurityVerifier:
         
         # Cap security score at 100
         result["security_score"] = min(100, result["security_score"])
+
+
+async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
+    """
+    Verify a batch of tokens for security risks
+    
+    Parameters:
+    - token_addresses: List of Solana token addresses
+    
+    Returns:
+    - Dictionary mapping token addresses to verification results
+    """
+    logger.info(f"Starting batch security verification for {len(token_addresses)} tokens")
+    
+    verifier = SecurityVerifier()
+    results = {}
+    
+    for address in token_addresses:
+        try:
+            # Verify each token individually
+            token_result = await verifier.verify_token(address)
+            
+            # Determine if passed based on security score
+            security_score = token_result.get("security_score", 0)
+            passed = security_score >= 70  # Pass threshold is 70
+            
+            # Store the result in expected format
+            results[address] = {
+                "passed": passed,
+                "security_score": security_score,
+                "details": token_result
+            }
+        except Exception as e:
+            logger.warning(f"Error verifying token {address}: {e}")
+            results[address] = {"passed": False, "security_score": 0, "error": str(e)}
+    
+    logger.info(f"Completed batch security verification for {len(token_addresses)} tokens")
+    return results
 
 
 async def test_security_verification():

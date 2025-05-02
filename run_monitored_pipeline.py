@@ -54,7 +54,7 @@ except ImportError:
 
 # Constants
 DEFAULT_DISCOVERY_INTERVAL = 900  # 15 minutes between discovery runs
-MAX_TOKENS = 20
+MAX_TOKENS = 500  # Increase maximum tokens to discover
 API_CHECK_INTERVAL = 300  # 5 minutes between API health checks
 PIPELINE_STATUS_FILE = "pipeline_status.json"
 DISCOVERY_RESULTS_FILE = "discovered_tokens.json"
