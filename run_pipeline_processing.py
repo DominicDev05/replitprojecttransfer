@@ -32,40 +32,7 @@ async def process_pipeline():
         # Import pipeline components
         from token_filter import filter_tokens
         from social_verification import verify_batch_social_signals
-        
-        # Define custom security verification function
-        async def verify_batch_tokens_custom(token_addresses):
-            # Custom batch security verification using the available verify_token function
-            try:
-                from security_verification import SecurityVerifier
-                
-                # Initialize the verifier
-                verifier = SecurityVerifier()
-                
-                results = {}
-                for address in token_addresses:
-                    try:
-                        # Verify each token individually
-                        token_result = await verifier.verify_token(address)
-                        
-                        # Determine if passed based on security score
-                        security_score = token_result.get("security_score", 0)
-                        passed = security_score >= 70  # Assume pass threshold is 70
-                        
-                        # Store the result in expected format
-                        results[address] = {
-                            "passed": passed,
-                            "security_score": security_score,
-                            "details": token_result
-                        }
-                    except Exception as e:
-                        logger.warning(f"Error verifying token {address}: {e}")
-                        results[address] = {"passed": False, "security_score": 0, "error": str(e)}
-                
-                return results
-            except Exception as e:
-                logger.error(f"Error in batch security verification: {e}")
-                return {}
+        from security_verification import verify_batch_tokens
         
         # Step 1: Apply filters
         logger.info(f"Applying filters to {len(tokens)} discovered tokens")
@@ -86,7 +53,7 @@ async def process_pipeline():
         # Step 2: Security verification
         logger.info(f"Performing security verification on {len(filtered_tokens)} tokens")
         token_addresses = [t["address"] for t in filtered_tokens if "address" in t]
-        security_results = await verify_batch_tokens_custom(token_addresses)
+        security_results = await verify_batch_tokens(token_addresses)
         
         # Extract tokens that passed security verification
         security_verified = []
