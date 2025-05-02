@@ -455,9 +455,9 @@ class EnhancedDexScreenerClient:
                     except (ValueError, TypeError):
                         raw_fdv = 0
                 
-                # DexScreener reports FDV in $thousands, convert to actual USD
-                # FDV like 3423 means $3,423,000
-                market_cap = raw_fdv * 1000000
+                # DexScreener reports FDV in $thousands, need proper scaling
+                # Based on our testing and current token market caps, the correct scaling is:
+                market_cap = raw_fdv * 1000
                 
                 base_token = {
                     "address": pair.get("baseToken", {}).get("address"),
@@ -528,9 +528,9 @@ class EnhancedDexScreenerClient:
                 except (ValueError, TypeError):
                     raw_fdv = 0
             
-            # DexScreener reports FDV in $thousands, convert to actual USD
-            # FDV like 3423 means $3,423,000
-            market_cap = raw_fdv * 1000000
+            # DexScreener reports FDV in $thousands, need proper scaling
+            # Based on our testing and current token market caps, the correct scaling is:
+            market_cap = raw_fdv * 1000
             
             token_info = {
                 "address": token.get("address"),

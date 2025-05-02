@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "address": "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B",
+    "name": "Pepe",
+    "symbol": "Pepe",
+    "price": "0.0009297",
+    "price_change_24h": -5.7,
+    "liquidity": 319537.28,
+    "volume_24h": 23193.39,
+    "fdv": 929304,
+    "market_cap": 929304000,
+    "created_at": 1716658709000,
+    "dex_id": "raydium",
+    "pair_address": "FCEnSxyJfRSKsz6tASUENCsfGwKgkH6YuRn1AMmyHhZn",
+    "source": "dexscreener-search",
+    "memecoin_score": 7
+  },
+  {
+    "address": "2Zaq3WyDJj2ZkMcuqUiTBfAXCjqZtqihxcwUdwv9dyHA",
+    "name": "PEPE",
+    "symbol": "PEPE",
+    "price": "0.002503",
+    "price_change_24h": -2.05,
+    "liquidity": 225701.17,
+    "volume_24h": 3981.6,
+    "fdv": 2151844,
+    "market_cap": 2151844000,
+    "created_at": 1713027382000,
+    "dex_id": "raydium",
+    "pair_address": "GdYgVJ6L5KEuiCkGcNXdaaoog4gFjeVPR2NJd3BFRYF5",
+    "source": "dexscreener-search",
+    "memecoin_score": 9
+  },
+  {
+    "address": "F9CpWoyeBJfoRB8f2pBe2ZNPbPsEE76mWZWme3StsvHK",
+    "name": "Pepe",
+    "symbol": "PEPE",
+    "price": "0.0003985",
+    "price_change_24h": -2.23,
+    "liquidity": 85890.21,
+    "volume_24h": 515.78,
+    "fdv": 254668,
+    "market_cap": 254668000,
+    "created_at": 1674311403000,
+    "dex_id": "raydium",
+    "pair_address": "4YcwqxR7eoH29rF2G7U9YmtzCt1n7tyHcywg3Emif85s",
+    "source": "dexscreener-search",
+    "memecoin_score": 9
+  }
+]
