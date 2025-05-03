@@ -160,8 +160,8 @@ class HeliusAPI:
         Returns:
             Token information or None if not found
         """
-        # First try using RPC getTokenInfo method
-        success, data = await self._make_rpc_request("getTokenInfo", [token_address])
+        # First try using RPC getTokenSupply method (this is a standard Solana RPC method)
+        success, data = await self._make_rpc_request("getTokenSupply", [token_address])
         
         if success and data:
             return data
@@ -198,11 +198,45 @@ class HeliusAPI:
         Returns:
             List of token information
         """
-        endpoint = f"/addresses/{wallet_address}/tokens"
-        success, data = await self._make_request(endpoint)
+        # Use RPC getTokenAccountsByOwner
+        success, data = await self._make_rpc_request("getTokenAccountsByOwner", [
+            wallet_address,
+            {"programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}, # Token program ID
+            {"encoding": "jsonParsed"}
+        ])
         
-        if success and data and isinstance(data, list):
-            return data
+        if success and data and isinstance(data, list) and 'value' in data:
+            tokens = []
+            for account in data.get('value', []):
+                if 'account' in account and 'data' in account['account'] and 'parsed' in account['account']['data']:
+                    token_data = account['account']['data']['parsed']
+                    if 'info' in token_data:
+                        token_info = token_data['info']
+                        # Extract the important data
+                        tokens.append({
+                            'mint': token_info.get('mint', ''),
+                            'amount': token_info.get('tokenAmount', {}).get('amount', 0),
+                            'decimals': token_info.get('tokenAmount', {}).get('decimals', 0),
+                            'uiAmount': token_info.get('tokenAmount', {}).get('uiAmount', 0),
+                            'owner': wallet_address
+                        })
+            return tokens
+            
+        # Fallback to getBalances which returns all token balances
+        success, data = await self._make_rpc_request("getBalances", [wallet_address])
+        
+        if success and data and isinstance(data, dict) and 'tokens' in data:
+            tokens = []
+            for token in data.get('tokens', []):
+                tokens.append({
+                    'mint': token.get('mint', ''),
+                    'amount': token.get('amount', 0),
+                    'decimals': token.get('decimals', 0),
+                    'uiAmount': token.get('uiAmount', 0),
+                    'owner': wallet_address
+                })
+            return tokens
+            
         return []
     
     async def get_token_holders(self, token_address: str, limit: int = 100) -> List[Dict]:
@@ -216,22 +250,58 @@ class HeliusAPI:
         Returns:
             List of token holders
         """
-        # Helius doesn't have a direct token holders endpoint
-        # We'll use the balance API to get balances for this token
-        endpoint = f"/tokens/{token_address}/balances"
-        params = {'limit': limit}
-        success, data = await self._make_request(endpoint, params)
+        # Use getTokenLargestAccounts for holder information
+        success, accounts = await self._make_rpc_request("getTokenLargestAccounts", [token_address])
         
-        if success and data and isinstance(data, list):
-            # Convert to holders format
+        if success and accounts and isinstance(accounts, list):
             holders = []
-            for balance in data:
+            total_supply = 0
+            
+            # Calculate total supply from sum of all accounts
+            for account in accounts:
+                if 'uiAmount' in account:
+                    total_supply += float(account.get('uiAmount', 0))
+            
+            # Create holder objects
+            for idx, account in enumerate(accounts[:limit]):
+                # Skip if we don't have owner info
+                if 'address' not in account:
+                    continue
+                    
+                amount = float(account.get('uiAmount', 0))
+                percentage = (amount / total_supply * 100) if total_supply > 0 else 0
+                
                 holders.append({
-                    'owner': balance.get('owner', ''),
-                    'amount': balance.get('amount', 0),
-                    'percentage': balance.get('percentage', 0)
+                    'owner': account.get('address', ''),
+                    'amount': amount,
+                    'percentage': percentage
                 })
+            
             return holders
+            
+        # Fallback to parsing more account info using getAccountInfo
+        try:
+            success, account_data = await self._make_rpc_request("getAccountInfo", [token_address, {"encoding": "jsonParsed"}])
+        except Exception as e:
+            logger.warning(f"Error getting account info: {e}")
+            success, account_data = False, None
+        
+        if success and account_data and isinstance(account_data, list):
+            holders = []
+            total_tokens = sum(account.get('amount', 0) for account in account_data)
+            
+            for account in account_data[:limit]:
+                amount = account.get('amount', 0)
+                percentage = (amount / total_tokens * 100) if total_tokens > 0 else 0
+                
+                holders.append({
+                    'owner': account.get('pubkey', ''),
+                    'amount': amount,
+                    'percentage': percentage
+                })
+                
+            return holders
+            
         return []
     
     async def check_token_security(self, token_address: str) -> Dict:
@@ -255,7 +325,7 @@ class HeliusAPI:
         }
         
         try:
-            # Get token info using the correct endpoint
+            # Get token info using the RPC method
             token_info = await self.get_token_info(token_address)
             if not token_info:
                 security_result['error'] = "Token not found"
@@ -263,48 +333,59 @@ class HeliusAPI:
             
             security_result['token_data'] = token_info
             
-            # Get additional token data using the /v0/token endpoint
-            # (This endpoint has token program info, mint info, etc.)
-            endpoint = f"/token?tokenAddress={token_address}"
-            success, token_data = await self._make_request(endpoint)
+            # Check if symbol is available (indicating a verified token)
+            if isinstance(token_info, dict) and token_info.get('symbol'):
+                security_result['is_verified'] = token_info.get('symbol').lower() not in ('unknown', '')
             
-            if success and token_data:
-                # Merge additional data into token_info
-                if not isinstance(token_info, dict):
-                    token_info = {}
-                token_info.update(token_data)
-                security_result['token_data'] = token_info
-                
-                # Check if this is a verified token (present in the NFT collections)
-                if 'symbol' in token_info and token_info.get('symbol', '').lower() != 'unknown':
-                    security_result['is_verified'] = True
+            # Get token holders using the RPC method
+            holders = await self.get_token_holders(token_address, limit=20)
             
-            # Calculate supply if available
-            supply = token_info.get('supply', 0)
-            if not supply and 'tokenInfo' in token_info:
-                supply = token_info.get('tokenInfo', {}).get('supply', 0)
+            # Update holder information
+            security_result['holder_count'] = len(holders)
+            security_result['top_holders'] = holders[:5] if holders else []
             
+            # Extract supply from token info
+            supply = None
+            if isinstance(token_info, dict):
+                # Try different possible locations of supply in the response
+                if 'supply' in token_info:
+                    supply = token_info.get('supply')
+                elif 'tokenInfo' in token_info and 'supply' in token_info.get('tokenInfo', {}):
+                    supply = token_info.get('tokenInfo', {}).get('supply')
+                elif 'tokenAmount' in token_info and 'amount' in token_info.get('tokenAmount', {}):
+                    supply = token_info.get('tokenAmount', {}).get('amount')
+            
+            # Calculate top holder percentage
+            if holders and len(holders) > 0 and supply and float(supply) > 0:
+                top_holder_amount = float(holders[0].get('amount', 0))
+                security_result['top_holder_percentage'] = (top_holder_amount / float(supply)) * 100
+            elif holders and len(holders) > 0:
+                # If we don't have supply info, use percentage directly from holder data
+                security_result['top_holder_percentage'] = float(holders[0].get('percentage', 0))
+            
+            # Get token metadata for additional verification
             try:
-                # Attempt to get token balances
-                endpoint = f"/token-distribution?tokenAddress={token_address}"
-                success, distribution_data = await self._make_request(endpoint)
+                # Try getting additional metadata from token accounts endpoint
+                success, metadata = await self._make_rpc_request("getTokenAccountsByOwner", 
+                                                              [token_address, 
+                                                               {"programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},
+                                                               {"encoding": "jsonParsed"}])
                 
-                if success and distribution_data:
-                    # Extract holder information
-                    if 'holderCount' in distribution_data:
-                        security_result['holder_count'] = distribution_data['holderCount']
+                if success and metadata:
+                    # Update token data with metadata
+                    if not isinstance(token_info, dict):
+                        token_info = {}
                     
-                    if 'holders' in distribution_data and len(distribution_data['holders']) > 0:
-                        holders = distribution_data['holders']
-                        security_result['top_holders'] = holders[:5]
-                        
-                        # Calculate top holder percentage if we have supply info
-                        if supply and float(supply) > 0 and len(holders) > 0:
-                            top_holder_amount = float(holders[0].get('amount', 0))
-                            security_result['top_holder_percentage'] = (top_holder_amount / float(supply)) * 100
-            except Exception as distribution_error:
-                logger.warning(f"Error getting token distribution: {str(distribution_error)}")
-                # Continue without distribution data
+                    if isinstance(metadata, dict):
+                        token_info.update(metadata)
+                        security_result['token_data'] = token_info
+                    
+                    # Check for verification indicators in metadata
+                    if isinstance(metadata, dict) and metadata.get('name') and metadata.get('symbol'):
+                        security_result['is_verified'] = True
+            except Exception as metadata_error:
+                logger.warning(f"Error getting token metadata: {str(metadata_error)}")
+                # Continue without metadata
             
             # Calculate security score
             security_result['security_score'] = self._calculate_security_score(
