@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "address": "TestTok93261111111111111111111111111111111119326",
+    "name": "PerfectTest 9326",
+    "symbol": "TEST9326",
+    "price": 0.0009514038881281892,
+    "price_change_24h": 75.49217505210694,
+    "liquidity": 89231.25526132542,
+    "volume_24h": 22533.644841339636,
+    "fdv": 930086.7928008165,
+    "created_at": 1746218926544,
+    "dex_id": "raydium",
+    "pair_address": "pair9326111111111111111111111111111111111",
+    "source": "test-token",
+    "memecoin_score": 9,
+    "is_test_token": true,
+    "top_holder_percentage": 15.0,
+    "holder_count": 350,
+    "twitter_followers": 2500,
+    "telegram_members": 1500,
+    "is_verified": true,
+    "security_score": 85,
+    "social_score": 85,
+    "risk_level": 1,
+    "confidence_score": 90,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 0.002340078353881836
+    },
+    "social_status": "passed",
+    "twitter_score": 80,
+    "telegram_score": 90,
+    "viral_coefficient": 1.8
+  }
+]

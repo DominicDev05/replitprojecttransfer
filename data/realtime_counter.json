@@ -1,10 +1,10 @@
 {
-  "timestamp": 1746269250,
-  "discovered": 29,
-  "filtered": 4,
-  "security_verified": 2,
-  "social_verified": 0,
-  "buy_signals": 0,
+  "timestamp": 1746269341,
+  "discovered": 41,
+  "filtered": 6,
+  "security_verified": 4,
+  "social_verified": 2,
+  "buy_signals": 2,
   "token_history": [
     {
       "address": "9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D",
@@ -345,9 +345,173 @@
         {
           "stage": "discovered",
           "timestamp": 1746269250
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269280
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746269280
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746269280
+        },
+        {
+          "stage": "buy_signals",
+          "timestamp": 1746269280
         }
       ],
       "first_seen": 1746269250
+    },
+    {
+      "address": "fESbUKjuMY6jzDH9VP8cy4p3pu2q5W2rK2XghVfNseP",
+      "name": "CatFrogDogShark",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "4ikwYoNvoGEwtMbziUyYBTz1zRM6nmxspsfw9G7Bpump",
+      "name": "Cryptocurrency Coin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "6Q4UYve67xQkKNgQnT3j2DRjaTUoAcEJXwHWUwwUFkTr",
+      "name": "New Crypto Space (Wormhole)",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "9huESaYrXtsdx4gGLHxrSZ9Uta3sN2SKZUYux5ZVpump",
+      "name": "How Did You Make It?",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "97y1UnhmnE16h4tT2jKXC3Zivr6Fw1abHbrYXQWpump",
+      "name": "shibainuharrybpotterbigbunda",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "FB3i94ou3aMocY98Swk9Sca4qF81fzZEBnR57oG4pump",
+      "name": "first dog named crypto",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "Cp8esg6vkZtE3DP2YcWZRmgPFNGfK1P6bakDqLrcpump",
+      "name": "Crypto.com",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "G5P2ogRJE68hFRufNmgrMZ1BnZrJWTZBs6jgwBc4pump",
+      "name": "this is a store of value",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "9WU569aCZ6aVhfMGpU9WoKTtUCNquspqbd7EC19NH1ms",
+      "name": "Freedom Money",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "9L7L7BNvycPgmkHCcCbQMZUK5anASMmW5HGfCXr3pump",
+      "name": " cryptosporidium",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "AmQA3egXa2mLB37yqtqoPPWgLwgNXpwR25TgBLSbpump",
+      "name": "Cryptocurrency",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269293
+        }
+      ],
+      "first_seen": 1746269293
+    },
+    {
+      "address": "TestTok93261111111111111111111111111111111119326",
+      "name": "PerfectTest 9326",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269326
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269341
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746269341
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746269341
+        },
+        {
+          "stage": "buy_signals",
+          "timestamp": 1746269341
+        }
+      ],
+      "first_seen": 1746269326
     }
   ]
 }

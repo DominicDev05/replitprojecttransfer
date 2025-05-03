@@ -247,8 +247,11 @@ async def run_pipeline_test():
         # Insert the test token into the pipeline
         await insert_test_token_into_pipeline()
         
-        # Wait a bit for the signal generation to complete
-        await asyncio.sleep(10)
+        # After inserting the token, trigger the pipeline processing
+        logger.info("Triggering pipeline processing directly")
+        import subprocess
+        result = subprocess.run(["python", "run_pipeline_processing.py"], capture_output=True, text=True)
+        logger.info(f"Pipeline processing output: {result.stdout}")
         
         # Clean up after the test
         await cleanup_test_token()
