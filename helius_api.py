@@ -127,12 +127,25 @@ class HeliusAPI:
             "params": params
         }
         
+        # Make sure we're using the official Solana RPC URL with the Helius provider
+        helius_url = f"https://mainnet.helius-rpc.com/?api-key={self.api_key}"
+        
         try:
-            async with self.session.post(HELIUS_RPC_URL, json=payload) as response:
+            async with self.session.post(helius_url, json=payload) as response:
                 if response.status == 200:
                     data = await response.json()
                     if "error" in data:
-                        logger.error(f"Helius RPC error: {data['error']}")
+                        error_msg = data.get("error", {})
+                        error_code = error_msg.get("code", 0) if isinstance(error_msg, dict) else 0
+                        error_text = error_msg.get("message", str(error_msg)) if isinstance(error_msg, dict) else str(error_msg)
+                        
+                        # Log error details
+                        logger.error(f"Helius RPC error (Code: {error_code}): {error_text}")
+                        
+                        # Check if method not found and suggest alternatives
+                        if error_code == -32601 or "Method not found" in error_text:
+                            logger.warning(f"Method '{method}' not supported. Try standard Solana RPC methods instead.")
+                        
                         return False, None
                     return True, data.get("result")
                 elif response.status == 429:
@@ -205,22 +218,49 @@ class HeliusAPI:
             {"encoding": "jsonParsed"}
         ])
         
-        if success and data and isinstance(data, list) and 'value' in data:
+        # Check data structure - could be a dict with 'value' list or just a list
+        if success and data:
             tokens = []
-            for account in data.get('value', []):
-                if 'account' in account and 'data' in account['account'] and 'parsed' in account['account']['data']:
-                    token_data = account['account']['data']['parsed']
-                    if 'info' in token_data:
-                        token_info = token_data['info']
-                        # Extract the important data
-                        tokens.append({
-                            'mint': token_info.get('mint', ''),
-                            'amount': token_info.get('tokenAmount', {}).get('amount', 0),
-                            'decimals': token_info.get('tokenAmount', {}).get('decimals', 0),
-                            'uiAmount': token_info.get('tokenAmount', {}).get('uiAmount', 0),
-                            'owner': wallet_address
-                        })
-            return tokens
+            
+            # Handle dict response with 'value' field
+            if isinstance(data, dict) and 'value' in data:
+                value_data = data.get('value', [])
+                if isinstance(value_data, list):
+                    for account in value_data:
+                        if 'account' in account and 'data' in account['account'] and 'parsed' in account['account']['data']:
+                            token_data = account['account']['data']['parsed']
+                            if 'info' in token_data:
+                                token_info = token_data['info']
+                                # Extract the important data
+                                tokens.append({
+                                    'mint': token_info.get('mint', ''),
+                                    'amount': token_info.get('tokenAmount', {}).get('amount', 0),
+                                    'decimals': token_info.get('tokenAmount', {}).get('decimals', 0),
+                                    'uiAmount': token_info.get('tokenAmount', {}).get('uiAmount', 0),
+                                    'owner': wallet_address
+                                })
+            
+            # Handle direct list response
+            elif isinstance(data, list):
+                for account in data:
+                    if isinstance(account, dict) and 'pubkey' in account and 'account' in account:
+                        account_data = account.get('account', {})
+                        if 'data' in account_data and 'parsed' in account_data['data']:
+                            token_data = account_data['data']['parsed']
+                            if 'info' in token_data:
+                                token_info = token_data['info']
+                                # Extract the important data
+                                tokens.append({
+                                    'mint': token_info.get('mint', ''),
+                                    'amount': token_info.get('tokenAmount', {}).get('amount', 0),
+                                    'decimals': token_info.get('tokenAmount', {}).get('decimals', 0),
+                                    'uiAmount': token_info.get('tokenAmount', {}).get('uiAmount', 0),
+                                    'owner': wallet_address
+                                })
+            
+            # If we found tokens, return them
+            if tokens:
+                return tokens
             
         # Fallback to getBalances which returns all token balances
         success, data = await self._make_rpc_request("getBalances", [wallet_address])
@@ -365,11 +405,9 @@ class HeliusAPI:
             
             # Get token metadata for additional verification
             try:
-                # Try getting additional metadata from token accounts endpoint
-                success, metadata = await self._make_rpc_request("getTokenAccountsByOwner", 
-                                                              [token_address, 
-                                                               {"programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},
-                                                               {"encoding": "jsonParsed"}])
+                # Try getting additional metadata using getAccountInfo
+                success, metadata = await self._make_rpc_request("getAccountInfo", 
+                                                             [token_address, {"encoding": "jsonParsed"}])
                 
                 if success and metadata:
                     # Update token data with metadata
@@ -377,12 +415,39 @@ class HeliusAPI:
                         token_info = {}
                     
                     if isinstance(metadata, dict):
-                        token_info.update(metadata)
+                        # Add the metadata to token_info
+                        token_info['accountInfo'] = metadata
                         security_result['token_data'] = token_info
-                    
-                    # Check for verification indicators in metadata
-                    if isinstance(metadata, dict) and metadata.get('name') and metadata.get('symbol'):
-                        security_result['is_verified'] = True
+                        
+                        # Look for data.parsed.info values in the response
+                        if ('data' in metadata and 
+                            isinstance(metadata['data'], dict) and
+                            'parsed' in metadata['data']):
+                            
+                            parsed_data = metadata['data']['parsed']
+                            if isinstance(parsed_data, dict) and 'info' in parsed_data:
+                                token_info['parsedInfo'] = parsed_data['info']
+                                
+                                # Check for verification indicators in parsed info
+                                if parsed_data['info'].get('mint') and parsed_data['info'].get('tokenAmount'):
+                                    security_result['is_verified'] = True
+                
+                # If we couldn't find metadata this way, try getting mint accounts
+                if not security_result['is_verified']:
+                    # Try using getProgramAccounts to get mint info
+                    try:
+                        success, mint_accounts = await self._make_rpc_request("getProgramAccounts", 
+                                              ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                                                {"filters": [{"dataSize": 165}, 
+                                                            {"memcmp": {"offset": 0, "bytes": token_address}}]}])
+                        
+                        if success and mint_accounts and isinstance(mint_accounts, list) and len(mint_accounts) > 0:
+                            # The mere existence of mint accounts is a verification signal
+                            security_result['is_verified'] = True
+                            token_info['has_mint_accounts'] = True
+                            security_result['token_data'] = token_info
+                    except Exception as mint_error:
+                        logger.warning(f"Error getting mint accounts: {str(mint_error)}")
             except Exception as metadata_error:
                 logger.warning(f"Error getting token metadata: {str(metadata_error)}")
                 # Continue without metadata
