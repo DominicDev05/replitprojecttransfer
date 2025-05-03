@@ -130,13 +130,13 @@ async def insert_test_token_into_pipeline():
     # Start monitoring the pipeline flow
     await monitor_test_token_progress(test_token["address"])
 
-async def monitor_test_token_progress(token_address: str, timeout: int = 300):
+async def monitor_test_token_progress(token_address: str, timeout: int = 60):
     """
     Monitor the progress of the test token through the pipeline
     
     Parameters:
         token_address: The address of the test token to monitor
-        timeout: Maximum time to monitor in seconds
+        timeout: Maximum time to monitor in seconds (reduced to 60 for faster tests)
     """
     start_time = time.time()
     stage_files = {
@@ -151,37 +151,72 @@ async def monitor_test_token_progress(token_address: str, timeout: int = 300):
         "social": False
     }
     
-    # Keep checking until token passes all stages or timeout
-    while time.time() - start_time < timeout:
-        # Check each pipeline stage
-        for stage, file_path in stage_files.items():
-            if stages_completed[stage]:
-                continue
-                
-            if os.path.exists(file_path):
-                try:
-                    with open(file_path, "r") as f:
-                        stage_tokens = json.load(f)
+    # Check realtime counter instead of files
+    counter = {}
+    try:
+        with open("data/realtime_counter.json", "r") as f:
+            counter = json.load(f)
+            
+        logger.info(f"Checking realtime counter: {counter}")
+        token_history = counter.get("token_history", [])
+        for token_info in token_history:
+            if token_info.get("address") == token_address:
+                stages = token_info.get("stages", [])
+                for stage_info in stages:
+                    stage_name = stage_info.get("stage")
+                    if stage_name == "filtered":
+                        stages_completed["filtered"] = True
+                        logger.info(f"✓ Test token passed filtered stage")
+                    elif stage_name == "security_verified":
+                        stages_completed["security"] = True
+                        logger.info(f"✓ Test token passed security stage")
+                    elif stage_name == "social_verified":
+                        stages_completed["social"] = True
+                        logger.info(f"✓ Test token passed social stage")
+                    elif stage_name == "buy_signals":
+                        logger.info(f"✓ Test token generated buy signal")
                         
-                    # Check if our token is in this stage
-                    token_in_stage = any(t.get("address") == token_address for t in stage_tokens)
-                    
-                    if token_in_stage and not stages_completed[stage]:
-                        logger.info(f"✓ Test token passed {stage} stage")
-                        stages_completed[stage] = True
-                        
-                        # Increment the counter for this stage
-                        increment_counter(stage, token_address, TEST_TOKEN_NAME)
-                except Exception as e:
-                    logger.error(f"Error checking {stage} stage: {e}")
-        
         # If all stages completed, we're done
         if all(stages_completed.values()):
             logger.info("✓ Test token successfully passed all pipeline stages!")
-            break
+            return True
+                    
+    except Exception as e:
+        logger.error(f"Error checking realtime counter: {e}")
+        
+    # Process the pipeline directly
+    logger.info("Manually triggering the pipeline processing")
+    # Import pipeline processor for direct execution
+    from run_pipeline_processing import process_pipeline
+    # Run the pipeline processing
+    import asyncio
+    await asyncio.create_task(process_pipeline())
+    logger.info("Pipeline processing completed")
+    
+    # Check one more time
+    try:
+        with open("data/realtime_counter.json", "r") as f:
+            counter = json.load(f)
             
-        # Wait a bit before checking again
-        await asyncio.sleep(5)
+        token_history = counter.get("token_history", [])
+        for token_info in token_history:
+            if token_info.get("address") == token_address:
+                stages = token_info.get("stages", [])
+                for stage_info in stages:
+                    stage_name = stage_info.get("stage")
+                    if stage_name == "filtered":
+                        stages_completed["filtered"] = True
+                        logger.info(f"✓ Test token passed filtered stage")
+                    elif stage_name == "security_verified":
+                        stages_completed["security"] = True
+                        logger.info(f"✓ Test token passed security stage")
+                    elif stage_name == "social_verified":
+                        stages_completed["social"] = True
+                        logger.info(f"✓ Test token passed social stage")
+                    elif stage_name == "buy_signals":
+                        logger.info(f"✓ Test token generated buy signal")
+    except Exception as e:
+        logger.error(f"Error checking realtime counter: {e}")
     
     # Check final results
     if all(stages_completed.values()):
@@ -247,12 +282,22 @@ async def run_pipeline_test():
         # Insert the test token into the pipeline
         await insert_test_token_into_pipeline()
         
-        # After inserting the token, trigger the pipeline processing
-        logger.info("Triggering pipeline processing directly")
-        import subprocess
-        result = subprocess.run(["python", "run_pipeline_processing.py"], capture_output=True, text=True)
-        logger.info(f"Pipeline processing output: {result.stdout}")
-        
+        # Skip external pipeline execution and directly use the imported function
+        # This ensures the test completes within the same process
+        try:
+            # Import pipeline module dynamically to avoid circular imports
+            from run_pipeline_processing import process_pipeline
+            logger.info("Processing pipeline directly")
+            await process_pipeline()
+        except Exception as e:
+            logger.error(f"Error running pipeline directly: {e}")
+            # Fallback to subprocess if direct invocation fails
+            logger.info("Triggering pipeline processing via subprocess")
+            import subprocess
+            result = subprocess.run(["python", "run_pipeline_processing.py"], 
+                                  capture_output=True, text=True, timeout=30)
+            logger.info(f"Pipeline process exit code: {result.returncode}")
+            
         # Clean up after the test
         await cleanup_test_token()
         

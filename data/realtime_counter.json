@@ -1,10 +1,10 @@
 {
-  "timestamp": 1746269341,
-  "discovered": 41,
-  "filtered": 6,
-  "security_verified": 4,
-  "social_verified": 2,
-  "buy_signals": 2,
+  "timestamp": 1746269430,
+  "discovered": 43,
+  "filtered": 9,
+  "security_verified": 7,
+  "social_verified": 5,
+  "buy_signals": 6,
   "token_history": [
     {
       "address": "9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D",
@@ -512,6 +512,80 @@
         }
       ],
       "first_seen": 1746269326
+    },
+    {
+      "address": "TestTok93771111111111111111111111111111111119377",
+      "name": "PerfectTest 9377",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269377
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269392
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746269392
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746269392
+        },
+        {
+          "stage": "buy_signals",
+          "timestamp": 1746269392
+        }
+      ],
+      "first_seen": 1746269377
+    },
+    {
+      "address": "TestTok94291111111111111111111111111111111119429",
+      "name": "PerfectTest 9429",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "buy_signals",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "buy_signals",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746269429
+        },
+        {
+          "stage": "buy_signals",
+          "timestamp": 1746269430
+        }
+      ],
+      "first_seen": 1746269429
     }
   ]
 }
