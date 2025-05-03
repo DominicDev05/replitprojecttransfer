@@ -99,9 +99,15 @@ def update_discovery_stats(new_token_count: int):
             with open(stats_file, "r") as f:
                 stats = json.load(f)
         
-        # Update stats
+        # Initialize stats structure if needed
         if "discoveries" not in stats:
             stats["discoveries"] = {"total": 0, "latest": 0}
+        if "filtered" not in stats:
+            stats["filtered"] = {"total_passed": 0, "pass_rate": 0}
+        if "verified" not in stats:
+            stats["verified"] = {"total_passed": 0, "pass_rate": 0}
+        if "social_verified" not in stats:
+            stats["social_verified"] = {"total_passed": 0, "pass_rate": 0}
         
         # Update total and latest counts
         stats["discoveries"]["total"] += new_token_count
@@ -114,6 +120,22 @@ def update_discovery_stats(new_token_count: int):
         with open(stats_file, "w") as f:
             json.dump(stats, f, indent=2)
         
+        # Also update the main stats file that the web dashboard reads
+        web_stats = {
+            "timestamp": int(datetime.now().timestamp()),
+            "discoveries": {
+                "total": stats["discoveries"]["total"],
+                "latest": new_token_count
+            },
+            "filtered": stats["filtered"],
+            "verified": stats["verified"],
+            "social_verified": stats["social_verified"]
+        }
+        
+        # Create a symlink or copy to ensure main.py finds the stats
+        with open("data/discovery_stats.json", "w") as f:
+            json.dump(web_stats, f, indent=2)
+            
         logger.info(f"Updated discovery stats: total={stats['discoveries']['total']}, latest={new_token_count}")
     except Exception as e:
         logger.error(f"Error updating discovery stats: {e}")

@@ -123,12 +123,28 @@ async def process_pipeline():
         with open("data/latest_social_verified.json", "w") as f:
             json.dump(social_verified, f, indent=2)
         
-        # Update discovery stats
+        # Load current discovery stats to preserve history
+        existing_stats = {}
+        try:
+            if os.path.exists("data/discovery_stats.json"):
+                with open("data/discovery_stats.json", "r") as f:
+                    existing_stats = json.load(f)
+        except Exception as e:
+            logger.warning(f"Error loading existing stats: {e}")
+        
+        # Initialize if missing
+        if "discoveries" not in existing_stats:
+            existing_stats["discoveries"] = {"total": 0, "latest": 0}
+            
+        # Keep the existing total discoveries, just update the current processing counts
+        total_discoveries = existing_stats.get("discoveries", {}).get("total", 0)
+        
+        # Update discovery stats with new values but preserve history
         stats = {
             "timestamp": int(time.time()),
             "discoveries": {
-                "total": len(tokens),
-                "latest": len(tokens)
+                "total": total_discoveries,  # Preserve historical count
+                "latest": len(tokens)  # Update with current run
             },
             "filtered": {
                 "total_passed": len(filtered_tokens),
@@ -143,7 +159,15 @@ async def process_pipeline():
                 "pass_rate": round(len(social_verified) / len(security_verified) * 100) if security_verified else 0,
             }
         }
+        
+        # Save updated stats
         with open("data/discovery_stats.json", "w") as f:
+            json.dump(stats, f, indent=2)
+            
+        logger.info(f"Updated dashboard data files with {len(tokens)} tokens")
+        
+        # Also update the file for the web dashboard
+        with open("data/dashboard_stats.json", "w") as f:
             json.dump(stats, f, indent=2)
             
         logger.info("Full pipeline processing completed successfully")

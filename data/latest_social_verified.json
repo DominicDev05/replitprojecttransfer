@@ -14,11 +14,11 @@
     "pair_address": "2rLZEDgsY8F3GmpfobRLAs6U1RNvUYK3KqvVbHmN4Q78",
     "source": "dexscreener-search",
     "memecoin_score": 10,
-    "age_hours": 14.932865676283836,
+    "age_hours": 15.039875539210108,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.239776611328125e-05,
-      "social_verification": 0.8193528652191162
+      "filtering": 1.0967254638671875e-05,
+      "social_verification": 2.872328281402588
     },
     "social_details": {
       "twitter": {

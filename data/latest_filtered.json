@@ -14,10 +14,10 @@
     "pair_address": "2rLZEDgsY8F3GmpfobRLAs6U1RNvUYK3KqvVbHmN4Q78",
     "source": "dexscreener-search",
     "memecoin_score": 10,
-    "age_hours": 14.932865676283836,
+    "age_hours": 15.039875539210108,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.239776611328125e-05
+      "filtering": 1.0967254638671875e-05
     }
   }
 ]
