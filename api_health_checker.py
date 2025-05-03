@@ -225,8 +225,21 @@ class ApiHealthChecker:
             ApiStatus.DOWN: 3
         }
         
+        # Create a special priority map for security verification to prioritize Helius over Solscan
+        api_type_priority = {
+            "helius": 0,       # Prioritize Helius as our primary security API
+            "solscan": 10,     # De-prioritize Solscan (only use as fallback)
+            "birdeye": 1,      # Standard priority for other APIs
+            "dexscreener": 1,
+            "jupiter": 1
+        }
+        
         apis = list(self.api_status.keys())
-        apis.sort(key=lambda api: status_priority.get(self.api_status[api], 4))
+        # Sort first by status, then by API type priority
+        apis.sort(key=lambda api: (
+            status_priority.get(self.api_status[api], 4),
+            api_type_priority.get(api, 5)
+        ))
         
         return apis
     
@@ -361,13 +374,25 @@ class ApiHealthChecker:
         """Check the health of all APIs"""
         logger.info("=== Starting API health check ===")
         
-        # Run health checks
-        await asyncio.gather(
-            self.check_birdeye_health(),
-            self.check_dexscreener_health(),
-            self.check_solscan_health(),
-            self.check_helius_health()
-        )
+        # Run health checks, but skip Solscan if Helius is available
+        # to avoid getting stuck on Solscan timeouts
+        if self.helius_client:
+            logger.info("Helius client available, prioritizing Helius over Solscan")
+            await asyncio.gather(
+                self.check_birdeye_health(),
+                self.check_dexscreener_health(),
+                self.check_helius_health()
+            )
+            # Mark Solscan as degraded since we're using Helius instead
+            self.update_status("solscan", False)
+        else:
+            # Fall back to checking all APIs including Solscan
+            await asyncio.gather(
+                self.check_birdeye_health(),
+                self.check_dexscreener_health(),
+                self.check_solscan_health(),
+                self.check_helius_health()
+            )
         
         # Log overall status
         logger.info("=== API Health Status ===")
