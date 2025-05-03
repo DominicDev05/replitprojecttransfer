@@ -99,7 +99,8 @@ class EnhancedDexScreenerClient:
     SEARCH_ENDPOINT = "/search"
     TOKENS_ENDPOINT = "/tokens"
     PAIRS_ENDPOINT = "/pairs"
-    TRENDING_ENDPOINT = "/pairs/trending"
+    # The actual trending endpoint is slightly different than documented
+    TRENDING_ENDPOINT = "/pairs/trending/gainers"
     
     def __init__(self):
         """Initialize the enhanced DexScreener client"""
@@ -428,7 +429,10 @@ class EnhancedDexScreenerClient:
         # Prepare parameters
         params = {}
         if chain_id:
-            params["chain"] = chain_id
+            params["chainIds"] = chain_id
+        
+        # Add a specific limit to get more results
+        params["limit"] = 100
         
         # Make API request
         success, data = await self._api_get(self.TRENDING_ENDPOINT, params)
@@ -671,7 +675,17 @@ class EnhancedDexScreenerClient:
         logger.info("Starting token discovery using multiple search strategies")
         all_tokens = []
         
-        # 1. First try 'meme' search which often returns recent tokens
+        # 0. First try trending tokens which are most likely to be newer
+        logger.info("Checking trending tokens first with force_refresh=" + str(force_refresh))
+        trending_tokens = await self.get_trending_tokens(chain_id="solana", force_refresh=force_refresh)
+        if trending_tokens:
+            logger.info(f"Found {len(trending_tokens)} trending tokens")
+            for token in trending_tokens:
+                # Add source to help track where token was found
+                token["source"] = "dexscreener-trending"
+            all_tokens.extend(trending_tokens)
+            
+        # 1. Then try 'meme' search which often returns recent tokens
         logger.info("Searching for 'meme' tokens with force_refresh=" + str(force_refresh))
         meme_tokens = await self.search_tokens("meme", force_refresh=force_refresh)
         if meme_tokens:
@@ -683,7 +697,7 @@ class EnhancedDexScreenerClient:
             pass
         else:
             # 2. Try other search terms (adding more search terms for better discovery)
-            search_queries = ["pepe", "doge", "inu", "ai", "sol"]
+            search_queries = ["new", "launch", "presale", "trending", "pepe", "doge", "inu", "ai", "sol"]
             
             for query in search_queries:
                 if len(all_tokens) >= max_tokens * 2:
