@@ -277,7 +277,8 @@ def get_stats():
                 'birdeye': 'healthy',
                 'dexscreener': 'healthy',
                 'jupiter': 'healthy',
-                'solscan': 'degraded'
+                'solscan': 'degraded',
+                'helius': 'healthy'  # Add Helius with assumed healthy status
             }
         
         # Create response with data

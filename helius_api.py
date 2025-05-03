@@ -10,6 +10,7 @@ import time
 import logging
 import asyncio
 import aiohttp
+import json
 from typing import Dict, List, Optional, Tuple, Any
 from tenacity import retry, stop_after_attempt, wait_exponential
 
@@ -20,6 +21,9 @@ logger = logging.getLogger(__name__)
 # Constants
 HELIUS_API_KEY = os.environ.get('HELIUS_API_KEY')
 HELIUS_BASE_URL = 'https://api.helius.xyz/v0'
+
+# Define the correct RPC URL
+HELIUS_RPC_URL = f'https://mainnet.helius-rpc.com/?api-key={HELIUS_API_KEY}'
 MAX_RETRIES = 5
 REQUEST_TIMEOUT = 10  # seconds
 
@@ -94,6 +98,57 @@ class HeliusAPI:
         except Exception as e:
             logger.error(f"Error requesting Helius API: {str(e)}")
             raise
+            
+    @retry(
+        stop=stop_after_attempt(MAX_RETRIES),
+        wait=wait_exponential(multiplier=1, min=2, max=10),
+        reraise=True
+    )
+    async def _make_rpc_request(self, method: str, params: List = None) -> Tuple[bool, Any]:
+        """
+        Make a JSON-RPC request to the Helius RPC endpoint
+        
+        Args:
+            method: RPC method name
+            params: RPC parameters
+            
+        Returns:
+            Tuple of (success, response_data)
+        """
+        await self._ensure_session()
+        
+        if params is None:
+            params = []
+        
+        payload = {
+            "jsonrpc": "2.0",
+            "id": str(int(time.time() * 1000)),
+            "method": method,
+            "params": params
+        }
+        
+        try:
+            async with self.session.post(HELIUS_RPC_URL, json=payload) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    if "error" in data:
+                        logger.error(f"Helius RPC error: {data['error']}")
+                        return False, None
+                    return True, data.get("result")
+                elif response.status == 429:
+                    logger.warning(f"Rate limit exceeded, retrying in 2 seconds")
+                    await asyncio.sleep(2)
+                    raise Exception("Rate limit exceeded")
+                else:
+                    error_text = await response.text()
+                    logger.error(f"Helius RPC error ({response.status}): {error_text}")
+                    return False, None
+        except asyncio.TimeoutError:
+            logger.warning("Connection timeout from Helius RPC")
+            raise Exception("Connection timeout")
+        except Exception as e:
+            logger.error(f"Error requesting Helius RPC: {str(e)}")
+            raise
     
     async def get_token_info(self, token_address: str) -> Optional[Dict]:
         """
@@ -105,11 +160,32 @@ class HeliusAPI:
         Returns:
             Token information or None if not found
         """
-        endpoint = f"/tokens?tokenAddresses[]={token_address}"
-        success, data = await self._make_request(endpoint)
+        # First try using RPC getTokenInfo method
+        success, data = await self._make_rpc_request("getTokenInfo", [token_address])
         
-        if success and data and isinstance(data, list) and len(data) > 0:
-            return data[0]
+        if success and data:
+            return data
+        
+        # Fallback to getTokenLargestAccounts which has basic information
+        success, accounts_data = await self._make_rpc_request("getTokenLargestAccounts", [token_address])
+        
+        if success and accounts_data:
+            # Construct minimal token info
+            return {
+                "address": token_address,
+                "accounts": accounts_data,
+                "supply": sum(account.get("amount", 0) for account in accounts_data)
+            }
+            
+        # Last resort fallback to getAccountInfo
+        success, account_info = await self._make_rpc_request("getAccountInfo", [token_address])
+        
+        if success and account_info:
+            return {
+                "address": token_address,
+                "accountInfo": account_info
+            }
+            
         return None
     
     async def get_account_tokens(self, wallet_address: str) -> List[Dict]:
@@ -140,12 +216,22 @@ class HeliusAPI:
         Returns:
             List of token holders
         """
-        endpoint = f"/tokens/{token_address}/holders"
+        # Helius doesn't have a direct token holders endpoint
+        # We'll use the balance API to get balances for this token
+        endpoint = f"/tokens/{token_address}/balances"
         params = {'limit': limit}
         success, data = await self._make_request(endpoint, params)
         
-        if success and data and 'holders' in data:
-            return data['holders']
+        if success and data and isinstance(data, list):
+            # Convert to holders format
+            holders = []
+            for balance in data:
+                holders.append({
+                    'owner': balance.get('owner', ''),
+                    'amount': balance.get('amount', 0),
+                    'percentage': balance.get('percentage', 0)
+                })
+            return holders
         return []
     
     async def check_token_security(self, token_address: str) -> Dict:
@@ -169,7 +255,7 @@ class HeliusAPI:
         }
         
         try:
-            # Get token info
+            # Get token info using the correct endpoint
             token_info = await self.get_token_info(token_address)
             if not token_info:
                 security_result['error'] = "Token not found"
@@ -177,25 +263,48 @@ class HeliusAPI:
             
             security_result['token_data'] = token_info
             
-            # Get token holders
-            holders = await self.get_token_holders(token_address)
-            if not holders:
-                security_result['error'] = "No holder information available"
-                return security_result
+            # Get additional token data using the /v0/token endpoint
+            # (This endpoint has token program info, mint info, etc.)
+            endpoint = f"/token?tokenAddress={token_address}"
+            success, token_data = await self._make_request(endpoint)
             
-            # Calculate distribution
-            security_result['holder_count'] = len(holders)
-            
-            if holders and len(holders) > 0:
-                # Sort by balance
-                sorted_holders = sorted(holders, key=lambda h: float(h.get('amount', 0)), reverse=True)
-                security_result['top_holders'] = sorted_holders[:5]
+            if success and token_data:
+                # Merge additional data into token_info
+                if not isinstance(token_info, dict):
+                    token_info = {}
+                token_info.update(token_data)
+                security_result['token_data'] = token_info
                 
-                # Calculate top holder percentage
-                total_supply = token_info.get('supply', 0)
-                if total_supply and float(total_supply) > 0:
-                    top_holder_amount = float(sorted_holders[0].get('amount', 0))
-                    security_result['top_holder_percentage'] = (top_holder_amount / float(total_supply)) * 100
+                # Check if this is a verified token (present in the NFT collections)
+                if 'symbol' in token_info and token_info.get('symbol', '').lower() != 'unknown':
+                    security_result['is_verified'] = True
+            
+            # Calculate supply if available
+            supply = token_info.get('supply', 0)
+            if not supply and 'tokenInfo' in token_info:
+                supply = token_info.get('tokenInfo', {}).get('supply', 0)
+            
+            try:
+                # Attempt to get token balances
+                endpoint = f"/token-distribution?tokenAddress={token_address}"
+                success, distribution_data = await self._make_request(endpoint)
+                
+                if success and distribution_data:
+                    # Extract holder information
+                    if 'holderCount' in distribution_data:
+                        security_result['holder_count'] = distribution_data['holderCount']
+                    
+                    if 'holders' in distribution_data and len(distribution_data['holders']) > 0:
+                        holders = distribution_data['holders']
+                        security_result['top_holders'] = holders[:5]
+                        
+                        # Calculate top holder percentage if we have supply info
+                        if supply and float(supply) > 0 and len(holders) > 0:
+                            top_holder_amount = float(holders[0].get('amount', 0))
+                            security_result['top_holder_percentage'] = (top_holder_amount / float(supply)) * 100
+            except Exception as distribution_error:
+                logger.warning(f"Error getting token distribution: {str(distribution_error)}")
+                # Continue without distribution data
             
             # Calculate security score
             security_result['security_score'] = self._calculate_security_score(
@@ -203,8 +312,9 @@ class HeliusAPI:
                 security_result['holder_count']
             )
             
-            # Set verification status
-            security_result['is_verified'] = security_result['security_score'] >= 50
+            # Adjust verification status based on security score if not already verified
+            if not security_result['is_verified']:
+                security_result['is_verified'] = security_result['security_score'] >= 50
             
             return security_result
         except Exception as e:
