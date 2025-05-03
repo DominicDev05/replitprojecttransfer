@@ -1,0 +1,70 @@
+522 errors from the SolScan API usually indicate a Cloudflare timeout, meaning SolScan’s servers aren’t responding in time. This could be a SolScan issue, network latency, or a backend crash. Here’s how to mitigate and handle this in your code:
+
+⸻
+
+Step-by-Step Fix Strategy:
+	1.	Use multiple fallback APIs (like Helius, SolanaFM, or direct RPC if needed).
+	2.	Implement exponential backoff retries with limits.
+	3.	Gracefully degrade if all endpoints fail (log, notify, skip).
+	4.	Avoid SolScan for high-volume production-critical calls, since it’s often unstable.
+
+⸻
+
+Full Code Example (Node.js + Axios)
+
+This example demonstrates how to request token data with fallback and retry logic.
+
+const axios = require('axios');
+
+const solscanUrl = (address) => `https://public-api.solscan.io/account/tokens?account=${address}`;
+const fallbackUrls = [
+  (address) => `https://api.helius.xyz/v0/addresses/${address}/tokens?api-key=YOUR_HELIUS_API_KEY`,
+  (address) => `https://api.solana.fm/v0/accounts/${address}/tokens`
+];
+
+const fetchWithRetry = async (urlFn, address, retries = 3, delay = 1000) => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const res = await axios.get(urlFn(address), { timeout: 5000 });
+      if (res.status === 200 && res.data) return res.data;
+    } catch (err) {
+      console.warn(`Attempt ${i + 1} failed for ${urlFn(address)}:`, err.message);
+      if (i < retries - 1) await new Promise(r => setTimeout(r, delay * (i + 1))); // exponential backoff
+    }
+  }
+  return null;
+};
+
+const getTokenData = async (walletAddress) => {
+  let data = await fetchWithRetry(solscanUrl, walletAddress);
+  if (data) return { source: 'SolScan', data };
+
+  for (const fallback of fallbackUrls) {
+    data = await fetchWithRetry(fallback, walletAddress);
+    if (data) return { source: fallback.name || 'Fallback', data };
+  }
+
+  throw new Error('All API attempts failed');
+};
+
+// Usage
+(async () => {
+  const walletAddress = 'YOUR_WALLET_ADDRESS';
+  try {
+    const result = await getTokenData(walletAddress);
+    console.log(`Fetched from ${result.source}:`, result.data);
+  } catch (err) {
+    console.error('Failed to fetch token data:', err.message);
+  }
+})();
+
+
+
+⸻
+
+Notes:
+	•	Replace YOUR_WALLET_ADDRESS and YOUR_HELIUS_API_KEY as needed.
+	•	Add headers if required for SolanaFM.
+	•	You can expand fallbackUrls with more endpoints or RPC calls if necessary.
+
+Do you want a Python version of this as well?

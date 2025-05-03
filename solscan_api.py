@@ -76,6 +76,22 @@ class SolscanClient:
             "url": "https://public-api.solscan.io/token",
             "params_key": "tokenAddress",
             "data_paths": ["data"]
+        },
+        # External API fallbacks (Helius API)
+        {
+            "url": "https://api.helius.xyz/v0/tokens",
+            "params_key": "address",
+            "data_paths": ["tokens", 0],
+            "requires_api_key": True,
+            "api_key_param": "api-key",
+            "api_key_env": "HELIUS_API_KEY"
+        },
+        # SolanaFM API fallback
+        {
+            "url": "https://api.solana.fm/v0/tokens",
+            "params_key": "address",
+            "data_paths": ["result", "data"],
+            "requires_api_key": False
         }
     ]
     
@@ -359,14 +375,41 @@ class SolscanClient:
         logger.warning(f"Primary endpoints failed for {token_address}, trying fallbacks")
         
         for endpoint in self.FALLBACK_ENDPOINTS:
+            # Prepare parameters
             params = {endpoint["params_key"]: token_address}
-            data = await self._api_get(endpoint["url"], params)
+            
+            # Add API key to params if required
+            if endpoint.get("requires_api_key", False):
+                api_key_env = endpoint.get("api_key_env")
+                api_key_param = endpoint.get("api_key_param", "api-key")
+                
+                if api_key_env:
+                    api_key = os.environ.get(api_key_env)
+                    if api_key:
+                        params[api_key_param] = api_key
+                        logger.info(f"Using {api_key_env} for fallback API {endpoint['url']}")
+                    else:
+                        logger.warning(f"Required API key {api_key_env} not found in environment, skipping endpoint {endpoint['url']}")
+                        continue
+            
+            # Special headers for this endpoint if needed
+            custom_headers = None
+            if endpoint.get("custom_headers"):
+                custom_headers = self._make_headers()
+                for key, value in endpoint.get("custom_headers").items():
+                    custom_headers[key] = value
+            
+            # Make the API request
+            logger.info(f"Trying fallback API: {endpoint['url']}")
+            data = await self._api_get(endpoint["url"], params, custom_headers)
             
             if data:
                 # Extract token data using data paths
                 token_data = data
                 for path in endpoint["data_paths"]:
                     if isinstance(token_data, dict) and path in token_data:
+                        token_data = token_data[path]
+                    elif isinstance(token_data, list) and isinstance(path, int) and len(token_data) > path:
                         token_data = token_data[path]
                     else:
                         token_data = None
