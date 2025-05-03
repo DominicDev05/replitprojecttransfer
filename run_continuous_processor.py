@@ -69,15 +69,18 @@ class ContinuousProcessor:
     
     def trigger_discovery(self) -> bool:
         """
-        Trigger token discovery using trigger_discovery.py
+        Trigger token discovery using trigger_improved_discovery.py
+        
+        This uses our improved discovery system that properly tracks known tokens
+        and ensures each run finds only new tokens.
         
         Returns:
         - True if successful, False otherwise
         """
         try:
-            logger.info("Triggering token discovery...")
+            logger.info("Triggering improved token discovery...")
             result = subprocess.run(
-                ["python", "trigger_discovery.py"],
+                ["python", "trigger_improved_discovery.py"],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
