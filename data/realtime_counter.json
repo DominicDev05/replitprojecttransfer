@@ -1,9 +1,9 @@
 {
-  "timestamp": 1746270175,
+  "timestamp": 1746270646,
   "discovered": 39,
-  "filtered": 5,
-  "security_verified": 4,
-  "social_verified": 2,
+  "filtered": 6,
+  "security_verified": 5,
+  "social_verified": 3,
   "buy_signals": 0,
   "token_history": [
     {
@@ -464,6 +464,18 @@
         {
           "stage": "social_verified",
           "timestamp": 1746270043
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746270644
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746270645
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746270646
         }
       ],
       "first_seen": 1746270039

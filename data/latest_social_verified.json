@@ -14,11 +14,11 @@
     "source": "dexscreener-search",
     "memecoin_score": 7,
     "market_cap": 76412,
-    "age_hours": 14.257819720374213,
+    "age_hours": 14.425164530144798,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.1444091796875e-05,
-      "social_verification": 0.2720012664794922
+      "filtering": 1.3113021850585938e-05,
+      "social_verification": 0.7161738872528076
     },
     "social_details": {
       "twitter": {
@@ -26,7 +26,7 @@
         "unique_users": 300,
         "viral_coefficient": 2.0,
         "trending": true,
-        "sentiment_score": 0.3345,
+        "sentiment_score": 0.225,
         "influential_mentions": 4,
         "source": "dexscreener_proxy"
       },
