@@ -99,6 +99,7 @@ class EnhancedDexScreenerClient:
     SEARCH_ENDPOINT = "/search"
     TOKENS_ENDPOINT = "/tokens"
     PAIRS_ENDPOINT = "/pairs"
+    TRENDING_ENDPOINT = "/pairs/trending"
     
     def __init__(self):
         """Initialize the enhanced DexScreener client"""
@@ -406,6 +407,68 @@ class EnhancedDexScreenerClient:
         else:
             # Reset if it's been a while
             self.rate_limited_duration = 60
+    
+    async def get_trending_tokens(self, chain_id=None, force_refresh=False):
+        """
+        Get trending tokens from DexScreener for a specific chain
+        
+        Parameters:
+        - chain_id: Blockchain chain ID (e.g., "solana")
+        - force_refresh: Force refresh instead of using cache
+        
+        Returns:
+        - List of trending tokens or empty list on failure
+        """
+        # Check cache first (unless force refresh)
+        cache_key = f"trending_{chain_id or 'all'}"
+        if not force_refresh and cache_key in self.cache and time.time() < self.cache_expiry.get(cache_key, 0):
+            logger.debug(f"Using cached trending results for chain {chain_id or 'all'}")
+            return self.cache[cache_key]
+        
+        # Prepare parameters
+        params = {}
+        if chain_id:
+            params["chain"] = chain_id
+        
+        # Make API request
+        success, data = await self._api_get(self.TRENDING_ENDPOINT, params)
+        
+        if not success or not data:
+            logger.warning(f"Failed to get trending tokens for chain {chain_id or 'all'}")
+            return []
+        
+        # Extract tokens from pairs data
+        tokens = []
+        if "pairs" in data and isinstance(data["pairs"], list):
+            # Process pairs to extract token information
+            for pair in data["pairs"]:
+                # Filter by chain_id if specified
+                if chain_id and pair.get("chainId") != chain_id:
+                    continue
+                
+                # Extract the base token (usually the token of interest)
+                base_token = {
+                    "address": pair.get("baseToken", {}).get("address"),
+                    "name": pair.get("baseToken", {}).get("name"),
+                    "symbol": pair.get("baseToken", {}).get("symbol"),
+                    "price": pair.get("priceUsd"),
+                    "priceChange24h": pair.get("priceChange", {}).get("h24"),
+                    "pairCreatedAt": pair.get("pairCreatedAt"),
+                    "liquidity": pair.get("liquidity", {}).get("usd"),
+                    "volume": pair.get("volume"),
+                    "fdv": pair.get("fdv"),
+                    "chainId": pair.get("chainId"),
+                    "dexId": pair.get("dexId"),
+                    "pairAddress": pair.get("pairAddress")
+                }
+                
+                tokens.append(base_token)
+        
+        # Save to cache
+        self.cache[cache_key] = tokens
+        self.cache_expiry[cache_key] = time.time() + self.cache_ttl
+        
+        return tokens
     
     async def search_tokens(self, query, chain_id=None, force_refresh=False):
         """

@@ -61,71 +61,30 @@ class ImprovedTokenDiscovery:
             try:
                 with open(HISTORY_FILE, 'r') as f:
                     history = json.load(f)
-                    
-                    # Check when the history file was last updated
-                    last_updated_str = history.get('last_updated', None)
-                    if last_updated_str:
-                        try:
-                            last_updated = datetime.fromisoformat(last_updated_str)
-                            days_since_update = (datetime.now() - last_updated).total_seconds() / (60 * 60 * 24)
-                            
-                            # If history is older than 1 day, only load tokens over 72 hours old
-                            # This allows rediscovery of newer tokens that might have been prematurely discovered
-                            if days_since_update > 1.0:
-                                logger.warning(f"History file is {days_since_update:.1f} days old. Refreshing tokens under 72 hours old.")
-                                
-                                # If we have token objects with timestamps, use them
-                                if 'token_details' in history:
-                                    for address, details in history.get('token_details', {}).items():
-                                        created_at = details.get('created_at', 0)
-                                        if created_at:
-                                            # Convert timestamp to hours ago
-                                            created_time = datetime.fromtimestamp(created_at / 1000)
-                                            hours_ago = (datetime.now() - created_time).total_seconds() / 3600
-                                            
-                                            # Only keep tokens that are more than 72 hours old
-                                            if hours_ago > 72:
-                                                known_addresses.add(address)
-                                        else:
-                                            known_addresses.add(address)
-                                else:
-                                    # Without detailed timestamps, just load all addresses
-                                    known_addresses.update(history.get('addresses', []))
-                            else:
-                                # History is recent, load all addresses normally
-                                known_addresses.update(history.get('addresses', []))
-                        except Exception as e:
-                            logger.error(f"Error parsing last_updated time: {e}")
-                            # Fall back to loading all addresses
-                            known_addresses.update(history.get('addresses', []))
-                    else:
-                        # No timestamp, just load all addresses
-                        known_addresses.update(history.get('addresses', []))
-                        
+                    known_addresses.update(history.get('addresses', []))
                     logger.info(f"Loaded {len(known_addresses)} addresses from history file")
             except Exception as e:
                 logger.error(f"Error loading history file: {str(e)}")
         
-        # Load addresses from previous discovery files (but only if we don't have enough addresses)
-        if len(known_addresses) < 100:  # Only load from discovery files if we need more addresses
-            try:
-                discovery_files = [f for f in os.listdir(DISCOVERY_DIR) 
-                                if f.startswith('discovered_tokens_') and f.endswith('.json')]
-                
-                for file in discovery_files[-10:]:  # Only load the 10 most recent files
-                    file_path = os.path.join(DISCOVERY_DIR, file)
-                    try:
-                        with open(file_path, 'r') as f:
-                            tokens = json.load(f)
-                            for token in tokens:
-                                if 'address' in token and token['address']:
-                                    known_addresses.add(token['address'])
-                    except Exception as e:
-                        logger.warning(f"Error loading discovery file {file}: {str(e)}")
-                
-                logger.info(f"Updated known addresses from discovery files, now have {len(known_addresses)}")
-            except Exception as e:
-                logger.error(f"Error processing discovery files: {str(e)}")
+        # Load addresses from previous discovery files
+        try:
+            discovery_files = [f for f in os.listdir(DISCOVERY_DIR) 
+                            if f.startswith('discovered_tokens_') and f.endswith('.json')]
+            
+            for file in discovery_files[-20:]:  # Load from the 20 most recent files to ensure we don't rediscover tokens
+                file_path = os.path.join(DISCOVERY_DIR, file)
+                try:
+                    with open(file_path, 'r') as f:
+                        tokens = json.load(f)
+                        for token in tokens:
+                            if 'address' in token and token['address']:
+                                known_addresses.add(token['address'])
+                except Exception as e:
+                    logger.warning(f"Error loading discovery file {file}: {str(e)}")
+            
+            logger.info(f"Updated known addresses from discovery files, now have {len(known_addresses)}")
+        except Exception as e:
+            logger.error(f"Error processing discovery files: {str(e)}")
         
         return known_addresses
     
@@ -152,41 +111,104 @@ class ImprovedTokenDiscovery:
         Returns:
             List of newly discovered token data
         """
-        # Use a variety of search terms to find more diverse tokens
-        # Prioritize meme-related terms first as they're more likely to find relevant tokens
-        primary_search_terms = [
-            "pepe", "doge", "shib", "cat", "elon", "moon", "inu", "chad", 
-            "wojak", "giga", "frog", "meme"
+        # Use trending and meme-specific search terms to find new, high-potential tokens
+        # Prioritize trending terms first as they're more likely to find hot new tokens
+        trending_terms = [
+            "trending", "new", "launch", "presale", "hot", "100x", "moon", "gem",
+            "viral", "solana", "memecoin", "airdrop"
         ]
         
-        # Secondary terms to try if we need more tokens
-        secondary_search_terms = [
-            "beta", "defi", "coin", "token", "ai", "solana", "sol", 
-            "crypto", "based", "tele", "froge", "soltama", "pump", 
-            "fun", "gpt", "space", "wizard", "magic"
+        # Secondary meme-related terms to find specific meme tokens
+        meme_terms = [
+            "pepe", "doge", "shib", "cat", "elon", "inu", "chad", 
+            "wojak", "giga", "frog", "meme", "sol", "tele", "froge"
         ]
-        
-        # Check if we should force refresh the token database for newest tokens
-        if force_refresh or len(self.known_token_addresses) > 100:
-            # If we're about to search with empty results consistently, we should
-            # periodically force refresh the API cache to get newest tokens
-            logger.info("Forcing token cache refresh to discover newest tokens")
-            # Reset our known addresses list to only tokens older than 24 hours
-            self.known_token_addresses = set()
-            force_refresh = True
         
         # Shuffle terms to get different results each time
-        random.shuffle(primary_search_terms)
-        random.shuffle(secondary_search_terms)
+        random.shuffle(trending_terms)
+        random.shuffle(meme_terms)
         
-        # Combine terms, prioritizing primary ones first
-        search_terms = primary_search_terms[:4] + secondary_search_terms[:4]
+        # Combine terms, prioritizing trending ones first
+        search_terms = trending_terms[:5] + meme_terms[:5]
+        
+        # Always use force refresh to get latest data
+        # This helps us find truly new tokens instead of cached results
+        force_refresh = True
+        logger.info("Using force refresh to get latest token data")
         
         # Keep track of new tokens discovered in this run
         newly_discovered_tokens = []
         newly_discovered_addresses = set()
         
-        # For each search term, try to find new tokens
+        # Try DexScreener trending API first (most reliable for newest tokens)
+        try:
+            logger.info("Checking DexScreener trending tokens first")
+            if self.dexscreener:
+                trending_tokens = await self.dexscreener.get_trending_tokens("solana")
+                if trending_tokens and len(trending_tokens) > 0:
+                    logger.info(f"Found {len(trending_tokens)} trending tokens")
+                    
+                    # Process trending tokens, prioritizing newer tokens first
+                    sorted_trending = sorted(
+                        trending_tokens,
+                        key=lambda t: t.get('created_at', 0) or t.get('pairCreatedAt', 0) or 0,
+                        reverse=True  # Newest first
+                    )
+                    
+                    # Process trending tokens
+                    for token in sorted_trending:
+                        # Skip if already discovered in current run
+                        address = token.get('address')
+                        if not address or address in newly_discovered_addresses:
+                            continue
+                        
+                        # Skip if previously discovered in past runs
+                        if address in self.known_token_addresses:
+                            continue
+                            
+                        # Extract creation time to check age
+                        created_at = token.get('created_at') or token.get('pairCreatedAt', 0)
+                        age_hours = 999  # Default to old
+                        if created_at:
+                            try:
+                                if isinstance(created_at, str):
+                                    created_time = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+                                else:
+                                    created_time = datetime.fromtimestamp(created_at / 1000)
+                                    
+                                age_hours = (datetime.now() - created_time).total_seconds() / 3600
+                            except:
+                                pass
+                                
+                        # Skip tokens older than 72 hours
+                        if age_hours > 72:
+                            continue
+                            
+                        # Get market cap
+                        market_cap = token.get('fdv') or token.get('marketCap', 0)
+                        if isinstance(market_cap, str):
+                            try:
+                                market_cap = float(market_cap.replace('$', '').replace(',', ''))
+                            except:
+                                market_cap = 0
+                                
+                        # Filter for market cap between 70k and 11m
+                        if not (70000 <= market_cap <= 11000000):
+                            continue
+                            
+                        # We found a matching token
+                        token_data = self._standardize_token_data(token)
+                        
+                        # Add to discovered tokens
+                        newly_discovered_tokens.append(token_data)
+                        newly_discovered_addresses.add(address)
+                        
+                        if len(newly_discovered_tokens) >= max_tokens:
+                            break
+        except Exception as e:
+            logger.error(f"Error getting trending tokens: {e}")
+        
+        # For each search term, try to find new tokens if we still need more
         for term in search_terms:
             if not self.dexscreener:
                 logger.error("DexScreener client not available")
@@ -200,7 +222,7 @@ class ImprovedTokenDiscovery:
             
             try:
                 # Use force_refresh to get most recent tokens from the API
-                search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana", force_refresh=force_refresh)
+                search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana", force_refresh=True)
                 if not search_tokens:
                     logger.warning(f"No tokens found for search term '{term}'")
                     continue
@@ -225,8 +247,38 @@ class ImprovedTokenDiscovery:
                     # Skip if previously discovered in past runs
                     if address in self.known_token_addresses:
                         continue
+                        
+                    # Extract creation time to check age
+                    created_at = token.get('created_at') or token.get('pairCreatedAt', 0)
+                    age_hours = 999  # Default to old
+                    if created_at:
+                        try:
+                            if isinstance(created_at, str):
+                                created_time = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+                            else:
+                                created_time = datetime.fromtimestamp(created_at / 1000)
+                                
+                            age_hours = (datetime.now() - created_time).total_seconds() / 3600
+                        except:
+                            pass
+                            
+                    # Skip tokens older than 72 hours
+                    if age_hours > 72:
+                        continue
+                        
+                    # Get market cap
+                    market_cap = token.get('fdv') or token.get('marketCap', 0)
+                    if isinstance(market_cap, str):
+                        try:
+                            market_cap = float(market_cap.replace('$', '').replace(',', ''))
+                        except:
+                            market_cap = 0
+                            
+                    # Filter for market cap between 70k and 11m
+                    if not (70000 <= market_cap <= 11000000):
+                        continue
                     
-                    # We found a new token
+                    # We found a new matching token
                     # Standardize token format
                     token_data = self._standardize_token_data(token)
                     

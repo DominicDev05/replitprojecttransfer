@@ -39,8 +39,9 @@ async def main():
         discovery = ImprovedTokenDiscovery()
         
         # Discover new tokens (this will automatically filter out known tokens)
-        logger.info("Starting token discovery process")
-        new_tokens = await discovery.discover_tokens(max_tokens=50)
+        # Always force refresh to get latest data and use trending endpoint
+        logger.info("Starting token discovery process with trending keywords")
+        new_tokens = await discovery.discover_tokens(max_tokens=50, force_refresh=True)
         
         if not new_tokens:
             logger.warning("No new tokens discovered in this run")

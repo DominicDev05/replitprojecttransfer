@@ -1,6 +1,6 @@
 {
-  "timestamp": 1746272407,
-  "discovered": 48,
+  "timestamp": 1746272533,
+  "discovered": 88,
   "filtered": 9,
   "security_verified": 8,
   "social_verified": 6,
@@ -286,6 +286,10 @@
         {
           "stage": "discovered",
           "timestamp": 1746269179
+        },
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
         }
       ],
       "first_seen": 1746269179
@@ -625,6 +629,435 @@
         }
       ],
       "first_seen": 1746272403
+    },
+    {
+      "address": "DRs195t881TBhZNF7WWAxFZqGr2W3q5njSMaQGy3pump",
+      "name": "ELON MUSK COIN",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "7ZCm8WBN9aLa3o47SoYctU6iLdj7wkGG5SV2hE5CgtD5",
+      "name": "Dogelon (Wormhole)",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "5yLVCZFVNAKnDP7xURTSt4uKp4P1sZBvD6MZR4hfpump",
+      "name": "Official Elon Coin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "ArV1EFPhsLmXZgXXvLovwNetyH3Ug5YMrF9qzWFKM6He",
+      "name": "Official ELON Meme Coin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "BftUiGB2iDkNDa8AKdhtLuJHHXiUfqLvTNmiXaSopump",
+      "name": "Official Elon Coin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "BqYJQ6hVYxYzGrSbUyXy52oP6aFduq1PRxUVSrFtuDgz",
+      "name": "Elon Musk",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "7oLWGMuGbBm9uwDmffSdxLE98YChFAH1UdY5XpKYLff8",
+      "name": "Wojak",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "MW5gspMHysgXLw9X7828fdb8Ehv6JhQCoWvNDVwpump",
+      "name": "WOJAK ",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "2gysiAVvqMbRWDs2iMVZHgGDgdFbBJ51aNcqKmUqsBtC",
+      "name": "WOJAK",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "6bn6rKWbTRAQwizwqEfcmpAtoAMnqzfG7F8DYMK5reYn",
+      "name": "Wojak Coin (Wormhole)",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "4N9p2a6uKGJVt7B2dHgbFMXEnHBn4onqXPNLpjiDdmPu",
+      "name": "Wojak",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "3BaxJ5tuBS5ttHyMi9tnVLotxyUCAfNAm8yN5Qdwpump",
+      "name": "wojak",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "4MPA8WbyYtKiufXDSdckEoMPdN5XK1Xw9S9LSLMjK5Y4",
+      "name": "Wojak",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "4HBQm2EhdpUWZkTYxttxNDnsoWi5beRAGWHpjVo8pump",
+      "name": "Cat Terminal",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "CXc5JcEJkFJUX6Mtrti7BXPUQrgL7oj23D6pUGG3cbeN",
+      "name": "Catapult",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "Fz26LViE4cFJAhghdr4eU7iYLvE9PNniWem9J17kpump",
+      "name": "cat",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "3joMReCCSESngJEpFLoKR2dNcChjSRCDtybQet5uSpse",
+      "name": "Simon's Cat",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "DFwxYdmfLJsPTyrNJCapGadF58Y74e2TFpVAyhbgpump",
+      "name": "Cat",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "3WKzqdh3ZW3tP2PhAtAuDu4e1XsEzFhk7qnN8mApm3S2",
+      "name": "CAT",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "62Uv544uZW8V6QgJbxKP8CyYseMehARm2jTSy1NT14i7",
+      "name": "Catholic",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "7hWcHohzwtLddDUG81H2PkWq6KEkMtSDNkYXsso18Fy3",
+      "name": "Catcoin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "2Rmtnh5zbMuQzGZiyRoJ2eBRmoJHzzE7uEZ2obHikMT8",
+      "name": "GIGA",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "name": "GIGACHAD",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "HwQ4kUXtaEJtzMEHBxJ7Fuj1NnTYbLN4kcVbsMWoiray",
+      "name": "GigaChadCoin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "5JrGM1hxUJZwkBQbDURPFeNgiSXe34eg3TSbNEKCpump",
+      "name": "GigaChadette",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "N2jAJu9ymjNwvKuSWJ4EvmS94MsxkNGL64g2xPPpump",
+      "name": "ChadGPT",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "8oosbx7jJrZxm5m4ThKhBpvwwG4QpoAe6i4GiG19pump",
+      "name": "Wizard Gang",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "8TcALAM4U7MMnuRiqMBf8pEsdnt94uknpg2jepEgpump",
+      "name": "wizard",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "7UtTidRDn2WwVcR7S1bwbyBtPzi7yoK1BrfLR9RQpump",
+      "name": "wizard",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "ACfiNeEYPE5ZDUGMS8XCHEuMBkNcwX7k58aXywrfpump",
+      "name": "shadow wizard money gang",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "AU1rxhY276GepM4bm7VaYrgVPJW7tg4z2MtR2jfPpump",
+      "name": "Finance Wizard ",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "5FTnxpMHe63QPDpxD9rq6t6F2swsrxxVzRKvv6Ypump",
+      "name": "GEN BETA",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "7iY1wi3oGk2fsLJ4ncbBZi23oPkMZxPDPTDP3Fr8pump",
+      "name": " Grok's beta coin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "7vwRjvoFGsf2MYzG6aAUgWioYuiBREqyRJvV4hzUpump",
+      "name": "betacoin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "5pLvrod4jCoygaGGGUzdTogBLRSXGcz4fdVKZjLuox4S",
+      "name": "Hearts or Jail",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "CKrVUhFFKxjBshAWHE3ZkiPiBTkN3CfrMfbdWBH1pump",
+      "name": "Beta ",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "BWHywGjVTHuiYS5vS7imhLtyGrJdSB2uVpSANUbLpump",
+      "name": "Generation B\u00eata",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "EP2ra8dJtqJQjPYKuiW9PWrNZ8X5e5BhyY1zfs34pump",
+      "name": "beta male",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
+    },
+    {
+      "address": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+      "name": "USDH Hubble Stablecoin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272533
+        }
+      ],
+      "first_seen": 1746272533
     }
   ]
 }
