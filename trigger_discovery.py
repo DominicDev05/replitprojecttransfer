@@ -1,72 +1,123 @@
 #!/usr/bin/env python3
 """
-Trigger Discovery Run
+Trigger Token Discovery
 
-This script creates a flag file to trigger a manual discovery run.
-It's useful for unblocking the pipeline when it gets stuck.
+This script manually triggers a token discovery run in the pipeline.
 """
 
 import os
+import sys
 import time
+import json
+import asyncio
 import logging
-import datetime
-import argparse
+import subprocess
+from datetime import datetime
+from typing import Dict, List, Optional, Any
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler("trigger_discovery.log")
+    ]
 )
 logger = logging.getLogger(__name__)
 
-def main():
-    """Create a trigger file and force the pipeline to run"""
-    parser = argparse.ArgumentParser(description='Trigger a manual discovery run')
-    parser.add_argument('--reset-state', action='store_true', 
-                       help='Reset the pipeline state file (use with caution)')
-    args = parser.parse_args()
+async def discover_tokens(max_tokens=500):
+    """
+    Discover tokens using birdeye and dexscreener
     
-    # Create trigger file
-    trigger_file = "trigger_discovery.flag"
+    Parameters:
+    - max_tokens: Maximum number of tokens to discover
     
-    # Create trigger file (or update timestamp if exists)
-    with open(trigger_file, "w") as f:
-        f.write(f"Triggered at {datetime.datetime.now().isoformat()}")
+    Returns:
+    - List of discovered tokens
+    """
+    logger.info(f"Discovering tokens (max: {max_tokens})")
     
-    logger.info(f"Created trigger file: {trigger_file}")
+    all_tokens = []
     
-    # Optionally reset the pipeline state
-    if args.reset_state:
-        pipeline_status_file = "pipeline_status.json"
+    # Import necessary modules
+    try:
+        # Try Birdeye discovery first
+        logger.info("Running BirdEye discovery...")
+        from birdeye_discovery import discover_birdeye_tokens
+        birdeye_tokens = await discover_birdeye_tokens(max_tokens=max_tokens)
+        if birdeye_tokens:
+            logger.info(f"Discovered {len(birdeye_tokens)} tokens from BirdEye")
+            all_tokens.extend(birdeye_tokens)
+    except Exception as e:
+        logger.error(f"Error in BirdEye discovery: {e}")
+    
+    # Try DexScreener as fallback
+    if len(all_tokens) < max_tokens:
+        try:
+            logger.info("Running DexScreener discovery...")
+            from dexscreener_discovery import discover_dexscreener_tokens
+            remaining = max_tokens - len(all_tokens)
+            dexscreener_tokens = await discover_dexscreener_tokens(max_tokens=remaining)
+            if dexscreener_tokens:
+                logger.info(f"Discovered {len(dexscreener_tokens)} tokens from DexScreener")
+                all_tokens.extend(dexscreener_tokens)
+        except Exception as e:
+            logger.error(f"Error in DexScreener discovery: {e}")
+    
+    # Get unique tokens based on address
+    unique_tokens = {}
+    for token in all_tokens:
+        if token.get("address") and token.get("address") not in unique_tokens:
+            unique_tokens[token.get("address")] = token
+    
+    logger.info(f"Total unique tokens discovered: {len(unique_tokens)}")
+    return list(unique_tokens.values())
+
+async def main():
+    """Main function to trigger discovery"""
+    try:
+        # Discover tokens
+        tokens = await discover_tokens()
         
-        if os.path.exists(pipeline_status_file):
-            # Backup the file first
-            backup_file = f"{pipeline_status_file}.bak"
-            try:
-                import shutil
-                shutil.copy2(pipeline_status_file, backup_file)
-                logger.info(f"Backed up pipeline state to {backup_file}")
+        # Save discovery results
+        if tokens:
+            # Generate timestamped filename
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = f"discovered_tokens_{timestamp}.json"
+            
+            # Save discovered tokens
+            with open(filename, "w") as f:
+                json.dump(tokens, f, indent=2)
+            
+            # Also save to the standard file name for the pipeline
+            with open("discovered_tokens.json", "w") as f:
+                json.dump(tokens, f, indent=2)
                 
-                # Reset the file
-                with open(pipeline_status_file, "w") as f:
-                    import json
-                    current_time = int(time.time())
-                    state_data = {
-                        "last_discovery_time": 0,  # Set to 0 to force immediate discovery
-                        "last_api_check_time": current_time,
-                        "discovery_count": 0,
-                        "successful_discoveries": 0,
-                        "last_updated": current_time
-                    }
-                    json.dump(state_data, f, indent=2)
-                
-                logger.info(f"Reset pipeline state: {pipeline_status_file}")
-            except Exception as e:
-                logger.error(f"Error resetting pipeline state: {e}")
+            # Ensure data directory exists
+            os.makedirs("data", exist_ok=True)
+            
+            # Save to data directory for dashboard
+            with open("data/latest_discovered.json", "w") as f:
+                json.dump(tokens, f, indent=2)
+            
+            logger.info(f"Saved {len(tokens)} discovered tokens to {filename}")
+            
+            # Run full pipeline processing
+            logger.info("Triggering full pipeline processing...")
+            subprocess.call(["python", "run_pipeline_processing.py"])
+            
+            logger.info("Discovery and processing complete")
         else:
-            logger.warning(f"Pipeline state file not found: {pipeline_status_file}")
+            logger.warning("No tokens discovered")
+            
+    except Exception as e:
+        logger.error(f"Error in discovery: {e}")
+        logger.exception("Details:")
+        return 1
     
-    logger.info("Manual discovery trigger completed. The pipeline should run shortly.")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    exit_code = asyncio.run(main())
+    sys.exit(exit_code)

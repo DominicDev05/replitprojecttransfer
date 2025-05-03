@@ -120,9 +120,12 @@ class HeliusAPI:
         if params is None:
             params = []
         
+        # Generate a unique request ID for better tracing
+        request_id = str(int(time.time() * 1000))
+        
         payload = {
             "jsonrpc": "2.0",
-            "id": str(int(time.time() * 1000)),
+            "id": request_id,
             "method": method,
             "params": params
         }
@@ -130,38 +133,51 @@ class HeliusAPI:
         # Make sure we're using the official Solana RPC URL with the Helius provider
         helius_url = f"https://mainnet.helius-rpc.com/?api-key={self.api_key}"
         
+        # Adjust timeout based on the method - some methods like getTokenLargestAccounts
+        # can take longer to process, especially for tokens with many holders
+        method_timeout = 30 if method in ["getTokenLargestAccounts", "getProgramAccounts"] else 15
+        
         try:
-            async with self.session.post(helius_url, json=payload) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    if "error" in data:
-                        error_msg = data.get("error", {})
-                        error_code = error_msg.get("code", 0) if isinstance(error_msg, dict) else 0
-                        error_text = error_msg.get("message", str(error_msg)) if isinstance(error_msg, dict) else str(error_msg)
-                        
-                        # Log error details
-                        logger.error(f"Helius RPC error (Code: {error_code}): {error_text}")
-                        
-                        # Check if method not found and suggest alternatives
-                        if error_code == -32601 or "Method not found" in error_text:
-                            logger.warning(f"Method '{method}' not supported. Try standard Solana RPC methods instead.")
-                        
-                        return False, None
-                    return True, data.get("result")
-                elif response.status == 429:
-                    logger.warning(f"Rate limit exceeded, retrying in 2 seconds")
-                    await asyncio.sleep(2)
-                    raise Exception("Rate limit exceeded")
-                else:
-                    error_text = await response.text()
-                    logger.error(f"Helius RPC error ({response.status}): {error_text}")
-                    return False, None
+            # Use a timeout context manager to prevent hanging on slow operations
+            timeout_ctx = aiohttp.ClientTimeout(total=method_timeout)
+            
+            # Create a session with the specific timeout just for this request
+            async with aiohttp.ClientSession(timeout=timeout_ctx) as request_session:
+                logger.debug(f"Making RPC request: {method} (timeout: {method_timeout}s)")
+                async with request_session.post(helius_url, json=payload) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if "error" in data:
+                            error_msg = data.get("error", {})
+                            error_code = error_msg.get("code", 0) if isinstance(error_msg, dict) else 0
+                            error_text = error_msg.get("message", str(error_msg)) if isinstance(error_msg, dict) else str(error_msg)
+                            
+                            # Log error details
+                            logger.error(f"Helius RPC error (Method: {method}, Code: {error_code}): {error_text}")
+                            
+                            # Check if method not found and suggest alternatives
+                            if error_code == -32601 or "Method not found" in error_text:
+                                logger.warning(f"Method '{method}' not supported. Try standard Solana RPC methods instead.")
+                            
+                            # Return the error information for better diagnostics
+                            return False, {"error": error_msg}
+                            
+                        # Success case
+                        return True, data.get("result")
+                    elif response.status == 429:
+                        logger.warning(f"Rate limit exceeded for method {method}, retrying in 2 seconds")
+                        await asyncio.sleep(2)
+                        raise Exception(f"Rate limit exceeded for method {method}")
+                    else:
+                        error_text = await response.text()
+                        logger.error(f"Helius RPC error for method {method} ({response.status}): {error_text}")
+                        return False, {"error": f"HTTP {response.status}: {error_text}"}
         except asyncio.TimeoutError:
-            logger.warning("Connection timeout from Helius RPC")
-            raise Exception("Connection timeout")
+            logger.warning(f"Connection timeout from Helius RPC for method {method} (timeout: {method_timeout}s)")
+            return False, {"error": f"Request timed out after {method_timeout}s"}
         except Exception as e:
-            logger.error(f"Error requesting Helius RPC: {str(e)}")
-            raise
+            logger.error(f"Error requesting Helius RPC for method {method}: {str(e)}")
+            return False, {"error": str(e)}
     
     async def get_token_info(self, token_address: str) -> Optional[Dict]:
         """
