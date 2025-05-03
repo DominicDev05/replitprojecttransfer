@@ -14,10 +14,10 @@
     "pair_address": "2rLZEDgsY8F3GmpfobRLAs6U1RNvUYK3KqvVbHmN4Q78",
     "source": "dexscreener-search",
     "memecoin_score": 10,
-    "age_hours": 2.039096465441916,
+    "age_hours": 6.016006736556689,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.2159347534179688e-05
+      "filtering": 3.361701965332031e-05
     }
   },
   {
@@ -35,10 +35,10 @@
     "pair_address": "BouyyUbSYrAaCdMvCaNvR6Fdt1NmamY2pwJF6HfiFn9N",
     "source": "dexscreener-search",
     "memecoin_score": 13,
-    "age_hours": 18.712985357575945,
+    "age_hours": 22.689895634651183,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 5.4836273193359375e-06
+      "filtering": 1.8358230590820312e-05
     }
   },
   {
@@ -56,10 +56,10 @@
     "pair_address": "AkvPrNjm9DCruRmr29uZB7LDmhcoQnf9HfNZnyYdQeXv",
     "source": "dexscreener-search",
     "memecoin_score": 10,
-    "age_hours": 20.80659647040897,
+    "age_hours": 24.78350675092803,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 3.814697265625e-06
+      "filtering": 3.5762786865234375e-06
     }
   },
   {
@@ -77,10 +77,10 @@
     "pair_address": "ABg3jXLLbfjSpv6SAyX1Rsaj4MwJg6kpZZNAbV7JKBhC",
     "source": "dexscreener-search",
     "memecoin_score": 12,
-    "age_hours": 43.01298536048995,
+    "age_hours": 46.989895641009014,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 3.5762786865234375e-06
+      "filtering": 3.337860107421875e-06
     }
   }
 ]

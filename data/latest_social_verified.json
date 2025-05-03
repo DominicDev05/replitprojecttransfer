@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "address": "6tsPM5Pop5QsbiJsSXQjkqEKZggVVyd6ft64nAfMpump",
+    "name": "Hachiko the Akita Inu",
+    "symbol": "HACHIKO",
+    "price": "0.000004493",
+    "price_change_24h": -96.2,
+    "liquidity": 7710.11,
+    "volume_24h": 2892220.34,
+    "fdv": 4493,
+    "market_cap": 4493000,
+    "created_at": 1746214301000,
+    "dex_id": "pumpswap",
+    "pair_address": "2rLZEDgsY8F3GmpfobRLAs6U1RNvUYK3KqvVbHmN4Q78",
+    "source": "dexscreener-search",
+    "memecoin_score": 10,
+    "age_hours": 6.016006736556689,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 3.361701965332031e-05,
+      "social_verification": 2.0732948780059814
+    },
+    "security_score": 100,
+    "risk_level": 1,
+    "social_details": {
+      "twitter": {
+        "tweet_count_24h": 500,
+        "unique_users": 300,
+        "viral_coefficient": 2.0,
+        "trending": true,
+        "sentiment_score": 0.9627,
+        "influential_mentions": 4,
+        "source": "dexscreener_proxy"
+      },
+      "telegram": {
+        "has_official_channel": true,
+        "channel_members": 2500,
+        "active_members": 375,
+        "posts_24h": 500,
+        "growth_rate": 0.25,
+        "source": "trading_metrics_proxy"
+      },
+      "social_score": 86
+    },
+    "social_status": "passed",
+    "social_score": 0,
+    "twitter_score": 0,
+    "telegram_score": 0
+  }
+]
