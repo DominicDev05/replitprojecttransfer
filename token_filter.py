@@ -45,6 +45,7 @@ def reset_filter_stats():
             "liquidity_too_low": 0,
             "age_too_high": 0,
             "missing_data": 0,
+            "test_token": 0,  # Add test token reason
             "other": 0
         }
     }
@@ -59,7 +60,8 @@ def filter_tokens(
     max_market_cap: int = 11000000000,  # $11B - Adjusted for real token values
     min_volume: int = 1,          # Minimal volume requirement for testing
     min_liquidity: int = 1000,    # Lowered liquidity requirement for testing
-    max_age_hours: int = 48       # 48 hours
+    max_age_hours: int = 48,      # 48 hours
+    exclude_test_tokens: bool = True  # Exclude any test tokens
 ) -> List[Dict[str, Any]]:
     """
     Filter tokens based on specified criteria.
@@ -89,14 +91,31 @@ def filter_tokens(
         token_start_time = time.time()
         rejection_reason = None
         
-        # Special case for test tokens - automatically pass them
+        # Exclude test tokens if specified
         token_address = token.get("address", "")
-        if "TestTok" in token_address or token_address.startswith("Test") or token.get("is_test_token", False):
-            logger.info(f"Test token detected: {token_address}. Automatically passing token filter.")
-            passed_tokens.append(token)
-            token["filter_status"] = "passed"
-            filter_stats["passed_tokens"] += 1
+        is_test_token = (
+            "TestTok" in token_address or 
+            token_address.startswith("Test") or 
+            token.get("is_test_token", False) or
+            (token.get("name", "").lower().startswith("test") and "perfecttest" in token.get("name", "").lower()) or
+            (token.get("symbol", "").lower().startswith("test"))
+        )
+        
+        if is_test_token:
+            logger.info(f"Test token detected: {token_address}. {'Passing for testing' if not exclude_test_tokens else 'Excluding from production pipeline'}")
             
+            if not exclude_test_tokens:
+                # For test runs specifically designed to use test tokens
+                passed_tokens.append(token)
+                token["filter_status"] = "passed"
+                filter_stats["passed_tokens"] += 1
+            else:
+                # Production mode - exclude test tokens entirely
+                filter_stats["rejected_tokens"] += 1
+                filter_stats["rejection_reasons"]["test_token"] += 1
+                token["filter_status"] = "rejected"
+                token["rejection_reason"] = "test_token"
+                
             # Track performance for this token
             token_elapsed = time.time() - token_start_time
             if "processing_time" not in token:

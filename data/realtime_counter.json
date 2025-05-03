@@ -1,10 +1,10 @@
 {
-  "timestamp": 1746269430,
-  "discovered": 43,
-  "filtered": 9,
-  "security_verified": 7,
-  "social_verified": 5,
-  "buy_signals": 6,
+  "timestamp": 1746270175,
+  "discovered": 39,
+  "filtered": 5,
+  "security_verified": 4,
+  "social_verified": 2,
+  "buy_signals": 0,
   "token_history": [
     {
       "address": "9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D",
@@ -192,21 +192,6 @@
       "first_seen": 1746268954
     },
     {
-      "address": "test8984111111111111111111111111111111111",
-      "name": "PerfectTest 8984",
-      "stages": [
-        {
-          "stage": "discovered",
-          "timestamp": 1746268984
-        },
-        {
-          "stage": "filtered",
-          "timestamp": 1746269003
-        }
-      ],
-      "first_seen": 1746268984
-    },
-    {
       "address": "JCeoBX79HfatfaY6xvuNyCHf86hwgkCCWDpEycVHtime",
       "name": "toly's minutes",
       "stages": [
@@ -295,17 +280,6 @@
       "first_seen": 1746269063
     },
     {
-      "address": "TestTok91741111111111111111111111111111111119174",
-      "name": "PerfectTest 9174",
-      "stages": [
-        {
-          "stage": "discovered",
-          "timestamp": 1746269174
-        }
-      ],
-      "first_seen": 1746269174
-    },
-    {
       "address": "BpD8kZ2DdKpUej5LFhC2TRDGB2cG9wPgDyF4VN4SabBz",
       "name": "Saitama",
       "stages": [
@@ -337,33 +311,6 @@
         }
       ],
       "first_seen": 1746269179
-    },
-    {
-      "address": "TestTok92501111111111111111111111111111111119250",
-      "name": "PerfectTest 9250",
-      "stages": [
-        {
-          "stage": "discovered",
-          "timestamp": 1746269250
-        },
-        {
-          "stage": "filtered",
-          "timestamp": 1746269280
-        },
-        {
-          "stage": "security_verified",
-          "timestamp": 1746269280
-        },
-        {
-          "stage": "social_verified",
-          "timestamp": 1746269280
-        },
-        {
-          "stage": "buy_signals",
-          "timestamp": 1746269280
-        }
-      ],
-      "first_seen": 1746269250
     },
     {
       "address": "fESbUKjuMY6jzDH9VP8cy4p3pu2q5W2rK2XghVfNseP",
@@ -487,105 +434,50 @@
       "first_seen": 1746269293
     },
     {
-      "address": "TestTok93261111111111111111111111111111111119326",
-      "name": "PerfectTest 9326",
+      "address": "4q7efZDekBncMvB1eXkQc9fE235M52vvNVsEeictpump",
+      "name": "Millionaire Out Of Nothing",
       "stages": [
         {
           "stage": "discovered",
-          "timestamp": 1746269326
+          "timestamp": 1746270039
         },
         {
           "stage": "filtered",
-          "timestamp": 1746269341
+          "timestamp": 1746270040
         },
         {
           "stage": "security_verified",
-          "timestamp": 1746269341
+          "timestamp": 1746270041
         },
         {
           "stage": "social_verified",
-          "timestamp": 1746269341
+          "timestamp": 1746270041
         },
         {
-          "stage": "buy_signals",
-          "timestamp": 1746269341
+          "stage": "filtered",
+          "timestamp": 1746270042
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746270042
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746270043
         }
       ],
-      "first_seen": 1746269326
+      "first_seen": 1746270039
     },
     {
-      "address": "TestTok93771111111111111111111111111111111119377",
-      "name": "PerfectTest 9377",
+      "address": "4wyp6ic9RGVnxa6iS1A2y4zxdKbpT4nPF7ixBuphpump",
+      "name": "MOONCOIN",
       "stages": [
         {
           "stage": "discovered",
-          "timestamp": 1746269377
-        },
-        {
-          "stage": "filtered",
-          "timestamp": 1746269392
-        },
-        {
-          "stage": "security_verified",
-          "timestamp": 1746269392
-        },
-        {
-          "stage": "social_verified",
-          "timestamp": 1746269392
-        },
-        {
-          "stage": "buy_signals",
-          "timestamp": 1746269392
+          "timestamp": 1746270039
         }
       ],
-      "first_seen": 1746269377
-    },
-    {
-      "address": "TestTok94291111111111111111111111111111111119429",
-      "name": "PerfectTest 9429",
-      "stages": [
-        {
-          "stage": "discovered",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "filtered",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "security_verified",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "social_verified",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "buy_signals",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "buy_signals",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "filtered",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "security_verified",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "social_verified",
-          "timestamp": 1746269429
-        },
-        {
-          "stage": "buy_signals",
-          "timestamp": 1746269430
-        }
-      ],
-      "first_seen": 1746269429
+      "first_seen": 1746270039
     }
   ]
 }

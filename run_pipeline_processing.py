@@ -160,6 +160,17 @@ async def process_pipeline():
                     increment_counter("buy_signal", address, name)
                     logger.info(f"Generated buy signal for {name} with confidence score {confidence_score}")
                     
+                    # Send the buy signal to Telegram
+                    try:
+                        # Import the signal sender
+                        from telegram_signal_sender import send_token_buy_signal
+                        
+                        # We need to run the async function
+                        asyncio.create_task(send_token_buy_signal(token))
+                        logger.info(f"Sent buy signal to Telegram for {name}")
+                    except Exception as e:
+                        logger.error(f"Error sending buy signal to Telegram: {e}")
+                    
             logger.info(f"Updated realtime counter with {len(social_verified)} social verified tokens")
         except ImportError:
             logger.warning("Realtime counter module not available, skipping counter update")

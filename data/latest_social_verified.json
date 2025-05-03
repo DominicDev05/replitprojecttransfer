@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "address": "4q7efZDekBncMvB1eXkQc9fE235M52vvNVsEeictpump",
+    "name": "Millionaire Out Of Nothing",
+    "symbol": "MOON",
+    "price": "0.00007643",
+    "price_change_24h": 0,
+    "liquidity": 30145.38,
+    "volume_24h": 1144722.84,
+    "fdv": 76412,
+    "created_at": 1746218714000,
+    "dex_id": "pumpswap",
+    "pair_address": "45hC3KoPzecJy6SzRwfGSdrYG5iPHnueFDeA8Cey5d17",
+    "source": "dexscreener-search",
+    "memecoin_score": 7,
+    "market_cap": 76412,
+    "age_hours": 14.257819720374213,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.1444091796875e-05,
+      "social_verification": 0.2720012664794922
+    },
+    "social_details": {
+      "twitter": {
+        "tweet_count_24h": 500,
+        "unique_users": 300,
+        "viral_coefficient": 2.0,
+        "trending": true,
+        "sentiment_score": 0.3345,
+        "influential_mentions": 4,
+        "source": "dexscreener_proxy"
+      },
+      "telegram": {
+        "has_official_channel": true,
+        "channel_members": 2500,
+        "active_members": 375,
+        "posts_24h": 500,
+        "growth_rate": 0.25,
+        "source": "trading_metrics_proxy"
+      },
+      "social_score": 82
+    },
+    "social_status": "passed",
+    "social_score": 0,
+    "twitter_score": 0,
+    "telegram_score": 0
+  }
+]
