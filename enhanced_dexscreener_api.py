@@ -99,8 +99,6 @@ class EnhancedDexScreenerClient:
     SEARCH_ENDPOINT = "/search"
     TOKENS_ENDPOINT = "/tokens"
     PAIRS_ENDPOINT = "/pairs"
-    # The actual trending endpoint is slightly different than documented
-    TRENDING_ENDPOINT = "/pairs/trending/gainers"
     
     def __init__(self):
         """Initialize the enhanced DexScreener client"""
@@ -411,7 +409,7 @@ class EnhancedDexScreenerClient:
     
     async def get_trending_tokens(self, chain_id=None, force_refresh=False):
         """
-        Get trending tokens from DexScreener for a specific chain
+        Get trending tokens using multiple search queries for the latest tokens
         
         Parameters:
         - chain_id: Blockchain chain ID (e.g., "solana")
@@ -426,53 +424,80 @@ class EnhancedDexScreenerClient:
             logger.debug(f"Using cached trending results for chain {chain_id or 'all'}")
             return self.cache[cache_key]
         
-        # Prepare parameters
-        params = {}
-        if chain_id:
-            params["chainIds"] = chain_id
+        # Use multiple search queries to find trending/new tokens
+        trending_keywords = ["new", "launch", "presale", "trending", "solana"]
+        all_tokens = []
         
-        # Add a specific limit to get more results
-        params["limit"] = 100
+        for keyword in trending_keywords:
+            # Prepare search parameters
+            params = {"q": keyword}
+            if chain_id:
+                params["chainIds"] = chain_id
+            
+            # Make API request
+            success, data = await self._api_get(self.SEARCH_ENDPOINT, params)
+            
+            if not success or not data:
+                logger.warning(f"Failed to search for '{keyword}' tokens on chain {chain_id or 'all'}")
+                continue
+            
+            # Extract tokens from pairs data
+            if "pairs" in data and isinstance(data["pairs"], list):
+                # Process pairs to extract token information
+                for pair in data["pairs"]:
+                    # Filter by chain_id if specified
+                    if chain_id and pair.get("chainId") != chain_id:
+                        continue
+                    
+                    # Get market cap (fdv) and convert from $thousands to $
+                    raw_fdv = pair.get("fdv", 0)
+                    if isinstance(raw_fdv, str):
+                        try:
+                            raw_fdv = float(raw_fdv)
+                        except (ValueError, TypeError):
+                            raw_fdv = 0
+                    
+                    market_cap = raw_fdv * 1000  # Convert to actual USD
+                    
+                    # Extract the base token (usually the token of interest)
+                    base_token = {
+                        "address": pair.get("baseToken", {}).get("address"),
+                        "name": pair.get("baseToken", {}).get("name"),
+                        "symbol": pair.get("baseToken", {}).get("symbol"),
+                        "price": pair.get("priceUsd"),
+                        "price_change_24h": pair.get("priceChange", {}).get("h24"),
+                        "created_at": pair.get("pairCreatedAt"),
+                        "liquidity": pair.get("liquidity", {}).get("usd"),
+                        "volume_24h": pair.get("volume", {}).get("h24"),
+                        "fdv": raw_fdv,  # Original FDV for reference
+                        "market_cap": market_cap,  # Properly scaled market cap
+                        "chain_id": pair.get("chainId"),
+                        "dex_id": pair.get("dexId"),
+                        "pair_address": pair.get("pairAddress"),
+                        "source": f"trending-{keyword}"
+                    }
+                    
+                    all_tokens.append(base_token)
+            
+            # Small delay between searches to avoid rate limiting
+            await asyncio.sleep(1)
         
-        # Make API request
-        success, data = await self._api_get(self.TRENDING_ENDPOINT, params)
+        # Deduplicate tokens by address
+        unique_tokens = {}
+        for token in all_tokens:
+            if token and token.get("address") and token.get("address") not in unique_tokens:
+                unique_tokens[token["address"]] = token
         
-        if not success or not data:
-            logger.warning(f"Failed to get trending tokens for chain {chain_id or 'all'}")
-            return []
-        
-        # Extract tokens from pairs data
-        tokens = []
-        if "pairs" in data and isinstance(data["pairs"], list):
-            # Process pairs to extract token information
-            for pair in data["pairs"]:
-                # Filter by chain_id if specified
-                if chain_id and pair.get("chainId") != chain_id:
-                    continue
-                
-                # Extract the base token (usually the token of interest)
-                base_token = {
-                    "address": pair.get("baseToken", {}).get("address"),
-                    "name": pair.get("baseToken", {}).get("name"),
-                    "symbol": pair.get("baseToken", {}).get("symbol"),
-                    "price": pair.get("priceUsd"),
-                    "priceChange24h": pair.get("priceChange", {}).get("h24"),
-                    "pairCreatedAt": pair.get("pairCreatedAt"),
-                    "liquidity": pair.get("liquidity", {}).get("usd"),
-                    "volume": pair.get("volume"),
-                    "fdv": pair.get("fdv"),
-                    "chainId": pair.get("chainId"),
-                    "dexId": pair.get("dexId"),
-                    "pairAddress": pair.get("pairAddress")
-                }
-                
-                tokens.append(base_token)
+        # Convert to list and sort by creation time (most recent first)
+        token_list = list(unique_tokens.values())
+        token_list.sort(key=lambda x: x.get("created_at", 0) or 0, reverse=True)
         
         # Save to cache
-        self.cache[cache_key] = tokens
+        self.cache[cache_key] = token_list
         self.cache_expiry[cache_key] = time.time() + self.cache_ttl
         
-        return tokens
+        logger.info(f"Found {len(token_list)} trending tokens using multiple search approach")
+        return token_list
     
     async def search_tokens(self, query, chain_id=None, force_refresh=False):
         """
@@ -675,29 +700,20 @@ class EnhancedDexScreenerClient:
         logger.info("Starting token discovery using multiple search strategies")
         all_tokens = []
         
-        # 0. First try trending tokens which are most likely to be newer
-        logger.info("Checking trending tokens first with force_refresh=" + str(force_refresh))
+        # First get trending tokens using our improved method
+        logger.info("Getting trending tokens with force_refresh=" + str(force_refresh))
         trending_tokens = await self.get_trending_tokens(chain_id="solana", force_refresh=force_refresh)
         if trending_tokens:
             logger.info(f"Found {len(trending_tokens)} trending tokens")
-            for token in trending_tokens:
-                # Add source to help track where token was found
-                token["source"] = "dexscreener-trending"
             all_tokens.extend(trending_tokens)
             
-        # 1. Then try 'meme' search which often returns recent tokens
-        logger.info("Searching for 'meme' tokens with force_refresh=" + str(force_refresh))
-        meme_tokens = await self.search_tokens("meme", force_refresh=force_refresh)
-        if meme_tokens:
-            logger.info(f"Found {len(meme_tokens)} meme tokens")
-            all_tokens.extend(meme_tokens)
-        
         # If we already have enough tokens, no need for additional searches
         if len(all_tokens) >= max_tokens * 2:  # Get extra for filtering
             pass
         else:
-            # 2. Try other search terms (adding more search terms for better discovery)
-            search_queries = ["new", "launch", "presale", "trending", "pepe", "doge", "inu", "ai", "sol"]
+            # Try other search terms (our search strategy already includes "new", "launch", etc)
+            # These are more memecoin-specific terms
+            search_queries = ["meme", "pepe", "doge", "inu", "ai", "gpt", "dog", "cat", "moon"]
             
             for query in search_queries:
                 if len(all_tokens) >= max_tokens * 2:
