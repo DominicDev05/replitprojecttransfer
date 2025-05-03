@@ -39,7 +39,8 @@ timestamp = str(int(time.time()))
 TEST_SUFFIX = f"{timestamp[-4:]}"  # Use last 4 digits of timestamp for uniqueness
 TEST_TOKEN_NAME = f"PerfectTest {TEST_SUFFIX}"
 TEST_TOKEN_SYMBOL = f"TEST{TEST_SUFFIX}"
-TEST_TOKEN_ADDRESS = f"test{TEST_SUFFIX}111111111111111111111111111111111"  # Mock Solana address format
+# Use a Solana-like address format (valid base58 string with correct length)
+TEST_TOKEN_ADDRESS = f"TestTok{TEST_SUFFIX}111111111111111111111111111111111{TEST_SUFFIX}"
 
 # Create a perfect test token that will pass all our criteria
 def create_perfect_test_token() -> Dict[str, Any]:

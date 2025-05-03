@@ -2,6 +2,7 @@
 import asyncio
 import json
 import logging
+import os
 import sys
 import time
 from typing import List, Dict, Any
@@ -79,7 +80,9 @@ async def process_pipeline():
         try:
             from realtime_counter import increment_counter
             for token in filtered_tokens:
-                increment_counter("filtered", token.get("address"), token.get("name"))
+                address = token.get("address", "")
+                name = token.get("name", "")
+                increment_counter("filtered", address, name)
             logger.info(f"Updated realtime counter with {len(filtered_tokens)} filtered tokens")
         except ImportError:
             logger.warning("Realtime counter module not available, skipping counter update")
@@ -111,7 +114,9 @@ async def process_pipeline():
         try:
             from realtime_counter import increment_counter
             for token in security_verified:
-                increment_counter("security_verified", token.get("address"), token.get("name"))
+                address = token.get("address", "")
+                name = token.get("name", "")
+                increment_counter("security_verified", address, name)
             logger.info(f"Updated realtime counter with {len(security_verified)} security verified tokens")
         except ImportError:
             logger.warning("Realtime counter module not available, skipping counter update")
@@ -145,13 +150,15 @@ async def process_pipeline():
         try:
             from realtime_counter import increment_counter
             for token in social_verified:
-                increment_counter("social_verified", token.get("address"), token.get("name"))
+                address = token.get("address", "")
+                name = token.get("name", "")
+                increment_counter("social_verified", address, name)
                 
                 # If confidence score is high enough, generate a buy signal
                 confidence_score = token.get("confidence_score", 0)
                 if confidence_score >= 70:  # 70% threshold for buy signals
-                    increment_counter("buy_signal", token.get("address"), token.get("name"))
-                    logger.info(f"Generated buy signal for {token.get('name')} with confidence score {confidence_score}")
+                    increment_counter("buy_signal", address, name)
+                    logger.info(f"Generated buy signal for {name} with confidence score {confidence_score}")
                     
             logger.info(f"Updated realtime counter with {len(social_verified)} social verified tokens")
         except ImportError:

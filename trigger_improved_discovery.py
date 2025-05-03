@@ -52,7 +52,9 @@ async def main():
         try:
             from realtime_counter import increment_counter
             for token in new_tokens:
-                increment_counter("discovered", token.get("address"), token.get("name"))
+                address = token.get("address", "")
+                name = token.get("name", "")
+                increment_counter("discovered", address, name)
             logger.info(f"Updated realtime counter with {len(new_tokens)} discovered tokens")
         except ImportError:
             logger.warning("Realtime counter module not available, skipping counter update")

@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "address": "BEZESh157bcaSr9R44nPqiQgvjte8xp4wNpPU2it7UEF",
+    "name": "SAPCE",
+    "symbol": "SPACE",
+    "price": "0.009350",
+    "price_change_24h": 0,
+    "liquidity": 93007.69,
+    "volume_24h": 608.04,
+    "fdv": 8187808,
+    "created_at": 1746185833000,
+    "dex_id": "fluxbeam",
+    "pair_address": "DVKXLE5eo6xSmd644Aznb2RCcQ62D4tBmBm4RfnFE4nV",
+    "source": "dexscreener-search",
+    "memecoin_score": 5,
+    "market_cap": 8187808,
+    "age_hours": 23.103016412854195,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 4.291534423828125e-06
+    }
+  },
+  {
+    "address": "test8984111111111111111111111111111111111",
+    "name": "PerfectTest 8984",
+    "symbol": "TEST8984",
+    "price": 0.00011251483481987454,
+    "price_change_24h": 42.659108434376556,
+    "liquidity": 107674.92445436065,
+    "volume_24h": 37474.39377898227,
+    "fdv": 7770308.07791608,
+    "created_at": 1746247384266,
+    "dex_id": "raydium",
+    "pair_address": "pair8984111111111111111111111111111111111",
+    "source": "test-token",
+    "memecoin_score": 9,
+    "is_test_token": true,
+    "top_holder_percentage": 15.0,
+    "holder_count": 350,
+    "twitter_followers": 2500,
+    "telegram_members": 1500,
+    "is_verified": true,
+    "security_score": 85,
+    "social_score": 80,
+    "risk_level": 1,
+    "confidence_score": 90,
+    "market_cap": 7770308.07791608,
+    "age_hours": 6.005442530446582,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 4.0531158447265625e-06
+    }
+  }
+]

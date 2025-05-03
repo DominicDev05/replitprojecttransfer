@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "address": "BEZESh157bcaSr9R44nPqiQgvjte8xp4wNpPU2it7UEF",
+    "name": "SAPCE",
+    "symbol": "SPACE",
+    "price": "0.009350",
+    "price_change_24h": 0,
+    "liquidity": 93007.69,
+    "volume_24h": 608.04,
+    "fdv": 8187808,
+    "created_at": 1746185833000,
+    "dex_id": "fluxbeam",
+    "pair_address": "DVKXLE5eo6xSmd644Aznb2RCcQ62D4tBmBm4RfnFE4nV",
+    "source": "dexscreener-search",
+    "memecoin_score": 5,
+    "market_cap": 8187808,
+    "age_hours": 23.089883147146967,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 4.291534423828125e-06
+    }
+  }
+]

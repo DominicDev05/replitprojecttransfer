@@ -1,0 +1,210 @@
+{
+  "timestamp": 1746269003,
+  "discovered": 16,
+  "filtered": 4,
+  "security_verified": 2,
+  "social_verified": 0,
+  "buy_signals": 0,
+  "token_history": [
+    {
+      "address": "9sjdR5pVYKVbkSALTG1CYhaq1gKxayJqo35sskm8bj4D",
+      "name": "MEME",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "6bfv5YJBjBezBowniFizT2TF4oPJLUM4nTDnVk9utdDv",
+      "name": "Memeception",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "RKoezExdU2X4UwhakfSPbsY1GDeUNssFfhmkEFsbonk",
+      "name": "MEMETECH",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "9HtM3Ux97FumZPJxctLw2bKj3PXJog3ngRRV59Ppump",
+      "name": "Official Meme Coin",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "4ohLyCgdzSw5ZEWTGE9jnBwMevCB8LoJU5kbjoaVpump",
+      "name": "sentient memes",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "HFX7HUQUYQ6iUD1PCb8QongZLr2GvNPWqHHH2idipump",
+      "name": "MEME",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "94fzsMkuHAuFP4J8iMZS43euWr2CLtuvwLgyjPHyqcnY",
+      "name": "Memefrenzy",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "Bn46cLSasTPWhwHLGySRsKtoGhj5S2tJiQPJAdbVpump",
+      "name": "MEME",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "wPGmsXKE3csuioed4362kcQsrxGvhnGXGgA4RhBpump",
+      "name": "HOLDING SPACE \ud83e\uddd9\ud83c\udfff\u200d\u2640\ufe0f",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "BEZESh157bcaSr9R44nPqiQgvjte8xp4wNpPU2it7UEF",
+      "name": "SAPCE",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746268954
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746268955
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746268956
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746268957
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269003
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "Gt9w4EugZkshdT3VqpNakY5BxCdoFzhK4FFwuFT9pump",
+      "name": "liminal space",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "79DyPhqzUFrTkf6BqajwHekmboHjtDPGVvK7kuiZvoQm",
+      "name": "Froge",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "69EsdaPzBbLS3VnBhSDwUJsFgGCUBhqinnyeDHiHiCDu",
+      "name": "FROGE On Sol",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "84GyyRdVoR4P84jr1SscUjwvmjzMBAp9MwR9JJCrpump",
+      "name": "FROGE",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "DuzEV9okmjeovcaDSkA1C4GK5x63RNZrMHUM4jmaTME6",
+      "name": "FROGE",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268954
+        }
+      ],
+      "first_seen": 1746268954
+    },
+    {
+      "address": "test8984111111111111111111111111111111111",
+      "name": "PerfectTest 8984",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746268984
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746269003
+        }
+      ],
+      "first_seen": 1746268984
+    }
+  ]
+}
