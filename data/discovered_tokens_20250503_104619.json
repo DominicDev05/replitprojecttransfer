@@ -1,0 +1,47 @@
+[
+  {
+    "address": "BpD8kZ2DdKpUej5LFhC2TRDGB2cG9wPgDyF4VN4SabBz",
+    "name": "Saitama",
+    "symbol": "SOLTAMA",
+    "price": "0.001054",
+    "price_change_24h": 0,
+    "liquidity": 8024.15,
+    "volume_24h": 401.32,
+    "fdv": 10532,
+    "created_at": 1703788424000,
+    "dex_id": "raydium",
+    "pair_address": "8m9qzsJkQ4af13uuP2q3Uo63N2dj1KjcwYBthnVWcLvH",
+    "source": "dexscreener-search",
+    "memecoin_score": 2
+  },
+  {
+    "address": "37EwTjuAvZSJ1dpVN4PYB7d9sTiniYJkQ1g3dTTepump",
+    "name": "FUNFORFUN",
+    "symbol": "FUN",
+    "price": "0.000003168",
+    "price_change_24h": 0,
+    "liquidity": 5988.88,
+    "volume_24h": 8.01,
+    "fdv": 3167,
+    "created_at": 1722008323000,
+    "dex_id": "raydium",
+    "pair_address": "98n7ZLcjDfWidkrsDtbk3ZngRSwXaWdQzy2FMJjEZHmt",
+    "source": "dexscreener-search",
+    "memecoin_score": 0
+  },
+  {
+    "address": "D1YtoKNREHjVxEjsvaLit1p5HGzcFxgLkTe9feBppump",
+    "name": "FUN Cat",
+    "symbol": "FUN",
+    "price": "0.000002632",
+    "price_change_24h": 0,
+    "liquidity": 5180.78,
+    "volume_24h": 1.44,
+    "fdv": 2613,
+    "created_at": 1719717554000,
+    "dex_id": "raydium",
+    "pair_address": "DFekfbqmPSuypr7d6ZF4ivuhpZdtrL6CH6bBixQWuBSr",
+    "source": "dexscreener-search",
+    "memecoin_score": 2
+  }
+]
