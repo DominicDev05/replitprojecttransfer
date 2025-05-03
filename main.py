@@ -97,10 +97,10 @@ def start_pipeline():
     os.makedirs('data/social_results', exist_ok=True)
     
     try:
-        # Start the pipeline with our new monitored pipeline for continuous operation
+        # Start the pipeline with our enhanced continuous processor
         logger.info("Starting pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "run_monitored_pipeline.py"],  # Use the monitored pipeline which has continuous mode built-in
+            ["python", "run_continuous_processor.py"],  # Use our improved continuous processor that finds only new tokens
             stdout=open("pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
