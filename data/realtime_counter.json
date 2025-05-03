@@ -1,9 +1,9 @@
 {
-  "timestamp": 1746272085,
-  "discovered": 39,
-  "filtered": 7,
-  "security_verified": 6,
-  "social_verified": 4,
+  "timestamp": 1746272407,
+  "discovered": 48,
+  "filtered": 9,
+  "security_verified": 8,
+  "social_verified": 6,
   "buy_signals": 0,
   "token_history": [
     {
@@ -502,6 +502,129 @@
         }
       ],
       "first_seen": 1746270039
+    },
+    {
+      "address": "EzFB4YVzkkCBBTp6XLQuNdEdw3eVxMmXuFFp4MBSpump",
+      "name": "SNOWBALL EFFECT",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "9SRaoYGnxDHsfWWFsbjDSAebVDupEJzbTyg4TABuxND6",
+      "name": "auto.fun",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "8JFHfMBrvaNWw8K4kruyfuJSspWP8mCJHT3HVk5Z9WLm",
+      "name": "auto.fun",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "68nvm9iXdZ45McKtLGoZPKGAU85epJqGQEQSXRy37KHi",
+      "name": "auto.fun",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "DUUuweQ3pXxn5MFFTnWrHJ4GqUJv45pcJSeV2Lvu4fra",
+      "name": "auto.fun",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "FyztsV9zEfvvk5c6DUN9Jzvn2zKtPxofQiHeVwj6PUMP",
+      "name": "auto.fun",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "E7Utvdm98CxJXRPfun7UdCBYWsxLPi7mFM93sthypump",
+      "name": "MAO",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746272403
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746272404
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746272405
+        },
+        {
+          "stage": "filtered",
+          "timestamp": 1746272406
+        },
+        {
+          "stage": "security_verified",
+          "timestamp": 1746272406
+        },
+        {
+          "stage": "social_verified",
+          "timestamp": 1746272407
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "AfyDiEptGHEDgD69y56XjNSbTs23LaF1YHANVKnWpump",
+      "name": "TKNZ.fun",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
+    },
+    {
+      "address": "2zZYVirkosBfUnc46Wx7RbUodZQ8YAu75mSWxiJgpump",
+      "name": "GTA House",
+      "stages": [
+        {
+          "stage": "discovered",
+          "timestamp": 1746272403
+        }
+      ],
+      "first_seen": 1746272403
     }
   ]
 }

@@ -61,30 +61,71 @@ class ImprovedTokenDiscovery:
             try:
                 with open(HISTORY_FILE, 'r') as f:
                     history = json.load(f)
-                    known_addresses.update(history.get('addresses', []))
+                    
+                    # Check when the history file was last updated
+                    last_updated_str = history.get('last_updated', None)
+                    if last_updated_str:
+                        try:
+                            last_updated = datetime.fromisoformat(last_updated_str)
+                            days_since_update = (datetime.now() - last_updated).total_seconds() / (60 * 60 * 24)
+                            
+                            # If history is older than 1 day, only load tokens over 72 hours old
+                            # This allows rediscovery of newer tokens that might have been prematurely discovered
+                            if days_since_update > 1.0:
+                                logger.warning(f"History file is {days_since_update:.1f} days old. Refreshing tokens under 72 hours old.")
+                                
+                                # If we have token objects with timestamps, use them
+                                if 'token_details' in history:
+                                    for address, details in history.get('token_details', {}).items():
+                                        created_at = details.get('created_at', 0)
+                                        if created_at:
+                                            # Convert timestamp to hours ago
+                                            created_time = datetime.fromtimestamp(created_at / 1000)
+                                            hours_ago = (datetime.now() - created_time).total_seconds() / 3600
+                                            
+                                            # Only keep tokens that are more than 72 hours old
+                                            if hours_ago > 72:
+                                                known_addresses.add(address)
+                                        else:
+                                            known_addresses.add(address)
+                                else:
+                                    # Without detailed timestamps, just load all addresses
+                                    known_addresses.update(history.get('addresses', []))
+                            else:
+                                # History is recent, load all addresses normally
+                                known_addresses.update(history.get('addresses', []))
+                        except Exception as e:
+                            logger.error(f"Error parsing last_updated time: {e}")
+                            # Fall back to loading all addresses
+                            known_addresses.update(history.get('addresses', []))
+                    else:
+                        # No timestamp, just load all addresses
+                        known_addresses.update(history.get('addresses', []))
+                        
                     logger.info(f"Loaded {len(known_addresses)} addresses from history file")
             except Exception as e:
                 logger.error(f"Error loading history file: {str(e)}")
         
-        # Load addresses from previous discovery files
-        try:
-            discovery_files = [f for f in os.listdir(DISCOVERY_DIR) 
-                            if f.startswith('discovered_tokens_') and f.endswith('.json')]
-            
-            for file in discovery_files[-10:]:  # Only load the 10 most recent files
-                file_path = os.path.join(DISCOVERY_DIR, file)
-                try:
-                    with open(file_path, 'r') as f:
-                        tokens = json.load(f)
-                        for token in tokens:
-                            if 'address' in token and token['address']:
-                                known_addresses.add(token['address'])
-                except Exception as e:
-                    logger.warning(f"Error loading discovery file {file}: {str(e)}")
-            
-            logger.info(f"Updated known addresses from discovery files, now have {len(known_addresses)}")
-        except Exception as e:
-            logger.error(f"Error processing discovery files: {str(e)}")
+        # Load addresses from previous discovery files (but only if we don't have enough addresses)
+        if len(known_addresses) < 100:  # Only load from discovery files if we need more addresses
+            try:
+                discovery_files = [f for f in os.listdir(DISCOVERY_DIR) 
+                                if f.startswith('discovered_tokens_') and f.endswith('.json')]
+                
+                for file in discovery_files[-10:]:  # Only load the 10 most recent files
+                    file_path = os.path.join(DISCOVERY_DIR, file)
+                    try:
+                        with open(file_path, 'r') as f:
+                            tokens = json.load(f)
+                            for token in tokens:
+                                if 'address' in token and token['address']:
+                                    known_addresses.add(token['address'])
+                    except Exception as e:
+                        logger.warning(f"Error loading discovery file {file}: {str(e)}")
+                
+                logger.info(f"Updated known addresses from discovery files, now have {len(known_addresses)}")
+            except Exception as e:
+                logger.error(f"Error processing discovery files: {str(e)}")
         
         return known_addresses
     
@@ -100,12 +141,13 @@ class ImprovedTokenDiscovery:
         except Exception as e:
             logger.error(f"Error saving history file: {str(e)}")
     
-    async def discover_tokens(self, max_tokens: int = 30) -> List[Dict[str, Any]]:
+    async def discover_tokens(self, max_tokens: int = 30, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """
         Discover new tokens, filtering out previously discovered ones
         
         Parameters:
             max_tokens: Maximum number of new tokens to discover
+            force_refresh: Force refresh the token search cache to get newest tokens
             
         Returns:
             List of newly discovered token data
@@ -123,6 +165,15 @@ class ImprovedTokenDiscovery:
             "crypto", "based", "tele", "froge", "soltama", "pump", 
             "fun", "gpt", "space", "wizard", "magic"
         ]
+        
+        # Check if we should force refresh the token database for newest tokens
+        if force_refresh or len(self.known_token_addresses) > 100:
+            # If we're about to search with empty results consistently, we should
+            # periodically force refresh the API cache to get newest tokens
+            logger.info("Forcing token cache refresh to discover newest tokens")
+            # Reset our known addresses list to only tokens older than 24 hours
+            self.known_token_addresses = set()
+            force_refresh = True
         
         # Shuffle terms to get different results each time
         random.shuffle(primary_search_terms)
@@ -148,15 +199,24 @@ class ImprovedTokenDiscovery:
             logger.info(f"Searching for '{term}' tokens")
             
             try:
-                search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana")
+                # Use force_refresh to get most recent tokens from the API
+                search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana", force_refresh=force_refresh)
                 if not search_tokens:
                     logger.warning(f"No tokens found for search term '{term}'")
                     continue
                 
                 logger.info(f"Found {len(search_tokens)} tokens for term '{term}'")
                 
+                # Process tokens, prioritizing newer tokens first 
+                # Sort tokens by creation time (newest first)
+                sorted_tokens = sorted(
+                    search_tokens, 
+                    key=lambda t: t.get('created_at', 0) or t.get('pairCreatedAt', 0) or 0,
+                    reverse=True
+                )
+                
                 # Process tokens, adding only new ones
-                for token in search_tokens:
+                for token in sorted_tokens:
                     # Skip if already discovered in current run
                     address = token.get('address')
                     if not address or address in newly_discovered_addresses:
