@@ -268,7 +268,8 @@ def get_stats():
                     'birdeye': api_health.get('birdeye', 'unknown'),
                     'dexscreener': api_health.get('dexscreener', 'unknown'),
                     'jupiter': api_health.get('jupiter', 'unknown'),
-                    'solscan': api_health.get('solscan', 'unknown')
+                    'solscan': api_health.get('solscan', 'unknown'),
+                    'helius': api_health.get('helius', 'unknown')
                 }
         except:
             # Fallback to default API status

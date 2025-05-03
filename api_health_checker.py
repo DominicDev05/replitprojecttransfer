@@ -47,6 +47,13 @@ except ImportError:
     HAVE_SOLSCAN = False
     logger.warning("Solscan client not available")
 
+try:
+    from helius_api import HeliusAPI
+    HAVE_HELIUS = True
+except ImportError:
+    HAVE_HELIUS = False
+    logger.warning("Helius API client not available")
+
 # Constants
 HEALTH_CHECK_INTERVAL = 60  # seconds between health checks
 HEALTH_FILE = "api_health_status.json"
@@ -72,21 +79,24 @@ class ApiHealthChecker:
         self.api_status = {
             "birdeye": ApiStatus.UNKNOWN,
             "dexscreener": ApiStatus.UNKNOWN,
-            "solscan": ApiStatus.UNKNOWN
+            "solscan": ApiStatus.UNKNOWN,
+            "helius": ApiStatus.UNKNOWN
         }
         
         # Timestamps of last successful operations
         self.last_success = {
             "birdeye": 0,
             "dexscreener": 0,
-            "solscan": 0
+            "solscan": 0,
+            "helius": 0
         }
         
         # Error counts for degradation detection
         self.error_counts = {
             "birdeye": 0,
             "dexscreener": 0,
-            "solscan": 0
+            "solscan": 0,
+            "helius": 0
         }
         
         # Thresholds for degradation detection
@@ -100,6 +110,10 @@ class ApiHealthChecker:
         # Solscan requires an API key
         solscan_api_key = os.environ.get("SOLSCAN_API_KEY")
         self.solscan_client = SolscanClient(api_key=solscan_api_key) if HAVE_SOLSCAN and solscan_api_key else None
+        
+        # Helius requires an API key
+        helius_api_key = os.environ.get("HELIUS_API_KEY")
+        self.helius_client = HeliusAPI() if HAVE_HELIUS and helius_api_key else None
         
         # Load previous status if available
         self._load_status()
@@ -311,6 +325,38 @@ class ApiHealthChecker:
             self.update_status("solscan", False)
             return False
     
+    async def check_helius_health(self) -> bool:
+        """
+        Check the health of the Helius API
+        
+        Returns:
+        - True if healthy, False otherwise
+        """
+        logger.info("Checking Helius API health...")
+        
+        if not self.helius_client:
+            logger.warning("Helius client not initialized")
+            self.update_status("helius", False)
+            return False
+        
+        try:
+            # Use a known token for testing (Wrapped SOL)
+            sol_address = "So11111111111111111111111111111111111111112"
+            token_info = await self.helius_client.get_token_info(sol_address)
+            
+            if token_info and token_info.get("address") == sol_address:
+                logger.info(f"Helius API is healthy (retrieved SOL token info)")
+                self.update_status("helius", True)
+                return True
+            else:
+                logger.warning("Helius API returned incomplete data")
+                self.update_status("helius", False)
+                return False
+        except Exception as e:
+            logger.error(f"Error checking Helius API health: {e}")
+            self.update_status("helius", False)
+            return False
+    
     async def check_all_apis(self):
         """Check the health of all APIs"""
         logger.info("=== Starting API health check ===")
@@ -319,7 +365,8 @@ class ApiHealthChecker:
         await asyncio.gather(
             self.check_birdeye_health(),
             self.check_dexscreener_health(),
-            self.check_solscan_health()
+            self.check_solscan_health(),
+            self.check_helius_health()
         )
         
         # Log overall status
