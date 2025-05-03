@@ -173,32 +173,73 @@ class HeliusAPI:
         Returns:
             Token information or None if not found
         """
-        # First try using RPC getTokenSupply method (this is a standard Solana RPC method)
-        success, data = await self._make_rpc_request("getTokenSupply", [token_address])
+        # Start with a base info object
+        token_info = {
+            "address": token_address,
+            "found": False
+        }
         
-        if success and data:
-            return data
+        # Step 1: Get token supply (gives amount and decimals)
+        supply_success, supply_data = await self._make_rpc_request("getTokenSupply", [token_address])
         
-        # Fallback to getTokenLargestAccounts which has basic information
-        success, accounts_data = await self._make_rpc_request("getTokenLargestAccounts", [token_address])
+        if supply_success and supply_data:
+            # Extract supply from the response value
+            if "value" in supply_data and isinstance(supply_data["value"], dict):
+                token_info.update({
+                    "found": True,
+                    "decimals": supply_data["value"].get("decimals", 0),
+                    "supply": supply_data["value"].get("amount", "0"),
+                    "uiSupply": supply_data["value"].get("uiAmount", 0),
+                    "uiSupplyString": supply_data["value"].get("uiAmountString", "0")
+                })
+            else:
+                # Direct response structure
+                token_info.update({
+                    "found": True,
+                    "supply": supply_data.get("amount", "0"),
+                    "decimals": supply_data.get("decimals", 0)
+                })
         
-        if success and accounts_data:
-            # Construct minimal token info
-            return {
-                "address": token_address,
-                "accounts": accounts_data,
-                "supply": sum(account.get("amount", 0) for account in accounts_data)
-            }
+        # Step 2: Get token largest accounts for holder info
+        accounts_success, accounts_data = await self._make_rpc_request("getTokenLargestAccounts", [token_address])
+        
+        if accounts_success and accounts_data:
+            # Extract accounts from the response value
+            accounts_list = accounts_data.get("value", []) if isinstance(accounts_data, dict) else accounts_data
             
-        # Last resort fallback to getAccountInfo
-        success, account_info = await self._make_rpc_request("getAccountInfo", [token_address])
+            if isinstance(accounts_list, list) and len(accounts_list) > 0:
+                token_info["found"] = True
+                token_info["largestAccounts"] = accounts_list
+                token_info["holderCount"] = len(accounts_list)
         
-        if success and account_info:
-            return {
-                "address": token_address,
-                "accountInfo": account_info
-            }
+        # Step 3: Get account info for additional metadata
+        account_success, account_info = await self._make_rpc_request("getAccountInfo", [token_address, {"encoding": "jsonParsed"}])
+        
+        if account_success and account_info:
+            token_info["found"] = True
             
+            # Extract data from the response value if it exists
+            account_data = account_info.get("value", {}) if isinstance(account_info, dict) else account_info
+            
+            if account_data:
+                token_info["accountInfo"] = account_data
+                
+                # Try to extract token symbol and name if available
+                if isinstance(account_data, dict) and "data" in account_data:
+                    data = account_data["data"]
+                    if isinstance(data, dict) and "parsed" in data:
+                        parsed = data["parsed"]
+                        if isinstance(parsed, dict):
+                            if "info" in parsed:
+                                info = parsed["info"]
+                                if "symbol" in info:
+                                    token_info["symbol"] = info["symbol"]
+                                if "name" in info:
+                                    token_info["name"] = info["name"]
+        
+        # Only return if we found at least some information
+        if token_info["found"]:
+            return token_info
         return None
     
     async def get_account_tokens(self, wallet_address: str) -> List[Dict]:
@@ -291,57 +332,137 @@ class HeliusAPI:
             List of token holders
         """
         # Use getTokenLargestAccounts for holder information
-        success, accounts = await self._make_rpc_request("getTokenLargestAccounts", [token_address])
+        success, accounts_data = await self._make_rpc_request("getTokenLargestAccounts", [token_address])
         
-        if success and accounts and isinstance(accounts, list):
-            holders = []
-            total_supply = 0
+        if success and accounts_data:
+            # Extract accounts list from the response
+            # Could be either directly a list, or nested in a "value" field
+            accounts = []
             
-            # Calculate total supply from sum of all accounts
-            for account in accounts:
-                if 'uiAmount' in account:
-                    total_supply += float(account.get('uiAmount', 0))
+            if isinstance(accounts_data, dict) and "value" in accounts_data:
+                accounts = accounts_data.get("value", [])
+            elif isinstance(accounts_data, list):
+                accounts = accounts_data
             
-            # Create holder objects
-            for idx, account in enumerate(accounts[:limit]):
-                # Skip if we don't have owner info
-                if 'address' not in account:
-                    continue
+            if len(accounts) > 0:
+                holders = []
+                total_supply = 0
+                
+                # Calculate total supply from sum of all accounts
+                for account in accounts:
+                    # Handle both uiAmount (formatted) and amount (raw) fields
+                    if 'uiAmount' in account:
+                        total_supply += float(account.get('uiAmount', 0))
+                    elif 'amount' in account:
+                        # If we have decimals, adjust the amount
+                        decimals = account.get('decimals', 0)
+                        amount = float(account.get('amount', 0))
+                        if decimals > 0:
+                            amount = amount / (10 ** decimals)
+                        total_supply += amount
+                
+                # Create holder objects
+                for idx, account in enumerate(accounts[:limit]):
+                    # Skip if we don't have address info
+                    if 'address' not in account and 'pubkey' not in account:
+                        continue
                     
-                amount = float(account.get('uiAmount', 0))
-                percentage = (amount / total_supply * 100) if total_supply > 0 else 0
+                    # Get holder address (could be in address or pubkey field)
+                    holder_address = account.get('address', account.get('pubkey', ''))
+                    
+                    # Get amount (could be in uiAmount or amount field)
+                    amount = 0
+                    if 'uiAmount' in account:
+                        amount = float(account.get('uiAmount', 0))
+                    elif 'amount' in account:
+                        # If we have decimals, adjust the amount
+                        decimals = account.get('decimals', 0)
+                        raw_amount = float(account.get('amount', 0))
+                        if decimals > 0:
+                            amount = raw_amount / (10 ** decimals)
+                        else:
+                            amount = raw_amount
+                    
+                    # Calculate percentage
+                    percentage = (amount / total_supply * 100) if total_supply > 0 else 0
+                    
+                    holders.append({
+                        'owner': holder_address,
+                        'amount': amount,
+                        'percentage': percentage
+                    })
                 
-                holders.append({
-                    'owner': account.get('address', ''),
-                    'amount': amount,
-                    'percentage': percentage
-                })
-            
-            return holders
-            
-        # Fallback to parsing more account info using getAccountInfo
-        try:
-            success, account_data = await self._make_rpc_request("getAccountInfo", [token_address, {"encoding": "jsonParsed"}])
-        except Exception as e:
-            logger.warning(f"Error getting account info: {e}")
-            success, account_data = False, None
+                return holders
         
-        if success and account_data and isinstance(account_data, list):
-            holders = []
-            total_tokens = sum(account.get('amount', 0) for account in account_data)
+        # Fallback: Try to get token accounts using getTokenAccountsByOwner
+        # Note: This approach is less efficient but can work as fallback
+        try:
+            # Get token program accounts
+            success, program_accounts = await self._make_rpc_request(
+                "getProgramAccounts",
+                ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                 {"filters": [{"dataSize": 165}], 
+                  "encoding": "jsonParsed"}]
+            )
             
-            for account in account_data[:limit]:
-                amount = account.get('amount', 0)
-                percentage = (amount / total_tokens * 100) if total_tokens > 0 else 0
+            if success and program_accounts:
+                # Extract accounts that reference our token
+                token_accounts = []
                 
-                holders.append({
-                    'owner': account.get('pubkey', ''),
-                    'amount': amount,
-                    'percentage': percentage
-                })
+                # Filter accounts that reference this token
+                for account in program_accounts:
+                    if not isinstance(account, dict):
+                        continue
+                        
+                    account_data = account.get('account', {})
+                    if not isinstance(account_data, dict):
+                        continue
+                        
+                    data = account_data.get('data', {})
+                    if not isinstance(data, dict):
+                        continue
+                        
+                    parsed = data.get('parsed', {})
+                    if not isinstance(parsed, dict):
+                        continue
+                        
+                    info = parsed.get('info', {})
+                    if not isinstance(info, dict):
+                        continue
+                        
+                    # Check if this account references our token
+                    if info.get('mint') == token_address:
+                        token_accounts.append({
+                            'owner': info.get('owner', ''),
+                            'amount': float(info.get('tokenAmount', {}).get('amount', 0)),
+                            'decimals': info.get('tokenAmount', {}).get('decimals', 0),
+                            'uiAmount': float(info.get('tokenAmount', {}).get('uiAmount', 0))
+                        })
                 
-            return holders
-            
+                if token_accounts:
+                    # Sort by amount
+                    token_accounts.sort(key=lambda x: x.get('uiAmount', 0), reverse=True)
+                    
+                    # Calculate total supply
+                    total_supply = sum(account.get('uiAmount', 0) for account in token_accounts)
+                    
+                    # Calculate percentages and build holders list
+                    holders = []
+                    for account in token_accounts[:limit]:
+                        amount = account.get('uiAmount', 0)
+                        percentage = (amount / total_supply * 100) if total_supply > 0 else 0
+                        
+                        holders.append({
+                            'owner': account.get('owner', ''),
+                            'amount': amount,
+                            'percentage': percentage
+                        })
+                    
+                    return holders
+        except Exception as e:
+            logger.warning(f"Error in token accounts fallback: {e}")
+        
+        # If we still don't have holders, return empty list
         return []
     
     async def check_token_security(self, token_address: str) -> Dict:

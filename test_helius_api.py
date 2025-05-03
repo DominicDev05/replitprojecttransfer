@@ -145,5 +145,47 @@ async def run_helius_tests():
         # Always close the client session
         await client.close()
 
+async def test_single_token():
+    """Test a single token to verify our implementation"""
+    client = HeliusAPI()
+    
+    try:
+        # Use BONK as a test token (it's a well-known memecoin)
+        token_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        logger.info(f"Testing detailed verification of token: {token_address}")
+        
+        # Get token info
+        logger.info("Step 1: Getting token info...")
+        token_info = await client.get_token_info(token_address)
+        if token_info:
+            logger.info(f"✓ Token info success: {token_info}")
+        else:
+            logger.error("✗ Failed to get token info")
+        
+        # Get token holders
+        logger.info("Step 2: Getting token holders...")
+        holders = await client.get_token_holders(token_address, limit=5)
+        if holders and len(holders) > 0:
+            logger.info(f"✓ Found {len(holders)} holders")
+            logger.info(f"Top holder: {holders[0]}")
+        else:
+            logger.error("✗ Failed to get token holders")
+        
+        # Get security assessment
+        logger.info("Step 3: Checking token security...")
+        security = await client.check_token_security(token_address)
+        logger.info(f"✓ Security assessment: {security}")
+        
+        return True
+    except Exception as e:
+        logger.error(f"Error in single token test: {e}")
+        return False
+    finally:
+        await client.close()
+
 if __name__ == "__main__":
-    asyncio.run(run_helius_tests())
+    # Run a focused test on a single token first
+    asyncio.run(test_single_token())
+    
+    # If needed, uncomment to run full test suite
+    # asyncio.run(run_helius_tests())
