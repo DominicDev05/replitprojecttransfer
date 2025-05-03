@@ -48,6 +48,15 @@ async def main():
         
         logger.info(f"Discovered {len(new_tokens)} new tokens")
         
+        # Update the realtime counter for each discovered token
+        try:
+            from realtime_counter import increment_counter
+            for token in new_tokens:
+                increment_counter("discovered", token.get("address"), token.get("name"))
+            logger.info(f"Updated realtime counter with {len(new_tokens)} discovered tokens")
+        except ImportError:
+            logger.warning("Realtime counter module not available, skipping counter update")
+        
         # Save to dashboard data directory
         os.makedirs("data", exist_ok=True)
         with open("data/latest_discovered.json", "w") as f:

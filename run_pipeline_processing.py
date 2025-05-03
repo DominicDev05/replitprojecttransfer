@@ -74,6 +74,15 @@ async def process_pipeline():
         logger.info(f"Filter passed: {len(filtered_tokens)}/{len(tokens)} tokens")
         with open("data/latest_filtered.json", "w") as f:
             json.dump(filtered_tokens, f, indent=2)
+            
+        # Update the realtime counter for each filtered token
+        try:
+            from realtime_counter import increment_counter
+            for token in filtered_tokens:
+                increment_counter("filtered", token.get("address"), token.get("name"))
+            logger.info(f"Updated realtime counter with {len(filtered_tokens)} filtered tokens")
+        except ImportError:
+            logger.warning("Realtime counter module not available, skipping counter update")
         
         if not filtered_tokens:
             logger.warning("No tokens passed filtering")
@@ -97,6 +106,15 @@ async def process_pipeline():
         logger.info(f"Security verification passed: {len(security_verified)}/{len(filtered_tokens)} tokens")
         with open("data/latest_verified.json", "w") as f:
             json.dump(security_verified, f, indent=2)
+            
+        # Update the realtime counter for each security verified token
+        try:
+            from realtime_counter import increment_counter
+            for token in security_verified:
+                increment_counter("security_verified", token.get("address"), token.get("name"))
+            logger.info(f"Updated realtime counter with {len(security_verified)} security verified tokens")
+        except ImportError:
+            logger.warning("Realtime counter module not available, skipping counter update")
         
         if not security_verified:
             logger.warning("No tokens passed security verification")
@@ -122,6 +140,22 @@ async def process_pipeline():
         logger.info(f"Social verification passed: {len(social_verified)}/{len(security_verified)} tokens")
         with open("data/latest_social_verified.json", "w") as f:
             json.dump(social_verified, f, indent=2)
+            
+        # Update the realtime counter for each social verified token
+        try:
+            from realtime_counter import increment_counter
+            for token in social_verified:
+                increment_counter("social_verified", token.get("address"), token.get("name"))
+                
+                # If confidence score is high enough, generate a buy signal
+                confidence_score = token.get("confidence_score", 0)
+                if confidence_score >= 70:  # 70% threshold for buy signals
+                    increment_counter("buy_signal", token.get("address"), token.get("name"))
+                    logger.info(f"Generated buy signal for {token.get('name')} with confidence score {confidence_score}")
+                    
+            logger.info(f"Updated realtime counter with {len(social_verified)} social verified tokens")
+        except ImportError:
+            logger.warning("Realtime counter module not available, skipping counter update")
         
         # Load current discovery stats to preserve history
         existing_stats = {}
