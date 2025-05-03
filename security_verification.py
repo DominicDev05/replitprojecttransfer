@@ -2,7 +2,7 @@
 Security Verification Module
 
 This module provides functions for verifying Solana tokens for security risks
-using multiple data sources including Solscan API.
+using multiple data sources including Helius API (primary) and Solscan API (fallback).
 """
 
 # Add batch verification support for compatibility with pipeline processor
@@ -28,11 +28,18 @@ try:
 except ImportError:
     logger.warning("dotenv not installed, using environment variables as is")
 
-# Import our enhanced Solscan API client
+# Import our Helius API client (primary)
+try:
+    from helius_api import HeliusAPI
+except ImportError:
+    logger.error("helius_api.py not found. Please make sure it exists in the same directory.")
+    HeliusAPI = None
+
+# Import our enhanced Solscan API client (fallback)
 try:
     from solscan_api import SolscanClient
 except ImportError:
-    logger.error("solscan_api.py not found. Please make sure it exists in the same directory.")
+    logger.warning("solscan_api.py not found. Using Helius API only.")
     SolscanClient = None
 
 class SecurityVerifier:
@@ -42,7 +49,10 @@ class SecurityVerifier:
     
     def __init__(self):
         """Initialize the security verifier"""
-        # Initialize Solscan client with API key from environment
+        # Initialize Helius API client (primary)
+        self.helius_client = HeliusAPI() if HeliusAPI else None
+        
+        # Initialize Solscan client as fallback
         self.solscan_api_key = os.environ.get("SOLSCAN_API_KEY")
         self.solscan_client = SolscanClient(api_key=self.solscan_api_key) if SolscanClient else None
         
@@ -82,19 +92,49 @@ class SecurityVerifier:
             "error": None
         }
         
-        # Verify using Solscan
-        solscan_result = await self._verify_with_solscan(token_address)
-        if solscan_result:
-            result["data_sources"].append("solscan")
+        # Try Helius first (primary)
+        helius_result = await self._verify_with_helius(token_address)
+        if helius_result:
+            result["data_sources"].append("helius")
             
-            # Update verification status
-            result["is_verified"] = solscan_result.get("verified", False)
+            # Update verification fields from Helius data
+            result["is_verified"] = helius_result.get("is_verified", False)
+            result["security_score"] = helius_result.get("security_score", 0)
             
-            # If it's an NFT, mark it as higher risk for memecoin trading
-            if solscan_result.get("is_nft", False):
+            # Add token type warnings
+            token_type = helius_result.get("token_data", {}).get("tokenType", "")
+            if token_type == "NFT":
                 result["warnings"].append("Token appears to be an NFT, not a standard token")
-                result["security_score"] = max(10, result["security_score"])
                 result["risk_level"] = min(4, result["risk_level"])
+            
+            # Add holder distribution info
+            if helius_result.get("top_holder_percentage", 0) > 40:
+                result["warnings"].append(f"High concentration: Top holder owns {helius_result.get('top_holder_percentage', 0):.1f}% of supply")
+            
+            # If Helius verification succeeded, we have high-quality data
+            if not result["is_verified"] and helius_result.get("error") is None:
+                # Try Solscan as fallback only if Helius didn't verify
+                solscan_result = await self._verify_with_solscan(token_address)
+                if solscan_result:
+                    result["data_sources"].append("solscan")
+                    
+                    # Update verification status if Solscan verifies it
+                    if solscan_result.get("verified", False):
+                        result["is_verified"] = True
+        else:
+            # If Helius completely failed, use Solscan as fallback
+            solscan_result = await self._verify_with_solscan(token_address)
+            if solscan_result:
+                result["data_sources"].append("solscan")
+                
+                # Update verification status
+                result["is_verified"] = solscan_result.get("verified", False)
+                
+                # If it's an NFT, mark it as higher risk for memecoin trading
+                if solscan_result.get("is_nft", False):
+                    result["warnings"].append("Token appears to be an NFT, not a standard token")
+                    result["security_score"] = max(10, result["security_score"])
+                    result["risk_level"] = min(4, result["risk_level"])
         
         # Calculate final security score and risk level
         self._calculate_final_score(result)
@@ -106,9 +146,39 @@ class SecurityVerifier:
         logger.info(f"Security verification for {token_address}: Risk Level {result['risk_level']}, Score {result['security_score']}")
         return result
     
+    async def _verify_with_helius(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Verify token using Helius API
+        
+        Parameters:
+        - token_address: Solana token address
+        
+        Returns:
+        - Verification results or None if unavailable
+        """
+        if not self.helius_client:
+            logger.warning("Helius API client not available")
+            return None
+        
+        try:
+            # Get token security data from Helius
+            verification = await self.helius_client.check_token_security(token_address)
+            
+            if verification and not verification.get("error"):
+                logger.info(f"Successfully verified token {token_address} with Helius")
+                return verification
+            else:
+                error = verification.get("error") if verification else "Unknown error"
+                logger.warning(f"Failed to verify token {token_address} with Helius: {error}")
+                return None
+        
+        except Exception as e:
+            logger.error(f"Error verifying token with Helius: {str(e)}")
+            return None
+    
     async def _verify_with_solscan(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Verify token using Solscan API
+        Verify token using Solscan API (fallback)
         
         Parameters:
         - token_address: Solana token address
