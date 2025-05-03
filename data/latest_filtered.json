@@ -3,84 +3,21 @@
     "address": "6tsPM5Pop5QsbiJsSXQjkqEKZggVVyd6ft64nAfMpump",
     "name": "Hachiko the Akita Inu",
     "symbol": "HACHIKO",
-    "price": "0.000004493",
-    "price_change_24h": -96.2,
-    "liquidity": 7710.11,
-    "volume_24h": 2892220.34,
-    "fdv": 4493,
-    "market_cap": 4493000,
+    "price": "0.000003824",
+    "price_change_24h": -96.76,
+    "liquidity": 7101.36,
+    "volume_24h": 2892974.68,
+    "fdv": 3819,
+    "market_cap": 3819000,
     "created_at": 1746214301000,
     "dex_id": "pumpswap",
     "pair_address": "2rLZEDgsY8F3GmpfobRLAs6U1RNvUYK3KqvVbHmN4Q78",
     "source": "dexscreener-search",
     "memecoin_score": 10,
-    "age_hours": 6.016006736556689,
+    "age_hours": 14.77353507200877,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 3.361701965332031e-05
-    }
-  },
-  {
-    "address": "EHchdvwwmN2DomnYafEdgW8NiVCMaemG5sFoq4Fipump",
-    "name": "Doge on Sol",
-    "symbol": "Doge",
-    "price": "0.000003283",
-    "price_change_24h": -94.8,
-    "liquidity": 5987.92,
-    "volume_24h": 153794.8,
-    "fdv": 3284,
-    "market_cap": 3284000,
-    "created_at": 1746154275000,
-    "dex_id": "pumpswap",
-    "pair_address": "BouyyUbSYrAaCdMvCaNvR6Fdt1NmamY2pwJF6HfiFn9N",
-    "source": "dexscreener-search",
-    "memecoin_score": 13,
-    "age_hours": 22.689895634651183,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 1.8358230590820312e-05
-    }
-  },
-  {
-    "address": "2n8jmeagQ9kx6XFpdQSaifFBJb5epdCjVCYeDKNJpump",
-    "name": "IM GOING TO PRISON FOR THIS",
-    "symbol": "MEME",
-    "price": "0.000003237",
-    "price_change_24h": -96.31,
-    "liquidity": 6165.48,
-    "volume_24h": 874601.51,
-    "fdv": 3237,
-    "market_cap": 3237000,
-    "created_at": 1746146738000,
-    "dex_id": "pumpswap",
-    "pair_address": "AkvPrNjm9DCruRmr29uZB7LDmhcoQnf9HfNZnyYdQeXv",
-    "source": "dexscreener-search",
-    "memecoin_score": 10,
-    "age_hours": 24.78350675092803,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 3.5762786865234375e-06
-    }
-  },
-  {
-    "address": "RKoezExdU2X4UwhakfSPbsY1GDeUNssFfhmkEFsbonk",
-    "name": "MEMETECH",
-    "symbol": "MEME",
-    "price": "0.000003630",
-    "price_change_24h": -16.02,
-    "liquidity": 6246.48,
-    "volume_24h": 384.84,
-    "fdv": 3631,
-    "market_cap": 3631000,
-    "created_at": 1746066795000,
-    "dex_id": "raydium",
-    "pair_address": "ABg3jXLLbfjSpv6SAyX1Rsaj4MwJg6kpZZNAbV7JKBhC",
-    "source": "dexscreener-search",
-    "memecoin_score": 12,
-    "age_hours": 46.989895641009014,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 3.337860107421875e-06
+      "filtering": 1.0728836059570312e-05
     }
   }
 ]
