@@ -88,11 +88,13 @@ class ImprovedTokenDiscovery:
                 logger.error(f"Error loading history file: {str(e)}")
         
         # Load addresses from previous discovery files
+        # Load only a few discovery files to reduce history and find more new tokens
         try:
             discovery_files = [f for f in os.listdir(DISCOVERY_DIR) 
                             if f.startswith('discovered_tokens_') and f.endswith('.json')]
             
-            for file in discovery_files[-10:]:  # Load from the 10 most recent files to reduce token history
+            # Only load the 5 most recent files to significantly reduce token history
+            for file in discovery_files[-5:]:
                 file_path = os.path.join(DISCOVERY_DIR, file)
                 try:
                     with open(file_path, 'r') as f:
