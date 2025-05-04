@@ -92,7 +92,7 @@ class ImprovedTokenDiscovery:
             discovery_files = [f for f in os.listdir(DISCOVERY_DIR) 
                             if f.startswith('discovered_tokens_') and f.endswith('.json')]
             
-            for file in discovery_files[-20:]:  # Load from the 20 most recent files to ensure we don't rediscover tokens
+            for file in discovery_files[-10:]:  # Load from the 10 most recent files to reduce token history
                 file_path = os.path.join(DISCOVERY_DIR, file)
                 try:
                     with open(file_path, 'r') as f:
