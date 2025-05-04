@@ -123,7 +123,7 @@ class ImprovedTokenDiscovery:
         except Exception as e:
             logger.error(f"Error saving history file: {str(e)}")
     
-    async def discover_tokens(self, max_tokens: int = 30, force_refresh: bool = False) -> List[Dict[str, Any]]:
+    async def discover_tokens(self, max_tokens: int = 100, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """
         Discover new tokens, filtering out previously discovered ones
         
