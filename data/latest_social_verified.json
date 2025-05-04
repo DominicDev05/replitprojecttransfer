@@ -1,1 +1,94 @@
-[]
+[
+  {
+    "address": "FkT2JJHDLL5eyBeeX7RjFevXSP5UDwRkiMCusg3ypump",
+    "name": "Gorks Favourite Phrase",
+    "symbol": "URMOM",
+    "price": "0.002728",
+    "price_change_24h": 0,
+    "liquidity": 80913.44,
+    "volume_24h": 168353.06,
+    "fdv": 2728009,
+    "created_at": 1746295261000,
+    "dex_id": "meteora",
+    "pair_address": "AyZQ4rwS8osFmAMnsvuxcTjQnDRQotMqQQVqTxBogFLR",
+    "source": "dexscreener-search",
+    "memecoin_score": 5,
+    "market_cap": 2728009,
+    "age_hours": 15.564807606736819,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 1.2159347534179688e-05,
+      "social_verification": 0.5792531967163086
+    },
+    "social_details": {
+      "twitter": {
+        "tweet_count_24h": 500,
+        "unique_users": 300,
+        "viral_coefficient": 2.0,
+        "trending": true,
+        "sentiment_score": 0.2782,
+        "influential_mentions": 4,
+        "source": "dexscreener_proxy"
+      },
+      "telegram": {
+        "has_official_channel": true,
+        "channel_members": 500,
+        "active_members": 75,
+        "posts_24h": 30,
+        "growth_rate": 0.05,
+        "source": "minimal_assumption"
+      },
+      "social_score": 66
+    },
+    "social_status": "passed",
+    "social_score": 0,
+    "twitter_score": 0,
+    "telegram_score": 0
+  },
+  {
+    "address": "4EBWQUEHnuXtwi77qE1ZQ5U2FkMgEMaEBAdimLB1pump",
+    "name": "lockcoin",
+    "symbol": "lockcoin",
+    "price": "0.0001468",
+    "price_change_24h": 0,
+    "liquidity": 39231.87,
+    "volume_24h": 64554.94,
+    "fdv": 146868,
+    "created_at": 1746242111000,
+    "dex_id": "pumpswap",
+    "pair_address": "7QEQSB76qnBfJhhMMC2vode1gidv8axX1gRKKVmQUPng",
+    "source": "dexscreener-search",
+    "memecoin_score": 3,
+    "market_cap": 146868,
+    "age_hours": 30.328696498407258,
+    "filter_status": "passed",
+    "processing_time": {
+      "filtering": 6.198883056640625e-06,
+      "social_verification": 0.5792403221130371
+    },
+    "social_details": {
+      "twitter": {
+        "tweet_count_24h": 500,
+        "unique_users": 300,
+        "viral_coefficient": 1.53455494,
+        "trending": true,
+        "sentiment_score": 0.147,
+        "influential_mentions": 3,
+        "source": "dexscreener_proxy"
+      },
+      "telegram": {
+        "has_official_channel": true,
+        "channel_members": 5000,
+        "active_members": 750,
+        "posts_24h": 400,
+        "growth_rate": 0.15,
+        "source": "trading_metrics_proxy"
+      },
+      "social_score": 76
+    },
+    "social_status": "passed",
+    "social_score": 0,
+    "twitter_score": 0,
+    "telegram_score": 0
+  }
+]
