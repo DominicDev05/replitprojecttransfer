@@ -124,6 +124,33 @@ class ImprovedTokenDiscovery:
             "wojak", "giga", "frog", "meme", "sol", "tele", "froge"
         ]
         
+        # Continue with the rest of the method...
+        
+    async def discover_new_tokens(self, max_tokens: int = 30, force_refresh: bool = False) -> List[Dict[str, Any]]:
+        """
+        Alias for discover_tokens to maintain compatibility with continuous_pipeline.py
+        
+        Parameters:
+            max_tokens: Maximum number of new tokens to discover
+            force_refresh: Force refresh the token search cache to get newest tokens
+            
+        Returns:
+            List of newly discovered token data
+        """
+        return await self.discover_tokens(max_tokens, force_refresh)
+        # Use trending and meme-specific search terms to find new, high-potential tokens
+        # Prioritize trending terms first as they're more likely to find hot new tokens
+        trending_terms = [
+            "trending", "new", "launch", "presale", "hot", "100x", "moon", "gem",
+            "viral", "solana", "memecoin", "airdrop"
+        ]
+        
+        # Secondary meme-related terms to find specific meme tokens
+        meme_terms = [
+            "pepe", "doge", "shib", "cat", "elon", "inu", "chad", 
+            "wojak", "giga", "frog", "meme", "sol", "tele", "froge"
+        ]
+        
         # Shuffle terms to get different results each time
         random.shuffle(trending_terms)
         random.shuffle(meme_terms)
