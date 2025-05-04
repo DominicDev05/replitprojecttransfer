@@ -35,6 +35,79 @@ social_stats = {
     }
 }
 
+class SocialVerifier:
+    """
+    Class for verifying token social media presence and activity
+    """
+    
+    def __init__(self):
+        self.stats = {
+            "total_tokens": 0,
+            "passed_tokens": 0,
+            "rejected_tokens": 0,
+            "rejection_reasons": {
+                "low_social_score": 0,
+                "no_twitter_activity": 0,
+                "no_telegram_presence": 0,
+                "low_viral_coefficient": 0,
+                "api_error": 0,
+                "other": 0
+            }
+        }
+    
+    def reset_stats(self):
+        """Reset the social verification statistics"""
+        self.stats = {
+            "total_tokens": 0,
+            "passed_tokens": 0,
+            "rejected_tokens": 0,
+            "rejection_reasons": {
+                "low_social_score": 0,
+                "no_twitter_activity": 0,
+                "no_telegram_presence": 0,
+                "low_viral_coefficient": 0,
+                "api_error": 0,
+                "other": 0
+            }
+        }
+    
+    def get_stats(self):
+        """Get the current social verification statistics"""
+        return self.stats
+    
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Verify tokens based on social media presence and activity
+        
+        Parameters:
+        - tokens: List of token data from security verification
+        
+        Returns:
+        - List of tokens that pass social verification
+        """
+        global social_stats
+        reset_social_stats()
+        social_stats["total_tokens"] = len(tokens)
+        
+        passed_tokens = []
+        
+        for token in tokens:
+            # We'll use the existing verify_social_metrics function
+            is_verified = await verify_social_metrics(token)
+            
+            if is_verified:
+                passed_tokens.append(token)
+                token["social_verification_status"] = "passed"
+                social_stats["passed_tokens"] += 1
+            else:
+                token["social_verification_status"] = "rejected"
+                social_stats["rejected_tokens"] += 1
+                
+        # Update our class stats from global stats
+        self.stats = social_stats.copy()
+        
+        return passed_tokens
+
 # API Keys
 TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
 
