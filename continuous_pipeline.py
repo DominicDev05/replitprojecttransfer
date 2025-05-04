@@ -123,8 +123,15 @@ class RealTokenDiscoveryPipeline:
         try:
             # Use our real discovery module to find new tokens
             discovered_tokens = await self.discovery.discover_new_tokens(force_refresh=True)
-            new_count = len(discovered_tokens)
+            new_count = len(discovered_tokens) if discovered_tokens else 0
             
+            # Make sure stats structure is correct
+            if "discoveries" not in self.stats:
+                self.stats["discoveries"] = {
+                    "total": 0,
+                    "latest": 0
+                }
+                
             # Update stats
             self.stats["discoveries"]["total"] += new_count
             self.stats["discoveries"]["latest"] = new_count
@@ -139,7 +146,7 @@ class RealTokenDiscoveryPipeline:
                 # Keep a timestamped copy for backup
                 with open(backup_file, 'w') as f:
                     json.dump(discovered_tokens, f, indent=2)
-                logger.info(f"Saved {len(discovered_tokens)} discovered tokens to {TOKENS_FILE}")
+                logger.info(f"Saved {new_count} discovered tokens to {TOKENS_FILE}")
             except Exception as e:
                 logger.error(f"Error saving discovered tokens: {e}")
             
@@ -162,9 +169,36 @@ class RealTokenDiscoveryPipeline:
             with open(TOKENS_FILE, 'r') as f:
                 discovered_tokens = json.load(f)
             
+            # Make sure tokens is a list
+            if not isinstance(discovered_tokens, list):
+                logger.error(f"Invalid tokens data format: expected list, got {type(discovered_tokens)}")
+                return []
+                
+            # Check if the list is empty
+            if not discovered_tokens:
+                logger.warning("No tokens to filter")
+                return []
+                
             # Apply filtering
-            filtered_tokens = await self.token_filter.filter_tokens(discovered_tokens)
+            try:
+                filtered_tokens = await self.token_filter.filter_tokens(discovered_tokens)
+            except AttributeError:
+                logger.warning("TokenFilter instance has no filter_tokens method, using function directly")
+                from token_filter import filter_tokens
+                filtered_tokens = await filter_tokens(discovered_tokens)
+                
+            # Make sure filtered_tokens is a list
+            if filtered_tokens is None:
+                logger.warning("filter_tokens returned None, defaulting to empty list")
+                filtered_tokens = []
             
+            # Make sure stats structure is correct
+            if "filtered" not in self.stats:
+                self.stats["filtered"] = {
+                    "total_passed": 0,
+                    "pass_rate": 0
+                }
+                
             # Update stats
             if len(discovered_tokens) > 0:
                 pass_rate = round((len(filtered_tokens) / len(discovered_tokens)) * 100)
