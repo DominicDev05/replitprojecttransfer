@@ -51,9 +51,9 @@ SOCIAL_VERIFIED_FILE = os.path.join(DATA_DIR, "social_verified_tokens.json")
 HISTORY_FILE = os.path.join(DATA_DIR, "discovery_history.json")
 STATS_FILE = os.path.join(DATA_DIR, "pipeline_stats.json")
 PID_FILE = "continuous_pipeline.pid"
-DISCOVERY_INTERVAL = 60 * 30  # 30 minutes between discovery runs
-VERIFICATION_INTERVAL = 60 * 10  # 10 minutes between verification runs
-KEEP_ALIVE_INTERVAL = 60 * 5  # 5 minutes between keep-alive signals
+DISCOVERY_INTERVAL = 60 * 5  # 5 minutes between discovery runs
+VERIFICATION_INTERVAL = 60 * 3  # 3 minutes between verification runs
+KEEP_ALIVE_INTERVAL = 60 * 2  # 2 minutes between keep-alive signals
 
 # Ensure data directories exist
 os.makedirs(DATA_DIR, exist_ok=True)

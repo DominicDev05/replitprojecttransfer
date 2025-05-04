@@ -2,11 +2,12 @@
 """
 Token Filter Module
 
-This module provides functions to filter discovered tokens based on
+This module provides functions and a TokenFilter class to filter discovered tokens based on
 various criteria such as market cap, volume, liquidity, and age.
 """
 
 import logging
+import asyncio
 from typing import Dict, List, Any, Optional
 import time
 
@@ -29,6 +30,64 @@ filter_stats = {
         "other": 0
     }
 }
+
+class TokenFilter:
+    """
+    Class for filtering tokens based on various criteria like market cap,
+    volume, liquidity, and age.
+    """
+    def __init__(self):
+        self.stats = {
+            "total_tokens": 0,
+            "passed_tokens": 0,
+            "rejected_tokens": 0,
+            "rejection_reasons": {
+                "zero_market_cap": 0,
+                "market_cap_too_low": 0,
+                "market_cap_too_high": 0,
+                "volume_too_low": 0,
+                "liquidity_too_low": 0,
+                "age_too_high": 0,
+                "missing_data": 0,
+                "test_token": 0,  # Add test token reason
+                "other": 0
+            }
+        }
+    
+    def reset_stats(self):
+        """Reset the filter statistics"""
+        self.stats = {
+            "total_tokens": 0,
+            "passed_tokens": 0,
+            "rejected_tokens": 0,
+            "rejection_reasons": {
+                "zero_market_cap": 0,
+                "market_cap_too_low": 0,
+                "market_cap_too_high": 0,
+                "volume_too_low": 0,
+                "liquidity_too_low": 0,
+                "age_too_high": 0,
+                "missing_data": 0,
+                "test_token": 0,  # Add test token reason
+                "other": 0
+            }
+        }
+    
+    def get_stats(self):
+        """Get the current filter statistics"""
+        return self.stats
+    
+    async def filter_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Filter tokens based on specified criteria
+        
+        Parameters:
+        - tokens: List of token data from discovery
+        
+        Returns:
+        - List of tokens that pass all filters
+        """
+        return filter_tokens(tokens)  # Use the existing function
 
 def reset_filter_stats():
     """Reset the filter statistics"""
