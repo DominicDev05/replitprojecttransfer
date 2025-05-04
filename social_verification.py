@@ -103,17 +103,17 @@ class SocialVerifier:
             telegram_data = await check_telegram_presence(name, symbol)
             
             # Calculate final social score
-            social_score = calculate_social_score(twitter_data, telegram_data)
+            score = self._calculate_token_social_score(twitter_data, telegram_data)
             
             # Add social data to token
             token["social_data"] = {
                 "twitter": twitter_data,
                 "telegram": telegram_data,
-                "social_score": social_score
+                "social_score": score
             }
             
             # Determine if token passes verification (score > 50)
-            is_verified = social_score >= 50
+            is_verified = score >= 50
             
             if is_verified:
                 passed_tokens.append(token)
@@ -128,6 +128,81 @@ class SocialVerifier:
         self.stats = social_stats.copy()
         
         return passed_tokens
+        
+    def _calculate_token_social_score(self, twitter_data: Dict[str, Any], telegram_data: Dict[str, Any]) -> int:
+        """
+        Calculate a social score for a token based on Twitter and Telegram metrics
+        
+        Parameters:
+        - twitter_data: Twitter metrics
+        - telegram_data: Telegram metrics
+        
+        Returns:
+        - Social score (0-100)
+        """
+        # Base score starts at 0
+        score = 0
+        
+        # Twitter metrics contribute up to 70 points
+        tweet_count = twitter_data.get("tweet_count_24h", 0)
+        viral_coef = twitter_data.get("viral_coefficient", 0)
+        is_trending = twitter_data.get("trending", False)
+        
+        # Points for tweet volume (up to 30)
+        if tweet_count >= 100:
+            score += 30
+        elif tweet_count >= 50:
+            score += 20
+        elif tweet_count >= 20:
+            score += 10
+        else:
+            score += int(tweet_count / 5)  # 1 point per 5 tweets
+            
+        # Points for viral coefficient (up to 20)
+        viral_score = min(20, int(viral_coef * 25))
+        score += viral_score
+        
+        # Bonus for trending (10 points)
+        if is_trending:
+            score += 10
+            
+        # Points for influential mentions (up to 10)
+        influential = twitter_data.get("influential_mentions", 0)
+        inf_score = min(10, influential)
+        score += inf_score
+        
+        # Telegram metrics contribute up to 30 points
+        groups_count = telegram_data.get("groups_count", 0)
+        members_count = telegram_data.get("total_members", 0)
+        mentions_count = telegram_data.get("mentions_count", 0)
+        
+        # Points for number of groups (up to 10)
+        if groups_count >= 5:
+            score += 10
+        elif groups_count >= 3:
+            score += 6
+        elif groups_count >= 1:
+            score += 3
+            
+        # Points for total members (up to 15)
+        if members_count >= 10000:
+            score += 15
+        elif members_count >= 5000:
+            score += 10
+        elif members_count >= 1000:
+            score += 5
+        else:
+            score += int(members_count / 500)  # 1 point per 500 members
+            
+        # Points for mentions (up to 5)
+        if mentions_count >= 20:
+            score += 5
+        elif mentions_count >= 10:
+            score += 3
+        elif mentions_count >= 5:
+            score += 1
+        
+        return min(100, score)  # Cap at 100
 
 # API Keys
 TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")

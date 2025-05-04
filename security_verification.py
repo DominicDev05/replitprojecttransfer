@@ -58,12 +58,239 @@ class SecurityVerifier:
         
         # Cache for verification results
         self.verification_cache = {}
-        self.cache_expiry = {}
-        self.cache_ttl = 3600  # 1 hour cache
+        
+        # Statistics tracking
+        self.stats = {
+            "total_tokens": 0,
+            "passed_tokens": 0,
+            "rejected_tokens": 0,
+            "rejection_reasons": {
+                "high_risk_score": 0,
+                "high_holder_concentration": 0,
+                "suspicious_transactions": 0,
+                "token_minter_issues": 0,
+                "metadata_issues": 0,
+                "api_error": 0,
+                "other": 0
+            }
+        }
     
+    def reset_stats(self):
+        """Reset the security verification statistics"""
+        self.stats = {
+            "total_tokens": 0,
+            "passed_tokens": 0,
+            "rejected_tokens": 0,
+            "rejection_reasons": {
+                "high_risk_score": 0,
+                "high_holder_concentration": 0,
+                "suspicious_transactions": 0,
+                "token_minter_issues": 0,
+                "metadata_issues": 0,
+                "api_error": 0,
+                "other": 0
+            }
+        }
+    
+    def get_stats(self):
+        """Get the current security verification statistics"""
+        return self.stats
+        
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Verify a list of tokens for security risks
+        
+        Parameters:
+            tokens: List of token data dictionaries
+            
+        Returns:
+            List of tokens that passed security verification
+        """
+        self.reset_stats()
+        self.stats["total_tokens"] = len(tokens)
+        
+        passed_tokens = []
+        
+        for token in tokens:
+            token_address = token.get("address")
+            if not token_address:
+                logger.warning("Token missing address, skipping security verification")
+                self.stats["rejection_reasons"]["other"] += 1
+                self.stats["rejected_tokens"] += 1
+                continue
+                
+            # Check cache first to avoid duplicate API calls
+            if token_address in self.verification_cache:
+                cache_result = self.verification_cache[token_address]
+                cache_age = time.time() - cache_result.get("timestamp", 0)
+                
+                # Use cache if less than 30 minutes old
+                if cache_age < 1800:  # 30 minutes
+                    logger.info(f"Using cached security verification for {token_address}")
+                    
+                    if cache_result.get("passed", False):
+                        token.update(cache_result.get("data", {}))
+                        passed_tokens.append(token)
+                        self.stats["passed_tokens"] += 1
+                    else:
+                        self.stats["rejected_tokens"] += 1
+                        self.stats["rejection_reasons"][cache_result.get("reason", "other")] += 1
+                        
+                    continue
+            
+            # Perform security checks
+            try:
+                # Get token holder data and security info
+                security_info = await self._get_token_security_info(token_address)
+                
+                # Process security checks
+                is_secure, rejection_reason, security_data = self._evaluate_security(security_info)
+                
+                # Update token with security data
+                token.update(security_data)
+                
+                # Cache the result
+                self.verification_cache[token_address] = {
+                    "timestamp": time.time(),
+                    "passed": is_secure,
+                    "data": security_data,
+                    "reason": rejection_reason
+                }
+                
+                if is_secure:
+                    passed_tokens.append(token)
+                    self.stats["passed_tokens"] += 1
+                else:
+                    self.stats["rejected_tokens"] += 1
+                    self.stats["rejection_reasons"][rejection_reason] += 1
+                    
+            except Exception as e:
+                logger.error(f"Error in security verification for {token_address}: {str(e)}")
+                self.stats["rejected_tokens"] += 1
+                self.stats["rejection_reasons"]["api_error"] += 1
+                
+        return passed_tokens
+        
+    async def _get_token_security_info(self, token_address: str) -> Dict[str, Any]:
+        """
+        Get token security info using available APIs
+        
+        Parameters:
+            token_address: Token address
+            
+        Returns:
+            Dictionary with security information
+        """
+        # Try Helius API first (primary source)
+        if self.helius_client:
+            try:
+                helius_data = await self.helius_client.get_token_metadata(token_address)
+                holder_data = await self.helius_client.get_token_largest_holders(token_address)
+                
+                return {
+                    "metadata": helius_data,
+                    "holders": holder_data,
+                    "source": "helius"
+                }
+            except Exception as e:
+                logger.warning(f"Helius API error: {str(e)}")
+                # Fall back to Solscan
+        
+        # Try Solscan API as fallback
+        if self.solscan_client:
+            try:
+                token_info = await self.solscan_client.get_token_info(token_address)
+                holders_info = await self.solscan_client.get_token_holders(token_address)
+                
+                return {
+                    "metadata": token_info,
+                    "holders": holders_info,
+                    "source": "solscan"
+                }
+            except Exception as e:
+                logger.warning(f"Solscan API error: {str(e)}")
+        
+        # If all APIs fail, raise exception
+        raise Exception(f"Could not get security info for token {token_address}")
+        
+    def _evaluate_security(self, security_info: Dict[str, Any]) -> tuple:
+        """
+        Evaluate token security based on available data
+        
+        Parameters:
+            security_info: Security information from APIs
+            
+        Returns:
+            Tuple of (is_secure, rejection_reason, security_data)
+        """
+        # Extract data
+        metadata = security_info.get("metadata", {})
+        holders = security_info.get("holders", [])
+        
+        # Initialize security evaluation data
+        security_data = {
+            "security_score": 0,
+            "risk_level": 5,  # Default to high risk
+            "top_holder_percentage": 0,
+            "holder_count": 0,
+            "security_issues": [],
+            "security_verification_status": "rejected"
+        }
+        
+        # Check holders concentration (one of the most important checks)
+        top_holder_percentage = 0
+        if holders and len(holders) > 0:
+            # Get top holder percentage
+            if isinstance(holders[0], dict):
+                top_holder_percentage = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
+            elif isinstance(holders, dict):
+                # Handle different API response formats
+                holders_list = holders.get("data", [])
+                if holders_list and len(holders_list) > 0:
+                    top_holder_percentage = holders_list[0].get("percentage", 0) or holders_list[0].get("share", 0) or 0
+                    
+            security_data["top_holder_percentage"] = top_holder_percentage
+            security_data["holder_count"] = len(holders)
+            
+            # If top holder has more than 35%, flag as potentially insecure
+            if top_holder_percentage > 35:
+                security_data["security_issues"].append("High holder concentration")
+                return False, "high_holder_concentration", security_data
+        
+        # Calculate risk level (1-5, lower is better)
+        risk_level = 3  # Default to medium risk
+        
+        # Decrease risk for tokens with more holders and lower concentration
+        if security_data["holder_count"] > 100 and top_holder_percentage < 20:
+            risk_level -= 1
+            
+        if security_data["holder_count"] > 500 and top_holder_percentage < 10:
+            risk_level -= 1
+            
+        # Increase risk for high concentration
+        if top_holder_percentage > 25:
+            risk_level += 1
+            
+        # Adjust based on metadata
+        if metadata.get("frozen") or metadata.get("is_frozen"):
+            security_data["security_issues"].append("Token is frozen")
+            return False, "metadata_issues", security_data
+            
+        # Set final values
+        security_data["risk_level"] = max(1, min(5, risk_level))  # Ensure between 1-5
+        security_data["security_score"] = ((5 - security_data["risk_level"]) * 20) + 20  # 20-100 scale
+        
+        # Token passes if risk level is acceptable (1-3) and no critical issues
+        is_secure = security_data["risk_level"] <= 3 and len(security_data["security_issues"]) == 0
+        
+        if is_secure:
+            security_data["security_verification_status"] = "passed"
+            
+        return is_secure, "high_risk_score" if not is_secure else None, security_data
+        
     async def verify_token(self, token_address: str) -> Dict[str, Any]:
         """
-        Verify a token for security risks
+        Verify a token for security risks (single token method for compatibility)
         
         Parameters:
         - token_address: Solana token address
@@ -71,53 +298,20 @@ class SecurityVerifier:
         Returns:
         - Verification results
         """
-        # Special case for test tokens
-        if "TestTok" in token_address or token_address.startswith("Test"):
-            logger.info(f"Test token detected: {token_address}. Automatically passing security verification.")
-            result = {
+        token = {"address": token_address}
+        tokens = await self.verify_tokens([token])
+        if tokens and len(tokens) > 0:
+            return tokens[0]
+        else:
+            return {
                 "address": token_address,
-                "security_score": 95,  # High score
-                "risk_level": 1,       # Lowest risk
-                "is_verified": True,
-                "has_liquidity": True,
-                "has_audit": True,
-                "is_honeypot": False,
-                "is_pump_and_dump": False,
-                "warnings": [],
-                "data_sources": ["test_verification"],
-                "error": None,
-                "top_holder_percentage": 15.0,
-                "holder_count": 350,
-                "is_test_token": True
+                "security_score": 0,
+                "risk_level": 5,
+                "is_verified": False,
+                "security_verification_status": "rejected",
+                "security_issues": ["Failed verification"],
+                "error": "Token failed security verification"
             }
-            
-            # Cache the result
-            cache_key = f"security_{token_address}"
-            self.verification_cache[cache_key] = result
-            self.cache_expiry[cache_key] = time.time() + self.cache_ttl
-            
-            return result
-            
-        # Check cache first for non-test tokens
-        cache_key = f"security_{token_address}"
-        if cache_key in self.verification_cache and time.time() < self.cache_expiry.get(cache_key, 0):
-            logger.debug(f"Using cached security verification for {token_address}")
-            return self.verification_cache[cache_key]
-        
-        # Default result structure
-        result = {
-            "address": token_address,
-            "security_score": 0,  # 0-100 scale
-            "risk_level": 5,      # 1-5 scale (5 is highest risk)
-            "is_verified": False,
-            "has_liquidity": False,
-            "has_audit": False,
-            "is_honeypot": None,  # None = unknown
-            "is_pump_and_dump": None,
-            "warnings": [],
-            "data_sources": [],
-            "error": None
-        }
         
         # Try Helius first (primary)
         helius_result = await self._verify_with_helius(token_address)

@@ -23,11 +23,32 @@ logger = logging.getLogger("improved_discovery")
 
 # Import the enhanced DexScreener client
 try:
+    # First try direct import
     from enhanced_dexscreener_api import EnhancedDexScreenerClient
     HAVE_DEXSCREENER = True
 except ImportError:
-    logger.warning("Enhanced DexScreener API client not available")
-    HAVE_DEXSCREENER = False
+    # Try with full path if direct import fails
+    try:
+        from .enhanced_dexscreener_api import EnhancedDexScreenerClient
+        HAVE_DEXSCREENER = True
+    except ImportError:
+        # If both imports fail, define a simple mock class
+        logger.warning("Enhanced DexScreener API client not available, creating placeholder")
+        
+        class EnhancedDexScreenerClient:
+            """Placeholder DexScreener client"""
+            
+            async def get_trending_tokens(self, chain_id="solana"):
+                """Return empty list for trending tokens"""
+                logger.warning("Using placeholder DexScreener client, no real data available")
+                return []
+                
+            async def search_tokens(self, search_term, chain_id="solana", force_refresh=False):
+                """Return empty list for token search"""
+                logger.warning("Using placeholder DexScreener client, no real data available")
+                return []
+        
+        HAVE_DEXSCREENER = True
 
 # Constants
 HISTORY_FILE = 'data/discovery_history.json'
@@ -124,7 +145,193 @@ class ImprovedTokenDiscovery:
             "wojak", "giga", "frog", "meme", "sol", "tele", "froge"
         ]
         
-        # Continue with the rest of the method...
+        # Shuffle terms to get different results each time
+        random.shuffle(trending_terms)
+        random.shuffle(meme_terms)
+        
+        # Combine terms, prioritizing trending ones first
+        search_terms = trending_terms[:5] + meme_terms[:5]
+        
+        # Always use force refresh to get latest data
+        # This helps us find truly new tokens instead of cached results
+        force_refresh = True
+        logger.info("Using force refresh to get latest token data")
+        
+        # Keep track of new tokens discovered in this run
+        newly_discovered_tokens = []
+        newly_discovered_addresses = set()
+        
+        # Try DexScreener trending API first (most reliable for newest tokens)
+        try:
+            logger.info("Checking DexScreener trending tokens first")
+            if self.dexscreener:
+                trending_tokens = await self.dexscreener.get_trending_tokens("solana")
+                if trending_tokens and len(trending_tokens) > 0:
+                    logger.info(f"Found {len(trending_tokens)} trending tokens")
+                    
+                    # Process trending tokens, prioritizing newer tokens first
+                    sorted_trending = sorted(
+                        trending_tokens,
+                        key=lambda t: t.get('created_at', 0) or t.get('pairCreatedAt', 0) or 0,
+                        reverse=True  # Newest first
+                    )
+                    
+                    # Process trending tokens
+                    for token in sorted_trending:
+                        # Skip if already discovered in current run
+                        address = token.get('address')
+                        if not address or address in newly_discovered_addresses:
+                            continue
+                        
+                        # Skip if previously discovered in past runs
+                        if address in self.known_token_addresses:
+                            continue
+                            
+                        # Extract creation time to check age
+                        created_at = token.get('created_at') or token.get('pairCreatedAt', 0)
+                        age_hours = 999  # Default to old
+                        if created_at:
+                            try:
+                                if isinstance(created_at, str):
+                                    created_time = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+                                else:
+                                    created_time = datetime.fromtimestamp(created_at / 1000)
+                                    
+                                age_hours = (datetime.now() - created_time).total_seconds() / 3600
+                            except:
+                                pass
+                                
+                        # Skip tokens older than 72 hours
+                        if age_hours > 72:
+                            continue
+                            
+                        # Get market cap
+                        market_cap = token.get('fdv') or token.get('marketCap', 0)
+                        if isinstance(market_cap, str):
+                            try:
+                                market_cap = float(market_cap.replace('$', '').replace(',', ''))
+                            except:
+                                market_cap = 0
+                                
+                        # Filter for market cap between 70k and 11m
+                        if not (70000 <= market_cap <= 11000000):
+                            continue
+                            
+                        # We found a matching token
+                        token_data = self._standardize_token_data(token)
+                        
+                        # Add to discovered tokens
+                        newly_discovered_tokens.append(token_data)
+                        newly_discovered_addresses.add(address)
+                        
+                        if len(newly_discovered_tokens) >= max_tokens:
+                            break
+        except Exception as e:
+            logger.error(f"Error getting trending tokens: {e}")
+        
+        # For each search term, try to find new tokens if we still need more
+        for term in search_terms:
+            if not self.dexscreener:
+                logger.error("DexScreener client not available")
+                break
+                
+            if len(newly_discovered_tokens) >= max_tokens:
+                logger.info(f"Reached max_tokens limit ({max_tokens}), stopping search")
+                break
+            
+            logger.info(f"Searching for '{term}' tokens")
+            
+            try:
+                # Use force_refresh to get most recent tokens from the API
+                search_tokens = await self.dexscreener.search_tokens(term, chain_id="solana", force_refresh=True)
+                if not search_tokens:
+                    logger.warning(f"No tokens found for search term '{term}'")
+                    continue
+                
+                logger.info(f"Found {len(search_tokens)} tokens for term '{term}'")
+                
+                # Process tokens, prioritizing newer tokens first 
+                # Sort tokens by creation time (newest first)
+                sorted_tokens = sorted(
+                    search_tokens, 
+                    key=lambda t: t.get('created_at', 0) or t.get('pairCreatedAt', 0) or 0,
+                    reverse=True
+                )
+                
+                # Process tokens, adding only new ones
+                for token in sorted_tokens:
+                    # Skip if already discovered in current run
+                    address = token.get('address')
+                    if not address or address in newly_discovered_addresses:
+                        continue
+                    
+                    # Skip if previously discovered in past runs
+                    if address in self.known_token_addresses:
+                        continue
+                        
+                    # Extract creation time to check age
+                    created_at = token.get('created_at') or token.get('pairCreatedAt', 0)
+                    age_hours = 999  # Default to old
+                    if created_at:
+                        try:
+                            if isinstance(created_at, str):
+                                created_time = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+                            else:
+                                created_time = datetime.fromtimestamp(created_at / 1000)
+                                
+                            age_hours = (datetime.now() - created_time).total_seconds() / 3600
+                        except:
+                            pass
+                            
+                    # Skip tokens older than 72 hours
+                    if age_hours > 72:
+                        continue
+                        
+                    # Get market cap
+                    market_cap = token.get('fdv') or token.get('marketCap', 0)
+                    if isinstance(market_cap, str):
+                        try:
+                            market_cap = float(market_cap.replace('$', '').replace(',', ''))
+                        except:
+                            market_cap = 0
+                            
+                    # Filter for market cap between 70k and 11m
+                    if not (70000 <= market_cap <= 11000000):
+                        continue
+                    
+                    # We found a new matching token
+                    # Standardize token format
+                    token_data = self._standardize_token_data(token)
+                    
+                    # Add to discovered tokens
+                    newly_discovered_tokens.append(token_data)
+                    newly_discovered_addresses.add(address)
+                    
+                    if len(newly_discovered_tokens) >= max_tokens:
+                        break
+                
+                # If we found enough tokens, stop searching
+                if len(newly_discovered_tokens) >= max_tokens:
+                    logger.info(f"Found enough tokens ({len(newly_discovered_tokens)}), stopping search")
+                    break
+                    
+                # Add a shorter delay between search terms
+                await asyncio.sleep(0.5)
+                
+            except Exception as e:
+                logger.error(f"Error searching for '{term}' tokens: {e}")
+                # Continue with next term on error
+        
+        logger.info(f"Discovered {len(newly_discovered_tokens)} new tokens")
+        
+        # Save the new discoveries to our known tokens list
+        self.known_token_addresses.update(newly_discovered_addresses)
+        self._save_known_tokens()
+        
+        # Save to timestamped file
+        self._save_new_discoveries(newly_discovered_tokens)
+        
+        return newly_discovered_tokens
         
     async def discover_new_tokens(self, max_tokens: int = 30, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """
