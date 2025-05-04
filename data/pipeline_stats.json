@@ -24,5 +24,10 @@
   "run_count": 11,
   "start_time": 1745026794.921819,
   "last_updated": 1745352802.4168532,
-  "uptime_seconds": 326007.49503445625
+  "uptime_seconds": 326007.49503445625,
+  "discoveries": {
+    "total": 0,
+    "latest": 0
+  },
+  "timestamp": 1746353453
 }
