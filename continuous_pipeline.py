@@ -157,7 +157,7 @@ class RealTokenDiscoveryPipeline:
             return []
     
     async def run_filtering(self) -> List[Dict[str, Any]]:
-        """Run the token filtering process"""
+        """Run the token filtering process (no longer async, but keeping interface for consistency)"""
         logger.info("Starting token filtering...")
         
         try:
@@ -181,11 +181,12 @@ class RealTokenDiscoveryPipeline:
                 
             # Apply filtering
             try:
-                filtered_tokens = await self.token_filter.filter_tokens(discovered_tokens)
+                # This is now a synchronous method
+                filtered_tokens = self.token_filter.filter_tokens(discovered_tokens)
             except AttributeError:
                 logger.warning("TokenFilter instance has no filter_tokens method, using function directly")
                 from token_filter import filter_tokens as filter_tokens_func
-                # Get the standard synchronous function
+                # Call the synchronous filter function directly
                 filtered_tokens = filter_tokens_func(discovered_tokens)
                 
             # Make sure filtered_tokens is a list

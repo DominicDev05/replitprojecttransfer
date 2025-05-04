@@ -77,7 +77,7 @@ class TokenFilter:
         """Get the current filter statistics"""
         return self.stats
     
-    async def filter_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def filter_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
         Filter tokens based on specified criteria
         
@@ -87,7 +87,22 @@ class TokenFilter:
         Returns:
         - List of tokens that pass all filters
         """
-        return filter_tokens(tokens)  # Use the existing function
+        # Reset instance-specific stats before filtering
+        self.stats["total_tokens"] = len(tokens)
+        self.stats["passed_tokens"] = 0
+        self.stats["rejected_tokens"] = 0
+        for reason in self.stats["rejection_reasons"]:
+            self.stats["rejection_reasons"][reason] = 0
+            
+        # Call the global filter function but track stats in both places
+        filtered_tokens = filter_tokens(tokens)
+        
+        # Update instance stats from global stats for consistency
+        self.stats["passed_tokens"] = filter_stats["passed_tokens"]
+        self.stats["rejected_tokens"] = filter_stats["rejected_tokens"]
+        self.stats["rejection_reasons"] = filter_stats["rejection_reasons"].copy()
+        
+        return filtered_tokens
 
 def reset_filter_stats():
     """Reset the filter statistics"""
