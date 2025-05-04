@@ -673,9 +673,9 @@ async def check_telegram_presence(token_name: str, token_symbol: str) -> Dict[st
             "error": str(e)
         }
 
-async def calculate_social_score(twitter_data: Dict[str, Any], telegram_data: Dict[str, Any]) -> int:
+async def calculate_async_social_score(twitter_data: Dict[str, Any], telegram_data: Dict[str, Any]) -> int:
     """
-    Calculate a social score based on Twitter and Telegram metrics
+    Async wrapper for calculating social score based on Twitter and Telegram metrics
     
     Parameters:
     - twitter_data: Twitter activity data
@@ -684,72 +684,8 @@ async def calculate_social_score(twitter_data: Dict[str, Any], telegram_data: Di
     Returns:
     - Social score (0-100)
     """
-    score = 0
-    
-    # Twitter component (60% of total score)
-    if "error" not in twitter_data:
-        # Tweet volume (up to 25 points)
-        tweet_count = twitter_data.get("tweet_count_24h", 0)
-        if tweet_count > 200:
-            score += 25
-        elif tweet_count > 100:
-            score += 20
-        elif tweet_count > 50:
-            score += 15
-        elif tweet_count > 20:
-            score += 10
-        elif tweet_count > 5:
-            score += 5
-        
-        # Viral coefficient (up to 15 points)
-        viral = twitter_data.get("viral_coefficient", 0)
-        if viral > 1.5:
-            score += 15
-        elif viral > 1.0:
-            score += 10
-        elif viral > 0.5:
-            score += 5
-        
-        # Influential mentions (up to 10 points)
-        influential = twitter_data.get("influential_mentions", 0)
-        score += min(10, influential * 2)
-        
-        # Sentiment (up to 10 points)
-        sentiment = twitter_data.get("sentiment_score", 0)
-        sentiment_points = (sentiment + 1) * 5  # Convert -1 to 1 range to 0-10
-        score += max(0, min(10, sentiment_points))
-    
-    # Telegram component (40% of total score)
-    if "error" not in telegram_data:
-        # Channel existence and size (up to 20 points)
-        if telegram_data.get("has_official_channel", False):
-            members = telegram_data.get("channel_members", 0)
-            if members > 10000:
-                score += 20
-            elif members > 5000:
-                score += 15
-            elif members > 1000:
-                score += 10
-            elif members > 100:
-                score += 5
-        
-        # Activity (up to 10 points)
-        posts = telegram_data.get("posts_24h", 0)
-        if posts > 100:
-            score += 10
-        elif posts > 50:
-            score += 7
-        elif posts > 20:
-            score += 5
-        elif posts > 5:
-            score += 2
-        
-        # Growth (up to 10 points)
-        growth = telegram_data.get("growth_rate", 0)
-        growth_points = growth * 33.3  # Convert 0-0.3 range to 0-10
-        score += max(0, min(10, growth_points))
-    
-    return int(score)
+    # Call the synchronous implementation to avoid code duplication
+    return calculate_social_score(twitter_data, telegram_data)
 
 async def verify_token_social(token: Dict[str, Any], min_social_score: int = 50) -> Dict[str, Any]:
     """
@@ -804,7 +740,7 @@ async def verify_token_social(token: Dict[str, Any], min_social_score: int = 50)
     twitter_data, telegram_data = await asyncio.gather(twitter_task, telegram_task)
     
     # Calculate social score
-    social_score = await calculate_social_score(twitter_data, telegram_data)
+    social_score = await calculate_async_social_score(twitter_data, telegram_data)
     
     # Store social data in token
     token["social_details"] = {
