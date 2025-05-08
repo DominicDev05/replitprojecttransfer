@@ -1,0 +1,16 @@
+{
+  "helius_tokens": [
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "name": "Bonk"
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "",
+      "name": ""
+    }
+  ],
+  "jupiter_tokens": [],
+  "timestamp": 47699.029842648
+}

@@ -390,10 +390,10 @@ class AlternativeDataSources:
             timeout = ClientTimeout(total=15)
             logger.info(f"Fetching token metadata from Jupiter: {url}")
             
-            async with session.get(url, headers=headers, timeout=timeout) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    try:
+            try:
+                async with session.get(url, headers=headers, timeout=timeout) as response:
+                    if response.status == 200:
+                        data = await response.json()
                         # First check if we have a Jupiter token list
                         if isinstance(data, list) and len(data) > 0:
                             logger.info(f"Found {len(data)} tokens on Jupiter")
@@ -442,59 +442,63 @@ class AlternativeDataSources:
                             logger.info(f"Processed {tokens_processed} out of {len(data)} tokens from Jupiter")
                             logger.info(f"Found {len(processed_tokens)} valid tokens with mint and symbol")
                         
-                        # Important: Make sure processed_tokens is not empty
-                        if processed_tokens:
-                            # First try to get tokens with high potential
-                            high_potential_tokens = []
-                            for token in processed_tokens[:5000]:  # Limit the search to first 5000 tokens
-                                # Check for tokens that have the right fields
-                                if 'symbol' in token and 'name' in token:
-                                    # Extract name and symbol
-                                    name = str(token.get('name', '')).lower()
-                                    symbol = str(token.get('symbol', '')).lower()
-                                    
-                                    # Include by name/symbol content
-                                    for meme_term in ['meme', 'doge', 'shib', 'inu', 'pepe', 'cat', 'dog', 'frog', 'wojak',
-                                                    'elon', 'moon', 'pump', 'chad', 'based', 'rare', 'ai', 'coin']:
-                                        if meme_term in name or meme_term in symbol:
-                                            high_potential_tokens.append(token)
+                            # Important: Make sure processed_tokens is not empty
+                            if processed_tokens:
+                                # First try to get tokens with high potential
+                                high_potential_tokens = []
+                                for token in processed_tokens[:5000]:  # Limit the search to first 5000 tokens
+                                    # Check for tokens that have the right fields
+                                    if 'symbol' in token and 'name' in token:
+                                        # Extract name and symbol
+                                        name = str(token.get('name', '')).lower()
+                                        symbol = str(token.get('symbol', '')).lower()
+                                        
+                                        # Include by name/symbol content
+                                        for meme_term in ['meme', 'doge', 'shib', 'inu', 'pepe', 'cat', 'dog', 'frog', 'wojak',
+                                                        'elon', 'moon', 'pump', 'chad', 'based', 'rare', 'ai', 'coin']:
+                                            if meme_term in name or meme_term in symbol:
+                                                high_potential_tokens.append(token)
+                                                break
+                                
+                                # If we found high potential tokens, return them
+                                if high_potential_tokens:
+                                    logger.info(f"Filtered to {len(high_potential_tokens)} potential meme tokens on Jupiter")
+                                    return high_potential_tokens
+                                
+                                # Otherwise return a sample of all tokens
+                                # Since we have a huge list, just return the first 50 tokens that have a symbol
+                                sample_tokens = []
+                                for token in processed_tokens:
+                                    if 'symbol' in token and token.get('symbol'):
+                                        sample_tokens.append(token)
+                                        if len(sample_tokens) >= 50:
                                             break
-                            
-                            # If we found high potential tokens, return them
-                            if high_potential_tokens:
-                                logger.info(f"Filtered to {len(high_potential_tokens)} potential meme tokens on Jupiter")
-                                return high_potential_tokens
-                            
-                            # Otherwise return a sample of all tokens
-                            # Since we have a huge list, just return the first 50 tokens that have a symbol
-                            sample_tokens = []
-                            for token in processed_tokens:
-                                if 'symbol' in token and token.get('symbol'):
-                                    sample_tokens.append(token)
-                                    if len(sample_tokens) >= 50:
-                                        break
-                            
-                            if sample_tokens:
-                                logger.info(f"Selected {len(sample_tokens)} sample tokens from Jupiter")
+                                
+                                if sample_tokens:
+                                    logger.info(f"Selected {len(sample_tokens)} sample tokens from Jupiter")
+                                    return sample_tokens
+                                
+                                # If we still couldn't get tokens with symbols, just take the first 50
+                                sample_tokens = processed_tokens[:50]
+                                logger.info(f"Using first {len(sample_tokens)} tokens from Jupiter")
                                 return sample_tokens
-                            
-                            # If we still couldn't get tokens with symbols, just take the first 50
-                            sample_tokens = processed_tokens[:50]
-                            logger.info(f"Using first {len(sample_tokens)} tokens from Jupiter")
-                            return sample_tokens
+                            else:
+                                logger.warning("No tokens found to process from Jupiter")
+                                return []
                         else:
-                            logger.warning("No tokens found to process from Jupiter")
-                            
-                        return []
+                            logger.warning("Jupiter response invalid or empty")
+                            return []
                     else:
-                        logger.warning("Jupiter response invalid or empty")
-                else:
-                    logger.error(f"Jupiter API request failed with status {response.status}")
-                    try:
-                        error_text = await response.text()
-                        logger.debug(f"Jupiter error response: {error_text[:200]}")
-                    except:
-                        pass
+                        logger.error(f"Jupiter API request failed with status {response.status}")
+                        try:
+                            error_text = await response.text()
+                            logger.debug(f"Jupiter error response: {error_text[:200]}")
+                        except:
+                            pass
+                        return []
+            except Exception as e:
+                logger.error(f"Error in Jupiter API request: {str(e)}")
+                return []
         except Exception as e:
             logger.error(f"Error fetching from Jupiter: {str(e)}")
         

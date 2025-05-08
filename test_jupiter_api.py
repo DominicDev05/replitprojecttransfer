@@ -1,185 +1,115 @@
 """
-Test Jupiter API
+Test Jupiter API Structure
 
-This script tests connectivity to the Jupiter API for Solana token data.
-Jupiter is a major Solana DEX aggregator, which can be a good alternative 
-source for token discovery.
+This script tests the Jupiter API response structure to understand token formatting.
 """
-
+import os
 import json
 import asyncio
-import aiohttp
 import logging
-from datetime import datetime
+import aiohttp
+from aiohttp import ClientTimeout
+from typing import List, Dict, Any, Optional
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
 )
 logger = logging.getLogger('test_jupiter_api')
 
-# Jupiter API endpoints
-JUPITER_BASE_URL = 'https://price.jup.ag'
-JUPITER_V6_URL = 'https://quote-api.jup.ag/v6'
+# Jupiter API endpoint
+JUPITER_API_URL = "https://quote-api.jup.ag/v6/tokens"
 
-async def test_token_list():
-    """Test the Jupiter token list API"""
-    endpoint = '/v4/tokens'
-    url = f"{JUPITER_BASE_URL}{endpoint}"
-    
-    logger.info(f"Testing Jupiter token list API: {url}")
-    
+async def fetch_jupiter_tokens():
+    """Fetch tokens directly from Jupiter API and examine structure"""
+    session = None
     try:
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
-                status = response.status
-                logger.info(f"Response status: {status}")
-                
-                if status == 200:
-                    data = await response.json()
-                    token_count = len(data.get('tokens', []))
-                    logger.info(f"SUCCESS! Retrieved {token_count} tokens")
+        # Initialize a session
+        session = aiohttp.ClientSession()
+        timeout = ClientTimeout(total=15)
+        
+        logger.info(f"Fetching token metadata from Jupiter: {JUPITER_API_URL}")
+        
+        async with session.get(JUPITER_API_URL, timeout=timeout) as response:
+            if response.status == 200:
+                data = await response.json()
+                if isinstance(data, list):
+                    logger.info(f"Found {len(data)} tokens in Jupiter response")
                     
-                    # Print a few example tokens
-                    for token in data.get('tokens', [])[:3]:
-                        logger.info(f"Token: {token.get('symbol')} ({token.get('name')}) - {token.get('address')}")
-                    
-                    return True
+                    # Check the first few tokens to understand structure
+                    if len(data) > 0:
+                        logger.info("Sample token structure:")
+                        for i in range(min(5, len(data))):
+                            logger.info(f"Token {i+1}: {json.dumps(data[i])}")
+                            
+                        # Count tokens with 'symbol'
+                        tokens_with_symbol = 0
+                        tokens_with_address = 0
+                        tokens_with_name = 0
+                        
+                        for token in data[:1000]:  # Check first 1000
+                            if isinstance(token, dict):
+                                if 'symbol' in token and token['symbol']:
+                                    tokens_with_symbol += 1
+                                if 'address' in token:
+                                    tokens_with_address += 1
+                                if 'name' in token and token['name']:
+                                    tokens_with_name += 1
+                        
+                        logger.info(f"Out of first 1000 tokens:")
+                        logger.info(f"- With symbol: {tokens_with_symbol}")
+                        logger.info(f"- With address: {tokens_with_address}")
+                        logger.info(f"- With name: {tokens_with_name}")
+                        
+                        # Get popular token samples
+                        logger.info("Searching for popular tokens...")
+                        popular_mints = [
+                            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+                            "So11111111111111111111111111111111111111112",   # SOL (Wrapped)
+                            "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
+                        ]
+                        
+                        found_popular = []
+                        for token in data:
+                            if isinstance(token, dict) and 'address' in token:
+                                if token['address'] in popular_mints:
+                                    found_popular.append(token)
+                                    
+                        logger.info(f"Found {len(found_popular)}/{len(popular_mints)} popular tokens")
+                        for token in found_popular:
+                            logger.info(f"Popular token: {json.dumps(token)}")
+                        
+                        return data
                 else:
-                    text = await response.text()
-                    logger.error(f"API error: {status} - {text[:500]}")
-                    return False
-    except Exception as e:
-        logger.error(f"Error testing Jupiter token list: {e}")
-        return False
-
-async def test_price_api():
-    """Test the Jupiter price API"""
-    # SOL address
-    sol_address = 'So11111111111111111111111111111111111111112'
-    # USDC address
-    usdc_address = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
-    
-    endpoint = f'/price?id={sol_address}&vsToken={usdc_address}'
-    url = f"{JUPITER_BASE_URL}{endpoint}"
-    
-    logger.info(f"Testing Jupiter price API: {url}")
-    
-    try:
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
-                status = response.status
-                logger.info(f"Response status: {status}")
+                    logger.error(f"Unexpected response format - not a list: {type(data)}")
+            else:
+                logger.error(f"API request failed with status: {response.status}")
+                error_text = await response.text()
+                logger.error(f"Error response: {error_text[:200]}")
                 
-                if status == 200:
-                    data = await response.json()
-                    logger.info(f"SUCCESS! SOL price: {data}")
-                    return True
-                else:
-                    text = await response.text()
-                    logger.error(f"API error: {status} - {text[:500]}")
-                    return False
+        return None
     except Exception as e:
-        logger.error(f"Error testing Jupiter price API: {e}")
-        return False
-
-async def test_swap_quote():
-    """Test the Jupiter swap quote API"""
-    # Example quote request for SOL to USDC
-    sol_address = 'So11111111111111111111111111111111111111112'
-    usdc_address = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
-    
-    endpoint = '/quote'
-    url = f"{JUPITER_V6_URL}{endpoint}"
-    
-    params = {
-        "inputMint": sol_address,
-        "outputMint": usdc_address,
-        "amount": "100000000",  # 0.1 SOL (lamports)
-        "slippageBps": 50,
-    }
-    
-    logger.info(f"Testing Jupiter swap quote API: {url}")
-    
-    try:
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, params=params) as response:
-                status = response.status
-                logger.info(f"Response status: {status}")
-                
-                if status == 200:
-                    data = await response.json()
-                    logger.info(f"SUCCESS! Swap quote received")
-                    logger.info(f"Input amount: {data.get('inputAmount')}")
-                    logger.info(f"Output amount: {data.get('outputAmount')}")
-                    logger.info(f"Price impact: {data.get('priceImpactPct')}%")
-                    return True
-                else:
-                    text = await response.text()
-                    logger.error(f"API error: {status} - {text[:500]}")
-                    return False
-    except Exception as e:
-        logger.error(f"Error testing Jupiter swap quote API: {e}")
-        return False
-
-async def test_market_data():
-    """Test retrieving market data from Jupiter"""
-    # Test a known market pair (SOL-USDC)
-    endpoint = '/v4/market-depth'
-    url = f"{JUPITER_BASE_URL}{endpoint}"
-    
-    params = {
-        "ids": "So11111111111111111111111111111111111111112-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-    }
-    
-    logger.info(f"Testing Jupiter market depth API: {url}")
-    
-    try:
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, params=params) as response:
-                status = response.status
-                logger.info(f"Response status: {status}")
-                
-                if status == 200:
-                    data = await response.json()
-                    logger.info(f"SUCCESS! Market depth data received")
-                    return True
-                else:
-                    text = await response.text()
-                    logger.error(f"API error: {status} - {text[:500]}")
-                    return False
-    except Exception as e:
-        logger.error(f"Error testing Jupiter market depth API: {e}")
-        return False
+        logger.error(f"Error fetching Jupiter tokens: {str(e)}")
+        return None
+    finally:
+        if session:
+            await session.close()
 
 async def main():
-    """Run all Jupiter API tests"""
-    tests = [
-        ("Jupiter Token List API", test_token_list),
-        ("Jupiter Price API", test_price_api),
-        ("Jupiter Swap Quote API", test_swap_quote),
-        ("Jupiter Market Data API", test_market_data)
-    ]
+    """Main function"""
+    logger.info("Starting Jupiter API test")
     
-    success_count = 0
+    tokens = await fetch_jupiter_tokens()
     
-    for test_name, test_func in tests:
-        logger.info(f"\n===== Testing {test_name} =====")
-        result = await test_func()
-        if result:
-            success_count += 1
-            logger.info(f"✅ {test_name} test PASSED")
-        else:
-            logger.error(f"❌ {test_name} test FAILED")
+    if tokens:
+        # Save a sample to file for deeper analysis
+        sample = tokens[:100]  # First 100 tokens
+        with open('jupiter_tokens_sample.json', 'w') as f:
+            json.dump(sample, f, indent=2)
+        logger.info(f"Saved 100 sample tokens to jupiter_tokens_sample.json")
     
-    logger.info(f"\n===== Test Summary =====")
-    logger.info(f"Passed: {success_count}/{len(tests)} tests")
-    
-    if success_count == len(tests):
-        logger.info("🎉 All Jupiter API tests PASSED!")
-    else:
-        logger.warning(f"⚠️ {len(tests) - success_count} Jupiter API tests FAILED")
+    logger.info("Jupiter API test complete")
 
 if __name__ == "__main__":
     asyncio.run(main())
