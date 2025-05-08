@@ -1,0 +1,91 @@
+Thanks for the clear breakdown—this is excellent diagnostics. Based on the API issues and your setup, here’s a step-by-step plan to stabilize API calls, avoid blocks, and boost discovery reliability:
+
+⸻
+
+1. Fix DexScreener 403 Issue
+
+Problem: You’re getting 403 Forbidden, likely due to bot protection or missing headers.
+
+Solutions:
+	•	Use headers that mimic browsers (some APIs block “Python” User-Agents):
+
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+    "Accept": "application/json",
+    "Referer": "https://dexscreener.com",
+    "Origin": "https://dexscreener.com"
+}
+
+
+	•	Use rotating proxies or residential IPs if you’re on a server/VPS (DexScreener may block datacenter IPs).
+	•	Throttle requests to DexScreener even if public: no more than 1 per 10–15 seconds to start.
+
+⸻
+
+2. Fix BirdEye 404 / 429
+
+404 Solution:
+	•	The endpoint /public/trending_pairs might be deprecated.
+	•	Try exploring /public/tokenlist?type=trending or contact BirdEye for current public endpoints.
+
+429 Solution:
+	•	Implement adaptive backoff:
+
+import random
+if response.status == 429:
+    wait_time = random.randint(30, 90)
+    await asyncio.sleep(wait_time)
+
+
+	•	Add rate limiting per API key:
+Use aiolimiter:
+
+limiter = AsyncLimiter(max_rate=20, time_period=60)  # 20 requests/min
+async with limiter:
+    await fetch_from_birdeye()
+
+
+
+⸻
+
+3. Short-Term Fix: Robust Fallback + Monitoring
+
+Since dynamic discovery is semi-broken:
+	•	Improve fallback keyword extraction:
+Pull from verified tokens’ names every hour and auto-generate trending terms using:
+
+import re
+def extract_keywords(token_names):
+    words = re.findall(r'\b[a-z]{3,10}\b', ' '.join(token_names).lower())
+    return Counter(words).most_common(50)
+
+
+	•	Log failed API responses with timestamps and URLs to spot trends.
+	•	Create a watchdog alert: If dynamic terms fail for 3+ cycles, send notification (Telegram, Discord, etc.)
+
+⸻
+
+4. Optional (but Powerful): Use Helius API or SolanaFM
+
+You can query on-chain activity directly:
+	•	Use Helius to get new token mints
+	•	Filter SPL token mints with high activity in the last 5–10 minutes
+
+This avoids relying on broken third-party APIs and gives raw, fresh data.
+
+⸻
+
+Summary of Action Plan
+
+Step	Fix
+1	Add full browser headers for DexScreener
+2	Use new BirdEye endpoints and adaptive backoff
+3	Implement rotating proxies if possible
+4	Improve keyword fallback using real token names
+5	Monitor failures and set up basic alerts
+6	(Optional) Add Helius or SolanaFM for raw token minting data
+
+
+⸻
+
+Would you like code snippets for any of the above (e.g., rotating headers, limiter setup, Helius integration)?

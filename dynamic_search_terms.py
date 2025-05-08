@@ -11,6 +11,7 @@ import os
 import re
 import json
 import time
+import random
 import aiohttp
 from aiohttp import ClientTimeout
 import asyncio
@@ -108,12 +109,18 @@ class DynamicSearchTermGenerator:
             logger.error(f"Error saving terms to cache: {e}")
             return False
     
-    async def ensure_session(self):
-        """Ensure we have an active session"""
+    async def ensure_session(self) -> aiohttp.ClientSession:
+        """
+        Ensure we have an active session
+        
+        Returns:
+            Active aiohttp ClientSession
+        """
         if self.session is None:
             self.session = aiohttp.ClientSession(headers={
                 'Accept': 'application/json'
             })
+        return self.session
     
     async def close(self):
         """Close the session"""
@@ -123,21 +130,33 @@ class DynamicSearchTermGenerator:
     
     async def fetch_dexscreener_trending(self) -> List[Dict[str, Any]]:
         """Fetch trending tokens from DexScreener"""
-        await self.ensure_session()
+        # Get a valid session
+        session = await self.ensure_session()
         
-        # Updated to use the correct endpoint (added 'api' after base URL)
-        endpoint = '/api/trending/pairs/solana'
+        # Use the direct pairs endpoint (without 'api' prefix)
+        endpoint = '/pairs/solana'
         url = f"{DEXSCREENER_BASE_URL}{endpoint}"
         
         logger.info(f"Fetching trending tokens from DexScreener: {url}")
         
+        # Use more complete browser-like headers as recommended by expert
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://dexscreener.com",
+            "Origin": "https://dexscreener.com",
+            "sec-ch-ua": '"Chromium";v="122", "Google Chrome";v="122", "Not:A-Brand";v="99"',
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": '"Windows"'
+        }
+        
         try:
-            headers = {
-                "Accept": "application/json",
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
-            }
+            # Add throttling delay before making request (1-3 seconds)
+            await asyncio.sleep(random.uniform(1, 3))
             
-            async with self.session.get(url, headers=headers, timeout=10) as response:
+            timeout = ClientTimeout(total=15)
+            async with session.get(url, headers=headers, timeout=timeout) as response:
                 if response.status == 200:
                     data = await response.json()
                     if data and 'pairs' in data:
@@ -145,7 +164,29 @@ class DynamicSearchTermGenerator:
                         return data['pairs']
                     else:
                         logger.warning("DexScreener response missing 'pairs' data")
-                        logger.debug(f"DexScreener response: {data}")
+                        logger.debug(f"DexScreener response: {str(data)[:200]}")
+                elif response.status == 403:
+                    logger.error("DexScreener API blocked request (403 Forbidden)")
+                    # Log details for debugging
+                    try:
+                        error_text = await response.text()
+                        logger.debug(f"DexScreener 403 error: {error_text[:200]}")
+                    except:
+                        pass
+                    
+                    # Try alternative endpoint
+                    logger.info("Trying alternative DexScreener endpoint...")
+                    alt_url = f"{DEXSCREENER_BASE_URL}/search/pairs?q=solana"
+                    
+                    # Add delay before retry
+                    await asyncio.sleep(random.uniform(2, 5))
+                    
+                    async with session.get(alt_url, headers=headers, timeout=timeout) as alt_response:
+                        if alt_response.status == 200:
+                            alt_data = await alt_response.json()
+                            if alt_data and 'pairs' in alt_data:
+                                logger.info(f"Found {len(alt_data['pairs'])} pairs from alternative DexScreener endpoint")
+                                return alt_data['pairs']
                 else:
                     logger.error(f"DexScreener API request failed with status {response.status}")
                     try:
@@ -154,7 +195,7 @@ class DynamicSearchTermGenerator:
                     except:
                         pass
         except Exception as e:
-            logger.error(f"Error fetching DexScreener trending tokens: {e}")
+            logger.error(f"Error fetching DexScreener trending tokens: {str(e)}")
         
         return []
     
@@ -164,59 +205,103 @@ class DynamicSearchTermGenerator:
             logger.warning("BirdEye API key not configured")
             return []
         
-        await self.ensure_session()
+        # Get a valid session
+        session = await self.ensure_session()
         
-        # Updated to use the correct 'public' endpoint for hot trading pairs
-        url = f"{BIRDEYE_BASE_URL}/public/trending_pairs"
-        params = {"chain_id": "solana", "limit": 50}
+        # Use recommended browser-like headers
         headers = {
             "X-API-KEY": BIRDEYE_API_KEY,
             "Content-Type": "application/json",
-            "Accept": "application/json"
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9"
         }
         
-        logger.info(f"Fetching hot pairs from BirdEye: {url}")
+        # Add rate limiting delay (1-2 seconds between requests)
+        await asyncio.sleep(random.uniform(1, 2))
         
-        try:
-            async with self.session.get(url, params=params, headers=headers, timeout=10) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    if data.get('success') and 'data' in data:
-                        pairs = data['data']
-                        logger.info(f"Found {len(pairs)} hot pairs on BirdEye")
-                        return pairs
-                    else:
-                        logger.warning("BirdEye response invalid or missing data")
-                        logger.debug(f"BirdEye response: {data}")
-                else:
-                    logger.error(f"BirdEye API request failed with status {response.status}")
-                    try:
-                        error_text = await response.text()
-                        logger.debug(f"Error response: {error_text[:200]}")
-                    except:
-                        pass
-        except Exception as e:
-            logger.error(f"Error fetching BirdEye hot pairs: {e}")
+        # List of endpoints to try in order
+        endpoints = [
+            # Try the new tokenlist endpoint first (recommended by expert)
+            {
+                "url": f"{BIRDEYE_BASE_URL}/public/tokenlist",
+                "params": {"chain_id": "solana", "type": "trending", "limit": 50},
+                "description": "tokenlist trending"
+            },
+            # Try the trending pairs endpoint 
+            {
+                "url": f"{BIRDEYE_BASE_URL}/public/trending_pairs",
+                "params": {"chain_id": "solana", "limit": 50},
+                "description": "trending pairs"
+            },
+            # Try the meme tokens list endpoint
+            {
+                "url": f"{BIRDEYE_BASE_URL}/public/meme_tokens_list",
+                "params": {"chain_id": "solana"},
+                "description": "meme tokens list"
+            },
+            # Try the hot pairs endpoint
+            {
+                "url": f"{BIRDEYE_BASE_URL}/defi/hot_pairs",
+                "params": {"chain": "solana"},
+                "description": "hot pairs"
+            }
+        ]
         
-        # Try alternative endpoint if the first one fails
-        try:
-            alt_url = f"{BIRDEYE_BASE_URL}/public/meme_tokens_list"
-            logger.info(f"Trying alternative BirdEye endpoint: {alt_url}")
+        timeout = ClientTimeout(total=15)
+        
+        # Try each endpoint in sequence
+        for endpoint in endpoints:
+            url = endpoint["url"]
+            params = endpoint["params"]
+            description = endpoint["description"]
             
-            async with self.session.get(alt_url, params={"chain_id": "solana"}, headers=headers, timeout=10) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    if data.get('success') and 'data' in data:
-                        tokens = data['data']
-                        logger.info(f"Found {len(tokens)} meme tokens on BirdEye")
-                        return tokens
+            logger.info(f"Fetching {description} from BirdEye: {url}")
+            
+            try:
+                async with session.get(url, params=params, headers=headers, timeout=timeout) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if data.get('success') and 'data' in data:
+                            pairs = data['data']
+                            logger.info(f"Found {len(pairs)} tokens from BirdEye {description}")
+                            return pairs
+                        else:
+                            logger.warning(f"BirdEye {description} response invalid or missing data")
+                            logger.debug(f"BirdEye response: {str(data)[:200]}")
+                    elif response.status == 429:
+                        # Rate limit hit - implement adaptive backoff
+                        wait_time = random.randint(30, 90)
+                        logger.warning(f"BirdEye rate limit hit, backing off for {wait_time} seconds")
+                        await asyncio.sleep(wait_time)
+                        
+                        # Try again with longer delay
+                        await asyncio.sleep(random.uniform(3, 5))
+                        
+                        async with session.get(url, params=params, headers=headers, timeout=timeout) as retry_response:
+                            if retry_response.status == 200:
+                                retry_data = await retry_response.json()
+                                if retry_data.get('success') and 'data' in retry_data:
+                                    pairs = retry_data['data']
+                                    logger.info(f"Successfully retrieved {len(pairs)} tokens from BirdEye {description} after backoff")
+                                    return pairs
                     else:
-                        logger.warning("BirdEye alternative response invalid or missing data")
-                else:
-                    logger.error(f"BirdEye alternative API request failed with status {response.status}")
-        except Exception as e:
-            logger.error(f"Error fetching from BirdEye alternative endpoint: {e}")
+                        logger.error(f"BirdEye {description} API request failed with status {response.status}")
+                        try:
+                            error_text = await response.text()
+                            logger.debug(f"Error response: {error_text[:200]}")
+                        except:
+                            pass
+                
+                # Add delay between endpoint attempts
+                await asyncio.sleep(random.uniform(3, 5))
+                
+            except Exception as e:
+                logger.error(f"Error fetching BirdEye {description}: {str(e)}")
+                # Continue to next endpoint
         
+        # If we've reached this point, all endpoints failed
+        logger.error("All BirdEye endpoints failed")
         return []
     
     @staticmethod
