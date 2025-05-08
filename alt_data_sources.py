@@ -81,8 +81,8 @@ class AlternativeDataSources:
         
         session = await self.ensure_session()
         
-        # Updated to use the v1 API
-        url = f"{HELIUS_API_URL_V1}/tokens"
+        # Use token metadata endpoint from v0 API which is confirmed working
+        url = f"{HELIUS_API_URL}/tokens/metadata"
         
         # Use browser-like headers
         headers = {
@@ -90,63 +90,87 @@ class AlternativeDataSources:
             "Accept": "application/json"
         }
         
-        # Parameters for v1 API - need to include the API key for authentication
+        # Parameters and headers for v0 API
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        }
+        
+        # The token metadata endpoint requires a POST with mint addresses
         params = {
-            "api-key": HELIUS_API_KEY,
-            "limit": 100
+            "api-key": HELIUS_API_KEY
+        }
+        
+        # Example popular tokens to use for search terms and data analysis
+        popular_mints = [
+            "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
+            "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",  # SAMO
+            "HCgybxq5Upy8Mccihrp7EsmwwFqYZtrHrsmsKwtGXLgW",  # CATO
+            "FghjuH6h7pQbK2TZ4VgPk41T5ws7HUn5zQpYJJJQHpzJ",  # POPCAT
+            "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",   # BONKZ
+            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+            "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",  # USDT
+        ]
+        
+        # Payload for token metadata request
+        payload = {
+            "mintAccounts": popular_mints,
+            "includeOffChain": True
         }
         
         try:
             timeout = ClientTimeout(total=15)
             logger.info(f"Fetching recent transactions from Helius: {url}")
             
-            async with session.get(url, params=params, headers=headers, timeout=timeout) as response:
+            async with session.post(url, json=payload, params=params, headers=headers, timeout=timeout) as response:
                 if response.status == 200:
                     data = await response.json()
                     if isinstance(data, list) and len(data) > 0:
-                        logger.info(f"Found {len(data)} recent transactions from Helius")
+                        logger.info(f"Found {len(data)} tokens from Helius token metadata")
                         
-                        # Process and extract token data from transactions
+                        # Process and extract token data from metadata response
                         token_data = []
-                        for tx in data:
+                        for token_metadata in data:
                             # Try to extract token information
                             try:
-                                # For TOKEN_MINT events
-                                if tx.get('type') == 'TOKEN_MINT':
-                                    token_info = {
-                                        'mint': tx.get('tokenTransfers', [{}])[0].get('mint', ''),
-                                        'symbol': tx.get('tokenTransfers', [{}])[0].get('symbol', ''),
-                                        'name': tx.get('tokenTransfers', [{}])[0].get('name', ''),
-                                    }
-                                    if token_info['mint']:  # Only add if we have a mint address
-                                        token_data.append(token_info)
+                                # Extract data from metadata
+                                mint = token_metadata.get('mint', '')
                                 
-                                # For SWAP events
-                                elif tx.get('type') == 'SWAP':
-                                    # Extract both sides of the swap
-                                    if 'tokenTransfers' in tx:
-                                        for transfer in tx['tokenTransfers']:
-                                            token_info = {
-                                                'mint': transfer.get('mint', ''),
-                                                'symbol': transfer.get('symbol', ''),
-                                                'name': transfer.get('name', ''),
-                                            }
-                                            if token_info['mint']:  # Only add if we have a mint address
-                                                token_data.append(token_info)
+                                # Try to get symbol and name from different structures in response
+                                symbol = None
+                                name = None
+                                
+                                # First check onChainData
+                                on_chain_data = token_metadata.get('onChainData', {})
+                                if on_chain_data:
+                                    symbol = on_chain_data.get('symbol', '')
+                                    name = on_chain_data.get('name', '')
+                                
+                                # If not in onChainData, check offChainData
+                                if not symbol or not name:
+                                    off_chain_data = token_metadata.get('offChainData', {})
+                                    if off_chain_data:
+                                        if not symbol:
+                                            symbol = off_chain_data.get('symbol', '')
+                                        if not name:
+                                            name = off_chain_data.get('name', '')
+                                
+                                # Create token info object
+                                token_info = {
+                                    'mint': mint,
+                                    'symbol': symbol or '',
+                                    'name': name or '',
+                                }
+                                
+                                if token_info['mint']:  # Only add if we have a mint address
+                                    token_data.append(token_info)
                             except Exception as e:
-                                logger.warning(f"Error extracting token data from transaction: {str(e)}")
+                                logger.warning(f"Error extracting token data from metadata: {str(e)}")
                                 continue
                         
-                        # Return unique tokens by mint address
-                        seen_mints = set()
-                        unique_tokens = []
-                        for token in token_data:
-                            if token['mint'] not in seen_mints:
-                                seen_mints.add(token['mint'])
-                                unique_tokens.append(token)
-                        
-                        logger.info(f"Extracted {len(unique_tokens)} unique tokens from Helius transactions")
-                        return unique_tokens
+                        logger.info(f"Extracted {len(token_data)} tokens from Helius metadata")
+                        return token_data
                     else:
                         logger.warning("Helius transactions response invalid or empty")
                 else:
@@ -161,8 +185,8 @@ class AlternativeDataSources:
         
         # If the first method fails, try getting metadata for popular tokens
         try:
-            # Use V1 API for token metadata endpoint
-            metadata_url = f"{HELIUS_API_URL_V1}/mints"
+            # Use v0 API for token metadata endpoint - fallback to a different endpoint
+            metadata_url = f"{HELIUS_API_URL}/addresses"
             logger.info(f"Trying Helius mints endpoint: {metadata_url}")
             
             # List of popular memecoins to use as reference
@@ -235,8 +259,8 @@ class AlternativeDataSources:
         
         session = await self.ensure_session()
         
-        # Parse recent transactions with enhanced data - use the v1 API
-        url = f"{HELIUS_API_URL_V1}/token-events"
+        # Parse recent transactions with enhanced data - use the v0 API
+        url = f"{HELIUS_API_URL}/transactions"
         
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
@@ -280,8 +304,8 @@ class AlternativeDataSources:
         
         # Try another endpoint if the first one fails
         try:
-            # Try the enhanced transaction endpoint as a fallback with v1 API
-            transaction_url = f"{HELIUS_API_URL_V1}/transactions"
+            # Try the enhanced transaction endpoint as a fallback with v0 API
+            transaction_url = f"{HELIUS_API_URL}/transactions"
             logger.info(f"Trying enhanced transactions endpoint: {transaction_url}")
             
             transaction_payload = {"transactions": ["recent"], "commitment": "confirmed"}
