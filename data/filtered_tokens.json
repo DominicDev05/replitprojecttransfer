@@ -1,149 +1,23 @@
 [
   {
-    "address": "3CCzEETJEsF2nmw5kNRe3XvY3QUYdfPPWQoBo31TLRtJ",
-    "name": "#1 Trending Ticker On X",
-    "symbol": "DON",
-    "price": "0.0008072",
+    "address": "Gvu9p88rVTRTdzz2UzMYkKRobfTWDyBHJGH5G29boop",
+    "name": "Shaw Airdrop Farm2",
+    "symbol": "FARM2",
+    "price": "0.00007654",
     "price_change_24h": 0,
-    "liquidity": 40727.79,
-    "volume_24h": 2317.21,
-    "fdv": 806417,
-    "created_at": 1746719817000,
-    "dex_id": "fluxbeam",
-    "pair_address": "FAVpG9njocE3eA7gfigYvhRxRzmA75AZQoeSUZkGxWsf",
+    "liquidity": 29920.34,
+    "volume_24h": 371471.98,
+    "fdv": 76540,
+    "created_at": 1746652570000,
+    "dex_id": "raydium",
+    "pair_address": "5kdixqUYUeFfbb72pFbUbNHE4hYT3dbuLksRr548bFSq",
     "source": "dexscreener-search",
-    "memecoin_score": 5,
-    "market_cap": 806417,
-    "age_hours": 5.759101420044899,
+    "memecoin_score": 3,
+    "market_cap": 76540,
+    "age_hours": 24.461888738605712,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.4781951904296875e-05
-    }
-  },
-  {
-    "address": "4Uf883orBx89VQZiV4EoRpNqUWYN5ZuEvC4PCpQ9moon",
-    "name": "Ask Splat",
-    "symbol": "SPLAT",
-    "price": "0.004319",
-    "price_change_24h": 0,
-    "liquidity": 715281.82,
-    "volume_24h": 6695163.87,
-    "fdv": 4143718,
-    "created_at": 1746687242000,
-    "dex_id": "meteora",
-    "pair_address": "4zEnTv87pNewgKVcGr6gGaumxzV3xMCPghA927nkaNtu",
-    "source": "dexscreener-search",
-    "memecoin_score": 5,
-    "market_cap": 4143718,
-    "age_hours": 14.807712534997199,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 6.9141387939453125e-06
-    }
-  },
-  {
-    "address": "4ikwYoNvoGEwtMbziUyYBTz1zRM6nmxspsfw9G7Bpump",
-    "name": "Cryptocurrency Coin",
-    "symbol": "crypto",
-    "price": "0.001909",
-    "price_change_24h": 0,
-    "liquidity": 9221.76,
-    "volume_24h": 29015.29,
-    "fdv": 1909528,
-    "created_at": 1746666581000,
-    "dex_id": "meteora",
-    "pair_address": "H8jnTBNewYM9CB9WttieWXBx8D1yhS8LQ8hbhmn2dU1g",
-    "source": "dexscreener-search",
-    "memecoin_score": 5,
-    "market_cap": 1909528,
-    "age_hours": 20.546879203716912,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 5.245208740234375e-06
-    }
-  },
-  {
-    "address": "4mph9H7J9BkpiqbNxt4juJBnngD67pbTCtcweMqrjuFN",
-    "name": "100X",
-    "symbol": "100X",
-    "price": "0.0001593",
-    "price_change_24h": 0,
-    "liquidity": 6435.13,
-    "volume_24h": 21533.27,
-    "fdv": 159368,
-    "created_at": 1746672037000,
-    "dex_id": "fluxbeam",
-    "pair_address": "B1ZmeuH3B6NGhBSBvDrWV42pDFfPfAxAHUBPmL7xFdK9",
-    "source": "dexscreener-search",
-    "memecoin_score": 5,
-    "market_cap": 159368,
-    "age_hours": 19.031323651340273,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 4.5299530029296875e-06
-    }
-  },
-  {
-    "address": "HhqH2AJxVyTfRx9eCyqKNKjRZyD6M7oqnnNCvQfY2qHU",
-    "name": "urnext",
-    "symbol": "100x",
-    "price": "0.0007061",
-    "price_change_24h": 0,
-    "liquidity": 35829.81,
-    "volume_24h": 1686.1,
-    "fdv": 705635,
-    "created_at": 1746663802000,
-    "dex_id": "fluxbeam",
-    "pair_address": "F4stfvfy4tiJ68UVA5A7NAQfVR7XJaSyxq6aJetaX3bE",
-    "source": "dexscreener-search",
-    "memecoin_score": 5,
-    "market_cap": 705635,
-    "age_hours": 21.318823652863504,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 4.291534423828125e-06
-    }
-  },
-  {
-    "address": "9dyCkCE3kaQCMoNHeLc3hwvE2ERrnBawfxZUro2eqiJK",
-    "name": "A dangerous virus named MEME",
-    "symbol": "MEME",
-    "price": "0.0006706",
-    "price_change_24h": 0,
-    "liquidity": 34313.02,
-    "volume_24h": 1710.78,
-    "fdv": 670439,
-    "created_at": 1746700629000,
-    "dex_id": "fluxbeam",
-    "pair_address": "V5DxDUj7F4HWPHM428qVM4LfPM1WRbLpw1HqKuMuk1V",
-    "source": "dexscreener-search",
-    "memecoin_score": 7,
-    "market_cap": 670439,
-    "age_hours": 11.089101432098282,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 4.291534423828125e-06
-    }
-  },
-  {
-    "address": "Fif2jK46Ufo6hxEmTg12X2AoTDnEtvvHsZoGHXGfRD1Q",
-    "name": "this costs $330,000",
-    "symbol": "MEME",
-    "price": "0.0006423",
-    "price_change_24h": 0,
-    "liquidity": 32837.48,
-    "volume_24h": 1788.49,
-    "fdv": 641804,
-    "created_at": 1746657618000,
-    "dex_id": "fluxbeam",
-    "pair_address": "DXR8spR2XVwgbmv18AE4xUJVMRLfKZpAKgFPvuTy1hd9",
-    "source": "dexscreener-search",
-    "memecoin_score": 7,
-    "market_cap": 641804,
-    "age_hours": 23.036601435144743,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 8.344650268554688e-06
+      "filtering": 7.62939453125e-06
     }
   }
 ]

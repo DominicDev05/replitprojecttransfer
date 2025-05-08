@@ -40,6 +40,33 @@ class HeliusAPI:
             raise ValueError("HELIUS_API_KEY environment variable is required")
         
         self.session = None
+        
+    async def get_token_metadata(self, token_address: str) -> Dict[str, Any]:
+        """
+        Get token metadata using Helius API
+        
+        Args:
+            token_address: Token address to check
+            
+        Returns:
+            Token metadata information
+        """
+        # Use existing get_token_info method to fetch this information
+        return await self.get_token_info(token_address)
+        
+    async def get_token_largest_holders(self, token_address: str, limit: int = 20) -> List[Dict[str, Any]]:
+        """
+        Get token largest holders using Helius API
+        
+        Args:
+            token_address: Token address to check
+            limit: Maximum number of holders to return
+            
+        Returns:
+            List of token holders with their details
+        """
+        # Use existing get_token_holders method to fetch this information
+        return await self.get_token_holders(token_address, limit=limit)
     
     async def _ensure_session(self):
         """Ensure that an aiohttp session exists"""
