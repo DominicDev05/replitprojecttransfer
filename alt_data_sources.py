@@ -145,7 +145,26 @@ class AlternativeDataSources:
                                 on_chain_data = token_metadata.get('onChainData', {})
                                 if on_chain_data:
                                     symbol = on_chain_data.get('symbol', '')
+                                    # Clean symbol - sometimes it comes as bytes
+                                    if isinstance(symbol, bytes):
+                                        try:
+                                            symbol = symbol.decode('utf-8').strip('\x00')
+                                        except:
+                                            symbol = ''
+                                    # Clean symbol if it's a string
+                                    elif isinstance(symbol, str):
+                                        symbol = symbol.strip('\x00')
+                                        
                                     name = on_chain_data.get('name', '')
+                                    # Clean name - sometimes it comes as bytes
+                                    if isinstance(name, bytes):
+                                        try:
+                                            name = name.decode('utf-8').strip('\x00')
+                                        except:
+                                            name = ''
+                                    # Clean name if it's a string
+                                    elif isinstance(name, str):
+                                        name = name.strip('\x00')
                                 
                                 # If not in onChainData, check offChainData
                                 if not symbol or not name:
@@ -153,8 +172,23 @@ class AlternativeDataSources:
                                     if off_chain_data:
                                         if not symbol:
                                             symbol = off_chain_data.get('symbol', '')
+                                            if isinstance(symbol, str):
+                                                symbol = symbol.strip()
                                         if not name:
                                             name = off_chain_data.get('name', '')
+                                            if isinstance(name, str):
+                                                name = name.strip()
+                                                
+                                # If still no data, check the top level metadata
+                                if not symbol:
+                                    symbol = token_metadata.get('symbol', '')
+                                    if isinstance(symbol, str):
+                                        symbol = symbol.strip()
+                                        
+                                if not name:
+                                    name = token_metadata.get('name', '')
+                                    if isinstance(name, str):
+                                        name = name.strip()
                                 
                                 # Create token info object
                                 token_info = {
@@ -359,36 +393,54 @@ class AlternativeDataSources:
             async with session.get(url, headers=headers, timeout=timeout) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if isinstance(data, list) and len(data) > 0:
-                        logger.info(f"Found {len(data)} tokens on Jupiter")
-                        
-                        # Process tokens to ensure they're all properly formatted
-                        processed_tokens = []
-                        for token in data:
-                            # Skip tokens that are strings instead of objects
-                            if isinstance(token, str):
-                                continue
-                                
-                            # Ensure token is a dictionary
-                            if isinstance(token, dict):
-                                # Check if it has required fields
-                                if 'symbol' in token and 'name' in token:
-                                    # Extract tags if they exist
-                                    tags = token.get('tags', [])
-                                    # Convert tags to list if it's a string
-                                    if isinstance(tags, str):
-                                        tags = [tags]
-                                    
-                                    # Add tag field if it doesn't exist
-                                    if 'tags' not in token:
-                                        token['tags'] = []
-                                    elif not isinstance(token['tags'], list):
-                                        token['tags'] = [token['tags']]
+                    try:
+                        # First check if we have a Jupiter token list
+                        if isinstance(data, list) and len(data) > 0:
+                            logger.info(f"Found {len(data)} tokens on Jupiter")
+                            
+                            # Process tokens to ensure they're all properly formatted
+                            processed_tokens = []
+                            tokens_processed = 0
+                            
+                            # Limit initial processing to avoid memory issues with large token lists
+                            for token in data[:10000]:  # Process a subset for efficiency
+                                tokens_processed += 1
+                                try:
+                                    # Skip tokens that are strings instead of objects
+                                    if isinstance(token, str):
+                                        continue
                                         
-                                    processed_tokens.append(token)
-                        
-                        # For Jupiter, we'll ensure we get a sample of tokens for keyword generation
-                        logger.info(f"Processing {len(processed_tokens)} tokens from Jupiter")
+                                    # For some Jupiter API versions, the token info might be nested
+                                    if isinstance(token, dict) and 'address' in token:
+                                        # Create a standardized token object with required fields
+                                        processed_token = {
+                                            'mint': token.get('address', ''),
+                                            'symbol': token.get('symbol', ''),
+                                            'name': token.get('name', token.get('symbol', '')),
+                                            'tags': token.get('tags', [])
+                                        }
+                                        
+                                        # Clean symbol and name
+                                        if isinstance(processed_token['symbol'], str):
+                                            processed_token['symbol'] = processed_token['symbol'].strip()
+                                        else:
+                                            processed_token['symbol'] = ''
+                                            
+                                        if isinstance(processed_token['name'], str):
+                                            processed_token['name'] = processed_token['name'].strip()
+                                        else:
+                                            processed_token['name'] = processed_token['symbol'] if processed_token['symbol'] else ''
+                                        
+                                        # Only add tokens with a valid mint address and symbol
+                                        if processed_token['mint'] and processed_token['symbol']:
+                                            processed_tokens.append(processed_token)
+                                except Exception as e:
+                                    logger.warning(f"Error processing Jupiter token: {str(e)}")
+                                    continue
+                            
+                            # Log processing progress
+                            logger.info(f"Processed {tokens_processed} out of {len(data)} tokens from Jupiter")
+                            logger.info(f"Found {len(processed_tokens)} valid tokens with mint and symbol")
                         
                         # Important: Make sure processed_tokens is not empty
                         if processed_tokens:
