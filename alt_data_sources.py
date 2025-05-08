@@ -32,7 +32,8 @@ logger = logging.getLogger('alt_data_sources')
 
 # Constants and environment variables
 HELIUS_API_KEY = os.environ.get('HELIUS_API_KEY')
-HELIUS_API_URL = 'https://api.helius.xyz/v0'
+HELIUS_API_URL_V0 = 'https://api.helius.xyz/v0'  # Legacy API
+HELIUS_API_URL_V1 = 'https://api.helius.xyz/v1'  # Current API
 JUPITER_API_URL = 'https://quote-api.jup.ag/v6'
 
 
@@ -81,95 +82,138 @@ class AlternativeDataSources:
         
         session = await self.ensure_session()
         
-        # We'll use the get tokens endpoint as described in Helius docs
-        url = f"{HELIUS_API_URL}/token-metadata"
+        # Updated to use the v1 API
+        url = f"{HELIUS_API_URL_V1}/tokens"
         
         # Use browser-like headers
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-            "Content-Type": "application/json"
+            "Accept": "application/json"
         }
         
-        # List of popular memecoins on Solana to get their metadata
-        popular_memecoins = [
-            "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
-            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
-            "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",  # SAMO
-            "HCgybxq5Upy8Mccihrp7EsmwwFqYZtrHrsmsKwtGXLgW",  # CATO
-            "kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6",   # KIN
-            "EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz",  # BAT
-            "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",  # FIDA
-        ]
-        
-        # Create request payload
-        payload = {
-            "mintAccounts": popular_memecoins,
-            "includeOffChain": True,
-            "disableCache": False
+        # Parameters for v1 API - need to include the API key for authentication
+        params = {
+            "api-key": HELIUS_API_KEY,
+            "limit": 100
         }
         
         try:
             timeout = ClientTimeout(total=15)
-            logger.info(f"Fetching token metadata from Helius: {url}")
+            logger.info(f"Fetching recent transactions from Helius: {url}")
             
-            # Adding API key as a query parameter
-            params = {
-                "api-key": HELIUS_API_KEY
-            }
-            
-            async with session.post(url, json=payload, params=params, headers=headers, timeout=timeout) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    if isinstance(data, dict) and len(data) > 0:
-                        # Convert to list format for consistency
-                        token_list = []
-                        for mint, metadata in data.items():
-                            if metadata:
-                                # Add mint address to the metadata
-                                metadata['mint'] = mint
-                                token_list.append(metadata)
-                        
-                        logger.info(f"Found {len(token_list)} token metadata entries from Helius")
-                        return token_list
-                    else:
-                        logger.warning("Helius token metadata response invalid or empty")
-                else:
-                    logger.error(f"Helius token metadata API request failed with status {response.status}")
-                    try:
-                        error_text = await response.text()
-                        logger.debug(f"Helius error response: {error_text[:200]}")
-                    except:
-                        pass
-        except Exception as e:
-            logger.error(f"Error fetching token metadata from Helius: {str(e)}")
-        
-        # Try getting mint accounts if the first approach failed
-        try:
-            # Alternative endpoint for recent mints
-            mint_url = f"{HELIUS_API_URL}/tokens/metadata"
-            logger.info(f"Trying alternative Helius endpoint for mints: {mint_url}")
-            
-            # Different payload for this endpoint
-            mint_payload = {"query": {"select": "mint,name,symbol"}}
-            
-            async with session.post(mint_url, json=mint_payload, params=params, headers=headers, timeout=timeout) as response:
+            async with session.get(url, params=params, headers=headers, timeout=timeout) as response:
                 if response.status == 200:
                     data = await response.json()
                     if isinstance(data, list) and len(data) > 0:
-                        logger.info(f"Found {len(data)} tokens from Helius mint query")
-                        return data
+                        logger.info(f"Found {len(data)} recent transactions from Helius")
+                        
+                        # Process and extract token data from transactions
+                        token_data = []
+                        for tx in data:
+                            # Try to extract token information
+                            try:
+                                # For TOKEN_MINT events
+                                if tx.get('type') == 'TOKEN_MINT':
+                                    token_info = {
+                                        'mint': tx.get('tokenTransfers', [{}])[0].get('mint', ''),
+                                        'symbol': tx.get('tokenTransfers', [{}])[0].get('symbol', ''),
+                                        'name': tx.get('tokenTransfers', [{}])[0].get('name', ''),
+                                    }
+                                    if token_info['mint']:  # Only add if we have a mint address
+                                        token_data.append(token_info)
+                                
+                                # For SWAP events
+                                elif tx.get('type') == 'SWAP':
+                                    # Extract both sides of the swap
+                                    if 'tokenTransfers' in tx:
+                                        for transfer in tx['tokenTransfers']:
+                                            token_info = {
+                                                'mint': transfer.get('mint', ''),
+                                                'symbol': transfer.get('symbol', ''),
+                                                'name': transfer.get('name', ''),
+                                            }
+                                            if token_info['mint']:  # Only add if we have a mint address
+                                                token_data.append(token_info)
+                            except Exception as e:
+                                logger.warning(f"Error extracting token data from transaction: {str(e)}")
+                                continue
+                        
+                        # Return unique tokens by mint address
+                        seen_mints = set()
+                        unique_tokens = []
+                        for token in token_data:
+                            if token['mint'] not in seen_mints:
+                                seen_mints.add(token['mint'])
+                                unique_tokens.append(token)
+                        
+                        logger.info(f"Extracted {len(unique_tokens)} unique tokens from Helius transactions")
+                        return unique_tokens
                     else:
-                        logger.warning("Helius mint query response invalid or empty")
+                        logger.warning("Helius transactions response invalid or empty")
                 else:
-                    logger.error(f"Helius mint query API request failed with status {response.status}")
+                    logger.error(f"Helius transactions API request failed with status {response.status}")
                     try:
                         error_text = await response.text()
                         logger.debug(f"Helius error response: {error_text[:200]}")
                     except:
                         pass
         except Exception as e:
-            logger.error(f"Error fetching from Helius mint query: {str(e)}")
+            logger.error(f"Error fetching from Helius: {str(e)}")
+        
+        # If the first method fails, try getting NFT events which sometimes includes tokens
+        try:
+            # Alternative endpoint for NFTs which sometimes includes tokens
+            nft_url = f"{HELIUS_API_URL}/nft-events"
+            logger.info(f"Trying Helius NFT events endpoint: {nft_url}")
+            
+            # Add API key as query parameter
+            nft_params = {
+                "api-key": HELIUS_API_KEY,
+                "limit": 50,
+                "type": "NFT_MINT"  # Sometimes includes tokens
+            }
+            
+            timeout = ClientTimeout(total=15)
+            
+            async with session.get(nft_url, params=nft_params, headers=headers, timeout=timeout) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    if isinstance(data, list) and len(data) > 0:
+                        logger.info(f"Found {len(data)} NFT events from Helius")
+                        
+                        # Extract token-like NFTs (sometimes tokens appear here)
+                        tokens = []
+                        for event in data:
+                            try:
+                                if 'nfts' in event:
+                                    for nft in event['nfts']:
+                                        # Some tokens are categorized as NFTs
+                                        if nft.get('tokenStandard') == 'Fungible':
+                                            token_info = {
+                                                'mint': nft.get('mint', ''),
+                                                'symbol': nft.get('symbol', ''),
+                                                'name': nft.get('name', ''),
+                                            }
+                                            tokens.append(token_info)
+                            except Exception as e:
+                                logger.warning(f"Error extracting token from NFT event: {str(e)}")
+                        
+                        if tokens:
+                            logger.info(f"Found {len(tokens)} token-like NFTs from Helius")
+                            return tokens
+                        else:
+                            logger.warning("No token-like NFTs found")
+                    else:
+                        logger.warning("Helius NFT events response invalid or empty")
+                else:
+                    logger.error(f"Helius NFT events API request failed with status {response.status}")
+                    try:
+                        error_text = await response.text()
+                        logger.debug(f"Helius error response: {error_text[:200]}")
+                    except:
+                        pass
+        except Exception as e:
+            logger.error(f"Error fetching NFT events from Helius: {str(e)}")
         
         return []
     
@@ -314,25 +358,53 @@ class AlternativeDataSources:
                                         
                                     processed_tokens.append(token)
                         
-                        # Filter for potential meme tokens
-                        meme_tokens = []
-                        for token in processed_tokens:
-                            # First check if token has 'meme' or 'memecoin' tags
-                            tags = token.get('tags', [])
-                            if isinstance(tags, list) and any(tag in ['meme', 'memecoin'] for tag in tags):
-                                meme_tokens.append(token)
-                                continue
-                                
-                            # Also include tokens with 'meme'-related names
-                            name = token.get('name', '').lower()
-                            symbol = token.get('symbol', '').lower()
-                            for meme_term in ['meme', 'doge', 'shib', 'inu', 'pepe', 'cat', 'dog', 'frog', 'wojak']:
-                                if meme_term in name or meme_term in symbol:
-                                    meme_tokens.append(token)
-                                    break
+                        # For Jupiter, we'll ensure we get a sample of tokens for keyword generation
+                        logger.info(f"Processing {len(processed_tokens)} tokens from Jupiter")
                         
-                        logger.info(f"Filtered to {len(meme_tokens)} potential meme tokens on Jupiter")
-                        return meme_tokens
+                        # Important: Make sure processed_tokens is not empty
+                        if processed_tokens:
+                            # First try to get tokens with high potential
+                            high_potential_tokens = []
+                            for token in processed_tokens[:5000]:  # Limit the search to first 5000 tokens
+                                # Check for tokens that have the right fields
+                                if 'symbol' in token and 'name' in token:
+                                    # Extract name and symbol
+                                    name = str(token.get('name', '')).lower()
+                                    symbol = str(token.get('symbol', '')).lower()
+                                    
+                                    # Include by name/symbol content
+                                    for meme_term in ['meme', 'doge', 'shib', 'inu', 'pepe', 'cat', 'dog', 'frog', 'wojak',
+                                                    'elon', 'moon', 'pump', 'chad', 'based', 'rare', 'ai', 'coin']:
+                                        if meme_term in name or meme_term in symbol:
+                                            high_potential_tokens.append(token)
+                                            break
+                            
+                            # If we found high potential tokens, return them
+                            if high_potential_tokens:
+                                logger.info(f"Filtered to {len(high_potential_tokens)} potential meme tokens on Jupiter")
+                                return high_potential_tokens
+                            
+                            # Otherwise return a sample of all tokens
+                            # Since we have a huge list, just return the first 50 tokens that have a symbol
+                            sample_tokens = []
+                            for token in processed_tokens:
+                                if 'symbol' in token and token.get('symbol'):
+                                    sample_tokens.append(token)
+                                    if len(sample_tokens) >= 50:
+                                        break
+                            
+                            if sample_tokens:
+                                logger.info(f"Selected {len(sample_tokens)} sample tokens from Jupiter")
+                                return sample_tokens
+                            
+                            # If we still couldn't get tokens with symbols, just take the first 50
+                            sample_tokens = processed_tokens[:50]
+                            logger.info(f"Using first {len(sample_tokens)} tokens from Jupiter")
+                            return sample_tokens
+                        else:
+                            logger.warning("No tokens found to process from Jupiter")
+                            
+                        return []
                     else:
                         logger.warning("Jupiter response invalid or empty")
                 else:
