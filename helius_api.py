@@ -620,8 +620,11 @@ class HeliusAPI:
             security_result['token_data'] = token_info
             
             # Check if symbol is available (indicating a verified token)
-            if isinstance(token_info, dict) and token_info.get('symbol'):
-                security_result['is_verified'] = token_info.get('symbol').lower() not in ('unknown', '')
+            symbol = token_info.get('symbol') if isinstance(token_info, dict) else None
+            if symbol and isinstance(symbol, str):
+                security_result['is_verified'] = symbol.lower() not in ('unknown', '')
+            else:
+                security_result['is_verified'] = False
             
             # Get token holders using the RPC method
             holders = await self.get_token_holders(token_address, limit=20)
