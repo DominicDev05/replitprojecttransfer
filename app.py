@@ -498,6 +498,63 @@ def analyze_signal():
         "analysis": {}
     })
 
+@app.route('/search-terms')
+def search_terms_dashboard():
+    """Show the dynamic search terms dashboard"""
+    return render_template('search_terms.html')
+
+@app.route('/api/search-terms')
+def get_search_terms():
+    """Get the currently active dynamic search terms"""
+    try:
+        # Check if we have a recent dynamic search terms file
+        search_terms_file = "dynamic_search_results.json"
+        if os.path.exists(search_terms_file):
+            with open(search_terms_file, "r") as f:
+                search_data = json.load(f)
+                
+            # Return the data
+            return jsonify({
+                "status": "success",
+                "timestamp": search_data.get("timestamp"),
+                "terms": search_data.get("search_terms", []),
+                "count": len(search_data.get("search_terms", []))
+            })
+        else:
+            # No search terms file, return empty results
+            return jsonify({
+                "status": "no_data",
+                "message": "No dynamic search terms data available yet",
+                "terms": [],
+                "count": 0
+            })
+    except Exception as e:
+        logger.error(f"Error loading search terms: {e}")
+        return jsonify({
+            "status": "error",
+            "message": str(e),
+            "terms": [],
+            "count": 0
+        })
+
+@app.route('/api/generate-search-terms', methods=['POST'])
+def generate_search_terms():
+    """Force a regeneration of dynamic search terms"""
+    try:
+        # Run the test_dynamic_search.py script to generate terms
+        subprocess.Popen(["python", "test_dynamic_search.py"])
+        
+        return jsonify({
+            "status": "success",
+            "message": "Search term generation started. Check back in a few moments."
+        })
+    except Exception as e:
+        logger.error(f"Error generating search terms: {e}")
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        })
+
 @app.route('/api/pipeline-logs')
 def get_pipeline_logs():
     """Get the latest pipeline logs"""
