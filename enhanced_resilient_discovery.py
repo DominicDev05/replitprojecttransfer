@@ -47,8 +47,21 @@ COMMON_TOKENS = {
 
 # Search queries for finding memecoin tokens
 MEME_SEARCH_TERMS = [
+    # Original terms
     'meme', 'dog', 'cat', 'pepe', 'wojak', 'rare', 'elon', 'moon', 'degen',
-    'inu', 'shib', 'doge', 'coin', 'chad', 'ai', 'pump', 'fun', 'based'
+    'inu', 'shib', 'doge', 'coin', 'chad', 'ai', 'pump', 'fun', 'based',
+    
+    # Expanded terms for better coverage
+    'frog', 'tele', 'gm', 'gn', 'vibe', 'lol', 'kek', 'pamp', 'fomo', 'wgmi',
+    'ngmi', 'hodl', 'dao', 'safu', 'wagmi', 'ponzi', 'gem', 'shill', 'ape',
+    'punk', 'moon', 'btc', 'eth', 'sol', 'farm', 'yield', 'stake', 'token', 'lfg',
+    'lambo', 'guru', 'whale', 'bear', 'bull', 'rekt', 'alpha', 'beta', 'delta',
+    'sigma', 'bagholder', 'cope', 'hopium', 'wojak', 'wojack', 'nft', 'defi', 'web3',
+    'mfer', 'fren', 'frens', 'crab', 'bart', 'wizard', 'fish', 'shark',
+    
+    # Solana specific terms
+    'sol', 'solana', 'bonk', 'samo', 'step', 'poor', 'dapp', 'saga', 'jwt', 'valhalla',
+    'core', 'surge', 'sunny', 'jito', 'helium', 'drift', 'sniper'
 ]
 
 # Discovery configuration
@@ -591,27 +604,36 @@ class EnhancedTokenDiscovery:
     
     async def _discover_with_dexscreener(self) -> List[Dict[str, Any]]:
         """
-        Discover tokens using DexScreener API
+        Discover tokens using DexScreener API with parallel processing
         
         Returns:
             List of discovered tokens
         """
         try:
+            # Initialize result containers
             new_tokens = []
             known_addresses = set(COMMON_TOKENS.values())
+            lock = asyncio.Lock()  # For thread-safe updates to shared data
             
             # Search for memecoin tokens
             search_terms = MEME_SEARCH_TERMS.copy()
             random.shuffle(search_terms)
             
-            # Only use a subset of terms to avoid too many API calls
-            for term in search_terms[:5]:
-                logger.info(f"Searching for '{term}' tokens")
+            # Use more search terms in parallel to significantly increase token discovery
+            # Process 15 search terms concurrently instead of just 5
+            selected_terms = search_terms[:15]
+            logger.info(f"Processing {len(selected_terms)} search terms in parallel with DexScreener")
+            
+            async def process_search_term(term):
+                """Process a single search term and return discovered tokens"""
+                term_tokens = []
                 
+                logger.info(f"Searching for '{term}' tokens")
                 pairs = await self.dexscreener.search(term)
+                
                 if not pairs:
                     logger.warning(f"No results for search term '{term}'")
-                    continue
+                    return []
                 
                 logger.info(f"Found {len(pairs)} pairs for term '{term}'")
                 
@@ -624,12 +646,14 @@ class EnhancedTokenDiscovery:
                     base_token = pair.get('baseToken', {})
                     address = base_token.get('address')
                     
-                    if not address or address in known_addresses or address in self.discovered_tokens:
-                        continue
-                    
-                    # Add to discovered tokens
-                    self.discovered_tokens.add(address)
-                    known_addresses.add(address)
+                    # Thread-safe check and update of known addresses
+                    async with lock:
+                        if not address or address in known_addresses or address in self.discovered_tokens:
+                            continue
+                        
+                        # Add to discovered tokens
+                        self.discovered_tokens.add(address)
+                        known_addresses.add(address)
                     
                     # Create token data
                     token_data = {

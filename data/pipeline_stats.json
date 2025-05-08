@@ -27,9 +27,9 @@
   "uptime_seconds": 326007.49503445625,
   "discoveries": {
     "total": 18,
-    "latest": 1
+    "latest": 0
   },
-  "timestamp": 1746741586,
+  "timestamp": 1746742893,
   "filtered": {
     "total_passed": 1,
     "pass_rate": 100
