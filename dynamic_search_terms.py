@@ -5,6 +5,7 @@ This module generates dynamic search terms for token discovery based on current 
 It analyzes current trends on Solana DEXes and extracts keyword components from trending token names.
 
 The system refreshes trending terms every 12 hours to capture shifting market narratives.
+It includes multiple data sources with fallback mechanisms for reliability.
 """
 
 import os
@@ -19,6 +20,9 @@ import logging
 from datetime import datetime, timedelta
 from typing import Dict, List, Set, Any, Counter as CounterType, Optional
 from collections import Counter
+
+# Import alternative data sources
+from alt_data_sources import AlternativeDataSources
 
 # Configure logging
 logging.basicConfig(
@@ -353,6 +357,7 @@ class DynamicSearchTermGenerator:
     async def generate_trending_terms(self) -> List[str]:
         """
         Generate trending search terms based on currently popular tokens
+        Uses multiple data sources with fallback mechanisms for reliability.
         
         Returns:
             List of trending search terms
@@ -368,22 +373,50 @@ class DynamicSearchTermGenerator:
         # Fetch trending tokens from different sources
         all_keywords: List[str] = []
         
+        # PRIMARY SOURCES: Try DexScreener and BirdEye first
+        
         # Get DexScreener trending tokens
         dexscreener_pairs = await self.fetch_dexscreener_trending()
-        for pair in dexscreener_pairs:
-            keywords = self.extract_keywords_from_token(pair)
-            all_keywords.extend(keywords)
+        if dexscreener_pairs:
+            for pair in dexscreener_pairs:
+                keywords = self.extract_keywords_from_token(pair)
+                all_keywords.extend(keywords)
+            logger.info(f"Extracted {len(all_keywords)} keywords from DexScreener")
         
         # Get BirdEye hot pairs
         birdeye_pairs = await self.fetch_birdeye_trending()
-        for pair in birdeye_pairs:
-            keywords = self.extract_keywords_from_token(pair)
-            all_keywords.extend(keywords)
+        if birdeye_pairs:
+            birdeye_keywords = []
+            for pair in birdeye_pairs:
+                keywords = self.extract_keywords_from_token(pair)
+                birdeye_keywords.extend(keywords)
+            all_keywords.extend(birdeye_keywords)
+            logger.info(f"Extracted {len(birdeye_keywords)} keywords from BirdEye")
         
+        # ALTERNATIVE SOURCES: If primary sources failed, try alternatives
         if not all_keywords:
-            logger.warning("No keywords extracted from trending tokens, using static terms")
+            logger.info("Primary sources failed, trying alternative data sources")
+            
+            # Initialize alternative data sources
+            alt_sources = AlternativeDataSources()
+            try:
+                # Get keywords from Jupiter and Helius
+                alt_keywords = await alt_sources.get_alternative_keywords()
+                if alt_keywords:
+                    all_keywords.extend(alt_keywords)
+                    logger.info(f"Found {len(alt_keywords)} keywords from alternative sources")
+            finally:
+                # Close the session
+                await alt_sources.close()
+        
+        # FALLBACK: If all sources failed, use static terms
+        if not all_keywords:
+            logger.warning("All data sources failed, using static search terms")
             self.trending_terms = STATIC_SEARCH_TERMS
             return self.trending_terms
+        
+        # Process the combined keywords
+        logger.info(f"Processing {len(all_keywords)} total keywords from all sources")
         
         # Count keyword frequencies
         keyword_counter: CounterType[str] = Counter(all_keywords)
