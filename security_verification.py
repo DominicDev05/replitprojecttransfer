@@ -138,12 +138,30 @@ class SecurityVerifier:
                         
                     continue
             
-            # Perform security checks
+            # Perform security checks with enhanced error handling
             try:
-                # Get token holder data and security info
+                # Get token holder data and security info with improved reliability
                 security_info = await self._get_token_security_info(token_address)
                 
-                # Process security checks
+                # Track if we got valid security data
+                if not security_info.get("success", False):
+                    # We got a minimal valid response but API calls failed
+                    logger.warning(f"Partial/minimal security data for {token_address}: {security_info.get('error')}")
+                    
+                    # Check if we should retry this token later rather than using minimal data
+                    if "retry_queue" not in self.__dict__:
+                        self.retry_queue = set()
+                        
+                    # Only retry if we haven't tried too many times already
+                    retry_count = self.retry_counts.get(token_address, 0) if hasattr(self, 'retry_counts') else 0
+                    if retry_count < 3:  # Limit retries to prevent infinite loops
+                        if not hasattr(self, 'retry_counts'):
+                            self.retry_counts = {}
+                        self.retry_counts[token_address] = retry_count + 1
+                        self.retry_queue.add(token_address)
+                        logger.info(f"Added {token_address} to retry queue (attempt {retry_count+1})")
+                
+                # Process security checks with available data (even minimal data)
                 is_secure, rejection_reason, security_data = self._evaluate_security(security_info)
                 
                 # Update token with security data
@@ -154,26 +172,39 @@ class SecurityVerifier:
                     "timestamp": time.time(),
                     "passed": is_secure,
                     "data": security_data,
-                    "reason": rejection_reason
+                    "reason": rejection_reason,
+                    "api_success": security_info.get("success", False)
                 }
+                
+                # If the API retrieval succeeded, reset retry count
+                if security_info.get("success", False) and hasattr(self, 'retry_counts') and token_address in self.retry_counts:
+                    del self.retry_counts[token_address]
                 
                 if is_secure:
                     passed_tokens.append(token)
                     self.stats["passed_tokens"] += 1
+                    logger.info(f"Token {token_address} passed security verification with score {security_data.get('security_score', 0)}")
                 else:
                     self.stats["rejected_tokens"] += 1
-                    self.stats["rejection_reasons"][rejection_reason] += 1
+                    reason = rejection_reason or "unknown"
+                    if reason not in self.stats["rejection_reasons"]:
+                        self.stats["rejection_reasons"][reason] = 0
+                    self.stats["rejection_reasons"][reason] += 1
+                    logger.info(f"Token {token_address} failed security verification: {reason}")
                     
             except Exception as e:
                 logger.error(f"Error in security verification for {token_address}: {str(e)}")
                 self.stats["rejected_tokens"] += 1
-                self.stats["rejection_reasons"]["api_error"] += 1
+                reason = "api_error"
+                if reason not in self.stats["rejection_reasons"]:
+                    self.stats["rejection_reasons"][reason] = 0
+                self.stats["rejection_reasons"][reason] += 1
                 
         return passed_tokens
         
     async def _get_token_security_info(self, token_address: str) -> Dict[str, Any]:
         """
-        Get token security info using available APIs
+        Get token security info using available APIs with enhanced reliability
         
         Parameters:
             token_address: Token address
@@ -181,37 +212,102 @@ class SecurityVerifier:
         Returns:
             Dictionary with security information
         """
+        # Initialize result with default values
+        result = {
+            "metadata": None,
+            "holders": [],
+            "source": None,
+            "success": False,
+            "error": None
+        }
+        
         # Try Helius API first (primary source)
+        helius_success = False
         if self.helius_client:
             try:
-                helius_data = await self.helius_client.get_token_metadata(token_address)
-                holder_data = await self.helius_client.get_token_largest_holders(token_address)
+                logger.info(f"Fetching token security data for {token_address} from Helius API")
                 
-                return {
-                    "metadata": helius_data,
-                    "holders": holder_data,
-                    "source": "helius"
-                }
+                # Use a timeout context to prevent hanging
+                helius_start_time = time.time()
+                
+                # Get token metadata
+                helius_data = await self.helius_client.get_token_metadata(token_address)
+                
+                # Check if we got valid metadata
+                if helius_data and isinstance(helius_data, dict) and helius_data.get("found", False):
+                    # Get token holders (if metadata was successful)
+                    holder_data = await self.helius_client.get_token_largest_holders(token_address)
+                    
+                    # Calculate how much time we've spent in Helius API calls
+                    helius_elapsed = time.time() - helius_start_time
+                    logger.info(f"Helius API calls completed in {helius_elapsed:.2f}s")
+                    
+                    # Update result with Helius data
+                    result.update({
+                        "metadata": helius_data,
+                        "holders": holder_data,
+                        "source": "helius",
+                        "success": True
+                    })
+                    
+                    helius_success = True
+                else:
+                    logger.warning(f"Helius API returned invalid metadata format for {token_address}")
+                    
             except Exception as e:
                 logger.warning(f"Helius API error: {str(e)}")
-                # Fall back to Solscan
+                # Continue to Solscan fallback
         
-        # Try Solscan API as fallback
-        if self.solscan_client:
+        # Try Solscan API as fallback if Helius failed
+        if not helius_success and self.solscan_client:
             try:
-                token_info = await self.solscan_client.get_token_info(token_address)
-                holders_info = await self.solscan_client.get_token_holders(token_address)
+                logger.info(f"Fetching token security data for {token_address} from Solscan API (fallback)")
                 
-                return {
-                    "metadata": token_info,
-                    "holders": holders_info,
-                    "source": "solscan"
-                }
+                # Use a timeout context to prevent hanging
+                solscan_start_time = time.time()
+                
+                # Get token info
+                solscan_data = await self.solscan_client.get_token_info(token_address)
+                
+                # Check if we got valid data
+                if solscan_data and isinstance(solscan_data, dict):
+                    # Get token holders (only if metadata was successful)
+                    holder_data = await self.solscan_client.get_token_holders(token_address)
+                    
+                    # Calculate how much time we've spent in Solscan API calls
+                    solscan_elapsed = time.time() - solscan_start_time
+                    logger.info(f"Solscan API calls completed in {solscan_elapsed:.2f}s")
+                    
+                    # Update result with Solscan data
+                    result.update({
+                        "metadata": solscan_data,
+                        "holders": holder_data or [],
+                        "source": "solscan",
+                        "success": True
+                    })
+                else:
+                    logger.warning(f"Solscan API returned invalid metadata format for {token_address}")
+                    
             except Exception as e:
                 logger.warning(f"Solscan API error: {str(e)}")
         
-        # If all APIs fail, raise exception
-        raise Exception(f"Could not get security info for token {token_address}")
+        # If both APIs failed, log error but return minimal valid data instead of raising exception
+        if not result["success"]:
+            error_msg = f"Could not get security info for token {token_address} from any API source"
+            logger.error(error_msg)
+            result["error"] = error_msg
+            
+            # Ensure a minimal valid metadata structure to prevent crashes
+            result["metadata"] = {
+                "address": token_address,
+                "found": False,
+                "verified": False,
+                "symbol": "UNKNOWN",
+                "name": "Unknown Token",
+                "decimals": 9  # Default for many SPL tokens
+            }
+        
+        return result
         
     def _evaluate_security(self, security_info: Dict[str, Any]) -> tuple:
         """

@@ -1,0 +1,55 @@
+Thanks for the detailed breakdown. Here’s a structured action plan to address the key issues you’re facing with Solscan, Helius, and the pipeline:
+
+⸻
+
+1. Solscan API Issues
+
+Problems: 522 errors, auth issues, response format changes
+Actions:
+	•	Implement retry logic with exponential backoff for 522 errors.
+	•	Add fallback logic to switch to Helius/BirdEye if Solscan fails.
+	•	Verify API key headers and ensure they match current documentation.
+	•	Update data parsers to match any changed JSON structure—compare recent API responses to your existing schema.
+	•	Use a rate limiter (e.g., asyncio.Semaphore) to throttle concurrent requests.
+
+⸻
+
+2. Helius API Integration
+
+Problems: Wrapper bugs, type errors, incomplete data
+Actions:
+	•	Log full raw responses from get_token_metadata and get_token_largest_holders to debug wrapper methods.
+	•	Ensure all expected fields are present; map them to your data model explicitly.
+	•	Add strict typing and validation (e.g., using Pydantic or dataclasses).
+	•	Improve error handling: catch and log HTTP/network exceptions, return fallback values.
+
+⸻
+
+3. Pipeline Flow Issues
+
+Problems: Tokens not progressing, serialization bugs
+Actions:
+	•	Add debug logging between pipeline stages to track token progress.
+	•	Ensure proper JSON schema validation at each stage.
+	•	Implement fallbacks or retries when one stage fails (e.g., a separate queue for failed tokens).
+	•	Check your security verification module – is it rejecting all tokens due to schema mismatches or failed lookups?
+
+⸻
+
+4. Specific Error Patterns
+
+Problems: Constant “Could not get security info” errors, degraded APIs
+Actions:
+	•	Check if BirdEye and DexScreener endpoints are returning partial or rate-limited data—log and compare across time.
+	•	If an API returns None, add checks to validate the structure before storing/using it.
+	•	Add test cases with known working tokens to verify individual components.
+
+⸻
+
+5. Authentication and Rate Limiting
+
+Problems: Auth failures, too many concurrent requests
+Actions:
+	•	Use token buckets or rate-limit queues to respect rate limits (e.g., 100 requests/min).
+	•	Implement API key rotation or load-balancing (if multiple keys are allowed).
+	•	Add a circuit breaker to disable certain API calls temporarily if rate limits are hit too often.

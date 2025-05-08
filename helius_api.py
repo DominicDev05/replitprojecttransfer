@@ -51,8 +51,53 @@ class HeliusAPI:
         Returns:
             Token metadata information
         """
-        # Use existing get_token_info method to fetch this information
-        return await self.get_token_info(token_address)
+        try:
+            # Use existing get_token_info method to fetch this information
+            token_info = await self.get_token_info(token_address)
+            
+            # Add logging for debugging
+            logger.info(f"Token metadata for {token_address}: " + 
+                       (f"found, with {len(token_info.keys() if token_info else {})} fields" 
+                        if token_info else "not found"))
+            
+            # Add validation and field mapping
+            if token_info is None:
+                # Return a minimal valid dict instead of None to prevent crashes
+                return {
+                    "address": token_address,
+                    "found": False,
+                    "verified": False,
+                    "symbol": "UNKNOWN",
+                    "name": "Unknown Token",
+                    "decimals": 9  # Default for many SPL tokens
+                }
+                
+            # Ensure it's a proper dict with required fields
+            return {
+                "address": token_address,
+                "found": token_info.get("found", True),
+                "verified": bool(token_info.get("symbol")) if token_info else False,
+                "symbol": token_info.get("symbol", "UNKNOWN"),
+                "name": token_info.get("name", "Unknown Token"),
+                "decimals": token_info.get("decimals", 9),
+                "supply": token_info.get("supply", "0"),
+                "holder_count": token_info.get("holderCount", 0),
+                "largest_accounts": token_info.get("largestAccounts", []),
+                # Include all original data for reference
+                "raw_data": token_info
+            }
+        except Exception as e:
+            logger.error(f"Error in get_token_metadata for {token_address}: {str(e)}")
+            # Return a minimal valid response instead of letting the exception propagate
+            return {
+                "address": token_address,
+                "found": False,
+                "verified": False,
+                "symbol": "UNKNOWN",
+                "name": "Unknown Token",
+                "decimals": 9,
+                "error": str(e)
+            }
         
     async def get_token_largest_holders(self, token_address: str, limit: int = 20) -> List[Dict[str, Any]]:
         """
@@ -65,8 +110,39 @@ class HeliusAPI:
         Returns:
             List of token holders with their details
         """
-        # Use existing get_token_holders method to fetch this information
-        return await self.get_token_holders(token_address, limit=limit)
+        try:
+            # Use existing get_token_holders method to fetch this information
+            holders_data = await self.get_token_holders(token_address, limit=limit)
+            
+            # Add logging for debugging
+            logger.info(f"Token holders for {token_address}: " + 
+                       (f"found {len(holders_data)} holders" if holders_data else "not found"))
+            
+            # Validate and normalize the response
+            if not holders_data or not isinstance(holders_data, list):
+                # Return empty list instead of None
+                return []
+                
+            # Normalize each holder record
+            normalized_holders = []
+            for holder in holders_data:
+                if not isinstance(holder, dict):
+                    continue
+                    
+                normalized_holder = {
+                    "address": holder.get("address", ""),
+                    "amount": holder.get("amount", "0"),
+                    "percentage": holder.get("percentage", 0.0),
+                    # Include raw data for debugging/reference
+                    "raw_data": holder
+                }
+                normalized_holders.append(normalized_holder)
+                
+            return normalized_holders
+        except Exception as e:
+            logger.error(f"Error in get_token_largest_holders for {token_address}: {str(e)}")
+            # Return empty list instead of letting the exception propagate
+            return []
     
     async def _ensure_session(self):
         """Ensure that an aiohttp session exists"""

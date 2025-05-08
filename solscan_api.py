@@ -32,7 +32,7 @@ class SolscanClient:
     
     async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Get token information from Solscan API
+        Get token information from Solscan API with enhanced fallback and retry logic
         
         Args:
             token_address: Token address to check
@@ -40,20 +40,65 @@ class SolscanClient:
         Returns:
             Token information or None if not found
         """
-        # Implement a basic fallback system
+        # Implement an improved fallback system with retry logic
         token_data = None
         
-        # Try each API endpoint until we get data
-        for endpoint in self.PRIMARY_ENDPOINTS:
+        # Add logging to track API attempts
+        logger.info(f"Fetching token info for {token_address} from Solscan")
+        
+        # Track which endpoints we've tried
+        tried_endpoints = set()
+        retry_count = 0
+        max_retries = 3  # Limit total retries across all endpoints
+        
+        # First try the primary endpoints
+        endpoints_to_try = self.PRIMARY_ENDPOINTS.copy()
+        
+        # If we've exhausted primary endpoints, try fallbacks
+        while (not token_data and 
+               endpoints_to_try and 
+               retry_count < max_retries):
+            
+            # Get the next endpoint to try
+            endpoint = endpoints_to_try.pop(0)
+            endpoint_id = endpoint["url"] + endpoint.get("params_key", "")
+            
+            if endpoint_id in tried_endpoints:
+                continue
+                
+            tried_endpoints.add(endpoint_id)
+            
             try:
                 # Prepare the request URL and parameters
                 url = endpoint["url"]
                 params = {endpoint["params_key"]: token_address}
                 
-                # Make the HTTP request
+                # Add API key if needed
+                if endpoint.get("requires_api_key", False):
+                    api_key_param = endpoint.get("api_key_param", "token")
+                    api_key = None
+                    
+                    # Check if we need a specific API key
+                    api_key_env = endpoint.get("api_key_env")
+                    if api_key_env:
+                        api_key = os.environ.get(api_key_env)
+                    else:
+                        api_key = self.api_key
+                        
+                    if api_key:
+                        params[api_key_param] = api_key
+                
+                # Add delay to respect rate limits
+                await asyncio.sleep(0.5)
+                
+                # Make the HTTP request with proper headers
+                headers = self._make_headers(randomize=True)
                 async with aiohttp.ClientSession() as session:
-                    async with session.get(url, params=params) as response:
+                    # Add timeout to prevent hanging
+                    timeout = aiohttp.ClientTimeout(total=10)
+                    async with session.get(url, params=params, headers=headers, timeout=timeout) as response:
                         if response.status == 200:
+                            # Successful response
                             data = await response.json()
                             
                             # Extract the relevant data using the path
@@ -67,16 +112,166 @@ class SolscanClient:
                                     
                             if result:
                                 token_data = result
+                                logger.info(f"Successfully got token info for {token_address} from {url}")
                                 break
+                                
+                        elif response.status == 429:
+                            # Rate limited, back off and retry later
+                            retry_count += 1
+                            logger.warning(f"Rate limited by Solscan API endpoint {url}. Retrying after backoff.")
+                            # Put this endpoint at the end of the queue
+                            endpoints_to_try.append(endpoint)
+                            # Back off exponentially 
+                            await asyncio.sleep(2 ** retry_count)
+                            
+                        elif response.status == 522:
+                            # Cloudflare timeout, common with Solscan
+                            retry_count += 1
+                            logger.warning(f"Cloudflare timeout (522) from Solscan API endpoint {url}. Retrying after backoff.")
+                            # Put this endpoint at the end of the queue
+                            endpoints_to_try.append(endpoint)
+                            # Use a longer backoff for 522 errors
+                            await asyncio.sleep(3 ** retry_count)
+                            
+                        else:
+                            # Other error, log and continue to next endpoint
+                            logger.warning(f"Error from Solscan API endpoint {url}: HTTP {response.status}")
+                            error_text = await response.text()
+                            logger.debug(f"Response body: {error_text[:200]}...")
+                            
+            except asyncio.TimeoutError:
+                logger.warning(f"Request timeout for Solscan API endpoint {url}")
+                retry_count += 1
+                # Add back to the queue if we haven't hit max retries
+                if retry_count < max_retries:
+                    endpoints_to_try.append(endpoint)
+                    
             except Exception as e:
                 logger.warning(f"Error getting token info from endpoint {url}: {str(e)}")
                 continue
+        
+        # If primary endpoints failed, try fallbacks
+        if not token_data and not endpoints_to_try:
+            logger.warning(f"All primary endpoints failed for {token_address}, trying fallbacks")
+            # Reset for fallback attempts
+            retry_count = 0
+            endpoints_to_try = self.FALLBACK_ENDPOINTS.copy()
+            # Try again with fallbacks using the same logic
+            # This could be extracted to a method, but keeping inline for clarity
+            while (not token_data and 
+                   endpoints_to_try and 
+                   retry_count < max_retries):
+                
+                # Get the next endpoint to try
+                endpoint = endpoints_to_try.pop(0)
+                endpoint_id = endpoint["url"] + endpoint.get("params_key", "")
+                
+                if endpoint_id in tried_endpoints:
+                    continue
+                    
+                tried_endpoints.add(endpoint_id)
+                
+                try:
+                    # Prepare the request URL and parameters
+                    url = endpoint["url"]
+                    params = {endpoint["params_key"]: token_address}
+                    
+                    # Add API key if needed
+                    if endpoint.get("requires_api_key", False):
+                        api_key_param = endpoint.get("api_key_param", "token")
+                        api_key = None
+                        
+                        # Check if we need a specific API key
+                        api_key_env = endpoint.get("api_key_env")
+                        if api_key_env:
+                            api_key = os.environ.get(api_key_env)
+                        else:
+                            api_key = self.api_key
+                            
+                        if api_key:
+                            params[api_key_param] = api_key
+                    
+                    # Add delay to respect rate limits
+                    await asyncio.sleep(0.5)
+                    
+                    # Make the HTTP request with proper headers
+                    headers = self._make_headers(randomize=True)
+                    async with aiohttp.ClientSession() as session:
+                        # Add timeout to prevent hanging
+                        timeout = aiohttp.ClientTimeout(total=10)
+                        async with session.get(url, params=params, headers=headers, timeout=timeout) as response:
+                            if response.status == 200:
+                                # Successful response
+                                data = await response.json()
+                                
+                                # Extract the relevant data using the path
+                                result = data
+                                for path in endpoint["data_paths"]:
+                                    if isinstance(result, dict) and path in result:
+                                        result = result[path]
+                                    else:
+                                        result = None
+                                        break
+                                        
+                                if result:
+                                    token_data = result
+                                    logger.info(f"Successfully got token info for {token_address} from fallback {url}")
+                                    break
+                                    
+                            elif response.status == 429:
+                                # Rate limited, back off and retry later
+                                retry_count += 1
+                                logger.warning(f"Rate limited by fallback API endpoint {url}. Retrying after backoff.")
+                                # Put this endpoint at the end of the queue
+                                endpoints_to_try.append(endpoint)
+                                # Back off exponentially 
+                                await asyncio.sleep(2 ** retry_count)
+                                
+                            elif response.status == 522:
+                                # Cloudflare timeout, common with Solscan
+                                retry_count += 1
+                                logger.warning(f"Cloudflare timeout (522) from fallback API endpoint {url}. Retrying after backoff.")
+                                # Put this endpoint at the end of the queue
+                                endpoints_to_try.append(endpoint)
+                                # Use a longer backoff for 522 errors
+                                await asyncio.sleep(3 ** retry_count)
+                                
+                            else:
+                                # Other error, log and continue to next endpoint
+                                logger.warning(f"Error from fallback API endpoint {url}: HTTP {response.status}")
+                                
+                except asyncio.TimeoutError:
+                    logger.warning(f"Request timeout for fallback API endpoint {url}")
+                    retry_count += 1
+                    # Add back to the queue if we haven't hit max retries
+                    if retry_count < max_retries:
+                        endpoints_to_try.append(endpoint)
+                        
+                except Exception as e:
+                    logger.warning(f"Error getting token info from fallback endpoint {url}: {str(e)}")
+                    continue
+                
+        # If all endpoints failed, return a minimal valid structure instead of None
+        if not token_data:
+            logger.warning(f"Failed to get token info for {token_address} from all {len(tried_endpoints)} attempted endpoints")
+            # Return a minimal token structure to prevent downstream errors
+            token_data = {
+                "address": token_address,
+                "found": False,
+                "symbol": "UNKNOWN",
+                "name": "Unknown Token",
+                "decimals": 9
+            }
+        
+        # Always ensure we return a dict to prevent type errors
+        if not isinstance(token_data, dict):
+            token_data = {"data": token_data, "address": token_address}
                 
         return token_data
         
     async def get_token_holders(self, token_address: str, limit: int = 20) -> List[Dict[str, Any]]:
         """
-        Get token holders from Solscan
+        Get token holders from Solscan with improved error handling and fallbacks
         
         Args:
             token_address: Token address to check
@@ -85,27 +280,138 @@ class SolscanClient:
         Returns:
             List of token holders with their details
         """
-        # Basic implementation to return empty list
-        # In a real implementation, this would query Solscan's holders API
-        holders = []
+        # List of holder endpoints to try
+        holder_endpoints = [
+            # Primary endpoint
+            {
+                "url": "https://public-api.solscan.io/token/holders",
+                "params_key": "tokenAddress",
+                "limit_param": "limit",
+                "offset_param": "offset"
+            },
+            # Fallback endpoints
+            {
+                "url": "https://api.solscan.io/token/holders",
+                "params_key": "token",
+                "limit_param": "limit",
+                "offset_param": "offset"
+            },
+            {
+                "url": "https://api-mainnet.solscan.io/token/holders",
+                "params_key": "token",
+                "limit_param": "limit",
+                "offset_param": "offset"
+            }
+        ]
         
-        # Attempt to get token holders from various endpoints
-        try:
-            # URL for token holders
-            holder_url = "https://public-api.solscan.io/token/holders"
-            params = {"tokenAddress": token_address, "limit": limit, "offset": 0}
+        # Initialize holders list
+        holders = []
+        logger.info(f"Fetching token holders for {token_address} from Solscan")
+        
+        # Try each endpoint with retry logic
+        for endpoint in holder_endpoints:
+            if holders:  # If we already got holders from a previous endpoint, stop
+                break
+                
+            retry_count = 0
+            max_retries = 3
             
-            # Make the HTTP request
-            async with aiohttp.ClientSession() as session:
-                async with session.get(holder_url, params=params) as response:
-                    if response.status == 200:
-                        data = await response.json()
-                        if isinstance(data, list):
-                            holders = data
-        except Exception as e:
-            logger.warning(f"Error getting token holders: {str(e)}")
+            while retry_count < max_retries and not holders:
+                try:
+                    # Prepare request URL and parameters
+                    url = endpoint["url"]
+                    params = {
+                        endpoint["params_key"]: token_address,
+                        endpoint["limit_param"]: limit,
+                        endpoint["offset_param"]: 0
+                    }
+                    
+                    # Add API key if available
+                    if self.api_key:
+                        params["token"] = self.api_key
+                    
+                    # Add delay to respect rate limits
+                    await asyncio.sleep(0.5)
+                    
+                    # Make the HTTP request with proper headers and timeout
+                    headers = self._make_headers(randomize=True)
+                    async with aiohttp.ClientSession() as session:
+                        timeout = aiohttp.ClientTimeout(total=10)
+                        async with session.get(url, params=params, headers=headers, timeout=timeout) as response:
+                            if response.status == 200:
+                                data = await response.json()
+                                
+                                # Check if we got a valid list of holders
+                                if isinstance(data, list) and len(data) > 0:
+                                    holders = data
+                                    logger.info(f"Successfully got {len(holders)} token holders for {token_address} from {url}")
+                                    break
+                                elif isinstance(data, dict) and "data" in data and isinstance(data["data"], list):
+                                    # Some endpoints return a dict with a data field
+                                    holders = data["data"]
+                                    logger.info(f"Successfully got {len(holders)} token holders for {token_address} from {url}")
+                                    break
+                                else:
+                                    logger.warning(f"Got response from {url} but no valid holder data")
+                                    
+                            elif response.status == 429:
+                                # Rate limited, back off and retry
+                                retry_count += 1
+                                logger.warning(f"Rate limited by Solscan API for holders, retrying in {2**retry_count}s")
+                                await asyncio.sleep(2 ** retry_count)
+                                
+                            elif response.status == 522:
+                                # Cloudflare timeout
+                                retry_count += 1
+                                logger.warning(f"Cloudflare timeout from Solscan API for holders, retrying in {3**retry_count}s")
+                                await asyncio.sleep(3 ** retry_count)
+                                
+                            else:
+                                # Other error, log and continue to next endpoint
+                                logger.warning(f"Error from Solscan API for holders, HTTP {response.status}")
+                                # No need to retry this endpoint
+                                break
+                                
+                except asyncio.TimeoutError:
+                    retry_count += 1
+                    logger.warning(f"Request timeout for Solscan API holders endpoint {url}, retry {retry_count}")
+                    await asyncio.sleep(retry_count * 2)
+                    
+                except Exception as e:
+                    logger.warning(f"Error getting token holders from {url}: {str(e)}")
+                    break  # Move to next endpoint
+        
+        # Process and normalize holders data
+        normalized_holders = []
+        for holder in holders:
+            if not isinstance(holder, dict):
+                continue
+                
+            # Extract standard holder fields
+            address = holder.get("owner") or holder.get("address") or ""
+            amount = holder.get("amount") or holder.get("lamports") or "0"
+            percentage = holder.get("percentage") or holder.get("share") or 0.0
             
-        return holders
+            # Convert percentage to float if it's a string
+            if isinstance(percentage, str):
+                try:
+                    percentage = float(percentage.replace("%", ""))
+                except:
+                    percentage = 0.0
+            
+            normalized_holder = {
+                "address": address,
+                "amount": amount,
+                "percentage": percentage,
+                # Include the original data for reference
+                "raw_data": holder
+            }
+            normalized_holders.append(normalized_holder)
+            
+        if not normalized_holders:
+            logger.warning(f"Could not fetch any token holders for {token_address} from any endpoint")
+            
+        return normalized_holders
     
     # Primary API endpoints with multiple mirrors
     PRIMARY_ENDPOINTS = [
