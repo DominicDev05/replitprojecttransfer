@@ -377,8 +377,11 @@ class AlternativeDataSources:
         """
         session = await self.ensure_session()
         
-        # Jupiter token list endpoint
-        url = f"{JUPITER_API_URL}/tokens"
+        # Jupiter token list endpoints
+        # Primary endpoint with detailed token info
+        detailed_url = "https://token.jup.ag/all"
+        # Fallback endpoint if detailed fails
+        basic_url = "https://quote-api.jup.ag/v6/tokens"
         
         # Use browser-like headers
         headers = {
@@ -388,10 +391,11 @@ class AlternativeDataSources:
         
         try:
             timeout = ClientTimeout(total=15)
-            logger.info(f"Fetching token metadata from Jupiter: {url}")
+            # First try the detailed API endpoint
+            logger.info(f"Fetching token metadata from Jupiter detailed API: {detailed_url}")
             
             try:
-                async with session.get(url, headers=headers, timeout=timeout) as response:
+                async with session.get(detailed_url, headers=headers, timeout=timeout) as response:
                     if response.status == 200:
                         data = await response.json()
                         # First check if we have a Jupiter token list
@@ -489,16 +493,52 @@ class AlternativeDataSources:
                             logger.warning("Jupiter response invalid or empty")
                             return []
                     else:
-                        logger.error(f"Jupiter API request failed with status {response.status}")
+                        logger.error(f"Jupiter detailed API request failed with status {response.status}")
+                        # Will try fallback API below
+            except Exception as e:
+                logger.error(f"Error in Jupiter detailed API request: {str(e)}")
+                # Will try fallback API below
+            
+            # If the detailed API failed, try the basic API
+            logger.info(f"Trying fallback Jupiter basic API: {basic_url}")
+            try:
+                async with session.get(basic_url, headers=headers, timeout=timeout) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if isinstance(data, list) and data:
+                            logger.info(f"Found {len(data)} token addresses in Jupiter basic API")
+                            
+                            # Extract addresses (tokens are strings in this response)
+                            processed_addresses = []
+                            for item in data[:5000]:  # Process up to 5000 addresses
+                                if isinstance(item, str) and len(item) > 30:  # Basic validation for Solana address
+                                    # Convert to a standardized token object with just the mint address
+                                    processed_addresses.append({
+                                        'mint': item,
+                                        'symbol': '',
+                                        'name': '',
+                                        'tags': []
+                                    })
+                            
+                            if processed_addresses:
+                                logger.info(f"Processed {len(processed_addresses)} token addresses from basic Jupiter API")
+                                # Just return a reasonable sample
+                                return processed_addresses[:100]
+                            else:
+                                logger.warning("No valid addresses extracted from Jupiter basic API")
+                        else:
+                            logger.warning("Jupiter basic API response invalid or empty")
+                    else:
+                        logger.error(f"Jupiter basic API request failed with status {response.status}")
                         try:
                             error_text = await response.text()
-                            logger.debug(f"Jupiter error response: {error_text[:200]}")
+                            logger.debug(f"Jupiter basic API error response: {error_text[:200]}")
                         except:
                             pass
-                        return []
             except Exception as e:
-                logger.error(f"Error in Jupiter API request: {str(e)}")
-                return []
+                logger.error(f"Error in Jupiter basic API request: {str(e)}")
+            
+            return []
         except Exception as e:
             logger.error(f"Error fetching from Jupiter: {str(e)}")
         
