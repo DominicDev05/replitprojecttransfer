@@ -140,14 +140,14 @@ class SolscanClient:
                             logger.debug(f"Response body: {error_text[:200]}...")
                             
             except asyncio.TimeoutError:
-                logger.warning(f"Request timeout for Solscan API endpoint {url}")
+                logger.warning(f"Request timeout for Solscan API endpoint {endpoint['url']}")
                 retry_count += 1
                 # Add back to the queue if we haven't hit max retries
                 if retry_count < max_retries:
                     endpoints_to_try.append(endpoint)
                     
             except Exception as e:
-                logger.warning(f"Error getting token info from endpoint {url}: {str(e)}")
+                logger.warning(f"Error getting token info from endpoint {endpoint['url']}: {str(e)}")
                 continue
         
         # If primary endpoints failed, try fallbacks
@@ -241,14 +241,14 @@ class SolscanClient:
                                 logger.warning(f"Error from fallback API endpoint {url}: HTTP {response.status}")
                                 
                 except asyncio.TimeoutError:
-                    logger.warning(f"Request timeout for fallback API endpoint {url}")
+                    logger.warning(f"Request timeout for fallback API endpoint {endpoint['url']}")
                     retry_count += 1
                     # Add back to the queue if we haven't hit max retries
                     if retry_count < max_retries:
                         endpoints_to_try.append(endpoint)
                         
                 except Exception as e:
-                    logger.warning(f"Error getting token info from fallback endpoint {url}: {str(e)}")
+                    logger.warning(f"Error getting token info from fallback endpoint {endpoint['url']}: {str(e)}")
                     continue
                 
         # If all endpoints failed, return a minimal valid structure instead of None
@@ -374,11 +374,11 @@ class SolscanClient:
                                 
                 except asyncio.TimeoutError:
                     retry_count += 1
-                    logger.warning(f"Request timeout for Solscan API holders endpoint {url}, retry {retry_count}")
+                    logger.warning(f"Request timeout for Solscan API holders endpoint {endpoint['url']}, retry {retry_count}")
                     await asyncio.sleep(retry_count * 2)
                     
                 except Exception as e:
-                    logger.warning(f"Error getting token holders from {url}: {str(e)}")
+                    logger.warning(f"Error getting token holders from {endpoint['url']}: {str(e)}")
                     break  # Move to next endpoint
         
         # Process and normalize holders data
@@ -680,9 +680,9 @@ class SolscanClient:
                 logger.error(f"Max retries reached after response errors")
                 return None
                 
-        except aiohttp.ClientTimeout as e:
+        except asyncio.TimeoutError as e:
             # Timeout errors - similar to 522 but from the client side
-            logger.error(f"Timeout error to {url}: {str(e)}")
+            logger.error(f"Timeout error to API endpoint: {str(e)}")
             
             if retry_count < self.max_retries:
                 wait_time = min(
@@ -777,9 +777,10 @@ class SolscanClient:
             
             # Special headers for this endpoint if needed
             custom_headers = None
-            if endpoint.get("custom_headers"):
+            custom_headers_dict = endpoint.get("custom_headers")
+            if custom_headers_dict and isinstance(custom_headers_dict, dict):
                 custom_headers = self._make_headers()
-                for key, value in endpoint.get("custom_headers").items():
+                for key, value in custom_headers_dict.items():
                     custom_headers[key] = value
             
             # Make the API request

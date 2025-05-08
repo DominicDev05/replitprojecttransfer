@@ -186,6 +186,9 @@ class HeliusAPI:
         params['api-key'] = self.api_key
         
         try:
+            # Ensure session exists
+            await self._ensure_session()
+            # Then make the request
             async with self.session.get(url, params=params) as response:
                 if response.status == 200:
                     data = await response.json()
