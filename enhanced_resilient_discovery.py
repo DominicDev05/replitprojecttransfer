@@ -461,6 +461,9 @@ class EnhancedTokenDiscovery:
         self.dexscreener = DexScreenerClient()
         self.jupiter = JupiterClient()
         
+        # Initialize dynamic search term generator
+        self.search_term_generator = DynamicSearchTermGenerator()
+        
         # Track discovered tokens
         self.discovered_tokens = set()
     
@@ -470,6 +473,7 @@ class EnhancedTokenDiscovery:
             await self.birdeye.close()
         await self.dexscreener.close()
         await self.jupiter.close()
+        await self.search_term_generator.close()
     
     async def discover_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -616,12 +620,19 @@ class EnhancedTokenDiscovery:
             known_addresses = set(COMMON_TOKENS.values())
             lock = asyncio.Lock()  # For thread-safe updates to shared data
             
-            # Search for memecoin tokens
-            search_terms = MEME_SEARCH_TERMS.copy()
-            random.shuffle(search_terms)
+            # Get dynamic search terms based on trending tokens
+            try:
+                # Get trending search terms from our dynamic generator
+                search_terms = await self.search_term_generator.get_search_terms(limit=50)
+                logger.info(f"Using {len(search_terms)} dynamic search terms based on trending tokens")
+            except Exception as e:
+                # Fallback to static terms if there's an error
+                logger.warning(f"Error getting dynamic search terms: {e}. Using static terms instead.")
+                search_terms = MEME_SEARCH_TERMS.copy()
+                random.shuffle(search_terms)
             
             # Use more search terms in parallel to significantly increase token discovery
-            # Process 15 search terms concurrently instead of just 5
+            # Process 15 search terms concurrently
             selected_terms = search_terms[:15]
             logger.info(f"Processing {len(selected_terms)} search terms in parallel with DexScreener")
             

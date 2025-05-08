@@ -133,7 +133,7 @@ class DynamicSearchTermGenerator:
             async with self.session.get(url) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if 'pairs' in data:
+                    if data and 'pairs' in data:
                         logger.info(f"Found {len(data['pairs'])} trending pairs on DexScreener")
                         return data['pairs']
                     else:
