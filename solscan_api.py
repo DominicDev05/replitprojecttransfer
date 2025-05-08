@@ -30,6 +30,83 @@ except ImportError:
 class SolscanClient:
     """Client for verifying Solana tokens using Solscan API with enhanced error handling"""
     
+    async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Get token information from Solscan API
+        
+        Args:
+            token_address: Token address to check
+            
+        Returns:
+            Token information or None if not found
+        """
+        # Implement a basic fallback system
+        token_data = None
+        
+        # Try each API endpoint until we get data
+        for endpoint in self.PRIMARY_ENDPOINTS:
+            try:
+                # Prepare the request URL and parameters
+                url = endpoint["url"]
+                params = {endpoint["params_key"]: token_address}
+                
+                # Make the HTTP request
+                async with aiohttp.ClientSession() as session:
+                    async with session.get(url, params=params) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            
+                            # Extract the relevant data using the path
+                            result = data
+                            for path in endpoint["data_paths"]:
+                                if isinstance(result, dict) and path in result:
+                                    result = result[path]
+                                else:
+                                    result = None
+                                    break
+                                    
+                            if result:
+                                token_data = result
+                                break
+            except Exception as e:
+                logger.warning(f"Error getting token info from endpoint {url}: {str(e)}")
+                continue
+                
+        return token_data
+        
+    async def get_token_holders(self, token_address: str, limit: int = 20) -> List[Dict[str, Any]]:
+        """
+        Get token holders from Solscan
+        
+        Args:
+            token_address: Token address to check
+            limit: Maximum number of holders to return
+            
+        Returns:
+            List of token holders with their details
+        """
+        # Basic implementation to return empty list
+        # In a real implementation, this would query Solscan's holders API
+        holders = []
+        
+        # Attempt to get token holders from various endpoints
+        try:
+            # URL for token holders
+            holder_url = "https://public-api.solscan.io/token/holders"
+            params = {"tokenAddress": token_address, "limit": limit, "offset": 0}
+            
+            # Make the HTTP request
+            async with aiohttp.ClientSession() as session:
+                async with session.get(holder_url, params=params) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if isinstance(data, list):
+                            holders = data
+        except Exception as e:
+            logger.warning(f"Error getting token holders: {str(e)}")
+            
+        return holders
+    
     # Primary API endpoints with multiple mirrors
     PRIMARY_ENDPOINTS = [
         {

@@ -1,23 +1,23 @@
 [
   {
-    "address": "Gvu9p88rVTRTdzz2UzMYkKRobfTWDyBHJGH5G29boop",
-    "name": "Shaw Airdrop Farm2",
-    "symbol": "FARM2",
-    "price": "0.00007654",
+    "address": "BLRvEKPQZKRfRXTQsTcZukkPMyKtgaaoqiGgtwxKGH5B",
+    "name": "Memecoin",
+    "symbol": "MEM",
+    "price": "0.0007021",
     "price_change_24h": 0,
-    "liquidity": 29920.34,
-    "volume_24h": 371471.98,
-    "fdv": 76540,
-    "created_at": 1746652570000,
-    "dex_id": "raydium",
-    "pair_address": "5kdixqUYUeFfbb72pFbUbNHE4hYT3dbuLksRr548bFSq",
+    "liquidity": 35629.31,
+    "volume_24h": 1955.35,
+    "fdv": 701386,
+    "created_at": 1746672432000,
+    "dex_id": "fluxbeam",
+    "pair_address": "9QD4GuNZ9fXyARVqhxwT4KZGSMqsdWYBNYcEFCqWRf88",
     "source": "dexscreener-search",
-    "memecoin_score": 3,
-    "market_cap": 76540,
-    "age_hours": 24.461888738605712,
+    "memecoin_score": 7,
+    "market_cap": 701386,
+    "age_hours": 18.96323029504882,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 7.62939453125e-06
+      "filtering": 4.76837158203125e-06
     }
   }
 ]

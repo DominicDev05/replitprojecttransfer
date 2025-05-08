@@ -1,0 +1,32 @@
+[
+  {
+    "address": "64KEtaGQpGmTJXQV4wgXWgb1suq3UpzX1VpgkKhw1q4p",
+    "name": "just a meme coin ",
+    "symbol": "MEMECOIN",
+    "price": "0.0004074",
+    "price_change_24h": 0,
+    "liquidity": 175.15,
+    "volume_24h": 352.16,
+    "fdv": 407020,
+    "created_at": 1746721479000,
+    "dex_id": "fluxbeam",
+    "pair_address": "14NN5mCEYUFgUssuHezsFbXJxtntsGHKZ1UqSVvN2ZZ9",
+    "source": "dexscreener-search",
+    "memecoin_score": 7
+  },
+  {
+    "address": "BLRvEKPQZKRfRXTQsTcZukkPMyKtgaaoqiGgtwxKGH5B",
+    "name": "Memecoin",
+    "symbol": "MEM",
+    "price": "0.0007021",
+    "price_change_24h": 0,
+    "liquidity": 35629.31,
+    "volume_24h": 1955.35,
+    "fdv": 701386,
+    "created_at": 1746672432000,
+    "dex_id": "fluxbeam",
+    "pair_address": "9QD4GuNZ9fXyARVqhxwT4KZGSMqsdWYBNYcEFCqWRf88",
+    "source": "dexscreener-search",
+    "memecoin_score": 7
+  }
+]
