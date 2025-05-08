@@ -153,7 +153,7 @@ class HeliusAPI:
     
     async def close(self):
         """Close the aiohttp session"""
-        if self.session and not self.session.closed:
+        if self.session is not None and not self.session.closed:
             await self.session.close()
     
     @retry(
@@ -161,7 +161,7 @@ class HeliusAPI:
         wait=wait_exponential(multiplier=1, min=2, max=10),
         reraise=True
     )
-    async def _make_request(self, endpoint: str, params: Dict = None) -> Tuple[bool, Any]:
+    async def _make_request(self, endpoint: str, params: Optional[Dict[str, Any]] = None) -> Tuple[bool, Any]:
         """
         Make a request to the Helius API with retry logic
         
@@ -179,6 +179,9 @@ class HeliusAPI:
         # Ensure API key is included
         if params is None:
             params = {}
+        else:
+            # Create a copy to avoid modifying the original
+            params = dict(params)
         
         params['api-key'] = self.api_key
         
@@ -207,7 +210,7 @@ class HeliusAPI:
         wait=wait_exponential(multiplier=1, min=2, max=10),
         reraise=True
     )
-    async def _make_rpc_request(self, method: str, params: List = None) -> Tuple[bool, Any]:
+    async def _make_rpc_request(self, method: str, params: Optional[List[Any]] = None) -> Tuple[bool, Any]:
         """
         Make a JSON-RPC request to the Helius RPC endpoint
         

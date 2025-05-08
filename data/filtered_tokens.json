@@ -1,23 +1,23 @@
 [
   {
-    "address": "BLRvEKPQZKRfRXTQsTcZukkPMyKtgaaoqiGgtwxKGH5B",
-    "name": "Memecoin",
-    "symbol": "MEM",
-    "price": "0.0007021",
+    "address": "6iCySyZzEeJyjb6sVRLc5F9HLbm1tQUhr6dohvYDpump",
+    "name": "HOTEL",
+    "symbol": "HOTEL",
+    "price": "0.0001429",
     "price_change_24h": 0,
-    "liquidity": 35629.31,
-    "volume_24h": 1955.35,
-    "fdv": 701386,
-    "created_at": 1746672432000,
-    "dex_id": "fluxbeam",
-    "pair_address": "9QD4GuNZ9fXyARVqhxwT4KZGSMqsdWYBNYcEFCqWRf88",
+    "liquidity": 44194.04,
+    "volume_24h": 491501.91,
+    "fdv": 142894,
+    "created_at": 1746628914000,
+    "dex_id": "pumpswap",
+    "pair_address": "J7gvKgXAS3twxNu7KMaMGRx2iX1QpDLMUrS1miAz9mJg",
     "source": "dexscreener-search",
-    "memecoin_score": 7,
-    "market_cap": 701386,
-    "age_hours": 18.96323029504882,
+    "memecoin_score": 3,
+    "market_cap": 142894,
+    "age_hours": 31.232260042296517,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 4.76837158203125e-06
+      "filtering": 1.6689300537109375e-05
     }
   }
 ]

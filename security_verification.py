@@ -394,74 +394,35 @@ class SecurityVerifier:
         Returns:
         - Verification results
         """
-        token = {"address": token_address}
-        tokens = await self.verify_tokens([token])
-        if tokens and len(tokens) > 0:
-            return tokens[0]
-        else:
+        # Simply wrap the token address in a dict and use our main verify_tokens method
+        try:
+            token = {"address": token_address}
+            tokens = await self.verify_tokens([token])
+            if tokens and len(tokens) > 0:
+                return tokens[0]
+            else:
+                # Return a well-structured failure result if verification didn't succeed
+                return {
+                    "address": token_address,
+                    "security_score": 0,
+                    "risk_level": 5,
+                    "is_verified": False,
+                    "security_verification_status": "rejected",
+                    "security_issues": ["Failed verification"],
+                    "error": "Token failed security verification"
+                }
+        except Exception as e:
+            # Ensure we always return a valid result even if an exception occurs
+            logger.error(f"Error in verify_token for {token_address}: {str(e)}")
             return {
                 "address": token_address,
                 "security_score": 0,
                 "risk_level": 5,
                 "is_verified": False,
                 "security_verification_status": "rejected",
-                "security_issues": ["Failed verification"],
-                "error": "Token failed security verification"
+                "security_issues": ["Exception during verification"],
+                "error": f"Exception during verification: {str(e)}"
             }
-        
-        # Try Helius first (primary)
-        helius_result = await self._verify_with_helius(token_address)
-        if helius_result:
-            result["data_sources"].append("helius")
-            
-            # Update verification fields from Helius data
-            result["is_verified"] = helius_result.get("is_verified", False)
-            result["security_score"] = helius_result.get("security_score", 0)
-            
-            # Add token type warnings
-            token_type = helius_result.get("token_data", {}).get("tokenType", "")
-            if token_type == "NFT":
-                result["warnings"].append("Token appears to be an NFT, not a standard token")
-                result["risk_level"] = min(4, result["risk_level"])
-            
-            # Add holder distribution info
-            if helius_result.get("top_holder_percentage", 0) > 40:
-                result["warnings"].append(f"High concentration: Top holder owns {helius_result.get('top_holder_percentage', 0):.1f}% of supply")
-            
-            # If Helius verification succeeded, we have high-quality data
-            if not result["is_verified"] and helius_result.get("error") is None:
-                # Try Solscan as fallback only if Helius didn't verify
-                solscan_result = await self._verify_with_solscan(token_address)
-                if solscan_result:
-                    result["data_sources"].append("solscan")
-                    
-                    # Update verification status if Solscan verifies it
-                    if solscan_result.get("verified", False):
-                        result["is_verified"] = True
-        else:
-            # If Helius completely failed, use Solscan as fallback
-            solscan_result = await self._verify_with_solscan(token_address)
-            if solscan_result:
-                result["data_sources"].append("solscan")
-                
-                # Update verification status
-                result["is_verified"] = solscan_result.get("verified", False)
-                
-                # If it's an NFT, mark it as higher risk for memecoin trading
-                if solscan_result.get("is_nft", False):
-                    result["warnings"].append("Token appears to be an NFT, not a standard token")
-                    result["security_score"] = max(10, result["security_score"])
-                    result["risk_level"] = min(4, result["risk_level"])
-        
-        # Calculate final security score and risk level
-        self._calculate_final_score(result)
-        
-        # Cache the result
-        self.verification_cache[cache_key] = result
-        self.cache_expiry[cache_key] = time.time() + self.cache_ttl
-        
-        logger.info(f"Security verification for {token_address}: Risk Level {result['risk_level']}, Score {result['security_score']}")
-        return result
     
     async def _verify_with_helius(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
