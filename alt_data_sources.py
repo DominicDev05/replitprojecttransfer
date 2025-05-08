@@ -32,8 +32,7 @@ logger = logging.getLogger('alt_data_sources')
 
 # Constants and environment variables
 HELIUS_API_KEY = os.environ.get('HELIUS_API_KEY')
-HELIUS_API_URL_V0 = 'https://api.helius.xyz/v0'  # Legacy API
-HELIUS_API_URL_V1 = 'https://api.helius.xyz/v1'  # Current API
+HELIUS_API_URL = 'https://api.helius.xyz/v0'  # Using v0 API which is confirmed to work
 JUPITER_API_URL = 'https://quote-api.jup.ag/v6'
 
 
@@ -160,53 +159,59 @@ class AlternativeDataSources:
         except Exception as e:
             logger.error(f"Error fetching from Helius: {str(e)}")
         
-        # If the first method fails, try getting NFT events which sometimes includes tokens
+        # If the first method fails, try getting metadata for popular tokens
         try:
-            # Alternative endpoint for NFTs which sometimes includes tokens
-            nft_url = f"{HELIUS_API_URL}/nft-events"
-            logger.info(f"Trying Helius NFT events endpoint: {nft_url}")
+            # Use V1 API for token metadata endpoint
+            metadata_url = f"{HELIUS_API_URL_V1}/mints"
+            logger.info(f"Trying Helius mints endpoint: {metadata_url}")
+            
+            # List of popular memecoins to use as reference
+            popular_mints = [
+                "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
+                "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",  # SAMO
+                "HCgybxq5Upy8Mccihrp7EsmwwFqYZtrHrsmsKwtGXLgW",  # CATO
+            ]
             
             # Add API key as query parameter
-            nft_params = {
+            metadata_params = {
                 "api-key": HELIUS_API_KEY,
-                "limit": 50,
-                "type": "NFT_MINT"  # Sometimes includes tokens
+                "limit": 50
             }
             
             timeout = ClientTimeout(total=15)
             
-            async with session.get(nft_url, params=nft_params, headers=headers, timeout=timeout) as response:
+            async with session.get(metadata_url, params=metadata_params, headers=headers, timeout=timeout) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if isinstance(data, list) and len(data) > 0:
-                        logger.info(f"Found {len(data)} NFT events from Helius")
+                    logger.info(f"Received response from Helius mints API: {str(data)[:200]}...")
+                    
+                    # Token response structure is different in v1 API
+                    tokens = []
+                    if isinstance(data, dict) and 'tokens' in data:
+                        token_list = data.get('tokens', [])
+                        logger.info(f"Found {len(token_list)} tokens in Helius mints response")
                         
-                        # Extract token-like NFTs (sometimes tokens appear here)
-                        tokens = []
-                        for event in data:
+                        for token_data in token_list:
                             try:
-                                if 'nfts' in event:
-                                    for nft in event['nfts']:
-                                        # Some tokens are categorized as NFTs
-                                        if nft.get('tokenStandard') == 'Fungible':
-                                            token_info = {
-                                                'mint': nft.get('mint', ''),
-                                                'symbol': nft.get('symbol', ''),
-                                                'name': nft.get('name', ''),
-                                            }
-                                            tokens.append(token_info)
+                                token_info = {
+                                    'mint': token_data.get('mint', ''),
+                                    'symbol': token_data.get('symbol', ''),
+                                    'name': token_data.get('name', ''),
+                                }
+                                if token_info['mint']:  # Only add if we have a mint address
+                                    tokens.append(token_info)
                             except Exception as e:
-                                logger.warning(f"Error extracting token from NFT event: {str(e)}")
+                                logger.warning(f"Error extracting token data: {str(e)}")
                         
                         if tokens:
-                            logger.info(f"Found {len(tokens)} token-like NFTs from Helius")
+                            logger.info(f"Extracted {len(tokens)} tokens from Helius mints")
                             return tokens
                         else:
-                            logger.warning("No token-like NFTs found")
+                            logger.warning("No usable tokens found in Helius mints response")
                     else:
-                        logger.warning("Helius NFT events response invalid or empty")
+                        logger.warning("Helius mints response invalid or unexpected format")
                 else:
-                    logger.error(f"Helius NFT events API request failed with status {response.status}")
+                    logger.error(f"Helius mints API request failed with status {response.status}")
                     try:
                         error_text = await response.text()
                         logger.debug(f"Helius error response: {error_text[:200]}")
@@ -230,8 +235,8 @@ class AlternativeDataSources:
         
         session = await self.ensure_session()
         
-        # Parse recent transactions with enhanced data - use the correct endpoint
-        url = f"{HELIUS_API_URL}/token-events"
+        # Parse recent transactions with enhanced data - use the v1 API
+        url = f"{HELIUS_API_URL_V1}/token-events"
         
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
@@ -275,8 +280,8 @@ class AlternativeDataSources:
         
         # Try another endpoint if the first one fails
         try:
-            # Try the enhanced transaction endpoint as a fallback
-            transaction_url = f"{HELIUS_API_URL}/enhanced-transactions"
+            # Try the enhanced transaction endpoint as a fallback with v1 API
+            transaction_url = f"{HELIUS_API_URL_V1}/transactions"
             logger.info(f"Trying enhanced transactions endpoint: {transaction_url}")
             
             transaction_payload = {"transactions": ["recent"], "commitment": "confirmed"}
