@@ -15,6 +15,9 @@ import random
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Set
 
+# Import dynamic search term generator
+from dynamic_search_terms import DynamicSearchTermGenerator
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -191,6 +194,7 @@ class TokenDiscovery:
         """
         self.api_client = DexScreenerAPIClient()
         self.discovered_tokens = set()
+        self.search_term_generator = DynamicSearchTermGenerator()
         
         # Configuration
         self.min_liquidity_usd = 25000  # Minimum liquidity in USD
@@ -214,9 +218,16 @@ class TokenDiscovery:
         known_addresses = set(COMMON_TOKENS.values())
         lock = asyncio.Lock()  # For thread-safe updates to shared data
         
-        # Shuffle search terms to add variety to our discoveries
-        search_terms = MEME_SEARCH_TERMS.copy()
-        random.shuffle(search_terms)
+        # Get dynamic search terms based on trending tokens
+        try:
+            # Get trending search terms from our dynamic generator
+            search_terms = await self.search_term_generator.get_search_terms(limit=50)
+            logger.info(f"Using {len(search_terms)} dynamic search terms based on trending tokens")
+        except Exception as e:
+            # Fallback to static terms if there's an error
+            logger.warning(f"Error getting dynamic search terms: {e}. Using static terms instead.")
+            search_terms = MEME_SEARCH_TERMS.copy()
+            random.shuffle(search_terms)
         
         # Use more search terms in parallel to significantly increase token discovery
         # Process 15 search terms concurrently
@@ -346,6 +357,7 @@ class TokenDiscovery:
     async def close(self):
         """Close the discovery module and cleanup resources"""
         await self.api_client.close()
+        await self.search_term_generator.close()
 
 async def main():
     """Main function to run the token discovery process"""

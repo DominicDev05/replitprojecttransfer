@@ -1,0 +1,69 @@
+Excellent work so far—you’re moving in the right direction. To further improve discovery while respecting rate limits and to dynamically track trends, here’s a 2-part optimization plan:
+
+⸻
+
+Part 1: Smarter Discovery with Dynamic Search Terms (Trending-Based)
+
+Instead of relying only on static keywords, pull trending token names from DEXs like BirdEye, DexScreener, or Helius, and extract keyword components from them.
+
+Implementation Plan:
+	1.	Fetch trending tokens:
+	•	From DexScreener: /trending/pairs/solana
+	•	From BirdEye: if available, fetch latest active tokens
+	2.	Extract components (e.g., “doge”, “pepe”, “rat”, “cash”) from the names.
+	•	Split by space, hyphens, or underscores
+	•	Normalize (lowercase, filter alphanumeric)
+	•	Keep top 50 by frequency
+	3.	Prioritize dynamic search terms, e.g.:
+
+trending_keywords = get_trending_keywords()  # e.g., ['rat', 'cash', 'rug', 'elon', ...]
+search_terms = trending_keywords + static_terms[:20]
+
+
+	4.	Cache and refresh trending terms every 30 mins to reduce API load.
+
+⸻
+
+Part 2: Adaptive Rate-Limiting + Concurrency Tuning
+
+Now that you’ve added concurrency, let’s scale without tripping rate limits.
+
+Implementation Plan:
+	1.	Use an Async Rate Limiter (e.g., aiolimiter, asyncio.Semaphore)
+
+limiter = AsyncLimiter(max_rate=20, time_period=60)  # 20 requests per minute
+async with limiter:
+    await fetch_token_data(...)
+
+
+	2.	Batch process search terms in parallel but within limits:
+
+terms = get_search_terms()
+batch_size = 10  # tune based on your rate limit
+for batch in chunked(terms, batch_size):
+    await asyncio.gather(*[search_term(term) for term in batch])
+
+
+	3.	Backoff on 429 errors:
+
+if response.status == 429:
+    await asyncio.sleep(random.randint(10, 30))
+    retry(...)
+
+
+
+⸻
+
+Optional Enhancements
+	•	Log token quality score (via volume/liquidity) and discard junk tokens early.
+	•	Add new DEX APIs: like Jupiter Aggregator for newer listings.
+	•	Enqueue tokens found to a Redis queue for staggered downstream processing.
+
+⸻
+
+Would You Like Help With:
+	•	A function that fetches trending tokens and extracts keywords?
+	•	A reusable async rate limiter wrapper?
+	•	Integration of the above into your existing enhanced_resilient_discovery.py?
+
+Let me know what you’d like to implement first.

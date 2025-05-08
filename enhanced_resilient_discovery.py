@@ -19,6 +19,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Set, Tuple
 
 from api_cache import api_cache, cacheable_api_call, ApiStatus
+from dynamic_search_terms import DynamicSearchTermGenerator
 
 # Configure logging
 logging.basicConfig(
