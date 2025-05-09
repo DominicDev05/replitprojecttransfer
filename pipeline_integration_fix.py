@@ -272,6 +272,29 @@ class TokenRegistry:
             logger.error(f"Error counting tokens: {e}")
             return {"total": 0, "recent": 0}
     
+    def is_token_processed(self, token_address: str) -> bool:
+        """
+        Alias for contains() to maintain API compatibility
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            True if token has been processed before
+        """
+        return self.contains(token_address)
+    
+    def add_token(self, token_address: str, source: str = "unknown", metadata: Optional[Dict] = None) -> None:
+        """
+        Alias for add() to maintain API compatibility
+        
+        Args:
+            token_address: Token address
+            source: Token source
+            metadata: Optional token metadata
+        """
+        return self.add(token_address, source, metadata)
+        
     def close(self):
         """Close database connection"""
         if self.conn:
