@@ -1,17 +1,1 @@
-[
-  {
-    "address": "2sNLnThssvaLhP9ZEoj5gyHgbMLTDBpXnwUhwPAyfddb",
-    "name": "NO PHOTOS PLEASE",
-    "symbol": "PAPARAZZ",
-    "price": "0.00007727",
-    "price_change_24h": 0,
-    "liquidity": 33494.74,
-    "volume_24h": 352655.75,
-    "fdv": 73977,
-    "created_at": 1746630156000,
-    "dex_id": "pumpswap",
-    "pair_address": "5qqYmvxV2kF8A7htjb7jTX1GTAnN8fkDDqrLMxw4gM9D",
-    "source": "dexscreener-search",
-    "memecoin_score": 3
-  }
-]
+[]

@@ -1,31 +1,26 @@
+#!/usr/bin/env python3
 """
 Test BirdEye API Integration
 
 This script tests BirdEye API with proper headers and endpoints to fix 404 and 429 errors.
 """
+
 import os
 import json
-import time
 import random
-import asyncio
 import logging
+import asyncio
 import aiohttp
-from aiohttp import ClientTimeout
-from typing import List, Dict, Any, Optional
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger('test_birdeye_api')
+logger = logging.getLogger(__name__)
 
-# Get BirdEye API key
-BIRDEYE_API_KEY = os.getenv("BIRDEYE_API_KEY")
+# Get API key from environment
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
 if not BIRDEYE_API_KEY:
     logger.error("BIRDEYE_API_KEY environment variable not set")
     raise ValueError("BIRDEYE_API_KEY environment variable is required")
@@ -71,6 +66,16 @@ class BackoffRetry:
                 # Increase delay for next retry
                 delay = min(delay * self.factor, self.max_delay)
 
+def make_headers():
+    """Create headers for BirdEye API requests"""
+    return {
+        "X-API-KEY": BIRDEYE_API_KEY,
+        "accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Origin": "https://birdeye.so",
+        "Referer": "https://birdeye.so/"
+    }
+
 async def test_birdeye_tokenlist():
     """Test BirdEye token list endpoint"""
     session = None
@@ -79,18 +84,9 @@ async def test_birdeye_tokenlist():
         # Initialize session
         session = aiohttp.ClientSession()
         
-        # BirdEye API headers with key
-        headers = {
-            "X-API-KEY": BIRDEYE_API_KEY,
-            "Accept": "application/json",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-        
         # Query parameters for token list
         params = {
-            "chain_id": "solana",  # Specify Solana chain
-            "sort_by": "v24hUSD",  # Updated volume parameter name
-            "sort_type": "desc",  # Updated sorting parameter
+            "chain": "solana",  # Specify Solana chain
             "limit": 20
         }
         
@@ -106,7 +102,7 @@ async def test_birdeye_tokenlist():
         retrier = BackoffRetry()
         
         async def make_request():
-            async with session.get(TOKENLIST_ENDPOINT, headers=headers, params=params, timeout=timeout) as response:
+            async with session.get(TOKENLIST_ENDPOINT, headers=make_headers(), params=params, timeout=timeout) as response:
                 status = response.status
                 logger.info(f"BirdEye token list response status: {status}")
                 
@@ -164,18 +160,10 @@ async def test_birdeye_trending_pairs():
         # Initialize session
         session = aiohttp.ClientSession()
         
-        # BirdEye API headers with key
-        headers = {
-            "X-API-KEY": BIRDEYE_API_KEY,
-            "Accept": "application/json",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-        
         # Query parameters for top tokens
         params = {
-            "chain_id": "solana",  # Specify Solana chain
-            "time_range": "1D",    # 1 day time range
-            "type": "all"          # All token types
+            "chain": "solana",  # Specify Solana chain
+            "limit": 20
         }
         
         logger.info(f"Testing BirdEye trending tokens endpoint: {TRENDING_PAIRS_ENDPOINT}")
@@ -190,7 +178,7 @@ async def test_birdeye_trending_pairs():
         retrier = BackoffRetry()
         
         async def make_request():
-            async with session.get(TRENDING_PAIRS_ENDPOINT, headers=headers, params=params, timeout=timeout) as response:
+            async with session.get(TRENDING_PAIRS_ENDPOINT, headers=make_headers(), params=params, timeout=timeout) as response:
                 status = response.status
                 logger.info(f"BirdEye trending pairs response status: {status}")
                 
@@ -205,7 +193,7 @@ async def test_birdeye_trending_pairs():
                             # Display first few trending pairs
                             for i, pair in enumerate(pairs[:5]):
                                 logger.info(f"Trending Pair {i+1}: {pair.get('symbol', 'Unknown')}")
-                                logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
+                                logger.info(f"  Address: {pair.get('address', 'Unknown')}")
                                 if 'volume24h' in pair:
                                     logger.info(f"  Volume 24h: ${pair.get('volume24h', 'Unknown')}")
                             
@@ -246,20 +234,14 @@ async def test_token_info(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1p
         # Initialize session
         session = aiohttp.ClientSession()
         
-        # BirdEye API headers with key
-        headers = {
-            "X-API-KEY": BIRDEYE_API_KEY,
-            "Accept": "application/json",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-        
         # Parameters for token info
         params = {
             "address": token_address,
             "chain": "solana"
         }
         
-        logger.info(f"Testing BirdEye token info endpoint: {url}")
+        logger.info(f"Testing BirdEye token info endpoint: {TOKEN_INFO_ENDPOINT}")
+        logger.info(f"Parameters: {params}")
         
         # Add sleep to avoid rate limits
         sleep_time = random.uniform(1.5, 3.0)
@@ -270,7 +252,7 @@ async def test_token_info(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1p
         retrier = BackoffRetry()
         
         async def make_request():
-            async with session.get(url, headers=headers, timeout=timeout) as response:
+            async with session.get(TOKEN_INFO_ENDPOINT, headers=make_headers(), params=params, timeout=timeout) as response:
                 status = response.status
                 logger.info(f"BirdEye token info response status: {status}")
                 
@@ -305,7 +287,38 @@ async def test_token_info(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1p
                     
                     raise Exception(f"Request failed with status {status}")
         
-        token_info = await retrier.execute(make_request)
+        # First try main endpoint
+        try:
+            token_info = await retrier.execute(make_request)
+            if token_info:
+                return True
+        except Exception as e:
+            logger.warning(f"Primary token info endpoint failed: {e}")
+        
+        # Try fallback endpoint
+        logger.info(f"Trying fallback token info endpoint: {FALLBACK_TOKEN_ENDPOINT}")
+        
+        async def make_fallback_request():
+            async with session.get(FALLBACK_TOKEN_ENDPOINT, headers=make_headers(), params=params, timeout=timeout) as response:
+                status = response.status
+                logger.info(f"BirdEye fallback token info response status: {status}")
+                
+                if status == 200:
+                    data = await response.json()
+                    
+                    if isinstance(data, dict) and 'data' in data:
+                        token_info = data['data']
+                        if isinstance(token_info, dict):
+                            logger.info(f"Successfully retrieved info for token from fallback endpoint")
+                            return token_info
+                        else:
+                            logger.error(f"Unexpected token info format in fallback response: {type(token_info)}")
+                    else:
+                        logger.error(f"Unexpected fallback response format: {data.keys() if isinstance(data, dict) else type(data)}")
+                
+                return None
+        
+        token_info = await retrier.execute(make_fallback_request)
         return token_info is not None
                 
     except Exception as e:
