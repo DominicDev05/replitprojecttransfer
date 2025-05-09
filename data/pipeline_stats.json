@@ -29,14 +29,14 @@
     "total": 20,
     "latest": 0
   },
-  "timestamp": 1746752328,
+  "timestamp": 1746752701,
   "filtered": {
     "total_passed": 1,
     "pass_rate": 100
   },
   "verified": {
-    "total_passed": 1,
-    "pass_rate": 100
+    "total_passed": 0,
+    "pass_rate": 0
   },
   "social_verified": {
     "total_passed": 0,
