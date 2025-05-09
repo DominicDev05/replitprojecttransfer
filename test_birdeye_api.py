@@ -30,11 +30,12 @@ if not BIRDEYE_API_KEY:
     logger.error("BIRDEYE_API_KEY environment variable not set")
     raise ValueError("BIRDEYE_API_KEY environment variable is required")
 
-# BirdEye API endpoints - latest from documentation
+# BirdEye API endpoints from the working enhanced_birdeye_fixed.py implementation
 BIRDEYE_BASE_URL = "https://public-api.birdeye.so"
-TOKENLIST_ENDPOINT = f"{BIRDEYE_BASE_URL}/v1/tokenlist"  # Updated to v1 endpoint
-TRENDING_PAIRS_ENDPOINT = f"{BIRDEYE_BASE_URL}/v1/defi/top_tokens"  # Updated to use top tokens endpoint
-TOKEN_INFO_ENDPOINT = f"{BIRDEYE_BASE_URL}/v1/token"  # Updated to v1 endpoint
+TOKENLIST_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/multi_chain/all_tokens"  # Most reliable endpoint
+TRENDING_PAIRS_ENDPOINT = f"{BIRDEYE_BASE_URL}/v2/tokens/solana/new"  # Alternative endpoint for new tokens
+TOKEN_INFO_ENDPOINT = f"{BIRDEYE_BASE_URL}/defi/price"  # Token price endpoint
+FALLBACK_TOKEN_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/price"  # Fallback token endpoint
 
 class BackoffRetry:
     """Implements exponential backoff with jitter for API retries"""
@@ -252,8 +253,11 @@ async def test_token_info(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1p
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
         }
         
-        # URL for token info
-        url = f"{TOKEN_INFO_ENDPOINT}/solana/{token_address}"  # Added chain id to URL
+        # Parameters for token info
+        params = {
+            "address": token_address,
+            "chain": "solana"
+        }
         
         logger.info(f"Testing BirdEye token info endpoint: {url}")
         

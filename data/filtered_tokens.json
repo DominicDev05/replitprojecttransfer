@@ -1,23 +1,23 @@
 [
   {
-    "address": "4t2TczXdhsFezSzEVQac1GHN72r4EgXigJVcp3be2gXn",
-    "name": "COCKPOT (Wormhole)",
-    "symbol": "$419INU",
-    "price": "0.0009294",
+    "address": "2sNLnThssvaLhP9ZEoj5gyHgbMLTDBpXnwUhwPAyfddb",
+    "name": "NO PHOTOS PLEASE",
+    "symbol": "PAPARAZZ",
+    "price": "0.00007727",
     "price_change_24h": 0,
-    "liquidity": 41507.74,
-    "volume_24h": 23408.85,
-    "fdv": 171484,
-    "created_at": 1746735622000,
-    "dex_id": "raydium",
-    "pair_address": "9pTJwTSyRwNwisQYz2sgsv1qmUib9R4BTSQ9EepYKESG",
+    "liquidity": 33494.74,
+    "volume_24h": 352655.75,
+    "fdv": 73977,
+    "created_at": 1746630156000,
+    "dex_id": "pumpswap",
+    "pair_address": "5qqYmvxV2kF8A7htjb7jTX1GTAnN8fkDDqrLMxw4gM9D",
     "source": "dexscreener-search",
-    "memecoin_score": 7,
-    "market_cap": 171484,
-    "age_hours": 1.6566971474223666,
+    "memecoin_score": 3,
+    "market_cap": 73977,
+    "age_hours": 33.05325224187639,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.6689300537109375e-05
+      "filtering": 1.9788742065429688e-05
     }
   }
 ]
