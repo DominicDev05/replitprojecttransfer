@@ -29,17 +29,17 @@
     "total": 20,
     "latest": 0
   },
-  "timestamp": 1746752701,
+  "timestamp": 1746756178,
   "filtered": {
-    "total_passed": 1,
-    "pass_rate": 100
+    "total_passed": 3,
+    "pass_rate": 100.0
   },
   "verified": {
-    "total_passed": 0,
-    "pass_rate": 0
+    "total_passed": 2,
+    "pass_rate": 100.0
   },
   "social_verified": {
-    "total_passed": 0,
-    "pass_rate": 0
+    "total_passed": 2,
+    "pass_rate": 100.0
   }
 }

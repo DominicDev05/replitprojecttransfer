@@ -135,10 +135,13 @@ class FixedSolscanClient:
         self.use_proxy = use_proxy
         
         # Proxies to use for requests (if enabled)
-        self.proxies = [
-            None,  # Direct connection (default)
-            "http://localhost:8118"  # Local proxy (if configured)
-        ]
+        if self.use_proxy:
+            self.proxies = [
+                None,  # Direct connection (default)
+                "http://localhost:8118"  # Local proxy (if configured)
+            ]
+        else:
+            self.proxies = [None]  # Only use direct connection
         
         # Session pool
         self.session = None

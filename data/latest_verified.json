@@ -12,13 +12,7 @@
     "dex_id": "meteora",
     "pair_address": "AyZQ4rwS8osFmAMnsvuxcTjQnDRQotMqQQVqTxBogFLR",
     "source": "dexscreener-search",
-    "memecoin_score": 5,
-    "market_cap": 2728009,
-    "age_hours": 15.564807606736819,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 1.2159347534179688e-05
-    }
+    "memecoin_score": 5
   },
   {
     "address": "4EBWQUEHnuXtwi77qE1ZQ5U2FkMgEMaEBAdimLB1pump",
@@ -33,12 +27,6 @@
     "dex_id": "pumpswap",
     "pair_address": "7QEQSB76qnBfJhhMMC2vode1gidv8axX1gRKKVmQUPng",
     "source": "dexscreener-search",
-    "memecoin_score": 3,
-    "market_cap": 146868,
-    "age_hours": 30.328696498407258,
-    "filter_status": "passed",
-    "processing_time": {
-      "filtering": 6.198883056640625e-06
-    }
+    "memecoin_score": 3
   }
 ]
