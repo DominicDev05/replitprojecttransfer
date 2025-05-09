@@ -310,6 +310,23 @@ class StreamingJupiterProcessor:
         
         return local_keywords
     
+    async def process_tokens_streaming(self, max_tokens: int = 30, batch_size: int = None) -> List[Dict[str, Any]]:
+        """
+        Process tokens using streaming to minimize memory usage and return formatted results
+        
+        Args:
+            max_tokens: Maximum number of tokens to return
+            batch_size: Optional batch size (not used, added for compatibility)
+            
+        Returns:
+            List of discovered token data
+        """
+        # Process tokens first
+        results = await self.process_streaming()
+        
+        # Return formatted results limited by max_tokens
+        return results.get("memecoins", [])[:max_tokens]
+        
     async def process_streaming(self) -> Dict[str, Any]:
         """
         Process tokens using streaming to minimize memory usage
@@ -372,7 +389,8 @@ class StreamingJupiterProcessor:
                 "keywords_extracted": self.keywords_extracted,
                 "processing_time": self.processing_time,
                 "memecoin_sample": all_memecoins[:5] if all_memecoins else [],
-                "keyword_sample": keywords_list[:20] if keywords_list else []
+                "keyword_sample": keywords_list[:20] if keywords_list else [],
+                "memecoins": all_memecoins  # Add full list for process_tokens_streaming
             }
             
         except Exception as e:
