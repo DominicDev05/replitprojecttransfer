@@ -35,10 +35,10 @@ DEXSCREENER_SEARCH_URL = f"{DEXSCREENER_BASE_URL}/search"
 DEXSCREENER_PAIRS_URL = f"{DEXSCREENER_BASE_URL}/pairs/solana"
 CACHE_DIR = "token_cache"
 DEXSCREENER_CACHE_FILE = os.path.join(CACHE_DIR, "dexscreener_tokens.json")
-MAX_PARALLEL_SEARCHES = 15
+MAX_PARALLEL_SEARCHES = 8  # Reduced parallel searches to stay under rate limits
 MIN_VOLUME_USD = 25000  # Minimum 24h volume in USD
 MIN_LIQUIDITY_USD = 5000  # Minimum liquidity in USD
-RATE_LIMIT_DELAY = 1.0  # Delay between API calls in seconds
+RATE_LIMIT_DELAY = 2.0  # Increased delay between API calls in seconds to avoid rate limits
 
 # Ensure cache directory exists
 os.makedirs(CACHE_DIR, exist_ok=True)

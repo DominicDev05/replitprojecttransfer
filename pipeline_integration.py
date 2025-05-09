@@ -127,8 +127,21 @@ class IntegratedPipeline:
         logger.info("Starting enhanced discovery process")
         
         try:
-            # Use enhanced discovery to find tokens
-            max_tokens = 30  # Discover up to 30 tokens per run
+            # Use enhanced discovery to find tokens - adjusted for more frequent runs
+            max_tokens = 15  # Reduced from 30 to 15 since we're scanning more frequently
+            
+            # Get the current time
+            current_time = int(time.time())
+            
+            # Check if it's time for a more extensive search (every 10 minutes)
+            is_extensive_search = current_time % 600 < 60
+            
+            if is_extensive_search:
+                logger.info("Running extensive search (every 10 minutes)")
+                max_tokens = 25
+            else:
+                logger.info("Running regular quick search")
+            
             discovered_tokens = await self.discovery_adapter.discover_tokens(max_tokens=max_tokens)
             
             # Update stats
@@ -279,7 +292,7 @@ class IntegratedPipeline:
         """Run the pipeline continuously"""
         logger.info("Starting continuous pipeline with enhanced discovery")
         
-        discovery_interval = 300  # 5 minutes between discovery runs
+        discovery_interval = 60  # 1 minute between discovery runs
         
         while self.running:
             try:
@@ -290,15 +303,15 @@ class IntegratedPipeline:
                 logger.info(f"Waiting {discovery_interval} seconds until next run")
                 
                 # Use a loop with short sleeps to check for termination
-                for _ in range(discovery_interval // 10):
+                for _ in range(discovery_interval // 5):
                     if not self.running:
                         break
-                    await asyncio.sleep(10)
+                    await asyncio.sleep(5)
                     self.update_keepalive()
             except Exception as e:
                 logger.error(f"Error in continuous pipeline: {e}")
                 traceback.print_exc()
-                await asyncio.sleep(60)  # Wait a minute before retrying
+                await asyncio.sleep(30)  # Wait 30 seconds before retrying
     
     async def close(self):
         """Clean up resources"""

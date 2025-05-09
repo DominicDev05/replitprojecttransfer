@@ -48,6 +48,8 @@ class BirdEyeAPI:
         self.session = None
         self.cache = {}
         self.last_cache_update = 0
+        self.last_api_call = 0
+        self.min_call_interval = 0.5  # Minimum time between API calls (seconds)
         self._load_cache()
     
     def _load_cache(self):
@@ -111,6 +113,19 @@ class BirdEyeAPI:
             await self.session.close()
             self.session = None
     
+    async def _rate_limit(self):
+        """Apply rate limiting to API calls"""
+        current_time = time.time()
+        time_since_last_call = current_time - self.last_api_call
+        
+        if time_since_last_call < self.min_call_interval:
+            # Calculate how much time to wait
+            wait_time = self.min_call_interval - time_since_last_call
+            logger.debug(f"Rate limiting: waiting {wait_time:.2f}s")
+            await asyncio.sleep(wait_time)
+        
+        self.last_api_call = time.time()
+        
     async def get_token_list(self) -> List[Dict[str, Any]]:
         """
         Get list of all tokens from BirdEye
@@ -118,6 +133,9 @@ class BirdEyeAPI:
         Returns:
             List of token data
         """
+        # Apply rate limiting
+        await self._rate_limit()
+        
         session = await self.ensure_session()
         url = f"{BIRDEYE_TOKEN_ENDPOINT}"
         
@@ -154,6 +172,9 @@ class BirdEyeAPI:
             cache_age = time.time() - self.cache[token_address].get("updated_at", 0)
             if cache_age < CACHE_TTL:
                 return self.cache[token_address]["price_usd"]
+        
+        # Apply rate limiting
+        await self._rate_limit()
         
         session = await self.ensure_session()
         url = f"{BIRDEYE_TOKEN_PRICE_ENDPOINT}?address={token_address}"
@@ -198,6 +219,9 @@ class BirdEyeAPI:
             cache_age = time.time() - self.cache[token_address].get("metadata_updated_at", 0)
             if cache_age < CACHE_TTL:
                 return self.cache[token_address]["metadata"]
+        
+        # Apply rate limiting
+        await self._rate_limit()
         
         session = await self.ensure_session()
         url = f"{BIRDEYE_TOKEN_METADATA_ENDPOINT}?address={token_address}"
