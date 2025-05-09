@@ -1,0 +1,17 @@
+[
+  {
+    "address": "CwW71PvHwdEQrNmdhsNvsQfb3ASLaezdrhs8gTTKGbDD",
+    "name": "MooDeng New Sister",
+    "symbol": "MOODOO",
+    "price": "0.00009120",
+    "price_change_24h": 0,
+    "liquidity": 33347.46,
+    "volume_24h": 612368.21,
+    "fdv": 91209,
+    "created_at": 1746759277000,
+    "dex_id": "pumpswap",
+    "pair_address": "AEArw3xH5NCebevDSCoo1mJYEpfPZGeCi2wk5boJ7hEZ",
+    "source": "dexscreener-search",
+    "memecoin_score": 5
+  }
+]
