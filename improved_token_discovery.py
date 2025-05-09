@@ -348,6 +348,90 @@ class ImprovedTokenDiscovery:
             List of newly discovered token data
         """
         return await self.discover_tokens(max_tokens, force_refresh)
+        
+    async def get_birdeye_trending_tokens(self) -> List[Dict[str, Any]]:
+        """
+        Get trending tokens from BirdEye
+        
+        Returns:
+            List of trending token data
+        """
+        logger.info("Getting trending tokens from BirdEye")
+        
+        try:
+            from birdeye_api import BirdEyeClient
+            client = BirdEyeClient(api_key=os.environ.get("BIRDEYE_API_KEY", ""))
+            tokens = await client.get_trending_tokens(limit=30)
+            logger.info(f"Got {len(tokens)} trending tokens from BirdEye")
+            return tokens
+        except Exception as e:
+            logger.error(f"Failed to get BirdEye trending tokens: {e}")
+            return []
+    
+    async def get_tokens_from_all_sources(self) -> List[Dict[str, Any]]:
+        """
+        Get tokens from all available sources
+        
+        Returns:
+            List of token data from all sources
+        """
+        logger.info("Getting tokens from all sources")
+        all_tokens = []
+        
+        # Try DexScreener first
+        try:
+            from dexscreener_discovery import get_dexscreener_tokens
+            dexscreener_tokens = await get_dexscreener_tokens()
+            if dexscreener_tokens:
+                logger.info(f"Got {len(dexscreener_tokens)} tokens from DexScreener")
+                for token in dexscreener_tokens:
+                    token["source"] = "dexscreener"
+                all_tokens.extend(dexscreener_tokens)
+        except Exception as e:
+            logger.error(f"Failed to get DexScreener tokens: {e}")
+        
+        # Try alternative sources if we don't have enough tokens
+        if len(all_tokens) < MAX_TOKENS:
+            try:
+                from alt_data_sources import AlternativeDataSources
+                alt_sources = AlternativeDataSources()
+                alt_tokens = []
+                
+                # Try Helius
+                try:
+                    helius_tokens = await alt_sources.fetch_from_helius(limit=20)
+                    if helius_tokens:
+                        logger.info(f"Got {len(helius_tokens)} tokens from Helius")
+                        for token in helius_tokens:
+                            token["source"] = "helius"
+                        alt_tokens.extend(helius_tokens)
+                except Exception as e:
+                    logger.error(f"Failed to get Helius tokens: {e}")
+                
+                # Try Jupiter
+                try:
+                    jupiter_tokens = await alt_sources.fetch_from_jupiter()
+                    if jupiter_tokens:
+                        logger.info(f"Got {len(jupiter_tokens)} tokens from Jupiter")
+                        for token in jupiter_tokens:
+                            token["source"] = "jupiter"
+                        alt_tokens.extend(jupiter_tokens)
+                except Exception as e:
+                    logger.error(f"Failed to get Jupiter tokens: {e}")
+                
+                # Add unique alternative tokens
+                existing_addresses = {t.get("address") for t in all_tokens if t.get("address")}
+                for token in alt_tokens:
+                    if token.get("address") and token.get("address") not in existing_addresses:
+                        all_tokens.append(token)
+                        existing_addresses.add(token.get("address"))
+                
+                await alt_sources.close()
+            except Exception as e:
+                logger.error(f"Failed to get tokens from alternative sources: {e}")
+        
+        logger.info(f"Got {len(all_tokens)} tokens from all sources")
+        return all_tokens
         # Use trending and meme-specific search terms to find new, high-potential tokens
         # Prioritize trending terms first as they're more likely to find hot new tokens
         trending_terms = [

@@ -486,7 +486,7 @@ class UpdatedBirdEyeClient:
         logger.info(f"Getting trending tokens (using new tokens as fallback), limit={limit}")
         return await self.get_new_tokens(limit)
         
-    async def get_price_data(self, token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
+    async def get_price_data(self, token_addresses: List[Any]) -> Dict[str, Dict[str, Any]]:
         """
         Get price data for multiple tokens at once
         
