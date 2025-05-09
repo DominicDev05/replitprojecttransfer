@@ -1,692 +1,593 @@
-#!/usr/bin/env python3
 """
-Updated BirdEye API Integration
+Updated BirdEye API Client
 
-This module provides an updated BirdEye API client with:
-- Support for new v2 API endpoints
-- Enhanced error handling and retry logic
-- Proper rate limiting
+This module provides an improved implementation of the BirdEye API client with
+better rate limiting, retry logic, and error handling.
 """
 
 import os
-import sys
 import time
 import json
 import asyncio
 import logging
 import random
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional, Set
+import aiohttp
+from aiohttp import ClientTimeout
 
 # Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("birdeye_api")
 
-# Import aiohttp for async requests
-try:
-    import aiohttp
-    from aiohttp import ClientSession, ClientTimeout, ClientError
-except ImportError:
-    logger.error("aiohttp not found. Please install it with 'pip install aiohttp'")
-    sys.exit(1)
+# Constants
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
+BIRDEYE_API_URL = "https://public-api.birdeye.so"
+DEFAULT_TIMEOUT = 30  # seconds
+MAX_RETRIES = 3
+DEFAULT_CACHE_TTL = 300  # 5 minutes
+REQUEST_JITTER = 0.5  # 50% jitter for request delays
+
+# Rate limit constants
+GLOBAL_RATE_LIMIT = 15  # max requests per second
+ENDPOINT_RATE_LIMITS = {
+    "/defi/token_list_all": 1,  # slower for heavy endpoints
+    "/defi/token_price": 10,
+    "/defi/price_change": 5,
+    "/nft/top_mints": 2,
+    "/defi/token_metadata": 10
+}
+REQUEST_COOLDOWN = 0.1  # 100ms minimum between requests
 
 class UpdatedBirdEyeClient:
-    """Updated BirdEye API client with support for new endpoints"""
+    """
+    Improved BirdEye API client with enhanced rate limiting and error handling
+    """
     
-    # Working API endpoints
-    WORKING_ENDPOINTS = [
-        # Token price endpoint (confirmed working)
-        {
-            "name": "token_price",
-            "url": "https://public-api.birdeye.so/defi/price",
-            "params_key": "address",
-            "data_paths": []
-        },
-        # V2 token endpoint (need to test)
-        {
-            "name": "token_v2",
-            "url": "https://public-api.birdeye.so/v2/token",
-            "params_key": "address",
-            "data_paths": ["data"]
-        },
-        # Newer tokens endpoint (need to test)
-        {
-            "name": "solana_tokens",
-            "url": "https://public-api.birdeye.so/defi/tokens/solana",
-            "params_key": None,
-            "limit_param": "limit",
-            "offset_param": "offset",
-            "data_paths": ["data", "tokens"]
-        }
-    ]
-    
-    def __init__(self, api_key=None):
+    def __init__(self, api_key: Optional[str] = None):
         """
-        Initialize the updated BirdEye client
+        Initialize the BirdEye API client
         
         Args:
-            api_key: BirdEye API key (optional, will use env var if not provided)
+            api_key: BirdEye API key (optional, defaults to environment variable)
         """
-        # Get API key from argument or environment
-        self.api_key = api_key or os.environ.get("BIRDEYE_API_KEY")
-        
-        if not self.api_key:
-            logger.warning("No BirdEye API key provided, requests will likely fail")
-        
-        # Session management
+        self.api_key = api_key or BIRDEYE_API_KEY
         self.session = None
         
-        # Enhanced rate limiting
+        # Rate limiting state
         self.last_request_time = 0
-        self.min_request_interval = 1.5  # seconds - start more conservatively
-        self.daily_request_count = 0
-        self.daily_request_limit = 8000  # More conservative limit
-        self.last_day = None
-        
-        # Rate limit window tracking (per minute and per endpoint)
-        self.request_timestamps = []
-        self.endpoint_timestamps = {}
-        self.requests_per_minute = 30  # Max requests per minute
-        self.requests_per_endpoint = 10  # Max requests per minute per endpoint
-        
-        # Retry configuration
-        self.max_retries = 3
-        self.retry_delay_base = 2
-        self.max_retry_delay = 15  # seconds
-        
-        # Endpoint status tracking
-        self.endpoint_success = {}
-        self.endpoint_failures = {}
-        
-        # Metrics
-        self.request_count = 0
-        self.success_count = 0
-        self.error_count = 0
-        self.retry_count = 0
-    
-    async def ensure_session(self) -> ClientSession:
-        """
-        Ensure an active session exists
-        
-        Returns:
-            Active aiohttp session
-        """
-        if self.session is None or self.session.closed:
-            timeout = ClientTimeout(total=30, connect=10)
-            self.session = ClientSession(timeout=timeout)
-        
-        return self.session
-    
-    def _make_headers(self) -> Dict[str, str]:
-        """
-        Create request headers with API key
-        
-        Returns:
-            Headers dictionary
-        """
-        headers = {
-            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{random.randint(100, 120)}.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-            "Content-Type": "application/json"
+        self.endpoint_last_times = {}
+        self.request_counts = {
+            "global": {"count": 0, "reset_at": time.time() + 1},
+            "endpoints": {}
         }
         
-        # Add API key header
-        if self.api_key:
-            headers["X-API-KEY"] = self.api_key
+        # Cache
+        self.cache = {}
+        self.cache_ttl = {}
         
-        return headers
-    
-    async def _wait_for_rate_limit(self, endpoint_name: str = "") -> bool:
+    async def ensure_session(self) -> aiohttp.ClientSession:
         """
-        Enhanced wait function to respect various rate limits
+        Ensure we have an active session
+        
+        Returns:
+            Active aiohttp ClientSession
+        """
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(
+                timeout=ClientTimeout(total=DEFAULT_TIMEOUT),
+                headers={
+                    "X-API-KEY": self.api_key
+                }
+            )
+        return self.session
+    
+    async def close(self):
+        """Close the session"""
+        if self.session and not self.session.closed:
+            await self.session.close()
+            self.session = None
+            
+    async def _update_rate_limits(self, endpoint: str):
+        """
+        Update rate limiting counters
         
         Args:
-            endpoint_name: The name of the endpoint being called
-            
-        Returns:
-            True if request can proceed, False if rate limit exceeded
+            endpoint: API endpoint path
         """
         now = time.time()
         
-        # Check daily limit
-        today = time.strftime("%Y-%m-%d")
-        if today != self.last_day:
-            self.daily_request_count = 0
-            self.last_day = today
-            # Also clear timestamps older than 24 hours
-            self.request_timestamps = [ts for ts in self.request_timestamps if now - ts < 86400]
-            for ep in self.endpoint_timestamps:
-                self.endpoint_timestamps[ep] = [ts for ts in self.endpoint_timestamps.get(ep, []) if now - ts < 86400]
+        # Update global rate limit
+        if now > self.request_counts["global"]["reset_at"]:
+            # Reset counter each second
+            self.request_counts["global"]["count"] = 0
+            self.request_counts["global"]["reset_at"] = now + 1
+        self.request_counts["global"]["count"] += 1
         
-        if self.daily_request_count >= self.daily_request_limit:
-            logger.warning(f"Daily request limit of {self.daily_request_limit} exceeded")
-            return False
+        # Update endpoint-specific rate limit
+        if endpoint not in self.request_counts["endpoints"]:
+            self.request_counts["endpoints"][endpoint] = {
+                "count": 0,
+                "reset_at": now + 1
+            }
         
-        # Remove timestamps older than 1 minute
-        minute_ago = now - 60
-        self.request_timestamps = [ts for ts in self.request_timestamps if ts > minute_ago]
+        if now > self.request_counts["endpoints"][endpoint]["reset_at"]:
+            # Reset counter each second
+            self.request_counts["endpoints"][endpoint]["count"] = 0
+            self.request_counts["endpoints"][endpoint]["reset_at"] = now + 1
+        self.request_counts["endpoints"][endpoint]["count"] += 1
         
-        # Check global rate limit (requests per minute)
-        if len(self.request_timestamps) >= self.requests_per_minute:
-            wait_time = 60 - (now - self.request_timestamps[0])
-            if wait_time > 0:
-                logger.warning(f"Rate limit approaching: waiting {wait_time:.2f}s for global rate limit")
-                await asyncio.sleep(wait_time + random.uniform(0.1, 1.0))  # Add jitter
-                return await self._wait_for_rate_limit(endpoint_name)  # Recursive check after waiting
-        
-        # Check endpoint-specific rate limit
-        if endpoint_name:
-            if endpoint_name not in self.endpoint_timestamps:
-                self.endpoint_timestamps[endpoint_name] = []
+        # Record last request time
+        self.last_request_time = now
+        self.endpoint_last_times[endpoint] = now
             
-            # Clean up old timestamps for this endpoint
-            self.endpoint_timestamps[endpoint_name] = [
-                ts for ts in self.endpoint_timestamps[endpoint_name] if ts > minute_ago
-            ]
-            
-            # Check if endpoint is rate limited
-            if len(self.endpoint_timestamps[endpoint_name]) >= self.requests_per_endpoint:
-                wait_time = 60 - (now - self.endpoint_timestamps[endpoint_name][0])
-                if wait_time > 0:
-                    logger.warning(f"Rate limit approaching: waiting {wait_time:.2f}s for endpoint {endpoint_name}")
-                    await asyncio.sleep(wait_time + random.uniform(0.1, 0.5))  # Add jitter
-                    return await self._wait_for_rate_limit(endpoint_name)  # Recursive check after waiting
-        
-        # Respect per-request interval limit
-        time_since_last = now - self.last_request_time
-        if time_since_last < self.min_request_interval:
-            wait_time = self.min_request_interval - time_since_last
-            await asyncio.sleep(wait_time + random.uniform(0.05, 0.2))  # Add jitter
-        
-        # Update tracking
-        current_time = time.time()
-        self.last_request_time = current_time
-        self.daily_request_count += 1
-        self.request_timestamps.append(current_time)
-        
-        if endpoint_name:
-            self.endpoint_timestamps.setdefault(endpoint_name, []).append(current_time)
-        
-        return True
-    
-    async def _make_request(self, endpoint: Dict, token_address: Optional[str] = None, **kwargs) -> Tuple[bool, Optional[Any]]:
+    async def _enforce_rate_limits(self, endpoint: str) -> float:
         """
-        Make a request to an endpoint with retries
+        Enforce rate limits and calculate delay needed
         
         Args:
-            endpoint: Endpoint configuration
-            token_address: Token address (if applicable)
-            **kwargs: Additional parameters
+            endpoint: API endpoint path
             
         Returns:
-            Tuple of (success, response_data)
+            Delay in seconds to enforce rate limits
         """
-        endpoint_name = endpoint.get("name", endpoint.get("url"))
+        now = time.time()
+        delay = 0
         
-        # Check if rate limit allows request
-        if not await self._wait_for_rate_limit(endpoint_name):
-            logger.warning(f"Rate limit prevented request to {endpoint_name}")
-            return False, None
+        # Minimum cooldown between requests
+        time_since_last = now - self.last_request_time
+        if time_since_last < REQUEST_COOLDOWN:
+            delay = max(delay, REQUEST_COOLDOWN - time_since_last)
         
-        # Track metrics
-        self.request_count += 1
+        # Endpoint-specific cooldown
+        endpoint_time = self.endpoint_last_times.get(endpoint, 0)
+        endpoint_limit = ENDPOINT_RATE_LIMITS.get(endpoint, GLOBAL_RATE_LIMIT / 2)
+        endpoint_cooldown = 1.0 / endpoint_limit
         
-        # Process URL for token-specific endpoints
-        url = endpoint["url"]
-        if token_address and "/{address}" in url:
-            url = url.replace("/{address}", f"/{token_address}")
+        time_since_endpoint = now - endpoint_time
+        if time_since_endpoint < endpoint_cooldown:
+            delay = max(delay, endpoint_cooldown - time_since_endpoint)
         
-        # Process parameters
-        params = {}
-        if token_address and endpoint.get("params_key"):
-            params[endpoint["params_key"]] = token_address
+        # Global rate limit check
+        global_count = self.request_counts["global"]["count"]
+        if global_count >= GLOBAL_RATE_LIMIT:
+            # We're at the limit, delay until next second
+            time_to_reset = self.request_counts["global"]["reset_at"] - now
+            if time_to_reset > 0:
+                delay = max(delay, time_to_reset)
         
-        # Add limit and offset if applicable
-        if "limit_param" in endpoint and "limit" in kwargs:
-            params[endpoint["limit_param"]] = kwargs["limit"]
-        if "offset_param" in endpoint and "offset" in kwargs:
-            params[endpoint["offset_param"]] = kwargs["offset"]
-        
-        # Add additional parameters
-        for key, value in kwargs.items():
-            if key not in ["limit", "offset"]:
-                params[key] = value
-        
-        # Retry logic
-        retry_count = 0
-        
-        while retry_count <= self.max_retries:
-            try:
-                # Ensure session
-                session = await self.ensure_session()
-                
-                # Make request
-                headers = self._make_headers()
-                
-                async with session.get(url, params=params, headers=headers, raise_for_status=False) as response:
-                    status = response.status
-                    
-                    # Success
-                    if status == 200:
-                        try:
-                            data = await response.json()
-                            
-                            # Check for API error in response (sometimes API returns 200 with error)
-                            if isinstance(data, dict) and data.get("error"):
-                                error_msg = data.get("error") or "Unknown API error"
-                                logger.warning(f"API error from {endpoint_name}: {error_msg}")
-                                
-                                # Record endpoint failure
-                                self.endpoint_failures[endpoint_name] = self.endpoint_failures.get(endpoint_name, 0) + 1
-                                
-                                # Most errors are not retryable, but some might be
-                                if "rate limit" in str(error_msg).lower() or "too many requests" in str(error_msg).lower():
-                                    # Rate limited with a 200 status - back off
-                                    self.min_request_interval = min(10.0, self.min_request_interval * 1.5)
-                                    retry_count += 1
-                                    await asyncio.sleep(min(self.max_retry_delay, self.retry_delay_base ** retry_count))
-                                    continue
-                                
-                                # Not retryable API error
-                                self.error_count += 1
-                                return False, None
-                            
-                            # Extract data using paths if provided
-                            if endpoint.get("data_paths"):
-                                result = data
-                                for path in endpoint["data_paths"]:
-                                    if isinstance(result, dict) and path in result:
-                                        result = result[path]
-                                    elif isinstance(result, list) and isinstance(path, int) and len(result) > path:
-                                        result = result[path]
-                                    else:
-                                        result = None
-                                        break
-                                
-                                # If extraction failed, return the full response
-                                if result is None:
-                                    logger.debug(f"Could not extract data from {endpoint_name} using paths {endpoint['data_paths']}")
-                                    result = data
-                                
-                                data = result
-                            
-                            # Record success
-                            self.endpoint_success[endpoint_name] = self.endpoint_success.get(endpoint_name, 0) + 1
-                            self.success_count += 1
-                            
-                            # Decrease request interval on success (but not below minimum)
-                            self.min_request_interval = max(0.5, self.min_request_interval * 0.9)
-                            
-                            return True, data
-                            
-                        except (json.JSONDecodeError, ValueError) as e:
-                            logger.warning(f"JSON parsing error from {endpoint_name}: {e}")
-                            
-                    # Rate limiting
-                    elif status == 429:
-                        logger.warning(f"Rate limited by {endpoint_name} (retry {retry_count+1}/{self.max_retries})")
-                        
-                        # Increase request interval
-                        self.min_request_interval = min(10.0, self.min_request_interval * 1.5)
-                        
-                        # Back off
-                        retry_delay = min(self.max_retry_delay, self.retry_delay_base ** (retry_count + 1))
-                        await asyncio.sleep(retry_delay)
-                        
-                    # Not found - might be endpoint issue
-                    elif status == 404:
-                        logger.warning(f"Not found (404) from {endpoint_name} - endpoint may not exist")
-                        
-                        # Record endpoint failure
-                        self.endpoint_failures[endpoint_name] = self.endpoint_failures.get(endpoint_name, 0) + 1
-                        
-                        # Not worth retrying
-                        break
-                        
-                    # Authentication issue
-                    elif status == 401 or status == 403:
-                        logger.warning(f"Authentication error ({status}) from {endpoint_name} - check API key")
-                        
-                        # Record endpoint failure
-                        self.endpoint_failures[endpoint_name] = self.endpoint_failures.get(endpoint_name, 0) + 1
-                        
-                        # Not worth retrying with same credentials
-                        break
-                        
-                    # Server error (retry)
-                    elif status >= 500:
-                        logger.warning(f"Server error ({status}) from {endpoint_name} (retry {retry_count+1}/{self.max_retries})")
-                        
-                        # Delay and retry
-                        retry_delay = min(self.max_retry_delay, self.retry_delay_base ** retry_count)
-                        await asyncio.sleep(retry_delay)
-                        
-                    # Other error
-                    else:
-                        logger.warning(f"Error ({status}) from {endpoint_name}")
-                        
-                        # Record endpoint failure
-                        self.endpoint_failures[endpoint_name] = self.endpoint_failures.get(endpoint_name, 0) + 1
-                        
-                        # Not retryable
-                        break
-                        
-            except asyncio.TimeoutError:
-                logger.warning(f"Request timeout for {endpoint_name} (retry {retry_count+1}/{self.max_retries})")
-                
-            except Exception as e:
-                logger.warning(f"Request error for {endpoint_name}: {e}")
-                
-            # Increment retry counter
-            retry_count += 1
-            self.retry_count += 1
+        # Add jitter to delay to prevent request clustering
+        if delay > 0:
+            jitter_factor = 1.0 + (random.random() * REQUEST_JITTER)
+            delay *= jitter_factor
             
-            # Add jitter to retry delay
-            retry_delay = min(self.max_retry_delay, self.retry_delay_base ** retry_count)
-            jitter = random.uniform(0.75, 1.25)
-            await asyncio.sleep(retry_delay * jitter)
+        return delay
         
-        # All retries failed
-        self.error_count += 1
+    def _get_from_cache(self, cache_key: str) -> tuple:
+        """
+        Get data from cache if available and valid
+        
+        Args:
+            cache_key: Cache key
+            
+        Returns:
+            Tuple of (hit, data)
+        """
+        now = time.time()
+        if cache_key in self.cache and now < self.cache_ttl.get(cache_key, 0):
+            return True, self.cache[cache_key]
         return False, None
+        
+    def _save_to_cache(self, cache_key: str, data: Any, ttl: Optional[int] = None):
+        """
+        Save data to cache
+        
+        Args:
+            cache_key: Cache key
+            data: Data to cache
+            ttl: Time-to-live in seconds (defaults to DEFAULT_CACHE_TTL)
+        """
+        if ttl is None:
+            ttl = DEFAULT_CACHE_TTL
+            
+        now = time.time()
+        self.cache[cache_key] = data
+        self.cache_ttl[cache_key] = now + ttl
     
-    async def get_token_price(self, token_address: str) -> Optional[Dict[str, Any]]:
+    async def _make_request(self, endpoint: str, params: Dict[str, Any] = None, method: str = "GET", 
+                           retry_count: int = 0, cache_ttl: Optional[int] = None, 
+                           force_refresh: bool = False) -> Dict[str, Any]:
+        """
+        Make a request to the BirdEye API with rate limiting and caching
+        
+        Args:
+            endpoint: API endpoint path
+            params: Query parameters
+            method: HTTP method
+            retry_count: Current retry count
+            cache_ttl: Time-to-live for cache
+            force_refresh: Force refresh cache
+            
+        Returns:
+            API response data
+        """
+        url = f"{BIRDEYE_API_URL}{endpoint}"
+        params = params or {}
+        
+        # Create cache key
+        cache_key = f"{endpoint}:{json.dumps(params, sort_keys=True)}"
+        
+        # Check cache first unless forced refresh
+        if not force_refresh:
+            cache_hit, cached_data = self._get_from_cache(cache_key)
+            if cache_hit:
+                return cached_data
+        
+        # Enforce rate limits
+        delay = await self._enforce_rate_limits(endpoint)
+        if delay > 0:
+            logger.debug(f"Rate limit enforced for {endpoint}, waiting {delay:.2f}s")
+            await asyncio.sleep(delay)
+        
+        # Make the request
+        try:
+            session = await self.ensure_session()
+            
+            # Update rate limit tracking
+            await self._update_rate_limits(endpoint)
+            
+            if method.upper() == "GET":
+                async with session.get(url, params=params) as response:
+                    if response.status == 429:  # Too Many Requests
+                        if retry_count < MAX_RETRIES:
+                            # Exponential backoff with jitter
+                            backoff = (2 ** retry_count) + random.random()
+                            logger.warning(f"Rate limited by BirdEye API, retrying in {backoff:.2f}s")
+                            await asyncio.sleep(backoff)
+                            return await self._make_request(endpoint, params, method, retry_count + 1, cache_ttl)
+                        else:
+                            logger.error(f"BirdEye API rate limit exceeded after {MAX_RETRIES} retries")
+                            return {"success": False, "error": "Rate limit exceeded"}
+                    
+                    if response.status != 200:
+                        logger.error(f"BirdEye API error: {response.status} for {endpoint}")
+                        return {"success": False, "error": f"API error: {response.status}"}
+                    
+                    data = await response.json()
+                    
+                    # Cache successful responses
+                    if data.get("success", False):
+                        self._save_to_cache(cache_key, data, cache_ttl)
+                    
+                    return data
+            else:
+                # POST requests
+                async with session.post(url, json=params) as response:
+                    if response.status == 429:  # Too Many Requests
+                        if retry_count < MAX_RETRIES:
+                            # Exponential backoff with jitter
+                            backoff = (2 ** retry_count) + random.random()
+                            logger.warning(f"Rate limited by BirdEye API, retrying in {backoff:.2f}s")
+                            await asyncio.sleep(backoff)
+                            return await self._make_request(endpoint, params, method, retry_count + 1, cache_ttl)
+                        else:
+                            logger.error(f"BirdEye API rate limit exceeded after {MAX_RETRIES} retries")
+                            return {"success": False, "error": "Rate limit exceeded"}
+                    
+                    if response.status != 200:
+                        logger.error(f"BirdEye API error: {response.status} for {endpoint}")
+                        return {"success": False, "error": f"API error: {response.status}"}
+                    
+                    data = await response.json()
+                    
+                    # Cache successful responses for POST requests too (only if appropriate)
+                    if data.get("success", False) and endpoint in ["/defi/token_list_all"]:
+                        self._save_to_cache(cache_key, data, cache_ttl)
+                    
+                    return data
+                    
+        except asyncio.TimeoutError:
+            if retry_count < MAX_RETRIES:
+                logger.warning(f"BirdEye API timeout, retrying {retry_count+1}/{MAX_RETRIES}")
+                return await self._make_request(endpoint, params, method, retry_count + 1, cache_ttl)
+            else:
+                logger.error(f"BirdEye API timeout after {MAX_RETRIES} retries")
+                return {"success": False, "error": "Request timeout"}
+        except Exception as e:
+            logger.error(f"BirdEye API request error: {e}")
+            return {"success": False, "error": str(e)}
+    
+    async def get_token_price(self, address: str, force_refresh: bool = False) -> Dict[str, Any]:
         """
         Get token price information
         
         Args:
-            token_address: Token address
+            address: Token address
+            force_refresh: Force refresh cache
             
         Returns:
-            Token price information or None if not found
+            Token price data
         """
-        # Find price endpoint
-        price_endpoint = next((ep for ep in self.WORKING_ENDPOINTS if ep.get("name") == "token_price"), None)
+        endpoint = "/defi/token_price"
+        params = {"address": address}
         
-        if not price_endpoint:
-            logger.error("Price endpoint not configured")
-            return None
+        response = await self._make_request(endpoint, params, force_refresh=force_refresh)
         
-        # Make request
-        success, data = await self._make_request(price_endpoint, token_address)
-        
-        if success:
-            return data
-        
-        return None
+        if not response.get("success", False):
+            logger.error(f"Failed to get token price for {address}: {response.get('error', 'Unknown error')}")
+            return {}
+            
+        try:
+            data = response.get("data", {})
+            value = data.get("value", {})
+            
+            result = {
+                "address": address,
+                "price": value.get("price", 0),
+                "price_change_24h": value.get("priceChange24h", 0),
+                "volume_24h": value.get("volume24h", 0),
+                "market_cap": value.get("marketCap", 0),
+                "fully_diluted_valuation": value.get("fullyDilutedValuation", 0)
+            }
+            
+            return result
+        except Exception as e:
+            logger.error(f"Error parsing token price data: {e}")
+            return {}
     
-    async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
+    async def get_trending_tokens(self, limit: int = 20, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """
-        Get detailed token information
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            Token information or None if not found
-        """
-        # Try token v2 endpoint first
-        token_endpoint = next((ep for ep in self.WORKING_ENDPOINTS if ep.get("name") == "token_v2"), None)
-        
-        if token_endpoint:
-            # Modify URL to include token address
-            modified_endpoint = token_endpoint.copy()
-            modified_endpoint["url"] = f"{token_endpoint['url']}/{token_address}"
-            modified_endpoint["params_key"] = None  # Address already in URL
-            
-            success, data = await self._make_request(modified_endpoint)
-            
-            if success:
-                return data
-        
-        # Fall back to price endpoint for minimal info
-        price_data = await self.get_token_price(token_address)
-        
-        if price_data:
-            # Add token address to the response
-            if isinstance(price_data, dict):
-                price_data["address"] = token_address
-            return price_data
-        
-        return None
-    
-    async def get_new_tokens(self, limit: int = 20, offset: int = 0) -> List[Dict[str, Any]]:
-        """
-        Get new tokens
+        Get trending tokens
         
         Args:
             limit: Maximum number of tokens to return
-            offset: Pagination offset
-            
-        Returns:
-            List of token information
-        """
-        # Try solana tokens endpoint
-        tokens_endpoint = next((ep for ep in self.WORKING_ENDPOINTS if ep.get("name") == "solana_tokens"), None)
-        
-        if not tokens_endpoint:
-            logger.error("Tokens endpoint not configured")
-            return []
-        
-        # Make request
-        success, data = await self._make_request(
-            tokens_endpoint,
-            limit=limit,
-            offset=offset,
-            sort_by="created_at",
-            sort_type="desc"  # Newest first
-        )
-        
-        if success and isinstance(data, list):
-            return data
-        
-        if success and isinstance(data, dict) and "tokens" in data:
-            return data["tokens"]
-        
-        return []
-    
-    async def enrich_token_data(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Enrich token data with price information
-        
-        Args:
-            tokens: List of token dictionaries with 'address' field
-            
-        Returns:
-            Enriched token list
-        """
-        enriched_tokens = []
-        
-        for token in tokens:
-            address = token.get('address')
-            if not address:
-                continue
-            
-            # Copy token to avoid modifying the original
-            enriched_token = token.copy()
-            
-            # Add price information if not already present
-            if 'price' not in enriched_token:
-                price_info = await self.get_token_price(address)
-                
-                if price_info:
-                    enriched_token['price'] = price_info.get('price', 0)
-                    enriched_token['price_change_24h'] = price_info.get('price_change_24h', 0)
-                    enriched_token['volume_24h'] = price_info.get('volume_24h', 0)
-                    enriched_token['market_cap'] = price_info.get('market_cap', 0)
-                    enriched_token['price_source'] = 'birdeye'
-            
-            enriched_tokens.append(enriched_token)
-        
-        return enriched_tokens
-    
-    async def get_trending_tokens(self, limit: int = 20) -> List[Dict[str, Any]]:
-        """
-        Get trending tokens from BirdEye
-        
-        Args:
-            limit: Maximum number of tokens to return
+            force_refresh: Force refresh cache
             
         Returns:
             List of trending token data
         """
-        # Trending tokens endpoint is not available in V3, use new tokens instead
-        logger.info(f"Getting trending tokens (using new tokens as fallback), limit={limit}")
-        return await self.get_new_tokens(limit)
+        endpoint = "/defi/token_list_all"
+        params = {
+            "sort_by": "v24hUSD",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": limit*2,  # Fetch extras, as some may be filtered
+            "query_type": "LATEST_TOKENS"
+        }
         
-    async def get_price_data(self, token_addresses: List[Any]) -> Dict[str, Dict[str, Any]]:
+        response = await self._make_request(
+            endpoint, 
+            params, 
+            method="POST",
+            cache_ttl=600,  # 10 minutes cache
+            force_refresh=force_refresh
+        )
+        
+        if not response.get("success", False):
+            logger.error(f"Failed to get trending tokens: {response.get('error', 'Unknown error')}")
+            return []
+            
+        try:
+            tokens = response.get("data", {}).get("tokens", [])
+            
+            # Process and standardize results
+            standardized_tokens = []
+            for token in tokens:
+                created_at = token.get("createdAt", 0)
+                if created_at == 0:
+                    continue
+                
+                # Process token data
+                standardized = {
+                    "address": token.get("address", ""),
+                    "symbol": token.get("symbol", ""),
+                    "name": token.get("name", ""),
+                    "price": token.get("price", 0),
+                    "price_change_24h": token.get("priceChange24h", 0),
+                    "volume_24h": token.get("volume24h", 0),
+                    "market_cap": token.get("marketCap", 0),
+                    "liquidity": token.get("liquidity", 0),
+                    "created_at": created_at,
+                    "source": "birdeye"
+                }
+                
+                standardized_tokens.append(standardized)
+                
+                if len(standardized_tokens) >= limit:
+                    break
+            
+            return standardized_tokens
+        except Exception as e:
+            logger.error(f"Error parsing trending tokens data: {e}")
+            return []
+    
+    async def get_new_tokens(self, limit: int = 20, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """
-        Get price data for multiple tokens at once
+        Get newly created tokens
         
         Args:
-            token_addresses: List of token addresses
+            limit: Maximum number of tokens to return
+            force_refresh: Force refresh cache
             
         Returns:
-            Dictionary mapping token addresses to price data
+            List of new token data
         """
-        result = {}
-        logger.info(f"Getting price data for {len(token_addresses)} tokens")
-        
-        # Find price endpoint for rate limiting identification
-        price_endpoint = next((ep for ep in self.WORKING_ENDPOINTS if ep.get("name") == "token_price"), None)
-        endpoint_name = price_endpoint.get("name", "token_price") if price_endpoint else "token_price"
-        
-        # Process in smaller batches with adaptive rate limiting
-        batch_size = 10  # Reduced batch size for better rate limit handling
-        for i in range(0, len(token_addresses), batch_size):
-            batch = token_addresses[i:i+batch_size]
-            
-            # Process each token in the batch with intelligent delays
-            for j, address in enumerate(batch):
-                try:
-                    # Check rate limits before each request, with endpoint-specific tracking
-                    await self._wait_for_rate_limit(endpoint_name)
-                    
-                    price_data = await self.get_token_price(address)
-                    if price_data:
-                        result[address] = price_data
-                    
-                    # Add small adaptive delay within batch based on rate limit state
-                    if j < len(batch) - 1:
-                        # Calculate delay based on current rate limit state
-                        delay = min(1.0, self.min_request_interval * 0.75)
-                        # Add jitter to avoid synchronization
-                        await asyncio.sleep(delay * random.uniform(0.8, 1.2))
-                        
-                except Exception as e:
-                    logger.error(f"Error getting price data for {address}: {e}")
-            
-            # Add a larger delay between batches
-            if i + batch_size < len(token_addresses):
-                # Longer delay between batches with jitter
-                batch_delay = min(2.0, self.min_request_interval * 1.5)
-                await asyncio.sleep(batch_delay * random.uniform(0.9, 1.1))
-                
-        logger.info(f"Retrieved price data for {len(result)}/{len(token_addresses)} tokens")
-        return result
-    
-    def get_metrics(self) -> Dict[str, Any]:
-        """
-        Get client metrics
-        
-        Returns:
-            Metrics dictionary
-        """
-        success_rate = (self.success_count / self.request_count * 100) if self.request_count > 0 else 0
-        
-        return {
-            "requests": {
-                "total": self.request_count,
-                "success": self.success_count,
-                "error": self.error_count,
-                "retry": self.retry_count,
-                "success_rate": success_rate,
-                "daily_count": self.daily_request_count,
-                "daily_limit": self.daily_request_limit
-            },
-            "rate_limiting": {
-                "min_interval": self.min_request_interval
-            },
-            "endpoints": {
-                "success": self.endpoint_success,
-                "failures": self.endpoint_failures
-            }
+        endpoint = "/defi/token_list_all"
+        params = {
+            "sort_by": "createdAt",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": limit*2,  # Fetch extras, as some may be filtered
+            "query_type": "LATEST_TOKENS"
         }
+        
+        response = await self._make_request(
+            endpoint, 
+            params, 
+            method="POST",
+            cache_ttl=300,  # 5 minutes cache
+            force_refresh=force_refresh
+        )
+        
+        if not response.get("success", False):
+            logger.error(f"Failed to get new tokens: {response.get('error', 'Unknown error')}")
+            return []
+            
+        try:
+            tokens = response.get("data", {}).get("tokens", [])
+            
+            # Process and standardize results
+            standardized_tokens = []
+            for token in tokens:
+                # Process token data
+                standardized = {
+                    "address": token.get("address", ""),
+                    "symbol": token.get("symbol", ""),
+                    "name": token.get("name", ""),
+                    "price": token.get("price", 0),
+                    "price_change_24h": token.get("priceChange24h", 0),
+                    "volume_24h": token.get("volume24h", 0),
+                    "market_cap": token.get("marketCap", 0),
+                    "liquidity": token.get("liquidity", 0),
+                    "created_at": token.get("createdAt", 0),
+                    "source": "birdeye"
+                }
+                
+                standardized_tokens.append(standardized)
+                
+                if len(standardized_tokens) >= limit:
+                    break
+            
+            return standardized_tokens
+        except Exception as e:
+            logger.error(f"Error parsing new tokens data: {e}")
+            return []
     
-    async def close(self):
-        """Close the client session"""
-        if self.session and not self.session.closed:
-            await self.session.close()
+    async def get_token_holders(self, address: str, force_refresh: bool = False) -> Dict[str, Any]:
+        """
+        Get token holder information
+        
+        Args:
+            address: Token address
+            force_refresh: Force refresh cache
+            
+        Returns:
+            Token holder data
+        """
+        endpoint = "/defi/token_holders"
+        params = {"address": address}
+        
+        response = await self._make_request(
+            endpoint, 
+            params, 
+            cache_ttl=1800,  # 30 minutes cache
+            force_refresh=force_refresh
+        )
+        
+        if not response.get("success", False):
+            logger.error(f"Failed to get token holders for {address}: {response.get('error', 'Unknown error')}")
+            return {}
+            
+        try:
+            data = response.get("data", {})
+            holders = data.get("items", [])
+            
+            result = {
+                "address": address,
+                "total_holders": data.get("totalHolders", 0),
+                "holders": holders
+            }
+            
+            return result
+        except Exception as e:
+            logger.error(f"Error parsing token holders data: {e}")
+            return {}
+    
+    async def search_tokens_by_name(self, query: str, limit: int = 10, force_refresh: bool = False) -> List[Dict[str, Any]]:
+        """
+        Search for tokens by name or symbol
+        
+        Args:
+            query: Search query
+            limit: Maximum number of results
+            force_refresh: Force refresh cache
+            
+        Returns:
+            List of matching token data
+        """
+        endpoint = "/defi/token_list_all"
+        params = {
+            "query": query,
+            "offset": 0,
+            "limit": limit,
+            "query_type": "TOKEN_INFO"
+        }
+        
+        response = await self._make_request(
+            endpoint, 
+            params, 
+            method="POST",
+            cache_ttl=600,  # 10 minutes cache
+            force_refresh=force_refresh
+        )
+        
+        if not response.get("success", False):
+            logger.error(f"Failed to search tokens for '{query}': {response.get('error', 'Unknown error')}")
+            return []
+            
+        try:
+            tokens = response.get("data", {}).get("tokens", [])
+            
+            # Process and standardize results
+            standardized_tokens = []
+            for token in tokens:
+                # Process token data
+                standardized = {
+                    "address": token.get("address", ""),
+                    "symbol": token.get("symbol", ""),
+                    "name": token.get("name", ""),
+                    "price": token.get("price", 0),
+                    "price_change_24h": token.get("priceChange24h", 0),
+                    "volume_24h": token.get("volume24h", 0),
+                    "market_cap": token.get("marketCap", 0),
+                    "liquidity": token.get("liquidity", 0),
+                    "created_at": token.get("createdAt", 0),
+                    "source": "birdeye"
+                }
+                
+                standardized_tokens.append(standardized)
+                
+                if len(standardized_tokens) >= limit:
+                    break
+            
+            return standardized_tokens
+        except Exception as e:
+            logger.error(f"Error parsing token search data: {e}")
+            return []
 
-async def test_client():
-    """Test the updated BirdEye client"""
-    logger.info("Testing Updated BirdEye Client")
-    
-    # Initialize client
+async def test_birdeye_client():
+    """Test the BirdEye API client"""
     client = UpdatedBirdEyeClient()
     
     try:
-        # Test with Bonk token
-        bonk_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
-        logger.info(f"Testing with Bonk token: {bonk_address}")
-        
         # Test token price
-        logger.info("Getting token price...")
-        price_info = await client.get_token_price(bonk_address)
+        address = "So11111111111111111111111111111111111111112"  # SOL
+        price_data = await client.get_token_price(address)
+        print(f"SOL price: ${price_data.get('price', 0):.2f}")
         
-        if price_info:
-            logger.info(f"✅ Got token price: ${price_info.get('price', 'N/A')}")
-            logger.info(f"  24h change: {price_info.get('price_change_24h', 'N/A')}%")
-        else:
-            logger.error("❌ Failed to get token price")
-        
-        # Test token info
-        logger.info("Getting token info...")
-        token_info = await client.get_token_info(bonk_address)
-        
-        if token_info:
-            logger.info(f"✅ Got token info")
-            logger.info(f"  Data: {json.dumps(token_info, indent=2)[:200]}...")
-        else:
-            logger.warning("⚠️ Failed to get detailed token info")
+        # Test trending tokens
+        trending = await client.get_trending_tokens(limit=5)
+        print(f"Got {len(trending)} trending tokens")
+        for i, token in enumerate(trending):
+            print(f"{i+1}. {token.get('name')} ({token.get('symbol')}): ${token.get('price', 0):.6f}")
         
         # Test new tokens
-        logger.info("Getting new tokens...")
         new_tokens = await client.get_new_tokens(limit=5)
+        print(f"Got {len(new_tokens)} new tokens")
+        for i, token in enumerate(new_tokens):
+            print(f"{i+1}. {token.get('name')} ({token.get('symbol')}): ${token.get('price', 0):.6f}")
         
-        if new_tokens:
-            logger.info(f"✅ Got {len(new_tokens)} new tokens")
-            for i, token in enumerate(new_tokens[:3]):
-                logger.info(f"  Token {i+1}: {token.get('symbol', 'Unknown')} ({token.get('address', 'Unknown')[:10]}...)")
-        else:
-            logger.warning("⚠️ Failed to get new tokens")
-        
-        # Test enrichment
-        logger.info("Testing token enrichment...")
-        test_tokens = [
-            {"address": bonk_address, "symbol": "BONK", "name": "Bonk"}
-        ]
-        
-        enriched_tokens = await client.enrich_token_data(test_tokens)
-        
-        if enriched_tokens and len(enriched_tokens) > 0 and 'price' in enriched_tokens[0]:
-            logger.info(f"✅ Successfully enriched token data")
-            logger.info(f"  Price: ${enriched_tokens[0].get('price', 'N/A')}")
-        else:
-            logger.warning("⚠️ Failed to enrich token data")
-        
-        # Get metrics
-        metrics = client.get_metrics()
-        logger.info(f"Client metrics: {json.dumps(metrics, indent=2)}")
-        
-        return price_info is not None
-    
     finally:
         await client.close()
 
 if __name__ == "__main__":
-    import sys
-    success = asyncio.run(test_client())
-    sys.exit(0 if success else 1)
+    asyncio.run(test_birdeye_client())
