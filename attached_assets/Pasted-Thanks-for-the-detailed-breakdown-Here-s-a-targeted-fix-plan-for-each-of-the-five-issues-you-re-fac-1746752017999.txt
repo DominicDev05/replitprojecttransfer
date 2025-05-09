@@ -1,0 +1,101 @@
+Thanks for the detailed breakdown. Here’s a targeted fix plan for each of the five issues you’re facing:
+
+⸻
+
+1. SolScan API (403/404/522 Errors)
+
+Fix Plan:
+	•	403 Forbidden:
+	•	Confirm your Bearer token is still valid (they expire sometimes).
+	•	Try setting these headers:
+
+headers = {
+    "Authorization": f"Bearer {SOLSCAN_API_KEY}",
+    "Origin": "https://solscan.io",
+    "Referer": "https://solscan.io/",
+    "User-Agent": "<rotate through popular UA strings>"
+}
+
+
+	•	Try routing through a proxy or VPN—SolScan may block certain IPs.
+
+	•	404 Not Found:
+	•	These endpoints may be deprecated. Check:
+	•	https://public-api.solscan.io/v1.0/token/meta?tokenAddress=
+	•	Or look for updated endpoints at: https://apidocs.solscan.io/
+	•	522 Errors:
+	•	Add retry logic with exponential backoff.
+	•	Add timeout controls (e.g., timeout=5 in aiohttp.ClientSession.get()).
+
+⸻
+
+2. BirdEye API (404 Errors except /defi/price)
+
+Fix Plan:
+	•	Check updated endpoints here: https://docs.birdeye.so
+	•	Use this known working endpoint:
+
+GET https://public-api.birdeye.so/defi/price?address=<token_address>
+
+
+	•	Old ones like /public/multi_chain/all_tokens are likely deprecated.
+	•	Try newer ones like:
+	•	/v2/token/<address>
+	•	/defi/tokens/solana?limit=100
+
+Also:
+	•	Ensure you’re sending X-API-KEY in headers for all requests.
+	•	Add rate limiter with 60 req/min per IP.
+
+⸻
+
+3. Jupiter MemoryError/Timeout
+
+Fix Plan:
+	•	Instead of loading the full list, stream in batches (e.g., 1000 tokens at a time).
+	•	Use generators or async iterators to process tokens lazily.
+	•	Use asyncio.Semaphore to throttle concurrent token processing.
+	•	Consider filtering out non-memecoins early (reduce volume).
+
+Example:
+
+async for batch in stream_batches(tokens, size=1000):
+    await process_batch(batch)
+
+
+⸻
+
+4. Pipeline Event Loop Errors
+
+Fix Plan:
+	•	Ensure asyncio.run() is only called at the top-level script.
+	•	Use await inside coroutines instead of loop.run_until_complete().
+	•	Properly close aiohttp sessions using async with aiohttp.ClientSession() as session.
+
+Check for:
+
+if not asyncio.get_event_loop().is_running():
+    asyncio.run(main())
+
+Also:
+	•	Use a global session manager instead of creating new sessions per task.
+
+⸻
+
+5. Duplicate Token Processing
+
+Fix Plan:
+	•	Use a set or dict with token addresses as keys for O(1) checks.
+	•	Persist token addresses to disk/DB using SQLite or Redis.
+
+Example:
+
+if token_address in seen_tokens:
+    continue
+seen_tokens.add(token_address)
+
+	•	Add hashing for fast disk-based deduplication if memory is a concern.
+
+⸻
+
+Let me know which one you’d like to start fixing first, and I can help you write/refactor the code directly.

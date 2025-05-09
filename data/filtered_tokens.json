@@ -1,23 +1,23 @@
 [
   {
-    "address": "2sNLnThssvaLhP9ZEoj5gyHgbMLTDBpXnwUhwPAyfddb",
-    "name": "NO PHOTOS PLEASE",
-    "symbol": "PAPARAZZ",
-    "price": "0.00007727",
+    "address": "7XUbPZQ5ZufQ2Yp5Ste1NvLSEhD2xCd7RYdKBXoFPump",
+    "name": "FROGE",
+    "symbol": "FROGE",
+    "price": "0.0001109",
     "price_change_24h": 0,
-    "liquidity": 33494.74,
-    "volume_24h": 352655.75,
-    "fdv": 73977,
-    "created_at": 1746630156000,
-    "dex_id": "pumpswap",
-    "pair_address": "5qqYmvxV2kF8A7htjb7jTX1GTAnN8fkDDqrLMxw4gM9D",
+    "liquidity": 48043.17,
+    "volume_24h": 107940.64,
+    "fdv": 1109795,
+    "created_at": 1746750809000,
+    "dex_id": "raydium",
+    "pair_address": "69ccSkYCmedhDZxVZZMxBvU2LHXfiNYLiStniiheNDzD",
     "source": "dexscreener-search",
-    "memecoin_score": 3,
-    "market_cap": 73977,
-    "age_hours": 33.05325224187639,
+    "memecoin_score": 7,
+    "market_cap": 1109795,
+    "age_hours": 0.1094285986158583,
     "filter_status": "passed",
     "processing_time": {
-      "filtering": 1.9788742065429688e-05
+      "filtering": 1.3589859008789062e-05
     }
   }
 ]
