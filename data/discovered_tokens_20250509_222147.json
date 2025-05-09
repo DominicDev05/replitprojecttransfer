@@ -1,0 +1,29 @@
+[
+  {
+    "address": "Z8Ua42QHRZFRdTLVDxbZ6xvu4qe1pnNSWtDbvsHpump",
+    "name": "UP SYNDROME",
+    "symbol": "UP",
+    "dex": "pumpswap",
+    "pair_address": "911VUHNWyWPYWenY1g5BXAdHjazBJUEK2EdZNUdncjku",
+    "quote_token": "SOL",
+    "price_usd": "0.0001213",
+    "price_native": "0.0000007028",
+    "liquidity": {
+      "usd": 40020.09
+    },
+    "volume": {
+      "24h": 570376.3
+    },
+    "price_change": {
+      "1h": 2378,
+      "6h": 68.63,
+      "24h": 68.63
+    },
+    "fdv": 121390,
+    "market_cap": 121390,
+    "created_at": 1746814077000,
+    "updated_at": "2025-05-09T22:21:42.812463",
+    "discovery_method": "dexscreener_search_vs",
+    "source": "other"
+  }
+]
