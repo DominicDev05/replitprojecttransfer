@@ -1,0 +1,17 @@
+[
+  {
+    "address": "67ELyyFQU1YYw2ktQ3qvUZZSDT1DTVVZ4vTwnBWCozoi",
+    "name": "YES CHAD",
+    "symbol": "CHAD",
+    "price": "0.0005023",
+    "price_change_24h": 0,
+    "liquidity": 26511.51,
+    "volume_24h": 1039.15,
+    "fdv": 501799,
+    "created_at": 1746761553000,
+    "dex_id": "fluxbeam",
+    "pair_address": "8da7TCukoNSgC4VoTSFuCpugdjZXRNwNBGwTRxesnuJf",
+    "source": "dexscreener-search",
+    "memecoin_score": 7
+  }
+]

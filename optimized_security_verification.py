@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
-Optimized Security Verification Module
+Optimized Security Verification
 
-This module implements improved security verification with:
-1. Parallel processing using asyncio
-2. Advanced caching strategy
-3. Fallback mechanisms for API failures
-4. Memory optimization for large datasets
+This module enhances the existing SecurityVerifier with optimized components:
+1. Fixed SolScan API client with robust error handling and circuit breakers
+2. Improved reliability through automatic retries and backoff
+3. Token-specific verification optimizations
 """
 
 import os
-import sys
-import time
 import json
+import time
 import asyncio
 import logging
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional, Set, Tuple
-from collections import OrderedDict
+from typing import Dict, List, Any, Optional, Tuple
+from datetime import datetime
 
 # Configure logging
 logging.basicConfig(
@@ -26,772 +23,320 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Try importing aiohttp
+# Import our base verification class (for compatibility)
 try:
-    import aiohttp
-    from aiohttp import ClientSession, ClientTimeout
+    from security_verification import SecurityVerifier
 except ImportError:
-    logger.error("aiohttp not found, please install with 'pip install aiohttp'")
-    sys.exit(1)
+    logger.error("Failed to import SecurityVerifier")
+    raise
+
+# Import our optimized components
+try:
+    from fixed_solscan_api import FixedSolscanClient
+    from pipeline_integration_fix import PipelineIntegrationFix
+except ImportError as e:
+    logger.error(f"Failed to import optimized components: {e}")
+    logger.error("Falling back to standard components")
 
 # Constants
-MAX_CONCURRENCY = 5  # Maximum number of concurrent security checks
-CACHE_EXPIRY = 3600  # Cache expiry in seconds (1 hour)
-VERIFICATION_TIMEOUT = 30  # Timeout for verification in seconds
+DATA_DIR = "data"
+SECURITY_RESULTS_DIR = os.path.join(DATA_DIR, "security_results")
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(SECURITY_RESULTS_DIR, exist_ok=True)
 
-class TokenBloomFilter:
+class OptimizedSecurityVerifier(SecurityVerifier):
     """
-    Memory-efficient Bloom filter for token processing history
-    to avoid duplicate processing
+    Enhanced security verification that uses optimized components
+    while maintaining compatibility with SecurityVerifier
     """
-    
-    def __init__(self, size=10000, hash_count=5):
-        """
-        Initialize bloom filter
-        
-        Args:
-            size: Size of bit array
-            hash_count: Number of hash functions
-        """
-        self.size = size
-        self.hash_count = hash_count
-        self.bit_array = [False] * size
-        
-    def _hash(self, item: str, seed: int) -> int:
-        """
-        Hash function for bloom filter
-        
-        Args:
-            item: Item to hash
-            seed: Hash seed
-            
-        Returns:
-            Hash value
-        """
-        # Simple hash function
-        h = 0
-        for char in item:
-            h = (h * 31 + ord(char) + seed) % self.size
-        return h
-    
-    def add(self, item: str) -> None:
-        """
-        Add item to bloom filter
-        
-        Args:
-            item: Item to add
-        """
-        for i in range(self.hash_count):
-            hash_val = self._hash(item, i)
-            self.bit_array[hash_val] = True
-    
-    def might_contain(self, item: str) -> bool:
-        """
-        Check if item might be in bloom filter
-        
-        Args:
-            item: Item to check
-            
-        Returns:
-            True if item might be in filter, False if definitely not
-        """
-        for i in range(self.hash_count):
-            hash_val = self._hash(item, i)
-            if not self.bit_array[hash_val]:
-                return False
-        return True
-
-class LRUCache:
-    """
-    LRU Cache for token verification results
-    """
-    
-    def __init__(self, max_size=1000):
-        """
-        Initialize LRU cache
-        
-        Args:
-            max_size: Maximum cache size
-        """
-        self.cache = OrderedDict()
-        self.max_size = max_size
-        
-    def get(self, key: str) -> Optional[Dict[str, Any]]:
-        """
-        Get item from cache
-        
-        Args:
-            key: Cache key
-            
-        Returns:
-            Cached value or None
-        """
-        if key not in self.cache:
-            return None
-        
-        # Move to end (most recently used)
-        self.cache.move_to_end(key)
-        
-        # Check if expired
-        value, timestamp = self.cache[key]
-        if time.time() - timestamp > CACHE_EXPIRY:
-            # Remove expired item
-            del self.cache[key]
-            return None
-            
-        return value
-    
-    def set(self, key: str, value: Dict[str, Any]) -> None:
-        """
-        Set item in cache
-        
-        Args:
-            key: Cache key
-            value: Value to cache
-        """
-        # Remove oldest item if cache full
-        if len(self.cache) >= self.max_size:
-            self.cache.popitem(last=False)
-            
-        # Add new item with timestamp
-        self.cache[key] = (value, time.time())
-        self.cache.move_to_end(key)
-
-class SolanaFMClient:
-    """Client for SolanaFM API as a more reliable alternative"""
-    
-    API_URL = "https://api.solana.fm/v0"
-    
     def __init__(self):
-        """Initialize SolanaFM client"""
-        self.session = None
-        self.last_request_time = 0
-        self.min_request_interval = 0.2  # seconds
+        """Initialize the optimized security verifier"""
+        # Call parent initializer for compatibility
+        super().__init__()
         
-    async def ensure_session(self) -> ClientSession:
-        """
-        Ensure we have an active session
+        # Create our optimized clients
+        self.solscan_client = FixedSolscanClient(api_key=os.environ.get("SOLSCAN_API_KEY", ""))
+        self.integration_fix = PipelineIntegrationFix()
         
-        Returns:
-            Active aiohttp session
-        """
-        if self.session is None or self.session.closed:
-            timeout = ClientTimeout(total=30)
-            self.session = ClientSession(timeout=timeout)
-        return self.session
-    
-    async def _wait_for_rate_limit(self) -> None:
-        """Wait to respect rate limits"""
-        now = time.time()
-        time_since_last = now - self.last_request_time
+        # Initialize token batching
+        self.batch_size = 10
+        self.max_concurrent = 3
+        self.semaphore = asyncio.Semaphore(self.max_concurrent)
         
-        if time_since_last < self.min_request_interval:
-            await asyncio.sleep(self.min_request_interval - time_since_last)
+        # Load configuration if available
+        self.config = self._load_config()
+        if self.config:
+            self.batch_size = self.config.get("security_batch_size", 10)
+            self.max_concurrent = self.config.get("security_max_concurrent", 3)
+            self.semaphore = asyncio.Semaphore(self.max_concurrent)
             
-        self.last_request_time = time.time()
-    
-    async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token information from SolanaFM
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            Token information dictionary or None
-        """
-        await self._wait_for_rate_limit()
-        session = await self.ensure_session()
-        
-        url = f"{self.API_URL}/tokens"
-        params = {"address": token_address}
-        
-        try:
-            async with session.get(url, params=params) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    
-                    # Extract token info from response
-                    if data.get("success") and "result" in data and "data" in data["result"]:
-                        token_data = data["result"]["data"]
-                        return self._normalize_token_data(token_data, token_address)
-                        
-                else:
-                    logger.warning(f"Error from SolanaFM API: HTTP {response.status}")
-                    
-        except Exception as e:
-            logger.warning(f"Error fetching token info from SolanaFM: {str(e)}")
-            
+    def _load_config(self) -> Optional[Dict[str, Any]]:
+        """Load configuration from file"""
+        config_path = os.path.join(DATA_DIR, "pipeline_config.json")
+        if os.path.exists(config_path):
+            try:
+                with open(config_path, 'r') as f:
+                    return json.load(f)
+            except Exception as e:
+                logger.error(f"Error loading config: {e}")
         return None
     
-    async def get_token_holders(self, token_address: str, limit: int = 10) -> List[Dict[str, Any]]:
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Get token holders from SolanaFM
+        Verify multiple tokens using optimized components
         
         Args:
-            token_address: Token address
-            limit: Maximum number of holders to return
+            tokens: List of tokens to verify
             
         Returns:
-            List of token holders
+            List of verified tokens that passed security checks
         """
-        await self._wait_for_rate_limit()
-        session = await self.ensure_session()
+        logger.info(f"Starting optimized security verification for {len(tokens)} tokens")
+        start_time = time.time()
         
-        url = f"{self.API_URL}/tokens/{token_address}/holders"
-        params = {"limit": limit, "offset": 0}
+        # Initialize results
+        verified_tokens = []
         
         try:
-            async with session.get(url, params=params) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    
-                    # Extract holders from response
-                    if data.get("success") and "result" in data and "data" in data["result"]:
-                        holders = data["result"]["data"]
-                        return self._normalize_holders(holders)
-                        
-                else:
-                    logger.warning(f"Error from SolanaFM API: HTTP {response.status}")
-                    
+            # Process tokens in batches to avoid overwhelming the API
+            for i in range(0, len(tokens), self.batch_size):
+                batch = tokens[i:i+self.batch_size]
+                logger.info(f"Processing security verification batch {i//self.batch_size + 1}/{(len(tokens) + self.batch_size - 1)//self.batch_size}")
+                
+                # Process tokens in parallel with limited concurrency
+                batch_tasks = []
+                for token in batch:
+                    task = asyncio.create_task(self.verify_token_with_semaphore(token))
+                    batch_tasks.append(task)
+                
+                # Wait for all tasks to complete
+                batch_results = await asyncio.gather(*batch_tasks, return_exceptions=True)
+                
+                # Process results, adding verified tokens to our list
+                for result in batch_results:
+                    if result is not None and not isinstance(result, Exception):
+                        # Check if token was verified successfully
+                        if result.get("security_verification_status") == "passed":
+                            verified_tokens.append(result)
+                    elif isinstance(result, Exception):
+                        logger.error(f"Error in batch verification: {result}")
+            
+            # Save verified tokens to file for debugging
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            debug_file = os.path.join(SECURITY_RESULTS_DIR, f"verified_tokens_{timestamp}.json")
+            try:
+                with open(debug_file, 'w') as f:
+                    json.dump(verified_tokens, f, indent=2)
+            except Exception as e:
+                logger.error(f"Error saving debug file: {e}")
+            
+            elapsed = time.time() - start_time
+            logger.info(f"Security verification complete. {len(verified_tokens)}/{len(tokens)} tokens passed in {elapsed:.2f} seconds")
+            return verified_tokens
+            
         except Exception as e:
-            logger.warning(f"Error fetching token holders from SolanaFM: {str(e)}")
-            
-        return []
+            logger.error(f"Error in optimized security verification: {e}")
+            # If full optimized method fails, fall back to parent
+            logger.info("Falling back to parent implementation")
+            try:
+                return await super().verify_tokens(tokens)
+            except Exception as e2:
+                logger.error(f"Parent fallback also failed: {e2}")
+                return []
     
-    def _normalize_token_data(self, data: Dict[str, Any], address: str) -> Dict[str, Any]:
+    async def verify_token_with_semaphore(self, token: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """
-        Normalize token data from SolanaFM
+        Verify a single token with semaphore for concurrency control
         
         Args:
-            data: Raw token data
-            address: Token address
+            token: Token to verify
             
         Returns:
-            Normalized token data
+            Verified token data or None if verification failed
         """
-        return {
-            "address": address,
-            "name": data.get("name", "Unknown"),
-            "symbol": data.get("symbol", "UNKNOWN"),
-            "decimals": data.get("decimals", 9),
-            "supply": float(data.get("supply", 0)),
-            "holder_count": data.get("holderCount", 0),
-            "created_at": data.get("created", None),
-            "verified": data.get("verified", False),
-            "is_nft": data.get("isNft", False)
-        }
-    
-    def _normalize_holders(self, holders: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Normalize holder data from SolanaFM
-        
-        Args:
-            holders: Raw holder data
-            
-        Returns:
-            Normalized holder data
-        """
-        normalized = []
-        for holder in holders:
-            normalized.append({
-                "address": holder.get("owner", "Unknown"),
-                "amount": float(holder.get("amount", 0)),
-                "percentage": float(holder.get("percentage", 0))
-            })
-        return normalized
-    
-    async def close(self) -> None:
-        """Close the session"""
-        if self.session and not self.session.closed:
-            await self.session.close()
-
-class HeliusClient:
-    """Client for Helius API as a more reliable alternative"""
-    
-    def __init__(self):
-        """Initialize Helius client"""
-        self.api_key = os.environ.get("HELIUS_API_KEY")
-        if not self.api_key:
-            logger.warning("HELIUS_API_KEY not found in environment")
-            
-        self.session = None
-        self.last_request_time = 0
-        self.min_request_interval = 0.5  # seconds
-        
-    async def ensure_session(self) -> ClientSession:
-        """
-        Ensure we have an active session
-        
-        Returns:
-            Active aiohttp session
-        """
-        if self.session is None or self.session.closed:
-            timeout = ClientTimeout(total=30)
-            self.session = ClientSession(timeout=timeout)
-        return self.session
-    
-    async def _wait_for_rate_limit(self) -> None:
-        """Wait to respect rate limits"""
-        now = time.time()
-        time_since_last = now - self.last_request_time
-        
-        if time_since_last < self.min_request_interval:
-            await asyncio.sleep(self.min_request_interval - time_since_last)
-            
-        self.last_request_time = time.time()
-    
-    async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token information from Helius
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            Token information dictionary or None
-        """
-        if not self.api_key:
-            return None
-            
-        await self._wait_for_rate_limit()
-        session = await self.ensure_session()
-        
-        url = "https://api.helius.xyz/v0/tokens"
-        params = {
-            "address": token_address,
-            "api-key": self.api_key
-        }
-        
-        try:
-            async with session.get(url, params=params) as response:
-                if response.status == 200:
-                    tokens = await response.json()
-                    
-                    # Extract token info from response
-                    if tokens and len(tokens) > 0:
-                        token_data = tokens[0]
-                        return self._normalize_token_data(token_data, token_address)
-                        
-                else:
-                    logger.warning(f"Error from Helius API: HTTP {response.status}")
-                    
-        except Exception as e:
-            logger.warning(f"Error fetching token info from Helius: {str(e)}")
-            
-        return None
-    
-    def _normalize_token_data(self, data: Dict[str, Any], address: str) -> Dict[str, Any]:
-        """
-        Normalize token data from Helius
-        
-        Args:
-            data: Raw token data
-            address: Token address
-            
-        Returns:
-            Normalized token data
-        """
-        return {
-            "address": address,
-            "name": data.get("name", "Unknown"),
-            "symbol": data.get("symbol", "UNKNOWN"),
-            "decimals": data.get("decimals", 9),
-            "supply": float(data.get("supply", 0)),
-            "holder_count": data.get("holderCount", 0),
-            "created_at": data.get("created", None),
-            "verified": data.get("verified", False),
-            "is_nft": data.get("isNft", False)
-        }
-    
-    async def close(self) -> None:
-        """Close the session"""
-        if self.session and not self.session.closed:
-            await self.session.close()
-
-class OptimizedSecurityVerifier:
-    """
-    Optimized security verification with parallel processing,
-    advanced caching, and fallback mechanisms
-    """
-    
-    def __init__(self):
-        """Initialize the security verifier"""
-        # Initialize alternative APIs as fallbacks
-        self.solana_fm = SolanaFMClient()
-        self.helius = HeliusClient()
-        
-        # Verification history to avoid duplicates
-        self.verification_history = TokenBloomFilter()
-        
-        # LRU Cache for token verification results
-        self.verification_cache = LRUCache(max_size=5000)
-        
-        # Semaphore for limiting concurrency
-        self.semaphore = asyncio.Semaphore(MAX_CONCURRENCY)
-        
-        # Tracking metrics
-        self.verification_count = 0
-        self.success_count = 0
-        self.cached_count = 0
-        
-        # Remember recently verified tokens
-        self.recently_verified = OrderedDict()
-        self.max_recent = 100
-        
-        # Last time cache was persisted
-        self.last_persist_time = time.time()
-        self.persist_interval = 300  # Save cache every 5 minutes
-        
-    async def verify_token_security(self, token: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Verify token security in parallel with timeouts
-        
-        Args:
-            token: Token data dictionary
-            
-        Returns:
-            Security verification result dictionary
-        """
-        token_address = token.get("address")
-        
-        if not token_address:
-            return {
-                "verified": False,
-                "error": "Missing token address",
-                "security_score": 0,
-                "risks": ["Invalid token data"]
-            }
-        
-        # Check if already in cache
-        cached_result = self.verification_cache.get(token_address)
-        if cached_result:
-            self.cached_count += 1
-            logger.debug(f"Cache hit for token {token_address}")
-            return cached_result
-        
-        # Check if already processed (bloom filter)
-        if self.verification_history.might_contain(token_address):
-            logger.debug(f"Token might have been processed before: {token_address}")
-        
-        # Add to history
-        self.verification_history.add(token_address)
-        
-        # Track in metrics
-        self.verification_count += 1
-        
-        # Create base verification result
-        verification_result = {
-            "address": token_address,
-            "verified": False,
-            "security_score": 0,
-            "risks": [],
-            "age_hours": token.get("age_hours", 0),
-            "holder_count": 0,
-            "top_holder_percentage": 0
-        }
-        
-        # Limit concurrent verifications
         async with self.semaphore:
             try:
-                # Set timeout for the entire verification
-                async with asyncio.timeout(VERIFICATION_TIMEOUT):
-                    # Try to get token information from SolanaFM first
-                    token_info = await self.solana_fm.get_token_info(token_address)
-                    
-                    # If failed, try Helius as fallback
-                    if not token_info:
-                        token_info = await self.helius.get_token_info(token_address)
-                    
-                    # If we got token info, update verification result
-                    if token_info:
-                        verification_result.update({
-                            "name": token_info.get("name"),
-                            "symbol": token_info.get("symbol"),
-                            "decimals": token_info.get("decimals"),
-                            "supply": token_info.get("supply"),
-                            "holder_count": token_info.get("holder_count", 0),
-                            "verified": token_info.get("verified", False)
-                        })
-                        
-                        # Calculate token age if creation time available
-                        created_at = token_info.get("created_at")
-                        if created_at:
-                            try:
-                                # Parse creation time
-                                if isinstance(created_at, int):
-                                    # Unix timestamp
-                                    creation_time = datetime.fromtimestamp(created_at)
-                                else:
-                                    # ISO format string
-                                    creation_time = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
-                                    
-                                # Calculate age in hours
-                                age_hours = (datetime.now() - creation_time).total_seconds() / 3600
-                                verification_result["age_hours"] = age_hours
-                                
-                            except (ValueError, TypeError) as e:
-                                logger.warning(f"Error parsing creation time for {token_address}: {e}")
-                    
-                    # Try to get token holders from SolanaFM
-                    holders = await self.solana_fm.get_token_holders(token_address, limit=10)
-                    
-                    # If we got holders, analyze them
-                    if holders and len(holders) > 0:
-                        # Find top holder and calculate percentage
-                        top_holder = max(holders, key=lambda h: h.get("percentage", 0))
-                        top_percentage = top_holder.get("percentage", 0)
-                        
-                        verification_result["top_holder_percentage"] = top_percentage
-                        
-                        # Calculate holder distribution metrics
-                        holder_count = len(holders)
-                        verification_result["holder_count"] = max(holder_count, verification_result.get("holder_count", 0))
-                        
-                        # Detect concentration risks
-                        if top_percentage > 50:
-                            verification_result["risks"].append("High token concentration")
-                    
-                    # Calculate security score (0-100)
-                    security_score = self._calculate_security_score(verification_result)
-                    verification_result["security_score"] = security_score
-                    
-                    # Set overall verification status
-                    verification_result["verified"] = security_score >= 50
-                    
-                    # Track successful verifications
-                    self.success_count += 1
-                    
-            except asyncio.TimeoutError:
-                verification_result["error"] = "Verification timed out"
-                verification_result["risks"].append("Verification timeout")
-                
+                return await self.verify_token(token)
             except Exception as e:
-                verification_result["error"] = f"Verification error: {str(e)}"
-                verification_result["risks"].append("Verification error")
-        
-        # Cache the result
-        self.verification_cache.set(token_address, verification_result)
-        
-        # Keep track of recently verified tokens
-        self.recently_verified[token_address] = verification_result
-        if len(self.recently_verified) > self.max_recent:
-            self.recently_verified.popitem(last=False)
-        
-        # Periodically persist cache
-        now = time.time()
-        if now - self.last_persist_time > self.persist_interval:
-            self._persist_cache()
-            self.last_persist_time = now
-        
-        return verification_result
+                logger.error(f"Error verifying token {token.get('address', 'unknown')}: {e}")
+                return None
     
-    def _calculate_security_score(self, verification: Dict[str, Any]) -> int:
+    async def verify_token(self, token: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """
-        Calculate security score from verification data
+        Verify a single token using optimized SolScan client
         
         Args:
-            verification: Verification result
+            token: Token to verify (either dict with address or just address string)
+            
+        Returns:
+            Verified token data or None if verification failed
+        """
+        # Handle both token dict and address string
+        token_address = token if isinstance(token, str) else token.get("address")
+        if not token_address:
+            logger.warning("No token address provided")
+            return None
+        
+        logger.info(f"Verifying token {token_address}")
+        start_time = time.time()
+        
+        try:
+            # Step 1: Get token metadata
+            metadata = await self.solscan_client.get_token_metadata(token_address)
+            if not metadata:
+                logger.warning(f"No metadata found for token {token_address}")
+                return None
+            
+            # Step 2: Get token holders
+            holders = await self.solscan_client.get_token_holders(token_address)
+            if not holders:
+                logger.warning(f"No holders found for token {token_address}")
+                holders = []
+            
+            # Step 3: Get market data (supply, etc.)
+            market_data = await self.solscan_client.get_token_market_data(token_address)
+            if not market_data:
+                logger.warning(f"No market data found for token {token_address}")
+                market_data = {}
+            
+            # Step 4: Perform security checks
+            # Create a new token dict if we were given just an address
+            result_token = token if isinstance(token, dict) else {"address": token_address}
+            
+            # Update token with all the collected data
+            result_token.update({
+                "metadata": metadata,
+                "holders": holders[:10] if holders else [],  # Limit to top 10 holders
+                "holder_count": len(holders),
+                "market_data": market_data,
+                "top_holder_percentage": self._calculate_top_holder_percentage(holders),
+                "security_verification_time": datetime.now().isoformat(),
+            })
+            
+            # Step 5: Calculate security score
+            result_token["security_score"] = self._calculate_security_score(result_token)
+            
+            # Step 6: Determine verification status
+            if result_token["security_score"] >= 70:  # Minimum threshold
+                result_token["security_verification_status"] = "passed"
+            else:
+                result_token["security_verification_status"] = "failed"
+            
+            elapsed = time.time() - start_time
+            logger.info(f"Token {token_address} verification completed in {elapsed:.2f}s with score {result_token['security_score']}")
+            return result_token
+            
+        except Exception as e:
+            logger.error(f"Error verifying token {token_address}: {e}")
+            # Fall back to parent implementation
+            try:
+                return await super().verify_token(token_address)
+            except Exception as e2:
+                logger.error(f"Parent fallback also failed: {e2}")
+                return None
+                
+    def _calculate_top_holder_percentage(self, holders: List[Dict[str, Any]]) -> float:
+        """
+        Calculate the percentage held by the top holder
+        
+        Args:
+            holders: List of token holders
+            
+        Returns:
+            Percentage held by top holder (0-100)
+        """
+        if not holders:
+            return 0.0
+        
+        try:
+            # Try to get amount and owner from first holder
+            top_holder = holders[0]
+            amount = float(top_holder.get("amount", 0))
+            
+            # Try to get total supply
+            total_supply = 0.0
+            for holder in holders:
+                total_supply += float(holder.get("amount", 0))
+            
+            if total_supply > 0:
+                return (amount / total_supply) * 100
+            return 0.0
+        except Exception as e:
+            logger.error(f"Error calculating top holder percentage: {e}")
+            return 0.0
+    
+    def _calculate_security_score(self, token: Dict[str, Any]) -> int:
+        """
+        Calculate a security score for the token (0-100)
+        
+        Args:
+            token: Token data with metadata, holders, etc.
             
         Returns:
             Security score (0-100)
         """
-        score = 50  # Start at neutral
+        # Start with base score
+        score = 50
         
-        # Age factor (older is better)
-        age_hours = verification.get("age_hours", 0)
-        if age_hours > 168:  # >1 week
-            score += 15
-        elif age_hours > 72:  # >3 days
-            score += 10
-        elif age_hours > 24:  # >1 day
-            score += 5
-        else:
-            score -= 10  # Very new tokens are risky
-        
-        # Holder count (more is better)
-        holder_count = verification.get("holder_count", 0)
-        if holder_count > 1000:
-            score += 15
-        elif holder_count > 500:
-            score += 10
-        elif holder_count > 100:
-            score += 5
-        elif holder_count < 10:
-            score -= 10  # Very few holders is risky
-        
-        # Token concentration (less is better)
-        top_percentage = verification.get("top_holder_percentage", 0)
-        if top_percentage > 90:
-            score -= 25  # Extreme concentration
-        elif top_percentage > 70:
-            score -= 15
-        elif top_percentage > 50:
-            score -= 10
-        elif top_percentage < 20:
-            score += 10  # Good distribution
-        
-        # Official verification
-        if verification.get("verified", False):
-            score += 20
-        
-        # Adjust for risks
-        risks = verification.get("risks", [])
-        score -= len(risks) * 5
-        
-        # Clamp to 0-100 range
-        return max(0, min(100, score))
-    
-    def _persist_cache(self) -> None:
-        """Persist verification cache to disk"""
         try:
-            # Convert cache to serializable format
-            cache_data = {}
-            for key, (value, timestamp) in self.verification_cache.cache.items():
-                cache_data[key] = {
-                    "data": value,
-                    "timestamp": timestamp
-                }
+            # Check top holder percentage (lower is better)
+            top_holder_pct = token.get("top_holder_percentage", 100)
+            if top_holder_pct < 10:
+                score += 20
+            elif top_holder_pct < 20:
+                score += 10
+            elif top_holder_pct < 30:
+                score += 5
+            elif top_holder_pct > 50:
+                score -= 20
             
-            # Save to file
-            with open("security_verification_cache.json", "w") as f:
-                json.dump(cache_data, f)
-                
-            logger.debug(f"Persisted verification cache with {len(cache_data)} entries")
+            # Check holder count (higher is better)
+            holder_count = token.get("holder_count", 0)
+            if holder_count > 1000:
+                score += 20
+            elif holder_count > 500:
+                score += 15
+            elif holder_count > 100:
+                score += 10
+            elif holder_count > 50:
+                score += 5
+            elif holder_count < 10:
+                score -= 10
             
-        except Exception as e:
-            logger.warning(f"Error persisting verification cache: {str(e)}")
-    
-    def _load_cache(self) -> None:
-        """Load verification cache from disk"""
-        try:
-            if os.path.exists("security_verification_cache.json"):
-                with open("security_verification_cache.json", "r") as f:
-                    cache_data = json.load(f)
-                
-                # Convert to cache format
-                for key, entry in cache_data.items():
-                    if time.time() - entry["timestamp"] <= CACHE_EXPIRY:
-                        self.verification_cache.cache[key] = (entry["data"], entry["timestamp"])
-                
-                logger.debug(f"Loaded verification cache with {len(self.verification_cache.cache)} valid entries")
-                
-        except Exception as e:
-            logger.warning(f"Error loading verification cache: {str(e)}")
-    
-    async def verify_tokens_batch(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Verify a batch of tokens in parallel
-        
-        Args:
-            tokens: List of token dictionaries
-            
-        Returns:
-            List of verification results
-        """
-        if not tokens:
-            return []
-        
-        logger.info(f"Verifying batch of {len(tokens)} tokens")
-        
-        # Create tasks for all tokens
-        tasks = [self.verify_token_security(token) for token in tokens]
-        
-        # Process them in parallel
-        results = await asyncio.gather(*tasks, return_exceptions=True)
-        
-        # Filter out exceptions
-        verification_results = []
-        for token, result in zip(tokens, results):
-            if isinstance(result, Exception):
-                logger.warning(f"Error verifying token {token.get('address')}: {str(result)}")
-                # Add a failed verification result
-                verification_results.append({
-                    "address": token.get("address"),
-                    "verified": False,
-                    "security_score": 0,
-                    "error": f"Verification failed: {str(result)}",
-                    "risks": ["Verification error"]
-                })
+            # Check if the token has a name and symbol
+            metadata = token.get("metadata", {})
+            if metadata.get("name") and metadata.get("symbol"):
+                score += 5
             else:
-                verification_results.append(result)
+                score -= 5
+            
+            # Enforce score range (0-100)
+            score = max(0, min(100, score))
+            return score
+            
+        except Exception as e:
+            logger.error(f"Error calculating security score: {e}")
+            return 50  # Default to middle score on error
+            
+    async def __aenter__(self):
+        """Async context manager entry"""
+        return self
         
-        return verification_results
-    
-    def get_metrics(self) -> Dict[str, Any]:
-        """
-        Get verifier metrics
-        
-        Returns:
-            Dictionary of metrics
-        """
-        success_rate = (self.success_count / self.verification_count * 100) if self.verification_count > 0 else 0
-        cache_rate = (self.cached_count / (self.verification_count + self.cached_count) * 100) if (self.verification_count + self.cached_count) > 0 else 0
-        
-        return {
-            "verifications": {
-                "total": self.verification_count,
-                "success": self.success_count,
-                "success_rate": success_rate
-            },
-            "cache": {
-                "hits": self.cached_count,
-                "cache_rate": cache_rate,
-                "size": len(self.verification_cache.cache)
-            },
-            "performance": {
-                "concurrency": MAX_CONCURRENCY,
-                "timeout": VERIFICATION_TIMEOUT
-            }
-        }
-    
-    async def close(self) -> None:
-        """Close all resources"""
-        await self.solana_fm.close()
-        await self.helius.close()
-        
-        # Persist cache before closing
-        self._persist_cache()
-
-async def test_security_verifier():
-    """Test the optimized security verifier"""
-    logger.info("Testing Optimized Security Verifier")
-    
-    verifier = OptimizedSecurityVerifier()
-    
-    try:
-        # Test with Wrapped SOL
-        sol_address = "So11111111111111111111111111111111111111112"
-        sol_token = {"address": sol_address, "symbol": "SOL", "name": "Wrapped SOL"}
-        
-        logger.info(f"Verifying Wrapped SOL: {sol_address}")
-        result = await verifier.verify_token_security(sol_token)
-        
-        logger.info(f"Verification result: {json.dumps(result, indent=2)}")
-        
-        # Test batch verification
-        test_tokens = [
-            {"address": "So11111111111111111111111111111111111111112", "symbol": "SOL", "name": "Wrapped SOL"},
-            {"address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "symbol": "BONK", "name": "Bonk"}
-        ]
-        
-        logger.info("Verifying batch of tokens")
-        batch_results = await verifier.verify_tokens_batch(test_tokens)
-        
-        logger.info(f"Batch verification results: {len(batch_results)} tokens verified")
-        for token_result in batch_results:
-            logger.info(f"{token_result.get('symbol', 'Unknown')}: Score {token_result.get('security_score')}%")
-        
-        # Get metrics
-        metrics = verifier.get_metrics()
-        logger.info(f"Verifier metrics: {json.dumps(metrics, indent=2)}")
-        
-        return all(r.get("security_score", 0) > 0 for r in batch_results)
-        
-    finally:
-        await verifier.close()
-
-if __name__ == "__main__":
-    result = asyncio.run(test_security_verifier())
-    print(f"Test {'passed' if result else 'failed'}")
-    sys.exit(0 if result else 1)
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        """Async context manager exit with cleanup"""
+        # Clean up resources
+        try:
+            if hasattr(self, 'solscan_client') and hasattr(self.solscan_client, 'close'):
+                await self.solscan_client.close()
+                
+            if hasattr(self, 'integration_fix') and hasattr(self.integration_fix, 'close'):
+                await self.integration_fix.close()
+        except Exception as e:
+            logger.error(f"Error cleaning up resources: {e}")
+            
+        # Call parent cleanup if available
+        try:
+            if hasattr(super(), '__aexit__'):
+                await super().__aexit__(exc_type, exc_val, exc_tb)
+        except Exception as e:
+            logger.error(f"Error in parent cleanup: {e}")

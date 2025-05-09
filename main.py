@@ -97,10 +97,10 @@ def start_pipeline():
     os.makedirs('data/social_results', exist_ok=True)
     
     try:
-        # Start the pipeline with our enhanced continuous processor
+        # Start the pipeline with our optimized continuous processor
         logger.info("Starting pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "run_continuous_processor.py"],  # Use our improved continuous processor that finds only new tokens
+            ["python", "optimized_continuous_pipeline.py"],  # Use our optimized pipeline with fixed APIs and streaming
             stdout=open("pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
