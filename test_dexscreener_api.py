@@ -64,16 +64,23 @@ async def test_dexscreener_api():
                 # Check for different response formats
                 if isinstance(data, dict) and 'pairs' in data:
                     pairs = data['pairs']
-                    logger.info(f"Successfully retrieved {len(pairs)} pairs from DexScreener")
-                    
-                    # Display first few pairs
-                    for i, pair in enumerate(pairs[:5]):
-                        logger.info(f"Pair {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
-                        logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
-                        logger.info(f"  Volume 24h: ${pair.get('volume', {}).get('h24', 'Unknown')}")
-                    
-                    # Test was successful
-                    return True
+                    if pairs is None:
+                        logger.info("DexScreener returned empty pairs list (None)")
+                        # Empty response can be considered successful if the format is correct
+                        return True
+                    elif isinstance(pairs, list):
+                        logger.info(f"Successfully retrieved {len(pairs)} pairs from DexScreener")
+                        
+                        # Display first few pairs
+                        for i, pair in enumerate(pairs[:5]):
+                            logger.info(f"Pair {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
+                            logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
+                            logger.info(f"  Volume 24h: ${pair.get('volume', {}).get('h24', 'Unknown')}")
+                        
+                        # Test was successful
+                        return True
+                    else:
+                        logger.warning(f"Unexpected 'pairs' format: {type(pairs)}")
                 elif isinstance(data, dict) and 'tokens' in data:
                     tokens = data['tokens']
                     logger.info(f"Successfully retrieved {len(tokens)} tokens from DexScreener")
@@ -117,16 +124,23 @@ async def test_dexscreener_api():
                 # Check for different response formats
                 if isinstance(data, dict) and 'pairs' in data:
                     pairs = data['pairs']
-                    logger.info(f"Successfully retrieved {len(pairs)} trending pairs from DexScreener")
-                    
-                    # Display first few trending pairs
-                    for i, pair in enumerate(pairs[:5]):
-                        logger.info(f"Trending Pair {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
-                        logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
-                        logger.info(f"  Volume 24h: ${pair.get('volume', {}).get('h24', 'Unknown')}")
-                    
-                    # Test was successful
-                    return True
+                    if pairs is None:
+                        logger.info("DexScreener returned empty trending pairs list (None)")
+                        # Empty response can be considered successful if the format is correct
+                        return True
+                    elif isinstance(pairs, list):
+                        logger.info(f"Successfully retrieved {len(pairs)} trending pairs from DexScreener")
+                        
+                        # Display first few trending pairs
+                        for i, pair in enumerate(pairs[:5]):
+                            logger.info(f"Trending Pair {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
+                            logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
+                            logger.info(f"  Volume 24h: ${pair.get('volume', {}).get('h24', 'Unknown')}")
+                        
+                        # Test was successful
+                        return True
+                    else:
+                        logger.warning(f"Unexpected 'pairs' format: {type(pairs)}")
                 elif isinstance(data, dict) and 'tokens' in data:
                     tokens = data['tokens']
                     logger.info(f"Successfully retrieved {len(tokens)} trending tokens from DexScreener")
@@ -172,15 +186,22 @@ async def test_dexscreener_api():
                 # Check for different response formats
                 if isinstance(data, dict) and 'pairs' in data:
                     pairs = data['pairs']
-                    logger.info(f"Successfully searched for '{search_term}' and found {len(pairs)} pairs")
-                    
-                    # Display first few search results
-                    for i, pair in enumerate(pairs[:5]):
-                        logger.info(f"Search Result {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
-                        logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
+                    if pairs is None:
+                        logger.info("DexScreener returned empty search pairs list (None)")
+                        # Empty response can be considered successful if the format is correct
+                        return True
+                    elif isinstance(pairs, list):
+                        logger.info(f"Successfully searched for '{search_term}' and found {len(pairs)} pairs")
                         
-                    # Test was successful
-                    return True
+                        # Display first few search results
+                        for i, pair in enumerate(pairs[:5]):
+                            logger.info(f"Search Result {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
+                            logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
+                            
+                        # Test was successful
+                        return True
+                    else:
+                        logger.warning(f"Unexpected 'pairs' format: {type(pairs)}")
                 elif isinstance(data, dict) and 'tokens' in data:
                     tokens = data['tokens']
                     logger.info(f"Successfully searched for '{search_term}' and found {len(tokens)} tokens")

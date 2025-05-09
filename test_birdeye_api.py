@@ -30,11 +30,11 @@ if not BIRDEYE_API_KEY:
     logger.error("BIRDEYE_API_KEY environment variable not set")
     raise ValueError("BIRDEYE_API_KEY environment variable is required")
 
-# BirdEye API endpoints - updated with correct paths
+# BirdEye API endpoints - latest from documentation
 BIRDEYE_BASE_URL = "https://public-api.birdeye.so"
-TOKENLIST_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/tokenlist/solana"  # Added chain identifier
-TRENDING_PAIRS_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/trending_pairs/solana"  # Added chain identifier
-TOKEN_INFO_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/token_list/solana"  # Added chain identifier
+TOKENLIST_ENDPOINT = f"{BIRDEYE_BASE_URL}/v1/tokenlist"  # Updated to v1 endpoint
+TRENDING_PAIRS_ENDPOINT = f"{BIRDEYE_BASE_URL}/v1/defi/top_tokens"  # Updated to use top tokens endpoint
+TOKEN_INFO_ENDPOINT = f"{BIRDEYE_BASE_URL}/v1/token"  # Updated to v1 endpoint
 
 class BackoffRetry:
     """Implements exponential backoff with jitter for API retries"""
@@ -87,8 +87,9 @@ async def test_birdeye_tokenlist():
         
         # Query parameters for token list
         params = {
-            "sort_by": "volume_24h",
-            "order": "desc",
+            "chain_id": "solana",  # Specify Solana chain
+            "sort_by": "v24hUSD",  # Updated volume parameter name
+            "sort_type": "desc",  # Updated sorting parameter
             "limit": 20
         }
         
@@ -169,7 +170,15 @@ async def test_birdeye_trending_pairs():
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
         }
         
-        logger.info(f"Testing BirdEye trending pairs endpoint: {TRENDING_PAIRS_ENDPOINT}")
+        # Query parameters for top tokens
+        params = {
+            "chain_id": "solana",  # Specify Solana chain
+            "time_range": "1D",    # 1 day time range
+            "type": "all"          # All token types
+        }
+        
+        logger.info(f"Testing BirdEye trending tokens endpoint: {TRENDING_PAIRS_ENDPOINT}")
+        logger.info(f"Parameters: {params}")
         
         # Add sleep to avoid rate limits
         sleep_time = random.uniform(1.5, 3.0)
@@ -180,7 +189,7 @@ async def test_birdeye_trending_pairs():
         retrier = BackoffRetry()
         
         async def make_request():
-            async with session.get(TRENDING_PAIRS_ENDPOINT, headers=headers, timeout=timeout) as response:
+            async with session.get(TRENDING_PAIRS_ENDPOINT, headers=headers, params=params, timeout=timeout) as response:
                 status = response.status
                 logger.info(f"BirdEye trending pairs response status: {status}")
                 
@@ -244,7 +253,7 @@ async def test_token_info(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1p
         }
         
         # URL for token info
-        url = f"{TOKEN_INFO_ENDPOINT}/{token_address}"
+        url = f"{TOKEN_INFO_ENDPOINT}/solana/{token_address}"  # Added chain id to URL
         
         logger.info(f"Testing BirdEye token info endpoint: {url}")
         
