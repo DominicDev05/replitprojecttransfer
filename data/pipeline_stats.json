@@ -26,10 +26,10 @@
   "last_updated": 1745352802.4168532,
   "uptime_seconds": 326007.49503445625,
   "discoveries": {
-    "total": 38,
-    "latest": 0
+    "total": 68,
+    "latest": 30
   },
-  "timestamp": 1746829727,
+  "timestamp": 1746831968,
   "filtered": {
     "total_passed": 0,
     "pass_rate": 0
