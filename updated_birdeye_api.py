@@ -472,6 +472,54 @@ class UpdatedBirdEyeClient:
         
         return enriched_tokens
     
+    async def get_trending_tokens(self, limit: int = 20) -> List[Dict[str, Any]]:
+        """
+        Get trending tokens from BirdEye
+        
+        Args:
+            limit: Maximum number of tokens to return
+            
+        Returns:
+            List of trending token data
+        """
+        # Trending tokens endpoint is not available in V3, use new tokens instead
+        logger.info(f"Getting trending tokens (using new tokens as fallback), limit={limit}")
+        return await self.get_new_tokens(limit)
+        
+    async def get_price_data(self, token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
+        """
+        Get price data for multiple tokens at once
+        
+        Args:
+            token_addresses: List of token addresses
+            
+        Returns:
+            Dictionary mapping token addresses to price data
+        """
+        result = {}
+        logger.info(f"Getting price data for {len(token_addresses)} tokens")
+        
+        # Process in batches to avoid overloading the API
+        batch_size = 20
+        for i in range(0, len(token_addresses), batch_size):
+            batch = token_addresses[i:i+batch_size]
+            
+            # Process each token in the batch
+            for address in batch:
+                try:
+                    price_data = await self.get_token_price(address)
+                    if price_data:
+                        result[address] = price_data
+                except Exception as e:
+                    logger.error(f"Error getting price data for {address}: {e}")
+            
+            # Add a small delay to avoid rate limits
+            if i + batch_size < len(token_addresses):
+                await asyncio.sleep(0.5)
+                
+        logger.info(f"Retrieved price data for {len(result)}/{len(token_addresses)} tokens")
+        return result
+    
     def get_metrics(self) -> Dict[str, Any]:
         """
         Get client metrics

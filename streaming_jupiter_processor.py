@@ -310,13 +310,13 @@ class StreamingJupiterProcessor:
         
         return local_keywords
     
-    async def process_tokens_streaming(self, max_tokens: int = 30, batch_size: int = None) -> List[Dict[str, Any]]:
+    async def process_tokens_streaming(self, max_tokens: int = 30, batch_size: int = 200) -> List[Dict[str, Any]]:
         """
         Process tokens using streaming to minimize memory usage and return formatted results
         
         Args:
             max_tokens: Maximum number of tokens to return
-            batch_size: Optional batch size (not used, added for compatibility)
+            batch_size: Batch size for processing (defaults to 200)
             
         Returns:
             List of discovered token data
