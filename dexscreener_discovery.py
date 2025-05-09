@@ -359,6 +359,24 @@ class TokenDiscovery:
         await self.api_client.close()
         await self.search_term_generator.close()
 
+async def get_dexscreener_tokens() -> List[Dict[str, Any]]:
+    """
+    Get tokens from DexScreener for use in alternative data sources
+    
+    Returns:
+        List of token data from DexScreener
+    """
+    logger.info("Getting tokens from DexScreener")
+    try:
+        discovery = TokenDiscovery()
+        tokens = await discovery.discover_tokens()
+        await discovery.close()
+        logger.info(f"Got {len(tokens)} tokens from DexScreener")
+        return tokens
+    except Exception as e:
+        logger.error(f"Error getting tokens from DexScreener: {e}")
+        return []
+
 async def main():
     """Main function to run the token discovery process"""
     discovery = TokenDiscovery()
