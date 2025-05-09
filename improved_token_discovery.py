@@ -53,6 +53,7 @@ except ImportError:
 # Constants
 HISTORY_FILE = 'data/discovery_history.json'
 DISCOVERY_DIR = 'data'
+MAX_TOKENS = 30  # Maximum number of tokens to discover in one run
 os.makedirs(DISCOVERY_DIR, exist_ok=True)
 
 class ImprovedTokenDiscovery:
