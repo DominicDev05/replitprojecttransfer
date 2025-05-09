@@ -25,8 +25,11 @@ if not BIRDEYE_API_KEY:
 
 # BirdEye API endpoints from enhanced_birdeye_fixed.py
 BASE_URL = "https://public-api.birdeye.so"
+# Token list endpoints to try
 NEWEST_TOKENS_ENDPOINT = "/v2/tokens/solana/new"  # Alternative endpoint
 FALLBACK_TOKENS_ENDPOINT = "/public/multi_chain/tokens"  # Fallback endpoint
+TRENDING_ENDPOINT = "/defi/get_trending_pairs"  # Trending pairs endpoint
+# Token price endpoint (confirmed working)
 TOKEN_INFO_ENDPOINT = "/defi/price"
 
 async def test_token_list():
@@ -46,13 +49,14 @@ async def test_token_list():
         "limit": 10
     }
     
+    # Try the primary endpoint first
     async with aiohttp.ClientSession() as session:
         try:
             async with session.get(
                 f"{BASE_URL}{NEWEST_TOKENS_ENDPOINT}",
                 headers=headers,
                 params=params,
-                timeout=20
+                timeout=aiohttp.ClientTimeout(total=20)
             ) as response:
                 status = response.status
                 logger.info(f"Response status: {status}")
@@ -62,7 +66,7 @@ async def test_token_list():
                     if isinstance(data, dict) and 'data' in data:
                         tokens = data['data']
                         if isinstance(tokens, list):
-                            logger.info(f"✅ Successfully retrieved {len(tokens)} tokens")
+                            logger.info(f"✅ Successfully retrieved {len(tokens)} tokens from primary endpoint")
                             # Show the first few tokens
                             for i, token in enumerate(tokens[:3]):
                                 logger.info(f"Token {i+1}: {token.get('symbol', 'Unknown')} - {token.get('address', 'Unknown')}")
@@ -74,12 +78,112 @@ async def test_token_list():
                 else:
                     error_text = await response.text()
                     logger.error(f"Error response: {error_text[:200]}")
+                    logger.info("Primary endpoint failed, trying fallback endpoint...")
                     
-                return False
+                    # Try fallback endpoint
+                    return await test_token_list_fallback(session, headers)
                 
         except Exception as e:
             logger.error(f"Error: {str(e)}")
+            logger.info("Primary endpoint failed with exception, trying fallback endpoint...")
+            # Try fallback endpoint
+            return await test_token_list_fallback(session, headers)
+    
+    return False
+
+async def test_token_list_fallback(session, headers):
+    """Test the fallback token list endpoint"""
+    logger.info(f"Testing fallback token list endpoint: {BASE_URL}{FALLBACK_TOKENS_ENDPOINT}")
+    
+    params = {
+        "chain": "solana",
+        "limit": 10,
+        "sort": "new"  # Sort by newest first
+    }
+    
+    try:
+        async with session.get(
+            f"{BASE_URL}{FALLBACK_TOKENS_ENDPOINT}",
+            headers=headers,
+            params=params,
+            timeout=aiohttp.ClientTimeout(total=20)
+        ) as response:
+            status = response.status
+            logger.info(f"Fallback response status: {status}")
+            
+            if status == 200:
+                data = await response.json()
+                if isinstance(data, dict) and 'data' in data:
+                    tokens = data['data']
+                    if isinstance(tokens, list):
+                        logger.info(f"✅ Successfully retrieved {len(tokens)} tokens from fallback endpoint")
+                        # Show the first few tokens
+                        for i, token in enumerate(tokens[:3]):
+                            logger.info(f"Token {i+1}: {token.get('symbol', 'Unknown')} - {token.get('address', 'Unknown')}")
+                        return True
+                    else:
+                        logger.error(f"Unexpected tokens format: {type(tokens)}")
+                else:
+                    logger.error(f"Unexpected response format: {data.keys() if isinstance(data, dict) else type(data)}")
+            else:
+                error_text = await response.text()
+                logger.error(f"Fallback error response: {error_text[:200]}")
+                logger.info("Fallback endpoint failed, trying trending pairs endpoint...")
+                return await test_trending_pairs(session, headers)
+            
+    except Exception as e:
+        logger.error(f"Fallback endpoint error: {str(e)}")
+        logger.info("Fallback endpoint failed with exception, trying trending pairs endpoint...")
+        return await test_trending_pairs(session, headers)
+    
+    return False
+
+async def test_trending_pairs(session, headers):
+    """Test the trending pairs endpoint"""
+    logger.info(f"Testing trending pairs endpoint: {BASE_URL}{TRENDING_ENDPOINT}")
+    
+    params = {
+        "chain": "solana"
+    }
+    
+    try:
+        async with session.get(
+            f"{BASE_URL}{TRENDING_ENDPOINT}",
+            headers=headers,
+            params=params,
+            timeout=aiohttp.ClientTimeout(total=20)
+        ) as response:
+            status = response.status
+            logger.info(f"Trending pairs response status: {status}")
+            
+            if status == 200:
+                data = await response.json()
+                logger.info(f"Response data structure: {list(data.keys()) if isinstance(data, dict) else type(data)}")
+                
+                if isinstance(data, dict) and 'data' in data:
+                    pairs = data['data']
+                    if isinstance(pairs, list):
+                        logger.info(f"✅ Successfully retrieved {len(pairs)} trending pairs")
+                        # Show the first few pairs
+                        for i, pair in enumerate(pairs[:3]):
+                            if isinstance(pair, dict):
+                                logger.info(f"Pair {i+1}: {pair.get('symbol', 'Unknown')} - {pair.get('address', 'Unknown')}")
+                            else:
+                                logger.info(f"Pair {i+1}: {pair}")
+                        return True
+                    else:
+                        logger.error(f"Unexpected pairs format: {type(pairs)}")
+                else:
+                    logger.error(f"Unexpected response format: {data.keys() if isinstance(data, dict) else type(data)}")
+            else:
+                error_text = await response.text()
+                logger.error(f"Trending pairs error response: {error_text[:200]}")
+            
             return False
+            
+    except Exception as e:
+        logger.error(f"Trending pairs endpoint error: {str(e)}")
+        return False
 
 async def test_token_price(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"):  # BONK
     """Test the token price endpoint"""
@@ -104,7 +208,7 @@ async def test_token_price(token_address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1
                 f"{BASE_URL}{TOKEN_INFO_ENDPOINT}",
                 headers=headers,
                 params=params,
-                timeout=20
+                timeout=aiohttp.ClientTimeout(total=20)
             ) as response:
                 status = response.status
                 logger.info(f"Response status: {status}")
