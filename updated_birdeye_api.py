@@ -78,12 +78,18 @@ class UpdatedBirdEyeClient:
         # Session management
         self.session = None
         
-        # Rate limiting
+        # Enhanced rate limiting
         self.last_request_time = 0
-        self.min_request_interval = 1.0  # seconds
+        self.min_request_interval = 1.5  # seconds - start more conservatively
         self.daily_request_count = 0
-        self.daily_request_limit = 10000  # Adjust based on your plan
+        self.daily_request_limit = 8000  # More conservative limit
         self.last_day = None
+        
+        # Rate limit window tracking (per minute and per endpoint)
+        self.request_timestamps = []
+        self.endpoint_timestamps = {}
+        self.requests_per_minute = 30  # Max requests per minute
+        self.requests_per_endpoint = 10  # Max requests per minute per endpoint
         
         # Retry configuration
         self.max_retries = 3
