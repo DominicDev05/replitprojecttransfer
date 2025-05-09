@@ -138,32 +138,76 @@ class UpdatedBirdEyeClient:
         
         return headers
     
-    async def _wait_for_rate_limit(self) -> bool:
+    async def _wait_for_rate_limit(self, endpoint_name: str = "") -> bool:
         """
-        Wait to respect rate limits
+        Enhanced wait function to respect various rate limits
         
+        Args:
+            endpoint_name: The name of the endpoint being called
+            
         Returns:
             True if request can proceed, False if rate limit exceeded
         """
+        now = time.time()
+        
         # Check daily limit
         today = time.strftime("%Y-%m-%d")
         if today != self.last_day:
             self.daily_request_count = 0
             self.last_day = today
+            # Also clear timestamps older than 24 hours
+            self.request_timestamps = [ts for ts in self.request_timestamps if now - ts < 86400]
+            for ep in self.endpoint_timestamps:
+                self.endpoint_timestamps[ep] = [ts for ts in self.endpoint_timestamps.get(ep, []) if now - ts < 86400]
         
         if self.daily_request_count >= self.daily_request_limit:
             logger.warning(f"Daily request limit of {self.daily_request_limit} exceeded")
             return False
         
-        # Respect per-second rate limit
-        now = time.time()
+        # Remove timestamps older than 1 minute
+        minute_ago = now - 60
+        self.request_timestamps = [ts for ts in self.request_timestamps if ts > minute_ago]
+        
+        # Check global rate limit (requests per minute)
+        if len(self.request_timestamps) >= self.requests_per_minute:
+            wait_time = 60 - (now - self.request_timestamps[0])
+            if wait_time > 0:
+                logger.warning(f"Rate limit approaching: waiting {wait_time:.2f}s for global rate limit")
+                await asyncio.sleep(wait_time + random.uniform(0.1, 1.0))  # Add jitter
+                return await self._wait_for_rate_limit(endpoint_name)  # Recursive check after waiting
+        
+        # Check endpoint-specific rate limit
+        if endpoint_name:
+            if endpoint_name not in self.endpoint_timestamps:
+                self.endpoint_timestamps[endpoint_name] = []
+            
+            # Clean up old timestamps for this endpoint
+            self.endpoint_timestamps[endpoint_name] = [
+                ts for ts in self.endpoint_timestamps[endpoint_name] if ts > minute_ago
+            ]
+            
+            # Check if endpoint is rate limited
+            if len(self.endpoint_timestamps[endpoint_name]) >= self.requests_per_endpoint:
+                wait_time = 60 - (now - self.endpoint_timestamps[endpoint_name][0])
+                if wait_time > 0:
+                    logger.warning(f"Rate limit approaching: waiting {wait_time:.2f}s for endpoint {endpoint_name}")
+                    await asyncio.sleep(wait_time + random.uniform(0.1, 0.5))  # Add jitter
+                    return await self._wait_for_rate_limit(endpoint_name)  # Recursive check after waiting
+        
+        # Respect per-request interval limit
         time_since_last = now - self.last_request_time
-        
         if time_since_last < self.min_request_interval:
-            await asyncio.sleep(self.min_request_interval - time_since_last)
+            wait_time = self.min_request_interval - time_since_last
+            await asyncio.sleep(wait_time + random.uniform(0.05, 0.2))  # Add jitter
         
-        self.last_request_time = time.time()
+        # Update tracking
+        current_time = time.time()
+        self.last_request_time = current_time
         self.daily_request_count += 1
+        self.request_timestamps.append(current_time)
+        
+        if endpoint_name:
+            self.endpoint_timestamps.setdefault(endpoint_name, []).append(current_time)
         
         return True
     
@@ -182,7 +226,7 @@ class UpdatedBirdEyeClient:
         endpoint_name = endpoint.get("name", endpoint.get("url"))
         
         # Check if rate limit allows request
-        if not await self._wait_for_rate_limit():
+        if not await self._wait_for_rate_limit(endpoint_name):
             logger.warning(f"Rate limit prevented request to {endpoint_name}")
             return False, None
         
@@ -505,23 +549,40 @@ class UpdatedBirdEyeClient:
         result = {}
         logger.info(f"Getting price data for {len(token_addresses)} tokens")
         
-        # Process in batches to avoid overloading the API
-        batch_size = 20
+        # Find price endpoint for rate limiting identification
+        price_endpoint = next((ep for ep in self.WORKING_ENDPOINTS if ep.get("name") == "token_price"), None)
+        endpoint_name = price_endpoint.get("name", "token_price") if price_endpoint else "token_price"
+        
+        # Process in smaller batches with adaptive rate limiting
+        batch_size = 10  # Reduced batch size for better rate limit handling
         for i in range(0, len(token_addresses), batch_size):
             batch = token_addresses[i:i+batch_size]
             
-            # Process each token in the batch
-            for address in batch:
+            # Process each token in the batch with intelligent delays
+            for j, address in enumerate(batch):
                 try:
+                    # Check rate limits before each request, with endpoint-specific tracking
+                    await self._wait_for_rate_limit(endpoint_name)
+                    
                     price_data = await self.get_token_price(address)
                     if price_data:
                         result[address] = price_data
+                    
+                    # Add small adaptive delay within batch based on rate limit state
+                    if j < len(batch) - 1:
+                        # Calculate delay based on current rate limit state
+                        delay = min(1.0, self.min_request_interval * 0.75)
+                        # Add jitter to avoid synchronization
+                        await asyncio.sleep(delay * random.uniform(0.8, 1.2))
+                        
                 except Exception as e:
                     logger.error(f"Error getting price data for {address}: {e}")
             
-            # Add a small delay to avoid rate limits
+            # Add a larger delay between batches
             if i + batch_size < len(token_addresses):
-                await asyncio.sleep(0.5)
+                # Longer delay between batches with jitter
+                batch_delay = min(2.0, self.min_request_interval * 1.5)
+                await asyncio.sleep(batch_delay * random.uniform(0.9, 1.1))
                 
         logger.info(f"Retrieved price data for {len(result)}/{len(token_addresses)} tokens")
         return result
