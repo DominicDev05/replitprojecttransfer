@@ -14,6 +14,7 @@ import logging
 import subprocess
 import json
 from datetime import datetime
+from discovery_metrics import metrics, get_metrics
 try:
     from flask import Flask, render_template, jsonify, request
     from werkzeug.middleware.proxy_fix import ProxyFix
@@ -423,6 +424,21 @@ def get_pipeline_logs():
         response.headers.add('Access-Control-Allow-Methods', 'GET')
         response.headers.add('Access-Control-Allow-Headers', 'Content-Type')
         return response
+
+@app.route('/api/performance-metrics')
+def get_performance_metrics():
+    """Get the performance metrics for the dashboard"""
+    logger.info("Performance metrics endpoint called")
+    
+    # Get the metrics
+    metrics_data = get_metrics()
+    
+    # Create response with CORS headers
+    response = jsonify(metrics_data)
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    response.headers.add('Access-Control-Allow-Methods', 'GET')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type')
+    return response
 
 @app.route('/api/latest-log-entries')
 def get_latest_log_entries():

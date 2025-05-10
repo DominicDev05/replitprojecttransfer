@@ -21,6 +21,19 @@ import atexit
 import asyncio
 from typing import Dict, List, Any, Optional
 
+# Import metrics tracking
+try:
+    from discovery_metrics import metrics
+except ImportError:
+    # Create a dummy metrics object if the module is not available
+    class DummyMetrics:
+        def record_tokens_discovered(self, count): pass
+        def record_tokens_filtered(self, count): pass
+        def record_tokens_security_verified(self, count): pass
+        def record_tokens_social_verified(self, count): pass
+        def record_api_call(self, api, success): pass
+    metrics = DummyMetrics()
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
