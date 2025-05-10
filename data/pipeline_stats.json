@@ -21,15 +21,15 @@
       "failure": 8
     }
   },
-  "run_count": 13,
+  "run_count": 14,
   "start_time": 1745026794.921819,
-  "last_updated": 1746899680.6970975,
-  "uptime_seconds": 1872885.775279045,
+  "last_updated": 1746899761.1256297,
+  "uptime_seconds": 1872966.2038106918,
   "discoveries": {
     "total": 98,
-    "latest": 30
+    "latest": 0
   },
-  "timestamp": 1746899680,
+  "timestamp": 1746899761,
   "filtered": {
     "total_passed": 0,
     "pass_rate": 0
