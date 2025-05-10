@@ -309,21 +309,40 @@ class EnhancedTokenDiscovery:
             
             try:
                 # Update market trends data
-                logger.info("Updating market trends data")
+                logger.info("Updating market trends data with quality-focused terms")
                 await self.dynamic_terms.update_trending_terms()
                 
-                # Get tokens from DexScreener using trending terms
-                dexscreener_tokens = await self.dexscreener.get_tokens_with_trending_terms()
+                # Get tokens from DexScreener using trending terms with quality focus
+                max_dexscreener = int(max_tokens * 1.5)  # Get more tokens than needed as we'll filter
+                logger.info(f"Requesting {max_dexscreener} tokens from DexScreener")
+                dexscreener_tokens = await self.dexscreener.get_tokens_with_trending_terms(max_terms=max_dexscreener)
                 
                 # Filter new tokens and normalize
-                logger.info(f"Checking {len(dexscreener_tokens)} DexScreener tokens")
+                logger.info(f"Got {len(dexscreener_tokens)} tokens from DexScreener, checking for new and valid tokens")
                 
-                # Count the new tokens
+                # Sort tokens by quality score if available
+                if dexscreener_tokens and "quality_score" in dexscreener_tokens[0]:
+                    dexscreener_tokens.sort(key=lambda x: x.get("quality_score", 0), reverse=True)
+                    logger.info("Sorted DexScreener tokens by quality score")
+                
+                # Process the new tokens with additional pre-filter for passing criteria
                 new_dexscreener_tokens = []
                 for token in dexscreener_tokens:
-                    if self._is_new_token(token) and self._is_valid_token(token):
-                        normalized = self._normalize_token(token, "dexscreener")
-                        new_dexscreener_tokens.append(normalized)
+                    # Check if likely to pass filter criteria
+                    market_cap = token.get("market_cap", 0)
+                    volume_24h = token.get("volume_24h", 0)
+                    liquidity = token.get("liquidity", 0)
+                    
+                    # Prefilter for tokens that have higher chances of passing our filter
+                    if (market_cap >= 50000 and market_cap <= 12000000 and
+                        volume_24h >= 8000 and liquidity >= 15000):
+                        
+                        if self._is_new_token(token) and self._is_valid_token(token):
+                            normalized = self._normalize_token(token, "dexscreener")
+                            normalized["discovery_score"] = token.get("quality_score", 50)
+                            new_dexscreener_tokens.append(normalized)
+                
+                logger.info(f"Found {len(new_dexscreener_tokens)} new valid tokens from DexScreener")
                         
                 # Get tokens from Helius alternative source
                 helius_tokens = await self.alt_sources.get_tokens_from_helius()
@@ -331,12 +350,33 @@ class EnhancedTokenDiscovery:
                 # Filter new tokens and normalize
                 logger.info(f"Checking {len(helius_tokens)} Helius tokens")
                 
-                # Count the new tokens
+                # Process the new tokens with additional pre-filter for passing criteria
                 new_helius_tokens = []
                 for token in helius_tokens:
-                    if self._is_new_token(token) and self._is_valid_token(token):
-                        normalized = self._normalize_token(token, "helius")
-                        new_helius_tokens.append(normalized)
+                    # Check if likely to pass filter criteria (with more relaxed criteria since Helius data is often incomplete)
+                    market_cap = token.get("market_cap", 0)
+                    volume_24h = token.get("volume_24h", 0)
+                    
+                    # Prefilter with more lenient criteria for Helius tokens
+                    # as they often have incomplete data but are valuable on-chain signals
+                    if market_cap >= 30000 or volume_24h >= 5000:
+                        if self._is_new_token(token) and self._is_valid_token(token):
+                            normalized = self._normalize_token(token, "helius")
+                            # Assign discovery score based on recency (newer = higher score)
+                            # since Helius often shows tokens earlier than other sources
+                            if "created_at" in token and token["created_at"]:
+                                try:
+                                    created_timestamp = datetime.fromisoformat(token["created_at"].replace('Z', '+00:00'))
+                                    age_hours = (datetime.now(timezone.utc) - created_timestamp).total_seconds() / 3600
+                                    # Fresher tokens get higher scores
+                                    normalized["discovery_score"] = max(10, 100 - min(90, age_hours))
+                                except:
+                                    normalized["discovery_score"] = 40
+                            else:
+                                normalized["discovery_score"] = 40
+                            new_helius_tokens.append(normalized)
+                
+                logger.info(f"Found {len(new_helius_tokens)} new valid tokens from Helius")
                 
                 # Get tokens from BirdEye
                 birdeye_tokens = []
@@ -346,15 +386,32 @@ class EnhancedTokenDiscovery:
                 except Exception as e:
                     logger.error(f"Error getting BirdEye tokens: {e}")
                 
-                # Filter new tokens and normalize
+                # Filter new tokens and normalize with quality focus
                 logger.info(f"Checking {len(birdeye_tokens)} BirdEye tokens")
                 
-                # Count the new tokens
+                # Process the new tokens with additional pre-filter for passing criteria
                 new_birdeye_tokens = []
                 for token in birdeye_tokens:
-                    if self._is_new_token(token) and self._is_valid_token(token):
-                        normalized = self._normalize_token(token, "birdeye")
-                        new_birdeye_tokens.append(normalized)
+                    # Check if likely to pass filter criteria
+                    market_cap = token.get("market_cap", 0)
+                    volume_24h = token.get("volume_24h", 0)
+                    liquidity = token.get("liquidity", 0)
+                    
+                    # Prefilter for tokens that have higher chances of passing our filter
+                    if (market_cap >= 60000 and market_cap <= 11500000 and
+                        (volume_24h >= 7000 or liquidity >= 20000)):
+                        
+                        if self._is_new_token(token) and self._is_valid_token(token):
+                            normalized = self._normalize_token(token, "birdeye")
+                            # BirdEye has good price data, prioritize higher market cap tokens
+                            # in the target range as they tend to have better social metrics
+                            if 100000 <= market_cap <= 5000000:
+                                normalized["discovery_score"] = 65
+                            else:
+                                normalized["discovery_score"] = 45
+                            new_birdeye_tokens.append(normalized)
+                
+                logger.info(f"Found {len(new_birdeye_tokens)} new valid tokens from BirdEye")
                         
                 # Get tokens from Jupiter alternative source
                 jupiter_tokens = await self.alt_sources.get_tokens_from_jupiter()
@@ -362,46 +419,105 @@ class EnhancedTokenDiscovery:
                 # Filter new tokens and normalize
                 logger.info(f"Checking {len(jupiter_tokens)} Jupiter tokens")
                 
-                # Count the new tokens
+                # Process the new tokens with additional pre-filter for passing criteria
                 new_jupiter_tokens = []
                 for token in jupiter_tokens:
-                    if self._is_new_token(token) and self._is_valid_token(token):
-                        normalized = self._normalize_token(token, "jupiter")
-                        new_jupiter_tokens.append(normalized)
+                    # Check if likely to pass filter criteria
+                    market_cap = token.get("market_cap", 0)
+                    volume_24h = token.get("volume_24h", 0)
+                    liquidity = token.get("liquidity", 0)
+                    
+                    # Jupiter typically has detailed data, apply stricter prefiltering
+                    if ((market_cap >= 65000 and market_cap <= 11000000) and
+                        (volume_24h >= 9000 or liquidity >= 22000)):
                         
-                # Combine all sources with priority:
-                # 1. DexScreener (most reliable trending data)
-                # 2. Helius (on-chain activity)
-                # 3. BirdEye (price accuracy)
-                # 4. Jupiter (fallback)
+                        if self._is_new_token(token) and self._is_valid_token(token):
+                            normalized = self._normalize_token(token, "jupiter")
+                            normalized["discovery_score"] = 40  # Base score for Jupiter tokens
+                            new_jupiter_tokens.append(normalized)
+                
+                logger.info(f"Found {len(new_jupiter_tokens)} new valid tokens from Jupiter")
+                        
+                # Combine all sources with enhanced prioritization using discovery scores
+                logger.info("Combining tokens from all sources with quality prioritization")
                 combined_tokens = []
+                seen_mints = set()
                 
-                # Add DexScreener tokens
-                combined_tokens.extend(new_dexscreener_tokens)
+                # Function to calculate a combined quality score for each token
+                def calculate_token_priority_score(token):
+                    score = token.get("discovery_score", 0)
+                    
+                    # Boost score based on key metrics
+                    market_cap = token.get("market_cap", 0)
+                    volume_24h = token.get("volume_24h", 0)
+                    liquidity = token.get("liquidity", 0)
+                    price = token.get("price_usd", 0)
+                    
+                    # Ideal market cap range (70k-11m)
+                    if 70000 <= market_cap <= 11000000:
+                        score += 20
+                        # Extra boost for sweet spot range
+                        if 100000 <= market_cap <= 5000000:
+                            score += 10
+                    
+                    # Good volume (5-min volume proxy based on 24h)
+                    if volume_24h >= 10000:
+                        score += 15
+                    
+                    # Good liquidity (easier to trade)
+                    if 25000 <= liquidity <= 300000:
+                        score += 15
+                    
+                    # Lower price tokens (under 0.01) tend to be better performing memecoins
+                    if 0.0000001 <= price <= 0.01:
+                        score += 10
+                    
+                    # Add source-based priority
+                    source = token.get("source", "")
+                    if source == "dexscreener":
+                        score += 10  # DexScreener gives best trending data
+                    elif source == "helius":
+                        score += 7   # Helius provides early on-chain activity
+                    elif source == "birdeye":
+                        score += 5   # BirdEye has good price data
+                    
+                    return score
                 
-                # Add Helius tokens that aren't already included
-                for token in new_helius_tokens:
+                # Add all tokens to a single list for prioritization
+                all_tokens = []
+                all_tokens.extend([(token, "dexscreener") for token in new_dexscreener_tokens])
+                all_tokens.extend([(token, "helius") for token in new_helius_tokens])
+                all_tokens.extend([(token, "birdeye") for token in new_birdeye_tokens])
+                all_tokens.extend([(token, "jupiter") for token in new_jupiter_tokens])
+                
+                # Enhance tokens with source info if not already present
+                for token, source in all_tokens:
+                    if "source" not in token:
+                        token["source"] = source
+                
+                # Calculate priority score for each token
+                for token, _ in all_tokens:
+                    token["priority_score"] = calculate_token_priority_score(token)
+                
+                # Sort all tokens by priority score
+                sorted_tokens = [token for token, _ in sorted(
+                    all_tokens, 
+                    key=lambda x: x[0].get("priority_score", 0), 
+                    reverse=True
+                )]
+                
+                # Add tokens to combined list, avoiding duplicates
+                for token in sorted_tokens:
                     mint = token.get("mint")
-                    if mint and not any(t.get("mint") == mint for t in combined_tokens):
+                    if mint and mint not in seen_mints:
                         combined_tokens.append(token)
-                
-                # Add BirdEye tokens that aren't already included
-                for token in new_birdeye_tokens:
-                    mint = token.get("mint")
-                    if mint and not any(t.get("mint") == mint for t in combined_tokens):
-                        combined_tokens.append(token)
-                
-                # Add Jupiter tokens that aren't already included
-                for token in new_jupiter_tokens:
-                    mint = token.get("mint")
-                    if mint and not any(t.get("mint") == mint for t in combined_tokens):
-                        combined_tokens.append(token)
-                
-                # Sort by 24h volume (descending)
-                combined_tokens.sort(key=lambda x: x.get("volume_24h", 0), reverse=True)
+                        seen_mints.add(mint)
                 
                 # Take the top tokens up to max_tokens
                 discovered_tokens = combined_tokens[:max_tokens]
+                
+                logger.info(f"Combined and prioritized {len(combined_tokens)} tokens")
+                logger.info(f"Selected top {len(discovered_tokens)} tokens by quality score")
                 
                 logger.info(f"Premium search complete: found {len(discovered_tokens)} tokens")
             except Exception as e:
