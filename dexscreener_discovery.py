@@ -270,6 +270,33 @@ class DexScreenerDiscovery:
         
         return tokens
 
+# Create a standalone function for other modules to use
+async def get_dexscreener_tokens(max_tokens: int = 30) -> List[Dict[str, Any]]:
+    """
+    Get tokens from DexScreener API
+    This function is used by the improved discovery system
+    
+    Args:
+        max_tokens: Maximum number of tokens to return
+        
+    Returns:
+        List of token data
+    """
+    discovery = DexScreenerDiscovery()
+    
+    try:
+        # Calculate max_terms based on max_tokens
+        # We typically get 1-3 tokens per term, so use a multiple
+        max_terms = min(50, max_tokens * 2)  
+        
+        tokens = await discovery.get_tokens_with_trending_terms(max_terms=max_terms)
+        logger.info(f"get_dexscreener_tokens: Found {len(tokens)} tokens")
+        
+        # Return up to max_tokens
+        return tokens[:max_tokens]
+    finally:
+        await discovery.close()
+
 async def main():
     """Test the DexScreener discovery"""
     discovery = DexScreenerDiscovery()
