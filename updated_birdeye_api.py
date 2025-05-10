@@ -400,6 +400,29 @@ class UpdatedBirdEyeClient:
             logger.error(f"Error parsing trending tokens data: {e}")
             return []
     
+    async def get_price_data(self, addresses: List[str]) -> Dict[str, Dict[str, Any]]:
+        """
+        Get price data for multiple tokens
+        
+        Args:
+            addresses: List of token addresses
+            
+        Returns:
+            Dictionary of token addresses to price data
+        """
+        result = {}
+        
+        # Lookup price data for each token
+        for address in addresses:
+            try:
+                price_info = await self.get_token_price(address)
+                if price_info:
+                    result[address] = price_info
+            except Exception as e:
+                logger.error(f"Error getting price data for {address}: {e}")
+        
+        return result
+        
     async def get_new_tokens(self, limit: int = 20, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """
         Get newly created tokens
