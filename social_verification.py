@@ -767,6 +767,8 @@ async def verify_token_social(token: Dict[str, Any], min_social_score: int = 50)
         social_stats["rejection_reasons"]["no_telegram_presence"] += 1
     else:
         token["social_status"] = "passed"
+        token["social_verification_timestamp"] = int(time.time())
+        token["social_verification_datetime"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
         social_stats["passed_tokens"] += 1
     
     # Track performance for this token

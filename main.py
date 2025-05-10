@@ -441,10 +441,33 @@ def get_tokens():
                 })
         elif os.path.exists('data/latest_filtered.json') and token_type != "all":
             with open('data/latest_filtered.json', 'r') as f:
-                tokens = json.load(f)
+                all_tokens = json.load(f)
+                
+                # Filter tokens by timestamp if available - only show tokens from last 48 hours
+                current_time = int(time.time())
+                filtered_tokens = []
+                for token in all_tokens:
+                    # Check for filter timestamp first (most specific)
+                    timestamp = token.get("filter_timestamp", 0)
+                    
+                    # If missing, check security verification timestamp
+                    if timestamp == 0:
+                        timestamp = token.get("security_verification_timestamp", 0)
+                    
+                    # If still missing, check social verification timestamp
+                    if timestamp == 0:
+                        timestamp = token.get("social_verification_timestamp", 0)
+                    
+                    # If we have a timestamp, check if it's within the last 48 hours
+                    if timestamp > 0 and (current_time - timestamp) < (48 * 3600):
+                        filtered_tokens.append(token)
+                    # If no timestamp, only include if we're specifically requesting all tokens
+                    elif token_type == "all_inclusive":
+                        filtered_tokens.append(token)
+                
                 return jsonify({
-                    "tokens": tokens,
-                    "count": len(tokens),
+                    "tokens": filtered_tokens,
+                    "count": len(filtered_tokens),
                     "timestamp": datetime.now().timestamp(),
                     "source": "legacy_file"
                 })
