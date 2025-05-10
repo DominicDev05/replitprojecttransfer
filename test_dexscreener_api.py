@@ -1,250 +1,203 @@
 """
-Test DexScreener API Integration
+Test DexScreener API Endpoints
 
-This script tests DexScreener API with improved headers and configuration to resolve 403 Forbidden errors.
+This script directly tests DexScreener API endpoints with various parameters
+to identify which endpoints and search terms work reliably.
 """
-import os
-import json
-import time
-import random
+
 import asyncio
-import logging
 import aiohttp
-from aiohttp import ClientTimeout
-from typing import List, Dict, Any, Optional
+import json
+import logging
+from datetime import datetime
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger('test_dexscreener_api')
+logger = logging.getLogger("dexscreener_test")
 
-# DexScreener API endpoints
-DEX_PAIRS_ENDPOINT = "https://api.dexscreener.com/latest/dex/tokens/solana"  # Corrected endpoint for Solana tokens
-DEX_TRENDING_ENDPOINT = "https://api.dexscreener.com/latest/dex/tokens/trending"  # Corrected endpoint for trending
-DEX_SEARCH_ENDPOINT = "https://api.dexscreener.com/latest/dex/search"  # This one worked
+# Base URL
+DEXSCREENER_BASE = "https://api.dexscreener.com/latest/dex"
 
-async def test_dexscreener_api():
-    """Test DexScreener API with improved headers and error handling"""
-    session = None
+# Test endpoints
+ENDPOINTS = [
+    f"{DEXSCREENER_BASE}/search?q=",            # Search endpoint
+    f"{DEXSCREENER_BASE}/pairs/solana/",        # Specific pair endpoint
+    f"{DEXSCREENER_BASE}/tokens/solana/",       # Token endpoint
+    f"{DEXSCREENER_BASE}/pairs/solana/recent",  # Recent pairs endpoint
+]
+
+# Test search terms
+SEARCH_TERMS = [
+    "sol",
+    "bonk",
+    "wen",
+    "doge",
+    "pepe",
+    "wof",
+    "wojak",
+    "meme",
+    "cat",
+    "dog",
+    "moon"
+]
+
+# Sample tokens to test by address
+TOKEN_ADDRESSES = [
+    "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",  # BONK
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+    "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",   # mSOL
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
+]
+
+
+async def test_endpoint(session, url, name=None):
+    """
+    Test a specific endpoint
     
-    try:
-        # Initialize session
-        session = aiohttp.ClientSession()
+    Args:
+        session: aiohttp.ClientSession
+        url: URL to test
+        name: Name for the test (optional)
         
-        # Browser-like headers to avoid 403 errors
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-            "Accept-Language": "en-US,en;q=0.9",
-            "Referer": "https://dexscreener.com",
-            "Origin": "https://dexscreener.com",
+    Returns:
+        tuple: (success, data)
+    """
+    try:
+        logger.info(f"Testing endpoint: {url}")
+        async with session.get(url, timeout=10) as response:
+            if response.status == 200:
+                data = await response.json()
+                
+                # Describe what we got
+                if isinstance(data, dict):
+                    if "pairs" in data and isinstance(data["pairs"], list):
+                        logger.info(f"✓ Success! Found {len(data['pairs'])} pairs")
+                        
+                        # Show sample result
+                        if len(data["pairs"]) > 0:
+                            pair = data["pairs"][0]
+                            base_token = pair.get("baseToken", {})
+                            quote_token = pair.get("quoteToken", {})
+                            price_usd = pair.get("priceUsd", "N/A")
+                            
+                            logger.info(f"  Sample: {base_token.get('symbol', 'N/A')}/{quote_token.get('symbol', 'N/A')} - ${price_usd}")
+                            
+                        return True, data
+                    else:
+                        keys = list(data.keys())
+                        logger.info(f"✓ Success! Response has keys: {keys}")
+                        return True, data
+                elif isinstance(data, list):
+                    logger.info(f"✓ Success! Got list with {len(data)} items")
+                    return True, data
+                else:
+                    logger.info(f"✓ Success! Got response of type {type(data)}")
+                    return True, data
+            else:
+                logger.error(f"✗ Error status {response.status} for {url}")
+                try:
+                    error_text = await response.text()
+                    logger.error(f"  Error details: {error_text[:200]}")
+                except:
+                    pass
+                return False, None
+    except Exception as e:
+        logger.error(f"✗ Exception testing {url}: {str(e)}")
+        return False, None
+
+
+async def test_search_terms(session):
+    """Test all search terms"""
+    logger.info("\n=== Testing Search Terms ===")
+    results = {}
+    
+    for term in SEARCH_TERMS:
+        url = f"{DEXSCREENER_BASE}/search?q={term}"
+        success, data = await test_endpoint(session, url, f"Search '{term}'")
+        
+        results[term] = {
+            "success": success,
+            "count": len(data.get("pairs", [])) if success and isinstance(data, dict) and "pairs" in data else 0
         }
         
-        # Test 1: Get Solana pairs (documented endpoint)
-        logger.info(f"Testing DexScreener pairs endpoint: {DEX_PAIRS_ENDPOINT}")
+        # Prevent rate limiting
+        await asyncio.sleep(2)
+    
+    # Report results
+    logger.info("\nSearch Term Results:")
+    for term, result in results.items():
+        status = "✓" if result["success"] and result["count"] > 0 else "✗"
+        logger.info(f"  {status} {term}: {'Success' if result['success'] else 'Failed'} ({result['count']} pairs)")
+    
+    # Recommend best terms
+    working_terms = [term for term, result in results.items() if result["success"] and result["count"] > 0]
+    if working_terms:
+        logger.info(f"\nRecommended search terms: {', '.join(working_terms)}")
+    else:
+        logger.warning("No working search terms found")
+
+
+async def test_token_addresses(session):
+    """Test token addresses"""
+    logger.info("\n=== Testing Token Addresses ===")
+    results = {}
+    
+    for address in TOKEN_ADDRESSES:
+        url = f"{DEXSCREENER_BASE}/tokens/solana/{address}"
+        success, data = await test_endpoint(session, url, f"Token {address}")
         
-        # Add random sleep to avoid rate limits
-        sleep_time = random.uniform(2, 5)
-        logger.info(f"Sleeping for {sleep_time:.2f}s before request")
-        await asyncio.sleep(sleep_time)
+        results[address] = {
+            "success": success,
+            "count": len(data.get("pairs", [])) if success and isinstance(data, dict) and "pairs" in data else 0
+        }
         
-        timeout = ClientTimeout(total=30)  # Longer timeout
+        # Prevent rate limiting
+        await asyncio.sleep(2)
+    
+    # Report results
+    logger.info("\nToken Address Results:")
+    for address, result in results.items():
+        status = "✓" if result["success"] and result["count"] > 0 else "✗"
+        logger.info(f"  {status} {address}: {'Success' if result['success'] else 'Failed'} ({result['count']} pairs)")
+
+
+async def test_recent_pairs(session):
+    """Test recent pairs endpoint"""
+    logger.info("\n=== Testing Recent Pairs Endpoint ===")
+    url = f"{DEXSCREENER_BASE}/pairs/solana/recent"
+    success, data = await test_endpoint(session, url, "Recent pairs")
+    
+    if success and isinstance(data, dict) and "pairs" in data:
+        logger.info(f"✓ Recent pairs endpoint working! {len(data['pairs'])} pairs found")
         
-        async with session.get(DEX_PAIRS_ENDPOINT, headers=headers, timeout=timeout) as response:
-            status = response.status
-            logger.info(f"DexScreener pairs response status: {status}")
-            
-            if status == 200:
-                data = await response.json()
-                logger.info(f"Response data type: {type(data)}")
-                logger.info(f"Response keys: {data.keys() if isinstance(data, dict) else 'Not a dict'}")
+        # Show most recent pairs
+        if len(data["pairs"]) > 0:
+            logger.info("\nMost recent pairs:")
+            for i, pair in enumerate(data["pairs"][:5]):
+                base_token = pair.get("baseToken", {})
+                quote_token = pair.get("quoteToken", {})
+                price_usd = pair.get("priceUsd", "N/A")
                 
-                # Check for different response formats
-                if isinstance(data, dict) and 'pairs' in data:
-                    pairs = data['pairs']
-                    if pairs is None:
-                        logger.info("DexScreener returned empty pairs list (None)")
-                        # Empty response can be considered successful if the format is correct
-                        return True
-                    elif isinstance(pairs, list):
-                        logger.info(f"Successfully retrieved {len(pairs)} pairs from DexScreener")
-                        
-                        # Display first few pairs
-                        for i, pair in enumerate(pairs[:5]):
-                            logger.info(f"Pair {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
-                            logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
-                            logger.info(f"  Volume 24h: ${pair.get('volume', {}).get('h24', 'Unknown')}")
-                        
-                        # Test was successful
-                        return True
-                    else:
-                        logger.warning(f"Unexpected 'pairs' format: {type(pairs)}")
-                elif isinstance(data, dict) and 'tokens' in data:
-                    tokens = data['tokens']
-                    logger.info(f"Successfully retrieved {len(tokens)} tokens from DexScreener")
-                    
-                    # Display first few tokens
-                    for i, token in enumerate(tokens[:5]):
-                        logger.info(f"Token {i+1}: {token.get('symbol', 'Unknown')}")
-                        logger.info(f"  Address: {token.get('address', 'Unknown')}")
-                        
-                    # Test was successful
-                    return True
-                else:
-                    # Log the entire response for debugging (limited to first 500 chars)
-                    response_str = str(data)[:500]
-                    logger.error(f"Unexpected response format: {response_str}")
-            else:
-                # Try to get error details
-                try:
-                    error_text = await response.text()
-                    logger.error(f"Error response: {error_text[:200]}")
-                except:
-                    logger.error("Could not retrieve error response text")
-        
-        # Test 2: Get trending tokens (if first test failed)
-        logger.info(f"Testing DexScreener trending endpoint: {DEX_TRENDING_ENDPOINT}")
-        
-        # Add random sleep
-        sleep_time = random.uniform(2, 5)
-        logger.info(f"Sleeping for {sleep_time:.2f}s before request")
-        await asyncio.sleep(sleep_time)
-        
-        async with session.get(DEX_TRENDING_ENDPOINT, headers=headers, timeout=timeout) as response:
-            status = response.status
-            logger.info(f"DexScreener trending response status: {status}")
-            
-            if status == 200:
-                data = await response.json()
-                logger.info(f"Response data type: {type(data)}")
-                logger.info(f"Response keys: {data.keys() if isinstance(data, dict) else 'Not a dict'}")
-                
-                # Check for different response formats
-                if isinstance(data, dict) and 'pairs' in data:
-                    pairs = data['pairs']
-                    if pairs is None:
-                        logger.info("DexScreener returned empty trending pairs list (None)")
-                        # Empty response can be considered successful if the format is correct
-                        return True
-                    elif isinstance(pairs, list):
-                        logger.info(f"Successfully retrieved {len(pairs)} trending pairs from DexScreener")
-                        
-                        # Display first few trending pairs
-                        for i, pair in enumerate(pairs[:5]):
-                            logger.info(f"Trending Pair {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
-                            logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
-                            logger.info(f"  Volume 24h: ${pair.get('volume', {}).get('h24', 'Unknown')}")
-                        
-                        # Test was successful
-                        return True
-                    else:
-                        logger.warning(f"Unexpected 'pairs' format: {type(pairs)}")
-                elif isinstance(data, dict) and 'tokens' in data:
-                    tokens = data['tokens']
-                    logger.info(f"Successfully retrieved {len(tokens)} trending tokens from DexScreener")
-                    
-                    # Display first few tokens
-                    for i, token in enumerate(tokens[:5]):
-                        logger.info(f"Trending Token {i+1}: {token.get('symbol', 'Unknown')}")
-                        logger.info(f"  Address: {token.get('address', 'Unknown')}")
-                        
-                    # Test was successful
-                    return True
-                else:
-                    # Log the entire response for debugging (limited to first 500 chars)
-                    response_str = str(data)[:500]
-                    logger.error(f"Unexpected trending response format: {response_str}")
-            else:
-                # Try to get error details
-                try:
-                    error_text = await response.text()
-                    logger.error(f"Error response: {error_text[:200]}")
-                except:
-                    logger.error("Could not retrieve error response text")
-        
-        # Test 3: Search for tokens
-        search_term = "pepe"
-        search_url = f"{DEX_SEARCH_ENDPOINT}?q={search_term}"
-        logger.info(f"Testing DexScreener search endpoint: {search_url}")
-        
-        # Add random sleep
-        sleep_time = random.uniform(2, 5)
-        logger.info(f"Sleeping for {sleep_time:.2f}s before request")
-        await asyncio.sleep(sleep_time)
-        
-        async with session.get(search_url, headers=headers, timeout=timeout) as response:
-            status = response.status
-            logger.info(f"DexScreener search response status: {status}")
-            
-            if status == 200:
-                data = await response.json()
-                logger.info(f"Response data type: {type(data)}")
-                logger.info(f"Response keys: {data.keys() if isinstance(data, dict) else 'Not a dict'}")
-                
-                # Check for different response formats
-                if isinstance(data, dict) and 'pairs' in data:
-                    pairs = data['pairs']
-                    if pairs is None:
-                        logger.info("DexScreener returned empty search pairs list (None)")
-                        # Empty response can be considered successful if the format is correct
-                        return True
-                    elif isinstance(pairs, list):
-                        logger.info(f"Successfully searched for '{search_term}' and found {len(pairs)} pairs")
-                        
-                        # Display first few search results
-                        for i, pair in enumerate(pairs[:5]):
-                            logger.info(f"Search Result {i+1}: {pair.get('baseToken', {}).get('symbol', 'Unknown')} / {pair.get('quoteToken', {}).get('symbol', 'Unknown')}")
-                            logger.info(f"  Address: {pair.get('pairAddress', 'Unknown')}")
-                            
-                        # Test was successful
-                        return True
-                    else:
-                        logger.warning(f"Unexpected 'pairs' format: {type(pairs)}")
-                elif isinstance(data, dict) and 'tokens' in data:
-                    tokens = data['tokens']
-                    logger.info(f"Successfully searched for '{search_term}' and found {len(tokens)} tokens")
-                    
-                    # Display first few tokens
-                    for i, token in enumerate(tokens[:5]):
-                        logger.info(f"Search Result {i+1}: {token.get('symbol', 'Unknown')}")
-                        logger.info(f"  Address: {token.get('address', 'Unknown')}")
-                        
-                    # Test was successful
-                    return True
-                else:
-                    # Log the entire response for debugging (limited to first 500 chars)
-                    response_str = str(data)[:500]
-                    logger.error(f"Unexpected search response format: {response_str}")
-            else:
-                # Try to get error details
-                try:
-                    error_text = await response.text()
-                    logger.error(f"Error response: {error_text[:200]}")
-                except:
-                    logger.error("Could not retrieve error response text")
-        
-        # All tests failed
-        return False
-                
-    except Exception as e:
-        logger.error(f"Error testing DexScreener API: {str(e)}")
-        return False
-    finally:
-        if session:
-            await session.close()
+                logger.info(f"  {i+1}. {base_token.get('symbol', 'N/A')}/{quote_token.get('symbol', 'N/A')} - ${price_usd}")
+    else:
+        logger.error("✗ Recent pairs endpoint not working")
+
 
 async def main():
-    """Main function to run tests"""
-    logger.info("Starting DexScreener API tests")
+    """Run all tests"""
+    logger.info(f"Starting DexScreener API tests at {datetime.now()}")
     
-    success = await test_dexscreener_api()
+    # Create one session for all requests
+    async with aiohttp.ClientSession() as session:
+        await test_search_terms(session)
+        await test_token_addresses(session)
+        await test_recent_pairs(session)
     
-    if success:
-        logger.info("✅ DexScreener API tests succeeded!")
-    else:
-        logger.error("❌ DexScreener API tests failed")
+    logger.info(f"\nTests completed at {datetime.now()}")
+
 
 if __name__ == "__main__":
     asyncio.run(main())

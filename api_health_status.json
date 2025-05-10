@@ -1,13 +1,512 @@
 {
-  "api_status": {
-    "birdeye": "healthy",
-    "dexscreener": "healthy",
-    "solscan": "unknown"
-  },
-  "last_success": {
-    "birdeye": 1746268249,
-    "dexscreener": 1746268444,
-    "solscan": 0
-  },
-  "last_updated": 1746268444
+  "timestamp": "2025-05-10T21:51:48.322306",
+  "duration": 6.396234,
+  "apis": {
+    "jupiter": {
+      "status": "healthy",
+      "message": "Retrieved 287863 tokens",
+      "sample_data": [
+        {
+          "address": "So11111111111111111111111111111111111111112",
+          "chainId": 101,
+          "decimals": 9,
+          "name": "Wrapped SOL",
+          "symbol": "SOL",
+          "logoURI": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+          "tags": [
+            "old-registry"
+          ],
+          "extensions": {
+            "coingeckoId": "wrapped-solana"
+          }
+        },
+        {
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "chainId": 101,
+          "decimals": 6,
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "logoURI": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png",
+          "tags": [
+            "old-registry",
+            "solana-fm"
+          ],
+          "extensions": {
+            "coingeckoId": "usd-coin"
+          }
+        },
+        {
+          "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "chainId": 101,
+          "decimals": 6,
+          "name": "USDT",
+          "symbol": "USDT",
+          "logoURI": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB/logo.svg",
+          "tags": [
+            "old-registry",
+            "solana-fm"
+          ],
+          "extensions": {
+            "coingeckoId": "tether"
+          }
+        },
+        {
+          "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "chainId": 101,
+          "decimals": 6,
+          "name": "PayPal USD",
+          "symbol": "PYUSD",
+          "logoURI": "https://424565.fs1.hubspotusercontent-na1.net/hubfs/424565/PYUSDLOGO.png",
+          "tags": [
+            "community",
+            "token-2022"
+          ],
+          "extensions": {
+            "coingeckoId": "paypal-usd"
+          }
+        },
+        {
+          "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+          "chainId": 101,
+          "decimals": 6,
+          "name": "dogwifhat",
+          "symbol": "$WIF",
+          "logoURI": "https://bafkreibk3covs5ltyqxa272uodhculbr6kea6betidfwy3ajsav2vjzyum.ipfs.nftstorage.link",
+          "tags": [
+            "community",
+            "solana-fm"
+          ],
+          "extensions": {
+            "coingeckoId": "dogwifcoin"
+          }
+        }
+      ]
+    },
+    "dexscreener": {
+      "status": "healthy",
+      "message": "Found 18 pairs",
+      "sample_data": [
+        {
+          "chainId": "solana",
+          "dexId": "meteora",
+          "url": "https://dexscreener.com/solana/6ofwm7kplfxnwmb3z5xwboxnspp3jjyirapqpsivcnsp",
+          "pairAddress": "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+          "labels": [
+            "DLMM"
+          ],
+          "baseToken": {
+            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+            "name": "Bonk",
+            "symbol": "Bonk"
+          },
+          "quoteToken": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL"
+          },
+          "priceNative": "0.0000001334",
+          "priceUsd": "0.00002317",
+          "txns": {
+            "m5": {
+              "buys": 40,
+              "sells": 17
+            },
+            "h1": {
+              "buys": 300,
+              "sells": 270
+            },
+            "h6": {
+              "buys": 2011,
+              "sells": 1797
+            },
+            "h24": {
+              "buys": 6899,
+              "sells": 7484
+            }
+          },
+          "volume": {
+            "h24": 3052512.11,
+            "h6": 896422.73,
+            "h1": 134775.92,
+            "m5": 9462.95
+          },
+          "priceChange": {
+            "m5": 0.15,
+            "h1": 1.78,
+            "h6": 5.68,
+            "h24": 5.9
+          },
+          "liquidity": {
+            "usd": 185882.85,
+            "base": 2201079132,
+            "quote": 776.7272
+          },
+          "fdv": 2059154961,
+          "marketCap": 1793993687,
+          "pairCreatedAt": 1715334272000,
+          "info": {
+            "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.png?key=a80eae",
+            "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/header.png?key=a80eae",
+            "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?timestamp=1746913800000",
+            "websites": [
+              {
+                "label": "Website",
+                "url": "https://www.bonkcoin.com"
+              }
+            ],
+            "socials": [
+              {
+                "type": "twitter",
+                "url": "https://twitter.com/bonk_inu"
+              },
+              {
+                "type": "telegram",
+                "url": "https://t.me/Official_Bonk_Inu"
+              },
+              {
+                "type": "discord",
+                "url": "https://discord.gg/qaQa6M6mN2"
+              }
+            ]
+          }
+        },
+        {
+          "chainId": "solana",
+          "dexId": "raydium",
+          "url": "https://dexscreener.com/solana/ysq96dvzrrmvrassyb2vr5chfwosqdrzqrgnmrrtr1l",
+          "pairAddress": "ysq96dVZrrMVRassYB2Vr5cHFWoSQDRzQRGNmRRtr1L",
+          "labels": [
+            "CLMM"
+          ],
+          "baseToken": {
+            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+            "name": "Bonk",
+            "symbol": "Bonk"
+          },
+          "quoteToken": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL"
+          },
+          "priceNative": "0.0000001334",
+          "priceUsd": "0.00002317",
+          "txns": {
+            "m5": {
+              "buys": 28,
+              "sells": 19
+            },
+            "h1": {
+              "buys": 314,
+              "sells": 202
+            },
+            "h6": {
+              "buys": 1971,
+              "sells": 1457
+            },
+            "h24": {
+              "buys": 10027,
+              "sells": 10413
+            }
+          },
+          "volume": {
+            "h24": 916198.04,
+            "h6": 64769,
+            "h1": 8015.89,
+            "m5": 551.42
+          },
+          "priceChange": {
+            "m5": 0.25,
+            "h1": 1.75,
+            "h6": 5.75,
+            "h24": 5.85
+          },
+          "liquidity": {
+            "usd": 76474.48,
+            "base": 427452467,
+            "quote": 383.3564
+          },
+          "fdv": 2059063408,
+          "marketCap": 1793913924,
+          "pairCreatedAt": 1736618225000,
+          "info": {
+            "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.png?key=a80eae",
+            "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/header.png?key=a80eae",
+            "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?timestamp=1746913800000",
+            "websites": [
+              {
+                "label": "Website",
+                "url": "https://www.bonkcoin.com"
+              }
+            ],
+            "socials": [
+              {
+                "type": "twitter",
+                "url": "https://twitter.com/bonk_inu"
+              },
+              {
+                "type": "telegram",
+                "url": "https://t.me/Official_Bonk_Inu"
+              },
+              {
+                "type": "discord",
+                "url": "https://discord.gg/qaQa6M6mN2"
+              }
+            ]
+          }
+        },
+        {
+          "chainId": "solana",
+          "dexId": "orca",
+          "url": "https://dexscreener.com/solana/5zpyutju9ee6jfymdgok7f6s5kczqtc9fomp3uekuya9",
+          "pairAddress": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+          "labels": [
+            "wp"
+          ],
+          "baseToken": {
+            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+            "name": "Bonk",
+            "symbol": "Bonk"
+          },
+          "quoteToken": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL"
+          },
+          "priceNative": "0.0000001334",
+          "priceUsd": "0.00002317",
+          "txns": {
+            "m5": {
+              "buys": 41,
+              "sells": 30
+            },
+            "h1": {
+              "buys": 490,
+              "sells": 261
+            },
+            "h6": {
+              "buys": 3924,
+              "sells": 2312
+            },
+            "h24": {
+              "buys": 13018,
+              "sells": 13173
+            }
+          },
+          "volume": {
+            "h24": 1939351.48,
+            "h6": 460813.64,
+            "h1": 52463.64,
+            "m5": 3778.15
+          },
+          "priceChange": {
+            "m5": 0.29,
+            "h1": 1.77,
+            "h6": 5.8,
+            "h24": 5.78
+          },
+          "liquidity": {
+            "usd": 880254.03,
+            "base": 18616368371,
+            "quote": 2584.7287
+          },
+          "fdv": 2059302628,
+          "marketCap": 1794122338,
+          "pairCreatedAt": 1671980424000,
+          "info": {
+            "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.png?key=a80eae",
+            "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/header.png?key=a80eae",
+            "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?timestamp=1746913800000",
+            "websites": [
+              {
+                "label": "Website",
+                "url": "https://www.bonkcoin.com"
+              }
+            ],
+            "socials": [
+              {
+                "type": "twitter",
+                "url": "https://twitter.com/bonk_inu"
+              },
+              {
+                "type": "telegram",
+                "url": "https://t.me/Official_Bonk_Inu"
+              },
+              {
+                "type": "discord",
+                "url": "https://discord.gg/qaQa6M6mN2"
+              }
+            ]
+          }
+        },
+        {
+          "chainId": "solana",
+          "dexId": "orca",
+          "url": "https://dexscreener.com/solana/3ne4mwqdyuniyryzc9tra3fcfufderghh97vnpbjicr1",
+          "pairAddress": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+          "labels": [
+            "wp"
+          ],
+          "baseToken": {
+            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+            "name": "Bonk",
+            "symbol": "Bonk"
+          },
+          "quoteToken": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL"
+          },
+          "priceNative": "0.0000001334",
+          "priceUsd": "0.00002317",
+          "txns": {
+            "m5": {
+              "buys": 17,
+              "sells": 0
+            },
+            "h1": {
+              "buys": 150,
+              "sells": 56
+            },
+            "h6": {
+              "buys": 786,
+              "sells": 416
+            },
+            "h24": {
+              "buys": 2607,
+              "sells": 1937
+            }
+          },
+          "volume": {
+            "h24": 1229676.92,
+            "h6": 334017.85,
+            "h1": 48551.45,
+            "m5": 3661.21
+          },
+          "priceChange": {
+            "m5": 0.15,
+            "h1": 1.52,
+            "h6": 4.88,
+            "h24": 5.45
+          },
+          "liquidity": {
+            "usd": 1840127.98,
+            "base": 42891831686,
+            "quote": 4872.3684
+          },
+          "fdv": 2059438347,
+          "marketCap": 1794240580,
+          "pairCreatedAt": 1671900044000,
+          "info": {
+            "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.png?key=a80eae",
+            "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/header.png?key=a80eae",
+            "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?timestamp=1746913800000",
+            "websites": [
+              {
+                "label": "Website",
+                "url": "https://www.bonkcoin.com"
+              }
+            ],
+            "socials": [
+              {
+                "type": "twitter",
+                "url": "https://twitter.com/bonk_inu"
+              },
+              {
+                "type": "telegram",
+                "url": "https://t.me/Official_Bonk_Inu"
+              },
+              {
+                "type": "discord",
+                "url": "https://discord.gg/qaQa6M6mN2"
+              }
+            ]
+          }
+        },
+        {
+          "chainId": "solana",
+          "dexId": "orca",
+          "url": "https://dexscreener.com/solana/8qaxehbrshjtdtn1rwcccbxpsvvkksq2pcu5nufb2zbk",
+          "pairAddress": "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+          "labels": [
+            "wp"
+          ],
+          "baseToken": {
+            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+            "name": "Bonk",
+            "symbol": "Bonk"
+          },
+          "quoteToken": {
+            "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "name": "USD Coin",
+            "symbol": "USDC"
+          },
+          "priceNative": "0.00002318",
+          "priceUsd": "0.00002318",
+          "txns": {
+            "m5": {
+              "buys": 12,
+              "sells": 0
+            },
+            "h1": {
+              "buys": 118,
+              "sells": 47
+            },
+            "h6": {
+              "buys": 747,
+              "sells": 379
+            },
+            "h24": {
+              "buys": 2552,
+              "sells": 2065
+            }
+          },
+          "volume": {
+            "h24": 809105.09,
+            "h6": 185826.78,
+            "h1": 25800.32,
+            "m5": 1764.36
+          },
+          "priceChange": {
+            "m5": 0.23,
+            "h1": 1.58,
+            "h6": 5.85,
+            "h24": 5.79
+          },
+          "liquidity": {
+            "usd": 1557949.89,
+            "base": 39554289633,
+            "quote": 640948
+          },
+          "fdv": 2060134695,
+          "marketCap": 1794847259,
+          "pairCreatedAt": 1672146185000,
+          "info": {
+            "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.png?key=a80eae",
+            "header": "https://dd.dexscreener.com/ds-data/tokens/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/header.png?key=a80eae",
+            "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?timestamp=1746913800000",
+            "websites": [
+              {
+                "label": "Website",
+                "url": "https://www.bonkcoin.com"
+              }
+            ],
+            "socials": [
+              {
+                "type": "twitter",
+                "url": "https://twitter.com/bonk_inu"
+              },
+              {
+                "type": "telegram",
+                "url": "https://t.me/Official_Bonk_Inu"
+              },
+              {
+                "type": "discord",
+                "url": "https://discord.gg/qaQa6M6mN2"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
 }
