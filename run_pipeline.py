@@ -1,80 +1,100 @@
 """
-Memecoin Discovery Pipeline Runner
+Run the optimized token discovery pipeline
 
-This script runs the complete discovery pipeline:
-1. Token Discovery
-2. Filtering
-3. Security Verification
-4. Social Verification
-
-Usage:
-  python run_pipeline.py            # Run once
-  python run_pipeline.py continuous # Run continuously
+This script runs the improved token discovery pipeline with DexScreener focus
+and reports the results.
 """
 
 import asyncio
-import sys
+import json
 import logging
-from complete_pipeline import run_pipeline_once, run_continuous_pipeline
+import time
+from typing import Dict, Any
+from datetime import datetime
 
-# Configure logging
+# Set up logging
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
 )
-logger = logging.getLogger("pipeline_runner")
+logger = logging.getLogger("run_pipeline")
 
-async def main():
-    """Main function to run the pipeline"""
-    # Check if "continuous" argument is provided
-    continuous_mode = False
-    max_tokens = 25
-    max_age_hours = 48
-    interval_minutes = 30
+async def run_pipeline():
+    """Run the improved token pipeline"""
+    from improved_token_pipeline import TokenPipeline
     
-    if len(sys.argv) > 1:
-        if sys.argv[1] == "continuous":
-            continuous_mode = True
-            logger.info("Running in continuous mode")
-            
-            # Check for additional arguments
-            if len(sys.argv) > 2:
-                try:
-                    interval_minutes = int(sys.argv[2])
-                except ValueError:
-                    logger.warning(f"Invalid interval value: {sys.argv[2]}. Using default: {interval_minutes} minutes")
+    logger.info("Starting optimized token discovery pipeline")
+    
+    # Track time
+    start_time = time.time()
+    
+    # Create and run the pipeline
+    pipeline = TokenPipeline()
+    await pipeline.run()
+    
+    # Calculate elapsed time
+    elapsed_time = time.time() - start_time
+    elapsed_min = elapsed_time / 60
+    
+    logger.info(f"Pipeline execution completed in {elapsed_min:.1f} minutes")
+    
+    # Load and show results
+    await show_results()
+
+async def show_results():
+    """Show the results of the pipeline"""
+    try:
+        # Load pipeline stats
+        stats_file = "data/pipeline_stats.json"
+        with open(stats_file, 'r') as f:
+            stats = json.load(f)
         
-        elif sys.argv[1].isdigit():
-            # If first argument is a number, use it as max_tokens
-            max_tokens = int(sys.argv[1])
-            logger.info(f"Using custom max tokens: {max_tokens}")
-    
-    logger.info(f"Pipeline Configuration:")
-    logger.info(f"- Max Tokens: {max_tokens}")
-    logger.info(f"- Max Age: {max_age_hours} hours")
-    
-    if continuous_mode:
-        logger.info(f"- Run Interval: {interval_minutes} minutes")
-        await run_continuous_pipeline(interval_minutes, max_tokens, max_age_hours)
-    else:
-        logger.info("Running pipeline once")
-        results = await run_pipeline_once(max_tokens, max_age_hours)
+        # Load discovered tokens
+        tokens_file = "discovered_tokens.json"
+        try:
+            with open(tokens_file, 'r') as f:
+                discovered_tokens = json.load(f)
+        except:
+            discovered_tokens = []
         
-        # Display summary of results
-        if "final_signals" in results and results["final_signals"]:
-            logger.info("\nFinal Signals Summary:")
-            for i, signal in enumerate(results["final_signals"]):
-                logger.info(f"Signal #{i+1}: {signal['symbol']} (${signal['price_usd']:.6f})")
-                logger.info(f"  - Market Cap: ${signal['market_cap']:.2f}")
-                logger.info(f"  - Security Score: {100 - signal['security_score']}/100")
-                logger.info(f"  - Social Score: {signal['social_score']}/100")
-        else:
-            logger.info("No final signals generated in this run")
+        # Load filtered tokens
+        filtered_file = "data/filtered_tokens.json"
+        try:
+            with open(filtered_file, 'r') as f:
+                filtered_tokens = json.load(f)
+        except:
+            filtered_tokens = []
+        
+        # Report results
+        logger.info("=" * 50)
+        logger.info("TOKEN DISCOVERY PIPELINE RESULTS")
+        logger.info("=" * 50)
+        
+        logger.info(f"Total discovered tokens: {stats['discoveries']['total']}")
+        logger.info(f"Latest batch: {stats['discoveries']['latest']} tokens")
+        logger.info(f"Tokens passing filter: {stats['filtered']['total_passed']} ({stats['filtered']['pass_rate']}%)")
+        logger.info(f"Tokens passing security verification: {stats['verified']['total_passed']} ({stats['verified']['pass_rate']}%)")
+        logger.info(f"Tokens passing social verification: {stats['social_verified']['total_passed']} ({stats['social_verified']['pass_rate']}%)")
+        
+        # Show some sample tokens
+        if discovered_tokens:
+            logger.info("\nSample discovered tokens:")
+            for i, token in enumerate(discovered_tokens[:5]):
+                created_time = datetime.fromtimestamp(token.get('created_at', 0) / 1000) if token.get('created_at') else "Unknown"
+                age = token.get('age_hours', "Unknown")
+                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name')} - Age: {age}h - Created: {created_time}")
+        
+        if filtered_tokens:
+            logger.info("\nSample filtered tokens:")
+            for i, token in enumerate(filtered_tokens[:5]):
+                created_time = datetime.fromtimestamp(token.get('created_at', 0) / 1000) if token.get('created_at') else "Unknown"
+                age = token.get('age_hours', "Unknown")
+                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name')} - Age: {age}h - Created: {created_time}")
+        
+        logger.info("=" * 50)
+        
+    except Exception as e:
+        logger.error(f"Error showing results: {e}")
 
 if __name__ == "__main__":
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        logger.info("Pipeline runner stopped by user")
-    except Exception as e:
-        logger.error(f"Pipeline runner error: {e}", exc_info=True)
+    asyncio.run(run_pipeline())

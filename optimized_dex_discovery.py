@@ -416,6 +416,10 @@ class DexScreenerDiscovery:
         logger.info(f"Searching DexScreener for term '{search_term}'")
         
         await self.ensure_session()
+        if self.session is None:
+            logger.error("Failed to create session")
+            return []
+            
         retry_delay = RETRY_DELAY
         
         for retry in range(MAX_RETRIES):
@@ -508,10 +512,13 @@ class DexScreenerDiscovery:
         logger.info(f"Fetching recent pairs from DexScreener: {url}")
         
         await self.ensure_session()
+        if self.session is None:
+            logger.error("Failed to create session")
+            return []
         
         for retry in range(MAX_RETRIES):
             try:
-                async with self.session.get(url, timeout=10) as response:
+                async with self.session.get(url) as response:
                     if response.status == 200:
                         data = await response.json()
                         
@@ -571,6 +578,17 @@ class DexScreenerDiscovery:
                     continue
                 
                 # Extract data
+                now_ms = int(time.time() * 1000)
+                created_ms = pair.get("pairCreatedAt")
+                age_hours = None
+                
+                # Skip tokens older than MAX_AGE_HOURS right away during extraction
+                if created_ms:
+                    age_hours = (now_ms - created_ms) / (1000 * 60 * 60)
+                    if age_hours > MAX_AGE_HOURS:
+                        # Skip this token - it's too old
+                        continue
+                
                 token = {
                     "address": base_token.get("address"),
                     "name": base_token.get("name"),
@@ -580,10 +598,11 @@ class DexScreenerDiscovery:
                     "liquidity": pair.get("liquidity", {}).get("usd"),
                     "volume_24h": pair.get("volume", {}).get("h24"),
                     "fdv": pair.get("fdv"),
-                    "created_at": pair.get("pairCreatedAt"),
+                    "created_at": created_ms,
                     "dex_id": pair.get("dexId"),
                     "pair_address": pair.get("pairAddress"),
                     "source": f"dexscreener-{source}",
+                    "age_hours": age_hours if created_ms else None,
                     
                     # Additional data for filtering
                     "top_holder_percentage": None,  # Will be filled later if needed
@@ -593,6 +612,10 @@ class DexScreenerDiscovery:
                 # Skip if missing critical data
                 if not token["address"] or not token["price"]:
                     continue
+                
+                # Log new token discoveries (less than 24h old)
+                if token["age_hours"] is not None and token["age_hours"] < 24:
+                    logger.info(f"Found new token ({token['age_hours']:.1f}h old): {token['symbol']} - {token['name']}")
                 
                 tokens.append(token)
                 

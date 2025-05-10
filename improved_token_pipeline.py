@@ -111,16 +111,17 @@ class TokenFilter:
                 
                 # Liquidity check
                 liquidity = token.get('liquidity')
-                if liquidity < MIN_LIQUIDITY:
-                    rejection_reasons['liquidity_too_low'] += 1
-                    continue
-                elif liquidity > MAX_LIQUIDITY:
-                    rejection_reasons['liquidity_too_high'] += 1
-                    continue
+                if liquidity is not None:
+                    if liquidity < MIN_LIQUIDITY:
+                        rejection_reasons['liquidity_too_low'] += 1
+                        continue
+                    elif liquidity > MAX_LIQUIDITY:
+                        rejection_reasons['liquidity_too_high'] += 1
+                        continue
                 
                 # Age check (should be < 48 hours)
                 age_hours = token.get('age_hours')
-                if age_hours > MAX_AGE_HOURS:
+                if age_hours is not None and age_hours > MAX_AGE_HOURS:
                     rejection_reasons['age_too_high'] += 1
                     continue
                 
