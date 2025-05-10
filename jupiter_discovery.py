@@ -22,6 +22,14 @@ from typing import Dict, List, Any, Optional
 import aiohttp
 from aiohttp import ClientSession
 
+# Import API diagnostics
+try:
+    from api_diagnostics import ApiDiagnostics, log_api_metrics
+    HAVE_DIAGNOSTICS = True
+except ImportError:
+    HAVE_DIAGNOSTICS = False
+    print("API diagnostics module not available, falling back to basic logging")
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -30,9 +38,17 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Constants
-JUPITER_API_BASE = "https://api.jup.ag/api"
-JUPITER_TOKENS_ENDPOINT = f"{JUPITER_API_BASE}/v3/tokens"
-JUPITER_INDEXED_ENDPOINT = f"{JUPITER_API_BASE}/tokens"
+JUPITER_API_BASE = "https://api.jup.ag"
+# Primary endpoints
+JUPITER_TOKENS_ENDPOINT = f"{JUPITER_API_BASE}/api/v3/tokens"  # Original endpoint
+# Alternative endpoints to try if primary fails
+JUPITER_ALT_ENDPOINTS = [
+    f"{JUPITER_API_BASE}/api/v4/tokens",          # Try v4 if v3 fails
+    f"{JUPITER_API_BASE}/v4/token/list",          # Price API endpoint
+    "https://token.jup.ag/all",                   # Jupiter Token List endpoint
+    "https://cache.jup.ag/tokens"                 # Jupiter Cache endpoint
+]
+JUPITER_INDEXED_ENDPOINT = f"{JUPITER_API_BASE}/api/tokens"
 TOKEN_CACHE_DIR = "data"
 TOKEN_CACHE_FILE = os.path.join(TOKEN_CACHE_DIR, "jupiter_token_cache.json")
 MAX_AGE_HOURS = 48  # Only process tokens newer than this
