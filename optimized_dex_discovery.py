@@ -289,12 +289,22 @@ class DexScreenerDiscovery:
         """Initialize the discovery module"""
         self.session = None
         self.trend_discovery = TrendDiscovery()
+        # Import time and datetime at the class level to avoid circular imports
+        import time
+        import datetime
+        self.time = time
+        self.datetime = datetime
         self.timeout = aiohttp.ClientTimeout(total=10)
     
     async def ensure_session(self):
         """Ensure aiohttp session exists"""
-        if self.session is None or self.session.closed:
-            self.session = aiohttp.ClientSession(timeout=self.timeout)
+        try:
+            if self.session is None or self.session.closed:
+                self.session = aiohttp.ClientSession(timeout=self.timeout)
+            return self.session
+        except Exception as e:
+            logger.error(f"Error creating session: {e}")
+            return None
     
     async def close(self):
         """Close the session"""
@@ -350,7 +360,8 @@ class DexScreenerDiscovery:
             sorted_tokens = sorted(filtered_tokens, key=lambda x: x.get("age_hours", float('inf')))
             for i, token in enumerate(sorted_tokens[:5]):
                 age = token.get("age_hours", "Unknown")
-                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name')} - Age: {age:.1f}h - Created: {datetime.fromtimestamp(token.get('created_at', 0)/1000)}")
+                created_time = self.datetime.datetime.fromtimestamp(token.get('created_at', 0)/1000) if token.get('created_at') else "Unknown"
+                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name')} - Age: {age:.1f}h - Created: {created_time}")
         
         return filtered_tokens
     
@@ -522,8 +533,8 @@ class DexScreenerDiscovery:
         url = f"{DEXSCREENER_BASE_URL}/pairs/solana/recent"
         logger.info(f"Fetching recent pairs from DexScreener: {url}")
         
-        await self.ensure_session()
-        if self.session is None:
+        session = await self.ensure_session()
+        if session is None:
             logger.error("Failed to create session")
             return []
         
