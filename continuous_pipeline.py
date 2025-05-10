@@ -320,6 +320,9 @@ class RealTokenDiscoveryPipeline:
             # Check if the list is empty
             if not verified_tokens:
                 logger.warning("No verified tokens for social verification")
+                # Clear social verified tokens file to prevent stale data
+                with open(SOCIAL_VERIFIED_FILE, 'w') as f:
+                    json.dump([], f)
                 return []
                 
             # Make sure stats structure is correct
