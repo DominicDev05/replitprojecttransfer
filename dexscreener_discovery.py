@@ -18,6 +18,14 @@ from concurrent.futures import ThreadPoolExecutor
 
 from dynamic_search_terms import DynamicSearchTerms
 
+# Import API diagnostics
+try:
+    from api_diagnostics import ApiDiagnostics, log_api_metrics
+    HAVE_DIAGNOSTICS = True
+except ImportError:
+    HAVE_DIAGNOSTICS = False
+    print("API diagnostics module not available, falling back to basic logging")
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -75,7 +83,7 @@ class DexScreenerDiscovery:
     
     async def search_tokens(self, search_term: str) -> List[Dict[str, Any]]:
         """
-        Search for tokens using a specific term
+        Search for tokens using a specific term with enhanced diagnostics
         
         Args:
             search_term: Search term to use
@@ -85,35 +93,150 @@ class DexScreenerDiscovery:
         """
         session = await self.ensure_session()
         url = f"{DEXSCREENER_SEARCH_URL}?q={search_term}"
+        start_time = time.time()
         
-        try:
-            async with session.get(url) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    if "pairs" in data and isinstance(data["pairs"], list):
-                        # Filter for Solana tokens with good liquidity
-                        solana_pairs = [
-                            pair for pair in data["pairs"]
-                            if pair.get("chainId") == "solana" and 
-                            float(pair.get("liquidity", {}).get("usd", 0)) >= MIN_LIQUIDITY_USD and
-                            float(pair.get("volume", {}).get("h24", 0)) >= MIN_VOLUME_USD
-                        ]
-                        
-                        if solana_pairs:
-                            logger.info(f"Found {len(solana_pairs)} pairs for term '{search_term}'")
-                        else:
-                            logger.warning(f"No results for search term '{search_term}'")
-                            
-                        return solana_pairs
+        # Add retries for reliability
+        max_retries = 3
+        retry_delay = 2  # Start with 2 seconds
+        
+        # Log the request with diagnostics if available
+        if HAVE_DIAGNOSTICS:
+            await ApiDiagnostics.log_request(
+                "dexscreener", 
+                url,
+                "GET", 
+                dict(session.headers) if hasattr(session, "headers") else {}
+            )
+            
+        for retry in range(max_retries):
+            try:
+                logger.info(f"Searching DexScreener for term '{search_term}' (attempt {retry+1})")
+                
+                async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
+                    elapsed_time = time.time() - start_time
+                    response_body = await response.text()
                     
-                    logger.warning(f"Invalid response structure for search term '{search_term}'")
-                    return []
-                else:
-                    logger.warning(f"Error searching for term '{search_term}': {response.status}")
-                    return []
-        except Exception as e:
-            logger.error(f"Error searching for term '{search_term}': {e}")
-            return []
+                    # Log response details
+                    status_code = response.status
+                    remaining = response.headers.get('X-RateLimit-Remaining', 'unknown')
+                    reset = response.headers.get('X-RateLimit-Reset', 'unknown')
+                    retry_after = response.headers.get('Retry-After')
+                    
+                    logger.info(
+                        f"DexScreener API response: status={status_code}, "
+                        f"search_term='{search_term}', time={elapsed_time:.2f}s, "
+                        f"rate_limit_remaining={remaining}, "
+                        f"rate_limit_reset={reset}, "
+                        f"retry_after={retry_after}"
+                    )
+                    
+                    # Log the full response with diagnostics if available
+                    if HAVE_DIAGNOSTICS:
+                        await ApiDiagnostics.log_response(
+                            "dexscreener",
+                            url,
+                            response.status,
+                            dict(response.headers),
+                            response_body,
+                            elapsed_time
+                        )
+                    
+                    if response.status == 200:
+                        try:
+                            data = json.loads(response_body)
+                            # Log success metrics
+                            if HAVE_DIAGNOSTICS:
+                                await log_api_metrics("dexscreener", True, elapsed_time)
+                                
+                            if "pairs" in data and isinstance(data["pairs"], list):
+                                # Filter for Solana tokens with good liquidity
+                                solana_pairs = [
+                                    pair for pair in data["pairs"]
+                                    if pair.get("chainId") == "solana" and 
+                                    float(pair.get("liquidity", {}).get("usd", 0)) >= MIN_LIQUIDITY_USD and
+                                    float(pair.get("volume", {}).get("h24", 0)) >= MIN_VOLUME_USD
+                                ]
+                                
+                                if solana_pairs:
+                                    logger.info(f"Found {len(solana_pairs)} pairs for term '{search_term}'")
+                                else:
+                                    logger.warning(f"No results for search term '{search_term}'")
+                                    
+                                return solana_pairs
+                            
+                            logger.warning(f"Invalid response structure for search term '{search_term}'")
+                            return []
+                        except json.JSONDecodeError:
+                            logger.error(f"Invalid JSON response from DexScreener: {response_body[:100]}...")
+                            # Don't retry on JSON decode errors - likely not a temporary issue
+                            return []
+                    elif response.status == 429:
+                        logger.warning(f"Rate limited by DexScreener API (429). Retry-After: {retry_after}")
+                        # Honor the Retry-After header if provided
+                        wait_time = int(retry_after) if retry_after else retry_delay * (retry + 1)
+                        logger.info(f"Waiting {wait_time}s before retry...")
+                        await asyncio.sleep(wait_time)
+                        continue
+                    elif response.status >= 500:
+                        logger.error(f"DexScreener server error ({response.status}) for '{search_term}'")
+                        # Add exponential backoff for server errors
+                        wait_time = retry_delay * (2 ** retry)
+                        logger.info(f"Waiting {wait_time}s before retry...")
+                        await asyncio.sleep(wait_time)
+                        continue
+                    else:
+                        logger.warning(f"Error searching for term '{search_term}': {response.status} - {response_body[:200]}")
+                        # Don't retry on client errors other than rate limiting
+                        if response.status < 500 and response.status != 429:
+                            return []
+                        await asyncio.sleep(retry_delay)
+                        continue
+            except asyncio.TimeoutError:
+                elapsed_time = time.time() - start_time
+                logger.warning(f"Timeout searching for term '{search_term}' (attempt {retry+1})")
+                
+                # Log the error with diagnostics if available
+                if HAVE_DIAGNOSTICS:
+                    await ApiDiagnostics.log_error(
+                        "dexscreener",
+                        url,
+                        asyncio.TimeoutError(f"Request timed out after {elapsed_time:.2f}s"),
+                        {"search_term": search_term, "retry": retry}
+                    )
+                    await log_api_metrics("dexscreener", False, elapsed_time)
+                
+                # Retry with backoff
+                if retry < max_retries - 1:
+                    wait_time = retry_delay * (retry + 1)
+                    logger.info(f"Waiting {wait_time}s before retry...")
+                    await asyncio.sleep(wait_time)
+                    continue
+                return []
+            except Exception as e:
+                elapsed_time = time.time() - start_time
+                logger.error(f"Error searching for term '{search_term}': {e}")
+                
+                # Log the error with diagnostics if available
+                if HAVE_DIAGNOSTICS:
+                    await ApiDiagnostics.log_error(
+                        "dexscreener",
+                        url,
+                        e,
+                        {"search_term": search_term, "retry": retry}
+                    )
+                    await log_api_metrics("dexscreener", False, elapsed_time)
+                
+                # Retry with backoff for network errors
+                if retry < max_retries - 1:
+                    wait_time = retry_delay * (retry + 1)
+                    logger.info(f"Waiting {wait_time}s before retry...")
+                    await asyncio.sleep(wait_time)
+                    continue
+                return []
+                
+        # If we get here, all retries failed
+        logger.error(f"All {max_retries} attempts failed for search term '{search_term}'")
+        return []
     
     async def get_token_price(self, token_address: str) -> float:
         """

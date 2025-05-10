@@ -292,48 +292,154 @@ class JupiterTokenDiscovery:
     
     async def get_all_jupiter_tokens(self) -> List[Dict[str, Any]]:
         """
-        Get all tokens from Jupiter API
+        Get all tokens from Jupiter API with enhanced diagnostics and fallback endpoints
         
         Returns:
             List of token data dictionaries
         """
-        try:
-            session = await self.ensure_session()
+        # Try each endpoint in order until we get a successful response
+        all_endpoints = [JUPITER_TOKENS_ENDPOINT] + JUPITER_ALT_ENDPOINTS
+        tokens = []
+        
+        for endpoint_index, endpoint in enumerate(all_endpoints):
+            start_time = time.time()
+            api_success = False
+            endpoint_name = f"jupiter_endpoint_{endpoint_index}"
             
-            # Check if we need to respect rate limits
-            current_time = time.time()
-            if current_time < self.rate_limit_reset and self.rate_limit_remaining < 10:
-                wait_time = max(1, self.rate_limit_reset - current_time)
-                logger.warning(f"Rate limit approaching, waiting {wait_time:.1f}s")
-                await asyncio.sleep(wait_time)
-            
-            async with session.get(JUPITER_TOKENS_ENDPOINT) as response:
-                # Update rate limit info
-                self.rate_limit_remaining = int(response.headers.get('X-RateLimit-Remaining', 100))
-                reset_at = int(response.headers.get('X-RateLimit-Reset', 0))
-                if reset_at:
-                    self.rate_limit_reset = current_time + reset_at
+            try:
+                session = await self.ensure_session()
                 
-                if response.status != 200:
-                    logger.error(f"Jupiter API error: {response.status} - {await response.text()}")
-                    return []
+                # Log the request with diagnostics if available
+                if HAVE_DIAGNOSTICS:
+                    await ApiDiagnostics.log_request(
+                        "jupiter", 
+                        endpoint,
+                        "GET", 
+                        session.headers if hasattr(session, "headers") else {}
+                    )
+                
+                # Check if we need to respect rate limits
+                current_time = time.time()
+                if current_time < self.rate_limit_reset and self.rate_limit_remaining < 10:
+                    wait_time = max(1, self.rate_limit_reset - current_time)
+                    logger.warning(f"Rate limit approaching, waiting {wait_time:.1f}s")
+                    await asyncio.sleep(wait_time)
+                
+                logger.info(f"Attempting Jupiter API request to: {endpoint}")
+                async with session.get(endpoint) as response:
+                    elapsed_time = time.time() - start_time
                     
-                data = await response.json()
-                # v3/tokens endpoint returns a direct list of tokens
-                if isinstance(data, list):
-                    tokens = data
-                # The old endpoint format had a 'tokens' key
-                elif isinstance(data, dict) and "tokens" in data:
-                    tokens = data.get("tokens", [])
-                else:
-                    logger.error(f"Unexpected Jupiter API response format: {data[:200]}")
-                    return []
+                    # Update rate limit info
+                    self.rate_limit_remaining = int(response.headers.get('X-RateLimit-Remaining', 100))
+                    reset_at = int(response.headers.get('X-RateLimit-Reset', 0))
+                    if reset_at:
+                        self.rate_limit_reset = current_time + reset_at
                     
-                logger.info(f"Retrieved {len(tokens)} tokens from Jupiter API")
-                return tokens
-        except Exception as e:
-            logger.error(f"Error fetching Jupiter tokens: {e}")
-            return []
+                    # Log response status and headers for diagnostics
+                    retry_after = response.headers.get('Retry-After')
+                    rate_limit_remaining = response.headers.get('X-RateLimit-Remaining')
+                    rate_limit_reset = response.headers.get('X-RateLimit-Reset')
+                    
+                    logger.info(
+                        f"Jupiter API response: status={response.status}, "
+                        f"endpoint={endpoint}, time={elapsed_time:.2f}s, "
+                        f"rate_limit_remaining={rate_limit_remaining}, "
+                        f"rate_limit_reset={rate_limit_reset}, "
+                        f"retry_after={retry_after}"
+                    )
+                    
+                    # Get response text for logging and error handling
+                    response_body = await response.text()
+                    
+                    # Log the response with diagnostics if available
+                    if HAVE_DIAGNOSTICS:
+                        await ApiDiagnostics.log_response(
+                            "jupiter",
+                            endpoint,
+                            response.status,
+                            response.headers,
+                            response_body,
+                            elapsed_time
+                        )
+                    
+                    if response.status != 200:
+                        logger.error(f"Jupiter API error: {response.status} - {response_body[:500]}")
+                        
+                        # Special handling for common error codes
+                        if response.status == 404:
+                            logger.warning(f"Jupiter endpoint {endpoint} not found. Trying next endpoint.")
+                            continue
+                        elif response.status == 429:
+                            logger.warning(f"Jupiter rate limit exceeded. Retry after: {retry_after}")
+                            # If this is not the last endpoint, try the next one
+                            if endpoint_index < len(all_endpoints) - 1:
+                                continue
+                            
+                            # Otherwise, wait if retry-after header exists
+                            if retry_after:
+                                wait_time = int(retry_after) + 1
+                                logger.info(f"Waiting {wait_time}s before retrying...")
+                                await asyncio.sleep(wait_time)
+                                continue
+                        
+                        # For all other errors on this endpoint, try the next one
+                        continue
+                    
+                    # Parse response data based on endpoint format
+                    try:
+                        data = json.loads(response_body)
+                        api_success = True
+                        
+                        # Extract tokens based on response format
+                        if isinstance(data, list):
+                            # Direct list of tokens (v3/tokens endpoint)
+                            tokens = data
+                        elif isinstance(data, dict):
+                            if "tokens" in data:
+                                # Old endpoint format with 'tokens' key
+                                tokens = data["tokens"]
+                            elif "data" in data:
+                                # Some endpoints use a 'data' key
+                                tokens = data["data"]
+                            else:
+                                # Maybe it's a dictionary of tokens by address
+                                tokens = list(data.values())
+                        else:
+                            logger.error(f"Unexpected Jupiter API response format: {type(data)}")
+                            continue
+                        
+                        logger.info(f"Retrieved {len(tokens)} tokens from Jupiter API (endpoint: {endpoint})")
+                        
+                        # Log success metrics
+                        if HAVE_DIAGNOSTICS:
+                            await log_api_metrics("jupiter", True, elapsed_time)
+                        
+                        # Successfully got tokens, no need to try more endpoints
+                        break
+                        
+                    except json.JSONDecodeError:
+                        logger.error(f"Invalid JSON response from Jupiter API: {response_body[:100]}...")
+                        continue
+                
+            except Exception as e:
+                elapsed_time = time.time() - start_time
+                logger.error(f"Error retrieving Jupiter tokens from {endpoint}: {str(e)}")
+                
+                # Log the error with diagnostics if available
+                if HAVE_DIAGNOSTICS:
+                    await ApiDiagnostics.log_error(
+                        "jupiter",
+                        endpoint,
+                        e,
+                        {"endpoint_index": endpoint_index}
+                    )
+                    await log_api_metrics("jupiter", False, elapsed_time)
+            
+            # If we've tried all endpoints and none worked, return empty list
+            if endpoint_index == len(all_endpoints) - 1 and not tokens:
+                logger.error("All Jupiter endpoints failed, returning empty list")
+        
+        return tokens
     
     async def discover_new_tokens(self) -> List[Dict[str, Any]]:
         """
