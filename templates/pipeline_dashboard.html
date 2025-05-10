@@ -192,7 +192,12 @@
         // Function to update the UI with pipeline status
         function updatePipelineStatus() {
             fetch('/api/pipeline-status')
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
                 .then(data => {
                     // Update status indicator
                     const statusIndicator = document.getElementById('status-indicator');
@@ -240,6 +245,12 @@
                 })
                 .catch(error => {
                     console.error('Error fetching pipeline status:', error);
+                    // Display error message in the UI
+                    const statusIndicator = document.getElementById('status-indicator');
+                    const statusText = document.getElementById('status-text');
+                    statusIndicator.classList.remove('spinner-grow', 'text-success');
+                    statusIndicator.classList.add('spinner-border', 'text-danger');
+                    statusText.textContent = 'Error fetching status';
                 });
         }
         

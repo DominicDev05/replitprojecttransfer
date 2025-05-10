@@ -359,7 +359,8 @@ def get_pipeline_status():
     filter_rate = (filtered_count / discovery_count * 100) if discovery_count > 0 else 0
     security_rate = (security_count / filtered_count * 100) if filtered_count > 0 else 0
     
-    return jsonify({
+    # Create response data
+    response_data = {
         'running': pipeline_running,
         'uptime': uptime_formatted,
         'last_run': time.strftime('%Y-%m-%d %H:%M:%S'),
@@ -376,22 +377,52 @@ def get_pipeline_status():
             'total_passed': security_count,
             'pass_rate': security_rate
         }
-    })
+    }
+    
+    # Create response with CORS headers
+    response = jsonify(response_data)
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    response.headers.add('Access-Control-Allow-Methods', 'GET')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type')
+    return response
 
 @app.route('/api/pipeline-logs')
 def get_pipeline_logs():
     """Get the latest pipeline logs"""
+    logger.info("Pipeline logs endpoint called")
     try:
         if os.path.exists('pipeline.log'):
             with open('pipeline.log', 'r') as f:
                 # Get the last 50 lines or so
                 lines = f.readlines()
-                return ''.join(lines[-50:]) if lines else 'No logs available'
+                log_content = ''.join(lines[-50:]) if lines else 'No logs available'
         else:
-            return 'No pipeline log file found'
+            log_content = 'No pipeline log file found'
+        
+        # Create response with CORS headers
+        response = app.response_class(
+            response=log_content,
+            status=200,
+            mimetype='text/plain'
+        )
+        response.headers.add('Access-Control-Allow-Origin', '*')
+        response.headers.add('Access-Control-Allow-Methods', 'GET')
+        response.headers.add('Access-Control-Allow-Headers', 'Content-Type')
+        return response
     except Exception as e:
         logger.error(f"Error reading pipeline logs: {e}")
-        return f"Error reading logs: {str(e)}"
+        error_message = f"Error reading logs: {str(e)}"
+        
+        # Return error with CORS headers
+        response = app.response_class(
+            response=error_message,
+            status=500,
+            mimetype='text/plain'
+        )
+        response.headers.add('Access-Control-Allow-Origin', '*')
+        response.headers.add('Access-Control-Allow-Methods', 'GET')
+        response.headers.add('Access-Control-Allow-Headers', 'Content-Type')
+        return response
 
 @app.route('/api/latest-log-entries')
 def get_latest_log_entries():
