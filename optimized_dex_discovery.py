@@ -437,88 +437,86 @@ class DexScreenerDiscovery:
         url = f"{DEXSCREENER_BASE_URL}/search?q={search_term}"
         logger.info(f"Searching DexScreener for term '{search_term}'")
         
-        await self.ensure_session()
-        if self.session is None:
-            logger.error("Failed to create session")
-            return []
-            
+        timeout = aiohttp.ClientTimeout(total=10)
         retry_delay = RETRY_DELAY
         
         for retry in range(MAX_RETRIES):
             start_time = time.time()
-            try:
-                async with self.session.get(url) as response:
-                    # Log rate limit headers if present
-                    rate_limit_remaining = response.headers.get('x-ratelimit-remaining', 'unknown')
-                    rate_limit_reset = response.headers.get('x-ratelimit-reset', 'unknown')
-                    retry_after = response.headers.get('retry-after')
-                    
-                    elapsed_time = time.time() - start_time
-                    
-                    if response.status == 200:
-                        data = await response.json()
-                        
-                        logger.info(
-                            f"DexScreener API response: status={response.status}, "
-                            f"search_term='{search_term}', time={elapsed_time:.2f}s, "
-                            f"rate_limit_remaining={rate_limit_remaining}, "
-                            f"rate_limit_reset={rate_limit_reset}, "
-                            f"retry_after={retry_after}"
-                        )
-                        
-                        if not isinstance(data, dict) or "pairs" not in data:
-                            logger.warning(f"Unexpected response format for search term '{search_term}'")
-                            continue
-                        
-                        pairs = data["pairs"]
-                        if pairs:
-                            logger.info(f"Found {len(pairs)} pairs for term '{search_term}'")
-                            return pairs
-                        else:
-                            logger.warning(f"No results for search term '{search_term}'")
-                            return []
-                    
-                    elif response.status == 429:
-                        # Rate limited, extract retry-after if available
-                        wait_time = int(retry_after) if retry_after else retry_delay * (2 ** retry)
-                        logger.warning(f"Rate limited when searching for '{search_term}'. Waiting {wait_time}s...")
-                        await asyncio.sleep(wait_time)
-                        continue
-                    
-                    else:
-                        logger.error(f"Error status {response.status} for search term '{search_term}'")
-                        
-                        # Retry with backoff for 5xx errors
-                        if response.status >= 500 and retry < MAX_RETRIES - 1:
-                            wait_time = retry_delay * (2 ** retry)
-                            logger.info(f"Server error, retrying in {wait_time}s...")
-                            await asyncio.sleep(wait_time)
-                            continue
-                        
-                        return []
             
-            except asyncio.TimeoutError:
-                elapsed_time = time.time() - start_time
-                logger.error(f"Timeout searching for term '{search_term}' ({elapsed_time:.2f}s)")
-                
-                if retry < MAX_RETRIES - 1:
-                    wait_time = retry_delay * (2 ** retry)
-                    logger.info(f"Waiting {wait_time}s before retry...")
-                    await asyncio.sleep(wait_time)
-                    continue
-                return []
+            # Create a fresh session for this request
+            try:
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    try:
+                        async with session.get(url) as response:
+                            # Log rate limit headers if present
+                            rate_limit_remaining = response.headers.get('x-ratelimit-remaining', 'unknown')
+                            rate_limit_reset = response.headers.get('x-ratelimit-reset', 'unknown')
+                            retry_after = response.headers.get('retry-after')
+                            
+                            elapsed_time = time.time() - start_time
+                            
+                            if response.status == 200:
+                                data = await response.json()
+                                
+                                logger.info(
+                                    f"DexScreener API response: status={response.status}, "
+                                    f"search_term='{search_term}', time={elapsed_time:.2f}s, "
+                                    f"rate_limit_remaining={rate_limit_remaining}, "
+                                    f"rate_limit_reset={rate_limit_reset}, "
+                                    f"retry_after={retry_after}"
+                                )
+                                
+                                if not isinstance(data, dict) or "pairs" not in data:
+                                    logger.warning(f"Unexpected response format for search term '{search_term}'")
+                                    continue
+                                
+                                pairs = data["pairs"]
+                                if pairs:
+                                    logger.info(f"Found {len(pairs)} pairs for term '{search_term}'")
+                                    return pairs
+                                else:
+                                    logger.warning(f"No results for search term '{search_term}'")
+                                    return []
+                            
+                            elif response.status == 429:
+                                # Rate limited, extract retry-after if available
+                                wait_time = int(retry_after) if retry_after else retry_delay * (2 ** retry)
+                                logger.warning(f"Rate limited when searching for '{search_term}'. Waiting {wait_time}s...")
+                                await asyncio.sleep(wait_time)
+                                continue
+                            
+                            else:
+                                logger.error(f"Error status {response.status} for search term '{search_term}'")
+                                
+                                # Retry with backoff for 5xx errors
+                                if response.status >= 500 and retry < MAX_RETRIES - 1:
+                                    wait_time = retry_delay * (2 ** retry)
+                                    logger.info(f"Server error, retrying in {wait_time}s...")
+                                    await asyncio.sleep(wait_time)
+                                    continue
+                                
+                                return []
+                    
+                    except asyncio.TimeoutError:
+                        elapsed_time = time.time() - start_time
+                        logger.error(f"Timeout searching for term '{search_term}' ({elapsed_time:.2f}s)")
+                    
+                    except Exception as e:
+                        elapsed_time = time.time() - start_time
+                        logger.error(f"HTTP error searching for term '{search_term}': {e}")
             
             except Exception as e:
                 elapsed_time = time.time() - start_time
-                logger.error(f"Error searching for term '{search_term}': {e}")
-                
-                # Retry with backoff for network errors
-                if retry < MAX_RETRIES - 1:
-                    wait_time = retry_delay * (2 ** retry)
-                    logger.info(f"Waiting {wait_time}s before retry...")
-                    await asyncio.sleep(wait_time)
-                    continue
-                return []
+                logger.error(f"Session error searching for term '{search_term}': {e}")
+            
+            # Retry with backoff for any errors
+            if retry < MAX_RETRIES - 1:
+                wait_time = retry_delay * (2 ** retry)
+                logger.info(f"Waiting {wait_time}s before retry...")
+                await asyncio.sleep(wait_time)
+                continue
+            
+            return []
         
         logger.warning(f"Failed to search for term '{search_term}' after {MAX_RETRIES} retries")
         return []
@@ -533,45 +531,54 @@ class DexScreenerDiscovery:
         url = f"{DEXSCREENER_BASE_URL}/pairs/solana/recent"
         logger.info(f"Fetching recent pairs from DexScreener: {url}")
         
-        session = await self.ensure_session()
-        if session is None:
-            logger.error("Failed to create session")
-            return []
+        timeout = aiohttp.ClientTimeout(total=10)
+        pairs = []
         
         for retry in range(MAX_RETRIES):
+            # Create a new session for each retry
             try:
-                async with self.session.get(url) as response:
-                    if response.status == 200:
-                        data = await response.json()
-                        
-                        if not isinstance(data, dict) or "pairs" not in data:
-                            logger.warning(f"Unexpected response format from {url}")
-                            continue
-                        
-                        pairs = data.get("pairs", [])
-                        logger.info(f"Retrieved {len(pairs)} recent pairs from DexScreener")
-                        
-                        # Extract tokens from pairs
-                        if pairs:
-                            tokens = self.extract_tokens_from_pairs(pairs, "recent")
-                            return tokens
-                        else:
-                            logger.warning("No pairs found in recent pairs response")
-                            await asyncio.sleep(1)
-                    else:
-                        logger.warning(f"Error fetching recent pairs: {response.status}")
-                
-                # Add delay between retries
-                if retry < MAX_RETRIES - 1:
-                    await asyncio.sleep(RETRY_DELAY * (2 ** retry))
-                    
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    try:
+                        async with session.get(url) as response:
+                            if response.status == 200:
+                                data = await response.json()
+                                
+                                if not isinstance(data, dict) or "pairs" not in data:
+                                    logger.warning(f"Unexpected response format from {url}")
+                                    continue
+                                
+                                pairs = data.get("pairs", [])
+                                if not pairs:
+                                    logger.warning("No pairs found in recent pairs response")
+                                    continue
+                                
+                                logger.info(f"Retrieved {len(pairs)} recent pairs from DexScreener")
+                                break  # Success - exit retry loop
+                            else:
+                                logger.warning(f"Error fetching recent pairs: {response.status}")
+                                
+                    except aiohttp.ClientError as e:
+                        logger.error(f"HTTP error fetching recent pairs: {e}")
             except Exception as e:
-                logger.error(f"Error fetching recent pairs: {e}")
-                if retry < MAX_RETRIES - 1:
-                    await asyncio.sleep(RETRY_DELAY * (2 ** retry))
+                logger.error(f"Session error fetching recent pairs: {e}")
+            
+            # Add delay between retries
+            if retry < MAX_RETRIES - 1:
+                wait_time = RETRY_DELAY * (2 ** retry)
+                logger.info(f"Waiting {wait_time}s before retry...")
+                await asyncio.sleep(wait_time)
         
-        logger.warning("Failed to fetch recent pairs after retries")
-        return []
+        if not pairs:
+            logger.warning("Failed to fetch recent pairs after retries")
+            return []
+            
+        try:
+            # Extract tokens from pairs
+            tokens = self.extract_tokens_from_pairs(pairs, "recent")
+            return tokens
+        except Exception as e:
+            logger.error(f"Error extracting tokens from pairs: {e}")
+            return []
     
     def extract_tokens_from_pairs(self, pairs: List[Dict[str, Any]], source: str) -> List[Dict[str, Any]]:
         """
