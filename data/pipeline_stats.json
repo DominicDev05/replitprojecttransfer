@@ -1,5 +1,5 @@
 {
-  "total_discovered": 45,
+  "total_discovered": 75,
   "total_filtered": 15,
   "total_security_verified": 3,
   "total_social_verified": 2,
@@ -21,15 +21,15 @@
       "failure": 8
     }
   },
-  "run_count": 12,
+  "run_count": 13,
   "start_time": 1745026794.921819,
-  "last_updated": 1746899618.7115874,
-  "uptime_seconds": 1872823.7897686958,
+  "last_updated": 1746899680.6970975,
+  "uptime_seconds": 1872885.775279045,
   "discoveries": {
-    "total": 68,
-    "latest": 0
+    "total": 98,
+    "latest": 30
   },
-  "timestamp": 1746899618,
+  "timestamp": 1746899680,
   "filtered": {
     "total_passed": 0,
     "pass_rate": 0
