@@ -101,11 +101,11 @@ def start_pipeline():
         if os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true":
             logger.warning("Token registry reset requested via environment variable")
         
-        # Start the pipeline with our unified pipeline implementation
-        logger.info("Starting unified pipeline process...")
+        # Start the pipeline with our enhanced unified pipeline implementation
+        logger.info("Starting enhanced unified pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "unified_discovery_pipeline.py"],  # Use our new unified pipeline
-            stdout=open("pipeline.log", "a"),
+            ["python", "unified_discovery_enhanced.py"],  # Use our enhanced pipeline
+            stdout=open("enhanced_pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
         

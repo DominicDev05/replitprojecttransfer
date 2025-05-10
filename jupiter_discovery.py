@@ -142,7 +142,7 @@ class JupiterTokenDiscovery:
         except Exception as e:
             logger.error(f"Error loading known tokens: {e}")
     
-    def _estimate_token_age(self, token_data: Dict) -> Optional[int]:
+    def _estimate_token_age(self, token_data: Dict) -> Optional[float]:
         """
         Estimate token age in hours based on available metadata
         

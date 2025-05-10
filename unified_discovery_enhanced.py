@@ -36,7 +36,7 @@ logger = logging.getLogger(__name__)
 try:
     # Use our original components
     from token_filter import TokenFilter
-    from social_verification import SocialVerifier
+    from social_verification import SocialVerifier, verify_token_social
     from optimized_security_verification import OptimizedSecurityVerifier
     from api_cache import ApiHealthMonitor
     from pipeline_integration_fix import TokenRegistry
@@ -406,13 +406,12 @@ class EnhancedPipeline:
                 # Verify tokens socially
                 social_verified_tokens = []
                 for token in verified_tokens:
-                    # Use the correct method name depending on the implementation
-                    if hasattr(self.social_verifier, 'verify_token_social'):
-                        is_socially_verified = await self.social_verifier.verify_token_social(token)
-                    else:
-                        is_socially_verified = await self.social_verifier.verify_token(token)
+                    # Call the standalone social verification function
+                    result = await verify_token_social(token)
                     
-                    if is_socially_verified:
+                    # Check if token passed verification
+                    if result and result.get("passed_social", False):
+                        # If it passed, add the enriched token to our results
                         social_verified_tokens.append(token)
                 
                 # Save socially verified tokens
