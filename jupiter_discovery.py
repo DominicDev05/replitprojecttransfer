@@ -30,9 +30,9 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Constants
-JUPITER_API_BASE = "https://quote-api.jup.ag/v6"
-JUPITER_TOKENS_ENDPOINT = f"{JUPITER_API_BASE}/tokens-list"
-JUPITER_INDEXED_ENDPOINT = f"{JUPITER_API_BASE}/indexed-route-map"
+JUPITER_API_BASE = "https://api.jup.ag/api"
+JUPITER_TOKENS_ENDPOINT = f"{JUPITER_API_BASE}/v3/tokens"
+JUPITER_INDEXED_ENDPOINT = f"{JUPITER_API_BASE}/tokens"
 TOKEN_CACHE_DIR = "data"
 TOKEN_CACHE_FILE = os.path.join(TOKEN_CACHE_DIR, "jupiter_token_cache.json")
 MAX_AGE_HOURS = 48  # Only process tokens newer than this
@@ -303,11 +303,16 @@ class JupiterTokenDiscovery:
                     return []
                     
                 data = await response.json()
-                if not isinstance(data, dict) or "tokens" not in data:
-                    logger.error("Unexpected Jupiter API response format")
+                # v3/tokens endpoint returns a direct list of tokens
+                if isinstance(data, list):
+                    tokens = data
+                # The old endpoint format had a 'tokens' key
+                elif isinstance(data, dict) and "tokens" in data:
+                    tokens = data.get("tokens", [])
+                else:
+                    logger.error(f"Unexpected Jupiter API response format: {data[:200]}")
                     return []
                     
-                tokens = data.get("tokens", [])
                 logger.info(f"Retrieved {len(tokens)} tokens from Jupiter API")
                 return tokens
         except Exception as e:
@@ -454,8 +459,14 @@ class JupiterTokenDiscovery:
         try:
             async with aiohttp.ClientSession() as session:
                 async with session.get(JUPITER_TOKENS_ENDPOINT) as response:
-                    return response.status == 200
-        except Exception:
+                    if response.status == 200:
+                        # Also verify we can parse the response
+                        data = await response.json()
+                        if isinstance(data, list) or (isinstance(data, dict) and "tokens" in data):
+                            return True
+                    return False
+        except Exception as e:
+            logger.error(f"Jupiter endpoint test failed: {e}")
             return False
 
 
