@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+"""
+Unified Solana Memecoin Discovery Pipeline
+
+This script combines the enhanced and optimized pipeline components into a single unified system:
+1. Improved token discovery with streaming Jupiter processor and optimized DexScreener
+2. Fixed token deduplication with proper timestamp handling
+3. Enhanced error handling and resource management
+4. Integrated BirdEye, DexScreener, Jupiter and Helius data sources
+"""
+
+import os
+import sys
+import json
+import time
+import logging
+import datetime
+import signal
+import atexit
+import asyncio
+from typing import Dict, List, Any, Optional
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("unified_pipeline.log"),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# Import required modules
+try:
+    from optimized_token_discovery import OptimizedTokenDiscovery
+    from optimized_security_verification import OptimizedSecurityVerifier
+    from token_filter import TokenFilter
+    from social_verification import SocialVerifier
+    from api_cache import ApiHealthMonitor
+    from pipeline_integration_fix import TokenRegistry, PipelineIntegrationFix
+except ImportError as e:
+    logger.error(f"Error importing required modules: {e}")
+    logger.error("Make sure all required modules are installed")
+    sys.exit(1)
+
+# Constants
+DATA_DIR = "data"
+TOKENS_FILE = os.path.join(DATA_DIR, "discovered_tokens.json")
+LATEST_TOKENS_FILE = os.path.join(DATA_DIR, "latest_discovered.json")
+FILTERED_TOKENS_FILE = os.path.join(DATA_DIR, "filtered_tokens.json")
+LATEST_FILTERED_FILE = os.path.join(DATA_DIR, "latest_filtered.json")
+VERIFIED_TOKENS_FILE = os.path.join(DATA_DIR, "verified_tokens.json")
+LATEST_VERIFIED_FILE = os.path.join(DATA_DIR, "latest_verified.json")
+SOCIAL_VERIFIED_FILE = os.path.join(DATA_DIR, "social_verified_tokens.json")
+LATEST_SOCIAL_FILE = os.path.join(DATA_DIR, "latest_social_verified.json")
+STATS_FILE = os.path.join(DATA_DIR, "pipeline_stats.json")
+HEALTH_FILE = os.path.join(DATA_DIR, "api_health.json")
+KEEP_ALIVE_FILE = os.path.join(DATA_DIR, "pipeline_heartbeat.txt")
+
+# Make sure the data directory exists
+os.makedirs(DATA_DIR, exist_ok=True)
+
+class UnifiedPipeline:
+    """
+    Unified token discovery pipeline with optimized components and integrated verification
+    """
+    
+    def __init__(self):
+        """Initialize unified pipeline"""
+        logger.info("Initializing unified token discovery pipeline")
+        
+        # Initialize components
+        self.discovery = OptimizedTokenDiscovery()
+        self.token_filter = TokenFilter()
+        self.security_verifier = OptimizedSecurityVerifier()
+        self.social_verifier = SocialVerifier()
+        self.integration_fix = PipelineIntegrationFix()
+        self.health_monitor = ApiHealthMonitor()
+        
+        # Registry for token deduplication
+        # Important! Set RESET_TOKEN_REGISTRY=true to start fresh
+        reset_registry = os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true"
+        self.token_registry = TokenRegistry(reset_cache=reset_registry)
+        
+        if reset_registry:
+            logger.warning("Token registry reset requested via environment variable")
+            # Reset the discovered tokens file as well
+            if os.path.exists(TOKENS_FILE):
+                try:
+                    os.rename(TOKENS_FILE, f"{TOKENS_FILE}.bak")
+                    logger.info(f"Backed up {TOKENS_FILE} to {TOKENS_FILE}.bak")
+                except Exception as e:
+                    logger.error(f"Error backing up {TOKENS_FILE}: {e}")
+        
+        # Interval settings (in seconds)
+        self.discovery_interval = int(os.environ.get("DISCOVERY_INTERVAL", "3600"))
+        self.verification_interval = int(os.environ.get("VERIFICATION_INTERVAL", "1800"))
+        self.health_check_interval = int(os.environ.get("HEALTH_CHECK_INTERVAL", "600"))
+        
+        # Load or initialize stats
+        self.stats = self._load_stats()
+        
+        # Shutdown flag
+        self.should_exit = False
+        
+        # Register signal handlers for graceful shutdown
+        signal.signal(signal.SIGINT, self._handle_shutdown)
+        signal.signal(signal.SIGTERM, self._handle_shutdown)
+        atexit.register(self._shutdown)
+    
+    def _handle_shutdown(self, signum, frame):
+        """Handle shutdown signal"""
+        logger.info(f"Received signal {signum}, preparing for shutdown")
+        self.should_exit = True
+    
+    def _shutdown(self):
+        """Perform cleanup on shutdown"""
+        logger.info("Shutting down pipeline...")
+        
+        # Stop any running tasks
+        if hasattr(self, 'integration_fix'):
+            self.integration_fix.stop()
+        
+        # Save final stats
+        if hasattr(self, 'stats'):
+            self.save_stats()
+    
+    def _load_stats(self) -> Dict[str, Any]:
+        """Load statistics from file or initialize new stats"""
+        try:
+            if os.path.exists(STATS_FILE):
+                with open(STATS_FILE, 'r') as f:
+                    return json.load(f)
+        except Exception as e:
+            logger.error(f"Error loading stats: {e}")
+        
+        # Default stats
+        return {
+            "timestamp": int(time.time()),
+            "run_count": 0,
+            "start_time": time.time(),
+            "last_updated": time.time(),
+            "uptime_seconds": 0,
+            "total_discovered": 0,
+            "total_filtered": 0,
+            "total_security_verified": 0,
+            "total_social_verified": 0,
+            "api_success_counts": {
+                "birdeye": {"success": 0, "failure": 0},
+                "dexscreener": {"success": 0, "failure": 0},
+                "jupiter": {"success": 0, "failure": 0},
+                "solscan": {"success": 0, "failure": 0}
+            },
+            "discoveries": {
+                "total": 0,
+                "latest": 0
+            },
+            "filtered": {
+                "total_passed": 0,
+                "pass_rate": 0
+            },
+            "verified": {
+                "total_passed": 0,
+                "pass_rate": 0
+            },
+            "social_verified": {
+                "total_passed": 0,
+                "pass_rate": 0
+            }
+        }
+    
+    def save_stats(self):
+        """Save statistics to file"""
+        try:
+            # Update timestamp and uptime
+            self.stats["timestamp"] = int(time.time())
+            self.stats["last_updated"] = time.time()
+            self.stats["uptime_seconds"] = time.time() - self.stats["start_time"]
+            
+            with open(STATS_FILE, 'w') as f:
+                json.dump(self.stats, f, indent=2)
+            logger.info(f"Saved pipeline stats to {STATS_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving stats: {e}")
+    
+    def update_keep_alive(self):
+        """Update the keep-alive file with current timestamp"""
+        try:
+            with open(KEEP_ALIVE_FILE, 'w') as f:
+                f.write(str(time.time()))
+        except Exception as e:
+            logger.error(f"Error updating keep-alive: {e}")
+    
+    async def run_discovery(self) -> List[Dict[str, Any]]:
+        """Run token discovery with optimized components"""
+        logger.info("Starting token discovery cycle...")
+        
+        try:
+            # Use our optimized discovery module
+            async with self.discovery as discovery:
+                discovered_tokens = await discovery.discover_new_tokens(force_refresh=True)
+                
+            # Update discovery count
+            new_count = len(discovered_tokens) if discovered_tokens else 0
+            
+            # Make sure stats structure is correct
+            if "discoveries" not in self.stats:
+                self.stats["discoveries"] = {
+                    "total": 0,
+                    "latest": 0
+                }
+                
+            # Update stats
+            self.stats["total_discovered"] += new_count
+            self.stats["discoveries"]["total"] += new_count
+            self.stats["discoveries"]["latest"] = new_count
+            self.stats["run_count"] += 1
+            self.save_stats()
+            
+            # Save discovered tokens to file
+            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            backup_file = os.path.join(DATA_DIR, f"discovered_tokens_{timestamp}.json")
+            
+            try:
+                # Save to main file
+                with open(TOKENS_FILE, 'w') as f:
+                    json.dump(discovered_tokens, f, indent=2)
+                    
+                # Keep a timestamped copy for backup
+                with open(backup_file, 'w') as f:
+                    json.dump(discovered_tokens, f, indent=2)
+                    
+                # Update latest tokens file
+                with open(LATEST_TOKENS_FILE, 'w') as f:
+                    json.dump(discovered_tokens, f, indent=2)
+                    
+                logger.info(f"Saved {new_count} discovered tokens to {TOKENS_FILE}")
+            except Exception as e:
+                logger.error(f"Error saving tokens: {e}")
+            
+            return discovered_tokens
+        except Exception as e:
+            logger.error(f"Error in discovery cycle: {e}")
+            return []
+    
+    async def run_verification(self):
+        """Run verification pipeline on discovered tokens"""
+        logger.info("Starting verification pipeline...")
+        
+        try:
+            # Step 1: Filtering
+            logger.info("Starting token filtering...")
+            
+            try:
+                # Load discovered tokens
+                if not os.path.exists(TOKENS_FILE):
+                    logger.warning(f"No discovered tokens file found at {TOKENS_FILE}")
+                    return
+                
+                with open(TOKENS_FILE, 'r') as f:
+                    discovered_tokens = json.load(f)
+                
+                # Filter tokens
+                filtered_tokens = self.token_filter.filter_tokens(discovered_tokens)
+                
+                # Save filtered tokens
+                with open(FILTERED_TOKENS_FILE, 'w') as f:
+                    json.dump(filtered_tokens, f, indent=2)
+                
+                # Update latest filtered tokens
+                with open(LATEST_FILTERED_FILE, 'w') as f:
+                    json.dump(filtered_tokens, f, indent=2)
+                
+                # Update stats
+                if "filtered" not in self.stats:
+                    self.stats["filtered"] = {
+                        "total_passed": 0,
+                        "pass_rate": 0
+                    }
+                
+                filter_pass_count = len(filtered_tokens)
+                self.stats["total_filtered"] += filter_pass_count
+                self.stats["filtered"]["total_passed"] += filter_pass_count
+                
+                # Calculate pass rate
+                if len(discovered_tokens) > 0:
+                    pass_rate = round((len(filtered_tokens) / len(discovered_tokens)) * 100)
+                    self.stats["filtered"]["pass_rate"] = pass_rate
+                
+                self.save_stats()
+                
+                logger.info(f"Filtered {len(discovered_tokens)} tokens, {len(filtered_tokens)} passed")
+                
+                if not filtered_tokens:
+                    logger.warning("No filtered tokens to verify")
+                    return
+            except Exception as e:
+                logger.error(f"Error in token filtering: {e}")
+                return
+            
+            # Step 2: Security verification
+            logger.info("Starting security verification...")
+            
+            try:
+                # Verify filtered tokens
+                verified_tokens = []
+                for token in filtered_tokens:
+                    is_verified = await self.security_verifier.verify_token(token)
+                    if is_verified:
+                        verified_tokens.append(token)
+                
+                # Save verified tokens
+                with open(VERIFIED_TOKENS_FILE, 'w') as f:
+                    json.dump(verified_tokens, f, indent=2)
+                
+                # Update latest verified tokens
+                with open(LATEST_VERIFIED_FILE, 'w') as f:
+                    json.dump(verified_tokens, f, indent=2)
+                
+                # Update stats
+                if "verified" not in self.stats:
+                    self.stats["verified"] = {
+                        "total_passed": 0,
+                        "pass_rate": 0
+                    }
+                
+                verify_pass_count = len(verified_tokens)
+                self.stats["total_security_verified"] += verify_pass_count
+                self.stats["verified"]["total_passed"] += verify_pass_count
+                
+                # Calculate pass rate
+                if len(filtered_tokens) > 0:
+                    pass_rate = round((len(verified_tokens) / len(filtered_tokens)) * 100)
+                    self.stats["verified"]["pass_rate"] = pass_rate
+                
+                self.save_stats()
+                
+                logger.info(f"Security verified {len(filtered_tokens)} tokens, {len(verified_tokens)} passed")
+                
+                if not verified_tokens:
+                    logger.warning("No security verified tokens for social verification")
+                    return
+            except Exception as e:
+                logger.error(f"Error in security verification: {e}")
+                return
+            
+            # Step 3: Social verification
+            logger.info("Starting social verification...")
+            
+            try:
+                # Verify tokens socially
+                social_verified_tokens = []
+                for token in verified_tokens:
+                    # Use the correct method name depending on the implementation
+                    if hasattr(self.social_verifier, 'verify_token_social'):
+                        is_socially_verified = await self.social_verifier.verify_token_social(token)
+                    else:
+                        is_socially_verified = await self.social_verifier.verify_token(token)
+                    
+                    if is_socially_verified:
+                        social_verified_tokens.append(token)
+                
+                # Save socially verified tokens
+                with open(SOCIAL_VERIFIED_FILE, 'w') as f:
+                    json.dump(social_verified_tokens, f, indent=2)
+                
+                # Update latest socially verified tokens
+                with open(LATEST_SOCIAL_FILE, 'w') as f:
+                    json.dump(social_verified_tokens, f, indent=2)
+                
+                # Update stats
+                if "social_verified" not in self.stats:
+                    self.stats["social_verified"] = {
+                        "total_passed": 0,
+                        "pass_rate": 0
+                    }
+                
+                social_pass_count = len(social_verified_tokens)
+                self.stats["total_social_verified"] += social_pass_count
+                self.stats["social_verified"]["total_passed"] += social_pass_count
+                
+                # Calculate pass rate
+                if len(verified_tokens) > 0:
+                    pass_rate = round((len(social_verified_tokens) / len(verified_tokens)) * 100)
+                    self.stats["social_verified"]["pass_rate"] = pass_rate
+                
+                self.save_stats()
+                
+                logger.info(f"Social verified {len(verified_tokens)} tokens, {len(social_verified_tokens)} passed")
+            except Exception as e:
+                logger.error(f"Error in social verification: {e}")
+        except Exception as e:
+            logger.error(f"Error in verification pipeline: {e}")
+    
+    async def update_api_health(self):
+        """Update API health status"""
+        try:
+            # Check for the specific method first
+            if hasattr(self.health_monitor, '_check_all_apis'):
+                await self.health_monitor._check_all_apis()
+            elif hasattr(self.health_monitor, 'check_api_health'):
+                await self.health_monitor.check_api_health()
+            else:
+                logger.warning("API health monitor missing required methods")
+            
+            # Save health state to file for dashboard
+            api_status = {
+                "birdeye": self.health_monitor.get_health_status("birdeye"),
+                "dexscreener": self.health_monitor.get_health_status("dexscreener"),
+                "jupiter": self.health_monitor.get_health_status("jupiter"),
+                "solscan": self.health_monitor.get_health_status("solscan"),
+                "helius": self.health_monitor.get_health_status("helius")
+            }
+            
+            with open(HEALTH_FILE, 'w') as f:
+                json.dump(api_status, f, indent=2)
+                
+            logger.info(f"Updated API health status: {api_status}")
+        except Exception as e:
+            logger.error(f"Error updating API health: {e}")
+    
+    async def run(self):
+        """Run the unified pipeline"""
+        logger.info("Starting unified pipeline")
+        
+        # First-time API health check
+        await self.update_api_health()
+        
+        # Track last run time for each component
+        last_discovery_time = 0
+        last_verification_time = 0
+        last_health_check_time = 0
+        
+        # Main loop
+        while not self.should_exit:
+            try:
+                # Update keep-alive timestamp
+                self.update_keep_alive()
+                
+                current_time = time.time()
+                
+                # 1. Check if we should run discovery
+                if current_time - last_discovery_time >= self.discovery_interval:
+                    logger.info(f"Running scheduled discovery (interval: {self.discovery_interval}s)")
+                    await self.run_discovery()
+                    last_discovery_time = current_time
+                
+                # 2. Check if we should run verification
+                if current_time - last_verification_time >= self.verification_interval:
+                    logger.info(f"Running scheduled verification (interval: {self.verification_interval}s)")
+                    await self.run_verification()
+                    last_verification_time = current_time
+                
+                # 3. Check if we should update API health
+                if current_time - last_health_check_time >= self.health_check_interval:
+                    logger.info(f"Running API health check (interval: {self.health_check_interval}s)")
+                    await self.update_api_health()
+                    last_health_check_time = current_time
+                
+                # Short sleep to prevent CPU spinning
+                await asyncio.sleep(5)
+                
+            except Exception as e:
+                logger.error(f"Error in main pipeline loop: {e}")
+                await asyncio.sleep(30)  # Longer sleep on error
+
+async def main():
+    """Main entry point"""
+    # Create and run the unified pipeline
+    pipeline = UnifiedPipeline()
+    
+    try:
+        await pipeline.run()
+    except KeyboardInterrupt:
+        logger.info("Keyboard interrupt received, shutting down")
+    except Exception as e:
+        logger.error(f"Unhandled exception in main: {e}")
+    finally:
+        # Ensure cleanup happens
+        pipeline._shutdown()
+
+if __name__ == "__main__":
+    # Set up asyncio
+    if sys.platform == 'win32':
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+    
+    # Run the main function
+    asyncio.run(main())

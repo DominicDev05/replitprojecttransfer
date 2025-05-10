@@ -97,10 +97,14 @@ def start_pipeline():
     os.makedirs('data/social_results', exist_ok=True)
     
     try:
-        # Start the pipeline with our optimized continuous processor
-        logger.info("Starting pipeline process...")
+        # Check if we need to reset the token registry (for testing/debug)
+        if os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true":
+            logger.warning("Token registry reset requested via environment variable")
+        
+        # Start the pipeline with our unified pipeline implementation
+        logger.info("Starting unified pipeline process...")
         pipeline_process = subprocess.Popen(
-            ["python", "optimized_continuous_pipeline.py"],  # Use our optimized pipeline with fixed APIs and streaming
+            ["python", "unified_discovery_pipeline.py"],  # Use our new unified pipeline
             stdout=open("pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )

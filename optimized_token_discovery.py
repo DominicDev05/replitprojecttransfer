@@ -61,7 +61,16 @@ class OptimizedTokenDiscovery(ImprovedTokenDiscovery):
         self.birdeye_client = UpdatedBirdEyeClient(api_key=os.environ.get("BIRDEYE_API_KEY", ""))
         self.jupiter_processor = StreamingJupiterProcessor()
         self.integration_fix = PipelineIntegrationFix()
-        self.token_registry = TokenRegistry(os.path.join(DATA_DIR, "token_registry.db"))
+        
+        # Initialize token registry with reset option
+        reset_registry = os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true"
+        self.token_registry = TokenRegistry(
+            os.path.join(DATA_DIR, "token_registry.db"),
+            reset_cache=reset_registry
+        )
+        
+        if reset_registry:
+            logger.warning("Token registry reset requested via environment variable")
         
         # Initialize token batching
         self.batch_size = 100
