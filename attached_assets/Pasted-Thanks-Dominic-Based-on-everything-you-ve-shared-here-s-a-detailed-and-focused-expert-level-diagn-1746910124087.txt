@@ -1,0 +1,94 @@
+Thanks, Dominic. Based on everything you’ve shared, here’s a detailed and focused expert-level diagnosis with prioritized root causes and concrete solutions to fix your two core goals:
+
+⸻
+
+Your Goals
+	1.	Discover 100+ new tokens per 50-minute window
+	2.	Get at least 25% of them to pass filters (quality-focused)
+
+⸻
+
+CRITICAL ISSUES AND BOTTLENECKS
+
+1. Token Discovery Volume Is Too Low
+
+Why?
+	•	Over-reliance on degraded APIs (BirdEye/DexScreener): You’re trusting broken sources.
+	•	Insufficient source diversification: No usage of Jupiter, Helius, Raydium, GeckoTerminal, or on-chain Solana scans.
+	•	Search logic is passive: You’re waiting for tokens to appear rather than proactively hunting them.
+
+2. Tokens Found Are Low-Quality
+
+Why?
+	•	Search terms are outdated: “low” and “cap” are no longer dominant in real degen naming patterns.
+	•	No social intelligence layer: The best tokens appear first on Twitter or Telegram, not DEX listings.
+	•	No relevance scoring: Tokens aren’t ranked or triaged for priority filtering.
+
+3. Technical Inefficiencies
+
+Why?
+	•	Serial or semi-parallel processing: Slowing down throughput.
+	•	No metadata prefiltering: Wasting filter time on trash tokens.
+	•	No freshness window: Tokens older than ~48h are clogging your pipeline.
+
+⸻
+
+PROPOSED SOLUTIONS (ENGINEERING + STRATEGY)
+
+A. Increase Token Discovery Speed
+
+Fix	Details
+1. Integrate Jupiter Tokens	Jupiter exposes ALL new tokens. Use their /tokens or /indexed-tokens endpoints.
+2. Use GeckoTerminal	Scrape or fetch pools from GeckoTerminal API—they show tokens before other APIs do.
+3. Add Helius NFT/mint monitoring	Helius allows you to track new token mints live on Solana with metadata.
+4. Add Raydium new pool scanner	Directly scrape/parse Raydium frontend or API—great source for pre-launch liquidity tokens.
+5. Integrate Telegram scrapers	Scrape 5–10 major degen Solana launch groups—filter their messages for token drops.
+
+
+⸻
+
+B. Improve Token Quality
+
+Fix	Details
+1. Add Social Scoring	Score tokens by presence on Twitter/X (via scraping or X API v2) with volume/activity boost.
+2. Pre-check metadata before filter	Discard tokens missing basic metadata (logo, name, LP, holders) before full analysis.
+3. Use creation timestamps	Limit to tokens minted in last 24–48 hours. Solana provides this via getTokenAccountsByOwner.
+4. Add quality factors	Custom score with rules: LP > 2 SOL, mint authority burned, >25 holders, verified by TokenList.
+
+
+⸻
+
+C. Engineering/Codebase Fixes
+
+Fix	Details
+1. Rewrite discovery loop as async iterator	Fully parallelize token discovery and validation with async for over tasks.
+2. Batch API calls with rate-awareness	Use smart token batching per API (e.g. 50 tokens per call, rotate endpoints).
+3. Cache token metadata	Redis or disk caching to avoid re-processing same tokens across runs.
+4. Monitor API health in real-time	Build a watchdog: Drop unhealthy APIs automatically until they recover.
+5. Migrate token registry to Redis or SQLite	Eliminate duplicate checks and persistence issues by storing processed tokens properly.
+
+
+⸻
+
+D. Operational Layer
+
+Fix	Details
+1. Log Token Fail Reasons	For every token that fails filter, log exact reason (e.g. LP too low, supply too high).
+2. Add Dashboards	Grafana-style metrics: tokens found, processed, passed, source breakdown, API health, etc.
+3. Create a daily feedback loop	Use stats from the last 24 hours to tune discovery behavior (e.g. drop unproductive terms).
+
+
+⸻
+
+Performance Goal Benchmarks
+
+Metric	Current	Goal	Solution
+New tokens/hour	~20	100+	Jupiter + Helius + GeckoTerminal + async batch
+Filter pass rate	0%	≥25%	Add social scoring + prefilter + timestamp logic
+Avg discovery time	30s	<15s	Parallelize discovery across healthy APIs
+Duplicate rate	~40%	<5%	Global deduping via Redis or SQLite
+
+
+⸻
+
+Would you like me to create updated code templates for any of these improvements (e.g. async batch processor, new token discovery via Jupiter/Helius)?

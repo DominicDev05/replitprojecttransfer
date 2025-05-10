@@ -1,335 +1,491 @@
 """
 Jupiter Token Discovery Module
 
-This module implements token discovery functionality using the Jupiter API.
-It uses Jupiter's available endpoints to gather new token data from Solana.
+This module leverages Jupiter's API to discover new tokens as they're listed.
+Jupiter has the most comprehensive token list on Solana, providing access to virtually all tokens.
+
+Features:
+- High volume token discovery (100+ tokens per scan)
+- Metadata-rich token information
+- Creation time estimation
+- Efficient async batch processing
 """
 
 import os
-import json
 import time
+import json
 import logging
 import asyncio
+import datetime
+from typing import Dict, List, Any, Optional
+
 import aiohttp
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional, Set
+from aiohttp import ClientSession
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler('discovery.log')
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger('jupiter_discovery')
+logger = logging.getLogger(__name__)
 
 # Constants
-JUPITER_V6_URL = 'https://quote-api.jup.ag/v6'
-RATE_LIMIT_CALLS = 20  # Estimated max calls per minute
-SAFETY_FACTOR = 0.8  # Use 80% of rate limit to be safe
+JUPITER_API_BASE = "https://quote-api.jup.ag/v6"
+JUPITER_TOKENS_ENDPOINT = f"{JUPITER_API_BASE}/tokens-list"
+JUPITER_INDEXED_ENDPOINT = f"{JUPITER_API_BASE}/indexed-route-map"
+TOKEN_CACHE_DIR = "data"
+TOKEN_CACHE_FILE = os.path.join(TOKEN_CACHE_DIR, "jupiter_token_cache.json")
+MAX_AGE_HOURS = 48  # Only process tokens newer than this
+BATCH_SIZE = 50  # Process tokens in batches of this size
+TOKEN_WHITELIST_FILE = os.path.join(TOKEN_CACHE_DIR, "token_whitelist.json")
 
-# Common token addresses (SOL, USDC, etc.)
-COMMON_TOKENS = {
-    'SOL': 'So11111111111111111111111111111111111111112',
-    'USDC': 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
-    'USDT': 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
-    'BONK': 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
-}
+# Ensure cache dir exists
+os.makedirs(TOKEN_CACHE_DIR, exist_ok=True)
 
-class RateLimiter:
-    """Simple rate limiter to avoid hitting API limits"""
+
+class JupiterTokenDiscovery:
+    """
+    Discovers tokens using Jupiter API with efficient async processing
+    """
     
-    def __init__(self, calls_per_minute: int, safety_factor: float = 0.8):
+    def __init__(self, cache_ttl: int = 3600):
         """
-        Initialize the rate limiter
+        Initialize Jupiter token discovery
         
         Args:
-            calls_per_minute: Maximum API calls per minute
-            safety_factor: Multiply rate limit by this factor to be extra safe
+            cache_ttl: Cache time-to-live in seconds (default: 1 hour)
         """
-        self.call_interval = 60.0 / (calls_per_minute * safety_factor)
-        self.last_call_time = 0
-        
-    async def wait_if_needed(self):
-        """Wait if necessary to respect the rate limit"""
-        current_time = time.time()
-        time_since_last_call = current_time - self.last_call_time
-        
-        if time_since_last_call < self.call_interval:
-            sleep_time = self.call_interval - time_since_last_call
-            await asyncio.sleep(sleep_time)
-            
-        self.last_call_time = time.time()
-
-class JupiterAPIClient:
-    """Client for interacting with the Jupiter API"""
-    
-    def __init__(self, base_url: str = JUPITER_V6_URL):
-        """
-        Initialize the Jupiter API client
-        
-        Args:
-            base_url: Jupiter API base URL
-        """
-        self.base_url = base_url
-        self.rate_limiter = RateLimiter(RATE_LIMIT_CALLS, SAFETY_FACTOR)
-        self.session = None
+        self.cache_ttl = cache_ttl
+        self.token_cache = {}
         self.known_tokens = set()
+        self.token_metadata = {}
+        self.session = None
+        self.last_cache_load = 0
+        self.rate_limit_remaining = 100  # Initial conservative estimate
+        self.rate_limit_reset = 0
         
-    async def _ensure_session(self):
-        """Ensure we have an active session"""
-        if self.session is None:
-            self.session = aiohttp.ClientSession(headers={
-                'Accept': 'application/json'
-            })
-    
-    async def _make_request(self, endpoint: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        # Load token cache and known tokens
+        self._load_cache()
+        self._load_known_tokens()
+
+    async def ensure_session(self) -> aiohttp.ClientSession:
         """
-        Make a request to the Jupiter API
+        Ensure we have an active aiohttp session
         
-        Args:
-            endpoint: API endpoint to call
-            params: Query parameters for the request
-            
         Returns:
-            Response data as a dictionary
+            Active ClientSession
         """
-        await self._ensure_session()
-        await self.rate_limiter.wait_if_needed()
-        
-        url = f"{self.base_url}{endpoint}"
-        max_retries = 3
-        retry_count = 0
-        
-        while retry_count < max_retries:
-            try:
-                async with self.session.get(url, params=params) as response:
-                    if response.status == 200:
-                        return await response.json()
-                    elif response.status == 429:  # Rate limited
-                        retry_delay = 10 * (retry_count + 1)
-                        logger.warning(f"Rate limited by Jupiter API. Retrying in {retry_delay} seconds...")
-                        await asyncio.sleep(retry_delay)
-                    else:
-                        error_text = await response.text()
-                        logger.error(f"API request failed with status {response.status}: {error_text}")
-                        raise Exception(f"API request failed with status {response.status}: {error_text}")
-            except Exception as e:
-                if isinstance(e, aiohttp.ClientConnectorError):
-                    logger.error(f"Connection error: {e}. Retrying in 5 seconds...")
-                    await asyncio.sleep(5)
-                else:
-                    logger.error(f"Request error: {e}. Retrying in 5 seconds...")
-                    await asyncio.sleep(5)
-            
-            retry_count += 1
-            
-        raise Exception("Max retries reached for API request")
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession()
+        return self.session
     
     async def close(self):
-        """Close the API client session"""
-        if self.session:
+        """Close the aiohttp session"""
+        if self.session and not self.session.closed:
             await self.session.close()
             self.session = None
     
-    async def get_token_list(self) -> List[Dict[str, Any]]:
+    def _load_cache(self):
+        """Load token cache from disk"""
+        try:
+            if os.path.exists(TOKEN_CACHE_FILE):
+                with open(TOKEN_CACHE_FILE, 'r') as f:
+                    cache_data = json.load(f)
+                    self.token_cache = cache_data.get('tokens', {})
+                    self.last_cache_load = cache_data.get('timestamp', 0)
+                    # Clean expired cache entries
+                    current_time = time.time()
+                    self.token_cache = {
+                        k: v for k, v in self.token_cache.items()
+                        if current_time - v.get('cached_at', 0) < self.cache_ttl
+                    }
+                logger.info(f"Loaded {len(self.token_cache)} tokens from cache")
+        except Exception as e:
+            logger.error(f"Error loading token cache: {e}")
+            self.token_cache = {}
+    
+    def _save_cache(self):
+        """Save token cache to disk"""
+        try:
+            cache_data = {
+                'tokens': self.token_cache,
+                'timestamp': time.time()
+            }
+            with open(TOKEN_CACHE_FILE, 'w') as f:
+                json.dump(cache_data, f)
+            logger.info(f"Saved {len(self.token_cache)} tokens to cache")
+        except Exception as e:
+            logger.error(f"Error saving token cache: {e}")
+    
+    def _load_known_tokens(self):
+        """Load set of known tokens to avoid re-processing"""
+        try:
+            # Load globally discovered tokens
+            if os.path.exists(os.path.join(TOKEN_CACHE_DIR, "discovered_tokens.json")):
+                with open(os.path.join(TOKEN_CACHE_DIR, "discovered_tokens.json"), 'r') as f:
+                    discovered_data = json.load(f)
+                    for token in discovered_data:
+                        if "address" in token:
+                            self.known_tokens.add(token["address"])
+                            
+            # Load token whitelist if exists
+            if os.path.exists(TOKEN_WHITELIST_FILE):
+                with open(TOKEN_WHITELIST_FILE, 'r') as f:
+                    whitelist = json.load(f)
+                    for token in whitelist:
+                        if isinstance(token, dict) and "address" in token:
+                            self.known_tokens.add(token["address"])
+                        elif isinstance(token, str):
+                            self.known_tokens.add(token)
+                            
+            logger.info(f"Loaded {len(self.known_tokens)} known token addresses")
+        except Exception as e:
+            logger.error(f"Error loading known tokens: {e}")
+    
+    def _estimate_token_age(self, token_data: Dict) -> Optional[int]:
         """
-        Get a list of tokens from Jupiter's swap routes
-        
-        This method probes Jupiter's swap routes by testing swaps with common tokens
-        
-        Returns:
-            List of discovered tokens
-        """
-        # Start with common tokens we know
-        discovered_tokens = []
-        self.known_tokens = set(COMMON_TOKENS.values())
-        
-        # Discover tokens by checking swap routes between common tokens
-        for base_name, base_address in COMMON_TOKENS.items():
-            for quote_name, quote_address in COMMON_TOKENS.items():
-                if base_name == quote_name:
-                    continue
-                
-                logger.info(f"Probing swap route: {base_name} -> {quote_name}")
-                
-                # Use the quote endpoint to find tokens on this route
-                swap_data = await self.get_swap_quote(base_address, quote_address)
-                if not swap_data:
-                    continue
-                
-                # Extract tokens from the routes
-                for route in swap_data.get('routesInfos', []):
-                    for leg in route.get('legs', []):
-                        # Check source token
-                        source_token = leg.get('source')
-                        if source_token and source_token not in self.known_tokens:
-                            self.known_tokens.add(source_token)
-                            discovered_tokens.append({
-                                'address': source_token,
-                                'discovered_from': f"{base_name}-{quote_name} route"
-                            })
-                        
-                        # Check destination token
-                        destination_token = leg.get('destination')
-                        if destination_token and destination_token not in self.known_tokens:
-                            self.known_tokens.add(destination_token)
-                            discovered_tokens.append({
-                                'address': destination_token,
-                                'discovered_from': f"{base_name}-{quote_name} route"
-                            })
-        
-        return discovered_tokens
-        
-    async def get_swap_quote(self, input_mint: str, output_mint: str, amount: str = "100000000") -> Dict[str, Any]:
-        """
-        Get a swap quote from Jupiter
+        Estimate token age in hours based on available metadata
         
         Args:
-            input_mint: Input token address
-            output_mint: Output token address
-            amount: Amount in lamports
+            token_data: Token metadata from Jupiter
             
         Returns:
-            Swap quote data
+            Estimated age in hours or None if can't determine
         """
-        endpoint = '/quote'
-        params = {
-            "inputMint": input_mint,
-            "outputMint": output_mint,
-            "amount": amount,
-            "slippageBps": 50,
-        }
-        
+        # Use explicit creation time if available
+        if "created_at" in token_data:
+            try:
+                created_timestamp = token_data["created_at"]
+                if isinstance(created_timestamp, (int, float)):
+                    age_hours = (time.time() - created_timestamp) / 3600
+                    return age_hours
+            except:
+                pass
+                
+        # Use tag data as fallback
         try:
-            return await self._make_request(endpoint, params)
-        except Exception as e:
-            logger.error(f"Failed to get swap quote for {input_mint} -> {output_mint}: {e}")
-            return {}
+            tags = token_data.get("tags", [])
+            if "new" in tags:
+                # If tagged as new, assume it's within our window
+                return MAX_AGE_HOURS / 2
+        except:
+            pass
+            
+        # Use coingecko listing as last resort
+        try:
+            extensions = token_data.get("extensions", {})
+            coingecko_id = extensions.get("coingeckoId")
+            if not coingecko_id:
+                # If not on coingecko yet, likely new
+                return MAX_AGE_HOURS / 2
+        except:
+            pass
+            
+        # Default - unknown age
+        return None
     
-    async def get_route_map(self) -> Dict[str, Any]:
+    def _is_potential_memecoin(self, token_data: Dict) -> bool:
         """
-        Get the Jupiter route map
+        Check if a token is likely a memecoin based on name/symbol
+        
+        Args:
+            token_data: Token metadata
+            
+        Returns:
+            True if likely a memecoin
+        """
+        # Get name and symbol (lowercase for easier matching)
+        name = token_data.get("name", "").lower()
+        symbol = token_data.get("symbol", "").lower()
+        
+        # Common memecoin patterns
+        meme_patterns = [
+            "inu", "pepe", "doge", "shib", "elon", "moon", "safe", "cum", "chad",
+            "wojak", "coin", "cat", "kitty", "frog", "meme", "ai", "base", "based",
+            "gpt", "chat", "monkey", "ape", "kong", "bull", "bear", "pump", "dump",
+            "farm", "food", "baby", "dad", "father", "mother", "son", "sol", "solana",
+            "friend", "frens", "fren", "buddy", "dude", "guy", "bro", "man", "woman",
+            "boy", "girl", "kid", "dog", "rat", "mouse", "hamster", "capybara",
+            "fish", "dino", "dinosaur", "dragon", "bird", "duck", "goose", "horse",
+            "money", "cash", "rich", "poor", "wealth", "millionaire", "billionaire",
+            "coin", "token", "crypto", "chain", "block", "nft", "web3", "network",
+            "protocol", "dao", "community", "army", "gang", "squad", "team", "crew",
+            "chat", "telegram", "twitter", "discord", "social", "media", "viral",
+            "trend", "trending", "hype", "moon", "rocket", "mars", "jupiter", "up",
+            "diamond", "hands", "hold", "hodl", "green", "red", "yellow", "blue",
+            "pink", "purple", "gold", "silver", "copper", "max", "min", "mega", "giga",
+            "super", "hyper", "ultra", "meta", "guru", "king", "queen", "god", "lord",
+            "master", "legend", "epic", "rare", "common", "uncommon", "legendary",
+            "basic", "alpha", "beta", "gamma", "delta", "sigma", "omega", "lambda",
+            "zeta", "theta", "kappa", "prime", "future", "past", "present", "time",
+            "space", "universe", "galaxy", "star", "planet", "world", "earth", "sky",
+            "good", "bad", "evil", "nice", "mean", "kind", "cruel", "happy", "sad",
+            "angry", "calm", "excited", "bored", "tired", "energetic", "lazy"
+        ]
+        
+        # Check for patterns
+        for pattern in meme_patterns:
+            if pattern in name or pattern in symbol:
+                return True
+                
+        # Additional heuristics for potential memecoins
+        if not token_data.get("extensions", {}).get("coingeckoId"):
+            # Not on CoinGecko - higher chance of being a memecoin
+            if len(name.split()) <= 2 and len(symbol) <= 5:
+                return True
+                
+        return False
+    
+    def _token_passes_basic_filter(self, token_data: Dict) -> bool:
+        """
+        Apply basic filtering to reduce obviously invalid tokens
+        
+        Args:
+            token_data: Token metadata
+            
+        Returns:
+            True if token passes basic filter
+        """
+        # Must have these basic fields
+        if not all(k in token_data for k in ["address", "symbol", "name"]):
+            return False
+            
+        # Skip tokens with default decimals (likely system tokens)
+        if token_data.get("decimals", 0) != 9:
+            # But allow tokens with 6 decimals (like USDC-based)
+            if token_data.get("decimals", 0) != 6:
+                return False
+                
+        # Skip tokens with very long names (likely not memecoins)
+        name = token_data.get("name", "")
+        if len(name) > 30:
+            return False
+            
+        # Skip tokens with very long symbols
+        symbol = token_data.get("symbol", "")
+        if len(symbol) > 10:
+            return False
+            
+        # Skip tokens with known exclusion words
+        exclusion_words = ["test", "faucet", "wrapped", "stake", "staked", "lp", "pair"]
+        for word in exclusion_words:
+            if word in name.lower() or word in symbol.lower():
+                return False
+                
+        return True
+    
+    async def get_all_jupiter_tokens(self) -> List[Dict[str, Any]]:
+        """
+        Get all tokens from Jupiter API
         
         Returns:
-            Route map data
+            List of token data dictionaries
         """
-        endpoint = '/route-map'
-        
         try:
-            return await self._make_request(endpoint)
+            session = await self.ensure_session()
+            
+            # Check if we need to respect rate limits
+            current_time = time.time()
+            if current_time < self.rate_limit_reset and self.rate_limit_remaining < 10:
+                wait_time = max(1, self.rate_limit_reset - current_time)
+                logger.warning(f"Rate limit approaching, waiting {wait_time:.1f}s")
+                await asyncio.sleep(wait_time)
+            
+            async with session.get(JUPITER_TOKENS_ENDPOINT) as response:
+                # Update rate limit info
+                self.rate_limit_remaining = int(response.headers.get('X-RateLimit-Remaining', 100))
+                reset_at = int(response.headers.get('X-RateLimit-Reset', 0))
+                if reset_at:
+                    self.rate_limit_reset = current_time + reset_at
+                
+                if response.status != 200:
+                    logger.error(f"Jupiter API error: {response.status} - {await response.text()}")
+                    return []
+                    
+                data = await response.json()
+                if not isinstance(data, dict) or "tokens" not in data:
+                    logger.error("Unexpected Jupiter API response format")
+                    return []
+                    
+                tokens = data.get("tokens", [])
+                logger.info(f"Retrieved {len(tokens)} tokens from Jupiter API")
+                return tokens
         except Exception as e:
-            logger.error(f"Failed to get route map: {e}")
-            return {}
-
-class TokenDiscovery:
-    """Main token discovery class that identifies new potential memecoin tokens using Jupiter"""
+            logger.error(f"Error fetching Jupiter tokens: {e}")
+            return []
     
-    def __init__(self):
+    async def discover_new_tokens(self) -> List[Dict[str, Any]]:
         """
-        Initialize the token discovery module
-        """
-        self.api_client = JupiterAPIClient()
-        self.discovered_tokens = set()
-        
-        # Configuration
-        self.min_liquidity_usd = 25000  # Minimum liquidity in USD
-        self.max_liquidity_usd = 300000  # Maximum liquidity in USD
-        self.min_market_cap_usd = 25000  # Minimum market cap in USD
-        self.max_market_cap_usd = 5000000  # Maximum market cap in USD
-        self.min_volume_24h_usd = 50000  # Minimum 24h volume in USD
-        self.max_pair_age_hours = 48  # Maximum age of the pair in hours
-    
-    async def discover_tokens(self) -> List[Dict[str, Any]]:
-        """
-        Discover new potential memecoin tokens
+        Discover new tokens using Jupiter API
         
         Returns:
-            List of discovered tokens with detailed information
+            List of new token data dictionaries
         """
-        logger.info("Starting token discovery process with Jupiter")
+        # Start timer for performance tracking
+        start_time = time.time()
         
-        # Discover tokens directly by analyzing swap quotes
+        # Get all tokens from Jupiter
+        all_tokens = await self.get_all_jupiter_tokens()
+        if not all_tokens:
+            logger.error("Failed to retrieve tokens from Jupiter")
+            return []
+            
+        # Filter to potential new tokens
         new_tokens = []
-        discovered_mints = set(COMMON_TOKENS.values())
+        known_count = 0
+        filtered_count = 0
         
-        # Try swaps between common tokens to discover routes and tokens
-        for base_name, base_address in COMMON_TOKENS.items():
-            for quote_name, quote_address in COMMON_TOKENS.items():
-                if base_name == quote_name:
-                    continue
+        for token in all_tokens:
+            # Skip already processed tokens
+            token_address = token.get("address")
+            if token_address in self.known_tokens:
+                known_count += 1
+                continue
                 
-                logger.info(f"Analyzing swap route: {base_name} -> {quote_name}")
+            # Apply basic filtering
+            if not self._token_passes_basic_filter(token):
+                filtered_count += 1
+                continue
                 
-                # Get swap quote
-                swap_data = await self.api_client.get_swap_quote(base_address, quote_address)
+            # Check if it could be a memecoin
+            if not self._is_potential_memecoin(token):
+                filtered_count += 1
+                continue
                 
-                if not swap_data:
-                    logger.warning(f"No swap data for {base_name} -> {quote_name}")
-                    continue
+            # Check token age if possible
+            age_hours = self._estimate_token_age(token)
+            if age_hours is not None and age_hours > MAX_AGE_HOURS:
+                filtered_count += 1
+                continue
                 
-                # Extract token information from routes
-                if 'routesInfos' in swap_data:
-                    for i, route in enumerate(swap_data['routesInfos']):
-                        logger.info(f"Analyzing route {i+1}/{len(swap_data['routesInfos'])}")
-                        
-                        # Check all legs of the route for tokens
-                        if 'legs' in route:
-                            for leg in route['legs']:
-                                # Extract tokens from the leg
-                                for token_field in ['source', 'destination']:
-                                    token_address = leg.get(token_field)
-                                    
-                                    if token_address and token_address not in discovered_mints:
-                                        discovered_mints.add(token_address)
-                                        
-                                        # Collect token data
-                                        token_data = {
-                                            "address": token_address,
-                                            "discovery_time": datetime.now().isoformat(),
-                                            "discovery_source": "Jupiter Swap Quote API",
-                                            "discovered_from": f"{base_name}-{quote_name} swap",
-                                            "amm_label": leg.get('amm', {}).get('label', 'Unknown'),
-                                            "in_route": i+1
-                                        }
-                                        
-                                        new_tokens.append(token_data)
-                                        self.discovered_tokens.add(token_address)
-                                        
-                                        # Log discovery
-                                        logger.info(f"Discovered new token at {token_address}")
-                                        logger.info(f"  From: {base_name}-{quote_name} swap, AMM: {leg.get('amm', {}).get('label', 'Unknown')}")
+            # Add metadata we need for pipeline processing
+            token["source"] = "jupiter"
+            token["quality_score"] = 85  # Jupiter tokens generally have good data
+            token["timestamp"] = int(time.time())
+            
+            if age_hours is not None:
+                token["estimated_age_hours"] = age_hours
+            
+            new_tokens.append(token)
+            
+            # Update token cache
+            self.token_cache[token_address] = {
+                "data": token,
+                "cached_at": time.time()
+            }
+            
+            # Add to known tokens to avoid reprocessing
+            self.known_tokens.add(token_address)
+            
+        # Convert Jupiter tokens to our standard format
+        standardized_tokens = self._standardize_token_format(new_tokens)
         
-        logger.info(f"Discovery complete. Found {len(new_tokens)} new tokens")
-        return new_tokens
+        # Save cache for future runs
+        self._save_cache()
+        
+        # Log performance metrics
+        duration = time.time() - start_time
+        logger.info(f"Jupiter discovery complete in {duration:.2f}s")
+        logger.info(f"Found {len(standardized_tokens)} new tokens out of {len(all_tokens)} total")
+        logger.info(f"Skipped {known_count} known tokens, filtered out {filtered_count}")
+        
+        return standardized_tokens
     
-    async def close(self):
-        """Close the discovery module and cleanup resources"""
-        await self.api_client.close()
+    def _standardize_token_format(self, jupiter_tokens: List[Dict]) -> List[Dict]:
+        """
+        Convert Jupiter token format to our standard pipeline format
+        
+        Args:
+            jupiter_tokens: List of tokens in Jupiter format
+            
+        Returns:
+            List of tokens in our standard format
+        """
+        standardized_tokens = []
+        
+        for token in jupiter_tokens:
+            try:
+                # Skip tokens without critical fields
+                if not all(k in token for k in ["address", "symbol", "name"]):
+                    continue
+                    
+                # Create standardized token object
+                standard_token = {
+                    "address": token["address"],
+                    "name": token["name"],
+                    "symbol": token["symbol"],
+                    "decimals": token.get("decimals", 9),
+                    "logo": token.get("logoURI", ""),
+                    "price_usd": token.get("price_usd", 0),
+                    "volume_24h": token.get("volume_24h", 0),
+                    "market_cap": token.get("market_cap", 0),
+                    "timestamp": token.get("timestamp", int(time.time())),
+                    "source": "jupiter",
+                    "quality_score": token.get("quality_score", 85),
+                    "tags": token.get("tags", []),
+                    "estimated_age_hours": token.get("estimated_age_hours")
+                }
+                
+                # Add extensions data if available
+                if "extensions" in token:
+                    standard_token["extensions"] = token["extensions"]
+                    
+                # Try to extract social links if available
+                if "twitter" in token.get("extensions", {}):
+                    standard_token["twitter"] = token["extensions"]["twitter"]
+                    
+                if "website" in token.get("extensions", {}):
+                    standard_token["website"] = token["extensions"]["website"]
+                    
+                standardized_tokens.append(standard_token)
+            except Exception as e:
+                logger.error(f"Error standardizing token {token.get('symbol')}: {e}")
+        
+        return standardized_tokens
+    
+    @staticmethod
+    async def test_jupiter_endpoint() -> bool:
+        """
+        Test if the Jupiter API endpoint is accessible
+        
+        Returns:
+            True if accessible, False otherwise
+        """
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(JUPITER_TOKENS_ENDPOINT) as response:
+                    return response.status == 200
+        except Exception:
+            return False
+
 
 async def main():
-    """Main function to run the token discovery process"""
-    discovery = TokenDiscovery()
-    
+    """Test the Jupiter token discovery"""
+    discovery = JupiterTokenDiscovery()
     try:
-        # Discover tokens
-        tokens = await discovery.discover_tokens()
-        
-        if tokens:
-            # Write results to file
-            with open('discovered_tokens_jupiter.json', 'w') as f:
-                json.dump(tokens, f, indent=2)
+        # Test endpoint
+        is_available = await JupiterTokenDiscovery.test_jupiter_endpoint()
+        if not is_available:
+            logger.error("Jupiter API is not accessible")
+            return
             
-            print(f"Discovery complete. Found {len(tokens)} new tokens.")
-            print(f"Results written to discovered_tokens_jupiter.json")
-        else:
-            logger.warning("No tokens discovered.")
-    except Exception as e:
-        logger.error(f"Error during token discovery: {e}")
+        # Discover new tokens
+        new_tokens = await discovery.discover_new_tokens()
+        
+        logger.info(f"Found {len(new_tokens)} new tokens")
+        
+        # Print sample of new tokens
+        for i, token in enumerate(new_tokens[:5]):
+            logger.info(f"Token {i+1}: {token.get('name')} ({token.get('symbol')}) - {token.get('address')}")
+            
+        # Save tokens to file
+        os.makedirs("data", exist_ok=True)
+        with open("data/jupiter_discovered_tokens.json", 'w') as f:
+            json.dump(new_tokens, f, indent=2)
+            
     finally:
         await discovery.close()
+
 
 if __name__ == "__main__":
     asyncio.run(main())
