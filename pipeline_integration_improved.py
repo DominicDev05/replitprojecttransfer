@@ -92,9 +92,8 @@ class PipelineIntegrator:
 
         # Execute DexScreener discovery
         try:
-            search_terms = ["meme", "pepe", "doge", "ai", "sol", "tweet", "inu", "cat"]
             dexscreener_task = asyncio.create_task(
-                self.dexscreener_discovery.get_tokens_parallel(search_terms=search_terms, chain="solana")
+                self.dexscreener_discovery.get_tokens_with_trending_terms(max_terms=30)
             )
             tasks.append(dexscreener_task)
         except Exception as e:
@@ -102,13 +101,21 @@ class PipelineIntegrator:
         
         # Wait for all tasks to complete
         all_tokens = []
-        for task in tasks:
+        jupiter_tokens = []
+        dexscreener_tokens = []
+        
+        # Initialize task results
+        for i, task in enumerate(tasks):
             try:
                 tokens = await task
                 all_tokens.extend(tokens)
-                if task == jupiter_task:
+                
+                # Store by task index instead of comparing task objects
+                if i == 0 and len(tasks) >= 1:  # First task (Jupiter)
+                    jupiter_tokens = tokens
                     logger.info(f"Jupiter found {len(tokens)} tokens")
-                elif task == dexscreener_task:
+                elif i == 1 and len(tasks) >= 2:  # Second task (DexScreener)
+                    dexscreener_tokens = tokens
                     logger.info(f"DexScreener found {len(tokens)} tokens")
             except Exception as e:
                 logger.error(f"Error in discovery task: {e}")

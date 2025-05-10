@@ -316,9 +316,10 @@ def get_status():
         'uptime_formatted': f"{int(uptime // 3600)}h {int((uptime % 3600) // 60)}m {int(uptime % 60)}s"
     })
 
-@app.route('/api/pipeline-status')
+@app.route('/api/pipeline-status', methods=['GET'])
 def get_pipeline_status():
     """Get detailed status of the pipeline for the dashboard"""
+    logger.info("Pipeline status endpoint called")
     uptime = time.time() - pipeline_start_time if pipeline_start_time else 0
     uptime_formatted = f"{int(uptime // 3600)}h {int((uptime % 3600) // 60)}m {int(uptime % 60)}s"
     
