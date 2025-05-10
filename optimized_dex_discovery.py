@@ -307,39 +307,50 @@ class DexScreenerDiscovery:
         1. Discover trends
         2. Generate search terms
         3. Search DexScreener with those terms
-        4. Filter for tokens <48h old
+        4. Prioritize the most recent pairs endpoint (newest tokens)
+        5. Filter for tokens <48h old
         
         Returns:
             List of discovered tokens
         """
         logger.info("Starting optimized token discovery pipeline...")
         
-        # Step 1: Discover trends and generate search terms
-        search_terms = await self.trend_discovery.discover_trends()
-        logger.info(f"Using {len(search_terms)} search terms for discovery")
-        
-        # Step 2: Search for tokens using those terms
-        discovered_tokens = await self.search_parallel(search_terms)
-        logger.info(f"Found {len(discovered_tokens)} tokens across all search terms")
-        
-        # Step 3: Get recent pairs directly (additional source)
+        # PRIORITY 1: Get recent pairs directly first (most likely to find newest tokens)
         recent_tokens = await self.get_recent_pairs()
         logger.info(f"Found {len(recent_tokens)} tokens from recent pairs endpoint")
         
-        # Combine results (avoiding duplicates)
-        all_tokens = discovered_tokens.copy()
-        seen_addresses = {token["address"] for token in discovered_tokens}
+        # Build initial set of seen addresses
+        seen_addresses = {token["address"] for token in recent_tokens}
         
-        for token in recent_tokens:
+        # PRIORITY 2: Discover trends and generate search terms
+        search_terms = await self.trend_discovery.discover_trends()
+        logger.info(f"Using {len(search_terms)} search terms for discovery")
+        
+        # Search for tokens using those terms
+        discovered_tokens = await self.search_parallel(search_terms)
+        logger.info(f"Found {len(discovered_tokens)} tokens across all search terms")
+        
+        # Combine results (avoiding duplicates)
+        all_tokens = recent_tokens.copy()  # Start with recent tokens as they're higher priority
+        
+        for token in discovered_tokens:
             if token["address"] not in seen_addresses:
                 all_tokens.append(token)
                 seen_addresses.add(token["address"])
         
         logger.info(f"Combined total: {len(all_tokens)} unique tokens discovered")
         
-        # Step 4: Pre-filter tokens to keep only those <48h old and meeting basic criteria
+        # Pre-filter tokens to keep only those <48h old and meeting basic criteria
         filtered_tokens = await self.prefilter_tokens(all_tokens)
         logger.info(f"After pre-filtering: {len(filtered_tokens)} tokens remain")
+        
+        # Log the newest tokens we found
+        if filtered_tokens:
+            logger.info("\nNewest tokens discovered:")
+            sorted_tokens = sorted(filtered_tokens, key=lambda x: x.get("age_hours", float('inf')))
+            for i, token in enumerate(sorted_tokens[:5]):
+                age = token.get("age_hours", "Unknown")
+                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name')} - Age: {age:.1f}h - Created: {datetime.fromtimestamp(token.get('created_at', 0)/1000)}")
         
         return filtered_tokens
     
@@ -530,8 +541,12 @@ class DexScreenerDiscovery:
                         logger.info(f"Retrieved {len(pairs)} recent pairs from DexScreener")
                         
                         # Extract tokens from pairs
-                        tokens = self.extract_tokens_from_pairs(pairs, "recent")
-                        return tokens
+                        if pairs:
+                            tokens = self.extract_tokens_from_pairs(pairs, "recent")
+                            return tokens
+                        else:
+                            logger.warning("No pairs found in recent pairs response")
+                            await asyncio.sleep(1)
                     else:
                         logger.warning(f"Error fetching recent pairs: {response.status}")
                 
