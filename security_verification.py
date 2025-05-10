@@ -181,6 +181,9 @@ class SecurityVerifier:
                     del self.retry_counts[token_address]
                 
                 if is_secure:
+                    # Add verification timestamp
+                    token["security_verification_timestamp"] = int(time.time())
+                    token["security_verification_datetime"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
                     passed_tokens.append(token)
                     self.stats["passed_tokens"] += 1
                     logger.info(f"Token {token_address} passed security verification with score {security_data.get('security_score', 0)}")

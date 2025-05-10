@@ -135,7 +135,8 @@ def filter_tokens(
     min_volume: int = 1,          # Minimal volume requirement for testing
     min_liquidity: int = 1000,    # Lowered liquidity requirement for testing
     max_age_hours: int = 48,      # 48 hours
-    exclude_test_tokens: bool = True  # Exclude any test tokens
+    exclude_test_tokens: bool = True,  # Exclude any test tokens
+    add_timestamps: bool = True   # Add verification timestamps to track recency
 ) -> List[Dict[str, Any]]:
     """
     Filter tokens based on specified criteria.
@@ -249,8 +250,11 @@ def filter_tokens(
             token["rejection_reason"] = rejection_reason
         else:
             filter_stats["passed_tokens"] += 1
-            passed_tokens.append(token)
+            # Add verification timestamp
             token["filter_status"] = "passed"
+            token["filter_timestamp"] = int(time.time())
+            token["filter_datetime"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+            passed_tokens.append(token)
         
         # Track performance for this token
         token_elapsed = time.time() - token_start_time
