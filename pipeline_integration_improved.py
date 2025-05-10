@@ -23,11 +23,12 @@ logger = logging.getLogger(__name__)
 # Create data directory if needed
 os.makedirs("data", exist_ok=True)
 
-# Import order is important - JupiterTokenDiscovery has async def
+# Import order is important
 try:
     from jupiter_discovery import JupiterTokenDiscovery
-except ImportError:
-    logger.error("Jupiter discovery module missing - cannot proceed")
+    from dexscreener_discovery import DexScreenerDiscovery
+except ImportError as e:
+    logger.error(f"Discovery module missing: {e}")
     raise
 
 
@@ -45,6 +46,7 @@ class PipelineIntegrator:
     def __init__(self):
         """Initialize the integrator with discovery modules"""
         self.jupiter_discovery = JupiterTokenDiscovery()
+        self.dexscreener_discovery = DexScreenerDiscovery()
         self.known_addresses = set()
         self.load_known_addresses()
         
@@ -76,17 +78,43 @@ class PipelineIntegrator:
         Returns:
             Combined list of discovered tokens
         """
+        # Create and run tasks in parallel
+        tasks = []
+
         # Execute Jupiter discovery
-        jupiter_task = asyncio.create_task(
-            self.jupiter_discovery.discover_new_tokens()
-        )
+        try:
+            jupiter_task = asyncio.create_task(
+                self.jupiter_discovery.discover_new_tokens()
+            )
+            tasks.append(jupiter_task)
+        except Exception as e:
+            logger.error(f"Error starting Jupiter discovery: {e}")
+
+        # Execute DexScreener discovery
+        try:
+            search_terms = ["meme", "pepe", "doge", "ai", "sol", "tweet", "inu", "cat"]
+            dexscreener_task = asyncio.create_task(
+                self.dexscreener_discovery.get_tokens_parallel(search_terms=search_terms, chain="solana")
+            )
+            tasks.append(dexscreener_task)
+        except Exception as e:
+            logger.error(f"Error starting DexScreener discovery: {e}")
         
-        # Wait for Jupiter to complete (or add more sources here)
-        jupiter_tokens = await jupiter_task
-        logger.info(f"Jupiter found {len(jupiter_tokens)} tokens")
+        # Wait for all tasks to complete
+        all_tokens = []
+        for task in tasks:
+            try:
+                tokens = await task
+                all_tokens.extend(tokens)
+                if task == jupiter_task:
+                    logger.info(f"Jupiter found {len(tokens)} tokens")
+                elif task == dexscreener_task:
+                    logger.info(f"DexScreener found {len(tokens)} tokens")
+            except Exception as e:
+                logger.error(f"Error in discovery task: {e}")
         
         # Combine and deduplicate results
-        return self.deduplicate_tokens(jupiter_tokens)
+        return self.deduplicate_tokens(all_tokens)
     
     def deduplicate_tokens(
         self, jupiter_tokens: List[Dict[str, Any]]
