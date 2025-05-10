@@ -1,7 +1,7 @@
 {
-  "jupiter": "degraded",
-  "birdeye": "degraded",
-  "dexscreener": "degraded",
+  "jupiter": "healthy",
+  "birdeye": "unknown",
+  "dexscreener": "unknown",
   "solscan": "unknown",
   "helius": "unknown"
 }

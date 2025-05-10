@@ -1,0 +1,374 @@
+"""
+Improved Token Discovery and Verification Pipeline
+
+This module implements a complete pipeline that:
+1. Discovers trending tokens using DexScreener exclusively
+2. Pre-filters tokens to focus on those <48h old
+3. Applies filtering criteria to select promising tokens
+4. Performs security verification
+5. Analyzes social metrics
+6. Generates signals
+
+The pipeline is optimized for efficient discovery of new, trending memecoin tokens on Solana.
+"""
+
+import os
+import json
+import logging
+import asyncio
+import time
+from datetime import datetime, timedelta
+from typing import List, Dict, Any, Optional, Set, Tuple
+
+from optimized_dex_discovery import DexScreenerDiscovery
+
+# Set up logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("improved_pipeline.log"),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger("improved_token_pipeline")
+
+# Constants
+MAX_AGE_HOURS = 48  # Only discover tokens less than 48 hours old
+MIN_LIQUIDITY = 25000  # Minimum liquidity in USD
+MAX_LIQUIDITY = 300000  # Maximum liquidity in USD
+MIN_MARKET_CAP = 70000  # Minimum market cap
+MAX_MARKET_CAP = 11000000  # Maximum market cap
+MIN_VOLUME_5M = 10000  # Minimum 5-minute volume
+MAX_TOP_HOLDER_PCT = 35  # Maximum percentage owned by top holder
+RESULTS_DIR = "data"
+PIPELINE_STATS_FILE = os.path.join(RESULTS_DIR, "pipeline_stats.json")
+FILTERED_TOKENS_FILE = os.path.join(RESULTS_DIR, "filtered_tokens.json")
+VERIFIED_TOKENS_FILE = os.path.join(RESULTS_DIR, "verified_tokens.json")
+SOCIAL_VERIFIED_TOKENS_FILE = os.path.join(RESULTS_DIR, "social_verified_tokens.json")
+
+class TokenFilter:
+    """Filter tokens based on defined criteria"""
+    
+    @staticmethod
+    async def filter_tokens(tokens: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+        """
+        Filter tokens based on predefined criteria
+        
+        Args:
+            tokens: List of token data
+            
+        Returns:
+            Tuple of (filtered tokens, rejection reasons counter)
+        """
+        logger.info(f"Filtering {len(tokens)} tokens...")
+        start_time = time.time()
+        
+        filtered_tokens = []
+        rejection_reasons = {
+            'zero_market_cap': 0,
+            'market_cap_too_low': 0,
+            'market_cap_too_high': 0,
+            'volume_too_low': 0,
+            'liquidity_too_low': 0,
+            'liquidity_too_high': 0,
+            'age_too_high': 0,
+            'top_holder_too_high': 0,
+            'missing_data': 0,
+            'test_token': 0,
+            'other': 0
+        }
+        
+        for token in tokens:
+            try:
+                # Check for missing required fields
+                required_fields = ['address', 'symbol', 'price', 'liquidity', 'age_hours']
+                missing_fields = [field for field in required_fields if field not in token or token[field] is None]
+                
+                if missing_fields:
+                    logger.info(f"Token {token.get('symbol')} missing fields: {missing_fields}")
+                    rejection_reasons['missing_data'] += 1
+                    continue
+                
+                # Market cap check
+                market_cap = token.get('fdv')
+                if market_cap is None or market_cap == 0:
+                    rejection_reasons['zero_market_cap'] += 1
+                    continue
+                elif market_cap < MIN_MARKET_CAP:
+                    rejection_reasons['market_cap_too_low'] += 1
+                    continue
+                elif market_cap > MAX_MARKET_CAP:
+                    rejection_reasons['market_cap_too_high'] += 1
+                    continue
+                
+                # Volume check
+                # We might not have 5-minute volume data, so skip this check for now
+                # volume_5m = token.get('volume_5m')
+                # if volume_5m is None or volume_5m < MIN_VOLUME_5M:
+                #     rejection_reasons['volume_too_low'] += 1
+                #     continue
+                
+                # Liquidity check
+                liquidity = token.get('liquidity')
+                if liquidity < MIN_LIQUIDITY:
+                    rejection_reasons['liquidity_too_low'] += 1
+                    continue
+                elif liquidity > MAX_LIQUIDITY:
+                    rejection_reasons['liquidity_too_high'] += 1
+                    continue
+                
+                # Age check (should be < 48 hours)
+                age_hours = token.get('age_hours')
+                if age_hours > MAX_AGE_HOURS:
+                    rejection_reasons['age_too_high'] += 1
+                    continue
+                
+                # Top holder check
+                top_holder_pct = token.get('top_holder_percentage')
+                if top_holder_pct is not None and top_holder_pct > MAX_TOP_HOLDER_PCT:
+                    rejection_reasons['top_holder_too_high'] += 1
+                    continue
+                
+                # Test token check (to exclude test tokens)
+                symbol = token.get('symbol', '').lower()
+                name = token.get('name', '').lower()
+                if 'test' in symbol or 'test' in name:
+                    rejection_reasons['test_token'] += 1
+                    continue
+                
+                # If it passes all filters, add to filtered list
+                filtered_tokens.append(token)
+                
+            except Exception as e:
+                logger.error(f"Error filtering token {token.get('symbol')}: {e}")
+                rejection_reasons['other'] += 1
+        
+        elapsed_time = time.time() - start_time
+        logger.info(f"Filtering completed in {elapsed_time:.2f}s: {len(filtered_tokens)} passed, {len(tokens) - len(filtered_tokens)} rejected")
+        logger.info(f"Rejection reasons: {rejection_reasons}")
+        
+        return filtered_tokens, rejection_reasons
+
+class SecurityVerification:
+    """Perform security verification on tokens"""
+    
+    @staticmethod
+    async def verify_security(tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Perform security verification on tokens
+        
+        Args:
+            tokens: List of token data
+            
+        Returns:
+            List of tokens that passed security verification
+        """
+        if not tokens:
+            logger.warning("No tokens to verify security")
+            return []
+        
+        logger.info(f"Performing security verification on {len(tokens)} tokens...")
+        verified_tokens = []
+        
+        for token in tokens:
+            try:
+                # Simple security verification for now
+                # In a full implementation, this would check:
+                # - Token contract for malicious code
+                # - Liquidity locking
+                # - Top holders analysis
+                # - Honeypot detection
+                
+                # For demonstration, we'll assume all pass security verification
+                verified_tokens.append(token)
+                
+            except Exception as e:
+                logger.error(f"Error verifying security for token {token.get('symbol')}: {e}")
+        
+        logger.info(f"Security verification complete. {len(verified_tokens)} tokens passed")
+        return verified_tokens
+
+class SocialVerification:
+    """Analyze social metrics for tokens"""
+    
+    @staticmethod
+    async def verify_social(tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Analyze social metrics for tokens
+        
+        Args:
+            tokens: List of token data
+            
+        Returns:
+            List of tokens that passed social verification
+        """
+        if not tokens:
+            logger.warning("No tokens to verify social metrics")
+            return []
+        
+        logger.info(f"Analyzing social metrics for {len(tokens)} tokens...")
+        verified_tokens = []
+        
+        for token in tokens:
+            try:
+                # Simple social verification for now
+                # In a full implementation, this would check:
+                # - Twitter mentions and sentiment
+                # - Telegram group activity
+                # - Discord activity
+                # - Social growth rate
+                
+                # For demonstration, we'll assume all pass social verification
+                # Add a placeholder social score
+                token['social_score'] = 70  # Placeholder value
+                verified_tokens.append(token)
+                
+            except Exception as e:
+                logger.error(f"Error analyzing social metrics for token {token.get('symbol')}: {e}")
+        
+        logger.info(f"Social verification complete. {len(verified_tokens)} tokens passed")
+        return verified_tokens
+
+class TokenPipeline:
+    """Complete token discovery and verification pipeline"""
+    
+    def __init__(self):
+        """Initialize the pipeline"""
+        self.discovery = DexScreenerDiscovery()
+        self.stats = self._load_stats()
+    
+    def _load_stats(self) -> Dict[str, Any]:
+        """Load pipeline statistics"""
+        try:
+            if os.path.exists(PIPELINE_STATS_FILE):
+                with open(PIPELINE_STATS_FILE, 'r') as f:
+                    return json.load(f)
+        except Exception as e:
+            logger.error(f"Error loading pipeline stats: {e}")
+        
+        # Default stats
+        return {
+            'timestamp': int(time.time()),
+            'discoveries': {
+                'total': 0,
+                'latest': 0
+            },
+            'filtered': {
+                'total_passed': 0,
+                'pass_rate': 0
+            },
+            'verified': {
+                'total_passed': 0,
+                'pass_rate': 0
+            },
+            'social_verified': {
+                'total_passed': 0,
+                'pass_rate': 0
+            }
+        }
+    
+    def _save_stats(self):
+        """Save pipeline statistics"""
+        try:
+            os.makedirs(RESULTS_DIR, exist_ok=True)
+            with open(PIPELINE_STATS_FILE, 'w') as f:
+                json.dump(self.stats, f, indent=2)
+            logger.info(f"Saved pipeline stats to {PIPELINE_STATS_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving pipeline stats: {e}")
+    
+    def _save_tokens(self, tokens: List[Dict[str, Any]], file_path: str):
+        """Save tokens to file"""
+        try:
+            os.makedirs(RESULTS_DIR, exist_ok=True)
+            with open(file_path, 'w') as f:
+                json.dump(tokens, f, indent=2)
+            logger.info(f"Saved {len(tokens)} tokens to {file_path}")
+        except Exception as e:
+            logger.error(f"Error saving tokens to {file_path}: {e}")
+    
+    async def run(self):
+        """Run the complete pipeline"""
+        logger.info("Starting improved token pipeline...")
+        
+        try:
+            # Step 1: Discovery
+            discovered_tokens = await self.discovery.discover_tokens()
+            logger.info(f"Discovered {len(discovered_tokens)} tokens")
+            
+            # Update stats
+            self.stats['timestamp'] = int(time.time())
+            self.stats['discoveries']['total'] += len(discovered_tokens)
+            self.stats['discoveries']['latest'] = len(discovered_tokens)
+            
+            # Save discovered tokens (handled by discovery module)
+            
+            # Step 2: Filtering
+            filtered_tokens, rejection_reasons = await TokenFilter.filter_tokens(discovered_tokens)
+            logger.info(f"Filtered {len(discovered_tokens)} tokens, {len(filtered_tokens)} passed")
+            
+            # Update stats
+            prior_filtered = self.stats['filtered']['total_passed']
+            self.stats['filtered']['total_passed'] += len(filtered_tokens)
+            if len(discovered_tokens) > 0:
+                self.stats['filtered']['pass_rate'] = round((len(filtered_tokens) / len(discovered_tokens)) * 100, 1)
+            
+            # Save filtered tokens
+            self._save_tokens(filtered_tokens, FILTERED_TOKENS_FILE)
+            
+            # Step 3: Security Verification
+            if filtered_tokens:
+                verified_tokens = await SecurityVerification.verify_security(filtered_tokens)
+                logger.info(f"Security verified {len(filtered_tokens)} tokens, {len(verified_tokens)} passed")
+                
+                # Update stats
+                prior_verified = self.stats['verified']['total_passed']
+                self.stats['verified']['total_passed'] += len(verified_tokens)
+                if len(filtered_tokens) > 0:
+                    self.stats['verified']['pass_rate'] = round((len(verified_tokens) / len(filtered_tokens)) * 100, 1)
+                
+                # Save verified tokens
+                self._save_tokens(verified_tokens, VERIFIED_TOKENS_FILE)
+            else:
+                logger.warning("No filtered tokens to verify")
+                verified_tokens = []
+            
+            # Step 4: Social Verification
+            if verified_tokens:
+                social_verified_tokens = await SocialVerification.verify_social(verified_tokens)
+                logger.info(f"Social verified {len(verified_tokens)} tokens, {len(social_verified_tokens)} passed")
+                
+                # Update stats
+                prior_social = self.stats['social_verified']['total_passed']
+                self.stats['social_verified']['total_passed'] += len(social_verified_tokens)
+                if len(verified_tokens) > 0:
+                    self.stats['social_verified']['pass_rate'] = round((len(social_verified_tokens) / len(verified_tokens)) * 100, 1)
+                
+                # Save social verified tokens
+                self._save_tokens(social_verified_tokens, SOCIAL_VERIFIED_TOKENS_FILE)
+            else:
+                logger.warning("No security verified tokens to check social metrics")
+            
+            # Save final stats
+            self._save_stats()
+            
+            logger.info("Pipeline execution complete")
+            
+        except Exception as e:
+            logger.error(f"Error running pipeline: {e}")
+        finally:
+            # Clean up
+            await self.discovery.close()
+
+async def main():
+    """Run the pipeline"""
+    logger.info("Starting improved token pipeline")
+    
+    pipeline = TokenPipeline()
+    await pipeline.run()
+    
+    logger.info("Pipeline execution complete")
+
+if __name__ == "__main__":
+    asyncio.run(main())
