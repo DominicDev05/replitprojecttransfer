@@ -220,7 +220,7 @@ class TrendDiscovery:
         async with aiohttp.ClientSession() as session:
             for retry in range(MAX_RETRIES):
                 try:
-                    async with session.get(url, timeout=10) as response:
+                    async with session.get(url, timeout=aiohttp.ClientTimeout(total=10)) as response:
                         if response.status == 200:
                             data = await response.json()
                             
@@ -289,11 +289,12 @@ class DexScreenerDiscovery:
         """Initialize the discovery module"""
         self.session = None
         self.trend_discovery = TrendDiscovery()
+        self.timeout = aiohttp.ClientTimeout(total=10)
     
     async def ensure_session(self):
         """Ensure aiohttp session exists"""
         if self.session is None or self.session.closed:
-            self.session = aiohttp.ClientSession()
+            self.session = aiohttp.ClientSession(timeout=self.timeout)
     
     async def close(self):
         """Close the session"""
@@ -380,8 +381,12 @@ class DexScreenerDiscovery:
                     logger.error(f"Search failed for term '{term}': {str(result)}")
                     continue
                 
-                # Extract tokens from pairs
-                tokens = self.extract_tokens_from_pairs(result, term)
+                # Extract tokens from pairs (ensure result is a list)
+                if isinstance(result, list):
+                    tokens = self.extract_tokens_from_pairs(result, term)
+                else:
+                    logger.warning(f"Unexpected result type for term '{term}': {type(result)}")
+                    continue
                 
                 # Add unique tokens to the list
                 for token in tokens:
@@ -416,7 +421,7 @@ class DexScreenerDiscovery:
         for retry in range(MAX_RETRIES):
             start_time = time.time()
             try:
-                async with self.session.get(url, timeout=10) as response:
+                async with self.session.get(url) as response:
                     # Log rate limit headers if present
                     rate_limit_remaining = response.headers.get('x-ratelimit-remaining', 'unknown')
                     rate_limit_reset = response.headers.get('x-ratelimit-reset', 'unknown')

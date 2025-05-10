@@ -102,11 +102,11 @@ def start_pipeline():
         if os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true":
             logger.warning("Token registry reset requested via environment variable")
         
-        # Start the pipeline with our enhanced unified pipeline implementation
-        logger.info("Starting enhanced unified pipeline process...")
+        # Start the pipeline with our new DexScreener-focused implementation
+        logger.info("Starting optimized DexScreener discovery pipeline...")
         pipeline_process = subprocess.Popen(
-            ["python", "unified_discovery_enhanced.py"],  # Use our enhanced pipeline
-            stdout=open("enhanced_pipeline.log", "a"),
+            ["python", "improved_token_pipeline.py"],  # Use the new DexScreener-only pipeline
+            stdout=open("optimized_pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
         
