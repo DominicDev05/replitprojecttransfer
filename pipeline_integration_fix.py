@@ -15,7 +15,7 @@ import time
 import json
 import asyncio
 import logging
-from typing import Dict, List, Any, Optional, Set
+from typing import Dict, List, Any, Optional, Set, Union
 from pathlib import Path
 import sqlite3
 from datetime import datetime, timedelta
@@ -49,17 +49,19 @@ class TokenRegistry:
     Persistent token registry using SQLite for efficient duplicate detection
     """
     
-    def __init__(self, db_path=DB_PATH):
+    def __init__(self, db_path=DB_PATH, reset_cache=False):
         """
         Initialize token registry
         
         Args:
             db_path: Path to SQLite database
+            reset_cache: Whether to reset the cache for testing
         """
         self.db_path = db_path
         self.conn = None
         self.memory_cache = set()  # Fast in-memory cache
         self.max_memory_cache = 10000
+        self.reset_cache = reset_cache
         
         # Initialize database
         self._init_db()
@@ -73,6 +75,12 @@ class TokenRegistry:
             # Connect to database
             self.conn = sqlite3.connect(self.db_path)
             cursor = self.conn.cursor()
+            
+            # If reset requested, drop the tokens table
+            if self.reset_cache:
+                logger.warning("Resetting token registry as requested")
+                cursor.execute("DROP TABLE IF EXISTS tokens")
+                self.conn.commit()
             
             # Create tokens table if not exists
             cursor.execute("""
@@ -92,8 +100,9 @@ class TokenRegistry:
             # Commit changes
             self.conn.commit()
             
-            # Preload recent tokens to memory cache
-            self._preload_cache()
+            # Preload recent tokens to memory cache if not resetting
+            if not self.reset_cache:
+                self._preload_cache()
             
             logger.info(f"Initialized token registry at {self.db_path}")
             
@@ -236,7 +245,7 @@ class TokenRegistry:
             logger.error(f"Error cleaning up registry: {e}")
             return 0
     
-    def count(self) -> Dict[str, int]:
+    def count(self) -> Dict[str, Union[int, Dict[str, int]]]:
         """
         Get token counts
         
