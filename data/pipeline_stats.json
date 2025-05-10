@@ -14,22 +14,22 @@
     },
     "jupiter": {
       "success": 0,
-      "failure": 8
+      "failure": 9
     },
     "solscan": {
       "success": 1,
       "failure": 8
     }
   },
-  "run_count": 25,
+  "run_count": 26,
   "start_time": 1745026794.921819,
-  "last_updated": 1746910734.1937735,
-  "uptime_seconds": 1883939.2719550133,
+  "last_updated": 1746910835.789361,
+  "uptime_seconds": 1884040.8675425053,
   "discoveries": {
     "total": 98,
     "latest": 0
   },
-  "timestamp": 1746910734,
+  "timestamp": 1746910835,
   "filtered": {
     "total_passed": 0,
     "pass_rate": 0
