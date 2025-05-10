@@ -27,16 +27,30 @@ logger = logging.getLogger("dynamic_search_terms")
 # Constants
 CACHE_DIR = "data"
 TERMS_CACHE_FILE = os.path.join(CACHE_DIR, "trending_terms.json")
-REFRESH_INTERVAL = 12 * 3600  # 12 hours in seconds
+REFRESH_INTERVAL = 6 * 3600  # Reduced to 6 hours to catch trends faster
 DEFAULT_TERMS = [
     # Base search terms
-    "sol", "solana", "meme", "degen", "pepe", "dog", "cat", "ai", "gpt", "moon",
-    # Recent trends
-    "solmail", "lbf", "dwm", "leg", "fra", "vs", "ceiling",
-    # Prefixes
-    "sol", "baby", "king", "queen", "mr", "mrs", "mini",
-    # Suffixes
-    "inu", "coin", "dao", "ai", "token", "chain", "base", "eth", "sol"
+    "sol", "solana", "meme", "degen", "pepe", "dog", "cat", "ai", "gpt", "moon", 
+    
+    # Recent trending tokens on Solana (updated for May 2025)
+    "solmail", "lbf", "dwm", "leg", "fra", "vs", "ceiling", "chad", "wagmi", "based", 
+    "doge", "elon", "neo", "punk", "buddy", "fluffy", "cyber", "pixel", "bonk", "saga",
+    "turbo", "hyper", "mega", "super", "ultra", "magic", "power", "alpha",
+    
+    # Prefixes that often appear in successful tokens
+    "sol", "baby", "king", "queen", "mr", "mrs", "mini", "meta", "crypto", "digital",
+    "royal", "rich", "money", "cash", "gold", "wealth", "lucky", "fortune", "mega",
+    
+    # Suffixes common in successful tokens
+    "inu", "coin", "dao", "ai", "token", "chain", "base", "eth", "sol", "verse",
+    "world", "land", "zone", "space", "moon", "star", "rocket", "orbit", "mars"
+]
+
+# Additional quality-focused terms (tokens with these in name often have better metrics)
+QUALITY_FOCUSED_TERMS = [
+    "launch", "new", "just", "trending", "viral", "hot", "gem", "hidden", "undervalued",
+    "next", "potential", "community", "early", "low", "cap", "micro", "pump", "moon", "x10",
+    "x100", "million", "billion", "safu", "safe", "secure", "verified", "audited", "locked"
 ]
 
 # Ensure cache directory exists
@@ -226,12 +240,13 @@ class DynamicSearchTerms:
             # Ensure we have terms even if update fails
             self.cached_terms = DEFAULT_TERMS
     
-    def get_search_terms(self, max_terms: int = 50) -> List[str]:
+    def get_search_terms(self, max_terms: int = 50, include_quality: bool = True) -> List[str]:
         """
         Get search terms to use for token discovery
         
         Args:
             max_terms: Maximum number of terms to return
+            include_quality: Whether to include quality-focused terms
             
         Returns:
             List of search terms
@@ -239,12 +254,28 @@ class DynamicSearchTerms:
         # Ensure we have terms
         if not self.cached_terms:
             self.cached_terms = DEFAULT_TERMS
+            
+        # Combine with quality terms if requested
+        terms = list(self.cached_terms)  # Make a copy to avoid modifying the cached list
+        
+        if include_quality:
+            # Calculate how many quality terms to include (up to 30% of max_terms)
+            quality_count = min(len(QUALITY_FOCUSED_TERMS), max(3, int(max_terms * 0.3)))
+            
+            # Include some quality-focused terms
+            terms = terms[:int(max_terms * 0.7)]  # Leave room for quality terms
+            terms.extend(QUALITY_FOCUSED_TERMS[:quality_count])
+            
+            # Make sure terms are unique
+            terms = list(dict.fromkeys(terms))
+            
+            logger.info(f"Added {quality_count} quality-focused terms to search terms")
         
         # Return a subset of terms if requested
-        if max_terms and max_terms < len(self.cached_terms):
-            return self.cached_terms[:max_terms]
+        if max_terms and max_terms < len(terms):
+            return terms[:max_terms]
             
-        return self.cached_terms
+        return terms
 
 async def main():
     """Test the dynamic search terms generator"""

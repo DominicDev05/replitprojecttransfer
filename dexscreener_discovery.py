@@ -35,10 +35,12 @@ DEXSCREENER_SEARCH_URL = f"{DEXSCREENER_BASE_URL}/search"
 DEXSCREENER_PAIRS_URL = f"{DEXSCREENER_BASE_URL}/pairs/solana"
 CACHE_DIR = "token_cache"
 DEXSCREENER_CACHE_FILE = os.path.join(CACHE_DIR, "dexscreener_tokens.json")
-MAX_PARALLEL_SEARCHES = 8  # Reduced parallel searches to stay under rate limits
-MIN_VOLUME_USD = 25000  # Minimum 24h volume in USD
-MIN_LIQUIDITY_USD = 5000  # Minimum liquidity in USD
-RATE_LIMIT_DELAY = 2.0  # Increased delay between API calls in seconds to avoid rate limits
+MAX_PARALLEL_SEARCHES = 12  # Increased to find more quality tokens
+MIN_VOLUME_USD = 7500   # Adjusted lower to catch more tokens that could pass our filter
+MIN_LIQUIDITY_USD = 1500  # Adjusted lower to catch more early tokens
+MAX_MARKET_CAP = 12000000  # Maximum market cap to avoid missing tokens that are too large
+RATE_LIMIT_DELAY = 1.5  # Slightly reduced delay for efficiency while staying under rate limits
+TRENDING_BOOST = True  # Prioritize trending tokens
 
 # Ensure cache directory exists
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -155,6 +157,9 @@ class DexScreenerDiscovery:
         pairs = await self.search_tokens(search_term)
         tokens = []
         
+        # First pass: Extract all tokens and calculate their quality score
+        quality_scored_tokens = []
+        
         for pair in pairs:
             try:
                 # Extract token data
@@ -172,6 +177,49 @@ class DexScreenerDiscovery:
                 volume_24h = float(pair.get("volume", {}).get("h24", 0))
                 liquidity_usd = float(pair.get("liquidity", {}).get("usd", 0))
                 fdv = float(pair.get("fdv", 0))
+                price_change_24h = float(pair.get("priceChange", {}).get("h24", 0))
+                
+                # Check if market cap is within our filter range (70k-11m)
+                market_cap_in_range = 70000 <= fdv <= 11000000
+                
+                # Check if token is new by trying to extract creation date from pair data
+                pair_created_at = pair.get("pairCreatedAt", 0)
+                age_hours = 0
+                if pair_created_at > 0:
+                    # Calculate age in hours
+                    age_hours = (time.time() - (pair_created_at / 1000)) / 3600
+                    is_new = age_hours <= 48  # 48 hours is our filter criteria
+                else:
+                    is_new = False  # If we can't determine age, assume not new
+                
+                # Calculate a quality score for prioritization
+                # Tokens that are more likely to pass our filters get higher scores
+                quality_score = 0
+                
+                # Market cap score - higher for tokens in our target range
+                if market_cap_in_range:
+                    quality_score += 40
+                elif fdv > 0 and fdv < 70000:
+                    # Small market cap, may still be worth checking
+                    quality_score += 15
+                elif fdv > 11000000 and fdv < 15000000:
+                    # Slightly above our range, may still be worth checking
+                    quality_score += 10
+                
+                # Pair age score - newer tokens get higher scores
+                if is_new:
+                    quality_score += 30
+                
+                # Volume and liquidity score
+                if volume_24h > 10000:
+                    quality_score += 15
+                
+                if liquidity_usd > 25000:
+                    quality_score += 15
+                
+                # Trending tokens bonus (based on recent price movement)
+                if TRENDING_BOOST and abs(price_change_24h) > 5:
+                    quality_score += 10
                 
                 # Create token data
                 token_data = {
@@ -182,16 +230,25 @@ class DexScreenerDiscovery:
                     "volume_24h": volume_24h,
                     "market_cap": fdv,
                     "liquidity": liquidity_usd,
-                    "created_at": None  # DexScreener doesn't provide creation date
+                    "created_at": pair_created_at if pair_created_at > 0 else None,
+                    "age_hours": age_hours if pair_created_at > 0 else None,
+                    "price_change_24h": price_change_24h,
+                    "quality_score": quality_score
                 }
                 
-                # Log discovery
-                logger.info(f"Discovered token: {token_name} ({token_symbol}) at {token_address}")
-                logger.info(f"  Price: ${price_usd}, 24h Volume: ${volume_24h}")
-                
-                tokens.append(token_data)
+                quality_scored_tokens.append(token_data)
             except Exception as e:
-                logger.error(f"Error processing token pair: {e}")
+                logger.error(f"Error processing token pair: {str(e)}")
+        
+        # Sort tokens by quality score and take the top ones
+        quality_scored_tokens.sort(key=lambda x: x.get("quality_score", 0), reverse=True)
+        
+        # Take tokens with best quality scores
+        for token in quality_scored_tokens[:10]:  # Limit to top 10 per search term
+            # Log discovery with quality score
+            logger.info(f"Discovered token: {token['name']} ({token['symbol']}) at {token['mint']}")
+            logger.info(f"  Price: ${token['price']}, 24h Volume: ${token['volume_24h']}, Quality Score: {token['quality_score']}")
+            tokens.append(token)
         
         return tokens
     
@@ -230,18 +287,29 @@ class DexScreenerDiscovery:
             # Process results
             for result in results:
                 if isinstance(result, Exception):
-                    logger.error(f"Search failed: {result}")
+                    logger.error(f"Search failed: {str(result)}")
+                    continue
+                
+                if not isinstance(result, list):
+                    logger.warning(f"Unexpected result type: {type(result)}")
                     continue
                 
                 # Add unique tokens to the list
                 for token in result:
-                    if "mint" in token and token["mint"] not in seen_addresses:
-                        all_tokens.append(token)
-                        seen_addresses.add(token["mint"])
+                    try:
+                        if "mint" in token and token["mint"] not in seen_addresses:
+                            all_tokens.append(token)
+                            seen_addresses.add(token["mint"])
+                    except Exception as e:
+                        logger.error(f"Error processing token: {str(e)}")
             
             # Add a delay between batches to prevent rate limiting
             if i + batch_size < len(search_terms):
                 await asyncio.sleep(RATE_LIMIT_DELAY)
+        
+        # Sort tokens by quality score to prioritize better matches
+        if all_tokens:
+            all_tokens.sort(key=lambda x: x.get("quality_score", 0), reverse=True)
         
         logger.info(f"Parallel discovery complete. Found {len(all_tokens)} tokens")
         
