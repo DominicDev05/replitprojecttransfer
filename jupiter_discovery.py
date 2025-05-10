@@ -38,17 +38,18 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Constants
-JUPITER_API_BASE = "https://api.jup.ag"
-# Primary endpoints
-JUPITER_TOKENS_ENDPOINT = f"{JUPITER_API_BASE}/api/v3/tokens"  # Original endpoint
+# Updated Jupiter API endpoints based on latest API and testing (May 2025)
+# Primary endpoint - most reliable based on testing
+JUPITER_TOKENS_ENDPOINT = "https://token.jup.ag/all"  # Primary endpoint (confirmed working)
 # Alternative endpoints to try if primary fails
 JUPITER_ALT_ENDPOINTS = [
-    f"{JUPITER_API_BASE}/api/v4/tokens",          # Try v4 if v3 fails
-    f"{JUPITER_API_BASE}/v4/token/list",          # Price API endpoint
-    "https://token.jup.ag/all",                   # Jupiter Token List endpoint
-    "https://cache.jup.ag/tokens"                 # Jupiter Cache endpoint
+    "https://cache.jup.ag/tokens",                # Reliable alternate endpoint (confirmed working)
+    "https://quote-api.jup.ag/v6/tokens",         # Quote API token endpoint (untested)
+    "https://station.jup.ag/api/tokens",          # Station API endpoint (404 in testing)
+    "https://price.jup.ag/v4/tokens"              # Price API endpoint (connection failed in testing)
 ]
-JUPITER_INDEXED_ENDPOINT = f"{JUPITER_API_BASE}/api/tokens"
+# Indexed endpoints not currently working, use same token endpoint
+JUPITER_INDEXED_ENDPOINT = "https://token.jup.ag/all"
 TOKEN_CACHE_DIR = "data"
 TOKEN_CACHE_FILE = os.path.join(TOKEN_CACHE_DIR, "jupiter_token_cache.json")
 MAX_AGE_HOURS = 48  # Only process tokens newer than this

@@ -43,11 +43,33 @@ DEXSCREENER_SEARCH_URL = f"{DEXSCREENER_BASE_URL}/search"
 DEXSCREENER_PAIRS_URL = f"{DEXSCREENER_BASE_URL}/pairs/solana"
 CACHE_DIR = "token_cache"
 DEXSCREENER_CACHE_FILE = os.path.join(CACHE_DIR, "dexscreener_tokens.json")
-MAX_PARALLEL_SEARCHES = 12  # Increased to find more quality tokens
-MIN_VOLUME_USD = 7500   # Adjusted lower to catch more tokens that could pass our filter
-MIN_LIQUIDITY_USD = 1500  # Adjusted lower to catch more early tokens
-MAX_MARKET_CAP = 12000000  # Maximum market cap to avoid missing tokens that are too large
-RATE_LIMIT_DELAY = 1.5  # Slightly reduced delay for efficiency while staying under rate limits
+
+# Enhanced rate limiting strategy
+MAX_PARALLEL_SEARCHES = 8    # Reduced to stay under rate limits
+MAX_REQUESTS_PER_MINUTE = 30  # DexScreener API has ~60/min limit, stay well under
+RATE_LIMIT_DELAY = 60.0 / MAX_REQUESTS_PER_MINUTE  # 2.0 seconds between requests
+MAX_RETRIES = 3              # Maximum number of retries for failed requests
+RETRY_BASE_DELAY = 3         # Base delay for exponential backoff (seconds)
+JITTER_MAX = 1.0             # Maximum random jitter to add to backoff (seconds)
+
+# Token discovery parameters
+MIN_VOLUME_USD = 7500        # Minimum 24h volume in USD
+MIN_LIQUIDITY_USD = 1500     # Minimum liquidity in USD
+MAX_MARKET_CAP = 12000000    # Maximum market cap to avoid missing tokens that are too large
+
+# Define a function for exponential backoff with jitter
+def get_backoff_time(retry_count):
+    """
+    Calculate backoff time with exponential delay and random jitter
+    
+    Args:
+        retry_count: Current retry attempt
+        
+    Returns:
+        Delay in seconds before next retry
+    """
+    # Exponential backoff: 2^retry * base_delay + random jitter
+    return min(60, (2 ** retry_count) * RETRY_BASE_DELAY + random.uniform(0, JITTER_MAX))
 TRENDING_BOOST = True  # Prioritize trending tokens
 
 # Ensure cache directory exists

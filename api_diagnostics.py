@@ -51,7 +51,7 @@ class ApiDiagnostics:
         api_name: str, 
         url: str, 
         method: str = "GET", 
-        headers: Optional[Dict[str, str]] = None,
+        headers: Optional[Any] = None,  # Accept any header type (aiohttp uses CIMultiDict)
         params: Optional[Dict[str, Any]] = None,
         data: Optional[Any] = None
     ):
@@ -99,7 +99,7 @@ class ApiDiagnostics:
         api_name: str,
         url: str,
         status_code: int,
-        response_headers: Dict[str, str],
+        response_headers: Any,  # Accept any header type (aiohttp uses CIMultiDictProxy)
         response_body: Any,
         elapsed_time: float
     ):
