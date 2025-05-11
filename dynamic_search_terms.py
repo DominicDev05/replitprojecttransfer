@@ -27,7 +27,7 @@ logger = logging.getLogger("dynamic_search_terms")
 # Constants
 CACHE_DIR = "data"
 TERMS_CACHE_FILE = os.path.join(CACHE_DIR, "trending_terms.json")
-REFRESH_INTERVAL = 6 * 3600  # Reduced to 6 hours to catch trends faster
+REFRESH_INTERVAL = 1 * 3600  # Reduced to 1 hour to catch trends more frequently
 DEFAULT_TERMS = [
     # Base search terms
     "sol", "solana", "meme", "degen", "pepe", "dog", "cat", "ai", "gpt", "moon", 
