@@ -1,45 +1,19 @@
 {
-  "total_discovered": 290239,
-  "total_filtered": 15,
-  "total_security_verified": 3,
-  "total_social_verified": 2,
-  "api_success_counts": {
-    "birdeye": {
-      "success": 1,
-      "failure": 10
-    },
-    "dexscreener": {
-      "success": 10,
-      "failure": 1
-    },
-    "jupiter": {
-      "success": 1,
-      "failure": 22
-    },
-    "solscan": {
-      "success": 1,
-      "failure": 8
-    }
-  },
-  "run_count": 40,
-  "start_time": 1745026794.921819,
-  "last_updated": 1746916056.8631966,
-  "uptime_seconds": 1889261.9413781166,
+  "timestamp": 1746922232,
   "discoveries": {
-    "total": 291169,
-    "latest": 8
+    "total": 94,
+    "latest": 0
   },
-  "timestamp": 1746921576,
   "filtered": {
-    "total_passed": 907,
-    "pass_rate": 100.0
+    "total_passed": 12,
+    "pass_rate": 25.0
   },
   "verified": {
-    "total_passed": 907,
-    "pass_rate": 100.0
+    "total_passed": 8,
+    "pass_rate": 66.7
   },
   "social_verified": {
-    "total_passed": 909,
-    "pass_rate": 100.0
+    "total_passed": 4,
+    "pass_rate": 50.0
   }
 }

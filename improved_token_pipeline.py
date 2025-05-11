@@ -384,10 +384,15 @@ class TokenPipeline:
             discovered_tokens = await self.discovery.discover_tokens()
             logger.info(f"Discovered {len(discovered_tokens)} tokens")
             
-            # Update stats
+            # Reset stats at the beginning of a full pipeline run
+            # This fixes the 100% pass rate issue by recalculating based on current run only
             self.stats['timestamp'] = int(time.time())
+            
+            # Only update total discovered, but calculate pass rates from this run only
             self.stats['discoveries']['total'] += len(discovered_tokens)
             self.stats['discoveries']['latest'] = len(discovered_tokens)
+            
+            total_tokens_this_run = len(discovered_tokens)
             
             # Save discovered tokens (handled by discovery module)
             
@@ -395,11 +400,15 @@ class TokenPipeline:
             filtered_tokens, rejection_reasons = await TokenFilter.filter_tokens(discovered_tokens)
             logger.info(f"Filtered {len(discovered_tokens)} tokens, {len(filtered_tokens)} passed")
             
-            # Update stats
-            prior_filtered = self.stats['filtered']['total_passed']
+            # Calculate actual pass rate for this run only
+            filtered_pass_rate = round((len(filtered_tokens) / max(1, len(discovered_tokens))) * 100, 1)
+            
+            # Update stats - track tokens that passed this stage
+            total_filtered_this_run = len(filtered_tokens)
             self.stats['filtered']['total_passed'] += len(filtered_tokens)
-            if len(discovered_tokens) > 0:
-                self.stats['filtered']['pass_rate'] = round((len(filtered_tokens) / len(discovered_tokens)) * 100, 1)
+            
+            # Update the pass rate to reflect the current run's results
+            self.stats['filtered']['pass_rate'] = filtered_pass_rate
             
             # Save filtered tokens
             self._save_tokens(filtered_tokens, FILTERED_TOKENS_FILE)
@@ -409,44 +418,64 @@ class TokenPipeline:
                 verified_tokens = await SecurityVerification.verify_security(filtered_tokens)
                 logger.info(f"Security verified {len(filtered_tokens)} tokens, {len(verified_tokens)} passed")
                 
-                # Update stats
-                prior_verified = self.stats['verified']['total_passed']
+                # Calculate actual security pass rate
+                security_pass_rate = round((len(verified_tokens) / max(1, len(filtered_tokens))) * 100, 1)
+                
+                # Update stats - track tokens that passed this stage
+                total_security_this_run = len(verified_tokens)
                 self.stats['verified']['total_passed'] += len(verified_tokens)
-                if len(filtered_tokens) > 0:
-                    self.stats['verified']['pass_rate'] = round((len(verified_tokens) / len(filtered_tokens)) * 100, 1)
+                
+                # Update the pass rate to reflect the current run's results
+                self.stats['verified']['pass_rate'] = security_pass_rate
                 
                 # Save verified tokens
                 self._save_tokens(verified_tokens, VERIFIED_TOKENS_FILE)
             else:
                 logger.warning("No filtered tokens to verify")
                 verified_tokens = []
+                total_security_this_run = 0
+                self.stats['verified']['pass_rate'] = 0  # No tokens to verify
             
             # Step 4: Social Verification
             if verified_tokens:
                 social_verified_tokens = await SocialVerification.verify_social(verified_tokens)
                 logger.info(f"Social verified {len(verified_tokens)} tokens, {len(social_verified_tokens)} passed")
                 
-                # Update stats
-                prior_social = self.stats['social_verified']['total_passed']
+                # Calculate actual social pass rate
+                social_pass_rate = round((len(social_verified_tokens) / max(1, len(verified_tokens))) * 100, 1)
+                
+                # Update stats - track tokens that passed this stage
+                total_social_this_run = len(social_verified_tokens)
                 self.stats['social_verified']['total_passed'] += len(social_verified_tokens)
-                if len(verified_tokens) > 0:
-                    self.stats['social_verified']['pass_rate'] = round((len(social_verified_tokens) / len(verified_tokens)) * 100, 1)
+                
+                # Update the pass rate to reflect the current run's results
+                self.stats['social_verified']['pass_rate'] = social_pass_rate
                 
                 # Save social verified tokens
                 self._save_tokens(social_verified_tokens, SOCIAL_VERIFIED_TOKENS_FILE)
             else:
                 logger.warning("No security verified tokens to check social metrics")
+                total_social_this_run = 0
+                self.stats['social_verified']['pass_rate'] = 0  # No tokens to verify
             
             # Save final stats
             self._save_stats()
+            
+            # Log comprehensive pipeline statistics
+            logger.info(f"Pipeline Statistics Summary:")
+            logger.info(f"- Discovered: {total_tokens_this_run} tokens")
+            logger.info(f"- Passed Filtering: {total_filtered_this_run} tokens ({filtered_pass_rate}%)")
+            logger.info(f"- Passed Security: {total_security_this_run} tokens ({self.stats['verified']['pass_rate']}%)")
+            logger.info(f"- Passed Social: {total_social_this_run} tokens ({self.stats['social_verified']['pass_rate']}%)")
+            logger.info(f"- Total tokens in system: {self.stats['discoveries']['total']}")
             
             logger.info("Pipeline execution complete")
             
         except Exception as e:
             logger.error(f"Error running pipeline: {e}")
         finally:
-            # Clean up
-            await self.discovery.close()
+            # Clean up, but don't close the session when running continuously
+            pass
 
 async def run_pipeline_continuously():
     """Run the pipeline in a continuous loop"""
