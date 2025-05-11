@@ -14,6 +14,7 @@ import subprocess
 import logging
 import signal
 import json
+import psutil
 from datetime import datetime, timedelta
 
 # Configure logging
@@ -32,9 +33,10 @@ CHECK_INTERVAL = 60  # seconds between checks
 MAX_APP_AGE = 12 * 3600  # max application uptime before restart (12 hours)
 RESTART_FLAG_FILE = "need_restart.flag"
 APP_START_TIME_FILE = "app_start_time.txt"
-PIPELINE_PROCESS_NAME = "improved_token_pipeline.py"
+# Use a list of possible process names to be more robust
+PIPELINE_PROCESS_NAMES = ["improved_token_pipeline.py", "continuous_pipeline.py", "run_discovery_pipeline.py", "token_pipeline.py"]
 API_WATCHDOG_PROCESS_NAME = "api_watchdog.py"
-BOT_PROCESS_NAME = "telegram_bot.py"
+BOT_PROCESS_NAME = "bot_listener.py"
 
 def get_app_pid():
     """Get the PID of the main app process"""
@@ -47,14 +49,20 @@ def get_app_pid():
         return None
 
 def get_pipeline_pid():
-    """Get the PID of the pipeline process"""
-    try:
-        output = subprocess.check_output(["pgrep", "-f", PIPELINE_PROCESS_NAME], stderr=subprocess.DEVNULL).decode().strip()
-        if output:
-            return int(output.split("\n")[0])
-        return None
-    except subprocess.CalledProcessError:
-        return None
+    """Get the PID of the pipeline process using multiple process name checks"""
+    for process_name in PIPELINE_PROCESS_NAMES:
+        try:
+            output = subprocess.check_output(["pgrep", "-f", process_name], stderr=subprocess.DEVNULL).decode().strip()
+            if output:
+                pid = int(output.split("\n")[0])
+                logger.info(f"Found pipeline process: {process_name} with PID {pid}")
+                return pid
+        except subprocess.CalledProcessError:
+            continue
+    
+    # If we get here, no pipeline process was found
+    logger.warning("No pipeline process found")
+    return None
 
 def get_watchdog_pid():
     """Get the PID of the API watchdog process"""
@@ -123,7 +131,9 @@ def restart_app():
         
         # Final cleanup for any orphaned processes
         subprocess.run(["pkill", "-f", "gunicorn"], stderr=subprocess.DEVNULL)
-        subprocess.run(["pkill", "-f", PIPELINE_PROCESS_NAME], stderr=subprocess.DEVNULL)
+        # Kill all possible pipeline processes
+        for process_name in PIPELINE_PROCESS_NAMES:
+            subprocess.run(["pkill", "-f", process_name], stderr=subprocess.DEVNULL)
         subprocess.run(["pkill", "-f", API_WATCHDOG_PROCESS_NAME], stderr=subprocess.DEVNULL)
         subprocess.run(["pkill", "-f", BOT_PROCESS_NAME], stderr=subprocess.DEVNULL)
         
@@ -169,8 +179,49 @@ def check_app_health():
     # Check if pipeline is running
     pipeline_pid = get_pipeline_pid()
     if not pipeline_pid:
-        logger.warning("Pipeline is not running")
-        # The app's built-in monitoring should handle this, but we'll note it
+        logger.error("Pipeline is not running - will attempt to restart it")
+        # Try to restart the pipeline immediately
+        try:
+            logger.info("Starting pipeline process...")
+            # First try improved_token_pipeline.py
+            if os.path.exists("improved_token_pipeline.py"):
+                subprocess.Popen(
+                    ["python", "improved_token_pipeline.py"],
+                    stdout=open("pipeline_restart.log", "a"),
+                    stderr=subprocess.STDOUT
+                )
+                logger.info("Pipeline restarted (improved_token_pipeline.py)")
+            # Fall back to continuous_pipeline.py if the first option doesn't exist
+            elif os.path.exists("continuous_pipeline.py"):
+                subprocess.Popen(
+                    ["python", "continuous_pipeline.py"],
+                    stdout=open("continuous_pipeline.log", "a"),
+                    stderr=subprocess.STDOUT
+                )
+                logger.info("Pipeline restarted (continuous_pipeline.py)")
+            else:
+                logger.error("Could not find a suitable pipeline script to restart")
+        except Exception as e:
+            logger.error(f"Failed to restart pipeline: {e}")
+    
+    # Check if bot is running
+    bot_pid = get_bot_pid()
+    if not bot_pid:
+        logger.error("Bot is not running - will attempt to restart it")
+        # Try to restart the bot
+        try:
+            logger.info("Starting bot process...")
+            if os.path.exists("bot_listener.py"):
+                subprocess.Popen(
+                    ["python", "bot_listener.py"],
+                    stdout=open("bot_output.log", "a"),
+                    stderr=open("bot_error.log", "a")
+                )
+                logger.info("Bot restarted")
+            else:
+                logger.error("Could not find bot_listener.py to restart")
+        except Exception as e:
+            logger.error(f"Failed to restart bot: {e}")
     
     # Check API health if available
     try:
@@ -179,8 +230,36 @@ def check_app_health():
                 health_data = json.load(f)
                 if health_data.get("overall_status") == "critical":
                     logger.warning("API health is critical - might need restart")
+                    # Continue running but log the issue
     except Exception as e:
         logger.error(f"Error checking API health: {e}")
+    
+    # Check how long since the last discovery
+    try:
+        # Look for recently modified token files
+        data_files = [
+            "data/discovered_tokens.json", 
+            "data/filtered_tokens.json",
+            "data/verified_tokens.json"
+        ]
+        
+        most_recent = 0
+        for file_path in data_files:
+            if os.path.exists(file_path):
+                last_modified = os.path.getmtime(file_path)
+                most_recent = max(most_recent, last_modified)
+        
+        # If it's been more than 30 minutes since the last discovery
+        if most_recent > 0 and (time.time() - most_recent) > 1800:
+            logger.warning(f"No recent token discovery activity (last: {time.ctime(most_recent)})")
+            # This might indicate the pipeline is stuck
+            logger.info("Creating restart flag due to pipeline inactivity")
+            with open(RESTART_FLAG_FILE, "w") as f:
+                f.write(str(int(time.time())))
+            return False
+        
+    except Exception as e:
+        logger.error(f"Error checking token discovery activity: {e}")
     
     return True
 

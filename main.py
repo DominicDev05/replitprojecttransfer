@@ -146,6 +146,23 @@ def restart_pipeline_if_needed():
         return start_pipeline()
     return True
 
+def start_auto_restart_monitor():
+    """Start the auto-restart monitor in a separate process"""
+    logger.info("Starting auto-restart monitor thread")
+    try:
+        # Import the auto_restart module
+        import auto_restart
+        # Start in a separate thread to avoid blocking the main application
+        restart_thread = threading.Thread(
+            target=auto_restart.main,
+            daemon=True  # Allow this thread to be killed when the main process exits
+        )
+        restart_thread.start()
+        return True
+    except Exception as e:
+        logger.error(f"Failed to start auto-restart monitor: {e}")
+        return False
+
 # Routes
 @app.route('/')
 def index():
