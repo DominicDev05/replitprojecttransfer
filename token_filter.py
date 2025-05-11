@@ -211,13 +211,36 @@ def filter_tokens(
             token["age_hours"] = age_seconds / 3600
             
         # Check for required fields after mapping
-        required_fields = ["address", "symbol", "name", "liquidity", "volume_24h", "market_cap", "age_hours"]
-        missing_fields = [field for field in required_fields if field not in token or token[field] is None]
+        required_fields = ["address", "symbol", "name"]  # Relaxed minimum requirements
+        core_metric_fields = ["liquidity", "volume_24h", "market_cap", "age_hours"]
         
-        # Extract key metrics with safer defaults
-        market_cap = token.get("market_cap", 0)
-        volume_24h = token.get("volume_24h", 0)
-        liquidity = token.get("liquidity", 0)
+        # First check for absolutely required fields
+        missing_required = [field for field in required_fields if field not in token or token[field] is None]
+        if missing_required:
+            missing_fields = missing_required
+        else:
+            # For metrics fields, we'll try to handle them even if some are missing
+            missing_fields = []
+            # Log which metric fields are missing but don't immediately reject
+            missing_metrics = [field for field in core_metric_fields if field not in token or token[field] is None]
+            if missing_metrics:
+                logger.debug(f"Token {token.get('symbol', 'UNKNOWN')} missing metric fields: {missing_metrics}")
+        
+        # Extract key metrics with safer defaults and type conversion
+        try:
+            market_cap = float(token.get("market_cap", 0))
+        except (ValueError, TypeError):
+            market_cap = 0
+            
+        try:
+            volume_24h = float(token.get("volume_24h", 0))
+        except (ValueError, TypeError):
+            volume_24h = 0
+            
+        try:
+            liquidity = float(token.get("liquidity", 0))
+        except (ValueError, TypeError):
+            liquidity = 0
         age_hours = token.get("age_hours", 999)
         top_holder_pct = token.get("top_holder_percentage", 0)
         

@@ -41,7 +41,8 @@ MIN_LIQUIDITY = 25000  # Minimum liquidity in USD
 MAX_LIQUIDITY = 300000  # Maximum liquidity in USD
 MIN_MARKET_CAP = 70000  # Minimum market cap
 MAX_MARKET_CAP = 11000000  # Maximum market cap
-MIN_VOLUME_5M = 10000  # Minimum 5-minute volume
+MIN_5MIN_VOLUME = 10000  # Minimum 5-minute volume
+MIN_VOLUME_5M = MIN_5MIN_VOLUME  # Alias for consistent naming
 MAX_RETRIES = 3  # Maximum number of retries for API calls
 RETRY_DELAY = 2  # Base delay between retries in seconds
 MAX_PARALLEL_SEARCHES = 10  # Maximum number of parallel search requests (increased for faster discovery)
@@ -754,17 +755,47 @@ class DexScreenerDiscovery:
                     skipped_volume += 1
                     continue
                 
+                # Get raw data with safer defaults
+                raw_liquidity = pair.get("liquidity", {}).get("usd", 0)
+                raw_volume_24h = pair.get("volume", {}).get("h24", 0)
+                raw_fdv = pair.get("fdv", 0)
+                
+                # Properly format numeric values and ensure they're not None
+                if raw_liquidity is None:
+                    raw_liquidity = 0
+                if raw_volume_24h is None:
+                    raw_volume_24h = 0
+                if raw_fdv is None:
+                    raw_fdv = 0
+                
+                # Convert string numbers to float if needed
+                try:
+                    liquidity = float(raw_liquidity)
+                except (ValueError, TypeError):
+                    liquidity = 0
+                
+                try:
+                    volume_24h = float(raw_volume_24h)
+                except (ValueError, TypeError):
+                    volume_24h = 0
+                    
+                try:
+                    market_cap = float(raw_fdv)  # Map fdv to market_cap (fully diluted valuation)
+                except (ValueError, TypeError):
+                    market_cap = 0
+                
                 token = {
                     "address": base_token.get("address"),
                     "name": base_token.get("name"),
                     "symbol": base_token.get("symbol"),
                     "price": pair.get("priceUsd"),
                     "price_change_24h": pair.get("priceChange", {}).get("h24", 0),
-                    "liquidity": pair.get("liquidity", {}).get("usd"),
-                    "volume_24h": pair.get("volume", {}).get("h24"),
+                    "liquidity": liquidity,  # Pre-processed for safe numeric value
+                    "volume_24h": volume_24h,  # Pre-processed for safe numeric value
                     "volume_5m": volume_5m,  # Store 5m volume for later filtering
                     "volume_1h": volume_h1,  # Store 1h volume for later filtering
-                    "fdv": pair.get("fdv"),
+                    "fdv": raw_fdv,
+                    "market_cap": market_cap,  # Map fdv to market_cap since that's what filter expects
                     "created_at": created_ms,
                     "dex_id": pair.get("dexId"),
                     "pair_address": pair.get("pairAddress"),
