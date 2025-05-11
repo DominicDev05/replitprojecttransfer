@@ -13,8 +13,8 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Tuple, Set
 
 # Import existing components
-from optimized_dex_discovery import discover_tokens_from_dexscreener
-from helius_discovery import discover_tokens_from_helius
+from optimized_dex_discovery import DexScreenerDiscovery
+from helius_discovery import HeliusDiscovery
 from token_filter import filter_tokens
 from security_verification import verify_token_security
 from social_verification import verify_social_metrics
@@ -180,19 +180,28 @@ class HybridPipeline:
             # Run discovery from multiple sources in parallel
             logger.info("Starting token discovery from multiple sources")
             
+            # Initialize discovery modules
+            dexscreener_discovery = DexScreenerDiscovery()
+            helius_discovery = HeliusDiscovery()
+            
             # Track API calls for rate limiting
             self._increment_api_counter('dexscreener')
             self._increment_api_counter('helius')
             
-            # Run discovery tasks
-            dexscreener_task = asyncio.create_task(discover_tokens_from_dexscreener())
-            helius_task = asyncio.create_task(discover_tokens_from_helius())
-            
-            # Wait for all discovery tasks
-            dexscreener_results, helius_results = await asyncio.gather(
-                dexscreener_task,
-                helius_task
-            )
+            try:
+                # Run discovery tasks
+                dexscreener_task = asyncio.create_task(dexscreener_discovery.discover_tokens())
+                helius_task = asyncio.create_task(helius_discovery.discover_tokens())
+                
+                # Wait for all discovery tasks
+                dexscreener_results, helius_results = await asyncio.gather(
+                    dexscreener_task,
+                    helius_task
+                )
+            finally:
+                # Ensure sessions are closed
+                await dexscreener_discovery.close()
+                await helius_discovery.close()
             
             # Combine results and deduplicate
             all_tokens = []
