@@ -29,8 +29,19 @@ KNOWN_HOSTS = [
     "api.coingecko.com",
     "pair.dexscreener.com",
     "api.helius.xyz",
-    "jup.ag"
+    "jup.ag",
+    "quote-api.jup.ag"
 ]
+
+# Hardcoded IP mappings for critical services that might be unreachable via DNS
+# These are from prior DNS lookups and can be updated as needed
+HARDCODED_IPS = {
+    "price.jup.ag": ["199.195.251.79", "149.28.201.90", "139.144.99.33"],
+    "quote-api.jup.ag": ["199.195.251.79", "149.28.201.90", "139.144.99.33"], 
+    "jup.ag": ["199.195.251.79", "149.28.201.90", "139.144.99.33"],
+    "public-api.solscan.io": ["104.22.52.159", "104.22.53.159", "172.67.43.41"],
+    "api.coingecko.com": ["172.67.12.83", "104.22.79.164", "104.22.78.164"]
+}
 
 class HttpDnsResolver:
     """DNS resolver that uses HTTP APIs when system DNS fails"""
@@ -99,6 +110,13 @@ class HttpDnsResolver:
             if ips and time.time() - timestamp < DNS_CACHE_TIMEOUT:
                 logger.debug(f"Using cached DNS for {hostname}: {ips}")
                 return ips
+        
+        # Check if we have hardcoded IPs for this hostname
+        if hostname in HARDCODED_IPS and HARDCODED_IPS[hostname]:
+            hardcoded_ips = HARDCODED_IPS[hostname]
+            logger.info(f"Using hardcoded IPs for {hostname}: {hardcoded_ips}")
+            self.dns_cache[hostname] = (hardcoded_ips, time.time())
+            return hardcoded_ips
         
         # Try system DNS first (may work in some environments)
         resolved_ips = []
@@ -187,9 +205,10 @@ class HttpDnsResolver:
         ips = []
         
         try:
-            url = "https://cloudflare-dns.com/dns-query"
+            # Use 1.1.1.1 resolver endpoint with correct headers
+            url = "https://1.1.1.1/dns-query"
             headers = {
-                "Accept": "application/dns-json"
+                "accept": "application/dns-json"
             }
             params = {
                 "name": hostname,
@@ -198,13 +217,23 @@ class HttpDnsResolver:
             
             async with session.get(url, headers=headers, params=params) as response:
                 if response.status == 200:
-                    data = await response.json()
-                    if data.get("Status") == 0 and "Answer" in data:
-                        for answer in data["Answer"]:
-                            if answer.get("type") == 1:  # A record
-                                ips.append(answer.get("data"))
+                    try:
+                        data = await response.json()
+                        if "Answer" in data:
+                            for answer in data["Answer"]:
+                                if answer.get("type") == 1:  # A record
+                                    ips.append(answer.get("data"))
+                    except Exception as parse_error:
+                        logger.warning(f"Error parsing Cloudflare DNS response: {parse_error}")
+                        text = await response.text()
+                        logger.debug(f"Raw response: {text[:200]}")
         except Exception as e:
             logger.warning(f"Cloudflare DNS-over-HTTPS resolution failed for {hostname}: {e}")
+        
+        # Fallback to hardcoded IPs if available
+        if not ips and hostname in HARDCODED_IPS and HARDCODED_IPS[hostname]:
+            ips = HARDCODED_IPS[hostname]
+            logger.info(f"Falling back to hardcoded IPs for {hostname}: {ips}")
         
         return ips
 
