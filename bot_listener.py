@@ -329,51 +329,28 @@ async def run_bot_listener():
             # Only send directly to the user who messaged the bot
             # This ensures our filtering criteria and bot status remain private
             
-            # Handle start command
+            # DISABLE ALL INFORMATIONAL COMMANDS
+            # We don't want to reveal any information about our filters or operations
+            # The bot should ONLY process buy signals and never respond with stats
+            
+            # Handle start command - send minimal response with no operational details
             if message.text == '/start':
                 await event.respond(
-                    "🤖 *Welcome to Memecoin Signal Bot*\n\n"
-                    "I'm your automated memecoin discovery assistant. "
-                    "I can analyze token data and generate buy/sell signals based on your criteria.\n\n"
-                    "I'm monitoring with these filters:\n"
-                    f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
-                    f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
-                    f"- Social score: ≥ {CONFIG['min_social_score']}\n"
-                    f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
-                    f"- Top holder: ≤ 35%\n\n"
-                    "I'll send you high-quality signals based on these optimized criteria."
+                    "Coin Catcher is running. No commands available."
                 )
                 return
             
-            # Handle help command
+            # Handle help command - minimal response with no operational details
             if message.text == '/help':
                 await event.respond(
-                    "📚 *How to use Memecoin Signal Bot*\n\n"
-                    "1. Send me a token contract address to analyze\n"
-                    "2. I'll analyze it against our optimized criteria\n"
-                    "3. If it meets all requirements, I'll send a buy signal\n\n"
-                    "Or just wait - I'll automatically send you signals when I discover promising new tokens.\n\n"
-                    "Commands:\n"
-                    "/start - Start the bot\n"
-                    "/help - Show this help message\n"
-                    "/status - Check bot status\n"
-                    "/discover - Trigger a new token discovery run\n\n"
-                    "For best results, enable notifications for this chat."
+                    "Coin Catcher is running. No commands available."
                 )
                 return
             
-            # Handle status command
+            # Handle status command - minimal response with no operational details
             if message.text == '/status':
                 await event.respond(
-                    "✅ *Bot Status: Operational*\n\n"
-                    "I'm actively monitoring for new tokens and running continuous discovery. "
-                    "My filters are set to optimal values based on historical performance.\n\n"
-                    "Current configuration:\n"
-                    f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
-                    f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
-                    f"- Social score: ≥ {CONFIG['min_social_score']}\n"
-                    f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
-                    f"- Top holder: ≤ 35%"
+                    "Coin Catcher is running."
                 )
                 return
                 
@@ -408,20 +385,12 @@ async def run_bot_listener():
             # Handle regular messages
             await handle_signal_message(message.text, event)
         
-        # Send startup message
-        send_message(
-            CHAT_ID,
-            "🤖 *Memecoin Signal Bot Started*\n\n"
-            "I'm now monitoring for new tokens and ready to receive your commands. "
-            "Send /help to see how to use the bot.\n\n"
-            "Bot is running with these filters:\n"
-            f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
-            f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
-            f"- Social score: ≥ {CONFIG['min_social_score']}\n"
-            f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
-            f"- Top holder: ≤ 35%\n\n"
-            "This bot will send you high-quality signals based on these optimized criteria."
-        )
+        # DO NOT send startup messages to the channel
+        # This would reveal our filtering criteria to others
+        logger.info("Bot listener started successfully - ready to process messages")
+        
+        # Only REAL BUY SIGNALS should be sent to the channel
+        # All other messages (status, help, etc.) should only be sent in private chats
         
         # Run the client (create a loop that keeps the client running)
         logger.info("Starting bot listener...")
