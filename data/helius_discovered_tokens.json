@@ -695,5 +695,101 @@
     "source": "helius",
     "memecoin_probability": 0.1,
     "discovery_tx": "63ZGqjsZHyyFbzhM32LSMta687UxqCusckUj29k2zpGTS84JfP9iLXS9tp7AjT1dncFsqgjjBRqs2d2mKDNcbMf1"
+  },
+  "So11111111111111111111111111111111111111112": {
+    "address": "So11111111111111111111111111111111111111112",
+    "symbol": "UNKNOWN",
+    "name": "Unknown Token",
+    "created_at": 1746987862000,
+    "age_hours": 0.06805,
+    "metadata": {
+      "address": "So11111111111111111111111111111111111111112",
+      "found": true,
+      "verified": false,
+      "symbol": "UNKNOWN",
+      "name": "Unknown Token",
+      "decimals": 9,
+      "supply": "0",
+      "holder_count": 0,
+      "largest_accounts": [],
+      "raw_data": {
+        "address": "So11111111111111111111111111111111111111112",
+        "found": true,
+        "accountInfo": {
+          "lamports": 1040131569087,
+          "data": {
+            "program": "spl-token",
+            "parsed": {
+              "info": {
+                "decimals": 9,
+                "freezeAuthority": null,
+                "isInitialized": true,
+                "mintAuthority": null,
+                "supply": "0"
+              },
+              "type": "mint"
+            },
+            "space": 82
+          },
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": false,
+          "rentEpoch": 18446744073709551615,
+          "space": 82
+        }
+      }
+    },
+    "source": "helius",
+    "memecoin_probability": 0.1,
+    "discovery_tx": "55Hnfim98D3aPrEDyGYYsPXXYgCm2C4v6XBNYdotg8EvghuU9Z5HMc7i9v2QvLfNFbTTzFdGUxCM4n4C9DXywSDS"
+  },
+  "HPkiYH5nsva7od5kjx2RWod7C3ht7C6wqbi6qiPDpump": {
+    "address": "HPkiYH5nsva7od5kjx2RWod7C3ht7C6wqbi6qiPDpump",
+    "symbol": "UNKNOWN",
+    "name": "Unknown Token",
+    "created_at": 1746987862000,
+    "age_hours": 0.06805,
+    "metadata": {
+      "address": "HPkiYH5nsva7od5kjx2RWod7C3ht7C6wqbi6qiPDpump",
+      "found": true,
+      "verified": false,
+      "symbol": "UNKNOWN",
+      "name": "Unknown Token",
+      "decimals": 6,
+      "supply": "999977231706713",
+      "holder_count": 0,
+      "largest_accounts": [],
+      "raw_data": {
+        "address": "HPkiYH5nsva7od5kjx2RWod7C3ht7C6wqbi6qiPDpump",
+        "found": true,
+        "decimals": 6,
+        "supply": "999977231706713",
+        "uiSupply": 999977231.706713,
+        "uiSupplyString": "999977231.706713",
+        "accountInfo": {
+          "lamports": 1461600,
+          "data": {
+            "program": "spl-token",
+            "parsed": {
+              "info": {
+                "decimals": 6,
+                "freezeAuthority": null,
+                "isInitialized": true,
+                "mintAuthority": null,
+                "supply": "999977231706713"
+              },
+              "type": "mint"
+            },
+            "space": 82
+          },
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": false,
+          "rentEpoch": 18446744073709551615,
+          "space": 82
+        }
+      }
+    },
+    "source": "helius",
+    "memecoin_probability": 0.1,
+    "discovery_tx": "55Hnfim98D3aPrEDyGYYsPXXYgCm2C4v6XBNYdotg8EvghuU9Z5HMc7i9v2QvLfNFbTTzFdGUxCM4n4C9DXywSDS"
   }
 }
