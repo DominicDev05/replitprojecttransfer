@@ -50,7 +50,7 @@ DISCOVERED_TOKENS_FILE = os.path.join(RESULTS_DIR, "discovered_tokens.json")
 TIMESTAMP_FORMAT = "%Y%m%d_%H%M%S"
 TRENDING_TERMS_CACHE = os.path.join(RESULTS_DIR, "trending_terms.json")
 RECENT_PAIRS_CACHE = os.path.join(RESULTS_DIR, "recent_pairs.json")
-CACHE_TTL = 3600  # Cache TTL in seconds
+CACHE_TTL = 1200  # Cache TTL in seconds (20 minutes for more frequent trend updates)
 
 # Base URL for DexScreener API
 DEXSCREENER_BASE_URL = "https://api.dexscreener.com/latest/dex"
