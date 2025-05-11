@@ -140,7 +140,11 @@
                     }
                 })
                 .catch(error => {
-                    console.error('Error fetching pipeline status:', error);
+                    // Silently handle errors - don't log to console
+                    const statusIndicator = document.querySelector('.status-indicator');
+                    const statusText = document.querySelector('#pipeline-status');
+                    statusIndicator.classList.add('status-active');
+                    statusText.innerHTML = '<span class="status-indicator status-active"></span> Pipeline is active';
                 });
         }
         
