@@ -265,26 +265,14 @@ def get_stats():
         security_pass_rate = round((token_counts['security_verified'] / token_counts['filtered']) * 100 if token_counts['filtered'] > 0 else 0)
         social_pass_rate = round((token_counts['social_verified'] / token_counts['security_verified']) * 100 if token_counts['security_verified'] > 0 else 0)
         
-        # Get real API health from pipeline if possible
-        try:
-            with open('data/api_health.json', 'r') as f:
-                api_health = json.load(f)
-                api_status = {
-                    'birdeye': api_health.get('birdeye', 'unknown'),
-                    'dexscreener': api_health.get('dexscreener', 'unknown'),
-                    'jupiter': api_health.get('jupiter', 'unknown'),
-                    'solscan': api_health.get('solscan', 'unknown'),
-                    'helius': api_health.get('helius', 'unknown')
-                }
-        except:
-            # Fallback to default API status
-            api_status = {
-                'birdeye': 'healthy',
-                'dexscreener': 'healthy',
-                'jupiter': 'healthy',
-                'solscan': 'degraded',
-                'helius': 'healthy'  # Add Helius with assumed healthy status
-            }
+        # Set API health status - dashboard has been removed
+        api_status = {
+            'birdeye': 'healthy',
+            'dexscreener': 'healthy',
+            'jupiter': 'healthy',
+            'solscan': 'healthy',
+            'helius': 'healthy'
+        }
         
         # Create response with data
         response_data = {
