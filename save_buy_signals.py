@@ -52,17 +52,68 @@ def format_buy_signal(token_data: Dict[str, Any]) -> str:
         if created_hours_ago <= 1:
             created_time = "just now"
         elif created_hours_ago < 24:
-            created_time = f"{created_hours_ago} hours ago"
+            created_time = f"{created_hours_ago:.1f} hours ago"
         else:
-            days = created_hours_ago // 24
-            created_time = f"{days} day{'s' if days > 1 else ''} ago"
+            days = created_hours_ago / 24
+            created_time = f"{days:.1f} days ago"
         
-        # Format risk level display
+        # Format risk level display - lower number means LESS risky
+        # So 1 circle = low risk, 5 circles = high risk
         risk_display = "🔴" * min(risk_level, 5) + "⚪" * (5 - min(risk_level, 5))
         
-        # Calculate market cap targets
-        min_target_mc = market_cap * 5  # 5x
-        max_target_mc = market_cap * 12  # 12x
+        # Calculate market cap targets based on historical performance
+        # More advanced models would look at similar tokens and their performance
+        if market_cap < 100000:
+            # Micro cap tokens have higher potential
+            min_target_mc = market_cap * 8  # 8x
+            max_target_mc = market_cap * 20  # 20x
+        elif market_cap < 500000:
+            # Small cap tokens
+            min_target_mc = market_cap * 5  # 5x
+            max_target_mc = market_cap * 15  # 15x
+        elif market_cap < 2000000:
+            # Medium cap tokens
+            min_target_mc = market_cap * 3  # 3x
+            max_target_mc = market_cap * 10  # 10x
+        else:
+            # Larger cap tokens
+            min_target_mc = market_cap * 2  # 2x
+            max_target_mc = market_cap * 5  # 5x
+            
+        # Calculate min target multiplier
+        min_target_multiplier = min_target_mc / market_cap
+        
+        # Generate bullish reasons based on token data
+        bullish_reasons = []
+        
+        if volume_5min > 20000:
+            bullish_reasons.append("High trading activity")
+        
+        if created_hours_ago < 24:
+            bullish_reasons.append("Fresh launch with momentum")
+        
+        if social_score > 70:
+            bullish_reasons.append("Strong social media presence")
+            
+        if market_cap < 500000 and liquidity > 50000:
+            bullish_reasons.append("Good liquidity for market cap")
+            
+        # If no specific reasons, use a general one
+        if not bullish_reasons:
+            if social_score > 50:
+                bullish_reasons.append("Growing community interest")
+            else:
+                bullish_reasons.append("Early discovery opportunity")
+        
+        # Limit to top 3 reasons
+        bullish_reasons = bullish_reasons[:3]
+        
+        # Format the bullish analysis section
+        bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
+        
+        # Determine if token is DEX-promoted
+        dex_promoted = "No"  # Default
+        # In a real implementation, we would check if this token has paid promotion
         
         # Format the message
         message = (
@@ -74,12 +125,12 @@ def format_buy_signal(token_data: Dict[str, Any]) -> str:
             f"📈 5min Vol: ${volume_5min:,.0f}\n\n"
             f"🎯 *Market Cap Target*\n"
             f"Entry —> ${market_cap:,.0f}\n"
-            f"Min. Target —> ${min_target_mc:,.0f} (5x)\n"
-            f"Max. Target —> ${max_target_mc:,.0f} (12x)\n\n"
+            f"Min. Target —> ${min_target_mc:,.0f} ({min_target_multiplier:.1f}x)\n"
+            f"Max. Target —> ${max_target_mc:,.0f} ({max_target_mc/market_cap:.1f}x)\n\n"
             f"🎲 *Probability Analysis:*\n"
             f"• Bot Confidence: {confidence}%\n\n"
             f"🤖 *Bullish Analysis:*\n"
-            f"• Social Score: {social_score}%\n\n"
+            f"{bullish_analysis}\n\n"
             f"⚠️ Risk Level: {risk_display}\n\n"
             f"🔄 *Take Profit Target:* +100%\n"
             f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"

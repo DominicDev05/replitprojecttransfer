@@ -7,6 +7,7 @@ This script formats and sends one of the socially verified tokens to Telegram
 import json
 import sys
 import logging
+import asyncio
 from datetime import datetime
 
 # Configure logging
