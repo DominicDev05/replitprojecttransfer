@@ -21,6 +21,9 @@ from typing import List, Dict, Any, Optional, Set
 
 import aiohttp
 
+# Import our new Helius discovery module
+from helius_discovery import HeliusDiscovery
+
 # Set up logging
 logging.basicConfig(
     level=logging.INFO,
@@ -314,12 +317,14 @@ class TrendDiscovery:
             logger.error(f"Error saving recent pairs: {e}")
 
 class DexScreenerDiscovery:
-    """Discovers tokens using DexScreener API"""
+    """Discovers tokens using DexScreener API and alternative sources"""
     
     def __init__(self):
         """Initialize the discovery module"""
         self.session = None
         self.trend_discovery = TrendDiscovery()
+        # Initialize Helius discovery module for alternative token discovery
+        self.helius_discovery = HeliusDiscovery()
         # Import time and datetime at the class level to avoid circular imports
         import time
         import datetime
@@ -338,9 +343,44 @@ class DexScreenerDiscovery:
             return None
     
     async def close(self):
-        """Close the session"""
+        """Close all sessions and resources"""
         if self.session and not self.session.closed:
             await self.session.close()
+            self.session = None
+            
+        # Close Helius discovery session
+        try:
+            await self.helius_discovery.close()
+        except Exception as e:
+            logger.error(f"Error closing Helius discovery: {e}")
+            
+    async def _run_dexscreener_search(self) -> List[Dict[str, Any]]:
+        """Run the DexScreener search process"""
+        try:
+            # Get search terms from trend discovery
+            search_terms = await self.trend_discovery.discover_trends()
+            logger.info(f"Using {len(search_terms)} search terms for DexScreener discovery")
+            
+            # Search for tokens using those terms
+            discovered_tokens = await self.search_parallel(search_terms)
+            return discovered_tokens
+        except Exception as e:
+            logger.error(f"Error in DexScreener search: {e}")
+            return []
+    
+    async def _run_helius_discovery(self) -> List[Dict[str, Any]]:
+        """Run the Helius discovery process to find tokens directly from blockchain data"""
+        try:
+            helius_api_key = os.environ.get("HELIUS_API_KEY")
+            if not helius_api_key:
+                logger.warning("Helius API key not found, skipping Helius discovery")
+                return []
+                
+            logger.info("Starting Helius on-chain token discovery")
+            return await self.helius_discovery.discover_tokens()
+        except Exception as e:
+            logger.error(f"Error in Helius discovery: {e}")
+            return []
     
     async def discover_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -350,6 +390,7 @@ class DexScreenerDiscovery:
         3. Search DexScreener with those terms
         4. Prioritize the most recent pairs endpoint (newest tokens)
         5. Filter for tokens <48h old
+        6. Include tokens from Helius blockchain discovery
         
         Returns:
             List of discovered tokens
@@ -363,23 +404,38 @@ class DexScreenerDiscovery:
         # Build initial set of seen addresses
         seen_addresses = {token["address"] for token in recent_tokens}
         
-        # PRIORITY 2: Discover trends and generate search terms
-        search_terms = await self.trend_discovery.discover_trends()
-        logger.info(f"Using {len(search_terms)} search terms for discovery")
+        # Run DexScreener search and Helius discovery in parallel
+        logger.info("Starting parallel discovery tasks...")
+        tasks = [
+            # PRIORITY 2: Discover trends and search DexScreener
+            self._run_dexscreener_search(),
+            
+            # PRIORITY 3: Use Helius API for on-chain token discovery
+            self._run_helius_discovery()
+        ]
         
-        # Search for tokens using those terms
-        discovered_tokens = await self.search_parallel(search_terms)
-        logger.info(f"Found {len(discovered_tokens)} tokens across all search terms")
+        # Wait for all discovery methods to complete
+        dex_tokens, helius_tokens = await asyncio.gather(*tasks)
+        
+        logger.info(f"Found {len(dex_tokens)} tokens from DexScreener search")
+        logger.info(f"Found {len(helius_tokens)} tokens from Helius discovery")
         
         # Combine results (avoiding duplicates)
         all_tokens = recent_tokens.copy()  # Start with recent tokens as they're higher priority
         
-        for token in discovered_tokens:
+        # Add DexScreener search results
+        for token in dex_tokens:
+            if token["address"] not in seen_addresses:
+                all_tokens.append(token)
+                seen_addresses.add(token["address"])
+                
+        # Add Helius on-chain discovery results
+        for token in helius_tokens:
             if token["address"] not in seen_addresses:
                 all_tokens.append(token)
                 seen_addresses.add(token["address"])
         
-        logger.info(f"Combined total: {len(all_tokens)} unique tokens discovered")
+        logger.info(f"Combined total: {len(all_tokens)} unique tokens discovered from all sources")
         
         # Pre-filter tokens to keep only those <48h old and meeting basic criteria
         filtered_tokens = await self.prefilter_tokens(all_tokens)
