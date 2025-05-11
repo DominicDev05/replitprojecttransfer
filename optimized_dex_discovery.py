@@ -707,6 +707,7 @@ class DexScreenerDiscovery:
         tokens = []
         skipped_age = 0
         skipped_volume = 0
+        skipped_market_cap = 0
         
         for pair in pairs:
             try:
@@ -754,6 +755,24 @@ class DexScreenerDiscovery:
                 elif volume_h1 is not None and float(volume_h1) / 12 < MIN_5MIN_VOLUME:
                     skipped_volume += 1
                     continue
+                    
+                # IMPROVED FILTERING - Step 3: Market Cap check
+                raw_fdv = pair.get("fdv", 0)
+                
+                # Skip tokens with zero or too low/high market cap
+                if raw_fdv is not None:
+                    try:
+                        market_cap = float(raw_fdv)
+                        if market_cap < MIN_MARKET_CAP:
+                            skipped_market_cap += 1
+                            continue
+                        if market_cap > MAX_MARKET_CAP:
+                            skipped_market_cap += 1
+                            continue
+                    except (ValueError, TypeError):
+                        # If we can't parse the market cap, we'll still collect the token
+                        # but add a log message
+                        logger.debug(f"Could not parse market cap value: {raw_fdv}")
                 
                 # Get raw data with safer defaults
                 raw_liquidity = pair.get("liquidity", {}).get("usd", 0)
@@ -820,7 +839,7 @@ class DexScreenerDiscovery:
             except Exception as e:
                 logger.debug(f"Error extracting token from pair: {e}")
         
-        logger.info(f"Extracted {len(tokens)} tokens from {len(pairs)} pairs (skipped {skipped_age} for age, {skipped_volume} for low volume)")
+        logger.info(f"Extracted {len(tokens)} tokens from {len(pairs)} pairs (skipped {skipped_age} for age, {skipped_volume} for low volume, {skipped_market_cap} for market cap)")
         return tokens
     
     def _calculate_memecoin_score(self, name: Optional[str], symbol: Optional[str]) -> int:
