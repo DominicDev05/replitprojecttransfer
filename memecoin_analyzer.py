@@ -28,25 +28,26 @@ TOKEN_PATTERNS_FILE = os.path.join(DATA_DIR, "token_patterns.json")
 
 # Default meme keywords if no file exists
 DEFAULT_MEME_KEYWORDS = [
-    # Animal-inspired memes
-    "dog", "doge", "shib", "cat", "kitty", "kitten", "puppy", "monkey", "ape", "frog", "pepe", 
+    # Animal-inspired memes - VERY strong memecoin indicators
+    "dog", "doge", "shib", "shiba", "cat", "kitty", "kitten", "puppy", "monkey", "ape", "frog", "pepe", 
     "toad", "fox", "wolf", "bear", "bull", "panda", "fish", "whale", "dolphin", "shark",
     "rabbit", "bunny", "mouse", "rat", "bird", "eagle", "owl", "duck", "goose", "pig", "hog",
+    "inu", "bonk", "floki", "samo", "snek",
     
-    # Internet culture
+    # Internet culture - Strong memecoin indicators
     "meme", "chad", "wojak", "moon", "pepe", "dank", "lol", "kek", "moons", "lambo", "hodl", 
     "fomo", "fud", "gm", "gn", "lfg", "ngmi", "wagmi", "based", "anon", "tendies", "sigma",
     "alpha", "beta", "yolo", "cope", "nft", "wen", "wif", "degen", "frens", "fren", "rare",
     "wojak", "npc", "doomer", "chad", "gigachad", "bro", "bruh", "dude", "vibe", "vibes",
     
-    # Popular memes
-    "stonks", "karen", "rick", "morty", "sponge", "bob", "pika", "mario", "luigi", "luigi",
+    # Popular memes - Strong memecoin indicators
+    "stonks", "karen", "rick", "morty", "sponge", "bob", "pika", "mario", "luigi", 
     "floki", "homer", "bart", "patrick", "squid", "elon", "trump", "biden", "kanye", "dior",
     "gucci", "versace", "jordan", "nike", "adidas", "supreme", 
     
-    # Solana ecosystem
+    # Solana ecosystem - Moderate memecoin indicators
     "sol", "solana", "bonk", "samo", "sunny", "degen", "moon", "giga", "mega", "turbo", 
-    "saga", "mango", "pyth", "jito", "rain", "squirrel", "snek", "flip", "flop", "flip",
+    "saga", "mango", "pyth", "jito", "rain", "squirrel", "snek", "flip", "flop",
     
     # Internet expressions/slang
     "lmao", "wtf", "lol", "omg", "rofl", "gg", "ez", "noob", "pwn", "hax", "wow", "cool",
@@ -171,6 +172,16 @@ class MemecoinAnalyzer:
         # Normalize to lowercase for analysis
         name_lower = name.lower()
         symbol_lower = symbol.lower()
+        
+        # Specific exact memecoins
+        high_confidence_memecoins = {
+            "bonk": 0.9, "doge": 0.9, "shib": 0.9, "pepe": 0.9, "floki": 0.9,
+            "samo": 0.85, "wif": 0.85
+        }
+        
+        # Check for specific memecoin symbols
+        if symbol_lower in high_confidence_memecoins:
+            symbol_score += high_confidence_memecoins[symbol_lower]
         
         # Check for keywords in name
         for keyword in self.meme_keywords:

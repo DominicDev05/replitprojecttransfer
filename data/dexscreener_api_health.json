@@ -1,0 +1,26 @@
+{
+  "status": "healthy",
+  "endpoints": {
+    "search": {
+      "healthy": true,
+      "last_checked": 1746979541.8444386,
+      "failures": 0
+    },
+    "tokens": {
+      "healthy": true,
+      "last_checked": 0,
+      "failures": 0
+    },
+    "pairs": {
+      "healthy": true,
+      "last_checked": 0,
+      "failures": 0
+    },
+    "recent": {
+      "healthy": true,
+      "last_checked": 1746979541.631607,
+      "failures": 1
+    }
+  },
+  "last_updated": 1746979541.8444443
+}

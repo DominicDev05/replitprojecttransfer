@@ -80,6 +80,7 @@ class HeliusDiscovery:
         self.helius_client = HeliusAPI()  # Use the dedicated HeliusAPI client
         self.api_health = ApiHealthMonitor()  # Track API health
         self.api_cache = ApiCache()  # For caching API responses
+        self.session = None  # HTTP session for additional API calls
         self.seen_transaction_signatures = set()  # Track processed transactions
         self.batch_size = 3  # Process addresses in small batches
         self.delay_factor = 1.0  # Dynamic delay factor based on rate limits
@@ -401,6 +402,9 @@ class HeliusDiscovery:
             Token metadata or empty dict if not found
         """
         try:
+            # Ensure we have a session
+            session = await self.ensure_session()
+            
             # Try to get metadata from helius
             base_url = "https://mainnet.helius-rpc.com/?api-key=" + os.environ.get("HELIUS_API_KEY", "")
             
@@ -412,7 +416,7 @@ class HeliusDiscovery:
                 "params": [mint_address]
             }
             
-            async with self.session.post(base_url, json=payload) as response:
+            async with session.post(base_url, json=payload) as response:
                 if response.status == 200:
                     data = await response.json()
                     
@@ -476,6 +480,21 @@ class HeliusDiscovery:
         except Exception as e:
             logger.warning(f"Error analyzing token {mint_address}: {e}")
             return 0.5
+    
+    async def ensure_session(self):
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=10)
+            )
+        return self.session
+        
+    async def close(self):
+        """Close resources"""
+        if self.session and not self.session.closed:
+            await self.session.close()
+            self.session = None
+            logger.info("Closed Helius discovery session")
     
     async def _adaptive_sleep(self):
         """Sleep with adaptive delay based on rate limit history"""
