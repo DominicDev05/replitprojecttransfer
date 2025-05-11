@@ -58,11 +58,34 @@ def send_message(chat_id, message, parse_mode="Markdown", fallback_chat_id=None)
             logger.error(f"Failed to send Telegram message: {response.text}")
             error_data = response.json() if response.text else {}
             
-            # If the error is that the user blocked the bot, try the fallback
+            # If the error is that the user blocked the bot or bot is not a member of the channel
             if fallback_chat_id is None and error_data.get("error_code") == 403:
-                # Try a fallback to the Memecoin Signals channel
-                fallback_id = "@memecoin_signals"
-                logger.info(f"User blocked the bot. Trying fallback to channel: {fallback_id}")
+                # First try to send to the user's personal chat ID
+                personal_id = 7426699378  # Your personal Telegram ID from config.py
+                logger.info(f"Channel posting failed. Trying user's personal chat: {personal_id}")
+                
+                # Try sending to personal chat
+                personal_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+                personal_data = {
+                    "chat_id": personal_id,
+                    "text": message,
+                    "parse_mode": parse_mode,
+                    "disable_web_page_preview": True
+                }
+                
+                try:
+                    personal_response = requests.post(personal_url, data=personal_data)
+                    if personal_response.status_code == 200:
+                        logger.info("Successfully sent to user's personal chat!")
+                        return True
+                    else:
+                        logger.error(f"Failed to send to personal chat: {personal_response.text}")
+                except Exception as e:
+                    logger.error(f"Error sending to personal chat: {e}")
+                
+                # If personal chat fails, try the Coin Catcher channel as the final fallback
+                fallback_id = "@coincatcher"
+                logger.info(f"Personal chat failed. Trying fallback to channel: {fallback_id}")
                 return send_message(fallback_id, message, parse_mode, "USED_FALLBACK")
                 
             return False

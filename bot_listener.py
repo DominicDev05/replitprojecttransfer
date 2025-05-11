@@ -27,8 +27,8 @@ logger = logging.getLogger("bot_listener")
 API_ID = int(os.environ.get('TELEGRAM_API_ID', '0'))  # Convert to int for Telethon
 API_HASH = os.environ.get('TELEGRAM_API_HASH', '')    # Default to empty string
 BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')  # Default to empty string
-# For testing, create a fallback channel ID if personal chat fails
-CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "@memecoin_signals" # Default to a channel instead of personal chat
+# Set the Coin Catcher channel as the primary target for all signals
+CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "@coincatcher"  # Coin Catcher channel
 
 # Global configuration
 CONFIG = {
