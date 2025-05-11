@@ -6,7 +6,8 @@ This script verifies that the hybrid token pipeline is correctly using the optim
 
 import inspect
 import logging
-from hybrid_token_pipeline import HybridPipeline
+import importlib
+import sys
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
@@ -14,35 +15,54 @@ logger = logging.getLogger(__name__)
 
 def verify_integration():
     """Verify that the hybrid pipeline is using the optimized Helius discovery"""
-    pipeline = HybridPipeline()
+    # Check the imports in hybrid_token_pipeline.py
+    logger.info("Checking imports in hybrid_token_pipeline.py...")
     
-    # Get the helius_discovery instance
-    helius_discovery = pipeline.helius_discovery
+    # First check if helius_discovery module has the optimized implementation
+    helius_module = importlib.import_module("helius_discovery")
     
-    # Check its class name
-    class_name = helius_discovery.__class__.__name__
+    if not hasattr(helius_module, "HeliusDiscovery"):
+        logger.error("❌ HeliusDiscovery class not found in helius_discovery module")
+        return False
     
-    logger.info(f"Helius discovery class: {class_name}")
+    # Get the HeliusDiscovery class
+    helius_discovery_class = helius_module.HeliusDiscovery
     
-    # Check if it has the optimized methods
-    has_adaptive_sleep = hasattr(helius_discovery, '_adaptive_sleep')
-    has_discovery_stats = hasattr(helius_discovery, 'discovery_stats')
+    # Check if this is the optimized implementation
+    has_adaptive_sleep = hasattr(helius_discovery_class, '_adaptive_sleep')
+    has_discovery_stats = "discovery_stats" in inspect.getsource(helius_discovery_class.__init__)
     
-    logger.info(f"Has adaptive sleep: {has_adaptive_sleep}")
-    logger.info(f"Has discovery stats: {has_discovery_stats}")
+    logger.info(f"HeliusDiscovery has _adaptive_sleep method: {has_adaptive_sleep}")
+    logger.info(f"HeliusDiscovery has discovery_stats: {has_discovery_stats}")
     
-    # Verify source code
-    source = inspect.getsource(helius_discovery.__class__)
-    is_optimized = "Optimized" in source and "memecoin_probability" in source
+    # Check for memecoin_probability in the implementation
+    source_code = inspect.getsource(helius_discovery_class)
+    has_memecoin_probability = "memecoin_probability" in source_code
+    has_extract_tokens = "_extract_tokens_from_transaction" in source_code
     
-    logger.info(f"Contains optimization markers: {is_optimized}")
+    logger.info(f"Contains memecoin_probability: {has_memecoin_probability}")
+    logger.info(f"Contains _extract_tokens_from_transaction: {has_extract_tokens}")
+    
+    # Check if it has backwards compatibility alias
+    has_compatibility = hasattr(helius_module, "OptimizedHeliusDiscovery")
+    logger.info(f"Has backwards compatibility alias (OptimizedHeliusDiscovery): {has_compatibility}")
+    
+    # Also check if hybrid_token_pipeline is importing the optimized version
+    with open("hybrid_token_pipeline.py", "r") as f:
+        hybrid_code = f.read()
+        
+    has_import = "from helius_discovery import OptimizedHeliusDiscovery as HeliusDiscovery" in hybrid_code
+    logger.info(f"Hybrid pipeline imports optimized implementation: {has_import}")
     
     # Overall assessment
-    if class_name == "OptimizedHeliusDiscovery" and has_adaptive_sleep and has_discovery_stats and is_optimized:
-        logger.info("✅ SUCCESS: Hybrid pipeline is using the optimized Helius discovery")
+    is_optimized = (has_adaptive_sleep and has_discovery_stats and has_memecoin_probability 
+                   and has_extract_tokens and has_compatibility and has_import)
+    
+    if is_optimized:
+        logger.info("✅ SUCCESS: The optimized Helius discovery implementation is properly integrated")
         return True
     else:
-        logger.warning("⚠️ WARNING: Hybrid pipeline may not be using the fully optimized Helius discovery")
+        logger.warning("⚠️ WARNING: The Helius discovery implementation may not be fully optimized or properly integrated")
         return False
 
 if __name__ == "__main__":

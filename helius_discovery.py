@@ -1,13 +1,8 @@
 """
-Optimized Helius API Token Discovery
+Helius API Token Discovery
 
-This module provides an optimized and efficient way to discover new tokens using the Helius API.
-Key improvements:
-- Intelligent caching to reduce API calls
-- Smart transaction parsing to extract more token information
-- Rate limiting with exponential backoff
-- Better integration with API health monitoring
-- Efficient parallel processing
+This module uses the Helius API to discover new tokens by monitoring recent Solana blockchain activity.
+It complements the DexScreener discovery by finding tokens that might not yet be listed on DEXes.
 """
 
 import os
@@ -75,7 +70,7 @@ MEMECOIN_KEYWORDS = [
     "wif", "silly", "fun", "lol", "kek", "bork", "meow", "pixel"
 ]
 
-class OptimizedHeliusDiscovery:
+class HeliusDiscovery:
     """
     Uses Helius API to discover new tokens on Solana with optimized performance
     """
@@ -647,9 +642,12 @@ class OptimizedHeliusDiscovery:
             logger.error(f"Error normalizing token {token.get('address')}: {e}")
             return None
 
+# For backwards compatibility 
+OptimizedHeliusDiscovery = HeliusDiscovery
+
 async def main():
-    """Test the optimized Helius discovery module"""
-    discovery = OptimizedHeliusDiscovery()
+    """Test the Helius discovery module"""
+    discovery = HeliusDiscovery()
     try:
         logger.info("Starting optimized Helius token discovery...")
         start_time = time.time()
