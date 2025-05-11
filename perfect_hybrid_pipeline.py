@@ -79,7 +79,7 @@ class PerfectHybridPipeline:
         # Initialize enhanced components
         self.dex_screener_client = EnhancedDexScreenerClient()
         self.dex_discovery = DexScreenerDiscovery()
-        self.helius_discovery = HeliusDiscovery()
+        # Removed Helius discovery since we're using DexScreener only
         self.memecoin_analyzer = get_memecoin_analyzer()
         
         # Initialize pipeline stages
@@ -220,17 +220,7 @@ class PerfectHybridPipeline:
             logger.error(traceback.format_exc())
             return []
     
-    async def _discover_from_helius(self) -> List[Dict[str, Any]]:
-        """Discover tokens using Helius"""
-        try:
-            logger.info("Starting Helius token discovery")
-            tokens = await self.helius_discovery.discover_tokens()
-            logger.info(f"Helius discovered {len(tokens)} tokens")
-            return tokens
-        except Exception as e:
-            logger.error(f"Error in Helius discovery: {e}")
-            logger.error(traceback.format_exc())
-            return []
+    # Removed Helius discovery method since we're using DexScreener only
     
     def _prioritize_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
@@ -706,7 +696,7 @@ class PerfectHybridPipeline:
         try:
             # Close discovery resources
             await self.dex_discovery.close()
-            await self.helius_discovery.close()
+            # Removed Helius discovery close since we're using DexScreener only
             
             # Save final stats
             self._save_stats()
