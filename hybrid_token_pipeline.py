@@ -15,9 +15,9 @@ from typing import Dict, List, Any, Optional, Tuple, Set
 # Import existing components
 from optimized_dex_discovery import DexScreenerDiscovery
 from helius_discovery import HeliusDiscovery
-from token_filter import filter_tokens
-from security_verification import verify_token_security
-from social_verification import verify_social_metrics
+from token_filter import filter_tokens, TokenFilter
+from security_verification import SecurityVerifier
+from social_verification import SocialVerifier, verify_tokens_social
 from api_cache import ApiHealthMonitor
 
 # Configure logging
