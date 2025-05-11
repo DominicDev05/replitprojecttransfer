@@ -309,16 +309,60 @@ class PerfectHybridPipeline:
             logger.info("No tokens in discovery queue to filter")
             return
         
-        # Process tokens in parallel
-        filter_tasks = []
-        for token in tokens_to_process:
-            # Apply token filter
-            filter_tasks.append(asyncio.create_task(self._filter_token(token)))
-        
-        # Wait for filter tasks to complete
-        if filter_tasks:
-            await asyncio.gather(*filter_tasks)
-        
+        try:
+            # Process tokens in small batches to use market cap resolution efficiently
+            batch_size = min(5, len(tokens_to_process))  # Small batches to avoid overwhelming APIs
+            
+            # Process tokens in batches for more efficient market cap resolution
+            batched_tokens = []
+            batch_results = []
+            
+            # Create batches
+            for i in range(0, len(tokens_to_process), batch_size):
+                batch = tokens_to_process[i:i+batch_size]
+                batched_tokens.append(batch)
+            
+            # Process batches
+            logger.info(f"Processing {len(batched_tokens)} batches with market cap resolution")
+            
+            for batch in batched_tokens:
+                try:
+                    # Process batch with market cap resolution
+                    filtered_batch = await self._filter_token_async(batch)
+                    batch_results.extend(filtered_batch)
+                except Exception as batch_error:
+                    logger.error(f"Error in batch filtering: {batch_error}")
+                    # Fall back to individual token filtering
+                    indiv_tasks = []
+                    for token in batch:
+                        indiv_tasks.append(asyncio.create_task(self._filter_token(token)))
+                    if indiv_tasks:
+                        await asyncio.gather(*indiv_tasks)
+            
+            # Add tokens that passed filtering to the filter queue
+            for token in batch_results:
+                if len(self.filter_queue) < MAX_FILTER_QUEUE_SIZE:
+                    self.filter_queue.append(token)
+                    logger.debug(f"Token {token.get('symbol')} passed batch filtering")
+                else:
+                    logger.warning("Filter queue full, dropping token")
+            
+        except Exception as e:
+            logger.error(f"Error in batch filtering: {e}")
+            
+            # Fall back to traditional token-by-token filtering
+            try:
+                filter_tasks = []
+                for token in tokens_to_process:
+                    # Apply token filter (one by one)
+                    filter_tasks.append(asyncio.create_task(self._filter_token(token)))
+                
+                # Wait for filter tasks to complete
+                if filter_tasks:
+                    await asyncio.gather(*filter_tasks)
+            except Exception as fallback_error:
+                logger.error(f"Error in fallback token filtering: {fallback_error}")
+                
         # Remove processed tokens from the discovery queue
         for _ in range(min(len(tokens_to_process), len(self.discovery_queue))):
             self.discovery_queue.popleft()
@@ -335,7 +379,8 @@ class PerfectHybridPipeline:
         """Apply filtering to a single token"""
         try:
             # Check if token passes filters
-            passed = filter_tokens([token])  # This is not async, remove await
+            # Use async version for better market cap resolution from alt sources
+            passed = await self._filter_token_async([token])
             
             if passed and len(passed) > 0:
                 # Token passed filtering, add to filter queue
@@ -346,6 +391,42 @@ class PerfectHybridPipeline:
                     logger.warning("Filter queue full, dropping token")
         except Exception as e:
             logger.error(f"Error filtering token: {e}")
+            # Fall back to standard filtering if async fails
+            try:
+                passed = filter_tokens([token], resolve_missing_market_cap=False)
+                if passed and len(passed) > 0:
+                    if len(self.filter_queue) < MAX_FILTER_QUEUE_SIZE:
+                        self.filter_queue.append(passed[0])
+                        logger.debug(f"Token {passed[0].get('symbol')} passed filtering (fallback)")
+                    else:
+                        logger.warning("Filter queue full, dropping token")
+            except Exception as inner_e:
+                logger.error(f"Error in fallback filtering: {inner_e}")
+                
+    async def _filter_token_async(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Apply async filtering to tokens with market cap resolution
+        
+        This function uses the filter_tokens function with the resolve_missing_market_cap option
+        which will attempt to fetch market cap data from alternative sources like BirdEye
+        when it's missing from the primary source.
+        """
+        try:
+            # Create an event loop for async filtering
+            loop = asyncio.get_event_loop()
+            
+            # Use the filter_tokens function with async operation
+            from token_filter import filter_tokens_async
+            
+            # Apply filtering with market cap resolution
+            return await filter_tokens_async(
+                tokens,
+                resolve_missing_market_cap=True
+            )
+        except Exception as e:
+            logger.error(f"Error in async token filtering: {e}")
+            # Fall back to synchronous filtering
+            return filter_tokens(tokens, resolve_missing_market_cap=False)
     
     async def process_filter_queue(self):
         """Process the filter queue to verify security"""
