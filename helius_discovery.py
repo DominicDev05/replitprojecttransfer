@@ -298,7 +298,7 @@ class HeliusDiscovery:
                     continue
                 
                 # Process this transaction to extract tokens
-                tokens_in_tx = self._extract_tokens_from_transaction(tx)
+                tokens_in_tx = await self._extract_tokens_from_transaction(tx)
                 
                 # Add to discovered tokens
                 if tokens_in_tx:
@@ -327,7 +327,7 @@ class HeliusDiscovery:
             logger.error(f"Error processing address {address}: {e}")
             return []
     
-    def _extract_tokens_from_transaction(self, tx: Dict[str, Any]) -> List[Dict[str, Any]]:
+    async def _extract_tokens_from_transaction(self, tx: Dict[str, Any]) -> List[Dict[str, Any]]:
         """
         Extract token data from a transaction
         
@@ -376,7 +376,7 @@ class HeliusDiscovery:
             for mint in mint_addresses:
                 # Compute a simple "memecoin probability" based on the mint address
                 # (just a heuristic, detailed verification happens later)
-                memecoin_probability = self._estimate_memecoin_probability(mint)
+                memecoin_probability = await self._estimate_memecoin_probability(mint)
                 
                 token_data = {
                     "address": mint,
