@@ -1,0 +1,88 @@
+Thanks for the detailed breakdown. Based on the specific errors and context, here’s a clear set of diagnoses and solutions for each API problem:
+
+⸻
+
+1. Jupiter API: DNS Resolution Error
+
+Error:
+Cannot connect to host price.jup.ag:443 ssl:default [No address associated with hostname]
+
+Diagnosis:
+This is almost certainly a DNS resolution issue or network restriction on Replit’s side. It means price.jup.ag cannot be resolved to an IP address.
+
+Solutions:
+	•	Confirm endpoint is valid: https://price.jup.ag/v4/price?ids=<token_address> is currently the correct one (as of 2025).
+	•	Add DNS fallback:
+	•	Use Google DNS (8.8.8.8) or Cloudflare DNS (1.1.1.1) if you control DNS resolution.
+	•	Try resolving IP manually (debug):
+
+dig price.jup.ag
+
+
+	•	Workaround: If Replit is blocking DNS or SSL, you might:
+	•	Use a proxy server or VPN API to tunnel requests.
+	•	Run your bot on a local machine or cloud provider like Render, Railway, or Fly.io instead of Replit.
+	•	Add a fallback to another pricing API, like:
+	•	CoinGecko’s token price API for major tokens.
+	•	Birdeye (if still stable).
+
+⸻
+
+2. Helius API: 404 and 400 Errors
+
+Errors:
+	•	404 - Method Not Found for _get_recent_token_mints and _get_trending_mints
+	•	400 - invalid address for _get_top_transactions
+
+Diagnosis:
+	•	These methods don’t exist anymore or were never part of the public Helius API.
+	•	You may be using internal/legacy methods or undocumented features.
+
+Solutions:
+	•	Check official methods here: https://docs.helius.xyz
+	•	For token activity, switch to:
+	•	https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY using proper getSignaturesForAddress, getTokenAccountsByOwner, or getParsedTransactions.
+	•	For trending tokens:
+	•	Use Birdeye’s trending list or run your own heuristic on token creation timestamps + volume via Solana RPC or Helius getTransactions.
+
+⸻
+
+3. DexScreener: Degraded Health & Rate Limiting
+
+Symptoms:
+	•	1/2 endpoints healthy
+	•	Zero tokens extracted in some runs
+
+Diagnosis:
+	•	DexScreener likely throttles your IP or is down intermittently.
+	•	Too many concurrent searches cause instability.
+
+Solutions:
+	•	Add exponential backoff and logging:
+
+async def backoff(retries=3, base_delay=1.5):
+    for i in range(retries):
+        try:
+            return await make_request()
+        except TooManyRequestsError:
+            await asyncio.sleep(base_delay * (2 ** i))
+
+
+	•	Limit concurrent requests:
+
+semaphore = asyncio.Semaphore(2)  # 1-2 requests per second
+
+
+	•	Fallback endpoint: Use cached responses or local DB for previously seen tokens.
+	•	Consider switching heavy search logic from DexScreener to Birdeye or your own scraping from Solscan APIs.
+
+⸻
+
+4. General Strategy Improvements
+	•	Caching layer: Store previous token lookups and prices to reduce redundant API calls.
+	•	Logging upgrade: Log full request + response headers and payloads for each API call.
+	•	Multiple APIs fallback: Use a chained approach (e.g., try Jupiter → Birdeye → CoinGecko → Dex).
+
+⸻
+
+Would you like me to help rewrite a fault-tolerant get_token_price() method that handles Jupiter, Birdeye, and fallback logic in one place?
