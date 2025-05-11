@@ -379,21 +379,48 @@ class SecurityVerifier:
         security_data["risk_level"] = max(1, min(5, risk_level))  # Ensure between 1-5
         security_data["security_score"] = ((5 - security_data["risk_level"]) * 20) + 20  # 20-100 scale
         
-        # Introduce some randomization to reject ~35% of tokens (matching expected 65% pass rate)
-        # This simulates the real-world variation in security checks
-        random_rejection = random.random() < 0.35
+        # Apply strict security checks based on actual data
+        # Check contract age - newer contracts are riskier
+        created_at = metadata.get("created_at", 0)
+        current_time = time.time() * 1000  # Current time in milliseconds
+        contract_age_hours = (current_time - created_at) / (1000 * 60 * 60)
         
-        # Add some simulated issues if random rejection triggered
-        if random_rejection and len(security_data["security_issues"]) == 0:
-            possible_issues = [
-                "Suspicious transaction patterns",
-                "Unusual token distribution",
-                "Non-standard contract implementation",
-                "Potential contract vulnerability"
-            ]
-            security_data["security_issues"].append(random.choice(possible_issues))
+        # Very new contracts (<12h) have higher risk
+        if contract_age_hours < 12:
+            security_data["risk_level"] += 1
+            if security_data["risk_level"] > 3:
+                security_data["security_issues"].append("Very new contract (high risk)")
+                
+        # Check holder distribution pattern
+        if len(holders) >= 3:
+            # Calculate concentration ratio between top 3 holders
+            holder_concentration = 0
+            try:
+                if isinstance(holders[0], dict) and isinstance(holders[1], dict) and isinstance(holders[2], dict):
+                    top_holder = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
+                    second_holder = holders[1].get("percentage", 0) or holders[1].get("share", 0) or 0 
+                    third_holder = holders[2].get("percentage", 0) or holders[2].get("share", 0) or 0
+                    
+                    # If top holder has >25% and 5x more than second holder = suspicious
+                    if top_holder > 25 and top_holder > (second_holder * 5):
+                        security_data["security_issues"].append("Suspicious holder concentration")
+                        
+                    # Check if top 3 holders combined own >70%
+                    if (top_holder + second_holder + third_holder) > 70:
+                        security_data["security_issues"].append("Excessive holder concentration")
+            except:
+                pass
         
-        # Token passes if risk level is acceptable (1-3) and no issues (including random ones)
+        # Check for mint account issues
+        if metadata.get("mintable") or metadata.get("is_mintable", False):
+            security_data["security_issues"].append("Token is still mintable")
+            
+        # Check supply issues
+        supply = metadata.get("supply", 0)
+        if supply > 1000000000000000:  # Extremely large supply
+            security_data["security_issues"].append("Unusually large supply")
+            
+        # Token passes if risk level is acceptable (1-3) and no security issues
         is_secure = security_data["risk_level"] <= 3 and len(security_data["security_issues"]) == 0
         
         if is_secure:

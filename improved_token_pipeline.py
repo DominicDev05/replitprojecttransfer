@@ -104,11 +104,16 @@ class TokenFilter:
                     continue
                 
                 # Volume check
-                # We might not have 5-minute volume data, so skip this check for now
-                # volume_5m = token.get('volume_5m')
-                # if volume_5m is None or volume_5m < MIN_VOLUME_5M:
-                #     rejection_reasons['volume_too_low'] += 1
-                #     continue
+                # Apply 5-minute volume check when available
+                volume_5m = token.get('volume_5m', 0)
+                volume_24h = token.get('volume_24h', 0)
+                
+                # Either use 5-minute volume or estimate from 24h volume
+                estimated_volume = max(volume_5m, volume_24h / 288) if volume_24h else volume_5m
+                
+                if estimated_volume < MIN_VOLUME_5M:
+                    rejection_reasons['volume_too_low'] += 1
+                    continue
                 
                 # Liquidity check
                 liquidity = token.get('liquidity')
