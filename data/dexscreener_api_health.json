@@ -3,7 +3,7 @@
   "endpoints": {
     "search": {
       "healthy": true,
-      "last_checked": 1746979541.8444386,
+      "last_checked": 1746980097.8019712,
       "failures": 0
     },
     "tokens": {
@@ -18,9 +18,9 @@
     },
     "recent": {
       "healthy": true,
-      "last_checked": 1746979541.631607,
-      "failures": 1
+      "last_checked": 1746980097.4878082,
+      "failures": 2
     }
   },
-  "last_updated": 1746979541.8444443
+  "last_updated": 1746980097.8019757
 }
