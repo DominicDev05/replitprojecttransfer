@@ -4,6 +4,9 @@ Token Filter Module
 
 This module provides functions and a TokenFilter class to filter discovered tokens based on
 various criteria such as market cap, volume, liquidity, and age.
+
+When tokens are missing market cap data, this module can attempt to resolve it from alternative
+sources like BirdEye and Jupiter.
 """
 
 import logging
@@ -22,12 +25,14 @@ filter_stats = {
     "passed_tokens": 0,
     "rejected_tokens": 0,
     "rejection_reasons": {
+        "zero_market_cap": 0,
         "market_cap_too_low": 0,
         "market_cap_too_high": 0,
         "volume_too_low": 0,
         "liquidity_too_low": 0,
         "age_too_high": 0,
         "missing_data": 0,
+        "test_token": 0,
         "other": 0
     }
 }
@@ -50,7 +55,7 @@ class TokenFilter:
                 "liquidity_too_low": 0,
                 "age_too_high": 0,
                 "missing_data": 0,
-                "test_token": 0,  # Add test token reason
+                "test_token": 0,
                 "other": 0
             }
         }
@@ -69,7 +74,7 @@ class TokenFilter:
                 "liquidity_too_low": 0,
                 "age_too_high": 0,
                 "missing_data": 0,
-                "test_token": 0,  # Add test token reason
+                "test_token": 0,
                 "other": 0
             }
         }
@@ -120,7 +125,7 @@ def reset_filter_stats():
             "liquidity_too_low": 0,
             "age_too_high": 0,
             "missing_data": 0,
-            "test_token": 0,  # Add test token reason
+            "test_token": 0,
             "other": 0
         }
     }
@@ -137,12 +142,26 @@ async def filter_tokens_async(
     min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
     max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
-    add_timestamps: bool = True,   # Add verification timestamps to track recency
+    add_timestamps: bool = True,       # Add verification timestamps to track recency
     resolve_missing_market_cap: bool = True  # Try to resolve missing market cap from alternative sources
 ) -> List[Dict[str, Any]]:
     """
     Async version of filter_tokens that can fetch missing market cap data
     from alternative sources.
+    
+    Parameters:
+    - tokens: List of token data from discovery
+    - min_market_cap: Minimum market cap in USD
+    - max_market_cap: Maximum market cap in USD
+    - min_volume: Minimum 24h volume in USD
+    - min_liquidity: Minimum liquidity in USD
+    - max_age_hours: Maximum age in hours
+    - exclude_test_tokens: Whether to exclude test tokens
+    - add_timestamps: Whether to add verification timestamps
+    - resolve_missing_market_cap: Whether to try to resolve missing market cap data
+    
+    Returns:
+    - List of tokens that pass all filters
     """
     logger.info(f"Filtering {len(tokens)} tokens (async)")
     start_time = time.time()
@@ -311,7 +330,7 @@ def filter_tokens(
     min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
     max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
-    add_timestamps: bool = True,   # Add verification timestamps to track recency
+    add_timestamps: bool = True,       # Add verification timestamps to track recency
     resolve_missing_market_cap: bool = True  # Try to resolve missing market cap from alternative sources
 ) -> List[Dict[str, Any]]:
     """
@@ -361,28 +380,10 @@ def filter_tokens(
             # Fall back to synchronous filtering without market cap resolution
             logger.warning("Falling back to synchronous filtering without market cap resolution")
             return filter_tokens(tokens, min_market_cap, max_market_cap, min_volume, min_liquidity, 
-                                max_age_hours, exclude_test_tokens, add_timestamps, False)
+                               max_age_hours, exclude_test_tokens, add_timestamps, False)
     
-    # Below is the traditional synchronous filtering without market cap resolution
+    # Traditional synchronous filtering without market cap resolution
     logger.info(f"Filtering {len(tokens)} tokens (sync)")
-    start_time = time.time()
-    
-    # Reset filter stats
-    reset_filter_stats()
-    filter_stats["total_tokens"] = len(tokens)
-    
-    passed_tokens = []
-    - tokens: List of token data from discovery
-    - min_market_cap: Minimum market cap in USD
-    - max_market_cap: Maximum market cap in USD
-    - min_volume: Minimum 24h volume in USD
-    - min_liquidity: Minimum liquidity in USD
-    - max_age_hours: Maximum age in hours
-    
-    Returns:
-    - List of tokens that pass all filters
-    """
-    logger.info(f"Filtering {len(tokens)} tokens")
     start_time = time.time()
     
     # Reset filter stats

@@ -1,14 +1,1 @@
-[
-  {
-    "address": "So11111111111111111111111111111111111111112",
-    "created_at": 1746995273000,
-    "memecoin_probability": 0.1,
-    "tx_signature": "52ZofwaHpSYJeML5jLoRi8hSNKrMTzRrhoydDNyqbhjk5btnTzTRn9sV38YDsXGtREeM3aVjaX2DZ6DRVZQZHWAG"
-  },
-  {
-    "address": "AHkiAsvb4E426gcVVX5nHNYNx3U45rV6NqrTy26XXJ3W",
-    "created_at": 1746995273000,
-    "memecoin_probability": 0.1,
-    "tx_signature": "52ZofwaHpSYJeML5jLoRi8hSNKrMTzRrhoydDNyqbhjk5btnTzTRn9sV38YDsXGtREeM3aVjaX2DZ6DRVZQZHWAG"
-  }
-]
+[]
