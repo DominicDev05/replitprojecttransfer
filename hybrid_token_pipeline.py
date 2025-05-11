@@ -375,8 +375,8 @@ class HybridPipeline:
             # Track API call
             self._increment_api_counter('dexscreener')
             
-            # Apply filtering
-            filter_result = await filter_tokens([token])
+            # Use the synchronous filter_tokens function
+            filter_result = filter_tokens([token])
             
             # Mark filter queue task as done
             self.filter_queue.task_done()
@@ -466,8 +466,11 @@ class HybridPipeline:
             # Track API call
             self._increment_api_counter('solscan')
             
+            # Initialize security verifier
+            security_verifier = SecurityVerifier()
+            
             # Apply security verification
-            verify_result = await verify_token_security([token])
+            verify_result = await security_verifier.verify_tokens([token])
             
             # Mark security queue task as done
             self.security_queue.task_done()
@@ -558,7 +561,7 @@ class HybridPipeline:
             self._increment_api_counter('jupiter')  # Assuming social verification uses Jupiter
             
             # Apply social verification
-            verify_result = await verify_social_metrics([token])
+            verify_result = await verify_tokens_social([token])
             
             # Mark social queue task as done
             self.social_queue.task_done()
