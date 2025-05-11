@@ -171,6 +171,9 @@ class HeliusDiscovery:
         Returns:
             List of token data
         """
+        # Ensure we have an active session
+        await self.ensure_session()
+        
         url = f"{HELIUS_BASE_URL}/addresses/transactions"
         params = {"api-key": self.api_key}
         
@@ -181,6 +184,10 @@ class HeliusDiscovery:
             "So11111111111111111111111111111111111111112"    # Wrapped SOL
         ]
         
+        if not self.session:
+            logger.error("Session is not initialized in _get_top_transactions")
+            return []
+            
         tokens = []
         for address in addresses:
             payload = {
@@ -216,6 +223,9 @@ class HeliusDiscovery:
         Returns:
             List of token data
         """
+        # Ensure we have an active session
+        await self.ensure_session()
+        
         url = f"{HELIUS_BASE_URL}/token-metrics"
         params = {"api-key": self.api_key}
         
@@ -226,6 +236,10 @@ class HeliusDiscovery:
             }
         }
         
+        if not self.session:
+            logger.error("Session is not initialized in _get_trending_mints")
+            return []
+            
         async with self.session.post(url, json=payload, params=params) as response:
             if response.status == 200:
                 data = await response.json()
@@ -261,6 +275,9 @@ class HeliusDiscovery:
             if "metadata" in self.cached_tokens[address]:
                 return self.cached_tokens[address]["metadata"]
         
+        # Ensure we have an active session
+        await self.ensure_session()
+        
         url = f"{HELIUS_BASE_URL}/tokens"
         params = {"api-key": self.api_key}
         
@@ -270,6 +287,10 @@ class HeliusDiscovery:
             }
         }
         
+        if not self.session:
+            logger.error("Session is not initialized in _get_token_metadata")
+            return {}
+            
         async with self.session.post(url, json=payload, params=params) as response:
             if response.status == 200:
                 data = await response.json()
