@@ -314,6 +314,9 @@ class HeliusDiscovery:
             if "created_at" in self.cached_tokens[address]:
                 return self.cached_tokens[address]["created_at"]
         
+        # Ensure we have an active session
+        await self.ensure_session()
+        
         url = f"{HELIUS_BASE_URL}/addresses/{address}/transactions"
         params = {"api-key": self.api_key}
         
@@ -324,6 +327,10 @@ class HeliusDiscovery:
             }
         }
         
+        if not self.session:
+            logger.error("Session is not initialized in _get_creation_timestamp")
+            return None
+            
         async with self.session.post(url, json=payload, params=params) as response:
             if response.status == 200:
                 data = await response.json()
