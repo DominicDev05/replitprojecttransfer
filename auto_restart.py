@@ -5,6 +5,16 @@ Automatic Restart Handler for Pipeline and Watchdog
 This script monitors the 'need_restart.flag' file and automatically
 restarts the application when needed. This provides a secondary
 recovery mechanism in addition to the built-in monitoring.
+
+IMPORTANT STABILITY IMPROVEMENTS (May 11, 2025):
+1. Added cooldown mechanisms to prevent rapid restarts (60 second minimum between restarts)
+2. Increased the inactivity detection threshold from 30 minutes to 4 hours
+3. Added a 2-hour cooldown between inactivity-triggered restarts
+4. Extended maximum application uptime from 12 to 24 hours
+5. Added additional checks to prevent restarts for fresh application instances
+
+All these improvements are designed to make the application more stable
+and avoid unnecessary restarts that can interrupt the token discovery pipeline.
 """
 
 import os
@@ -30,7 +40,7 @@ logger = logging.getLogger("auto_restart")
 
 # Constants
 CHECK_INTERVAL = 60  # seconds between checks
-MAX_APP_AGE = 12 * 3600  # max application uptime before restart (12 hours)
+MAX_APP_AGE = 24 * 3600  # max application uptime before restart (24 hours) - extended for stability
 RESTART_FLAG_FILE = "need_restart.flag"
 APP_START_TIME_FILE = "app_start_time.txt"
 # Use a list of possible process names to be more robust
@@ -89,8 +99,18 @@ def restart_app():
     logger.info("Restarting application...")
     
     # Add a cooldown period to prevent rapid restart loops
-    last_restart_time = getattr(restart_app, "last_restart_time", 0)
+    # Use a persistent file instead of function attributes to avoid LSP warnings
+    RESTART_COOLDOWN_FILE = "restart_cooldown.txt"
     current_time = time.time()
+    
+    # Get the last restart time from the cooldown file
+    last_restart_time = 0
+    if os.path.exists(RESTART_COOLDOWN_FILE):
+        try:
+            with open(RESTART_COOLDOWN_FILE, "r") as f:
+                last_restart_time = float(f.read().strip())
+        except:
+            last_restart_time = 0
     
     # Don't restart if less than 60 seconds have passed since the last restart
     if current_time - last_restart_time < 60:
@@ -99,7 +119,8 @@ def restart_app():
         return False
     
     # Update last restart time
-    restart_app.last_restart_time = current_time
+    with open(RESTART_COOLDOWN_FILE, "w") as f:
+        f.write(str(current_time))
     
     # First, try to stop all related processes gracefully
     try:
@@ -262,13 +283,48 @@ def check_app_health():
                 last_modified = os.path.getmtime(file_path)
                 most_recent = max(most_recent, last_modified)
         
-        # If it's been more than 30 minutes since the last discovery
-        if most_recent > 0 and (time.time() - most_recent) > 1800:
+        # If it's been more than 4 hours since the last discovery (increased from 30 minutes)
+        # This gives the pipeline much more time to process
+        current_time = time.time()
+        if most_recent > 0 and (current_time - most_recent) > 14400:  # 4 hours in seconds
             logger.warning(f"No recent token discovery activity (last: {time.ctime(most_recent)})")
+            
+            # Add a cooldown check - don't create restart flags too frequently
+            # Use a persistent file instead of function attributes to avoid LSP warnings
+            INACTIVITY_COOLDOWN_FILE = "inactivity_cooldown.txt"
+            last_inactivity_check = 0
+            
+            if os.path.exists(INACTIVITY_COOLDOWN_FILE):
+                try:
+                    with open(INACTIVITY_COOLDOWN_FILE, "r") as f:
+                        last_inactivity_check = float(f.read().strip())
+                except:
+                    last_inactivity_check = 0
+                    
+            if (current_time - last_inactivity_check) < 7200:  # 2 hour cooldown
+                logger.info(f"Skipping restart flag creation - too soon after last check ({int((current_time - last_inactivity_check) / 60)} minutes)")
+                return True
+                
+            # Only create restart flag if the app has been running for at least 2 hours
+            # This prevents restarts on fresh app starts
+            if os.path.exists(APP_START_TIME_FILE):
+                try:
+                    with open(APP_START_TIME_FILE, "r") as f:
+                        start_time = int(f.read().strip())
+                        if (current_time - start_time) < 7200:  # 2 hours in seconds
+                            logger.info("App too fresh to restart due to inactivity - skipping")
+                            return True
+                except:
+                    pass
+            
             # This might indicate the pipeline is stuck
             logger.info("Creating restart flag due to pipeline inactivity")
             with open(RESTART_FLAG_FILE, "w") as f:
-                f.write(str(int(time.time())))
+                f.write(str(int(current_time)))
+                
+            # Update the last check time in the cooldown file
+            with open(INACTIVITY_COOLDOWN_FILE, "w") as f:
+                f.write(str(current_time))
             return False
         
     except Exception as e:
