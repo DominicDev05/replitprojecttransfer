@@ -37,11 +37,11 @@ logger = logging.getLogger("optimized_dex_discovery")
 
 # Constants
 MAX_AGE_HOURS = 48  # Only discover tokens less than 48 hours old
-MIN_LIQUIDITY = 25000  # Minimum liquidity in USD
-MAX_LIQUIDITY = 300000  # Maximum liquidity in USD
-MIN_MARKET_CAP = 70000  # Minimum market cap
-MAX_MARKET_CAP = 11000000  # Maximum market cap
-MIN_5MIN_VOLUME = 10000  # Minimum 5-minute volume
+MIN_LIQUIDITY = 25000  # Minimum liquidity in USD for discovery (note: filter uses 50k)
+MAX_LIQUIDITY = 300000  # Maximum liquidity in USD for discovery (same as filter)
+MIN_MARKET_CAP = 50000  # Minimum market cap for discovery - $50K
+MAX_MARKET_CAP = 10000000  # Maximum market cap for discovery - $10M
+MIN_5MIN_VOLUME = 10000  # Minimum 5-minute volume - $10K
 MIN_VOLUME_5M = MIN_5MIN_VOLUME  # Alias for consistent naming
 MAX_RETRIES = 3  # Maximum number of retries for API calls
 RETRY_DELAY = 2  # Base delay between retries in seconds
@@ -917,8 +917,14 @@ class DexScreenerDiscovery:
                 # Apply basic filtering criteria
                 if token.get("liquidity") and token["liquidity"] < MIN_LIQUIDITY:
                     continue
+                
+                if token.get("liquidity") and token["liquidity"] > MAX_LIQUIDITY:
+                    continue
                     
                 if token.get("fdv") and token["fdv"] < MIN_MARKET_CAP:
+                    continue
+                
+                if token.get("fdv") and token["fdv"] > MAX_MARKET_CAP:
                     continue
                 
                 # If it passes pre-filtering, add to filtered list
