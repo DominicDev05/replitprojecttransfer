@@ -102,8 +102,16 @@ class TokenFilter:
         for reason in self.stats["rejection_reasons"]:
             self.stats["rejection_reasons"][reason] = 0
             
-        # Call the global filter function but track stats in both places
-        filtered_tokens = filter_tokens(tokens)
+        # Call the global filter function with our filter criteria and track stats in both places
+        filtered_tokens = filter_tokens(
+            tokens,
+            min_market_cap=50000,      # $50K
+            max_market_cap=10000000,   # $10M
+            min_volume=500000,         # $500K - 24h volume requirement 
+            min_liquidity=50000,       # $50K - Min liquidity requirement
+            max_liquidity=300000,      # $300K - Max liquidity requirement
+            max_age_hours=48           # 48 hours
+        )
         
         # Update instance stats from global stats for consistency
         self.stats["passed_tokens"] = filter_stats["passed_tokens"]
