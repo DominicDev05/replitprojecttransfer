@@ -390,10 +390,47 @@ class HeliusDiscovery:
             logger.error(f"Error extracting tokens from transaction: {e}")
             return []
     
-    def _estimate_memecoin_probability(self, mint_address: str) -> float:
+    async def _get_token_metadata(self, mint_address: str) -> Dict[str, Any]:
         """
-        Estimate probability that a token is a memecoin based on its address
-        This is just a simple heuristic - full verification happens later in the pipeline
+        Get token metadata from the chain
+        
+        Args:
+            mint_address: Token mint address
+            
+        Returns:
+            Token metadata or empty dict if not found
+        """
+        try:
+            # Try to get metadata from helius
+            base_url = "https://mainnet.helius-rpc.com/?api-key=" + os.environ.get("HELIUS_API_KEY", "")
+            
+            # Prepare the request
+            payload = {
+                "jsonrpc": "2.0",
+                "id": "get-token-metadata",
+                "method": "getTokenMetadata",
+                "params": [mint_address]
+            }
+            
+            async with self.session.post(base_url, json=payload) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    
+                    if "result" in data and data["result"] and "metadata" in data["result"]:
+                        metadata = data["result"]
+                        return metadata
+            
+            # If no metadata found or error occurred, return empty dict
+            return {}
+        
+        except Exception as e:
+            logger.warning(f"Error getting token metadata for {mint_address}: {e}")
+            return {}
+    
+    async def _estimate_memecoin_probability(self, mint_address: str) -> float:
+        """
+        Estimate probability that a token is a memecoin based on metadata and patterns
+        This is a more sophisticated version that uses our memecoin analyzer
         
         Args:
             mint_address: Token mint address
@@ -401,11 +438,44 @@ class HeliusDiscovery:
         Returns:
             Probability (0.0-1.0) that this token is a memecoin
         """
-        # Default probability for all new tokens
-        probability = 0.5
+        # Get metadata to analyze
+        metadata = await self._get_token_metadata(mint_address)
         
-        # We'll improve this algorithm later, for now just return a default value
-        return probability
+        # Import our memecoin analyzer (import here to avoid circular imports)
+        try:
+            from memecoin_analyzer import get_memecoin_analyzer
+            analyzer = get_memecoin_analyzer()
+            
+            # Extract basic info
+            name = metadata.get("metadata", {}).get("name", "")
+            symbol = metadata.get("metadata", {}).get("symbol", "")
+            
+            # Extract metrics when available
+            metrics = {}
+            if "value" in metadata and isinstance(metadata["value"], dict):
+                metrics = {
+                    "liquidity": metadata["value"].get("liquidity", 0),
+                    "market_cap": metadata["value"].get("marketCap", 0),
+                    "volume_24h": metadata["value"].get("volume24h", 0),
+                    "price": metadata["value"].get("price", 0)
+                }
+            
+            # Use the analyzer to get probability
+            analysis = analyzer.estimate_memecoin_probability(
+                token_address=mint_address,
+                name=name,
+                symbol=symbol,
+                metrics=metrics
+            )
+            
+            return analysis["probability"]
+        
+        except ImportError:
+            logger.warning("Memecoin analyzer not available, using default probability")
+            return 0.5
+        except Exception as e:
+            logger.warning(f"Error analyzing token {mint_address}: {e}")
+            return 0.5
     
     async def _adaptive_sleep(self):
         """Sleep with adaptive delay based on rate limit history"""
