@@ -271,9 +271,19 @@ async def filter_tokens_async(
                 logger.info(f"Token {token.get('symbol', 'Unknown')} missing fields: {missing_fields}")
                 rejection_reason = "missing_data"
             # Explicitly check for zero market cap as first priority
+            # BUT allow very new tokens (< 12 hours old) to pass even with unknown market cap
+            # This helps in environments with network constraints
             elif market_cap == 0:
-                logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero market cap")
-                rejection_reason = "zero_market_cap"
+                # Calculate age in hours to identify very new tokens
+                age_hours = token.get("age_hours", 999)
+                
+                # For very new tokens under 12 hours, check other metrics first
+                if age_hours < 12 and (token.get("volume_24h", 0) > 5000 or token.get("liquidity", 0) > 10000):
+                    logger.info(f"Allowing very new token {token.get('symbol', 'Unknown')} ({age_hours:.2f} hours old) to pass despite unknown market cap")
+                    # Continue processing (no rejection reason)
+                else:
+                    logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero market cap")
+                    rejection_reason = "zero_market_cap"
             # Then check other criteria in order of importance
             elif market_cap < min_market_cap:
                 rejection_reason = "market_cap_too_low"
@@ -480,9 +490,19 @@ def filter_tokens(
             logger.info(f"Token {token.get('symbol', 'Unknown')} missing fields: {missing_fields}")
             rejection_reason = "missing_data"
         # Explicitly check for zero market cap as first priority
+        # BUT allow very new tokens (< 12 hours old) to pass even with unknown market cap
+        # This helps in environments with network constraints
         elif market_cap == 0:
-            logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero market cap")
-            rejection_reason = "zero_market_cap"
+            # Calculate age in hours to identify very new tokens
+            age_hours = token.get("age_hours", 999)
+            
+            # For very new tokens under 12 hours, check other metrics first
+            if age_hours < 12 and (token.get("volume_24h", 0) > 5000 or token.get("liquidity", 0) > 10000):
+                logger.info(f"Allowing very new token {token.get('symbol', 'Unknown')} ({age_hours:.2f} hours old) to pass despite unknown market cap")
+                # Continue processing (no rejection reason)
+            else:
+                logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero market cap")
+                rejection_reason = "zero_market_cap"
         # Then check other criteria in order of importance
         elif market_cap < min_market_cap:
             rejection_reason = "market_cap_too_low"

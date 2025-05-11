@@ -22,6 +22,7 @@ import random
 from typing import Dict, Any, Optional, List, Tuple
 
 from birdeye_api import BirdEyeAPI
+import dns_resolver  # Import our custom HTTP-based DNS resolver
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -358,35 +359,58 @@ class MarketCapResolver:
                 # Apply rate limiting with exponential backoff if retrying
                 await self._rate_limit(multiplier=1.0 if attempt == 0 else 2.0**attempt)
                 
-                # Get session
-                session = await self.ensure_session()
+                # First try: Use our HTTP-based DNS resolver
+                try:
+                    logger.info(f"Attempting request to {url} using HTTP DNS resolver (attempt {attempt+1}/{MAX_RETRIES})")
+                    http_dns_result = await dns_resolver.make_request_with_resolved_ip(
+                        url, method=method, headers=headers, params=params, data=data, timeout=30
+                    )
+                    
+                    if http_dns_result:
+                        status, result = http_dns_result
+                        if status == 200:
+                            logger.info(f"HTTP DNS request to {url} succeeded")
+                            return result if isinstance(result, dict) else {"data": result}
+                except Exception as e:
+                    logger.warning(f"HTTP DNS request to {url} failed: {e}")
                 
-                # Make request
-                async with session.request(method, url, headers=headers, params=params, json=data) as response:
-                    if response.status == 200:
-                        return await response.json()
-                    elif response.status == 429:
-                        # Rate limiting
-                        logger.warning(f"Rate limited when accessing {url} (attempt {attempt+1}/{MAX_RETRIES})")
-                        retry_after = int(response.headers.get('Retry-After', 2 ** attempt))
-                        await asyncio.sleep(retry_after)
-                    else:
-                        logger.warning(f"Got status {response.status} from {url} (attempt {attempt+1}/{MAX_RETRIES})")
-                        if attempt < MAX_RETRIES - 1:
-                            # Exponential backoff
-                            await asyncio.sleep(2 ** attempt)
-            except aiohttp.ClientConnectorError as e:
-                logger.warning(f"Connection error to {url} (attempt {attempt+1}/{MAX_RETRIES}): {e}")
-                # Check if this is a DNS resolution error
-                if "No address associated with hostname" in str(e):
-                    logger.info(f"DNS resolution error for {hostname}, attempting fallback resolution")
-                    # Try to explicitly resolve the hostname
-                    await self._resolve_hostname(hostname)
-                
-                if attempt < MAX_RETRIES - 1:
-                    await asyncio.sleep(2 ** attempt)
+                # Second try: Fall back to standard session method
+                try:
+                    # Get session
+                    session = await self.ensure_session()
+                    
+                    # Make request
+                    async with session.request(method, url, headers=headers, params=params, json=data) as response:
+                        if response.status == 200:
+                            return await response.json()
+                        elif response.status == 429:
+                            # Rate limiting
+                            logger.warning(f"Rate limited when accessing {url} (attempt {attempt+1}/{MAX_RETRIES})")
+                            retry_after = int(response.headers.get('Retry-After', 2 ** attempt))
+                            await asyncio.sleep(retry_after)
+                        else:
+                            logger.warning(f"Got status {response.status} from {url} (attempt {attempt+1}/{MAX_RETRIES})")
+                            if attempt < MAX_RETRIES - 1:
+                                # Exponential backoff
+                                await asyncio.sleep(2 ** attempt)
+                except aiohttp.ClientConnectorError as e:
+                    logger.warning(f"Connection error to {url} (attempt {attempt+1}/{MAX_RETRIES}): {e}")
+                    # Check if this is a DNS resolution error
+                    if "No address associated with hostname" in str(e):
+                        logger.info(f"DNS resolution error for {hostname}, attempting fallback resolution")
+                        # Try to explicitly resolve the hostname with HTTP DNS
+                        ips = await dns_resolver.resolve_hostname(hostname)
+                        if ips:
+                            logger.info(f"Successfully resolved {hostname} to {ips} using HTTP DNS")
+                    
+                    if attempt < MAX_RETRIES - 1:
+                        await asyncio.sleep(2 ** attempt)
+                except Exception as e:
+                    logger.warning(f"Error accessing {url} (attempt {attempt+1}/{MAX_RETRIES}): {e}")
+                    if attempt < MAX_RETRIES - 1:
+                        await asyncio.sleep(2 ** attempt)
             except Exception as e:
-                logger.warning(f"Error accessing {url} (attempt {attempt+1}/{MAX_RETRIES}): {e}")
+                logger.warning(f"Error in resilient request to {url} (attempt {attempt+1}/{MAX_RETRIES}): {e}")
                 if attempt < MAX_RETRIES - 1:
                     await asyncio.sleep(2 ** attempt)
         
