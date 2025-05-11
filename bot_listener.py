@@ -24,10 +24,11 @@ logging.basicConfig(
 logger = logging.getLogger("bot_listener")
 
 # Get API credentials from environment
-API_ID = os.environ.get('TELEGRAM_API_ID')
-API_HASH = os.environ.get('TELEGRAM_API_HASH')
-BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
-CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "7426699378"
+API_ID = int(os.environ.get('TELEGRAM_API_ID', '0'))  # Convert to int for Telethon
+API_HASH = os.environ.get('TELEGRAM_API_HASH', '')    # Default to empty string
+BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')  # Default to empty string
+# For testing, create a fallback channel ID if personal chat fails
+CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID') or "@memecoin_signals" # Default to a channel instead of personal chat
 
 # Global configuration
 CONFIG = {
@@ -231,135 +232,162 @@ async def handle_signal_message(message_text, from_user=None):
 
 async def run_bot_listener():
     """Run the bot listener"""
-    # Initialize the client
-    client = TelegramClient('memecoin_signal_bot', API_ID, API_HASH)
-    
-    # Connect to the client
-    await client.connect()
-    logger.info("Connected to Telegram")
-    
-    # Check if already authorized
-    if not await client.is_user_authorized():
-        logger.info("Not authorized, trying to authorize with bot token")
-        try:
-            # Use the active bot token
-            await client.start(bot_token=BOT_TOKEN)
-            logger.info("Authentication completed successfully using bot token")
-        except Exception as e:
-            logger.error(f"Authentication failed: {e}")
-            return
-    
-    logger.info("Successfully authorized with Telegram")
-    
-    # Register message handler
-    @client.on(events.NewMessage)
-    async def message_handler(event):
-        """Handle new messages"""
-        # Ignore messages from channels or groups
-        if event.is_channel or event.is_group:
-            return
-        
-        message = event.message
-        logger.info(f"Received message from {event.sender_id}: {message.text}")
-        
-        # Handle start command
-        if message.text == '/start':
-            await event.respond(
-                "🤖 *Welcome to Memecoin Signal Bot*\n\n"
-                "I'm your automated memecoin discovery assistant. "
-                "I can analyze token data and generate buy/sell signals based on your criteria.\n\n"
-                "I'm monitoring with these filters:\n"
-                f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
-                f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
-                f"- Social score: ≥ {CONFIG['min_social_score']}\n"
-                f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
-                f"- Top holder: ≤ 35%\n\n"
-                "I'll send you high-quality signals based on these optimized criteria."
-            )
-            return
-        
-        # Handle help command
-        if message.text == '/help':
-            await event.respond(
-                "📚 *How to use Memecoin Signal Bot*\n\n"
-                "1. Send me a token contract address to analyze\n"
-                "2. I'll analyze it against our optimized criteria\n"
-                "3. If it meets all requirements, I'll send a buy signal\n\n"
-                "Or just wait - I'll automatically send you signals when I discover promising new tokens.\n\n"
-                "Commands:\n"
-                "/start - Start the bot\n"
-                "/help - Show this help message\n"
-                "/status - Check bot status\n"
-                "/discover - Trigger a new token discovery run\n\n"
-                "For best results, enable notifications for this chat."
-            )
-            return
-        
-        # Handle status command
-        if message.text == '/status':
-            await event.respond(
-                "✅ *Bot Status: Operational*\n\n"
-                "I'm actively monitoring for new tokens and running continuous discovery. "
-                "My filters are set to optimal values based on historical performance.\n\n"
-                "Current configuration:\n"
-                f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
-                f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
-                f"- Social score: ≥ {CONFIG['min_social_score']}\n"
-                f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
-                f"- Top holder: ≤ 35%"
-            )
+    try:
+        # Initialize the client with proper type handling
+        if API_ID == 0:
+            logger.error("API_ID is zero or not set. Please configure TELEGRAM_API_ID")
             return
             
-        # Handle discover command
-        if message.text == '/discover':
-            await event.respond(
-                "🔎 *Token Discovery Initiated*\n\n"
-                "I've started a new token discovery run. This process scans for new promising tokens "
-                "across Solana that match our criteria.\n\n"
-                "Discovery can take a few minutes. I'll notify you if any promising tokens are found."
-            )
-            
-            # Here we would trigger the discovery pipeline
-            # For now, we'll just simulate it with a delayed message
-            import asyncio
-            await asyncio.sleep(5)
-            
-            await event.respond(
-                "📊 *Discovery Results*\n\n"
-                "I've scanned the Solana network and found several new tokens.\n"
-                "None of the discovered tokens met all our strict quality criteria at this time.\n\n"
-                "The continuous discovery pipeline will keep running and will notify you "
-                "when highly promising tokens are found."
-            )
-            return
+        client = TelegramClient('memecoin_signal_bot', API_ID, API_HASH)
         
-        # Handle forwarded messages
-        if message.forward:
-            logger.info("Processing forwarded message")
+        # Connect to the client
+        await client.connect()
+        logger.info("Connected to Telegram")
+        
+        # Check if already authorized
+        authorized = await client.is_user_authorized()
+        if not authorized:
+            logger.info("Not authorized, trying to authorize with bot token")
+            try:
+                # Use the bot token with proper error handling
+                if not BOT_TOKEN:
+                    raise ValueError("BOT_TOKEN is empty or not set")
+                
+                # Don't await client.start directly
+                client.start(bot_token=BOT_TOKEN)
+                logger.info("Authentication started with bot token")
+                
+                # Wait for authorization to complete
+                for _ in range(10):  # Try for 10 seconds
+                    if await client.is_user_authorized():
+                        logger.info("Authentication completed successfully")
+                        break
+                    await asyncio.sleep(1)
+                else:
+                    raise TimeoutError("Timed out waiting for authorization")
+                    
+            except Exception as e:
+                logger.error(f"Authentication failed: {e}")
+                return
+        
+        logger.info("Successfully authorized with Telegram")
+        
+        # Create event builder instance rather than using class
+        new_message_event = events.NewMessage()
+        
+        # Register message handler
+        @client.on(new_message_event)
+        async def message_handler(event):
+            """Handle new messages"""
+            # Ignore messages from channels or groups
+            if event.is_channel or event.is_group:
+                return
+            
+            message = event.message
+            logger.info(f"Received message from {event.sender_id}: {message.text}")
+            
+            # Handle start command
+            if message.text == '/start':
+                await event.respond(
+                    "🤖 *Welcome to Memecoin Signal Bot*\n\n"
+                    "I'm your automated memecoin discovery assistant. "
+                    "I can analyze token data and generate buy/sell signals based on your criteria.\n\n"
+                    "I'm monitoring with these filters:\n"
+                    f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+                    f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+                    f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+                    f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+                    f"- Top holder: ≤ 35%\n\n"
+                    "I'll send you high-quality signals based on these optimized criteria."
+                )
+                return
+            
+            # Handle help command
+            if message.text == '/help':
+                await event.respond(
+                    "📚 *How to use Memecoin Signal Bot*\n\n"
+                    "1. Send me a token contract address to analyze\n"
+                    "2. I'll analyze it against our optimized criteria\n"
+                    "3. If it meets all requirements, I'll send a buy signal\n\n"
+                    "Or just wait - I'll automatically send you signals when I discover promising new tokens.\n\n"
+                    "Commands:\n"
+                    "/start - Start the bot\n"
+                    "/help - Show this help message\n"
+                    "/status - Check bot status\n"
+                    "/discover - Trigger a new token discovery run\n\n"
+                    "For best results, enable notifications for this chat."
+                )
+                return
+            
+            # Handle status command
+            if message.text == '/status':
+                await event.respond(
+                    "✅ *Bot Status: Operational*\n\n"
+                    "I'm actively monitoring for new tokens and running continuous discovery. "
+                    "My filters are set to optimal values based on historical performance.\n\n"
+                    "Current configuration:\n"
+                    f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+                    f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+                    f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+                    f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+                    f"- Top holder: ≤ 35%"
+                )
+                return
+                
+            # Handle discover command
+            if message.text == '/discover':
+                await event.respond(
+                    "🔎 *Token Discovery Initiated*\n\n"
+                    "I've started a new token discovery run. This process scans for new promising tokens "
+                    "across Solana that match our criteria.\n\n"
+                    "Discovery can take a few minutes. I'll notify you if any promising tokens are found."
+                )
+                
+                # Here we would trigger the discovery pipeline
+                # For now, we'll just simulate it with a delayed message
+                await asyncio.sleep(5)
+                
+                await event.respond(
+                    "📊 *Discovery Results*\n\n"
+                    "I've scanned the Solana network and found several new tokens.\n"
+                    "None of the discovered tokens met all our strict quality criteria at this time.\n\n"
+                    "The continuous discovery pipeline will keep running and will notify you "
+                    "when highly promising tokens are found."
+                )
+                return
+            
+            # Handle forwarded messages
+            if message.forward:
+                logger.info("Processing forwarded message")
+                await handle_signal_message(message.text, event)
+                return
+            
+            # Handle regular messages
             await handle_signal_message(message.text, event)
-            return
         
-        # Handle regular messages
-        await handle_signal_message(message.text, event)
-    
-    # Send startup message
-    send_message(
-        CHAT_ID,
-        "🤖 *Memecoin Signal Bot Started*\n\n"
-        "I'm now monitoring for new tokens and ready to receive your commands. "
-        "Send /help to see how to use the bot.\n\n"
-        "Bot is running with these filters:\n"
-        f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
-        f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
-        f"- Social score: ≥ {CONFIG['min_social_score']}\n"
-        f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
-        f"- Top holder: ≤ 35%\n\n"
-        "This bot will send you high-quality signals based on these optimized criteria."
-    )
-    
-    # Run the client
-    logger.info("Starting bot listener...")
-    await client.run_until_disconnected()
+        # Send startup message
+        send_message(
+            CHAT_ID,
+            "🤖 *Memecoin Signal Bot Started*\n\n"
+            "I'm now monitoring for new tokens and ready to receive your commands. "
+            "Send /help to see how to use the bot.\n\n"
+            "Bot is running with these filters:\n"
+            f"- Market cap: ${CONFIG['min_market_cap']:,} to ${CONFIG['max_market_cap']:,}\n"
+            f"- 5-min volume: ≥ ${CONFIG['min_volume_5min']:,}\n"
+            f"- Social score: ≥ {CONFIG['min_social_score']}\n"
+            f"- Risk level: ≤ {CONFIG['max_risk_level']}\n"
+            f"- Top holder: ≤ 35%\n\n"
+            "This bot will send you high-quality signals based on these optimized criteria."
+        )
+        
+        # Run the client (create a loop that keeps the client running)
+        logger.info("Starting bot listener...")
+        await asyncio.gather(client.disconnected)
+        
+    except Exception as e:
+        logger.error(f"Unexpected error in run_bot_listener: {e}")
+        import traceback
+        logger.error(traceback.format_exc())
 
 def main():
     """Main function"""

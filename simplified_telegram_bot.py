@@ -22,14 +22,15 @@ BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
 if not BOT_TOKEN:
     logger.warning("TELEGRAM_BOT_TOKEN not set in environment")
 
-def send_message(chat_id, message, parse_mode="Markdown"):
+def send_message(chat_id, message, parse_mode="Markdown", fallback_chat_id=None):
     """
-    Send a message to a Telegram chat
+    Send a message to a Telegram chat with fallback
     
     Parameters:
     - chat_id: The chat ID to send the message to
     - message: The message to send
     - parse_mode: The parse mode for the message (Markdown or HTML)
+    - fallback_chat_id: Alternative chat ID to try if the first fails
     
     Returns:
     - bool: Success status
@@ -55,6 +56,15 @@ def send_message(chat_id, message, parse_mode="Markdown"):
             return True
         else:
             logger.error(f"Failed to send Telegram message: {response.text}")
+            error_data = response.json() if response.text else {}
+            
+            # If the error is that the user blocked the bot, try the fallback
+            if fallback_chat_id is None and error_data.get("error_code") == 403:
+                # Try a fallback to the Memecoin Signals channel
+                fallback_id = "@memecoin_signals"
+                logger.info(f"User blocked the bot. Trying fallback to channel: {fallback_id}")
+                return send_message(fallback_id, message, parse_mode, "USED_FALLBACK")
+                
             return False
     except Exception as e:
         logger.error(f"Error sending Telegram message: {e}")
