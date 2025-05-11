@@ -130,11 +130,11 @@ def get_filter_stats():
 
 def filter_tokens(
     tokens: List[Dict[str, Any]],
-    min_market_cap: int = 70000,  # $70K
-    max_market_cap: int = 11000000000,  # $11B - Adjusted for real token values
-    min_volume: int = 1,          # Minimal volume requirement for testing
-    min_liquidity: int = 1000,    # Lowered liquidity requirement for testing
-    max_age_hours: int = 48,      # 48 hours
+    min_market_cap: int = 70000,      # $70K
+    max_market_cap: int = 11000000,   # $11M - Adjusted to realistic memecoin market cap
+    min_volume: int = 10000,          # $10K - Minimum 5-minute volume from requirements
+    min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
+    max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
     add_timestamps: bool = True   # Add verification timestamps to track recency
 ) -> List[Dict[str, Any]]:
@@ -219,6 +219,7 @@ def filter_tokens(
         volume_24h = token.get("volume_24h", 0)
         liquidity = token.get("liquidity", 0)
         age_hours = token.get("age_hours", 999)
+        top_holder_pct = token.get("top_holder_percentage", 0)
         
         # First check for missing fields
         if missing_fields:
@@ -239,6 +240,8 @@ def filter_tokens(
             rejection_reason = "liquidity_too_low"
         elif age_hours > max_age_hours:
             rejection_reason = "age_too_high"
+        elif top_holder_pct > 35:  # Add check for top holder percentage > 35%
+            rejection_reason = "top_holder_too_high"
         
         # Process the result
         if rejection_reason:
