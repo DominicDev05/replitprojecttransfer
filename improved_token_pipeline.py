@@ -34,6 +34,7 @@ logging.basicConfig(
 logger = logging.getLogger("improved_token_pipeline")
 
 # Constants
+# Updated 2025-05-11 to ensure filtering works properly
 MAX_AGE_HOURS = 48  # Only discover tokens less than 48 hours old
 MIN_LIQUIDITY = 25000  # Minimum liquidity in USD
 MAX_LIQUIDITY = 300000  # Maximum liquidity in USD
