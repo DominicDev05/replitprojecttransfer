@@ -354,25 +354,10 @@ async def run_bot_listener():
                 )
                 return
                 
-            # Handle discover command
+            # Handle discover command - minimal response with no operational details
             if message.text == '/discover':
                 await event.respond(
-                    "🔎 *Token Discovery Initiated*\n\n"
-                    "I've started a new token discovery run. This process scans for new promising tokens "
-                    "across Solana that match our criteria.\n\n"
-                    "Discovery can take a few minutes. I'll notify you if any promising tokens are found."
-                )
-                
-                # Here we would trigger the discovery pipeline
-                # For now, we'll just simulate it with a delayed message
-                await asyncio.sleep(5)
-                
-                await event.respond(
-                    "📊 *Discovery Results*\n\n"
-                    "I've scanned the Solana network and found several new tokens.\n"
-                    "None of the discovered tokens met all our strict quality criteria at this time.\n\n"
-                    "The continuous discovery pipeline will keep running and will notify you "
-                    "when highly promising tokens are found."
+                    "Automatic discovery is already running."
                 )
                 return
             
