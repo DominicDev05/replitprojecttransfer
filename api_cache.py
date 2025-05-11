@@ -161,7 +161,7 @@ class ApiHealthMonitor:
                 for endpoint, params in endpoints:
                     url = f"{base_url}{endpoint}"
                     try:
-                        async with session.get(url, params=params, timeout=5.0) as response:
+                        async with session.get(url, params=params, timeout=create_timeout(5.0)) as response:
                             if response.status == 200:
                                 # Verify response is valid JSON with expected structure
                                 data = await response.json()
@@ -228,7 +228,7 @@ class ApiHealthMonitor:
                 for endpoint, params in endpoints:
                     url = f"{base_url}{endpoint}"
                     try:
-                        async with session.get(url, params=params, timeout=5.0) as response:
+                        async with session.get(url, params=params, timeout=create_timeout(5.0)) as response:
                             if response.status == 200:
                                 # Verify response is valid JSON with expected structure
                                 data = await response.json()
@@ -296,7 +296,7 @@ class ApiHealthMonitor:
                 for endpoint, params in endpoints:
                     url = f"{base_url}{endpoint}"
                     try:
-                        async with session.get(url, params=params, timeout=5.0) as response:
+                        async with session.get(url, params=params, timeout=create_timeout(5.0)) as response:
                             if response.status == 200:
                                 # Just check if response is valid JSON (structure varies by endpoint)
                                 data = await response.json()
