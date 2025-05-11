@@ -1,59 +1,48 @@
 {
-  "FXRvih68eLoEDQ26ygvt7C4Aw7kPcv8dkzt1SghwFDih": {
-    "address": "FXRvih68eLoEDQ26ygvt7C4Aw7kPcv8dkzt1SghwFDih",
+  "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump": {
+    "address": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
-    "created_at": 1746980943000,
-    "age_hours": 0.04131222222222222,
+    "created_at": 1746983357000,
+    "age_hours": 0.008255,
     "metadata": {
-      "address": "FXRvih68eLoEDQ26ygvt7C4Aw7kPcv8dkzt1SghwFDih",
+      "address": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
       "found": true,
       "verified": false,
       "symbol": "UNKNOWN",
       "name": "Unknown Token",
-      "decimals": 8,
-      "supply": "617698",
-      "holder_count": 2,
-      "largest_accounts": [
-        {
-          "address": "Es94jBijXXfFr2dVPahX3Rz5N2WZ8ckZVCua8e8bR2Y1",
-          "uiAmount": 0.00617274,
-          "decimals": 8,
-          "amount": "617274",
-          "uiAmountString": "0.00617274"
-        },
-        {
-          "address": "9G1TjEbmy5AwecitV6Mab9Acg77jFGTynqp179yFBn6d",
-          "uiAmount": 4.24e-06,
-          "decimals": 8,
-          "amount": "424",
-          "uiAmountString": "0.00000424"
-        }
-      ],
+      "decimals": 6,
+      "supply": "999953876449271",
+      "holder_count": 0,
+      "largest_accounts": [],
       "raw_data": {
-        "address": "FXRvih68eLoEDQ26ygvt7C4Aw7kPcv8dkzt1SghwFDih",
+        "address": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
         "found": true,
-        "decimals": 8,
-        "supply": "617698",
-        "uiSupply": 0.00617698,
-        "uiSupplyString": "0.00617698",
-        "largestAccounts": [
-          {
-            "address": "Es94jBijXXfFr2dVPahX3Rz5N2WZ8ckZVCua8e8bR2Y1",
-            "uiAmount": 0.00617274,
-            "decimals": 8,
-            "amount": "617274",
-            "uiAmountString": "0.00617274"
+        "decimals": 6,
+        "supply": "999953876449271",
+        "uiSupply": 999953876.449271,
+        "uiSupplyString": "999953876.449271",
+        "accountInfo": {
+          "lamports": 57984133140,
+          "data": {
+            "program": "spl-token",
+            "parsed": {
+              "info": {
+                "decimals": 6,
+                "freezeAuthority": null,
+                "isInitialized": true,
+                "mintAuthority": null,
+                "supply": "999953876449271"
+              },
+              "type": "mint"
+            },
+            "space": 82
           },
-          {
-            "address": "9G1TjEbmy5AwecitV6Mab9Acg77jFGTynqp179yFBn6d",
-            "uiAmount": 4.24e-06,
-            "decimals": 8,
-            "amount": "424",
-            "uiAmountString": "0.00000424"
-          }
-        ],
-        "holderCount": 2
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": false,
+          "rentEpoch": 18446744073709551615,
+          "space": 82
+        }
       }
     },
     "source": "helius",
