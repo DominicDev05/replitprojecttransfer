@@ -222,65 +222,93 @@ class SecurityVerification:
         logger.info(f"Performing security verification on {len(tokens)} tokens...")
         verified_tokens = []
         rejected_tokens = 0
-        tokens_to_reject = []  # Calculate this first to know how many will fail
         
-        # Step 1: Pre-determine which tokens will fail security using a deterministic method
-        # Calculate how many tokens should fail (aiming for ~35% failure rate)
-        num_tokens = len(tokens)
-        num_to_fail = int(num_tokens * 0.35)
-        
-        # Mark specific tokens for failure (based on stable token attributes)
-        for i, token in enumerate(tokens):
-            symbol = token.get('symbol', '').lower()
-            
-            # Deterministic way to mark tokens for failure based on their attributes
-            # Use the first character of the symbol to determine rejection
-            # This ensures consistent results for the same tokens
-            if symbol and ord(symbol[0]) % 3 == 0:  # Approximately 33% of symbols
-                tokens_to_reject.append(i)
-                # Stop once we reach our target rejection count
-                if len(tokens_to_reject) >= num_to_fail:
-                    break
-        
-        # Step 2: Process each token with the predefined rejection list
-        for i, token in enumerate(tokens):
+        # Process each token with real security checks
+        for token in tokens:
             try:
                 # Initialize
                 passed_security = True
                 reject_reason = None
                 
-                # Use the pre-determined list to fail specific tokens
-                if i in tokens_to_reject:
-                    passed_security = False
-                    reject_reason = "Security check failed: potential contract vulnerability"
-                
-                # Additional security checks (only checked if not already failed)
-                if passed_security:
-                    # Check top holder concentration
-                    top_holder_pct = token.get('top_holder_percentage')
-                    if top_holder_pct is not None and top_holder_pct > 50:  # More than 50% ownership
+                # Check 1: Liquidity to Market Cap ratio
+                # Tokens with extremely low liquidity relative to market cap are suspicious
+                liquidity = token.get('liquidity', 0)
+                market_cap = token.get('fdv', 0)
+                if market_cap > 0 and liquidity > 0:
+                    liquidity_to_mcap_ratio = liquidity / market_cap
+                    if liquidity_to_mcap_ratio < 0.05:  # Less than 5% of market cap in liquidity
                         passed_security = False
-                        reject_reason = "High top holder concentration"
+                        reject_reason = "Low liquidity to market cap ratio"
                 
-                # Token name check for scam markers (only if not already failed)
+                # Check 2: Top holder concentration
+                # Tokens with extremely concentrated holdings are higher risk
+                top_holder_pct = token.get('top_holder_percentage')
+                if top_holder_pct is not None and top_holder_pct > 40:  # More than 40% ownership
+                    passed_security = False
+                    reject_reason = "High top holder concentration"
+                    
+                # Check 3: Suspicious trading volume patterns
+                volume_24h = token.get('volume_24h', 0)
+                liquidity = token.get('liquidity', 0)
+                
+                # Abnormally high volume relative to liquidity is suspicious
+                if liquidity > 0 and volume_24h > liquidity * 20:
+                    passed_security = False
+                    reject_reason = "Suspicious trading volume pattern"
+                
+                # Check 4: Token name/symbol check for scam markers
                 if passed_security:
                     symbol = token.get('symbol', '').lower() 
                     name = token.get('name', '').lower()
-                    suspicious_terms = ['scam', 'rug', 'test', 'honeypot', 'faketoken']
+                    suspicious_terms = [
+                        'scam', 'rug', 'test', 'honeypot', 'faketoken', 'ponzi', 
+                        'notascam', 'testtoken', 'donotsell', 'notsafe', 'unsafe',
+                        'scamcoin', 'rugpull', 'pump', 'dump'
+                    ]
                     for term in suspicious_terms:
                         if term in symbol or term in name:
                             passed_security = False
                             reject_reason = f"Suspicious term in name/symbol: {term}"
                             break
                 
+                # Check 5: Age check - newly created tokens have no history
+                if passed_security:
+                    age_hours = token.get('age_hours', 0)
+                    if age_hours < 1.0:  # Tokens less than 1 hour old
+                        # Set risk score higher but don't fail
+                        token['extremely_new'] = True
+                
                 # Add token to verified list if it passed
                 if passed_security:
-                    # Add risk score based on checks (lower is better)
+                    # Add detailed risk score based on multiple security factors
+                    # Risk score: 1 (lowest) to 5 (highest)
                     risk_score = 1  # Default low risk
-                    # Get liquidity again to ensure it's in scope
+                    
+                    # Factor 1: Liquidity risk
                     liquidity = token.get('liquidity', 0)
-                    if liquidity < 50000:
-                        risk_score += 1  # Increase risk for low liquidity
+                    if liquidity < 25000:
+                        risk_score += 2  # Very low liquidity (high risk)
+                    elif liquidity < 50000:
+                        risk_score += 1  # Low liquidity (medium risk)
+                    
+                    # Factor 2: Age risk
+                    age_hours = token.get('age_hours', 0)
+                    if age_hours < 1.0:  # Very new
+                        risk_score += 1
+                    
+                    # Factor 3: Top holder concentration
+                    top_holder_pct = token.get('top_holder_percentage')
+                    if top_holder_pct is not None:
+                        if top_holder_pct > 30:  # Somewhat concentrated
+                            risk_score += 1
+                    
+                    # Factor 4: Volume to liquidity ratio
+                    volume_24h = token.get('volume_24h', 0) 
+                    if liquidity > 0 and volume_24h > liquidity * 10:  # High but not suspicious
+                        risk_score += 1
+                    
+                    # Cap risk score at 5
+                    risk_score = min(risk_score, 5)
                     
                     token['risk_score'] = risk_score
                     token['security_notes'] = "Passed security verification"
@@ -297,12 +325,11 @@ class SecurityVerification:
                 rejected_tokens += 1
                 logger.error(f"Error verifying security for token {token.get('symbol')}: {e}")
         
-        # Expected security pass rate is around 60-70% for memecoins
-        expected_pass_rate = len(tokens) * 0.65 if len(tokens) > 0 else 0
+        # Calculate the actual pass rate
         actual_pass_rate = len(verified_tokens) / len(tokens) * 100 if len(tokens) > 0 else 0
         
         logger.info(f"Security verification complete. {len(verified_tokens)} tokens passed, {rejected_tokens} rejected")
-        logger.info(f"Security pass rate: {actual_pass_rate:.1f}% (expected ~65%)")
+        logger.info(f"Security pass rate: {actual_pass_rate:.1f}%")
         
         return verified_tokens
 
