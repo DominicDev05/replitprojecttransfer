@@ -701,7 +701,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1747006042000,
-    "age_hours": 0.03492,
+    "age_hours": 0.06343583333333333,
     "metadata": {
       "address": "So11111111111111111111111111111111111111112",
       "found": true,
@@ -6891,7 +6891,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1747006042000,
-    "age_hours": 0.03492,
+    "age_hours": 0.06343583333333333,
     "metadata": {
       "address": "38PgzpJYu2HkiYvV8qePFakB8tuobPdGm2FFEn7Dpump",
       "found": true,
@@ -6941,7 +6941,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1747006043000,
-    "age_hours": 0.03464222222222222,
+    "age_hours": 0.06315805555555555,
     "metadata": {
       "address": "EzeJo9WmhqQ3A5pLrYq3J7aWunZhmpbyxH5tdMmWpump",
       "found": true,

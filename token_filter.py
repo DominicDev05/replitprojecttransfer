@@ -5,15 +5,15 @@ Token Filter Module
 This module provides functions and a TokenFilter class to filter discovered tokens based on
 various criteria such as market cap, volume, liquidity, and age.
 
-When tokens are missing market cap data, this module can attempt to resolve it from alternative
-sources like BirdEye and Jupiter.
+This module now uses only DexScreener data for token filtering, avoiding dependencies on external
+APIs for market cap resolution. This ensures more consistent filtering even when some APIs are
+unavailable.
 """
 
 import logging
 import asyncio
 from typing import Dict, List, Any, Optional
 import time
-from market_cap_resolver import MarketCapResolver
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -155,7 +155,7 @@ async def filter_tokens_async(
     max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
     add_timestamps: bool = True,       # Add verification timestamps to track recency
-    resolve_missing_market_cap: bool = True  # Try to resolve missing market cap from alternative sources
+    resolve_missing_market_cap: bool = False  # No longer used - we only use DexScreener data
 ) -> List[Dict[str, Any]]:
     """
     Async version of filter_tokens that can fetch missing market cap data
@@ -186,9 +186,8 @@ async def filter_tokens_async(
     resolver = None
     
     try:
-        # Initialize market cap resolver if needed
-        if resolve_missing_market_cap:
-            resolver = MarketCapResolver()
+        # We no longer use the market cap resolver - using DexScreener data only
+        resolver = None
         
         for token in tokens:
             # Track token processing for optimized performance
@@ -255,10 +254,24 @@ async def filter_tokens_async(
                 if missing_metrics:
                     logger.debug(f"Token {token.get('symbol', 'UNKNOWN')} missing metric fields: {missing_metrics}")
             
-            # Try to resolve missing market cap if needed
-            if resolver and ("market_cap" not in token or token["market_cap"] == 0):
-                logger.info(f"Attempting to resolve missing market cap for {token.get('symbol', 'Unknown')}")
-                token = await resolver.enrich_token_data(token)
+            # Use DexScreener data only - use fdv as market cap if available
+            if "fdv" in token and ("market_cap" not in token or token["market_cap"] == 0):
+                token["market_cap"] = token["fdv"]
+                logger.info(f"Using FDV as market cap for {token.get('symbol', 'Unknown')}: ${token['market_cap']}")
+            
+            # If priceUsd is available from DexScreener, we can calculate market cap
+            if ("market_cap" not in token or token["market_cap"] == 0) and "priceUsd" in token and "totalSupply" in token:
+                try:
+                    price = float(token.get("priceUsd", 0))
+                    supply = float(token.get("totalSupply", 0))
+                    if price > 0 and supply > 0:
+                        token["market_cap"] = price * supply
+                        logger.info(f"Calculated market cap from DexScreener price & supply for {token.get('symbol', 'Unknown')}: ${token['market_cap']}")
+                except (ValueError, TypeError):
+                    logger.warning(f"Failed to calculate market cap from price & supply for {token.get('symbol', 'Unknown')}")
+                    
+            # Skip external API market cap resolution
+            # We will only use data from DexScreener
             
             # Extract key metrics with safer defaults and type conversion
             try:
@@ -339,9 +352,8 @@ async def filter_tokens_async(
             token["processing_time"]["filtering"] = token_elapsed
     
     finally:
-        # Close the resolver if it was created
-        if resolver:
-            await resolver.close()
+        # No resolver to close now that we're using DexScreener data only
+        pass
     
     # Log filter results
     elapsed = time.time() - start_time
