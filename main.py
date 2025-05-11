@@ -800,9 +800,77 @@ Last Signal Generated: {signals[0]['signal_type']} signal for {signals[0]['token
 
 # Pipeline monitoring thread
 def pipeline_monitor():
-    """Background thread to monitor the pipeline"""
+    """Background thread to monitor the pipeline and restart if needed"""
+    consecutive_failures = 0
+    max_failures_before_app_restart = 3
+    
     while True:
-        restart_pipeline_if_needed()
+        try:
+            # Check if pipeline is running
+            if not check_pipeline():
+                logger.warning(f"Pipeline not running (failures: {consecutive_failures + 1})")
+                # Try to restart the pipeline
+                success = restart_pipeline_if_needed()
+                
+                if success:
+                    logger.info("Successfully restarted pipeline")
+                    consecutive_failures = 0
+                else:
+                    consecutive_failures += 1
+                    logger.error(f"Failed to restart pipeline (failures: {consecutive_failures})")
+                    
+                    # If we've failed multiple times, take more drastic measures
+                    if consecutive_failures >= max_failures_before_app_restart:
+                        logger.critical(f"Too many consecutive pipeline failures ({consecutive_failures}), attempting to restart entire application")
+                        # Create a flag file that indicates we need a full restart
+                        with open("need_restart.flag", "w") as f:
+                            f.write(str(int(time.time())))
+                            
+                        # Try to check and clean up any zombie processes
+                        try:
+                            # Clean up any orphaned processes
+                            subprocess.run(["pkill", "-f", "improved_token_pipeline.py"], stderr=subprocess.DEVNULL)
+                            subprocess.run(["pkill", "-f", "telegram_bot.py"], stderr=subprocess.DEVNULL)
+                            logger.info("Cleaned up any zombie processes")
+                        except Exception as e:
+                            logger.error(f"Error cleaning up processes: {e}")
+                            
+                        # Reset counter after attempt
+                        consecutive_failures = 0
+            else:
+                # Pipeline is running fine
+                consecutive_failures = 0
+                
+            # Also check and update API health
+            try:
+                if os.path.exists("api_health.json"):
+                    with open("api_health.json", "r") as f:
+                        health_data = json.load(f)
+                        # If file is older than 1 hour, the watchdog probably died
+                        if "last_check" in health_data:
+                            last_check = datetime.fromisoformat(health_data["last_check"])
+                            if (datetime.now() - last_check).total_seconds() > 3600:
+                                logger.warning("API health data is stale, considering restarting watchdog")
+                                # Start the API watchdog if it's not running
+                                try:
+                                    # Check if already running
+                                    ps_output = subprocess.check_output(["ps", "aux"]).decode()
+                                    if "api_watchdog.py" not in ps_output:
+                                        logger.info("Starting API watchdog")
+                                        subprocess.Popen(
+                                            ["python", "api_watchdog.py"],
+                                            stdout=open("api_watchdog.log", "a"),
+                                            stderr=subprocess.STDOUT
+                                        )
+                                except Exception as e:
+                                    logger.error(f"Failed to start API watchdog: {e}")
+            except Exception as e:
+                logger.error(f"Error checking API health: {e}")
+                
+        except Exception as e:
+            logger.error(f"Error in pipeline monitoring thread: {e}")
+            
+        # Wait before next check
         time.sleep(60)  # Check every minute
 
 # Start the pipeline when the app starts
