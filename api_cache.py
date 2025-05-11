@@ -14,6 +14,8 @@ from typing import Dict, List, Any, Optional, Callable, Tuple
 from datetime import datetime, timedelta
 import threading
 
+import aiohttp
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -24,6 +26,11 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger('api_cache')
+
+# Helper function to create proper timeout object
+def create_timeout(seconds: float) -> aiohttp.ClientTimeout:
+    """Create a proper aiohttp ClientTimeout object"""
+    return aiohttp.ClientTimeout(total=seconds)
 
 # Cache directory
 CACHE_DIR = 'api_cache'
