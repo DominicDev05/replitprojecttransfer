@@ -208,27 +208,36 @@ async def handle_signal_message(message_text, from_user=None):
             }
             
             # Save to file - this ensures signals are never lost
-            save_success = save_buy_signals.save_buy_signal(client_token_data)
+            save_success = save_buy_signal(client_token_data)
             if save_success:
                 logger.info(f"Buy signal for {symbol} saved to file for manual posting")
             
-            # Try to send with Telegram bot API
+            # Try to send enhanced buy signal with image and DEX chart button
             try:
-                send_result = send_buy_signal(
-                    CHAT_ID,
-                    symbol,
-                    name,
-                    token_data.get('contract_address', 'UNKNOWN'),
-                    confidence_score,
-                    market_cap
-                )
+                # Use enhanced signal format first
+                send_result = send_enhanced_buy_signal(client_token_data)
                 
                 if send_result:
-                    logger.info(f"Buy signal for {symbol} sent successfully via Bot API")
+                    logger.info(f"Enhanced buy signal for {symbol} sent successfully with image and DEX chart button")
                 else:
-                    logger.warning(f"Bot API failed to send signal for {symbol}")
+                    logger.warning(f"Enhanced signal sender failed for {symbol}, falling back to basic sender")
+                    
+                    # Fall back to basic sender if enhanced fails
+                    basic_result = send_buy_signal(
+                        CHAT_ID,
+                        symbol,
+                        name,
+                        token_data.get('contract_address', 'UNKNOWN'),
+                        confidence_score,
+                        market_cap
+                    )
+                    
+                    if basic_result:
+                        logger.info(f"Basic buy signal for {symbol} sent successfully via Bot API")
+                    else:
+                        logger.warning(f"All signal sending methods failed for {symbol}")
             except Exception as e:
-                logger.error(f"Error sending via Bot API: {e}", exc_info=True)
+                logger.error(f"Error sending signals: {e}", exc_info=True)
                 
             if from_user:
                 # Send confirmation to the user who forwarded the message

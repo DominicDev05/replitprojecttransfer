@@ -298,7 +298,11 @@ def get_token_image_url(address: str) -> Optional[str]:
                 data = response.json()
                 if "data" in data and "tokens" in data["data"] and len(data["data"]["tokens"]) > 0:
                     if "logoURI" in data["data"]["tokens"][0]:
-                        return data["data"]["tokens"][0]["logoURI"]
+                        logo_uri = data["data"]["tokens"][0]["logoURI"]
+                        # Upgrade to high resolution if it's from CoinMarketCap or similar sources
+                        if "coinmarketcap.com" in logo_uri and "/64x64/" in logo_uri:
+                            logo_uri = logo_uri.replace("/64x64/", "/200x200/")
+                        return logo_uri
         
         # Try Solscan API which has good image coverage
         solscan_url = f"https://api.solscan.io/token/meta?token={address}"
@@ -316,6 +320,9 @@ def get_token_image_url(address: str) -> Optional[str]:
                 if data.get("success") and "icon" in data.get("data", {}):
                     icon_url = data["data"]["icon"]
                     if icon_url and icon_url.startswith("http"):
+                        # Upgrade to high resolution if possible
+                        if "coinmarketcap.com" in icon_url and "/64x64/" in icon_url:
+                            icon_url = icon_url.replace("/64x64/", "/200x200/")
                         return icon_url
         except Exception as e:
             logger.warning(f"Error with Solscan API: {e}")
@@ -327,14 +334,22 @@ def get_token_image_url(address: str) -> Optional[str]:
         if response.status_code == 200:
             data = response.json()
             if "image" in data and data["image"]:
-                return data["image"]
+                image_url = data["image"]
+                # Upgrade to high resolution if possible
+                if "coinmarketcap.com" in image_url and "/64x64/" in image_url:
+                    image_url = image_url.replace("/64x64/", "/200x200/")
+                # Also handle Solana token registry images
+                if "cdn.jsdelivr.net" in image_url:
+                    # No direct way to upgrade resolution here, but try to avoid compression
+                    image_url = image_url.replace("?quality=85", "?quality=100")
+                return image_url
                 
-        # As a last resort, check if it's a well-known token and use a hardcoded image
+        # As a last resort, check if it's a well-known token and use a hardcoded high-res image
         known_tokens = {
-            "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": "https://s2.coinmarketcap.com/static/img/coins/64x64/23095.png",  # BONK
-            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",    # USDC
-            "So11111111111111111111111111111111111111112": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",     # SOL
-            "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU": "https://s2.coinmarketcap.com/static/img/coins/64x64/162.png",      # SAMO
+            "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": "https://s2.coinmarketcap.com/static/img/coins/200x200/23095.png",  # BONK
+            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "https://s2.coinmarketcap.com/static/img/coins/200x200/3408.png",    # USDC
+            "So11111111111111111111111111111111111111112": "https://s2.coinmarketcap.com/static/img/coins/200x200/5426.png",     # SOL
+            "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU": "https://s2.coinmarketcap.com/static/img/coins/200x200/162.png",      # SAMO
         }
         
         if address in known_tokens:

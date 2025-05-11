@@ -138,5 +138,45 @@
     "token_symbol": "BONK",
     "token_name": "Bonk",
     "token_address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+  },
+  {
+    "token": {
+      "symbol": "TEST",
+      "name": "Test Token",
+      "address": "Soln3Ah3XVVdS5YKRmTJagw6G7FKzk5ZWj3CeLSKSKNS",
+      "confidence_score": 88,
+      "market_cap": 850000,
+      "volume_5min": 45000,
+      "liquidity": 80000,
+      "age_hours": 7,
+      "social_score": 80,
+      "risk_level": 1
+    },
+    "message": "\ud83d\udea8 *NEW MEMECOIN OPPORTUNITY DETECTED!* \ud83d\udea8\n\n\ud83e\ude99 Test Token ($TEST)\n\u2514`Soln3Ah3XVVdS5YKRmTJagw6G7FKzk5ZWj3CeLSKSKNS`\n\n\ud83d\udc8e Market Cap: $850,000\n\ud83d\udd59 Created: 7.0 hours ago\n\ud83d\udcc8 5min Vol: $45,000\n\n\ud83c\udfaf *Market Cap Target*\nEntry \u2014> $850,000\nMin. Target \u2014> $2,550,000 (3.0x)\nMax. Target \u2014> $8,500,000 (10.0x)\n\n\ud83c\udfb2 *Probability Analysis:*\n\u2022 Bot Confidence: 88%\n\n\ud83e\udd16 *Bullish Analysis:*\n\u2022 High trading activity\n\u2022 Fresh launch with momentum\n\u2022 Strong social media presence\n\n\u26a0\ufe0f Risk Level: \ud83d\udd34\u26aa\u26aa\u26aa\u26aa\n\n\ud83d\udcb0 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency=Soln3Ah3XVVdS5YKRmTJagw6G7FKzk5ZWj3CeLSKSKNS)",
+    "timestamp": "2025-05-11T13:19:43.200383",
+    "sent": false,
+    "token_symbol": "TEST",
+    "token_name": "Test Token",
+    "token_address": "Soln3Ah3XVVdS5YKRmTJagw6G7FKzk5ZWj3CeLSKSKNS"
+  },
+  {
+    "token": {
+      "symbol": "BONK",
+      "name": "Bonk",
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "confidence_score": 87,
+      "market_cap": 830000,
+      "volume_5min": 43800,
+      "liquidity": 76000,
+      "age_hours": 22.5,
+      "social_score": 81,
+      "risk_level": 2
+    },
+    "message": "\ud83d\udea8 *NEW MEMECOIN OPPORTUNITY DETECTED!* \ud83d\udea8\n\n\ud83e\ude99 Bonk ($BONK)\n\u2514`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`\n\n\ud83d\udc8e Market Cap: $830,000\n\ud83d\udd59 Created: 22.5 hours ago\n\ud83d\udcc8 5min Vol: $43,800\n\n\ud83c\udfaf *Market Cap Target*\nEntry \u2014> $830,000\nMin. Target \u2014> $2,490,000 (3.0x)\nMax. Target \u2014> $8,300,000 (10.0x)\n\n\ud83c\udfb2 *Probability Analysis:*\n\u2022 Bot Confidence: 87%\n\n\ud83e\udd16 *Bullish Analysis:*\n\u2022 High trading activity\n\u2022 Fresh launch with momentum\n\u2022 Strong social media presence\n\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcb0 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)",
+    "timestamp": "2025-05-11T13:19:43.206968",
+    "sent": false,
+    "token_symbol": "BONK",
+    "token_name": "Bonk",
+    "token_address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
   }
 ]
