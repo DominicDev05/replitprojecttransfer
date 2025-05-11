@@ -1,20 +1,14 @@
 [
   {
-    "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-    "created_at": 1746996185000,
-    "memecoin_probability": 0.1,
-    "tx_signature": "3sSMdqGnJMKPYggfGN4T2zgaqZV584TXE4fFyt6ji5bwRn7nYXHzHZzBwhJbSqJJeKX3NQr5vbz2wfEPQV2jY7jQ"
-  },
-  {
     "address": "So11111111111111111111111111111111111111112",
-    "created_at": 1746996185000,
+    "created_at": 1746999184000,
     "memecoin_probability": 0.1,
-    "tx_signature": "3sSMdqGnJMKPYggfGN4T2zgaqZV584TXE4fFyt6ji5bwRn7nYXHzHZzBwhJbSqJJeKX3NQr5vbz2wfEPQV2jY7jQ"
+    "tx_signature": "4H4pJrUYVukoQRpV1kFzMPZqcFXPwFPgbZUGXdNr5pC5zBHTV6wxAFd5MxysqDadfzwrwaM8Z25Pj6wmac6DL626"
   },
   {
-    "address": "t9bFJnG9QvzYUomRuef8239ezZczLteb4fUQ4B3pump",
-    "created_at": 1746996185000,
+    "address": "6TAJPnQznzL2xZysL9DNBA8NkHPN6WhefMWZtDbapump",
+    "created_at": 1746999184000,
     "memecoin_probability": 0.1,
-    "tx_signature": "3sSMdqGnJMKPYggfGN4T2zgaqZV584TXE4fFyt6ji5bwRn7nYXHzHZzBwhJbSqJJeKX3NQr5vbz2wfEPQV2jY7jQ"
+    "tx_signature": "4H4pJrUYVukoQRpV1kFzMPZqcFXPwFPgbZUGXdNr5pC5zBHTV6wxAFd5MxysqDadfzwrwaM8Z25Pj6wmac6DL626"
   }
 ]
