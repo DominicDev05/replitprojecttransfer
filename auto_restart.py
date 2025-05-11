@@ -88,6 +88,19 @@ def restart_app():
     """Restart the entire application"""
     logger.info("Restarting application...")
     
+    # Add a cooldown period to prevent rapid restart loops
+    last_restart_time = getattr(restart_app, "last_restart_time", 0)
+    current_time = time.time()
+    
+    # Don't restart if less than 60 seconds have passed since the last restart
+    if current_time - last_restart_time < 60:
+        logger.warning(f"Skipping restart - too soon after previous restart ({int(current_time - last_restart_time)} seconds)")
+        time.sleep(10)  # Sleep to prevent CPU spinning
+        return False
+    
+    # Update last restart time
+    restart_app.last_restart_time = current_time
+    
     # First, try to stop all related processes gracefully
     try:
         # Clean up any running processes
@@ -298,6 +311,14 @@ def main():
             # Check if restart flag exists
             if os.path.exists(RESTART_FLAG_FILE):
                 logger.info("Restart flag detected")
+                # Remove the flag file first to prevent restart loops
+                try:
+                    os.remove(RESTART_FLAG_FILE)
+                    logger.info("Restart flag file removed")
+                except Exception as e:
+                    logger.error(f"Failed to remove restart flag file: {e}")
+                
+                # Now restart the application
                 restart_app()
             
             # Check app health

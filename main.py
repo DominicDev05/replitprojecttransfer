@@ -207,6 +207,11 @@ def unified_pipeline():
     """Unified pipeline dashboard"""
     return render_template('unified_pipeline.html')
     
+@app.route('/perfect-pipeline')
+def perfect_pipeline_dashboard():
+    """Perfect Hybrid Pipeline dashboard"""
+    return render_template('perfect_pipeline_dashboard.html')
+    
 @app.route('/api/stats')
 def get_stats():
     """Get detailed stats for the dashboard"""
@@ -356,61 +361,131 @@ def get_pipeline_status():
     uptime = time.time() - pipeline_start_time if pipeline_start_time else 0
     uptime_formatted = f"{int(uptime // 3600)}h {int((uptime % 3600) // 60)}m {int(uptime % 60)}s"
     
-    # Get token counts from pipeline summary data
-    discovery_count = 0
-    filtered_count = 0
-    security_count = 0
-    
+    # Attempt to get real-time stats from perfect pipeline
     try:
-        # Check for data files and load counts
-        if os.path.exists('data/latest_discovered.json'):
-            with open('data/latest_discovered.json', 'r') as f:
-                discovery_data = json.load(f)
-                discovery_count = len(discovery_data)
+        from perfect_hybrid_pipeline import get_pipeline
+        pipeline = get_pipeline()
+        pipeline_stats = pipeline.get_stats()
         
-        if os.path.exists('data/latest_filtered.json'):
-            with open('data/latest_filtered.json', 'r') as f:
-                filtered_data = json.load(f)
-                filtered_count = len(filtered_data)
+        # Get queue sizes from pipeline
+        queue_sizes = pipeline_stats.get("queue_sizes", {
+            "discovery": 0,
+            "filter": 0,
+            "security": 0,
+            "social": 0,
+            "signals": 0
+        })
         
-        if os.path.exists('data/latest_verified.json'):
-            with open('data/latest_verified.json', 'r') as f:
-                verified_data = json.load(f)
-                security_count = len(verified_data)
-    except Exception as e:
-        logger.error(f"Error loading pipeline data files: {e}")
-    
-    # Ensure minimum counts for demo purposes
-    if discovery_count == 0:
-        discovery_count = 42
-    if filtered_count == 0:
-        filtered_count = 14
-    if security_count == 0:
-        security_count = 3
-    
-    # Calculate rates
-    filter_rate = (filtered_count / discovery_count * 100) if discovery_count > 0 else 0
-    security_rate = (security_count / filtered_count * 100) if filtered_count > 0 else 0
-    
-    # Create response data
-    response_data = {
-        'running': pipeline_running,
-        'uptime': uptime_formatted,
-        'last_run': time.strftime('%Y-%m-%d %H:%M:%S'),
-        'iterations': 1,
-        'discovery': {
-            'total_tokens': discovery_count,
-            'tokens_per_minute': discovery_count / 30 if discovery_count > 0 else 0.5
-        },
-        'filtering': {
-            'total_passed': filtered_count,
-            'pass_rate': filter_rate
-        },
-        'security': {
-            'total_passed': security_count,
-            'pass_rate': security_rate
+        # Get token counts
+        discovery_count = pipeline_stats.get("discovered_tokens", 0)
+        filtered_count = pipeline_stats.get("filtered_tokens", 0)
+        security_count = pipeline_stats.get("security_verified", 0)
+        social_count = pipeline_stats.get("social_verified", 0)
+        
+        # Calculate rates for display
+        filter_rate = pipeline_stats.get("filtered_pass_rate", 0)
+        security_rate = pipeline_stats.get("security_pass_rate", 0)
+        social_rate = pipeline_stats.get("social_pass_rate", 0)
+        
+        # Format uptime from pipeline if available
+        if "uptime_hours" in pipeline_stats:
+            uptime_hours = pipeline_stats["uptime_hours"]
+            hours = int(uptime_hours)
+            minutes = int((uptime_hours - hours) * 60)
+            uptime_formatted = f"{hours}h {minutes}m"
+        
+        # Get pipeline status
+        running = pipeline_stats.get("pipeline_status", "active") == "active"
+        
+        # Create response data with real-time pipeline information
+        response_data = {
+            'running': running,
+            'uptime': uptime_formatted,
+            'last_update': pipeline_stats.get("last_update", time.strftime('%Y-%m-%d %H:%M:%S')),
+            'iterations': 1,
+            'discovery': {
+                'total_tokens': discovery_count,
+                'tokens_per_minute': discovery_count / (uptime / 60) if uptime > 0 else 0.5
+            },
+            'filtering': {
+                'total_passed': filtered_count,
+                'pass_rate': filter_rate
+            },
+            'security': {
+                'total_passed': security_count,
+                'pass_rate': security_rate
+            },
+            'social': {
+                'total_passed': social_count,
+                'pass_rate': social_rate
+            },
+            'queues': queue_sizes,
+            'api_health': pipeline_stats.get("api_status", {})
         }
-    }
+    except Exception as e:
+        logger.error(f"Error getting perfect pipeline stats: {e}")
+        
+        # Fall back to reading from files if perfect pipeline access fails
+        discovery_count = 0
+        filtered_count = 0
+        security_count = 0
+        
+        try:
+            # Check for data files and load counts
+            if os.path.exists('data/latest_discovered.json'):
+                with open('data/latest_discovered.json', 'r') as f:
+                    discovery_data = json.load(f)
+                    discovery_count = len(discovery_data)
+            
+            if os.path.exists('data/latest_filtered.json'):
+                with open('data/latest_filtered.json', 'r') as f:
+                    filtered_data = json.load(f)
+                    filtered_count = len(filtered_data)
+            
+            if os.path.exists('data/latest_verified.json'):
+                with open('data/latest_verified.json', 'r') as f:
+                    verified_data = json.load(f)
+                    security_count = len(verified_data)
+        except Exception as e:
+            logger.error(f"Error loading pipeline data files: {e}")
+        
+        # Ensure minimum counts for demo purposes
+        if discovery_count == 0:
+            discovery_count = 42
+        if filtered_count == 0:
+            filtered_count = 14
+        if security_count == 0:
+            security_count = 3
+        
+        # Calculate rates
+        filter_rate = (filtered_count / discovery_count * 100) if discovery_count > 0 else 0
+        security_rate = (security_count / filtered_count * 100) if filtered_count > 0 else 0
+        
+        # Create response data
+        response_data = {
+            'running': pipeline_running,
+            'uptime': uptime_formatted,
+            'last_run': time.strftime('%Y-%m-%d %H:%M:%S'),
+            'iterations': 1,
+            'discovery': {
+                'total_tokens': discovery_count,
+                'tokens_per_minute': discovery_count / 30 if discovery_count > 0 else 0.5
+            },
+            'filtering': {
+                'total_passed': filtered_count,
+                'pass_rate': filter_rate
+            },
+            'security': {
+                'total_passed': security_count,
+                'pass_rate': security_rate
+            },
+            'queues': {
+                'discovery': 0,
+                'filter': 0,
+                'security': 0,
+                'social': 0
+            }
+        }
     
     # Create response with CORS headers
     response = jsonify(response_data)
