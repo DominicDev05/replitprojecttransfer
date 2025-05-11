@@ -322,7 +322,12 @@ async def run_bot_listener():
                 return
             
             message = event.message
-            logger.info(f"Received message from {event.sender_id}: {message.text}")
+            sender_id = event.sender_id
+            logger.info(f"Received message from {sender_id}: {message.text}")
+            
+            # IMPORTANT: NEVER send status/command responses to the channel
+            # Only send directly to the user who messaged the bot
+            # This ensures our filtering criteria and bot status remain private
             
             # Handle start command
             if message.text == '/start':

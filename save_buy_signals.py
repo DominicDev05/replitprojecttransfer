@@ -262,7 +262,7 @@ if not BOT_TOKEN:
         logger.error("Could not find TELEGRAM_BOT_TOKEN in environment or config.py")
         BOT_TOKEN = None
 
-# Channel to send signals to
+# Channel to send signals to - ONLY buy signals should go here
 CHANNEL_ID = "@coincatcheraibot"
 
 def get_token_image_url(address: str) -> Optional[str]:
