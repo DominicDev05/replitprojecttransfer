@@ -132,8 +132,6 @@ def format_buy_signal(token_data: Dict[str, Any]) -> str:
             f"🤖 *Bullish Analysis:*\n"
             f"{bullish_analysis}\n\n"
             f"⚠️ Risk Level: {risk_display}\n\n"
-            f"🔄 *Take Profit Target:* +100%\n"
-            f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"
             f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
         )
         
