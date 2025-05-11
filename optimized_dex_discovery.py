@@ -704,6 +704,8 @@ class DexScreenerDiscovery:
             return []
         
         tokens = []
+        skipped_age = 0
+        skipped_volume = 0
         
         for pair in pairs:
             try:
@@ -724,12 +726,33 @@ class DexScreenerDiscovery:
                 created_ms = pair.get("pairCreatedAt")
                 age_hours = None
                 
+                # IMPROVED FILTERING - Step 1: Age check (strictly required)
                 # Skip tokens older than MAX_AGE_HOURS right away during extraction
                 if created_ms:
                     age_hours = (now_ms - created_ms) / (1000 * 60 * 60)
                     if age_hours > MAX_AGE_HOURS:
                         # Skip this token - it's too old
+                        skipped_age += 1
                         continue
+                else:
+                    # If we can't determine age, we're not interested
+                    continue
+                
+                # IMPROVED FILTERING - Step 2: Volume check
+                # Skip tokens with low 5-minute volume
+                volume_5m = pair.get("volume", {}).get("m5", 0)
+                volume_h1 = pair.get("volume", {}).get("h1", 0)
+                
+                # If we have 5m volume data, use it directly
+                if volume_5m is not None and float(volume_5m) < MIN_5MIN_VOLUME:
+                    skipped_volume += 1
+                    continue
+                
+                # If no 5m volume but we have h1 volume, estimate 5m volume
+                # (This is fallback logic in case 5m volume isn't available)
+                elif volume_h1 is not None and float(volume_h1) / 12 < MIN_5MIN_VOLUME:
+                    skipped_volume += 1
+                    continue
                 
                 token = {
                     "address": base_token.get("address"),
@@ -739,12 +762,14 @@ class DexScreenerDiscovery:
                     "price_change_24h": pair.get("priceChange", {}).get("h24", 0),
                     "liquidity": pair.get("liquidity", {}).get("usd"),
                     "volume_24h": pair.get("volume", {}).get("h24"),
+                    "volume_5m": volume_5m,  # Store 5m volume for later filtering
+                    "volume_1h": volume_h1,  # Store 1h volume for later filtering
                     "fdv": pair.get("fdv"),
                     "created_at": created_ms,
                     "dex_id": pair.get("dexId"),
                     "pair_address": pair.get("pairAddress"),
                     "source": f"dexscreener-{source}",
-                    "age_hours": age_hours if created_ms else None,
+                    "age_hours": age_hours,
                     
                     # Additional data for filtering
                     "top_holder_percentage": None,  # Will be filled later if needed
@@ -757,14 +782,14 @@ class DexScreenerDiscovery:
                 
                 # Log new token discoveries (less than 24h old)
                 if token["age_hours"] is not None and token["age_hours"] < 24:
-                    logger.info(f"Found new token ({token['age_hours']:.1f}h old): {token['symbol']} - {token['name']}")
+                    logger.info(f"Found new token ({token['age_hours']:.1f}h old): {token['symbol']} - {token['name']} - 5min vol: ${volume_5m}")
                 
                 tokens.append(token)
                 
             except Exception as e:
                 logger.debug(f"Error extracting token from pair: {e}")
         
-        logger.info(f"Extracted {len(tokens)} tokens from {len(pairs)} pairs")
+        logger.info(f"Extracted {len(tokens)} tokens from {len(pairs)} pairs (skipped {skipped_age} for age, {skipped_volume} for low volume)")
         return tokens
     
     def _calculate_memecoin_score(self, name: Optional[str], symbol: Optional[str]) -> int:

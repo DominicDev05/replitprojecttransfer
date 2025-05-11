@@ -4,7 +4,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1746983922000,
-    "age_hours": 0.018219444444444444,
+    "age_hours": 0.03198666666666666,
     "metadata": {
       "address": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
       "found": true,
@@ -338,7 +338,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1746983922000,
-    "age_hours": 0.018219444444444444,
+    "age_hours": 0.03198666666666666,
     "metadata": {
       "address": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
       "found": true,
@@ -640,6 +640,56 @@
           }
         ],
         "holderCount": 20
+      }
+    },
+    "source": "helius",
+    "memecoin_probability": 0.1,
+    "discovery_tx": "63ZGqjsZHyyFbzhM32LSMta687UxqCusckUj29k2zpGTS84JfP9iLXS9tp7AjT1dncFsqgjjBRqs2d2mKDNcbMf1"
+  },
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+    "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "symbol": "UNKNOWN",
+    "name": "Unknown Token",
+    "created_at": 1746983922000,
+    "age_hours": 0.03198666666666666,
+    "metadata": {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "found": true,
+      "verified": false,
+      "symbol": "UNKNOWN",
+      "name": "Unknown Token",
+      "decimals": 6,
+      "supply": "9040642972971783",
+      "holder_count": 0,
+      "largest_accounts": [],
+      "raw_data": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "found": true,
+        "decimals": 6,
+        "supply": "9040642972971783",
+        "uiSupply": 9040642972.971785,
+        "uiSupplyString": "9040642972.971783",
+        "accountInfo": {
+          "lamports": 390010569753,
+          "data": {
+            "program": "spl-token",
+            "parsed": {
+              "info": {
+                "decimals": 6,
+                "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+                "isInitialized": true,
+                "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+                "supply": "9040642972971783"
+              },
+              "type": "mint"
+            },
+            "space": 82
+          },
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": false,
+          "rentEpoch": 18446744073709551615,
+          "space": 82
+        }
       }
     },
     "source": "helius",
