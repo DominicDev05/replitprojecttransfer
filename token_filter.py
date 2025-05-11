@@ -278,24 +278,28 @@ async def filter_tokens_async(
                 age_hours = token.get("age_hours", 999)
                 
                 # For very new tokens under 12 hours, check other metrics first
-                if age_hours < 12 and (token.get("volume_24h", 0) > 5000 or token.get("liquidity", 0) > 10000):
+                # Use safe comparison - ensure values are not None with explicit defaults
+                volume_24h_safe = token.get("volume_24h", 0) or 0  # Convert None to 0
+                liquidity_safe = token.get("liquidity", 0) or 0    # Convert None to 0
+                
+                if age_hours < 12 and (volume_24h_safe > 5000 or liquidity_safe > 10000):
                     logger.info(f"Allowing very new token {token.get('symbol', 'Unknown')} ({age_hours:.2f} hours old) to pass despite unknown market cap")
                     # Continue processing (no rejection reason)
                 else:
                     logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero/null market cap")
                     rejection_reason = "zero_market_cap"
             # Then check other criteria in order of importance - with safe null checks
-            elif market_cap is not None and market_cap < min_market_cap:
+            elif market_cap < min_market_cap if market_cap is not None else False:
                 rejection_reason = "market_cap_too_low"
-            elif market_cap is not None and market_cap > max_market_cap:
+            elif market_cap > max_market_cap if market_cap is not None else False:
                 rejection_reason = "market_cap_too_high"
-            elif volume_24h is not None and volume_24h < min_volume:
+            elif volume_24h < min_volume if volume_24h is not None else False:
                 rejection_reason = "volume_too_low"
-            elif liquidity is not None and liquidity < min_liquidity:
+            elif liquidity < min_liquidity if liquidity is not None else False:
                 rejection_reason = "liquidity_too_low"
-            elif age_hours is not None and age_hours > max_age_hours:
+            elif age_hours > max_age_hours if age_hours is not None else False:
                 rejection_reason = "age_too_high"
-            elif top_holder_pct is not None and top_holder_pct > 35:  # Add check for top holder percentage > 35%
+            elif top_holder_pct > 35 if top_holder_pct is not None else False:  # Add check for top holder percentage > 35%
                 rejection_reason = "top_holder_too_high"
             
             # Process the result
