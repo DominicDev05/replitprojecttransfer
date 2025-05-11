@@ -701,7 +701,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1746999183000,
-    "age_hours": 0.11843666666666666,
+    "age_hours": 0.1184075,
     "metadata": {
       "address": "So11111111111111111111111111111111111111112",
       "found": true,
@@ -739,8 +739,16 @@
       }
     },
     "source": "helius",
-    "memecoin_probability": 0.1,
-    "discovery_tx": "4KkedgW2MKdm5VqcEqaLRJFKAHjkq8FQmjnAZboJqPSqwTs2ULsx2ZXSGU8Dgumf3sYPVvvtf95euXMKSbYQLmPU"
+    "memecoin_probability": 0.27,
+    "discovery_tx": "4KkedgW2MKdm5VqcEqaLRJFKAHjkq8FQmjnAZboJqPSqwTs2ULsx2ZXSGU8Dgumf3sYPVvvtf95euXMKSbYQLmPU",
+    "memecoin_classification": "very_unlikely_memecoin",
+    "market_cap_resolution_attempted": true,
+    "market_cap_resolution_success": false,
+    "filter_status": "rejected",
+    "rejection_reason": "zero_market_cap",
+    "processing_time": {
+      "filtering": 14.40568733215332
+    }
   },
   "HPkiYH5nsva7od5kjx2RWod7C3ht7C6wqbi6qiPDpump": {
     "address": "HPkiYH5nsva7od5kjx2RWod7C3ht7C6wqbi6qiPDpump",
@@ -1866,7 +1874,7 @@
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1746999183000,
-    "age_hours": 0.11843666666666666,
+    "age_hours": 0.1184075,
     "metadata": {
       "address": "9wK8yN6iz1ie5kEJkvZCTxyN1x5sTdNfx8yeMY8Ebonk",
       "found": true,
@@ -2192,15 +2200,23 @@
       }
     },
     "source": "helius",
-    "memecoin_probability": 0.1,
-    "discovery_tx": "4KkedgW2MKdm5VqcEqaLRJFKAHjkq8FQmjnAZboJqPSqwTs2ULsx2ZXSGU8Dgumf3sYPVvvtf95euXMKSbYQLmPU"
+    "memecoin_probability": 0.27,
+    "discovery_tx": "4KkedgW2MKdm5VqcEqaLRJFKAHjkq8FQmjnAZboJqPSqwTs2ULsx2ZXSGU8Dgumf3sYPVvvtf95euXMKSbYQLmPU",
+    "memecoin_classification": "very_unlikely_memecoin",
+    "market_cap_resolution_attempted": true,
+    "market_cap_resolution_success": false,
+    "filter_status": "rejected",
+    "rejection_reason": "zero_market_cap",
+    "processing_time": {
+      "filtering": 15.06161618232727
+    }
   },
   "6TAJPnQznzL2xZysL9DNBA8NkHPN6WhefMWZtDbapump": {
     "address": "6TAJPnQznzL2xZysL9DNBA8NkHPN6WhefMWZtDbapump",
     "symbol": "UNKNOWN",
     "name": "Unknown Token",
     "created_at": 1746999184000,
-    "age_hours": 0.11815888888888888,
+    "age_hours": 0.11812972222222222,
     "metadata": {
       "address": "6TAJPnQznzL2xZysL9DNBA8NkHPN6WhefMWZtDbapump",
       "found": true,
@@ -2526,7 +2542,15 @@
       }
     },
     "source": "helius",
-    "memecoin_probability": 0.1,
-    "discovery_tx": "4H4pJrUYVukoQRpV1kFzMPZqcFXPwFPgbZUGXdNr5pC5zBHTV6wxAFd5MxysqDadfzwrwaM8Z25Pj6wmac6DL626"
+    "memecoin_probability": 0.27,
+    "discovery_tx": "4H4pJrUYVukoQRpV1kFzMPZqcFXPwFPgbZUGXdNr5pC5zBHTV6wxAFd5MxysqDadfzwrwaM8Z25Pj6wmac6DL626",
+    "memecoin_classification": "very_unlikely_memecoin",
+    "market_cap_resolution_attempted": true,
+    "market_cap_resolution_success": false,
+    "filter_status": "rejected",
+    "rejection_reason": "zero_market_cap",
+    "processing_time": {
+      "filtering": 15.284268856048584
+    }
   }
 }

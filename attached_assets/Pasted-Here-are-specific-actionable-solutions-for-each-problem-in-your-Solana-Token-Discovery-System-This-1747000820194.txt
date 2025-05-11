@@ -1,0 +1,140 @@
+Here are specific, actionable solutions for each problem in your Solana Token Discovery System. This list is targeted at fixing your current environment, improving reliability, and restoring full pipeline functionality:
+
+⸻
+
+1. DNS Resolution Failure (Jupiter API: price.jup.ag)
+
+Problem:
+
+Replit can’t resolve the hostname, and fallback DNS servers (Google, Cloudflare) also fail.
+
+Solutions:
+	•	Option A: Use a Public DNS Resolver via HTTP Proxy (Recommended)
+	•	Use a service like https://dns.google/resolve to resolve the IP in code
+	•	Replace the hostname with the resolved IP in your request headers
+	•	Example:
+
+headers["Host"] = "price.jup.ag"
+response = requests.get("https://<resolved_ip>/your_api_path", headers=headers)
+
+
+	•	Option B: Use a Custom DNS Resolver Library
+	•	Use Python libraries like dnspython to do custom DNS queries independent of system DNS.
+	•	Example:
+
+import dns.resolver
+ip = dns.resolver.resolve('price.jup.ag', 'A')[0].to_text()
+
+
+	•	Option C: Migrate from Replit to a VPS or Cloud Server
+	•	Providers like Hetzner, DigitalOcean, AWS offer full networking
+	•	Minimal config needed and DNS will work out of the box
+
+⸻
+
+2. BirdEye 404s for New Tokens
+
+Problem:
+
+BirdEye returns 404 for brand-new or unlisted tokens
+
+Solutions:
+	•	Option A: Gracefully Accept 404s and Fallback
+	•	Don’t treat 404 as an error — treat it as “not yet listed” and mark market cap as None but pass along if other metrics are okay
+	•	Option B: Add a 12h Grace Period
+	•	Add logic to allow tokens <12 hours old to proceed to next stage even with unresolved market caps
+
+⸻
+
+3. All Tokens Rejected by Token Filter
+
+Problem:
+
+Filter rejects everything due to zero_market_cap
+
+Solutions:
+	•	Option A: Modify Filter to Bypass for New Tokens
+
+if token.age_hours < 12 and token.market_cap == 0:
+    pass_filter = True  # Allow early-stage tokens through
+
+
+	•	Option B: Use volume or liquidity as fallback metrics
+	•	If market cap fails, fallback to:
+
+if token.volume_24h > 5000 or token.liquidity > 1000:
+    allow_token = True
+
+
+
+⸻
+
+4. API Health Status Unknown
+
+Problem:
+
+Health monitor can’t resolve any API hostnames
+
+Solutions:
+	•	Option A: Run health checks using resolved IPs + Host header trick
+	•	Option B: Isolate health checks in a different environment (e.g., cloud function or cron job outside Replit)
+	•	Option C: Report “last successful response time” instead of health status
+
+⸻
+
+5. Pipeline Activity Halted
+
+Problem:
+
+Auto-restart logic detects no new tokens, but doesn’t restart
+
+Solutions:
+	•	Option A: Force restart if discovery fails X times in a row
+
+if last_discovery_time > X and restart_attempts < Y:
+    trigger_restart()
+
+
+	•	Option B: Add watchdog thread that triggers restart if no tokens discovered in 30 minutes
+
+⸻
+
+6. System Stuck with Zero Throughput
+
+Problem:
+
+Due to upstream issues, no token passes the pipeline
+
+Solutions:
+	•	Option A: Log filtered tokens for manual review if all get blocked
+	•	Option B: Add a “diagnostic dump” mode that runs one token through all steps and shows where it fails
+	•	Option C: Store rejected tokens in DB for retry after 1h/3h when APIs may be back online
+
+⸻
+
+7. Environment Limitations (Replit)
+
+Problem:
+
+Replit restricts networking, blocks some DNS, and outbound calls can fail silently
+
+Solutions:
+	•	Option A: Migrate to a VPS
+	•	Hetzner (€4/mo), Contabo, DigitalOcean, or AWS Lightsail
+	•	Python, Redis, and everything else runs smoothly
+	•	Option B: Use a tunneling proxy
+	•	Set up ngrok or cloudflare tunnel to call APIs through a tunnel with better networking
+
+⸻
+
+BONUS: Fallback Architecture (Hybrid Cloud Setup)
+
+If you want ultra-reliable operations:
+	•	Discovery runs on Replit (cheap & fast)
+	•	Market Cap Resolver runs on a separate VPS via webhook
+	•	Send token metadata to remote service that does DNS-heavy operations and returns results
+	•	Improves separation of concerns and bypasses Replit DNS issues completely
+
+⸻
+
+Would you like me to help implement any of these fixes or generate sample code/configs for your expert?
