@@ -30,7 +30,11 @@ CACHE_DIR = 'api_cache'
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 # Default cache settings
-DEFAULT_CACHE_TTL = 60 * 15  # 15 minutes
+DEFAULT_CACHE_TTL = 60 * 10  # 10 minutes (reduced to get fresher data)
+# Shorter cache time for search endpoints to ensure we discover new tokens faster
+SEARCH_CACHE_TTL = 60 * 5  # 5 minutes for search endpoints
+# Longer cache for metadata that doesn't change often
+METADATA_CACHE_TTL = 60 * 30  # 30 minutes for token metadata
 DEFAULT_HEALTH_CHECK_INTERVAL = 60 * 5  # 5 minutes
 
 # API health states
@@ -409,9 +413,11 @@ class ApiCache:
         Initialize the API cache
         
         Args:
-            cache_ttl: Cache time-to-live in seconds
+            cache_ttl: Default cache time-to-live in seconds
         """
         self.cache_ttl = cache_ttl
+        self.search_ttl = SEARCH_CACHE_TTL
+        self.metadata_ttl = METADATA_CACHE_TTL
         self.health_monitor = ApiHealthMonitor()
         self.health_monitor.load_health_state()
         # Start health monitoring in background
@@ -431,6 +437,17 @@ class ApiCache:
         Returns:
             Tuple of (cache_hit, data)
         """
+        # Determine appropriate TTL based on endpoint type
+        ttl = self.cache_ttl
+        
+        # Use shorter TTL for search endpoints to discover new tokens faster
+        if 'search' in cache_key.lower() or 'pairs' in cache_key.lower() or 'recent' in cache_key.lower():
+            ttl = self.search_ttl
+        
+        # Use longer TTL for metadata endpoints
+        elif 'metadata' in cache_key.lower() or 'token_info' in cache_key.lower() or 'detail' in cache_key.lower():
+            ttl = self.metadata_ttl
+        
         cache_file = os.path.join(CACHE_DIR, f"{cache_key}.json")
         
         try:
@@ -439,15 +456,15 @@ class ApiCache:
                 file_mtime = os.path.getmtime(cache_file)
                 cache_age = time.time() - file_mtime
                 
-                if cache_age <= self.cache_ttl:
+                if cache_age <= ttl:
                     # Cache is valid, return data
                     with open(cache_file, 'r') as f:
                         cache_data = json.load(f)
                     
-                    logger.debug(f"Cache hit for {cache_key} (age: {cache_age:.1f}s)")
+                    logger.debug(f"Cache hit for {cache_key} (age: {cache_age:.1f}s, ttl: {ttl}s)")
                     return True, cache_data
                 else:
-                    logger.debug(f"Cache expired for {cache_key} (age: {cache_age:.1f}s)")
+                    logger.debug(f"Cache expired for {cache_key} (age: {cache_age:.1f}s, ttl: {ttl}s)")
             else:
                 logger.debug(f"Cache miss for {cache_key}")
         except Exception as e:
