@@ -102,11 +102,11 @@ def start_pipeline():
         if os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true":
             logger.warning("Token registry reset requested via environment variable")
         
-        # Start the pipeline with our new DexScreener-focused implementation
-        logger.info("Starting optimized DexScreener discovery pipeline...")
+        # Start the perfect hybrid pipeline with enhanced reliability
+        logger.info("Starting Perfect Hybrid Token Pipeline...")
         pipeline_process = subprocess.Popen(
-            ["python", "improved_token_pipeline.py"],  # Use the new DexScreener-only pipeline
-            stdout=open("optimized_pipeline.log", "a"),
+            ["python", "start_perfect_pipeline.py"],  # Use the enhanced perfect hybrid pipeline
+            stdout=open("perfect_pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
         
@@ -229,12 +229,26 @@ def get_stats():
         
         # Check for data files and load counts
         try:
-            # Check discovery stats first for the most accurate data
-            if os.path.exists('data/discovery_stats.json'):
+            # First try to get stats from perfect pipeline
+            if os.path.exists('data/pipeline_stats.json'):
+                with open('data/pipeline_stats.json', 'r') as f:
+                    stats = json.load(f)
+                    logger.info(f"Loaded perfect pipeline stats: {stats}")
+                    # Update counts with most accurate data if available
+                    if 'discoveries' in stats and 'total' in stats['discoveries']:
+                        token_counts['discovered'] = stats['discoveries']['total']
+                    if 'filtered' in stats and 'total_passed' in stats['filtered']:
+                        token_counts['filtered'] = stats['filtered']['total_passed']
+                    if 'verified' in stats and 'total_passed' in stats['verified']:
+                        token_counts['security_verified'] = stats['verified']['total_passed']
+                    if 'social_verified' in stats and 'total_passed' in stats['social_verified']:
+                        token_counts['social_verified'] = stats['social_verified']['total_passed']
+            # Fallback to old stats format if available
+            elif os.path.exists('data/discovery_stats.json'):
                 with open('data/discovery_stats.json', 'r') as f:
                     stats = json.load(f)
-                    logger.info(f"Loaded stats: {stats}")
-                    # Update counts with most accurate data if available
+                    logger.info(f"Loaded legacy stats: {stats}")
+                    # Update counts with legacy data
                     if 'discoveries' in stats and 'total' in stats['discoveries']:
                         token_counts['discovered'] = stats['discoveries']['total']
                     if 'filtered' in stats and 'total_passed' in stats['filtered']:
@@ -282,14 +296,27 @@ def get_stats():
         security_pass_rate = round((token_counts['security_verified'] / token_counts['filtered']) * 100 if token_counts['filtered'] > 0 else 0)
         social_pass_rate = round((token_counts['social_verified'] / token_counts['security_verified']) * 100 if token_counts['security_verified'] > 0 else 0)
         
-        # Set API health status - dashboard has been removed
+        # Try to get real API health status from perfect pipeline
         api_status = {
-            'birdeye': 'healthy',
-            'dexscreener': 'healthy',
-            'jupiter': 'healthy',
-            'solscan': 'healthy',
-            'helius': 'healthy'
+            'birdeye': 'unknown',
+            'dexscreener': 'unknown',
+            'jupiter': 'unknown',
+            'solscan': 'unknown',
+            'helius': 'unknown'
         }
+        
+        try:
+            # Import the API health monitor and get status
+            from api_health_monitor import get_api_health_monitor
+            api_monitor = get_api_health_monitor()
+            api_health = api_monitor.get_all_health()
+            
+            # Update API status
+            for api_name, health_data in api_health.items():
+                if api_name in api_status:
+                    api_status[api_name] = health_data.get('status', 'unknown')
+        except Exception as e:
+            logger.error(f"Error getting API health status: {e}")
         
         # Create response with data
         response_data = {
@@ -834,7 +861,7 @@ def pipeline_monitor():
                         # Try to check and clean up any zombie processes
                         try:
                             # Clean up any orphaned processes
-                            subprocess.run(["pkill", "-f", "improved_token_pipeline.py"], stderr=subprocess.DEVNULL)
+                            subprocess.run(["pkill", "-f", "start_perfect_pipeline.py"], stderr=subprocess.DEVNULL)
                             subprocess.run(["pkill", "-f", "telegram_bot.py"], stderr=subprocess.DEVNULL)
                             logger.info("Cleaned up any zombie processes")
                         except Exception as e:

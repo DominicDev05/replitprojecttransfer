@@ -316,7 +316,8 @@ class PerfectHybridPipeline:
             filter_tasks.append(asyncio.create_task(self._filter_token(token)))
         
         # Wait for filter tasks to complete
-        await asyncio.gather(*filter_tasks)
+        if filter_tasks:
+            await asyncio.gather(*filter_tasks)
         
         # Remove processed tokens from the discovery queue
         for _ in range(min(len(tokens_to_process), len(self.discovery_queue))):
@@ -334,7 +335,7 @@ class PerfectHybridPipeline:
         """Apply filtering to a single token"""
         try:
             # Check if token passes filters
-            passed = await filter_tokens([token])
+            passed = filter_tokens([token])  # This is not async, remove await
             
             if passed and len(passed) > 0:
                 # Token passed filtering, add to filter queue
@@ -382,7 +383,8 @@ class PerfectHybridPipeline:
         """Apply security verification to a single token"""
         try:
             # Verify token security
-            verified = await self.security_verifier.verify([token])
+            # Renamed method call to match SecurityVerifier implementation
+            verified = await self.security_verifier.verify_security([token])
             
             if verified and len(verified) > 0:
                 # Token passed security verification, add to security queue
