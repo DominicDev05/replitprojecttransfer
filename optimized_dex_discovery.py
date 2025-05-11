@@ -208,13 +208,34 @@ class TrendDiscovery:
         Returns:
             List of recent pairs
         """
-        # Check cache first
-        cached_pairs = self._load_cached_pairs()
-        if cached_pairs:
-            return cached_pairs
-        
-        # Fetch recent pairs from DexScreener
+        # Fetch recent pairs from DexScreener, with infrequent caching to reduce API load
         url = f"{DEXSCREENER_BASE_URL}/pairs/solana/recent"
+        
+        # Check if cache exists and is less than 15 minutes old
+        use_cache = False
+        cached_pairs = []
+        try:
+            if os.path.exists(RECENT_PAIRS_CACHE):
+                with open(RECENT_PAIRS_CACHE, 'r') as f:
+                    data = json.load(f)
+                    if "pairs" in data and "updated_at" in data:
+                        updated_at = datetime.fromisoformat(data["updated_at"])
+                        age_minutes = (datetime.now() - updated_at).total_seconds() / 60
+                        
+                        # Only use cache if less than 15 minutes old to ensure fresh discoveries
+                        if age_minutes < 15:  
+                            logger.info(f"Using {len(data['pairs'])} cached recent pairs ({age_minutes:.1f}m old)")
+                            cached_pairs = data["pairs"]
+                            use_cache = True
+                        else:
+                            logger.info(f"Cache exists but too old ({age_minutes:.1f}m), fetching fresh data")
+        except Exception as e:
+            logger.error(f"Error checking cache: {e}")
+            
+        if use_cache:
+            return cached_pairs
+            
+        # Cache is too old or doesn't exist, fetch fresh data
         logger.info(f"Fetching recent pairs from DexScreener: {url}")
         
         async with aiohttp.ClientSession() as session:
@@ -236,18 +257,28 @@ class TrendDiscovery:
                             
                             return pairs
                         else:
-                            logger.warning(f"Error fetching recent pairs: {response.status}")
+                            logger.warning(f"Error fetching recent pairs: {response.status} (retry {retry+1}/{MAX_RETRIES})")
                     
                     # Add delay between retries
                     if retry < MAX_RETRIES - 1:
-                        await asyncio.sleep(RETRY_DELAY * (2 ** retry))
+                        wait_time = RETRY_DELAY * (2 ** retry)
+                        logger.info(f"Waiting {wait_time}s before retry {retry+2}/{MAX_RETRIES}...")
+                        await asyncio.sleep(wait_time)
                         
                 except Exception as e:
-                    logger.error(f"Error fetching recent pairs: {e}")
+                    logger.error(f"Error fetching recent pairs: {e} (retry {retry+1}/{MAX_RETRIES})")
                     if retry < MAX_RETRIES - 1:
-                        await asyncio.sleep(RETRY_DELAY * (2 ** retry))
+                        wait_time = RETRY_DELAY * (2 ** retry)
+                        logger.info(f"Waiting {wait_time}s before retry {retry+2}/{MAX_RETRIES}...")
+                        await asyncio.sleep(wait_time)
         
-        logger.warning("Failed to fetch recent pairs after retries")
+        logger.warning("Failed to fetch recent pairs after all retries")
+        
+        # As a fallback, use cached pairs even if old (better than nothing)
+        if cached_pairs:
+            logger.warning(f"Using older cached pairs ({len(cached_pairs)}) as fallback after API failure")
+            return cached_pairs
+            
         return []
     
     def _load_cached_pairs(self) -> List[Dict[str, Any]]:
@@ -523,15 +554,15 @@ class DexScreenerDiscovery:
     
     async def get_recent_pairs(self) -> List[Dict[str, Any]]:
         """
-        Get recent pairs directly from DexScreener
+        Get recent pairs directly from DexScreener with improved error handling
         
         Returns:
             List of normalized token data
         """
         url = f"{DEXSCREENER_BASE_URL}/pairs/solana/recent"
-        logger.info(f"Fetching recent pairs from DexScreener: {url}")
+        logger.info(f"Fetching recent pairs from DexScreener (discover_tokens pipeline): {url}")
         
-        timeout = aiohttp.ClientTimeout(total=10)
+        timeout = aiohttp.ClientTimeout(total=15)  # Extended timeout
         pairs = []
         
         for retry in range(MAX_RETRIES):
@@ -539,6 +570,7 @@ class DexScreenerDiscovery:
             try:
                 async with aiohttp.ClientSession(timeout=timeout) as session:
                     try:
+                        logger.info(f"Attempt {retry+1}/{MAX_RETRIES} to fetch recent pairs")
                         async with session.get(url) as response:
                             if response.status == 200:
                                 data = await response.json()
@@ -552,29 +584,50 @@ class DexScreenerDiscovery:
                                     logger.warning("No pairs found in recent pairs response")
                                     continue
                                 
-                                logger.info(f"Retrieved {len(pairs)} recent pairs from DexScreener")
+                                logger.info(f"Successfully retrieved {len(pairs)} recent pairs from DexScreener")
                                 break  # Success - exit retry loop
                             else:
-                                logger.warning(f"Error fetching recent pairs: {response.status}")
+                                logger.warning(f"Error fetching recent pairs: {response.status} (attempt {retry+1}/{MAX_RETRIES})")
                                 
                     except aiohttp.ClientError as e:
-                        logger.error(f"HTTP error fetching recent pairs: {e}")
+                        logger.error(f"HTTP error fetching recent pairs: {e} (attempt {retry+1}/{MAX_RETRIES})")
             except Exception as e:
-                logger.error(f"Session error fetching recent pairs: {e}")
+                logger.error(f"Session error fetching recent pairs: {e} (attempt {retry+1}/{MAX_RETRIES})")
             
-            # Add delay between retries
+            # Add delay between retries with exponential backoff
             if retry < MAX_RETRIES - 1:
                 wait_time = RETRY_DELAY * (2 ** retry)
-                logger.info(f"Waiting {wait_time}s before retry...")
+                logger.info(f"Waiting {wait_time}s before retry {retry+2}/{MAX_RETRIES}...")
                 await asyncio.sleep(wait_time)
         
         if not pairs:
-            logger.warning("Failed to fetch recent pairs after retries")
-            return []
+            logger.warning("Failed to fetch recent pairs after all retries")
+            
+            # Try loading from cache as a fallback
+            try:
+                if os.path.exists(RECENT_PAIRS_CACHE):
+                    with open(RECENT_PAIRS_CACHE, 'r') as f:
+                        data = json.load(f)
+                        if "pairs" in data:
+                            pairs = data["pairs"]
+                            if pairs:
+                                updated_at = data.get("updated_at", "unknown time")
+                                logger.warning(f"Using cached pairs ({len(pairs)} pairs) from {updated_at} as fallback")
+            except Exception as e:
+                logger.error(f"Error loading cached pairs as fallback: {e}")
+            
+            if not pairs:
+                return []
             
         try:
             # Extract tokens from pairs
             tokens = self.extract_tokens_from_pairs(pairs, "recent")
+            logger.info(f"Extracted {len(tokens)} tokens from {len(pairs)} pairs")
+            
+            # Add timestamp to each token for debugging
+            for token in tokens:
+                token["discovery_time"] = datetime.now().isoformat()
+                
             return tokens
         except Exception as e:
             logger.error(f"Error extracting tokens from pairs: {e}")
