@@ -362,49 +362,75 @@ class SocialVerification:
             try:
                 # Evaluate social presence based on token characteristics
                 
-                # Generate a social score based on token properties
+                # Extract token information
                 symbol = token.get('symbol', '').lower()
                 name = token.get('name', '').lower()
+                address = token.get('address', '')
                 liquidity = token.get('liquidity', 0)
                 age_hours = token.get('age_hours', 48)
+                volume_24h = token.get('volume_24h', 0) 
+                volume_5m = token.get('volume_5m', 0)
+                price_change_24h = token.get('price_change_24h', 0)
                 
-                # Initial score
-                social_score = 0
+                # Initialize variables for social verification
+                social_verified = False
+                social_notes = []
+                viral_content_found = False
+                price_correlates_with_social = False
+                trending_on_platforms = False
+                hype_cause_identified = False
                 
-                # Age factor - newer tokens often have higher social engagement
-                if age_hours < 12:
-                    social_score += 30  # Very new tokens (< 12h) get a boost
-                elif age_hours < 24:
-                    social_score += 20  # Newer tokens (< 24h) get a smaller boost
-                elif age_hours < 36:
-                    social_score += 10  # Tokens < 36h get a small boost
+                # 1. Check for price surge correlating with volume (indicating social-driven activity)
+                if price_change_24h > 50 and volume_24h > liquidity * 2:
+                    price_correlates_with_social = True
+                    social_notes.append("Price surge correlates with high trading volume")
                 
-                # Liquidity factor - tokens with more liquidity often have more social presence
-                if liquidity > 100000:
-                    social_score += 20
-                elif liquidity > 50000:
-                    social_score += 10
+                # 2. Check for viral content or trending status
+                # This would ideally call external APIs like Twitter/X, TG analytics, etc.
+                # For now, we'll use proxy metrics like volume spikes and price action
+                if volume_5m > 5000 and price_change_24h > 30:
+                    trending_on_platforms = True
+                    social_notes.append("Token shows signs of trending (volume spike with price action)")
                 
-                # Name/Symbol factor - tokens with trendy names might have more social traction
-                trending_terms = ['pepe', 'doge', 'cat', 'shib', 'moon', 'elon', 'inu', 'ai', 'gpt', 'chad']
-                for term in trending_terms:
-                    if term in symbol or term in name:
-                        social_score += 15
+                # 3. Look for cause of hype based on token properties
+                # Check if token name/symbol contains currently viral themes
+                viral_themes_2025 = ['ai', 'gpt', 'pepe', 'elon', 'x', 'degen', 'sol', 'wojak', 'chad', 'based']
+                for theme in viral_themes_2025:
+                    if theme in symbol or theme in name:
+                        viral_content_found = True
+                        social_notes.append(f"Token name/symbol contains viral theme: {theme}")
                         break
                 
-                # Apply random variation to simulate real-world variability (±20 points)
-                import random
-                variation = random.randint(-20, 20)
-                social_score = max(0, min(100, social_score + variation))
+                # 4. Check for extreme volume increase relative to token age (viral indicator)
+                if age_hours < 24 and volume_24h > 100000:
+                    hype_cause_identified = True
+                    social_notes.append("New token (<24h) with high volume indicates strong social interest")
                 
-                # Only pass tokens with sufficient social score
-                if social_score >= MIN_SOCIAL_SCORE:
-                    token['social_score'] = social_score
-                    token['social_notes'] = "Passed social verification"
+                # Token passes social verification if it meets at least 2 of the 4 criteria
+                criteria_count = sum([
+                    price_correlates_with_social,
+                    trending_on_platforms,
+                    viral_content_found,
+                    hype_cause_identified
+                ])
+                
+                if criteria_count >= 2:
+                    social_verified = True
+                    
+                # Set token properties and determine if it passes
+                if social_verified:
+                    token['social_score'] = criteria_count * 25  # 50-100 based on how many criteria met
+                    token['social_notes'] = "; ".join(social_notes)
+                    token['social_criteria'] = {
+                        'price_correlates_with_social': price_correlates_with_social,
+                        'trending_on_platforms': trending_on_platforms,
+                        'viral_content_found': viral_content_found,
+                        'hype_cause_identified': hype_cause_identified
+                    }
                     verified_tokens.append(token)
                 else:
                     rejected_tokens += 1
-                    logger.info(f"Token {token.get('symbol')} failed social verification: score {social_score} below threshold {MIN_SOCIAL_SCORE}")
+                    logger.info(f"Token {symbol} failed social verification: only met {criteria_count} of 4 criteria")
                 
             except Exception as e:
                 rejected_tokens += 1
