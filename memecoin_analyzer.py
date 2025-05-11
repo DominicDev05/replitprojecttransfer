@@ -131,13 +131,30 @@ class MemeTokenAnalyzer:
             
             if os.path.exists(PATTERNS_FILE):
                 with open(PATTERNS_FILE, "r") as f:
-                    patterns = json.load(f)
-                return patterns
+                    patterns_dict = json.load(f)
+                
+                # Convert the dictionary to a list of dictionaries with name, regex, and weight
+                patterns_list = []
+                for name, regex in patterns_dict.items():
+                    patterns_list.append({
+                        "name": name,
+                        "regex": regex,
+                        "weight": 0.5  # Default weight
+                    })
+                
+                logger.info(f"Loaded {len(patterns_list)} token patterns")
+                return patterns_list
         except Exception as e:
             logger.error(f"Error loading patterns: {e}")
         
-        # Return empty list if file doesn't exist or can't be loaded
-        return []
+        # Return default patterns if file doesn't exist or can't be loaded
+        return [
+            {"name": "all_caps", "regex": "^[A-Z0-9]+$", "weight": 0.5},
+            {"name": "repetitive_chars", "regex": "(.)\1{2,}", "weight": 0.6},
+            {"name": "numbered", "regex": ".*\d+$", "weight": 0.4},
+            {"name": "special_chars", "regex": "[^\w\s]", "weight": 0.3},
+            {"name": "short_symbols", "regex": "^[A-Za-z0-9]{1,3}$", "weight": 0.7}
+        ]
     
     def _save_patterns(self):
         """Save token patterns to file"""
@@ -145,8 +162,13 @@ class MemeTokenAnalyzer:
             # Create directory if it doesn't exist
             os.makedirs("data", exist_ok=True)
             
+            # Convert list of pattern dictionaries back to a simple key-value dictionary
+            patterns_dict = {}
+            for pattern in self.patterns:
+                patterns_dict[pattern["name"]] = pattern["regex"]
+            
             with open(PATTERNS_FILE, "w") as f:
-                json.dump(self.patterns, f, indent=2)
+                json.dump(patterns_dict, f, indent=2)
             
             logger.debug(f"Saved {len(self.patterns)} patterns to file")
         except Exception as e:
