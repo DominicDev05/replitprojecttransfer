@@ -385,18 +385,17 @@ class DexScreenerDiscovery:
     
     async def discover_tokens(self) -> List[Dict[str, Any]]:
         """
-        Discover tokens using the full optimized pipeline:
+        Discover tokens using the DexScreener-only pipeline:
         1. Discover trends
         2. Generate search terms
         3. Search DexScreener with those terms
         4. Prioritize the most recent pairs endpoint (newest tokens)
         5. Filter for tokens <48h old
-        6. Include tokens from Helius blockchain discovery
         
         Returns:
             List of discovered tokens
         """
-        logger.info("Starting optimized token discovery pipeline...")
+        logger.info("Starting DexScreener-only discovery pipeline...")
         
         # PRIORITY 1: Get recent pairs directly first (most likely to find newest tokens)
         recent_tokens = await self.get_recent_pairs()
@@ -405,21 +404,11 @@ class DexScreenerDiscovery:
         # Build initial set of seen addresses
         seen_addresses = {token["address"] for token in recent_tokens}
         
-        # Run DexScreener search and Helius discovery in parallel
-        logger.info("Starting parallel discovery tasks...")
-        tasks = [
-            # PRIORITY 2: Discover trends and search DexScreener
-            self._run_dexscreener_search(),
-            
-            # PRIORITY 3: Use Helius API for on-chain token discovery
-            self._run_helius_discovery()
-        ]
-        
-        # Wait for all discovery methods to complete
-        dex_tokens, helius_tokens = await asyncio.gather(*tasks)
+        # PRIORITY 2: Discover trends and search DexScreener
+        logger.info("Starting DexScreener search...")
+        dex_tokens = await self._run_dexscreener_search()
         
         logger.info(f"Found {len(dex_tokens)} tokens from DexScreener search")
-        logger.info(f"Found {len(helius_tokens)} tokens from Helius discovery")
         
         # Combine results (avoiding duplicates)
         all_tokens = recent_tokens.copy()  # Start with recent tokens as they're higher priority
@@ -429,14 +418,8 @@ class DexScreenerDiscovery:
             if token["address"] not in seen_addresses:
                 all_tokens.append(token)
                 seen_addresses.add(token["address"])
-                
-        # Add Helius on-chain discovery results
-        for token in helius_tokens:
-            if token["address"] not in seen_addresses:
-                all_tokens.append(token)
-                seen_addresses.add(token["address"])
         
-        logger.info(f"Combined total: {len(all_tokens)} unique tokens discovered from all sources")
+        logger.info(f"Combined total: {len(all_tokens)} unique tokens discovered from DexScreener")
         
         # Pre-filter tokens to keep only those <48h old and meeting basic criteria
         filtered_tokens = await self.prefilter_tokens(all_tokens)
