@@ -14,7 +14,7 @@ from typing import Dict, List, Any, Optional, Tuple, Set
 
 # Import existing components
 from optimized_dex_discovery import DexScreenerDiscovery
-from helius_discovery import HeliusDiscovery
+from helius_discovery import OptimizedHeliusDiscovery as HeliusDiscovery
 from token_filter import filter_tokens, TokenFilter
 from security_verification import SecurityVerifier
 from social_verification import SocialVerifier, verify_tokens_social
