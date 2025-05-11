@@ -53,6 +53,7 @@ class TokenFilter:
                 "market_cap_too_high": 0,
                 "volume_too_low": 0,
                 "liquidity_too_low": 0,
+                "liquidity_too_high": 0,
                 "age_too_high": 0,
                 "missing_data": 0,
                 "test_token": 0,
@@ -72,6 +73,7 @@ class TokenFilter:
                 "market_cap_too_high": 0,
                 "volume_too_low": 0,
                 "liquidity_too_low": 0,
+                "liquidity_too_high": 0,
                 "age_too_high": 0,
                 "missing_data": 0,
                 "test_token": 0,
@@ -123,6 +125,7 @@ def reset_filter_stats():
             "market_cap_too_high": 0,
             "volume_too_low": 0,
             "liquidity_too_low": 0,
+            "liquidity_too_high": 0,
             "age_too_high": 0,
             "missing_data": 0,
             "test_token": 0,
@@ -136,10 +139,11 @@ def get_filter_stats():
 
 async def filter_tokens_async(
     tokens: List[Dict[str, Any]],
-    min_market_cap: int = 70000,      # $70K
-    max_market_cap: int = 11000000,   # $11M - Adjusted to realistic memecoin market cap
-    min_volume: int = 10000,          # $10K - Minimum 5-minute volume from requirements
-    min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
+    min_market_cap: int = 50000,      # $50K
+    max_market_cap: int = 10000000,   # $10M
+    min_volume: int = 500000,         # $500K - 24h volume requirement 
+    min_liquidity: int = 50000,       # $50K - Min liquidity requirement
+    max_liquidity: int = 300000,      # $300K - Max liquidity requirement
     max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
     add_timestamps: bool = True,       # Add verification timestamps to track recency
@@ -297,6 +301,8 @@ async def filter_tokens_async(
                 rejection_reason = "volume_too_low"
             elif liquidity < min_liquidity if liquidity is not None else False:
                 rejection_reason = "liquidity_too_low"
+            elif liquidity > max_liquidity if liquidity is not None else False:
+                rejection_reason = "liquidity_too_high"
             elif age_hours > max_age_hours if age_hours is not None else False:
                 rejection_reason = "age_too_high"
             elif top_holder_pct > 35 if top_holder_pct is not None else False:  # Add check for top holder percentage > 35%
