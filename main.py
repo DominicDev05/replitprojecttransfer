@@ -886,6 +886,21 @@ try:
     pipeline_monitor_thread = threading.Thread(target=pipeline_monitor, daemon=True)
     pipeline_monitor_thread.start()
     
+    # Start the auto-restart monitor in a separate thread
+    def start_auto_restart_monitor():
+        """Start the auto-restart monitor in a background thread"""
+        try:
+            import auto_restart
+            logger.info("Starting auto-restart monitor thread")
+            auto_restart.main()
+        except Exception as e:
+            logger.error(f"Error in auto-restart monitor: {e}")
+    
+    # Start auto_restart in a daemon thread so it runs in the background
+    auto_restart_thread = threading.Thread(target=start_auto_restart_monitor, daemon=True)
+    auto_restart_thread.start()
+    logger.info("Auto-restart monitor initialized")
+    
     # Initialize bot monitoring (if available)
     try:
         from bot_integration import init_bot_monitoring
