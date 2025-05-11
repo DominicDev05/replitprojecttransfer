@@ -84,7 +84,7 @@ def send_message(chat_id, message, parse_mode="Markdown", fallback_chat_id=None)
                     logger.error(f"Error sending to personal chat: {e}")
                 
                 # If personal chat fails, try the Coin Catcher channel as the final fallback
-                fallback_id = "@coincatcher"
+                fallback_id = "@coincatcheraibot"
                 logger.info(f"Personal chat failed. Trying fallback to channel: {fallback_id}")
                 return send_message(fallback_id, message, parse_mode, "USED_FALLBACK")
                 

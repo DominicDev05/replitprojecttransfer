@@ -22,7 +22,7 @@ logger = logging.getLogger("channel_test")
 def test_channel_access():
     """Test sending messages to the Coin Catcher channel"""
     # Coin Catcher channel
-    channel_id = "@coincatcher"
+    channel_id = "@coincatcheraibot"
     
     logger.info(f"Testing message to channel: {channel_id}")
     
@@ -72,4 +72,4 @@ if __name__ == "__main__":
     else:
         print("\n❌ Channel access test failed!")
         print("Make sure you've added the bot as an admin to the Coin Catcher channel!")
-        print("Channel username should be: @coincatcher")
+        print("Channel username should be: @coincatcheraibot")
