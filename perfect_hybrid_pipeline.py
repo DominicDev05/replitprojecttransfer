@@ -1,15 +1,16 @@
 """
 Perfect Hybrid Token Pipeline
 
-This module implements an advanced token discovery pipeline that combines:
-1. Multi-source token discovery (DexScreener, Helius, Jupiter)
+This module implements an advanced token discovery pipeline that uses:
+1. DexScreener-only discovery for maximum reliability
 2. Enhanced API reliability with circuit breaker pattern
 3. Advanced caching with LRU eviction
 4. Comprehensive API health monitoring
 5. Improved memecoin probability detection
 6. Optimized parallel processing with backpressure
 
-The pipeline is designed for maximum reliability, efficiency, and discovery power.
+The pipeline is designed for maximum reliability, efficiency, and discovery power
+by focusing on a single reliable data source (DexScreener).
 """
 
 import asyncio
@@ -27,7 +28,7 @@ from enhanced_dexscreener_api import EnhancedDexScreenerClient
 from api_health_monitor import get_api_health_monitor, ApiStatus
 from memecoin_analyzer import get_memecoin_analyzer
 from optimized_dex_discovery import DexScreenerDiscovery
-from helius_discovery import HeliusDiscovery
+# Removed Helius discovery import since we're using DexScreener only
 from token_filter import filter_tokens, TokenFilter
 from security_verification import SecurityVerifier
 from social_verification import SocialVerifier, verify_tokens_social
@@ -178,13 +179,9 @@ class PerfectHybridPipeline:
         all_discovered_tokens = []
         discovery_tasks = []
         
-        # Start discovery tasks based on health status and preferred order
-        for api_name in preferred_order:
-            if api_name == "dexscreener" and api_health.get("dexscreener", {}).get("status") != ApiStatus.DOWN:
-                discovery_tasks.append(self._discover_from_dexscreener())
-            
-            if api_name == "helius" and api_health.get("helius", {}).get("status") != ApiStatus.DOWN:
-                discovery_tasks.append(self._discover_from_helius())
+        # Only use DexScreener for discovery regardless of health status
+        # This simplifies the pipeline and makes it more reliable
+        discovery_tasks.append(self._discover_from_dexscreener())
         
         # Run discovery tasks
         try:
