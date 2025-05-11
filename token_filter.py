@@ -10,6 +10,7 @@ import logging
 import asyncio
 from typing import Dict, List, Any, Optional
 import time
+from market_cap_resolver import MarketCapResolver
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -128,6 +129,180 @@ def get_filter_stats():
     """Get the current filter statistics"""
     return filter_stats
 
+async def filter_tokens_async(
+    tokens: List[Dict[str, Any]],
+    min_market_cap: int = 70000,      # $70K
+    max_market_cap: int = 11000000,   # $11M - Adjusted to realistic memecoin market cap
+    min_volume: int = 10000,          # $10K - Minimum 5-minute volume from requirements
+    min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
+    max_age_hours: int = 48,          # 48 hours
+    exclude_test_tokens: bool = True,  # Exclude any test tokens
+    add_timestamps: bool = True,   # Add verification timestamps to track recency
+    resolve_missing_market_cap: bool = True  # Try to resolve missing market cap from alternative sources
+) -> List[Dict[str, Any]]:
+    """
+    Async version of filter_tokens that can fetch missing market cap data
+    from alternative sources.
+    """
+    logger.info(f"Filtering {len(tokens)} tokens (async)")
+    start_time = time.time()
+    
+    # Reset filter stats
+    reset_filter_stats()
+    filter_stats["total_tokens"] = len(tokens)
+    
+    passed_tokens = []
+    resolver = None
+    
+    try:
+        # Initialize market cap resolver if needed
+        if resolve_missing_market_cap:
+            resolver = MarketCapResolver()
+        
+        for token in tokens:
+            # Track token processing for optimized performance
+            token_start_time = time.time()
+            rejection_reason = None
+            
+            # Exclude test tokens if specified
+            token_address = token.get("address", "")
+            is_test_token = (
+                "TestTok" in token_address or 
+                token_address.startswith("Test") or 
+                token.get("is_test_token", False) or
+                (token.get("name", "").lower().startswith("test") and "perfecttest" in token.get("name", "").lower()) or
+                (token.get("symbol", "").lower().startswith("test"))
+            )
+            
+            if is_test_token:
+                logger.info(f"Test token detected: {token_address}. {'Passing for testing' if not exclude_test_tokens else 'Excluding from production pipeline'}")
+                
+                if not exclude_test_tokens:
+                    # For test runs specifically designed to use test tokens
+                    passed_tokens.append(token)
+                    token["filter_status"] = "passed"
+                    filter_stats["passed_tokens"] += 1
+                else:
+                    # Production mode - exclude test tokens entirely
+                    filter_stats["rejected_tokens"] += 1
+                    filter_stats["rejection_reasons"]["test_token"] += 1
+                    token["filter_status"] = "rejected"
+                    token["rejection_reason"] = "test_token"
+                    
+                # Track performance for this token
+                token_elapsed = time.time() - token_start_time
+                if "processing_time" not in token:
+                    token["processing_time"] = {}
+                token["processing_time"]["filtering"] = token_elapsed
+                continue  # Skip to next token
+            
+            # Convert token data format from DexScreener to our expected format
+            # Map fdv → market_cap
+            if "fdv" in token and "market_cap" not in token:
+                token["market_cap"] = token["fdv"]
+                
+            # Calculate age_hours from created_at timestamp (milliseconds since epoch)
+            if "created_at" in token and "age_hours" not in token:
+                created_at = token.get("created_at", 0) / 1000  # Convert ms to seconds
+                current_time = time.time()
+                age_seconds = max(0, current_time - created_at)
+                token["age_hours"] = age_seconds / 3600
+                
+            # Check for required fields after mapping
+            required_fields = ["address", "symbol", "name"]  # Relaxed minimum requirements
+            core_metric_fields = ["liquidity", "volume_24h", "market_cap", "age_hours"]
+            
+            # First check for absolutely required fields
+            missing_required = [field for field in required_fields if field not in token or token[field] is None]
+            if missing_required:
+                missing_fields = missing_required
+            else:
+                # For metrics fields, we'll try to handle them even if some are missing
+                missing_fields = []
+                # Log which metric fields are missing but don't immediately reject
+                missing_metrics = [field for field in core_metric_fields if field not in token or token[field] is None]
+                if missing_metrics:
+                    logger.debug(f"Token {token.get('symbol', 'UNKNOWN')} missing metric fields: {missing_metrics}")
+            
+            # Try to resolve missing market cap if needed
+            if resolver and ("market_cap" not in token or token["market_cap"] == 0):
+                logger.info(f"Attempting to resolve missing market cap for {token.get('symbol', 'Unknown')}")
+                token = await resolver.enrich_token_data(token)
+            
+            # Extract key metrics with safer defaults and type conversion
+            try:
+                market_cap = float(token.get("market_cap", 0))
+            except (ValueError, TypeError):
+                market_cap = 0
+                
+            try:
+                volume_24h = float(token.get("volume_24h", 0))
+            except (ValueError, TypeError):
+                volume_24h = 0
+                
+            try:
+                liquidity = float(token.get("liquidity", 0))
+            except (ValueError, TypeError):
+                liquidity = 0
+            age_hours = token.get("age_hours", 999)
+            top_holder_pct = token.get("top_holder_percentage", 0)
+            
+            # First check for missing fields
+            if missing_fields:
+                logger.info(f"Token {token.get('symbol', 'Unknown')} missing fields: {missing_fields}")
+                rejection_reason = "missing_data"
+            # Explicitly check for zero market cap as first priority
+            elif market_cap == 0:
+                logger.warning(f"Rejecting token {token.get('symbol', 'Unknown')} with zero market cap")
+                rejection_reason = "zero_market_cap"
+            # Then check other criteria in order of importance
+            elif market_cap < min_market_cap:
+                rejection_reason = "market_cap_too_low"
+            elif market_cap > max_market_cap:
+                rejection_reason = "market_cap_too_high"
+            elif volume_24h < min_volume:
+                rejection_reason = "volume_too_low"
+            elif liquidity < min_liquidity:
+                rejection_reason = "liquidity_too_low"
+            elif age_hours > max_age_hours:
+                rejection_reason = "age_too_high"
+            elif top_holder_pct > 35:  # Add check for top holder percentage > 35%
+                rejection_reason = "top_holder_too_high"
+            
+            # Process the result
+            if rejection_reason:
+                filter_stats["rejected_tokens"] += 1
+                filter_stats["rejection_reasons"][rejection_reason] += 1
+                
+                # Add rejection reason to token data
+                token["filter_status"] = "rejected"
+                token["rejection_reason"] = rejection_reason
+            else:
+                filter_stats["passed_tokens"] += 1
+                # Add verification timestamp
+                token["filter_status"] = "passed"
+                token["filter_timestamp"] = int(time.time())
+                token["filter_datetime"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+                passed_tokens.append(token)
+            
+            # Track performance for this token
+            token_elapsed = time.time() - token_start_time
+            if "processing_time" not in token:
+                token["processing_time"] = {}
+            token["processing_time"]["filtering"] = token_elapsed
+    
+    finally:
+        # Close the resolver if it was created
+        if resolver:
+            await resolver.close()
+    
+    # Log filter results
+    elapsed = time.time() - start_time
+    logger.info(f"Filtering completed in {elapsed:.2f}s: {filter_stats['passed_tokens']} passed, {filter_stats['rejected_tokens']} rejected")
+    logger.info(f"Rejection reasons: {filter_stats['rejection_reasons']}")
+    
+    return passed_tokens
+
 def filter_tokens(
     tokens: List[Dict[str, Any]],
     min_market_cap: int = 70000,      # $70K
@@ -136,12 +311,67 @@ def filter_tokens(
     min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
     max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
-    add_timestamps: bool = True   # Add verification timestamps to track recency
+    add_timestamps: bool = True,   # Add verification timestamps to track recency
+    resolve_missing_market_cap: bool = True  # Try to resolve missing market cap from alternative sources
 ) -> List[Dict[str, Any]]:
     """
     Filter tokens based on specified criteria.
     
     Parameters:
+    - tokens: List of token data from discovery
+    - min_market_cap: Minimum market cap in USD
+    - max_market_cap: Maximum market cap in USD
+    - min_volume: Minimum 24h volume in USD
+    - min_liquidity: Minimum liquidity in USD
+    - max_age_hours: Maximum age in hours
+    - exclude_test_tokens: Whether to exclude test tokens
+    - add_timestamps: Whether to add verification timestamps
+    - resolve_missing_market_cap: Whether to try to resolve missing market cap data
+    
+    Returns:
+    - List of tokens that pass all filters
+    """
+    # If we need to resolve market cap, use the async version with an event loop
+    if resolve_missing_market_cap:
+        logger.info(f"Using async filter with market cap resolution for {len(tokens)} tokens")
+        try:
+            loop = asyncio.get_event_loop()
+        except RuntimeError:
+            # If no event loop exists in this thread, create a new one
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            
+        try:
+            passed_tokens = loop.run_until_complete(
+                filter_tokens_async(
+                    tokens, 
+                    min_market_cap, 
+                    max_market_cap, 
+                    min_volume, 
+                    min_liquidity, 
+                    max_age_hours,
+                    exclude_test_tokens,
+                    add_timestamps,
+                    resolve_missing_market_cap
+                )
+            )
+            return passed_tokens
+        except Exception as e:
+            logger.error(f"Error in async token filtering: {e}")
+            # Fall back to synchronous filtering without market cap resolution
+            logger.warning("Falling back to synchronous filtering without market cap resolution")
+            return filter_tokens(tokens, min_market_cap, max_market_cap, min_volume, min_liquidity, 
+                                max_age_hours, exclude_test_tokens, add_timestamps, False)
+    
+    # Below is the traditional synchronous filtering without market cap resolution
+    logger.info(f"Filtering {len(tokens)} tokens (sync)")
+    start_time = time.time()
+    
+    # Reset filter stats
+    reset_filter_stats()
+    filter_stats["total_tokens"] = len(tokens)
+    
+    passed_tokens = []
     - tokens: List of token data from discovery
     - min_market_cap: Minimum market cap in USD
     - max_market_cap: Maximum market cap in USD
