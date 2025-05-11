@@ -344,10 +344,11 @@ async def filter_tokens_async(
 
 def filter_tokens(
     tokens: List[Dict[str, Any]],
-    min_market_cap: int = 70000,      # $70K
-    max_market_cap: int = 11000000,   # $11M - Adjusted to realistic memecoin market cap
-    min_volume: int = 10000,          # $10K - Minimum 5-minute volume from requirements
-    min_liquidity: int = 25000,       # $25K - Minimum liquidity from requirements
+    min_market_cap: int = 50000,      # $50K
+    max_market_cap: int = 10000000,   # $10M
+    min_volume: int = 500000,         # $500K - 24h volume requirement 
+    min_liquidity: int = 50000,       # $50K - Min liquidity requirement
+    max_liquidity: int = 300000,      # $300K - Max liquidity requirement
     max_age_hours: int = 48,          # 48 hours
     exclude_test_tokens: bool = True,  # Exclude any test tokens
     add_timestamps: bool = True,       # Add verification timestamps to track recency
@@ -400,7 +401,7 @@ def filter_tokens(
             # Fall back to synchronous filtering without market cap resolution
             logger.warning("Falling back to synchronous filtering without market cap resolution")
             return filter_tokens(tokens, min_market_cap, max_market_cap, min_volume, min_liquidity, 
-                               max_age_hours, exclude_test_tokens, add_timestamps, False)
+                               max_liquidity, max_age_hours, exclude_test_tokens, add_timestamps, False)
     
     # Traditional synchronous filtering without market cap resolution
     logger.info(f"Filtering {len(tokens)} tokens (sync)")
@@ -522,6 +523,8 @@ def filter_tokens(
             rejection_reason = "volume_too_low"
         elif liquidity is not None and liquidity < min_liquidity:
             rejection_reason = "liquidity_too_low"
+        elif liquidity is not None and liquidity > max_liquidity:
+            rejection_reason = "liquidity_too_high"
         elif age_hours is not None and age_hours > max_age_hours:
             rejection_reason = "age_too_high"
         elif top_holder_pct is not None and top_holder_pct > 35:  # Add check for top holder percentage > 35%
