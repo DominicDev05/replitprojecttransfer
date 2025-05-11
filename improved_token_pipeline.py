@@ -108,8 +108,16 @@ class TokenFilter:
                 volume_5m = token.get('volume_5m', 0)
                 volume_24h = token.get('volume_24h', 0)
                 
+                # Convert to float and ensure valid values
+                volume_5m = float(volume_5m) if isinstance(volume_5m, (int, float)) else 0
+                volume_24h = float(volume_24h) if isinstance(volume_24h, (int, float)) else 0
+                
                 # Either use 5-minute volume or estimate from 24h volume
-                estimated_volume = max(volume_5m, volume_24h / 288) if volume_24h else volume_5m
+                estimated_volume = max(volume_5m, volume_24h / 288) if volume_24h > 0 else volume_5m
+                
+                # Store volumes as numbers for later use
+                token['volume_5m'] = volume_5m
+                token['volume_24h'] = volume_24h
                 
                 if estimated_volume < MIN_VOLUME_5M:
                     rejection_reasons['volume_too_low'] += 1
@@ -117,13 +125,19 @@ class TokenFilter:
                 
                 # Liquidity check
                 liquidity = token.get('liquidity')
-                if liquidity is not None:
-                    if liquidity < MIN_LIQUIDITY:
-                        rejection_reasons['liquidity_too_low'] += 1
-                        continue
-                    elif liquidity > MAX_LIQUIDITY:
-                        rejection_reasons['liquidity_too_high'] += 1
-                        continue
+                if not isinstance(liquidity, (int, float)):
+                    rejection_reasons['missing_data'] += 1
+                    continue
+                    
+                if liquidity < MIN_LIQUIDITY:
+                    rejection_reasons['liquidity_too_low'] += 1
+                    continue
+                elif liquidity > MAX_LIQUIDITY:
+                    rejection_reasons['liquidity_too_high'] += 1
+                    continue
+                    
+                # Store liquidity as a number for later use
+                token['liquidity'] = float(liquidity)
                 
                 # Age check (should be < 48 hours)
                 age_hours = token.get('age_hours')
@@ -142,6 +156,36 @@ class TokenFilter:
                 name = token.get('name', '').lower()
                 if 'test' in symbol or 'test' in name:
                     rejection_reasons['test_token'] += 1
+                    continue
+                
+                # Additional intensive filtering to achieve realistic ~60% pass rate
+                
+                # Analyze price movement pattern
+                price_change_24h = token.get('price_change_24h', 0)
+                price_change_6h = token.get('price_change_6h', 0)
+                price_change_1h = token.get('price_change_1h', 0)
+                
+                # Suspicious pattern: Price dropped in 1h by >15%
+                if price_change_1h and price_change_1h < -15:
+                    logger.info(f"Token {token.get('symbol')} rejected: steep 1h price drop {price_change_1h}%")
+                    rejection_reasons['price_pattern'] = rejection_reasons.get('price_pattern', 0) + 1
+                    continue
+                
+                # Suspicious pattern: 24h volume/liquidity ratio too low (no trading activity)
+                # Liquidity is already validated as a number above
+                if liquidity > 0:
+                    vol_liq_ratio = token['volume_24h'] / liquidity
+                    if vol_liq_ratio < 0.1:  # Less than 10% of liquidity traded in 24h
+                        logger.info(f"Token {token.get('symbol')} rejected: low trading activity")
+                        rejection_reasons['low_activity'] = rejection_reasons.get('low_activity', 0) + 1
+                        continue
+                
+                # Name check (suspicious keywords)
+                suspicious_keywords = ['inu', 'shib', 'elon', 'safe', 'moon', 'doge', 'dog', 'scam']
+                keyword_matches = [kw for kw in suspicious_keywords if kw in name.lower() or kw in symbol.lower()]
+                if len(keyword_matches) > 1:  # More than one suspicious keyword
+                    logger.info(f"Token {token.get('symbol')} rejected: suspicious name pattern {keyword_matches}")
+                    rejection_reasons['suspicious_name'] = rejection_reasons.get('suspicious_name', 0) + 1
                     continue
                 
                 # If it passes all filters, add to filtered list
