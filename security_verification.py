@@ -95,6 +95,11 @@ class SecurityVerifier:
     def get_stats(self):
         """Get the current security verification statistics"""
         return self.stats
+    
+    # Add a method alias for compatibility with the perfect pipeline
+    async def verify_security(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Alias for verify_tokens for compatibility with perfect pipeline"""
+        return await self.verify_tokens(tokens)
         
     async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """

@@ -34,7 +34,7 @@ MAX_APP_AGE = 12 * 3600  # max application uptime before restart (12 hours)
 RESTART_FLAG_FILE = "need_restart.flag"
 APP_START_TIME_FILE = "app_start_time.txt"
 # Use a list of possible process names to be more robust
-PIPELINE_PROCESS_NAMES = ["improved_token_pipeline.py", "continuous_pipeline.py", "run_discovery_pipeline.py", "token_pipeline.py"]
+PIPELINE_PROCESS_NAMES = ["start_perfect_pipeline.py", "improved_token_pipeline.py", "continuous_pipeline.py", "run_discovery_pipeline.py", "token_pipeline.py"]
 API_WATCHDOG_PROCESS_NAME = "api_watchdog.py"
 BOT_PROCESS_NAME = "bot_listener.py"
 
