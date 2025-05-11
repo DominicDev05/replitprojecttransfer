@@ -78,5 +78,25 @@
     "token_symbol": "URMOM",
     "token_name": "Gorks Favourite Phrase",
     "token_address": "FkT2JJHDLL5eyBeeX7RjFevXSP5UDwRkiMCusg3ypump"
+  },
+  {
+    "token": {
+      "symbol": "URMOM",
+      "name": "Gorks Favourite Phrase",
+      "address": "FkT2JJHDLL5eyBeeX7RjFevXSP5UDwRkiMCusg3ypump",
+      "confidence_score": 85,
+      "market_cap": 2728009,
+      "volume_5min": 584.5592361111111,
+      "liquidity": 80913.44,
+      "age_hours": 186.8158266297222,
+      "social_score": 75,
+      "risk_level": 2
+    },
+    "message": "\ud83d\udea8 *NEW MEMECOIN OPPORTUNITY DETECTED!* \ud83d\udea8\n\n\ud83e\ude99 Gorks Favourite Phrase ($URMOM)\n\u2514`FkT2JJHDLL5eyBeeX7RjFevXSP5UDwRkiMCusg3ypump`\n\n\ud83d\udc8e Market Cap: $2,728,009\n\ud83d\udd59 Created: 7.8 days ago\n\ud83d\udcc8 5min Vol: $585\n\n\ud83c\udfaf *Market Cap Target*\nEntry \u2014> $2,728,009\nMin. Target \u2014> $5,456,018 (2.0x)\nMax. Target \u2014> $13,640,045 (5.0x)\n\n\ud83c\udfb2 *Probability Analysis:*\n\u2022 Bot Confidence: 85%\n\n\ud83e\udd16 *Bullish Analysis:*\n\u2022 Strong social media presence\n\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udd04 *Take Profit Target:* +100%\n\ud83d\uded1 *Stop Loss:* -10% with -0.5%/min rate\n\n\ud83d\udcb0 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency=FkT2JJHDLL5eyBeeX7RjFevXSP5UDwRkiMCusg3ypump)",
+    "timestamp": "2025-05-11T12:49:57.976171",
+    "sent": false,
+    "token_symbol": "URMOM",
+    "token_name": "Gorks Favourite Phrase",
+    "token_address": "FkT2JJHDLL5eyBeeX7RjFevXSP5UDwRkiMCusg3ypump"
   }
 ]
