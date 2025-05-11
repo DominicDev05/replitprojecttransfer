@@ -1,0 +1,197 @@
+"""
+Reliable Telegram Sender
+
+This module provides a more reliable way to send Telegram messages
+by using multiple fallback methods.
+"""
+
+import os
+import sys
+import logging
+import requests
+from typing import Dict, Any, Optional
+
+# Set up logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("telegram_sender.log"),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+logger = logging.getLogger("telegram_sender")
+
+# Get bot token from environment
+BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
+if not BOT_TOKEN:
+    from config import TELEGRAM_BOT_TOKEN
+    BOT_TOKEN = TELEGRAM_BOT_TOKEN
+
+# Your personal Telegram ID
+PERSONAL_ID = 7426699378  # From config.py
+
+# Channel to send signals to
+CHANNEL_ID = "@coincatcheraibot"  # The Coin Catcher channel
+
+def send_message(message: str, parse_mode="Markdown") -> bool:
+    """
+    Send a message to Telegram with multiple fallbacks
+    
+    Args:
+        message: Message to send
+        parse_mode: Parse mode to use
+        
+    Returns:
+        Success status
+    """
+    # List of targets to try in order
+    targets = [
+        CHANNEL_ID,       # Try channel first
+        PERSONAL_ID,      # Then try personal chat
+    ]
+    
+    # Try each target until one succeeds
+    for target in targets:
+        try:
+            logger.info(f"Trying to send message to {target}")
+            
+            url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+            data = {
+                "chat_id": target,
+                "text": message,
+                "parse_mode": parse_mode,
+                "disable_web_page_preview": True
+            }
+            
+            response = requests.post(url, data=data)
+            
+            if response.status_code == 200:
+                logger.info(f"Message sent successfully to {target}")
+                return True
+            else:
+                error_data = response.json() if response.text else {}
+                logger.error(f"Failed to send to {target}: {error_data}")
+                # Continue to next target
+        except Exception as e:
+            logger.error(f"Error sending to {target}: {e}")
+            # Continue to next target
+    
+    # If we get here, all targets failed
+    logger.error("All targets failed, could not send message")
+    return False
+
+def send_buy_signal(token_data: Dict[str, Any]) -> bool:
+    """
+    Send a buy signal to Telegram
+    
+    Args:
+        token_data: Token data dictionary
+        
+    Returns:
+        Success status
+    """
+    try:
+        # Extract token data
+        symbol = token_data.get('symbol', 'UNKNOWN')
+        name = token_data.get('name', 'Unknown Token')
+        address = token_data.get('address', '')
+        confidence = token_data.get('confidence_score', 75)
+        market_cap = token_data.get('market_cap', 0)
+        volume_5min = token_data.get('volume_5min', 0)
+        liquidity = token_data.get('liquidity', 0)
+        created_hours_ago = token_data.get('age_hours', 24)
+        social_score = token_data.get('social_score', 0)
+        risk_level = token_data.get('risk_level', 3)
+        
+        # Format created time
+        if created_hours_ago <= 1:
+            created_time = "just now"
+        elif created_hours_ago < 24:
+            created_time = f"{created_hours_ago} hours ago"
+        else:
+            days = created_hours_ago // 24
+            created_time = f"{days} day{'s' if days > 1 else ''} ago"
+        
+        # Format risk level display
+        risk_display = "🔴" * min(risk_level, 5) + "⚪" * (5 - min(risk_level, 5))
+        
+        # Calculate market cap targets
+        min_target_mc = market_cap * 5  # 5x
+        max_target_mc = market_cap * 12  # 12x
+        
+        # Format the message
+        message = (
+            f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
+            f"🪙 {name} (${symbol})\n"
+            f"└`{address}`\n\n"
+            f"💎 Market Cap: ${market_cap:,.0f}\n"
+            f"🕙 Created: {created_time}\n"
+            f"📈 5min Vol: ${volume_5min:,.0f}\n\n"
+            f"🎯 *Market Cap Target*\n"
+            f"Entry —> ${market_cap:,.0f}\n"
+            f"Min. Target —> ${min_target_mc:,.0f} (5x)\n"
+            f"Max. Target —> ${max_target_mc:,.0f} (12x)\n\n"
+            f"🎲 *Probability Analysis:*\n"
+            f"• Bot Confidence: {confidence}%\n\n"
+            f"🤖 *Bullish Analysis:*\n"
+            f"• Social Score: {social_score}%\n\n"
+            f"⚠️ Risk Level: {risk_display}\n\n"
+            f"🔄 *Take Profit Target:* +100%\n"
+            f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"
+            f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
+        )
+        
+        # Send the message
+        return send_message(message)
+        
+    except Exception as e:
+        logger.error(f"Error formatting buy signal: {e}")
+        return False
+
+def test():
+    """Run a quick test"""
+    # Test data
+    token_data = {
+        'symbol': 'TEST',
+        'name': 'Test Token',
+        'address': 'Soln3Ah3XVVdS5YKRmTJagw6G7FKzk5ZWj3CeLSKSKNS',
+        'confidence_score': 86,
+        'market_cap': 800000,
+        'volume_5min': 42000,
+        'liquidity': 75000,
+        'age_hours': 8,
+        'social_score': 78,
+        'risk_level': 1
+    }
+    
+    # Send test message
+    logger.info("Sending test message")
+    message_success = send_message("🧪 *TEST MESSAGE* 🧪\n\nThis is a test from the reliable Telegram sender.")
+    
+    if message_success:
+        logger.info("Test message sent successfully!")
+    else:
+        logger.error("Failed to send test message!")
+        return False
+    
+    # Send test buy signal
+    logger.info("Sending test buy signal")
+    signal_success = send_buy_signal(token_data)
+    
+    if signal_success:
+        logger.info("Test buy signal sent successfully!")
+    else:
+        logger.error("Failed to send test buy signal!")
+        return False
+    
+    return True
+
+if __name__ == "__main__":
+    # Run the test
+    if test():
+        print("\n✅ Telegram sender test SUCCESSFUL!")
+        print("Check your Telegram to confirm you received the test messages.")
+    else:
+        print("\n❌ Telegram sender test FAILED!")
+        print("See the log output above for details on what went wrong.")

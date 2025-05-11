@@ -11,6 +11,7 @@ import asyncio
 from telethon import TelegramClient, events
 from simplified_telegram_bot import send_message, send_buy_signal
 from message_parser import parse_signal_message, parse_contract_address
+import telegram_client_sender
 
 # Set up logging
 logging.basicConfig(
@@ -191,15 +192,52 @@ async def handle_signal_message(message_text, from_user=None):
             confidence_score = calculate_confidence_score(token_data)
             token_data['confidence_score'] = confidence_score
             
-            # Send buy signal
-            send_buy_signal(
-                CHAT_ID,
-                symbol,
-                name,
-                token_data.get('contract_address', 'UNKNOWN'),
-                confidence_score,
-                market_cap
-            )
+            # Try to send with direct client first (more reliable)
+            try:
+                # Prepare token data for client sender
+                client_token_data = {
+                    'symbol': symbol,
+                    'name': name,
+                    'address': token_data.get('contract_address', 'UNKNOWN'),
+                    'confidence_score': confidence_score,
+                    'market_cap': market_cap,
+                    'volume_5min': token_data.get('volume_5min', 0),
+                    'liquidity': token_data.get('liquidity', 0),
+                    'age_hours': token_data.get('age_hours', 24),
+                    'social_score': token_data.get('social_score', 0),
+                    'risk_level': token_data.get('risk_level', 3)
+                }
+                
+                # Send via Telethon client (without @ symbol)
+                target = "coincatcheraibot"  # Channel name without @
+                client_success = await telegram_client_sender.send_buy_notification(target, client_token_data)
+                
+                if client_success:
+                    logger.info(f"Buy signal for {symbol} sent successfully via Telethon client")
+                else:
+                    # Fallback to bot API if client fails
+                    logger.warning(f"Telethon client failed, falling back to bot API for {symbol}")
+                    send_buy_signal(
+                        CHAT_ID,
+                        symbol,
+                        name,
+                        token_data.get('contract_address', 'UNKNOWN'),
+                        confidence_score,
+                        market_cap
+                    )
+            except Exception as e:
+                # Log the error and try the bot API as fallback
+                logger.error(f"Error using Telethon client: {e}", exc_info=True)
+                
+                # Fallback to bot API
+                send_buy_signal(
+                    CHAT_ID,
+                    symbol,
+                    name,
+                    token_data.get('contract_address', 'UNKNOWN'),
+                    confidence_score,
+                    market_cap
+                )
                 
             if from_user:
                 # Send confirmation to the user who forwarded the message
