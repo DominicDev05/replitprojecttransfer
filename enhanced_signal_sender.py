@@ -50,7 +50,51 @@ def get_token_image_url(address: str) -> Optional[str]:
         Image URL or None if not found
     """
     try:
-        # First try Jupiter API which often has token images
+        # Use Birdeye API with API key for more reliable results
+        birdeye_api_key = os.environ.get('BIRDEYE_API_KEY')
+        if not birdeye_api_key:
+            try:
+                from config import BIRDEYE_API_KEY
+                birdeye_api_key = BIRDEYE_API_KEY
+            except ImportError:
+                # Fall back to defaults
+                pass
+        
+        if birdeye_api_key:
+            # Use authenticated BirdEye API endpoint for token info
+            headers = {
+                "X-API-KEY": birdeye_api_key
+            }
+            birdeye_url = f"https://public-api.birdeye.so/public/token_list/solana?address={address}"
+            response = requests.get(birdeye_url, headers=headers, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                if "data" in data and "tokens" in data["data"] and len(data["data"]["tokens"]) > 0:
+                    if "logoURI" in data["data"]["tokens"][0]:
+                        return data["data"]["tokens"][0]["logoURI"]
+        
+        # Try Solscan API which has good image coverage
+        solscan_url = f"https://api.solscan.io/token/meta?token={address}"
+        try:
+            solscan_api_key = os.environ.get('SOLSCAN_API_KEY')
+            headers = {}
+            if solscan_api_key:
+                headers = {
+                    "Authorization": f"Bearer {solscan_api_key}"
+                }
+            response = requests.get(solscan_url, headers=headers, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("success") and "icon" in data.get("data", {}):
+                    icon_url = data["data"]["icon"]
+                    if icon_url and icon_url.startswith("http"):
+                        return icon_url
+        except Exception as e:
+            logger.warning(f"Error with Solscan API: {e}")
+        
+        # Try Jupiter API as fallback
         jupiter_url = f"https://token.jup.ag/strict/{address}"
         response = requests.get(jupiter_url, timeout=10)
         
@@ -58,28 +102,19 @@ def get_token_image_url(address: str) -> Optional[str]:
             data = response.json()
             if "image" in data and data["image"]:
                 return data["image"]
+                
+        # As a last resort, check if it's a well-known token and use a hardcoded image
+        known_tokens = {
+            "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": "https://s2.coinmarketcap.com/static/img/coins/64x64/23095.png",  # BONK
+            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",    # USDC
+            "So11111111111111111111111111111111111111112": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",     # SOL
+            "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU": "https://s2.coinmarketcap.com/static/img/coins/64x64/162.png",      # SAMO
+        }
         
-        # If Jupiter doesn't have it, try Solana FM API
-        solanafm_url = f"https://api.solana.fm/v0/tokens/{address}"
-        response = requests.get(solanafm_url, timeout=10)
-        
-        if response.status_code == 200:
-            data = response.json()
-            if "result" in data and "attributes" in data["result"]:
-                if "image" in data["result"]["attributes"]:
-                    return data["result"]["attributes"]["image"]
-                    
-        # If still not found, try birdeye API
-        birdeye_url = f"https://public-api.birdeye.so/public/tokenlist?address={address}"
-        response = requests.get(birdeye_url, timeout=10)
-        
-        if response.status_code == 200:
-            data = response.json()
-            if "data" in data and len(data["data"]) > 0:
-                if "logoURI" in data["data"][0]:
-                    return data["data"][0]["logoURI"]
+        if address in known_tokens:
+            return known_tokens[address]
     
-        # No image found
+        # No image found after trying all sources
         return None
         
     except Exception as e:

@@ -12,7 +12,7 @@ from telethon import TelegramClient, events
 from simplified_telegram_bot import send_message, send_buy_signal
 from message_parser import parse_signal_message, parse_contract_address
 import telegram_client_sender
-import save_buy_signals
+from save_buy_signals import save_buy_signal, send_enhanced_buy_signal
 
 # Set up logging
 logging.basicConfig(
