@@ -41,7 +41,7 @@ MAX_MARKET_CAP = 11000000  # Maximum market cap
 MIN_VOLUME_5M = 10000  # Minimum 5-minute volume
 MAX_RETRIES = 3  # Maximum number of retries for API calls
 RETRY_DELAY = 2  # Base delay between retries in seconds
-MAX_PARALLEL_SEARCHES = 5  # Maximum number of parallel search requests
+MAX_PARALLEL_SEARCHES = 10  # Maximum number of parallel search requests (increased for faster discovery)
 RESULTS_DIR = "data"
 DISCOVERED_TOKENS_FILE = os.path.join(RESULTS_DIR, "discovered_tokens.json")
 TIMESTAMP_FORMAT = "%Y%m%d_%H%M%S"
@@ -418,11 +418,11 @@ class DexScreenerDiscovery:
             batch_terms = search_terms[i:i+batch_size]
             logger.info(f"Processing batch {i//batch_size + 1}/{(len(search_terms) + batch_size - 1)//batch_size}: {len(batch_terms)} terms")
             
-            # Start searches in parallel
+            # Start searches in parallel with minimal delay
             tasks = []
             for term in batch_terms:
-                # Add small delay between requests to prevent rate limiting
-                await asyncio.sleep(random.uniform(0.1, 0.3))
+                # Add minimal delay between requests (reduced to improve throughput)
+                await asyncio.sleep(random.uniform(0.05, 0.1))
                 tasks.append(self.search_with_term(term))
             
             # Wait for all searches to complete

@@ -10,8 +10,9 @@ import json
 import logging
 import asyncio
 import time
+import aiohttp
 from datetime import datetime, timedelta
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 # Configure logging
 logging.basicConfig(
@@ -37,13 +38,31 @@ DEFAULT_TERMS = [
     "doge", "elon", "neo", "punk", "buddy", "fluffy", "cyber", "pixel", "bonk", "saga",
     "turbo", "hyper", "mega", "super", "ultra", "magic", "power", "alpha",
     
+    # Meme-related terms
+    "frog", "pepe", "wojak", "doge", "shib", "cat", "kitty", "kitten", "puppy", "ape",
+    "monkey", "gorilla", "fish", "shark", "dragon", "unicorn", "bear", "bull", "eagle",
+    "fox", "rabbit", "bunny", "mouse", "rat", "pig", "cow", "chicken", "duck", "goose",
+    
+    # Internet meme/culture terms
+    "chad", "wojak", "soyjak", "based", "cringe", "sigma", "alpha", "beta", "gamma",
+    "stonks", "meme", "rare", "diamond", "hands", "hodl", "fomo", "ngmi", "wagmi",
+    "gigachad", "doomer", "coomer", "wojak", "soyjak", "brainlet", "pepe", "frog",
+    
+    # Current 2025 memecoin trends
+    "giga", "hyper", "ultra", "mega", "super", "mini", "micro", "nano", "macro", "xtra",
+    "turbo", "rocket", "moon", "mars", "jupiter", "saturn", "pluto", "galaxy", "cosmos",
+    "infinity", "elon", "twitter", "x", "tweet", "trump", "biden", "congress", "senate",
+    
     # Prefixes that often appear in successful tokens
     "sol", "baby", "king", "queen", "mr", "mrs", "mini", "meta", "crypto", "digital",
     "royal", "rich", "money", "cash", "gold", "wealth", "lucky", "fortune", "mega",
+    "lord", "master", "captain", "general", "doctor", "professor", "prince", "princess",
     
     # Suffixes common in successful tokens
     "inu", "coin", "dao", "ai", "token", "chain", "base", "eth", "sol", "verse",
-    "world", "land", "zone", "space", "moon", "star", "rocket", "orbit", "mars"
+    "world", "land", "zone", "space", "moon", "star", "rocket", "orbit", "mars",
+    "swap", "dex", "finance", "cash", "money", "gold", "silver", "diamond", "emerald",
+    "ruby", "pearl", "gem", "crystal", "stone", "rock", "sand", "dirt", "mud"
 ]
 
 # Additional quality-focused terms (tokens with these in name often have better metrics)
@@ -149,21 +168,55 @@ class DynamicSearchTerms:
         """
         keywords = []
         
-        if "name" in token and token["name"]:
-            name = token["name"].lower()
-            # Split by common delimiters
-            for part in name.split():
-                # Remove non-alphanumeric characters
-                clean_part = ''.join(c for c in part if c.isalnum())
-                if clean_part and len(clean_part) >= 2 and clean_part not in keywords:
-                    keywords.append(clean_part)
-        
+        # Extract from symbol (most important)
         if "symbol" in token and token["symbol"]:
-            symbol = token["symbol"].lower()
+            symbol = str(token["symbol"]).lower().strip()
             if symbol and len(symbol) >= 2 and symbol not in keywords:
                 keywords.append(symbol)
         
-        return keywords
+        # Extract from name
+        if "name" in token and token["name"]:
+            name = str(token["name"]).lower()
+            
+            # Split by common delimiters (space, hyphen, underscore, dot)
+            for delimiter in [' ', '-', '_', '.']:
+                parts = name.split(delimiter)
+                
+                for part in parts:
+                    # Remove non-alphanumeric characters
+                    clean_part = ''.join(c for c in part if c.isalnum())
+                    if clean_part and 2 <= len(clean_part) <= 15 and clean_part not in keywords:
+                        keywords.append(clean_part)
+            
+            # Also try to extract common prefixes/suffixes that might be keywords
+            prefixes = ['sol', 'meta', 'crypto', 'degen', 'meme', 'baby', 'mini']
+            for prefix in prefixes:
+                if name.startswith(prefix):
+                    if prefix not in keywords:
+                        keywords.append(prefix)
+            
+            suffixes = ['inu', 'coin', 'token', 'finance', 'swap', 'dao', 'ai']
+            for suffix in suffixes:
+                if name.endswith(suffix):
+                    if suffix not in keywords:
+                        keywords.append(suffix)
+                        
+            # Try to identify animal/meme references even if they're part of a word
+            meme_terms = ['cat', 'dog', 'doge', 'pepe', 'frog', 'moon', 'elon', 'mars']
+            for term in meme_terms:
+                if term in name and term not in keywords:
+                    keywords.append(term)
+        
+        # Extract from tags if available
+        if "tags" in token and isinstance(token["tags"], list):
+            for tag in token["tags"]:
+                if isinstance(tag, str) and tag.lower() not in keywords:
+                    clean_tag = ''.join(c for c in tag.lower() if c.isalnum())
+                    if clean_tag and len(clean_tag) >= 2:
+                        keywords.append(clean_tag)
+                        
+        # Limit to reasonable number of keywords per token
+        return keywords[:10]
     
     def _extract_unique_keywords(self, tokens: List[Dict[str, Any]], min_length: int = 2, max_length: int = 10) -> List[str]:
         """
@@ -201,9 +254,96 @@ class DynamicSearchTerms:
         Returns:
             List of trending token data
         """
-        # For now, just return an empty list since we'll implement the real fetching later
-        # We'll use the default terms until we have real data sources
-        return []
+        trending_tokens = []
+        timeout = aiohttp.ClientTimeout(total=10)
+        
+        # Try to fetch from Jupiter API (trending tokens)
+        try:
+            async with aiohttp.ClientSession(timeout=timeout) as session:
+                # Jupiter API for trending tokens
+                jupiter_url = "https://jupiter-price-api.quiknode.pro/v4/topTokens"
+                async with session.get(jupiter_url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if "data" in data and isinstance(data["data"], list):
+                            trending_tokens.extend(data["data"])
+                            logger.info(f"Fetched {len(data['data'])} trending tokens from Jupiter API")
+        except Exception as e:
+            logger.error(f"Error fetching from Jupiter API: {e}")
+        
+        # Try to fetch from Helius API (recent mints/transactions)
+        try:
+            helius_api_key = os.environ.get("HELIUS_API_KEY")
+            if helius_api_key:
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    helius_url = f"https://api.helius.xyz/v0/tokens?api-key={helius_api_key}"
+                    payload = {
+                        "query": {
+                            "types": ["non_fungible", "fungible"],
+                            "mintAccounts": []
+                        }
+                    }
+                    
+                    async with session.post(helius_url, json=payload) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            if isinstance(data, list):
+                                trending_tokens.extend(data)
+                                logger.info(f"Fetched {len(data)} tokens from Helius API")
+        except Exception as e:
+            logger.error(f"Error fetching from Helius API: {e}")
+        
+        # Try to fetch from Solscan API (recently created tokens)
+        try:
+            solscan_api_key = os.environ.get("SOLSCAN_API_KEY")
+            if solscan_api_key:
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    headers = {"token": solscan_api_key}
+                    solscan_url = "https://public-api.solscan.io/token/list"
+                    params = {"sortBy": "created", "direction": "desc", "limit": 20}
+                    
+                    async with session.get(solscan_url, params=params, headers=headers) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            if isinstance(data, list):
+                                trending_tokens.extend(data)
+                                logger.info(f"Fetched {len(data)} recently created tokens from Solscan API")
+        except Exception as e:
+            logger.error(f"Error fetching from Solscan API: {e}")
+        
+        # Try to fetch from DexScreener trending
+        try:
+            async with aiohttp.ClientSession(timeout=timeout) as session:
+                dex_url = "https://api.dexscreener.com/latest/dex/pairs/solana/recent"
+                async with session.get(dex_url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if "pairs" in data and isinstance(data["pairs"], list):
+                            # Extract the base tokens from pairs
+                            for pair in data["pairs"]:
+                                if "baseToken" in pair:
+                                    trending_tokens.append(pair["baseToken"])
+                            logger.info(f"Fetched {len(data['pairs'])} recent pairs from DexScreener API")
+        except Exception as e:
+            logger.error(f"Error fetching from DexScreener API: {e}")
+            
+        # If we still have no trending tokens, use a few recent well-known Solana tokens as fallback
+        if not trending_tokens:
+            logger.warning("No trending tokens found, using fallback list")
+            trending_tokens = [
+                {"symbol": "bonk", "name": "Bonk"},
+                {"symbol": "wif", "name": "dogwifhat"},
+                {"symbol": "pyth", "name": "Pyth Network"},
+                {"symbol": "wen", "name": "Wen Token"},
+                {"symbol": "jito", "name": "Jito"},
+                {"symbol": "bern", "name": "Bern"},
+                {"symbol": "monad", "name": "Monad"},
+                {"symbol": "hnt", "name": "Helium"},
+                {"symbol": "xai", "name": "Xai"},
+                {"symbol": "silly", "name": "Silly Dragon"}
+            ]
+        
+        return trending_tokens
     
     async def update_trending_terms(self):
         """Update trending terms based on market data"""
