@@ -59,7 +59,9 @@ class SolscanDiscovery:
         
     async def ensure_session(self):
         """Ensure the API client has an active session"""
-        return await self.solscan_client.ensure_session()
+        if not hasattr(self.solscan_client, 'session') or self.solscan_client.session is None or self.solscan_client.session.closed:
+            self.solscan_client.session = await self.solscan_client.ensure_session()
+        return self.solscan_client.session
     
     async def close(self):
         """Close all resources"""

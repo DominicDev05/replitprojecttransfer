@@ -65,7 +65,16 @@ DEFAULT_SEARCH_TERMS = [
     "solmail", "lbf", "dwm", "leg", "fra", "vs", "ceiling", "chad", "wagmi", "based", 
     "doge", "elon", "neo", "punk", "buddy", "fluffy", "cyber", "pixel", "bonk", "saga",
     "turbo", "hyper", "mega", "super", "ultra", "magic", "power", "alpha",
-    "wen", "wif", "wojak"
+    "wen", "wif", "wojak", "shib", "bird", "pump", "donald", "trump", "biden",
+    
+    # Additional trending memecoin terms
+    "pepito", "frog", "inu", "doggo", "kitty", "paws", "cute", "coin", "bear", "bull",
+    "shill", "hodl", "rocket", "token", "funny", "maga", "king", "queen", "ape", "monkey",
+    "brain", "gold", "silver", "cash", "ninja", "based", "frogo", "pepecash", "shibu",
+    
+    # Popular Solana token themes 
+    "gaming", "play", "game", "dao", "community", "nft", "meta", "verse", "token",
+    "labs", "protocol", "network", "decentralized", "finance", "swap", "dex", "yield", "farm"
 ]
 
 class TrendDiscovery:
