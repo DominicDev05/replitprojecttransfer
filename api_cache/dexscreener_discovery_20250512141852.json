@@ -1,0 +1,72 @@
+[
+  {
+    "address": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+    "name": "USELESS COIN",
+    "symbol": "USELESS",
+    "age_hours": 12.000000002777778,
+    "created_at": "2025-05-12T02:18:56.557126",
+    "market_cap": 25303558.0,
+    "liquidity": 769481.08,
+    "volume_24h": 17898616.37,
+    "price_usd": 0.0253,
+    "pair_address": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+    "source": "dexscreener",
+    "discovery_time": "2025-05-12T14:18:56.557156"
+  },
+  {
+    "address": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+    "name": "Moo Deng",
+    "symbol": "MOODENG",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-05-12T02:18:57.558676",
+    "market_cap": 255116001.0,
+    "liquidity": 7234387.79,
+    "volume_24h": 30666355.04,
+    "price_usd": 0.2577,
+    "pair_address": "22WrmyTj8x2TRVQen3fxxi2r4Rn6JDHWoMTpsSmn8RUd",
+    "source": "dexscreener",
+    "discovery_time": "2025-05-12T14:18:57.558706"
+  },
+  {
+    "address": "FtUEW73K6vEYHfbkfpdBZfWpxgQar2HipGdbutEhpump",
+    "name": "titcoin",
+    "symbol": "titcoin",
+    "age_hours": 12.000000003333332,
+    "created_at": "2025-05-12T02:19:00.561966",
+    "market_cap": 80767692.0,
+    "liquidity": 3416601.37,
+    "volume_24h": 13303043.77,
+    "price_usd": 0.08076,
+    "pair_address": "4qQM2x2pfhU3ToscAqkQxTfhTm7DmJe8LGWU9kvqeNH4",
+    "source": "dexscreener",
+    "discovery_time": "2025-05-12T14:19:00.561997"
+  },
+  {
+    "address": "AtortPA9SVbkKmdzu5zg4jxgkR4howvPshorA9jYbonk",
+    "name": "IKUN",
+    "symbol": "IKUN",
+    "age_hours": 12.00000000361111,
+    "created_at": "2025-05-12T02:18:59.560945",
+    "market_cap": 6133449.0,
+    "liquidity": 361855.23,
+    "volume_24h": 26808945.48,
+    "price_usd": 0.006133,
+    "pair_address": "58inxVBao4vmFWzDwEb27SXQhRjdR4fQd2pYZLXh3RiX",
+    "source": "dexscreener",
+    "discovery_time": "2025-05-12T14:18:59.560977"
+  },
+  {
+    "address": "GWsmnVgPUoY5z9sNj5phRZbFWEY8M8WAjGZEvhCwbonk",
+    "name": "God Willing",
+    "symbol": "GOD",
+    "age_hours": 12.000000004722223,
+    "created_at": "2025-05-12T02:18:58.560020",
+    "market_cap": 1586310.0,
+    "liquidity": 178964.35,
+    "volume_24h": 12824164.36,
+    "price_usd": 0.001586,
+    "pair_address": "BNGeZ3h2ZBMEzRaAseQY819GtJ4EaTEYhzyTUEXyqZhB",
+    "source": "dexscreener",
+    "discovery_time": "2025-05-12T14:18:58.560062"
+  }
+]
