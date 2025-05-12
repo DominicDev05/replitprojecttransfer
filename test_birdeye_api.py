@@ -11,6 +11,7 @@ import random
 import logging
 import asyncio
 import aiohttp
+from aiohttp import ClientTimeout
 
 # Configure logging
 logging.basicConfig(
