@@ -1,0 +1,124 @@
+{
+  "timestamp": 1747081116.3663154,
+  "discovery_date": "2025-05-12 20:18:36",
+  "stats": {
+    "timestamp": 1747081110.7377534,
+    "total_tokens": 33,
+    "discovery_filter": {
+      "total": 33,
+      "passed": 2
+    },
+    "base_filter": {
+      "total": 2,
+      "passed": 1
+    },
+    "strict_filter": {
+      "total": 1,
+      "passed": 1
+    },
+    "final_results": {
+      "total": 1
+    },
+    "adaptation": {
+      "applied": true,
+      "reason": "Not enough tokens passed strict filter",
+      "changes": [
+        "Decreased min liquidity to $17558",
+        "Decreased min 24h volume to $193521"
+      ]
+    }
+  },
+  "filter_params": {
+    "discovery": {
+      "age_hours_max": 168,
+      "price_usd_min": 1e-07,
+      "market_cap_usd_min": 10000,
+      "market_cap_usd_max": 10000000
+    },
+    "filter_base": {
+      "age_hours_max": 96,
+      "price_usd_min": 1e-07,
+      "market_cap_usd_min": 25000,
+      "market_cap_usd_max": 10000000,
+      "liquidity_usd_min": 10000,
+      "volume_24h_usd_min": 50000
+    },
+    "filter_strict": {
+      "age_hours_max": 48,
+      "price_usd_min": 1e-07,
+      "market_cap_usd_min": 50000,
+      "market_cap_usd_max": 10000000,
+      "liquidity_usd_min": 17557.6325,
+      "liquidity_usd_max": 300000,
+      "volume_24h_usd_min": 193521.3675
+    }
+  },
+  "tokens": {
+    "discovery": [
+      {
+        "token_address": "3B88Bu6ixCiBXbcQChN2iSC6yNcqDr7EQUjV9DgPbonk",
+        "name": "catwifhoodie",
+        "symbol": "CAT",
+        "price_usd": 5.045e-05,
+        "volume_24h_usd": 513810.1,
+        "liquidity_usd": 29203.09,
+        "market_cap_usd": 50454.0,
+        "source": "dexscreener",
+        "keyword": "wif",
+        "timestamp": 1747081114.1605957,
+        "creation_time": 1746983022.0,
+        "age_hours": 27.247822387814523,
+        "filter_level": "strict"
+      },
+      {
+        "token_address": "FUmCq84QZVNfTXDzhRb3hkmigZsrpXjjyYNPdopYoga6",
+        "name": "Memes",
+        "symbol": "MEME",
+        "price_usd": 0.0008074,
+        "volume_24h_usd": 2246.88,
+        "liquidity_usd": 41027.44,
+        "market_cap_usd": 807179.0,
+        "source": "dexscreener",
+        "keyword": "meme",
+        "timestamp": 1747081116.356023,
+        "creation_time": 1746994999.0,
+        "age_hours": 23.921487784253227,
+        "filter_level": "discovery"
+      }
+    ],
+    "base": [
+      {
+        "token_address": "3B88Bu6ixCiBXbcQChN2iSC6yNcqDr7EQUjV9DgPbonk",
+        "name": "catwifhoodie",
+        "symbol": "CAT",
+        "price_usd": 5.045e-05,
+        "volume_24h_usd": 513810.1,
+        "liquidity_usd": 29203.09,
+        "market_cap_usd": 50454.0,
+        "source": "dexscreener",
+        "keyword": "wif",
+        "timestamp": 1747081114.1605957,
+        "creation_time": 1746983022.0,
+        "age_hours": 27.247822387814523,
+        "filter_level": "strict"
+      }
+    ],
+    "strict": [
+      {
+        "token_address": "3B88Bu6ixCiBXbcQChN2iSC6yNcqDr7EQUjV9DgPbonk",
+        "name": "catwifhoodie",
+        "symbol": "CAT",
+        "price_usd": 5.045e-05,
+        "volume_24h_usd": 513810.1,
+        "liquidity_usd": 29203.09,
+        "market_cap_usd": 50454.0,
+        "source": "dexscreener",
+        "keyword": "wif",
+        "timestamp": 1747081114.1605957,
+        "creation_time": 1746983022.0,
+        "age_hours": 27.247822387814523,
+        "filter_level": "strict"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "timestamp": 1747081116.367652,
+  "discovery_date": "2025-05-12 20:18:36",
+  "discovery_stats": {
+    "timestamp": 1747081110.737756,
+    "keywords": {
+      "sol": 1,
+      "doge": 5,
+      "wif": 12,
+      "shib": 5,
+      "meme": 23
+    },
+    "tokens": {
+      "discovered": 46,
+      "unique": 33
+    }
+  },
+  "filter_stats": {
+    "timestamp": 1747081110.7377534,
+    "total_tokens": 33,
+    "discovery_filter": {
+      "total": 33,
+      "passed": 2
+    },
+    "base_filter": {
+      "total": 2,
+      "passed": 1
+    },
+    "strict_filter": {
+      "total": 1,
+      "passed": 1
+    },
+    "final_results": {
+      "total": 1
+    },
+    "adaptation": {
+      "applied": true,
+      "reason": "Not enough tokens passed strict filter",
+      "changes": [
+        "Decreased min liquidity to $17558",
+        "Decreased min 24h volume to $193521"
+      ]
+    }
+  }
+}
