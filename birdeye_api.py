@@ -14,6 +14,10 @@ import time
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 
+# Import type-safe API data handler
+from utils.api_data_handler import APIDataHandler
+from utils.conversion import safe_int, safe_float, safe_str, safe_bool
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -26,7 +30,7 @@ logging.basicConfig(
 logger = logging.getLogger("birdeye_api")
 
 # Constants
-BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY")
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "") or ""  # Ensure it's always a string
 BIRDEYE_BASE_URL = "https://public-api.birdeye.so"
 BIRDEYE_TOKEN_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/tokenlist"
 BIRDEYE_TOKEN_PRICE_ENDPOINT = f"{BIRDEYE_BASE_URL}/public/price"
@@ -98,12 +102,15 @@ class BirdEyeAPI:
             Active aiohttp ClientSession
         """
         if self.session is None or self.session.closed:
+            # Fix headers to avoid type issues
+            headers = {}
+            if BIRDEYE_API_KEY:
+                headers["X-API-KEY"] = BIRDEYE_API_KEY
+            headers["Accept"] = "application/json"
+                
             self.session = aiohttp.ClientSession(
                 timeout=aiohttp.ClientTimeout(total=30),
-                headers={
-                    "X-API-KEY": BIRDEYE_API_KEY,
-                    "Accept": "application/json",
-                }
+                headers=headers
             )
         return self.session
     
@@ -159,7 +166,7 @@ class BirdEyeAPI:
     
     async def get_token_price(self, token_address: str) -> float:
         """
-        Get token price from BirdEye
+        Get token price from BirdEye with improved type safety
         
         Args:
             token_address: Token address
@@ -171,7 +178,7 @@ class BirdEyeAPI:
         if token_address in self.cache and "price_usd" in self.cache[token_address]:
             cache_age = time.time() - self.cache[token_address].get("updated_at", 0)
             if cache_age < CACHE_TTL:
-                return self.cache[token_address]["price_usd"]
+                return safe_float(self.cache[token_address]["price_usd"])
         
         # Apply rate limiting
         await self._rate_limit()
@@ -183,8 +190,18 @@ class BirdEyeAPI:
             async with session.get(url) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if "data" in data and "value" in data["data"] and data["data"]["value"] is not None:
-                        price = float(data["data"]["value"])
+                    
+                    # Use APIDataHandler to safely extract and convert values
+                    value = APIDataHandler.process_response(
+                        data, data_path=["data", "value"], expected_type=float
+                    )
+                    
+                    if value is not None:
+                        # Ensure price is a valid float
+                        price = safe_float(value)
+                        
+                        # Add debug logging
+                        logger.debug(f"Token price for {token_address}: raw={value} (type: {type(value).__name__}), converted={price}")
                         
                         # Update cache
                         if token_address not in self.cache:
@@ -206,7 +223,7 @@ class BirdEyeAPI:
     
     async def get_token_metadata(self, token_address: str) -> Dict[str, Any]:
         """
-        Get token metadata from BirdEye
+        Get token metadata from BirdEye with improved type safety
         
         Args:
             token_address: Token address
@@ -230,17 +247,43 @@ class BirdEyeAPI:
             async with session.get(url) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if "data" in data and isinstance(data["data"], dict):
-                        metadata = data["data"]
+                    
+                    # Use APIDataHandler to safely extract and process the metadata
+                    metadata = APIDataHandler.process_response(
+                        data, data_path=["data"], expected_type=dict
+                    )
+                    
+                    if metadata and isinstance(metadata, dict):
+                        # Normalize the metadata with safe type conversions
+                        normalized_metadata = {
+                            "address": token_address,
+                            "symbol": safe_str(metadata.get("symbol", "")),
+                            "name": safe_str(metadata.get("name", "")),
+                            "decimals": safe_int(metadata.get("decimals", 9)),
+                            "liquidity": safe_float(metadata.get("liquidity", 0.0)),
+                            "volume_24h": safe_float(metadata.get("volume24h", 0.0)),
+                            "market_cap": safe_float(metadata.get("marketCap", 0.0)),
+                            "price_usd": safe_float(metadata.get("price", 0.0)),
+                            "created_at": metadata.get("createdAt"),
+                            # Include original data for reference
+                            "raw_data": metadata
+                        }
+                        
+                        # Add debug logging for type conversion
+                        if logger.level <= logging.DEBUG:
+                            logger.debug(f"Token metadata for {token_address}: processed and normalized")
+                            for key in ["price_usd", "market_cap", "volume_24h"]:
+                                if key in normalized_metadata:
+                                    logger.debug(f"- {key}: {normalized_metadata[key]} (type: {type(normalized_metadata[key]).__name__})")
                         
                         # Update cache
                         if token_address not in self.cache:
                             self.cache[token_address] = {}
                         
-                        self.cache[token_address]["metadata"] = metadata
+                        self.cache[token_address]["metadata"] = normalized_metadata
                         self.cache[token_address]["metadata_updated_at"] = time.time()
                         
-                        return metadata
+                        return normalized_metadata
                     
                     logger.warning(f"Invalid metadata for {token_address}")
                     return {}
