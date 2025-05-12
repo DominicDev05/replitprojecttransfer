@@ -46,19 +46,24 @@ try:
     from security_verification import SecurityVerifier
     from social_verification import SocialVerifier
     
-    # Import signal generator or create a basic version if it doesn't exist
-    try:
-        from signal_generator import SignalGenerator as ExternalSignalGenerator
-        SignalGenerator = ExternalSignalGenerator  # Rename to avoid class name conflicts
-    except ImportError:
-        logger.warning("SignalGenerator not found, using minimal implementation")
+    # Import our modules directly to avoid namespace conflicts
+    
+    # Signal generator - define fallback class first
+    class FallbackSignalGenerator:
+        """Minimal implementation of SignalGenerator as fallback"""
+        async def generate_signals(self, tokens):
+            logger.info(f"Fallback signal generator called with {len(tokens)} tokens")
+            return []
         
-        # Minimal signal generator implementation to prevent errors
-        class SignalGenerator:
-            """Minimal implementation of SignalGenerator"""
-            async def generate_signals(self, tokens):
-                logger.info(f"Minimal signal generator called with {len(tokens)} tokens")
-                return []
+        async def ensure_price_client(self):
+            return True
+    
+    # Try importing real implementations, use fallbacks if needed
+    try:
+        from signal_generator import SignalGenerator 
+    except ImportError:
+        logger.warning("SignalGenerator not found, using fallback implementation")
+        SignalGenerator = FallbackSignalGenerator
 except ImportError as e:
     logger.error(f"Failed to import pipeline modules: {e}")
     logger.error("Make sure all required modules are in the same directory")
