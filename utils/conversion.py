@@ -1,80 +1,216 @@
 """
-Safe Conversion Utilities
+Type Conversion Utilities
 
-This module provides utility functions for safely converting values between types
-with proper error handling.
+This module provides safe type conversion functions that handle edge cases
+and inconsistent data formats from various APIs.
 """
 
 import logging
+from typing import Any, Dict, List, Optional, Union
 
+# Setup logging
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def safe_int(value, default=0):
+def safe_int(value: Any, default: int = 0) -> int:
     """
-    Safely convert a value to int. Return default if conversion fails.
-    Handles both ValueError (e.g., 'abc') and TypeError (e.g., None).
+    Safely convert a value to an integer, returning a default if conversion fails
     
     Args:
-        value: The value to convert to integer
+        value: Value to convert to integer
         default: Default value to return if conversion fails
         
     Returns:
-        Converted integer or default value if conversion fails
+        Converted integer or default value
     """
+    if value is None:
+        return default
+        
     try:
-        return int(value)
+        return int(float(str(value).replace(',', '')))
     except (ValueError, TypeError):
-        logger.debug(f"Failed to convert value to int: {value} (type: {type(value)}), using default: {default}")
         return default
 
-def safe_float(value, default=0.0):
+def safe_float(value: Any, default: float = 0.0) -> float:
     """
-    Safely convert a value to float. Return default if conversion fails.
-    Handles both ValueError (e.g., 'abc') and TypeError (e.g., None).
+    Safely convert a value to a float, returning a default if conversion fails
     
     Args:
-        value: The value to convert to float
+        value: Value to convert to float
         default: Default value to return if conversion fails
         
     Returns:
-        Converted float or default value if conversion fails
+        Converted float or default value
     """
+    if value is None:
+        return default
+        
     try:
-        return float(value)
+        return float(str(value).replace(',', ''))
     except (ValueError, TypeError):
-        logger.debug(f"Failed to convert value to float: {value} (type: {type(value)}), using default: {default}")
         return default
 
-def safe_bool(value, default=False):
+def safe_bool(value: Any, default: bool = False) -> bool:
     """
-    Safely convert a value to bool. Return default if conversion fails.
+    Safely convert a value to a boolean, returning a default if conversion fails
     
     Args:
-        value: The value to convert to boolean
+        value: Value to convert to boolean
         default: Default value to return if conversion fails
         
     Returns:
-        Converted boolean or default value if conversion fails
+        Converted boolean or default value
     """
+    if value is None:
+        return default
+        
     if isinstance(value, bool):
         return value
-    
-    try:
-        # Handle string representations
-        if isinstance(value, str):
-            lowered = value.lower().strip()
-            if lowered in ('true', 't', 'yes', 'y', '1'):
-                return True
-            elif lowered in ('false', 'f', 'no', 'n', '0'):
-                return False
-            raise ValueError(f"Cannot convert string '{value}' to bool")
-            
-        # Handle numeric values
-        if isinstance(value, (int, float)):
-            return bool(value)
-            
-        # Handle other cases
+        
+    if isinstance(value, (int, float)):
         return bool(value)
-    except Exception:
-        logger.debug(f"Failed to convert value to bool: {value} (type: {type(value)}), using default: {default}")
+        
+    if isinstance(value, str):
+        value = value.lower().strip()
+        if value in ('true', 'yes', 'y', '1'):
+            return True
+        if value in ('false', 'no', 'n', '0'):
+            return False
+            
+    return default
+
+def safe_str(value: Any, default: str = '') -> str:
+    """
+    Safely convert a value to a string, returning a default if conversion fails
+    
+    Args:
+        value: Value to convert to string
+        default: Default value to return if conversion fails
+        
+    Returns:
+        Converted string or default value
+    """
+    if value is None:
         return default
+        
+    try:
+        return str(value)
+    except (ValueError, TypeError):
+        return default
+
+def normalize_dict(data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Normalize data dictionary to ensure consistent data types for all values
+    
+    Args:
+        data: Dictionary to normalize
+        
+    Returns:
+        Normalized dictionary
+    """
+    normalized = {}
+    
+    for key, value in data.items():
+        if value is None:
+            normalized[key] = None
+        elif isinstance(value, dict):
+            normalized[key] = normalize_dict(value)
+        elif isinstance(value, list):
+            normalized[key] = [normalize_dict(item) if isinstance(item, dict) else item for item in value]
+        else:
+            normalized[key] = value
+            
+    return normalized
+
+def convert_market_cap(market_cap: Any) -> int:
+    """
+    Convert market cap value to integer, handling various formats
+    
+    Args:
+        market_cap: Market cap value in various formats
+        
+    Returns:
+        Market cap as integer
+    """
+    if market_cap is None:
+        return 0
+        
+    if isinstance(market_cap, (int, float)):
+        return int(market_cap)
+        
+    if not isinstance(market_cap, str):
+        try:
+            return safe_int(market_cap)
+        except (ValueError, TypeError):
+            return 0
+            
+    # Handle string formats
+    market_cap = market_cap.strip().lower()
+    
+    # Handle currency symbol prefixes
+    for symbol in ('$', '€', '£', '¥'):
+        if market_cap.startswith(symbol):
+            market_cap = market_cap[len(symbol):]
+            
+    # Remove spaces and commas
+    market_cap = market_cap.replace(' ', '').replace(',', '')
+    
+    # Handle K, M, B, T suffixes
+    multipliers = {
+        'k': 1_000,
+        'm': 1_000_000,
+        'b': 1_000_000_000,
+        't': 1_000_000_000_000
+    }
+    
+    for suffix, multiplier in multipliers.items():
+        if market_cap.endswith(suffix):
+            try:
+                return int(float(market_cap[:-1]) * multiplier)
+            except (ValueError, TypeError):
+                return 0
+                
+    # Regular numeric conversion
+    try:
+        return int(float(market_cap))
+    except (ValueError, TypeError):
+        return 0
+
+def get_safe_nested_value(data: Dict[str, Any], keys: List[str], default: Any = None) -> Any:
+    """
+    Safely retrieve a nested value from a dictionary using a list of keys
+    
+    Args:
+        data: Dictionary to retrieve value from
+        keys: List of keys to navigate the nested structure
+        default: Default value to return if keys don't exist
+        
+    Returns:
+        Retrieved value or default
+    """
+    if not data or not keys:
+        return default
+        
+    current = data
+    for key in keys:
+        if not isinstance(current, dict) or key not in current:
+            return default
+        current = current[key]
+        
+    return current
+
+def format_number(value: Union[int, float], precision: int = 2) -> str:
+    """
+    Format a number with thousands separators and specified precision
+    
+    Args:
+        value: Number to format
+        precision: Number of decimal places for float values
+        
+    Returns:
+        Formatted number as string
+    """
+    if isinstance(value, int):
+        return f"{value:,}"
+    else:
+        return f"{value:,.{precision}f}"
