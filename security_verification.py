@@ -342,7 +342,7 @@ class SecurityVerifier:
         }
         
         # Check holders concentration (one of the most important checks)
-        top_holder_percentage = 0
+        top_holder_percentage = 0.0
         if holders and len(holders) > 0:
             # Get top holder percentage and ensure it's a float
             top_holder_percentage_raw = 0
@@ -362,7 +362,23 @@ class SecurityVerifier:
                 top_holder_percentage = 0.0
                     
             security_data["top_holder_percentage"] = top_holder_percentage
-            security_data["holder_count"] = len(holders)
+            
+            # Ensure holder count is an integer
+            try:
+                if isinstance(holders, list):
+                    security_data["holder_count"] = int(len(holders))
+                elif isinstance(holders, dict) and "data" in holders:
+                    security_data["holder_count"] = int(len(holders["data"]))
+                else:
+                    # String to int conversion attempt (from API return)
+                    holder_count_str = str(holders)
+                    if holder_count_str.isdigit():
+                        security_data["holder_count"] = int(holder_count_str)
+                    else:
+                        security_data["holder_count"] = 0
+            except (ValueError, TypeError):
+                logger.warning(f"Invalid holder count value, defaulting to 0")
+                security_data["holder_count"] = 0
             
             # If top holder has more than 35%, flag as potentially insecure
             if top_holder_percentage > 35:
@@ -372,8 +388,13 @@ class SecurityVerifier:
         # Calculate risk level (1-5, lower is better)
         risk_level = 3  # Default to medium risk
         
-        # Decrease risk for tokens with more holders and lower concentration
-        holder_count = security_data["holder_count"]
+        # Ensure holder_count is an integer
+        holder_count = 0
+        try:
+            holder_count = int(security_data.get("holder_count", 0))
+        except (ValueError, TypeError):
+            logger.warning(f"Invalid holder count conversion, defaulting to 0")
+            
         if holder_count > 100 and top_holder_percentage < 20:
             risk_level -= 1
             

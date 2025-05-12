@@ -439,8 +439,14 @@ class EventDrivenPipeline:
             while self.filter_queue and len(tokens_to_verify) < MAX_QUEUE_SIZE:
                 tokens_to_verify.append(self.filter_queue.pop(0))
             
-            # Apply security verification
-            verified_tokens = await self.security_verifier.verify_tokens(tokens_to_verify)
+            # Apply security verification with improved error handling
+            try:
+                verified_tokens = await self.security_verifier.verify_tokens(tokens_to_verify)
+            except Exception as e:
+                logger.error(f"Critical error in security verification: {str(e)}")
+                logger.error(f"Detailed error: {traceback.format_exc()}")
+                # Fallback to empty results to prevent pipeline termination
+                verified_tokens = []
             
             # Update statistics
             tokens_verified = len(tokens_to_verify)
