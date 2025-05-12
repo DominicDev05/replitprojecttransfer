@@ -615,12 +615,16 @@ class SecurityVerifier:
         # Use safe_int to ensure consistent numeric type for comparison
         supply = safe_int(supply_raw, 0)
         
-        # Add logging for debugging
+        # Add detailed logging for debugging
         logger.debug(f"Token supply raw: {supply_raw} (type: {type(supply_raw).__name__})")
         logger.debug(f"Token supply converted: {supply} (type: {type(supply).__name__})")
         
+        # Log the comparison operation
         if supply > 1000000000000000:  # Extremely large supply
+            logger.debug(f"Token supply exceeds limit: {supply} > 1000000000000000")
             security_data["security_issues"].append("Unusually large supply")
+        else:
+            logger.debug(f"Token supply is within acceptable range: {supply} <= 1000000000000000")
             
         # Transaction pattern analysis
         tx_data = metadata.get("transactions", {})
