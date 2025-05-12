@@ -7,6 +7,9 @@ using multiple data sources including Helius API (primary) and Solscan API (fall
 
 # Add batch verification support for compatibility with pipeline processor
 
+# Define explicit exports to fix import issues
+__all__ = ["SecurityVerifier", "verify_batch_tokens"]
+
 import os
 import time
 import asyncio
@@ -688,6 +691,7 @@ class SecurityVerifier:
         result["security_score"] = min(100, result["security_score"])
 
 
+# Make this a standalone function to fix import issues
 async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
     """
     Verify a batch of tokens for security risks
