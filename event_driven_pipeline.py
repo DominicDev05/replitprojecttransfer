@@ -423,7 +423,7 @@ class EventDrivenPipeline:
             self.stages_running["filtering"] = False
     
     async def _run_security(self):
-        """Run security verification process"""
+        """Run security verification process with enhanced error handling"""
         if self.stages_running["security"]:
             return  # Already running
         
@@ -439,14 +439,40 @@ class EventDrivenPipeline:
             while self.filter_queue and len(tokens_to_verify) < MAX_QUEUE_SIZE:
                 tokens_to_verify.append(self.filter_queue.pop(0))
             
-            # Apply security verification with improved error handling
-            try:
-                verified_tokens = await self.security_verifier.verify_tokens(tokens_to_verify)
-            except Exception as e:
-                logger.error(f"Critical error in security verification: {str(e)}")
-                logger.error(f"Detailed error: {traceback.format_exc()}")
-                # Fallback to empty results to prevent pipeline termination
-                verified_tokens = []
+            # Initialize processing track if not exists
+            if not hasattr(self, 'processed_security_addresses'):
+                self.processed_security_addresses = set()
+                
+            # Apply security verification with individual token error handling
+            verified_tokens = []
+            
+            # Process tokens individually for better error isolation
+            for token in tokens_to_verify:
+                try:
+                    # Type check for known issue points
+                    if "holder_count" in token and not isinstance(token["holder_count"], int):
+                        try:
+                            token["holder_count"] = int(token["holder_count"])
+                        except (ValueError, TypeError):
+                            token["holder_count"] = 0
+                            
+                    token_address = token.get("address", "unknown")
+                    
+                    # Only process tokens we haven't seen before
+                    if token_address not in self.processed_security_addresses:
+                        # Process single token wrapped in a list for API compatibility
+                        single_result = await self.security_verifier.verify_tokens([token])
+                        
+                        if single_result and len(single_result) > 0:
+                            verified_tokens.append(single_result[0])
+                            # Add to processed set to avoid duplicate processing
+                            self.processed_security_addresses.add(token_address)
+                    else:
+                        logger.debug(f"Token {token_address} already processed by security, skipping")
+                        
+                except Exception as token_error:
+                    logger.error(f"Error verifying token {token.get('address', 'unknown')}: {token_error}")
+                    logger.debug(f"Token verification error details: {traceback.format_exc()}")
             
             # Update statistics
             tokens_verified = len(tokens_to_verify)
@@ -464,7 +490,7 @@ class EventDrivenPipeline:
                 logger.info(f"Verified {tokens_verified} tokens, none passed security verification")
             
         except Exception as e:
-            logger.error(f"Error in security verification process: {e}")
+            logger.error(f"Critical error in security verification process: {e}")
             logger.error(traceback.format_exc())
         finally:
             self.stages_running["security"] = False

@@ -461,21 +461,34 @@ class PerfectHybridPipeline:
             self.stats["verified"]["pass_rate"] = pass_rate
     
     async def _verify_token_security(self, token: Dict[str, Any]):
-        """Apply security verification to a single token"""
+        """Apply security verification to a single token with enhanced error handling"""
         try:
-            # Verify token security
-            # Renamed method call to match SecurityVerifier implementation
-            verified = await self.security_verifier.verify_security([token])
-            
-            if verified and len(verified) > 0:
-                # Token passed security verification, add to security queue
-                if len(self.security_queue) < MAX_SECURITY_QUEUE_SIZE:
-                    self.security_queue.append(verified[0])
-                    logger.debug(f"Token {verified[0].get('symbol')} passed security verification")
-                else:
-                    logger.warning("Security queue full, dropping token")
+            # Verify token security using improved error handling
+            try:
+                # Type check all inputs that could cause string/int comparison issues
+                if "holder_count" in token and not isinstance(token["holder_count"], int):
+                    try:
+                        token["holder_count"] = int(token["holder_count"])
+                    except (ValueError, TypeError):
+                        token["holder_count"] = 0
+                
+                # Renamed method call to match SecurityVerifier implementation
+                verified = await self.security_verifier.verify_security([token])
+                
+                if verified and len(verified) > 0:
+                    # Token passed security verification, add to security queue
+                    if len(self.security_queue) < MAX_SECURITY_QUEUE_SIZE:
+                        self.security_queue.append(verified[0])
+                        logger.debug(f"Token {verified[0].get('symbol')} passed security verification")
+                    else:
+                        logger.warning("Security queue full, dropping token")
+            except Exception as verify_error:
+                logger.error(f"Error in security verification for token {token.get('address', 'unknown')}: {str(verify_error)}")
+                logger.debug(f"Detailed security verification error: {traceback.format_exc()}")
         except Exception as e:
-            logger.error(f"Error verifying token security: {e}")
+            # Catch-all for critical unexpected errors
+            logger.error(f"Critical error in token security verification: {e}")
+            logger.debug(f"Critical error traceback: {traceback.format_exc()}")
     
     async def process_security_queue(self):
         """Process the security queue to verify social metrics"""
