@@ -92,9 +92,21 @@ class DexScreenerDiscovery:
             Active aiohttp ClientSession
         """
         if self.session is None or self.session.closed:
+            # Add browser-like headers to avoid 403 errors
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "Accept": "application/json",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": "https://dexscreener.com/",
+                "Origin": "https://dexscreener.com",
+                "Cache-Control": "no-cache"
+            }
+            
             self.session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=30)
+                timeout=aiohttp.ClientTimeout(total=30),
+                headers=headers
             )
+            logger.info("Created new session with browser-like headers to prevent 403 errors")
         return self.session
     
     async def close(self):
