@@ -15,9 +15,81 @@ import asyncio
 from typing import Dict, List, Any, Optional
 import time
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("token_filter")
+# Import safe conversion utilities
+try:
+    from utils.conversion import safe_int, safe_float, convert_market_cap
+    logger = logging.getLogger("token_filter")
+    logger.info("Using safe conversion utilities from utils.conversion")
+except ImportError:
+    # Configure logging
+    logging.basicConfig(level=logging.INFO)
+    logger = logging.getLogger("token_filter")
+    logger.warning("utils.conversion module not found. Using inline fallback functions.")
+    
+    # Fallback conversion functions
+    def safe_int(value, default=0):
+        """Safely convert a value to int with fallback"""
+        if value is None:
+            return default
+        try:
+            return int(float(str(value).replace(',', '')))
+        except (ValueError, TypeError):
+            return default
+            
+    def safe_float(value, default=0.0):
+        """Safely convert a value to float with fallback"""
+        if value is None:
+            return default
+        try:
+            return float(str(value).replace(',', ''))
+        except (ValueError, TypeError):
+            return default
+            
+    def convert_market_cap(market_cap, default=0):
+        """Convert market cap with various formats to integer"""
+        if market_cap is None:
+            return default
+        
+        if isinstance(market_cap, (int, float)):
+            return int(market_cap)
+            
+        if not isinstance(market_cap, str):
+            try:
+                return safe_int(market_cap)
+            except (ValueError, TypeError):
+                return default
+                
+        # Handle string formats
+        market_cap = market_cap.strip().lower()
+        
+        # Handle currency symbol prefixes
+        for symbol in ('$', '€', '£', '¥'):
+            if market_cap.startswith(symbol):
+                market_cap = market_cap[len(symbol):]
+                
+        # Remove spaces and commas
+        market_cap = market_cap.replace(' ', '').replace(',', '')
+        
+        # Handle K, M, B, T suffixes
+        multipliers = {
+            'k': 1_000,
+            'm': 1_000_000,
+            'b': 1_000_000_000,
+            't': 1_000_000_000_000
+        }
+        
+        for suffix, multiplier in multipliers.items():
+            if market_cap.endswith(suffix):
+                try:
+                    return int(float(market_cap[:-1]) * multiplier)
+                except (ValueError, TypeError):
+                    return default
+                    
+        # Regular numeric conversion
+        try:
+            return int(float(market_cap))
+        except (ValueError, TypeError):
+            return default
 
 # Global stats for tracking filtering results
 filter_stats = {
