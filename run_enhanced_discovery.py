@@ -1,115 +1,227 @@
+#!/usr/bin/env python3
 """
-Run Enhanced Discovery Pipeline
+Run Enhanced Discovery
 
-This script provides a simplified way to run the enhanced token discovery pipeline,
-which is designed to be more resilient against API errors and rate limiting.
+This script runs the enhanced token discovery with flexible filtering,
+combining all our improvements to maximize discovery while maintaining
+appropriate filtering criteria.
 """
 
-import asyncio
-import json
-import logging
 import os
 import sys
+import json
 import time
+import logging
+import asyncio
 from datetime import datetime
+from typing import Dict, List, Any, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler("enhanced_discovery.log")
+        logging.FileHandler("logs/enhanced_discovery.log"),
+        logging.StreamHandler()
     ]
 )
 logger = logging.getLogger(__name__)
 
-# Import our enhanced implementation
-from unified_enhanced_discovery import EnhancedUnifiedTokenDiscovery
+# Ensure logs directory exists
+os.makedirs("logs", exist_ok=True)
+os.makedirs("data", exist_ok=True)
 
-# Number of tokens to discover
-MAX_TOKENS = 25
+# Import our modules
+from optimized_discovery import OptimizedDiscovery
+from flexible_token_filter import FlexibleTokenFilter
+from enhanced_api_clients import EnhancedApiManager
 
-async def run_discovery_pipeline():
-    """Run the enhanced discovery pipeline"""
-    logger.info("Starting enhanced discovery pipeline...")
+class EnhancedDiscoveryRunner:
+    """
+    Runs enhanced token discovery with flexible filtering
+    """
     
-    # Create the discovery client with API key from env var if available
-    birdeye_api_key = os.environ.get("BIRDEYE_API_KEY")
-    discovery = EnhancedUnifiedTokenDiscovery(birdeye_api_key=birdeye_api_key)
+    def __init__(self):
+        """Initialize the enhanced discovery runner"""
+        self.discovery = OptimizedDiscovery()
+        self.filter = FlexibleTokenFilter()
+        self.api_manager = EnhancedApiManager()
+        
+        # Token storage
+        self.discovered_tokens = []
+        self.filtered_tokens = {
+            "discovery": [],
+            "base": [],
+            "strict": []
+        }
+        
+        # Run metadata
+        self.metadata = {
+            "timestamp": time.time(),
+            "discovery_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "stats": {
+                "api_health": {},
+                "discovery": {},
+                "filtering": {},
+                "verification": {}
+            }
+        }
     
-    # Record start time
-    start_time = time.time()
+    async def check_api_health(self):
+        """
+        Check the health of all APIs
+        """
+        logger.info("Checking API health")
+        
+        # Get API health
+        health = await self.api_manager.health_check()
+        
+        # Save to metadata
+        self.metadata["stats"]["api_health"] = health
+        
+        # Log results
+        healthy_apis = [api for api, status in health.items() if status == "healthy"]
+        failed_apis = [api for api, status in health.items() if status != "healthy"]
+        
+        logger.info(f"Healthy APIs: {', '.join(healthy_apis)}")
+        if failed_apis:
+            logger.warning(f"Failed APIs: {', '.join(failed_apis)}")
+        
+        return health
+    
+    async def run_enhanced_discovery(self):
+        """
+        Run enhanced token discovery
+        
+        Returns:
+            Tuple of (discovered_tokens, discovery_filtered, base_filtered, strict_filtered)
+        """
+        logger.info("Starting enhanced token discovery")
+        
+        try:
+            # First check API health
+            await self.check_api_health()
+            
+            # Run discovery
+            self.discovered_tokens, discovery_filtered, strict_filtered = await self.discovery.run_discovery()
+            
+            # Save the discovery metadata
+            self.metadata["stats"]["discovery"] = self.discovery.stats
+            
+            # Apply flexible filtering
+            self.filtered_tokens = self.filter.filter_tokens(
+                self.discovered_tokens,
+                output_file="data/enhanced_filtered_tokens.json",
+                adapt=True
+            )
+            
+            # Save filter metadata
+            self.metadata["stats"]["filtering"] = self.filter.stats
+            
+            # Save complete results
+            self.save_results()
+            
+            # Generate report
+            await self.generate_report()
+            
+            logger.info("Enhanced discovery completed successfully")
+            
+            return (
+                self.discovered_tokens,
+                self.filtered_tokens["discovery"],
+                self.filtered_tokens["base"],
+                self.filtered_tokens["strict"]
+            )
+        except Exception as e:
+            logger.error(f"Error during enhanced discovery: {str(e)}")
+            raise
+        finally:
+            # Close API clients
+            await self.api_manager.close()
+            await self.discovery.api_manager.close()
+    
+    def save_results(self):
+        """Save all results to files"""
+        logger.info("Saving enhanced discovery results")
+        
+        # Save metadata
+        with open("data/enhanced_discovery_metadata.json", "w") as f:
+            json.dump(self.metadata, f, indent=2)
+        
+        # Tokens are already saved by discovery and filter modules
+        
+        logger.info("Enhanced discovery results saved")
+    
+    async def generate_report(self):
+        """Generate a report of the discovery run"""
+        # Build report
+        report = f"""# Enhanced Discovery Report
+
+Date: {self.metadata['discovery_date']}
+
+## API Health
+"""
+        
+        # API health
+        for api, status in self.metadata["stats"]["api_health"].items():
+            status_emoji = "✅" if status == "healthy" else "❌"
+            report += f"- {status_emoji} {api}: {status}\n"
+        
+        # Discovery stats
+        report += f"""
+## Discovery Results
+- Total discovered tokens: {self.metadata["stats"]["discovery"]["tokens"]["discovered"]}
+- Sources used:
+"""
+        
+        for source, count in self.metadata["stats"]["discovery"]["sources"].items():
+            report += f"  - {source}: {count} tokens\n"
+        
+        # Filtering stats
+        report += f"""
+## Filtering Results
+- Discovery filter: {len(self.filtered_tokens["discovery"])} tokens passed
+- Base filter: {len(self.filtered_tokens["base"])} tokens passed
+- Strict filter: {len(self.filtered_tokens["strict"])} tokens passed
+"""
+        
+        if self.metadata["stats"]["filtering"]["adaptation"]["applied"]:
+            report += f"""
+## Filter Adaptation
+- Reason: {self.metadata["stats"]["filtering"]["adaptation"]["reason"]}
+- Changes applied:
+"""
+            
+            for change in self.metadata["stats"]["filtering"]["adaptation"]["changes"]:
+                report += f"  - {change}\n"
+        
+        # Save report
+        with open("enhanced_discovery_report.md", "w") as f:
+            f.write(report)
+        
+        logger.info("Enhanced discovery report generated")
+
+async def main():
+    """Main function"""
+    logger.info("Starting enhanced discovery runner")
+    
+    # Create runner
+    runner = EnhancedDiscoveryRunner()
     
     try:
-        # Discover tokens
-        logger.info(f"Discovering up to {MAX_TOKENS} tokens...")
-        tokens = await discovery.discover_tokens(max_tokens=MAX_TOKENS)
+        # Run enhanced discovery
+        discovered, discovery_filtered, base_filtered, strict_filtered = await runner.run_enhanced_discovery()
         
-        # Calculate elapsed time
-        elapsed_time = time.time() - start_time
-        logger.info(f"Discovery completed in {elapsed_time:.2f} seconds")
+        # Print summary
+        print("\nEnhanced Discovery Summary:")
+        print(f"Discovered Tokens: {len(discovered)}")
+        print(f"Discovery Filtered: {len(discovery_filtered)}")
+        print(f"Base Filtered: {len(base_filtered)}")
+        print(f"Strict Filtered: {len(strict_filtered)}")
         
-        if tokens:
-            logger.info(f"Successfully discovered {len(tokens)} tokens")
-            
-            # Generate a timestamped filename for the results
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            filename = f"discovered_tokens_{timestamp}.json"
-            
-            # Save the discovered tokens to a file
-            try:
-                with open(filename, "w") as f:
-                    json.dump(tokens, f, indent=2)
-                logger.info(f"Saved {len(tokens)} discovered tokens to {filename}")
-                
-                # Also save to the standard output file for compatibility
-                with open("discovered_tokens.json", "w") as f:
-                    json.dump(tokens, f, indent=2)
-                logger.info(f"Also saved to discovered_tokens.json")
-            except Exception as e:
-                logger.error(f"Error saving tokens: {e}")
-            
-            # Display the first few tokens
-            logger.info("\nTop discovered tokens:")
-            for i, token in enumerate(tokens[:5]):
-                logger.info(f"{i+1}. {token.get('symbol')} - {token.get('name')}")
-                logger.info(f"   Price: ${token.get('price')}")
-                logger.info(f"   Market Cap: ${token.get('market_cap')}")
-                logger.info(f"   Volume 24h: ${token.get('volume_24h')}")
-                logger.info(f"   Source: {token.get('source')}")
-                logger.info("")
-            
-            return tokens
-        else:
-            logger.error("No tokens discovered")
-            return []
-    
+        print("\nSee enhanced_discovery_report.md for details")
     except Exception as e:
-        logger.error(f"Error running discovery pipeline: {e}")
-        import traceback
-        traceback.print_exc()
-        return []
-    
-    finally:
-        logger.info("Enhanced discovery pipeline completed")
-
-
-def main():
-    """Main entry point"""
-    try:
-        tokens = asyncio.run(run_discovery_pipeline())
-        print(f"Discovered {len(tokens)} tokens")
-        return 0 if tokens else 1
-    except KeyboardInterrupt:
-        logger.info("Pipeline interrupted by user")
-        return 1
-    except Exception as e:
-        logger.error(f"Unhandled exception in main: {e}")
-        import traceback
-        traceback.print_exc()
-        return 1
-
+        logger.error(f"Error in main: {str(e)}")
 
 if __name__ == "__main__":
-    sys.exit(main())
+    asyncio.run(main())
