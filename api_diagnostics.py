@@ -1,275 +1,867 @@
+#!/usr/bin/env python3
 """
-API Diagnostics Module
+API Diagnostics
 
-This module provides enhanced logging and diagnostics for API calls to help troubleshoot
-issues with external APIs like Jupiter and DexScreener.
+This script diagnoses API issues and provides solutions to improve reliability.
 """
 
 import os
-import time
+import sys
 import json
+import time
 import logging
-import traceback
-from datetime import datetime
-from typing import Dict, Any, Optional, Union
+import asyncio
+import aiohttp
+from typing import Dict, Any, List, Optional
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("logs/api_diagnostics.log"),
+        logging.StreamHandler()
+    ]
 )
-
-# Create separate loggers for each API
-jupiter_logger = logging.getLogger("jupiter_api")
-dexscreener_logger = logging.getLogger("dexscreener_api")
-api_logger = logging.getLogger("api_diagnostics")
+logger = logging.getLogger(__name__)
 
 # Ensure logs directory exists
 os.makedirs("logs", exist_ok=True)
+os.makedirs("api_cache", exist_ok=True)
 
-# Add file handlers for detailed API logs
-jupiter_file_handler = logging.FileHandler("logs/jupiter_api_detailed.log")
-jupiter_file_handler.setLevel(logging.DEBUG)
-jupiter_logger.addHandler(jupiter_file_handler)
-
-dexscreener_file_handler = logging.FileHandler("logs/dexscreener_api_detailed.log")
-dexscreener_file_handler.setLevel(logging.DEBUG)
-dexscreener_logger.addHandler(dexscreener_file_handler)
-
-# General API log for all APIs
-api_file_handler = logging.FileHandler("logs/api_diagnostics.log")
-api_file_handler.setLevel(logging.INFO)
-api_logger.addHandler(api_file_handler)
+# API keys
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
+SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
+HELIUS_API_KEY = os.environ.get("HELIUS_API_KEY", "")
+TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
 
 class ApiDiagnostics:
     """
-    API diagnostics helper class to log detailed information about API calls
+    Diagnoses API issues and provides solutions to improve reliability
     """
     
-    @staticmethod
-    async def log_request(
-        api_name: str, 
-        url: str, 
-        method: str = "GET", 
-        headers: Optional[Any] = None,  # Accept any header type (aiohttp uses CIMultiDict)
-        params: Optional[Dict[str, Any]] = None,
-        data: Optional[Any] = None
-    ):
-        """
-        Log details about an API request before it's made
-        
-        Args:
-            api_name: Name of the API (jupiter, dexscreener, etc.)
-            url: The URL being requested
-            method: HTTP method (GET, POST, etc.)
-            headers: Request headers (sensitive data is redacted)
-            params: URL parameters
-            data: Request body data
-        """
-        # Get the appropriate logger
-        logger = jupiter_logger if api_name.lower() == "jupiter" else dexscreener_logger
-        
-        # Redact sensitive data in headers
-        safe_headers = {}
-        if headers:
-            for key, value in headers.items():
-                if key.lower() in ["authorization", "api-key", "apikey", "key", "secret"]:
-                    safe_headers[key] = "****REDACTED****"
-                else:
-                    safe_headers[key] = value
-        
-        # Create diagnostic info
-        diagnostic_info = {
-            "timestamp": datetime.now().isoformat(),
-            "api": api_name,
-            "request": {
-                "method": method,
-                "url": url,
-                "headers": safe_headers,
-                "params": params,
-                "data_summary": str(type(data))[:100] if data else None
-            }
+    def __init__(self):
+        """Initialize the API diagnostics"""
+        self.session = None
+        self.results = {
+            "timestamp": time.time(),
+            "birdeye": {"status": "unknown", "details": {}},
+            "solscan": {"status": "unknown", "details": {}},
+            "dexscreener": {"status": "unknown", "details": {}},
+            "helius": {"status": "unknown", "details": {}},
+            "jupiter": {"status": "unknown", "details": {}}
         }
         
-        # Log the request
-        logger.debug(f"API Request: {json.dumps(diagnostic_info)}")
+        # Headers for browser-like requests
+        self.browser_headers = {
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Accept-Encoding": "gzip, deflate, br",
+            "Connection": "keep-alive",
+            "Referer": "https://dexscreener.com/",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-origin",
+            "Sec-Fetch-Dest": "empty"
+        }
     
-    @staticmethod
-    async def log_response(
-        api_name: str,
-        url: str,
-        status_code: int,
-        response_headers: Any,  # Accept any header type (aiohttp uses CIMultiDictProxy)
-        response_body: Any,
-        elapsed_time: float
-    ):
-        """
-        Log details about an API response
+    async def ensure_session(self) -> aiohttp.ClientSession:
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
+            # Create a session with increased timeout and connection limit
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=30),
+                connector=aiohttp.TCPConnector(limit=20, ssl=False)
+            )
+        return self.session
+    
+    async def close(self):
+        """Close the session"""
+        if self.session and not self.session.closed:
+            await self.session.close()
+            self.session = None
+    
+    async def diagnose_birdeye(self):
+        """Diagnose BirdEye API issues"""
+        logger.info("Diagnosing BirdEye API...")
         
-        Args:
-            api_name: Name of the API (jupiter, dexscreener, etc.)
-            url: The URL that was requested
-            status_code: HTTP status code
-            response_headers: Response headers
-            response_body: Response body (will be truncated for large responses)
-            elapsed_time: Time taken for the request in seconds
-        """
-        # Get the appropriate logger
-        logger = jupiter_logger if api_name.lower() == "jupiter" else dexscreener_logger
+        session = await self.ensure_session()
         
-        # Create diagnostic info
-        diagnostic_info = {
-            "timestamp": datetime.now().isoformat(),
-            "api": api_name,
-            "response": {
-                "url": url,
-                "status_code": status_code,
-                "elapsed_time_ms": elapsed_time * 1000,
-                "headers": dict(response_headers),
+        # Test various BirdEye endpoints
+        endpoints = [
+            {
+                "name": "v2/trending",
+                "url": "https://public-api.birdeye.so/public/v2/trending",
+                "headers": {"X-API-KEY": BIRDEYE_API_KEY},
+                "params": {"include_buys": "true", "include_sells": "true"}
+            },
+            {
+                "name": "v1/trending",
+                "url": "https://public-api.birdeye.so/public/tokenlist/trending_sol",
+                "headers": {"X-API-KEY": BIRDEYE_API_KEY},
+                "params": {}
+            },
+            {
+                "name": "v1/defi/history",
+                "url": "https://public-api.birdeye.so/public/defi/history",
+                "headers": {"X-API-KEY": BIRDEYE_API_KEY},
+                "params": {"type": "solana"}
+            },
+            {
+                "name": "browser_trending",
+                "url": "https://public-api.birdeye.so/defi/trending_tokens",
+                "headers": {
+                    **self.browser_headers,
+                    "X-API-KEY": BIRDEYE_API_KEY
+                },
+                "params": {}
             }
-        }
+        ]
         
-        # For errors, include more details
-        if status_code >= 400:
-            # Log to the general API log as well
-            api_logger.error(f"{api_name.upper()} API Error: {status_code} on {url}")
+        endpoint_results = []
+        
+        for endpoint in endpoints:
+            logger.info(f"Testing BirdEye endpoint: {endpoint['name']}")
             
             try:
-                # Try to include response body for error diagnosis
-                if isinstance(response_body, (str, bytes)):
-                    response_summary = response_body[:2000] if isinstance(response_body, str) else str(response_body)[:2000]
-                    diagnostic_info["response"]["body_excerpt"] = response_summary
-                elif response_body is not None:
-                    # For JSON or dict responses
-                    response_summary = str(response_body)[:2000]
-                    diagnostic_info["response"]["body_excerpt"] = response_summary
+                async with session.get(
+                    endpoint["url"],
+                    headers=endpoint["headers"],
+                    params=endpoint["params"],
+                    timeout=20
+                ) as response:
+                    status = response.status
+                    
+                    # Get response text up to 1000 chars
+                    text = await response.text()
+                    text = text[:1000] + "..." if len(text) > 1000 else text
+                    
+                    # Try to parse JSON
+                    json_data = None
+                    try:
+                        json_data = await response.json()
+                    except Exception:
+                        pass
+                    
+                    endpoint_result = {
+                        "endpoint": endpoint["name"],
+                        "status": status,
+                        "text": text,
+                        "json": json_data is not None,
+                        "success": status == 200 and json_data is not None
+                    }
+                    
+                    endpoint_results.append(endpoint_result)
+                    
+                    if endpoint_result["success"]:
+                        logger.info(f"BirdEye endpoint {endpoint['name']} is working")
+                    else:
+                        logger.warning(f"BirdEye endpoint {endpoint['name']} failed with status {status}")
             except Exception as e:
-                diagnostic_info["response"]["body_error"] = f"Could not process response body: {str(e)}"
+                logger.error(f"Error testing BirdEye endpoint {endpoint['name']}: {str(e)}")
+                
+                endpoint_results.append({
+                    "endpoint": endpoint["name"],
+                    "status": "error",
+                    "text": str(e),
+                    "json": False,
+                    "success": False
+                })
         
-        # Log at appropriate level based on status code
-        if status_code >= 500:
-            logger.error(f"API Response (5xx): {json.dumps(diagnostic_info)}")
-        elif status_code >= 400:
-            logger.warning(f"API Response (4xx): {json.dumps(diagnostic_info)}")
-        else:
-            logger.debug(f"API Response: {json.dumps(diagnostic_info)}")
+        # Check if any endpoint is working
+        working_endpoints = [r for r in endpoint_results if r["success"]]
         
-        # Special handling for rate limits (429)
-        if status_code == 429:
-            retry_after = response_headers.get("Retry-After") or "Unknown"
-            api_logger.warning(f"{api_name.upper()} rate limited. Retry after: {retry_after}")
-    
-    @staticmethod
-    async def log_error(
-        api_name: str,
-        url: str,
-        error: Exception,
-        context: Optional[Dict[str, Any]] = None
-    ):
-        """
-        Log details about an API error
-        
-        Args:
-            api_name: Name of the API (jupiter, dexscreener, etc.)
-            url: The URL that was requested
-            error: The exception that occurred
-            context: Additional context about the request
-        """
-        # Get the appropriate logger
-        logger = jupiter_logger if api_name.lower() == "jupiter" else dexscreener_logger
-        
-        # Get exception details
-        error_type = type(error).__name__
-        error_message = str(error)
-        error_traceback = traceback.format_exc()
-        
-        # Create diagnostic info
-        diagnostic_info = {
-            "timestamp": datetime.now().isoformat(),
-            "api": api_name,
-            "error": {
-                "type": error_type,
-                "message": error_message,
-                "url": url,
-                "context": context
+        if working_endpoints:
+            self.results["birdeye"]["status"] = "working"
+            self.results["birdeye"]["details"] = {
+                "working_endpoints": [r["endpoint"] for r in working_endpoints],
+                "failed_endpoints": [r["endpoint"] for r in endpoint_results if not r["success"]]
             }
+            
+            # Cache a working response for fallback
+            for r in working_endpoints:
+                if r["json"]:
+                    with open(f"api_cache/birdeye_{r['endpoint']}.json", "w") as f:
+                        f.write(r["text"])
+                    
+                    logger.info(f"Cached working response from BirdEye endpoint {r['endpoint']}")
+        else:
+            self.results["birdeye"]["status"] = "failing"
+            self.results["birdeye"]["details"] = {
+                "endpoints_tested": len(endpoint_results),
+                "all_failing": True,
+                "errors": [
+                    {"endpoint": r["endpoint"], "status": r["status"], "text": r["text"][:100]}
+                    for r in endpoint_results
+                ]
+            }
+        
+        # Specific diagnosis and recommendations
+        if self.results["birdeye"]["status"] == "failing":
+            self.results["birdeye"]["diagnosis"] = "All BirdEye endpoints are failing"
+            self.results["birdeye"]["recommendations"] = [
+                "Check if your BirdEye API key is valid",
+                "Try using browser-like headers to bypass rate limiting",
+                "Implement fallback to cached responses",
+                "Use DexScreener as primary source and BirdEye as fallback"
+            ]
+        else:
+            self.results["birdeye"]["diagnosis"] = "Some BirdEye endpoints are working"
+            self.results["birdeye"]["recommendations"] = [
+                f"Use these working endpoints: {', '.join(self.results['birdeye']['details']['working_endpoints'])}",
+                "Add retry logic with exponential backoff for failed requests",
+                "Implement circuit breaker to prevent cascading failures"
+            ]
+    
+    async def diagnose_solscan(self):
+        """Diagnose SolScan API issues"""
+        logger.info("Diagnosing SolScan API...")
+        
+        session = await self.ensure_session()
+        
+        # Test various SolScan endpoints
+        endpoints = [
+            {
+                "name": "token/list",
+                "url": "https://api.solscan.io/token/list",
+                "headers": self.browser_headers.copy(),
+                "params": {
+                    "sortBy": "created",
+                    "direction": "desc",
+                    "limit": 10,
+                    "offset": 0
+                }
+            },
+            {
+                "name": "market/token/SOL",
+                "url": "https://api.solscan.io/market/token/SOL",
+                "headers": self.browser_headers.copy(),
+                "params": {}
+            },
+            {
+                "name": "browser_token_list",
+                "url": "https://api.solscan.io/token/list",
+                "headers": {
+                    **self.browser_headers,
+                    "Origin": "https://solscan.io",
+                    "Referer": "https://solscan.io/"
+                },
+                "params": {
+                    "sortBy": "created",
+                    "direction": "desc",
+                    "limit": 10,
+                    "offset": 0
+                }
+            }
+        ]
+        
+        # Add API key to headers if available
+        if SOLSCAN_API_KEY:
+            for endpoint in endpoints:
+                endpoint["headers"]["Authorization"] = f"Bearer {SOLSCAN_API_KEY}"
+        
+        endpoint_results = []
+        
+        for endpoint in endpoints:
+            logger.info(f"Testing SolScan endpoint: {endpoint['name']}")
+            
+            try:
+                async with session.get(
+                    endpoint["url"],
+                    headers=endpoint["headers"],
+                    params=endpoint["params"],
+                    timeout=20
+                ) as response:
+                    status = response.status
+                    
+                    # Get response text up to 1000 chars
+                    text = await response.text()
+                    text = text[:1000] + "..." if len(text) > 1000 else text
+                    
+                    # Try to parse JSON
+                    json_data = None
+                    try:
+                        json_data = await response.json()
+                    except Exception:
+                        pass
+                    
+                    endpoint_result = {
+                        "endpoint": endpoint["name"],
+                        "status": status,
+                        "text": text,
+                        "json": json_data is not None,
+                        "success": status == 200 and json_data is not None
+                    }
+                    
+                    endpoint_results.append(endpoint_result)
+                    
+                    if endpoint_result["success"]:
+                        logger.info(f"SolScan endpoint {endpoint['name']} is working")
+                        
+                        # Cache working response
+                        with open(f"api_cache/solscan_{endpoint['name']}.json", "w") as f:
+                            f.write(text)
+                        
+                        logger.info(f"Cached working response from SolScan endpoint {endpoint['name']}")
+                    else:
+                        logger.warning(f"SolScan endpoint {endpoint['name']} failed with status {status}")
+            except Exception as e:
+                logger.error(f"Error testing SolScan endpoint {endpoint['name']}: {str(e)}")
+                
+                endpoint_results.append({
+                    "endpoint": endpoint["name"],
+                    "status": "error",
+                    "text": str(e),
+                    "json": False,
+                    "success": False
+                })
+        
+        # Check if any endpoint is working
+        working_endpoints = [r for r in endpoint_results if r["success"]]
+        
+        if working_endpoints:
+            self.results["solscan"]["status"] = "working"
+            self.results["solscan"]["details"] = {
+                "working_endpoints": [r["endpoint"] for r in working_endpoints],
+                "failed_endpoints": [r["endpoint"] for r in endpoint_results if not r["success"]]
+            }
+        else:
+            self.results["solscan"]["status"] = "failing"
+            self.results["solscan"]["details"] = {
+                "endpoints_tested": len(endpoint_results),
+                "all_failing": True,
+                "errors": [
+                    {"endpoint": r["endpoint"], "status": r["status"], "text": r["text"][:100]}
+                    for r in endpoint_results
+                ],
+                "cloudflare_detected": any("cloudflare" in r["text"].lower() for r in endpoint_results)
+            }
+        
+        # Specific diagnosis and recommendations
+        if self.results["solscan"]["status"] == "failing":
+            cloudflare_detected = self.results["solscan"]["details"].get("cloudflare_detected", False)
+            
+            if cloudflare_detected:
+                self.results["solscan"]["diagnosis"] = "SolScan API is blocked by Cloudflare protection"
+                self.results["solscan"]["recommendations"] = [
+                    "Use browser-like headers with randomized User-Agent",
+                    "Add small random delays between requests to avoid rate limiting",
+                    "Implement IP rotation if possible",
+                    "Implement fallback to cached responses",
+                    "Use DexScreener or Helius as alternative sources"
+                ]
+            else:
+                self.results["solscan"]["diagnosis"] = "All SolScan endpoints are failing"
+                self.results["solscan"]["recommendations"] = [
+                    "Check if your SolScan API key is valid",
+                    "Try using browser-like headers to bypass rate limiting",
+                    "Implement fallback to cached responses",
+                    "Use DexScreener as primary source and SolScan as fallback"
+                ]
+        else:
+            self.results["solscan"]["diagnosis"] = "Some SolScan endpoints are working"
+            self.results["solscan"]["recommendations"] = [
+                f"Use these working endpoints: {', '.join(self.results['solscan']['details']['working_endpoints'])}",
+                "Add retry logic with exponential backoff for failed requests",
+                "Implement circuit breaker to prevent cascading failures"
+            ]
+    
+    async def diagnose_dexscreener(self):
+        """Diagnose DexScreener API issues"""
+        logger.info("Diagnosing DexScreener API...")
+        
+        session = await self.ensure_session()
+        
+        # Test various DexScreener endpoints
+        endpoints = [
+            {
+                "name": "tokens/solana",
+                "url": "https://api.dexscreener.com/latest/dex/tokens/solana",
+                "headers": self.browser_headers.copy(),
+                "params": {}
+            },
+            {
+                "name": "search?q=solana",
+                "url": "https://api.dexscreener.com/latest/dex/search",
+                "headers": self.browser_headers.copy(),
+                "params": {"q": "solana"}
+            },
+            {
+                "name": "tokens/WiF3HeWBgXYLYSXcema8J8U2qKwU2wiZ8nB7PGqhqyk",
+                "url": "https://api.dexscreener.com/latest/dex/tokens/WiF3HeWBgXYLYSXcema8J8U2qKwU2wiZ8nB7PGqhqyk",
+                "headers": self.browser_headers.copy(),
+                "params": {}
+            }
+        ]
+        
+        endpoint_results = []
+        
+        for endpoint in endpoints:
+            logger.info(f"Testing DexScreener endpoint: {endpoint['name']}")
+            
+            try:
+                async with session.get(
+                    endpoint["url"],
+                    headers=endpoint["headers"],
+                    params=endpoint["params"],
+                    timeout=20
+                ) as response:
+                    status = response.status
+                    
+                    # Get response text up to 1000 chars
+                    text = await response.text()
+                    text = text[:1000] + "..." if len(text) > 1000 else text
+                    
+                    # Try to parse JSON
+                    json_data = None
+                    try:
+                        json_data = await response.json()
+                    except Exception:
+                        pass
+                    
+                    endpoint_result = {
+                        "endpoint": endpoint["name"],
+                        "status": status,
+                        "text": text,
+                        "json": json_data is not None,
+                        "success": status == 200 and json_data is not None
+                    }
+                    
+                    endpoint_results.append(endpoint_result)
+                    
+                    if endpoint_result["success"]:
+                        logger.info(f"DexScreener endpoint {endpoint['name']} is working")
+                        
+                        # Cache working response
+                        with open(f"api_cache/dexscreener_{endpoint['name'].replace('?', '_').replace('/', '_')}.json", "w") as f:
+                            f.write(text)
+                        
+                        logger.info(f"Cached working response from DexScreener endpoint {endpoint['name']}")
+                    else:
+                        logger.warning(f"DexScreener endpoint {endpoint['name']} failed with status {status}")
+            except Exception as e:
+                logger.error(f"Error testing DexScreener endpoint {endpoint['name']}: {str(e)}")
+                
+                endpoint_results.append({
+                    "endpoint": endpoint["name"],
+                    "status": "error",
+                    "text": str(e),
+                    "json": False,
+                    "success": False
+                })
+        
+        # Check if any endpoint is working
+        working_endpoints = [r for r in endpoint_results if r["success"]]
+        
+        if working_endpoints:
+            self.results["dexscreener"]["status"] = "working"
+            self.results["dexscreener"]["details"] = {
+                "working_endpoints": [r["endpoint"] for r in working_endpoints],
+                "failed_endpoints": [r["endpoint"] for r in endpoint_results if not r["success"]]
+            }
+        else:
+            self.results["dexscreener"]["status"] = "failing"
+            self.results["dexscreener"]["details"] = {
+                "endpoints_tested": len(endpoint_results),
+                "all_failing": True,
+                "errors": [
+                    {"endpoint": r["endpoint"], "status": r["status"], "text": r["text"][:100]}
+                    for r in endpoint_results
+                ]
+            }
+        
+        # Specific diagnosis and recommendations
+        if self.results["dexscreener"]["status"] == "failing":
+            self.results["dexscreener"]["diagnosis"] = "All DexScreener endpoints are failing"
+            self.results["dexscreener"]["recommendations"] = [
+                "Try using browser-like headers to bypass rate limiting",
+                "Add small random delays between requests",
+                "Implement fallback to cached responses",
+                "Use BirdEye or Helius as alternative sources"
+            ]
+        else:
+            self.results["dexscreener"]["diagnosis"] = "DexScreener API is working normally"
+            self.results["dexscreener"]["recommendations"] = [
+                "Continue using DexScreener as primary discovery source",
+                "Add retry logic with exponential backoff for occasional failures",
+                "Use keywords that consistently return results: solana, bonk, wif, etc."
+            ]
+    
+    async def diagnose_helius(self):
+        """Diagnose Helius API issues"""
+        logger.info("Diagnosing Helius API...")
+        
+        if not HELIUS_API_KEY:
+            logger.warning("Helius API key not set, skipping diagnosis")
+            self.results["helius"]["status"] = "unknown"
+            self.results["helius"]["details"] = {"error": "API key not set"}
+            return
+        
+        session = await self.ensure_session()
+        
+        # Test various Helius endpoints
+        endpoints = [
+            {
+                "name": "v0/addresses",
+                "url": "https://api.helius.xyz/v0/addresses/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/balances",
+                "headers": self.browser_headers.copy(),
+                "params": {"api-key": HELIUS_API_KEY}
+            },
+            {
+                "name": "v0/tokens",
+                "url": "https://api.helius.xyz/v0/tokens/metadata",
+                "headers": self.browser_headers.copy(),
+                "params": {
+                    "api-key": HELIUS_API_KEY,
+                    "mintAccounts": ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"]
+                }
+            },
+            {
+                "name": "v0/token-activity",
+                "url": "https://api.helius.xyz/v0/token-activity",
+                "headers": self.browser_headers.copy(),
+                "params": {"api-key": HELIUS_API_KEY}
+            },
+            {
+                "name": "v0/transactions",
+                "url": "https://api.helius.xyz/v0/transactions",
+                "headers": self.browser_headers.copy(),
+                "params": {
+                    "api-key": HELIUS_API_KEY,
+                    "limit": 5
+                }
+            }
+        ]
+        
+        endpoint_results = []
+        
+        for endpoint in endpoints:
+            logger.info(f"Testing Helius endpoint: {endpoint['name']}")
+            
+            try:
+                async with session.get(
+                    endpoint["url"],
+                    headers=endpoint["headers"],
+                    params=endpoint["params"],
+                    timeout=20
+                ) as response:
+                    status = response.status
+                    
+                    # Get response text up to 1000 chars
+                    text = await response.text()
+                    text = text[:1000] + "..." if len(text) > 1000 else text
+                    
+                    # Try to parse JSON
+                    json_data = None
+                    try:
+                        json_data = await response.json()
+                    except Exception:
+                        pass
+                    
+                    endpoint_result = {
+                        "endpoint": endpoint["name"],
+                        "status": status,
+                        "text": text,
+                        "json": json_data is not None,
+                        "success": status == 200 and json_data is not None
+                    }
+                    
+                    endpoint_results.append(endpoint_result)
+                    
+                    if endpoint_result["success"]:
+                        logger.info(f"Helius endpoint {endpoint['name']} is working")
+                        
+                        # Cache working response
+                        with open(f"api_cache/helius_{endpoint['name'].replace('/', '_')}.json", "w") as f:
+                            f.write(text)
+                        
+                        logger.info(f"Cached working response from Helius endpoint {endpoint['name']}")
+                    else:
+                        logger.warning(f"Helius endpoint {endpoint['name']} failed with status {status}")
+            except Exception as e:
+                logger.error(f"Error testing Helius endpoint {endpoint['name']}: {str(e)}")
+                
+                endpoint_results.append({
+                    "endpoint": endpoint["name"],
+                    "status": "error",
+                    "text": str(e),
+                    "json": False,
+                    "success": False
+                })
+        
+        # Check if any endpoint is working
+        working_endpoints = [r for r in endpoint_results if r["success"]]
+        
+        if working_endpoints:
+            self.results["helius"]["status"] = "working"
+            self.results["helius"]["details"] = {
+                "working_endpoints": [r["endpoint"] for r in working_endpoints],
+                "failed_endpoints": [r["endpoint"] for r in endpoint_results if not r["success"]]
+            }
+        else:
+            self.results["helius"]["status"] = "failing"
+            self.results["helius"]["details"] = {
+                "endpoints_tested": len(endpoint_results),
+                "all_failing": True,
+                "errors": [
+                    {"endpoint": r["endpoint"], "status": r["status"], "text": r["text"][:100]}
+                    for r in endpoint_results
+                ]
+            }
+        
+        # Specific diagnosis and recommendations
+        if self.results["helius"]["status"] == "failing":
+            # Check if error is due to invalid API key
+            api_key_invalid = any("API key" in r["text"] or "api key" in r["text"].lower() for r in endpoint_results)
+            
+            if api_key_invalid:
+                self.results["helius"]["diagnosis"] = "Helius API key appears to be invalid"
+                self.results["helius"]["recommendations"] = [
+                    "Check your Helius API key and regenerate if necessary",
+                    "Verify API key format and make sure it's correctly set in the environment",
+                    "Use DexScreener and BirdEye as alternative sources"
+                ]
+            else:
+                self.results["helius"]["diagnosis"] = "All Helius endpoints are failing"
+                self.results["helius"]["recommendations"] = [
+                    "Check for Helius API endpoint changes or deprecations",
+                    "Verify your account is active and has sufficient credits",
+                    "Implement fallback to other data sources"
+                ]
+        else:
+            self.results["helius"]["diagnosis"] = "Some Helius endpoints are working"
+            self.results["helius"]["recommendations"] = [
+                f"Use these working endpoints: {', '.join(self.results['helius']['details']['working_endpoints'])}",
+                "Add retry logic with exponential backoff for failed requests"
+            ]
+    
+    async def diagnose_jupiter(self):
+        """Diagnose Jupiter API issues"""
+        logger.info("Diagnosing Jupiter API...")
+        
+        session = await self.ensure_session()
+        
+        # Test various Jupiter endpoints
+        endpoints = [
+            {
+                "name": "v4/tokens",
+                "url": "https://jupiter.genesysgo.net/v4/tokens",
+                "headers": self.browser_headers.copy(),
+                "params": {}
+            },
+            {
+                "name": "v4/price",
+                "url": "https://price.jup.ag/v4/price",
+                "headers": self.browser_headers.copy(),
+                "params": {"ids": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}
+            },
+            {
+                "name": "v6/quote",
+                "url": "https://quote-api.jup.ag/v6/quote",
+                "headers": self.browser_headers.copy(),
+                "params": {
+                    "inputMint": "So11111111111111111111111111111111111111112",
+                    "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                    "amount": "1000000"
+                }
+            }
+        ]
+        
+        endpoint_results = []
+        
+        for endpoint in endpoints:
+            logger.info(f"Testing Jupiter endpoint: {endpoint['name']}")
+            
+            try:
+                async with session.get(
+                    endpoint["url"],
+                    headers=endpoint["headers"],
+                    params=endpoint["params"],
+                    timeout=20
+                ) as response:
+                    status = response.status
+                    
+                    # Get response text up to 1000 chars
+                    text = await response.text()
+                    text = text[:1000] + "..." if len(text) > 1000 else text
+                    
+                    # Try to parse JSON
+                    json_data = None
+                    try:
+                        json_data = await response.json()
+                    except Exception:
+                        pass
+                    
+                    endpoint_result = {
+                        "endpoint": endpoint["name"],
+                        "status": status,
+                        "text": text,
+                        "json": json_data is not None,
+                        "success": status == 200 and json_data is not None
+                    }
+                    
+                    endpoint_results.append(endpoint_result)
+                    
+                    if endpoint_result["success"]:
+                        logger.info(f"Jupiter endpoint {endpoint['name']} is working")
+                        
+                        # Cache working response
+                        with open(f"api_cache/jupiter_{endpoint['name'].replace('/', '_')}.json", "w") as f:
+                            f.write(text)
+                        
+                        logger.info(f"Cached working response from Jupiter endpoint {endpoint['name']}")
+                    else:
+                        logger.warning(f"Jupiter endpoint {endpoint['name']} failed with status {status}")
+            except Exception as e:
+                logger.error(f"Error testing Jupiter endpoint {endpoint['name']}: {str(e)}")
+                
+                endpoint_results.append({
+                    "endpoint": endpoint["name"],
+                    "status": "error",
+                    "text": str(e),
+                    "json": False,
+                    "success": False
+                })
+        
+        # Check if any endpoint is working
+        working_endpoints = [r for r in endpoint_results if r["success"]]
+        
+        if working_endpoints:
+            self.results["jupiter"]["status"] = "working"
+            self.results["jupiter"]["details"] = {
+                "working_endpoints": [r["endpoint"] for r in working_endpoints],
+                "failed_endpoints": [r["endpoint"] for r in endpoint_results if not r["success"]]
+            }
+        else:
+            self.results["jupiter"]["status"] = "failing"
+            self.results["jupiter"]["details"] = {
+                "endpoints_tested": len(endpoint_results),
+                "all_failing": True,
+                "errors": [
+                    {"endpoint": r["endpoint"], "status": r["status"], "text": r["text"][:100]}
+                    for r in endpoint_results
+                ]
+            }
+        
+        # Specific diagnosis and recommendations
+        if self.results["jupiter"]["status"] == "failing":
+            self.results["jupiter"]["diagnosis"] = "All Jupiter endpoints are failing"
+            self.results["jupiter"]["recommendations"] = [
+                "Jupiter API might be experiencing an outage",
+                "Check Jupiter API documentation for changes to endpoints",
+                "Use BirdEye, DexScreener, or Helius as alternative sources"
+            ]
+        else:
+            self.results["jupiter"]["diagnosis"] = "Some Jupiter endpoints are working"
+            self.results["jupiter"]["recommendations"] = [
+                f"Use these working endpoints: {', '.join(self.results['jupiter']['details']['working_endpoints'])}",
+                "Add retry logic with exponential backoff for failed requests",
+                "Consider using Jupiter for price and token metadata retrieval"
+            ]
+    
+    async def diagnose_all(self):
+        """Run diagnostics on all APIs"""
+        logger.info("Running diagnostics on all APIs")
+        
+        # Run diagnostics in parallel
+        await asyncio.gather(
+            self.diagnose_birdeye(),
+            self.diagnose_solscan(),
+            self.diagnose_dexscreener(),
+            self.diagnose_helius(),
+            self.diagnose_jupiter()
+        )
+        
+        # Add overall status
+        self.results["overall"] = {
+            "working_apis": [
+                api for api, data in self.results.items()
+                if api != "timestamp" and api != "overall" and data["status"] == "working"
+            ],
+            "failing_apis": [
+                api for api, data in self.results.items()
+                if api != "timestamp" and api != "overall" and data["status"] == "failing"
+            ],
+            "unknown_apis": [
+                api for api, data in self.results.items()
+                if api != "timestamp" and api != "overall" and data["status"] == "unknown"
+            ]
         }
         
-        # Log the error
-        logger.error(f"API Error: {json.dumps(diagnostic_info)}")
-        logger.debug(f"Error Traceback:\n{error_traceback}")
+        # Add overall recommendations
+        self.results["overall"]["recommendations"] = []
         
-        # Log to general API log
-        api_logger.error(f"{api_name.upper()} API Exception: {error_type}: {error_message} for {url}")
+        if self.results["overall"]["failing_apis"]:
+            self.results["overall"]["status"] = "degraded"
+            self.results["overall"]["recommendations"].append(
+                f"Configure fallbacks for failing APIs: {', '.join(self.results['overall']['failing_apis'])}"
+            )
+        elif self.results["overall"]["unknown_apis"] and not self.results["overall"]["working_apis"]:
+            self.results["overall"]["status"] = "unknown"
+            self.results["overall"]["recommendations"].append(
+                "Check API keys and network connectivity"
+            )
+        else:
+            self.results["overall"]["status"] = "healthy"
+            
+        # Basic recommendations regardless of status
+        self.results["overall"]["recommendations"].extend([
+            "Implement caching for all API responses",
+            "Add circuit breaker pattern to prevent cascading failures",
+            "Use exponential backoff for retry logic",
+            "Add monitoring to track API health over time"
+        ])
+        
+        # Save results
+        with open("api_diagnostics_results.json", "w") as f:
+            json.dump(self.results, f, indent=2)
+        
+        logger.info("Diagnostics completed, results saved to api_diagnostics_results.json")
+        
+        return self.results
 
-# Decorator for diagnostic logging of API calls
-async def with_api_diagnostics(api_name: str, url: str):
-    """
-    Decorator factory for adding diagnostic logging to API calls
+async def main():
+    """Main function"""
+    logger.info("Starting API diagnostics")
     
-    Usage:
-    @with_api_diagnostics("jupiter", "https://api.jup.ag/v3/tokens")
-    async def get_jupiter_tokens():
-        ...
-    """
+    # Create diagnostics
     diagnostics = ApiDiagnostics()
     
-    def decorator(func):
-        async def wrapper(*args, **kwargs):
-            start_time = time.time()
-            
-            # Log the request
-            try:
-                await diagnostics.log_request(api_name, url)
-            except Exception as e:
-                api_logger.error(f"Error logging request: {str(e)}")
-            
-            try:
-                # Call the original function
-                response = await func(*args, **kwargs)
-                
-                # Log the response
-                elapsed_time = time.time() - start_time
-                if hasattr(response, "status") and hasattr(response, "headers"):
-                    # This is an aiohttp.ClientResponse object
-                    status_code = response.status
-                    headers = response.headers
-                    
-                    # Try to get response body (may have already been consumed)
-                    try:
-                        body = await response.text()
-                    except Exception:
-                        body = "<response body already consumed>"
-                    
-                    await diagnostics.log_response(
-                        api_name, url, status_code, headers, body, elapsed_time
-                    )
-                
-                return response
-            except Exception as e:
-                # Log the error
-                await diagnostics.log_error(api_name, url, e, {
-                    "args": str(args),
-                    "kwargs": str(kwargs)
-                })
-                
-                # Re-raise the exception
-                raise
+    try:
+        # Run diagnostics
+        results = await diagnostics.diagnose_all()
         
-        return wrapper
-    
-    return decorator
+        # Print summary
+        print("\n=== API Diagnostics Summary ===\n")
+        
+        for api, data in results.items():
+            if api not in ["timestamp", "overall"]:
+                status_emoji = "✅" if data["status"] == "working" else "❌" if data["status"] == "failing" else "❓"
+                print(f"{status_emoji} {api.upper()}: {data['status']}")
+                
+                if "diagnosis" in data:
+                    print(f"  Diagnosis: {data['diagnosis']}")
+                
+                if "recommendations" in data:
+                    print("  Recommendations:")
+                    for rec in data["recommendations"]:
+                        print(f"   - {rec}")
+                
+                print()
+        
+        # Print overall status
+        overall_status = results["overall"]["status"]
+        overall_emoji = "✅" if overall_status == "healthy" else "⚠️" if overall_status == "degraded" else "❓"
+        
+        print(f"{overall_emoji} OVERALL STATUS: {overall_status.upper()}")
+        
+        if results["overall"]["recommendations"]:
+            print("  Recommendations:")
+            for rec in results["overall"]["recommendations"]:
+                print(f"   - {rec}")
+    finally:
+        # Close session
+        await diagnostics.close()
 
-# Helper function to log API metrics
-async def log_api_metrics(api_name: str, success: bool, elapsed_time: float):
-    """
-    Log metrics about an API call
-    
-    Args:
-        api_name: Name of the API (jupiter, dexscreener, etc.)
-        success: Whether the API call was successful
-        elapsed_time: Time taken for the request in seconds
-    """
-    api_logger.info(
-        f"API Metric: {api_name} | Success: {success} | Time: {elapsed_time*1000:.2f}ms"
-    )
+if __name__ == "__main__":
+    asyncio.run(main())
