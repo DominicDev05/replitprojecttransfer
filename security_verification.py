@@ -14,6 +14,27 @@ import logging
 import random
 from typing import Dict, Any, List, Optional
 
+# Import safe conversion utilities
+try:
+    from utils.conversion import safe_int, safe_float
+except ImportError:
+    logging.warning("utils.conversion module not found. Using inline fallback functions.")
+    
+    # Fallback implementations if the utils module is not available
+    def safe_int(value, default=0):
+        """Safely convert a value to int with fallback"""
+        try:
+            return int(value)
+        except (ValueError, TypeError):
+            return default
+            
+    def safe_float(value, default=0.0):
+        """Safely convert a value to float with fallback"""
+        try:
+            return float(value)
+        except (ValueError, TypeError):
+            return default
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -344,7 +365,7 @@ class SecurityVerifier:
         # Check holders concentration (one of the most important checks)
         top_holder_percentage = 0.0
         if holders and len(holders) > 0:
-            # Get top holder percentage and ensure it's a float
+            # Get top holder percentage from various API formats
             top_holder_percentage_raw = 0
             if isinstance(holders[0], dict):
                 top_holder_percentage_raw = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
@@ -354,31 +375,40 @@ class SecurityVerifier:
                 if holders_list and len(holders_list) > 0:
                     top_holder_percentage_raw = holders_list[0].get("percentage", 0) or holders_list[0].get("share", 0) or 0
             
-            # Convert to float to ensure proper comparison
-            try:
-                top_holder_percentage = float(top_holder_percentage_raw)
-            except (ValueError, TypeError):
-                logger.warning(f"Invalid top holder percentage value: {top_holder_percentage_raw}, defaulting to 0")
-                top_holder_percentage = 0.0
+            # Log the raw value for debugging
+            logger.debug(f"Raw top holder percentage from API: {top_holder_percentage_raw} (type: {type(top_holder_percentage_raw).__name__})")
+            
+            # Safely convert to float using utility function
+            top_holder_percentage = safe_float(top_holder_percentage_raw)
+            logger.debug(f"Converted top holder percentage: {top_holder_percentage}")
                     
             security_data["top_holder_percentage"] = top_holder_percentage
             
-            # Ensure holder count is an integer
-            try:
-                if isinstance(holders, list):
-                    security_data["holder_count"] = int(len(holders))
-                elif isinstance(holders, dict) and "data" in holders:
-                    security_data["holder_count"] = int(len(holders["data"]))
+            # Extract and safely convert holder count with defensive handling of different API formats
+            # Determine holder count based on the specific data type we received
+            if isinstance(holders, list):
+                # For list types, use the length as holder count
+                security_data["holder_count"] = len(holders)  # Already an integer
+                logger.debug(f"Holder count extracted from list length: {security_data['holder_count']}")
+            elif isinstance(holders, dict) and "data" in holders:
+                # For dict types with data field, use the length of the data array
+                data_array = holders.get("data", [])
+                if isinstance(data_array, list):
+                    security_data["holder_count"] = len(data_array)  # Already an integer
+                    logger.debug(f"Holder count extracted from dict.data length: {security_data['holder_count']}")
                 else:
-                    # String to int conversion attempt (from API return)
-                    holder_count_str = str(holders)
-                    if holder_count_str.isdigit():
-                        security_data["holder_count"] = int(holder_count_str)
-                    else:
-                        security_data["holder_count"] = 0
-            except (ValueError, TypeError):
-                logger.warning(f"Invalid holder count value, defaulting to 0")
-                security_data["holder_count"] = 0
+                    security_data["holder_count"] = safe_int(data_array, 0)
+                    logger.debug(f"Holder count safely converted from non-list data field: {security_data['holder_count']}")
+            elif isinstance(holders, (int, float)):
+                # Direct numeric value, just convert to int
+                security_data["holder_count"] = safe_int(holders)
+                logger.debug(f"Holder count provided as direct numeric value: {security_data['holder_count']}")
+            else:
+                # Handle string or other unexpected format
+                raw_holder_count = str(holders)
+                logger.debug(f"Raw holder count in unexpected format: {raw_holder_count} (type: {type(holders).__name__})")
+                security_data["holder_count"] = safe_int(raw_holder_count)
+                logger.debug(f"Safely converted holder count: {security_data['holder_count']}")
             
             # If top holder has more than 35%, flag as potentially insecure
             if top_holder_percentage > 35:
@@ -388,20 +418,22 @@ class SecurityVerifier:
         # Calculate risk level (1-5, lower is better)
         risk_level = 3  # Default to medium risk
         
-        # Ensure holder_count is an integer
-        holder_count = 0
-        try:
-            holder_count = int(security_data.get("holder_count", 0))
-        except (ValueError, TypeError):
-            logger.warning(f"Invalid holder count conversion, defaulting to 0")
-            holder_count = 0
+        # Get raw holder count and log it for debugging
+        raw_holder_count = security_data.get("holder_count", 0)
+        logger.debug(f"Raw holder count from API: {raw_holder_count} (type: {type(raw_holder_count).__name__})")
+        
+        # Safely convert holder count to integer using utility function
+        holder_count = safe_int(raw_holder_count)
+        logger.debug(f"Converted holder count: {holder_count}")
             
-        # Explicitly convert to integers for comparison to avoid string comparison errors
+        # Use properly converted integers for all comparisons
         if holder_count > 100 and top_holder_percentage < 20:
             risk_level -= 1
+            logger.info(f"Reducing risk level due to good holder distribution: {holder_count} holders with {top_holder_percentage:.2f}% top holder")
             
         if holder_count > 500 and top_holder_percentage < 10:
             risk_level -= 1
+            logger.info(f"Further reducing risk level due to excellent holder distribution: {holder_count} holders with {top_holder_percentage:.2f}% top holder")
             
         # Increase risk for high concentration
         if top_holder_percentage > 25:
