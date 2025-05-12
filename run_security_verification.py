@@ -12,7 +12,14 @@ import time
 from typing import List, Dict, Any
 
 # Import the security verification module
-from security_verification import verify_token_security, verify_batch_tokens
+try:
+    from security_adapter import verify_batch_tokens
+    # Legacy function for backward compatibility
+    from security_verification import verify_token_security
+    logger.info("Security verification adapter loaded successfully")
+except ImportError as e:
+    logger.error(f"Failed to import security verification: {str(e)}")
+    raise
 
 # Import token filtering module if available
 try:

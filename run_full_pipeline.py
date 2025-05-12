@@ -44,8 +44,10 @@ except ImportError:
     has_filter = False
 
 try:
-    from security_verification import verify_batch_tokens
+    # Use the dedicated adapter instead of importing directly from security_verification
+    from security_adapter import verify_batch_tokens
     has_security = True
+    logger.info("Security verification module loaded successfully from adapter")
 except ImportError:
     logger.warning("Security verification module not available")
     has_security = False
