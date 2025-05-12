@@ -10,7 +10,7 @@ import json
 import logging
 import asyncio
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Dict, Any, Optional, Set
 
 import aiohttp
@@ -289,14 +289,14 @@ class SolscanDiscovery:
         
         try:
             # Use the Enhanced SolScan API client to find newly created tokens
-            client = await self.ensure_client()
+            await self.ensure_session()
             
             # Query recent token creations using the token list endpoint
             # This endpoint returns recently created tokens
             endpoint = "https://api.solscan.io/v2/token/list"
             params = {"sortBy": "created", "direction": "desc", "limit": 50}
             
-            response = await client.session.get(
+            response = await self.solscan_client.session.get(
                 endpoint,
                 params=params,
                 headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
@@ -357,10 +357,71 @@ class SolscanDiscovery:
         Returns:
             List of token data
         """
+        tokens = []
+        
         try:
-            # Create a sample implementation for trending tokens
-            # In a real implementation, you would call the appropriate SolScan API
-            return []  # For now, returning empty list until full implementation
+            # Use the Enhanced SolScan API client to find trending tokens
+            await self.ensure_session()
+            
+            # SolScan has an endpoint for top tokens which often includes newly trending ones
+            endpoint = "https://api.solscan.io/v2/market/token/list"
+            params = {"sortBy": "volume", "direction": "desc", "limit": 50}
+            
+            response = await self.solscan_client.session.get(
+                endpoint,
+                params=params,
+                headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
+            )
+            
+            if response.status == 200:
+                data = await response.json()
+                if "data" in data and "items" in data["data"]:
+                    items = data["data"]["items"]
+                    logger.info(f"Found {len(items)} trending tokens from SolScan")
+                    
+                    for item in items:
+                        token_address = item.get("address")
+                        if not token_address:
+                            continue
+                            
+                        name = item.get("name", "Unknown")
+                        symbol = item.get("symbol", "UNKNOWN")
+                        
+                        # Get market cap if available
+                        market_cap = item.get("marketCap", 0)
+                        if not market_cap and "mc" in item:
+                            market_cap = item.get("mc", 0)
+                        
+                        # For trending tokens without a creation date, we'll try to
+                        # fetch it separately or estimate a reasonable age
+                        creation_date = datetime.now(timezone.utc) - timedelta(hours=24)
+                        age_hours = 24
+                        
+                        # Try to get creation date from token metadata if available
+                        if "metadata" in item and "created" in item["metadata"]:
+                            creation_date_str = item["metadata"]["created"]
+                            try:
+                                creation_date = datetime.fromisoformat(creation_date_str.replace("Z", "+00:00"))
+                                age_hours = (datetime.now(timezone.utc) - creation_date).total_seconds() / 3600
+                            except Exception:
+                                pass
+                        
+                        # Only include tokens less than our max age
+                        if age_hours > MAX_AGE_HOURS:
+                            continue
+                            
+                        tokens.append({
+                            "address": token_address,
+                            "name": name,
+                            "symbol": symbol,
+                            "age_hours": age_hours,
+                            "creation_date": creation_date.isoformat(),
+                            "market_cap": market_cap,
+                            "source": "solscan_trending",
+                            "source_data": item  # Keep original data for reference
+                        })
+                        
+            return tokens
         except Exception as e:
             logger.error(f"Error getting trending tokens: {e}")
             return []
