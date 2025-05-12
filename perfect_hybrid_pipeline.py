@@ -180,9 +180,11 @@ class PerfectHybridPipeline:
         all_discovered_tokens = []
         discovery_tasks = []
         
-        # Only use DexScreener for discovery regardless of health status
-        # This simplifies the pipeline and makes it more reliable
+        # Use DexScreener as primary source
         discovery_tasks.append(self._discover_from_dexscreener())
+        
+        # Add SolScan as secondary source
+        discovery_tasks.append(self._discover_from_solscan())
         
         # Run discovery tasks
         try:
@@ -221,7 +223,17 @@ class PerfectHybridPipeline:
             logger.error(traceback.format_exc())
             return []
     
-    # Removed Helius discovery method since we're using DexScreener only
+    async def _discover_from_solscan(self) -> List[Dict[str, Any]]:
+        """Discover tokens using SolScan"""
+        try:
+            logger.info("Starting SolScan token discovery")
+            tokens = await self.solscan_discovery.discover_tokens()
+            logger.info(f"SolScan discovered {len(tokens)} tokens")
+            return tokens
+        except Exception as e:
+            logger.error(f"Error in SolScan discovery: {e}")
+            logger.error(traceback.format_exc())
+            return []
     
     def _prioritize_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
@@ -697,7 +709,7 @@ class PerfectHybridPipeline:
         try:
             # Close discovery resources
             await self.dex_discovery.close()
-            # Removed Helius discovery close since we're using DexScreener only
+            await self.solscan_discovery.close()
             
             # Save final stats
             self._save_stats()
