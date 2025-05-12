@@ -409,6 +409,29 @@ class SecurityVerifier:
         
         return result
         
+    def _is_sequence(self, obj) -> bool:
+        """
+        Safely check if an object is a sequence (list, tuple) and not a string
+        
+        Parameters:
+            obj: Object to check
+            
+        Returns:
+            True if object is a non-string sequence, False otherwise
+        """
+        if obj is None:
+            return False
+            
+        if isinstance(obj, (str, bytes)):
+            return False
+            
+        try:
+            len(obj)
+            iter(obj)
+            return True
+        except (TypeError, ValueError):
+            return False
+    
     def _evaluate_security(self, security_info: Dict[str, Any]) -> tuple:
         """
         Evaluate token security based on available data
@@ -530,8 +553,17 @@ class SecurityVerifier:
         
         # Apply strict security checks based on actual data
         # Check contract age - newer contracts are riskier
-        created_at = metadata.get("created_at", 0)
+        created_at_raw = metadata.get("created_at", 0)
+        # Use safe_int to ensure created_at is always an integer
+        created_at = safe_int(created_at_raw, 0)
         current_time = time.time() * 1000  # Current time in milliseconds
+        
+        # Additional logging for debugging
+        logger.debug(f"Token creation timestamp: {created_at_raw} (type: {type(created_at_raw).__name__})")
+        logger.debug(f"Converted creation timestamp: {created_at} (type: {type(created_at).__name__})")
+        logger.debug(f"Current timestamp: {current_time} (type: {type(current_time).__name__})")
+        
+        # Calculate contract age in hours
         contract_age_hours = (current_time - created_at) / (1000 * 60 * 60)
         
         # Very new contracts (<12h) have higher risk
@@ -541,14 +573,28 @@ class SecurityVerifier:
                 security_data["security_issues"].append("Very new contract (high risk)")
                 
         # Check holder distribution pattern
-        if len(holders) >= 3:
+        if self._is_sequence(holders) and len(holders) >= 3:
             # Calculate concentration ratio between top 3 holders
             holder_concentration = 0
             try:
-                if isinstance(holders[0], dict) and isinstance(holders[1], dict) and isinstance(holders[2], dict):
-                    top_holder = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
-                    second_holder = holders[1].get("percentage", 0) or holders[1].get("share", 0) or 0 
-                    third_holder = holders[2].get("percentage", 0) or holders[2].get("share", 0) or 0
+                # Safely check if holders is a sequence with at least 3 items
+                if (self._is_sequence(holders) and len(holders) >= 3 and 
+                    isinstance(holders[0], dict) and 
+                    isinstance(holders[1], dict) and 
+                    isinstance(holders[2], dict)):
+                    top_holder_raw = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
+                    second_holder_raw = holders[1].get("percentage", 0) or holders[1].get("share", 0) or 0 
+                    third_holder_raw = holders[2].get("percentage", 0) or holders[2].get("share", 0) or 0
+                    
+                    # Safely convert holder percentages to float values
+                    top_holder = safe_float(top_holder_raw, 0)
+                    second_holder = safe_float(second_holder_raw, 0)
+                    third_holder = safe_float(third_holder_raw, 0)
+                    
+                    # Log the values for debugging
+                    logger.debug(f"Top holder: {top_holder_raw} -> {top_holder} (type: {type(top_holder).__name__})")
+                    logger.debug(f"Second holder: {second_holder_raw} -> {second_holder} (type: {type(second_holder).__name__})")
+                    logger.debug(f"Third holder: {third_holder_raw} -> {third_holder} (type: {type(third_holder).__name__})")
                     
                     # If top holder has >25% and 5x more than second holder = suspicious
                     if top_holder > 25 and top_holder > (second_holder * 5):
