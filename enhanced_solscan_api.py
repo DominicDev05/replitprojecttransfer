@@ -389,7 +389,14 @@ class SolscanAPI:
                 if holders and len(holders) > 0:
                     top_holder = holders[0]
                     top_amount = float(top_holder.get("amount", 0))
-                    total_supply = float(token_info.get("supply", 1))
+                    # Use a default supply of 1 if token_info is None or supply is not present
+                    total_supply = 1.0
+                    if token_info is not None and "supply" in token_info:
+                        try:
+                            total_supply = float(token_info["supply"])
+                        except (ValueError, TypeError):
+                            logger.warning("Invalid supply value in token_info")
+                    
                     if total_supply > 0:
                         top_holder_pct = (top_amount / total_supply) * 100
                         result["holders"]["top_holder_percentage"] = top_holder_pct
