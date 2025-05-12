@@ -93,21 +93,23 @@ def save_pipeline_state():
         logger.error(f"Error saving pipeline state: {e}")
 
 def start_pipeline_process():
-    """Start the pipeline process using our improved launcher"""
+    """Start the event-driven pipeline process"""
     global pipeline_state
     
-    logger.info("Starting pipeline with forever runner...")
+    logger.info("Starting event-driven pipeline...")
     
     try:
-        # Start a separate script that will manage the pipeline process
-        subprocess.run(["python", "run_pipeline_forever.py"], check=True)
+        # Start our new event-driven pipeline launcher
+        subprocess.Popen([sys.executable, "start_event_driven_pipeline.py"], 
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.STDOUT,
+                        text=True)
         
-        # The launcher script will start the pipeline and create a PID file
-        # We'll check if that was successful
-        time.sleep(2)  # Give it a moment to start
+        # Give it a moment to start and create the PID file
+        time.sleep(2)
         
         # Check for PID file
-        pid_file = "pipeline.pid"
+        pid_file = "event_pipeline.pid"
         if os.path.exists(pid_file):
             try:
                 with open(pid_file, "r") as f:
@@ -124,15 +126,15 @@ def start_pipeline_process():
         
         return False
     except Exception as e:
-        logger.error(f"Failed to start pipeline launcher: {e}")
+        logger.error(f"Failed to start event-driven pipeline: {e}")
         return False
 
 def check_pipeline_process():
-    """Check if the pipeline process is still running"""
+    """Check if the event-driven pipeline process is still running"""
     global pipeline_state
     
     # Check for PID file
-    pid_file = "pipeline.pid"
+    pid_file = "event_pipeline.pid"
     if os.path.exists(pid_file):
         try:
             with open(pid_file, "r") as f:
@@ -143,11 +145,11 @@ def check_pipeline_process():
                 os.kill(pid, 0)  # Signal 0 checks if process exists
                 return True
             except OSError:
-                logger.warning(f"Pipeline process (PID {pid}) is not running")
+                logger.warning(f"Event-driven pipeline process (PID {pid}) is not running")
                 pipeline_state["running"] = False
                 save_pipeline_state()
         except (ValueError, IOError) as e:
-            logger.error(f"Error checking pipeline: {e}")
+            logger.error(f"Error checking event-driven pipeline: {e}")
     
     return False
 

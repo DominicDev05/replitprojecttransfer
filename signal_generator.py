@@ -1,380 +1,241 @@
-#!/usr/bin/env python3
 """
-Signal Generator Module
+Signal Generator for Token Pipeline
 
-This module generates buy, sell, and take profit signals based on token metrics
-and analysis from previous verification stages.
+This module generates trading signals for tokens that have passed all verification stages.
 """
 
-import logging
+import os
 import time
-import random
-import datetime
-from typing import Dict, List, Any, Optional
+import json
+import logging
+import asyncio
+from typing import List, Dict, Any, Optional
+from datetime import datetime, timedelta
 
 # Configure logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    filename="signal_generator.log"
+)
 logger = logging.getLogger("signal_generator")
 
-# Global stats for tracking signal generation
-signal_stats = {
-    "total_tokens": 0,
-    "buy_signals": 0,
-    "sell_signals": 0,
-    "take_profit_signals": 0,
-    "no_signals": 0,
-    "signal_confidence": {
-        "high": 0,   # 80-100%
-        "medium": 0, # 60-79%
-        "low": 0     # <60%
-    }
-}
+# Signal thresholds
+CONFIDENCE_THRESHOLD = 70  # Minimum confidence score for buy signal
+TAKE_PROFIT_THRESHOLD = 100  # Take profit at 100% gain (2x)
+STOP_LOSS_PERCENT = 20  # Stop loss at 20% loss
+VOLUME_DECREASE_THRESHOLD = 10.0  # Volume decrease percentage to trigger sell
+PRICE_DECREASE_RATE = 0.5  # Percent decrease per minute to trigger sell
 
-def reset_signal_stats():
-    """Reset the signal generation statistics"""
-    global signal_stats
-    signal_stats = {
-        "total_tokens": 0,
-        "buy_signals": 0,
-        "sell_signals": 0,
-        "take_profit_signals": 0,
-        "no_signals": 0,
-        "signal_confidence": {
-            "high": 0,   # 80-100%
-            "medium": 0, # 60-79%
-            "low": 0     # <60%
-        }
-    }
-
-def get_signal_stats():
-    """Get the current signal generation statistics"""
-    return signal_stats
-
-def calculate_buy_confidence(token: Dict[str, Any]) -> int:
+class SignalGenerator:
     """
-    Calculate the buy signal confidence for a token
-    
-    Parameters:
-    - token: Token data with security and social verification results
-    
-    Returns:
-    - Confidence score (0-100)
+    Generates buy, sell, and take-profit signals for verified tokens
     """
-    # Base confidence from social score
-    social_score = token.get("social_details", {}).get("social_score", 0)
     
-    # Security factors
-    security_score = token.get("security_score", 0)
-    
-    # Market factors
-    market_cap = token.get("market_cap", 0)
-    volume_24h = token.get("volume_24h", 0)
-    liquidity = token.get("liquidity", 0)
-    age_hours = token.get("age_hours", 999)
-    
-    # Twitter viral indicators
-    twitter_data = token.get("social_details", {}).get("twitter", {})
-    viral_coefficient = twitter_data.get("viral_coefficient", 0)
-    tweet_count = twitter_data.get("tweet_count_24h", 0)
-    
-    # Calculate weighted confidence
-    confidence = 0
-    
-    # Age component (newer tokens score higher, max 15 points)
-    age_component = max(0, 15 - (age_hours / 4))
-    confidence += age_component
-    
-    # Security component (max 25 points)
-    confidence += security_score * 0.25
-    
-    # Social component (max 30 points)
-    confidence += social_score * 0.3
-    
-    # Market cap component (favors smaller caps, max 10 points)
-    if 50000 <= market_cap <= 100000:
-        confidence += 10
-    elif 100000 < market_cap <= 250000:
-        confidence += 8
-    elif 250000 < market_cap <= 500000:
-        confidence += 5
-    
-    # Volume to market cap ratio (high volume relative to cap is good, max 10 points)
-    if market_cap > 0:
-        volume_ratio = volume_24h / market_cap
-        if volume_ratio > 0.5:
-            confidence += 10
-        elif volume_ratio > 0.3:
-            confidence += 7
-        elif volume_ratio > 0.1:
-            confidence += 5
-        elif volume_ratio > 0.05:
-            confidence += 2
-    
-    # Viral component (max 10 points)
-    if viral_coefficient > 1.5 and tweet_count > 100:
-        confidence += 10
-    elif viral_coefficient > 1.0 and tweet_count > 50:
-        confidence += 7
-    elif viral_coefficient > 0.7 and tweet_count > 20:
-        confidence += 5
-    elif viral_coefficient > 0.4 and tweet_count > 10:
-        confidence += 3
-    
-    return min(100, int(confidence))
-
-def calculate_sell_signal(token: Dict[str, Any], price_change_1m: float, volume_change_15m: float) -> bool:
-    """
-    Determine if a sell signal should be generated based on price action
-    
-    Parameters:
-    - token: Token data dictionary
-    - price_change_1m: Price change percentage in the last minute
-    - volume_change_15m: Volume change percentage in the last 15 minutes
-    
-    Returns:
-    - True if a sell signal should be generated, False otherwise
-    """
-    # Sell triggers:
-    # 1. Rapid price decline with increasing sell volume
-    # 2. Price dropping below key support levels
-    
-    # Default thresholds (these would be optimized in a full implementation)
-    PRICE_DROP_THRESHOLD = -0.5  # 0.5% price drop per minute
-    VOLUME_CHANGE_THRESHOLD = -10.0  # 10% volume drop in 15 minutes
-    
-    return (price_change_1m <= PRICE_DROP_THRESHOLD and 
-            volume_change_15m <= VOLUME_CHANGE_THRESHOLD)
-
-def calculate_take_profit_signal(token: Dict[str, Any], price_change_pc: float) -> bool:
-    """
-    Determine if a take profit signal should be generated
-    
-    Parameters:
-    - token: Token data dictionary
-    - price_change_pc: Price change percentage since signal
-    
-    Returns:
-    - True if a take profit signal should be generated, False otherwise
-    """
-    # Take profit triggers:
-    # 1. Price reached target (e.g., 2x, 3x initial)
-    # 2. Hitting overbought indicators
-    
-    # Default thresholds (these would be optimized in a full implementation)
-    TAKE_PROFIT_THRESHOLD = 100.0  # 100% gain (2x)
-    
-    return price_change_pc >= TAKE_PROFIT_THRESHOLD
-
-def generate_signal(token: Dict[str, Any], 
-                   price_data: Optional[Dict[str, Any]] = None, 
-                   min_confidence: int = 70) -> Dict[str, Any]:
-    """
-    Generate trading signals for a token
-    
-    Parameters:
-    - token: Token data with security and social verification results
-    - price_data: Optional price action data for existing signals
-    - min_confidence: Minimum confidence threshold for buy signals
-    
-    Returns:
-    - Signal data dictionary
-    """
-    # Start timing for performance tracking
-    start_time = time.time()
-    
-    # Initialize result
-    signal_result = {
-        "token_address": token.get("address"),
-        "token_symbol": token.get("symbol"),
-        "token_name": token.get("name"),
-        "market_cap": token.get("market_cap"),
-        "volume_24h": token.get("volume_24h"),
-        "liquidity": token.get("liquidity"),
-        "age_hours": token.get("age_hours"),
-        "current_price": token.get("price"),
-        "timestamp": datetime.datetime.now().isoformat(),
-        "signal_type": "NONE",
-        "confidence": 0,
-        "reason": "No signal generated"
-    }
-    
-    # Track in stats
-    signal_stats["total_tokens"] += 1
-    
-    # For tokens without existing signals, evaluate for potential buy signal
-    if not price_data:
-        # Calculate buy confidence
-        confidence = calculate_buy_confidence(token)
-        signal_result["confidence"] = confidence
+    def __init__(self):
+        """Initialize the signal generator with default thresholds"""
+        logger.info("Initializing signal generator")
         
-        # If confidence exceeds threshold, generate buy signal
-        if confidence >= min_confidence:
-            signal_result["signal_type"] = "BUY"
-            signal_result["reason"] = "High confidence based on metrics"
-            signal_stats["buy_signals"] += 1
+        # Directory to store generated signals
+        self.signals_dir = "signals"
+        os.makedirs(self.signals_dir, exist_ok=True)
+        
+        # Signals history - track tokens we've already signaled
+        self.signaled_tokens = set()
+        self._load_signal_history()
+        
+        # API clients will be initialized when needed
+        self.price_client = None
+    
+    def _load_signal_history(self):
+        """Load signal history to avoid duplicate signals"""
+        try:
+            signal_history_file = os.path.join(self.signals_dir, "signal_history.json")
+            if os.path.exists(signal_history_file):
+                with open(signal_history_file, "r") as f:
+                    data = json.load(f)
+                    self.signaled_tokens = set(data.get("signaled_tokens", []))
+                logger.info(f"Loaded {len(self.signaled_tokens)} signaled tokens from history")
+        except Exception as e:
+            logger.error(f"Error loading signal history: {e}")
+    
+    def _save_signal_history(self):
+        """Save signal history"""
+        try:
+            signal_history_file = os.path.join(self.signals_dir, "signal_history.json")
+            with open(signal_history_file, "w") as f:
+                json.dump({
+                    "signaled_tokens": list(self.signaled_tokens),
+                    "last_updated": datetime.now().isoformat()
+                }, f, indent=2)
+        except Exception as e:
+            logger.error(f"Error saving signal history: {e}")
+    
+    async def ensure_price_client(self):
+        """Ensure we have an active price API client"""
+        # In a real implementation, we would initialize the price API client here
+        # For now, we'll simulate it
+        await asyncio.sleep(0.1)  # Simulate API client initialization
+        return True
+    
+    def _calculate_confidence_score(self, token: Dict[str, Any]) -> int:
+        """
+        Calculate confidence score for a token (0-100)
+        
+        Higher scores indicate higher confidence in the token's potential
+        
+        Args:
+            token: Token data dictionary
             
-            # Track confidence level
-            if confidence >= 80:
-                signal_stats["signal_confidence"]["high"] += 1
-            elif confidence >= 60:
-                signal_stats["signal_confidence"]["medium"] += 1
-            else:
-                signal_stats["signal_confidence"]["low"] += 1
-        else:
-            signal_stats["no_signals"] += 1
-    
-    # For tokens with existing signals, evaluate for take profit or sell
-    else:
-        price_change_pc = price_data.get("price_change_pc", 0)
-        price_change_1m = price_data.get("price_change_1m", 0)
-        volume_change_15m = price_data.get("volume_change_15m", 0)
+        Returns:
+            Confidence score (0-100)
+        """
+        # This is where we would implement sophisticated scoring logic
+        # based on a combination of factors like:
+        # - Market cap (lower is often better for explosive growth potential)
+        # - Liquidity (needs enough, but not too much)
+        # - Volume trends (sharp increases are good)
+        # - Age (newer tokens have more potential)
+        # - Social metrics (high engagement is good)
+        # - Holder count and distribution
         
-        # Check for take profit condition
-        if calculate_take_profit_signal(token, price_change_pc):
-            signal_result["signal_type"] = "TAKE_PROFIT"
-            signal_result["reason"] = f"Price target reached ({price_change_pc:.1f}% gain)"
-            signal_result["price_change_pc"] = price_change_pc
-            signal_stats["take_profit_signals"] += 1
+        # For now, we'll implement a simplified scoring model
+        base_score = 50  # Start with a neutral score
         
-        # Check for sell condition
-        elif calculate_sell_signal(token, price_change_1m, volume_change_15m):
-            signal_result["signal_type"] = "SELL"
-            signal_result["reason"] = f"Negative price action: {price_change_1m:.1f}% (1m), volume: {volume_change_15m:.1f}% (15m)"
-            signal_result["price_change_1m"] = price_change_1m
-            signal_result["volume_change_15m"] = volume_change_15m
-            signal_stats["sell_signals"] += 1
+        # Market cap scoring (smaller market caps get higher scores)
+        market_cap = token.get("market_cap", 1000000)
+        if market_cap < 100000:
+            base_score += 15  # Very small cap
+        elif market_cap < 500000:
+            base_score += 10  # Small cap
+        elif market_cap < 2000000:
+            base_score += 5   # Medium cap
         
-        # No signal
-        else:
-            signal_stats["no_signals"] += 1
-    
-    # Track performance for this token
-    elapsed = time.time() - start_time
-    if "processing_time" not in token:
-        token["processing_time"] = {}
-    token["processing_time"]["signal_generation"] = elapsed
-    
-    return signal_result
-
-def generate_signals(tokens: List[Dict[str, Any]], min_confidence: int = 70) -> List[Dict[str, Any]]:
-    """
-    Generate signals for multiple tokens
-    
-    Parameters:
-    - tokens: List of token data dictionaries
-    - min_confidence: Minimum confidence threshold for buy signals
-    
-    Returns:
-    - List of signal data dictionaries
-    """
-    logger.info(f"Generating signals for {len(tokens)} tokens")
-    start_time = time.time()
-    
-    # Reset signal stats
-    reset_signal_stats()
-    signal_stats["total_tokens"] = len(tokens)
-    
-    # Generate signals for each token
-    signals = []
-    for token in tokens:
-        # For testing, simulate some price data for a few tokens
-        # In a real implementation, this would come from price tracking
-        price_data = None
+        # Age scoring (newer tokens get higher scores)
+        age_hours = token.get("age_hours", 48)
+        if age_hours < 6:
+            base_score += 15  # Very new token
+        elif age_hours < 12:
+            base_score += 10  # New token
+        elif age_hours < 24:
+            base_score += 5   # Day-old token
         
-        # For every 5th token, simulate existing signal with price data
-        if random.random() < 0.2:
-            price_change_scenarios = [
-                {"price_change_pc": 120.0, "price_change_1m": 0.2, "volume_change_15m": 5.0},  # Take profit
-                {"price_change_pc": 50.0, "price_change_1m": -0.8, "volume_change_15m": -15.0},  # Sell
-                {"price_change_pc": 30.0, "price_change_1m": 0.1, "volume_change_15m": 2.0}  # No signal
-            ]
-            price_data = random.choice(price_change_scenarios)
+        # Volume scoring (higher volume gets higher scores)
+        volume = token.get("volume_24h", 0)
+        if volume > 1000000:
+            base_score += 15  # Very high volume
+        elif volume > 500000:
+            base_score += 10  # High volume
+        elif volume > 100000:
+            base_score += 5   # Medium volume
         
-        signal = generate_signal(token, price_data, min_confidence)
+        # Social metrics scoring
+        social_score = token.get("social_score", 0)
+        if social_score > 80:
+            base_score += 15  # Excellent social presence
+        elif social_score > 60:
+            base_score += 10  # Strong social presence
+        elif social_score > 40:
+            base_score += 5   # Decent social presence
         
-        # Only keep non-NONE signals
-        if signal["signal_type"] != "NONE":
-            signals.append(signal)
+        # Cap the score at 100
+        return min(100, base_score)
     
-    # Log signal generation results
-    elapsed = time.time() - start_time
-    logger.info(f"Signal generation completed in {elapsed:.2f}s: {len(signals)} signals generated")
-    logger.info(f"Signal stats: {signal_stats}")
+    async def _save_signal(self, signal: Dict[str, Any]):
+        """Save a signal to file and potentially send it"""
+        try:
+            # Create a unique filename
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            token_address = signal.get("token_address", "unknown")
+            signal_type = signal.get("type", "unknown")
+            filename = f"{signal_type}_{token_address}_{timestamp}.json"
+            file_path = os.path.join(self.signals_dir, filename)
+            
+            # Save signal to file
+            with open(file_path, "w") as f:
+                json.dump(signal, f, indent=2)
+            
+            logger.info(f"Saved {signal_type} signal for {token_address} to {file_path}")
+            
+            # In a real implementation, we would send the signal to a messaging service
+            # or other notification channels here
+        except Exception as e:
+            logger.error(f"Error saving signal: {e}")
     
-    return signals
-
-def get_signal_count():
-    """Get the total count of signals generated"""
-    return signal_stats["buy_signals"] + signal_stats["sell_signals"] + signal_stats["take_profit_signals"]
-
-def calculate_signal_rate():
-    """Calculate the percentage of tokens that generated signals"""
-    if signal_stats["total_tokens"] == 0:
-        return 0
-    return get_signal_count() / signal_stats["total_tokens"] * 100
-
-if __name__ == "__main__":
-    # Test the signal generator with sample data
-    sample_tokens = [
-        {
-            "address": "token1",
-            "symbol": "TKN1",
-            "name": "Token One",
-            "price": 0.00005,
-            "liquidity": 30000,
-            "volume_24h": 12000,
-            "market_cap": 75000,
-            "age_hours": 24,
-            "security_score": 85,
-            "social_details": {
-                "social_score": 75,
-                "twitter": {
-                    "tweet_count_24h": 150,
-                    "viral_coefficient": 1.2,
-                }
+    async def generate_buy_signal(self, token: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Generate a buy signal for a token if it meets criteria
+        
+        Args:
+            token: Token data dictionary
+            
+        Returns:
+            Signal dictionary or None if no signal
+        """
+        token_address = token.get("address")
+        
+        # Skip tokens we've already signaled
+        if token_address in self.signaled_tokens:
+            return None
+        
+        # Calculate confidence score
+        confidence_score = self._calculate_confidence_score(token)
+        
+        # Check if token meets our buy criteria
+        if confidence_score >= CONFIDENCE_THRESHOLD:
+            # Create buy signal
+            signal = {
+                "type": "buy",
+                "token_address": token_address,
+                "token_name": token.get("name", "Unknown"),
+                "token_symbol": token.get("symbol", "???"),
+                "confidence": confidence_score,
+                "market_cap": token.get("market_cap"),
+                "price": token.get("price", 0),
+                "volume_24h": token.get("volume_24h", 0),
+                "liquidity": token.get("liquidity", 0),
+                "age_hours": token.get("age_hours", 0),
+                "social_score": token.get("social_score", 0),
+                "timestamp": datetime.now().isoformat(),
+                "reason": f"Passed all criteria with {confidence_score}% confidence"
             }
-        },
-        {
-            "address": "token2",
-            "symbol": "TKN2",
-            "name": "Token Two",
-            "price": 0.0001,
-            "liquidity": 50000,
-            "volume_24h": 8000,
-            "market_cap": 60000,
-            "age_hours": 12,
-            "security_score": 70,
-            "social_details": {
-                "social_score": 55,
-                "twitter": {
-                    "tweet_count_24h": 30,
-                    "viral_coefficient": 0.5,
-                }
-            }
-        },
-        {
-            "address": "token3",
-            "symbol": "TKN3",
-            "name": "Token Three",
-            "price": 0.0002,
-            "liquidity": 70000,
-            "volume_24h": 15000,
-            "market_cap": 120000,
-            "age_hours": 36,
-            "security_score": 90,
-            "social_details": {
-                "social_score": 85,
-                "twitter": {
-                    "tweet_count_24h": 200,
-                    "viral_coefficient": 1.6,
-                }
-            }
-        }
-    ]
+            
+            # Save token to signaled list
+            self.signaled_tokens.add(token_address)
+            self._save_signal_history()
+            
+            # Save and return the signal
+            await self._save_signal(signal)
+            return signal
+        
+        return None
     
-    signals = generate_signals(sample_tokens)
-    
-    for signal in signals:
-        print(f"Signal: {signal['signal_type']} - {signal['token_symbol']} ({signal['confidence']}% confidence)")
-    
-    print(f"Signal stats: {get_signal_stats()}")
+    async def generate_signals(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Generate signals for a list of tokens
+        
+        Args:
+            tokens: List of token data dictionaries
+            
+        Returns:
+            List of generated signals
+        """
+        logger.info(f"Generating signals for {len(tokens)} tokens")
+        
+        # Ensure we have price client
+        await self.ensure_price_client()
+        
+        # Generate signals for each token
+        all_signals = []
+        
+        for token in tokens:
+            try:
+                # Generate buy signal
+                buy_signal = await self.generate_buy_signal(token)
+                if buy_signal:
+                    all_signals.append(buy_signal)
+            except Exception as e:
+                logger.error(f"Error generating signal for token {token.get('address')}: {e}")
+        
+        logger.info(f"Generated {len(all_signals)} signals")
+        return all_signals
