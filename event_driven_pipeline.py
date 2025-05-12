@@ -48,7 +48,8 @@ try:
     
     # Import signal generator or create a basic version if it doesn't exist
     try:
-        from signal_generator import SignalGenerator
+        from signal_generator import SignalGenerator as ExternalSignalGenerator
+        SignalGenerator = ExternalSignalGenerator  # Rename to avoid class name conflicts
     except ImportError:
         logger.warning("SignalGenerator not found, using minimal implementation")
         
@@ -212,61 +213,92 @@ class EventDrivenPipeline:
     async def _run_pipeline_loop(self):
         """Main event loop for continuous pipeline processing"""
         last_stats_save = time.time()
+        heartbeat_count = 0
+        error_count = 0
         
-        while not self.shutdown_requested:
-            # Check if we can/should run discovery
-            can_run_discovery = (
-                len(self.filter_queue) < MAX_QUEUE_SIZE and
-                not self.stages_running["discovery"] and
-                (time.time() - self.last_discovery_time) >= MIN_DISCOVERY_INTERVAL
-            )
-            
-            if can_run_discovery:
-                # Start discovery in background task
-                discovery_task = asyncio.create_task(self._run_discovery())
+        try:
+            while not self.shutdown_requested:
+                # Output heartbeat every 30 seconds to show pipeline is alive
+                heartbeat_count += 1
+                if heartbeat_count >= 300:  # 300 * 0.1s = 30 seconds
+                    logger.info(f"Pipeline heartbeat - Active stages: {[s for s, running in self.stages_running.items() if running]}")
+                    heartbeat_count = 0
                 
-            # Check if we should run filtering
-            can_run_filtering = (
-                self.discovery_queue and
-                len(self.security_queue) < MAX_QUEUE_SIZE and
-                not self.stages_running["filtering"]
-            )
-            
-            if can_run_filtering:
-                # Start filtering in background task
-                filtering_task = asyncio.create_task(self._run_filtering())
-            
-            # Check if we should run security verification
-            can_run_security = (
-                self.filter_queue and
-                len(self.social_queue) < MAX_QUEUE_SIZE and
-                not self.stages_running["security"]
-            )
-            
-            if can_run_security:
-                # Start security verification in background task
-                security_task = asyncio.create_task(self._run_security())
-            
-            # Check if we should run social verification
-            can_run_social = (
-                self.security_queue and
-                not self.stages_running["social"]
-            )
-            
-            if can_run_social:
-                # Start social verification in background task
-                social_task = asyncio.create_task(self._run_social())
-            
-            # Save stats periodically
-            if time.time() - last_stats_save >= STATS_SAVE_INTERVAL:
-                self._save_stats()
-                last_stats_save = time.time()
-            
-            # Log current pipeline state
-            self._log_pipeline_state()
-            
-            # Short sleep to prevent CPU spinning
-            await asyncio.sleep(PIPELINE_UPDATE_INTERVAL)
+                try:
+                    # Check if we can/should run discovery
+                    can_run_discovery = (
+                        len(self.filter_queue) < MAX_QUEUE_SIZE and
+                        not self.stages_running["discovery"] and
+                        (time.time() - self.last_discovery_time) >= MIN_DISCOVERY_INTERVAL
+                    )
+                    
+                    if can_run_discovery:
+                        # Start discovery in background task
+                        discovery_task = asyncio.create_task(self._run_discovery())
+                        
+                    # Check if we should run filtering
+                    can_run_filtering = (
+                        self.discovery_queue and
+                        len(self.security_queue) < MAX_QUEUE_SIZE and
+                        not self.stages_running["filtering"]
+                    )
+                    
+                    if can_run_filtering:
+                        # Start filtering in background task
+                        filtering_task = asyncio.create_task(self._run_filtering())
+                    
+                    # Check if we should run security verification
+                    can_run_security = (
+                        self.filter_queue and
+                        len(self.social_queue) < MAX_QUEUE_SIZE and
+                        not self.stages_running["security"]
+                    )
+                    
+                    if can_run_security:
+                        # Start security verification in background task
+                        security_task = asyncio.create_task(self._run_security())
+                    
+                    # Check if we should run social verification
+                    can_run_social = (
+                        self.security_queue and
+                        not self.stages_running["social"]
+                    )
+                    
+                    if can_run_social:
+                        # Start social verification in background task
+                        social_task = asyncio.create_task(self._run_social())
+                    
+                    # Save stats periodically
+                    if time.time() - last_stats_save >= STATS_SAVE_INTERVAL:
+                        self._save_stats()
+                        last_stats_save = time.time()
+                    
+                    # Log current pipeline state
+                    self._log_pipeline_state()
+                    
+                    # Reset error count on successful iterations
+                    error_count = 0
+                    
+                except Exception as e:
+                    error_count += 1
+                    logger.error(f"Error in pipeline loop: {e}")
+                    logger.error(traceback.format_exc())
+                    
+                    # After 5 consecutive errors, reset stage running flags
+                    if error_count >= 5:
+                        logger.warning("Multiple errors detected, resetting stage running flags")
+                        for stage in self.stages_running:
+                            self.stages_running[stage] = False
+                        error_count = 0
+                
+                # Short sleep to prevent CPU spinning
+                await asyncio.sleep(PIPELINE_UPDATE_INTERVAL)
+        except Exception as e:
+            logger.critical(f"Fatal error in pipeline main loop: {e}")
+            logger.critical(traceback.format_exc())
+        finally:
+            logger.info("Pipeline main loop exiting, saving final state")
+            self._save_stats()
     
     def _log_pipeline_state(self):
         """Log current pipeline state and queue sizes"""
@@ -294,10 +326,16 @@ class EventDrivenPipeline:
             solscan_discovery_task = asyncio.create_task(self.solscan_discovery.discover_tokens())
             
             # Wait for both to complete
-            dex_results, solscan_results = await asyncio.gather(
-                dex_discovery_task, 
-                solscan_discovery_task
-            )
+            try:
+                dex_results, solscan_results = await asyncio.gather(
+                    dex_discovery_task, 
+                    solscan_discovery_task
+                )
+            except Exception as e:
+                logger.error(f"Error gathering discovery results: {e}")
+                # Provide default empty values on error
+                dex_results = []
+                solscan_results = []
             
             # Combine results, removing duplicates
             all_tokens = []
