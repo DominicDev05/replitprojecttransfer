@@ -285,14 +285,67 @@ class SolscanDiscovery:
         Returns:
             List of token data
         """
-        # Simulate token list since we don't have direct creation events API
-        # In a real implementation, you would use the SolScan API to get token creation events
-        # For now, we'll work with a sample approach
+        tokens = []
         
         try:
-            # Fallback: Use the token metadata endpoint with random addresses to find new tokens
-            # This is not ideal but can help discover some tokens
-            return []  # For now, returning empty list until full implementation
+            # Use the Enhanced SolScan API client to find newly created tokens
+            client = await self.ensure_client()
+            
+            # Query recent token creations using the token list endpoint
+            # This endpoint returns recently created tokens
+            endpoint = "https://api.solscan.io/v2/token/list"
+            params = {"sortBy": "created", "direction": "desc", "limit": 50}
+            
+            response = await client.session.get(
+                endpoint,
+                params=params,
+                headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
+            )
+            
+            if response.status == 200:
+                data = await response.json()
+                if "data" in data and "items" in data["data"]:
+                    items = data["data"]["items"]
+                    logger.info(f"Found {len(items)} tokens from SolScan creation events")
+                    
+                    for item in items:
+                        token_address = item.get("address")
+                        if not token_address:
+                            continue
+                            
+                        name = item.get("name", "Unknown")
+                        symbol = item.get("symbol", "UNKNOWN")
+                        
+                        # Get creation date
+                        creation_date_str = item.get("created")
+                        if creation_date_str:
+                            try:
+                                creation_date = datetime.fromisoformat(creation_date_str.replace("Z", "+00:00"))
+                                age_hours = (datetime.now(timezone.utc) - creation_date).total_seconds() / 3600
+                            except Exception:
+                                # Default to recent if we can't parse the date
+                                creation_date = datetime.now(timezone.utc) - timedelta(hours=24)
+                                age_hours = 24
+                        else:
+                            # Default to recent if no date is provided
+                            creation_date = datetime.now(timezone.utc) - timedelta(hours=24)
+                            age_hours = 24
+                        
+                        # We'll get market cap from other sources during the filter stage
+                        market_cap = 0
+                        
+                        tokens.append({
+                            "address": token_address,
+                            "name": name,
+                            "symbol": symbol,
+                            "age_hours": age_hours,
+                            "creation_date": creation_date.isoformat(),
+                            "market_cap": market_cap,
+                            "source": "solscan_creation",
+                            "source_data": item  # Keep original data for reference
+                        })
+                        
+            return tokens
         except Exception as e:
             logger.error(f"Error getting tokens from creation events: {e}")
             return []
