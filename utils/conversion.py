@@ -122,18 +122,19 @@ def normalize_dict(data: Dict[str, Any]) -> Dict[str, Any]:
             
     return normalized
 
-def convert_market_cap(market_cap: Any) -> int:
+def convert_market_cap(market_cap: Any, default: int = 0) -> int:
     """
     Convert market cap value to integer, handling various formats
     
     Args:
         market_cap: Market cap value in various formats
+        default: Default value to return if conversion fails
         
     Returns:
         Market cap as integer
     """
     if market_cap is None:
-        return 0
+        return default
         
     if isinstance(market_cap, (int, float)):
         return int(market_cap)
@@ -142,7 +143,7 @@ def convert_market_cap(market_cap: Any) -> int:
         try:
             return safe_int(market_cap)
         except (ValueError, TypeError):
-            return 0
+            return default
             
     # Handle string formats
     market_cap = market_cap.strip().lower()

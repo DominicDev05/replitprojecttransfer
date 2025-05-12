@@ -14,26 +14,97 @@ import logging
 import random
 from typing import Dict, Any, List, Optional
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
 # Import safe conversion utilities
 try:
-    from utils.conversion import safe_int, safe_float
+    from utils.conversion import safe_int, safe_float, convert_market_cap, get_safe_nested_value
+    logger.info("Using safe conversion utilities from utils.conversion")
 except ImportError:
-    logging.warning("utils.conversion module not found. Using inline fallback functions.")
+    logger.warning("utils.conversion module not found. Using inline fallback functions.")
     
     # Fallback implementations if the utils module is not available
     def safe_int(value, default=0):
         """Safely convert a value to int with fallback"""
+        if value is None:
+            return default
         try:
-            return int(value)
+            return int(float(str(value).replace(',', '')))
         except (ValueError, TypeError):
             return default
             
     def safe_float(value, default=0.0):
         """Safely convert a value to float with fallback"""
+        if value is None:
+            return default
         try:
-            return float(value)
+            return float(str(value).replace(',', ''))
         except (ValueError, TypeError):
             return default
+            
+    def convert_market_cap(market_cap, default=0):
+        """Convert market cap with various formats to integer"""
+        if market_cap is None:
+            return default
+        
+        if isinstance(market_cap, (int, float)):
+            return int(market_cap)
+            
+        if not isinstance(market_cap, str):
+            try:
+                return safe_int(market_cap)
+            except (ValueError, TypeError):
+                return default
+                
+        # Handle string formats
+        market_cap = market_cap.strip().lower()
+        
+        # Handle currency symbol prefixes
+        for symbol in ('$', '€', '£', '¥'):
+            if market_cap.startswith(symbol):
+                market_cap = market_cap[len(symbol):]
+                
+        # Remove spaces and commas
+        market_cap = market_cap.replace(' ', '').replace(',', '')
+        
+        # Handle K, M, B, T suffixes
+        multipliers = {
+            'k': 1_000,
+            'm': 1_000_000,
+            'b': 1_000_000_000,
+            't': 1_000_000_000_000
+        }
+        
+        for suffix, multiplier in multipliers.items():
+            if market_cap.endswith(suffix):
+                try:
+                    return int(float(market_cap[:-1]) * multiplier)
+                except (ValueError, TypeError):
+                    return default
+                    
+        # Regular numeric conversion
+        try:
+            return int(float(market_cap))
+        except (ValueError, TypeError):
+            return default
+            
+    def get_safe_nested_value(data, keys, default=None):
+        """Safely retrieve nested value from dictionary"""
+        if not data or not keys:
+            return default
+            
+        current = data
+        for key in keys:
+            if not isinstance(current, dict) or key not in current:
+                return default
+            current = current[key]
+            
+        return current
 
 # Configure logging
 logging.basicConfig(
@@ -364,15 +435,24 @@ class SecurityVerifier:
         
         # Check holders concentration (one of the most important checks)
         top_holder_percentage = 0.0
-        if holders and len(holders) > 0:
+        
+        # Safely check if holders is a non-empty sequence
+        has_holders = False
+        if holders:
+            if isinstance(holders, (list, tuple)) and holders:
+                has_holders = True
+            elif isinstance(holders, dict) and holders.get("data"):
+                has_holders = True
+        
+        if has_holders:
             # Get top holder percentage from various API formats
             top_holder_percentage_raw = 0
-            if isinstance(holders[0], dict):
+            if isinstance(holders, (list, tuple)) and holders and isinstance(holders[0], dict):
                 top_holder_percentage_raw = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
             elif isinstance(holders, dict):
                 # Handle different API response formats
                 holders_list = holders.get("data", [])
-                if holders_list and len(holders_list) > 0:
+                if holders_list and isinstance(holders_list, (list, tuple)) and holders_list:
                     top_holder_percentage_raw = holders_list[0].get("percentage", 0) or holders_list[0].get("share", 0) or 0
             
             # Log the raw value for debugging
