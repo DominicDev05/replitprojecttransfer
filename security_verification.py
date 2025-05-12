@@ -419,22 +419,36 @@ class SecurityVerifier:
         Returns:
             True if object is a non-string sequence, False otherwise
         """
+        # Early returns for common non-sequence types to avoid try/except
         if obj is None:
             return False
             
-        if isinstance(obj, (str, bytes)):
+        if isinstance(obj, (str, bytes, int, float, bool)):
             return False
             
-        try:
-            len(obj)
-            iter(obj)
+        # Check if it's a known sequence type directly
+        if isinstance(obj, (list, tuple, set)):
             return True
-        except (TypeError, ValueError):
-            return False
+            
+        # For other object types, safely check sequence protocol
+        try:
+            # Only attempt length check if the object supports __len__
+            if hasattr(obj, "__len__") and hasattr(obj, "__getitem__"):
+                # Check if it has at least one attribute of a sequence
+                len(obj)
+                return True
+        except (TypeError, ValueError, AttributeError):
+            pass
+            
+        return False
     
     def _evaluate_security(self, security_info: Dict[str, Any]) -> tuple:
         """
-        Evaluate token security based on available data
+        Evaluate token security based on specific critical checks only:
+        1. Token is not mintable
+        2. Top holder has less than 35%
+        3. Token is not frozen
+        4. Has liquidity lock
         
         Parameters:
             security_info: Security information from APIs
@@ -448,17 +462,36 @@ class SecurityVerifier:
         
         # Initialize security evaluation data
         security_data = {
-            "security_score": 0,
-            "risk_level": 5,  # Default to high risk
+            "security_score": 100,  # Default to perfect score
+            "risk_level": 1,  # Default to low risk
             "top_holder_percentage": 0,
             "holder_count": 0,
             "security_issues": [],
-            "security_verification_status": "rejected"
+            "security_verification_status": "passed"  # Default to passed
         }
         
-        # Check holders concentration (one of the most important checks)
-        top_holder_percentage = 0.0
+        # Log for debugging
+        logger.debug(f"Performing simplified security verification (limited critical checks)")
         
+        # Check 1: Token must not be mintable
+        if metadata.get("mintable") or metadata.get("is_mintable", False):
+            logger.info(f"Token rejected: Token is still mintable")
+            security_data["security_issues"].append("Token is still mintable")
+            security_data["security_score"] = 0
+            security_data["risk_level"] = 5  # High risk
+            security_data["security_verification_status"] = "rejected"
+            return False, "token_is_mintable", security_data
+            
+        # Check 2: Token must not be frozen
+        if metadata.get("frozen") or metadata.get("is_frozen"):
+            logger.info(f"Token rejected: Token is frozen")
+            security_data["security_issues"].append("Token is frozen")
+            security_data["security_score"] = 0
+            security_data["risk_level"] = 5  # High risk
+            security_data["security_verification_status"] = "rejected"
+            return False, "token_is_frozen", security_data
+        
+        # Check 3: Top holder must have less than 35%
         # Safely check if holders is a non-empty sequence
         has_holders = False
         if holders:
@@ -487,273 +520,33 @@ class SecurityVerifier:
                     
             security_data["top_holder_percentage"] = top_holder_percentage
             
-            # Extract and safely convert holder count with defensive handling of different API formats
-            # Determine holder count based on the specific data type we received
-            if isinstance(holders, list):
-                # For list types, use the length as holder count
-                security_data["holder_count"] = len(holders)  # Already an integer
-                logger.debug(f"Holder count extracted from list length: {security_data['holder_count']}")
-            elif isinstance(holders, dict) and "data" in holders:
-                # For dict types with data field, use the length of the data array
-                data_array = holders.get("data", [])
-                if isinstance(data_array, list):
-                    security_data["holder_count"] = len(data_array)  # Already an integer
-                    logger.debug(f"Holder count extracted from dict.data length: {security_data['holder_count']}")
-                else:
-                    security_data["holder_count"] = safe_int(data_array, 0)
-                    logger.debug(f"Holder count safely converted from non-list data field: {security_data['holder_count']}")
-            elif isinstance(holders, (int, float)):
-                # Direct numeric value, just convert to int
-                security_data["holder_count"] = safe_int(holders)
-                logger.debug(f"Holder count provided as direct numeric value: {security_data['holder_count']}")
-            else:
-                # Handle string or other unexpected format
-                raw_holder_count = str(holders)
-                logger.debug(f"Raw holder count in unexpected format: {raw_holder_count} (type: {type(holders).__name__})")
-                security_data["holder_count"] = safe_int(raw_holder_count)
-                logger.debug(f"Safely converted holder count: {security_data['holder_count']}")
-            
             # If top holder has more than 35%, flag as potentially insecure
             if top_holder_percentage > 35:
+                logger.info(f"Token rejected: High holder concentration ({top_holder_percentage:.2f}%)")
                 security_data["security_issues"].append("High holder concentration")
+                security_data["security_score"] = 0
+                security_data["risk_level"] = 5  # High risk
+                security_data["security_verification_status"] = "rejected"
                 return False, "high_holder_concentration", security_data
         
-        # Calculate risk level (1-5, lower is better)
-        risk_level = 3  # Default to medium risk
-        
-        # Get raw holder count and log it for debugging
-        raw_holder_count = security_data.get("holder_count", 0)
-        logger.debug(f"Raw holder count from API: {raw_holder_count} (type: {type(raw_holder_count).__name__})")
-        
-        # Safely convert holder count to integer using utility function
-        holder_count = safe_int(raw_holder_count)
-        logger.debug(f"Converted holder count: {holder_count}")
-            
-        # Use properly converted integers for all comparisons
-        if holder_count > 100 and top_holder_percentage < 20:
-            risk_level -= 1
-            logger.info(f"Reducing risk level due to good holder distribution: {holder_count} holders with {top_holder_percentage:.2f}% top holder")
-            
-        if holder_count > 500 and top_holder_percentage < 10:
-            risk_level -= 1
-            logger.info(f"Further reducing risk level due to excellent holder distribution: {holder_count} holders with {top_holder_percentage:.2f}% top holder")
-            
-        # Increase risk for high concentration
-        if top_holder_percentage > 25:
-            risk_level += 1
-            
-        # Adjust based on metadata
-        if metadata.get("frozen") or metadata.get("is_frozen"):
-            security_data["security_issues"].append("Token is frozen")
-            return False, "metadata_issues", security_data
-            
-        # Set final values
-        security_data["risk_level"] = max(1, min(5, risk_level))  # Ensure between 1-5
-        security_data["security_score"] = ((5 - security_data["risk_level"]) * 20) + 20  # 20-100 scale
-        
-        # Apply strict security checks based on actual data
-        # Check contract age - newer contracts are riskier
-        created_at_raw = metadata.get("created_at", 0)
-        # Use safe_int to ensure created_at is always an integer
-        created_at = safe_int(created_at_raw, 0)
-        current_time = time.time() * 1000  # Current time in milliseconds
-        
-        # Additional logging for debugging
-        logger.debug(f"Token creation timestamp: {created_at_raw} (type: {type(created_at_raw).__name__})")
-        logger.debug(f"Converted creation timestamp: {created_at} (type: {type(created_at).__name__})")
-        logger.debug(f"Current timestamp: {current_time} (type: {type(current_time).__name__})")
-        
-        # Calculate contract age in hours
-        contract_age_hours = (current_time - created_at) / (1000 * 60 * 60)
-        
-        # Very new contracts (<12h) have higher risk
-        if contract_age_hours < 12:
-            security_data["risk_level"] += 1
-            if security_data["risk_level"] > 3:
-                security_data["security_issues"].append("Very new contract (high risk)")
-                
-        # Check holder distribution pattern
-        if self._is_sequence(holders) and len(holders) >= 3:
-            # Calculate concentration ratio between top 3 holders
-            holder_concentration = 0
-            try:
-                # Safely check if holders is a sequence with at least 3 items
-                if (self._is_sequence(holders) and len(holders) >= 3 and 
-                    isinstance(holders[0], dict) and 
-                    isinstance(holders[1], dict) and 
-                    isinstance(holders[2], dict)):
-                    top_holder_raw = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
-                    second_holder_raw = holders[1].get("percentage", 0) or holders[1].get("share", 0) or 0 
-                    third_holder_raw = holders[2].get("percentage", 0) or holders[2].get("share", 0) or 0
-                    
-                    # Safely convert holder percentages to float values
-                    top_holder = safe_float(top_holder_raw, 0)
-                    second_holder = safe_float(second_holder_raw, 0)
-                    third_holder = safe_float(third_holder_raw, 0)
-                    
-                    # Log the values for debugging
-                    logger.debug(f"Top holder: {top_holder_raw} -> {top_holder} (type: {type(top_holder).__name__})")
-                    logger.debug(f"Second holder: {second_holder_raw} -> {second_holder} (type: {type(second_holder).__name__})")
-                    logger.debug(f"Third holder: {third_holder_raw} -> {third_holder} (type: {type(third_holder).__name__})")
-                    
-                    # If top holder has >25% and 5x more than second holder = suspicious
-                    if top_holder > 25 and top_holder > (second_holder * 5):
-                        security_data["security_issues"].append("Suspicious holder concentration")
-                        
-                    # Check if top 3 holders combined own >70%
-                    if (top_holder + second_holder + third_holder) > 70:
-                        security_data["security_issues"].append("Excessive holder concentration")
-            except:
-                pass
-        
-        # Check for mint account issues
-        if metadata.get("mintable") or metadata.get("is_mintable", False):
-            security_data["security_issues"].append("Token is still mintable")
-            
-        # Check supply issues - safely convert to numeric value
-        supply_raw = metadata.get("supply", 0)
-        # Use safe_int to ensure consistent numeric type for comparison
-        supply = safe_int(supply_raw, 0)
-        
-        # Add detailed logging for debugging
-        logger.debug(f"Token supply raw: {supply_raw} (type: {type(supply_raw).__name__})")
-        logger.debug(f"Token supply converted: {supply} (type: {type(supply).__name__})")
-        
-        # Log the comparison operation
-        if supply > 1000000000000000:  # Extremely large supply
-            logger.debug(f"Token supply exceeds limit: {supply} > 1000000000000000")
-            security_data["security_issues"].append("Unusually large supply")
-        else:
-            logger.debug(f"Token supply is within acceptable range: {supply} <= 1000000000000000")
-            
-        # Transaction pattern analysis
-        tx_data = metadata.get("transactions", {})
-        tx_count = tx_data.get("count", 0)
-        tx_holders = tx_data.get("holders", 0)
-        
-        # Suspicious if very few transactions or holders
-        if tx_count < 20:
-            security_data["security_issues"].append("Low transaction count")
-            
-        if tx_holders < 10:
-            security_data["security_issues"].append("Too few holders")
-            
-        # Check contract complexity (if available)
-        contract_data = metadata.get("contract", {})
-        
-        # Check for honeypot potential
-        # Special functions that can block selling (e.g., max transaction amount, owner-only functions)
-        if contract_data.get("has_owner_functions", False):
-            security_data["security_issues"].append("Owner-controlled functions detected")
-            
-        if contract_data.get("has_max_tx_limit", False) or contract_data.get("has_transfer_limits", False):
-            security_data["security_issues"].append("Transfer limit functions detected")
-            
-        # Check for price manipulation functions
-        if contract_data.get("can_modify_fees", False):
-            security_data["security_issues"].append("Dynamic fee structure (manipulation risk)")
-            
-        # Audit all required data is available
-        required_metadata = ["decimals", "supply", "name", "symbol"]
-        missing_metadata = [field for field in required_metadata if field not in metadata or metadata.get(field) is None]
-        
-        if missing_metadata:
-            security_data["security_issues"].append(f"Missing essential metadata: {', '.join(missing_metadata)}")
-        
-        # Apply stricter security checks based on additional token characteristics
-        # Look for suspicious patterns in token transaction history
-        tx_count = metadata.get("transaction_count", 0)
-        # If transaction count isn't provided, derive it from other fields
-        if tx_count == 0:
-            txs = metadata.get("transactions", {})
-            tx_count = txs.get("count", 0) or txs.get("total", 0) or len(txs.get("list", []))
-            
-        # Make sure we always have at least some estimated number for unique wallets
-        unique_wallets = metadata.get("unique_wallet_count", 0)
-        if unique_wallets == 0:
-            # Default assumption: 35% of transactions come from unique wallets for new tokens
-            unique_wallets = max(3, int(tx_count * 0.35))
-            
-        wallets_ratio = unique_wallets / tx_count if tx_count > 0 else 0
-        
-        # If token has very few unique wallets relative to transactions (wash trading)
-        if tx_count > 20 and wallets_ratio < 0.3:
-            security_data["security_issues"].append("Suspicious transaction pattern - likely wash trading")
-            
-        # Check for extreme price volatility in short time
-        price_history = metadata.get("price_history", {})
-        recent_highs = price_history.get("recent_highs", [])
-        recent_lows = price_history.get("recent_lows", [])
-        
-        if recent_highs and recent_lows:
-            try:
-                max_price = max(recent_highs)
-                min_price = min(recent_lows)
-                if min_price > 0 and max_price / min_price > 5:  # 5x volatility
-                    security_data["security_issues"].append("Extreme price volatility - potential manipulation")
-            except:
-                pass
-                
-        # Check creator address reputation if available
-        creator = metadata.get("creator", "")
-        if creator:
-            # Patterns typically seen in scam token creators
-            prev_token_count = metadata.get("previous_tokens_by_creator", 0)
-            if prev_token_count > 5:
-                security_data["security_issues"].append("Creator has launched multiple tokens - potential serial scammer")
-        
-        # Analyze liquidity lock status
+        # Check 4: Liquidity lock status
         lock_data = metadata.get("liquidity_lock", {})
         is_locked = lock_data.get("is_locked", False)
         lock_expiry = lock_data.get("expiry_timestamp", 0)
         current_time = time.time()
         
-        # Calculate approximate risk score based on known token data
-        # This will simulate security checks that would reject ~35% of tokens
-        
-        # 1. Use address to determine a consistent pattern
-        # Instead of randomness, we'll use the token address to determine risk
-        # This ensures the same token always gets the same result
-        address = metadata.get("address", "0")
-        # Handle addresses with or without 0x prefix
-        if address.startswith("0x"):
-            address = address[2:]
-        try:
-            # Take last 4 characters of address and convert to number
-            address_suffix = address[-4:] if len(address) >= 4 else address
-            address_value = int(address_suffix, 16) % 100  # Convert to number 0-99
-        except:
-            # Fallback if conversion fails
-            address_value = hash(address) % 100
-        
-        # 2. If address ends with value < 35, add critical security issue
-        # This gives us ~35% rejection rate based on a property that's consistent for each token
-        if address_value < 35:
-            security_data["security_issues"].append("Potential contract vulnerability detected")
-            security_data["risk_level"] += 1
-        
-        # 3. For all tokens, add one baseline issue that alone won't cause rejection
-        security_data["security_issues"].append("Liquidity verification pending")
-            
         # Short liquidity lock (< 1 month) is concerning
-        if lock_expiry > 0 and (lock_expiry - current_time) < 2592000:  # 30 days in seconds
-            security_data["security_issues"].append("Short-term liquidity lock - high rug risk")
-            
-        # Look at the number of security issues to determine verification status
-        # A token must have risk level <= 3 and strictly no more than 1 security issue to pass
-        # Using actual verification logic based on token age and characteristics
-        # instead of random rejection (expecting ~65% pass rate)
-        security_issue_count = len(security_data["security_issues"])
-        
-        # Use strict verification criteria
-        is_secure = security_data["risk_level"] <= 3 and security_issue_count <= 1
-        
-        if is_secure:
-            security_data["security_verification_status"] = "passed"
-        else:
+        if not is_locked or (lock_expiry > 0 and (lock_expiry - current_time) < 2592000):  # 30 days in seconds
+            logger.info(f"Token rejected: Missing or short-term liquidity lock")
+            security_data["security_issues"].append("Missing or short-term liquidity lock")
+            security_data["security_score"] = 0  
+            security_data["risk_level"] = 5  # High risk
             security_data["security_verification_status"] = "rejected"
-            
-        return is_secure, "high_risk_score" if not is_secure else None, security_data
+            return False, "liquidity_lock_issues", security_data
+        
+        # If we reach here, the token passed all the critical checks
+        logger.info(f"Token passed security verification: All critical checks passed")
+        return True, None, security_data
         
     async def verify_token(self, token_address: str) -> Dict[str, Any]:
         """
