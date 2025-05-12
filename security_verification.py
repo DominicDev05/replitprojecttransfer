@@ -394,7 +394,9 @@ class SecurityVerifier:
             holder_count = int(security_data.get("holder_count", 0))
         except (ValueError, TypeError):
             logger.warning(f"Invalid holder count conversion, defaulting to 0")
+            holder_count = 0
             
+        # Explicitly convert to integers for comparison to avoid string comparison errors
         if holder_count > 100 and top_holder_percentage < 20:
             risk_level -= 1
             
