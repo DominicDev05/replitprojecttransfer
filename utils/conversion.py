@@ -25,6 +25,10 @@ def safe_int(value: Any, default: int = 0) -> int:
     """
     if value is None:
         return default
+    
+    # Handle boolean values directly
+    if isinstance(value, bool):
+        return 1 if value else 0
         
     try:
         return int(float(str(value).replace(',', '')))
@@ -44,6 +48,10 @@ def safe_float(value: Any, default: float = 0.0) -> float:
     """
     if value is None:
         return default
+    
+    # Handle boolean values directly
+    if isinstance(value, bool):
+        return 1.0 if value else 0.0
         
     try:
         return float(str(value).replace(',', ''))
