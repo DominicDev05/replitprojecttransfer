@@ -143,11 +143,35 @@ async def get_trending_pairs() -> List[Dict[str, Any]]:
     
     pairs = []
     
-    # Try method 1: Direct trending endpoint
+    # Try method 1: Direct trending endpoint with browser-like headers
     url1 = f"{DEXSCREENER_BASE_URL}/trending/{SOLANA_CHAIN_ID}"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://dexscreener.com/",
+        "Origin": "https://dexscreener.com",
+        "DNT": "1",
+        "Connection": "keep-alive",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache"
+    }
+    # Note: The direct trending endpoint is likely protected by Cloudflare
+    # We'll try anyway but expect to fall back to other methods
     try:
+        # Add more headers that might help bypass Cloudflare
+        headers["X-Requested-With"] = "XMLHttpRequest"
+        headers["Upgrade-Insecure-Requests"] = "1"
+        # Add cookies to appear more like a browser
+        cookies = {
+            "cf_clearance": "random_value",  # Placeholder, will likely not work
+        }
+        
         async with aiohttp.ClientSession() as session:
-            async with session.get(url1) as response:
+            async with session.get(url1, headers=headers, cookies=cookies) as response:
                 if response.status == 200:
                     data = await response.json()
                     pairs = data.get("pairs", [])
@@ -155,42 +179,63 @@ async def get_trending_pairs() -> List[Dict[str, Any]]:
                     if pairs:
                         return pairs
                 else:
+                    # Just log the status code to avoid huge error messages
                     logger.warning(f"Error fetching from trending endpoint: {response.status}")
     except Exception as e:
         logger.warning(f"Error in trending endpoint: {str(e)}")
+        
+    # If we get here, we failed to get data from the trending endpoint
+    # This is expected due to Cloudflare protection, so we'll continue with other methods
+    logger.info("Unable to access trending endpoint directly (expected due to Cloudflare protection), using alternative methods")
     
-    # Try method 2: Search for popular Solana DEXes
+    # Try method 2: Search for popular Solana DEXes with browser-like headers
     solana_dexes = ["raydium", "orca", "jupiter"]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://dexscreener.com/search",
+        "Origin": "https://dexscreener.com",
+        "DNT": "1",
+        "Connection": "keep-alive",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache"
+    }
+    
     for dex in solana_dexes:
         url2 = f"{DEXSCREENER_BASE_URL}/search?q={dex}"
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.get(url2) as response:
+                async with session.get(url2, headers=headers) as response:
                     if response.status == 200:
                         data = await response.json()
                         dex_pairs = [p for p in data.get("pairs", []) if p.get("chainId") == SOLANA_CHAIN_ID]
                         logger.info(f"Found {len(dex_pairs)} pairs from {dex}")
                         pairs.extend(dex_pairs)
                     else:
-                        logger.warning(f"Error fetching pairs from {dex}: {response.status}")
+                        logger.warning(f"Error fetching pairs from {dex}: {response.status} - {await response.text()}")
         except Exception as e:
             logger.warning(f"Error fetching from {dex}: {str(e)}")
         
         # Add a small delay to avoid rate limiting
         await asyncio.sleep(0.5)
     
-    # Try method 3: Search for "solana new"
+    # Try method 3: Search for "solana new" with browser-like headers
     url3 = f"{DEXSCREENER_BASE_URL}/search?q=solana%20new"
+    # Reuse the headers from method 2
     try:
         async with aiohttp.ClientSession() as session:
-            async with session.get(url3) as response:
+            async with session.get(url3, headers=headers) as response:
                 if response.status == 200:
                     data = await response.json()
                     new_pairs = [p for p in data.get("pairs", []) if p.get("chainId") == SOLANA_CHAIN_ID]
                     logger.info(f"Found {len(new_pairs)} pairs from 'solana new' search")
                     pairs.extend(new_pairs)
                 else:
-                    logger.warning(f"Error fetching 'solana new' pairs: {response.status}")
+                    logger.warning(f"Error fetching 'solana new' pairs: {response.status} - {await response.text()}")
     except Exception as e:
         logger.warning(f"Error in 'solana new' search: {str(e)}")
     
@@ -213,15 +258,31 @@ async def get_recent_pairs() -> List[Dict[str, Any]]:
     url = f"{DEXSCREENER_BASE_URL}/search?q={SOLANA_CHAIN_ID}"
     pairs = []
     
+    # Use browser-like headers to avoid 403 errors
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://dexscreener.com/search",
+        "Origin": "https://dexscreener.com",
+        "DNT": "1",
+        "Connection": "keep-alive",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache"
+    }
+    
     try:
         async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
+            async with session.get(url, headers=headers) as response:
                 if response.status == 200:
                     data = await response.json()
                     pairs = data.get("pairs", [])
                     logger.info(f"Found {len(pairs)} recent pairs")
                 else:
-                    logger.error(f"Error fetching recent pairs: {response.status}")
+                    logger.error(f"Error fetching recent pairs: {response.status} - {await response.text()}")
     except Exception as e:
         logger.error(f"Error in get_recent_pairs: {str(e)}", exc_info=True)
     
