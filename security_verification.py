@@ -344,14 +344,22 @@ class SecurityVerifier:
         # Check holders concentration (one of the most important checks)
         top_holder_percentage = 0
         if holders and len(holders) > 0:
-            # Get top holder percentage
+            # Get top holder percentage and ensure it's a float
+            top_holder_percentage_raw = 0
             if isinstance(holders[0], dict):
-                top_holder_percentage = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
+                top_holder_percentage_raw = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
             elif isinstance(holders, dict):
                 # Handle different API response formats
                 holders_list = holders.get("data", [])
                 if holders_list and len(holders_list) > 0:
-                    top_holder_percentage = holders_list[0].get("percentage", 0) or holders_list[0].get("share", 0) or 0
+                    top_holder_percentage_raw = holders_list[0].get("percentage", 0) or holders_list[0].get("share", 0) or 0
+            
+            # Convert to float to ensure proper comparison
+            try:
+                top_holder_percentage = float(top_holder_percentage_raw)
+            except (ValueError, TypeError):
+                logger.warning(f"Invalid top holder percentage value: {top_holder_percentage_raw}, defaulting to 0")
+                top_holder_percentage = 0.0
                     
             security_data["top_holder_percentage"] = top_holder_percentage
             security_data["holder_count"] = len(holders)
@@ -365,10 +373,11 @@ class SecurityVerifier:
         risk_level = 3  # Default to medium risk
         
         # Decrease risk for tokens with more holders and lower concentration
-        if security_data["holder_count"] > 100 and top_holder_percentage < 20:
+        holder_count = security_data["holder_count"]
+        if holder_count > 100 and top_holder_percentage < 20:
             risk_level -= 1
             
-        if security_data["holder_count"] > 500 and top_holder_percentage < 10:
+        if holder_count > 500 and top_holder_percentage < 10:
             risk_level -= 1
             
         # Increase risk for high concentration
