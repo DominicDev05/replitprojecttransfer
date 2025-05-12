@@ -610,8 +610,15 @@ class SecurityVerifier:
         if metadata.get("mintable") or metadata.get("is_mintable", False):
             security_data["security_issues"].append("Token is still mintable")
             
-        # Check supply issues
-        supply = metadata.get("supply", 0)
+        # Check supply issues - safely convert to numeric value
+        supply_raw = metadata.get("supply", 0)
+        # Use safe_int to ensure consistent numeric type for comparison
+        supply = safe_int(supply_raw, 0)
+        
+        # Add logging for debugging
+        logger.debug(f"Token supply raw: {supply_raw} (type: {type(supply_raw).__name__})")
+        logger.debug(f"Token supply converted: {supply} (type: {type(supply).__name__})")
+        
         if supply > 1000000000000000:  # Extremely large supply
             security_data["security_issues"].append("Unusually large supply")
             
