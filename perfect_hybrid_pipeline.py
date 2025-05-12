@@ -2,15 +2,16 @@
 Perfect Hybrid Token Pipeline
 
 This module implements an advanced token discovery pipeline that uses:
-1. DexScreener-only discovery for maximum reliability
-2. Enhanced API reliability with circuit breaker pattern
-3. Advanced caching with LRU eviction
-4. Comprehensive API health monitoring
-5. Improved memecoin probability detection
-6. Optimized parallel processing with backpressure
+1. DexScreener as primary discovery source for maximum reliability
+2. SolScan as secondary source for expanded token discovery
+3. Enhanced API reliability with circuit breaker pattern
+4. Advanced caching with LRU eviction
+5. Comprehensive API health monitoring
+6. Improved memecoin probability detection
+7. Optimized parallel processing with backpressure
 
-The pipeline is designed for maximum reliability, efficiency, and discovery power
-by focusing on a single reliable data source (DexScreener).
+The pipeline uses multiple data sources for maximum discovery power but
+maintains DexScreener as the primary source for reliability.
 """
 
 import asyncio
@@ -28,7 +29,7 @@ from enhanced_dexscreener_api import EnhancedDexScreenerClient
 from api_health_monitor import get_api_health_monitor, ApiStatus
 from memecoin_analyzer import get_memecoin_analyzer
 from optimized_dex_discovery import DexScreenerDiscovery
-# Removed Helius discovery import since we're using DexScreener only
+from solscan_discovery import SolscanDiscovery  # Add SolScan discovery
 from token_filter import filter_tokens, TokenFilter
 from security_verification import SecurityVerifier
 from social_verification import SocialVerifier, verify_tokens_social
@@ -79,7 +80,7 @@ class PerfectHybridPipeline:
         # Initialize enhanced components
         self.dex_screener_client = EnhancedDexScreenerClient()
         self.dex_discovery = DexScreenerDiscovery()
-        # Removed Helius discovery since we're using DexScreener only
+        self.solscan_discovery = SolscanDiscovery()  # Add SolScan discovery
         self.memecoin_analyzer = get_memecoin_analyzer()
         
         # Initialize pipeline stages
