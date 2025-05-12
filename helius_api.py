@@ -14,6 +14,10 @@ import json
 from typing import Dict, List, Optional, Tuple, Any
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+# Import type-safe API data handler
+from utils.api_data_handler import APIDataHandler
+from utils.conversion import safe_int, safe_float, safe_str, safe_bool
+
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -43,7 +47,7 @@ class HeliusAPI:
         
     async def get_token_metadata(self, token_address: str) -> Dict[str, Any]:
         """
-        Get token metadata using Helius API
+        Get token metadata using Helius API with improved type safety
         
         Args:
             token_address: Token address to check
@@ -56,11 +60,13 @@ class HeliusAPI:
             token_info = await self.get_token_info(token_address)
             
             # Add logging for debugging
-            logger.info(f"Token metadata for {token_address}: " + 
-                       (f"found, with {len(token_info.keys() if token_info else {})} fields" 
-                        if token_info else "not found"))
+            if token_info:
+                field_count = len(token_info.keys()) if isinstance(token_info, dict) else 0
+                logger.info(f"Token metadata for {token_address}: found, with {field_count} fields")
+            else:
+                logger.info(f"Token metadata for {token_address}: not found")
             
-            # Add validation and field mapping
+            # Add validation and field mapping with safe type conversion
             if token_info is None:
                 # Return a minimal valid dict instead of None to prevent crashes
                 return {
@@ -71,18 +77,18 @@ class HeliusAPI:
                     "name": "Unknown Token",
                     "decimals": 9  # Default for many SPL tokens
                 }
-                
-            # Ensure it's a proper dict with required fields
+            
+            # Use the APIDataHandler to normalize the data with safe type conversions
             return {
                 "address": token_address,
-                "found": token_info.get("found", True),
-                "verified": bool(token_info.get("symbol")) if token_info else False,
-                "symbol": token_info.get("symbol", "UNKNOWN"),
-                "name": token_info.get("name", "Unknown Token"),
-                "decimals": token_info.get("decimals", 9),
-                "supply": token_info.get("supply", "0"),
-                "holder_count": token_info.get("holderCount", 0),
-                "largest_accounts": token_info.get("largestAccounts", []),
+                "found": safe_bool(token_info.get("found", True)),
+                "verified": safe_bool(token_info.get("symbol", False)),
+                "symbol": safe_str(token_info.get("symbol", "UNKNOWN")),
+                "name": safe_str(token_info.get("name", "Unknown Token")),
+                "decimals": safe_int(token_info.get("decimals", 9)),
+                "supply": safe_str(token_info.get("supply", "0")),
+                "holder_count": safe_int(token_info.get("holderCount", 0)),
+                "largest_accounts": token_info.get("largestAccounts", []) if isinstance(token_info.get("largestAccounts"), list) else [],
                 # Include all original data for reference
                 "raw_data": token_info
             }
@@ -101,7 +107,7 @@ class HeliusAPI:
         
     async def get_token_largest_holders(self, token_address: str, limit: int = 20) -> List[Dict[str, Any]]:
         """
-        Get token largest holders using Helius API
+        Get token largest holders using Helius API with improved type safety
         
         Args:
             token_address: Token address to check
@@ -114,28 +120,38 @@ class HeliusAPI:
             # Use existing get_token_holders method to fetch this information
             holders_data = await self.get_token_holders(token_address, limit=limit)
             
-            # Add logging for debugging
-            logger.info(f"Token holders for {token_address}: " + 
-                       (f"found {len(holders_data)} holders" if holders_data else "not found"))
+            # Add logging for debugging with type safety
+            if isinstance(holders_data, list):
+                logger.info(f"Token holders for {token_address}: found {len(holders_data)} holders")
+            else:
+                logger.info(f"Token holders for {token_address}: not found")
             
             # Validate and normalize the response
             if not holders_data or not isinstance(holders_data, list):
                 # Return empty list instead of None
                 return []
                 
-            # Normalize each holder record
+            # Normalize each holder record with safe type conversion
             normalized_holders = []
             for holder in holders_data:
                 if not isinstance(holder, dict):
                     continue
                     
                 normalized_holder = {
-                    "address": holder.get("address", ""),
-                    "amount": holder.get("amount", "0"),
-                    "percentage": holder.get("percentage", 0.0),
+                    "address": safe_str(holder.get("address", "")),
+                    "amount": safe_str(holder.get("amount", "0")),
+                    "percentage": safe_float(holder.get("percentage", 0.0)),
+                    # Add debug logging
+                    "amount_float": safe_float(holder.get("amount", 0.0)),
                     # Include raw data for debugging/reference
                     "raw_data": holder
                 }
+                
+                # Debug logging of type conversion
+                if logger.level <= logging.DEBUG:
+                    logger.debug(f"Holder percentage raw: {holder.get('percentage')} (type: {type(holder.get('percentage')).__name__})")
+                    logger.debug(f"Holder percentage converted: {normalized_holder['percentage']}")
+                
                 normalized_holders.append(normalized_holder)
                 
             return normalized_holders
