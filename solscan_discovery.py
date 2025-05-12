@@ -59,9 +59,33 @@ class SolscanDiscovery:
         
     async def ensure_session(self):
         """Ensure the API client has an active session"""
-        if not hasattr(self.solscan_client, 'session') or self.solscan_client.session is None or self.solscan_client.session.closed:
-            self.solscan_client.session = await self.solscan_client.ensure_session()
-        return self.solscan_client.session
+        try:
+            if not hasattr(self.solscan_client, 'session') or self.solscan_client.session is None or self.solscan_client.session.closed:
+                # Create a new session
+                timeout = aiohttp.ClientTimeout(total=30, connect=10, sock_connect=10, sock_read=10)
+                
+                # Create new session with custom headers for better API compatibility
+                self.solscan_client.session = aiohttp.ClientSession(
+                    timeout=timeout,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                        "Accept": "application/json, text/plain, */*",
+                        "Accept-Language": "en-US,en;q=0.9",
+                        "Origin": "https://solscan.io",
+                        "Referer": "https://solscan.io/"
+                    },
+                    connector=aiohttp.TCPConnector(
+                        limit=20,
+                        ttl_dns_cache=300,
+                        enable_cleanup_closed=True
+                    )
+                )
+                
+            return self.solscan_client.session
+        except Exception as e:
+            logger.error(f"Error creating session: {e}")
+            # Create a minimal session as fallback
+            return aiohttp.ClientSession()
     
     async def close(self):
         """Close all resources"""
@@ -298,11 +322,18 @@ class SolscanDiscovery:
             endpoint = "https://api.solscan.io/v2/token/list"
             params = {"sortBy": "created", "direction": "desc", "limit": 50}
             
-            response = await self.solscan_client.session.get(
-                endpoint,
-                params=params,
-                headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
-            )
+            # Use a shorter timeout for SolScan API (10 seconds)
+            timeout = aiohttp.ClientTimeout(total=10)
+            try:
+                response = await self.solscan_client.session.get(
+                    endpoint,
+                    params=params,
+                    timeout=timeout,
+                    headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
+                )
+            except asyncio.TimeoutError:
+                logger.warning(f"Request to {endpoint} timed out, skipping")
+                return []
             
             if response.status == 200:
                 data = await response.json()
@@ -369,11 +400,18 @@ class SolscanDiscovery:
             endpoint = "https://api.solscan.io/v2/market/token/list"
             params = {"sortBy": "volume", "direction": "desc", "limit": 50}
             
-            response = await self.solscan_client.session.get(
-                endpoint,
-                params=params,
-                headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
-            )
+            # Use a shorter timeout for SolScan API (10 seconds)
+            timeout = aiohttp.ClientTimeout(total=10)
+            try:
+                response = await self.solscan_client.session.get(
+                    endpoint,
+                    params=params,
+                    timeout=timeout,
+                    headers={"Authorization": f"Bearer {os.environ.get('SOLSCAN_API_KEY')}"}
+                )
+            except asyncio.TimeoutError:
+                logger.warning(f"Request to {endpoint} timed out, skipping")
+                return []
             
             if response.status == 200:
                 data = await response.json()
