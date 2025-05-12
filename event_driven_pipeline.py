@@ -326,21 +326,20 @@ class EventDrivenPipeline:
         self.last_discovery_time = time.time()
         
         try:
-            # Run both discovery sources in parallel
-            dex_discovery_task = asyncio.create_task(self.dex_discovery.discover_tokens())
-            solscan_discovery_task = asyncio.create_task(self.solscan_discovery.discover_tokens())
+            # Run both discovery sources in parallel with individual error handling
+            async def safe_discover(discovery_client, source_name):
+                try:
+                    results = await discovery_client.discover_tokens()
+                    logger.info(f"Successfully retrieved {len(results)} tokens from {source_name}")
+                    return results
+                except Exception as e:
+                    logger.error(f"Error in {source_name} discovery: {str(e)}")
+                    logger.debug(f"Detailed error in {source_name}: {traceback.format_exc()}")
+                    return []
             
-            # Wait for both to complete
-            try:
-                dex_results, solscan_results = await asyncio.gather(
-                    dex_discovery_task, 
-                    solscan_discovery_task
-                )
-            except Exception as e:
-                logger.error(f"Error gathering discovery results: {e}")
-                # Provide default empty values on error
-                dex_results = []
-                solscan_results = []
+            # Execute discovery tasks with individual error handling
+            dex_results = await safe_discover(self.dex_discovery, "DexScreener")
+            solscan_results = await safe_discover(self.solscan_discovery, "SolScan")
             
             # Combine results, removing duplicates
             all_tokens = []
@@ -393,8 +392,8 @@ class EventDrivenPipeline:
             while self.discovery_queue and len(tokens_to_filter) < MAX_QUEUE_SIZE:
                 tokens_to_filter.append(self.discovery_queue.pop(0))
             
-            # Apply filtering
-            filtered_tokens = await self.token_filter.filter_tokens(tokens_to_filter)
+            # Apply filtering - token_filter.filter_tokens is not async, don't use await
+            filtered_tokens = self.token_filter.filter_tokens(tokens_to_filter)
             
             # Update statistics
             tokens_filtered = len(tokens_to_filter)
