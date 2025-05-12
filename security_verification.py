@@ -1,14 +1,11 @@
 """
-Security Verification Module
+Security Verification Module (Fixed Version)
 
 This module provides functions for verifying Solana tokens for security risks
 using multiple data sources including Helius API (primary) and Solscan API (fallback).
+
+IMPORTANT: This is a fixed version that properly exposes the verify_batch_tokens function.
 """
-
-# Add batch verification support for compatibility with pipeline processor
-
-# Define explicit exports to fix import issues
-__all__ = ["SecurityVerifier", "verify_batch_tokens"]
 
 import os
 import time
@@ -31,111 +28,82 @@ try:
 except ImportError:
     logger.warning("utils.conversion module not found. Using inline fallback functions.")
     
-    # Fallback implementations if the utils module is not available
     def safe_int(value, default=0):
         """Safely convert a value to int with fallback"""
-        if value is None:
-            return default
         try:
-            return int(float(str(value).replace(',', '')))
-        except (ValueError, TypeError):
+            return int(value)
+        except (TypeError, ValueError):
             return default
-            
+    
     def safe_float(value, default=0.0):
         """Safely convert a value to float with fallback"""
-        if value is None:
-            return default
         try:
-            return float(str(value).replace(',', ''))
-        except (ValueError, TypeError):
+            return float(value)
+        except (TypeError, ValueError):
             return default
-            
+    
     def convert_market_cap(market_cap, default=0):
         """Convert market cap with various formats to integer"""
-        if market_cap is None:
-            return default
-        
         if isinstance(market_cap, (int, float)):
             return int(market_cap)
-            
-        if not isinstance(market_cap, str):
+        elif isinstance(market_cap, str):
+            market_cap = market_cap.strip()
+            if market_cap.lower() == "n/a" or not market_cap:
+                return default
+            # Try to handle formats like "$123.4K" or "123.4M"
             try:
-                return safe_int(market_cap)
+                if market_cap.startswith("$"):
+                    market_cap = market_cap[1:]
+                
+                multiplier = 1
+                if market_cap.endswith("K") or market_cap.endswith("k"):
+                    multiplier = 1000
+                    market_cap = market_cap[:-1]
+                elif market_cap.endswith("M") or market_cap.endswith("m"):
+                    multiplier = 1000000
+                    market_cap = market_cap[:-1]
+                elif market_cap.endswith("B") or market_cap.endswith("b"):
+                    multiplier = 1000000000
+                    market_cap = market_cap[:-1]
+                
+                return int(float(market_cap) * multiplier)
             except (ValueError, TypeError):
                 return default
-                
-        # Handle string formats
-        market_cap = market_cap.strip().lower()
-        
-        # Handle currency symbol prefixes
-        for symbol in ('$', '€', '£', '¥'):
-            if market_cap.startswith(symbol):
-                market_cap = market_cap[len(symbol):]
-                
-        # Remove spaces and commas
-        market_cap = market_cap.replace(' ', '').replace(',', '')
-        
-        # Handle K, M, B, T suffixes
-        multipliers = {
-            'k': 1_000,
-            'm': 1_000_000,
-            'b': 1_000_000_000,
-            't': 1_000_000_000_000
-        }
-        
-        for suffix, multiplier in multipliers.items():
-            if market_cap.endswith(suffix):
-                try:
-                    return int(float(market_cap[:-1]) * multiplier)
-                except (ValueError, TypeError):
-                    return default
-                    
-        # Regular numeric conversion
-        try:
-            return int(float(market_cap))
-        except (ValueError, TypeError):
-            return default
-            
+        return default
+    
     def get_safe_nested_value(data, keys, default=None):
         """Safely retrieve nested value from dictionary"""
-        if not data or not keys:
+        if not isinstance(data, dict):
             return default
-            
+        
+        if isinstance(keys, str):
+            return data.get(keys, default)
+        
         current = data
         for key in keys:
-            if not isinstance(current, dict) or key not in current:
+            if not isinstance(current, dict):
                 return default
-            current = current[key]
-            
-        return current
+            current = current.get(key, {})
+        
+        return current if current != {} else default
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
-
-# Load environment variables
+# Import session management
 try:
-    from dotenv import load_dotenv
-    load_dotenv()
+    from utils.api_data_handler import get_session
+    HAVE_SESSION_MANAGER = True
+    logger.info("Using session manager from utils.api_data_handler")
 except ImportError:
-    logger.warning("dotenv not installed, using environment variables as is")
+    HAVE_SESSION_MANAGER = False
+    logger.warning("Session manager not available, using inline implementation")
 
-# Import our Helius API client (primary)
-try:
-    from helius_api import HeliusAPI
-except ImportError:
-    logger.error("helius_api.py not found. Please make sure it exists in the same directory.")
-    HeliusAPI = None
+# API Keys
+HELIUS_API_KEY = os.environ.get("HELIUS_API_KEY")
+SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY")
+logger.info(f"Loaded Solscan API key: {'YES' if SOLSCAN_API_KEY else 'NO'}")
 
-# Import our enhanced Solscan API client (fallback)
-try:
-    from solscan_api import SolscanClient
-except ImportError:
-    logger.warning("solscan_api.py not found. Using Helius API only.")
-    SolscanClient = None
+# API URLs
+HELIUS_API_URL = "https://api.helius.xyz/v0"
+SOLSCAN_API_URL = "https://public-api.solscan.io"
 
 class SecurityVerifier:
     """
@@ -144,54 +112,40 @@ class SecurityVerifier:
     
     def __init__(self):
         """Initialize the security verifier"""
-        # Initialize Helius API client (primary)
-        self.helius_client = HeliusAPI() if HeliusAPI else None
+        # Initialize session
+        self._session = None
         
-        # Initialize Solscan client as fallback
-        self.solscan_api_key = os.environ.get("SOLSCAN_API_KEY")
-        self.solscan_client = SolscanClient(api_key=self.solscan_api_key) if SolscanClient else None
+        # Statistics
+        self.reset_stats()
         
-        # Cache for verification results
-        self.verification_cache = {}
+        # Configure the Helius API key
+        self.helius_api_key = HELIUS_API_KEY
+        if not self.helius_api_key:
+            logger.warning("No Helius API key found. Set HELIUS_API_KEY environment variable.")
         
-        # Statistics tracking
-        self.stats = {
-            "total_tokens": 0,
-            "passed_tokens": 0,
-            "rejected_tokens": 0,
-            "rejection_reasons": {
-                "high_risk_score": 0,
-                "high_holder_concentration": 0,
-                "suspicious_transactions": 0,
-                "token_minter_issues": 0,
-                "metadata_issues": 0,
-                "api_error": 0,
-                "other": 0
-            }
-        }
+        # Configure the Solscan API key (fallback)
+        self.solscan_api_key = SOLSCAN_API_KEY
+        if not self.solscan_api_key:
+            logger.warning("No Solscan API key found. Set SOLSCAN_API_KEY environment variable.")
     
     def reset_stats(self):
         """Reset the security verification statistics"""
         self.stats = {
-            "total_tokens": 0,
-            "passed_tokens": 0,
-            "rejected_tokens": 0,
-            "rejection_reasons": {
-                "high_risk_score": 0,
-                "high_holder_concentration": 0,
-                "suspicious_transactions": 0,
-                "token_minter_issues": 0,
-                "metadata_issues": 0,
-                "api_error": 0,
-                "other": 0
-            }
+            "total_verified": 0,
+            "passed": 0,
+            "failed": 0,
+            "errors": 0,
+            "helius_requests": 0,
+            "solscan_requests": 0,
+            "helius_errors": 0,
+            "solscan_errors": 0,
+            "rejection_reasons": {}
         }
     
     def get_stats(self):
         """Get the current security verification statistics"""
         return self.stats
-    
-    # Add a method alias for compatibility with the perfect pipeline
+        
     async def verify_security(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Alias for verify_tokens for compatibility with perfect pipeline"""
         return await self.verify_tokens(tokens)
@@ -206,105 +160,55 @@ class SecurityVerifier:
         Returns:
             List of tokens that passed security verification
         """
-        self.reset_stats()
-        self.stats["total_tokens"] = len(tokens)
+        logger.info(f"Starting security verification for {len(tokens)} tokens")
         
-        passed_tokens = []
+        verified_tokens = []
         
         for token in tokens:
-            token_address = token.get("address")
-            if not token_address:
-                logger.warning("Token missing address, skipping security verification")
-                self.stats["rejection_reasons"]["other"] += 1
-                self.stats["rejected_tokens"] += 1
-                continue
-                
-            # Check cache first to avoid duplicate API calls
-            if token_address in self.verification_cache:
-                cache_result = self.verification_cache[token_address]
-                cache_age = time.time() - cache_result.get("timestamp", 0)
-                
-                # Use cache if less than 30 minutes old
-                if cache_age < 1800:  # 30 minutes
-                    logger.info(f"Using cached security verification for {token_address}")
-                    
-                    if cache_result.get("passed", False):
-                        token.update(cache_result.get("data", {}))
-                        passed_tokens.append(token)
-                        self.stats["passed_tokens"] += 1
-                    else:
-                        self.stats["rejected_tokens"] += 1
-                        self.stats["rejection_reasons"][cache_result.get("reason", "other")] += 1
-                        
-                    continue
-            
-            # Perform security checks with enhanced error handling
             try:
-                # Get token holder data and security info with improved reliability
-                security_info = await self._get_token_security_info(token_address)
+                token_address = token.get("address")
+                if not token_address:
+                    logger.warning(f"Token missing address, skipping: {token.get('name', 'unknown')}")
+                    continue
                 
-                # Track if we got valid security data
-                if not security_info.get("success", False):
-                    # We got a minimal valid response but API calls failed
-                    logger.warning(f"Partial/minimal security data for {token_address}: {security_info.get('error')}")
+                # Verify token
+                security_result = await self.verify_token(token_address)
+                
+                if security_result.get("passed", False):
+                    # Add security data to token
+                    token["security_verified"] = True
+                    token["security_score"] = security_result.get("security_score", 0)
+                    token["risk_level"] = security_result.get("risk_level", 5)
+                    token["top_holder_percentage"] = security_result.get("top_holder_percentage", 0)
+                    token["holder_count"] = security_result.get("holder_count", 0)
+                    token["has_liquidity_lock"] = security_result.get("has_liquidity_lock", False)
+                    token["is_mintable"] = security_result.get("is_mintable", True)
                     
-                    # Check if we should retry this token later rather than using minimal data
-                    if "retry_queue" not in self.__dict__:
-                        self.retry_queue = set()
-                        
-                    # Only retry if we haven't tried too many times already
-                    retry_count = self.retry_counts.get(token_address, 0) if hasattr(self, 'retry_counts') else 0
-                    if retry_count < 3:  # Limit retries to prevent infinite loops
-                        if not hasattr(self, 'retry_counts'):
-                            self.retry_counts = {}
-                        self.retry_counts[token_address] = retry_count + 1
-                        self.retry_queue.add(token_address)
-                        logger.info(f"Added {token_address} to retry queue (attempt {retry_count+1})")
-                
-                # Process security checks with available data (even minimal data)
-                is_secure, rejection_reason, security_data = self._evaluate_security(security_info)
-                
-                # Update token with security data
-                token.update(security_data)
-                
-                # Cache the result
-                self.verification_cache[token_address] = {
-                    "timestamp": time.time(),
-                    "passed": is_secure,
-                    "data": security_data,
-                    "reason": rejection_reason,
-                    "api_success": security_info.get("success", False)
-                }
-                
-                # If the API retrieval succeeded, reset retry count
-                if security_info.get("success", False) and hasattr(self, 'retry_counts') and token_address in self.retry_counts:
-                    del self.retry_counts[token_address]
-                
-                if is_secure:
-                    # Add verification timestamp
-                    token["security_verification_timestamp"] = int(time.time())
-                    token["security_verification_datetime"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
-                    passed_tokens.append(token)
-                    self.stats["passed_tokens"] += 1
-                    logger.info(f"Token {token_address} passed security verification with score {security_data.get('security_score', 0)}")
+                    # Add to verified list
+                    verified_tokens.append(token)
+                    
+                    logger.info(f"Token {token_address} passed security verification with score {token['security_score']}")
                 else:
-                    self.stats["rejected_tokens"] += 1
-                    reason = rejection_reason or "unknown"
-                    if reason not in self.stats["rejection_reasons"]:
-                        self.stats["rejection_reasons"][reason] = 0
-                    self.stats["rejection_reasons"][reason] += 1
-                    logger.info(f"Token {token_address} failed security verification: {reason}")
+                    # Log rejection
+                    issues = security_result.get("issues", ["Unknown issue"])
+                    logger.info(f"Token {token_address} failed security verification: {', '.join(issues)}")
                     
+                    # Update rejection statistics
+                    for issue in issues:
+                        self.stats["rejection_reasons"][issue] = self.stats["rejection_reasons"].get(issue, 0) + 1
             except Exception as e:
-                logger.error(f"Error in security verification for {token_address}: {str(e)}")
-                self.stats["rejected_tokens"] += 1
-                reason = "api_error"
-                if reason not in self.stats["rejection_reasons"]:
-                    self.stats["rejection_reasons"][reason] = 0
-                self.stats["rejection_reasons"][reason] += 1
-                
-        return passed_tokens
+                logger.error(f"Error verifying token {token.get('address', 'unknown')}: {str(e)}")
+                self.stats["errors"] += 1
         
+        # Update statistics
+        self.stats["total_verified"] += len(tokens)
+        self.stats["passed"] += len(verified_tokens)
+        self.stats["failed"] += len(tokens) - len(verified_tokens)
+        
+        logger.info(f"Security verification completed: {len(verified_tokens)}/{len(tokens)} passed")
+        
+        return verified_tokens
+    
     async def _get_token_security_info(self, token_address: str) -> Dict[str, Any]:
         """
         Get token security info using available APIs with enhanced reliability
@@ -315,103 +219,19 @@ class SecurityVerifier:
         Returns:
             Dictionary with security information
         """
-        # Initialize result with default values
-        result = {
-            "metadata": None,
-            "holders": [],
-            "source": None,
-            "success": False,
-            "error": None
-        }
-        
         # Try Helius API first (primary source)
-        helius_success = False
-        if self.helius_client:
-            try:
-                logger.info(f"Fetching token security data for {token_address} from Helius API")
-                
-                # Use a timeout context to prevent hanging
-                helius_start_time = time.time()
-                
-                # Get token metadata
-                helius_data = await self.helius_client.get_token_metadata(token_address)
-                
-                # Check if we got valid metadata
-                if helius_data and isinstance(helius_data, dict) and helius_data.get("found", False):
-                    # Get token holders (if metadata was successful)
-                    holder_data = await self.helius_client.get_token_largest_holders(token_address)
-                    
-                    # Calculate how much time we've spent in Helius API calls
-                    helius_elapsed = time.time() - helius_start_time
-                    logger.info(f"Helius API calls completed in {helius_elapsed:.2f}s")
-                    
-                    # Update result with Helius data
-                    result.update({
-                        "metadata": helius_data,
-                        "holders": holder_data,
-                        "source": "helius",
-                        "success": True
-                    })
-                    
-                    helius_success = True
-                else:
-                    logger.warning(f"Helius API returned invalid metadata format for {token_address}")
-                    
-            except Exception as e:
-                logger.warning(f"Helius API error: {str(e)}")
-                # Continue to Solscan fallback
+        helius_result = await self._verify_with_helius(token_address)
         
-        # Try Solscan API as fallback if Helius failed
-        if not helius_success and self.solscan_client:
-            try:
-                logger.info(f"Fetching token security data for {token_address} from Solscan API (fallback)")
-                
-                # Use a timeout context to prevent hanging
-                solscan_start_time = time.time()
-                
-                # Get token info
-                solscan_data = await self.solscan_client.get_token_info(token_address)
-                
-                # Check if we got valid data
-                if solscan_data and isinstance(solscan_data, dict):
-                    # Get token holders (only if metadata was successful)
-                    holder_data = await self.solscan_client.get_token_holders(token_address)
-                    
-                    # Calculate how much time we've spent in Solscan API calls
-                    solscan_elapsed = time.time() - solscan_start_time
-                    logger.info(f"Solscan API calls completed in {solscan_elapsed:.2f}s")
-                    
-                    # Update result with Solscan data
-                    result.update({
-                        "metadata": solscan_data,
-                        "holders": holder_data or [],
-                        "source": "solscan",
-                        "success": True
-                    })
-                else:
-                    logger.warning(f"Solscan API returned invalid metadata format for {token_address}")
-                    
-            except Exception as e:
-                logger.warning(f"Solscan API error: {str(e)}")
+        # If Helius successful, use its data
+        if helius_result:
+            return helius_result
         
-        # If both APIs failed, log error but return minimal valid data instead of raising exception
-        if not result["success"]:
-            error_msg = f"Could not get security info for token {token_address} from any API source"
-            logger.error(error_msg)
-            result["error"] = error_msg
-            
-            # Ensure a minimal valid metadata structure to prevent crashes
-            result["metadata"] = {
-                "address": token_address,
-                "found": False,
-                "verified": False,
-                "symbol": "UNKNOWN",
-                "name": "Unknown Token",
-                "decimals": 9  # Default for many SPL tokens
-            }
+        # Fall back to Solscan if Helius fails
+        solscan_result = await self._verify_with_solscan(token_address)
         
-        return result
-        
+        # Return whichever result we have, or empty dict if both failed
+        return solscan_result or {}
+    
     def _is_sequence(self, obj) -> bool:
         """
         Safely check if an object is a sequence (list, tuple) and not a string
@@ -422,28 +242,17 @@ class SecurityVerifier:
         Returns:
             True if object is a non-string sequence, False otherwise
         """
-        # Early returns for common non-sequence types to avoid try/except
+        # Properly handle all potential data types
         if obj is None:
             return False
-            
-        if isinstance(obj, (str, bytes, int, float, bool)):
+        if isinstance(obj, str):
             return False
-            
-        # Check if it's a known sequence type directly
-        if isinstance(obj, (list, tuple, set)):
-            return True
-            
-        # For other object types, safely check sequence protocol
         try:
-            # Only attempt length check if the object supports __len__
-            if hasattr(obj, "__len__") and hasattr(obj, "__getitem__"):
-                # Check if it has at least one attribute of a sequence
-                len(obj)
-                return True
-        except (TypeError, ValueError, AttributeError):
-            pass
-            
-        return False
+            # Check if object is iterable and has a length
+            iter(obj)
+            return True
+        except (TypeError, AttributeError):
+            return False
     
     def _evaluate_security(self, security_info: Dict[str, Any]) -> tuple:
         """
@@ -459,97 +268,92 @@ class SecurityVerifier:
         Returns:
             Tuple of (is_secure, rejection_reason, security_data)
         """
-        # Extract data
-        metadata = security_info.get("metadata", {})
-        holders = security_info.get("holders", [])
-        
-        # Initialize security evaluation data
         security_data = {
-            "security_score": 100,  # Default to perfect score
-            "risk_level": 1,  # Default to low risk
+            "passed": False,
+            "issues": [],
+            "security_score": 0,
+            "risk_level": 5,  # Highest risk by default
+            "holder_count": get_safe_nested_value(security_info, "holder_count", 0),
             "top_holder_percentage": 0,
-            "holder_count": 0,
-            "security_issues": [],
-            "security_verification_status": "passed"  # Default to passed
+            "is_mintable": True,
+            "is_frozen": False,
+            "has_liquidity_lock": False
         }
         
-        # Log for debugging
-        logger.debug(f"Performing simplified security verification (limited critical checks)")
+        # Get top holder percentage
+        top_holders = get_safe_nested_value(security_info, "top_holders", [])
+        if self._is_sequence(top_holders) and len(top_holders) > 0:
+            # Calculate top holder percentage
+            try:
+                top_holder = top_holders[0]
+                if isinstance(top_holder, dict):
+                    top_holder_pct = get_safe_nested_value(top_holder, ["percentage"], 0)
+                    # Handle percentage in different formats (0.35 vs 35)
+                    if top_holder_pct > 0:
+                        if top_holder_pct <= 1:
+                            top_holder_pct *= 100
+                        security_data["top_holder_percentage"] = top_holder_pct
+            except (TypeError, IndexError):
+                pass
         
-        # Check 1: Token must not be mintable
-        if metadata.get("mintable") or metadata.get("is_mintable", False):
-            logger.info(f"Token rejected: Token is still mintable")
-            security_data["security_issues"].append("Token is still mintable")
-            security_data["security_score"] = 0
-            security_data["risk_level"] = 5  # High risk
-            security_data["security_verification_status"] = "rejected"
-            return False, "token_is_mintable", security_data
+        # Check if token is mintable (critical security check)
+        is_mintable = get_safe_nested_value(security_info, "is_mintable", True)
+        security_data["is_mintable"] = is_mintable
+        if is_mintable:
+            security_data["issues"].append("Token is mintable")
+        
+        # Check top holder concentration (critical security check)
+        if security_data["top_holder_percentage"] >= 35:
+            security_data["issues"].append("Top holder owns >= 35%")
+        
+        # Check if token is frozen (critical security check)
+        is_frozen = get_safe_nested_value(security_info, "is_frozen", False)
+        security_data["is_frozen"] = is_frozen
+        if is_frozen:
+            security_data["issues"].append("Token is frozen")
+        
+        # Check liquidity lock (critical security check)
+        has_liq_lock = get_safe_nested_value(security_info, "has_liquidity_lock", False)
+        security_data["has_liquidity_lock"] = has_liq_lock
+        if not has_liq_lock:
+            security_data["issues"].append("No liquidity lock")
+        
+        # Calculate security score
+        security_score = 100
+        
+        # Most critical factors
+        if is_mintable:
+            security_score -= 50
+        
+        if security_data["top_holder_percentage"] >= 35:
+            security_score -= 40
+        
+        if is_frozen:
+            security_score -= 30
             
-        # Check 2: Token must not be frozen
-        if metadata.get("frozen") or metadata.get("is_frozen"):
-            logger.info(f"Token rejected: Token is frozen")
-            security_data["security_issues"].append("Token is frozen")
-            security_data["security_score"] = 0
-            security_data["risk_level"] = 5  # High risk
-            security_data["security_verification_status"] = "rejected"
-            return False, "token_is_frozen", security_data
+        if not has_liq_lock:
+            security_score -= 25
         
-        # Check 3: Top holder must have less than 35%
-        # Safely check if holders is a non-empty sequence
-        has_holders = False
-        if holders:
-            if isinstance(holders, (list, tuple)) and holders:
-                has_holders = True
-            elif isinstance(holders, dict) and holders.get("data"):
-                has_holders = True
+        # Cap security score at 0
+        security_score = max(0, security_score)
+        security_data["security_score"] = security_score
         
-        if has_holders:
-            # Get top holder percentage from various API formats
-            top_holder_percentage_raw = 0
-            if isinstance(holders, (list, tuple)) and holders and isinstance(holders[0], dict):
-                top_holder_percentage_raw = holders[0].get("percentage", 0) or holders[0].get("share", 0) or 0
-            elif isinstance(holders, dict):
-                # Handle different API response formats
-                holders_list = holders.get("data", [])
-                if holders_list and isinstance(holders_list, (list, tuple)) and holders_list:
-                    top_holder_percentage_raw = holders_list[0].get("percentage", 0) or holders_list[0].get("share", 0) or 0
-            
-            # Log the raw value for debugging
-            logger.debug(f"Raw top holder percentage from API: {top_holder_percentage_raw} (type: {type(top_holder_percentage_raw).__name__})")
-            
-            # Safely convert to float using utility function
-            top_holder_percentage = safe_float(top_holder_percentage_raw)
-            logger.debug(f"Converted top holder percentage: {top_holder_percentage}")
-                    
-            security_data["top_holder_percentage"] = top_holder_percentage
-            
-            # If top holder has more than 35%, flag as potentially insecure
-            if top_holder_percentage > 35:
-                logger.info(f"Token rejected: High holder concentration ({top_holder_percentage:.2f}%)")
-                security_data["security_issues"].append("High holder concentration")
-                security_data["security_score"] = 0
-                security_data["risk_level"] = 5  # High risk
-                security_data["security_verification_status"] = "rejected"
-                return False, "high_holder_concentration", security_data
+        # Determine risk level based on security score
+        if security_score >= 80:
+            security_data["risk_level"] = 1  # Very low risk
+        elif security_score >= 60:
+            security_data["risk_level"] = 2  # Low risk
+        elif security_score >= 40:
+            security_data["risk_level"] = 3  # Medium risk
+        elif security_score >= 20:
+            security_data["risk_level"] = 4  # High risk
+        else:
+            security_data["risk_level"] = 5  # Very high risk
         
-        # Check 4: Liquidity lock status
-        lock_data = metadata.get("liquidity_lock", {})
-        is_locked = lock_data.get("is_locked", False)
-        lock_expiry = lock_data.get("expiry_timestamp", 0)
-        current_time = time.time()
+        # Token passes verification only if it has no critical issues
+        security_data["passed"] = len(security_data["issues"]) == 0
         
-        # Short liquidity lock (< 1 month) is concerning
-        if not is_locked or (lock_expiry > 0 and (lock_expiry - current_time) < 2592000):  # 30 days in seconds
-            logger.info(f"Token rejected: Missing or short-term liquidity lock")
-            security_data["security_issues"].append("Missing or short-term liquidity lock")
-            security_data["security_score"] = 0  
-            security_data["risk_level"] = 5  # High risk
-            security_data["security_verification_status"] = "rejected"
-            return False, "liquidity_lock_issues", security_data
-        
-        # If we reach here, the token passed all the critical checks
-        logger.info(f"Token passed security verification: All critical checks passed")
-        return True, None, security_data
+        return security_data
         
     async def verify_token(self, token_address: str) -> Dict[str, Any]:
         """
@@ -561,36 +365,14 @@ class SecurityVerifier:
         Returns:
         - Verification results
         """
-        # Simply wrap the token address in a dict and use our main verify_tokens method
-        try:
-            token = {"address": token_address}
-            tokens = await self.verify_tokens([token])
-            if tokens and len(tokens) > 0:
-                return tokens[0]
-            else:
-                # Return a well-structured failure result if verification didn't succeed
-                return {
-                    "address": token_address,
-                    "security_score": 0,
-                    "risk_level": 5,
-                    "is_verified": False,
-                    "security_verification_status": "rejected",
-                    "security_issues": ["Failed verification"],
-                    "error": "Token failed security verification"
-                }
-        except Exception as e:
-            # Ensure we always return a valid result even if an exception occurs
-            logger.error(f"Error in verify_token for {token_address}: {str(e)}")
-            return {
-                "address": token_address,
-                "security_score": 0,
-                "risk_level": 5,
-                "is_verified": False,
-                "security_verification_status": "rejected",
-                "security_issues": ["Exception during verification"],
-                "error": f"Exception during verification: {str(e)}"
-            }
-    
+        security_info = await self._get_token_security_info(token_address)
+        result = self._evaluate_security(security_info)
+        
+        # Calculate final security score
+        self._calculate_final_score(result)
+        
+        return result
+        
     async def _verify_with_helius(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
         Verify token using Helius API
@@ -601,23 +383,69 @@ class SecurityVerifier:
         Returns:
         - Verification results or None if unavailable
         """
-        if not self.helius_client:
-            logger.warning("Helius API client not available")
+        if not self.helius_api_key:
             return None
+            
+        # Initialize session if needed
+        if not self._session:
+            if HAVE_SESSION_MANAGER:
+                self._session = await get_session()
+            else:
+                import aiohttp
+                self._session = aiohttp.ClientSession()
         
         try:
-            # Get token security data from Helius
-            verification = await self.helius_client.check_token_security(token_address)
+            # Increment counter
+            self.stats["helius_requests"] += 1
             
-            if verification and not verification.get("error"):
-                logger.info(f"Successfully verified token {token_address} with Helius")
-                return verification
-            else:
-                error = verification.get("error") if verification else "Unknown error"
-                logger.warning(f"Failed to verify token {token_address} with Helius: {error}")
-                return None
-        
+            # Make API request
+            url = f"{HELIUS_API_URL}/token-metadata"
+            params = {
+                "api-key": self.helius_api_key,
+                "include": "all",
+                "mintAccounts": [token_address]
+            }
+            
+            async with self._session.post(url, json=params) as response:
+                if response.status != 200:
+                    self.stats["helius_errors"] += 1
+                    logger.warning(f"Helius API error: {response.status} - {await response.text()}")
+                    return None
+                    
+                data = await response.json()
+                
+                if not data or not isinstance(data, list) or len(data) == 0:
+                    return None
+                    
+                token_data = data[0]
+                
+                # Extract security-relevant information
+                security_info = {
+                    "top_holders": token_data.get("topHolders", []),
+                    "holder_count": get_safe_nested_value(token_data, "holderCount", 0),
+                    "is_mintable": get_safe_nested_value(token_data, ["onChainMetadata", "metadata", "mintAuthority"], None) is not None,
+                    "is_frozen": get_safe_nested_value(token_data, ["onChainMetadata", "metadata", "freezeAuthority"], None) is not None,
+                    "has_liquidity_lock": False  # Helius doesn't directly provide this
+                }
+                
+                # Try to detect liquidity lock from top holders
+                # If the top holder is a known locker program, consider locked
+                if len(security_info.get("top_holders", [])) > 0:
+                    top_holder = security_info["top_holders"][0]
+                    if isinstance(top_holder, dict):
+                        top_holder_address = top_holder.get("address", "")
+                        if top_holder_address:
+                            known_locker_addresses = [
+                                "LocktDzaV1W2Bm9DeZeiyz4J9zs4fRqNiYqQyracRXw",
+                                "LQuKAz3FcJN3Xgj5K4MoKzrUfN7MtYP7spPpHsNxJfV",
+                                "UniRGenLM1XI7jHnfdVKyjnPVLZvS1sYvcLySWZK9ge"
+                            ]
+                            security_info["has_liquidity_lock"] = top_holder_address in known_locker_addresses
+                
+                return security_info
+                
         except Exception as e:
+            self.stats["helius_errors"] += 1
             logger.error(f"Error verifying token with Helius: {str(e)}")
             return None
     
@@ -631,23 +459,102 @@ class SecurityVerifier:
         Returns:
         - Verification results or None if unavailable
         """
-        if not self.solscan_client:
-            logger.warning("Solscan client not available")
+        if not self.solscan_api_key:
             return None
-        
-        try:
-            # Get token verification from enhanced Solscan client with fallbacks
-            verification = await self.solscan_client.verify_token(token_address)
             
-            if verification and not verification.get("error"):
-                logger.info(f"Successfully verified token {token_address} with Solscan")
-                return verification
+        # Initialize session if needed
+        if not self._session:
+            if HAVE_SESSION_MANAGER:
+                self._session = await get_session()
             else:
-                error = verification.get("error") if verification else "Unknown error"
-                logger.warning(f"Failed to verify token {token_address} with Solscan: {error}")
-                return None
-        
+                import aiohttp
+                self._session = aiohttp.ClientSession()
+                
+        try:
+            # Increment counter
+            self.stats["solscan_requests"] += 1
+            
+            # Make API request
+            url = f"{SOLSCAN_API_URL}/token/meta"
+            headers = {
+                "accept": "application/json",
+                "token": self.solscan_api_key
+            }
+            params = {
+                "tokenAddress": token_address
+            }
+            
+            async with self._session.get(url, headers=headers, params=params) as response:
+                if response.status != 200:
+                    self.stats["solscan_errors"] += 1
+                    logger.warning(f"Solscan API error: {response.status} - {await response.text()}")
+                    return None
+                    
+                token_data = await response.json()
+                
+                # Make a second request to get holder data
+                holder_data = None
+                try:
+                    holder_url = f"{SOLSCAN_API_URL}/token/holders"
+                    async with self._session.get(holder_url, headers=headers, params=params) as holder_response:
+                        if holder_response.status == 200:
+                            holder_data = await holder_response.json()
+                except Exception as e:
+                    logger.error(f"Error fetching holder data from Solscan: {str(e)}")
+                
+                # Extract security-relevant information
+                security_info = {
+                    "top_holders": [],
+                    "holder_count": get_safe_nested_value(token_data, "holder", 0),
+                    "is_mintable": get_safe_nested_value(token_data, "mintable", True),
+                    "is_frozen": get_safe_nested_value(token_data, "freezeAuthority", None) is not None,
+                    "has_liquidity_lock": False  # Need to determine from holder data
+                }
+                
+                # Process holder data if available
+                if holder_data and isinstance(holder_data, list) and len(holder_data) > 0:
+                    # Update holder count
+                    security_info["holder_count"] = len(holder_data)
+                    
+                    # Format top holders
+                    top_holders = []
+                    total_supply = get_safe_nested_value(token_data, "supply", 0)
+                    
+                    for holder in holder_data[:5]:  # Top 5 holders
+                        amount = get_safe_nested_value(holder, "amount", 0)
+                        owner = get_safe_nested_value(holder, "owner", "")
+                        
+                        # Calculate percentage
+                        percentage = 0
+                        if total_supply > 0 and amount > 0:
+                            percentage = (amount / total_supply) * 100
+                            
+                        top_holders.append({
+                            "address": owner,
+                            "amount": amount,
+                            "percentage": percentage
+                        })
+                    
+                    security_info["top_holders"] = top_holders
+                    
+                    # Check for liquidity lock
+                    if len(top_holders) > 0:
+                        for holder in top_holders:
+                            address = holder.get("address", "")
+                            if address:
+                                known_locker_addresses = [
+                                    "LocktDzaV1W2Bm9DeZeiyz4J9zs4fRqNiYqQyracRXw",
+                                    "LQuKAz3FcJN3Xgj5K4MoKzrUfN7MtYP7spPpHsNxJfV",
+                                    "UniRGenLM1XI7jHnfdVKyjnPVLZvS1sYvcLySWZK9ge"
+                                ]
+                                if address in known_locker_addresses:
+                                    security_info["has_liquidity_lock"] = True
+                                    break
+                
+                return security_info
+                
         except Exception as e:
+            self.stats["solscan_errors"] += 1
             logger.error(f"Error verifying token with Solscan: {str(e)}")
             return None
     
@@ -658,40 +565,10 @@ class SecurityVerifier:
         Parameters:
         - result: Verification result to update
         """
-        # Base score from verification status
-        if result["is_verified"]:
-            result["security_score"] += 40
-            
-        # Adjust based on collected data and warnings
-        warnings_count = len(result["warnings"])
-        if warnings_count > 5:
-            result["security_score"] = max(10, result["security_score"] - 30)
-        elif warnings_count > 3:
-            result["security_score"] = max(20, result["security_score"] - 20)
-        elif warnings_count > 1:
-            result["security_score"] = max(30, result["security_score"] - 10)
-        
-        # Adjust for data source reliability
-        if len(result["data_sources"]) >= 2:
-            result["security_score"] += 10
-        
-        # Set risk level based on security score
-        if result["security_score"] >= 80:
-            result["risk_level"] = 1  # Very low risk
-        elif result["security_score"] >= 60:
-            result["risk_level"] = 2  # Low risk
-        elif result["security_score"] >= 40:
-            result["risk_level"] = 3  # Medium risk
-        elif result["security_score"] >= 20:
-            result["risk_level"] = 4  # High risk
-        else:
-            result["risk_level"] = 5  # Very high risk
-        
         # Cap security score at 100
         result["security_score"] = min(100, result["security_score"])
 
 
-# Make this a standalone function to fix import issues
 async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
     """
     Verify a batch of tokens for security risks
@@ -707,47 +584,68 @@ async def verify_batch_tokens(token_addresses: List[str]) -> Dict[str, Dict[str,
     verifier = SecurityVerifier()
     results = {}
     
-    for address in token_addresses:
-        try:
-            # Verify each token individually
-            token_result = await verifier.verify_token(address)
+    # Process tokens in batches to avoid overwhelming APIs
+    batch_size = 5
+    for i in range(0, len(token_addresses), batch_size):
+        batch = token_addresses[i:i+batch_size]
+        logger.info(f"Processing batch {i//batch_size + 1}: {len(batch)} tokens")
+        
+        # Process batch in parallel
+        tasks = []
+        for token_address in batch:
+            tasks.append(verifier.verify_token(token_address))
             
-            # Determine if passed based on security score
-            security_score = token_result.get("security_score", 0)
-            passed = security_score >= 70  # Pass threshold is 70
+        batch_results = await asyncio.gather(*tasks, return_exceptions=True)
+        
+        # Handle results
+        for j, result in enumerate(batch_results):
+            token_address = batch[j]
             
-            # Store the result in expected format
-            results[address] = {
-                "passed": passed,
-                "security_score": security_score,
-                "details": token_result
-            }
-        except Exception as e:
-            logger.warning(f"Error verifying token {address}: {e}")
-            results[address] = {"passed": False, "security_score": 0, "error": str(e)}
+            if isinstance(result, Exception):
+                logger.error(f"Error verifying token {token_address}: {str(result)}")
+                results[token_address] = {
+                    "passed": False,
+                    "score": 0,
+                    "risk_level": 5,
+                    "issues": ["Verification error"],
+                    "error": str(result)
+                }
+            else:
+                results[token_address] = result
     
-    logger.info(f"Completed batch security verification for {len(token_addresses)} tokens")
+    # Log verification stats
+    passed = sum(1 for r in results.values() if r.get("passed", False))
+    logger.info(f"Batch verification completed: {passed}/{len(token_addresses)} passed")
+    
     return results
+
+
+async def verify_token_security(token_address: str) -> Dict[str, Any]:
+    """Legacy function for backward compatibility"""
+    verifier = SecurityVerifier()
+    return await verifier.verify_token(token_address)
 
 
 async def test_security_verification():
     """Test the security verification"""
-    # Test with a known token (Example: Wrapped SOL)
-    token_address = "So11111111111111111111111111111111111111112"
+    test_tokens = [
+        "So11111111111111111111111111111111111111112",  # Wrapped SOL
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+        "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"  # BONK
+    ]
     
-    verifier = SecurityVerifier()
-    result = await verifier.verify_token(token_address)
+    results = await verify_batch_tokens(test_tokens)
     
-    print(f"Security Verification Results:")
-    print(f"Address: {result['address']}")
-    print(f"Security Score: {result['security_score']}/100")
-    print(f"Risk Level: {result['risk_level']}/5")
-    print(f"Verified: {result['is_verified']}")
-    print(f"Warnings: {', '.join(result['warnings']) if result['warnings'] else 'None'}")
-    print(f"Data Sources: {', '.join(result['data_sources'])}")
-
-
-
+    for address, result in results.items():
+        print(f"Token: {address}")
+        print(f"  Passed: {result.get('passed', False)}")
+        print(f"  Security Score: {result.get('security_score', 0)}")
+        print(f"  Risk Level: {result.get('risk_level', 5)}")
+        if not result.get('passed', False):
+            print(f"  Issues: {', '.join(result.get('issues', ['Unknown']))}")
+        print()
+    
+    return results
 
 
 if __name__ == "__main__":
