@@ -51,7 +51,10 @@ CIRCUIT_BREAKER_RESET_TIMEOUT = 300  # 5 minutes in seconds
 PRIMARY_API_URL = "https://api.solscan.io"
 ALTERNATIVE_API_URLS = [
     "https://public-api.solscan.io",
-    "https://solscan.io/api"
+    "https://solscan.io/api",
+    "https://api.solscan.io/v1",
+    "https://pro-api.solscan.io",
+    "https://pro-api.solscan.io/v1"
 ]
 
 # Ensure cache directory exists
@@ -81,8 +84,20 @@ class AdaptiveSolScanClient:
             "token_txs": "/token/txs",
             "account_tokens": "/account/tokens"
         }
+        # Use a variety of user agents to bypass Cloudflare
+        self.user_agents = [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Safari/605.1.15",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/113.0",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
+            "Mozilla/5.0 (iPad; CPU OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36 Edg/112.0.1722.48",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36"
+        ]
+        
         self.headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
+            "User-Agent": random.choice(self.user_agents),
             "Accept": "application/json, text/plain, */*",
             "Accept-Language": "en-US,en;q=0.9",
             "Origin": "https://solscan.io",
@@ -231,7 +246,11 @@ class AdaptiveSolScanClient:
         
         while retry_count < max_retries:
             try:
-                logger.debug(f"Making {method} request to {url}")
+                # Rotate user agent for each request attempt to bypass Cloudflare
+                self.headers["User-Agent"] = random.choice(self.user_agents)
+                self.session.headers.update(self.headers)
+                
+                logger.debug(f"Making {method} request to {url} with User-Agent: {self.headers['User-Agent']}")
                 
                 # Different handling for GET vs POST
                 if method.upper() == "GET":
@@ -275,6 +294,9 @@ class AdaptiveSolScanClient:
                             await asyncio.sleep(delay)
                             continue
                 else:  # POST
+                    # For POST requests, also add additional headers to mimic browser behavior
+                    self.headers["Content-Type"] = "application/json"
+                    self.session.headers.update(self.headers)
                     async with self.session.post(url, json=params, timeout=10) as response:
                         # Similar logic for POST requests
                         if response.status == 403 or response.status == 503:
