@@ -44,11 +44,11 @@ os.makedirs(os.path.dirname(ENDPOINT_FILE), exist_ok=True)
 ENDPOINT_PATTERNS = {
     "birdeye": {
         "token_price": [
-            "https://public-api.birdeye.so/public/price?address={token_address}",
-            "https://api.birdeye.so/v1/price?address={token_address}",
-            "https://api.birdeye.so/v2/price?address={token_address}",
-            "https://public-api.birdeye.so/price/v1?address={token_address}",
-            "https://public-api.birdeye.so/price/v2?address={token_address}"
+            "https://public-api.birdeye.so/public/tokenPrice?address={token_address}",
+            "https://api.birdeye.so/v1/token/price?address={token_address}",
+            "https://api.birdeye.so/v2/token/price?address={token_address}",
+            "https://public-api.birdeye.so/v1/public/token/price?address={token_address}",
+            "https://public-api.birdeye.so/v2/public/token/price?address={token_address}"
         ],
         "token_list": [
             "https://public-api.birdeye.so/public/tokenlist",
@@ -134,10 +134,24 @@ TEST_PARAMS = {
         "query": "solana"
     },
     "solscan": {
-        "token_address": "So11111111111111111111111111111111111111112",  # SOL
+        "token_address": "So11111111111111111111111111111111111112",  # SOL
     },
     "helius": {
         "api_key": os.environ.get("HELIUS_API_KEY", "")
+    }
+}
+
+# JSON payloads for POST requests
+POST_PAYLOADS = {
+    "helius": {
+        "token_metadata": {
+            "jsonrpc": "2.0",
+            "id": "get-token-metadata",
+            "method": "getTokenAccounts",
+            "params": {
+                "wallet": "So11111111111111111111111111111111111111112"
+            }
+        }
     }
 }
 
@@ -298,7 +312,9 @@ API_HEADERS = {
     },
     "solscan": {
         "content-type": "application/json",
-        "x-api-key": os.environ.get("SOLSCAN_API_KEY", "")
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0",
+        "token": os.environ.get("SOLSCAN_API_KEY", "")
     },
     "helius": {
         "content-type": "application/json"
@@ -414,7 +430,22 @@ class ApiEndpointDiscovery:
         # Format URL with test parameters
         formatted_url = url
         for param, value in TEST_PARAMS.get(service, {}).items():
-            formatted_url = formatted_url.replace(f"{{{param}}}", value)
+            if param != "api_key" and isinstance(value, str):
+                formatted_url = formatted_url.replace(f"{{{param}}}", value)
+        
+        # Add API key to URL for Helius if needed
+        if service == "helius" and "api-key" not in formatted_url:
+            api_key = TEST_PARAMS.get("helius", {}).get("api_key", "")
+            if api_key:
+                if "?" in formatted_url:
+                    formatted_url += f"&api-key={api_key}"
+                else:
+                    formatted_url += f"?api-key={api_key}"
+        
+        # Get payload for POST requests
+        json_data = {}
+        if method == "POST" and service in POST_PAYLOADS and endpoint_type in POST_PAYLOADS[service]:
+            json_data = POST_PAYLOADS[service][endpoint_type]
         
         # Get validation function
         validation_fn = VALIDATION_FUNCTIONS.get(service, {}).get(endpoint_type)
@@ -436,7 +467,7 @@ class ApiEndpointDiscovery:
                     
                     return validation_fn(data), response_time
             elif method == "POST":
-                async with self.session.post(formatted_url, headers=headers, json={}, timeout=10) as response:
+                async with self.session.post(formatted_url, headers=headers, json=json_data, timeout=10) as response:
                     if response.status != 200:
                         return False, 0
                     
