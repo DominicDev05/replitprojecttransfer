@@ -23,6 +23,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Tuple, Set, Deque
 from collections import deque
 import traceback
+import signal_dispatcher
 
 # Import enhanced components
 from enhanced_dexscreener_api import EnhancedDexScreenerClient
@@ -551,6 +552,7 @@ class PerfectHybridPipeline:
             return
         
         # Generate signals for each token
+        signals_sent = 0
         for token in tokens_to_process:
             try:
                 # Generate signal
@@ -560,6 +562,32 @@ class PerfectHybridPipeline:
                 if signal:
                     self.signals_queue.append(signal)
                     logger.info(f"Generated signal for {token.get('symbol')}")
+                    
+                    # Send signal to Telegram via dispatcher
+                    try:
+                        # Format signal for channel
+                        channel_signal = {
+                            "symbol": token.get("symbol"),
+                            "name": token.get("name"),
+                            "address": token.get("address"),
+                            "price": token.get("price", 0),
+                            "market_cap": token.get("market_cap", 0),
+                            "liquidity": token.get("liquidity", 0),
+                            "volume_24h": token.get("volume_24h", 0),
+                            "age_hours": token.get("age_hours", 0),
+                            "confidence": signal.get("confidence", 70),
+                            "bullish_factors": token.get("bullish_factors", []),
+                            "risk_level": token.get("risk_level", 3),
+                            "signal_type": "BUY",
+                            "created_at": datetime.now().isoformat()
+                        }
+                        
+                        # Queue signal for sending
+                        await signal_dispatcher.queue_signal(channel_signal)
+                        signals_sent += 1
+                        logger.info(f"Queued signal for {token.get('symbol')} for sending to Telegram")
+                    except Exception as e:
+                        logger.error(f"Error queuing signal for Telegram: {e}")
                 
                 # Add to processed addresses
                 self.processed_addresses.add(token.get("address"))
@@ -572,7 +600,15 @@ class PerfectHybridPipeline:
         # Save signals
         self._save_signals()
         
-        logger.info(f"Generated {len(tokens_to_process)} signals")
+        # Process queued signals
+        try:
+            sent_count = await signal_dispatcher.process_pending_signals()
+            if sent_count > 0:
+                logger.info(f"Sent {sent_count} signals to Telegram")
+        except Exception as e:
+            logger.error(f"Error processing pending signals: {e}")
+        
+        logger.info(f"Generated {len(tokens_to_process)} signals, queued {signals_sent} for Telegram")
     
     def _generate_signal(self, token: Dict[str, Any]) -> Dict[str, Any]:
         """Generate a buy signal for a token"""
