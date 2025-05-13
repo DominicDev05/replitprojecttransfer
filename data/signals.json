@@ -1,18 +1,18 @@
 {
-  "timestamp": 1747155952,
+  "timestamp": 1747156027,
   "signals": [
     {
       "type": "buy",
       "token": "Dazhuang",
       "name": "Viral Chinese Monkey",
       "address": "EmoNk76Psbz4k1DpePgyFmZX3Wkv3RDfo8tGX9cbonk",
-      "price": "0.0003821",
-      "market_cap": 382172.0,
-      "liquidity": 89646.55,
+      "price": "0.0003800",
+      "market_cap": 380047.0,
+      "liquidity": 89386.7,
       "confidence": 88.0,
-      "age_hours": 10.041684444444444,
+      "age_hours": 10.062693055555556,
       "memecoin_probability": 0.4,
-      "timestamp": "2025-05-13T17:05:52.124922"
+      "timestamp": "2025-05-13T17:07:07.736882"
     }
   ]
 }
