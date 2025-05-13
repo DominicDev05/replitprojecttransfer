@@ -118,7 +118,7 @@ class FastDiscovery:
         
         try:
             # Make request with browser-like headers
-            async with session.get(url, headers=self.get_browser_headers(), timeout=20) as response:
+            async with session.get(url, headers=self.get_browser_headers()) as response:
                 if response.status != 200:
                     logger.warning(f"DexScreener API error {response.status}: {await response.text()}")
                     return []

@@ -1,0 +1,17 @@
+{
+  "timestamp": 1747136352.404078,
+  "discovery_date": "2025-05-13 11:39:12",
+  "keywords": {
+    "sol": 1,
+    "wif": 10,
+    "meme": 23,
+    "doge": 5,
+    "pepe": 4,
+    "bonk": 28
+  },
+  "tokens": {
+    "discovered": 35,
+    "filtered": 1,
+    "verified": 1
+  }
+}

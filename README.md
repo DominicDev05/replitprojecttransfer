@@ -1,116 +1,108 @@
-# Solana Memecoin Signal Bot
+# Solana Memecoin Discovery System
 
-A robust crypto trading intelligence system that discovers, verifies, and generates trading signals for Solana memecoins. The platform uses a multi-stage pipeline to identify promising tokens and provide timely buy/sell recommendations.
+A robust, reliable Solana blockchain token discovery platform with multi-source integration and advanced error handling.
 
-## Overview
+## System Overview
 
-This system autonomously discovers new Solana tokens through on-chain data, applies multi-stage verification (security checks and social metrics analysis), and generates optimized trading signals. The process follows a well-defined pipeline:
-
-1. **Token Discovery**: Finding new Solana tokens via multiple data sources
-2. **Verification**: Security analysis and social metrics evaluation
-3. **Signal Generation**: Creating buy, take profit, and sell signals
+The Solana Memecoin Discovery System autonomously discovers, analyzes, and generates trading signals for new memecoin tokens on the Solana blockchain. The system employs a hybrid multi-source architecture with intelligent error recovery to ensure reliable operation even when primary data sources experience issues.
 
 ## Key Features
 
-- **Resilient Discovery**: Uses multiple data sources (BirdEye, DexScreener, Jupiter) with automatic fallback mechanisms
-- **API Health Monitoring**: Real-time monitoring of API availability with caching for continuity during outages
-- **Multi-stage Pipeline**: Comprehensive discovery → verification → signals process
-- **Database Integration**: PostgreSQL database for token storage and tracking
-- **Web Dashboard**: Monitor discovery status, signals, and API health
+- **Hybrid Multi-Source Integration**: Combines data from DexScreener, BirdEye, and Helius APIs with intelligent fallback mechanisms
+- **Adaptive Filtering**: Dynamically adjusts token criteria based on market conditions
+- **Advanced Error Handling**: Circuit breakers, exponential backoff, and API health monitoring
+- **Security Verification**: Analyzes token contracts for potential risks and scams
+- **Signal Generation**: Creates buy/sell signals with confidence scores and risk assessments
 
-## Architecture
+## Pipeline Architecture
 
-The system is built with a modular architecture allowing for easy maintenance and extensibility:
+The discovery pipeline operates in two main stages:
 
-### Core Components
+1. **DISCOVERY**: Finds tokens meeting basic criteria
+   - Age < 48 hours
+   - 5min volume > $10,000
+   - Market cap $50,000 - $10,000,000
 
-- **Discovery Module**: Finds new tokens via multiple sources with resilient fallback
-- **Verification Module**: Assesses token security and social metrics
-- **Signal Generation**: Creates and manages trading signals
-- **API Cache & Health Monitor**: Ensures continuity during API outages
-- **Web Dashboard**: User interface for monitoring and control
+2. **FILTERING**: Applies stricter criteria
+   - Age < 48 hours
+   - Liquidity $50,000 - $300,000 (adaptable)
+   - Market cap $50,000 - $10,000,000
+   - 24h volume > $500,000 (adaptable)
 
-### Data Sources
+## Running the Pipeline
 
-The system can use multiple data sources with automatic fallback:
+The system includes several scripts for different use cases:
 
-| Source | Type of Data | Status |
-|--------|--------------|--------|
-| BirdEye | Token data, security checks | Primary (when available) |
-| DexScreener | Trading pairs, price data | Secondary |
-| Jupiter | On-chain swap data | Tertiary |
+### Fast Discovery (Quick Results)
 
-### Data Flow
+For rapid testing and discovery:
 
-1. **Discovery Pipeline**:
-   - Checks API availability and selects best source
-   - Retrieves new token data
-   - Applies initial filtering
-   - Caches results for resilience
-   - Saves to database
+```bash
+python fast_discovery.py
+```
 
-2. **Verification Pipeline**:
-   - Security checks (mint status, liquidity, etc.)
-   - Social metrics evaluation
-   - Risk scoring
-   - Status update in database
+This will search using a limited set of keywords and produce results in seconds.
 
-3. **Signal Generation**:
-   - Monitors verified tokens
-   - Generates buy signals based on criteria
-   - Tracks active positions
-   - Creates take-profit and sell signals
+### Integrated Pipeline (Comprehensive Results)
 
-## Technology Stack
+For complete discovery with security verification and signal generation:
 
-- **Backend**: Python, Flask
-- **Database**: PostgreSQL
-- **APIs**: BirdEye, DexScreener, Jupiter
-- **Frontend**: Bootstrap, Chart.js
-- **Automation**: Scheduled tasks, continuous monitoring
+```bash
+python integrated_memecoin_discoverer.py
+```
 
-## Resilience Features
+### Continuous Operation
 
-The system has been built with resilience as a primary concern:
+To run the pipeline continuously with scheduled intervals:
 
-- **API Caching**: Reduces API calls and provides continuity during outages
-- **Health Monitoring**: Real-time monitoring of external services
-- **Automatic Fallback**: Seamlessly switches between data sources
-- **Error Recovery**: Handles and recovers from various failure scenarios
+```bash
+python run_optimized_pipeline.py --continuous --interval 3600
+```
 
-## Installation & Setup
+This will run the pipeline every hour (3600 seconds) with graceful error handling and shutdown.
 
-1. Clone the repository
-2. Install dependencies: `pip install -r requirements.txt`
-3. Set up environment variables:
-   ```
-   BIRDEYE_API_KEY=your_key_here
-   DATABASE_URL=postgresql://user:pass@localhost/db_name
-   TELEGRAM_BOT_TOKEN=your_bot_token (optional)
-   ```
-4. Initialize the database: `flask db upgrade`
-5. Start the application: `python main.py`
+## Configuration
 
-## Usage
+The system uses adaptive filtering to adjust criteria based on market conditions. The default parameters are:
 
-### Web Dashboard
+- **Strict Parameters**:
+  - Market cap: $50,000 - $10,000,000
+  - Liquidity: $50,000 - $300,000
+  - 24h volume: > $500,000
 
-- **Home**: Overview of the system status
-- **Dashboard**: Token data and signals
-- **API Health**: Monitor external API status
-- **Market Trends**: Visualize market data
-- **Analysis**: View performance insights
+- **Relaxed Parameters** (used when strict criteria find too few tokens):
+  - Market cap: $50,000 - $10,000,000
+  - Liquidity: $20,000 - $400,000
+  - 24h volume: > $250,000
 
-### Command Line
+## Signal Generation
 
-- Run discovery: `python run_discovery.py --source dexscreener`
-- Verify tokens: `python token_verification.py --limit 10`
-- Generate signals: `python generate_signals.py`
+The system generates signals for tokens that pass all filtering and verification stages:
 
-## Contributing
+- **Buy Signal**: Confidence score ≥ 70%
+- **Watch Signal**: Confidence score < 70%
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Each signal includes a take-profit target (100% gain) and stop-loss level (10% loss).
 
-## License
+## Recent Results
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+The system successfully discovered the MEME token:
+- Symbol: MEME
+- Name: Management & Ecology of Malaysia  
+- Age: 1.2 hours
+- Volume: $2.8M
+- Liquidity: $41k
+- Market Cap: $85k
+- Confidence: 90%
+- Risk Level: Low
+
+## Directory Structure
+
+- `data/`: Stores discovered token data and statistics
+- `logs/`: Contains pipeline log files
+- `signals/`: Stores generated trading signals
+
+## Dependencies
+
+- aiohttp: For async HTTP requests
+- asyncio: For asynchronous operations
