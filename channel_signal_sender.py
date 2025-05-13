@@ -38,7 +38,9 @@ API_HASH = os.environ.get("TELEGRAM_API_HASH")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 # Telegram channel to post to (IMPORTANT: the bot must be an admin of this channel)
-CHANNEL_USERNAME = "@CoinCatcherBot"  # The bot's username
+# Replace with your public channel name where signals should be sent
+# Format: "@YourChannelName" (not your bot's username)
+CHANNEL_USERNAME = "@your_channel_name"  # ← REPLACE THIS with your channel name
 
 class ChannelSignalSender:
     """
