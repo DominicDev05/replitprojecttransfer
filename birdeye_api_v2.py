@@ -462,7 +462,24 @@ class BirdEyeClientV2:
                     # Update endpoint health with saved data
                     for endpoint, status in health_data.items():
                         if endpoint in self.endpoint_health:
+                            # Required fields that must be present
+                            required_fields = {
+                                "healthy": True,
+                                "last_checked": 0,
+                                "failures": 0,
+                                "last_status_code": None,
+                                "error_streak": 0,
+                                "response_times": []
+                            }
+                            
+                            # First update with saved data
                             self.endpoint_health[endpoint] = status
+                            
+                            # Then ensure all required fields exist
+                            for field, default_value in required_fields.items():
+                                if field not in self.endpoint_health[endpoint]:
+                                    self.endpoint_health[endpoint][field] = default_value
+                                    logger.warning(f"Added missing field '{field}' to endpoint {endpoint}")
                     
                     # Select the best endpoint based on loaded health data
                     self._select_best_endpoint()
