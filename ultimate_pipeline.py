@@ -593,61 +593,119 @@ class UltimatePipeline:
         """Discover new tokens from various sources"""
         discovered_tokens = []
         
-        # Check API health status to determine which APIs to use
-        birdeye_healthy = self.api_health_monitor.get_health_status("birdeye") != "down"
-        dexscreener_healthy = self.api_health_monitor.get_health_status("dexscreener") != "down"
-        
-        # Get active keywords from keyword generator
-        keywords = self.keyword_generator.get_active_keywords()
-        
-        # If no keywords are available, generate some
-        if not keywords:
-            for _ in range(5):  # Generate at least 5 keywords
-                keyword = self.keyword_generator.generate_new_keyword()
-                if keyword:
-                    logger.info(f"Generated initial keyword: {keyword}")
-                    self.stats["keywords_generated"] += 1
-            keywords = self.keyword_generator.get_active_keywords()
-        
-        logger.info(f"Using {len(keywords)} active keywords for discovery")
-        
-        # Discover tokens from DexScreener with keywords
-        if dexscreener_healthy:
-            try:
-                logger.info("Discovering tokens from DexScreener")
-                dex_tokens = await self.dex_discovery.find_new_tokens(
-                    self.max_token_age_hours, 
-                    keywords=keywords
-                )
-                logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
-                discovered_tokens.extend(dex_tokens)
-            except Exception as e:
-                logger.error(f"Error discovering tokens from DexScreener: {e}")
-        
-        # Discover tokens from BirdEye with keywords
-        if birdeye_healthy:
-            try:
-                logger.info("Discovering tokens from BirdEye")
-                birdeye_tokens = await self.birdeye_client.find_new_tokens(
-                    self.max_token_age_hours,
-                    keywords=keywords
-                )
-                logger.info(f"Found {len(birdeye_tokens)} tokens from BirdEye")
-                discovered_tokens.extend(birdeye_tokens)
-            except Exception as e:
-                logger.error(f"Error discovering tokens from BirdEye: {e}")
-        
-        # Discover tokens from Jupiter with keywords
         try:
-            logger.info("Discovering tokens from Jupiter")
-            jupiter_tokens = await self.jupiter_processor.get_new_tokens(
-                self.max_token_age_hours,
-                keywords=keywords
-            )
-            logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
-            discovered_tokens.extend(jupiter_tokens)
+            # Get active keywords from keyword generator
+            keywords = self.keyword_generator.get_active_keywords()
+            
+            # If no keywords are available, generate some
+            if not keywords:
+                for _ in range(5):  # Generate at least 5 keywords
+                    keyword = self.keyword_generator.generate_new_keyword()
+                    if keyword:
+                        logger.info(f"Generated initial keyword: {keyword}")
+                        self.stats["keywords_generated"] += 1
+                keywords = self.keyword_generator.get_active_keywords()
+            
+            logger.info(f"Using {len(keywords)} active keywords for discovery")
+            
+            # ----------- APPROACH 1: Use API Fallback Manager -------------
+            try:
+                # Import here to avoid circular imports
+                from api_fallback_manager import fallback_manager
+                await fallback_manager.ensure_session()
+                
+                # Use the fallback manager to find tokens with automatic failover
+                tokens = await fallback_manager.find_new_tokens(
+                    max_age_hours=self.max_token_age_hours,
+                    keywords=keywords
+                )
+                
+                if tokens:
+                    logger.info(f"Found {len(tokens)} tokens using API Fallback Manager")
+                    discovered_tokens.extend(tokens)
+                    return discovered_tokens
+                else:
+                    logger.warning("API Fallback Manager found no tokens, falling back to direct API calls")
+            except ImportError:
+                logger.warning("API Fallback Manager not available, using direct API calls")
+            except Exception as e:
+                logger.error(f"Error using API Fallback Manager: {str(e)}")
+            
+            # ----------- APPROACH 2: Fallback to Direct API Calls -------------
+            # Check API health status to determine which APIs to use
+            birdeye_healthy = self.api_health_monitor.get_health_status("birdeye") != "down"
+            dexscreener_healthy = self.api_health_monitor.get_health_status("dexscreener") != "down"
+            jupiter_healthy = self.api_health_monitor.get_health_status("jupiter") != "down"
+            
+            # Discover tokens from DexScreener with keywords
+            if dexscreener_healthy:
+                try:
+                    logger.info("Discovering tokens from DexScreener")
+                    dex_tokens = await self.dex_discovery.find_new_tokens(
+                        self.max_token_age_hours, 
+                        keywords=keywords
+                    )
+                    logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
+                    discovered_tokens.extend(dex_tokens)
+                except Exception as e:
+                    logger.error(f"Error discovering tokens from DexScreener: {e}")
+            
+            # Discover tokens from BirdEye with keywords
+            if birdeye_healthy:
+                try:
+                    logger.info("Discovering tokens from BirdEye")
+                    birdeye_tokens = await self.birdeye_client.find_new_tokens(
+                        self.max_token_age_hours,
+                        keywords=keywords
+                    )
+                    logger.info(f"Found {len(birdeye_tokens)} tokens from BirdEye")
+                    discovered_tokens.extend(birdeye_tokens)
+                except Exception as e:
+                    logger.error(f"Error discovering tokens from BirdEye: {e}")
+            
+            # Discover tokens from Jupiter with keywords
+            if jupiter_healthy:
+                try:
+                    logger.info("Discovering tokens from Jupiter")
+                    jupiter_tokens = await self.jupiter_processor.get_new_tokens(
+                        self.max_token_age_hours,
+                        keywords=keywords
+                    )
+                    logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
+                    discovered_tokens.extend(jupiter_tokens)
+                except Exception as e:
+                    logger.error(f"Error discovering tokens from Jupiter: {e}")
+            
+            # Fallback to alternative sources if no tokens found
+            if not discovered_tokens:
+                try:
+                    from alt_data_sources import alt_sources
+                    await alt_sources.ensure_session()
+                    
+                    logger.info("Falling back to alternative data sources")
+                    alt_tokens = await alt_sources.get_tokens_from_helius()
+                    
+                    # Filter by keywords if available
+                    if keywords and alt_tokens:
+                        lower_keywords = [k.lower() for k in keywords]
+                        alt_tokens = [
+                            t for t in alt_tokens
+                            if any(kw in t.get("name", "").lower() or kw in t.get("symbol", "").lower() for kw in lower_keywords)
+                        ]
+                    
+                    if alt_tokens:
+                        logger.info(f"Found {len(alt_tokens)} tokens from alternative sources")
+                        discovered_tokens.extend(alt_tokens)
+                except Exception as e:
+                    logger.error(f"Error discovering tokens from alternative sources: {e}")
         except Exception as e:
-            logger.error(f"Error discovering tokens from Jupiter: {e}")
+            logger.error(f"Unexpected error in token discovery: {e}")
+            
+        # Update token discovery stats
+        self.stats["last_discovery_count"] = len(discovered_tokens)
+        self.stats["total_tokens_discovered"] += len(discovered_tokens)
+        if len(discovered_tokens) > 0:
+            self.stats["last_successful_discovery"] = time.time()
         
         # Filter out duplicates
         unique_tokens = {}
@@ -852,7 +910,24 @@ class UltimatePipeline:
         
         # Get token price
         try:
-            # Try BirdEye first
+            # First try the API Fallback Manager for resilient price fetching
+            try:
+                from api_fallback_manager import fallback_manager
+                await fallback_manager.ensure_session()
+                
+                price = await fallback_manager.get_token_price(token_address)
+                if price is not None and price > 0:
+                    # Update token price from fallback manager
+                    self.token_registry.update_token_price(token_address, price)
+                    return
+                else:
+                    logger.warning(f"Fallback manager returned invalid price for {token_address}, trying direct APIs")
+            except ImportError:
+                logger.debug("API Fallback Manager not available, using direct API calls")
+            except Exception as e:
+                logger.warning(f"Error using Fallback Manager for price update: {str(e)}")
+            
+            # Fallback 1: Try BirdEye API directly
             price = await self.birdeye_client.get_token_price(token_address)
             if price:
                 price_value = price.get("price", 0)
@@ -861,14 +936,32 @@ class UltimatePipeline:
                     self.token_registry.update_token_price(token_address, price_value)
                     return
             
-            # Try Jupiter as fallback
+            # Fallback 2: Try Jupiter API directly
             price = await self.jupiter_processor.get_token_price(token_address)
-            if price:
+            if price and price > 0:
                 # Update token price
                 self.token_registry.update_token_price(token_address, price)
+                return
+            
+            # Fallback 3: Try alternative sources
+            try:
+                from alt_data_sources import alt_sources
+                await alt_sources.ensure_session()
+                
+                price = await alt_sources.get_token_price(token_address)
+                if price and price > 0:
+                    # Update token price
+                    self.token_registry.update_token_price(token_address, price)
+                    return
+            except Exception as e:
+                logger.warning(f"Error using alternative sources for price update: {str(e)}")
+                
+            logger.warning(f"Could not get valid price for token {token_address} from any source")
         
         except Exception as e:
             logger.error(f"Error updating price for token {token_address}: {e}")
+            # Record error in stats
+            self.stats["price_update_errors"] += 1
     
     async def update_all_token_prices(self):
         """Update prices for all tokens with signals"""
