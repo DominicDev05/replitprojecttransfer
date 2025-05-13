@@ -84,11 +84,11 @@ async def run_continuous(interval_seconds=3600):
             logger.info(f"Pipeline run #{run_count} completed, waiting {interval_seconds} seconds for next run")
             
             # Wait for next run or until shutdown requested
-            shutdown_check_interval = 5  # Check for shutdown every 5 seconds
-            for _ in range(0, interval_seconds, shutdown_check_interval):
+            check_interval = 5  # Check for shutdown every 5 seconds
+            for _ in range(0, interval_seconds, check_interval):
                 if shutdown_requested:
                     break
-                await asyncio.sleep(min(shutdown_check_interval, interval_seconds))
+                await asyncio.sleep(min(check_interval, interval_seconds))
         except Exception as e:
             logger.error(f"Error in pipeline run #{run_count}: {str(e)}")
             
@@ -96,10 +96,11 @@ async def run_continuous(interval_seconds=3600):
             error_wait = min(interval_seconds, 300)  # 5 minutes or interval, whichever is shorter
             logger.info(f"Waiting {error_wait} seconds before retry after error")
             
-            for _ in range(0, error_wait, shutdown_check_interval):
+            check_interval = 5  # Same check interval as above
+            for _ in range(0, error_wait, check_interval):
                 if shutdown_requested:
                     break
-                await asyncio.sleep(min(shutdown_check_interval, error_wait))
+                await asyncio.sleep(min(check_interval, error_wait))
     
     logger.info("Graceful shutdown completed")
 
