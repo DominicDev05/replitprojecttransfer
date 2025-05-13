@@ -160,12 +160,35 @@ class GoPlusSecurityAPI:
                     security_data["error"] = error_message
                     return security_data
                 
-                result = await response.json()
+                # Get the response text first for debugging
+                response_text = await response.text()
                 
-                # Extract the token data from the response
-                token_data = result.get("result", {}).get(token_address, {})
-                if not token_data:
-                    security_data["error"] = "No data returned from GoPlus API"
+                try:
+                    result = json.loads(response_text)
+                    
+                    # Debug log the raw response
+                    logger.debug(f"Raw API response: {response_text[:200]}...")
+                    
+                    # Public API format has different structure than authenticated API
+                    # Handling both possible response formats
+                    if "result" in result and isinstance(result["result"], dict):
+                        # Authenticated API format
+                        token_data = result.get("result", {}).get(token_address, {})
+                    elif "data" in result:
+                        # Some APIs return data at the top level
+                        token_data = result.get("data", {})
+                    else:
+                        # Try top level
+                        token_data = result
+                    
+                    if not token_data or token_data == {}:
+                        security_data["error"] = f"No data returned from GoPlus API: {response_text[:100]}..."
+                        return security_data
+                
+                except Exception as e:
+                    error_msg = f"Error parsing GoPlus API response: {str(e)}, Response: {response_text[:100]}..."
+                    logger.error(error_msg)
+                    security_data["error"] = error_msg
                     return security_data
                 
                 # Store all raw details

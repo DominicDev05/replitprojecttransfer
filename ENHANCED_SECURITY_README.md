@@ -14,12 +14,8 @@ The Enhanced Security Verification System integrates GoPlus API to significantly
 
 ## Setup
 
-1. Obtain a GoPlus Auth Token from [GoPlus Labs](https://gopluslabs.io/)
-2. Add the auth token to your `.env` file:
-   ```
-   GOPLUS_AUTH_TOKEN=your_auth_token_here
-   ```
-3. Run the test script to verify your integration:
+The GoPlus integration now uses public endpoints, so no authentication token is required. The system is ready to use out of the box.
+You can run the test script to verify that integration is working:
    ```
    python test_goplus_security.py
    ```
