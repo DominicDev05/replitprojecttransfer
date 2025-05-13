@@ -1,8 +1,8 @@
 {
-  "timestamp": 1747155624,
+  "timestamp": 1747155768,
   "discoveries": {
     "total": 965,
-    "latest": 1
+    "latest": 0
   },
   "filtered": {
     "total_passed": 399,
