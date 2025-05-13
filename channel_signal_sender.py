@@ -11,11 +11,14 @@ import json
 import time
 import logging
 import asyncio
+import aiohttp
+import requests
+import io
 from datetime import datetime
-from typing import Dict, List, Any, Set
+from typing import Dict, List, Any, Set, Optional
 
 # Import Telegram API
-from telethon import TelegramClient, events
+from telethon import TelegramClient, events, Button
 from telethon.errors import SessionPasswordNeededError
 
 # Configure logging
@@ -183,6 +186,7 @@ class ChannelSignalSender:
         
         # Format the message according to the exact template shown in the image
         message = (
+            f"Coin Catcher\n"
             f"🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n\n"
             f"🪙 {signal['name']} (${signal['symbol']})\n"
             f"└`{signal['token_address']}`\n\n"
@@ -197,11 +201,75 @@ class ChannelSignalSender:
             f"• Bot Confidence: {signal['confidence']}%\n\n"
             f"🤖 Bullish Analysis:\n"
             f"{bullish_analysis}\n\n"
-            f"⚠️ Risk Level: {risk_display}\n\n"
-            f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={signal['token_address']})"
+            f"⚠️ Risk Level: {risk_display}"
         )
         
         return message
+        
+    async def get_token_logo_url(self, token_address: str, token_name: str) -> Optional[str]:
+        """
+        Try to fetch the token logo from various sources
+        
+        Args:
+            token_address: Token mint address
+            token_name: Token name for fallback search
+            
+        Returns:
+            URL to token logo or None if not found
+        """
+        # Try to fetch from BirdEye first
+        birdeye_logo_url = f"https://public-api.birdeye.so/public/tokenlist/solana/{token_address}/logo"
+        
+        try:
+            response = requests.head(birdeye_logo_url, timeout=5)
+            if response.status_code == 200:
+                return birdeye_logo_url
+        except Exception as e:
+            logger.warning(f"Failed to fetch logo from BirdEye: {str(e)}")
+        
+        # Try Jupiter API next
+        try:
+            jupiter_url = "https://token.jup.ag/all"
+            response = requests.get(jupiter_url, timeout=5)
+            if response.status_code == 200:
+                tokens = response.json()
+                for token in tokens:
+                    if token.get('address') == token_address and 'logoURI' in token:
+                        return token['logoURI']
+        except Exception as e:
+            logger.warning(f"Failed to fetch logo from Jupiter: {str(e)}")
+        
+        # Fall back to a default memecoin logo
+        return "https://cryptologos.cc/logos/shiba-inu-shib-logo.png"
+    
+    async def download_token_logo(self, url: str) -> Optional[bytes]:
+        """
+        Download the token logo image
+        
+        Args:
+            url: URL to the logo image
+            
+        Returns:
+            Binary image data or None if download failed
+        """
+        try:
+            async with aiohttp.ClientSession() as session:
+                timeout = aiohttp.ClientTimeout(total=10)
+                async with session.get(url, timeout=timeout) as response:
+                    if response.status == 200:
+                        return await response.read()
+        except Exception as e:
+            logger.warning(f"Failed to download logo: {str(e)}")
+            
+        # If download fails, try with requests as fallback
+        try:
+            response = requests.get(url, timeout=10)
+            if response.status_code == 200:
+                return response.content
+        except Exception as e:
+            logger.warning(f"Failed to download logo with fallback method: {str(e)}")
+        
+        return None
     
     async def process_signals(self, signal_file: str):
         """
@@ -247,6 +315,33 @@ class ChannelSignalSender:
                 # Send to Telegram channel
                 if self.client:
                     try:
+                        # Get token logo URL
+                        token_logo_url = await self.get_token_logo_url(signal['token_address'], signal['name'])
+                        
+                        if token_logo_url:
+                            # Download the token logo
+                            logo_data = await self.download_token_logo(token_logo_url)
+                            
+                            if logo_data:
+                                # Create button for chart
+                                from telethon import Button
+                                chart_button = Button.url(
+                                    "📈 Chart", 
+                                    f"https://birdeye.so/token/{signal['token_address']}?chain=solana"
+                                )
+                                
+                                # Send image with caption and button
+                                await self.client.send_file(
+                                    self.channel,
+                                    logo_data,
+                                    caption=message,
+                                    parse_mode='md',
+                                    buttons=chart_button
+                                )
+                                logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} with image to channel {self.channel}")
+                                continue
+                        
+                        # Fallback: Send text message if image couldn't be retrieved
                         await self.client.send_message(self.channel, message, parse_mode='md')
                         logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to channel {self.channel}")
                     except Exception as e:
