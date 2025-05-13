@@ -112,36 +112,57 @@ class ChannelSignalSender:
             Formatted Telegram message
         """
         # Signal emoji based on type
-        signal_emoji = "🚀" if signal["signal_type"] == "buy" else "👀"
+        if signal["signal_type"] == "buy":
+            signal_emoji = "🚀"
+            title = "BUY SIGNAL"
+        elif signal["signal_type"] == "sell":
+            signal_emoji = "🔴"
+            title = "SELL SIGNAL"
+        elif signal["signal_type"] == "take_profit":
+            signal_emoji = "💰"
+            title = "TAKE PROFIT"
+        else:
+            signal_emoji = "👀"
+            title = "WATCH SIGNAL"
         
+        # Format risk level with emoji
+        risk_level = signal.get("risk_level", "unknown")
+        if risk_level == "low":
+            risk_emoji = "🟢"
+        elif risk_level == "medium":
+            risk_emoji = "🟡"
+        elif risk_level == "high":
+            risk_emoji = "🔴"
+        else:
+            risk_emoji = "⚪"
+            
         # Format message
-        message = f"""
-{signal_emoji} **{signal['signal_type'].upper()} Signal: {signal['symbol']}** {signal_emoji}
+        message = f"""{signal_emoji} **{title}: {signal['symbol']}** {signal_emoji}
 
-**Token:** {signal['name']}
-**Address:** `{signal['token_address']}`
-**Current Price:** ${signal['current_price']}
-**Confidence:** {signal['confidence']}%
-**Risk Level:** {signal['risk_level']}
+🪙 **{signal['name']}** ({signal['symbol']})
+💰 **Price**: ${signal['current_price']:.8f}
+✨ **Confidence**: {signal['confidence']}%
+{risk_emoji} **Risk Level**: {risk_level.upper()}
 
-**📊 Market Data:**
+📊 **Market Data**:
+• Market Cap: ${signal['token_data']['market_cap_usd']:,.0f}
+• Liquidity: ${signal['token_data']['liquidity_usd']:,.0f} 
+• 24h Volume: ${signal['token_data']['volume_24h_usd']:,.0f}
 • Age: {signal['token_data']['age_hours']:.1f} hours
-• Volume 24h: ${signal['token_data']['volume_24h_usd']:,.2f}
-• Liquidity: ${signal['token_data']['liquidity_usd']:,.2f}
-• Market Cap: ${signal['token_data']['market_cap_usd']:,.2f}
 
-**📈 Trading Parameters:**
-• Take Profit: ${signal['take_profit_target']}
-• Stop Loss: ${signal['stop_loss']}
+📈 **Trade Parameters**:
+• Take Profit Target: ${signal['take_profit_target']:.8f}
+• Stop Loss: ${signal['stop_loss']:.8f}
 
-**🔍 Risk Factors:**
-{', '.join(signal['token_data']['risk_factors']) if signal['token_data']['risk_factors'] else 'None identified'}
+🔍 **Risk Factors**:
+{', '.join(signal['token_data']['risk_factors']) if 'risk_factors' in signal['token_data'] and signal['token_data']['risk_factors'] else 'None identified'}
 
-**🔗 Links:**
-• [DexScreener](https://dexscreener.com/solana/{signal['token_data']['pair_address']})
-• [Raydium](https://raydium.io/swap/?inputCurrency=sol&outputCurrency={signal['token_address']})
+🔗 **Trade Links**:
+• [Raydium Swap](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={signal['token_address']})
+• [Birdeye Chart](https://birdeye.so/token/{signal['token_address']}?chain=solana)
+• [DexScreener](https://dexscreener.com/solana/{signal['token_data'].get('pair_address', signal['token_address'])})
 
-*Signal generated at {datetime.fromtimestamp(signal['timestamp']).strftime('%Y-%m-%d %H:%M:%S')}*
+🤖 Discovered by CoinCatcher | DYOR Before Trading
 """
         
         return message
