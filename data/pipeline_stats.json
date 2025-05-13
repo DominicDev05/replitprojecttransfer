@@ -1,19 +1,19 @@
 {
-  "timestamp": 1747155843,
+  "timestamp": 1747155952,
   "discoveries": {
-    "total": 965,
-    "latest": 0
+    "total": 966,
+    "latest": 1
   },
   "filtered": {
-    "total_passed": 399,
+    "total_passed": 400,
     "pass_rate": 100.0
   },
   "verified": {
-    "total_passed": 122,
+    "total_passed": 123,
     "pass_rate": 100.0
   },
   "social_verified": {
-    "total_passed": 33,
+    "total_passed": 34,
     "pass_rate": 100.0
   }
 }
