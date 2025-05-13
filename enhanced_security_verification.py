@@ -34,13 +34,9 @@ logging.basicConfig(
 logger = logging.getLogger("enhanced_security")
 
 # Import original security verification for fallback
-try:
-    from security_verification import SecurityVerifier as OriginalSecurityVerifier
-    HAVE_ORIGINAL_VERIFIER = True
-    logger.info("Loaded original security verifier for fallback")
-except ImportError:
-    HAVE_ORIGINAL_VERIFIER = False
-    logger.warning("Original security verifier not available, fallback disabled")
+from security_verification import SecurityVerifier as OriginalSecurityVerifier
+HAVE_ORIGINAL_VERIFIER = True
+logger.info("Loaded original security verifier for fallback")
 
 # Import safe conversion utilities
 try:

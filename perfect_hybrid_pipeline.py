@@ -31,7 +31,8 @@ from memecoin_analyzer import get_memecoin_analyzer
 from optimized_dex_discovery import DexScreenerDiscovery
 from solscan_discovery import SolscanDiscovery  # Add SolScan discovery
 from token_filter import filter_tokens, TokenFilter
-from security_verification import SecurityVerifier
+# Import the enhanced security verification module
+from enhanced_security_verification import EnhancedSecurityVerifier
 from social_verification import SocialVerifier, verify_tokens_social
 
 # Configure logging
@@ -85,7 +86,7 @@ class PerfectHybridPipeline:
         
         # Initialize pipeline stages
         self.token_filter = TokenFilter()
-        self.security_verifier = SecurityVerifier()
+        self.security_verifier = EnhancedSecurityVerifier()
         self.social_verifier = SocialVerifier()
         
         # Initialize queues for each stage
