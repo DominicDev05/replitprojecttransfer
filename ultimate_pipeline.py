@@ -118,6 +118,7 @@ class UltimatePipeline:
         self.birdeye_client = None
         self.solscan_client = None
         self.jupiter_processor = None
+        self.fixed_jupiter_processor = None  # Will use the fixed version if available
         self.security_verifier = None
         self.social_verifier = None
         self.signal_generator = None
@@ -164,6 +165,17 @@ class UltimatePipeline:
         self.dex_discovery = OptimizedDexDiscovery()
         self.birdeye_client = BirdEyeClientV2()
         self.solscan_client = EnhancedSolscanClient()
+        
+        # Try to use the fixed Jupiter processor if available
+        try:
+            from fixed_jupiter_processor import jupiter_processor as fixed_processor
+            logger.info("Using enhanced fixed Jupiter processor")
+            self.fixed_jupiter_processor = fixed_processor
+        except ImportError:
+            logger.info("Fixed Jupiter processor not available, using standard processor")
+            self.fixed_jupiter_processor = None
+            
+        # Keep the original processor for backward compatibility
         self.jupiter_processor = StreamingJupiterProcessor()
         
         # Initialize verification components
@@ -179,6 +191,11 @@ class UltimatePipeline:
         await self.birdeye_client.ensure_session()
         await self.solscan_client.ensure_session()
         await self.jupiter_processor.ensure_session()
+        
+        # Initialize fixed Jupiter processor if available
+        if self.fixed_jupiter_processor:
+            await self.fixed_jupiter_processor.ensure_session()
+        
         await self.security_verifier.ensure_session()
         await self.social_verifier.ensure_session()
         
@@ -671,10 +688,22 @@ class UltimatePipeline:
             if jupiter_healthy:
                 try:
                     logger.info("Discovering tokens from Jupiter")
-                    jupiter_tokens = await self.jupiter_processor.get_new_tokens(
-                        self.max_token_age_hours,
-                        keywords=keywords
-                    )
+                    
+                    # Try to use the fixed Jupiter processor first
+                    if self.fixed_jupiter_processor:
+                        logger.info("Using fixed Jupiter processor")
+                        jupiter_tokens = await self.fixed_jupiter_processor.get_new_tokens(
+                            self.max_token_age_hours,
+                            keywords=keywords
+                        )
+                    else:
+                        # Fall back to standard processor
+                        logger.info("Using standard Jupiter processor")
+                        jupiter_tokens = await self.jupiter_processor.get_new_tokens(
+                            self.max_token_age_hours,
+                            keywords=keywords
+                        )
+                    
                     logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
                     discovered_tokens.extend(jupiter_tokens)
                 except Exception as e:
