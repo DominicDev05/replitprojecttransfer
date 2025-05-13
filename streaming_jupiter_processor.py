@@ -220,37 +220,63 @@ class StreamingJupiterProcessor:
                 logger.error(f"Token list file not found: {TOKEN_LIST_FILE}")
                 return
             
-            with open(TOKEN_LIST_FILE, "r") as f:
-                # Read token list line by line to avoid loading the entire file into memory
-                current_batch = []
-                for line in f:
-                    line = line.strip()
-                    
-                    # Skip empty lines and non-JSON lines
-                    if not line or not (line.startswith("{") or line.startswith("[")):
-                        continue
-                    
-                    # Handle JSON array
-                    if line.startswith("["):
-                        # Read until the end of the array
-                        tokens_json = line
-                        if not tokens_json.endswith("]"):
-                            tokens_json += "]"
-                        
-                        # Parse tokens
-                        try:
-                            tokens = json.loads(tokens_json)
-                            
+            # More robust handling of the token list file
+            try:
+                # First attempt: Try to load the whole file at once
+                with open(TOKEN_LIST_FILE, "r") as f:
+                    try:
+                        all_tokens = json.load(f)
+                        if isinstance(all_tokens, list):
                             # Yield tokens in batches
-                            for i in range(0, len(tokens), self.batch_size):
-                                yield tokens[i:i+self.batch_size]
-                            
-                        except json.JSONDecodeError as e:
-                            logger.error(f"Error parsing tokens JSON: {e}")
+                            for i in range(0, len(all_tokens), self.batch_size):
+                                yield all_tokens[i:i+self.batch_size]
+                            return
+                    except json.JSONDecodeError as e:
+                        logger.warning(f"Failed to parse Jupiter token list as single JSON: {e}")
+                        # Fall back to line-by-line processing
+            
+                # Second attempt: Process line by line
+                with open(TOKEN_LIST_FILE, "r") as f:
+                    # Read token list line by line to avoid loading the entire file into memory
+                    current_batch = []
+                    for line in f:
+                        line = line.strip()
+                        
+                        # Skip empty lines and non-JSON lines
+                        if not line or not (line.startswith("{") or line.startswith("[")):
                             continue
                         
-                    # Handle individual token entries
-                    elif line.startswith("{"):
+                        # Handle JSON array
+                        if line.startswith("["):
+                            # Read until the end of the array
+                            tokens_json = line
+                            if not tokens_json.endswith("]"):
+                                tokens_json += "]"
+                            
+                            # Parse tokens
+                            try:
+                                tokens = json.loads(tokens_json)
+                                
+                                # Yield tokens in batches
+                                for i in range(0, len(tokens), self.batch_size):
+                                    yield tokens[i:i+self.batch_size]
+                                
+                            except json.JSONDecodeError as e:
+                                logger.error(f"Error parsing tokens JSON: {e}")
+                                # Re-download the token list next time
+                                if os.path.exists(TOKEN_LIST_FILE):
+                                    try:
+                                        os.rename(TOKEN_LIST_FILE, TOKEN_LIST_FILE + ".corrupted")
+                                        logger.warning(f"Renamed corrupted token list file to {TOKEN_LIST_FILE}.corrupted")
+                                    except Exception:
+                                        pass
+                                return
+            except Exception as e:
+                logger.error(f"Error reading Jupiter token list file: {e}")
+                return
+                        
+                        # Handle individual token entries
+                        elif line.startswith("{"):
                         # Read individual token
                         token_json = line
                         if not token_json.endswith("}"):

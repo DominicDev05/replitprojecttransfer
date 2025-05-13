@@ -127,7 +127,8 @@ class UltimatePipeline:
         
         # Pipeline statistics
         self.stats = {
-            "tokens_discovered": 0,
+            "tokens_discovered": 0,  # Number of tokens discovered (historical)
+            "total_tokens_discovered": 0,  # Total tokens discovered across all runs
             "tokens_processed": 0,
             "security_checks_passed": 0,
             "security_checks_failed": 0,
@@ -139,9 +140,12 @@ class UltimatePipeline:
             "signals_dispatched": 0,
             "keywords_generated": 0,
             "errors": 0,
+            "price_update_errors": 0,
             "last_discovery_time": 0,
+            "last_discovery_count": 0,
             "last_price_update_time": 0,
-            "last_signal_check_time": 0
+            "last_signal_check_time": 0,
+            "last_successful_discovery": 0
         }
         
         self.load_stats()
