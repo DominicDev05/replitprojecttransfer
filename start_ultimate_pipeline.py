@@ -19,10 +19,12 @@ import signal
 import asyncio
 import logging
 import traceback
+import subprocess
 from datetime import datetime
 from typing import Optional
 
 from ultimate_pipeline import UltimatePipeline
+from dynamic_keyword_generator import DynamicKeywordGenerator
 
 # Configure logging
 logging.basicConfig(
@@ -59,6 +61,7 @@ class PipelineStarter:
         """
         self.max_token_age_hours = max_token_age_hours
         self.pipeline = None
+        self.keyword_generator = None
         self.restart_count = 0
         self.running = False
         self.shutting_down = False

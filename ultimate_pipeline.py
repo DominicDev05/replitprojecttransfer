@@ -557,6 +557,38 @@ class UltimatePipeline:
                 self.stats["errors"] += 1
                 await asyncio.sleep(30)  # Wait longer on error
     
+    async def keyword_generator_task(self):
+        """Generate keywords for token discovery"""
+        logger.info("Starting dynamic keyword generator task")
+        
+        while self.running:
+            try:
+                # Generate a new keyword
+                keyword = self.keyword_generator.generate_new_keyword()
+                if keyword:
+                    logger.info(f"Generated new keyword: {keyword}")
+                    self.stats["keywords_generated"] += 1
+                    
+                    # Clean up used keywords periodically
+                    if random.random() < 0.1:  # 10% chance each cycle
+                        self.keyword_generator.clean_used_keywords()
+                
+                # Update trending topics occasionally
+                if random.random() < 0.05:  # 5% chance each cycle
+                    self.keyword_generator.update_trending_topics()
+                
+                # Wait before generating next keyword
+                await asyncio.sleep(60)  # Generate a new keyword every 60 seconds
+                
+            except asyncio.CancelledError:
+                logger.info("Keyword generator task cancelled")
+                break
+            except Exception as e:
+                logger.error(f"Error in keyword generator task: {e}")
+                logger.error(traceback.format_exc())
+                self.stats["errors"] += 1
+                await asyncio.sleep(30)  # Wait longer on error
+    
     async def discover_tokens(self):
         """Discover new tokens from various sources"""
         discovered_tokens = []
@@ -565,30 +597,53 @@ class UltimatePipeline:
         birdeye_healthy = self.api_health_monitor.get_health_status("birdeye") != "down"
         dexscreener_healthy = self.api_health_monitor.get_health_status("dexscreener") != "down"
         
-        # Discover tokens from DexScreener
+        # Get active keywords from keyword generator
+        keywords = self.keyword_generator.get_active_keywords()
+        
+        # If no keywords are available, generate some
+        if not keywords:
+            for _ in range(5):  # Generate at least 5 keywords
+                keyword = self.keyword_generator.generate_new_keyword()
+                if keyword:
+                    logger.info(f"Generated initial keyword: {keyword}")
+                    self.stats["keywords_generated"] += 1
+            keywords = self.keyword_generator.get_active_keywords()
+        
+        logger.info(f"Using {len(keywords)} active keywords for discovery")
+        
+        # Discover tokens from DexScreener with keywords
         if dexscreener_healthy:
             try:
                 logger.info("Discovering tokens from DexScreener")
-                dex_tokens = await self.dex_discovery.find_new_tokens(self.max_token_age_hours)
+                dex_tokens = await self.dex_discovery.find_new_tokens(
+                    self.max_token_age_hours, 
+                    keywords=keywords
+                )
                 logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
                 discovered_tokens.extend(dex_tokens)
             except Exception as e:
                 logger.error(f"Error discovering tokens from DexScreener: {e}")
         
-        # Discover tokens from BirdEye
+        # Discover tokens from BirdEye with keywords
         if birdeye_healthy:
             try:
                 logger.info("Discovering tokens from BirdEye")
-                birdeye_tokens = await self.birdeye_client.find_new_tokens(self.max_token_age_hours)
+                birdeye_tokens = await self.birdeye_client.find_new_tokens(
+                    self.max_token_age_hours,
+                    keywords=keywords
+                )
                 logger.info(f"Found {len(birdeye_tokens)} tokens from BirdEye")
                 discovered_tokens.extend(birdeye_tokens)
             except Exception as e:
                 logger.error(f"Error discovering tokens from BirdEye: {e}")
         
-        # Discover tokens from Jupiter
+        # Discover tokens from Jupiter with keywords
         try:
             logger.info("Discovering tokens from Jupiter")
-            jupiter_tokens = await self.jupiter_processor.get_new_tokens(self.max_token_age_hours)
+            jupiter_tokens = await self.jupiter_processor.get_new_tokens(
+                self.max_token_age_hours,
+                keywords=keywords
+            )
             logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
             discovered_tokens.extend(jupiter_tokens)
         except Exception as e:
