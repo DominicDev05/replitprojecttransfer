@@ -26,7 +26,7 @@ API_HASH = os.environ.get("TELEGRAM_API_HASH")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 # Telegram target chat (your Telegram ID)
-TARGET_CHAT = "7426699378"
+TARGET_CHAT = 7426699378  # Make sure this is an integer, not a string
 
 async def format_signal_message(signal):
     """Format a signal as a Telegram message"""
@@ -75,7 +75,7 @@ async def main():
     logger.info("Starting Telegram signal sender")
     
     # Path to signal file
-    signal_file = "signals/memecoin_signals.json"
+    signal_file = "signals/test_signals.json"
     
     if not os.path.exists(signal_file):
         logger.error(f"Signal file not found: {signal_file}")
@@ -91,7 +91,7 @@ async def main():
             return
         
         # Create Telegram client
-        client = TelegramClient('bot_test_sender', API_ID, API_HASH)
+        client = TelegramClient('bot_test_sender', int(API_ID), API_HASH)
         await client.start(bot_token=BOT_TOKEN)
         
         logger.info("Telegram client started")
