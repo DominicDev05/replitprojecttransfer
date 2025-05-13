@@ -1,5 +1,5 @@
 {
-  "telegram_channel": "your_actual_channel_name",
+  "telegram_channel": "SolanaTokenSignals",
   "buy_signal_emoji": "🚀",
   "sell_signal_emoji": "🔴",
   "take_profit_emoji": "💰",

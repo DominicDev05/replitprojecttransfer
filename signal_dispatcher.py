@@ -49,7 +49,6 @@ os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(SIGNALS_DIR, exist_ok=True)
 os.makedirs(PROCESSED_DIR, exist_ok=True)
 os.makedirs(FAILED_DIR, exist_ok=True)
-os.makedirs(FAILED_DIR, exist_ok=True)
 
 class SignalDispatcher:
     """
