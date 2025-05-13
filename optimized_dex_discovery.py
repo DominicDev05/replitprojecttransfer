@@ -51,7 +51,7 @@ DISCOVERED_TOKENS_FILE = os.path.join(RESULTS_DIR, "discovered_tokens.json")
 TIMESTAMP_FORMAT = "%Y%m%d_%H%M%S"
 TRENDING_TERMS_CACHE = os.path.join(RESULTS_DIR, "trending_terms.json")
 RECENT_PAIRS_CACHE = os.path.join(RESULTS_DIR, "recent_pairs.json")
-CACHE_TTL = 1200  # Cache TTL in seconds (20 minutes for more frequent trend updates)
+CACHE_TTL = 600  # Cache TTL in seconds (10 minutes for very frequent trend updates)
 
 # Base URL for DexScreener API
 DEXSCREENER_BASE_URL = "https://api.dexscreener.com/latest/dex"
@@ -94,7 +94,7 @@ class TrendDiscovery:
                     if "terms" in data and isinstance(data["terms"], list):
                         age_hours = (datetime.now() - datetime.fromisoformat(data.get("updated_at", "2020-01-01T00:00:00"))) \
                                     .total_seconds() / 3600
-                        if age_hours < 12:  # Use cache if less than 12 hours old
+                        if age_hours < 2:  # Use cache if less than 2 hours old (more frequent updates)
                             logger.info(f"Loaded {len(data['terms'])} cached trending terms")
                             return data["terms"]
         except Exception as e:
@@ -146,7 +146,7 @@ class TrendDiscovery:
         
         # If we have fresh cached terms, use them
         cache_age_hours = (datetime.now() - self.last_update).total_seconds() / 3600
-        if self.trending_terms and cache_age_hours < 6:
+        if self.trending_terms and cache_age_hours < 1:  # Check trends hourly
             logger.info(f"Using {len(self.trending_terms)} cached trending terms (updated {cache_age_hours:.1f}h ago)")
             return self.trending_terms
         
@@ -235,8 +235,8 @@ class TrendDiscovery:
                         updated_at = datetime.fromisoformat(data["updated_at"])
                         age_minutes = (datetime.now() - updated_at).total_seconds() / 60
                         
-                        # Only use cache if less than 15 minutes old to ensure fresh discoveries
-                        if age_minutes < 15:  
+                        # Only use cache if less than 5 minutes old to ensure very fresh discoveries
+                        if age_minutes < 5:  
                             logger.info(f"Using {len(data['pairs'])} cached recent pairs ({age_minutes:.1f}m old)")
                             cached_pairs = data["pairs"]
                             use_cache = True
@@ -470,8 +470,8 @@ class DexScreenerDiscovery:
             # Start searches in parallel with minimal delay
             tasks = []
             for term in batch_terms:
-                # Add minimal delay between requests (reduced to improve throughput)
-                await asyncio.sleep(random.uniform(0.05, 0.1))
+                # Add extremely minimal delay between requests for maximum discovery
+                await asyncio.sleep(random.uniform(0.01, 0.03))
                 tasks.append(self.search_with_term(term))
             
             # Wait for all searches to complete
@@ -498,8 +498,8 @@ class DexScreenerDiscovery:
             
             # Add delay between batches to prevent rate limiting
             if i + batch_size < len(search_terms):
-                logger.info(f"Waiting between batches to prevent rate limiting...")
-                await asyncio.sleep(random.uniform(1.0, 2.0))
+                logger.info(f"Brief pause between search batches...")
+                await asyncio.sleep(random.uniform(0.5, 0.8))
         
         logger.info(f"Parallel search complete. Found {len(all_tokens)} unique tokens")
         return all_tokens

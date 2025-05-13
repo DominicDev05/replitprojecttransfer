@@ -48,7 +48,7 @@ logging.basicConfig(
 logger = logging.getLogger('perfect_pipeline')
 
 # Constants
-CYCLE_INTERVAL = 600  # 10 minutes in seconds
+CYCLE_INTERVAL = 180  # 3 minutes in seconds for much faster discovery
 MAX_DISCOVERY_PARALLEL = 10
 MAX_FILTER_PARALLEL = 8
 MAX_SECURITY_PARALLEL = 5
