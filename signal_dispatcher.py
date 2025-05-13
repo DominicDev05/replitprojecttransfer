@@ -25,13 +25,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Import the channel signal sender
-try:
-    from channel_signal_sender import ChannelSignalSender
-    CHANNEL_SENDER_AVAILABLE = True
-except ImportError:
-    logger.warning("ChannelSignalSender import failed, will use fallback")
-    CHANNEL_SENDER_AVAILABLE = False
+# Check if signal sender is available by checking if the file exists
+CHANNEL_SENDER_AVAILABLE = os.path.exists("channel_signal_sender.py")
+if not CHANNEL_SENDER_AVAILABLE:
+    logger.warning("channel_signal_sender.py not found, will use fallback")
+else:
+    logger.info("Channel signal sender file found")
 
 # Signal cache path to store signals for retry
 SIGNAL_CACHE_DIR = os.path.join(".", "signals")
@@ -63,8 +62,10 @@ class SignalDispatcher:
         """Initialize the channel signal sender"""
         if CHANNEL_SENDER_AVAILABLE:
             try:
-                self.channel_sender = ChannelSignalSender()
-                logger.info("Channel signal sender initialized")
+                # We'll just mark the sender as available, but we won't actually
+                # initialize it since we're only saving signals to file for it to pick up
+                self.channel_sender = True
+                logger.info(f"Signal dispatcher ready to save signals for channel sender")
             except Exception as e:
                 logger.error(f"Failed to initialize channel signal sender: {e}")
                 self.channel_sender = None
@@ -192,21 +193,68 @@ class SignalDispatcher:
             return False
         
         try:
-            # Send the signal
-            success = await self.channel_sender.send_signal(signal)
+            # Save signal to a file for ChannelSignalSender to process
+            # Format the signal for channel_signal_sender.py's expected format
+            formatted_signal = {
+                "signal_type": signal.get("signal_type", "BUY").lower(),
+                "symbol": signal.get("symbol", ""),
+                "name": signal.get("name", ""),
+                "token_address": signal.get("address", ""),
+                "timestamp": signal.get("timestamp", datetime.now().timestamp()),
+                "token_data": {
+                    "market_cap_usd": signal.get("market_cap", 0),
+                    "liquidity_usd": signal.get("liquidity", 0),
+                    "volume_24h_usd": signal.get("volume_24h", 0),
+                    "volume_5min": signal.get("volume_24h", 0) / 288 if signal.get("volume_24h") else 0,
+                    "age_hours": signal.get("age_hours", 24),
+                    "price_usd": signal.get("price", 0)
+                },
+                "confidence": signal.get("confidence", 70)
+            }
             
-            if success:
-                logger.info(f"Signal sent for {signal.get('symbol', 'unknown')}")
+            # Ensure signals directory exists
+            os.makedirs("signals", exist_ok=True)
+            
+            # Save to memecoin signals file (the file that ChannelSignalSender monitors)
+            signals_file = "signals/memecoin_signals.json"
+            
+            # Load existing signals or create new structure
+            if os.path.exists(signals_file):
+                try:
+                    with open(signals_file, "r") as f:
+                        data = json.load(f)
+                except Exception:
+                    data = {"signals": []}
+            else:
+                data = {"signals": []}
+            
+            # Add signal if not already present
+            signal_exists = False
+            for existing_signal in data["signals"]:
+                if (existing_signal.get("token_address") == formatted_signal["token_address"] and
+                    existing_signal.get("signal_type") == formatted_signal["signal_type"]):
+                    signal_exists = True
+                    break
+            
+            if not signal_exists:
+                data["signals"].append(formatted_signal)
+                
+                # Save updated signals
+                with open(signals_file, "w") as f:
+                    json.dump(data, f, indent=2)
+                
+                logger.info(f"Signal saved to {signals_file} for {signal.get('symbol', 'unknown')}")
+                
                 # Log as a buy signal for stats
                 with open("buy_signals.log", "a") as f:
                     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                    f.write(f"{timestamp} - BUY signal sent for {signal.get('symbol', 'unknown')} with confidence {signal.get('confidence', 'unknown')}%\n")
+                    f.write(f"{timestamp} - BUY signal saved for {signal.get('symbol', 'unknown')} with confidence {signal.get('confidence', 'unknown')}%\n")
                 return True
             else:
-                logger.warning(f"Failed to send signal for {signal.get('symbol', 'unknown')}")
-                return False
+                logger.info(f"Signal for {signal.get('symbol', 'unknown')} already exists, skipping")
+                return True
         except Exception as e:
-            logger.error(f"Error sending signal: {e}")
+            logger.error(f"Error saving signal: {e}")
             logger.error(traceback.format_exc())
             return False
 

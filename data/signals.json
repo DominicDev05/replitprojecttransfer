@@ -1,31 +1,18 @@
 {
-  "timestamp": 1747154101,
+  "timestamp": 1747155624,
   "signals": [
-    {
-      "type": "buy",
-      "token": "HYPER",
-      "name": "HYPERSCAN AI",
-      "address": "8VKL9h7mxBXgGhWKecKiobYoDPDyddJfhqmGuFp3EoW6",
-      "price": "0.002379",
-      "market_cap": 2379819.0,
-      "liquidity": 99701.31,
-      "confidence": 93.0,
-      "age_hours": 0.6048672222222222,
-      "memecoin_probability": 0.45,
-      "timestamp": "2025-05-13T16:35:01.407216"
-    },
     {
       "type": "buy",
       "token": "Dazhuang",
       "name": "Viral Chinese Monkey",
       "address": "EmoNk76Psbz4k1DpePgyFmZX3Wkv3RDfo8tGX9cbonk",
-      "price": "0.0004697",
-      "market_cap": 469782.0,
-      "liquidity": 99144.28,
+      "price": "0.0004698",
+      "market_cap": 469839.0,
+      "liquidity": 99123.31,
       "confidence": 88.0,
-      "age_hours": 9.527367222222223,
+      "age_hours": 9.950733055555556,
       "memecoin_probability": 0.4,
-      "timestamp": "2025-05-13T16:35:01.407395"
+      "timestamp": "2025-05-13T17:00:24.484305"
     }
   ]
 }
