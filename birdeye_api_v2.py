@@ -102,7 +102,7 @@ class BirdEyeClientV2:
         self.max_delay = 15.0  # Increased from 10.0
         
         # API endpoint health tracking
-        self.active_endpoint = BIRDEYE_API_BASE
+        self.active_endpoint = "https://public-api.birdeye.so/v1"  # Start with the endpoint that returned 200
         self.endpoints = BIRDEYE_ENDPOINTS
         
         # Initialize health status for all endpoints
