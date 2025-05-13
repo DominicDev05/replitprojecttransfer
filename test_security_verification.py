@@ -60,13 +60,13 @@ async def test_security_verification():
         logger.info(f"Testing security verification for {token_address}")
         
         # Get token name first for better logging
-        token_info = await api_manager.universal_api.get_token_info(token_address)
+        token_info = await api_manager.get_token_info(token_address)
         token_name = token_info.get("name", "Unknown") if token_info else "Unknown"
         
         logger.info(f"Verifying token security for {token_name} ({token_address})")
         
         # Test with normal GoPlus verification
-        is_safe, details = await api_manager.universal_api.verify_token_security(token_address)
+        is_safe, details = await api_manager.verify_token_security(token_address)
         
         # Log results
         if is_safe:
@@ -92,22 +92,22 @@ async def test_security_verification():
     logger.info("Testing fallback mechanism by simulating GoPlus failure")
     
     # Save original method to restore later
-    original_verify = api_manager.universal_api.goplus_client.verify_token_safety
+    original_verify = api_manager.api_integration.goplus_client.verify_token_safety
     
     # Replace with a function that always fails
     async def mock_verify_failure(*args, **kwargs):
         raise Exception("Simulated GoPlus API failure")
     
     # Apply the mock
-    api_manager.universal_api.goplus_client.verify_token_safety = mock_verify_failure
+    api_manager.api_integration.goplus_client.verify_token_safety = mock_verify_failure
     
     # Test the first token with the mock failure
     token_address = tokens[0]
-    token_info = await api_manager.universal_api.get_token_info(token_address)
+    token_info = await api_manager.get_token_info(token_address)
     token_name = token_info.get("name", "Unknown") if token_info else "Unknown"
     
     logger.info(f"Verifying token security for {token_name} with simulated GoPlus failure")
-    is_safe, details = await api_manager.universal_api.verify_token_security(token_address)
+    is_safe, details = await api_manager.verify_token_security(token_address)
     
     # Log results
     if is_safe:
@@ -128,11 +128,11 @@ async def test_security_verification():
         logger.error("❌ Failed to fall back to alternative verification method")
     
     # Restore the original method
-    api_manager.universal_api.goplus_client.verify_token_safety = original_verify
+    api_manager.api_integration.goplus_client.verify_token_safety = original_verify
     
     # Check API health status
     logger.info("Checking API health status")
-    health_status = api_manager.universal_api.get_api_health_status()
+    health_status = api_manager.get_status()["api_health"]
     
     # Log health status for each API
     for api_name, status in health_status.items():

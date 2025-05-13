@@ -255,6 +255,26 @@ class APISelfHealingManager:
             
         return await self.api_integration.get_token_holders(token_address, limit=limit)
         
+    async def verify_token_security(self, token_address: str, 
+                                min_score: float = 50.0) -> Tuple[bool, Optional[Dict[str, Any]]]:
+        """
+        Verify token security using the best available API
+        Primary: GoPlus
+        Fallbacks: Custom security checks
+        
+        Args:
+            token_address: Token address
+            min_score: Minimum security score required (0-100)
+            
+        Returns:
+            Tuple of (is_safe, details)
+        """
+        if not self.ready or not self.api_integration:
+            logger.error("API integration is not ready")
+            return False, {"score": 0, "is_safe": False, "issues": ["API integration not ready"]}
+            
+        return await self.api_integration.verify_token_security(token_address, min_score=min_score)
+            
     async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens using the best available APIs
