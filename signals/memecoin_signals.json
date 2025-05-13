@@ -1,7 +1,7 @@
 {
-  "timestamp": 1747155832.825658,
-  "discovery_date": "2025-05-13 17:03:52",
-  "count": 3,
+  "timestamp": 1747157212.773257,
+  "discovery_date": "2025-05-13 17:26:52",
+  "count": 4,
   "signals": [
     {
       "token_address": "A48dYP295qQo8d89nWVXEBwBjJiet9KjEE3LofaRPump",
@@ -127,6 +127,48 @@
           "Liquidity: $99,123.31"
         ],
         "verified_timestamp": 1747155832.821566
+      }
+    },
+    {
+      "token_address": "EGvH6btkEAQjyVSzcdtya82HABMtfbBVfCxhw7dsPePZ",
+      "symbol": "UTILITY",
+      "name": "UTILITY COIN",
+      "current_price": 0.0004157,
+      "signal_type": "buy",
+      "confidence": 93.0,
+      "take_profit_target": 0.0008314,
+      "stop_loss": 0.00037413,
+      "risk_level": "medium",
+      "timestamp": 1747157212.773121,
+      "source": "perfect_hybrid_pipeline",
+      "token_data": {
+        "token_address": "EGvH6btkEAQjyVSzcdtya82HABMtfbBVfCxhw7dsPePZ",
+        "name": "UTILITY COIN",
+        "symbol": "UTILITY",
+        "price_usd": 0.0004157,
+        "volume_24h_usd": 2019074.31,
+        "liquidity_usd": 169351.41,
+        "market_cap_usd": 415731.0,
+        "dex": "raydium",
+        "pair_address": "",
+        "source": "dexscreener",
+        "keyword": "memecoin",
+        "timestamp": 1747157212.773128,
+        "discoverer_version": "2.0.0",
+        "creation_time": 1747155847.678129,
+        "age_hours": 0.37919305555555555,
+        "filter_passed": true,
+        "filter_params_used": "standard",
+        "security_verified": true,
+        "security_score": 90,
+        "risk_level": "medium",
+        "risk_factors": [
+          "Recently launched token"
+        ],
+        "security_notes": [
+          "Liquidity: $169,351.41"
+        ],
+        "verified_timestamp": 1747157212.773134
       }
     }
   ]
