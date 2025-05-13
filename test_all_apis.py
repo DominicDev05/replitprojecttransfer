@@ -1,395 +1,465 @@
 #!/usr/bin/env python3
 """
-Test All APIs
+API Diagnostic Tool
 
-This script tests all the fixed APIs for our Solana token discovery and verification pipeline.
+This script tests all API endpoints used by the system and generates a comprehensive report
+of their status, response times, and any errors.
 """
 
 import os
-import sys
+import time
+import json
 import asyncio
 import logging
-import json
-import time
-from typing import Dict, List, Optional, Any
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
+import aiohttp
+from datetime import datetime
+from typing import Dict, List, Any, Optional
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, 
-                   format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger("api_diagnostics")
 
-# Import our clients
-try:
-    from birdeye_api import EnhancedBirdEyeClient
-    from solscan_api import SolscanAPI
-    from tweetscout_api import TweetScoutClient
-    
-    # Import fallback for any missing ones
-    from rate_limited_api import rate_limited_request
-except ImportError as e:
-    logger.error(f"Failed to import a required module: {e}")
-    # Continue anyway for fallback tests
+# Test results
+results = {
+    "timestamp": datetime.now().isoformat(),
+    "apis": {},
+    "summary": {
+        "total": 0,
+        "success": 0,
+        "failure": 0,
+        "avg_response_time": 0,
+    }
+}
 
-class TokenPipeline:
-    """
-    Token Discovery and Verification Pipeline
-    """
-    
+class ApiDiagnostics:
     def __init__(self):
-        """Initialize the pipeline"""
-        # Initialize our API clients
-        try:
-            self.birdeye = EnhancedBirdEyeClient()
-        except Exception as e:
-            logger.error(f"Failed to initialize BirdEye client: {e}")
-            self.birdeye = None
-
-        try:
-            self.solscan = SolscanAPI()
-        except Exception as e:
-            logger.error(f"Failed to initialize Solscan client: {e}")
-            self.solscan = None
-            
-        try:
-            self.tweetscout = TweetScoutClient()
-        except Exception as e:
-            logger.error(f"Failed to initialize TweetScout client: {e}")
-            self.tweetscout = None
-            
-    async def discover_tokens(self, limit=5):
-        """
-        Discover new tokens
+        self.session = None
         
-        Parameters:
-        - limit: Maximum number of tokens to discover
+    async def ensure_session(self):
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=30)
+            )
+    
+    async def close(self):
+        """Close the session"""
+        if self.session and not self.session.closed:
+            await self.session.close()
+    
+    async def test_birdeye_endpoints(self):
+        """Test all BirdEye API endpoints"""
+        api_name = "BirdEye"
+        results["apis"][api_name] = {
+            "endpoints": {},
+            "summary": {
+                "total": 0,
+                "success": 0,
+                "failure": 0,
+                "avg_response_time": 0,
+            }
+        }
         
-        Returns:
-        - list: Discovered tokens
-        """
-        logger.info(f"Discovering up to {limit} tokens...")
+        # Get API key
+        api_key = os.environ.get("BIRDEYE_API_KEY")
+        if not api_key:
+            results["apis"][api_name]["error"] = "BIRDEYE_API_KEY environment variable not found"
+            return
         
-        if self.birdeye:
-            tokens = await self.birdeye.discover_tokens(limit=limit, max_age_hours=48)
-            if tokens:
-                logger.info(f"✅ Discovered {len(tokens)} tokens via BirdEye")
-                return tokens
-                
-        # If BirdEye fails or is not available, try alternatives
-        logger.warning("⚠️ BirdEye token discovery failed, trying alternatives...")
-        
-        # Fallback to default sample for testing
-        logger.info("Using fallback sample tokens")
-        return [
-            {"name": "Wrapped SOL", "symbol": "SOL", "address": "So11111111111111111111111111111111111111112", "price": 100.0},
-            {"name": "USD Coin", "symbol": "USDC", "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "price": 1.0},
-            {"name": "Bonk", "symbol": "BONK", "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "price": 0.00001234},
-            {"name": "BOOK OF MEME", "symbol": "BOME", "address": "29Nt3ENQqNh6zToxsKvRTwgxzQtHgDzSMR6481g2VkLY", "price": 0.5},
-            {"name": "Fartcoin", "symbol": "FART", "address": "AFARTbVSMnQ7fLXZ9H77uuUQ1N2ckqcBjCwuf8wvpRdA", "price": 0.0123}
+        # Define endpoints to test
+        endpoints = [
+            {
+                "name": "tokens/list",
+                "url": "https://public-api.birdeye.so/defi/token_list?sort_by=v24hUSD&sort_type=desc&offset=0&limit=15",
+                "method": "GET",
+                "headers": {"X-API-KEY": api_key},
+            },
+            {
+                "name": "token/price",
+                "url": "https://public-api.birdeye.so/public/tokenPrice?address=So11111111111111111111111111111111111111112",
+                "method": "GET",
+                "headers": {"X-API-KEY": api_key},
+            },
+            {
+                "name": "search",
+                "url": "https://public-api.birdeye.so/public/search_token?address=sola",
+                "method": "GET", 
+                "headers": {"X-API-KEY": api_key},
+            },
+            {
+                "name": "token/metadata",
+                "url": "https://public-api.birdeye.so/public/tokenlist?list=customList&token_address=So11111111111111111111111111111111111111112",
+                "method": "GET",
+                "headers": {"X-API-KEY": api_key},
+            },
+            {
+                "name": "token/pools",
+                "url": "https://public-api.birdeye.so/defi/pools_info?address=So11111111111111111111111111111111111111112",
+                "method": "GET", 
+                "headers": {"X-API-KEY": api_key},
+            },
         ]
         
-    async def get_token_details(self, token_address):
-        """
-        Get token details
+        # Test each endpoint
+        total_response_time = 0
+        for endpoint in endpoints:
+            await self.test_endpoint(api_name, endpoint)
+            if "response_time" in results["apis"][api_name]["endpoints"][endpoint["name"]]:
+                total_response_time += results["apis"][api_name]["endpoints"][endpoint["name"]]["response_time"]
         
-        Parameters:
-        - token_address: Token address
-        
-        Returns:
-        - dict: Token details
-        """
-        logger.info(f"Getting details for token {token_address}...")
-        
-        if self.birdeye:
-            details = await self.birdeye.get_token_details(token_address)
-            if details:
-                logger.info(f"✅ Got token details via BirdEye: {details.get('name', 'Unknown')}")
-                return details
-                
-        # If BirdEye fails or is not available, try Solscan
-        if self.solscan:
-            logger.info("Trying Solscan for token details...")
-            details = await self.solscan.get_token_info(token_address)
-            if details:
-                logger.info(f"✅ Got token details via Solscan: {details.get('name', 'Unknown')}")
-                return details
-                
-        # Fallback to default for testing
-        logger.warning("⚠️ All token details APIs failed, using default data")
-        return {
-            "name": "Unknown Token",
-            "symbol": "TOKEN",
-            "address": token_address,
-            "price": 0.0,
-            "liquidity": 0,
-            "volume_24h": 0,
-            "holders": 0,
-            "market_cap": 0
-        }
-        
-    async def check_token_security(self, token_address):
-        """
-        Check token security
-        
-        Parameters:
-        - token_address: Token address
-        
-        Returns:
-        - dict: Security check results
-        """
-        logger.info(f"Checking security for token {token_address}...")
-        
-        if self.birdeye:
-            security = await self.birdeye.check_token_safety(token_address)
-            if security:
-                logger.info(f"✅ Checked token security via BirdEye: {security.get('risk_level', 'Unknown')}")
-                return security
-                
-        # If BirdEye fails, try Solscan
-        if self.solscan:
-            # Get token information which may contain security data
-            logger.info("Trying Solscan for token security...")
-            info = await self.solscan.get_token_info(token_address)
-            if info:
-                # Extract security-related fields
-                logger.info(f"✅ Got token info from Solscan, extracting security data")
-                return {
-                    "is_safe": info.get("is_verified", False),
-                    "risk_level": 3 if not info.get("is_verified", False) else 1,
-                    "risk_factors": []
-                }
-                
-        # Fallback for testing
-        logger.warning("⚠️ All security check APIs failed, using default security")
-        return {
-            "is_safe": False,
-            "risk_level": 3,
-            "risk_factors": ["Failed to verify security with any API"]
-        }
-        
-    async def check_social_metrics(self, token_name):
-        """
-        Check social metrics
-        
-        Parameters:
-        - token_name: Token name or symbol
-        
-        Returns:
-        - dict: Social metrics results
-        """
-        logger.info(f"Checking social metrics for {token_name}...")
-        
-        if self.tweetscout:
-            social = await self.tweetscout.calculate_social_score(token_name)
-            logger.info(f"✅ Got social metrics via TweetScout: {social.get('social_score', 0)}")
-            return social
-                
-        # Fallback for testing
-        logger.warning("⚠️ TweetScout API failed, using default social metrics")
-        return {
-            "social_score": 30,
-            "is_hyped": False,
-            "confidence": 50,
-            "metrics": {
-                "tweet_count": 10,
-                "engagement": 50
-            }
-        }
-        
-    async def analyze_token(self, token):
-        """
-        Analyze a single token
-        
-        Parameters:
-        - token: Token data
-        
-        Returns:
-        - dict: Analysis results
-        """
-        token_address = token.get("address", "")
-        token_name = token.get("name", "")
-        token_symbol = token.get("symbol", "")
-        
-        logger.info(f"Analyzing token {token_name} ({token_symbol})...")
-        
-        # Get detailed info
-        details = await self.get_token_details(token_address)
-        
-        # Check security
-        security = await self.check_token_security(token_address)
-        
-        # Check social metrics (prefer symbol for social search)
-        social = await self.check_social_metrics(token_symbol or token_name)
-        
-        # Combine all data
-        analysis = {
-            "address": token_address,
-            "name": details.get("name", token_name),
-            "symbol": details.get("symbol", token_symbol),
-            "price": details.get("price", token.get("price", 0)),
-            "liquidity": details.get("liquidity", 0),
-            "volume_24h": details.get("volume_24h", 0),
-            "market_cap": details.get("market_cap", 0),
-            "holders": details.get("holders", 0),
-            "security": {
-                "is_safe": security.get("is_safe", False),
-                "risk_level": security.get("risk_level", 5),
-                "risk_factors": security.get("risk_factors", [])
-            },
-            "social": {
-                "social_score": social.get("social_score", 0),
-                "is_hyped": social.get("is_hyped", False),
-                "tweet_count": social.get("metrics", {}).get("tweet_count", 0)
-            },
-            "timestamp": int(time.time())
-        }
-        
-        return analysis
-        
-    async def calculate_buy_signal(self, analysis):
-        """
-        Calculate buy signal
-        
-        Parameters:
-        - analysis: Token analysis data
-        
-        Returns:
-        - dict: Buy signal results
-        """
-        # Extract key metrics
-        price = analysis.get("price", 0)
-        liquidity = analysis.get("liquidity", 0)
-        volume_24h = analysis.get("volume_24h", 0)
-        market_cap = analysis.get("market_cap", 0)
-        risk_level = analysis.get("security", {}).get("risk_level", 5)
-        social_score = analysis.get("social", {}).get("social_score", 0)
-        is_hyped = analysis.get("social", {}).get("is_hyped", False)
-        
-        # Calculate confidence score components
-        price_score = min(100, max(0, 50 if price > 0 else 0))
-        liquidity_score = min(100, max(0, int(liquidity / 10000)))
-        volume_score = min(100, max(0, int(volume_24h / 10000)))
-        risk_score = min(100, max(0, (5 - risk_level) * 20))
-        
-        # Calculate final confidence score
-        confidence_score = (price_score + liquidity_score + volume_score + risk_score + social_score) / 5
-        
-        return {
-            "token": analysis.get("name"),
-            "symbol": analysis.get("symbol"),
-            "address": analysis.get("address"),
-            "price": price,
-            "confidence_score": round(confidence_score),
-            "should_buy": confidence_score >= 70 and risk_level <= 3,
-            "reason": self._get_signal_reason(confidence_score, risk_level, social_score),
-            "market_cap": market_cap,
-            "volume_24h": volume_24h,
-            "liquidity": liquidity
-        }
-        
-    def _get_signal_reason(self, confidence_score, risk_level, social_score):
-        """Get the reason for the signal decision"""
-        if confidence_score < 70:
-            return "Low confidence score"
-        elif risk_level > 3:
-            return "High risk level"
-        elif social_score < 30:
-            return "Low social engagement"
-        else:
-            return "Good potential memecoin"
-        
-    async def run_pipeline(self, token_limit=5):
-        """
-        Run the full pipeline
-        
-        Parameters:
-        - token_limit: Maximum number of tokens to analyze
-        
-        Returns:
-        - dict: Pipeline results
-        """
-        logger.info("Starting token discovery and verification pipeline...")
-        
-        # Step 1: Discover tokens
-        tokens = await self.discover_tokens(limit=token_limit)
-        logger.info(f"Discovered {len(tokens)} tokens")
-        
-        # Step 2: Analyze each token
-        results = []
-        for i, token in enumerate(tokens):
-            logger.info(f"Analyzing token {i+1}/{len(tokens)}: {token.get('name', 'Unknown')}")
-            analysis = await self.analyze_token(token)
-            
-            # Calculate buy signal
-            signal = await self.calculate_buy_signal(analysis)
-            
-            # Add to results
-            result = {
-                "token": token,
-                "analysis": analysis,
-                "signal": signal
-            }
-            results.append(result)
-            
-            # Add delay to avoid rate limits
-            if i < len(tokens) - 1:
-                await asyncio.sleep(1)
-        
-        # Step 3: Filter viable tokens (ones with buy signals)
-        viable_tokens = [r for r in results if r["signal"]["should_buy"]]
-        
-        logger.info(f"Found {len(viable_tokens)}/{len(results)} viable tokens")
-        
-        if len(viable_tokens) > 0:
-            logger.info("Viable tokens:")
-            for i, result in enumerate(viable_tokens):
-                signal = result["signal"]
-                logger.info(f"{i+1}. {signal['token']} ({signal['symbol']})")
-                logger.info(f"   - Price: ${signal['price']}")
-                logger.info(f"   - Confidence: {signal['confidence_score']}%")
-                logger.info(f"   - Reason: {signal['reason']}")
-                logger.info(f"   - Market Cap: ${signal['market_cap']}")
-                logger.info("")
-        
-        return {
-            "discovered": len(tokens),
-            "analyzed": len(results),
-            "viable": len(viable_tokens),
-            "tokens": results,
-            "viable_tokens": viable_tokens
-        }
-
-async def main():
-    """Main function"""
-    logger.info("Testing All APIs for Solana Token Discovery Pipeline")
+        # Calculate summary
+        results["apis"][api_name]["summary"]["total"] = len(endpoints)
+        if results["apis"][api_name]["summary"]["total"] > 0:
+            results["apis"][api_name]["summary"]["avg_response_time"] = total_response_time / results["apis"][api_name]["summary"]["total"]
     
-    try:
-        # Create pipeline
-        pipeline = TokenPipeline()
+    async def test_solscan_endpoints(self):
+        """Test all Solscan API endpoints"""
+        api_name = "Solscan"
+        results["apis"][api_name] = {
+            "endpoints": {},
+            "summary": {
+                "total": 0,
+                "success": 0,
+                "failure": 0,
+                "avg_response_time": 0,
+            }
+        }
         
-        # Run pipeline
-        results = await pipeline.run_pipeline(token_limit=3)
+        # Get API key
+        api_key = os.environ.get("SOLSCAN_API_KEY")
+        headers = {"Accept": "application/json"}
+        if api_key:
+            headers["token"] = api_key
         
-        # Print summary
-        logger.info("\nPipeline Results Summary:")
-        logger.info(f"Tokens Discovered: {results['discovered']}")
-        logger.info(f"Tokens Analyzed: {results['analyzed']}")
-        logger.info(f"Viable Tokens: {results['viable']}")
+        # Define endpoints to test
+        endpoints = [
+            {
+                "name": "token/metadata",
+                "url": "https://public-api.solscan.io/token/meta?tokenAddress=So11111111111111111111111111111111111111112",
+                "method": "GET",
+                "headers": headers,
+            },
+            {
+                "name": "token/holders",
+                "url": "https://public-api.solscan.io/token/holders?tokenAddress=So11111111111111111111111111111111111111112&limit=10&offset=0",
+                "method": "GET",
+                "headers": headers,
+            },
+            {
+                "name": "account/tokens",
+                "url": "https://public-api.solscan.io/account/tokens?account=2wmVCSfPxGPjrnMMn7rchp4uaeoTqN39mXFC2zhPdri9",
+                "method": "GET",
+                "headers": headers,
+            },
+            {
+                "name": "market/token",
+                "url": "https://public-api.solscan.io/market/token/So11111111111111111111111111111111111111112",
+                "method": "GET",
+                "headers": headers,
+            },
+        ]
+        
+        # Test each endpoint
+        total_response_time = 0
+        for endpoint in endpoints:
+            await self.test_endpoint(api_name, endpoint)
+            if "response_time" in results["apis"][api_name]["endpoints"][endpoint["name"]]:
+                total_response_time += results["apis"][api_name]["endpoints"][endpoint["name"]]["response_time"]
+        
+        # Calculate summary
+        results["apis"][api_name]["summary"]["total"] = len(endpoints)
+        if results["apis"][api_name]["summary"]["total"] > 0:
+            results["apis"][api_name]["summary"]["avg_response_time"] = total_response_time / results["apis"][api_name]["summary"]["total"]
+    
+    async def test_helius_endpoints(self):
+        """Test all Helius API endpoints"""
+        api_name = "Helius"
+        results["apis"][api_name] = {
+            "endpoints": {},
+            "summary": {
+                "total": 0,
+                "success": 0,
+                "failure": 0,
+                "avg_response_time": 0,
+            }
+        }
+        
+        # Get API key
+        api_key = os.environ.get("HELIUS_API_KEY")
+        if not api_key:
+            results["apis"][api_name]["error"] = "HELIUS_API_KEY environment variable not found"
+            return
+        
+        # Define endpoints to test
+        endpoints = [
+            {
+                "name": "token/balances",
+                "url": f"https://api.helius.xyz/v0/addresses/2wmVCSfPxGPjrnMMn7rchp4uaeoTqN39mXFC2zhPdri9/balances?api-key={api_key}",
+                "method": "GET",
+            },
+            {
+                "name": "token/metadata",
+                "url": f"https://api.helius.xyz/v0/tokens/metadata?api-key={api_key}",
+                "method": "POST",
+                "json": {"mintAccounts": ["So11111111111111111111111111111111111111112"]},
+            },
+            {
+                "name": "transactions/history",
+                "url": f"https://api.helius.xyz/v0/addresses/2wmVCSfPxGPjrnMMn7rchp4uaeoTqN39mXFC2zhPdri9/transactions?api-key={api_key}",
+                "method": "GET",
+            }
+        ]
+        
+        # Test each endpoint
+        total_response_time = 0
+        for endpoint in endpoints:
+            await self.test_endpoint(api_name, endpoint)
+            if "response_time" in results["apis"][api_name]["endpoints"][endpoint["name"]]:
+                total_response_time += results["apis"][api_name]["endpoints"][endpoint["name"]]["response_time"]
+        
+        # Calculate summary
+        results["apis"][api_name]["summary"]["total"] = len(endpoints)
+        if results["apis"][api_name]["summary"]["total"] > 0:
+            results["apis"][api_name]["summary"]["avg_response_time"] = total_response_time / results["apis"][api_name]["summary"]["total"]
+    
+    async def test_dexscreener_endpoints(self):
+        """Test all DexScreener API endpoints"""
+        api_name = "DexScreener"
+        results["apis"][api_name] = {
+            "endpoints": {},
+            "summary": {
+                "total": 0,
+                "success": 0,
+                "failure": 0,
+                "avg_response_time": 0,
+            }
+        }
+        
+        # Define endpoints to test
+        endpoints = [
+            {
+                "name": "tokens/search",
+                "url": "https://api.dexscreener.io/latest/dex/search?q=sol",
+                "method": "GET",
+            },
+            {
+                "name": "tokens/recent",
+                "url": "https://api.dexscreener.io/latest/dex/tokens/solana/recent",
+                "method": "GET",
+            },
+            {
+                "name": "tokens/trending",
+                "url": "https://api.dexscreener.io/latest/dex/tokens/solana/trending",
+                "method": "GET",
+            },
+            {
+                "name": "pairs/solana",
+                "url": "https://api.dexscreener.io/latest/dex/pairs/solana/raydium",
+                "method": "GET",
+            },
+        ]
+        
+        # Test each endpoint
+        total_response_time = 0
+        for endpoint in endpoints:
+            await self.test_endpoint(api_name, endpoint)
+            if "response_time" in results["apis"][api_name]["endpoints"][endpoint["name"]]:
+                total_response_time += results["apis"][api_name]["endpoints"][endpoint["name"]]["response_time"]
+        
+        # Calculate summary
+        results["apis"][api_name]["summary"]["total"] = len(endpoints)
+        if results["apis"][api_name]["summary"]["total"] > 0:
+            results["apis"][api_name]["summary"]["avg_response_time"] = total_response_time / results["apis"][api_name]["summary"]["total"]
+    
+    async def test_jupiter_endpoints(self):
+        """Test all Jupiter API endpoints"""
+        api_name = "Jupiter"
+        results["apis"][api_name] = {
+            "endpoints": {},
+            "summary": {
+                "total": 0,
+                "success": 0,
+                "failure": 0,
+                "avg_response_time": 0,
+            }
+        }
+        
+        # Define endpoints to test
+        endpoints = [
+            {
+                "name": "token/list",
+                "url": "https://token.jup.ag/all",
+                "method": "GET",
+            },
+            {
+                "name": "price",
+                "url": "https://price.jup.ag/v4/price?ids=So11111111111111111111111111111111111111112",
+                "method": "GET",
+            },
+            {
+                "name": "quote",
+                "url": "https://quote-api.jup.ag/v6/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=10000000&slippageBps=50",
+                "method": "GET",
+            },
+        ]
+        
+        # Test each endpoint
+        total_response_time = 0
+        for endpoint in endpoints:
+            await self.test_endpoint(api_name, endpoint)
+            if "response_time" in results["apis"][api_name]["endpoints"][endpoint["name"]]:
+                total_response_time += results["apis"][api_name]["endpoints"][endpoint["name"]]["response_time"]
+        
+        # Calculate summary
+        results["apis"][api_name]["summary"]["total"] = len(endpoints)
+        if results["apis"][api_name]["summary"]["total"] > 0:
+            results["apis"][api_name]["summary"]["avg_response_time"] = total_response_time / results["apis"][api_name]["summary"]["total"]
+    
+    async def test_endpoint(self, api_name: str, endpoint: Dict[str, Any]):
+        """Test a specific API endpoint"""
+        endpoint_name = endpoint["name"]
+        results["apis"][api_name]["endpoints"][endpoint_name] = {}
+        
+        await self.ensure_session()
+        
+        try:
+            start_time = time.time()
+            
+            if endpoint["method"] == "GET":
+                async with self.session.get(
+                    endpoint["url"], 
+                    headers=endpoint.get("headers", {}),
+                    timeout=20
+                ) as response:
+                    response_time = time.time() - start_time
+                    status_code = response.status
+                    try:
+                        response_json = await response.json()
+                    except:
+                        response_json = None
+            elif endpoint["method"] == "POST":
+                async with self.session.post(
+                    endpoint["url"], 
+                    headers=endpoint.get("headers", {}),
+                    json=endpoint.get("json", {}),
+                    timeout=20
+                ) as response:
+                    response_time = time.time() - start_time
+                    status_code = response.status
+                    try:
+                        response_json = await response.json()
+                    except:
+                        response_json = None
+            
+            # Record results
+            results["apis"][api_name]["endpoints"][endpoint_name] = {
+                "status_code": status_code,
+                "response_time": response_time,
+                "success": 200 <= status_code < 300,
+            }
+            
+            if status_code >= 400:
+                results["apis"][api_name]["endpoints"][endpoint_name]["error"] = f"HTTP {status_code}"
+                if response_json and isinstance(response_json, dict) and "error" in response_json:
+                    results["apis"][api_name]["endpoints"][endpoint_name]["error_details"] = response_json["error"]
+            
+            # Update summary
+            results["apis"][api_name]["summary"]["total"] += 1
+            if results["apis"][api_name]["endpoints"][endpoint_name]["success"]:
+                results["apis"][api_name]["summary"]["success"] += 1
+            else:
+                results["apis"][api_name]["summary"]["failure"] += 1
+            
+            logger.info(f"Tested {api_name} - {endpoint_name}: {'SUCCESS' if results['apis'][api_name]['endpoints'][endpoint_name]['success'] else 'FAILURE'} ({status_code}) in {response_time:.2f}s")
+            
+        except Exception as e:
+            results["apis"][api_name]["endpoints"][endpoint_name] = {
+                "success": False,
+                "error": str(e),
+                "response_time": time.time() - start_time,
+            }
+            
+            # Update summary
+            results["apis"][api_name]["summary"]["total"] += 1
+            results["apis"][api_name]["summary"]["failure"] += 1
+            
+            logger.error(f"Error testing {api_name} - {endpoint_name}: {e}")
+    
+    async def run_tests(self):
+        """Run all API tests"""
+        logger.info("Starting API diagnostics...")
+        
+        await self.ensure_session()
+        
+        # Test all APIs
+        await self.test_birdeye_endpoints()
+        await self.test_solscan_endpoints()
+        await self.test_helius_endpoints()
+        await self.test_dexscreener_endpoints()
+        await self.test_jupiter_endpoints()
+        
+        # Calculate overall summary
+        total_endpoints = 0
+        total_success = 0
+        total_failure = 0
+        total_response_time = 0
+        
+        for api_name, api_data in results["apis"].items():
+            if "summary" in api_data:
+                total_endpoints += api_data["summary"]["total"]
+                total_success += api_data["summary"]["success"]
+                total_failure += api_data["summary"]["failure"]
+                total_response_time += api_data["summary"]["avg_response_time"] * api_data["summary"]["total"]
+        
+        results["summary"]["total"] = total_endpoints
+        results["summary"]["success"] = total_success
+        results["summary"]["failure"] = total_failure
+        if total_endpoints > 0:
+            results["summary"]["avg_response_time"] = total_response_time / total_endpoints
         
         # Save results to file
-        with open("pipeline_test_results.json", "w") as f:
+        with open("api_diagnostic_results.json", "w") as f:
             json.dump(results, f, indent=2)
-            
-        logger.info("\nResults saved to pipeline_test_results.json")
         
-        return True
-    except Exception as e:
-        logger.error(f"Error in pipeline: {e}")
-        return False
+        logger.info(f"API diagnostics completed. Success rate: {total_success}/{total_endpoints} ({total_success/total_endpoints*100:.2f}%)")
+        
+        await self.close()
+
+async def main():
+    diagnostics = ApiDiagnostics()
+    await diagnostics.run_tests()
+    
+    # Print summary
+    print("\n==== API DIAGNOSTICS SUMMARY ====")
+    print(f"Timestamp: {results['timestamp']}")
+    print(f"Total endpoints: {results['summary']['total']}")
+    print(f"Success: {results['summary']['success']} ({results['summary']['success']/results['summary']['total']*100:.2f}%)")
+    print(f"Failure: {results['summary']['failure']} ({results['summary']['failure']/results['summary']['total']*100:.2f}%)")
+    print(f"Average response time: {results['summary']['avg_response_time']:.2f}s")
+    print("\n")
+    
+    # Print failures
+    print("==== API FAILURES ====")
+    failures = []
+    for api_name, api_data in results["apis"].items():
+        for endpoint_name, endpoint_data in api_data.get("endpoints", {}).items():
+            if not endpoint_data.get("success", False):
+                failures.append({
+                    "api": api_name,
+                    "endpoint": endpoint_name,
+                    "error": endpoint_data.get("error", "Unknown error"),
+                    "status_code": endpoint_data.get("status_code", None),
+                })
+    
+    if failures:
+        for failure in failures:
+            status_code = f" (HTTP {failure['status_code']})" if failure["status_code"] else ""
+            print(f"{failure['api']} - {failure['endpoint']}: {failure['error']}{status_code}")
+    else:
+        print("No failures detected!")
 
 if __name__ == "__main__":
-    success = asyncio.run(main())
-    sys.exit(0 if success else 1)
+    asyncio.run(main())

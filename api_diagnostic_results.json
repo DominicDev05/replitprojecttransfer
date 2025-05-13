@@ -1,0 +1,177 @@
+{
+  "timestamp": "2025-05-13T22:34:12.142141",
+  "apis": {
+    "BirdEye": {
+      "endpoints": {
+        "tokens/list": {
+          "status_code": 404,
+          "response_time": 0.26890110969543457,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "token/price": {
+          "status_code": 404,
+          "response_time": 0.19502973556518555,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "search": {
+          "status_code": 404,
+          "response_time": 0.1870262622833252,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "token/metadata": {
+          "status_code": 404,
+          "response_time": 0.1923511028289795,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "token/pools": {
+          "status_code": 429,
+          "response_time": 0.21363472938537598,
+          "success": false,
+          "error": "HTTP 429"
+        }
+      },
+      "summary": {
+        "total": 5,
+        "success": 0,
+        "failure": 5,
+        "avg_response_time": 0.21138858795166016
+      }
+    },
+    "Solscan": {
+      "endpoints": {
+        "token/metadata": {
+          "status_code": 404,
+          "response_time": 0.34543633460998535,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "token/holders": {
+          "status_code": 404,
+          "response_time": 0.10751819610595703,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "account/tokens": {
+          "status_code": 404,
+          "response_time": 0.10513973236083984,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "market/token": {
+          "status_code": 404,
+          "response_time": 0.10707592964172363,
+          "success": false,
+          "error": "HTTP 404"
+        }
+      },
+      "summary": {
+        "total": 4,
+        "success": 0,
+        "failure": 4,
+        "avg_response_time": 0.16629254817962646
+      }
+    },
+    "Helius": {
+      "endpoints": {
+        "token/balances": {
+          "status_code": 200,
+          "response_time": 0.4687047004699707,
+          "success": true
+        },
+        "token/metadata": {
+          "status_code": 429,
+          "response_time": 0.021570205688476562,
+          "success": false,
+          "error": "HTTP 429",
+          "error_details": {
+            "code": -32429,
+            "message": "rate limit exceeded"
+          }
+        },
+        "transactions/history": {
+          "status_code": 429,
+          "response_time": 0.022054672241210938,
+          "success": false,
+          "error": "HTTP 429",
+          "error_details": {
+            "code": -32429,
+            "message": "rate limit exceeded"
+          }
+        }
+      },
+      "summary": {
+        "total": 3,
+        "success": 1,
+        "failure": 2,
+        "avg_response_time": 0.1707765261332194
+      }
+    },
+    "DexScreener": {
+      "endpoints": {
+        "tokens/search": {
+          "status_code": 200,
+          "response_time": 0.17719459533691406,
+          "success": true
+        },
+        "tokens/recent": {
+          "status_code": 404,
+          "response_time": 0.25241804122924805,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "tokens/trending": {
+          "status_code": 404,
+          "response_time": 0.12542104721069336,
+          "success": false,
+          "error": "HTTP 404"
+        },
+        "pairs/solana": {
+          "status_code": 200,
+          "response_time": 0.17206263542175293,
+          "success": true
+        }
+      },
+      "summary": {
+        "total": 4,
+        "success": 2,
+        "failure": 2,
+        "avg_response_time": 0.1817740797996521
+      }
+    },
+    "Jupiter": {
+      "endpoints": {
+        "token/list": {
+          "status_code": 200,
+          "response_time": 0.2797093391418457,
+          "success": true
+        },
+        "price": {
+          "success": false,
+          "error": "Cannot connect to host price.jup.ag:443 ssl:default [No address associated with hostname]",
+          "response_time": 0.0034775733947753906
+        },
+        "quote": {
+          "status_code": 200,
+          "response_time": 0.25095105171203613,
+          "success": true
+        }
+      },
+      "summary": {
+        "total": 3,
+        "success": 2,
+        "failure": 1,
+        "avg_response_time": 0.17804598808288574
+      }
+    }
+  },
+  "summary": {
+    "total": 19,
+    "success": 5,
+    "failure": 14,
+    "avg_response_time": 0.18398299970124898
+  }
+}
