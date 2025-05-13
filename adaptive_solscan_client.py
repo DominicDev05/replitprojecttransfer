@@ -38,6 +38,8 @@ logger = logging.getLogger("adaptive_solscan_client")
 
 # Constants
 SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
+HELIUS_API_KEY = os.environ.get("HELIUS_API_KEY", "")
 CACHE_DIR = "solscan_cache"
 CACHE_FILE = os.path.join(CACHE_DIR, "solscan_cache.json")
 CACHE_TTL = 3600  # 1 hour in seconds
@@ -46,6 +48,7 @@ RETRY_DELAY = 2  # Initial retry delay in seconds
 CIRCUIT_BREAKER_WINDOW = 600  # 10 minutes in seconds
 CIRCUIT_BREAKER_THRESHOLD = 5  # Number of failures before opening circuit
 CIRCUIT_BREAKER_RESET_TIMEOUT = 300  # 5 minutes in seconds
+USE_ALTERNATIVE_SOURCES = True  # Enable alternative data sources when primary fails
 
 # API Base URLs and Endpoints
 PRIMARY_API_URL = "https://api.solscan.io"
@@ -56,6 +59,13 @@ ALTERNATIVE_API_URLS = [
     "https://pro-api.solscan.io",
     "https://pro-api.solscan.io/v1"
 ]
+
+# Alternative data sources for SolScan data
+ALTERNATIVE_DATA_SOURCES = {
+    "token_info": "https://api.helius.xyz/v0/tokens/metadata?api-key={api_key}", 
+    "token_holders": "https://public-api.birdeye.so/defi/token_distribution?address={token_address}",
+    "token_price": "https://public-api.birdeye.so/defi/price?address={token_address}"
+}
 
 # Ensure cache directory exists
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -213,6 +223,145 @@ class AdaptiveSolScanClient:
             self.current_api_url = random.choice(available_urls)
             logger.info(f"Rotated to API URL: {self.current_api_url}")
     
+    async def _try_alternative_source(self, endpoint_type: str, params: Dict[str, Any]) -> Optional[Any]:
+        """
+        Try to get data from alternative sources when SolScan API fails.
+        
+        Args:
+            endpoint_type: Type of endpoint
+            params: Parameters for the request
+            
+        Returns:
+            Response data from alternative source or None on failure
+        """
+        if not USE_ALTERNATIVE_SOURCES:
+            return None
+            
+        try:
+            logger.info(f"Trying alternative source for {endpoint_type}")
+            
+            # Get alternative source URL
+            if endpoint_type not in ALTERNATIVE_DATA_SOURCES:
+                logger.warning(f"No alternative source available for {endpoint_type}")
+                return None
+                
+            alt_url = ALTERNATIVE_DATA_SOURCES[endpoint_type]
+            
+            # For token info endpoint
+            if endpoint_type == "token_info" and "token" in params:
+                token_address = params["token"]
+                url = alt_url.format(api_key=HELIUS_API_KEY)
+                
+                # Get from Helius
+                await self.ensure_session()
+                
+                # Rotate user agent
+                self.headers["User-Agent"] = random.choice(self.user_agents)
+                self.session.headers.update(self.headers)
+                
+                alt_params = {"mintAccounts": [token_address]}
+                
+                async with self.session.post(url, json=alt_params, timeout=10) as response:
+                    if response.status == 200:
+                        result = await response.json()
+                        
+                        if result and len(result) > 0:
+                            # Transform to SolScan format
+                            token_data = result[0] if isinstance(result, list) else result
+                            
+                            # Create SolScan-like response
+                            transformed_data = {
+                                "lamports": 0,
+                                "ownerProgram": token_data.get("programId", ""),
+                                "rentEpoch": 0,
+                                "address": token_address,
+                                "name": token_data.get("name", ""),
+                                "symbol": token_data.get("symbol", ""),
+                                "decimals": token_data.get("decimals", 0),
+                                "tokenSupply": token_data.get("supply", 0),
+                                "website": token_data.get("metadataUri", ""),
+                                "twitter": "",
+                                "coingeckoId": "",
+                                "imageUrl": token_data.get("image", ""),
+                                "metadata": token_data
+                            }
+                            
+                            logger.info(f"✅ Successfully retrieved token info from Helius alternative source")
+                            return transformed_data
+            
+            # For token price endpoint
+            elif endpoint_type == "token_price" and "token" in params:
+                token_address = params["token"]
+                url = alt_url.format(token_address=token_address)
+                
+                # Add BirdEye API key header
+                if BIRDEYE_API_KEY:
+                    self.headers["x-api-key"] = BIRDEYE_API_KEY
+                    
+                await self.ensure_session()
+                self.session.headers.update(self.headers)
+                
+                # Make the request to BirdEye
+                async with self.session.get(url, timeout=10) as response:
+                    if response.status == 200:
+                        result = await response.json()
+                        
+                        if result and "data" in result and "value" in result["data"]:
+                            price = result["data"]["value"]
+                            logger.info(f"✅ Successfully retrieved token price from BirdEye alternative source: {price}")
+                            
+                            # Create SolScan-like response
+                            transformed_data = {
+                                "price": price,
+                                "sources": ["birdeye_alternative"],
+                                "lastUpdatedAt": int(time.time())
+                            }
+                            
+                            return transformed_data
+                            
+            # For token holders endpoint
+            elif endpoint_type == "token_holders" and "token" in params:
+                token_address = params["token"]
+                url = alt_url.format(token_address=token_address)
+                
+                # Add BirdEye API key header
+                if BIRDEYE_API_KEY:
+                    self.headers["x-api-key"] = BIRDEYE_API_KEY
+                    
+                await self.ensure_session()
+                self.session.headers.update(self.headers)
+                
+                # Make the request to BirdEye
+                async with self.session.get(url, timeout=10) as response:
+                    if response.status == 200:
+                        result = await response.json()
+                        
+                        if result and "data" in result and "items" in result["data"]:
+                            holders = result["data"]["items"]
+                            logger.info(f"✅ Successfully retrieved {len(holders)} token holders from BirdEye alternative source")
+                            
+                            # Transform to SolScan format
+                            transformed_holders = []
+                            for holder in holders:
+                                transformed_holder = {
+                                    "address": holder.get("address", ""),
+                                    "amount": holder.get("amount", 0),
+                                    "percentage": holder.get("percentage", 0) * 100  # Convert decimal to percentage
+                                }
+                                transformed_holders.append(transformed_holder)
+                            
+                            return {
+                                "data": transformed_holders,
+                                "success": True
+                            }
+            
+            logger.warning(f"Alternative source attempt failed for {endpoint_type}")
+            return None
+                
+        except Exception as e:
+            logger.error(f"Error trying alternative source for {endpoint_type}: {e}")
+            return None
+    
     async def _make_request(self, endpoint_type: str, url: str, params: Dict[str, Any] = None, method: str = "GET") -> Optional[Any]:
         """
         Make a request to the SolScan API.
@@ -339,6 +488,15 @@ class AdaptiveSolScanClient:
                 continue
                 
         logger.error(f"Failed to make request to {endpoint_type} after {max_retries} retries")
+        
+        # Try alternative source as a last resort
+        if params:
+            logger.info(f"Trying alternative source for {endpoint_type} after SolScan API failed")
+            alt_result = await self._try_alternative_source(endpoint_type, params)
+            if alt_result:
+                logger.info(f"✅ Successfully used alternative source for {endpoint_type}")
+                return alt_result
+                
         return None
     
     async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
