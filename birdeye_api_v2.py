@@ -11,6 +11,8 @@ Key features:
 3. Circuit breaker pattern for API failures
 4. Caching for frequently accessed data
 5. Request rate limiting to prevent throttling
+6. Multiple fallback endpoints for reliability
+7. HTTP health checks for API monitoring
 """
 
 import os
@@ -21,7 +23,8 @@ import logging
 import traceback
 import aiohttp
 import random
-from typing import Dict, List, Any, Optional, Union
+import sys
+from typing import Dict, List, Any, Optional, Union, Tuple
 
 # Configure logging
 logging.basicConfig(
@@ -33,11 +36,31 @@ logger = logging.getLogger("birdeye_api_v2")
 # Constants
 BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
 BIRDEYE_API_BASE = "https://public-api.birdeye.so"
+BIRDEYE_API_FALLBACK = "https://api.birdeye.so"  # Fallback endpoint 
+BIRDEYE_API_KEY_ENV = "BIRDEYE_API_KEY"  # Environment variable name
+
+# Backup/alternative endpoints for redundancy
+BIRDEYE_ENDPOINTS = [
+    BIRDEYE_API_BASE,
+    BIRDEYE_API_FALLBACK,
+    "https://api.birdeye.so/v1",
+    "https://api.birdeye.org",
+    "https://public-api.birdeye.so/v1"
+]
+
+# Data directories and files
 DATA_DIR = "data"
 CACHE_FILE = os.path.join(DATA_DIR, "birdeye_cache.json")
+HEALTH_FILE = os.path.join(DATA_DIR, "birdeye_health.json")
 
 # Ensure data directory exists
 os.makedirs(DATA_DIR, exist_ok=True)
+
+# Log API key status
+if BIRDEYE_API_KEY:
+    logger.info(f"BirdEye API key found in {BIRDEYE_API_KEY_ENV} environment variable")
+else:
+    logger.warning(f"No BirdEye API key found in {BIRDEYE_API_KEY_ENV} environment variable. Some functionality may be limited.")
 
 class BirdEyeClientV2:
     """
@@ -49,6 +72,9 @@ class BirdEyeClientV2:
     - Circuit breaker pattern for API failures
     - Caching for frequently accessed data
     - Request rate limiting to prevent throttling
+    - Multiple fallback endpoints and domains
+    - Adaptive timeout and backoff strategies
+    - Health monitoring and self-healing
     """
     
     def __init__(self):
@@ -71,25 +97,177 @@ class BirdEyeClientV2:
         self.failure_count = 0
         
         # Retry settings
-        self.max_retries = 3
+        self.max_retries = 5  # Increased from 3
         self.base_delay = 1.0
-        self.max_delay = 10.0
+        self.max_delay = 15.0  # Increased from 10.0
         
-        logger.info("BirdEye client V2 initialized")
+        # API endpoint health tracking
+        self.active_endpoint = BIRDEYE_API_BASE
+        self.endpoints = BIRDEYE_ENDPOINTS
+        
+        # Initialize health status for all endpoints
+        self.endpoint_health = {}
+        for endpoint in self.endpoints:
+            self.endpoint_health[endpoint] = {
+                "healthy": True,
+                "last_checked": 0,
+                "failures": 0
+            }
+            
+        self.endpoint_check_interval = 60  # Check endpoint health every 60 seconds
+        self.load_endpoint_health()
+        
+        # Headers with User-Agent and randomized connection
+        user_agents = [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.81 Safari/537.36",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Safari/605.1.15",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36 Edg/91.0.864.59"
+        ]
+        
+        self.default_headers = {
+            "Accept": "application/json",
+            "X-API-KEY": BIRDEYE_API_KEY,
+            "User-Agent": random.choice(user_agents),
+            "Connection": random.choice(["keep-alive", "close"]),
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache"
+        }
+        
+        logger.info(f"Enhanced BirdEye client V2 initialized with {len(self.endpoints)} fallback endpoints")
     
     async def ensure_session(self):
         """Ensure we have an active session"""
         if self.session is None or self.session.closed:
+            # Create session with increased timeout and keepalive
             self.session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=30)
+                timeout=aiohttp.ClientTimeout(total=45, connect=15),
+                headers=self.default_headers,
+                connector=aiohttp.TCPConnector(
+                    limit=20,
+                    ssl=False,
+                    keepalive_timeout=30,
+                    ttl_dns_cache=300
+                )
             )
-            logger.info("Created new aiohttp session")
+            logger.info("Created new enhanced aiohttp session with keepalive")
+            # Immediately check endpoint health
+            await self.check_endpoint_health()
     
     async def close(self):
         """Close the session"""
         if self.session and not self.session.closed:
             await self.session.close()
             logger.info("Closed aiohttp session")
+            
+    async def check_endpoint_health(self):
+        """Check the health of all endpoints and update status"""
+        logger.info("Checking BirdEye API endpoint health")
+        
+        # Create a temporary session if needed
+        created_temp_session = False
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=10),
+                connector=aiohttp.TCPConnector(ssl=False)
+            )
+            created_temp_session = True
+            logger.info("Created temporary session for health check")
+        
+        for endpoint in self.endpoints:
+            current_time = time.time()
+            last_checked = self.endpoint_health[endpoint]["last_checked"]
+            
+            # Skip if checked recently
+            if current_time - last_checked < self.endpoint_check_interval:
+                continue
+                
+            # Update last_checked time
+            self.endpoint_health[endpoint]["last_checked"] = current_time
+            
+            try:
+                # Simple health check endpoint
+                test_url = f"{endpoint}/public/info"
+                async with self.session.get(
+                    test_url, 
+                    timeout=aiohttp.ClientTimeout(total=10),
+                    raise_for_status=False
+                ) as response:
+                    if 200 <= response.status < 500:
+                        # Any 2xx, 3xx, or 4xx response means the API is up
+                        # (even if the specific endpoint returns an error)
+                        self.endpoint_health[endpoint]["healthy"] = True
+                        self.endpoint_health[endpoint]["failures"] = 0
+                        logger.info(f"Endpoint {endpoint} is healthy: status {response.status}")
+                    else:
+                        # 5xx responses indicate server errors
+                        self.endpoint_health[endpoint]["failures"] += 1
+                        if self.endpoint_health[endpoint]["failures"] >= 3:
+                            self.endpoint_health[endpoint]["healthy"] = False
+                        logger.warning(f"Endpoint {endpoint} returned server error: {response.status}")
+            except Exception as e:
+                self.endpoint_health[endpoint]["failures"] += 1
+                if self.endpoint_health[endpoint]["failures"] >= 3:
+                    self.endpoint_health[endpoint]["healthy"] = False
+                logger.error(f"Health check failed for endpoint {endpoint}: {e}")
+        
+        # Close temporary session if we created one
+        if created_temp_session and self.session and not self.session.closed:
+            await self.session.close()
+            self.session = None
+            logger.info("Closed temporary health check session")
+        
+        # Select the best endpoint
+        self._select_best_endpoint()
+        # Save health status
+        self.save_endpoint_health()
+    
+    def _select_best_endpoint(self):
+        """Select the best available endpoint based on health checks"""
+        # First try the primary endpoint if healthy
+        if self.endpoint_health[BIRDEYE_API_BASE]["healthy"]:
+            self.active_endpoint = BIRDEYE_API_BASE
+            return
+            
+        # Then try the fallback endpoint if healthy
+        if self.endpoint_health[BIRDEYE_API_FALLBACK]["healthy"]:
+            logger.warning(f"Using fallback endpoint: {BIRDEYE_API_FALLBACK}")
+            self.active_endpoint = BIRDEYE_API_FALLBACK
+            return
+            
+        # If all endpoints are unhealthy, use the one with fewest failures
+        best_endpoint = min(
+            self.endpoints,
+            key=lambda e: self.endpoint_health[e]["failures"]
+        )
+        logger.warning(f"All endpoints unhealthy, using least failed: {best_endpoint}")
+        self.active_endpoint = best_endpoint
+    
+    def load_endpoint_health(self):
+        """Load API endpoint health status from file"""
+        try:
+            if os.path.exists(HEALTH_FILE):
+                with open(HEALTH_FILE, "r") as f:
+                    health_data = json.load(f)
+                    # Update endpoint health with saved data
+                    for endpoint, status in health_data.items():
+                        if endpoint in self.endpoint_health:
+                            self.endpoint_health[endpoint] = status
+                    
+                    # Select the best endpoint based on loaded health data
+                    self._select_best_endpoint()
+                logger.info(f"Loaded endpoint health status from {HEALTH_FILE}")
+        except Exception as e:
+            logger.error(f"Error loading endpoint health: {e}")
+            # Health data will use defaults initialized in __init__
+    
+    def save_endpoint_health(self):
+        """Save API endpoint health status to file"""
+        try:
+            with open(HEALTH_FILE, "w") as f:
+                json.dump(self.endpoint_health, f)
+            logger.info(f"Saved endpoint health status to {HEALTH_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving endpoint health: {e}")
     
     def load_cache(self):
         """Load cache from file"""
@@ -121,10 +299,10 @@ class BirdEyeClientV2:
         except Exception as e:
             logger.error(f"Error saving cache: {e}")
     
-    async def api_request(self, endpoint: str, params: Dict[str, Any] = None, 
+    async def api_request(self, endpoint: str, params: Optional[Dict[str, Any]] = None, 
                          method: str = "GET", force_refresh: bool = False) -> Optional[Dict[str, Any]]:
         """
-        Make a request to the BirdEye API with retry logic and circuit breaker.
+        Make a request to the BirdEye API with retry logic, circuit breaker, and endpoint fallback.
         
         Args:
             endpoint: API endpoint (without base URL)
@@ -155,17 +333,12 @@ class BirdEyeClientV2:
             logger.debug(f"Using cached response for {endpoint}")
             return self.cache[cache_key]
         
+        # Check endpoint health every few requests
+        if random.random() < 0.05:  # 5% chance each request
+            await self.check_endpoint_health()
+        
         # Ensure session is active
         await self.ensure_session()
-        
-        # Build API URL
-        url = f"{BIRDEYE_API_BASE}{endpoint}"
-        
-        # Prepare headers
-        headers = {
-            "Accept": "application/json",
-            "X-API-KEY": BIRDEYE_API_KEY or "empty"  # Always include header even if empty
-        }
         
         # Implement rate limiting
         current_time = time.time()
@@ -176,105 +349,186 @@ class BirdEyeClientV2:
         
         # Use rate limiter to control concurrency
         async with self.rate_limiter:
-            # Implement retry logic with exponential backoff
-            for retry in range(self.max_retries + 1):
-                try:
-                    # Make request based on method
-                    if method.upper() == "GET":
-                        request_func = self.session.get(url, params=params, headers=headers)
-                    elif method.upper() == "POST":
-                        request_func = self.session.post(url, json=params, headers=headers)
-                    else:
-                        logger.error(f"Unsupported HTTP method: {method}")
-                        return None
-                    
-                    async with request_func as response:
-                        # Handle rate limiting (429)
-                        if response.status == 429:
-                            retry_after = int(response.headers.get("Retry-After", "5"))
-                            logger.warning(f"Rate limited by BirdEye API, waiting {retry_after}s")
-                            await asyncio.sleep(retry_after)
-                            continue
+            # Try each endpoint if needed
+            all_endpoints = [self.active_endpoint] + [e for e in self.endpoints if e != self.active_endpoint]
+            
+            for current_endpoint in all_endpoints:
+                # Skip unhealthy endpoints unless this is our last resort
+                if current_endpoint != all_endpoints[-1] and not self.endpoint_health[current_endpoint]["healthy"]:
+                    continue
+                
+                # Build API URL
+                url = f"{current_endpoint}{endpoint}"
+                
+                # Implement retry logic with exponential backoff
+                for retry in range(self.max_retries + 1):
+                    try:
+                        # Make request based on method
+                        if method.upper() == "GET":
+                            request_func = self.session.get(
+                                url, 
+                                params=params,
+                                timeout=aiohttp.ClientTimeout(total=30, connect=10)
+                            )
+                        elif method.upper() == "POST":
+                            request_func = self.session.post(
+                                url, 
+                                json=params,
+                                timeout=aiohttp.ClientTimeout(total=30, connect=10)
+                            )
+                        else:
+                            logger.error(f"Unsupported HTTP method: {method}")
+                            continue  # Try next endpoint instead of returning None
                         
-                        # Handle client errors
-                        if 400 <= response.status < 500:
-                            logger.error(f"Client error from BirdEye API: {response.status}")
-                            self.failure_count += 1
-                            if self.failure_count >= self.failure_threshold:
-                                self._open_circuit_breaker()
-                            return None
-                        
-                        # Handle server errors
-                        if response.status >= 500:
-                            logger.error(f"Server error from BirdEye API: {response.status}")
-                            if retry < self.max_retries:
-                                delay = min(self.max_delay, self.base_delay * (2 ** retry))
-                                jitter = random.uniform(0, 0.5)
-                                wait_time = delay + jitter
-                                logger.info(f"Retrying after {wait_time:.2f}s (retry {retry+1}/{self.max_retries})")
-                                await asyncio.sleep(wait_time)
-                                continue
+                        async with request_func as response:
+                            # Update endpoint health based on response
+                            if response.status < 500:
+                                self.endpoint_health[current_endpoint]["healthy"] = True
+                                self.endpoint_health[current_endpoint]["failures"] = 0
                             else:
+                                self.endpoint_health[current_endpoint]["failures"] += 1
+                                if self.endpoint_health[current_endpoint]["failures"] >= 3:
+                                    self.endpoint_health[current_endpoint]["healthy"] = False
+                            
+                            # Handle rate limiting (429)
+                            if response.status == 429:
+                                retry_after = int(response.headers.get("Retry-After", "5"))
+                                logger.warning(f"Rate limited by BirdEye API, waiting {retry_after}s")
+                                await asyncio.sleep(retry_after)
+                                continue
+                            
+                            # Handle client errors
+                            if 400 <= response.status < 500:
+                                logger.warning(f"Client error from BirdEye API: {response.status}")
+                                
+                                # For 401/403 errors, check if API key is valid
+                                if response.status in (401, 403):
+                                    logger.error(f"Authentication error with BirdEye API. Please check your API key.")
+                                    # Don't increment failure count for auth errors
+                                    if current_endpoint == all_endpoints[-1]:
+                                        return None  # Only return None if we've tried all endpoints
+                                    break  # Try next endpoint
+                                
                                 self.failure_count += 1
                                 if self.failure_count >= self.failure_threshold:
                                     self._open_circuit_breaker()
-                                return None
-                        
-                        # Success!
-                        if response.status == 200:
-                            # Reset failure counter on success
-                            self.failure_count = 0
+                                
+                                if current_endpoint == all_endpoints[-1]:
+                                    return None  # Only return None if we've tried all endpoints
+                                break  # Try next endpoint
                             
-                            # Parse response
-                            try:
-                                data = await response.json()
+                            # Handle server errors
+                            if response.status >= 500:
+                                logger.error(f"Server error from BirdEye API: {response.status}")
+                                if retry < self.max_retries:
+                                    delay = min(self.max_delay, self.base_delay * (2 ** retry))
+                                    jitter = random.uniform(0, 0.5)
+                                    wait_time = delay + jitter
+                                    logger.info(f"Retrying after {wait_time:.2f}s (retry {retry+1}/{self.max_retries})")
+                                    await asyncio.sleep(wait_time)
+                                    continue
+                                else:
+                                    self.failure_count += 1
+                                    if self.failure_count >= self.failure_threshold:
+                                        self._open_circuit_breaker()
+                                    
+                                    if current_endpoint == all_endpoints[-1]:
+                                        return None  # Only return None if we've tried all endpoints
+                                    break  # Try next endpoint
+                            
+                            # Success!
+                            if response.status == 200:
+                                # Reset failure counter on success
+                                self.failure_count = 0
                                 
-                                # Check for API errors in response
-                                if "error" in data or "success" in data and data["success"] is False:
-                                    error_msg = data.get("error", {}).get("message", "Unknown API error")
-                                    logger.error(f"BirdEye API error: {error_msg}")
-                                    return None
-                                
-                                # Cache the response
-                                self.cache[cache_key] = data
-                                
-                                # Periodically save cache
-                                if random.random() < 0.1:  # 10% chance to save cache
-                                    self.save_cache()
-                                
-                                return data
-                            except Exception as e:
-                                logger.error(f"Error parsing BirdEye API response: {e}")
-                                return None
-                        
-                        # Unexpected status code
-                        logger.warning(f"Unexpected status code from BirdEye API: {response.status}")
-                        return None
+                                # Parse response
+                                try:
+                                    data = await response.json()
+                                    
+                                    # Check for API errors in response
+                                    if "error" in data or "success" in data and data["success"] is False:
+                                        error_msg = data.get("error", {}).get("message", "Unknown API error")
+                                        logger.warning(f"BirdEye API error: {error_msg}")
+                                        
+                                        if current_endpoint == all_endpoints[-1]:
+                                            return None  # Only return None if we've tried all endpoints
+                                        break  # Try next endpoint
+                                    
+                                    # Cache the response
+                                    self.cache[cache_key] = data
+                                    
+                                    # Periodically save cache
+                                    if random.random() < 0.1:  # 10% chance to save cache
+                                        self.save_cache()
+                                    
+                                    # Periodically save endpoint health
+                                    if random.random() < 0.1:  # 10% chance
+                                        self.save_endpoint_health()
+                                    
+                                    return data
+                                except Exception as e:
+                                    logger.error(f"Error parsing BirdEye API response: {e}")
+                                    if retry < self.max_retries:
+                                        continue
+                                    else:
+                                        if current_endpoint == all_endpoints[-1]:
+                                            return None  # Only return None if we've tried all endpoints
+                                        break  # Try next endpoint
+                            
+                            # Unexpected status code
+                            logger.warning(f"Unexpected status code from BirdEye API: {response.status}")
+                            if retry < self.max_retries:
+                                continue
+                            else:
+                                if current_endpoint == all_endpoints[-1]:
+                                    return None  # Only return None if we've tried all endpoints
+                                break  # Try next endpoint
+                    
+                    except asyncio.TimeoutError:
+                        logger.warning(f"Timeout from BirdEye API endpoint {current_endpoint} (retry {retry+1}/{self.max_retries})")
+                        # Mark endpoint as possibly unhealthy
+                        self.endpoint_health[current_endpoint]["failures"] += 1
+                        if self.endpoint_health[current_endpoint]["failures"] >= 3:
+                            self.endpoint_health[current_endpoint]["healthy"] = False
+                            self.save_endpoint_health()
+                            
+                        if retry < self.max_retries:
+                            delay = min(self.max_delay, self.base_delay * (2 ** retry))
+                            await asyncio.sleep(delay)
+                            continue
+                        else:
+                            self.failure_count += 1
+                            if self.failure_count >= self.failure_threshold:
+                                self._open_circuit_breaker()
+                            if current_endpoint == all_endpoints[-1]:
+                                return None  # Only return None if we've tried all endpoints
+                            break  # Try next endpoint
+                    
+                    except Exception as e:
+                        logger.error(f"Error in BirdEye API request to {current_endpoint}: {e}")
+                        # Mark endpoint as possibly unhealthy
+                        self.endpoint_health[current_endpoint]["failures"] += 1
+                        if self.endpoint_health[current_endpoint]["failures"] >= 3:
+                            self.endpoint_health[current_endpoint]["healthy"] = False
+                            self.save_endpoint_health()
+                            
+                        if retry < self.max_retries:
+                            delay = min(self.max_delay, self.base_delay * (2 ** retry))
+                            await asyncio.sleep(delay)
+                            continue
+                        else:
+                            self.failure_count += 1
+                            if self.failure_count >= self.failure_threshold:
+                                self._open_circuit_breaker()
+                            if current_endpoint == all_endpoints[-1]:
+                                return None  # Only return None if we've tried all endpoints
+                            break  # Try next endpoint
                 
-                except asyncio.TimeoutError:
-                    logger.warning(f"Timeout from BirdEye API (retry {retry+1}/{self.max_retries})")
-                    if retry < self.max_retries:
-                        delay = min(self.max_delay, self.base_delay * (2 ** retry))
-                        await asyncio.sleep(delay)
-                        continue
-                    else:
-                        self.failure_count += 1
-                        if self.failure_count >= self.failure_threshold:
-                            self._open_circuit_breaker()
-                        return None
-                
-                except Exception as e:
-                    logger.error(f"Error in BirdEye API request: {e}")
-                    if retry < self.max_retries:
-                        delay = min(self.max_delay, self.base_delay * (2 ** retry))
-                        await asyncio.sleep(delay)
-                        continue
-                    else:
-                        self.failure_count += 1
-                        if self.failure_count >= self.failure_threshold:
-                            self._open_circuit_breaker()
-                        return None
+                # If we've reached here, this endpoint failed after retries
+                # The loop will continue with the next endpoint
         
+        # If we've reached here, all endpoints failed
+        logger.error("All BirdEye API endpoints failed")
         return None
     
     def _open_circuit_breaker(self):
