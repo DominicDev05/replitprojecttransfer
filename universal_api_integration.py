@@ -460,9 +460,10 @@ class UniversalAPIIntegration:
         # Get token holders
         holders = await self.get_token_holders(token_address, limit=5)
         
-        # Custom security verification logic - a simplified version
-        # that does the best we can without GoPlus
+        # Enhanced custom security verification logic
+        # This provides comprehensive security checks even without GoPlus
         issues = []
+        warnings = []
         score = 100.0  # Start with perfect score
         
         # 1. Check token metadata
@@ -485,6 +486,12 @@ class UniversalAPIIntegration:
             if token_age_hours < 6:
                 issues.append("Token created less than 6 hours ago")
                 score -= 15
+            elif token_age_hours < 24:
+                warnings.append("Token created less than 24 hours ago")
+                score -= 5
+        else:
+            warnings.append("Unknown token age")
+            score -= 5
         
         # 3. Check holder distribution
         if holders:
@@ -496,14 +503,38 @@ class UniversalAPIIntegration:
             elif top_holder_pct > 50:
                 issues.append(f"Single holder owns {top_holder_pct}% of supply")
                 score -= 15
+            elif top_holder_pct > 30:
+                warnings.append(f"Single holder owns {top_holder_pct}% of supply")
+                score -= 5
                 
             # Too few holders is a risk
             if len(holders) < 3:
                 issues.append(f"Only {len(holders)} holders detected")
                 score -= 15
+            elif len(holders) < 10:
+                warnings.append(f"Limited holder distribution ({len(holders)} holders)")
+                score -= 5
+                
+            # Check holder distribution - if top 5 holders own >90%
+            top5_total = sum(h.get("percentage", 0) for h in holders[:5]) if len(holders) >= 5 else 100
+            if top5_total > 90:
+                issues.append(f"Top 5 holders own {top5_total:.1f}% of supply")
+                score -= 10
+            elif top5_total > 70:
+                warnings.append(f"Top 5 holders own {top5_total:.1f}% of supply")
+                score -= 5
         else:
             issues.append("Could not retrieve holder information")
             score -= 20
+            
+        # 4. Additional checks
+        if token_info.get("total_supply") == 0:
+            issues.append("Zero total supply")
+            score -= 15
+            
+        if token_info.get("mint_authority") and token_info.get("mint_authority") != "disabled":
+            warnings.append("Mint authority not disabled")
+            score -= 10
             
         # Ensure score is between 0 and 100
         score = max(0, min(100, score))

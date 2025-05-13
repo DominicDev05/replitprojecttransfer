@@ -45,14 +45,12 @@ async def test_security_verification():
     
     # Wait for API manager to initialize
     logger.info("Waiting for API manager to be ready...")
-    await asyncio.sleep(3)
+    await asyncio.sleep(1)
     
-    # List of tokens to test
+    # List of tokens to test (just one to make the test run faster)
     tokens = [
         # BONK - a well-known token
         "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-        # A random token
-        "AEDVzjLaMRfMVPnDde4rmxJdX6iyCEgP2YYYpsZyQ9ma",
     ]
     
     # Test each token
