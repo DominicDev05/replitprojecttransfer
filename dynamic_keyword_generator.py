@@ -108,10 +108,14 @@ class DynamicKeywordGenerator:
             "carrier", "submarine", "battleship", "dreadnought", "frigate", "corvette", "galleon"
         ]
         # List of viral topics and trends
-        self.viral_topics = []
+        self.viral_topics = ["solana", "memecoin", "crypto", "token", "coin", "blockchain", "defi", "nft"]
         
         # Load existing data
         self.load_data()
+        
+        # Initialize trending topics if none were loaded
+        if not self.viral_topics:
+            self.update_trending_topics()
         
     def load_data(self):
         """Load existing keywords and blacklist"""
@@ -196,38 +200,65 @@ class DynamicKeywordGenerator:
                 "space", "nasa", "spacex", "mars", "moon", "satellite", "telescope", "astronomy"
             ]
             
+            # Add in some memecoin-specific keywords
+            memecoin_trends = [
+                "pepe", "doge", "shiba", "floki", "bonk", "wojak", "pepecoin", "shibainu",
+                "catcoin", "hamster", "monke", "ape", "fox", "dragon", "chad", "alpha",
+                "sigma", "based", "elon", "xrp", "lambo", "moon", "rocket", "diamond",
+                "hands", "hodl", "fomo", "yolo", "gm", "gn", "king", "queen", "prince",
+                "dogwifhat", "doggo", "wagmi", "ngmi", "punk", "wizard", "magic", "crypto",
+                "cointrend", "memefest", "cryptoking", "dogverse", "kitten", "pup", "paw"
+            ]
+            
             # Get current time-based variations
             now = datetime.datetime.now()
+            
+            # Month names for better keywords
+            month_names = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+            current_month = month_names[now.month - 1]
+            
             time_trends = [
-                f"may{now.day}", f"{now.month}{now.day}", f"spring{now.year}",
+                f"{current_month}{now.day}", f"{now.month}{now.day}", f"spring{now.year}",
                 f"summer{now.year}" if 5 <= now.month <= 8 else "",
                 f"fall{now.year}" if 9 <= now.month <= 11 else "",
                 f"winter{now.year}" if now.month == 12 or now.month <= 2 else "",
-                f"today{now.day}", f"trend{now.day}", f"viral{now.month}"
+                f"today{now.day}", f"trend{now.day}", f"viral{now.month}", 
+                f"{current_month}coin", f"{current_month}token", f"may{now.year}", 
+                f"sol{now.day}", f"eth{now.day}",
+                f"coin{now.day}", f"token{now.day}"
             ]
             
             # Filter empty strings
             time_trends = [t for t in time_trends if t]
             
             # Combine all trends
-            all_trends = base_trends + time_trends + list(self.keywords)
+            all_trends = base_trends + memecoin_trends + time_trends + list(self.keywords)
             
-            # Select a few random ones
-            selected_count = min(20, len(all_trends))
-            selected_trends = random.sample(all_trends, selected_count)
-            
-            # Update viral topics
-            self.viral_topics = selected_trends
-            
-            # Save to file
-            with open(TRENDING_TERMS_FILE, 'w') as f:
-                json.dump(selected_trends, f, indent=2)
-            
-            logger.info(f"Updated trending topics: {selected_trends[:5]}...")
+            # If we have trends, select random ones
+            if all_trends:
+                # Select a few random ones
+                selected_count = min(50, len(all_trends))  # Increased to 50 topics
+                selected_trends = random.sample(all_trends, selected_count)
+                
+                # Update viral topics
+                self.viral_topics = selected_trends
+                
+                # Save to file
+                with open(TRENDING_TERMS_FILE, 'w') as f:
+                    json.dump(selected_trends, f, indent=2)
+                
+                logger.info(f"Updated trending topics: {selected_trends[:5]}...")
+            else:
+                # If somehow we have no trends, use some defaults
+                self.viral_topics = ["solana", "memecoin", "crypto", "token", "coin", "blockchain", "defi", "nft"]
+                logger.warning("No trends available, using defaults")
             
         except Exception as e:
             logger.error(f"Error updating trending topics: {e}")
             logger.error(traceback.format_exc())
+            # Set some default topics in case of error
+            self.viral_topics = ["solana", "memecoin", "crypto", "token", "coin", "blockchain", "defi", "nft"]
+            logger.warning("Error occurred, using default topics")
     
     def clean_used_keywords(self):
         """Remove expired used keywords (older than 24 hours)"""
@@ -277,37 +308,47 @@ class DynamicKeywordGenerator:
     
     def generate_trend_based_keyword(self) -> str:
         """Generate a keyword based on current trends"""
-        if not self.viral_topics:
+        # Periodically update trending topics (10% chance)
+        if random.random() < 0.1 or not self.viral_topics:
             self.update_trending_topics()
             
+        # If still no topics, use random keyword
         if not self.viral_topics:
             return self.generate_random_keyword()
         
-        trend = random.choice(self.viral_topics)
-        
-        # Various transformations
-        transformations = [
-            lambda t: t,  # No change
-            lambda t: f"{t}coin",
-            lambda t: f"{t}token",
-            lambda t: f"{t}{random.randint(1, 9999)}",
-            lambda t: f"{random.choice(self.prefixes)}{t}",
-            lambda t: f"{t}{random.choice(self.suffixes)}",
-            lambda t: f"${t}",
-            lambda t: f"{t}ai",
-            lambda t: f"{t}eth",
-            lambda t: f"{t}sol",
-            lambda t: f"{t}inu",
-            lambda t: f"baby{t}",
-            lambda t: f"mega{t}",
-            lambda t: f"{t}moon",
-            lambda t: f"{t}pump",
-            lambda t: f"king{t}",
-            lambda t: f"{t}king"
-        ]
-        
-        transform = random.choice(transformations)
-        return transform(trend)
+        try:
+            trend = random.choice(self.viral_topics)
+            
+            # Various transformations
+            transformations = [
+                lambda t: t,  # No change
+                lambda t: f"{t}coin",
+                lambda t: f"{t}token",
+                lambda t: f"{t}{random.randint(1, 9999)}",
+                lambda t: f"{random.choice(self.prefixes)}{t}",
+                lambda t: f"{t}{random.choice(self.suffixes)}",
+                lambda t: f"${t}",
+                lambda t: f"{t}ai",
+                lambda t: f"{t}eth",
+                lambda t: f"{t}sol",
+                lambda t: f"{t}inu",
+                lambda t: f"baby{t}",
+                lambda t: f"mega{t}",
+                lambda t: f"{t}moon",
+                lambda t: f"{t}pump",
+                lambda t: f"king{t}",
+                lambda t: f"{t}king",
+                lambda t: f"{t}{random.choice(['x', 'y', 'z'])}", 
+                lambda t: f"{random.choice(['mr', 'ms', 'dr', 'sir'])}{t}",
+                lambda t: f"{t}{random.choice(['pro', 'max', 'plus', 'elite', 'premium', 'ultra'])}"
+            ]
+            
+            transform = random.choice(transformations)
+            return transform(trend)
+        except (IndexError, KeyError):
+            # Fallback to random keyword generation
+            logger.warning("Error selecting trend, falling back to random keyword")
+            return self.generate_random_keyword()
     
     def add_keyword(self, keyword: str) -> bool:
         """
