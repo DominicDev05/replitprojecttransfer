@@ -45,6 +45,12 @@ try:
     HELIUS_AVAILABLE = True
 except ImportError:
     HELIUS_AVAILABLE = False
+    
+try:
+    from adaptive_goplus_client import AdaptiveGoPlusClient
+    GOPLUS_AVAILABLE = True
+except ImportError:
+    GOPLUS_AVAILABLE = False
 
 try:
     from api_health_monitor import APIHealthMonitor
@@ -83,6 +89,7 @@ class UniversalAPIIntegration:
         self.dexscreener_client = None
         self.jupiter_client = None
         self.helius_client = None
+        self.goplus_client = None
         
         # Health monitor
         self.health_monitor = None
@@ -136,6 +143,10 @@ class UniversalAPIIntegration:
             if HELIUS_AVAILABLE:
                 self.helius_client = AdaptiveHeliusClient()
                 await self.helius_client.ensure_session()
+                
+            if GOPLUS_AVAILABLE:
+                self.goplus_client = AdaptiveGoPlusClient()
+                await self.goplus_client.ensure_session()
             
             # Initialize health monitor if available
             if HEALTH_MONITOR_AVAILABLE:
@@ -260,7 +271,8 @@ class UniversalAPIIntegration:
             "birdeye": self.birdeye_client,
             "dexscreener": self.dexscreener_client,
             "jupiter": self.jupiter_client,
-            "helius": self.helius_client
+            "helius": self.helius_client,
+            "goplus": self.goplus_client
         }
         
         return clients.get(api_name)
