@@ -201,6 +201,12 @@ class FullSystem:
             ["python", "telegram_signal_sender.py"]
         )
         
+        # Create channel signal sender process
+        self.processes["channel_sender"] = ProcessRunner(
+            "Channel Signal Sender",
+            ["python", "channel_signal_sender.py", "--channel", "@coincatcheraibot"]
+        )
+        
         return True
     
     async def start_processes(self) -> Tuple[bool, List[str]]:

@@ -26,7 +26,7 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 # IMPORTANT: Replace this with your channel's username or ID
 # Format: Either "@YourChannelName" or the channel ID as a number
-CHANNEL = "@your_channel_username"  # ⬅️ REPLACE THIS with your channel
+CHANNEL = "@coincatcheraibot"  # Channel provided by user
 
 async def format_signal_message(signal):
     """Format signal as a Telegram message"""
