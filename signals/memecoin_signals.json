@@ -1,7 +1,7 @@
 {
-  "timestamp": 1747155796.662214,
-  "discovery_date": "2025-05-13 17:03:16",
-  "count": 2,
+  "timestamp": 1747155832.825658,
+  "discovery_date": "2025-05-13 17:03:52",
+  "count": 3,
   "signals": [
     {
       "token_address": "A48dYP295qQo8d89nWVXEBwBjJiet9KjEE3LofaRPump",
@@ -85,6 +85,48 @@
           "Liquidity: $100,000.00"
         ],
         "verified_timestamp": 1747155796.661709
+      }
+    },
+    {
+      "token_address": "EmoNk76Psbz4k1DpePgyFmZX3Wkv3RDfo8tGX9cbonk",
+      "symbol": "Dazhuang",
+      "name": "Viral Chinese Monkey",
+      "current_price": 0.0004698,
+      "signal_type": "buy",
+      "confidence": 88.0,
+      "take_profit_target": 0.0009396,
+      "stop_loss": 0.00042281999999999997,
+      "risk_level": "medium",
+      "timestamp": 1747155832.821554,
+      "source": "perfect_hybrid_pipeline",
+      "token_data": {
+        "token_address": "EmoNk76Psbz4k1DpePgyFmZX3Wkv3RDfo8tGX9cbonk",
+        "name": "Viral Chinese Monkey",
+        "symbol": "Dazhuang",
+        "price_usd": 0.0004698,
+        "volume_24h_usd": 13803852.82,
+        "liquidity_usd": 99123.31,
+        "market_cap_usd": 469839.0,
+        "dex": "raydium",
+        "pair_address": "",
+        "source": "dexscreener",
+        "keyword": "memecoin",
+        "timestamp": 1747155832.821559,
+        "discoverer_version": "2.0.0",
+        "creation_time": 1747120010.18256,
+        "age_hours": 9.950733055555556,
+        "filter_passed": true,
+        "filter_params_used": "standard",
+        "security_verified": true,
+        "security_score": 90,
+        "risk_level": "medium",
+        "risk_factors": [
+          "Recently launched token"
+        ],
+        "security_notes": [
+          "Liquidity: $99,123.31"
+        ],
+        "verified_timestamp": 1747155832.821566
       }
     }
   ]
