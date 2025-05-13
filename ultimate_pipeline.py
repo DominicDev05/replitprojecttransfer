@@ -61,9 +61,9 @@ os.makedirs(QUEUE_DIR, exist_ok=True)
 # Default processing parameters
 DEFAULT_MAX_TOKEN_AGE_HOURS = 48
 DEFAULT_BATCH_SIZE = 10
-DEFAULT_DISCOVERY_INTERVAL = 300  # 5 minutes
+DEFAULT_DISCOVERY_INTERVAL = 30  # 30 seconds
 DEFAULT_PRICE_UPDATE_INTERVAL = 120  # 2 minutes
-DEFAULT_SIGNAL_CHECK_INTERVAL = 300  # 5 minutes
+DEFAULT_SIGNAL_CHECK_INTERVAL = 60  # 1 minute
 
 class QueueTypes:
     """Queue type constants"""
@@ -308,7 +308,7 @@ class UltimatePipeline:
                     self.save_stats()
                 
                 # Wait before next discovery check
-                await asyncio.sleep(10)
+                await asyncio.sleep(1)
                 
             except asyncio.CancelledError:
                 logger.info("Token discovery task cancelled")

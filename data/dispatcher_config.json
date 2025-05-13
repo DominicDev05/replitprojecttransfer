@@ -1,0 +1,10 @@
+{
+  "telegram_channel": "your_actual_channel_name",
+  "buy_signal_emoji": "🚀",
+  "sell_signal_emoji": "🔴",
+  "take_profit_emoji": "💰",
+  "min_dispatch_interval": 30,
+  "retry_interval": 300,
+  "max_retries": 5,
+  "send_images": true
+}
