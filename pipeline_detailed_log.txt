@@ -1,0 +1,9 @@
+2025-05-13 22:27:14,699 - birdeye_api_v2 - INFO - BirdEye API key found in BIRDEYE_API_KEY environment variable
+Traceback (most recent call last):
+  File "/home/runner/workspace/start_ultimate_pipeline.py", line 27, in <module>
+    from ultimate_pipeline import UltimatePipeline
+  File "/home/runner/workspace/ultimate_pipeline.py", line 33, in <module>
+    from streaming_jupiter_processor import StreamingJupiterProcessor
+  File "/home/runner/workspace/streaming_jupiter_processor.py", line 279
+    elif line.startswith("{"):
+IndentationError: unexpected indent
