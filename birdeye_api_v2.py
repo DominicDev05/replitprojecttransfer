@@ -633,12 +633,24 @@ class BirdEyeClientV2:
                             continue  # Try next endpoint instead of returning None
                         
                         async with request_func as response:
+                            response_time = time.time() - retry_start_time
+                            
+                            # Log detailed response information
+                            logger.info(f"API request to {current_endpoint}{endpoint} "
+                                      f"completed with status {response.status} in {response_time:.3f}s "
+                                      f"(attempt {retry+1}/{self.max_retries+1})")
+                            
+                            # Update endpoint stats with response time and status
+                            self.endpoint_stats[current_endpoint]["last_status_code"] = response.status
+                            
                             # Update endpoint health based on response
                             if response.status < 500:
                                 self.endpoint_health[current_endpoint]["healthy"] = True
                                 self.endpoint_health[current_endpoint]["failures"] = 0
+                                self.endpoint_health[current_endpoint]["error_streak"] = 0
                             else:
                                 self.endpoint_health[current_endpoint]["failures"] += 1
+                                self.endpoint_health[current_endpoint]["error_streak"] += 1
                                 if self.endpoint_health[current_endpoint]["failures"] >= 3:
                                     self.endpoint_health[current_endpoint]["healthy"] = False
                             
@@ -646,12 +658,31 @@ class BirdEyeClientV2:
                             if response.status == 429:
                                 retry_after = int(response.headers.get("Retry-After", "5"))
                                 logger.warning(f"Rate limited by BirdEye API, waiting {retry_after}s")
+                                
+                                # Update error stats
+                                self.endpoint_stats[current_endpoint]["error_count"] += 1
+                                error_code = "429"
+                                if error_code in self.endpoint_stats[current_endpoint]["error_codes"]:
+                                    self.endpoint_stats[current_endpoint]["error_codes"][error_code] += 1
+                                else:
+                                    self.endpoint_stats[current_endpoint]["error_codes"][error_code] = 1
+                                
                                 await asyncio.sleep(retry_after)
                                 continue
                             
                             # Handle client errors
                             if 400 <= response.status < 500:
-                                logger.warning(f"Client error from BirdEye API: {response.status}")
+                                logger.warning(f"Client error from BirdEye API: {response.status} "
+                                             f"endpoint: {current_endpoint}, response time: {response_time:.3f}s")
+                                
+                                # Update error stats
+                                self.endpoint_stats[current_endpoint]["error_count"] += 1
+                                self.endpoint_stats[current_endpoint]["last_error_time"] = time.time()
+                                error_code = str(response.status)
+                                if error_code in self.endpoint_stats[current_endpoint]["error_codes"]:
+                                    self.endpoint_stats[current_endpoint]["error_codes"][error_code] += 1
+                                else:
+                                    self.endpoint_stats[current_endpoint]["error_codes"][error_code] = 1
                                 
                                 # For 401/403 errors, check if API key is valid
                                 if response.status in (401, 403):
@@ -666,15 +697,39 @@ class BirdEyeClientV2:
                                     self._open_circuit_breaker()
                                 
                                 if current_endpoint == all_endpoints[-1]:
+                                    # Check if we have a recent success in the stability cache
+                                    if cache_key in self.stability_cache:
+                                        cache_time, cache_data = self.stability_cache[cache_key]
+                                        if time.time() - cache_time < self.short_term_cache_ttl:
+                                            logger.info(f"Falling back to stability cache for {endpoint} " 
+                                                      f"({int(time.time() - cache_time)}s old) after 4xx error")
+                                            return cache_data
+                                    
                                     return None  # Only return None if we've tried all endpoints
                                 break  # Try next endpoint
                             
                             # Handle server errors
                             if response.status >= 500:
-                                logger.error(f"Server error from BirdEye API: {response.status}")
+                                logger.error(f"Server error from BirdEye API: {response.status} "
+                                          f"endpoint: {current_endpoint}, response time: {response_time:.3f}s")
+                                
+                                # Update error stats
+                                self.endpoint_stats[current_endpoint]["error_count"] += 1
+                                self.endpoint_stats[current_endpoint]["last_error_time"] = time.time()
+                                error_code = str(response.status)
+                                if error_code in self.endpoint_stats[current_endpoint]["error_codes"]:
+                                    self.endpoint_stats[current_endpoint]["error_codes"][error_code] += 1
+                                else:
+                                    self.endpoint_stats[current_endpoint]["error_codes"][error_code] = 1
+                                
+                                # Blacklist if too many consecutive errors
+                                if self.endpoint_health[current_endpoint]["error_streak"] >= self.max_consecutive_errors:
+                                    self._blacklist_endpoint(current_endpoint)
+                                
                                 if retry < self.max_retries:
                                     delay = min(self.max_delay, self.base_delay * (2 ** retry))
-                                    jitter = random.uniform(0, 0.5)
+                                    # Add jitter to avoid thundering herd
+                                    jitter = random.uniform(0, delay * self.jitter_factor)
                                     wait_time = delay + jitter
                                     logger.info(f"Retrying after {wait_time:.2f}s (retry {retry+1}/{self.max_retries})")
                                     await asyncio.sleep(wait_time)
@@ -685,6 +740,14 @@ class BirdEyeClientV2:
                                         self._open_circuit_breaker()
                                     
                                     if current_endpoint == all_endpoints[-1]:
+                                        # Check if we have a recent success in the stability cache
+                                        if cache_key in self.stability_cache:
+                                            cache_time, cache_data = self.stability_cache[cache_key]
+                                            if time.time() - cache_time < self.short_term_cache_ttl:
+                                                logger.info(f"Falling back to stability cache for {endpoint} " 
+                                                          f"({int(time.time() - cache_time)}s old) after 5xx error")
+                                                return cache_data
+                                        
                                         return None  # Only return None if we've tried all endpoints
                                     break  # Try next endpoint
                             
@@ -692,6 +755,21 @@ class BirdEyeClientV2:
                             if response.status == 200:
                                 # Reset failure counter on success
                                 self.failure_count = 0
+                                
+                                # Update success stats
+                                self.endpoint_stats[current_endpoint]["success_count"] += 1
+                                self.endpoint_stats[current_endpoint]["last_success_time"] = time.time()
+                                
+                                # Calculate and update average response time
+                                cur_avg = self.endpoint_stats[current_endpoint]["avg_response_time"]
+                                success_count = self.endpoint_stats[current_endpoint]["success_count"]
+                                if success_count > 1:
+                                    # Weighted average favoring recent times (80% old, 20% new)
+                                    self.endpoint_stats[current_endpoint]["avg_response_time"] = (
+                                        cur_avg * 0.8 + response_time * 0.2
+                                    )
+                                else:
+                                    self.endpoint_stats[current_endpoint]["avg_response_time"] = response_time
                                 
                                 # Parse response
                                 try:
@@ -706,39 +784,97 @@ class BirdEyeClientV2:
                                             return None  # Only return None if we've tried all endpoints
                                         break  # Try next endpoint
                                     
-                                    # Cache the response
+                                    # Cache the response in the main cache
                                     self.cache[cache_key] = data
+                                    
+                                    # Also add to the short-term stability cache
+                                    self.stability_cache[cache_key] = (time.time(), data)
                                     
                                     # Periodically save cache
                                     if random.random() < 0.1:  # 10% chance to save cache
                                         self.save_cache()
                                     
-                                    # Periodically save endpoint health
+                                    # Periodically save endpoint health and stats
                                     if random.random() < 0.1:  # 10% chance
                                         self.save_endpoint_health()
+                                        self.save_endpoint_stats()
+                                    
+                                    # Log total request time
+                                    total_request_time = time.time() - request_start_time
+                                    logger.info(f"Total request time for {endpoint}: {total_request_time:.3f}s "
+                                              f"(including {retry} retries)")
                                     
                                     return data
                                 except Exception as e:
                                     logger.error(f"Error parsing BirdEye API response: {e}")
+                                    
+                                    # Update error stats
+                                    self.endpoint_stats[current_endpoint]["error_count"] += 1
+                                    error_code = "parse_error"
+                                    if error_code in self.endpoint_stats[current_endpoint]["error_codes"]:
+                                        self.endpoint_stats[current_endpoint]["error_codes"][error_code] += 1
+                                    else:
+                                        self.endpoint_stats[current_endpoint]["error_codes"][error_code] = 1
+                                    
                                     if retry < self.max_retries:
+                                        delay = min(self.max_delay, self.base_delay * (2 ** retry))
+                                        # Add jitter
+                                        jitter = random.uniform(0, delay * self.jitter_factor)
+                                        wait_time = delay + jitter
+                                        logger.info(f"Retrying after {wait_time:.2f}s due to parse error")
+                                        await asyncio.sleep(wait_time)
                                         continue
                                     else:
+                                        self.failure_count += 1
+                                        
                                         if current_endpoint == all_endpoints[-1]:
                                             return None  # Only return None if we've tried all endpoints
                                         break  # Try next endpoint
                             
                             # Unexpected status code
-                            logger.warning(f"Unexpected status code from BirdEye API: {response.status}")
+                            logger.warning(f"Unexpected status code from BirdEye API: {response.status} "
+                                         f"endpoint: {current_endpoint}, response time: {response_time:.3f}s")
+                            
+                            # Update error stats
+                            self.endpoint_stats[current_endpoint]["error_count"] += 1
+                            error_code = f"unexpected_{response.status}"
+                            if error_code in self.endpoint_stats[current_endpoint]["error_codes"]:
+                                self.endpoint_stats[current_endpoint]["error_codes"][error_code] += 1
+                            else:
+                                self.endpoint_stats[current_endpoint]["error_codes"][error_code] = 1
+                            
                             if retry < self.max_retries:
+                                delay = min(self.max_delay, self.base_delay * (2 ** retry))
+                                # Add jitter
+                                jitter = random.uniform(0, delay * self.jitter_factor)
+                                wait_time = delay + jitter
+                                logger.info(f"Retrying after {wait_time:.2f}s due to unexpected status {response.status}")
+                                await asyncio.sleep(wait_time)
                                 continue
                             else:
                                 if current_endpoint == all_endpoints[-1]:
+                                    # Try stability cache as last resort
+                                    if cache_key in self.stability_cache:
+                                        cache_time, cache_data = self.stability_cache[cache_key]
+                                        if time.time() - cache_time < self.short_term_cache_ttl:
+                                            logger.info(f"Falling back to stability cache for {endpoint} " 
+                                                      f"({int(time.time() - cache_time)}s old) after unexpected status")
+                                            return cache_data
                                     return None  # Only return None if we've tried all endpoints
                                 break  # Try next endpoint
                     
                     except asyncio.TimeoutError:
-                        logger.warning(f"Timeout from BirdEye API endpoint {current_endpoint} (retry {retry+1}/{self.max_retries})")
-                        # Mark endpoint as possibly unhealthy
+                        logger.warning(f"Timeout from BirdEye API endpoint {current_endpoint}, "
+                                     f"time elapsed: {time.time() - retry_start_time:.3f}s")
+                        
+                        # Update error stats
+                        self.endpoint_stats[current_endpoint]["error_count"] += 1
+                        self.endpoint_stats[current_endpoint]["last_error_time"] = time.time()
+                        error_code = "timeout"
+                        if error_code in self.endpoint_stats[current_endpoint]["error_codes"]:
+                            self.endpoint_stats[current_endpoint]["error_codes"][error_code] += 1
+                        else:
+                            self.endpoint_stats[current_endpoint]["error_codes"][error_code] = 1
                         self.endpoint_health[current_endpoint]["failures"] += 1
                         if self.endpoint_health[current_endpoint]["failures"] >= 3:
                             self.endpoint_health[current_endpoint]["healthy"] = False
