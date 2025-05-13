@@ -38,7 +38,7 @@ API_HASH = os.environ.get("TELEGRAM_API_HASH")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 # Telegram channel to post to (IMPORTANT: the bot must be an admin of this channel)
-CHANNEL_USERNAME = "your_channel_username"  # Replace with your channel's username (with the @ symbol)
+CHANNEL_USERNAME = "@CoinCatcherBot"  # The bot's username
 
 class ChannelSignalSender:
     """
@@ -68,7 +68,8 @@ class ChannelSignalSender:
         
         # Signal paths
         self.signal_paths = {
-            "memecoin": "signals/memecoin_signals.json"
+            "memecoin": "signals/memecoin_signals.json",
+            "test_signals": "signals/test_signals.json"
         }
     
     async def init_telegram(self):
