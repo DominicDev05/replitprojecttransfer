@@ -31,17 +31,8 @@ async def test_security_api():
         "WIF": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"    # WIF Token (legitimate)
     }
     
-    # Check if API key is set
-    api_key = os.environ.get("GOPLUS_API_KEY")
-    if not api_key:
-        logger.error("""
-GOPLUS_API_KEY not found in environment variables!
-Please obtain a key from https://gopluslabs.io/ and add it to your .env file:
-GOPLUS_API_KEY=your_api_key_here
-""")
-        return
-    
-    logger.info(f"Testing with GoPlus API Key: {'*' * 5}{api_key[-4:] if len(api_key) > 4 else ''}")
+    # No authentication needed - using public API
+    logger.info("Using GoPlus public API endpoint (no authentication required)")
     
     # Initialize GoPlus API client
     api = GoPlusSecurityAPI()

@@ -34,14 +34,17 @@ class GoPlusSecurityAPI:
     
     # GoPlus API base URLs and endpoints
     BASE_URL = "https://api.gopluslabs.io/api/v1"
-    SOLANA_TOKEN_SECURITY_ENDPOINT = "/token_security/solana"
+    PUBLIC_BASE_URL = "https://api.gopluslabs.io/api/v1/token_security/solana" # Public API endpoint that doesn't require auth
     
     def __init__(self):
         """Initialize the GoPlus Security API client"""
-        self.api_key = os.environ.get("GOPLUS_API_KEY", "")
+        self.auth_token = os.environ.get("GOPLUS_AUTH_TOKEN", "")
         self.session = None
         self.cache = {}  # Simple memory cache
         self.cache_ttl = 900  # 15 minutes cache TTL
+        
+        # Chain ID for Solana (from GoPlus documentation)
+        self.solana_chain_id = "solana"
         
     async def ensure_session(self) -> aiohttp.ClientSession:
         """
@@ -51,12 +54,17 @@ class GoPlusSecurityAPI:
             An active aiohttp ClientSession
         """
         if self.session is None or self.session.closed:
+            headers = {
+                "User-Agent": "SolanaTokenDiscovery/1.0"
+            }
+            
+            # Add auth token if available
+            if self.auth_token:
+                headers["Authorization"] = f"Bearer {self.auth_token}"
+                
             self.session = aiohttp.ClientSession(
                 timeout=aiohttp.ClientTimeout(total=30),
-                headers={
-                    "User-Agent": "SolanaTokenDiscovery/1.0",
-                    "X-API-KEY": self.api_key
-                }
+                headers=headers
             )
         return self.session
     
@@ -132,11 +140,14 @@ class GoPlusSecurityAPI:
         try:
             session = await self.ensure_session()
             
-            # Build the API request URL
-            url = f"{self.BASE_URL}{self.SOLANA_TOKEN_SECURITY_ENDPOINT}?addresses={token_address}"
+            # Use the public API that doesn't require authentication
+            url = f"{self.PUBLIC_BASE_URL}"
+            
+            # Make the API request with addresses as query parameter (public API format)
+            params = {"addresses": token_address}
             
             # Make the API request
-            async with session.get(url) as response:
+            async with session.get(url, params=params) as response:
                 if response.status != 200:
                     error_message = f"GoPlus API error: Status {response.status}"
                     try:
