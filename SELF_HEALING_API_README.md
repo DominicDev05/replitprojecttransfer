@@ -62,6 +62,7 @@ Self-healing, adaptive clients for various APIs:
 - `adaptive_dexscreener_client.py` - DexScreener API
 - `adaptive_jupiter_client.py` - Jupiter API
 - `adaptive_helius_client.py` - Helius API
+- `adaptive_goplus_client.py` - GoPlus Security API
 
 Each client provides:
 - Automatic session management
@@ -79,11 +80,14 @@ The system implements multi-layered fallback mechanisms:
 
 3. **Degraded Mode Operation**: If all preferred APIs fail, the system will still attempt to provide data from any available source.
 
+4. **Security Verification Fallbacks**: If GoPlus API fails, the system implements alternative security verification using token metadata and holder information from other available sources.
+
 ## Testing Components
 
 1. `test_self_healing_system.py` - Comprehensive test of the entire self-healing system
 2. `test_solscan_fallback.py` - Specific test of SolScan API fallback mechanisms
 3. `test_single_token_fallback.py` - Simplified test for single token operations
+4. `test_security_verification.py` - Test for security verification with GoPlus and fallback mechanisms
 
 ## Integration with Main Application
 

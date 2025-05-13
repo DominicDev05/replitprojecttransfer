@@ -184,6 +184,9 @@ class UniversalAPIIntegration:
         if self.helius_client:
             await self.helius_client.close()
             
+        if self.goplus_client:
+            await self.goplus_client.close()
+            
         # Stop health monitor
         if self.health_monitor:
             await self.health_monitor.stop()
@@ -209,7 +212,8 @@ class UniversalAPIIntegration:
             "birdeye": self.birdeye_client,
             "dexscreener": self.dexscreener_client,
             "jupiter": self.jupiter_client,
-            "helius": self.helius_client
+            "helius": self.helius_client,
+            "goplus": self.goplus_client
         }
         
         for api_name, client in api_clients.items():
@@ -415,6 +419,112 @@ class UniversalAPIIntegration:
         """
         return await self._execute_with_fallback("token_holders", "get_token_holders", token_address, limit=limit)
     
+    async def verify_token_security(self, token_address: str, 
+                              min_score: float = 50.0) -> Tuple[bool, Optional[Dict[str, Any]]]:
+        """
+        Verify token security using the best available API
+        Primary: GoPlus
+        Fallbacks: Custom security checks
+        
+        Args:
+            token_address: Token address
+            min_score: Minimum security score required (0-100)
+            
+        Returns:
+            Tuple of (is_safe, details)
+        """
+        # Try GoPlus first
+        if self.goplus_client and self._is_api_healthy("goplus"):
+            try:
+                is_safe, details = await self.goplus_client.verify_token_safety(token_address, min_score)
+                if details is not None:  # Successful response
+                    self.stats["successful_requests"] += 1
+                    return is_safe, details
+            except Exception as e:
+                logger.error(f"Error verifying token security with GoPlus: {e}")
+                if self.health_monitor:
+                    self.health_monitor.record_api_error("goplus", str(e))
+        
+        # If GoPlus failed or not available, use fallback security verification
+        logger.warning("GoPlus verification failed, using alternative security checks")
+        self.stats["fallbacks_used"] += 1
+        
+        # Get token info for alternative security check
+        token_info = await self.get_token_info(token_address)
+        if not token_info:
+            logger.error(f"Cannot verify token security: no token info available for {token_address}")
+            self.stats["failed_requests"] += 1
+            return False, {"score": 0, "is_safe": False, "issues": ["No token information available"]}
+            
+        # Get token holders
+        holders = await self.get_token_holders(token_address, limit=5)
+        
+        # Custom security verification logic - a simplified version
+        # that does the best we can without GoPlus
+        issues = []
+        score = 100.0  # Start with perfect score
+        
+        # 1. Check token metadata
+        if not token_info.get("name"):
+            issues.append("Missing token name")
+            score -= 15
+            
+        if not token_info.get("symbol"):
+            issues.append("Missing token symbol")
+            score -= 10
+            
+        if not token_info.get("decimals"):
+            issues.append("Missing token decimals")
+            score -= 10
+        
+        # 2. Check creation time (new tokens are riskier)
+        creation_time = token_info.get("creation_time") or token_info.get("timestamp")
+        if creation_time:
+            token_age_hours = (time.time() - creation_time) / 3600
+            if token_age_hours < 6:
+                issues.append("Token created less than 6 hours ago")
+                score -= 15
+        
+        # 3. Check holder distribution
+        if holders:
+            # Check if top holder has too much supply
+            top_holder_pct = holders[0].get("percentage", 0) if holders else 0
+            if top_holder_pct > 80:
+                issues.append(f"Single holder owns {top_holder_pct}% of supply")
+                score -= 30
+            elif top_holder_pct > 50:
+                issues.append(f"Single holder owns {top_holder_pct}% of supply")
+                score -= 15
+                
+            # Too few holders is a risk
+            if len(holders) < 3:
+                issues.append(f"Only {len(holders)} holders detected")
+                score -= 15
+        else:
+            issues.append("Could not retrieve holder information")
+            score -= 20
+            
+        # Ensure score is between 0 and 100
+        score = max(0, min(100, score))
+        
+        # Determine if token is safe based on score
+        is_safe = score >= min_score
+        
+        # Create details
+        details = {
+            "score": score,
+            "is_safe": is_safe,
+            "issues": issues,
+            "method": "alternative",
+            "raw_data": {
+                "token_info": token_info,
+                "holders": holders
+            }
+        }
+        
+        self.stats["successful_requests"] += 1
+        return is_safe, details
+        
     async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens using the best available APIs
