@@ -37,6 +37,7 @@ from token_registry import TokenRegistry
 from signal_generator import SignalGenerator
 from signal_dispatcher import SignalDispatcher
 from api_cache import ApiHealthMonitor
+from dynamic_keyword_generator import DynamicKeywordGenerator
 
 # Configure logging
 logging.basicConfig(
@@ -122,6 +123,7 @@ class UltimatePipeline:
         self.signal_generator = None
         self.signal_dispatcher = None
         self.api_health_monitor = None
+        self.keyword_generator = DynamicKeywordGenerator()
         
         # Pipeline statistics
         self.stats = {
@@ -135,6 +137,7 @@ class UltimatePipeline:
             "sell_signals_generated": 0,
             "take_profit_signals_generated": 0,
             "signals_dispatched": 0,
+            "keywords_generated": 0,
             "errors": 0,
             "last_discovery_time": 0,
             "last_price_update_time": 0,
