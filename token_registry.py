@@ -2,17 +2,23 @@
 """
 Token Registry Module
 
-This module provides a SQLite-based token registry for tracking discovered tokens,
-preventing duplicate processing, and maintaining token history.
+This module maintains a registry of processed tokens to prevent duplicate processing
+and provides efficient lookup capabilities for token metadata.
+
+Key features:
+1. Persistent token storage
+2. Efficient token lookup by address
+3. Token metadata caching
+4. Processing history tracking
+5. Duplicate prevention
 """
 
 import os
 import time
-import sqlite3
-import logging
-import asyncio
 import json
-from typing import Dict, List, Any, Set, Optional, Tuple
+import logging
+from datetime import datetime
+from typing import Dict, List, Any, Set, Optional
 
 # Configure logging
 logging.basicConfig(
@@ -21,480 +27,349 @@ logging.basicConfig(
 )
 logger = logging.getLogger("token_registry")
 
+# Constants
+DATA_DIR = "data"
+REGISTRY_FILE = os.path.join(DATA_DIR, "token_registry.json")
+
+# Ensure data directory exists
+os.makedirs(DATA_DIR, exist_ok=True)
+
 class TokenRegistry:
     """
-    SQLite-based token registry for efficient deduplication and token tracking.
+    Maintains a registry of processed tokens.
     
     Features:
-    - Fast token lookup via indexed SQLite database
-    - Token status tracking across pipeline stages
-    - Configurable token retention period
-    - Thread-safe access
+    - Persistent token storage
+    - Efficient token lookup
+    - Processing history tracking
+    - Duplicate prevention
     """
     
-    def __init__(self, db_path: str, retention_days: int = 7):
-        """
-        Initialize the token registry.
-        
-        Args:
-            db_path: Path to the SQLite database file
-            retention_days: Number of days to retain token records
-        """
-        self.db_path = db_path
-        self.retention_days = retention_days
-        self.lock = asyncio.Lock()
-        
-        # Initialize database
-        self._init_db()
+    def __init__(self):
+        """Initialize the token registry"""
+        self.tokens = {}
+        self.load_registry()
+        logger.info(f"Token registry initialized with {len(self.tokens)} tokens")
     
-    def _init_db(self):
-        """Initialize the SQLite database with required tables"""
+    def load_registry(self):
+        """Load token registry from file"""
         try:
-            # Ensure directory exists
-            os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
-            
-            # Connect to database
-            conn = sqlite3.connect(self.db_path)
-            cursor = conn.cursor()
-            
-            # Create tokens table if it doesn't exist
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS tokens (
-                    address TEXT PRIMARY KEY,
-                    symbol TEXT,
-                    name TEXT,
-                    discovery_time INTEGER,
-                    filtered INTEGER DEFAULT 0,
-                    security_verified INTEGER DEFAULT 0,
-                    social_verified INTEGER DEFAULT 0,
-                    buy_signal INTEGER DEFAULT 0,
-                    sell_signal INTEGER DEFAULT 0,
-                    take_profit INTEGER DEFAULT 0,
-                    metadata TEXT
-                )
-            ''')
-            
-            # Create index on discovery_time for faster cleanup
-            cursor.execute('CREATE INDEX IF NOT EXISTS idx_discovery_time ON tokens(discovery_time)')
-            
-            # Commit changes and close connection
-            conn.commit()
-            conn.close()
-            
-            logger.info(f"Token registry initialized at {self.db_path}")
-        
+            if os.path.exists(REGISTRY_FILE):
+                with open(REGISTRY_FILE, "r") as f:
+                    self.tokens = json.load(f)
+                logger.info(f"Loaded token registry from {REGISTRY_FILE}")
+            else:
+                self.tokens = {}
         except Exception as e:
-            logger.error(f"Error initializing token registry: {e}")
+            logger.error(f"Error loading token registry: {e}")
+            self.tokens = {}
     
-    async def add_token(self, address: str, symbol: str = "", name: str = "", metadata: Dict[str, Any] = None) -> bool:
+    def save_registry(self):
+        """Save token registry to file"""
+        try:
+            # Create a backup of the existing registry file
+            if os.path.exists(REGISTRY_FILE):
+                backup_file = f"{REGISTRY_FILE}.bak"
+                try:
+                    with open(REGISTRY_FILE, "r") as src, open(backup_file, "w") as dst:
+                        dst.write(src.read())
+                except Exception as e:
+                    logger.error(f"Error creating registry backup: {e}")
+            
+            # Save the updated registry
+            with open(REGISTRY_FILE, "w") as f:
+                json.dump(self.tokens, f, indent=2)
+            logger.info(f"Saved token registry to {REGISTRY_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving token registry: {e}")
+    
+    def is_token_registered(self, token_address: str) -> bool:
         """
-        Add a new token to the registry.
+        Check if a token is already registered.
         
         Args:
-            address: Token address
-            symbol: Token symbol
-            name: Token name
-            metadata: Additional token metadata
+            token_address: Token address to check
             
         Returns:
-            True if successful, False otherwise
+            True if registered, False otherwise
         """
-        if not address:
-            return False
+        return token_address in self.tokens
+    
+    def register_token(self, token: Dict[str, Any]):
+        """
+        Register a new token or update an existing one.
         
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Check if token already exists
-                cursor.execute('SELECT address FROM tokens WHERE address = ?', (address,))
-                if cursor.fetchone():
-                    # Update discovery time to current time
-                    cursor.execute(
-                        'UPDATE tokens SET discovery_time = ? WHERE address = ?',
-                        (int(time.time()), address)
-                    )
+        Args:
+            token: Token dictionary
+        """
+        token_address = token.get("address")
+        if not token_address:
+            logger.error(f"Cannot register token without address: {token}")
+            return
+        
+        current_time = int(time.time())
+        
+        if token_address in self.tokens:
+            # Update existing token
+            existing_token = self.tokens[token_address]
+            
+            # Keep processing history
+            processing_history = existing_token.get("processing_history", [])
+            
+            # Add new processing event
+            processing_event = {
+                "timestamp": current_time,
+                "action": "update"
+            }
+            processing_history.append(processing_event)
+            
+            # Update token data
+            existing_token.update(token)
+            
+            # Restore processing history
+            existing_token["processing_history"] = processing_history
+            existing_token["last_updated"] = current_time
+            
+            logger.info(f"Updated token {token.get('symbol')} ({token_address})")
+        else:
+            # Add new token
+            token_data = token.copy()
+            
+            # Add processing metadata
+            token_data["first_registered"] = current_time
+            token_data["last_updated"] = current_time
+            token_data["processing_history"] = [
+                {
+                    "timestamp": current_time,
+                    "action": "register"
+                }
+            ]
+            
+            self.tokens[token_address] = token_data
+            logger.info(f"Registered new token {token.get('symbol')} ({token_address})")
+        
+        # Save registry after each update
+        # (could be optimized with periodic saving for high-volume updates)
+        self.save_registry()
+    
+    def get_token(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Get token data by address.
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            Token dictionary or None if not found
+        """
+        return self.tokens.get(token_address)
+    
+    def mark_token_processed(self, token_address: str, process_name: str, result: str):
+        """
+        Mark a token as processed by a specific process.
+        
+        Args:
+            token_address: Token address
+            process_name: Name of the process (e.g., 'security_verification')
+            result: Result of the process (e.g., 'passed', 'rejected')
+        """
+        if token_address not in self.tokens:
+            logger.warning(f"Cannot mark unregistered token as processed: {token_address}")
+            return
+        
+        token_data = self.tokens[token_address]
+        processing_history = token_data.get("processing_history", [])
+        
+        # Add processing event
+        processing_event = {
+            "timestamp": int(time.time()),
+            "action": "process",
+            "process": process_name,
+            "result": result
+        }
+        processing_history.append(processing_event)
+        
+        # Update token data
+        token_data["processing_history"] = processing_history
+        token_data["last_updated"] = int(time.time())
+        token_data[f"{process_name}_result"] = result
+        
+        # Save registry
+        self.save_registry()
+    
+    def get_tokens_by_criteria(self, criteria: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """
+        Get tokens that match specified criteria.
+        
+        Args:
+            criteria: Dictionary of criteria to match
+            
+        Returns:
+            List of matching token dictionaries
+        """
+        result = []
+        
+        for token_address, token_data in self.tokens.items():
+            match = True
+            
+            for key, value in criteria.items():
+                if key in token_data:
+                    if token_data[key] != value:
+                        match = False
+                        break
                 else:
-                    # Insert new token
-                    cursor.execute(
-                        'INSERT INTO tokens (address, symbol, name, discovery_time, metadata) VALUES (?, ?, ?, ?, ?)',
-                        (address, symbol, name, int(time.time()), json.dumps(metadata or {}))
-                    )
-                
-                # Commit changes and close connection
-                conn.commit()
-                conn.close()
-                
-                return True
+                    match = False
+                    break
             
-            except Exception as e:
-                logger.error(f"Error adding token {address} to registry: {e}")
-                return False
+            if match:
+                result.append(token_data)
+        
+        return result
     
-    async def update_token_status(self, address: str, stage: str, passed: bool) -> bool:
+    def get_tokens_with_signals(self) -> List[Dict[str, Any]]:
         """
-        Update token status for a specific pipeline stage.
+        Get tokens that have received trading signals.
         
-        Args:
-            address: Token address
-            stage: Pipeline stage name ('filtered', 'security_verified', 'social_verified', 
-                   'buy_signal', 'sell_signal', 'take_profit')
-            passed: Whether the token passed the stage
-            
-        Returns:
-            True if successful, False otherwise
-        """
-        if not address or stage not in ['filtered', 'security_verified', 'social_verified', 
-                                       'buy_signal', 'sell_signal', 'take_profit']:
-            return False
-        
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Update token status
-                cursor.execute(
-                    f'UPDATE tokens SET {stage} = ? WHERE address = ?',
-                    (1 if passed else 0, address)
-                )
-                
-                # Commit changes and close connection
-                conn.commit()
-                conn.close()
-                
-                return True
-            
-            except Exception as e:
-                logger.error(f"Error updating token {address} status for stage {stage}: {e}")
-                return False
-    
-    async def update_token_metadata(self, address: str, metadata: Dict[str, Any]) -> bool:
-        """
-        Update token metadata.
-        
-        Args:
-            address: Token address
-            metadata: Token metadata to update
-            
-        Returns:
-            True if successful, False otherwise
-        """
-        if not address:
-            return False
-        
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Get existing metadata
-                cursor.execute('SELECT metadata FROM tokens WHERE address = ?', (address,))
-                result = cursor.fetchone()
-                if not result:
-                    return False
-                
-                # Merge metadata
-                existing_metadata = json.loads(result[0] or '{}')
-                updated_metadata = {**existing_metadata, **metadata}
-                
-                # Update token metadata
-                cursor.execute(
-                    'UPDATE tokens SET metadata = ? WHERE address = ?',
-                    (json.dumps(updated_metadata), address)
-                )
-                
-                # Commit changes and close connection
-                conn.commit()
-                conn.close()
-                
-                return True
-            
-            except Exception as e:
-                logger.error(f"Error updating token {address} metadata: {e}")
-                return False
-    
-    async def is_token_processed(self, address: str) -> bool:
-        """
-        Check if a token has already been processed.
-        
-        Args:
-            address: Token address
-            
-        Returns:
-            True if token exists in registry, False otherwise
-        """
-        if not address:
-            return False
-        
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Check if token exists
-                cursor.execute('SELECT address FROM tokens WHERE address = ?', (address,))
-                result = cursor.fetchone() is not None
-                
-                # Close connection
-                conn.close()
-                
-                return result
-            
-            except Exception as e:
-                logger.error(f"Error checking if token {address} is processed: {e}")
-                return False
-    
-    async def get_token_status(self, address: str) -> Dict[str, Any]:
-        """
-        Get token status information.
-        
-        Args:
-            address: Token address
-            
-        Returns:
-            Dictionary with token status information
-        """
-        if not address:
-            return {}
-        
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                conn.row_factory = sqlite3.Row  # Return rows as dictionaries
-                cursor = conn.cursor()
-                
-                # Get token status
-                cursor.execute(
-                    'SELECT * FROM tokens WHERE address = ?',
-                    (address,)
-                )
-                row = cursor.fetchone()
-                
-                # Close connection
-                conn.close()
-                
-                if not row:
-                    return {}
-                
-                # Convert row to dictionary
-                result = dict(row)
-                
-                # Parse metadata
-                if 'metadata' in result and result['metadata']:
-                    result['metadata'] = json.loads(result['metadata'])
-                else:
-                    result['metadata'] = {}
-                
-                return result
-            
-            except Exception as e:
-                logger.error(f"Error getting token {address} status: {e}")
-                return {}
-    
-    async def get_tokens_by_stage(self, stage: str, passed: bool = True, limit: int = 100) -> List[Dict[str, Any]]:
-        """
-        Get tokens that have passed or failed a specific pipeline stage.
-        
-        Args:
-            stage: Pipeline stage name ('filtered', 'security_verified', 'social_verified', 
-                  'buy_signal', 'sell_signal', 'take_profit')
-            passed: Whether to get tokens that passed (True) or failed (False) the stage
-            limit: Maximum number of tokens to return
-            
         Returns:
             List of token dictionaries
         """
-        if stage not in ['filtered', 'security_verified', 'social_verified', 
-                        'buy_signal', 'sell_signal', 'take_profit']:
-            return []
+        result = []
         
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                conn.row_factory = sqlite3.Row  # Return rows as dictionaries
-                cursor = conn.cursor()
-                
-                # Get tokens by stage
-                cursor.execute(
-                    f'SELECT * FROM tokens WHERE {stage} = ? ORDER BY discovery_time DESC LIMIT ?',
-                    (1 if passed else 0, limit)
-                )
-                rows = cursor.fetchall()
-                
-                # Close connection
-                conn.close()
-                
-                # Convert rows to dictionaries
-                result = []
-                for row in rows:
-                    token_dict = dict(row)
-                    
-                    # Parse metadata
-                    if 'metadata' in token_dict and token_dict['metadata']:
-                        token_dict['metadata'] = json.loads(token_dict['metadata'])
-                    else:
-                        token_dict['metadata'] = {}
-                    
-                    result.append(token_dict)
-                
-                return result
+        for token_address, token_data in self.tokens.items():
+            has_buy_signal = False
+            has_sell_signal = False
+            has_take_profit_signal = False
             
-            except Exception as e:
-                logger.error(f"Error getting tokens by stage {stage}: {e}")
-                return []
+            # Check processing history for signals
+            for event in token_data.get("processing_history", []):
+                if event.get("action") == "process" and event.get("process") == "signal_generation":
+                    signal_result = event.get("result", "")
+                    if "buy" in signal_result:
+                        has_buy_signal = True
+                    elif "sell" in signal_result:
+                        has_sell_signal = True
+                    elif "take_profit" in signal_result:
+                        has_take_profit_signal = True
+            
+            # Include token if it has any signal
+            if has_buy_signal or has_sell_signal or has_take_profit_signal:
+                token_with_signals = token_data.copy()
+                token_with_signals["has_buy_signal"] = has_buy_signal
+                token_with_signals["has_sell_signal"] = has_sell_signal
+                token_with_signals["has_take_profit_signal"] = has_take_profit_signal
+                result.append(token_with_signals)
+        
+        return result
     
-    async def cleanup_old_tokens(self) -> int:
+    def update_token_price(self, token_address: str, price: float):
         """
-        Remove tokens older than the retention period.
+        Update token price.
         
-        Returns:
-            Number of tokens removed
+        Args:
+            token_address: Token address
+            price: Current token price
         """
-        retention_seconds = self.retention_days * 86400  # days to seconds
-        cutoff_time = int(time.time()) - retention_seconds
+        if token_address not in self.tokens:
+            logger.warning(f"Cannot update price for unregistered token: {token_address}")
+            return
         
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Delete old tokens
-                cursor.execute(
-                    'DELETE FROM tokens WHERE discovery_time < ?',
-                    (cutoff_time,)
-                )
-                
-                # Get number of deleted rows
-                deleted_count = cursor.rowcount
-                
-                # Commit changes and close connection
-                conn.commit()
-                conn.close()
-                
-                if deleted_count > 0:
-                    logger.info(f"Removed {deleted_count} tokens older than {self.retention_days} days")
-                
-                return deleted_count
-            
-            except Exception as e:
-                logger.error(f"Error cleaning up old tokens: {e}")
-                return 0
+        token_data = self.tokens[token_address]
+        
+        # Store price history
+        price_history = token_data.get("price_history", [])
+        price_update = {
+            "timestamp": int(time.time()),
+            "price": price
+        }
+        price_history.append(price_update)
+        
+        # Keep only last 24 price points to limit storage
+        if len(price_history) > 24:
+            price_history = price_history[-24:]
+        
+        # Update token data
+        token_data["price"] = price
+        token_data["price_history"] = price_history
+        token_data["last_updated"] = int(time.time())
+        
+        # Calculate price change if we have history
+        if len(price_history) > 1:
+            old_price = price_history[0]["price"]
+            if old_price > 0:
+                price_change = ((price - old_price) / old_price) * 100
+                token_data["price_change"] = price_change
+        
+        # Save registry
+        self.save_registry()
     
-    async def get_token_count(self) -> int:
+    def clean_registry(self, max_age_days: int = 30):
         """
-        Get the total number of tokens in the registry.
+        Clean the registry by removing old tokens.
         
-        Returns:
-            Number of tokens
+        Args:
+            max_age_days: Maximum age of tokens to keep (in days)
         """
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Get token count
-                cursor.execute('SELECT COUNT(*) FROM tokens')
-                count = cursor.fetchone()[0]
-                
-                # Close connection
-                conn.close()
-                
-                return count
-            
-            except Exception as e:
-                logger.error(f"Error getting token count: {e}")
-                return 0
-    
-    async def get_stage_statistics(self) -> Dict[str, Dict[str, int]]:
-        """
-        Get statistics for each pipeline stage.
+        current_time = int(time.time())
+        max_age_seconds = max_age_days * 24 * 60 * 60
+        cutoff_time = current_time - max_age_seconds
         
-        Returns:
-            Dictionary with stage statistics
-        """
-        stages = ['filtered', 'security_verified', 'social_verified', 
-                 'buy_signal', 'sell_signal', 'take_profit']
+        tokens_to_remove = []
         
-        result = {}
+        for token_address, token_data in self.tokens.items():
+            last_updated = token_data.get("last_updated", 0)
+            if last_updated < cutoff_time:
+                tokens_to_remove.append(token_address)
         
-        async with self.lock:
-            try:
-                # Connect to database
-                conn = sqlite3.connect(self.db_path)
-                cursor = conn.cursor()
-                
-                # Get total token count
-                cursor.execute('SELECT COUNT(*) FROM tokens')
-                total_tokens = cursor.fetchone()[0]
-                
-                # Get statistics for each stage
-                for stage in stages:
-                    # Get tokens that passed this stage
-                    cursor.execute(f'SELECT COUNT(*) FROM tokens WHERE {stage} = 1')
-                    passed = cursor.fetchone()[0]
-                    
-                    # Calculate percentage
-                    percentage = (passed / total_tokens * 100) if total_tokens > 0 else 0
-                    
-                    # Add to result
-                    result[stage] = {
-                        'total': total_tokens,
-                        'passed': passed,
-                        'percentage': round(percentage, 2)
-                    }
-                
-                # Close connection
-                conn.close()
-                
-                return result
-            
-            except Exception as e:
-                logger.error(f"Error getting stage statistics: {e}")
-                return {stage: {'total': 0, 'passed': 0, 'percentage': 0} for stage in stages}
+        # Remove old tokens
+        for token_address in tokens_to_remove:
+            del self.tokens[token_address]
+        
+        if tokens_to_remove:
+            logger.info(f"Cleaned registry: removed {len(tokens_to_remove)} old tokens")
+            self.save_registry()
 
 # Test function
-async def test_registry():
-    """Test the token registry functionality"""
+def test_registry():
+    """Test the token registry"""
     # Create registry
-    registry = TokenRegistry("test_registry.db")
+    registry = TokenRegistry()
     
-    # Add a token
-    address = "So11111111111111111111111111111111111111112"
-    await registry.add_token(address, "SOL", "Solana", {"price": 1.0})
+    # Test token
+    test_token = {
+        "address": "test_token_address",
+        "name": "Test Token",
+        "symbol": "TEST",
+        "price": 0.01,
+        "liquidity": 100000,
+        "volume_24h": 50000,
+        "market_cap": 1000000
+    }
     
-    # Check if token exists
-    exists = await registry.is_token_processed(address)
-    print(f"Token exists: {exists}")
+    # Register token
+    registry.register_token(test_token)
     
-    # Update token status
-    await registry.update_token_status(address, "filtered", True)
-    await registry.update_token_status(address, "security_verified", True)
+    # Verify token is registered
+    assert registry.is_token_registered("test_token_address")
     
-    # Get token status
-    status = await registry.get_token_status(address)
-    print(f"Token status: {status}")
+    # Get token
+    token = registry.get_token("test_token_address")
+    assert token is not None
+    assert token["symbol"] == "TEST"
     
-    # Get tokens by stage
-    filtered_tokens = await registry.get_tokens_by_stage("filtered", True)
-    print(f"Filtered tokens: {len(filtered_tokens)}")
+    # Mark token as processed
+    registry.mark_token_processed("test_token_address", "security_verification", "passed")
     
-    # Get statistics
-    stats = await registry.get_stage_statistics()
-    print(f"Stage statistics: {stats}")
+    # Update token price
+    registry.update_token_price("test_token_address", 0.02)
     
-    # Cleanup old tokens
-    cleaned = await registry.cleanup_old_tokens()
-    print(f"Cleaned up {cleaned} tokens")
+    # Get updated token
+    updated_token = registry.get_token("test_token_address")
+    assert updated_token["price"] == 0.02
+    
+    # Clean registry
+    registry.clean_registry()
+    
+    print("Token registry tests passed")
 
 if __name__ == "__main__":
-    asyncio.run(test_registry())
+    test_registry()

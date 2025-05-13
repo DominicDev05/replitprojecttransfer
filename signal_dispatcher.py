@@ -1,359 +1,537 @@
+#!/usr/bin/env python3
 """
-Signal Dispatcher
+Signal Dispatcher Module
 
-This module handles the connection between signal generation in the pipeline
-and sending signals to Telegram via the channel signal sender.
+This module dispatches trading signals to various destinations, such as
+Telegram channels, with appropriate formatting and rate limiting.
+
+Key features:
+1. Telegram channel integration
+2. Signal formatting with rich content
+3. Rate limiting to avoid spam
+4. Error recovery mechanism
+5. Configurable dispatch settings
 """
 
 import os
-import json
 import time
-import logging
+import json
 import asyncio
-from datetime import datetime
-from typing import Dict, List, Any, Optional
+import logging
 import traceback
+from telethon import TelegramClient
+from telethon.tl.types import InputMediaPhoto
+from telethon.errors import FloodWaitError, ChatAdminRequiredError
+from typing import Dict, List, Any, Optional, Union
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler("signal_dispatcher.log")
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("signal_dispatcher")
 
-# Check if signal sender is available by checking if the file exists
-CHANNEL_SENDER_AVAILABLE = os.path.exists("channel_signal_sender.py")
-if not CHANNEL_SENDER_AVAILABLE:
-    logger.warning("channel_signal_sender.py not found, will use fallback")
-else:
-    logger.info("Channel signal sender file found")
+# Constants
+DATA_DIR = "data"
+SIGNALS_DIR = os.path.join(DATA_DIR, "signals")
+PROCESSED_DIR = os.path.join(SIGNALS_DIR, "processed")
+FAILED_DIR = os.path.join(SIGNALS_DIR, "failed")
+CONFIG_FILE = os.path.join(DATA_DIR, "dispatcher_config.json")
 
-# Signal cache path to store signals for retry
-SIGNAL_CACHE_DIR = os.path.join(".", "signals")
-os.makedirs(SIGNAL_CACHE_DIR, exist_ok=True)
+# Default Telegram settings
+DEFAULT_TELEGRAM_CHANNEL = "your_channel_username"
+DEFAULT_BUY_SIGNAL_EMOJI = "🚀"
+DEFAULT_SELL_SIGNAL_EMOJI = "🔴"
+DEFAULT_TAKE_PROFIT_EMOJI = "💰"
+
+# Ensure directories exist
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(SIGNALS_DIR, exist_ok=True)
+os.makedirs(PROCESSED_DIR, exist_ok=True)
+os.makedirs(FAILED_DIR, exist_ok=True)
 
 class SignalDispatcher:
     """
-    Dispatches signals from pipeline to the appropriate channels
+    Dispatch trading signals to Telegram channels with appropriate formatting.
     
-    This class serves as a bridge between the signal generation in
-    the pipeline and the actual sending of signals to Telegram.
+    Features:
+    - Telegram integration
+    - Signal formatting
+    - Rate limiting
+    - Error recovery
     """
     
-    def __init__(self, min_confidence: int = 70):
-        """
-        Initialize the signal dispatcher
+    def __init__(self):
+        """Initialize the signal dispatcher"""
+        self.telegram_client = None
+        self.config = self._load_config()
         
-        Args:
-            min_confidence: Minimum confidence threshold for sending signals
-        """
-        self.min_confidence = min_confidence
-        self.channel_sender = None
-        self.pending_signals = []
-        self.initialize_sender()
-        self.load_pending_signals()
-        logger.info(f"Signal dispatcher initialized with {len(self.pending_signals)} pending signals")
-    
-    def initialize_sender(self):
-        """Initialize the channel signal sender"""
-        if CHANNEL_SENDER_AVAILABLE:
-            try:
-                # We'll just mark the sender as available, but we won't actually
-                # initialize it since we're only saving signals to file for it to pick up
-                self.channel_sender = True
-                logger.info(f"Signal dispatcher ready to save signals for channel sender")
-            except Exception as e:
-                logger.error(f"Failed to initialize channel signal sender: {e}")
-                self.channel_sender = None
-        else:
-            logger.warning("Channel signal sender not available")
-            self.channel_sender = None
-    
-    def load_pending_signals(self):
-        """Load any pending signals from cache"""
-        cache_file = os.path.join(SIGNAL_CACHE_DIR, "pending_signals.json")
-        if os.path.exists(cache_file):
-            try:
-                with open(cache_file, 'r') as f:
-                    self.pending_signals = json.load(f)
-                logger.info(f"Loaded {len(self.pending_signals)} pending signals from cache")
-            except Exception as e:
-                logger.error(f"Failed to load pending signals: {e}")
-                self.pending_signals = []
-        else:
-            self.pending_signals = []
-    
-    def save_pending_signals(self):
-        """Save pending signals to cache"""
-        cache_file = os.path.join(SIGNAL_CACHE_DIR, "pending_signals.json")
-        try:
-            with open(cache_file, 'w') as f:
-                json.dump(self.pending_signals, f)
-            logger.info(f"Saved {len(self.pending_signals)} pending signals to cache")
-        except Exception as e:
-            logger.error(f"Failed to save pending signals: {e}")
-    
-    async def queue_signal(self, signal: Dict[str, Any]) -> bool:
-        """
-        Queue a signal for sending
+        # Signal settings
+        self.telegram_channel = self.config.get("telegram_channel", DEFAULT_TELEGRAM_CHANNEL)
+        self.buy_signal_emoji = self.config.get("buy_signal_emoji", DEFAULT_BUY_SIGNAL_EMOJI)
+        self.sell_signal_emoji = self.config.get("sell_signal_emoji", DEFAULT_SELL_SIGNAL_EMOJI)
+        self.take_profit_emoji = self.config.get("take_profit_emoji", DEFAULT_TAKE_PROFIT_EMOJI)
         
-        Args:
-            signal: Signal data dictionary
-            
-        Returns:
-            True if queued successfully, False otherwise
-        """
-        try:
-            # Ensure the signal has a confidence score
-            if 'confidence' not in signal or not isinstance(signal['confidence'], (int, float)):
-                signal['confidence'] = 70  # Default confidence if not specified
-            
-            # Only queue signals with sufficient confidence
-            if signal['confidence'] >= self.min_confidence:
-                # Add timestamp if not present
-                if 'timestamp' not in signal:
-                    signal['timestamp'] = datetime.now().isoformat()
-                
-                # Add to pending signals
-                self.pending_signals.append(signal)
-                logger.info(f"Queued signal for {signal.get('symbol', 'unknown')}")
-                self.save_pending_signals()
-                return True
-            else:
-                logger.info(f"Signal for {signal.get('symbol', 'unknown')} has confidence {signal['confidence']}%, below threshold of {self.min_confidence}%")
-                return False
-        except Exception as e:
-            logger.error(f"Failed to queue signal: {e}")
-            return False
+        # Rate limiting settings
+        self.last_dispatch_time = 0
+        self.min_dispatch_interval = self.config.get("min_dispatch_interval", 2)  # 2 seconds between signals
+        
+        logger.info("Signal dispatcher initialized")
     
-    async def process_pending_signals(self) -> int:
+    def _load_config(self) -> Dict[str, Any]:
         """
-        Process pending signals by sending them to Telegram
+        Load dispatcher configuration from file.
         
         Returns:
-            Number of signals successfully sent
+            Configuration dictionary
         """
-        if not self.pending_signals:
-            return 0
-        
-        if not self.channel_sender:
-            self.initialize_sender()
-            if not self.channel_sender:
-                logger.warning("Cannot process signals - channel sender not available")
-                return 0
-        
-        sent_count = 0
-        remaining_signals = []
-        
-        for signal in self.pending_signals:
-            try:
-                # Ensure the signal is for buying (not for watching or selling)
-                signal_type = signal.get('signal_type', 'BUY').upper()
-                
-                if signal_type != 'BUY':
-                    logger.info(f"Skipping {signal_type} signal for {signal.get('symbol', 'unknown')} (only sending BUY signals)")
-                    continue
-                
-                # Send the signal
-                sent = await self.send_signal(signal)
-                
-                if sent:
-                    sent_count += 1
-                    logger.info(f"Successfully sent signal for {signal.get('symbol', 'unknown')}")
-                else:
-                    remaining_signals.append(signal)
-                    logger.warning(f"Failed to send signal for {signal.get('symbol', 'unknown')}, will retry later")
-            except Exception as e:
-                logger.error(f"Error processing signal: {e}")
-                remaining_signals.append(signal)
-        
-        # Update pending signals with those that failed to send
-        self.pending_signals = remaining_signals
-        self.save_pending_signals()
-        
-        logger.info(f"Processed signals: {sent_count} sent, {len(remaining_signals)} pending")
-        return sent_count
-    
-    async def send_signal(self, signal: Dict[str, Any]) -> bool:
-        """
-        Send a signal to Telegram
-        
-        Args:
-            signal: Signal data dictionary
-            
-        Returns:
-            True if sent successfully, False otherwise
-        """
-        if not self.channel_sender:
-            logger.warning("Cannot send signal - channel sender not available")
-            return False
-        
         try:
-            # Save signal to a file for ChannelSignalSender to process
-            # Format the signal for channel_signal_sender.py's expected format
-            current_price = float(signal.get("price", 0.0))
-            formatted_signal = {
-                "token_address": signal.get("address", ""),
-                "symbol": signal.get("symbol", ""),
-                "name": signal.get("name", ""),
-                "current_price": current_price,
-                "signal_type": "buy",
-                "confidence": signal.get("confidence", 70),
-                "take_profit_target": current_price * 2.0 if isinstance(current_price, (int, float)) else current_price,  # 100% gain
-                "stop_loss": current_price * 0.9 if isinstance(current_price, (int, float)) else current_price,  # 10% loss
-                "risk_level": "medium",
-                "timestamp": datetime.now().timestamp(),
-                "source": "perfect_hybrid_pipeline",
-                "token_data": {
-                    "token_address": signal.get("address", ""),
-                    "name": signal.get("name", ""),
-                    "symbol": signal.get("symbol", ""),
-                    "price_usd": current_price,
-                    "volume_24h_usd": signal.get("volume_24h", 0),
-                    "liquidity_usd": signal.get("liquidity", 0),
-                    "market_cap_usd": signal.get("market_cap", 0),
-                    "dex": "raydium",
-                    "pair_address": "",
-                    "source": "dexscreener",
-                    "keyword": signal.get("keyword", "memecoin"),
-                    "timestamp": datetime.now().timestamp(),
-                    "discoverer_version": "2.0.0",
-                    "creation_time": datetime.now().timestamp() - signal.get("age_hours", 24) * 3600,
-                    "age_hours": signal.get("age_hours", 24),
-                    "filter_passed": True,
-                    "filter_params_used": "standard",
-                    "security_verified": True,
-                    "security_score": 90,
-                    "risk_level": "medium",
-                    "risk_factors": ["Recently launched token"],
-                    "security_notes": [f"Liquidity: ${signal.get('liquidity', 0):,.2f}"],
-                    "verified_timestamp": datetime.now().timestamp()
-                }
+            if os.path.exists(CONFIG_FILE):
+                with open(CONFIG_FILE, "r") as f:
+                    return json.load(f)
+            
+            # Create default config if not exists
+            default_config = {
+                "telegram_channel": DEFAULT_TELEGRAM_CHANNEL,
+                "buy_signal_emoji": DEFAULT_BUY_SIGNAL_EMOJI,
+                "sell_signal_emoji": DEFAULT_SELL_SIGNAL_EMOJI,
+                "take_profit_emoji": DEFAULT_TAKE_PROFIT_EMOJI,
+                "min_dispatch_interval": 2
             }
             
-            # Ensure signals directory exists
-            os.makedirs("signals", exist_ok=True)
+            with open(CONFIG_FILE, "w") as f:
+                json.dump(default_config, f, indent=2)
             
-            # Save to memecoin signals file (the file that ChannelSignalSender monitors)
-            signals_file = "signals/memecoin_signals.json"
+            return default_config
             
-            # Load existing signals or create new structure
-            if os.path.exists(signals_file):
-                try:
-                    with open(signals_file, "r") as f:
-                        data = json.load(f)
-                except Exception:
-                    data = {
-                        "timestamp": datetime.now().timestamp(),
-                        "discovery_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                        "count": 0,
-                        "signals": []
-                    }
-            else:
-                data = {
-                    "timestamp": datetime.now().timestamp(),
-                    "discovery_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                    "count": 0,
-                    "signals": []
-                }
-            
-            # Add signal if not already present
-            signal_exists = False
-            for existing_signal in data["signals"]:
-                if (existing_signal.get("token_address") == formatted_signal["token_address"] and
-                    existing_signal.get("signal_type") == formatted_signal["signal_type"]):
-                    signal_exists = True
-                    break
-            
-            if not signal_exists:
-                # Add signal to the array
-                data["signals"].append(formatted_signal)
-                # Update metadata
-                data["timestamp"] = datetime.now().timestamp()
-                data["discovery_date"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                data["count"] = len(data["signals"])
-                
-                # Save updated signals
-                with open(signals_file, "w") as f:
-                    json.dump(data, f, indent=2)
-                
-                logger.info(f"Signal saved to {signals_file} for {signal.get('symbol', 'unknown')}")
-                
-                # Log as a buy signal for stats
-                with open("buy_signals.log", "a") as f:
-                    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                    f.write(f"{timestamp} - BUY signal saved for {signal.get('symbol', 'unknown')} with confidence {signal.get('confidence', 'unknown')}%\n")
-                return True
-            else:
-                logger.info(f"Signal for {signal.get('symbol', 'unknown')} already exists, skipping")
-                return True
         except Exception as e:
-            logger.error(f"Error saving signal: {e}")
+            logger.error(f"Error loading dispatcher config: {e}")
+            return {}
+    
+    async def init_telegram(self):
+        """Initialize Telegram client"""
+        try:
+            # Telegram API credentials
+            api_id = os.environ.get("TELEGRAM_API_ID")
+            api_hash = os.environ.get("TELEGRAM_API_HASH")
+            bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
+            
+            if not api_id or not api_hash or not bot_token:
+                logger.error("Telegram API credentials missing. Set TELEGRAM_API_ID, TELEGRAM_API_HASH, and TELEGRAM_BOT_TOKEN environment variables.")
+                return False
+            
+            # Initialize client
+            self.telegram_client = TelegramClient('bot_signal_sender', int(api_id), api_hash)
+            await self.telegram_client.start(bot_token=bot_token)
+            
+            logger.info("Telegram client initialized")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Error initializing Telegram client: {e}")
+            return False
+    
+    async def close(self):
+        """Close Telegram client"""
+        if self.telegram_client:
+            await self.telegram_client.disconnect()
+            logger.info("Telegram client disconnected")
+    
+    async def dispatch_signals(self):
+        """
+        Dispatch pending signals to configured destinations.
+        
+        Returns:
+            Number of signals dispatched
+        """
+        if not self.telegram_client:
+            if not await self.init_telegram():
+                logger.error("Failed to initialize Telegram client. Signals will not be dispatched.")
+                return 0
+        
+        # Get pending signal files
+        pending_signals = self._get_pending_signals()
+        if not pending_signals:
+            return 0
+        
+        logger.info(f"Found {len(pending_signals)} pending signals to dispatch")
+        
+        # Dispatch signals
+        dispatched_count = 0
+        for signal_file in pending_signals:
+            # Load signal
+            signal = self._load_signal(signal_file)
+            if not signal:
+                continue
+            
+            # Apply rate limiting
+            await self._apply_rate_limiting()
+            
+            try:
+                # Dispatch signal
+                result = await self._dispatch_signal(signal)
+                
+                if result:
+                    # Move to processed directory
+                    self._move_to_processed(signal_file)
+                    dispatched_count += 1
+                else:
+                    # Move to failed directory
+                    self._move_to_failed(signal_file)
+            
+            except Exception as e:
+                logger.error(f"Error dispatching signal {signal_file}: {e}")
+                logger.error(traceback.format_exc())
+                self._move_to_failed(signal_file)
+        
+        logger.info(f"Dispatched {dispatched_count} signals")
+        return dispatched_count
+    
+    def _get_pending_signals(self) -> List[str]:
+        """
+        Get list of pending signal files.
+        
+        Returns:
+            List of signal file paths
+        """
+        try:
+            files = [os.path.join(SIGNALS_DIR, f) for f in os.listdir(SIGNALS_DIR) 
+                    if f.endswith('.json') and os.path.isfile(os.path.join(SIGNALS_DIR, f))]
+            
+            # Sort by creation time (oldest first)
+            files.sort(key=lambda x: os.path.getctime(x))
+            
+            return files
+        
+        except Exception as e:
+            logger.error(f"Error getting pending signals: {e}")
+            return []
+    
+    def _load_signal(self, signal_file: str) -> Optional[Dict[str, Any]]:
+        """
+        Load signal from file.
+        
+        Args:
+            signal_file: Path to signal file
+            
+        Returns:
+            Signal dictionary or None on failure
+        """
+        try:
+            with open(signal_file, "r") as f:
+                return json.load(f)
+        except Exception as e:
+            logger.error(f"Error loading signal file {signal_file}: {e}")
+            return None
+    
+    def _move_to_processed(self, signal_file: str):
+        """
+        Move signal file to processed directory.
+        
+        Args:
+            signal_file: Path to signal file
+        """
+        try:
+            filename = os.path.basename(signal_file)
+            processed_file = os.path.join(PROCESSED_DIR, filename)
+            os.rename(signal_file, processed_file)
+            logger.debug(f"Moved {signal_file} to {processed_file}")
+        except Exception as e:
+            logger.error(f"Error moving signal file to processed: {e}")
+    
+    def _move_to_failed(self, signal_file: str):
+        """
+        Move signal file to failed directory.
+        
+        Args:
+            signal_file: Path to signal file
+        """
+        try:
+            filename = os.path.basename(signal_file)
+            failed_file = os.path.join(FAILED_DIR, filename)
+            os.rename(signal_file, failed_file)
+            logger.debug(f"Moved {signal_file} to {failed_file}")
+        except Exception as e:
+            logger.error(f"Error moving signal file to failed: {e}")
+    
+    async def _apply_rate_limiting(self):
+        """Apply rate limiting between signal dispatches"""
+        current_time = time.time()
+        time_since_last_dispatch = current_time - self.last_dispatch_time
+        
+        if time_since_last_dispatch < self.min_dispatch_interval:
+            # Wait to respect rate limit
+            wait_time = self.min_dispatch_interval - time_since_last_dispatch
+            logger.debug(f"Rate limiting: waiting {wait_time:.2f}s before next dispatch")
+            await asyncio.sleep(wait_time)
+        
+        self.last_dispatch_time = time.time()
+    
+    async def _dispatch_signal(self, signal: Dict[str, Any]) -> bool:
+        """
+        Dispatch a signal to Telegram.
+        
+        Args:
+            signal: Signal dictionary
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        signal_type = signal.get("signal_type", "").lower()
+        
+        if signal_type == "buy":
+            return await self._dispatch_buy_signal(signal)
+        elif signal_type == "sell":
+            return await self._dispatch_sell_signal(signal)
+        elif signal_type == "take_profit":
+            return await self._dispatch_take_profit_signal(signal)
+        else:
+            logger.error(f"Unknown signal type: {signal_type}")
+            return False
+    
+    async def _dispatch_buy_signal(self, signal: Dict[str, Any]) -> bool:
+        """
+        Dispatch a buy signal to Telegram.
+        
+        Args:
+            signal: Buy signal dictionary
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            # Extract signal data
+            token_symbol = signal.get("token_symbol", "UNKNOWN")
+            token_name = signal.get("token_name", "Unknown Token")
+            token_address = signal.get("token_address", "")
+            token_price = signal.get("token_price", 0)
+            market_cap = signal.get("market_cap", 0)
+            liquidity = signal.get("liquidity", 0)
+            volume_24h = signal.get("volume_24h", 0)
+            age_hours = signal.get("age_hours", 0)
+            confidence = signal.get("confidence", 0)
+            reason = signal.get("reason", "No reason provided")
+            
+            # Format market cap and liquidity
+            market_cap_fmt = f"${market_cap:,.0f}" if market_cap > 0 else "Unknown"
+            liquidity_fmt = f"${liquidity:,.0f}" if liquidity > 0 else "Unknown"
+            volume_fmt = f"${volume_24h:,.0f}" if volume_24h > 0 else "Unknown"
+            
+            # Format message
+            message = f"{self.buy_signal_emoji} **BUY SIGNAL: {token_symbol}** {self.buy_signal_emoji}\n\n"
+            message += f"**Token:** {token_name} ({token_symbol})\n"
+            message += f"**Price:** ${token_price:.10f}\n"
+            message += f"**Market Cap:** {market_cap_fmt}\n"
+            message += f"**Liquidity:** {liquidity_fmt}\n"
+            message += f"**24h Volume:** {volume_fmt}\n"
+            message += f"**Age:** {age_hours:.1f} hours\n"
+            message += f"**Confidence:** {confidence}%\n\n"
+            message += f"**Reason:** {reason}\n\n"
+            
+            # Add security info if available
+            security_info = signal.get("data", {}).get("security_info", {})
+            if security_info:
+                is_honeypot = security_info.get("is_honeypot", False)
+                owner_percent = security_info.get("owner_percent", 0)
+                
+                message += "**Security Check:**\n"
+                message += f"- Honeypot: {'❌ Yes' if is_honeypot else '✅ No'}\n"
+                message += f"- Owner Concentration: {owner_percent:.1f}%\n\n"
+            
+            # Add contract address with Solscan link
+            message += f"**Contract:** `{token_address}`\n"
+            message += f"[View on Solscan](https://solscan.io/token/{token_address})\n"
+            
+            # Send message
+            await self.telegram_client.send_message(
+                self.telegram_channel,
+                message,
+                parse_mode='md'
+            )
+            
+            logger.info(f"Dispatched buy signal for {token_symbol}")
+            return True
+            
+        except FloodWaitError as e:
+            # Handle Telegram rate limiting
+            logger.warning(f"Telegram rate limit hit. Need to wait {e.seconds}s")
+            await asyncio.sleep(e.seconds)
+            return False
+        
+        except ChatAdminRequiredError:
+            logger.error(f"Bot needs admin rights in channel {self.telegram_channel}")
+            return False
+        
+        except Exception as e:
+            logger.error(f"Error dispatching buy signal: {e}")
+            logger.error(traceback.format_exc())
+            return False
+    
+    async def _dispatch_sell_signal(self, signal: Dict[str, Any]) -> bool:
+        """
+        Dispatch a sell signal to Telegram.
+        
+        Args:
+            signal: Sell signal dictionary
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            # Extract signal data
+            token_symbol = signal.get("token_symbol", "UNKNOWN")
+            token_name = signal.get("token_name", "Unknown Token")
+            token_address = signal.get("token_address", "")
+            token_price = signal.get("token_price", 0)
+            entry_price = signal.get("entry_price", 0)
+            pnl_percent = signal.get("pnl_percent", 0)
+            reason = signal.get("reason", "No reason provided")
+            
+            # Format message
+            message = f"{self.sell_signal_emoji} **SELL SIGNAL: {token_symbol}** {self.sell_signal_emoji}\n\n"
+            message += f"**Token:** {token_name} ({token_symbol})\n"
+            message += f"**Current Price:** ${token_price:.10f}\n"
+            
+            if entry_price > 0:
+                message += f"**Entry Price:** ${entry_price:.10f}\n"
+                message += f"**P&L:** {pnl_percent:+.1f}%\n\n"
+            
+            message += f"**Reason:** {reason}\n\n"
+            
+            # Add contract address with Solscan link
+            message += f"**Contract:** `{token_address}`\n"
+            message += f"[View on Solscan](https://solscan.io/token/{token_address})\n"
+            
+            # Send message
+            await self.telegram_client.send_message(
+                self.telegram_channel,
+                message,
+                parse_mode='md'
+            )
+            
+            logger.info(f"Dispatched sell signal for {token_symbol}")
+            return True
+            
+        except FloodWaitError as e:
+            # Handle Telegram rate limiting
+            logger.warning(f"Telegram rate limit hit. Need to wait {e.seconds}s")
+            await asyncio.sleep(e.seconds)
+            return False
+        
+        except ChatAdminRequiredError:
+            logger.error(f"Bot needs admin rights in channel {self.telegram_channel}")
+            return False
+        
+        except Exception as e:
+            logger.error(f"Error dispatching sell signal: {e}")
+            logger.error(traceback.format_exc())
+            return False
+    
+    async def _dispatch_take_profit_signal(self, signal: Dict[str, Any]) -> bool:
+        """
+        Dispatch a take profit signal to Telegram.
+        
+        Args:
+            signal: Take profit signal dictionary
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            # Extract signal data
+            token_symbol = signal.get("token_symbol", "UNKNOWN")
+            token_name = signal.get("token_name", "Unknown Token")
+            token_address = signal.get("token_address", "")
+            token_price = signal.get("token_price", 0)
+            entry_price = signal.get("entry_price", 0)
+            profit_percent = signal.get("profit_percent", 0)
+            hold_time_hours = signal.get("hold_time_hours", 0)
+            reason = signal.get("reason", "No reason provided")
+            
+            # Format message
+            message = f"{self.take_profit_emoji} **TAKE PROFIT: {token_symbol}** {self.take_profit_emoji}\n\n"
+            message += f"**Token:** {token_name} ({token_symbol})\n"
+            message += f"**Current Price:** ${token_price:.10f}\n"
+            message += f"**Entry Price:** ${entry_price:.10f}\n"
+            message += f"**Profit:** +{profit_percent:.1f}%\n"
+            message += f"**Hold Time:** {hold_time_hours:.1f} hours\n\n"
+            message += f"**Reason:** {reason}\n\n"
+            
+            # Add contract address with Solscan link
+            message += f"**Contract:** `{token_address}`\n"
+            message += f"[View on Solscan](https://solscan.io/token/{token_address})\n"
+            
+            # Send message
+            await self.telegram_client.send_message(
+                self.telegram_channel,
+                message,
+                parse_mode='md'
+            )
+            
+            logger.info(f"Dispatched take profit signal for {token_symbol}")
+            return True
+            
+        except FloodWaitError as e:
+            # Handle Telegram rate limiting
+            logger.warning(f"Telegram rate limit hit. Need to wait {e.seconds}s")
+            await asyncio.sleep(e.seconds)
+            return False
+        
+        except ChatAdminRequiredError:
+            logger.error(f"Bot needs admin rights in channel {self.telegram_channel}")
+            return False
+        
+        except Exception as e:
+            logger.error(f"Error dispatching take profit signal: {e}")
             logger.error(traceback.format_exc())
             return False
 
-# Singleton instance
-_dispatcher = None
-
-def get_dispatcher() -> SignalDispatcher:
-    """Get the singleton dispatcher instance"""
-    global _dispatcher
-    if _dispatcher is None:
-        _dispatcher = SignalDispatcher()
-    return _dispatcher
-
-async def queue_signal(signal: Dict[str, Any]) -> bool:
-    """
-    Queue a signal for sending
-    
-    Args:
-        signal: Signal data dictionary
-        
-    Returns:
-        True if queued successfully, False otherwise
-    """
-    dispatcher = get_dispatcher()
-    return await dispatcher.queue_signal(signal)
-
-async def process_pending_signals() -> int:
-    """
-    Process pending signals by sending them to Telegram
-    
-    Returns:
-        Number of signals successfully sent
-    """
-    dispatcher = get_dispatcher()
-    return await dispatcher.process_pending_signals()
-
-async def main():
+# Test function
+async def test_dispatcher():
     """Test the signal dispatcher"""
-    # Example signal
-    signal = {
-        "symbol": "TEST",
-        "name": "Test Token",
-        "address": "TestAddress123",
-        "confidence": 85,
+    # Create test signal
+    test_signal = {
+        "signal_type": "buy",
+        "token_address": "test_token_address",
+        "token_symbol": "TEST",
+        "token_name": "Test Token",
+        "token_price": 0.0001,
         "market_cap": 1000000,
-        "liquidity": 200000,
-        "volume_24h": 500000,
-        "age_hours": 24,
-        "price": 0.0001,
-        "social_score": 80,
-        "bullish_factors": ["High social activity", "Strong liquidity", "Recent trending"],
-        "risk_level": 2,
-        "signal_type": "BUY"
+        "liquidity": 50000,
+        "volume_24h": 200000,
+        "age_hours": 12,
+        "confidence": 85,
+        "reason": "New token with strong metrics",
+        "timestamp": int(time.time()),
+        "data": {
+            "security_info": {
+                "is_honeypot": False,
+                "is_open_source": True,
+                "owner_percent": 25
+            }
+        }
     }
     
-    # Queue the signal
-    await queue_signal(signal)
+    # Save test signal
+    signal_file = os.path.join(SIGNALS_DIR, f"test-{int(time.time())}.json")
+    with open(signal_file, "w") as f:
+        json.dump(test_signal, f, indent=2)
     
-    # Process pending signals
-    sent_count = await process_pending_signals()
-    logger.info(f"Sent {sent_count} signals")
+    # Create dispatcher
+    dispatcher = SignalDispatcher()
+    
+    try:
+        # Initialize Telegram
+        if await dispatcher.init_telegram():
+            # Dispatch signals
+            dispatched = await dispatcher.dispatch_signals()
+            print(f"Dispatched {dispatched} signals")
+        else:
+            print("Failed to initialize Telegram client")
+    
+    finally:
+        # Close dispatcher
+        await dispatcher.close()
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(test_dispatcher())

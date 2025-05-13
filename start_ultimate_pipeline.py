@@ -1,319 +1,218 @@
 #!/usr/bin/env python3
 """
-Start Ultimate Pipeline
+Ultimate Pipeline Starter
 
-This script launches and manages the Ultimate Pipeline, ensuring it remains
-running and monitoring its health. It provides robust process management
-with automatic recovery capabilities.
+This script starts the Ultimate Pipeline for Solana token discovery,
+verification, and signal generation with proper error handling and logging.
+
+Key features:
+1. Graceful shutdown on signals (SIGINT, SIGTERM)
+2. Pipeline status reporting
+3. Automatic restart on errors
+4. Comprehensive logging
 """
 
 import os
 import sys
 import time
-import json
 import signal
+import asyncio
 import logging
-import subprocess
 import traceback
 from datetime import datetime
+from typing import Optional
+
+from ultimate_pipeline import UltimatePipeline
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("ultimate_launcher.log"),
-        logging.StreamHandler()
+        logging.FileHandler("pipeline_starter.log"),
+        logging.StreamHandler(sys.stdout)
     ]
 )
-logger = logging.getLogger("ultimate_launcher")
+logger = logging.getLogger("pipeline_starter")
 
 # Constants
-PIPELINE_MODULE = "ultimate_pipeline.py"
-PID_FILE = "ultimate_pipeline.pid"
-KEEPALIVE_FILE = "data/pipeline_keepalive.txt"
-MAX_RESTART_ATTEMPTS = 5
-RESTART_COOLDOWN = 60  # Seconds
+MAX_TOKEN_AGE_HOURS = 48  # Maximum age of tokens to discover (in hours)
+MAX_RESTART_ATTEMPTS = 3  # Maximum number of restart attempts
+RESTART_COOLDOWN = 60  # Cooldown period between restarts (in seconds)
 
-# Global variables
-pipeline_process = None
-stop_requested = False
-
-def read_pid_file():
-    """Read PID from file if it exists"""
-    try:
-        if os.path.exists(PID_FILE):
-            with open(PID_FILE, "r") as f:
-                return int(f.read().strip())
-    except Exception as e:
-        logger.error(f"Error reading PID file: {e}")
-    return None
-
-def write_pid_file(pid):
-    """Write PID to file"""
-    try:
-        with open(PID_FILE, "w") as f:
-            f.write(str(pid))
-        logger.info(f"PID {pid} written to {PID_FILE}")
-    except Exception as e:
-        logger.error(f"Error writing PID file: {e}")
-
-def remove_pid_file():
-    """Remove PID file if it exists"""
-    try:
-        if os.path.exists(PID_FILE):
-            os.remove(PID_FILE)
-            logger.info(f"Removed PID file {PID_FILE}")
-    except Exception as e:
-        logger.error(f"Error removing PID file: {e}")
-
-def is_process_running(pid):
-    """Check if process with given PID is running"""
-    try:
-        # Send signal 0 to process to check if it's running
-        os.kill(pid, 0)
-        return True
-    except OSError:
-        return False
-    except Exception:
-        return False
-
-def check_keepalive():
+class PipelineStarter:
     """
-    Check if the pipeline is still alive based on keepalive file timestamp.
-    Returns True if alive, False if stale.
+    Starts and manages the Ultimate Pipeline with proper error handling and logging.
+    
+    Features:
+    - Graceful shutdown on signals
+    - Pipeline status reporting
+    - Automatic restart on errors
     """
-    try:
-        if not os.path.exists(KEEPALIVE_FILE):
-            logger.warning("Keepalive file doesn't exist")
-            return False
-        
-        # Read the keepalive timestamp
-        with open(KEEPALIVE_FILE, "r") as f:
-            keepalive_time = int(f.read().strip())
-        
-        # Check if keepalive is stale (older than 5 minutes)
-        current_time = int(time.time())
-        if current_time - keepalive_time > 300:  # 5 minutes
-            logger.warning(f"Keepalive file is stale: {current_time - keepalive_time} seconds old")
-            return False
-        
-        return True
-    except Exception as e:
-        logger.error(f"Error checking keepalive: {e}")
-        return False
-
-def handle_signal(signum, frame):
-    """Handle termination signals"""
-    global stop_requested
-    logger.info(f"Received signal {signum}, initiating shutdown...")
-    stop_requested = True
-
-def start_pipeline():
-    """Start the Ultimate Pipeline"""
-    global pipeline_process
     
-    # Check if already running
-    pid = read_pid_file()
-    if pid and is_process_running(pid):
-        logger.warning(f"Pipeline already running with PID {pid}")
-        return True
+    def __init__(self, max_token_age_hours: int = MAX_TOKEN_AGE_HOURS):
+        """
+        Initialize the pipeline starter.
+        
+        Args:
+            max_token_age_hours: Maximum age of tokens to discover (in hours)
+        """
+        self.max_token_age_hours = max_token_age_hours
+        self.pipeline = None
+        self.restart_count = 0
+        self.running = False
+        self.shutting_down = False
+        
+        logger.info(f"Pipeline starter initialized with max token age: {max_token_age_hours} hours")
     
-    # Start the pipeline as a new process
-    logger.info("Starting Ultimate Pipeline...")
-    try:
-        # Ensure data directory exists
-        os.makedirs("data", exist_ok=True)
+    def register_signal_handlers(self):
+        """Register signal handlers for graceful shutdown"""
+        # Register SIGINT (Ctrl+C) and SIGTERM handlers
+        signal.signal(signal.SIGINT, self.handle_signal)
+        signal.signal(signal.SIGTERM, self.handle_signal)
         
-        # Start the pipeline process
-        process = subprocess.Popen(
-            [sys.executable, PIPELINE_MODULE],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            bufsize=1
-        )
+        logger.info("Registered signal handlers")
+    
+    def handle_signal(self, sig, frame):
+        """
+        Handle signals for graceful shutdown.
         
-        pipeline_process = process
+        Args:
+            sig: Signal number
+            frame: Current stack frame
+        """
+        if self.shutting_down:
+            # Already shutting down, exit immediately
+            logger.warning(f"Received signal {sig} while shutting down, exiting immediately")
+            sys.exit(1)
         
-        # Write PID to file
-        write_pid_file(process.pid)
+        logger.info(f"Received signal {sig}, initiating graceful shutdown")
+        self.shutting_down = True
         
-        logger.info(f"Pipeline started with PID {process.pid}")
+        if self.pipeline:
+            # Stop pipeline
+            self.pipeline.stop()
         
-        # Wait a moment to ensure process starts properly
-        time.sleep(2)
+        # Set running flag
+        self.running = False
+    
+    async def start_pipeline(self):
+        """Start the Ultimate Pipeline with error handling and automatic restart"""
+        self.running = True
+        self.shutting_down = False
         
-        # Check if the process is still running
-        if not is_process_running(process.pid):
-            logger.error("Pipeline process failed to start")
-            return False
+        # Register signal handlers
+        self.register_signal_handlers()
         
-        return True
-    except Exception as e:
-        logger.error(f"Error starting pipeline: {e}")
-        logger.error(traceback.format_exc())
-        return False
-
-def stop_pipeline():
-    """Stop the running pipeline"""
-    pid = read_pid_file()
-    if pid and is_process_running(pid):
-        logger.info(f"Stopping pipeline process with PID {pid}")
-        try:
-            # Try to terminate gracefully first
-            os.kill(pid, signal.SIGTERM)
-            
-            # Wait up to 30 seconds for graceful termination
-            for _ in range(30):
-                if not is_process_running(pid):
+        while self.running and self.restart_count < MAX_RESTART_ATTEMPTS:
+            try:
+                # Record start time
+                start_time = time.time()
+                
+                # Create pipeline
+                self.pipeline = UltimatePipeline(max_token_age_hours=self.max_token_age_hours)
+                
+                logger.info("Starting Ultimate Pipeline")
+                
+                # Run pipeline
+                await self.pipeline.run()
+                
+                # If we get here, pipeline has stopped
+                if self.shutting_down:
+                    logger.info("Pipeline stopped due to shutdown request")
                     break
-                time.sleep(1)
-            
-            # Force kill if still running
-            if is_process_running(pid):
-                logger.warning(f"Pipeline did not terminate gracefully, forcing kill")
-                os.kill(pid, signal.SIGKILL)
-        except Exception as e:
-            logger.error(f"Error stopping pipeline: {e}")
-    
-    # Clean up PID file
-    remove_pid_file()
-
-def monitor_pipeline():
-    """Monitor the pipeline and restart if necessary"""
-    restart_attempts = 0
-    last_restart_time = 0
-    
-    while not stop_requested:
-        try:
-            # Check if pipeline is running
-            pid = read_pid_file()
-            process_alive = pid is not None and is_process_running(pid)
-            keepalive_ok = check_keepalive()
-            
-            if not process_alive or not keepalive_ok:
-                logger.warning(f"Pipeline appears to be down (process_alive={process_alive}, keepalive_ok={keepalive_ok})")
-                
-                # Check if we need to respect the restart cooldown
-                current_time = time.time()
-                if current_time - last_restart_time < RESTART_COOLDOWN:
-                    logger.info(f"Waiting for restart cooldown ({RESTART_COOLDOWN - (current_time - last_restart_time):.1f}s remaining)")
-                    time.sleep(5)
-                    continue
-                
-                # Check if we've exceeded max restart attempts
-                if restart_attempts >= MAX_RESTART_ATTEMPTS:
-                    logger.error(f"Exceeded maximum restart attempts ({MAX_RESTART_ATTEMPTS})")
-                    logger.error("Please check the logs and restart manually")
-                    # Reset the counter after a longer delay
-                    if current_time - last_restart_time > 1800:  # 30 minutes
-                        restart_attempts = 0
-                    time.sleep(60)
-                    continue
-                
-                # Stop any existing pipeline process
-                stop_pipeline()
-                
-                # Start a new pipeline process
-                if start_pipeline():
-                    logger.info("Pipeline restarted successfully")
-                    restart_attempts += 1
-                    last_restart_time = time.time()
                 else:
-                    logger.error("Failed to restart pipeline")
-                    restart_attempts += 1
-                    last_restart_time = time.time()
-                    time.sleep(30)  # Wait a bit longer before trying again
-                
-            else:
-                # Pipeline is running fine
-                logger.debug("Pipeline is running normally")
-                
-                # Reset restart attempts after a period of stability
-                if restart_attempts > 0 and time.time() - last_restart_time > 3600:  # 1 hour
-                    logger.info("Resetting restart attempt counter due to stable operation")
-                    restart_attempts = 0
+                    logger.warning("Pipeline stopped unexpectedly")
+                    
+                    # Increment restart count
+                    self.restart_count += 1
+                    
+                    # Calculate runtime
+                    runtime = time.time() - start_time
+                    
+                    if runtime < 60:  # If it ran for less than a minute
+                        # Wait before restart to avoid rapid restarts
+                        logger.info(f"Pipeline ran for only {runtime:.1f} seconds, waiting {RESTART_COOLDOWN}s before restart")
+                        await asyncio.sleep(RESTART_COOLDOWN)
+                    
+                    if self.restart_count < MAX_RESTART_ATTEMPTS:
+                        logger.info(f"Restarting pipeline (attempt {self.restart_count+1}/{MAX_RESTART_ATTEMPTS})")
+                    else:
+                        logger.error(f"Maximum restart attempts ({MAX_RESTART_ATTEMPTS}) reached, exiting")
+                        break
             
-            # Monitor loop frequency
-            time.sleep(30)  # Check every 30 seconds
+            except asyncio.CancelledError:
+                # Handle cancellation
+                logger.info("Pipeline starter task cancelled")
+                break
             
-        except Exception as e:
-            logger.error(f"Error in pipeline monitor: {e}")
-            logger.error(traceback.format_exc())
-            time.sleep(60)  # Wait a bit longer after an error
+            except Exception as e:
+                # Handle unexpected exceptions
+                logger.error(f"Error in pipeline starter: {e}")
+                logger.error(traceback.format_exc())
+                
+                # Increment restart count
+                self.restart_count += 1
+                
+                if self.restart_count < MAX_RESTART_ATTEMPTS:
+                    # Wait before restart
+                    logger.info(f"Waiting {RESTART_COOLDOWN}s before restart")
+                    await asyncio.sleep(RESTART_COOLDOWN)
+                    logger.info(f"Restarting pipeline (attempt {self.restart_count+1}/{MAX_RESTART_ATTEMPTS})")
+                else:
+                    logger.error(f"Maximum restart attempts ({MAX_RESTART_ATTEMPTS}) reached, exiting")
+                    break
+        
+        logger.info("Pipeline starter exiting")
+    
+    def report_status(self):
+        """Report current pipeline status"""
+        if not self.pipeline:
+            logger.info("Pipeline not started")
+            return
+        
+        # Get pipeline statistics
+        stats = self.pipeline.stats
+        
+        # Report status
+        logger.info("Pipeline Status Report:")
+        logger.info(f"- Tokens discovered: {stats.get('tokens_discovered', 0)}")
+        logger.info(f"- Security checks: {stats.get('security_checks_passed', 0)} passed, {stats.get('security_checks_failed', 0)} failed")
+        logger.info(f"- Social checks: {stats.get('social_checks_passed', 0)} passed, {stats.get('social_checks_failed', 0)} failed")
+        logger.info(f"- Signals generated: {stats.get('buy_signals_generated', 0)} buy, {stats.get('sell_signals_generated', 0)} sell, {stats.get('take_profit_signals_generated', 0)} take profit")
+        logger.info(f"- Signals dispatched: {stats.get('signals_dispatched', 0)}")
+        logger.info(f"- Errors: {stats.get('errors', 0)}")
 
 def main():
-    """Main entry point"""
-    # Register signal handlers
-    signal.signal(signal.SIGINT, handle_signal)
-    signal.signal(signal.SIGTERM, handle_signal)
-    
-    logger.info("Starting Ultimate Pipeline launcher")
-    
+    """Main function"""
+    # Parse command line arguments
+    max_token_age_hours = MAX_TOKEN_AGE_HOURS
     if len(sys.argv) > 1:
-        command = sys.argv[1].lower()
-        
-        if command == "start":
-            # Start the pipeline
-            if start_pipeline():
-                logger.info("Pipeline started successfully")
-                sys.exit(0)
-            else:
-                logger.error("Failed to start pipeline")
-                sys.exit(1)
-        
-        elif command == "stop":
-            # Stop the pipeline
-            stop_pipeline()
-            logger.info("Pipeline stopped")
-            sys.exit(0)
-        
-        elif command == "restart":
-            # Restart the pipeline
-            stop_pipeline()
-            time.sleep(2)
-            if start_pipeline():
-                logger.info("Pipeline restarted successfully")
-                sys.exit(0)
-            else:
-                logger.error("Failed to restart pipeline")
-                sys.exit(1)
-        
-        elif command == "status":
-            # Check pipeline status
-            pid = read_pid_file()
-            if pid and is_process_running(pid):
-                keepalive_ok = check_keepalive()
-                if keepalive_ok:
-                    print(f"Pipeline is running with PID {pid} and active")
-                else:
-                    print(f"Pipeline is running with PID {pid} but appears to be stalled")
-            else:
-                print("Pipeline is not running")
-            sys.exit(0)
-        
-        else:
-            print(f"Unknown command: {command}")
-            print("Usage: start_ultimate_pipeline.py [start|stop|restart|status]")
+        try:
+            max_token_age_hours = int(sys.argv[1])
+        except ValueError:
+            logger.error(f"Invalid max token age: {sys.argv[1]}")
             sys.exit(1)
     
-    # Default behavior: start and monitor
-    if not start_pipeline():
-        logger.error("Failed to start pipeline")
-        sys.exit(1)
+    # Create starter
+    starter = PipelineStarter(max_token_age_hours=max_token_age_hours)
     
-    logger.info("Starting pipeline monitor")
+    # Create event loop
+    loop = asyncio.get_event_loop()
+    
     try:
-        monitor_pipeline()
+        # Start pipeline
+        loop.run_until_complete(starter.start_pipeline())
     except KeyboardInterrupt:
-        logger.info("Interrupted by user")
-    except Exception as e:
-        logger.error(f"Unhandled exception: {e}")
-        logger.error(traceback.format_exc())
+        logger.info("Keyboard interrupt received, exiting")
     finally:
-        stop_pipeline()
-        logger.info("Pipeline launcher exiting")
+        # Close event loop
+        loop.close()
 
 if __name__ == "__main__":
+    # Record start time in a file (for monitoring)
+    with open("app_start_time.txt", "w") as f:
+        f.write(datetime.now().isoformat())
+    
+    # Start the pipeline
     main()
