@@ -396,7 +396,15 @@ class StreamingJupiterProcessor:
                     
                     # Parse response
                     data = await response.json()
-                    price = data.get("data", {}).get(token_address, {}).get("price")
+                    if data is not None:
+                        price_data = data.get("data", {}) if isinstance(data, dict) else {}
+                        if price_data and token_address in price_data:
+                            token_data = price_data.get(token_address, {})
+                            price = token_data.get("price") if isinstance(token_data, dict) else None
+                        else:
+                            price = None
+                    else:
+                        price = None
                     
                     if price is not None:
                         # Cache the price
@@ -455,12 +463,14 @@ class StreamingJupiterProcessor:
             all_tokens.extend(processed_batch)
         
         # Apply keyword filtering if keywords provided
-        if keywords and len(keywords) > 0:
+        if keywords is not None and len(keywords) > 0:
             logger.info(f"Filtering Jupiter tokens by {len(keywords)} keywords")
             filtered_tokens = []
             for token in all_tokens:
-                token_name = token.get("name", "").lower()
-                token_symbol = token.get("symbol", "").lower()
+                token_name = token.get("name", "") if token else ""
+                token_name = token_name.lower() if token_name else ""
+                token_symbol = token.get("symbol", "") if token else ""
+                token_symbol = token_symbol.lower() if token_symbol else ""
                 
                 # Check if any keyword is in the token name or symbol
                 for keyword in keywords:

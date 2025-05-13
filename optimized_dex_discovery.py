@@ -118,7 +118,7 @@ class OptimizedDexDiscovery:
         except Exception as e:
             logger.error(f"Error saving cache: {e}")
     
-    async def find_new_tokens(self, max_age_hours: int = 48, keywords: List[str] = None) -> List[Dict[str, Any]]:
+    async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens on DEX platforms.
         
@@ -168,12 +168,14 @@ class OptimizedDexDiscovery:
         result = list(unique_tokens.values())
         
         # Apply keyword filtering if keywords provided
-        if keywords and len(keywords) > 0:
+        if keywords is not None and len(keywords) > 0:
             logger.info(f"Filtering DexScreener tokens by {len(keywords)} keywords")
             filtered_tokens = []
             for token in result:
-                token_name = token.get("name", "").lower()
-                token_symbol = token.get("symbol", "").lower()
+                token_name = token.get("name", "") if token else ""
+                token_name = token_name.lower() if token_name else ""
+                token_symbol = token.get("symbol", "") if token else ""
+                token_symbol = token_symbol.lower() if token_symbol else ""
                 
                 # Check if any keyword is in the token name or symbol
                 for keyword in keywords:
