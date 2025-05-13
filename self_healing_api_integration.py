@@ -25,6 +25,7 @@ from typing import Dict, List, Any, Optional, Set
 from adaptive_birdeye_client import birdeye_client
 from adaptive_jupiter_client import jupiter_client
 from adaptive_dexscreener_client import dexscreener_client
+from adaptive_solscan_client import solscan_client
 from api_endpoint_discovery import api_discovery
 
 # Configure logging
@@ -55,7 +56,8 @@ class SelfHealingApiIntegration:
         self.clients = {
             "birdeye": birdeye_client,
             "jupiter": jupiter_client,
-            "dexscreener": dexscreener_client
+            "dexscreener": dexscreener_client,
+            "solscan": solscan_client
         }
         self.stats = {
             "last_update": 0,
