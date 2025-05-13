@@ -84,10 +84,10 @@ async def test_endpoint(service: str, endpoint_type: str, url: str, method: str 
     if service == "helius" and method == "POST":
         json_data = {
             "jsonrpc": "2.0",
-            "id": 1,
+            "id": "get-token-metadata",
             "method": "getTokenAccounts",
             "params": {
-                "wallet": "So11111111111111111111111111111111111111112"
+                "owner": "So11111111111111111111111111111111111111112"
             }
         }
     

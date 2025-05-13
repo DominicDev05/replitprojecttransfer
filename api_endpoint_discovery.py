@@ -149,7 +149,7 @@ POST_PAYLOADS = {
             "id": "get-token-metadata",
             "method": "getTokenAccounts",
             "params": {
-                "wallet": "So11111111111111111111111111111111111111112"
+                "owner": "So11111111111111111111111111111111111111112"
             }
         }
     }
