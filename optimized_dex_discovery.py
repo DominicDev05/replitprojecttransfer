@@ -118,12 +118,13 @@ class OptimizedDexDiscovery:
         except Exception as e:
             logger.error(f"Error saving cache: {e}")
     
-    async def find_new_tokens(self, max_age_hours: int = 48) -> List[Dict[str, Any]]:
+    async def find_new_tokens(self, max_age_hours: int = 48, keywords: List[str] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens on DEX platforms.
         
         Args:
             max_age_hours: Maximum age of tokens to discover (in hours)
+            keywords: Optional list of keywords to filter tokens (default: None)
             
         Returns:
             List of discovered token dictionaries
@@ -163,9 +164,28 @@ class OptimizedDexDiscovery:
         # Save cache
         self.save_cache()
         
-        # Return unique tokens
+        # Get unique tokens
         result = list(unique_tokens.values())
-        logger.info(f"Found {len(result)} unique tokens")
+        
+        # Apply keyword filtering if keywords provided
+        if keywords and len(keywords) > 0:
+            logger.info(f"Filtering DexScreener tokens by {len(keywords)} keywords")
+            filtered_tokens = []
+            for token in result:
+                token_name = token.get("name", "").lower()
+                token_symbol = token.get("symbol", "").lower()
+                
+                # Check if any keyword is in the token name or symbol
+                for keyword in keywords:
+                    keyword = keyword.lower()
+                    if keyword in token_name or keyword in token_symbol:
+                        filtered_tokens.append(token)
+                        break
+            
+            logger.info(f"Filtered DexScreener tokens from {len(result)} to {len(filtered_tokens)} using keywords")
+            result = filtered_tokens
+            
+        logger.info(f"Found {len(result)} unique tokens after all filtering")
         return result
     
     async def _discover_from_dex(self, dex_name: str, max_age_hours: int) -> List[Dict[str, Any]]:

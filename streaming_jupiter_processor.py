@@ -430,12 +430,13 @@ class StreamingJupiterProcessor:
         # the Solana blockchain API to get the token's creation transaction
         return None
     
-    async def get_new_tokens(self, max_age_hours: int = 48) -> List[Dict[str, Any]]:
+    async def get_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Get newly created tokens from the Jupiter token list.
         
         Args:
             max_age_hours: Maximum age of tokens to include (in hours)
+            keywords: Optional list of keywords to filter tokens (default: None)
             
         Returns:
             List of new token dictionaries
@@ -452,6 +453,24 @@ class StreamingJupiterProcessor:
         for token_batch in self._get_token_iterator():
             processed_batch = await self._process_token_batch(token_batch, max_age_hours)
             all_tokens.extend(processed_batch)
+        
+        # Apply keyword filtering if keywords provided
+        if keywords and len(keywords) > 0:
+            logger.info(f"Filtering Jupiter tokens by {len(keywords)} keywords")
+            filtered_tokens = []
+            for token in all_tokens:
+                token_name = token.get("name", "").lower()
+                token_symbol = token.get("symbol", "").lower()
+                
+                # Check if any keyword is in the token name or symbol
+                for keyword in keywords:
+                    keyword = keyword.lower()
+                    if keyword in token_name or keyword in token_symbol:
+                        filtered_tokens.append(token)
+                        break
+            
+            logger.info(f"Filtered Jupiter tokens from {len(all_tokens)} to {len(filtered_tokens)} using keywords")
+            all_tokens = filtered_tokens
         
         logger.info(f"Found {len(all_tokens)} potential new tokens from Jupiter")
         
