@@ -188,9 +188,9 @@ async def format_signal_message(signal):
         f"⚠️ Risk Level: {risk_display}"
     )
     
-    # Create a button for the DEX chart
+    # Create a button for the chart
     dex_chart_button = Button.url(
-        "📈 DEX Chart", 
+        "📈 Chart", 
         f"https://birdeye.so/token/{signal['token_address']}?chain=solana"
     )
     
@@ -228,7 +228,26 @@ async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
             for signal in signals:
                 message_text, button = await format_signal_message(signal)
                 
-                # Send text message with button (no photo)
+                # Get token logo URL and download the image
+                token_logo_url = await get_token_logo_url(signal['token_address'], signal['name'])
+                
+                if token_logo_url:
+                    # Download the token logo image
+                    logo_data = await download_token_logo(token_logo_url)
+                    
+                    if logo_data:
+                        # Send image with caption and button
+                        await client.send_file(
+                            channel,
+                            logo_data,
+                            caption=message_text,
+                            parse_mode='md',
+                            buttons=button
+                        )
+                        logger.info(f"Sent {signal['symbol']} token signal with logo image to {channel}")
+                        continue
+                
+                # Fallback: Send text message if image couldn't be retrieved
                 await client.send_message(
                     channel,
                     message=message_text,
@@ -278,7 +297,26 @@ async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
             
             message_text, button = await format_signal_message(sample_signal)
             
-            # Send text message with button (no photo)
+            # Get token logo URL and download the image
+            token_logo_url = await get_token_logo_url(sample_signal['token_address'], sample_signal['name'])
+            
+            if token_logo_url:
+                # Download the token logo image
+                logo_data = await download_token_logo(token_logo_url)
+                
+                if logo_data:
+                    # Send image with caption and button
+                    await client.send_file(
+                        channel,
+                        logo_data,
+                        caption=message_text,
+                        parse_mode='md',
+                        buttons=button
+                    )
+                    logger.info(f"Sent sample MEME token signal with logo image to {channel}")
+                    return True
+            
+            # Fallback: Send text message if image couldn't be retrieved
             await client.send_message(
                 channel,
                 message=message_text,
