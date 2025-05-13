@@ -34,7 +34,7 @@ try:
     from dexscreener_api import DexScreenerClient
     from dexscreener_trending import TrendingFetcher
     from solscan_api import SolscanClient
-    from security_verification import SecurityVerifier
+    from enhanced_security_verification import EnhancedSecurityVerifier as SecurityVerifier
 except ImportError as e:
     logger.error(f"Failed to import required modules: {e}")
     raise

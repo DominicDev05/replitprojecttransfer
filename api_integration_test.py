@@ -13,7 +13,7 @@ from typing import Dict, Any, List
 
 from helius_api import HeliusAPI
 from solscan_api import SolscanClient
-from security_verification import SecurityVerifier
+from enhanced_security_verification import EnhancedSecurityVerifier as SecurityVerifier
 
 # Configure logging
 logging.basicConfig(
