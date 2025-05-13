@@ -253,7 +253,8 @@ class UltimatePipeline:
                 asyncio.create_task(self.social_verification_task()),
                 asyncio.create_task(self.signal_generation_task()),
                 asyncio.create_task(self.price_update_task()),
-                asyncio.create_task(self.dispatch_signals_task())
+                asyncio.create_task(self.dispatch_signals_task()),
+                asyncio.create_task(self.keyword_generator_task())  # Add keyword generator task
             ]
             
             # Wait for all tasks to complete
