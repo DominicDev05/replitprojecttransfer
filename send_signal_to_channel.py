@@ -168,7 +168,9 @@ async def format_signal_message(signal):
     risk_display = "🔴" * risk_score + "⚪" * (5 - risk_score)
     
     # Format the message according to the exact template shown in the image
+    # Include small token icon at beginning of the message as in the screenshot
     message = (
+        f"Coin Catcher\n"
         f"🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n\n"
         f"🪙 {signal['name']} (${signal['symbol']})\n"
         f"└`{signal['token_address']}`\n\n"
