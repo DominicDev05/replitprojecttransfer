@@ -20,6 +20,7 @@ import asyncio
 import logging
 import traceback
 import subprocess
+import random
 from datetime import datetime
 from typing import Optional
 
@@ -107,6 +108,14 @@ class PipelineStarter:
         # Register signal handlers
         self.register_signal_handlers()
         
+        # Start the keyword generator - initialize immediately so it can generate keywords
+        # even if the pipeline needs to restart
+        logger.info("Starting Dynamic Keyword Generator")
+        self.keyword_generator = DynamicKeywordGenerator()
+        
+        # Create a task for the keyword generator
+        keyword_task = asyncio.create_task(self.run_keyword_generator())
+        
         while self.running and self.restart_count < MAX_RESTART_ATTEMPTS:
             try:
                 # Record start time
@@ -123,6 +132,8 @@ class PipelineStarter:
                 # If we get here, pipeline has stopped
                 if self.shutting_down:
                     logger.info("Pipeline stopped due to shutdown request")
+                    # Cancel keyword generator task
+                    keyword_task.cancel()
                     break
                 else:
                     logger.warning("Pipeline stopped unexpectedly")
@@ -164,9 +175,57 @@ class PipelineStarter:
                     logger.info(f"Restarting pipeline (attempt {self.restart_count+1}/{MAX_RESTART_ATTEMPTS})")
                 else:
                     logger.error(f"Maximum restart attempts ({MAX_RESTART_ATTEMPTS}) reached, exiting")
+                    # Cancel keyword generator task
+                    keyword_task.cancel()
                     break
         
+        try:
+            # Clean up the keyword generator task
+            if not keyword_task.done():
+                keyword_task.cancel()
+                await asyncio.wait_for(keyword_task, timeout=5.0)
+        except (asyncio.TimeoutError, asyncio.CancelledError):
+            pass
+        except Exception as e:
+            logger.error(f"Error cleaning up keyword generator task: {e}")
+            logger.error(traceback.format_exc())
+        
         logger.info("Pipeline starter exiting")
+    
+    async def run_keyword_generator(self):
+        """Run the keyword generator continuously"""
+        logger.info("Running keyword generator task")
+        
+        # Generate 10 initial keywords
+        for i in range(10):
+            keyword = self.keyword_generator.generate_new_keyword()
+            if keyword:
+                logger.info(f"Generated initial keyword {i+1}/10: {keyword}")
+        
+        # Run the generator continuously
+        try:
+            while self.running and not self.shutting_down:
+                # Generate a new keyword every minute
+                keyword = self.keyword_generator.generate_new_keyword()
+                if keyword:
+                    logger.info(f"Generated new keyword: {keyword}")
+                
+                # Clean up used keywords periodically
+                if random.random() < 0.1:  # 10% chance each cycle
+                    self.keyword_generator.clean_used_keywords()
+                
+                # Update trending topics occasionally
+                if random.random() < 0.05:  # 5% chance each cycle
+                    self.keyword_generator.update_trending_topics()
+                
+                # Wait before generating next keyword
+                await asyncio.sleep(60)  # Generate a new keyword every 60 seconds
+                
+        except asyncio.CancelledError:
+            logger.info("Keyword generator task cancelled")
+        except Exception as e:
+            logger.error(f"Error in keyword generator task: {e}")
+            logger.error(traceback.format_exc())
     
     def report_status(self):
         """Report current pipeline status"""
@@ -180,6 +239,7 @@ class PipelineStarter:
         # Report status
         logger.info("Pipeline Status Report:")
         logger.info(f"- Tokens discovered: {stats.get('tokens_discovered', 0)}")
+        logger.info(f"- Keywords generated: {stats.get('keywords_generated', 0)}")
         logger.info(f"- Security checks: {stats.get('security_checks_passed', 0)} passed, {stats.get('security_checks_failed', 0)} failed")
         logger.info(f"- Social checks: {stats.get('social_checks_passed', 0)} passed, {stats.get('social_checks_failed', 0)} failed")
         logger.info(f"- Signals generated: {stats.get('buy_signals_generated', 0)} buy, {stats.get('sell_signals_generated', 0)} sell, {stats.get('take_profit_signals_generated', 0)} take profit")
