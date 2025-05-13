@@ -17,11 +17,27 @@ import threading
 # Import API integration
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 try:
-    from self_healing_api_integration import api_integration
-    from api_endpoint_discovery import api_discovery
-    API_INTEGRATION_AVAILABLE = True
+    # Try to import new API self-healing system
+    from api_self_healing_manager import api_manager
+    from api_health_monitor import APIHealthMonitor
+    NEW_API_SYSTEM_AVAILABLE = True
+    logger.info("✅ New self-healing API system is available")
 except ImportError:
-    API_INTEGRATION_AVAILABLE = False
+    NEW_API_SYSTEM_AVAILABLE = False
+    logger.warning("⚠️ New self-healing API system not available, will try legacy system")
+    
+    # Fall back to legacy API integration
+    try:
+        from self_healing_api_integration import api_integration
+        from api_endpoint_discovery import api_discovery
+        LEGACY_API_AVAILABLE = True
+        logger.info("✅ Legacy API integration is available")
+    except ImportError:
+        LEGACY_API_AVAILABLE = False
+        logger.error("❌ No API integration available")
+
+# Determine overall API availability
+API_INTEGRATION_AVAILABLE = NEW_API_SYSTEM_AVAILABLE or LEGACY_API_AVAILABLE
 
 # Configure logging
 logging.basicConfig(
@@ -40,9 +56,26 @@ app = Flask(__name__)
 # Initialize the API integration in a separate thread
 def init_api_integration():
     """Initialize the API integration"""
-    if API_INTEGRATION_AVAILABLE:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
+    if not API_INTEGRATION_AVAILABLE:
+        logger.error("❌ No API integration available, skipping initialization")
+        return
+        
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    
+    if NEW_API_SYSTEM_AVAILABLE:
+        logger.info("Initializing new self-healing API system...")
+        
+        # Start the API manager
+        loop.run_until_complete(api_manager.start())
+        
+        if api_manager.ready:
+            logger.info("✅ Self-healing API system initialized successfully")
+        else:
+            logger.error("❌ Failed to initialize self-healing API system")
+            
+    elif LEGACY_API_AVAILABLE:
+        logger.info("Initializing legacy API integration...")
         
         # Start API discovery
         loop.run_until_complete(api_discovery.start())
@@ -50,7 +83,7 @@ def init_api_integration():
         # Start API integration
         loop.run_until_complete(api_integration.start())
         
-        logger.info("API integration started")
+        logger.info("✅ Legacy API integration initialized")
 
 # Start initialization in a separate thread
 if API_INTEGRATION_AVAILABLE:
