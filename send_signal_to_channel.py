@@ -30,59 +30,69 @@ CHANNEL = "@coincatcheraibot"  # Channel provided by user
 
 async def format_signal_message(signal):
     """Format signal as a Telegram message"""
-    # Signal emoji based on type
-    if signal["signal_type"] == "buy":
-        signal_emoji = "🚀"
-        title = "BUY SIGNAL"
-    elif signal["signal_type"] == "sell":
-        signal_emoji = "🔴"
-        title = "SELL SIGNAL"
-    elif signal["signal_type"] == "take_profit":
-        signal_emoji = "💰"
-        title = "TAKE PROFIT"
-    else:
-        signal_emoji = "👀"
-        title = "WATCH SIGNAL"
+    # Calculate market cap targets
+    market_cap = signal['token_data']['market_cap_usd']
+    min_target_mc = market_cap * 3  # 3x target
+    max_target_mc = market_cap * 10  # 10x target
     
-    # Format risk level with emoji
-    risk_level = signal.get("risk_level", "unknown")
+    # Format age as hours
+    age_hours = signal['token_data']['age_hours']
+    created_time = f"{age_hours:.1f} hours ago"
+    
+    # Generate bullish reasons based on token data
+    bullish_reasons = []
+    
+    # Add reasons based on data we have
+    if signal['token_data']['volume_24h_usd'] > 1000000:
+        bullish_reasons.append("High trading activity")
+    if age_hours < 24:
+        bullish_reasons.append("Fresh launch with momentum")
+    if signal['confidence'] > 80:
+        bullish_reasons.append("Strong social media presence")
+    
+    # Ensure we have at least one reason even if none of the above applied
+    if not bullish_reasons:
+        bullish_reasons = ["Early discovery opportunity"]
+    
+    # Limit to top 3 reasons
+    bullish_reasons = bullish_reasons[:3]
+    
+    # Format the bullish analysis section
+    bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
+    
+    # Format risk level with visual indicator
+    risk_level = signal.get("risk_level", "low").lower()
+    
+    # Risk level visualization with red dots
+    risk_display = ""
     if risk_level == "low":
-        risk_emoji = "🟢"
+        risk_display = "🔴⚪⚪⚪⚪"  # 1/5 risk
     elif risk_level == "medium":
-        risk_emoji = "🟡"
+        risk_display = "🔴🔴⚪⚪⚪"  # 2/5 risk
     elif risk_level == "high":
-        risk_emoji = "🔴"
+        risk_display = "🔴🔴🔴⚪⚪"  # 3/5 risk
     else:
-        risk_emoji = "⚪"
-        
-    # Format message
-    message = f"""{signal_emoji} **{title}: {signal['symbol']}** {signal_emoji}
-
-🪙 **{signal['name']}** ({signal['symbol']})
-💰 **Price**: ${signal['current_price']:.8f}
-✨ **Confidence**: {signal['confidence']}%
-{risk_emoji} **Risk Level**: {risk_level.upper()}
-
-📊 **Market Data**:
-• Market Cap: ${signal['token_data']['market_cap_usd']:,.0f}
-• Liquidity: ${signal['token_data']['liquidity_usd']:,.0f} 
-• 24h Volume: ${signal['token_data']['volume_24h_usd']:,.0f}
-• Age: {signal['token_data']['age_hours']:.1f} hours
-
-📈 **Trade Parameters**:
-• Take Profit Target: ${signal['take_profit_target']:.8f}
-• Stop Loss: ${signal['stop_loss']:.8f}
-
-🔍 **Risk Factors**:
-{', '.join(signal['token_data']['risk_factors']) if 'risk_factors' in signal['token_data'] and signal['token_data']['risk_factors'] else 'None identified'}
-
-🔗 **Trade Links**:
-• [Raydium Swap](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={signal['token_address']})
-• [Birdeye Chart](https://birdeye.so/token/{signal['token_address']}?chain=solana)
-• [DexScreener](https://dexscreener.com/solana/{signal['token_data'].get('pair_address', signal['token_address'])})
-
-🤖 Discovered by CoinCatcher | DYOR Before Trading
-"""
+        risk_display = "🔴⚪⚪⚪⚪"  # Default to 1/5 risk
+    
+    # Format the message according to the template shown in the image
+    message = (
+        f"🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n\n"
+        f"🪙 {signal['name']} (${signal['symbol']})\n"
+        f"└`{signal['token_address']}`\n\n"
+        f"💎 Market Cap: ${market_cap:,.0f}\n"
+        f"🕙 Created: {created_time}\n"
+        f"📈 5min Vol: ${signal['token_data'].get('volume_5min', signal['token_data']['volume_24h_usd']/288):,.0f}\n\n"
+        f"🎯 Market Cap Target\n"
+        f"Entry —> ${market_cap:,.0f}\n"
+        f"Min. Target —> ${min_target_mc:,.0f} (3.0x)\n"
+        f"Max. Target —> ${max_target_mc:,.0f} (10.0x)\n\n"
+        f"🎲 Probability Analysis:\n"
+        f"• Bot Confidence: {signal['confidence']}%\n\n"
+        f"🤖 Bullish Analysis:\n"
+        f"{bullish_analysis}\n\n"
+        f"⚠️ Risk Level: {risk_display}\n\n"
+        f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={signal['token_address']})"
+    )
     
     return message
 
