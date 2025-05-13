@@ -62,9 +62,9 @@ ALTERNATIVE_API_URLS = [
 
 # Alternative data sources for SolScan data
 ALTERNATIVE_DATA_SOURCES = {
-    "token_info": "https://api.helius.xyz/v0/tokens/metadata?api-key={api_key}", 
-    "token_holders": "https://public-api.birdeye.so/defi/token_distribution?address={token_address}",
-    "token_price": "https://public-api.birdeye.so/defi/price?address={token_address}"
+    "token_info": "https://api.helius.xyz/v0/tokens-metadata?api-key={api_key}", 
+    "token_holders": "https://api.birdeye.so/api/v2/defi/token_holders?address={token_address}&offset=0&limit=20",
+    "token_price": "https://api.birdeye.so/api/v2/defi/price?address={token_address}"
 }
 
 # Ensure cache directory exists
@@ -235,15 +235,19 @@ class AdaptiveSolScanClient:
             Response data from alternative source or None on failure
         """
         if not USE_ALTERNATIVE_SOURCES:
+            logger.warning("Alternative sources are disabled, not attempting fallback")
             return None
             
         try:
-            logger.info(f"Trying alternative source for {endpoint_type}")
+            logger.info(f"🔄 Trying alternative source for {endpoint_type}")
+            logger.info(f"Parameters for request: {params}")
             
             # Get alternative source URL
             if endpoint_type not in ALTERNATIVE_DATA_SOURCES:
-                logger.warning(f"No alternative source available for {endpoint_type}")
+                logger.warning(f"❌ No alternative source available for {endpoint_type}")
                 return None
+                
+            logger.info(f"Found alternative source mapping for {endpoint_type}")
                 
             alt_url = ALTERNATIVE_DATA_SOURCES[endpoint_type]
             
@@ -487,15 +491,22 @@ class AdaptiveSolScanClient:
                 await asyncio.sleep(delay)
                 continue
                 
-        logger.error(f"Failed to make request to {endpoint_type} after {max_retries} retries")
+        logger.error(f"❌ Failed to make request to {endpoint_type} after {max_retries} retries")
         
         # Try alternative source as a last resort
         if params:
-            logger.info(f"Trying alternative source for {endpoint_type} after SolScan API failed")
+            logger.info(f"🔄 Trying alternative source for {endpoint_type} after SolScan API failed")
+            logger.info(f"Parameters: {params}")
+            
+            # Call the alternative source method
             alt_result = await self._try_alternative_source(endpoint_type, params)
+            
             if alt_result:
                 logger.info(f"✅ Successfully used alternative source for {endpoint_type}")
+                logger.info(f"Alternative result: {alt_result}")
                 return alt_result
+            else:
+                logger.error(f"❌ Alternative source for {endpoint_type} also failed")
                 
         return None
     
