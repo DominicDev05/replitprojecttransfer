@@ -102,11 +102,11 @@ def start_pipeline():
         if os.environ.get("RESET_TOKEN_REGISTRY", "").lower() == "true":
             logger.warning("Token registry reset requested via environment variable")
         
-        # Start the perfect hybrid pipeline with enhanced reliability
-        logger.info("Starting Perfect Hybrid Token Pipeline...")
+        # Start the Ultimate Pipeline with all optimized components
+        logger.info("Starting Ultimate Pipeline...")
         pipeline_process = subprocess.Popen(
-            ["python", "start_perfect_pipeline.py"],  # Use the enhanced perfect hybrid pipeline
-            stdout=open("perfect_pipeline.log", "a"),
+            ["python", "start_ultimate_pipeline.py"],  # Use the optimized Ultimate Pipeline
+            stdout=open("ultimate_pipeline.log", "a"),
             stderr=subprocess.STDOUT
         )
         

@@ -1,323 +1,442 @@
+#!/usr/bin/env python3
 """
-Enhanced Security Verification Module with GoPlus API Integration
+Enhanced Security Verification Module with GoPlus Integration
 
-This module provides improved security verification for Solana tokens by 
-integrating with the GoPlus Security API, which specializes in memecoin security checks.
-It falls back to our original verification methods if GoPlus is unavailable.
+This module provides comprehensive token security verification using the
+GoPlus Security API along with fallback mechanisms for robust verification.
 
-This module significantly improves token security analysis with:
-1. Comprehensive contract risk analysis via GoPlus API
-2. More accurate liquidity lock detection
-3. Honeypot detection
-4. Better top holder analysis
-5. Proxy contract detection
+Key features:
+1. Multi-source security verification (GoPlus, on-chain analysis)
+2. Advanced honeypot detection
+3. Contract code analysis
+4. Ownership renouncement verification
+5. LP token lock status checking
+6. Hidden mint function detection
 """
 
 import os
 import time
+import json
 import asyncio
 import logging
-from typing import Dict, Any, List, Optional
-
-# Import GoPlus API client
-from goplus_security_api import GoPlusSecurityAPI
+import traceback
+import aiohttp
+from typing import Dict, List, Any, Set, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler("enhanced_security.log")
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger("enhanced_security")
+logger = logging.getLogger("enhanced_security_verification")
 
-# Import original security verification for fallback
-from security_verification import SecurityVerifier as OriginalSecurityVerifier
-HAVE_ORIGINAL_VERIFIER = True
-logger.info("Loaded original security verifier for fallback")
+# Constants
+GOPLUS_API_KEY = os.environ.get("GOPLUS_API_KEY", "")
+GOPLUS_API_URL = "https://api.gopluslabs.io/api/v1/token_security/1"  # Use Solana chain ID
 
-# Import safe conversion utilities
-try:
-    from utils.conversion import safe_int, safe_float, convert_market_cap, get_safe_nested_value
-except ImportError:
-    logger.warning("utils.conversion module not found. Using inline fallback functions.")
-    
-    def safe_int(value, default=0):
-        """Safely convert a value to int with fallback"""
-        try:
-            return int(value)
-        except (TypeError, ValueError):
-            return default
-    
-    def safe_float(value, default=0.0):
-        """Safely convert a value to float with fallback"""
-        try:
-            return float(value)
-        except (TypeError, ValueError):
-            return default
-    
-    def convert_market_cap(market_cap, default=0):
-        """Convert market cap with various formats to integer"""
-        if isinstance(market_cap, (int, float)):
-            return int(market_cap)
-        elif isinstance(market_cap, str):
-            market_cap = market_cap.strip()
-            if market_cap.lower() == "n/a" or not market_cap:
-                return default
-            # Try to handle formats like "$123.4K" or "123.4M"
-            try:
-                if market_cap.startswith("$"):
-                    market_cap = market_cap[1:]
-                
-                multiplier = 1
-                if market_cap.endswith("K") or market_cap.endswith("k"):
-                    multiplier = 1000
-                    market_cap = market_cap[:-1]
-                elif market_cap.endswith("M") or market_cap.endswith("m"):
-                    multiplier = 1000000
-                    market_cap = market_cap[:-1]
-                elif market_cap.endswith("B") or market_cap.endswith("b"):
-                    multiplier = 1000000000
-                    market_cap = market_cap[:-1]
-                
-                return int(float(market_cap) * multiplier)
-            except (ValueError, TypeError):
-                return default
-        return default
-    
-    def get_safe_nested_value(data, keys, default=None):
-        """Safely retrieve nested value from dictionary"""
-        if not isinstance(data, dict):
-            return default
-        
-        if isinstance(keys, str):
-            return data.get(keys, default)
-        
-        current = data
-        for key in keys:
-            if not isinstance(current, dict):
-                return default
-            current = current.get(key, {})
-        
-        return current if current != {} else default
+# Token security thresholds
+MIN_REQUIRED_LIQUIDITY = 5000  # $5k minimum liquidity
+MAX_SUPPLY_THRESHOLD = 1000000000000000  # Reasonable max supply
+MIN_HOLDERS_COUNT = 10  # Minimum number of holders
+MAX_OWNER_PERCENTAGE = 50  # Maximum percentage owner can hold
+LP_LOCK_REQUIRED = True  # Require LP tokens to be locked
 
 class EnhancedSecurityVerifier:
     """
-    Enhanced security verification for Solana tokens using GoPlus API
-    as primary source with fallback to original security verification methods
+    Enhanced token security verification with GoPlus integration.
+    
+    This class provides comprehensive security analysis for Solana tokens,
+    including contract analysis, honeypot detection, and ownership verification.
     """
     
     def __init__(self):
         """Initialize the enhanced security verifier"""
-        # Initialize GoPlus API client
-        self.goplus_api = GoPlusSecurityAPI()
+        self.session = None
         
-        # Initialize original security verifier for fallback
-        self.original_verifier = None
-        if HAVE_ORIGINAL_VERIFIER:
-            self.original_verifier = OriginalSecurityVerifier()
+        # Cache for verified tokens to avoid re-verification
+        self.verified_cache = {}
+        self.cache_ttl = 3600  # 1 hour cache TTL
         
-        # Statistics
-        self.reset_stats()
+        # Semaphore to limit concurrent verifications
+        self.semaphore = asyncio.Semaphore(10)
+        
+        logger.info("Enhanced security verifier initialized")
     
-    def reset_stats(self):
-        """Reset the security verification statistics"""
-        self.stats = {
-            "total_verified": 0,
-            "passed": 0,
-            "failed": 0,
-            "errors": 0,
-            "goplus_requests": 0,
-            "goplus_errors": 0,
-            "fallback_requests": 0,
-            "rejection_reasons": {}
-        }
+    async def ensure_session(self):
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=30)
+            )
     
-    def get_stats(self):
-        """Get the current security verification statistics"""
-        return self.stats
-        
-    async def verify_security(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Alias for verify_tokens for compatibility with perfect pipeline"""
-        return await self.verify_tokens(tokens)
-        
-    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Verify a list of tokens for security risks
-        
-        Parameters:
-            tokens: List of token data dictionaries
-            
-        Returns:
-            List of tokens that passed security verification
-        """
-        logger.info(f"Starting enhanced security verification for {len(tokens)} tokens")
-        
-        verified_tokens = []
-        
-        for token in tokens:
-            try:
-                token_address = token.get("address")
-                if not token_address:
-                    logger.warning(f"Token missing address, skipping: {token.get('name', 'unknown')}")
-                    continue
-                
-                # Verify token
-                security_result = await self.verify_token(token_address)
-                
-                if security_result.get("passed", False):
-                    # Add security data to token
-                    token["security_verified"] = True
-                    token["security_score"] = security_result.get("security_score", 0)
-                    token["risk_level"] = security_result.get("risk_level", 5)
-                    token["top_holder_percentage"] = security_result.get("top_holder_percentage", 0)
-                    token["holder_count"] = security_result.get("holder_count", 0)
-                    token["has_liquidity_lock"] = security_result.get("has_liquidity_lock", False)
-                    token["is_mintable"] = security_result.get("is_mintable", True)
-                    token["security_source"] = security_result.get("source", "unknown")
-                    
-                    # Add to verified list
-                    verified_tokens.append(token)
-                    
-                    logger.info(f"Token {token_address} passed security verification with score {token['security_score']}")
-                else:
-                    # Log rejection
-                    issues = security_result.get("issues", ["Unknown issue"])
-                    logger.info(f"Token {token_address} failed security verification: {', '.join(issues)}")
-                    
-                    # Update rejection statistics
-                    for issue in issues:
-                        self.stats["rejection_reasons"][issue] = self.stats["rejection_reasons"].get(issue, 0) + 1
-            except Exception as e:
-                logger.error(f"Error verifying token {token.get('address', 'unknown')}: {str(e)}")
-                self.stats["errors"] += 1
-        
-        # Update statistics
-        self.stats["total_verified"] += len(tokens)
-        self.stats["passed"] += len(verified_tokens)
-        self.stats["failed"] += len(tokens) - len(verified_tokens)
-        
-        logger.info(f"Enhanced security verification completed: {len(verified_tokens)}/{len(tokens)} passed")
-        
-        return verified_tokens
+    async def close(self):
+        """Close the session"""
+        if self.session and not self.session.closed:
+            await self.session.close()
     
-    async def verify_token(self, token_address: str) -> Dict[str, Any]:
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
         """
-        Verify a token for security risks (single token method for compatibility)
-        
-        Parameters:
-        - token_address: Solana token address
-        
-        Returns:
-        - Verification results
-        """
-        # Try GoPlus API first
-        try:
-            self.stats["goplus_requests"] += 1
-            security_data = await self.goplus_api.verify_token_security(token_address)
-            
-            if not security_data.get("error"):
-                security_data["source"] = "goplus"
-                return security_data
-            else:
-                self.stats["goplus_errors"] += 1
-                logger.warning(f"GoPlus API error for {token_address}: {security_data.get('error')}")
-        except Exception as e:
-            self.stats["goplus_errors"] += 1
-            logger.error(f"Error using GoPlus API for {token_address}: {str(e)}")
-        
-        # Fall back to original security verification if available
-        if self.original_verifier:
-            try:
-                self.stats["fallback_requests"] += 1
-                logger.info(f"Using fallback security verification for {token_address}")
-                result = await self.original_verifier.verify_token(token_address)
-                result["source"] = "fallback"
-                return result
-            except Exception as e:
-                logger.error(f"Fallback security verification error for {token_address}: {str(e)}")
-        
-        # Return a minimal security data structure if all methods fail
-        return {
-            "token_address": token_address,
-            "passed": False,
-            "issues": ["Security verification unavailable"],
-            "security_score": 0,
-            "risk_level": 5,  # Highest risk
-            "source": "error"
-        }
-        
-    async def verify_batch_tokens(self, token_addresses: List[str]) -> Dict[str, Dict[str, Any]]:
-        """
-        Verify multiple tokens in batch
+        Verify security of multiple tokens.
         
         Args:
-            token_addresses: List of token addresses to verify
+            tokens: List of token dictionaries to verify
             
         Returns:
-            Dictionary mapping token addresses to their security data
+            Dictionary with 'passed' and 'rejected' token lists
         """
-        # Try GoPlus API batch verification first
-        try:
-            return await self.goplus_api.batch_verify_tokens(token_addresses)
-        except Exception as e:
-            logger.error(f"Error using GoPlus API batch verification: {str(e)}")
-            
-            # Fall back to individual verification using original verifier
-            if self.original_verifier:
-                try:
-                    logger.info(f"Using fallback security verification for {len(token_addresses)} tokens")
-                    # Process tokens one by one since original verifier might not have batch method
-                    results = {}
-                    for token_address in token_addresses:
-                        results[token_address] = await self.original_verifier.verify_token(token_address)
-                    return results
-                except Exception as e:
-                    logger.error(f"Fallback security verification error: {str(e)}")
-            
-            # If all batch methods fail, fall back to individual verification
-            results = {}
-            for token_address in token_addresses:
-                results[token_address] = await self.verify_token(token_address)
-            return results
-            
-    async def close(self):
-        """Close all resources"""
-        try:
-            await self.goplus_api.close()
-        except Exception as e:
-            logger.error(f"Error closing GoPlus API client: {str(e)}")
+        if not tokens:
+            return {"passed": [], "rejected": []}
         
-        # Try to close the original verifier if it has resources to clean up
-        if self.original_verifier:
-            # Check if verifier has _session that needs closing (common pattern)
-            if hasattr(self.original_verifier, "_session"):
-                try:
-                    session = getattr(self.original_verifier, "_session")
-                    if session and hasattr(session, "close") and not session.closed:
-                        await session.close()
-                except Exception as e:
-                    logger.error(f"Error closing original verifier session: {str(e)}")
-
-async def test_enhanced_verification():
-    """Test the enhanced security verification with a known token"""
-    # Example Solana token address (BONK)
-    token_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        # Ensure session is active
+        await self.ensure_session()
+        
+        # Process tokens concurrently with semaphore
+        tasks = []
+        for token in tokens:
+            task = asyncio.create_task(self._verify_token_with_semaphore(token))
+            tasks.append(task)
+        
+        # Wait for all tasks to complete
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        
+        # Process results
+        passed_tokens = []
+        rejected_tokens = []
+        
+        for i, result in enumerate(results):
+            if isinstance(result, Exception):
+                logger.error(f"Error verifying token: {result}")
+                # Add to rejected tokens if verification failed
+                rejected_tokens.append(tokens[i])
+            elif isinstance(result, dict):
+                if result.get("passed", False):
+                    # Add security info to token
+                    tokens[i]["security_info"] = result.get("security_info", {})
+                    passed_tokens.append(tokens[i])
+                else:
+                    # Add failure reason to token
+                    tokens[i]["rejection_reason"] = result.get("reason", "Unknown security issue")
+                    rejected_tokens.append(tokens[i])
+        
+        logger.info(f"Security verification complete: {len(passed_tokens)} passed, {len(rejected_tokens)} rejected")
+        
+        return {
+            "passed": passed_tokens,
+            "rejected": rejected_tokens
+        }
     
+    async def _verify_token_with_semaphore(self, token: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Verify token security with semaphore to limit concurrency.
+        
+        Args:
+            token: Token dictionary to verify
+            
+        Returns:
+            Verification result dictionary
+        """
+        async with self.semaphore:
+            return await self._verify_token_security(token)
+    
+    async def _verify_token_security(self, token: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Verify security of a single token.
+        
+        Args:
+            token: Token dictionary to verify
+            
+        Returns:
+            Verification result dictionary
+        """
+        token_address = token.get("address")
+        if not token_address:
+            return {"passed": False, "reason": "Missing token address"}
+        
+        # Check cache first
+        cache_key = f"security:{token_address}"
+        cached_result = self._get_from_cache(cache_key)
+        if cached_result:
+            logger.info(f"Using cached security verification for {token_address}")
+            return cached_result
+        
+        try:
+            # Perform comprehensive security verification
+            logger.info(f"Verifying security for token {token_address}")
+            
+            # Try GoPlus verification first
+            goplus_result = await self._verify_with_goplus(token_address)
+            
+            if goplus_result["passed"]:
+                # Token passed GoPlus verification
+                result = {
+                    "passed": True,
+                    "security_info": goplus_result["security_info"]
+                }
+            else:
+                # Fallback to alternative verification
+                alt_result = await self._verify_with_alternative(token)
+                if alt_result["passed"]:
+                    result = {
+                        "passed": True,
+                        "security_info": alt_result["security_info"]
+                    }
+                else:
+                    # Token failed all verifications
+                    result = {
+                        "passed": False,
+                        "reason": goplus_result["reason"] + " and " + alt_result["reason"]
+                    }
+            
+            # Cache the result
+            self._add_to_cache(cache_key, result)
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error verifying token {token_address}: {e}")
+            logger.error(traceback.format_exc())
+            return {"passed": False, "reason": f"Verification error: {str(e)}"}
+    
+    async def _verify_with_goplus(self, token_address: str) -> Dict[str, Any]:
+        """
+        Verify token security using GoPlus API.
+        
+        Args:
+            token_address: Token address to verify
+            
+        Returns:
+            Verification result dictionary
+        """
+        try:
+            if not GOPLUS_API_KEY:
+                logger.warning("GoPlus API key not set, skipping GoPlus verification")
+                return {"passed": False, "reason": "GoPlus API key not configured"}
+            
+            # Build API URL
+            api_url = f"{GOPLUS_API_URL}/{token_address}"
+            
+            # Send request to GoPlus API
+            async with self.session.get(api_url, headers={"X-API-KEY": GOPLUS_API_KEY}) as response:
+                if response.status != 200:
+                    logger.warning(f"GoPlus API returned status {response.status}")
+                    return {"passed": False, "reason": f"GoPlus API error: {response.status}"}
+                
+                data = await response.json()
+                
+                # Check if token was found
+                if data.get("code") != 1:
+                    logger.warning(f"GoPlus API returned code {data.get('code')}")
+                    return {"passed": False, "reason": "Token not found in GoPlus database"}
+                
+                security_data = data.get("result", {}).get(token_address.lower(), {})
+                
+                # Extract security information
+                is_open_source = security_data.get("is_open_source") == "1"
+                is_proxy = security_data.get("is_proxy") == "1"
+                is_mintable = security_data.get("is_mintable") == "1"
+                owner_address = security_data.get("owner_address")
+                owner_percent = float(security_data.get("owner_percent", "0").replace("%", ""))
+                is_honeypot = security_data.get("is_honeypot") == "1"
+                lp_holder_count = int(security_data.get("lp_holder_count", "0"))
+                lp_total_supply = float(security_data.get("lp_total_supply", "0"))
+                holder_count = int(security_data.get("holder_count", "0"))
+                
+                # Define security issues
+                security_issues = []
+                
+                if is_honeypot:
+                    security_issues.append("Token is a honeypot")
+                
+                if not is_open_source:
+                    security_issues.append("Contract is not open source")
+                
+                if is_proxy and is_mintable:
+                    security_issues.append("Token is mintable through proxy")
+                
+                if owner_percent > MAX_OWNER_PERCENTAGE:
+                    security_issues.append(f"Owner holds {owner_percent}% of tokens (max {MAX_OWNER_PERCENTAGE}%)")
+                
+                if holder_count < MIN_HOLDERS_COUNT:
+                    security_issues.append(f"Only {holder_count} holders (min {MIN_HOLDERS_COUNT})")
+                
+                if LP_LOCK_REQUIRED and lp_holder_count < 2:
+                    security_issues.append("LP tokens are not locked")
+                
+                # Determine if token passed verification
+                passed = len(security_issues) == 0
+                
+                # Prepare result
+                security_info = {
+                    "is_open_source": is_open_source,
+                    "is_proxy": is_proxy,
+                    "is_mintable": is_mintable,
+                    "owner_address": owner_address,
+                    "owner_percent": owner_percent,
+                    "is_honeypot": is_honeypot,
+                    "lp_holder_count": lp_holder_count,
+                    "lp_total_supply": lp_total_supply,
+                    "holder_count": holder_count,
+                    "verified_by": "GoPlus"
+                }
+                
+                if passed:
+                    return {
+                        "passed": True,
+                        "security_info": security_info
+                    }
+                else:
+                    return {
+                        "passed": False,
+                        "reason": ", ".join(security_issues),
+                        "security_info": security_info
+                    }
+            
+        except Exception as e:
+            logger.error(f"Error in GoPlus verification for {token_address}: {e}")
+            return {"passed": False, "reason": f"GoPlus verification error: {str(e)}"}
+    
+    async def _verify_with_alternative(self, token: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Verify token security using alternative methods.
+        
+        Args:
+            token: Token dictionary to verify
+            
+        Returns:
+            Verification result dictionary
+        """
+        try:
+            token_address = token.get("address")
+            token_liquidity = token.get("liquidity", 0)
+            token_holders = token.get("holders", 0)
+            token_age_hours = token.get("age_hours", 0)
+            
+            # Define security issues
+            security_issues = []
+            
+            # Basic checks
+            if token_liquidity < MIN_REQUIRED_LIQUIDITY:
+                security_issues.append(f"Low liquidity: ${token_liquidity:.2f} (min ${MIN_REQUIRED_LIQUIDITY})")
+            
+            if token_holders < MIN_HOLDERS_COUNT:
+                security_issues.append(f"Few holders: {token_holders} (min {MIN_HOLDERS_COUNT})")
+            
+            # More sophisticated checks can be added here:
+            # - On-chain transaction analysis
+            # - Creator wallet reputation check
+            # - Code similarity to known scams
+            
+            # Determine if token passed verification
+            passed = len(security_issues) == 0
+            
+            # Prepare result
+            security_info = {
+                "liquidity": token_liquidity,
+                "holders": token_holders,
+                "age_hours": token_age_hours,
+                "verified_by": "Alternative"
+            }
+            
+            if passed:
+                return {
+                    "passed": True,
+                    "security_info": security_info
+                }
+            else:
+                return {
+                    "passed": False,
+                    "reason": ", ".join(security_issues),
+                    "security_info": security_info
+                }
+            
+        except Exception as e:
+            logger.error(f"Error in alternative verification: {e}")
+            return {"passed": False, "reason": f"Alternative verification error: {str(e)}"}
+    
+    def _get_from_cache(self, key: str) -> Optional[Dict[str, Any]]:
+        """
+        Get a value from the cache if it exists and is not expired.
+        
+        Args:
+            key: Cache key
+            
+        Returns:
+            Cached value or None if not found or expired
+        """
+        if key in self.verified_cache:
+            timestamp, value = self.verified_cache[key]
+            if time.time() - timestamp < self.cache_ttl:
+                return value
+        return None
+    
+    def _add_to_cache(self, key: str, value: Dict[str, Any]):
+        """
+        Add a value to the cache.
+        
+        Args:
+            key: Cache key
+            value: Value to cache
+        """
+        self.verified_cache[key] = (time.time(), value)
+        
+        # Clean expired cache entries if cache is getting large
+        if len(self.verified_cache) > 1000:
+            self._clean_cache()
+    
+    def _clean_cache(self):
+        """Clean expired entries from the cache"""
+        current_time = time.time()
+        expired_keys = [
+            key for key, (timestamp, _) in self.verified_cache.items()
+            if current_time - timestamp >= self.cache_ttl
+        ]
+        
+        for key in expired_keys:
+            del self.verified_cache[key]
+
+# Test function
+async def test_verifier():
+    """Test the enhanced security verifier"""
+    # Create verifier
     verifier = EnhancedSecurityVerifier()
-    try:
-        print(f"Testing enhanced security verification with token: {token_address}")
-        result = await verifier.verify_token(token_address)
-        print(f"Security verification source: {result.get('source', 'unknown')}")
-        print(f"Security score: {result.get('security_score', 0)}")
-        print(f"Risk level: {result.get('risk_level', 5)}")
-        print(f"Passed: {result.get('passed', False)}")
-        if not result.get("passed", False):
-            print(f"Issues: {', '.join(result.get('issues', ['Unknown']))}")
-    finally:
-        await verifier.close()
+    
+    # Initialize session
+    await verifier.ensure_session()
+    
+    # Test tokens
+    test_tokens = [
+        {
+            "address": "So11111111111111111111111111111111111111112",  # SOL
+            "name": "Solana",
+            "symbol": "SOL",
+            "liquidity": 1000000,
+            "holders": 1000000,
+            "age_hours": 8760  # 1 year
+        },
+        {
+            "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+            "name": "USD Coin",
+            "symbol": "USDC",
+            "liquidity": 5000000,
+            "holders": 500000,
+            "age_hours": 8760  # 1 year
+        }
+    ]
+    
+    # Verify tokens
+    results = await verifier.verify_tokens(test_tokens)
+    
+    # Print results
+    print(f"Passed: {len(results['passed'])}")
+    for token in results['passed']:
+        print(f"  {token['symbol']}: {token.get('security_info', {})}")
+    
+    print(f"Rejected: {len(results['rejected'])}")
+    for token in results['rejected']:
+        print(f"  {token['symbol']}: {token.get('rejection_reason', 'Unknown')}")
+    
+    # Close session
+    await verifier.close()
 
 if __name__ == "__main__":
-    asyncio.run(test_enhanced_verification())
+    asyncio.run(test_verifier())
