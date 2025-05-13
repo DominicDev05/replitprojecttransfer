@@ -9,8 +9,12 @@ import json
 import logging
 import argparse
 import asyncio
-from telethon import TelegramClient
+import aiohttp
+import requests
+import io
 from datetime import datetime
+from telethon import TelegramClient, Button
+from telethon.tl.types import InputFile
 
 # Configure logging
 logging.basicConfig(
@@ -27,6 +31,71 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 # IMPORTANT: Replace this with your channel's username or ID
 # Format: Either "@YourChannelName" or the channel ID as a number
 CHANNEL = "@coincatcheraibot"  # Channel provided by user
+
+async def get_token_logo_url(token_address, token_name):
+    """
+    Try to fetch the token logo from various sources
+    
+    Args:
+        token_address: Token mint address
+        token_name: Token name for fallback search
+        
+    Returns:
+        URL to token logo or None if not found
+    """
+    # Try to fetch from BirdEye first
+    birdeye_logo_url = f"https://public-api.birdeye.so/public/tokenlist/solana/{token_address}/logo"
+    
+    try:
+        response = requests.head(birdeye_logo_url, timeout=5)
+        if response.status_code == 200:
+            return birdeye_logo_url
+    except Exception as e:
+        logger.warning(f"Failed to fetch logo from BirdEye: {str(e)}")
+    
+    # Try Jupiter API next
+    try:
+        jupiter_url = "https://token.jup.ag/all"
+        response = requests.get(jupiter_url, timeout=5)
+        if response.status_code == 200:
+            tokens = response.json()
+            for token in tokens:
+                if token.get('address') == token_address and 'logoURI' in token:
+                    return token['logoURI']
+    except Exception as e:
+        logger.warning(f"Failed to fetch logo from Jupiter: {str(e)}")
+    
+    # Fall back to a default memecoin logo
+    return "https://cryptologos.cc/logos/shiba-inu-shib-logo.png"
+
+async def download_token_logo(url):
+    """
+    Download the token logo image
+    
+    Args:
+        url: URL to the logo image
+        
+    Returns:
+        Binary image data or None if download failed
+    """
+    try:
+        async with aiohttp.ClientSession() as session:
+            timeout = aiohttp.ClientTimeout(total=10)
+            async with session.get(url, timeout=timeout) as response:
+                if response.status == 200:
+                    return await response.read()
+    except Exception as e:
+        logger.warning(f"Failed to download logo: {str(e)}")
+        
+    # If download fails, try with requests as fallback
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code == 200:
+            return response.content
+    except Exception as e:
+        logger.warning(f"Failed to download logo with fallback method: {str(e)}")
+    
+    return None
 
 async def format_signal_message(signal):
     """Format signal as a Telegram message"""
@@ -118,7 +187,13 @@ async def format_signal_message(signal):
         f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={signal['token_address']})"
     )
     
-    return message
+    # Create a button for the DEX chart
+    dex_chart_button = Button.url(
+        "📈 DEX Chart", 
+        f"https://birdeye.so/token/{signal['token_address']}?chain=solana"
+    )
+    
+    return message, dex_chart_button
 
 async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
     """Send signal to channel"""
@@ -150,8 +225,30 @@ async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
                 return False
                 
             for signal in signals:
-                message = await format_signal_message(signal)
-                await client.send_message(channel, message, parse_mode='md')
+                message_text, button = await format_signal_message(signal)
+                
+                # Try to get token logo
+                logo_url = await get_token_logo_url(signal['token_address'], signal['name'])
+                logo_data = await download_token_logo(logo_url)
+                
+                if logo_data:
+                    # Send the photo with caption and button
+                    await client.send_file(
+                        channel,
+                        file=logo_data,
+                        caption=message_text,
+                        parse_mode='md',
+                        buttons=button
+                    )
+                else:
+                    # Fallback to text-only message if no logo is available
+                    await client.send_message(
+                        channel,
+                        message=message_text,
+                        parse_mode='md',
+                        buttons=button
+                    )
+                
                 logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to {channel}")
         else:
             # Use the MEME token as a sample signal
@@ -192,8 +289,30 @@ async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
                 }
             }
             
-            message = await format_signal_message(sample_signal)
-            await client.send_message(channel, message, parse_mode='md')
+            message_text, button = await format_signal_message(sample_signal)
+            
+            # Get token logo
+            logo_url = await get_token_logo_url(sample_signal['token_address'], sample_signal['name'])
+            logo_data = await download_token_logo(logo_url)
+            
+            if logo_data:
+                # Send the photo with caption and button
+                await client.send_file(
+                    channel,
+                    file=logo_data,
+                    caption=message_text,
+                    parse_mode='md',
+                    buttons=button
+                )
+            else:
+                # Fallback to text-only message if no logo is available
+                await client.send_message(
+                    channel,
+                    message=message_text,
+                    parse_mode='md',
+                    buttons=button
+                )
+                
             logger.info(f"Sent sample MEME token signal to {channel}")
             
         # Disconnect
