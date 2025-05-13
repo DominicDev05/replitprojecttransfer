@@ -265,13 +265,17 @@ class EnhancedSecurityVerifier:
         except Exception as e:
             logger.error(f"Error using GoPlus API batch verification: {str(e)}")
             
-            # Fall back to original batch verification if available
-            if self.original_verifier and hasattr(self.original_verifier, "verify_batch_tokens"):
+            # Fall back to individual verification using original verifier
+            if self.original_verifier:
                 try:
-                    logger.info(f"Using fallback batch security verification for {len(token_addresses)} tokens")
-                    return await self.original_verifier.verify_batch_tokens(token_addresses)
+                    logger.info(f"Using fallback security verification for {len(token_addresses)} tokens")
+                    # Process tokens one by one since original verifier might not have batch method
+                    results = {}
+                    for token_address in token_addresses:
+                        results[token_address] = await self.original_verifier.verify_token(token_address)
+                    return results
                 except Exception as e:
-                    logger.error(f"Fallback batch security verification error: {str(e)}")
+                    logger.error(f"Fallback security verification error: {str(e)}")
             
             # If all batch methods fail, fall back to individual verification
             results = {}
@@ -286,11 +290,16 @@ class EnhancedSecurityVerifier:
         except Exception as e:
             logger.error(f"Error closing GoPlus API client: {str(e)}")
         
-        if self.original_verifier and hasattr(self.original_verifier, "close"):
-            try:
-                await self.original_verifier.close()
-            except Exception as e:
-                logger.error(f"Error closing original verifier: {str(e)}")
+        # Try to close the original verifier if it has resources to clean up
+        if self.original_verifier:
+            # Check if verifier has _session that needs closing (common pattern)
+            if hasattr(self.original_verifier, "_session"):
+                try:
+                    session = getattr(self.original_verifier, "_session")
+                    if session and hasattr(session, "close") and not session.closed:
+                        await session.close()
+                except Exception as e:
+                    logger.error(f"Error closing original verifier session: {str(e)}")
 
 async def test_enhanced_verification():
     """Test the enhanced security verification with a known token"""
