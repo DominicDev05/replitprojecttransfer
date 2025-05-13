@@ -325,10 +325,14 @@ class ChannelSignalSender:
                             if logo_data:
                                 # Create button for chart
                                 from telethon import Button
-                                chart_button = Button.url(
-                                    "📈 Chart", 
-                                    f"https://birdeye.so/token/{signal['token_address']}?chain=solana"
-                                )
+                                
+                                # Create a proper button array structure
+                                chart_button = [
+                                    [Button.url(
+                                        "📈 Chart", 
+                                        f"https://birdeye.so/token/{signal['token_address']}?chain=solana"
+                                    )]
+                                ]
                                 
                                 # Send image with caption and button
                                 await self.client.send_file(
@@ -341,8 +345,20 @@ class ChannelSignalSender:
                                 logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} with image to channel {self.channel}")
                                 continue
                         
-                        # Fallback: Send text message if image couldn't be retrieved
-                        await self.client.send_message(self.channel, message, parse_mode='md')
+                        # Fallback: Send text message with button if image couldn't be retrieved
+                        from telethon import Button
+                        chart_button = [
+                            [Button.url(
+                                "📈 Chart", 
+                                f"https://birdeye.so/token/{signal['token_address']}?chain=solana"
+                            )]
+                        ]
+                        await self.client.send_message(
+                            self.channel, 
+                            message, 
+                            parse_mode='md',
+                            buttons=chart_button
+                        )
                         logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to channel {self.channel}")
                     except Exception as e:
                         logger.error(f"Error sending message to channel: {str(e)}")
