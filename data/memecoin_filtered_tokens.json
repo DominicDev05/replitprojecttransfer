@@ -1,33 +1,13 @@
 {
-  "timestamp": 1747136359.0065956,
-  "discovery_date": "2025-05-13 11:39:19",
+  "timestamp": 1747137802.0639184,
+  "discovery_date": "2025-05-13 12:03:22",
   "filter_stats": {
-    "timestamp": 1747136359.005078,
-    "tokens_processed": 35,
-    "tokens_passed": 1,
+    "timestamp": 1747137802.0627995,
+    "tokens_processed": 34,
+    "tokens_passed": 0,
     "adaptation_applied": true,
     "adaptation_reason": "Only 0 tokens passed with original parameters"
   },
-  "count": 1,
-  "tokens": [
-    {
-      "token_address": "A48dYP295qQo8d89nWVXEBwBjJiet9KjEE3LofaRPump",
-      "name": "Management & Ecology of Malaysia",
-      "symbol": "MEME",
-      "price_usd": 2.851e-05,
-      "volume_24h_usd": 2803352.95,
-      "liquidity_usd": 41360.62,
-      "market_cap_usd": 285181.0,
-      "dex": "raydium",
-      "pair_address": "D7K4rce1V8eezzWj3Gq7MjfajaWYP8awqyuw7Ygfwb8z",
-      "source": "dexscreener",
-      "keyword": "meme",
-      "timestamp": 1747136356.038043,
-      "discoverer_version": "1.0.0",
-      "creation_time": 1747132198.0,
-      "age_hours": 1.1550105677048366,
-      "filter_passed": true,
-      "filter_params_used": "relaxed"
-    }
-  ]
+  "count": 0,
+  "tokens": []
 }

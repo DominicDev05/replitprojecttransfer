@@ -38,7 +38,7 @@ API_HASH = os.environ.get("TELEGRAM_API_HASH")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 # Telegram target chat (use your chat ID or username)
-TARGET_CHAT = "your_username"  # Replace with actual target
+TARGET_CHAT = "7426699378"  # Your Telegram ID from the scratchpad
 
 class TelegramSignalSender:
     """

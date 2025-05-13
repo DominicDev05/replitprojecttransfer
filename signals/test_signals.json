@@ -1,0 +1,49 @@
+{
+  "timestamp": 1747137795.5415418,
+  "discovery_date": "2025-05-13 12:03:15",
+  "count": 1,
+  "signals": [
+    {
+      "token_address": "A48dYP295qQo8d89nWVXEBwBjJiet9KjEE3LofaRPump",
+      "symbol": "MEME",
+      "name": "Management & Ecology of Malaysia",
+      "current_price": 2.851e-05,
+      "signal_type": "buy",
+      "confidence": 90,
+      "take_profit_target": 5.702e-05,
+      "stop_loss": 2.5659e-05,
+      "risk_level": "low",
+      "timestamp": 1747137795.5415404,
+      "source": "memecoin_discoverer",
+      "token_data": {
+        "token_address": "A48dYP295qQo8d89nWVXEBwBjJiet9KjEE3LofaRPump",
+        "name": "Management & Ecology of Malaysia",
+        "symbol": "MEME",
+        "price_usd": 2.851e-05,
+        "volume_24h_usd": 2803352.95,
+        "liquidity_usd": 41360.62,
+        "market_cap_usd": 285181.0,
+        "dex": "raydium",
+        "pair_address": "D7K4rce1V8eezzWj3Gq7MjfajaWYP8awqyuw7Ygfwb8z",
+        "source": "dexscreener",
+        "keyword": "meme",
+        "timestamp": 1747137795.541541,
+        "discoverer_version": "1.0.0",
+        "creation_time": 1747132198.0,
+        "age_hours": 1.1550105677048366,
+        "filter_passed": true,
+        "filter_params_used": "relaxed",
+        "security_verified": true,
+        "security_score": 95,
+        "risk_level": "low",
+        "risk_factors": [
+          "Very new token (< 6 hours old)"
+        ],
+        "security_notes": [
+          "Adequate liquidity ($41361)"
+        ],
+        "verified_timestamp": 1747136359.0069008
+      }
+    }
+  ]
+}

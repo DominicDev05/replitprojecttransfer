@@ -1,17 +1,17 @@
 # Memecoin Discovery Report
 
-Date: 2025-05-13 11:39:19
+Date: 2025-05-13 12:03:22
 
 ## Discovery Summary
-- Total discovered tokens: 35
-- Tokens matching criteria: 1
-- Verified tokens: 1
-- Buy signals: 1
+- Total discovered tokens: 34
+- Tokens matching criteria: 0
+- Verified tokens: 0
+- Buy signals: 0
 - Watch signals: 0
 
 ## Keywords
 - 'bonk': 28 tokens
-- 'meme': 23 tokens
+- 'meme': 22 tokens
 - 'wif': 10 tokens
 - 'doge': 5 tokens
 - 'pepe': 4 tokens
@@ -24,17 +24,3 @@ Date: 2025-05-13 11:39:19
 - 24h volume: > $250000
 
 Adaptation reason: Only 0 tokens passed with original parameters
-
-## Buy Signals
-
-### 1. MEME - Management & Ecology of Malaysia
-- Address: `A48dYP295qQo8d89nWVXEBwBjJiet9KjEE3LofaRPump`
-- Current Price: $2.851e-05
-- Take Profit Target: $5.702e-05
-- Stop Loss: $2.5659e-05
-- Confidence: 90%
-- Risk Level: low
-- Age: 1.2 hours
-- Volume 24h: $2803352.95
-- Liquidity: $41360.62
-- Found via: meme

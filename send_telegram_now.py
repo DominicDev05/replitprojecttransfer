@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""
+Send Telegram Signal Now
+
+This script sends the existing memecoin signals to Telegram immediately.
+It's a one-time operation to verify the Telegram integration.
+"""
+
+import os
+import json
+import asyncio
+import logging
+from telethon import TelegramClient
+from datetime import datetime
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Telegram API credentials
+API_ID = os.environ.get("TELEGRAM_API_ID")
+API_HASH = os.environ.get("TELEGRAM_API_HASH")
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+
+# Telegram target chat (your Telegram ID)
+TARGET_CHAT = "7426699378"
+
+async def format_signal_message(signal):
+    """Format a signal as a Telegram message"""
+    # Signal emoji based on type
+    signal_emoji = "🚀" if signal["signal_type"] == "buy" else "👀"
+    
+    # Format message
+    message = f"""
+{signal_emoji} **{signal['signal_type'].upper()} Signal: {signal['symbol']}** {signal_emoji}
+
+**Token:** {signal['name']}
+**Address:** `{signal['token_address']}`
+**Current Price:** ${signal['current_price']}
+**Confidence:** {signal['confidence']}%
+**Risk Level:** {signal['risk_level']}
+
+**📊 Market Data:**
+• Age: {signal['token_data']['age_hours']:.1f} hours
+• Volume 24h: ${signal['token_data']['volume_24h_usd']:,.2f}
+• Liquidity: ${signal['token_data']['liquidity_usd']:,.2f}
+• Market Cap: ${signal['token_data']['market_cap_usd']:,.2f}
+
+**📈 Trading Parameters:**
+• Take Profit: ${signal['take_profit_target']}
+• Stop Loss: ${signal['stop_loss']}
+
+**🔍 Risk Factors:**
+{', '.join(signal['token_data']['risk_factors']) if signal['token_data']['risk_factors'] else 'None identified'}
+
+**🔗 Links:**
+• [DexScreener](https://dexscreener.com/solana/{signal['token_data']['pair_address']})
+• [Raydium](https://raydium.io/swap/?inputCurrency=sol&outputCurrency={signal['token_address']})
+
+*Signal generated at {datetime.fromtimestamp(signal['timestamp']).strftime('%Y-%m-%d %H:%M:%S')}*
+"""
+    
+    return message
+
+async def main():
+    """Main function to send signal to Telegram"""
+    # Check if credentials exist
+    if not API_ID or not API_HASH or not BOT_TOKEN:
+        logger.error("Missing Telegram API credentials")
+        return
+    
+    logger.info("Starting Telegram signal sender")
+    
+    # Path to signal file
+    signal_file = "signals/memecoin_signals.json"
+    
+    if not os.path.exists(signal_file):
+        logger.error(f"Signal file not found: {signal_file}")
+        return
+    
+    try:
+        # Load signals
+        with open(signal_file, "r") as f:
+            data = json.load(f)
+        
+        if "signals" not in data or not data["signals"]:
+            logger.error("No signals found in file")
+            return
+        
+        # Create Telegram client
+        client = TelegramClient('bot_test_sender', API_ID, API_HASH)
+        await client.start(bot_token=BOT_TOKEN)
+        
+        logger.info("Telegram client started")
+        
+        # Send each signal
+        for signal in data["signals"]:
+            # Format message
+            message = await format_signal_message(signal)
+            
+            # Send to Telegram
+            await client.send_message(TARGET_CHAT, message, parse_mode='md')
+            logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to Telegram")
+        
+        # Disconnect
+        await client.disconnect()
+        logger.info("Telegram client disconnected")
+    except Exception as e:
+        logger.error(f"Error: {str(e)}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
