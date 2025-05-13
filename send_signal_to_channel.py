@@ -183,8 +183,7 @@ async def format_signal_message(signal):
         f"• Bot Confidence: {signal['confidence']}%\n\n"
         f"🤖 Bullish Analysis:\n"
         f"{bullish_analysis}\n\n"
-        f"⚠️ Risk Level: {risk_display}\n\n"
-        f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={signal['token_address']})"
+        f"⚠️ Risk Level: {risk_display}"
     )
     
     # Create a button for the DEX chart
@@ -227,27 +226,13 @@ async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
             for signal in signals:
                 message_text, button = await format_signal_message(signal)
                 
-                # Try to get token logo
-                logo_url = await get_token_logo_url(signal['token_address'], signal['name'])
-                logo_data = await download_token_logo(logo_url)
-                
-                if logo_data:
-                    # Send the photo with caption and button
-                    await client.send_file(
-                        channel,
-                        file=logo_data,
-                        caption=message_text,
-                        parse_mode='md',
-                        buttons=button
-                    )
-                else:
-                    # Fallback to text-only message if no logo is available
-                    await client.send_message(
-                        channel,
-                        message=message_text,
-                        parse_mode='md',
-                        buttons=button
-                    )
+                # Send text message with button (no photo)
+                await client.send_message(
+                    channel,
+                    message=message_text,
+                    parse_mode='md',
+                    buttons=button
+                )
                 
                 logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to {channel}")
         else:
@@ -291,27 +276,13 @@ async def send_signal_to_channel(signal_file=None, channel=CHANNEL):
             
             message_text, button = await format_signal_message(sample_signal)
             
-            # Get token logo
-            logo_url = await get_token_logo_url(sample_signal['token_address'], sample_signal['name'])
-            logo_data = await download_token_logo(logo_url)
-            
-            if logo_data:
-                # Send the photo with caption and button
-                await client.send_file(
-                    channel,
-                    file=logo_data,
-                    caption=message_text,
-                    parse_mode='md',
-                    buttons=button
-                )
-            else:
-                # Fallback to text-only message if no logo is available
-                await client.send_message(
-                    channel,
-                    message=message_text,
-                    parse_mode='md',
-                    buttons=button
-                )
+            # Send text message with button (no photo)
+            await client.send_message(
+                channel,
+                message=message_text,
+                parse_mode='md',
+                buttons=button
+            )
                 
             logger.info(f"Sent sample MEME token signal to {channel}")
             
