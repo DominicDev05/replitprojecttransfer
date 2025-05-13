@@ -121,13 +121,28 @@ class SelfHealingApiIntegration:
         """
         await self.ensure_initialization()
         
-        # Try to get price from each client
+        # Try to get price from each client in order of reliability
         price = None
         
         # Try BirdEye first
         price = await birdeye_client.get_token_price(token_address)
+        if price is not None:
+            return price
         
-        # Add other clients here as needed
+        # Try Jupiter next
+        price = await jupiter_client.get_token_price(token_address)
+        if price is not None:
+            return price
+        
+        # Try DexScreener as a last resort
+        # DexScreener doesn't have a direct token price endpoint,
+        # but we can search for the token and extract the price
+        search_results = await dexscreener_client.search_tokens(token_address)
+        if search_results and len(search_results) > 0:
+            for result in search_results:
+                if result.get("address") == token_address and result.get("price") is not None:
+                    price = result.get("price")
+                    break
         
         return price
     
@@ -145,14 +160,47 @@ class SelfHealingApiIntegration:
         await self.ensure_initialization()
         
         all_tokens = []
+        seen_addresses = set()
         
-        # Try BirdEye
-        tokens = await birdeye_client.find_new_tokens(max_age_hours, keywords)
-        all_tokens.extend(tokens)
+        # Try all available clients in parallel for maximum discovery
+        tasks = [
+            birdeye_client.find_new_tokens(max_age_hours, keywords),
+            jupiter_client.find_new_tokens(max_age_hours, keywords),
+            dexscreener_client.find_new_tokens(max_age_hours, keywords)
+        ]
         
-        # Add other clients here as needed
+        results = await asyncio.gather(*tasks, return_exceptions=True)
         
-        return all_tokens
+        # Process results
+        for i, result in enumerate(results):
+            if isinstance(result, Exception):
+                logger.error(f"Error from client {i}: {result}")
+                continue
+                
+            # Add tokens to the combined list, avoiding duplicates
+            for token in result:
+                token_address = token.get("address")
+                if token_address and token_address not in seen_addresses:
+                    all_tokens.append(token)
+                    seen_addresses.add(token_address)
+        
+        # Sort by newest first if we have timestamp data
+        all_tokens_with_ts = []
+        for token in all_tokens:
+            # Check if token has timestamp data
+            if "timestamp" in token:
+                all_tokens_with_ts.append((token.get("timestamp", 0), token))
+            else:
+                # Assign a default timestamp that puts it in the middle
+                all_tokens_with_ts.append((int(time.time() * 1000) - (max_age_hours * 3600 * 1000 / 2), token))
+        
+        # Sort by timestamp, newest first
+        all_tokens_with_ts.sort(reverse=True, key=lambda x: x[0])
+        
+        # Extract sorted tokens
+        sorted_tokens = [token for _, token in all_tokens_with_ts]
+        
+        return sorted_tokens
     
     async def _health_check_task(self) -> None:
         """Periodic task to check API health"""

@@ -1,0 +1,34 @@
+{
+  "jupiter": {
+    "token_list": {
+      "https://token.jup.ag/strict": {
+        "method": "GET",
+        "success_count": 1,
+        "failure_count": 0,
+        "response_times": [
+          0.32898855209350586
+        ],
+        "last_success": 1747176556.6206691,
+        "last_failure": 0,
+        "success_rate": 1.0,
+        "avg_response_time": 0.32898855209350586
+      }
+    }
+  },
+  "dexscreener": {
+    "token_search": {
+      "https://api.dexscreener.com/latest/dex/search?q={query}": {
+        "method": "GET",
+        "success_count": 1,
+        "failure_count": 0,
+        "response_times": [
+          0.12588047981262207
+        ],
+        "last_success": 1747176556.746839,
+        "last_failure": 0,
+        "success_rate": 1.0,
+        "avg_response_time": 0.12588047981262207
+      }
+    }
+  }
+}
