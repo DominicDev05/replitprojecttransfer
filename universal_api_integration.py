@@ -108,7 +108,8 @@ class UniversalAPIIntegration:
             "token_info": ["solscan", "helius", "birdeye", "jupiter"],
             "token_price": ["birdeye", "jupiter", "dexscreener", "solscan"],
             "token_holders": ["solscan", "birdeye", "helius"],
-            "new_tokens": ["birdeye", "dexscreener", "jupiter", "solscan"]
+            "new_tokens": ["birdeye", "dexscreener", "jupiter", "solscan"],
+            "token_security": ["goplus"]
         }
         
         logger.info("Initializing Universal API Integration")
