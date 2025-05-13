@@ -1,531 +1,381 @@
-#!/usr/bin/env python3
 """
-Enhanced Solscan API Integration
+Enhanced Solscan API Client
 
-This module provides improved Solscan API access with browser-like headers
-to bypass Cloudflare protection and handle rate limits gracefully.
+This module provides an enhanced version of the Solscan API client 
+with improved error handling, caching, and reliability features.
+Works alongside the GoPlus security API integration.
 """
 
 import os
-import json
 import time
-import random
+import json
 import logging
 import asyncio
+from typing import Dict, List, Any, Optional, Tuple, Union
 import aiohttp
-from aiohttp import ClientTimeout, ClientSession
-from typing import Dict, Any, Optional, List, Union
+from aiohttp.client_exceptions import ClientError, ClientResponseError, ServerTimeoutError
+from datetime import datetime, timedelta
+
+# Get SolScan API key from environment
+SOLSCAN_API_KEY = os.environ.get('SOLSCAN_API_KEY', '')
 
 # Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Solscan API configuration
-SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
+# Constants
+DEFAULT_TIMEOUT = 20  # Default timeout in seconds
+MAX_RETRIES = 3  # Maximum number of retries for API calls
+RETRY_DELAY = 1.5  # Delay between retries in seconds
+CACHE_TTL = 1800  # Cache time-to-live in seconds (30 minutes)
 SOLSCAN_BASE_URL = "https://api.solscan.io"
-SOLSCAN_PUBLIC_URL = "https://public-api.solscan.io"
 
-# Endpoints
-TOKEN_INFO_ENDPOINT = f"{SOLSCAN_BASE_URL}/token/meta"
-TOKEN_HOLDERS_ENDPOINT = f"{SOLSCAN_BASE_URL}/token/holders"
-TOKEN_MARKET_ENDPOINT = f"{SOLSCAN_BASE_URL}/market"
-TOKEN_CREATION_ENDPOINT = f"{SOLSCAN_PUBLIC_URL}/token/created_date"
-
-
-class SolscanAPI:
-    """Enhanced Solscan API client with improved reliability"""
+class EnhancedSolscanClient:
+    """
+    Enhanced Solscan API client with improved error handling, 
+    caching, and reliability features.
+    """
     
-    def __init__(self, api_key: Optional[str] = None):
-        """Initialize the Solscan API client"""
-        self.api_key = api_key or SOLSCAN_API_KEY
-        self.session = None
-        self._last_request_time = 0
-        self.min_request_interval = 0.5  # Minimum time between requests in seconds
-        self.success_count = 0
-        self.error_count = 0
-        self.retry_count = 0
+    def __init__(self, api_key: Optional[str] = None, max_retries: int = MAX_RETRIES):
+        """
+        Initialize the enhanced Solscan client
         
-    async def ensure_session(self) -> ClientSession:
-        """Ensure an active session exists"""
-        if self.session is None or self.session.closed:
-            self.session = ClientSession()
-        return self.session
+        Args:
+            api_key: SolScan API key (optional, defaults to env var)
+            max_retries: Maximum number of retries for API calls
+        """
+        self.api_key = api_key or SOLSCAN_API_KEY
+        self.max_retries = max_retries
+        self._session = None
+        self._cache = {}  # Simple memory cache
+        
+        # Track API health/status
+        self.api_status = "unknown"
+        self.last_successful_call = None
+        self.error_count = 0
+        
+        # Initialization message
+        if self.api_key:
+            logger.info("Enhanced Solscan client initialized with API key")
+        else:
+            logger.warning("Enhanced Solscan client initialized without API key")
+    
+    async def ensure_session(self) -> aiohttp.ClientSession:
+        """Ensure we have an active session"""
+        if self._session is None or self._session.closed:
+            timeout = aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT)
+            self._session = aiohttp.ClientSession(timeout=timeout)
+        return self._session
     
     async def close(self):
         """Close the session"""
-        if self.session and not self.session.closed:
-            await self.session.close()
-            self.session = None
+        if self._session and not self._session.closed:
+            await self._session.close()
+            self._session = None
     
-    def get_browser_headers(self) -> Dict[str, str]:
+    def _get_cache_key(self, endpoint: str, params: Dict = None) -> str:
+        """Generate a cache key for an API request"""
+        if params:
+            param_str = json.dumps(params, sort_keys=True)
+            return f"{endpoint}:{param_str}"
+        return endpoint
+    
+    def _get_cached_data(self, cache_key: str) -> Tuple[bool, Any]:
         """
-        Get browser-like headers to bypass Cloudflare protection
-        """
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/plain, */*",
-            "Accept-Language": "en-US,en;q=0.9",
-            "Referer": "https://solscan.io/",
-            "Origin": "https://solscan.io",
-            "DNT": "1",
-            "Connection": "keep-alive",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "same-site",
-            "Cache-Control": "no-cache",
-            "Pragma": "no-cache"
-        }
+        Get data from cache if available and valid
         
-        # Add API key if available
-        if self.api_key:
-            headers["Authorization"] = f"Bearer {self.api_key}"
-            
-        return headers
-    
-    async def rate_limit_delay(self):
+        Returns:
+            Tuple of (cache_hit, data)
         """
-        Implement rate limiting to avoid 429 errors
-        """
-        elapsed = time.time() - self._last_request_time
-        if elapsed < self.min_request_interval:
-            delay = self.min_request_interval - elapsed
-            # Add jitter to avoid thundering herd problem
-            delay += random.uniform(0, 0.5)
-            logger.debug(f"Rate limit delay: {delay:.2f}s")
-            await asyncio.sleep(delay)
-        self._last_request_time = time.time()
+        if cache_key in self._cache:
+            entry = self._cache[cache_key]
+            if entry["expires_at"] > datetime.now():
+                return True, entry["data"]
+        return False, None
     
-    async def request(
+    def _cache_data(self, cache_key: str, data: Any, ttl: int = CACHE_TTL):
+        """Cache API response data"""
+        self._cache[cache_key] = {
+            "data": data,
+            "expires_at": datetime.now() + timedelta(seconds=ttl)
+        }
+    
+    async def _make_api_call(
         self, 
-        url: str, 
-        params: Optional[Dict[str, Any]] = None,
-        max_retries: int = 3,
-        retry_delay: float = 2.0,
-        timeout: int = 30
-    ) -> Optional[Dict[str, Any]]:
+        endpoint: str, 
+        params: Dict = None, 
+        method: str = "GET", 
+        use_cache: bool = True,
+        cache_ttl: int = CACHE_TTL
+    ) -> Dict:
         """
-        Make a request to the Solscan API with retry logic
+        Make an API call with retries and caching
         
         Args:
-            url: API endpoint URL
+            endpoint: API endpoint path
             params: Query parameters
-            max_retries: Maximum number of retries
-            retry_delay: Delay between retries in seconds
-            timeout: Request timeout in seconds
+            method: HTTP method (GET, POST)
+            use_cache: Whether to use cached data if available
+            cache_ttl: How long to cache the response
             
         Returns:
-            Response data as dictionary or None if failed
+            API response data
+        
+        Raises:
+            Exception on API error after retries
         """
+        # Check cache if applicable
+        if use_cache:
+            cache_key = self._get_cache_key(endpoint, params)
+            cache_hit, cached_data = self._get_cached_data(cache_key)
+            if cache_hit:
+                return cached_data
+        
         session = await self.ensure_session()
-        retries = 0
+        url = f"{SOLSCAN_BASE_URL}{endpoint}"
         
-        while retries <= max_retries:
+        headers = {}
+        if self.api_key:
+            headers["token"] = self.api_key
+        
+        for attempt in range(self.max_retries):
             try:
-                # Apply rate limiting
-                await self.rate_limit_delay()
-                
-                # Make the request with browser-like headers
-                headers = self.get_browser_headers()
-                
-                # Use cookies to further mimic a browser
-                cookies = {
-                    "cf_clearance": "random_value",  # Placeholder, will likely not work
-                }
-                
-                # Set timeout
-                timeout_obj = ClientTimeout(total=timeout)
-                
-                async with session.get(
-                    url, 
-                    params=params, 
-                    headers=headers, 
-                    cookies=cookies,
-                    timeout=timeout_obj
-                ) as response:
-                    status = response.status
-                    
-                    # Log the request details
-                    logger.debug(f"Request URL: {url}")
-                    logger.debug(f"Request params: {params}")
-                    logger.debug(f"Response status: {status}")
-                    
-                    if status == 200:
-                        # Successful response
-                        data = await response.json()
-                        self.success_count += 1
-                        return data
-                    elif status == 429:
-                        # Rate limited - exponential backoff
-                        logger.warning(f"Rate limited (429). Retrying after delay.")
-                        retries += 1
-                        if retries > max_retries:
-                            logger.error(f"Max retries exceeded for {url}")
-                            self.error_count += 1
-                            return None
+                if method.upper() == "GET":
+                    async with session.get(url, params=params, headers=headers) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            # Update status tracking
+                            self.api_status = "healthy"
+                            self.last_successful_call = datetime.now()
+                            self.error_count = 0
+                            
+                            # Cache the successful response
+                            if use_cache:
+                                self._cache_data(cache_key, data, cache_ttl)
+                            
+                            return data
                         
-                        # Exponential backoff with jitter
-                        sleep_time = retry_delay * (2 ** retries) + random.uniform(0, 1)
-                        logger.info(f"Retry {retries}/{max_retries} after {sleep_time:.2f}s")
-                        await asyncio.sleep(sleep_time)
-                    elif status == 403:
-                        # Forbidden - could be Cloudflare protection
-                        logger.warning(f"Access forbidden (403). Likely Cloudflare protection.")
+                        # Handle common error cases
+                        if response.status == 429:
+                            logger.warning(f"Rate limited by SolScan API, retrying in {RETRY_DELAY * (attempt + 1)}s")
+                            await asyncio.sleep(RETRY_DELAY * (attempt + 1))
+                            continue
+                            
+                        if response.status == 403:
+                            logger.error("SolScan API authentication error - invalid API key")
+                            self.api_status = "auth_error"
+                            raise Exception("SolScan API authentication error - invalid API key")
+                            
+                        # Generic error handling
                         error_text = await response.text()
-                        logger.debug(f"Error response: {error_text[:200]}")
+                        logger.error(f"SolScan API error: {response.status} - {error_text}")
                         
-                        # Try alternative approach or endpoint
-                        retries += 1
-                        if retries > max_retries:
-                            logger.error(f"Max retries exceeded for {url}")
-                            self.error_count += 1
-                            return None
+                        # Update status tracking
+                        self.error_count += 1
+                        if self.error_count > 5:
+                            self.api_status = "degraded"
                         
-                        # Longer delay for 403s
-                        sleep_time = retry_delay * 2 + random.uniform(0, 1)
-                        logger.info(f"Retry {retries}/{max_retries} after {sleep_time:.2f}s")
-                        await asyncio.sleep(sleep_time)
-                    else:
-                        # Other errors
-                        logger.warning(f"API error: {status}")
-                        try:
-                            error_text = await response.text()
-                            logger.debug(f"Error response: {error_text[:200]}")
-                        except:
-                            logger.debug("Could not read error response")
+                        # Try again with backoff
+                        await asyncio.sleep(RETRY_DELAY * (attempt + 1))
+                
+                elif method.upper() == "POST":
+                    async with session.post(url, json=params, headers=headers) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            # Update status tracking
+                            self.api_status = "healthy"
+                            self.last_successful_call = datetime.now()
+                            self.error_count = 0
+                            
+                            # Cache the successful response
+                            if use_cache:
+                                self._cache_data(cache_key, data, cache_ttl)
+                            
+                            return data
                         
-                        retries += 1
-                        if retries > max_retries:
-                            logger.error(f"Max retries exceeded for {url}")
-                            self.error_count += 1
-                            return None
+                        # Handle errors as above
+                        if response.status == 429:
+                            logger.warning(f"Rate limited by SolScan API, retrying in {RETRY_DELAY * (attempt + 1)}s")
+                            await asyncio.sleep(RETRY_DELAY * (attempt + 1))
+                            continue
                         
-                        # Retry with backoff
-                        sleep_time = retry_delay + random.uniform(0, 1)
-                        logger.info(f"Retry {retries}/{max_retries} after {sleep_time:.2f}s")
-                        await asyncio.sleep(sleep_time)
+                        # Generic error handling
+                        error_text = await response.text()
+                        logger.error(f"SolScan API error: {response.status} - {error_text}")
+                        
+                        # Update status tracking
+                        self.error_count += 1
+                        if self.error_count > 5:
+                            self.api_status = "degraded"
+                        
+                        # Try again with backoff
+                        await asyncio.sleep(RETRY_DELAY * (attempt + 1))
+            
+            except (ClientError, asyncio.TimeoutError, ServerTimeoutError) as e:
+                logger.warning(f"SolScan API connection error on attempt {attempt+1}: {str(e)}")
+                self.error_count += 1
                 
-            except asyncio.TimeoutError:
-                logger.warning(f"Request timeout for {url}")
-                retries += 1
-                if retries > max_retries:
-                    logger.error(f"Max retries exceeded for {url}")
-                    self.error_count += 1
-                    return None
+                if self.error_count > 5:
+                    self.api_status = "degraded"
+                elif self.error_count > 10:
+                    self.api_status = "down"
                 
-                # Retry with longer timeout
-                timeout += 5
-                sleep_time = retry_delay + random.uniform(0, 1)
-                logger.info(f"Retry {retries}/{max_retries} with increased timeout {timeout}s after {sleep_time:.2f}s")
-                await asyncio.sleep(sleep_time)
+                # Last attempt failed
+                if attempt == self.max_retries - 1:
+                    logger.error(f"SolScan API failed after {self.max_retries} attempts: {str(e)}")
+                    raise Exception(f"SolScan API failed after {self.max_retries} attempts: {str(e)}")
                 
-            except Exception as e:
-                logger.error(f"Error making request to {url}: {str(e)}")
-                retries += 1
-                if retries > max_retries:
-                    logger.error(f"Max retries exceeded for {url}")
-                    self.error_count += 1
-                    return None
-                
-                # Retry with backoff
-                sleep_time = retry_delay + random.uniform(0, 1)
-                logger.info(f"Retry {retries}/{max_retries} after {sleep_time:.2f}s")
-                await asyncio.sleep(sleep_time)
+                # Try again with backoff
+                await asyncio.sleep(RETRY_DELAY * (attempt + 1))
         
-        return None
+        # If we got here, all attempts failed
+        raise Exception(f"SolScan API call failed after {self.max_retries} attempts")
     
-    async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
+    async def get_token_metadata(self, token_address: str) -> Dict:
         """
-        Get token information from Solscan
+        Get token metadata from SolScan
         
         Args:
-            token_address: Solana token mint address
+            token_address: Token mint address
             
         Returns:
-            Token info as dictionary or None if failed
+            Token metadata
         """
-        params = {"tokenAddress": token_address}
-        result = await self.request(TOKEN_INFO_ENDPOINT, params)
-        
-        if result:
-            logger.info(f"Successfully retrieved token info for {token_address}")
-            return result
-        else:
-            logger.warning(f"Failed to get token info for {token_address}")
-            return None
-    
-    async def get_token_holders(self, token_address: str, limit: int = 20, offset: int = 0) -> Optional[Dict[str, Any]]:
-        """
-        Get token holders from Solscan
-        
-        Args:
-            token_address: Solana token mint address
-            limit: Maximum number of holders to retrieve
-            offset: Pagination offset
-            
-        Returns:
-            Token holders as dictionary or None if failed
-        """
-        params = {
-            "tokenAddress": token_address,
-            "limit": limit,
-            "offset": offset
-        }
-        result = await self.request(TOKEN_HOLDERS_ENDPOINT, params)
-        
-        if result:
-            logger.info(f"Successfully retrieved {limit} token holders for {token_address}")
-            return result
-        else:
-            logger.warning(f"Failed to get token holders for {token_address}")
-            return None
-    
-    async def get_token_market(self, token_address: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token market information from Solscan
-        
-        Args:
-            token_address: Solana token mint address
-            
-        Returns:
-            Token market info as dictionary or None if failed
-        """
-        params = {"tokenAddress": token_address}
-        result = await self.request(TOKEN_MARKET_ENDPOINT, params)
-        
-        if result:
-            logger.info(f"Successfully retrieved token market info for {token_address}")
-            return result
-        else:
-            logger.warning(f"Failed to get token market info for {token_address}")
-            return None
-    
-    async def get_token_creation_date(self, token_address: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token creation date from Solscan public API
-        
-        Args:
-            token_address: Solana token mint address
-            
-        Returns:
-            Token creation date info as dictionary or None if failed
-        """
-        params = {"mint": token_address}
-        result = await self.request(TOKEN_CREATION_ENDPOINT, params)
-        
-        if result:
-            logger.info(f"Successfully retrieved token creation date for {token_address}")
-            return result
-        else:
-            logger.warning(f"Failed to get token creation date for {token_address}")
-            return None
-    
-    async def verify_token_security(self, token_address: str) -> Dict[str, Any]:
-        """
-        Verify token security by checking multiple factors
-        
-        Args:
-            token_address: Solana token mint address
-            
-        Returns:
-            Security verification results
-        """
-        result = {
-            "address": token_address,
-            "is_verified": False,
-            "status": "pending",
-            "risk_level": 5,  # Default to highest risk
-            "risk_factors": [],
-            "secure_factors": [],
-            "metadata": {},
-            "creation_date": None,
-            "holders": {
-                "count": 0,
-                "top_holder_percentage": 0,
-            },
-            "market": {
-                "price_usd": 0,
-                "market_cap_usd": 0,
-                "fully_diluted_value": 0,
-                "liquidity_usd": 0,
-            }
-        }
-        
+        endpoint = f"/token/meta"
+        params = {"token": token_address}
         try:
-            # Get token info
-            token_info = await self.get_token_info(token_address)
-            if token_info:
-                # Extract and store metadata
-                result["metadata"] = {
-                    "name": token_info.get("name", "Unknown"),
-                    "symbol": token_info.get("symbol", "Unknown"),
-                    "decimals": token_info.get("decimals", 0),
-                    "supply": token_info.get("supply", 0),
-                }
-                
-                # Check if token is mintable
-                is_mintable = token_info.get("mintable", False)
-                if is_mintable:
-                    result["risk_factors"].append("Token is mintable")
-                else:
-                    result["secure_factors"].append("Token supply is fixed (not mintable)")
-                
-            # Get token creation date
-            creation_data = await self.get_token_creation_date(token_address)
-            if creation_data:
-                creation_date = creation_data.get("date")
-                result["creation_date"] = creation_date
-            
-            # Get token holders
-            holders_data = await self.get_token_holders(token_address)
-            if holders_data:
-                holders = holders_data.get("data", [])
-                holder_count = holders_data.get("total", 0)
-                result["holders"]["count"] = holder_count
-                
-                # Calculate top holder percentage
-                if holders and len(holders) > 0:
-                    top_holder = holders[0]
-                    top_amount = float(top_holder.get("amount", 0))
-                    # Use a default supply of 1 if token_info is None or supply is not present
-                    total_supply = 1.0
-                    if token_info is not None and "supply" in token_info:
-                        try:
-                            total_supply = float(token_info["supply"])
-                        except (ValueError, TypeError):
-                            logger.warning("Invalid supply value in token_info")
-                    
-                    if total_supply > 0:
-                        top_holder_pct = (top_amount / total_supply) * 100
-                        result["holders"]["top_holder_percentage"] = top_holder_pct
-                        
-                        # Check concentration risk
-                        if top_holder_pct >= 35:
-                            result["risk_factors"].append(f"High concentration: Top holder has {top_holder_pct:.2f}% of supply")
-                        else:
-                            result["secure_factors"].append(f"Good distribution: Top holder has {top_holder_pct:.2f}% of supply")
-                
-            # Get market data
-            market_data = await self.get_token_market(token_address)
-            if market_data:
-                result["market"]["price_usd"] = market_data.get("priceUst", 0)
-                result["market"]["market_cap_usd"] = market_data.get("marketCapUst", 0)
-                result["market"]["fully_diluted_value"] = market_data.get("fullyDilutedValueUst", 0)
-                result["market"]["liquidity_usd"] = market_data.get("liquidityUst", 0)
-                
-                # Check liquidity
-                liquidity = float(market_data.get("liquidityUst", 0))
-                if liquidity < 10000:
-                    result["risk_factors"].append(f"Low liquidity: ${liquidity:.2f}")
-                elif liquidity > 50000:
-                    result["secure_factors"].append(f"Good liquidity: ${liquidity:.2f}")
-            
-            # Calculate overall risk level based on risk and secure factors
-            risk_count = len(result["risk_factors"])
-            secure_count = len(result["secure_factors"])
-            
-            if risk_count == 0 and secure_count > 0:
-                result["risk_level"] = 1  # Lowest risk
-            elif risk_count == 0 and secure_count == 0:
-                result["risk_level"] = 3  # Neutral/unknown
-            elif secure_count > risk_count:
-                result["risk_level"] = 2  # Low risk
-            elif secure_count == risk_count:
-                result["risk_level"] = 3  # Moderate risk
-            elif risk_count > 0 and "high concentration" in str(result["risk_factors"]).lower():
-                result["risk_level"] = 4  # High risk due to concentration
-            else:
-                result["risk_level"] = 4  # High risk
-            
-            # Final verification result
-            if result["risk_level"] <= 3:
-                result["is_verified"] = True
-                result["status"] = "verified"
-            else:
-                result["is_verified"] = False
-                result["status"] = "rejected"
-            
-            return result
-            
+            return await self._make_api_call(endpoint, params, use_cache=True, cache_ttl=3600)
         except Exception as e:
-            logger.error(f"Error verifying token security: {str(e)}")
-            result["status"] = "error"
-            result["risk_factors"].append(f"Verification error: {str(e)}")
-            return result
+            logger.error(f"Error getting token metadata for {token_address}: {e}")
+            return {"success": False, "error": str(e)}
+    
+    async def get_token_holders(self, token_address: str, limit: int = 10) -> Dict:
+        """
+        Get token holder information
+        
+        Args:
+            token_address: Token mint address
+            limit: Maximum number of holders to return
+            
+        Returns:
+            Token holder data
+        """
+        endpoint = f"/token/holders"
+        params = {"token": token_address, "limit": limit}
+        try:
+            return await self._make_api_call(endpoint, params, use_cache=True, cache_ttl=3600)
+        except Exception as e:
+            logger.error(f"Error getting token holders for {token_address}: {e}")
+            return {"success": False, "error": str(e)}
+    
+    async def get_token_market(self, token_address: str) -> Dict:
+        """
+        Get token market information
+        
+        Args:
+            token_address: Token mint address
+            
+        Returns:
+            Token market data
+        """
+        endpoint = f"/token/market"
+        params = {"token": token_address}
+        try:
+            return await self._make_api_call(endpoint, params, use_cache=True, cache_ttl=300)
+        except Exception as e:
+            logger.error(f"Error getting token market for {token_address}: {e}")
+            return {"success": False, "error": str(e)}
+    
+    async def get_token_supply(self, token_address: str) -> Dict:
+        """
+        Get token supply information
+        
+        Args:
+            token_address: Token mint address
+            
+        Returns:
+            Token supply data
+        """
+        endpoint = f"/token/supply"
+        params = {"token": token_address}
+        try:
+            return await self._make_api_call(endpoint, params, use_cache=True, cache_ttl=3600)
+        except Exception as e:
+            logger.error(f"Error getting token supply for {token_address}: {e}")
+            return {"success": False, "error": str(e)}
+    
+    async def search_tokens(self, query: str, limit: int = 10) -> Dict:
+        """
+        Search for tokens by name or symbol
+        
+        Args:
+            query: Search query string
+            limit: Maximum number of results
+            
+        Returns:
+            Search results
+        """
+        endpoint = f"/token/search"
+        params = {"query": query, "limit": limit}
+        try:
+            return await self._make_api_call(endpoint, params, use_cache=True, cache_ttl=600)
+        except Exception as e:
+            logger.error(f"Error searching for tokens '{query}': {e}")
+            return {"success": False, "error": str(e)}
+    
+    async def get_transactions(self, token_address: str, limit: int = 10) -> Dict:
+        """
+        Get token transactions
+        
+        Args:
+            token_address: Token mint address
+            limit: Maximum number of transactions
+            
+        Returns:
+            Transaction data
+        """
+        endpoint = f"/token/txs"
+        params = {"token": token_address, "limit": limit}
+        try:
+            return await self._make_api_call(endpoint, params, use_cache=True, cache_ttl=300)
+        except Exception as e:
+            logger.error(f"Error getting transactions for {token_address}: {e}")
+            return {"success": False, "error": str(e)}
+    
+    def get_status(self) -> Dict:
+        """
+        Get the current status of the SolScan API
+        
+        Returns:
+            Status information
+        """
+        return {
+            "status": self.api_status,
+            "last_successful_call": self.last_successful_call,
+            "error_count": self.error_count,
+            "has_api_key": bool(self.api_key)
+        }
 
-async def test_solscan_api():
-    """Test the enhanced Solscan API"""
-    logger.info("Testing enhanced Solscan API...")
-    
-    # Test token: BONK
-    token_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
-    
-    api = SolscanAPI()
-    
+# For testing
+async def main():
+    """Test the enhanced SolScan client"""
+    client = EnhancedSolscanClient()
     try:
-        # Test token info
-        logger.info(f"Getting token info for {token_address}...")
-        token_info = await api.get_token_info(token_address)
-        if token_info:
-            logger.info(f"✓ Successfully got token info: {token_info.get('symbol')}")
-        else:
-            logger.error(f"✗ Failed to get token info")
+        # Test with BONK token
+        bonk_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
         
-        # Test token holders
-        logger.info(f"Getting token holders for {token_address}...")
-        token_holders = await api.get_token_holders(token_address, limit=5)
-        if token_holders:
-            holder_count = token_holders.get("total", 0)
-            logger.info(f"✓ Successfully got token holders: {holder_count} total holders")
-        else:
-            logger.error(f"✗ Failed to get token holders")
+        # Get metadata
+        metadata = await client.get_token_metadata(bonk_address)
+        print(f"Token metadata: {json.dumps(metadata, indent=2)}")
         
-        # Test token market
-        logger.info(f"Getting token market info for {token_address}...")
-        token_market = await api.get_token_market(token_address)
-        if token_market:
-            price = token_market.get("priceUst", 0)
-            logger.info(f"✓ Successfully got token market info: Price ${price}")
-        else:
-            logger.error(f"✗ Failed to get token market info")
+        # Get market info
+        market = await client.get_token_market(bonk_address)
+        print(f"Token market: {json.dumps(market, indent=2)}")
         
-        # Test security verification
-        logger.info(f"Verifying token security for {token_address}...")
-        security_result = await api.verify_token_security(token_address)
-        if security_result:
-            risk_level = security_result.get("risk_level", 5)
-            is_verified = security_result.get("is_verified", False)
-            logger.info(f"✓ Successfully verified token security: Risk level {risk_level}, Verified: {is_verified}")
-            
-            # Show risk and secure factors
-            risk_factors = security_result.get("risk_factors", [])
-            secure_factors = security_result.get("secure_factors", [])
-            
-            if risk_factors:
-                logger.info("Risk factors:")
-                for factor in risk_factors:
-                    logger.info(f"  - {factor}")
-            
-            if secure_factors:
-                logger.info("Secure factors:")
-                for factor in secure_factors:
-                    logger.info(f"  - {factor}")
-        else:
-            logger.error(f"✗ Failed to verify token security")
-        
-        # Print stats
-        logger.info(f"API Stats: {api.success_count} successes, {api.error_count} errors, {api.retry_count} retries")
-        
-        # Close session
-        await api.close()
-        
-        return True
-    except Exception as e:
-        logger.error(f"Error testing Solscan API: {str(e)}")
-        await api.close()
-        return False
+        # Get status
+        print(f"API status: {client.get_status()}")
+    finally:
+        await client.close()
 
 if __name__ == "__main__":
-    asyncio.run(test_solscan_api())
+    asyncio.run(main())
