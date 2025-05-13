@@ -1,32 +1,62 @@
 #!/usr/bin/env python3
 """
-Universal API Integration for Solana Token Discovery
+Universal API Integration
 
-This module provides a unified self-healing API integration layer that
-automatically manages all API clients and ensures continuous operation
-even during API outages.
-
-Key features:
-1. Universal API client management
-2. Automatic health checks and healing 
-3. Cross-API fallback support
-4. Circuit breaker pattern implementation
-5. Real-time monitoring and status reporting
+This module provides a unified interface to all the API clients with integrated
+health monitoring and automatic fallback mechanisms. It intelligently selects
+the best API to use for each operation and handles errors gracefully.
 """
 
 import os
 import json
 import time
-import asyncio
 import logging
-from typing import Dict, List, Any, Optional, Tuple, Union, Set
+import asyncio
+import datetime
+from typing import Dict, List, Any, Optional, Union, Tuple
 
-# Import all adaptive API clients
-from adaptive_solscan_client import AdaptiveSolScanClient
-from adaptive_birdeye_client import AdaptiveBirdEyeClient
-from adaptive_dexscreener_client import AdaptiveDexScreenerClient
-from adaptive_jupiter_client import AdaptiveJupiterClient
-from api_health_monitor import APIHealthMonitor
+# Import API clients - try/except for each client to handle missing imports
+try:
+    from adaptive_solscan_client import AdaptiveSolScanClient
+    SOLSCAN_AVAILABLE = True
+except ImportError:
+    SOLSCAN_AVAILABLE = False
+    
+try:
+    from adaptive_birdeye_client import AdaptiveBirdEyeClient
+    BIRDEYE_AVAILABLE = True
+except ImportError:
+    BIRDEYE_AVAILABLE = False
+    
+try:
+    from adaptive_dexscreener_client import AdaptiveDexScreenerClient
+    DEXSCREENER_AVAILABLE = True
+except ImportError:
+    DEXSCREENER_AVAILABLE = False
+    
+try:
+    from adaptive_jupiter_client import AdaptiveJupiterClient
+    JUPITER_AVAILABLE = True
+except ImportError:
+    JUPITER_AVAILABLE = False
+    
+try:
+    from adaptive_helius_client import AdaptiveHeliusClient
+    HELIUS_AVAILABLE = True
+except ImportError:
+    HELIUS_AVAILABLE = False
+
+try:
+    from api_health_monitor import APIHealthMonitor
+    HEALTH_MONITOR_AVAILABLE = True
+except ImportError:
+    HEALTH_MONITOR_AVAILABLE = False
+
+try:
+    from api_endpoint_discovery import api_discovery
+    API_DISCOVERY_AVAILABLE = True
+except ImportError:
+    API_DISCOVERY_AVAILABLE = False
 
 # Configure logging
 logging.basicConfig(
@@ -41,38 +71,23 @@ logger = logging.getLogger("universal_api")
 
 class UniversalAPIIntegration:
     """
-    Universal API Integration provides a unified interface for all Solana API clients
-    with automatic self-healing capabilities.
+    Universal API integration that unifies all API clients and provides
+    intelligent routing and fallback mechanisms.
     """
     
     def __init__(self):
         """Initialize the universal API integration"""
-        # Initialize all API clients
-        self.solscan_client = AdaptiveSolScanClient()
-        self.birdeye_client = AdaptiveBirdEyeClient()
-        self.dexscreener_client = AdaptiveDexScreenerClient()
-        self.jupiter_client = AdaptiveJupiterClient()
+        # API clients
+        self.solscan_client = None
+        self.birdeye_client = None
+        self.dexscreener_client = None
+        self.jupiter_client = None
+        self.helius_client = None
         
-        # Initialize health monitor
-        self.health_monitor = APIHealthMonitor()
+        # Health monitor
+        self.health_monitor = None
         
-        # Track API preferences for different operations
-        self.api_preferences = {
-            "token_info": ["solscan", "birdeye", "helius"],
-            "token_price": ["birdeye", "jupiter", "solscan"],
-            "token_holders": ["solscan", "birdeye"],
-            "new_tokens": ["birdeye", "dexscreener", "solscan"]
-        }
-        
-        # Client mapping
-        self.client_mapping = {
-            "solscan": self.solscan_client,
-            "birdeye": self.birdeye_client,
-            "dexscreener": self.dexscreener_client,
-            "jupiter": self.jupiter_client
-        }
-        
-        # Operation statistics
+        # Statistics
         self.stats = {
             "requests": 0,
             "successful_requests": 0,
@@ -81,112 +96,276 @@ class UniversalAPIIntegration:
             "fallbacks_used": 0
         }
         
-        # Initialize state
-        self.initialized = False
-        self.is_running = False
+        # Operation preferences - which APIs to try in which order for each operation
+        self.operation_preferences = {
+            "token_info": ["solscan", "helius", "birdeye", "jupiter"],
+            "token_price": ["birdeye", "jupiter", "dexscreener", "solscan"],
+            "token_holders": ["solscan", "birdeye", "helius"],
+            "new_tokens": ["birdeye", "dexscreener", "jupiter", "solscan"]
+        }
         
-    async def initialize(self):
-        """Initialize all API clients and health monitor"""
+        logger.info("Initializing Universal API Integration")
+    
+    async def initialize(self) -> bool:
+        """
+        Initialize all API clients and health monitoring
+        
+        Returns:
+            True if initialization was successful, False otherwise
+        """
         logger.info("Initializing Universal API Integration")
         
-        # Initialize all clients
-        await self.solscan_client.ensure_session()
-        await self.birdeye_client.ensure_session()
-        await self.dexscreener_client.ensure_session()
-        await self.jupiter_client.ensure_session()
-        
-        # Start health monitoring in background
-        asyncio.create_task(self.health_monitor.start_monitoring())
-        
-        self.initialized = True
-        self.is_running = True
-        logger.info("✅ Universal API Integration initialized")
-        
-    async def shutdown(self):
-        """Shutdown all API clients and health monitor"""
+        try:
+            # Initialize API clients if available
+            if SOLSCAN_AVAILABLE:
+                self.solscan_client = AdaptiveSolScanClient()
+                await self.solscan_client.ensure_session()
+                
+            if BIRDEYE_AVAILABLE:
+                self.birdeye_client = AdaptiveBirdEyeClient()
+                await self.birdeye_client.ensure_session()
+                
+            if DEXSCREENER_AVAILABLE:
+                self.dexscreener_client = AdaptiveDexScreenerClient()
+                await self.dexscreener_client.ensure_session()
+                
+            if JUPITER_AVAILABLE:
+                self.jupiter_client = AdaptiveJupiterClient()
+                await self.jupiter_client.ensure_session()
+                
+            if HELIUS_AVAILABLE:
+                self.helius_client = AdaptiveHeliusClient()
+                await self.helius_client.ensure_session()
+            
+            # Initialize health monitor if available
+            if HEALTH_MONITOR_AVAILABLE:
+                self.health_monitor = APIHealthMonitor()
+                await self.health_monitor.start()
+                
+            # Initialize API discovery if available
+            if API_DISCOVERY_AVAILABLE:
+                await api_discovery.start()
+                
+            logger.info("✅ Universal API Integration initialized")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Error initializing Universal API Integration: {e}")
+            return False
+    
+    async def shutdown(self) -> None:
+        """Shutdown all API clients and health monitoring"""
         logger.info("Shutting down Universal API Integration")
         
-        self.is_running = False
-        
-        # Stop health monitoring
-        await self.health_monitor.stop_monitoring()
-        
-        # Close all client sessions
-        await self.solscan_client.close()
-        await self.birdeye_client.close()
-        await self.dexscreener_client.close()
-        await self.jupiter_client.close()
-        
-        logger.info("✅ Universal API Integration shutdown complete")
-        
-    def _get_api_status(self, api_name: str) -> str:
-        """
-        Get the current status of an API
-        
-        Args:
-            api_name: Name of the API
+        # Close API clients
+        if self.solscan_client:
+            await self.solscan_client.close()
             
+        if self.birdeye_client:
+            await self.birdeye_client.close()
+            
+        if self.dexscreener_client:
+            await self.dexscreener_client.close()
+            
+        if self.jupiter_client:
+            await self.jupiter_client.close()
+            
+        if self.helius_client:
+            await self.helius_client.close()
+            
+        # Stop health monitor
+        if self.health_monitor:
+            await self.health_monitor.stop()
+            
+        logger.info("Universal API Integration shutdown complete")
+    
+    def get_api_health_status(self) -> Dict[str, Dict[str, Any]]:
+        """
+        Get the current health status of all APIs
+        
         Returns:
-            Status string ("healthy", "unhealthy", or "unknown")
+            Dictionary with API health status information
         """
-        if not hasattr(self.health_monitor, "health_status"):
-            return "unknown"
-            
-        health_status = self.health_monitor.health_status
+        health_status = {}
         
-        if api_name not in health_status:
-            return "unknown"
+        # If we have a health monitor, use it
+        if self.health_monitor:
+            return self.health_monitor.get_status()
             
-        return health_status[api_name]["status"]
+        # Otherwise, create a basic status report
+        api_clients = {
+            "solscan": self.solscan_client,
+            "birdeye": self.birdeye_client,
+            "dexscreener": self.dexscreener_client,
+            "jupiter": self.jupiter_client,
+            "helius": self.helius_client
+        }
         
+        for api_name, client in api_clients.items():
+            if client:
+                status = "unknown"
+                # For now, assume all APIs are unknown without health monitor
+                health_status[api_name] = {
+                    "status": status,
+                    "last_successful_check": None,
+                    "current_base_url": getattr(client, "base_url", None),
+                    "response_time": None,
+                    "error_count": 0,
+                    "success_count": 0,
+                    "consecutive_failures": 0,
+                    "circuit_open": False,
+                    "last_error": None
+                }
+        
+        return health_status
+    
+    def get_statistics(self) -> Dict[str, int]:
+        """
+        Get operation statistics
+        
+        Returns:
+            Dictionary with statistics
+        """
+        return self.stats
+    
     def _is_api_healthy(self, api_name: str) -> bool:
         """
         Check if an API is healthy
         
         Args:
-            api_name: Name of the API
+            api_name: Name of the API to check
             
         Returns:
             True if the API is healthy, False otherwise
         """
-        return self._get_api_status(api_name) == "healthy"
-        
-    async def _get_client_for_operation(self, operation: str) -> Any:
+        if self.health_monitor:
+            status = self.health_monitor.get_api_status(api_name)
+            return status["status"] == "healthy"
+            
+        # Without health monitor, assume APIs are healthy
+        return True
+    
+    def _get_client_for_api(self, api_name: str) -> Any:
         """
-        Get the best available client for a given operation
+        Get the client for a specific API
         
         Args:
-            operation: Operation type ("token_info", "token_price", etc.)
+            api_name: Name of the API
             
         Returns:
-            The best available client or None if no clients are available
+            API client or None if not available
         """
-        if operation not in self.api_preferences:
-            logger.error(f"Unknown operation: {operation}")
-            return None
+        clients = {
+            "solscan": self.solscan_client,
+            "birdeye": self.birdeye_client,
+            "dexscreener": self.dexscreener_client,
+            "jupiter": self.jupiter_client,
+            "helius": self.helius_client
+        }
+        
+        return clients.get(api_name)
+    
+    async def _execute_with_fallback(self, operation: str, method_name: str, *args, **kwargs) -> Optional[Any]:
+        """
+        Execute an API operation with automatic fallback
+        
+        Args:
+            operation: Operation type (token_info, token_price, etc.)
+            method_name: Method name to call on the client
+            *args: Positional arguments for the method
+            **kwargs: Keyword arguments for the method
             
-        # Get the list of preferred APIs for this operation
-        preferred_apis = self.api_preferences[operation]
+        Returns:
+            Operation result or None on failure
+        """
+        self.stats["requests"] += 1
+        
+        # Get operation preferences
+        preferences = self.operation_preferences.get(operation, [])
+        if not preferences:
+            logger.error(f"No API preferences defined for operation {operation}")
+            self.stats["failed_requests"] += 1
+            return None
         
         # Try each API in order of preference
-        for api_name in preferred_apis:
-            # Skip unhealthy APIs
+        for api_name in preferences:
+            # Check if API is healthy
             if not self._is_api_healthy(api_name):
                 logger.warning(f"API {api_name} is unhealthy, trying next alternative")
                 continue
                 
-            # Get the client
-            if api_name in self.client_mapping:
-                logger.info(f"Using {api_name} for {operation}")
-                return self.client_mapping[api_name]
+            # Get client for API
+            client = self._get_client_for_api(api_name)
+            if not client:
+                logger.warning(f"API {api_name} client not available, trying next alternative")
+                continue
                 
-        # If we get here, no healthy APIs are available
+            # Check if client has the requested method
+            method = getattr(client, method_name, None)
+            if not method:
+                logger.warning(f"API {api_name} does not support method {method_name}, trying next alternative")
+                continue
+                
+            # Execute method
+            try:
+                result = await method(*args, **kwargs)
+                
+                # If successful, update stats and return result
+                if result is not None:
+                    self.stats["successful_requests"] += 1
+                    return result
+                    
+                # If result is None, try next alternative
+                logger.warning(f"API {api_name} returned None for {operation}, trying next alternative")
+                
+            except Exception as e:
+                logger.error(f"Error executing {operation} with API {api_name}: {e}")
+                
+                # If we have a health monitor, record the error
+                if self.health_monitor:
+                    self.health_monitor.record_api_error(api_name, str(e))
+                    
+                # Try next alternative
+        
+        # If we get here, all APIs failed
         logger.warning(f"No healthy APIs available for {operation}, using first preference regardless of health")
+        self.stats["fallbacks_used"] += 1
         
-        # Fall back to the first preference regardless of health
-        first_preference = preferred_apis[0]
-        return self.client_mapping.get(first_preference)
+        # Try first preference again regardless of health
+        api_name = preferences[0]
+        client = self._get_client_for_api(api_name)
         
+        if not client:
+            logger.error(f"API {api_name} client not available, cannot execute {operation}")
+            self.stats["failed_requests"] += 1
+            return None
+            
+        # Check if client has the requested method
+        method = getattr(client, method_name, None)
+        if not method:
+            logger.error(f"API {api_name} does not support method {method_name}, cannot execute {operation}")
+            self.stats["failed_requests"] += 1
+            return None
+            
+        # Execute method
+        try:
+            result = await method(*args, **kwargs)
+            
+            # If successful, update stats and return result
+            if result is not None:
+                self.stats["successful_requests"] += 1
+                return result
+                
+            # If result is None, operation failed
+            logger.error(f"API {api_name} returned None for {operation}")
+            self.stats["failed_requests"] += 1
+            return None
+            
+        except Exception as e:
+            logger.error(f"Error executing {operation} with API {api_name}: {e}")
+            self.stats["failed_requests"] += 1
+            return None
+    
     async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
         Get token information using the best available API
@@ -197,51 +376,8 @@ class UniversalAPIIntegration:
         Returns:
             Token information or None on failure
         """
-        self.stats["requests"] += 1
-        
-        # Get the best client for token info
-        client = await self._get_client_for_operation("token_info")
-        
-        if not client:
-            logger.error("No client available for token info")
-            self.stats["failed_requests"] += 1
-            return None
-            
-        # Try to get token info
-        try:
-            token_info = await client.get_token_info(token_address)
-            
-            if token_info:
-                logger.info(f"✅ Got token info for {token_address}")
-                self.stats["successful_requests"] += 1
-                return token_info
-                
-            # If primary client fails, try alternatives
-            logger.warning(f"Primary client failed to get token info for {token_address}, trying alternatives")
-            
-            for api_name in self.api_preferences["token_info"][1:]:
-                if api_name in self.client_mapping:
-                    alt_client = self.client_mapping[api_name]
-                    logger.info(f"Trying alternative client {api_name} for token info")
-                    
-                    alt_token_info = await alt_client.get_token_info(token_address)
-                    
-                    if alt_token_info:
-                        logger.info(f"✅ Got token info from alternative client {api_name}")
-                        self.stats["fallbacks_used"] += 1
-                        self.stats["successful_requests"] += 1
-                        return alt_token_info
-            
-            # If we get here, all attempts failed
-            logger.error(f"❌ All attempts to get token info for {token_address} failed")
-            self.stats["failed_requests"] += 1
-            return None
-            
-        except Exception as e:
-            logger.error(f"Error getting token info: {e}")
-            self.stats["failed_requests"] += 1
-            return None
-            
+        return await self._execute_with_fallback("token_info", "get_token_info", token_address)
+    
     async def get_token_price(self, token_address: str) -> Optional[float]:
         """
         Get token price using the best available API
@@ -252,51 +388,8 @@ class UniversalAPIIntegration:
         Returns:
             Token price or None on failure
         """
-        self.stats["requests"] += 1
-        
-        # Get the best client for token price
-        client = await self._get_client_for_operation("token_price")
-        
-        if not client:
-            logger.error("No client available for token price")
-            self.stats["failed_requests"] += 1
-            return None
-            
-        # Try to get token price
-        try:
-            price = await client.get_token_price(token_address)
-            
-            if price is not None:
-                logger.info(f"✅ Got token price for {token_address}: {price}")
-                self.stats["successful_requests"] += 1
-                return price
-                
-            # If primary client fails, try alternatives
-            logger.warning(f"Primary client failed to get token price for {token_address}, trying alternatives")
-            
-            for api_name in self.api_preferences["token_price"][1:]:
-                if api_name in self.client_mapping:
-                    alt_client = self.client_mapping[api_name]
-                    logger.info(f"Trying alternative client {api_name} for token price")
-                    
-                    alt_price = await alt_client.get_token_price(token_address)
-                    
-                    if alt_price is not None:
-                        logger.info(f"✅ Got token price from alternative client {api_name}: {alt_price}")
-                        self.stats["fallbacks_used"] += 1
-                        self.stats["successful_requests"] += 1
-                        return alt_price
-            
-            # If we get here, all attempts failed
-            logger.error(f"❌ All attempts to get token price for {token_address} failed")
-            self.stats["failed_requests"] += 1
-            return None
-            
-        except Exception as e:
-            logger.error(f"Error getting token price: {e}")
-            self.stats["failed_requests"] += 1
-            return None
-            
+        return await self._execute_with_fallback("token_price", "get_token_price", token_address)
+    
     async def get_token_holders(self, token_address: str, limit: int = 20) -> Optional[List[Dict[str, Any]]]:
         """
         Get token holders using the best available API
@@ -308,51 +401,8 @@ class UniversalAPIIntegration:
         Returns:
             List of token holders or None on failure
         """
-        self.stats["requests"] += 1
-        
-        # Get the best client for token holders
-        client = await self._get_client_for_operation("token_holders")
-        
-        if not client:
-            logger.error("No client available for token holders")
-            self.stats["failed_requests"] += 1
-            return None
-            
-        # Try to get token holders
-        try:
-            holders = await client.get_token_holders(token_address, limit=limit)
-            
-            if holders:
-                logger.info(f"✅ Got {len(holders)} token holders for {token_address}")
-                self.stats["successful_requests"] += 1
-                return holders
-                
-            # If primary client fails, try alternatives
-            logger.warning(f"Primary client failed to get token holders for {token_address}, trying alternatives")
-            
-            for api_name in self.api_preferences["token_holders"][1:]:
-                if api_name in self.client_mapping:
-                    alt_client = self.client_mapping[api_name]
-                    logger.info(f"Trying alternative client {api_name} for token holders")
-                    
-                    alt_holders = await alt_client.get_token_holders(token_address, limit=limit)
-                    
-                    if alt_holders:
-                        logger.info(f"✅ Got {len(alt_holders)} token holders from alternative client {api_name}")
-                        self.stats["fallbacks_used"] += 1
-                        self.stats["successful_requests"] += 1
-                        return alt_holders
-            
-            # If we get here, all attempts failed
-            logger.error(f"❌ All attempts to get token holders for {token_address} failed")
-            self.stats["failed_requests"] += 1
-            return None
-            
-        except Exception as e:
-            logger.error(f"Error getting token holders: {e}")
-            self.stats["failed_requests"] += 1
-            return None
-
+        return await self._execute_with_fallback("token_holders", "get_token_holders", token_address, limit=limit)
+    
     async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens using the best available APIs
@@ -364,155 +414,98 @@ class UniversalAPIIntegration:
         Returns:
             List of new tokens
         """
-        self.stats["requests"] += 1
+        all_tokens = []
         
-        # Get the best client for new tokens
-        client = await self._get_client_for_operation("new_tokens")
-        
-        if not client:
-            logger.error("No client available for finding new tokens")
-            self.stats["failed_requests"] += 1
-            return []
-            
-        # Try to find new tokens
-        try:
-            tokens = await client.find_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
-            
-            if tokens:
-                logger.info(f"✅ Found {len(tokens)} new tokens")
-                self.stats["successful_requests"] += 1
-                return tokens
+        # Try each API in order of preference
+        for api_name in self.operation_preferences.get("new_tokens", []):
+            # Check if API is healthy
+            if not self._is_api_healthy(api_name):
+                logger.warning(f"API {api_name} is unhealthy, trying next alternative for new tokens")
+                continue
                 
-            # If primary client fails, try alternatives
-            logger.warning(f"Primary client failed to find new tokens, trying alternatives")
-            
-            for api_name in self.api_preferences["new_tokens"][1:]:
-                if api_name in self.client_mapping:
-                    alt_client = self.client_mapping[api_name]
-                    logger.info(f"Trying alternative client {api_name} for new tokens")
-                    
-                    alt_tokens = await alt_client.find_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
-                    
-                    if alt_tokens:
-                        logger.info(f"✅ Found {len(alt_tokens)} new tokens from alternative client {api_name}")
-                        self.stats["fallbacks_used"] += 1
-                        self.stats["successful_requests"] += 1
-                        return alt_tokens
-            
-            # If we get here, all attempts failed
-            logger.error("❌ All attempts to find new tokens failed")
-            self.stats["failed_requests"] += 1
-            return []
-            
-        except Exception as e:
-            logger.error(f"Error finding new tokens: {e}")
-            self.stats["failed_requests"] += 1
-            return []
-    
-    def get_api_health_status(self) -> Dict[str, Any]:
-        """
-        Get the current health status of all APIs
-        
-        Returns:
-            Dictionary with health status information
-        """
-        return self.health_monitor.get_health_status()
-        
-    def get_statistics(self) -> Dict[str, Any]:
-        """
-        Get API usage statistics
-        
-        Returns:
-            Dictionary with usage statistics
-        """
-        return self.stats
-        
-    async def _health_check_task(self):
-        """Background task to periodically check and report API health"""
-        while self.is_running:
+            # Get client for API
+            client = self._get_client_for_api(api_name)
+            if not client:
+                logger.warning(f"API {api_name} client not available, trying next alternative for new tokens")
+                continue
+                
+            # Check if client has the requested method
+            method = getattr(client, "find_new_tokens", None)
+            if not method:
+                logger.warning(f"API {api_name} does not support find_new_tokens, trying next alternative")
+                continue
+                
+            # Execute method
             try:
-                # Get current health status
-                health_status = self.get_api_health_status()
+                tokens = await method(max_age_hours=max_age_hours, keywords=keywords)
                 
-                # Log overall health status
-                healthy_count = sum(1 for api, status in health_status.items() 
-                                   if status["status"] == "healthy")
-                total_count = len(health_status)
-                
-                logger.info(f"API Health Status: {healthy_count}/{total_count} APIs healthy")
-                
-                # Log details for unhealthy APIs
-                for api_name, status in health_status.items():
-                    if status["status"] != "healthy":
-                        logger.warning(f"⚠️ {api_name} API is {status['status']}")
-                
-                # Save statistics
-                self._save_statistics()
-                
-                # Wait before next check
-                await asyncio.sleep(300)  # 5 minutes
-                
+                # If successful, add tokens to the list
+                if tokens:
+                    logger.info(f"Found {len(tokens)} new tokens from API {api_name}")
+                    all_tokens.extend(tokens)
+                    
             except Exception as e:
-                logger.error(f"Error in health check task: {e}")
-                await asyncio.sleep(60)
-    
-    def _save_statistics(self):
-        """Save statistics to a file"""
-        try:
-            # Combine stats and API health
-            combined_stats = {
-                "api_stats": self.stats,
-                "api_health": self.health_monitor.get_health_status()
-            }
-            
-            with open("api_statistics.json", "w") as f:
-                json.dump(combined_stats, f)
+                logger.error(f"Error finding new tokens with API {api_name}: {e}")
                 
-            logger.info("Saved API statistics")
-            
-        except Exception as e:
-            logger.error(f"Error saving statistics: {e}")
-            
-async def test_integration():
-    """Test the universal API integration"""
-    integration = UniversalAPIIntegration()
-    await integration.initialize()
+                # If we have a health monitor, record the error
+                if self.health_monitor:
+                    self.health_monitor.record_api_error(api_name, str(e))
+        
+        # Remove duplicates
+        seen_addresses = set()
+        unique_tokens = []
+        
+        for token in all_tokens:
+            address = token.get("address")
+            if address and address not in seen_addresses:
+                seen_addresses.add(address)
+                unique_tokens.append(token)
+        
+        return unique_tokens
+
+# Create global instance
+api_integration = UniversalAPIIntegration()
+
+async def initialize_api_integration():
+    """Initialize the universal API integration"""
+    await api_integration.initialize()
     
-    try:
-        # Test token info
-        logger.info("Testing token info...")
-        token_info = await integration.get_token_info("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263")  # BONK
-        logger.info(f"Token info: {token_info}")
-        
-        # Test token price
-        logger.info("Testing token price...")
-        price = await integration.get_token_price("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263")  # BONK
-        logger.info(f"Token price: {price}")
-        
-        # Test token holders
-        logger.info("Testing token holders...")
-        holders = await integration.get_token_holders("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263")  # BONK
-        logger.info(f"Token holders: {len(holders) if holders else 0}")
-        
-        # Test finding new tokens
-        logger.info("Testing find new tokens...")
-        new_tokens = await integration.find_new_tokens(max_age_hours=24)
-        logger.info(f"New tokens: {len(new_tokens)}")
-        
-        # Get statistics
-        logger.info("API Statistics:")
-        stats = integration.get_statistics()
-        for key, value in stats.items():
-            logger.info(f"  {key}: {value}")
-            
-        # Get health status
-        logger.info("API Health Status:")
-        health_status = integration.get_api_health_status()
-        for api_name, status in health_status.items():
-            logger.info(f"  {api_name}: {status['status']}")
-            
-    finally:
-        await integration.shutdown()
+async def shutdown_api_integration():
+    """Shutdown the universal API integration"""
+    await api_integration.shutdown()
 
 if __name__ == "__main__":
-    asyncio.run(test_integration())
+    """Run as a standalone module for testing"""
+    async def main():
+        # Initialize
+        await initialize_api_integration()
+        
+        try:
+            # Test token info
+            token_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"  # BONK
+            logger.info(f"Getting info for token {token_address}")
+            token_info = await api_integration.get_token_info(token_address)
+            
+            if token_info:
+                logger.info(f"Successfully got token info: {json.dumps(token_info, indent=2)}")
+            else:
+                logger.error(f"Failed to get token info for {token_address}")
+                
+            # Test token price
+            logger.info(f"Getting price for token {token_address}")
+            price = await api_integration.get_token_price(token_address)
+            
+            if price is not None:
+                logger.info(f"Successfully got token price: {price}")
+            else:
+                logger.error(f"Failed to get token price for {token_address}")
+                
+            # Get statistics
+            logger.info(f"API Integration Statistics: {api_integration.get_statistics()}")
+            
+        finally:
+            # Shutdown
+            await shutdown_api_integration()
+    
+    # Run the test
+    asyncio.run(main())

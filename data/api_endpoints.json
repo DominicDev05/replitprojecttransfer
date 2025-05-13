@@ -30,5 +30,23 @@
         "avg_response_time": 0.12588047981262207
       }
     }
+  },
+  "birdeye": {
+    "token_price": {
+      "https://public-api.birdeye.so/defi/price?address={token_address}": {
+        "method": "GET",
+        "success_count": 3,
+        "failure_count": 0,
+        "response_times": [
+          0.4693107604980469,
+          0.44197797775268555,
+          0.38867759704589844
+        ],
+        "last_success": 1747179077.5504072,
+        "last_failure": 0,
+        "success_rate": 1.0,
+        "avg_response_time": 0.43332211176554364
+      }
+    }
   }
 }

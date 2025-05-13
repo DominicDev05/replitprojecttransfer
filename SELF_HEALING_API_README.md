@@ -1,93 +1,104 @@
-# Self-Healing API Architecture
+# Self-Healing API Integration System
 
 ## Overview
 
-The Self-Healing API Architecture is a robust system that automatically adapts to API changes, discovers working endpoints, and maintains operational stability without manual intervention. This solution completely eliminates the problem of API endpoints changing or becoming unavailable.
+The Self-Healing API Integration System provides a robust, resilient foundation for interacting with multiple blockchain APIs. The system automatically detects API failures, employs circuit breakers to prevent API hammering, and uses intelligent fallback mechanisms to maintain service availability even when some APIs are experiencing issues.
 
 ## Key Components
 
-### 1. API Endpoint Discovery (api_endpoint_discovery.py)
+### 1. API Self-Healing Manager (`api_self_healing_manager.py`)
 
-This module automatically discovers working API endpoints for various services by testing different URL patterns. It:
+Central coordination point for the entire self-healing system. It:
+- Manages startup and shutdown of all API components
+- Provides a unified interface for API operations
+- Handles error recovery and graceful degradation
+- Maintains system health statistics
 
-- Continuously probes different endpoint patterns to find working ones
-- Maintains a registry of healthy endpoints for each service
-- Tracks performance and reliability statistics for each endpoint
-- Adapts automatically to API changes
-
-### 2. Adaptive API Clients
-
-These clients use the endpoint discovery system to maintain connectivity:
-
-- **Adaptive BirdEye Client** (adaptive_birdeye_client.py)
-- **Adaptive Jupiter Client** (adaptive_jupiter_client.py)
-- **Adaptive DexScreener Client** (adaptive_dexscreener_client.py)
-
-Each client features:
-- Circuit breaker pattern to prevent overwhelming failing endpoints
-- Response caching to reduce API load
-- Exponential backoff for rate limits
-- Self-recovery from failures
-- Automatic fallback to alternative endpoints
-
-### 3. Self-Healing API Integration (self_healing_api_integration.py)
-
-This central hub integrates all API clients and provides a unified interface for token discovery and price lookup. It:
-
-- Automatically falls back between different services when one fails
-- Combines results from multiple sources for maximum data coverage
-- Collects statistics on API health and performance
-- Provides a monitoring dashboard for service health
-
-### 4. Self-Healing Pipeline (self_healing_pipeline.py)
-
-This high-level pipeline runs token discovery using the self-healing API integration. It:
-
-- Implements dynamic keyword generation for token discovery
-- Maintains statistics about discovered tokens
-- Automatically recovers from failures
-- Ensures 24/7 operational stability
-
-## How It Works
-
-1. **Automatic Endpoint Discovery**: The system continuously tests different URL patterns to find working API endpoints.
-
-2. **Dynamic Adaptation**: When an endpoint stops working, the system automatically switches to alternative endpoints.
-
-3. **Service Failover**: If all endpoints for a service fail, the system falls back to alternative services.
-
-4. **Continuous Monitoring**: The system continuously monitors API health and collects performance statistics.
-
-## Benefits
-
-- **Eliminating API Dependency**: No more reliance on fixed endpoints that can change without notice.
-
-- **Automatic Self-Recovery**: The system recovers automatically from API failures without human intervention.
-
-- **Service Independence**: The pipeline can operate with any combination of available services.
-
-- **24/7 Operational Stability**: The system ensures continuous operation even when multiple services experience issues.
-
-## Usage
-
-To use the self-healing API system:
-
+Usage:
 ```python
-from self_healing_api_integration import api_integration
+from api_self_healing_manager import api_manager
 
-# Initialize the system
-await api_integration.start()
+# Start the manager
+await api_manager.start()
 
-# Find new tokens
-tokens = await api_integration.find_new_tokens(max_age_hours=48, keywords=["sol", "meme"])
+# Get token information
+token_info = await api_manager.get_token_info("TOKEN_ADDRESS")
 
 # Get token price
-price = await api_integration.get_token_price("So11111111111111111111111111111111111111112")
+price = await api_manager.get_token_price("TOKEN_ADDRESS")
 
-# Shut down cleanly
-await api_integration.stop()
+# Get system status
+status = api_manager.get_status()
+
+# Shut down the manager
+await api_manager.stop()
 ```
 
-## Conclusion
+### 2. Universal API Integration (`universal_api_integration.py`)
 
-The Self-Healing API Architecture provides a robust and reliable foundation for token discovery that automatically adapts to API changes and ensures operational stability without manual intervention. This system completely eliminates the need for manual updates when API endpoints change, significantly improving the reliability of the token discovery pipeline.
+Intelligent router that selects the best API for each operation based on health status and implements fallback mechanisms between different APIs.
+
+Features:
+- API prioritization for different operation types
+- Automatic detection of API capabilities
+- Intelligent error handling
+- Statistics collection
+
+### 3. API Health Monitor (`api_health_monitor.py`)
+
+Continuously monitors the health of all APIs and controls circuit breakers.
+
+Features:
+- Active health checking
+- Circuit breaker pattern implementation
+- Health status reporting
+- Automatic circuit reset
+
+### 4. Adaptive API Clients
+
+Self-healing, adaptive clients for various APIs:
+- `adaptive_solscan_client.py` - SolScan API
+- `adaptive_birdeye_client.py` - BirdEye API
+- `adaptive_dexscreener_client.py` - DexScreener API
+- `adaptive_jupiter_client.py` - Jupiter API
+- `adaptive_helius_client.py` - Helius API
+
+Each client provides:
+- Automatic session management
+- Response caching
+- Circuit breaker integration
+- Error recovery
+
+## Fallback Mechanisms
+
+The system implements multi-layered fallback mechanisms:
+
+1. **API Endpoint Fallbacks**: If a specific endpoint fails, the system tries alternative endpoints for the same API.
+
+2. **Cross-API Fallbacks**: If an entire API fails, the system automatically tries an alternative API that provides similar functionality.
+
+3. **Degraded Mode Operation**: If all preferred APIs fail, the system will still attempt to provide data from any available source.
+
+## Testing Components
+
+1. `test_self_healing_system.py` - Comprehensive test of the entire self-healing system
+2. `test_solscan_fallback.py` - Specific test of SolScan API fallback mechanisms
+3. `test_single_token_fallback.py` - Simplified test for single token operations
+
+## Integration with Main Application
+
+The API Self-Healing System is integrated into the main application through the `app.py` module, which automatically initializes the API manager during application startup.
+
+## Error Handling and Logging
+
+All components include comprehensive error handling and logging to assist with troubleshooting. Logs are saved to:
+- `api_healing_manager.log` - API manager logs
+- `api_health.log` - Health monitoring logs
+- `universal_api.log` - Universal API integration logs
+
+## Best Practices
+
+1. Always use the API manager interface instead of directly accessing individual API clients.
+2. Check the API status before performing critical operations.
+3. Handle potential failures gracefully in your application logic.
+4. Monitor the API health dashboard regularly.

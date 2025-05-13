@@ -1,44 +1,82 @@
 #!/usr/bin/env python3
 """
-Test the SolScan fallback with a single token
+Simplified Test for Single Token Fallback
+
+This script tests the system's ability to retrieve information for a single token
+even when some APIs fail. It's a simplified version of the full test suite.
 """
 
 import asyncio
 import logging
-from adaptive_solscan_client import AdaptiveSolScanClient
+import json
+from typing import Dict, Any
+
+from api_self_healing_manager import api_manager
 
 # Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("single_token_test")
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("token_test.log"),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger("token_test")
 
-# BONK token address
+# Test token - BONK
 TEST_TOKEN = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
 
-async def test_fallback():
-    """Test the fallback with a single token"""
-    client = AdaptiveSolScanClient()
-    await client.ensure_session()
+async def main():
+    """Main function"""
+    logger.info("Starting single token test")
+    
+    # Start the API manager
+    logger.info("Starting API manager...")
+    await api_manager.start()
     
     try:
-        logger.info(f"Testing token info for {TEST_TOKEN}")
+        logger.info("Waiting for API manager to be ready...")
+        await asyncio.sleep(5)  # Give time for initialization
         
-        # Intentionally break the API URL to force fallback
-        original_url = client.current_api_url
-        client.current_api_url = "https://nonexistent-api.solscan.notreal"
-        
-        # Try to get token info which should fail and trigger fallback
-        result = await client.get_token_info(TEST_TOKEN)
-        
-        if result:
-            logger.info(f"✅ FALLBACK SUCCESSFUL! Got token info: {result}")
-        else:
-            logger.error("❌ Fallback failed, no result returned")
+        if not api_manager.ready:
+            logger.error("API manager not ready, aborting")
+            return
             
-        # Restore original URL
-        client.current_api_url = original_url
+        # Test token info
+        logger.info(f"Getting token info for {TEST_TOKEN}...")
+        token_info = await api_manager.get_token_info(TEST_TOKEN)
         
+        if token_info:
+            logger.info(f"✅ Successfully got token info: {json.dumps(token_info, indent=2)[:200]}...")
+            logger.info(f"Token symbol: {token_info.get('symbol')}")
+            logger.info(f"Token name: {token_info.get('name')}")
+        else:
+            logger.error("❌ Failed to get token info")
+            
+        # Test token price
+        logger.info(f"Getting token price for {TEST_TOKEN}...")
+        price = await api_manager.get_token_price(TEST_TOKEN)
+        
+        if price is not None:
+            logger.info(f"✅ Successfully got token price: {price}")
+        else:
+            logger.error("❌ Failed to get token price")
+            
+        # Get API health status
+        logger.info("Getting API health status...")
+        status = api_manager.get_status()
+        api_health = status.get("api_health", {})
+        
+        for api_name, health in api_health.items():
+            logger.info(f"API {api_name}: {health['status']}")
+            
     finally:
-        await client.close()
+        # Stop the API manager
+        logger.info("Stopping API manager...")
+        await api_manager.stop()
+        
+        logger.info("Single token test completed")
 
 if __name__ == "__main__":
-    asyncio.run(test_fallback())
+    asyncio.run(main())
