@@ -44,11 +44,11 @@ os.makedirs(os.path.dirname(ENDPOINT_FILE), exist_ok=True)
 ENDPOINT_PATTERNS = {
     "birdeye": {
         "token_price": [
+            "https://public-api.birdeye.so/defi/price?address={token_address}",
+            "https://api.birdeye.so/defi/price?address={token_address}",
             "https://public-api.birdeye.so/public/tokenPrice?address={token_address}",
             "https://api.birdeye.so/v1/token/price?address={token_address}",
-            "https://api.birdeye.so/v2/token/price?address={token_address}",
-            "https://public-api.birdeye.so/v1/public/token/price?address={token_address}",
-            "https://public-api.birdeye.so/v2/public/token/price?address={token_address}"
+            "https://api.birdeye.so/v2/token/price?address={token_address}"
         ],
         "token_list": [
             "https://public-api.birdeye.so/public/tokenlist",
@@ -161,7 +161,12 @@ def validate_birdeye_token_price(response: Dict[str, Any]) -> bool:
     if not response:
         return False
     
-    if "data" in response and "value" in response["data"]:
+    # New BirdEye defi/price endpoint format
+    if "success" in response and response["success"] is True and "data" in response:
+        if isinstance(response["data"], dict) and "value" in response["data"]:
+            return True
+    # Legacy format support
+    elif "data" in response and "value" in response["data"]:
         return True
     elif "price" in response:
         return True

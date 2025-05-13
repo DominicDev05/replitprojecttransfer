@@ -20,10 +20,10 @@ logger = logging.getLogger("test_api_discovery")
 
 # Test parameters
 TEST_ENDPOINTS = [
-    ("birdeye", "token_price", "https://public-api.birdeye.so/public/price?address=So11111111111111111111111111111111111111112", "GET"),
+    ("birdeye", "token_price", "https://public-api.birdeye.so/defi/price?address=So11111111111111111111111111111111111111112", "GET"),
     ("jupiter", "token_list", "https://token.jup.ag/strict", "GET"),
     ("dexscreener", "token_search", "https://api.dexscreener.com/latest/dex/search?q=solana", "GET"),
-    ("solscan", "token_info", "https://api.solscan.io/token/meta?token=So11111111111111111111111111111111111111112", "GET"),
+    ("solscan", "token_info", "https://api.solscan.io/token/meta?token=So11111111111111111111111111111111111112", "GET"),
     ("helius", "token_metadata", "https://mainnet.helius-rpc.com/?api-key=" + os.environ.get("HELIUS_API_KEY", ""), "POST")
 ]
 
@@ -60,6 +60,9 @@ def is_success(response: Dict[str, Any]) -> bool:
             return False
         if "success" in response and response["success"] is False:
             return False
+        # For BirdEye defi/price endpoint
+        if "success" in response and response["success"] is True and "data" in response:
+            return True
     
     return True
 
