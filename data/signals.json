@@ -1,0 +1,44 @@
+{
+  "timestamp": 1747147997,
+  "signals": [
+    {
+      "type": "buy",
+      "token": "CLSCP",
+      "name": "ClipScript",
+      "address": "77TCkiVsSyktcXbmv3a6BjEhFzKmm2jwW3rQy4T7Xmda",
+      "price": "0.0001484",
+      "market_cap": 148419.0,
+      "liquidity": 96665.95,
+      "confidence": 93.0,
+      "age_hours": 2.8975719444444445,
+      "memecoin_probability": 0.27,
+      "timestamp": "2025-05-13T14:53:17.566260"
+    },
+    {
+      "type": "buy",
+      "token": "BITCHCOIN",
+      "name": "BITCHCOIN",
+      "address": "2kR96WqmZhzgPz7tGi6y548F9SHqWSwUtZjFqR4Spump",
+      "price": "0.0001797",
+      "market_cap": 179714.0,
+      "liquidity": 52889.77,
+      "confidence": 83.0,
+      "age_hours": 17.6331275,
+      "memecoin_probability": 0.53,
+      "timestamp": "2025-05-13T14:53:17.566386"
+    },
+    {
+      "type": "buy",
+      "token": "Dazhuang",
+      "name": "Viral Chinese Monkey",
+      "address": "EmoNk76Psbz4k1DpePgyFmZX3Wkv3RDfo8tGX9cbonk",
+      "price": "0.0005046",
+      "market_cap": 504631.0,
+      "liquidity": 100653.89,
+      "confidence": 88.0,
+      "age_hours": 7.831738611111111,
+      "memecoin_probability": 0.38,
+      "timestamp": "2025-05-13T14:53:17.566529"
+    }
+  ]
+}
