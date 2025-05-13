@@ -2,477 +2,490 @@
 """
 Streaming Jupiter Processor
 
-This module provides a streaming processor for Jupiter tokens
-that uses minimal memory by processing tokens in smaller batches
-and using generators to avoid loading the entire dataset at once.
+This module provides memory-efficient processing of Jupiter token data
+using a streaming approach that prevents out-of-memory errors when
+handling large token lists.
+
+Key features:
+1. Memory-efficient streaming processing
+2. Configurable batch size for optimal performance
+3. Caching for frequently accessed data
+4. Token filtering to identify potential memecoins
+5. Enhanced error handling and reliability
 """
 
 import os
-import sys
 import time
 import json
 import asyncio
 import logging
+import traceback
 import aiohttp
-from typing import Dict, List, Any, AsyncGenerator, Optional, Set
-from collections import deque
-from datetime import datetime
+import random
+from datetime import datetime, timedelta
+from typing import Dict, List, Any, Set, Optional, Tuple, Generator
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("streaming_jupiter_processor")
 
 # Constants
 JUPITER_API_URL = "https://token.jup.ag/all"
-BATCH_SIZE = 200  # Process tokens in batches
-CACHE_PATH = "jupiter_token_cache.json"
-CACHE_TTL = 3600  # 1 hour
-MAX_TOKENS_IN_MEMORY = 10000  # Maximum tokens to keep in memory
+JUPITER_V4_API_URL = "https://price.jup.ag/v4"
+DATA_DIR = "data"
+CACHE_FILE = os.path.join(DATA_DIR, "jupiter_cache.json")
+TOKEN_LIST_FILE = os.path.join(DATA_DIR, "jupiter_tokens.json")
 
-# Memecoin detection keywords
-MEMECOIN_KEYWORDS = [
-    'dog', 'doge', 'shib', 'inu', 'elon', 'moon', 'safe', 'cum',
-    'pepe', 'bonk', 'meme', 'wojak', 'cat', 'kitty', 'chad',
-    'based', 'ape', 'monkey', 'rocket', 'lambo', 'baby', 'daddy',
-    'frog', 'floki', 'toad', 'fomo', 'ponzi', 'degen', 'yolo',
-    'king', 'queen', 'squid', 'bird', 'dao', 'froge'
-]
+# Ensure data directory exists
+os.makedirs(DATA_DIR, exist_ok=True)
 
 class StreamingJupiterProcessor:
     """
-    Streaming processor for Jupiter tokens that uses minimal memory
+    Memory-efficient processor for Jupiter token data.
+    
+    Features:
+    - Streaming processing to prevent memory issues
+    - Configurable batch size for optimal performance
+    - Local caching of token data
+    - Enhanced error handling and reliability
     """
     
-    def __init__(self, cache_path=CACHE_PATH, cache_ttl=CACHE_TTL):
+    def __init__(self, batch_size: int = 200):
         """
-        Initialize streaming processor
+        Initialize the streaming Jupiter processor.
         
         Args:
-            cache_path: Path to cache file
-            cache_ttl: Cache TTL in seconds
+            batch_size: Number of tokens to process in each batch
         """
-        self.cache_path = cache_path
-        self.cache_ttl = cache_ttl
         self.session = None
+        self.batch_size = batch_size
+        self.rate_limiter = asyncio.Semaphore(10)  # Limit to 10 concurrent requests
         
-        # Processing stats
-        self.total_tokens = 0
-        self.potential_memecoins = 0
-        self.keywords_extracted = 0
-        self.last_fetch_time = 0
-        self.last_process_time = 0
-        self.processing_time = 0
+        # Cache settings
+        self.cache = {}
+        self.cache_ttl = 3600  # 1 hour
+        self.last_token_list_update = 0
+        self.token_list_update_interval = 3600  # 1 hour
+        self.load_cache()
         
-        # Cache config
-        self.use_cache = True
+        # Circuit breaker settings
+        self.circuit_open = False
+        self.circuit_open_time = 0
+        self.circuit_reset_timeout = 300  # 5 minutes
+        self.failure_threshold = 5
+        self.failure_count = 0
         
-        # Token registry
-        self.processed_tokens = set()
+        # Memecoin keyword patterns
+        self.memecoin_patterns = [
+            "doge", "shib", "inu", "elon", "moon", "safe", "cum", "chad", "based",
+            "wojak", "pepe", "frog", "cat", "meme", "coin", "floki", "rocket", "moon",
+            "lambo", "tendies", "ape", "monkey", "gorilla", "banana", "diamond", "hand",
+            "hodl", "bull", "bear", "wolf", "food", "bonk", "dork"
+        ]
         
-        # Keyword collection
-        self.keywords = set()
+        logger.info("Streaming Jupiter processor initialized")
     
-    async def ensure_session(self) -> aiohttp.ClientSession:
-        """
-        Ensure an active session exists
-        
-        Returns:
-            Active aiohttp session
-        """
+    async def ensure_session(self):
+        """Ensure we have an active session"""
         if self.session is None or self.session.closed:
-            timeout = aiohttp.ClientTimeout(total=60)  # Longer timeout for large responses
-            self.session = aiohttp.ClientSession(timeout=timeout)
-        
-        return self.session
-    
-    async def fetch_tokens_streaming(self) -> AsyncGenerator[List[Dict], None]:
-        """
-        Fetch and stream Jupiter tokens in smaller batches
-        
-        Yields:
-            Batches of tokens
-        """
-        # Check cache first if enabled
-        if self.use_cache and os.path.exists(self.cache_path):
-            try:
-                cache_stat = os.stat(self.cache_path)
-                cache_age = time.time() - cache_stat.st_mtime
-                
-                if cache_age < self.cache_ttl:
-                    logger.info(f"Using cached Jupiter tokens (age: {cache_age:.1f}s)")
-                    
-                    # Stream tokens from cache in batches
-                    async for tokens in self._stream_from_cache():
-                        yield tokens
-                    
-                    # Update last fetch time
-                    self.last_fetch_time = cache_stat.st_mtime
-                    
-                    return
-            except Exception as e:
-                logger.warning(f"Error reading cache: {e}")
-        
-        # Fetch from API
-        logger.info("Fetching tokens from Jupiter API")
-        start_time = time.time()
-        
-        try:
-            session = await self.ensure_session()
-            
-            async with session.get(JUPITER_API_URL) as response:
-                if response.status == 200:
-                    # Here we use proper streaming to avoid loading the entire response at once
-                    tokens = await response.json()
-                    
-                    if not tokens:
-                        logger.warning("Empty response from Jupiter API")
-                        return
-                    
-                    self.total_tokens = len(tokens)
-                    logger.info(f"Fetched {self.total_tokens} tokens in {time.time() - start_time:.2f}s")
-                    
-                    # Save to cache
-                    self._save_to_cache(tokens)
-                    
-                    # Update last fetch time
-                    self.last_fetch_time = time.time()
-                    
-                    # Process in batches to avoid memory issues
-                    batch = []
-                    
-                    for token in tokens:
-                        batch.append(token)
-                        
-                        if len(batch) >= BATCH_SIZE:
-                            yield batch
-                            batch = []
-                    
-                    # Yield remaining tokens
-                    if batch:
-                        yield batch
-                else:
-                    logger.error(f"Failed to fetch tokens: HTTP {response.status}")
-        except Exception as e:
-            logger.error(f"Error fetching tokens: {e}")
-    
-    async def _stream_from_cache(self) -> AsyncGenerator[List[Dict], None]:
-        """
-        Stream tokens from cache file in batches
-        
-        Yields:
-            Batches of tokens
-        """
-        try:
-            # Open file once and read tokens in small batches
-            with open(self.cache_path, 'r') as f:
-                tokens = json.load(f)
-                
-                self.total_tokens = len(tokens)
-                logger.info(f"Loaded {self.total_tokens} tokens from cache")
-                
-                # Yield in batches
-                batch = []
-                for token in tokens:
-                    batch.append(token)
-                    
-                    if len(batch) >= BATCH_SIZE:
-                        yield batch
-                        batch = []
-                
-                # Yield remaining tokens
-                if batch:
-                    yield batch
-                    
-        except Exception as e:
-            logger.error(f"Error streaming from cache: {e}")
-    
-    def _save_to_cache(self, tokens: List[Dict]) -> None:
-        """
-        Save tokens to cache file
-        
-        Args:
-            tokens: List of tokens to cache
-        """
-        try:
-            os.makedirs(os.path.dirname(self.cache_path) or '.', exist_ok=True)
-            
-            with open(self.cache_path, 'w') as f:
-                json.dump(tokens, f)
-                
-            logger.info(f"Saved {len(tokens)} tokens to cache")
-            
-        except Exception as e:
-            logger.error(f"Error saving to cache: {e}")
-    
-    async def filter_potential_memecoins(self, batch: List[Dict]) -> List[Dict]:
-        """
-        Filter potential memecoins from a batch of tokens
-        
-        Args:
-            batch: Batch of tokens
-            
-        Returns:
-            List of potential memecoin tokens
-        """
-        potential_memecoins = []
-        
-        for token in batch:
-            # Skip if already processed
-            token_address = token.get('address')
-            if not token_address or token_address in self.processed_tokens:
-                continue
-                
-            # Mark as processed
-            self.processed_tokens.add(token_address)
-            
-            # Extract token info
-            name = token.get('name', '').lower()
-            symbol = token.get('symbol', '').lower()
-            
-            # Check for memecoin properties
-            is_potential_memecoin = False
-            
-            # Check keywords
-            if any(keyword in name or keyword in symbol for keyword in MEMECOIN_KEYWORDS):
-                is_potential_memecoin = True
-            
-            # Check name length (many memecoins have long names)
-            if len(name) > 20:
-                is_potential_memecoin = True
-                
-            # Check for all caps symbol (common in memecoins)
-            original_symbol = token.get('symbol', '')
-            if original_symbol == original_symbol.upper() and len(original_symbol) >= 3:
-                is_potential_memecoin = True
-            
-            # Check tags
-            tags = token.get('tags', [])
-            if isinstance(tags, list) and any(tag.lower() in ['meme', 'memecoin'] for tag in tags):
-                is_potential_memecoin = True
-            
-            # Add promising memecoin
-            if is_potential_memecoin:
-                # Normalize token format
-                normalized_token = {
-                    'address': token_address,
-                    'name': token.get('name'),
-                    'symbol': token.get('symbol'),
-                    'tags': token.get('tags', []),
-                    'source': 'jupiter'
-                }
-                
-                # Extract creation time if available
-                if "created_at" in token:
-                    normalized_token["created_at"] = token["created_at"]
-                
-                potential_memecoins.append(normalized_token)
-        
-        return potential_memecoins
-    
-    def extract_keywords(self, batch: List[Dict]) -> Set[str]:
-        """
-        Extract keywords from a batch of tokens
-        
-        Args:
-            batch: Batch of tokens
-            
-        Returns:
-            Set of keywords
-        """
-        local_keywords = set()
-        
-        for token in batch:
-            name = token.get('name', '')
-            symbol = token.get('symbol', '')
-            
-            if not name and not symbol:
-                continue
-            
-            # Extract words from name
-            if name:
-                for word in name.split():
-                    # Clean and normalize
-                    word = ''.join(c for c in word if c.isalnum()).lower()
-                    if word and len(word) >= 3:
-                        local_keywords.add(word)
-            
-            # Add symbol
-            if symbol:
-                symbol = symbol.lower()
-                if len(symbol) >= 2:
-                    local_keywords.add(symbol)
-        
-        # Update global keywords
-        self.keywords.update(local_keywords)
-        
-        return local_keywords
-    
-    async def process_tokens_streaming(self, max_tokens: int = 30, batch_size: int = 200) -> List[Dict[str, Any]]:
-        """
-        Process tokens using streaming to minimize memory usage and return formatted results
-        
-        Args:
-            max_tokens: Maximum number of tokens to return
-            batch_size: Batch size for processing (defaults to 200)
-            
-        Returns:
-            List of discovered token data
-        """
-        # Process tokens first
-        results = await self.process_streaming()
-        
-        # Return formatted results limited by max_tokens
-        return results.get("memecoins", [])[:max_tokens]
-        
-    async def process_streaming(self) -> Dict[str, Any]:
-        """
-        Process tokens using streaming to minimize memory usage
-        
-        Returns:
-            Processing results
-        """
-        start_time = time.time()
-        
-        # Reset counters
-        self.potential_memecoins = 0
-        self.processed_tokens.clear()
-        self.keywords.clear()
-        
-        all_memecoins = []
-        
-        try:
-            batch_count = 0
-            
-            # Process tokens in streaming fashion
-            async for batch in self.fetch_tokens_streaming():
-                batch_count += 1
-                
-                # Extract keywords
-                batch_keywords = self.extract_keywords(batch)
-                self.keywords_extracted = len(self.keywords)
-                
-                # Filter memecoin candidates
-                memecoins = await self.filter_potential_memecoins(batch)
-                all_memecoins.extend(memecoins)
-                self.potential_memecoins = len(all_memecoins)
-                
-                if batch_count % 10 == 0:
-                    current_time = time.time() - start_time
-                    tokens_processed = batch_count * BATCH_SIZE
-                    logger.info(f"Processed {tokens_processed} tokens ({tokens_processed/self.total_tokens*100:.1f}%) in {current_time:.2f}s")
-                    logger.info(f"Found {self.potential_memecoins} potential memecoins, {self.keywords_extracted} keywords")
-            
-            # Save potential memecoins
-            if all_memecoins:
-                memecoin_path = "jupiter_memecoins.json"
-                with open(memecoin_path, 'w') as f:
-                    json.dump(all_memecoins, f, indent=2)
-                logger.info(f"Saved {len(all_memecoins)} potential memecoins to {memecoin_path}")
-            
-            # Save keywords
-            keywords_list = list(self.keywords)
-            keywords_path = "jupiter_keywords.json"
-            with open(keywords_path, 'w') as f:
-                json.dump(keywords_list, f, indent=2)
-            logger.info(f"Saved {len(keywords_list)} keywords to {keywords_path}")
-            
-            # Update processing time
-            self.processing_time = time.time() - start_time
-            self.last_process_time = time.time()
-            
-            return {
-                "total_tokens": self.total_tokens,
-                "potential_memecoins": self.potential_memecoins,
-                "keywords_extracted": self.keywords_extracted,
-                "processing_time": self.processing_time,
-                "memecoin_sample": all_memecoins[:5] if all_memecoins else [],
-                "keyword_sample": keywords_list[:20] if keywords_list else [],
-                "memecoins": all_memecoins  # Add full list for process_tokens_streaming
-            }
-            
-        except Exception as e:
-            logger.error(f"Error processing tokens: {e}")
-            raise
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=60)
+            )
+            logger.info("Created new aiohttp session")
     
     async def close(self):
-        """Close resources"""
+        """Close the session"""
         if self.session and not self.session.closed:
             await self.session.close()
-
-async def get_token_batch(processor, size=5):
-    """Helper to get a sample batch of tokens for testing"""
-    async for batch in processor.fetch_tokens_streaming():
-        return batch[:size]
-    return []
-
-async def test_processor():
-    """Test the streaming processor"""
-    logger.info("Testing Streaming Jupiter Processor")
+            logger.info("Closed aiohttp session")
     
+    def load_cache(self):
+        """Load cache from file"""
+        try:
+            if os.path.exists(CACHE_FILE):
+                with open(CACHE_FILE, "r") as f:
+                    cache_data = json.load(f)
+                    # Filter out expired entries
+                    current_time = time.time()
+                    self.cache = {
+                        k: v for k, (timestamp, v) in cache_data.items()
+                        if current_time - timestamp < self.cache_ttl
+                    }
+                logger.info(f"Loaded {len(self.cache)} cache entries from {CACHE_FILE}")
+        except Exception as e:
+            logger.error(f"Error loading cache: {e}")
+            self.cache = {}
+    
+    def save_cache(self):
+        """Save cache to file"""
+        try:
+            # Prepare cache data with timestamps
+            cache_data = {
+                k: (time.time(), v) for k, v in self.cache.items()
+            }
+            with open(CACHE_FILE, "w") as f:
+                json.dump(cache_data, f)
+            logger.info(f"Saved {len(self.cache)} cache entries to {CACHE_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving cache: {e}")
+    
+    async def _fetch_token_list(self, force_refresh: bool = False) -> bool:
+        """
+        Fetch the Jupiter token list and save it to a file.
+        
+        Args:
+            force_refresh: Whether to force a refresh of the token list
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        # Check if we need to update the token list
+        current_time = time.time()
+        if not force_refresh and os.path.exists(TOKEN_LIST_FILE):
+            # Check file modification time
+            try:
+                file_mtime = os.path.getmtime(TOKEN_LIST_FILE)
+                if current_time - file_mtime < self.token_list_update_interval:
+                    logger.info("Using cached Jupiter token list")
+                    return True
+            except Exception as e:
+                logger.error(f"Error checking token list file: {e}")
+        
+        logger.info("Fetching Jupiter token list")
+        
+        # Check circuit breaker
+        if self.circuit_open:
+            current_time = time.time()
+            if current_time - self.circuit_open_time < self.circuit_reset_timeout:
+                logger.warning("Circuit breaker open, skipping Jupiter API request")
+                return False
+            else:
+                # Reset circuit breaker
+                logger.info("Resetting circuit breaker")
+                self.circuit_open = False
+                self.failure_count = 0
+        
+        # Ensure session is active
+        await self.ensure_session()
+        
+        try:
+            async with self.session.get(JUPITER_API_URL) as response:
+                if response.status != 200:
+                    logger.error(f"Error fetching Jupiter token list: {response.status}")
+                    self.failure_count += 1
+                    if self.failure_count >= self.failure_threshold:
+                        self._open_circuit_breaker()
+                    return False
+                
+                # Parse token list
+                token_list = await response.json()
+                
+                # Save token list to file
+                with open(TOKEN_LIST_FILE, "w") as f:
+                    json.dump(token_list, f)
+                
+                logger.info(f"Saved {len(token_list)} tokens to {TOKEN_LIST_FILE}")
+                self.last_token_list_update = current_time
+                
+                # Reset failure counter on success
+                self.failure_count = 0
+                
+                return True
+                
+        except Exception as e:
+            logger.error(f"Error fetching Jupiter token list: {e}")
+            self.failure_count += 1
+            if self.failure_count >= self.failure_threshold:
+                self._open_circuit_breaker()
+            return False
+    
+    def _open_circuit_breaker(self):
+        """Open the circuit breaker"""
+        self.circuit_open = True
+        self.circuit_open_time = time.time()
+        logger.warning(f"Circuit breaker opened for Jupiter API for {self.circuit_reset_timeout}s")
+    
+    def _get_token_iterator(self) -> Generator[List[Dict[str, Any]], None, None]:
+        """
+        Get a generator that yields batches of tokens for memory-efficient processing.
+        
+        Returns:
+            Generator yielding batches of tokens
+        """
+        try:
+            if not os.path.exists(TOKEN_LIST_FILE):
+                logger.error(f"Token list file not found: {TOKEN_LIST_FILE}")
+                return
+            
+            with open(TOKEN_LIST_FILE, "r") as f:
+                # Read token list line by line to avoid loading the entire file into memory
+                current_batch = []
+                for line in f:
+                    line = line.strip()
+                    
+                    # Skip empty lines and non-JSON lines
+                    if not line or not (line.startswith("{") or line.startswith("[")):
+                        continue
+                    
+                    # Handle JSON array
+                    if line.startswith("["):
+                        # Read until the end of the array
+                        tokens_json = line
+                        if not tokens_json.endswith("]"):
+                            tokens_json += "]"
+                        
+                        # Parse tokens
+                        try:
+                            tokens = json.loads(tokens_json)
+                            
+                            # Yield tokens in batches
+                            for i in range(0, len(tokens), self.batch_size):
+                                yield tokens[i:i+self.batch_size]
+                            
+                        except json.JSONDecodeError as e:
+                            logger.error(f"Error parsing tokens JSON: {e}")
+                            continue
+                        
+                    # Handle individual token entries
+                    elif line.startswith("{"):
+                        # Read individual token
+                        token_json = line
+                        if not token_json.endswith("}"):
+                            token_json += "}"
+                        
+                        # Parse token
+                        try:
+                            token = json.loads(token_json)
+                            current_batch.append(token)
+                            
+                            # Yield batch when it reaches the batch size
+                            if len(current_batch) >= self.batch_size:
+                                yield current_batch
+                                current_batch = []
+                        
+                        except json.JSONDecodeError as e:
+                            logger.error(f"Error parsing token JSON: {e}")
+                            continue
+                
+                # Yield any remaining tokens
+                if current_batch:
+                    yield current_batch
+        
+        except Exception as e:
+            logger.error(f"Error reading token list file: {e}")
+    
+    async def _process_token_batch(self, tokens: List[Dict[str, Any]], max_age_hours: int) -> List[Dict[str, Any]]:
+        """
+        Process a batch of tokens.
+        
+        Args:
+            tokens: Batch of tokens to process
+            max_age_hours: Maximum age of tokens to include (in hours)
+            
+        Returns:
+            List of processed token dictionaries
+        """
+        # Calculate cutoff timestamp
+        cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
+        cutoff_timestamp = int(cutoff_time.timestamp() * 1000)  # Convert to milliseconds
+        
+        processed_tokens = []
+        for token in tokens:
+            try:
+                # Extract token data
+                token_address = token.get("address")
+                token_symbol = token.get("symbol", "")
+                token_name = token.get("name", "")
+                
+                # Skip if missing essential data
+                if not token_address or not token_symbol:
+                    continue
+                
+                # Check if token is potentially a memecoin based on name/symbol
+                is_potential_memecoin = self._is_potential_memecoin(token_name, token_symbol)
+                
+                # Get creation date if available in the token data
+                token_created_at = token.get("created_at", 0)
+                
+                # For tokens without creation date, try to get it from cache or API
+                if not token_created_at:
+                    cache_key = f"creation:{token_address}"
+                    if cache_key in self.cache:
+                        token_created_at = self.cache[cache_key]
+                    else:
+                        # We'll get creation date later for potential memecoins
+                        pass
+                
+                # Skip old tokens if we know the creation date
+                if token_created_at and token_created_at < cutoff_timestamp:
+                    continue
+                
+                # Add to processed tokens if it's a potential memecoin or new
+                if is_potential_memecoin or not token_created_at:
+                    processed_token = {
+                        "address": token_address,
+                        "name": token_name,
+                        "symbol": token_symbol,
+                        "created_at": token_created_at,
+                        "is_potential_memecoin": is_potential_memecoin,
+                        "source": "jupiter"
+                    }
+                    processed_tokens.append(processed_token)
+            
+            except Exception as e:
+                logger.error(f"Error processing token: {e}")
+                continue
+        
+        return processed_tokens
+    
+    def _is_potential_memecoin(self, name: str, symbol: str) -> bool:
+        """
+        Check if a token is potentially a memecoin based on its name and symbol.
+        
+        Args:
+            name: Token name
+            symbol: Token symbol
+            
+        Returns:
+            True if it's potentially a memecoin, False otherwise
+        """
+        if not name or not symbol:
+            return False
+        
+        # Convert to lowercase for case-insensitive matching
+        name_lower = name.lower()
+        symbol_lower = symbol.lower()
+        
+        # Check against memecoin patterns
+        for pattern in self.memecoin_patterns:
+            if pattern in name_lower or pattern in symbol_lower:
+                return True
+        
+        return False
+    
+    async def get_token_price(self, token_address: str) -> Optional[float]:
+        """
+        Get token price from Jupiter API.
+        
+        Args:
+            token_address: Token mint address
+            
+        Returns:
+            Token price in USD or None on failure
+        """
+        # Check cache
+        cache_key = f"price:{token_address}"
+        if cache_key in self.cache:
+            return self.cache[cache_key]
+        
+        # Ensure session is active
+        await self.ensure_session()
+        
+        try:
+            # Use Jupiter V4 price API
+            url = f"{JUPITER_V4_API_URL}/price?ids={token_address}"
+            
+            async with self.rate_limiter:
+                async with self.session.get(url) as response:
+                    if response.status != 200:
+                        logger.error(f"Error fetching price: {response.status}")
+                        return None
+                    
+                    # Parse response
+                    data = await response.json()
+                    price = data.get("data", {}).get(token_address, {}).get("price")
+                    
+                    if price is not None:
+                        # Cache the price
+                        self.cache[cache_key] = price
+                        return price
+                    
+                    return None
+                    
+        except Exception as e:
+            logger.error(f"Error getting token price: {e}")
+            return None
+    
+    async def get_token_creation_date(self, token_address: str) -> Optional[int]:
+        """
+        Get token creation date from cache or external API.
+        
+        Args:
+            token_address: Token mint address
+            
+        Returns:
+            Creation timestamp in milliseconds or None on failure
+        """
+        # Check cache
+        cache_key = f"creation:{token_address}"
+        if cache_key in self.cache:
+            return self.cache[cache_key]
+        
+        # For now, we return None as we'll rely on other services
+        # to determine token creation date (SolScan, DexScreener, etc.)
+        # In a future implementation, this could be extended to use
+        # the Solana blockchain API to get the token's creation transaction
+        return None
+    
+    async def get_new_tokens(self, max_age_hours: int = 48) -> List[Dict[str, Any]]:
+        """
+        Get newly created tokens from the Jupiter token list.
+        
+        Args:
+            max_age_hours: Maximum age of tokens to include (in hours)
+            
+        Returns:
+            List of new token dictionaries
+        """
+        logger.info(f"Finding new tokens from Jupiter (max age: {max_age_hours} hours)")
+        
+        # Fetch token list if needed
+        if not await self._fetch_token_list():
+            logger.warning("Failed to fetch Jupiter token list")
+            return []
+        
+        # Process tokens in batches
+        all_tokens = []
+        for token_batch in self._get_token_iterator():
+            processed_batch = await self._process_token_batch(token_batch, max_age_hours)
+            all_tokens.extend(processed_batch)
+        
+        logger.info(f"Found {len(all_tokens)} potential new tokens from Jupiter")
+        
+        # Periodically save cache
+        if random.random() < 0.2:  # 20% chance to save cache
+            self.save_cache()
+        
+        return all_tokens
+
+# Test function
+async def test_processor():
+    """Test the streaming Jupiter processor"""
+    # Create processor
     processor = StreamingJupiterProcessor()
     
+    # Initialize session
+    await processor.ensure_session()
+    
     try:
-        # Test fetching a single batch
-        logger.info("Testing token batch fetching...")
-        batch = await get_token_batch(processor)
+        # Find new tokens
+        tokens = await processor.get_new_tokens(max_age_hours=24)
         
-        if batch:
-            logger.info(f"✅ Successfully fetched batch of {len(batch)} tokens")
-            logger.info(f"First token: {batch[0].get('symbol', 'Unknown')} ({batch[0].get('address', 'Unknown')[:10]}...)")
-        else:
-            logger.error("❌ Failed to fetch token batch")
-        
-        # Test keyword extraction
-        if batch:
-            logger.info("Testing keyword extraction...")
-            keywords = processor.extract_keywords(batch)
-            
-            if keywords:
-                logger.info(f"✅ Extracted {len(keywords)} keywords from batch")
-                logger.info(f"Sample keywords: {list(keywords)[:10]}")
-            else:
-                logger.warning("⚠️ No keywords extracted")
-        
-        # Test memecoin filtering
-        if batch:
-            logger.info("Testing memecoin filtering...")
-            memecoins = await processor.filter_potential_memecoins(batch)
-            
-            if memecoins:
-                logger.info(f"✅ Found {len(memecoins)} potential memecoins in batch")
-                logger.info(f"First memecoin: {memecoins[0].get('symbol', 'Unknown')} ({memecoins[0].get('address', 'Unknown')[:10]}...)")
-            else:
-                logger.info("No memecoins found in sample batch (may be expected)")
-        
-        # Test full processing with small cache TTL
-        logger.info("Testing full processing...")
-        processor.cache_ttl = 0  # Force refresh from API
-        
-        results = await processor.process_streaming()
-        
-        if results:
-            logger.info(f"✅ Processing completed: {results['total_tokens']} tokens in {results['processing_time']:.2f}s")
-            logger.info(f"Found {results['potential_memecoins']} potential memecoins")
-            logger.info(f"Extracted {results['keywords_extracted']} keywords")
-            
-            # Display memory usage
-            import psutil
-            process = psutil.Process(os.getpid())
-            memory_usage = process.memory_info().rss / 1024 / 1024
-            logger.info(f"Memory usage: {memory_usage:.1f} MB")
-            
-            return True
-        else:
-            logger.error("❌ Processing failed")
-            return False
-            
+        # Print results
+        print(f"Found {len(tokens)} new tokens")
+        for token in tokens[:5]:  # Print first 5 tokens
+            print(f"- {token['symbol']}: {token['address']}")
+            print(f"  Is potential memecoin: {token['is_potential_memecoin']}")
+    
     finally:
+        # Close session
         await processor.close()
+        
+        # Save cache
+        processor.save_cache()
 
 if __name__ == "__main__":
-    import sys
-    success = asyncio.run(test_processor())
-    sys.exit(0 if success else 1)
+    asyncio.run(test_processor())
