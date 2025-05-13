@@ -7,12 +7,13 @@ error handling, and rate limiting to prevent API errors and timeouts.
 
 Key features:
 1. Support for all BirdEye API endpoints
-2. Automatic retries with exponential backoff
+2. Automatic retries with exponential backoff and jitter
 3. Circuit breaker pattern for API failures
-4. Caching for frequently accessed data
+4. Caching for frequently accessed data with response stability
 5. Request rate limiting to prevent throttling
-6. Multiple fallback endpoints for reliability
-7. HTTP health checks for API monitoring
+6. Multiple fallback endpoints with dynamic blacklisting
+7. Advanced HTTP health checks and endpoint monitoring
+8. Detailed response logging and alerting
 """
 
 import os
@@ -24,12 +25,17 @@ import traceback
 import aiohttp
 import random
 import sys
+from datetime import datetime
 from typing import Dict, List, Any, Optional, Union, Tuple
 
-# Configure logging
+# Configure logging with more detailed format
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler(os.path.join("logs", "birdeye_api.log"), mode='a'),
+        logging.StreamHandler()
+    ]
 )
 logger = logging.getLogger("birdeye_api_v2")
 
@@ -48,10 +54,14 @@ BIRDEYE_ENDPOINTS = [
     "https://public-api.birdeye.so/v1"
 ]
 
+# Ensure logs directory exists
+os.makedirs("logs", exist_ok=True)
+
 # Data directories and files
 DATA_DIR = "data"
 CACHE_FILE = os.path.join(DATA_DIR, "birdeye_cache.json")
 HEALTH_FILE = os.path.join(DATA_DIR, "birdeye_health.json")
+ENDPOINT_STATS_FILE = os.path.join(DATA_DIR, "birdeye_stats.json")
 
 # Ensure data directory exists
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -86,7 +96,9 @@ class BirdEyeClientV2:
         
         # Cache settings
         self.cache = {}
-        self.cache_ttl = 600  # 10 minutes
+        self.cache_ttl = 600  # 10 minutes default TTL
+        self.short_term_cache_ttl = 60  # 60 seconds for flaky endpoint responses
+        self.stability_cache = {}  # Cache for unstable endpoints
         self.load_cache()
         
         # Circuit breaker settings
@@ -97,31 +109,65 @@ class BirdEyeClientV2:
         self.failure_count = 0
         
         # Retry settings
-        self.max_retries = 5  # Increased from 3
+        self.max_retries = 3  # Capped to 3 retries per endpoint as requested
         self.base_delay = 1.0
-        self.max_delay = 15.0  # Increased from 10.0
+        self.max_delay = 10.0
+        self.jitter_factor = 0.3  # Add up to 30% jitter to avoid synchronized retries
         
-        # API endpoint health tracking
+        # API endpoint health tracking with enhanced monitoring
         self.active_endpoint = "https://public-api.birdeye.so/v1"  # Start with the endpoint that returned 200
         self.endpoints = BIRDEYE_ENDPOINTS
         
-        # Initialize health status for all endpoints
+        # Blacklist settings for consistently problematic endpoints
+        self.blacklisted_endpoints = set()
+        self.blacklist_duration = 600  # 10 minutes blacklist duration
+        self.max_consecutive_errors = 5  # Threshold for blacklisting
+        
+        # Initialize stats for detailed logging and alerting
+        self.endpoint_stats = {}
+        for endpoint in self.endpoints:
+            self.endpoint_stats[endpoint] = {
+                "success_count": 0,
+                "error_count": 0,
+                "avg_response_time": 0,
+                "last_status_code": None,
+                "last_error_time": None,
+                "last_success_time": None,
+                "error_codes": {},     # Counts per error code {404: 5, 500: 3}
+                "blacklist_until": 0   # Timestamp when blacklist expires
+            }
+        
+        # Load saved stats if available
+        self.load_endpoint_stats()
+        
+        # Initialize health status for all endpoints with more details
         self.endpoint_health = {}
         for endpoint in self.endpoints:
             self.endpoint_health[endpoint] = {
                 "healthy": True,
                 "last_checked": 0,
-                "failures": 0
+                "failures": 0,
+                "last_status_code": None,
+                "error_streak": 0,     # Track consecutive errors
+                "response_times": []   # Last 5 response times for trending
             }
             
         self.endpoint_check_interval = 60  # Check endpoint health every 60 seconds
         self.load_endpoint_health()
         
+        # Alerting thresholds
+        self.alert_threshold_all_down = True  # Alert if all endpoints are down
+        self.alert_threshold_errors = 10      # Alert after 10 errors in a row
+        self.last_alert_time = 0
+        self.alert_cooldown = 900  # 15 minutes between alerts
+        
         # Headers with User-Agent and randomized connection
         user_agents = [
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.81 Safari/537.36",
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Safari/605.1.15",
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36 Edg/91.0.864.59"
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36 Edg/91.0.864.59",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.81 Safari/537.36"
         ]
         
         self.default_headers = {
@@ -159,6 +205,67 @@ class BirdEyeClientV2:
             await self.session.close()
             logger.info("Closed aiohttp session")
             
+    def load_endpoint_stats(self):
+        """Load endpoint statistics from file"""
+        try:
+            if os.path.exists(ENDPOINT_STATS_FILE):
+                with open(ENDPOINT_STATS_FILE, "r") as f:
+                    stats_data = json.load(f)
+                    # Update stats with saved data
+                    for endpoint, stats in stats_data.items():
+                        if endpoint in self.endpoint_stats:
+                            self.endpoint_stats[endpoint] = stats
+                logger.info(f"Loaded endpoint statistics from {ENDPOINT_STATS_FILE}")
+        except Exception as e:
+            logger.error(f"Error loading endpoint statistics: {e}")
+    
+    def save_endpoint_stats(self):
+        """Save endpoint statistics to file"""
+        try:
+            with open(ENDPOINT_STATS_FILE, "w") as f:
+                json.dump(self.endpoint_stats, f)
+            logger.info(f"Saved endpoint statistics to {ENDPOINT_STATS_FILE}")
+        except Exception as e:
+            logger.error(f"Error saving endpoint statistics: {e}")
+    
+    def check_for_alerts(self):
+        """Check if we need to send alerts based on API health"""
+        current_time = time.time()
+        
+        # Skip if we're in cooldown period
+        if current_time - self.last_alert_time < self.alert_cooldown:
+            return
+        
+        # Check if all endpoints are down
+        all_unhealthy = all(not self.endpoint_health[endpoint]["healthy"] 
+                            for endpoint in self.endpoints)
+        
+        if all_unhealthy and self.alert_threshold_all_down:
+            alert_msg = f"ALERT: All BirdEye API endpoints are down! Time: {datetime.now().isoformat()}"
+            logger.critical(alert_msg)
+            self.last_alert_time = current_time
+            return True
+        
+        # Check if we have too many consecutive errors
+        total_errors = sum(self.endpoint_stats[endpoint]["error_count"] 
+                          for endpoint in self.endpoints)
+        
+        if total_errors > self.alert_threshold_errors:
+            recent_errors = {}
+            for endpoint in self.endpoints:
+                if self.endpoint_stats[endpoint]["last_error_time"] and \
+                   (current_time - self.endpoint_stats[endpoint]["last_error_time"] < 600):  # Last 10 minutes
+                    recent_errors[endpoint] = self.endpoint_stats[endpoint]["error_codes"]
+            
+            if recent_errors:
+                alert_msg = f"ALERT: BirdEye API experiencing high error rate! "\
+                           f"Recent errors: {recent_errors} Time: {datetime.now().isoformat()}"
+                logger.critical(alert_msg)
+                self.last_alert_time = current_time
+                return True
+        
+        return False
+    
     async def check_endpoint_health(self):
         """Check the health of all endpoints and update status"""
         logger.info("Checking BirdEye API endpoint health")
@@ -181,9 +288,21 @@ class BirdEyeClientV2:
             if current_time - last_checked < self.endpoint_check_interval:
                 continue
                 
+            # Skip blacklisted endpoints
+            if endpoint in self.blacklisted_endpoints:
+                blacklist_until = self.endpoint_stats[endpoint]["blacklist_until"]
+                if current_time < blacklist_until:
+                    logger.info(f"Skipping blacklisted endpoint {endpoint} for {int(blacklist_until - current_time)}s")
+                    continue
+                else:
+                    # Remove from blacklist if time expired
+                    self.blacklisted_endpoints.remove(endpoint)
+                    logger.info(f"Endpoint {endpoint} removed from blacklist")
+            
             # Update last_checked time
             self.endpoint_health[endpoint]["last_checked"] = current_time
             
+            start_time = time.time()
             try:
                 # Simple health check endpoint
                 test_url = f"{endpoint}/public/info"
@@ -192,23 +311,96 @@ class BirdEyeClientV2:
                     timeout=aiohttp.ClientTimeout(total=10),
                     raise_for_status=False
                 ) as response:
+                    # Calculate response time
+                    response_time = time.time() - start_time
+                    
+                    # Update response time history
+                    self.endpoint_health[endpoint]["response_times"].append(response_time)
+                    # Keep only the last 5 times
+                    if len(self.endpoint_health[endpoint]["response_times"]) > 5:
+                        self.endpoint_health[endpoint]["response_times"].pop(0)
+                    
+                    # Update last status code
+                    self.endpoint_health[endpoint]["last_status_code"] = response.status
+                    
                     if 200 <= response.status < 500:
                         # Any 2xx, 3xx, or 4xx response means the API is up
                         # (even if the specific endpoint returns an error)
                         self.endpoint_health[endpoint]["healthy"] = True
                         self.endpoint_health[endpoint]["failures"] = 0
-                        logger.info(f"Endpoint {endpoint} is healthy: status {response.status}")
+                        self.endpoint_health[endpoint]["error_streak"] = 0
+                        
+                        # Update stats
+                        self.endpoint_stats[endpoint]["success_count"] += 1
+                        self.endpoint_stats[endpoint]["last_success_time"] = current_time
+                        self.endpoint_stats[endpoint]["last_status_code"] = response.status
+                        
+                        # Update average response time
+                        cur_avg = self.endpoint_stats[endpoint]["avg_response_time"]
+                        success_count = self.endpoint_stats[endpoint]["success_count"]
+                        if success_count > 1:  # Avoid division by zero
+                            # Weighted average favoring recent times
+                            self.endpoint_stats[endpoint]["avg_response_time"] = (
+                                cur_avg * 0.8 + response_time * 0.2
+                            )
+                        else:
+                            self.endpoint_stats[endpoint]["avg_response_time"] = response_time
+                            
+                        logger.info(f"Endpoint {endpoint} is healthy: status {response.status}, "
+                                   f"response time: {response_time:.3f}s")
                     else:
                         # 5xx responses indicate server errors
                         self.endpoint_health[endpoint]["failures"] += 1
+                        self.endpoint_health[endpoint]["error_streak"] += 1
+                        
+                        # Update stats
+                        self.endpoint_stats[endpoint]["error_count"] += 1
+                        self.endpoint_stats[endpoint]["last_error_time"] = current_time
+                        self.endpoint_stats[endpoint]["last_status_code"] = response.status
+                        
+                        # Update error code counter
+                        error_code = str(response.status)
+                        if error_code in self.endpoint_stats[endpoint]["error_codes"]:
+                            self.endpoint_stats[endpoint]["error_codes"][error_code] += 1
+                        else:
+                            self.endpoint_stats[endpoint]["error_codes"][error_code] = 1
+                        
                         if self.endpoint_health[endpoint]["failures"] >= 3:
                             self.endpoint_health[endpoint]["healthy"] = False
-                        logger.warning(f"Endpoint {endpoint} returned server error: {response.status}")
+                            
+                        logger.warning(f"Endpoint {endpoint} returned server error: {response.status}, "
+                                      f"response time: {response_time:.3f}s, "
+                                      f"error streak: {self.endpoint_health[endpoint]['error_streak']}")
+                        
+                        # Blacklist if too many consecutive errors
+                        if self.endpoint_health[endpoint]["error_streak"] >= self.max_consecutive_errors:
+                            self._blacklist_endpoint(endpoint)
             except Exception as e:
+                response_time = time.time() - start_time
                 self.endpoint_health[endpoint]["failures"] += 1
+                self.endpoint_health[endpoint]["error_streak"] += 1
+                
+                # Update stats
+                self.endpoint_stats[endpoint]["error_count"] += 1
+                self.endpoint_stats[endpoint]["last_error_time"] = current_time
+                
+                # Update error code counter
+                error_code = "connection_error"
+                if error_code in self.endpoint_stats[endpoint]["error_codes"]:
+                    self.endpoint_stats[endpoint]["error_codes"][error_code] += 1
+                else:
+                    self.endpoint_stats[endpoint]["error_codes"][error_code] = 1
+                
                 if self.endpoint_health[endpoint]["failures"] >= 3:
                     self.endpoint_health[endpoint]["healthy"] = False
-                logger.error(f"Health check failed for endpoint {endpoint}: {e}")
+                    
+                logger.error(f"Health check failed for endpoint {endpoint}: {e}, "
+                           f"response time: {response_time:.3f}s, "
+                           f"error streak: {self.endpoint_health[endpoint]['error_streak']}")
+                
+                # Blacklist if too many consecutive errors
+                if self.endpoint_health[endpoint]["error_streak"] >= self.max_consecutive_errors:
+                    self._blacklist_endpoint(endpoint)
         
         # Close temporary session if we created one
         if created_temp_session and self.session and not self.session.closed:
@@ -216,10 +408,29 @@ class BirdEyeClientV2:
             self.session = None
             logger.info("Closed temporary health check session")
         
+        # Check for alerts
+        self.check_for_alerts()
+        
         # Select the best endpoint
         self._select_best_endpoint()
+        
         # Save health status
         self.save_endpoint_health()
+        
+        # Save stats periodically
+        if random.random() < 0.2:  # 20% chance each time
+            self.save_endpoint_stats()
+    
+    def _blacklist_endpoint(self, endpoint):
+        """Blacklist an endpoint for a period due to consistent failures"""
+        current_time = time.time()
+        blacklist_until = current_time + self.blacklist_duration
+        
+        self.blacklisted_endpoints.add(endpoint)
+        self.endpoint_stats[endpoint]["blacklist_until"] = blacklist_until
+        
+        logger.warning(f"Blacklisting endpoint {endpoint} for {self.blacklist_duration}s "
+                     f"due to {self.endpoint_health[endpoint]['error_streak']} consecutive errors")
     
     def _select_best_endpoint(self):
         """Select the best available endpoint based on health checks"""
@@ -328,10 +539,17 @@ class BirdEyeClientV2:
         # Generate cache key
         cache_key = f"{endpoint}:{json.dumps(params or {})}"
         
-        # Check cache if not forcing refresh
+        # Check standard cache if not forcing refresh
         if not force_refresh and cache_key in self.cache:
             logger.debug(f"Using cached response for {endpoint}")
             return self.cache[cache_key]
+        
+        # Check short-term stability cache for flaky endpoints (30-60s)
+        if not force_refresh and cache_key in self.stability_cache:
+            cache_time, cache_data = self.stability_cache[cache_key]
+            if time.time() - cache_time < self.short_term_cache_ttl:
+                logger.info(f"Using short-term stability cache for {endpoint} ({int(time.time() - cache_time)}s old)")
+                return cache_data
         
         # Check endpoint health every few requests
         if random.random() < 0.05:  # 5% chance each request
@@ -349,12 +567,28 @@ class BirdEyeClientV2:
         
         # Use rate limiter to control concurrency
         async with self.rate_limiter:
-            # Try each endpoint if needed
-            all_endpoints = [self.active_endpoint] + [e for e in self.endpoints if e != self.active_endpoint]
+            # Filter out blacklisted endpoints
+            available_endpoints = [e for e in self.endpoints if e not in self.blacklisted_endpoints]
+            if not available_endpoints:
+                logger.warning("All endpoints are blacklisted, temporarily using least recently failed endpoint")
+                # Find endpoint with oldest blacklist time
+                available_endpoints = [min(
+                    self.endpoints,
+                    key=lambda e: self.endpoint_stats[e]["blacklist_until"]
+                )]
+            
+            # Put active endpoint first
+            if self.active_endpoint in available_endpoints:
+                all_endpoints = [self.active_endpoint] + [e for e in available_endpoints if e != self.active_endpoint]
+            else:
+                all_endpoints = available_endpoints
+            
+            request_start_time = time.time()
             
             for current_endpoint in all_endpoints:
                 # Skip unhealthy endpoints unless this is our last resort
                 if current_endpoint != all_endpoints[-1] and not self.endpoint_health[current_endpoint]["healthy"]:
+                    logger.info(f"Skipping unhealthy endpoint: {current_endpoint}")
                     continue
                 
                 # Build API URL
@@ -363,19 +597,37 @@ class BirdEyeClientV2:
                 # Implement retry logic with exponential backoff
                 for retry in range(self.max_retries + 1):
                     try:
+                        retry_start_time = time.time()
+                        
                         # Make request based on method
                         if method.upper() == "GET":
-                            request_func = self.session.get(
-                                url, 
-                                params=params,
-                                timeout=aiohttp.ClientTimeout(total=30, connect=10)
-                            )
+                            if self.session:
+                                request_func = self.session.get(
+                                    url, 
+                                    params=params,
+                                    timeout=aiohttp.ClientTimeout(total=30, connect=10)
+                                )
+                            else:
+                                await self.ensure_session()  # Re-ensure the session
+                                request_func = self.session.get(
+                                    url, 
+                                    params=params,
+                                    timeout=aiohttp.ClientTimeout(total=30, connect=10)
+                                )
                         elif method.upper() == "POST":
-                            request_func = self.session.post(
-                                url, 
-                                json=params,
-                                timeout=aiohttp.ClientTimeout(total=30, connect=10)
-                            )
+                            if self.session:
+                                request_func = self.session.post(
+                                    url, 
+                                    json=params,
+                                    timeout=aiohttp.ClientTimeout(total=30, connect=10)
+                                )
+                            else:
+                                await self.ensure_session()  # Re-ensure the session
+                                request_func = self.session.post(
+                                    url, 
+                                    json=params,
+                                    timeout=aiohttp.ClientTimeout(total=30, connect=10)
+                                )
                         else:
                             logger.error(f"Unsupported HTTP method: {method}")
                             continue  # Try next endpoint instead of returning None

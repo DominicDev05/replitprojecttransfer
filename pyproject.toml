@@ -34,4 +34,6 @@ dependencies = [
     "trafilatura>=2.0.0",
     "brotli>=1.1.0",
     "twilio>=9.5.2",
+    "slack-sdk>=3.35.0",
+    "sendgrid>=6.12.2",
 ]
