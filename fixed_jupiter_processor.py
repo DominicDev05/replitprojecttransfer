@@ -268,16 +268,39 @@ class FixedJupiterProcessor:
                     # Get token price
                     price = await self.get_token_price(token_address)
                     
-                    # Add token to result
-                    result.append({
-                        "address": token_address,
-                        "name": token.get("name", ""),
-                        "symbol": token.get("symbol", ""),
-                        "creation_date": creation_date,
-                        "age_hours": age_ms / (60 * 60 * 1000),
-                        "price": price,
-                        "source": "jupiter"
-                    })
+                    # Only include tokens with a valid price (not zero)
+                    if price and price > 0:
+                        # Try to estimate market cap (rough calculation)
+                        market_cap = None
+                        try:
+                            supply = token.get("supply", 0)
+                            if supply > 0:
+                                market_cap = supply * price
+                        except:
+                            pass
+                            
+                        # Only include tokens with market cap in our range, if we can determine it
+                        # (50k to 10M as specified in your criteria)
+                        min_market_cap = 50000
+                        max_market_cap = 10000000
+                        
+                        if market_cap is None or (min_market_cap <= market_cap <= max_market_cap):
+                            # Add token to result
+                            token_data = {
+                                "address": token_address,
+                                "name": token.get("name", ""),
+                                "symbol": token.get("symbol", ""),
+                                "creation_date": creation_date,
+                                "age_hours": age_ms / (60 * 60 * 1000),
+                                "price": price,
+                                "source": "jupiter"
+                            }
+                            
+                            # Add market cap if available
+                            if market_cap is not None:
+                                token_data["market_cap"] = market_cap
+                                
+                            result.append(token_data)
             except Exception as e:
                 logger.error(f"Error processing token {token_address}: {e}")
         

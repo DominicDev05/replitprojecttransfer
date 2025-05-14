@@ -62,7 +62,7 @@ os.makedirs(QUEUE_DIR, exist_ok=True)
 # Default processing parameters
 DEFAULT_MAX_TOKEN_AGE_HOURS = 48
 DEFAULT_BATCH_SIZE = 10
-DEFAULT_DISCOVERY_INTERVAL = 30  # 30 seconds
+DEFAULT_DISCOVERY_INTERVAL = 15  # 15 seconds
 DEFAULT_PRICE_UPDATE_INTERVAL = 120  # 2 minutes
 DEFAULT_SIGNAL_CHECK_INTERVAL = 60  # 1 minute
 
@@ -629,6 +629,19 @@ class UltimatePipeline:
             
             logger.info(f"Using {len(keywords)} active keywords for discovery")
             
+            # Define our token discovery criteria
+            discovery_criteria = {
+                "min_market_cap": 50000,        # $50K minimum market cap
+                "max_market_cap": 10000000,     # $10M maximum market cap
+                "min_liquidity": 50000,         # $50K minimum liquidity
+                "max_liquidity": 300000,        # $300K maximum liquidity
+                "min_volume_24h": 500000,       # $500K minimum 24h volume
+                "max_age_hours": self.max_token_age_hours,  # 48 hours maximum age
+                "keywords": keywords            # List of keywords for filtering
+            }
+            
+            logger.info(f"Applying discovery criteria: {discovery_criteria}")
+            
             # ----------- APPROACH 1: Use API Fallback Manager -------------
             try:
                 # Import here to avoid circular imports
@@ -636,9 +649,9 @@ class UltimatePipeline:
                 await fallback_manager.ensure_session()
                 
                 # Use the fallback manager to find tokens with automatic failover
+                # and pass our criteria
                 tokens = await fallback_manager.find_new_tokens(
-                    max_age_hours=self.max_token_age_hours,
-                    keywords=keywords
+                    criteria=discovery_criteria
                 )
                 
                 if tokens:
@@ -654,20 +667,41 @@ class UltimatePipeline:
             
             # ----------- APPROACH 2: Fallback to Direct API Calls -------------
             # Check API health status to determine which APIs to use
-            birdeye_healthy = self.api_health_monitor.get_health_status("birdeye") != "down"
-            dexscreener_healthy = self.api_health_monitor.get_health_status("dexscreener") != "down"
-            jupiter_healthy = self.api_health_monitor.get_health_status("jupiter") != "down"
+            # We'll only use DexScreener as it has proper filtering capabilities
+            dexscreener_healthy = True
+            birdeye_healthy = False  # Disable BirdEye as it doesn't support proper filtering
+            jupiter_healthy = False  # Disable Jupiter as it doesn't support proper filtering
             
-            # Discover tokens from DexScreener with keywords
+            # Discover tokens from DexScreener with full criteria
             if dexscreener_healthy:
                 try:
-                    logger.info("Discovering tokens from DexScreener")
-                    dex_tokens = await self.dex_discovery.find_new_tokens(
-                        self.max_token_age_hours, 
-                        keywords=keywords
+                    logger.info("Discovering tokens from DexScreener with filter criteria")
+                    
+                    # Pass detailed criteria to DexScreener which supports pre-filtering
+                    dex_tokens = await self.dex_discovery.find_new_tokens_with_criteria(
+                        max_age_hours=discovery_criteria["max_age_hours"],
+                        min_market_cap=discovery_criteria["min_market_cap"],
+                        max_market_cap=discovery_criteria["max_market_cap"],
+                        min_liquidity=discovery_criteria["min_liquidity"],
+                        max_liquidity=discovery_criteria["max_liquidity"],
+                        min_volume_24h=discovery_criteria["min_volume_24h"],
+                        keywords=discovery_criteria["keywords"]
                     )
-                    logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
+                    
+                    logger.info(f"Found {len(dex_tokens)} tokens from DexScreener matching criteria")
                     discovered_tokens.extend(dex_tokens)
+                except AttributeError:
+                    # If the enhanced method isn't available, try the legacy method
+                    logger.warning("Enhanced DexScreener method not available, using legacy method")
+                    try:
+                        dex_tokens = await self.dex_discovery.find_new_tokens(
+                            self.max_token_age_hours, 
+                            keywords=keywords
+                        )
+                        logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
+                        discovered_tokens.extend(dex_tokens)
+                    except Exception as e:
+                        logger.error(f"Error discovering tokens from DexScreener (legacy): {e}")
                 except Exception as e:
                     logger.error(f"Error discovering tokens from DexScreener: {e}")
             
