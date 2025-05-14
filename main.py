@@ -10,8 +10,8 @@ from datetime import datetime
 from typing import Dict, List, Any
 from flask import Flask, jsonify, render_template, request, Response
 
-# Import the pipeline
-from continuous_pipeline import get_pipeline
+# Import the pipeline adapter for UltimatePipeline
+from ultimate_pipeline_adapter import get_pipeline
 
 # Configure logging
 logging.basicConfig(
