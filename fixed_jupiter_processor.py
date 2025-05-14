@@ -509,8 +509,9 @@ class FixedJupiterProcessor:
         logger.info(f"Found {len(all_tokens)} potential new tokens from Jupiter")
         return all_tokens
 
-# Create a singleton instance
+# Create singleton instances
 jupiter_processor = FixedJupiterProcessor()
+fixed_jupiter = FixedJupiterProcessor()  # Additional instance for direct imports
 
 async def test_processor():
     """Test the fixed Jupiter processor"""

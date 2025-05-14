@@ -476,10 +476,11 @@ class ApiFallbackManager:
             List of discovered token dictionaries
         """
         # Import here to avoid circular imports
-        from birdeye_api_v2 import birdeye_client
-        from optimized_dex_discovery import dex_discovery
-        from streaming_jupiter_processor import jupiter_processor
-        from alt_data_sources import alt_sources
+        # Import modules directly rather than trying to import clients
+        import birdeye_api_v2
+        import optimized_dex_discovery
+        import streaming_jupiter_processor
+        import alt_data_sources
         
         # Define functions for each service - with prioritizing DexScreener for pre-filtering
         async def get_from_dexscreener(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:

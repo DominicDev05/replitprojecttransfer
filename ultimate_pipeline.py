@@ -642,34 +642,25 @@ class UltimatePipeline:
             
             logger.info(f"Applying discovery criteria: {discovery_criteria}")
             
-            # ----------- APPROACH 1: Use API Fallback Manager -------------
+            # ----------- APPROACH 1: Use API Fallback Adapter -------------
             try:
                 # Import here to avoid circular imports
-                from api_fallback_manager import fallback_manager
-                await fallback_manager.ensure_session()
+                from api_fallback_adapter import fallback_adapter
                 
-                # Use the fallback manager to find tokens with automatic failover
-                # and pass our criteria properly unpacked
-                tokens = await fallback_manager.find_new_tokens(
-                    max_age_hours=discovery_criteria["max_age_hours"],
-                    min_market_cap=discovery_criteria["min_market_cap"],
-                    max_market_cap=discovery_criteria["max_market_cap"],
-                    min_liquidity=discovery_criteria["min_liquidity"],
-                    max_liquidity=discovery_criteria["max_liquidity"],
-                    min_volume_24h=discovery_criteria["min_volume_24h"],
-                    keywords=discovery_criteria["keywords"]
-                )
+                # Use the adapter to find tokens with automatic fallover
+                # and proper error handling
+                tokens = await fallback_adapter.find_new_tokens_with_criteria(discovery_criteria)
                 
                 if tokens:
-                    logger.info(f"Found {len(tokens)} tokens using API Fallback Manager")
+                    logger.info(f"Found {len(tokens)} tokens using API Fallback Adapter")
                     discovered_tokens.extend(tokens)
                     return discovered_tokens
                 else:
-                    logger.warning("API Fallback Manager found no tokens, falling back to direct API calls")
+                    logger.info("API Fallback Adapter found no tokens matching criteria, falling back to direct API calls")
             except ImportError:
-                logger.warning("API Fallback Manager not available, using direct API calls")
+                logger.warning("API Fallback Adapter not available, using direct API calls")
             except Exception as e:
-                logger.error(f"Error using API Fallback Manager: {str(e)}")
+                logger.error(f"Error using API Fallback Adapter: {str(e)}")
             
             # ----------- APPROACH 2: Fallback to Direct API Calls -------------
             # Check API health status to determine which APIs to use
@@ -965,22 +956,21 @@ class UltimatePipeline:
         
         # Get token price
         try:
-            # First try the API Fallback Manager for resilient price fetching
+            # First try the API Fallback Adapter for resilient price fetching
             try:
-                from api_fallback_manager import fallback_manager
-                await fallback_manager.ensure_session()
+                from api_fallback_adapter import fallback_adapter
                 
-                price = await fallback_manager.get_token_price(token_address)
+                price = await fallback_adapter.get_token_price(token_address)
                 if price is not None and price > 0:
-                    # Update token price from fallback manager
+                    # Update token price from fallback adapter
                     self.token_registry.update_token_price(token_address, price)
                     return
                 else:
-                    logger.warning(f"Fallback manager returned invalid price for {token_address}, trying direct APIs")
+                    logger.warning(f"Fallback adapter returned invalid price for {token_address}, trying direct APIs")
             except ImportError:
-                logger.debug("API Fallback Manager not available, using direct API calls")
+                logger.debug("API Fallback Adapter not available, using direct API calls")
             except Exception as e:
-                logger.warning(f"Error using Fallback Manager for price update: {str(e)}")
+                logger.warning(f"Error using Fallback Adapter for price update: {str(e)}")
             
             # Fallback 1: Try BirdEye API directly
             price = await self.birdeye_client.get_token_price(token_address)
