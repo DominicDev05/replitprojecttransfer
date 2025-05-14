@@ -118,5 +118,36 @@
       }
     ],
     "security_verification_result": "rejected: High security risk detected"
+  },
+  "ETFqYVRWdnM3gzD2n8SRmDKgBsWPPi2uw4prp83Zs8dU": {
+    "address": "ETFqYVRWdnM3gzD2n8SRmDKgBsWPPi2uw4prp83Zs8dU",
+    "name": "SolanaETF",
+    "symbol": "SOLETF",
+    "price": 0,
+    "liquidity": 12111.12,
+    "volume_24h": 37846.88,
+    "volume_5m": 0,
+    "market_cap": 0,
+    "age_hours": 69.36044250305555,
+    "created_at": 1747000530000,
+    "dex": "raydium",
+    "pair_address": "CjxR3nmpvoxj4Y5T6FQRkbNa5tfto9shCpVWM11s93oo",
+    "paired_with": "SOL",
+    "source": "dexscreener",
+    "first_registered": 1747250230,
+    "last_updated": 1747250230,
+    "processing_history": [
+      {
+        "timestamp": 1747250230,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747250230,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      }
+    ],
+    "security_verification_result": "rejected: High security risk detected"
   }
 }

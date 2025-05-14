@@ -61,7 +61,7 @@ os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(QUEUE_DIR, exist_ok=True)
 
 # Default processing parameters
-DEFAULT_MAX_TOKEN_AGE_HOURS = 48
+DEFAULT_MAX_TOKEN_AGE_HOURS = 72
 DEFAULT_BATCH_SIZE = 10
 DEFAULT_DISCOVERY_INTERVAL = 15  # 15 seconds
 DEFAULT_PRICE_UPDATE_INTERVAL = 120  # 2 minutes

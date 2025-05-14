@@ -118,12 +118,12 @@ class OptimizedDexDiscovery:
         except Exception as e:
             logger.error(f"Error saving cache: {e}")
     
-    async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    async def find_new_tokens(self, max_age_hours: int = 72, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens on DEX platforms.
         
         Args:
-            max_age_hours: Maximum age of tokens to discover (in hours)
+            max_age_hours: Maximum age of tokens to discover (in hours, increased to 72)
             keywords: Optional list of keywords to filter tokens (default: None)
             
         Returns:
