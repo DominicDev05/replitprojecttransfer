@@ -157,7 +157,8 @@ class FixedJupiterProcessor:
             await self.ensure_session()
             
             # Make request
-            async with self.session.get(JUPITER_TOKEN_LIST_URL, timeout=30) as response:
+            timeout = aiohttp.ClientTimeout(total=30)
+            async with self.session.get(JUPITER_TOKEN_LIST_URL, timeout=timeout) as response:
                 if response.status != 200:
                     logger.error(f"Error fetching Jupiter token list: {response.status} {response.reason}")
                     self.failure_count += 1
@@ -339,36 +340,76 @@ class FixedJupiterProcessor:
             if current_time - cache_entry["timestamp"] < 300:
                 return cache_entry["price"]
         
+        # Check if circuit breaker is open
+        if self.circuit_open:
+            if current_time - self.circuit_open_time > self.circuit_reset_timeout:
+                logger.info("Resetting circuit breaker for Jupiter API")
+                self.circuit_open = False
+                self.failure_count = 0
+            else:
+                # Use cached price if available, otherwise return None
+                return self.price_cache.get(cache_key, {}).get("price")
+        
         try:
             await self.ensure_session()
             
-            # Make request to Jupiter API
-            url = f"https://price.jup.ag/v4/price?ids={token_address}"
-            async with self.session.get(url, timeout=10) as response:
-                if response.status != 200:
-                    return None
-                
-                data = await response.json()
-                if data and "data" in data and token_address in data["data"]:
-                    token_data = data["data"][token_address]
-                    price = token_data.get("price")
-                    
-                    # Update cache
-                    self.price_cache[cache_key] = {
-                        "price": price,
-                        "timestamp": current_time
-                    }
-                    
-                    # Save cache periodically
-                    if len(self.price_cache) % 10 == 0:
-                        self.save_cache()
-                    
-                    return price
+            # Alternative Jupiter API endpoints
+            jupiter_endpoints = [
+                "https://price.jup.ag/v4/price",
+                "https://jupiter-price-api.solflare.net/v4/price",
+                "https://jupiter-price-api.birdeye.so/v4/price"
+            ]
             
-            return None
+            # Try different endpoints
+            for endpoint in jupiter_endpoints:
+                try:
+                    url = f"{endpoint}?ids={token_address}"
+                    timeout = aiohttp.ClientTimeout(total=5)
+                    async with self.session.get(url, timeout=timeout) as response:
+                        if response.status != 200:
+                            continue
+                        
+                        data = await response.json()
+                        if data and "data" in data and token_address in data["data"]:
+                            token_data = data["data"][token_address]
+                            price = token_data.get("price")
+                            
+                            # Update cache
+                            self.price_cache[cache_key] = {
+                                "price": price,
+                                "timestamp": current_time
+                            }
+                            
+                            # Save cache periodically
+                            if len(self.price_cache) % 10 == 0:
+                                self.save_cache()
+                            
+                            # Reset failure count on success
+                            self.failure_count = 0
+                            return price
+                except Exception:
+                    # Just try the next endpoint
+                    continue
+            
+            # All endpoints failed
+            self.failure_count += 1
+            if self.failure_count >= self.failure_threshold:
+                self._open_circuit_breaker()
+                
+            # Return cached price if available
+            return self.price_cache.get(cache_key, {}).get("price")
+            
         except Exception as e:
-            logger.error(f"Error fetching token price for {token_address}: {e}")
-            return None
+            # Don't log DNS errors as they're flooding the logs
+            if not str(e).startswith("Cannot connect to host"):
+                logger.error(f"Error fetching token price for {token_address}: {e}")
+            
+            self.failure_count += 1
+            if self.failure_count >= self.failure_threshold:
+                self._open_circuit_breaker()
+                
+            # Return cached price if available
+            return self.price_cache.get(cache_key, {}).get("price")
     
     async def get_token_creation_date(self, token_address: str) -> Optional[int]:
         """

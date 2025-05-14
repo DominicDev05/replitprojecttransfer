@@ -38,18 +38,42 @@ class PipelineRunner:
         """Start the pipeline"""
         logger.info("Starting UltimatePipeline")
         self.pipeline = UltimatePipeline()
-        self.pipeline.start()
+        
+        # Instead of calling start(), we'll run the main tasks
+        # Initialize tasks
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        
+        # Initialize the pipeline
+        loop.run_until_complete(self.pipeline.initialize())
+        
+        # Start pipeline tasks
+        tasks = [
+            loop.create_task(self.pipeline.run_token_discovery()),
+            loop.create_task(self.pipeline.run_new_token_processing()),
+            loop.create_task(self.pipeline.run_security_verification()),
+            loop.create_task(self.pipeline.run_social_verification()),
+            loop.create_task(self.pipeline.run_signal_generation()),
+            loop.create_task(self.pipeline.run_price_updates()),
+            loop.create_task(self.pipeline.run_signal_dispatch()),
+            loop.create_task(self.pipeline.run_dynamic_keyword_generator())
+        ]
         
         # Save the PID
         with open('pipeline.pid', 'w') as f:
             f.write(str(os.getpid()))
         
         try:
-            # Keep the main thread alive
-            while True:
-                time.sleep(1)
+            # Keep the main thread alive and run the event loop
+            loop.run_forever()
         except KeyboardInterrupt:
             logger.info("Keyboard interrupt received, stopping pipeline")
+            # Cancel all tasks
+            for task in tasks:
+                task.cancel()
+            # Run the event loop until all tasks are cancelled
+            loop.run_until_complete(loop.shutdown_asyncgens())
+            loop.close()
             self.stop()
     
     def stop(self):

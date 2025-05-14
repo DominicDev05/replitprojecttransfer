@@ -40,7 +40,7 @@ def main():
     
     # Get pipeline stats
     pipeline = get_pipeline()
-    stats = pipeline.stats()
+    stats = pipeline.stats
     
     # Format and print the status
     print(f"Pipeline running: {'Yes' if pipeline_running else 'No'}")
