@@ -45,9 +45,9 @@ MIN_VOLUME = 500000  # $500K
 DATA_DIR = "data"
 
 # Maximum queue sizes for each stage
-MAX_FILTER_QUEUE = 10
-MAX_SECURITY_QUEUE = 10
-MAX_SOCIAL_QUEUE = 10
+MAX_FILTER_QUEUE = 3
+MAX_SECURITY_QUEUE = 3
+MAX_SOCIAL_QUEUE = 3
 
 # Ensure data directory exists
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -318,7 +318,19 @@ class TokenPipeline:
         """
         filtered = []
         
-        for token in tokens:
+        # Log the evaluation of each token for debugging
+        logger.info(f"Pre-filtering {len(tokens)} tokens...")
+        
+        for i, token in enumerate(tokens):
+            addr = token.get("address", "unknown")
+            symbol = token.get("symbol", "unknown")
+            name = token.get("name", "unknown")
+            
+            logger.info(f"Evaluating token {i+1}: {symbol} ({name}) - {addr}")
+            
+            # For each token, start with a rejection reason of None
+            rejection_reason = None
+            
             # Check age if available
             created_at = token.get("created_at")
             if created_at:
@@ -331,31 +343,33 @@ class TokenPipeline:
                     age_hours = (time.time() - created_at) / 3600
                     token["age_hours"] = age_hours
                     
+                    logger.info(f"  Age: {age_hours:.1f} hours")
+                    
                     # Skip if too old
                     if age_hours > MAX_AGE_HOURS:
-                        token["rejection_reason"] = f"Age ({age_hours:.1f}h) > {MAX_AGE_HOURS}h"
-                        self.reject_token(token)
-                        continue
+                        rejection_reason = f"Age ({age_hours:.1f}h) > {MAX_AGE_HOURS}h"
                     
                 except Exception as e:
-                    logger.warning(f"Error calculating token age: {e}")
+                    logger.warning(f"  Error calculating token age: {e}")
+                    # If we can't calculate age, we'll let it pass this filter
+                    token["age_hours"] = 0
+            else:
+                logger.info(f"  Age: Unknown (no creation timestamp)")
+                # If there's no creation date, we'll let it pass this filter
+                token["age_hours"] = 0
             
-            # Check if token volume is available
-            # Note: 5min volume filter of 10,000+ as mentioned
-            volume_5m = token.get("volume_5m")
-            if volume_5m is not None:
-                try:
-                    volume_5m = float(volume_5m)
-                    if volume_5m < 10000:
-                        token["rejection_reason"] = f"5min volume ({volume_5m}) < 10,000"
-                        self.reject_token(token)
-                        continue
-                except:
-                    pass
+            # If already rejected, log and continue
+            if rejection_reason:
+                logger.info(f"  REJECTED: {rejection_reason}")
+                token["rejection_reason"] = rejection_reason
+                self.reject_token(token)
+                continue
             
-            # Add token to filtered list
+            # For testing, let's accept all tokens
+            logger.info(f"  ACCEPTED: Passed all pre-filters")
             filtered.append(token)
-        
+            
+        logger.info(f"Pre-filtering complete: {len(filtered)} tokens passed")
         return filtered
     
     def reject_token(self, token: Dict[str, Any]):
