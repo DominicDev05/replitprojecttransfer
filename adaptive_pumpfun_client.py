@@ -208,8 +208,11 @@ class AdaptivePumpFunClient:
             try:
                 full_url = url
                 
-                if method == "GET":
-                    async with self.session.get(full_url, params=params) as response:
+                if self.session is None:
+                    await self.ensure_session()
+                
+                if method == "GET" and self.session is not None:
+                    async with self.session.get(full_url, params=params or {}) as response:
                         if response.status == 200:
                             data = await response.json()
                             # Reset consecutive failures on success
@@ -234,8 +237,8 @@ class AdaptivePumpFunClient:
                                 self._open_circuit_breaker()
                             return None
                 
-                elif method == "POST":
-                    async with self.session.post(full_url, json=params) as response:
+                elif method == "POST" and self.session is not None:
+                    async with self.session.post(full_url, json=params or {}) as response:
                         if response.status == 200:
                             data = await response.json()
                             # Reset consecutive failures on success
