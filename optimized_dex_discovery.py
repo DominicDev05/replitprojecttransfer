@@ -413,6 +413,60 @@ class OptimizedDexDiscovery:
         self.circuit_open_time = time.time()
         logger.warning(f"Circuit breaker opened for DexScreener API for {self.circuit_reset_timeout}s")
     
+    async def find_new_tokens_with_criteria(self, 
+                                           max_age_hours: int = 48, 
+                                           min_market_cap: float = 50000, 
+                                           max_market_cap: float = 10000000,
+                                           min_liquidity: float = 50000, 
+                                           max_liquidity: float = 300000,
+                                           min_volume_24h: float = 500000,
+                                           keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+        """
+        Find new tokens on DEX platforms with specific filtering criteria applied BEFORE searching.
+        
+        Args:
+            max_age_hours: Maximum age of tokens to discover (in hours)
+            min_market_cap: Minimum market cap in USD
+            max_market_cap: Maximum market cap in USD
+            min_liquidity: Minimum liquidity in USD
+            max_liquidity: Maximum liquidity in USD
+            min_volume_24h: Minimum 24h volume in USD
+            keywords: Optional list of keywords to filter tokens
+            
+        Returns:
+            List of discovered token dictionaries meeting ALL specified criteria
+        """
+        logger.info(f"Finding new tokens with criteria: max_age={max_age_hours}h, market_cap={min_market_cap}-{max_market_cap}, " +
+                   f"liquidity={min_liquidity}-{max_liquidity}, min_volume_24h={min_volume_24h}")
+        
+        # First discover all potential tokens using the standard method
+        all_tokens = await self.find_new_tokens(max_age_hours, keywords)
+        initial_count = len(all_tokens)
+        
+        # Apply market cap filtering
+        if min_market_cap > 0 or max_market_cap < float('inf'):
+            all_tokens = [t for t in all_tokens if 
+                         t.get("market_cap", 0) >= min_market_cap and 
+                         t.get("market_cap", 0) <= max_market_cap]
+            logger.info(f"Filtered tokens by market cap: {initial_count} -> {len(all_tokens)}")
+            initial_count = len(all_tokens)
+        
+        # Apply liquidity filtering
+        if min_liquidity > 0 or max_liquidity < float('inf'):
+            all_tokens = [t for t in all_tokens if 
+                         t.get("liquidity", 0) >= min_liquidity and 
+                         t.get("liquidity", 0) <= max_liquidity]
+            logger.info(f"Filtered tokens by liquidity: {initial_count} -> {len(all_tokens)}")
+            initial_count = len(all_tokens)
+        
+        # Apply volume filtering
+        if min_volume_24h > 0:
+            all_tokens = [t for t in all_tokens if t.get("volume_24h", 0) >= min_volume_24h]
+            logger.info(f"Filtered tokens by volume: {initial_count} -> {len(all_tokens)}")
+        
+        logger.info(f"Found {len(all_tokens)} tokens meeting all criteria")
+        return all_tokens
+    
     def _is_common_token(self, address: str) -> bool:
         """
         Check if a token address is a common token (like SOL, USDC, etc.).

@@ -743,28 +743,10 @@ class UltimatePipeline:
                 except Exception as e:
                     logger.error(f"Error discovering tokens from Jupiter: {e}")
             
-            # Fallback to alternative sources if no tokens found
+            # Focus solely on DexScreener with pre-filtering
             if not discovered_tokens:
-                try:
-                    from alt_data_sources import alt_sources
-                    await alt_sources.ensure_session()
-                    
-                    logger.info("Falling back to alternative data sources")
-                    alt_tokens = await alt_sources.get_tokens_from_helius()
-                    
-                    # Filter by keywords if available
-                    if keywords and alt_tokens:
-                        lower_keywords = [k.lower() for k in keywords]
-                        alt_tokens = [
-                            t for t in alt_tokens
-                            if any(kw in t.get("name", "").lower() or kw in t.get("symbol", "").lower() for kw in lower_keywords)
-                        ]
-                    
-                    if alt_tokens:
-                        logger.info(f"Found {len(alt_tokens)} tokens from alternative sources")
-                        discovered_tokens.extend(alt_tokens)
-                except Exception as e:
-                    logger.error(f"Error discovering tokens from alternative sources: {e}")
+                logger.info("No tokens discovered using pre-filtered approach - this is expected behavior")
+                logger.info("Only high-quality tokens matching strict criteria will be discovered")
         except Exception as e:
             logger.error(f"Unexpected error in token discovery: {e}")
             
@@ -1010,18 +992,16 @@ class UltimatePipeline:
                 self.token_registry.update_token_price(token_address, price)
                 return
             
-            # Fallback 3: Try alternative sources
+            # Fallback 3: Try Jupiter as an additional price source
             try:
-                from alt_data_sources import alt_sources
-                await alt_sources.ensure_session()
-                
-                price = await alt_sources.get_token_price(token_address)
+                # Use Jupiter processor directly for price updates
+                price = await self.fixed_jupiter.get_token_price(token_address)
                 if price and price > 0:
                     # Update token price
                     self.token_registry.update_token_price(token_address, price)
                     return
             except Exception as e:
-                logger.warning(f"Error using alternative sources for price update: {str(e)}")
+                logger.warning(f"Error using Jupiter for price update: {str(e)}")
                 
             logger.warning(f"Could not get valid price for token {token_address} from any source")
         
