@@ -35,7 +35,7 @@ logging.basicConfig(
 logger = logging.getLogger("pipeline")
 
 # Constants
-DISCOVERY_INTERVAL = 30  # 30 seconds between checks
+DISCOVERY_INTERVAL = 15  # 15 seconds between checks (increased frequency)
 MAX_AGE_HOURS = 48
 MIN_MARKET_CAP = 50000  # $50K
 MAX_MARKET_CAP = 10000000  # $10M
