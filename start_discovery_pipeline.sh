@@ -1,57 +1,43 @@
 #!/bin/bash
 
-# Start Discovery Pipeline
-# This script starts the token discovery pipeline as a background process with proper logging
+# Solana Memecoin Discovery Pipeline Launcher
+# This script launches the enhanced DexScreener-focused discovery pipeline
 
-# Ensure the script is executable
-# chmod +x start_discovery_pipeline.sh
+# Make scripts executable
+chmod +x start_dex_discovery.sh
 
-# Configuration
-LOG_FILE="discovery_pipeline.log"
-PID_FILE="discovery_process.pid"
-INTERVAL=300  # 5 minutes in seconds (shorter for testing)
-MAX_TOKENS=15
+echo "===== Starting Solana Memecoin Discovery Pipeline ====="
+echo "Date: $(date)"
+echo ""
 
-# Kill any existing process
-if [ -f "$PID_FILE" ]; then
-    OLD_PID=$(cat "$PID_FILE")
-    if ps -p $OLD_PID > /dev/null; then
-        echo "Stopping existing discovery process (PID: $OLD_PID)"
-        kill $OLD_PID
-        sleep 2
-        # Force kill if still running
-        if ps -p $OLD_PID > /dev/null; then
-            echo "Force stopping discovery process"
-            kill -9 $OLD_PID
-        fi
-    else
-        echo "Old PID file found but process not running"
+# First, fix the API health monitoring system
+echo "1. Fixing API health monitoring system..."
+python3 api_health_fix.py --fix
+
+# Wait a moment
+echo "Waiting for API health monitoring to stabilize..."
+sleep 5
+
+# Start the continuous health checker in the background
+echo "2. Starting continuous API health checker in the background..."
+python3 api_health_fix.py --continuous --interval 900 > health_checker.log 2>&1 &
+HEALTH_CHECKER_PID=$!
+echo "Health checker started with PID: $HEALTH_CHECKER_PID"
+echo $HEALTH_CHECKER_PID > health_checker.pid
+
+# Start the DexScreener discovery pipeline
+echo "3. Starting DexScreener discovery pipeline..."
+./start_dex_discovery.sh
+
+# If we get here, the discovery pipeline has exited
+# Clean up the health checker
+if [ -f health_checker.pid ]; then
+    HEALTH_CHECKER_PID=$(cat health_checker.pid)
+    if ps -p $HEALTH_CHECKER_PID > /dev/null; then
+        echo "Stopping health checker (PID: $HEALTH_CHECKER_PID)..."
+        kill $HEALTH_CHECKER_PID
     fi
-    rm -f "$PID_FILE"
+    rm health_checker.pid
 fi
 
-# Start the discovery pipeline
-echo "Starting discovery pipeline (interval: ${INTERVAL}s, max tokens: ${MAX_TOKENS})"
-echo "Logging to $LOG_FILE"
-
-# Run in background with nohup
-nohup python scheduled_discovery.py --interval $INTERVAL --max-tokens $MAX_TOKENS >> $LOG_FILE 2>&1 &
-
-# Wait for PID file to be created
-sleep 2
-if [ -f "$PID_FILE" ]; then
-    NEW_PID=$(cat "$PID_FILE")
-    echo "Discovery pipeline started with PID: $NEW_PID"
-    
-    # Check if process is running
-    if ps -p $NEW_PID > /dev/null; then
-        echo "Process is running"
-        exit 0
-    else
-        echo "Error: Process failed to start"
-        exit 1
-    fi
-else
-    echo "Error: PID file not created, process may have failed to start"
-    exit 1
-fi
+echo "===== Discovery pipeline complete ====="
