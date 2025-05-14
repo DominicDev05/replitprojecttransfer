@@ -305,33 +305,57 @@ class ContinuousDiscovery:
     def _filter_tokens(self, tokens, keywords, max_age=48):
         """Filter tokens by age and keywords."""
         filtered_tokens = []
+        total_tokens = len(tokens)
+        
+        # Counters for tracking filter effectiveness
+        count_no_address = 0
+        count_already_discovered = 0
+        count_keyword_filtered = 0
+        count_kept = 0
+        
         cutoff_time = time.time() - (max_age * 3600)
+        
+        # Create token set for quicker lookup
+        token_addresses = set()
         
         for token in tokens:
             # Skip tokens without address
             address = token.get("address")
             if not address:
+                count_no_address += 1
                 continue
             
-            # Check if already discovered
+            # Check if already discovered (quick lookup)
             if address in self.discovered_tokens:
+                count_already_discovered += 1
                 continue
             
-            # Filter by creation time if available
-            created_at = token.get("created_at")
-            if created_at and float(created_at) / 1000 < cutoff_time:
+            # Check if duplicate in current batch
+            if address in token_addresses:
                 continue
+                
+            token_addresses.add(address)
             
             # Filter by keywords if provided
             if keywords:
-                name = token.get("name", "").lower()
-                symbol = token.get("symbol", "").lower()
+                name = token.get("name", "").lower() if token.get("name") else ""
+                symbol = token.get("symbol", "").lower() if token.get("symbol") else ""
                 
                 if not any(kw.lower() in name or kw.lower() in symbol for kw in keywords):
+                    count_keyword_filtered += 1
                     continue
             
             # Add token
             filtered_tokens.append(token)
+            count_kept += 1
+        
+        # Log filter stats
+        logger.info(f"Token filtering stats:")
+        logger.info(f"  Total input tokens: {total_tokens}")
+        logger.info(f"  No address: {count_no_address}")
+        logger.info(f"  Already discovered: {count_already_discovered}")
+        logger.info(f"  Filtered by keywords: {count_keyword_filtered}")
+        logger.info(f"  Tokens kept: {count_kept}")
         
         return filtered_tokens
     
