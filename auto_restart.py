@@ -59,7 +59,25 @@ def get_app_pid():
         return None
 
 def get_pipeline_pid():
-    """Get the PID of the pipeline process using multiple process name checks"""
+    """Get the PID of the pipeline process using multiple methods"""
+    # First try to use the PID file
+    if os.path.exists("pipeline.pid"):
+        try:
+            with open("pipeline.pid", "r") as f:
+                pid = int(f.read().strip())
+                # Verify the process is running
+                try:
+                    os.kill(pid, 0)  # Send signal 0 to check if process exists
+                    logger.info(f"Found pipeline process from PID file: {pid}")
+                    return pid
+                except ProcessLookupError:
+                    logger.warning(f"Process with PID {pid} from pipeline.pid file not found")
+                    # Remove the stale PID file
+                    os.remove("pipeline.pid")
+        except Exception as e:
+            logger.error(f"Error reading pipeline.pid file: {e}")
+    
+    # If PID file method fails, try looking for the process directly
     for process_name in PIPELINE_PROCESS_NAMES:
         try:
             output = subprocess.check_output(["pgrep", "-f", process_name], stderr=subprocess.DEVNULL).decode().strip()
@@ -70,8 +88,8 @@ def get_pipeline_pid():
         except subprocess.CalledProcessError:
             continue
     
-    # If we get here, no pipeline process was found
-    logger.warning("No pipeline process found")
+    # If we get here, no pipeline process was found by any method
+    logger.warning("No pipeline process found by any detection method")
     return None
 
 def get_watchdog_pid():
