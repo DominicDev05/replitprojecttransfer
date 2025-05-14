@@ -255,15 +255,66 @@ class OptimizedDexDiscovery:
         cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
         cutoff_timestamp = int(cutoff_time.timestamp() * 1000)  # Convert to milliseconds
         
-        # API endpoint with larger batch size (100 pairs instead of default 30)
+        # Try two different approaches for getting pairs
+        # First, try the standard DEX search
         endpoint = f"{DEXSCREENER_API_URL}/search?q={dex_name}%20solana&limit=100"
+        
+        # Special case for Meteora which doesn't work with the standard endpoint
+        # This is a more reliable approach for DEXes that might have endpoint issues
+        fallback_endpoint = None
+        token_search_terms = []
+        
+        # Use specific fallback methods for problematic DEXes
+        if dex_name.lower() == "meteora":
+            # For Meteora, we'll use the token search approach since the DEX endpoint doesn't work
+            # Add common search terms that might yield relevant pairs
+            token_search_terms = ["uber", "new", "fair", "launch", "solana"]
+            fallback_endpoint = f"{DEXSCREENER_API_URL}/search?q=solana%20meteora&limit=100"
         
         try:
             # Fetch pairs from API
             pairs = await self._fetch_with_retries(endpoint)
-            if not pairs or not isinstance(pairs, dict) or "pairs" not in pairs:
-                logger.warning(f"Invalid response from DexScreener API for {dex_name}")
-                return []
+            if not pairs or not isinstance(pairs, dict) or "pairs" not in pairs or not pairs.get("pairs"):
+                logger.warning(f"Invalid response from DexScreener API for {dex_name}, trying fallback approach")
+                
+                # If we have a fallback endpoint for this DEX, try it
+                if fallback_endpoint:
+                    logger.info(f"Trying fallback endpoint for {dex_name}")
+                    pairs = await self._fetch_with_retries(fallback_endpoint)
+                
+                # If we still don't have pairs and we have token search terms, try those
+                if token_search_terms and (not pairs or not isinstance(pairs, dict) or 
+                                          "pairs" not in pairs or not pairs.get("pairs")):
+                    all_pairs = []
+                    for term in token_search_terms:
+                        logger.info(f"Searching for {dex_name} tokens with term: {term}")
+                        term_endpoint = f"{DEXSCREENER_API_URL}/search?q={term}%20solana&limit=50"
+                        term_results = await self._fetch_with_retries(term_endpoint)
+                        
+                        if term_results and isinstance(term_results, dict) and "pairs" in term_results:
+                            # Filter to only include pairs from this DEX
+                            dex_pairs = [p for p in term_results.get("pairs", []) 
+                                        if p.get("dexId", "").lower() == dex_name.lower()]
+                            all_pairs.extend(dex_pairs)
+                            logger.info(f"Found {len(dex_pairs)} {dex_name} pairs for search term '{term}'")
+                    
+                    if all_pairs:
+                        # Remove duplicates based on pairAddress
+                        unique_pairs = []
+                        seen_addresses = set()
+                        for pair in all_pairs:
+                            if pair.get("pairAddress") not in seen_addresses:
+                                seen_addresses.add(pair.get("pairAddress"))
+                                unique_pairs.append(pair)
+                        
+                        pairs = {"pairs": unique_pairs}
+                        logger.info(f"Found {len(unique_pairs)} unique {dex_name} pairs using token search terms")
+                    else:
+                        logger.warning(f"No {dex_name} pairs found using token search terms")
+                        return []
+                else:
+                    logger.warning(f"Failed to fetch pairs for {dex_name}")
+                    return []
             
             pairs_list = pairs.get("pairs", [])
             logger.info(f"Fetched {len(pairs_list)} pairs from {dex_name}")
