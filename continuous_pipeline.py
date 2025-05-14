@@ -232,13 +232,18 @@ class TokenPipeline:
     
     def search_tokens(self, query: str) -> List[Dict[str, Any]]:
         """
-        Search for tokens using DexScreener API.
+        Search for tokens using DexScreener API with direct filtering.
+        
+        This method applies our criteria filters directly during the search:
+        - Age filter: <48 hours
+        - 5-minute volume filter: 10,000+
+        - Market cap filter: $50K-$10M
         
         Args:
             query: Search query
             
         Returns:
-            List of matching tokens
+            List of matching tokens that meet our criteria
         """
         try:
             url = f'https://api.dexscreener.com/latest/dex/search?q={query}'
@@ -246,9 +251,54 @@ class TokenPipeline:
             
             if response.status_code == 200:
                 data = response.json()
-                pairs = data.get("pairs", [])
-                logger.info(f"Found {len(pairs)} pairs matching '{query}'")
-                return pairs
+                all_pairs = data.get("pairs", [])
+                logger.info(f"Found {len(all_pairs)} pairs matching '{query}'")
+                
+                # Apply direct filtering during search
+                filtered_pairs = []
+                current_time = time.time()
+                
+                for pair in all_pairs:
+                    # Only process Solana tokens
+                    if pair.get("chainId") != "solana":
+                        continue
+                    
+                    # Apply age filter (<48h)
+                    created_timestamp = pair.get("pairCreatedAt")
+                    if created_timestamp:
+                        # Convert to seconds if in milliseconds
+                        if created_timestamp > 1000000000000:
+                            created_timestamp = created_timestamp / 1000
+                        
+                        age_hours = (current_time - created_timestamp) / 3600
+                        if age_hours > MAX_AGE_HOURS:
+                            continue  # Skip if too old
+                    
+                    # Apply market cap filter ($50K-$10M)
+                    fdv = pair.get("fdv")
+                    if fdv:
+                        try:
+                            fdv = float(fdv)
+                            if fdv < MIN_MARKET_CAP or fdv > MAX_MARKET_CAP:
+                                continue  # Skip if outside market cap range
+                        except (ValueError, TypeError):
+                            pass  # If can't convert, proceed anyway
+                    
+                    # Apply 5-minute volume filter (10,000+)
+                    volume = pair.get("volume", {}).get("m5")
+                    if volume:
+                        try:
+                            volume = float(volume)
+                            if volume < 10000:
+                                continue  # Skip if volume too low
+                        except (ValueError, TypeError):
+                            pass  # If can't convert, proceed anyway
+                    
+                    # Token passed all direct filters
+                    filtered_pairs.append(pair)
+                
+                logger.info(f"Direct filtering found {len(filtered_pairs)} matching pairs for '{query}'")
+                return filtered_pairs
             else:
                 logger.warning(f"Search failed with status {response.status_code}")
                 return []
@@ -417,24 +467,26 @@ class TokenPipeline:
                     # Add a small delay between requests
                     time.sleep(random.uniform(1.0, 2.0))
                 
-                # Extract tokens from pairs
-                tokens = self.extract_tokens_from_pairs(all_pairs)
-                logger.info(f"Extracted {len(tokens)} unique tokens")
+                # Since we're now directly filtering during search, 
+                # the pairs that come back already meet our basic criteria
                 
-                # Update stats
-                self.stats["total_tokens_found"] += len(tokens)
+                # Extract tokens from pre-filtered pairs
+                matching_tokens = self.extract_tokens_from_pairs(all_pairs)
                 
-                # Pre-filter tokens
-                filtered_tokens = self.pre_filter_tokens(tokens)
-                logger.info(f"Pre-filtered to {len(filtered_tokens)} tokens")
-                
-                # Add to filter queue
-                for token in filtered_tokens:
-                    self.filter_queue.put(token)
-                
-                # Update latest tokens list
-                if filtered_tokens:
-                    self.latest_tokens = filtered_tokens
+                if not matching_tokens:
+                    logger.info("No tokens found matching all our criteria (age < 48h, 5min volume 10k+, market cap 50k-10M)")
+                else:
+                    logger.info(f"Found {len(matching_tokens)} tokens matching our criteria")
+                    
+                    # Update stats
+                    self.stats["total_tokens_found"] += len(matching_tokens)
+                    
+                    # Add matched tokens directly to filter queue for additional verification
+                    for token in matching_tokens:
+                        self.filter_queue.put(token)
+                    
+                    # Update latest tokens list
+                    self.latest_tokens = matching_tokens
                 
                 # Sleep until next discovery
                 logger.info(f"Sleeping for {DISCOVERY_INTERVAL} seconds until next discovery")
