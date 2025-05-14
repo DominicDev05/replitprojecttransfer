@@ -172,7 +172,10 @@ class StreamingJupiterProcessor:
         await self.ensure_session()
         
         try:
-            async with self.session.get(JUPITER_API_URL) as response:
+            # Use a temporary file to avoid corrupted downloads
+            temp_file = f"{TOKEN_LIST_FILE}.temp"
+            
+            async with self.session.get(JUPITER_API_URL, timeout=60) as response:
                 if response.status != 200:
                     logger.error(f"Error fetching Jupiter token list: {response.status}")
                     self.failure_count += 1
@@ -180,13 +183,23 @@ class StreamingJupiterProcessor:
                         self._open_circuit_breaker()
                     return False
                 
-                # Parse token list
-                token_list = await response.json()
+                # Stream response to temporary file
+                with open(temp_file, "wb") as f:
+                    async for chunk in response.content.iter_chunked(8192):
+                        f.write(chunk)
+            
+            # Validate JSON before using it
+            try:
+                with open(temp_file, "r") as f:
+                    # Load and parse the JSON to verify it's valid
+                    token_list = json.load(f)
+                    
+                # If we're here, it's valid JSON, so rename the temp file
+                if os.path.exists(TOKEN_LIST_FILE):
+                    # Backup old file in case we need it
+                    os.rename(TOKEN_LIST_FILE, f"{TOKEN_LIST_FILE}.bak")
                 
-                # Save token list to file
-                with open(TOKEN_LIST_FILE, "w") as f:
-                    json.dump(token_list, f)
-                
+                os.rename(temp_file, TOKEN_LIST_FILE)
                 logger.info(f"Saved {len(token_list)} tokens to {TOKEN_LIST_FILE}")
                 self.last_token_list_update = current_time
                 
@@ -195,9 +208,25 @@ class StreamingJupiterProcessor:
                 
                 return True
                 
+            except json.JSONDecodeError as e:
+                logger.error(f"Downloaded Jupiter token list contains invalid JSON: {e}")
+                # Keep the corrupted file for debugging but with a different name
+                if os.path.exists(temp_file):
+                    os.rename(temp_file, f"{TOKEN_LIST_FILE}.corrupted")
+                self.failure_count += 1
+                if self.failure_count >= self.failure_threshold:
+                    self._open_circuit_breaker()
+                return False
+                
         except Exception as e:
             logger.error(f"Error fetching Jupiter token list: {e}")
             self.failure_count += 1
+            # Try to clean up temp file if it exists
+            if os.path.exists(f"{TOKEN_LIST_FILE}.temp"):
+                try:
+                    os.remove(f"{TOKEN_LIST_FILE}.temp")
+                except:
+                    pass
             if self.failure_count >= self.failure_threshold:
                 self._open_circuit_breaker()
             return False
