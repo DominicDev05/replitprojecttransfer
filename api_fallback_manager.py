@@ -456,13 +456,21 @@ class ApiFallbackManager:
         
         return result
     
-    async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None, 
+                           min_market_cap: float = 0, max_market_cap: float = float('inf'),
+                           min_liquidity: float = 0, max_liquidity: float = float('inf'),
+                           min_volume_24h: float = 0) -> List[Dict[str, Any]]:
         """
         Find new tokens with automatic failover between services.
         
         Args:
             max_age_hours: Maximum age of tokens to discover (in hours)
             keywords: Optional list of keywords to filter tokens
+            min_market_cap: Minimum market cap in USD
+            max_market_cap: Maximum market cap in USD
+            min_liquidity: Minimum liquidity in USD
+            max_liquidity: Maximum liquidity in USD
+            min_volume_24h: Minimum 24h volume in USD
             
         Returns:
             List of discovered token dictionaries
@@ -473,15 +481,31 @@ class ApiFallbackManager:
         from streaming_jupiter_processor import jupiter_processor
         from alt_data_sources import alt_sources
         
-        # Define functions for each service
-        async def get_from_birdeye(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
-            return await birdeye_client.find_new_tokens(max_age_hours=max_age_hours)
-        
+        # Define functions for each service - with prioritizing DexScreener for pre-filtering
         async def get_from_dexscreener(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
-            return await dex_discovery.find_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
+            # Use the enhanced method with criteria if available
+            try:
+                return await dex_discovery.find_new_tokens_with_criteria(
+                    max_age_hours=max_age_hours,
+                    min_market_cap=min_market_cap,
+                    max_market_cap=max_market_cap,
+                    min_liquidity=min_liquidity,
+                    max_liquidity=max_liquidity,
+                    min_volume_24h=min_volume_24h,
+                    keywords=keywords
+                )
+            except AttributeError:
+                # Fall back to regular method
+                return await dex_discovery.find_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
+                
+        # These services don't support pre-filtering, so we'll disable them
+        async def get_from_birdeye(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
+            # Skip BirdEye as it doesn't support proper pre-filtering
+            return []
         
         async def get_from_jupiter(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
-            return await jupiter_processor.get_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
+            # Skip Jupiter as it doesn't support proper pre-filtering
+            return []
         
         async def get_from_helius(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
             tokens = await alt_sources.get_tokens_from_helius()

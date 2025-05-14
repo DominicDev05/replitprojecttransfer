@@ -649,9 +649,15 @@ class UltimatePipeline:
                 await fallback_manager.ensure_session()
                 
                 # Use the fallback manager to find tokens with automatic failover
-                # and pass our criteria
+                # and pass our criteria properly unpacked
                 tokens = await fallback_manager.find_new_tokens(
-                    criteria=discovery_criteria
+                    max_age_hours=discovery_criteria["max_age_hours"],
+                    min_market_cap=discovery_criteria["min_market_cap"],
+                    max_market_cap=discovery_criteria["max_market_cap"],
+                    min_liquidity=discovery_criteria["min_liquidity"],
+                    max_liquidity=discovery_criteria["max_liquidity"],
+                    min_volume_24h=discovery_criteria["min_volume_24h"],
+                    keywords=discovery_criteria["keywords"]
                 )
                 
                 if tokens:
@@ -992,16 +998,19 @@ class UltimatePipeline:
                 self.token_registry.update_token_price(token_address, price)
                 return
             
-            # Fallback 3: Try Jupiter as an additional price source
+            # Fallback 3: Try using a different Jupiter method as additional price source
             try:
-                # Use Jupiter processor directly for price updates
-                price = await self.fixed_jupiter.get_token_price(token_address)
+                # Import fixed_jupiter_processor dynamically to avoid circular imports
+                from fixed_jupiter_processor import fixed_jupiter
+                
+                # Use an alternate Jupiter method for price updates
+                price = await fixed_jupiter.get_token_price(token_address)
                 if price and price > 0:
                     # Update token price
                     self.token_registry.update_token_price(token_address, price)
                     return
             except Exception as e:
-                logger.warning(f"Error using Jupiter for price update: {str(e)}")
+                logger.warning(f"Error using fixed Jupiter for price update: {str(e)}")
                 
             logger.warning(f"Could not get valid price for token {token_address} from any source")
         
