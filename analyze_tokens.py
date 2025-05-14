@@ -8,7 +8,7 @@ with open('data/token_registry.json', 'r') as f:
 
 # Calculate time thresholds
 now = datetime.now()
-hours_to_check = 8  # Increased to 8 hours to get more data
+hours_to_check = 2  # Exactly 2 hours
 time_ago = now - timedelta(hours=hours_to_check)
 time_ago_ts = time_ago.timestamp()
 
@@ -78,14 +78,79 @@ if tokens_past_2h:
 else:
     print("\nNo tokens discovered in the past 2 hours.")
 
-# Also show total statistics
-print("\nOverall Pipeline Statistics:")
-total_discovered = len(registry)
-total_filtered = sum(1 for t in registry.values() if any(h.get('action') == 'process' and h.get('process') == 'filter' and not h.get('result', '').startswith('rejected') for h in t.get('processing_history', [])))
-total_security = sum(1 for t in registry.values() if t.get('security_verification_result') and not t.get('security_verification_result', '').startswith('rejected'))
-total_social = sum(1 for t in registry.values() if t.get('social_verification_result') and not t.get('social_verification_result', '').startswith('rejected'))
+# Check recent log entries to determine API health
+print("\nAPI Health Status:")
+issues_detected = False
 
-print(f"Total tokens in registry: {total_discovered}")
-print(f"Total passed filtering: {total_filtered}")
-print(f"Total passed security verification: {total_security}")
-print(f"Total passed social verification: {total_social}")
+# Parse API status from workflow logs
+workflow_logs = {}
+birdeye_status = "unknown"
+dexscreener_status = "unknown"
+jupiter_status = "unknown"
+solscan_status = "unknown"
+helius_status = "unknown"
+
+# Check current live logs
+try:
+    with open('ultimate_pipeline.log', 'r') as f:
+        log_lines = f.readlines()
+        for line in log_lines[-100:]:
+            if "API health check:" in line:
+                if "birdeye API health check:" in line:
+                    birdeye_status = line.split("birdeye API health check:")[1].split("(")[0].strip()
+                elif "dexscreener API health check:" in line:
+                    dexscreener_status = line.split("dexscreener API health check:")[1].split("(")[0].strip()
+                elif "jupiter API health check:" in line:
+                    jupiter_status = line.split("jupiter API health check:")[1].split("(")[0].strip()
+                elif "solscan API health check:" in line:
+                    solscan_status = line.split("solscan API health check:")[1].split("(")[0].strip()
+                elif "helius API health check:" in line:
+                    helius_status = line.split("helius API health check:")[1].split("(")[0].strip()
+except:
+    pass
+
+# Also check the API health monitor logs
+try:
+    with open('api_health_monitor.log', 'r') as f:
+        log_lines = f.readlines()
+        for line in log_lines[-30:]:
+            if "BirdEye API health check:" in line:
+                birdeye_status = line.split("BirdEye API health check:")[1].split("(")[0].strip()
+            elif "DexScreener API health check:" in line:
+                dexscreener_status = line.split("DexScreener API health check:")[1].split("(")[0].strip()
+            elif "Jupiter API health check:" in line:
+                jupiter_status = line.split("Jupiter API health check:")[1].split("(")[0].strip()
+except:
+    pass
+
+# Check if there are issues with any API
+if birdeye_status not in ["healthy", "unknown"]:
+    issues_detected = True
+if dexscreener_status not in ["healthy", "unknown"]:
+    issues_detected = True
+if jupiter_status not in ["healthy", "unknown"]:
+    issues_detected = True
+if solscan_status not in ["healthy", "unknown"]:
+    issues_detected = True
+if helius_status not in ["healthy", "unknown"]:
+    issues_detected = True
+
+# Store the API statuses
+api_statuses = {
+    "BirdEye": birdeye_status,
+    "DexScreener": dexscreener_status, 
+    "Jupiter": jupiter_status,
+    "Solscan": solscan_status,
+    "Helius": helius_status
+}
+
+for api, status in api_statuses.items():
+    print(f"{api}: {status}")
+
+# Output just the numbers requested
+print("\nLast 2 hours stats:")
+print(f"Discovered: {len(tokens_past_2h)}")
+print(f"Passed filtering: {len(filtered_passed)}")
+print(f"Passed security: {len(security_passed)}")
+print(f"Passed social: {len(social_passed)}")
+print(f"Issues with APIs: {'Yes' if issues_detected else 'No'}")
