@@ -142,7 +142,11 @@ class OptimizedDexDiscovery:
         await self.ensure_session()
         
         # Discover tokens from Solana DEXes
-        solana_dexes = ["raydium", "orca", "jupiter", "aldrin", "serum", "pumpfun"]
+        solana_dexes = [
+            "raydium", "orca", "jupiter", "aldrin", "serum", "pumpfun", 
+            "meteora", "lifinity", "cykura", "crema", "openbook", "phoenix", 
+            "symmetric", "invariant", "mango", "drift", "zeta", "dexlab"
+        ]
         
         all_tokens = []
         for dex in solana_dexes:
@@ -217,8 +221,8 @@ class OptimizedDexDiscovery:
         cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
         cutoff_timestamp = int(cutoff_time.timestamp() * 1000)  # Convert to milliseconds
         
-        # API endpoint
-        endpoint = f"{DEXSCREENER_API_URL}/search?q={dex_name}%20solana"
+        # API endpoint with larger batch size (100 pairs instead of default 30)
+        endpoint = f"{DEXSCREENER_API_URL}/search?q={dex_name}%20solana&limit=100"
         
         try:
             # Fetch pairs from API
@@ -286,6 +290,11 @@ class OptimizedDexDiscovery:
                     price_usd = token_data.get("price", 0)
                     volume_usd = pair.get("volume", {}).get("h24", 0)
                     
+                    # Get 5-minute volume if available
+                    volume_5m = 0
+                    if "m5" in pair.get("volume", {}):
+                        volume_5m = pair.get("volume", {}).get("m5", 0)
+                    
                     # Calculate market cap if available
                     supply = token_data.get("totalSupply", 0)
                     market_cap = price_usd * supply if price_usd and supply else 0
@@ -298,6 +307,7 @@ class OptimizedDexDiscovery:
                         "price": price_usd,
                         "liquidity": liquidity_usd,
                         "volume_24h": volume_usd,
+                        "volume_5m": volume_5m,
                         "market_cap": market_cap,
                         "age_hours": age_hours,
                         "created_at": pair_created_at,
@@ -341,6 +351,15 @@ class OptimizedDexDiscovery:
             # Implement retry logic with exponential backoff
             for retry in range(self.max_retries + 1):
                 try:
+                    # Ensure we have an active session
+                    if self.session is None:
+                        await self.ensure_session()
+                    
+                    if self.session is None:
+                        logger.error("Failed to create session")
+                        return None
+                    
+                    # Make the request
                     async with self.session.get(url) as response:
                         # Handle rate limiting (429)
                         if response.status == 429:
@@ -380,96 +399,88 @@ class OptimizedDexDiscovery:
                             
                             # Parse response
                             return await response.json()
-                    
+                
                 except asyncio.TimeoutError:
-                    logger.warning(f"Timeout from DexScreener API (retry {retry+1}/{self.max_retries})")
+                    logger.error("Timeout in DexScreener API request")
                     if retry < self.max_retries:
                         delay = min(self.max_delay, self.base_delay * (2 ** retry))
-                        await asyncio.sleep(delay)
+                        jitter = random.uniform(0, 0.5)
+                        wait_time = delay + jitter
+                        logger.info(f"Retrying after {wait_time:.2f}s (retry {retry+1}/{self.max_retries})")
+                        await asyncio.sleep(wait_time)
                         continue
                     else:
                         self.failure_count += 1
                         if self.failure_count >= self.failure_threshold:
                             self._open_circuit_breaker()
                         return None
-                
                 except Exception as e:
                     logger.error(f"Error in DexScreener API request: {e}")
                     if retry < self.max_retries:
                         delay = min(self.max_delay, self.base_delay * (2 ** retry))
-                        await asyncio.sleep(delay)
+                        jitter = random.uniform(0, 0.5)
+                        wait_time = delay + jitter
+                        logger.info(f"Retrying after {wait_time:.2f}s (retry {retry+1}/{self.max_retries})")
+                        await asyncio.sleep(wait_time)
                         continue
                     else:
                         self.failure_count += 1
                         if self.failure_count >= self.failure_threshold:
                             self._open_circuit_breaker()
                         return None
-        
-        return None
+            
+            return None
     
-    def _open_circuit_breaker(self):
+    def filter_tokens_by_criteria(self, tokens: List[Dict[str, Any]], market_cap_range: Tuple[float, float] = None, min_volume_5m: float = None) -> List[Dict[str, Any]]:
+        """
+        Filter tokens by various criteria.
+        
+        Args:
+            tokens: List of token dictionaries
+            market_cap_range: Optional tuple of (min_market_cap, max_market_cap)
+            min_volume_5m: Optional minimum 5-minute volume
+            
+        Returns:
+            Filtered list of tokens
+        """
+        result = tokens.copy()
+        
+        # Filter by market cap
+        if market_cap_range is not None:
+            min_market_cap, max_market_cap = market_cap_range
+            
+            filtered_tokens = []
+            for token in result:
+                market_cap = token.get("market_cap", 0)
+                if market_cap >= min_market_cap and market_cap <= max_market_cap:
+                    filtered_tokens.append(token)
+            
+            logger.info(f"Filtered tokens by market cap: {len(result)} -> {len(filtered_tokens)}")
+            result = filtered_tokens
+        
+        # Filter by 5-minute volume
+        if min_volume_5m is not None:
+            filtered_tokens = []
+            for token in result:
+                volume_5m = token.get("volume_5m", 0)
+                if volume_5m >= min_volume_5m:
+                    filtered_tokens.append(token)
+            
+            logger.info(f"Filtered tokens by 5-minute volume: {len(result)} -> {len(filtered_tokens)}")
+            result = filtered_tokens
+        
+        logger.info(f"Found {len(result)} tokens meeting all criteria")
+        return result
+    
+    def _open_circuit_breaker(self) -> None:
         """Open the circuit breaker"""
         self.circuit_open = True
         self.circuit_open_time = time.time()
-        logger.warning(f"Circuit breaker opened for DexScreener API for {self.circuit_reset_timeout}s")
-    
-    async def find_new_tokens_with_criteria(self, 
-                                           max_age_hours: int = 48, 
-                                           min_market_cap: float = 50000, 
-                                           max_market_cap: float = 10000000,
-                                           min_liquidity: float = 0, 
-                                           max_liquidity: float = float('inf'),
-                                           min_volume_5m: float = 5000,
-                                           keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
-        """
-        Find new tokens on DEX platforms with specific filtering criteria applied BEFORE searching.
-        
-        Args:
-            max_age_hours: Maximum age of tokens to discover (in hours)
-            min_market_cap: Minimum market cap in USD
-            max_market_cap: Maximum market cap in USD
-            min_liquidity: Minimum liquidity in USD (default: 0 - not used)
-            max_liquidity: Maximum liquidity in USD (default: inf - not used)
-            min_volume_5m: Minimum 5-minute volume in USD
-            keywords: Optional list of keywords to filter tokens
-            
-        Returns:
-            List of discovered token dictionaries meeting ALL specified criteria
-        """
-        logger.info(f"Finding new tokens with criteria: max_age={max_age_hours}h, market_cap={min_market_cap}-{max_market_cap}, " +
-                   f"min_volume_5m={min_volume_5m}")
-        
-        # First discover all potential tokens using the standard method
-        all_tokens = await self.find_new_tokens(max_age_hours, keywords)
-        initial_count = len(all_tokens)
-        
-        # Apply market cap filtering
-        if min_market_cap > 0 or max_market_cap < float('inf'):
-            all_tokens = [t for t in all_tokens if 
-                         t.get("market_cap", 0) >= min_market_cap and 
-                         t.get("market_cap", 0) <= max_market_cap]
-            logger.info(f"Filtered tokens by market cap: {initial_count} -> {len(all_tokens)}")
-            initial_count = len(all_tokens)
-        
-        # Apply liquidity filtering
-        if min_liquidity > 0 or max_liquidity < float('inf'):
-            all_tokens = [t for t in all_tokens if 
-                         t.get("liquidity", 0) >= min_liquidity and 
-                         t.get("liquidity", 0) <= max_liquidity]
-            logger.info(f"Filtered tokens by liquidity: {initial_count} -> {len(all_tokens)}")
-            initial_count = len(all_tokens)
-        
-        # Apply volume filtering - use 5-minute volume instead of 24-hour volume
-        if min_volume_5m > 0:
-            all_tokens = [t for t in all_tokens if t.get("volume_5m", 0) >= min_volume_5m]
-            logger.info(f"Filtered tokens by 5-minute volume: {initial_count} -> {len(all_tokens)}")
-        
-        logger.info(f"Found {len(all_tokens)} tokens meeting all criteria")
-        return all_tokens
+        logger.warning("Circuit breaker opened for DexScreener API - backing off temporarily")
     
     def _is_common_token(self, address: str) -> bool:
         """
-        Check if a token address is a common token (like SOL, USDC, etc.).
+        Check if a token is a common token (like USDC, SOL, USDT, etc.).
         
         Args:
             address: Token address
@@ -478,47 +489,17 @@ class OptimizedDexDiscovery:
             True if it's a common token, False otherwise
         """
         common_tokens = {
-            "So11111111111111111111111111111111111111112",  # SOL
             "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+            "So11111111111111111111111111111111111111112",   # SOL Wrapped
             "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",  # USDT
-            "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",  # stSOL
-            "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",  # mSOL
             "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
-            "DUSTawucrTsGU8hcqRdHDCbuYhCPADMLM2VcCb8VnFnQ",  # DUST
             "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",  # SAMO
-            "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",  # FIDA
-            "SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",  # Shadow
-            "kinXdEcpDQeHPEuQnqmUgtYykqKGVFq6CeVX5iAHJq6",  # KIN
-            "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",  # RAY
-            "MangoCzJ36AjZyKwVj3VnYU4GTonjfVEnJmvvWaxLac"   # MNGO
+            "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",   # mSOL
+            "DUSTawucrTsGU8hcqRdHDCbuYhCPADMLM2VcCb8VnFnQ",  # DUST
+            "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",  # GMT
+            "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",  # JitoSOL
+            "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",   # ORCA
+            "RLYv2ubRMDLcGG2UyvPmnPmkfuQTsMbg4Jtygc7damnq",  # WIF
+            "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1"    # bSOL
         }
         return address in common_tokens
-
-# Test function
-async def test_discovery():
-    """Test the optimized DEX discovery"""
-    # Create discovery
-    discovery = OptimizedDexDiscovery()
-    
-    # Initialize session
-    await discovery.ensure_session()
-    
-    try:
-        # Find new tokens
-        tokens = await discovery.find_new_tokens(max_age_hours=24)
-        
-        # Print results
-        print(f"Found {len(tokens)} tokens")
-        for token in tokens[:5]:  # Print first 5 tokens
-            print(f"- {token['symbol']}: {token['address']}")
-            print(f"  Price: ${token['price']}")
-            print(f"  Liquidity: ${token['liquidity']}")
-            print(f"  Age: {token['age_hours']:.2f} hours")
-            print(f"  DEX: {token['dex']}")
-    
-    finally:
-        # Close session
-        await discovery.close()
-
-if __name__ == "__main__":
-    asyncio.run(test_discovery())
