@@ -417,22 +417,45 @@ class ApiFallbackManager:
             Token price or None if all services failed
         """
         # Import here to avoid circular imports
-        from birdeye_api_v2 import birdeye_client
-        from alt_data_sources import alt_sources
+        import birdeye_api_v2
+        import alt_data_sources
         
         # Define functions for each service
         async def get_from_birdeye(token_address: str) -> Optional[float]:
-            data = await birdeye_client.get_token_price(token_address)
-            if data and "value" in data:
-                return data["value"]
+            try:
+                if hasattr(birdeye_api_v2, 'birdeye_client'):
+                    birdeye_client = birdeye_api_v2.birdeye_client
+                    data = await birdeye_client.get_token_price(token_address)
+                    if data and "value" in data:
+                        return data["value"]
+                else:
+                    logger.warning("BirdEye client not available in birdeye_api_v2 module")
+            except Exception as e:
+                logger.error(f"Error getting price from BirdEye: {str(e)}")
             return None
         
         async def get_from_jupiter(token_address: str) -> Optional[float]:
-            return await alt_sources.get_token_price(token_address)
+            try:
+                if hasattr(alt_data_sources, 'alt_sources'):
+                    alt_sources_instance = alt_data_sources.alt_sources
+                    if hasattr(alt_sources_instance, 'get_token_price'):
+                        return await alt_sources_instance.get_token_price(token_address)
+                    else:
+                        logger.warning("get_token_price not available in alt_sources")
+                else:
+                    logger.warning("alt_sources not available in alt_data_sources module")
+            except Exception as e:
+                logger.error(f"Error getting price from Jupiter: {str(e)}")
+            return None
         
         async def get_from_dexscreener(token_address: str) -> Optional[float]:
-            # Implementation would go here
-            raise NotImplementedError("DexScreener price fetching not implemented yet")
+            try:
+                # Implementation would go here - this is a placeholder
+                logger.info("DexScreener price fetching not fully implemented yet")
+                return None
+            except Exception as e:
+                logger.error(f"Error getting price from DexScreener: {str(e)}")
+                return None
         
         # Create function map
         function_map = {
@@ -486,38 +509,62 @@ class ApiFallbackManager:
         async def get_from_dexscreener(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
             # Use the enhanced method with criteria if available
             try:
-                return await dex_discovery.find_new_tokens_with_criteria(
-                    max_age_hours=max_age_hours,
-                    min_market_cap=min_market_cap,
-                    max_market_cap=max_market_cap,
-                    min_liquidity=min_liquidity,
-                    max_liquidity=max_liquidity,
-                    min_volume_24h=min_volume_24h,
-                    keywords=keywords
-                )
-            except AttributeError:
-                # Fall back to regular method
-                return await dex_discovery.find_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
+                # Access the dex_discovery instance from the module
+                dex_discovery_instance = getattr(optimized_dex_discovery, 'dex_discovery', None)
+                if dex_discovery_instance and hasattr(dex_discovery_instance, 'find_new_tokens_with_criteria'):
+                    # Call the method with all criteria parameters
+                    return await dex_discovery_instance.find_new_tokens_with_criteria(
+                        max_age_hours=max_age_hours,
+                        min_market_cap=min_market_cap,
+                        max_market_cap=max_market_cap,
+                        min_liquidity=min_liquidity,
+                        max_liquidity=max_liquidity,
+                        min_volume_24h=min_volume_24h,
+                        keywords=keywords
+                    )
+                elif dex_discovery_instance:
+                    # Fall back to regular method
+                    return await dex_discovery_instance.find_new_tokens(max_age_hours=max_age_hours, keywords=keywords)
+                else:
+                    logger.warning("DexScreener instance not available")
+                    return []
+            except Exception as e:
+                logger.error(f"Error using DexScreener: {str(e)}")
+                return []
                 
-        # These services don't support pre-filtering, so we'll disable them
+        # These services don't support pre-filtering, so we'll disable them for token discovery
         async def get_from_birdeye(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
             # Skip BirdEye as it doesn't support proper pre-filtering
+            logger.info("BirdEye API disabled for token discovery as it doesn't support proper pre-filtering")
             return []
         
         async def get_from_jupiter(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
             # Skip Jupiter as it doesn't support proper pre-filtering
+            logger.info("Jupiter API disabled for token discovery as it doesn't support proper pre-filtering")
             return []
         
         async def get_from_helius(max_age_hours: int, keywords: Optional[List[str]]) -> List[Dict[str, Any]]:
-            tokens = await alt_sources.get_tokens_from_helius()
-            if keywords:
-                # Filter by keywords (case-insensitive partial match)
-                lower_keywords = [k.lower() for k in keywords]
-                return [
-                    t for t in tokens
-                    if any(kw in t.get("name", "").lower() or kw in t.get("symbol", "").lower() for kw in lower_keywords)
-                ]
-            return tokens
+            try:
+                # Access the alt_sources object from the imported module
+                alt_sources_instance = getattr(alt_data_sources, 'alt_sources', None)
+                if alt_sources_instance and hasattr(alt_sources_instance, 'get_tokens_from_helius'):
+                    # Get tokens from Helius
+                    tokens = await alt_sources_instance.get_tokens_from_helius()
+                    
+                    if keywords:
+                        # Filter by keywords (case-insensitive partial match)
+                        lower_keywords = [k.lower() for k in keywords]
+                        return [
+                            t for t in tokens
+                            if any(kw in t.get("name", "").lower() or kw in t.get("symbol", "").lower() for kw in lower_keywords)
+                        ]
+                    return tokens
+                else:
+                    logger.warning("Helius API not available through alt_sources module")
+                    return []
+            except Exception as e:
+                logger.error(f"Error using Helius API: {str(e)}")
+                return []
         
         # Create function map
         function_map = {
