@@ -218,6 +218,10 @@ class TokenPipeline:
         Get trending keywords from various sources.
         Currently uses a predefined list, but can be extended.
         
+        ### LOCKED: DO NOT MODIFY WITHOUT AUTHORIZATION ###
+        This method is part of the locked discovery stage and requires a password
+        to modify. See DISCOVERY_STAGE_LOCKED.md for details.
+        
         Returns:
             List of trending keywords
         """
@@ -238,6 +242,10 @@ class TokenPipeline:
         - Age filter: <48 hours
         - 5-minute volume filter: 10,000+
         - Market cap filter: $50K-$10M
+        
+        ### LOCKED: DO NOT MODIFY WITHOUT AUTHORIZATION ###
+        This method is part of the locked discovery stage and requires a password
+        to modify. See DISCOVERY_STAGE_LOCKED.md for details.
         
         Args:
             query: Search query
@@ -438,7 +446,12 @@ class TokenPipeline:
             self.rejected_tokens[addr] = token
     
     def discovery_worker(self):
-        """Worker thread for token discovery"""
+        """Worker thread for token discovery
+        
+        ### LOCKED: DO NOT MODIFY WITHOUT AUTHORIZATION ###
+        This method is part of the locked discovery stage and requires a password
+        to modify. See DISCOVERY_STAGE_LOCKED.md for details.
+        """
         logger.info("Starting discovery worker")
         
         while self.running:
