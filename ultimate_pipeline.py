@@ -198,6 +198,10 @@ class UltimatePipeline:
         if self.fixed_jupiter_processor:
             await self.fixed_jupiter_processor.ensure_session()
         
+        # Initialize trending token discovery
+        if self.trending_discovery:
+            await self.trending_discovery.ensure_session()
+            
         await self.security_verifier.ensure_session()
         await self.social_verifier.ensure_session()
         
@@ -236,6 +240,9 @@ class UltimatePipeline:
         if self.social_verifier:
             await self.social_verifier.close()
         
+        if self.trending_discovery:
+            await self.trending_discovery.close()
+            
         if self.signal_dispatcher:
             await self.signal_dispatcher.close()
         
@@ -613,11 +620,47 @@ class UltimatePipeline:
                 await asyncio.sleep(30)  # Wait longer on error
     
     async def discover_tokens(self):
-        """Discover new tokens from various sources"""
+        """
+        Discover new tokens using the 4-step process:
+        1. Check trending tokens
+        2. Generate keywords based on trending tokens
+        3. Apply filters (Age < 48h, 5min volume > 10,000, Market cap 50k-10M)
+        4. Search using filtered keywords
+        """
         discovered_tokens = []
         
         try:
-            # Get active keywords from keyword generator
+            logger.info("Starting the 4-step token discovery process...")
+            
+            # Step 1: Check trending tokens
+            logger.info("Step 1: Fetching trending tokens...")
+            trending_tokens = []
+            try:
+                if self.trending_discovery:
+                    # Force refresh to get the latest trending tokens
+                    trending_tokens = await self.trending_discovery.get_trending_tokens(force_refresh=True)
+                    logger.info(f"Found {len(trending_tokens)} trending tokens")
+                    
+                    # Display some sample trending tokens
+                    for i, token in enumerate(trending_tokens[:5]):
+                        logger.info(f"Trending token {i+1}: {token.get('name', 'Unknown')} ({token.get('symbol', 'Unknown')})")
+            except Exception as e:
+                logger.error(f"Error fetching trending tokens: {e}")
+                logger.error(traceback.format_exc())
+            
+            # Step 2: Generate keywords based on trending tokens
+            logger.info("Step 2: Generating keywords from trending tokens...")
+            trending_keywords = []
+            if self.trending_discovery:
+                trending_keywords = self.trending_discovery.get_trending_keywords()
+                logger.info(f"Extracted {len(trending_keywords)} keywords from trending tokens")
+                
+                # Add trending keywords to our keyword generator
+                for keyword in trending_keywords:
+                    if keyword and len(keyword) >= 3:
+                        self.keyword_generator.add_keyword(keyword)
+            
+            # Get active keywords (now includes trending token keywords)
             keywords = self.keyword_generator.get_active_keywords()
             
             # If no keywords are available, generate some
@@ -631,6 +674,9 @@ class UltimatePipeline:
             
             logger.info(f"Using {len(keywords)} active keywords for discovery")
             
+            # Step 3: Apply filtering criteria
+            logger.info("Step 3: Applying filtering criteria to keywords...")
+            
             # Define our token discovery criteria
             discovery_criteria = {
                 "min_market_cap": 50000,        # $50K minimum market cap
@@ -643,6 +689,9 @@ class UltimatePipeline:
             }
             
             logger.info(f"Applying discovery criteria: {discovery_criteria}")
+            
+            # Step 4: Perform the search with filtered keywords
+            logger.info("Step 4: Searching for tokens using filtered keywords...")
             
             # ----------- APPROACH 1: Use API Fallback Adapter -------------
             try:
