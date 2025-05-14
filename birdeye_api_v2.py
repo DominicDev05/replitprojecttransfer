@@ -1145,17 +1145,36 @@ class BirdEyeClientV2:
         logger.info(f"Found {len(recent_tokens)} recent tokens")
         return recent_tokens
     
-    async def find_new_tokens(self, max_age_hours: int = 48) -> List[Dict[str, Any]]:
+    async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens using BirdEye API.
         
         Args:
             max_age_hours: Maximum age of tokens to discover (in hours)
+            keywords: Optional list of keywords to filter tokens by name or symbol
             
         Returns:
             List of discovered token dictionaries
         """
-        return await self.get_recent_tokens(max_age_hours)
+        tokens = await self.get_recent_tokens(max_age_hours)
+        
+        # Filter by keywords if specified
+        if keywords and tokens:
+            logger.info(f"Filtering BirdEye tokens by {len(keywords)} keywords")
+            filtered_tokens = []
+            lower_keywords = [k.lower() for k in keywords]
+            
+            for token in tokens:
+                token_name = token.get("name", "").lower()
+                token_symbol = token.get("symbol", "").lower()
+                
+                if any(kw in token_name or kw in token_symbol for kw in lower_keywords):
+                    filtered_tokens.append(token)
+            
+            logger.info(f"Filtered BirdEye tokens from {len(tokens)} to {len(filtered_tokens)} using keywords")
+            return filtered_tokens
+            
+        return tokens
 
 # Test function
 async def test_client():
