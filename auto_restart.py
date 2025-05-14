@@ -44,7 +44,7 @@ MAX_APP_AGE = 24 * 3600  # max application uptime before restart (24 hours) - ex
 RESTART_FLAG_FILE = "need_restart.flag"
 APP_START_TIME_FILE = "app_start_time.txt"
 # Use a list of possible process names to be more robust
-PIPELINE_PROCESS_NAMES = ["start_perfect_pipeline.py", "improved_token_pipeline.py", "continuous_pipeline.py", "run_discovery_pipeline.py", "token_pipeline.py"]
+PIPELINE_PROCESS_NAMES = ["start_ultimate_pipeline.py", "start_perfect_pipeline.py", "improved_token_pipeline.py", "continuous_pipeline.py", "run_discovery_pipeline.py", "token_pipeline.py"]
 API_WATCHDOG_PROCESS_NAME = "api_watchdog.py"
 BOT_PROCESS_NAME = "bot_listener.py"
 
@@ -217,15 +217,23 @@ def check_app_health():
         # Try to restart the pipeline immediately
         try:
             logger.info("Starting pipeline process...")
-            # First try improved_token_pipeline.py
-            if os.path.exists("improved_token_pipeline.py"):
+            # First try start_ultimate_pipeline.py (our current pipeline)
+            if os.path.exists("start_ultimate_pipeline.py"):
+                subprocess.Popen(
+                    ["python", "start_ultimate_pipeline.py"],
+                    stdout=open("pipeline_restart.log", "a"),
+                    stderr=subprocess.STDOUT
+                )
+                logger.info("Pipeline restarted (start_ultimate_pipeline.py)")
+            # Then try improved_token_pipeline.py
+            elif os.path.exists("improved_token_pipeline.py"):
                 subprocess.Popen(
                     ["python", "improved_token_pipeline.py"],
                     stdout=open("pipeline_restart.log", "a"),
                     stderr=subprocess.STDOUT
                 )
                 logger.info("Pipeline restarted (improved_token_pipeline.py)")
-            # Fall back to continuous_pipeline.py if the first option doesn't exist
+            # Fall back to continuous_pipeline.py if the other options don't exist
             elif os.path.exists("continuous_pipeline.py"):
                 subprocess.Popen(
                     ["python", "continuous_pipeline.py"],

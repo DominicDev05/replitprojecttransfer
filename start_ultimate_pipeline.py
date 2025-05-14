@@ -49,14 +49,14 @@ class PipelineRunner:
         
         # Start pipeline tasks
         tasks = [
-            loop.create_task(self.pipeline.run_token_discovery()),
-            loop.create_task(self.pipeline.run_new_token_processing()),
-            loop.create_task(self.pipeline.run_security_verification()),
-            loop.create_task(self.pipeline.run_social_verification()),
-            loop.create_task(self.pipeline.run_signal_generation()),
-            loop.create_task(self.pipeline.run_price_updates()),
-            loop.create_task(self.pipeline.run_signal_dispatch()),
-            loop.create_task(self.pipeline.run_dynamic_keyword_generator())
+            loop.create_task(self.pipeline.discovery_task()),
+            loop.create_task(self.pipeline.process_new_tokens_task()),
+            loop.create_task(self.pipeline.security_verification_task()),
+            loop.create_task(self.pipeline.social_verification_task()),
+            loop.create_task(self.pipeline.signal_generation_task()),
+            loop.create_task(self.pipeline.price_update_task()),
+            loop.create_task(self.pipeline.dispatch_signals_task()),
+            loop.create_task(self.pipeline.keyword_generator_task())
         ]
         
         # Save the PID
