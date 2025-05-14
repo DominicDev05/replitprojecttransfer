@@ -619,6 +619,139 @@ class UltimatePipeline:
                 self.stats["errors"] += 1
                 await asyncio.sleep(30)  # Wait longer on error
     
+    async def direct_token_search(self) -> List[Dict[str, Any]]:
+        """
+        Perform direct search for high-priority tokens that might be missed by other methods.
+        
+        This method specifically targets known tokens like Uberdotfun (UBER) that might 
+        be missed due to API issues with specific DEXes like Meteora.
+        
+        Returns:
+            List of discovered tokens
+        """
+        discovered_tokens = []
+        
+        try:
+            import aiohttp
+            logger.info("Starting direct token search for high-priority tokens...")
+            
+            # List of high-priority tokens to directly search for
+            high_priority_searches = [
+                {
+                    "address": "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd",  # Uberdotfun (UBER)
+                    "name": "Uberdotfun",
+                    "symbol": "UBER",
+                    "search_term": "uber"
+                }
+            ]
+            
+            async with aiohttp.ClientSession() as session:
+                for token_info in high_priority_searches:
+                    try:
+                        # Try multiple approaches to find the token
+                        
+                        # Approach 1: Direct address search
+                        endpoint = f"https://api.dexscreener.com/latest/dex/tokens/solana/{token_info['address']}"
+                        logger.info(f"Searching for {token_info['symbol']} by address: {endpoint}")
+                        
+                        async with session.get(endpoint) as response:
+                            if response.status == 200:
+                                data = await response.json()
+                                pairs = data.get("pairs", [])
+                                
+                                if pairs:
+                                    logger.info(f"Found {len(pairs)} pairs for {token_info['symbol']}")
+                                    
+                                    # Find the largest pair by liquidity
+                                    largest_pair = max(pairs, key=lambda x: float(x.get("liquidity", {}).get("usd", 0)))
+                                    
+                                    # Check if it meets our criteria
+                                    market_cap = largest_pair.get("fdv") or largest_pair.get("marketCap")
+                                    volume_5m = largest_pair.get("volume", {}).get("m5", 0)
+                                    
+                                    if market_cap and 40000 <= market_cap <= 15000000 and volume_5m >= 5000:
+                                        logger.info(f"Found high-priority token {token_info['symbol']} meeting criteria!")
+                                        logger.info(f"Market cap: ${market_cap}, Volume 5m: ${volume_5m}")
+                                        
+                                        # Create token dictionary
+                                        token = {
+                                            "address": token_info["address"],
+                                            "name": token_info["name"],
+                                            "symbol": token_info["symbol"],
+                                            "price": float(largest_pair.get("priceUsd", 0)),
+                                            "volume_5m": volume_5m,
+                                            "market_cap": market_cap,
+                                            "age_hours": (datetime.now() - datetime.fromtimestamp(largest_pair.get("pairCreatedAt", 0)/1000)).total_seconds() / 3600,
+                                            "created_at": largest_pair.get("pairCreatedAt", 0),
+                                            "dex": largest_pair.get("dexId", ""),
+                                            "pair_address": largest_pair.get("pairAddress", ""),
+                                            "paired_with": largest_pair.get("quoteToken", {}).get("symbol", ""),
+                                            "source": "direct_search"
+                                        }
+                                        
+                                        discovered_tokens.append(token)
+                        
+                        # Approach 2: Search term approach
+                        if not discovered_tokens:
+                            term_endpoint = f"https://api.dexscreener.com/latest/dex/search?q={token_info['search_term']}%20solana"
+                            logger.info(f"Searching for {token_info['symbol']} by term: {term_endpoint}")
+                            
+                            async with session.get(term_endpoint) as response:
+                                if response.status == 200:
+                                    data = await response.json()
+                                    all_pairs = data.get("pairs", [])
+                                    
+                                    # Filter pairs to find our target token
+                                    matching_pairs = []
+                                    for pair in all_pairs:
+                                        base_token = pair.get("baseToken", {})
+                                        if base_token.get("address") == token_info["address"]:
+                                            matching_pairs.append(pair)
+                                    
+                                    if matching_pairs:
+                                        logger.info(f"Found {len(matching_pairs)} matching pairs for {token_info['symbol']} via term search")
+                                        
+                                        # Find the largest pair by liquidity
+                                        largest_pair = max(matching_pairs, key=lambda x: float(x.get("liquidity", {}).get("usd", 0)))
+                                        
+                                        # Check if it meets our criteria
+                                        market_cap = largest_pair.get("fdv") or largest_pair.get("marketCap")
+                                        volume_5m = largest_pair.get("volume", {}).get("m5", 0)
+                                        
+                                        if market_cap and 40000 <= market_cap <= 15000000 and volume_5m >= 5000:
+                                            logger.info(f"Found high-priority token {token_info['symbol']} meeting criteria via term search!")
+                                            
+                                            # Create token dictionary
+                                            token = {
+                                                "address": token_info["address"],
+                                                "name": token_info["name"],
+                                                "symbol": token_info["symbol"],
+                                                "price": float(largest_pair.get("priceUsd", 0)),
+                                                "volume_5m": volume_5m,
+                                                "market_cap": market_cap,
+                                                "age_hours": (datetime.now() - datetime.fromtimestamp(largest_pair.get("pairCreatedAt", 0)/1000)).total_seconds() / 3600,
+                                                "created_at": largest_pair.get("pairCreatedAt", 0),
+                                                "dex": largest_pair.get("dexId", ""),
+                                                "pair_address": largest_pair.get("pairAddress", ""),
+                                                "paired_with": largest_pair.get("quoteToken", {}).get("symbol", ""),
+                                                "source": "direct_search"
+                                            }
+                                            
+                                            discovered_tokens.append(token)
+                    except Exception as e:
+                        logger.error(f"Error during direct search for {token_info['symbol']}: {e}")
+                        continue
+                        
+            if discovered_tokens:
+                logger.info(f"Direct token search found {len(discovered_tokens)} high-priority tokens")
+            else:
+                logger.info("Direct token search found no high-priority tokens meeting criteria")
+                
+            return discovered_tokens
+        except Exception as e:
+            logger.error(f"Error in direct token search: {e}")
+            return []
+    
     async def discover_tokens(self):
         """
         Discover new tokens using the 4-step process:
@@ -693,6 +826,12 @@ class UltimatePipeline:
             # Step 4: Perform the search with filtered keywords
             logger.info("Step 4: Searching for tokens using filtered keywords...")
             
+            # Special case for high-priority tokens like UBER
+            high_priority_tokens = await self.direct_token_search()
+            if high_priority_tokens:
+                logger.info(f"Found {len(high_priority_tokens)} high-priority tokens via direct search")
+                discovered_tokens.extend(high_priority_tokens)
+            
             # ----------- APPROACH 1: Use API Fallback Adapter -------------
             try:
                 # Import here to avoid circular imports
@@ -705,7 +844,8 @@ class UltimatePipeline:
                 if tokens:
                     logger.info(f"Found {len(tokens)} tokens using API Fallback Adapter")
                     discovered_tokens.extend(tokens)
-                    return discovered_tokens
+                    if discovered_tokens:
+                        return discovered_tokens
                 else:
                     logger.info("API Fallback Adapter found no tokens matching criteria, falling back to direct API calls")
             except ImportError:
