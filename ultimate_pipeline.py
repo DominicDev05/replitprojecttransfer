@@ -38,6 +38,7 @@ from signal_generator import SignalGenerator
 from signal_dispatcher import SignalDispatcher
 from api_cache import ApiHealthMonitor
 from dynamic_keyword_generator import DynamicKeywordGenerator
+from trending_token_discovery import TrendingTokenDiscovery
 
 # Configure logging
 logging.basicConfig(
@@ -124,6 +125,7 @@ class UltimatePipeline:
         self.signal_generator = None
         self.signal_dispatcher = None
         self.api_health_monitor = None
+        self.trending_discovery = TrendingTokenDiscovery()
         self.keyword_generator = DynamicKeywordGenerator()
         
         # Pipeline statistics
@@ -635,7 +637,7 @@ class UltimatePipeline:
                 "max_market_cap": 10000000,     # $10M maximum market cap
                 "min_liquidity": 0,             # Liquidity filter disabled
                 "max_liquidity": float('inf'),  # Liquidity filter disabled
-                "min_volume_5m": 5000,          # $5K minimum 5-minute volume
+                "min_volume_5m": 10000,         # $10K minimum 5-minute volume (increased from 5K)
                 "max_age_hours": self.max_token_age_hours,  # 48 hours maximum age
                 "keywords": keywords            # List of keywords for filtering
             }
