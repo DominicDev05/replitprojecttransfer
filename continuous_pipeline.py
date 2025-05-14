@@ -151,7 +151,11 @@ class TokenPipeline:
             stats_file = os.path.join(DATA_DIR, "pipeline_stats.json")
             if os.path.exists(stats_file):
                 with open(stats_file, "r") as f:
-                    self.stats = json.load(f)
+                    loaded_stats = json.load(f)
+                    # Ensure we have all required keys
+                    for key in self.stats:
+                        if key in loaded_stats:
+                            self.stats[key] = loaded_stats[key]
                     logger.info(f"Loaded stats, last discovery: {self.stats.get('last_discovery')}")
         
         except Exception as e:
