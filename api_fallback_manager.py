@@ -423,11 +423,17 @@ class ApiFallbackManager:
         # Define functions for each service
         async def get_from_birdeye(token_address: str) -> Optional[float]:
             try:
+                logger.info(f"Attempting to use BirdEye API for price of {token_address}")
                 if hasattr(birdeye_api_v2, 'birdeye_client'):
                     birdeye_client = birdeye_api_v2.birdeye_client
+                    logger.info(f"BirdEye client found, making API call for {token_address}")
                     data = await birdeye_client.get_token_price(token_address)
+                    logger.info(f"BirdEye API returned data: {data}")
                     if data and "value" in data:
+                        logger.info(f"Successfully retrieved price {data['value']} from BirdEye")
                         return data["value"]
+                    else:
+                        logger.warning(f"BirdEye API response does not contain 'value' field: {data}")
                 else:
                     logger.warning("BirdEye client not available in birdeye_api_v2 module")
             except Exception as e:

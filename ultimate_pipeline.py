@@ -960,9 +960,12 @@ class UltimatePipeline:
             try:
                 from api_fallback_adapter import fallback_adapter
                 
+                logger.info(f"Attempting to get price for {token_address} using fallback adapter")
                 price = await fallback_adapter.get_token_price(token_address)
+                logger.info(f"Fallback adapter returned price: {price} for {token_address}")
                 if price is not None and price > 0:
                     # Update token price from fallback adapter
+                    logger.info(f"Updating price for token {token_address} to {price} via fallback adapter")
                     self.token_registry.update_token_price(token_address, price)
                     return
                 else:
