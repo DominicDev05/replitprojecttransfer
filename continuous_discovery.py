@@ -14,6 +14,7 @@ import asyncio
 import logging
 import random
 import traceback
+import subprocess
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Set
 
@@ -340,37 +341,67 @@ class ContinuousDiscovery:
         
         try:
             while self.running:
-                # Check if it's time to run discovery
-                current_time = time.time()
-                if current_time - self.last_discovery_time >= DISCOVERY_INTERVAL:
-                    logger.info("Running token discovery")
-                    new_tokens = await self.discover_tokens()
-                    logger.info(f"Discovery complete, found {len(new_tokens)} new tokens")
+                try:
+                    # Check if it's time to run discovery
+                    current_time = time.time()
+                    if current_time - self.last_discovery_time >= DISCOVERY_INTERVAL:
+                        logger.info("Running token discovery")
+                        new_tokens = await self.discover_tokens()
+                        logger.info(f"Discovery complete, found {len(new_tokens)} new tokens")
+                        
+                        # Write latest tokens to a separate file for easy access
+                        if new_tokens:
+                            try:
+                                data = {
+                                    "tokens": new_tokens,
+                                    "count": len(new_tokens),
+                                    "timestamp": time.time()
+                                }
+                                with open(os.path.join(DATA_DIR, "latest_tokens.json"), "w") as f:
+                                    json.dump(data, f, indent=2)
+                                logger.info(f"Saved {len(new_tokens)} latest tokens")
+                            except Exception as e:
+                                logger.error(f"Error saving latest tokens: {e}")
+                        
+                        # Log heartbeat to show we're still running
+                        with open("discovery_heartbeat.txt", "w") as f:
+                            f.write(datetime.now().isoformat())
                     
-                    # Write latest tokens to a separate file for easy access
-                    if new_tokens:
-                        try:
-                            data = {
-                                "tokens": new_tokens,
-                                "count": len(new_tokens),
-                                "timestamp": time.time()
-                            }
-                            with open(os.path.join(DATA_DIR, "latest_tokens.json"), "w") as f:
-                                json.dump(data, f, indent=2)
-                            logger.info(f"Saved {len(new_tokens)} latest tokens")
-                        except Exception as e:
-                            logger.error(f"Error saving latest tokens: {e}")
-                
-                # Sleep for a bit
-                await asyncio.sleep(60)
+                    # Log activity every minute to show we're alive
+                    if int(current_time) % 60 == 0:
+                        logger.info("Discovery process heartbeat")
+                    
+                    # Sleep for a bit with periodic checks
+                    for _ in range(6):  # 6 checks x 10 seconds = 60 seconds
+                        if not self.running:
+                            break
+                        await asyncio.sleep(10)
+                        
+                except Exception as e:
+                    logger.error(f"Error in discovery loop: {e}")
+                    logger.error(traceback.format_exc())
+                    # Don't exit the main loop, just wait and try again
+                    await asyncio.sleep(60)
         
         except asyncio.CancelledError:
             logger.info("Discovery process cancelled")
             self.running = False
         except Exception as e:
-            logger.error(f"Error in discovery process: {e}")
+            logger.error(f"Fatal error in discovery process: {e}")
             logger.error(traceback.format_exc())
             self.running = False
+            
+            # Try to restart ourselves by executing the same script
+            try:
+                logger.info("Attempting to restart discovery process")
+                cmd = [sys.executable, os.path.abspath(__file__)]
+                subprocess.Popen(
+                    cmd,
+                    stdout=open("discovery_restart.log", "w"),
+                    stderr=subprocess.STDOUT,
+                )
+            except Exception as restart_error:
+                logger.error(f"Failed to restart: {restart_error}")
 
 async def main():
     """Main entry point."""

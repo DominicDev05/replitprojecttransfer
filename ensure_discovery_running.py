@@ -26,13 +26,33 @@ logger = logging.getLogger("discovery_monitor")
 def is_discovery_active():
     """Check if discovery process is running"""
     try:
-        # Check if continuous_discovery.py is running
+        # First check with pgrep
         result = subprocess.run(
             ["pgrep", "-f", "continuous_discovery.py"],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE
         )
-        return result.returncode == 0
+        if result.returncode == 0:
+            return True
+            
+        # Fall back to checking the heartbeat file
+        heartbeat_file = "discovery_heartbeat.txt"
+        if os.path.exists(heartbeat_file):
+            # Check if heartbeat is recent (within last 5 minutes)
+            mod_time = os.path.getmtime(heartbeat_file)
+            if time.time() - mod_time < 300:  # 5 minutes
+                logger.info("Discovery active based on recent heartbeat file")
+                return True
+                
+        # Also check if new tokens are being discovered
+        tokens_file = os.path.join("data", "discovered_tokens.json")
+        if os.path.exists(tokens_file):
+            mod_time = os.path.getmtime(tokens_file)
+            if time.time() - mod_time < 900:  # 15 minutes
+                logger.info("Discovery active based on recent token updates")
+                return True
+                
+        return False
     except Exception as e:
         logger.error(f"Error checking discovery status: {e}")
         return False
