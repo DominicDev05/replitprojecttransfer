@@ -1,556 +1,581 @@
+#!/usr/bin/env python3
 """
-Enhanced Token Discovery
+Enhanced Token Discovery System
 
-This module provides enhanced token discovery capabilities by integrating multiple data sources
-and using trending keyword-based search to find quality tokens.
+This module provides a solution for the inefficient Jupiter filtering
+by integrating DexScreener filters for age, market cap, and liquidity.
+
+Key features:
+1. Multi-source token discovery (Jupiter + DexScreener)
+2. Efficient filtering by age, market cap, and liquidity
+3. Smart token scoring and prioritization
+4. Progressive loading to avoid processing all tokens at once
 """
 
 import os
-import json
 import time
-import logging
+import json
 import asyncio
-import aiohttp
-from datetime import datetime, timezone, timedelta
-from typing import List, Dict, Any, Set, Optional, Tuple
-
-# Import other modules
-from dexscreener_discovery import DexScreenerDiscovery
-from birdeye_api import BirdEyeAPI
-from alt_data_sources import AlternativeDataSources
-from dynamic_search_terms import DynamicSearchTerms
-from api_cache import ApiCache, ApiHealthMonitor
+import logging
+import random
+from datetime import datetime, timedelta
+from typing import Dict, List, Any, Optional, Set, Tuple
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("enhanced_discovery.log"),
-        logging.StreamHandler()
-    ]
+    filename="enhanced_discovery.log",
+    filemode="a"
 )
 logger = logging.getLogger("enhanced_discovery")
 
 # Constants
-CACHE_DIR = "token_cache"
-DISCOVERY_CACHE_FILE = os.path.join(CACHE_DIR, "discovered_tokens.json")
-os.makedirs(CACHE_DIR, exist_ok=True)
+MEMECOIN_KEYWORDS = [
+    "pepe", "doge", "shib", "cat", "dog", "moon", "ai", "elon", "based", 
+    "meme", "wojak", "chad", "inu", "coin", "sol", "solana", "trump", "biden",
+    "floki", "shiba", "crypto", "kitty", "pussy", "booba", "boob", "ass", "butt"
+]
+
+# Age constants (in hours)
+MAX_AGE = 48  # Maximum age for tokens
+AGE_VERY_NEW = 6  # Very new tokens (< 6 hours)
+AGE_NEW = 12  # New tokens (< 12 hours)
+AGE_RECENT = 24  # Recent tokens (< 24 hours)
+
+# Market cap constants (in USD)
+MIN_MARKET_CAP = 10000  # Minimum market cap ($10K)
+MAX_MARKET_CAP = 10000000  # Maximum market cap ($10M)
+TARGET_MARKET_CAP = 100000  # Target market cap ($100K)
+
+# Liquidity constants (in USD)
+MIN_LIQUIDITY = 5000  # Minimum liquidity ($5K)
+TARGET_LIQUIDITY = 20000  # Target liquidity ($20K)
+
+# Asset directory
+DATA_DIR = "data"
+os.makedirs(DATA_DIR, exist_ok=True)
 
 class EnhancedTokenDiscovery:
     """
-    Enhanced token discovery that combines multiple data sources and uses
-    trending keyword-based search to find quality tokens.
+    Enhanced token discovery system that integrates Jupiter with DexScreener
+    for more efficient filtering by age, market cap, and liquidity.
     """
+    
     def __init__(self):
         """Initialize the enhanced token discovery system"""
-        logger.info("Initializing enhanced token discovery system")
+        # Output files
+        self.tokens_file = os.path.join(DATA_DIR, "memecoin_candidates.json")
+        self.stats_file = os.path.join(DATA_DIR, "discovery_stats.json")
         
-        # Initialize data sources
-        self.dexscreener = DexScreenerDiscovery()
-        self.birdeye = BirdEyeAPI()
-        self.alt_sources = AlternativeDataSources()
-        self.dynamic_terms = DynamicSearchTerms()
+        # Cache for discovered tokens
+        self.known_tokens = set()
+        self.discovered_tokens = []
+        self.token_addresses_to_metadata = {}
         
-        # Discovered token cache
-        self.discovered_mints = self._load_discovered_mints()
+        # Stats
+        self.stats = {
+            "last_run": None,
+            "tokens_processed": 0,
+            "tokens_discovered": 0,
+            "jupiter_tokens": 0,
+            "dexscreener_tokens": 0,
+            "tokens_by_age": {
+                "very_new": 0,  # < 6h
+                "new": 0,       # < 12h
+                "recent": 0,    # < 24h
+                "older": 0      # < 48h
+            },
+            "tokens_by_market_cap": {
+                "micro": 0,     # < $50K
+                "small": 0,     # $50K - $250K
+                "medium": 0,    # $250K - $1M
+                "large": 0      # > $1M
+            }
+        }
         
-        # API cache and health monitoring
-        self.api_cache = ApiCache()
-        self.health_monitor = ApiHealthMonitor()
-        
-    def _load_discovered_mints(self) -> Set[str]:
-        """Load previously discovered token mints"""
-        discovered = set()
-        
+        # Load previous state
+        self._load_previous_state()
+    
+    def _load_previous_state(self):
+        """Load the previous state from disk"""
+        # Load discovered tokens
         try:
-            if os.path.exists(DISCOVERY_CACHE_FILE):
-                with open(DISCOVERY_CACHE_FILE, 'r') as f:
-                    tokens = json.load(f)
-                    for token in tokens:
-                        if "mint" in token:
-                            discovered.add(token["mint"])
-                    logger.info(f"Loaded {len(discovered)} previously discovered token mints")
+            if os.path.exists(self.tokens_file):
+                with open(self.tokens_file, "r") as f:
+                    data = json.load(f)
+                    
+                    if "tokens" in data and isinstance(data["tokens"], list):
+                        self.discovered_tokens = data["tokens"]
+                        
+                        # Build address set for quick lookup
+                        for token in self.discovered_tokens:
+                            addr = token.get("address")
+                            if addr:
+                                self.known_tokens.add(addr)
+                                self.token_addresses_to_metadata[addr] = token
+                        
+                        logger.info(f"Loaded {len(self.discovered_tokens)} previously discovered tokens")
         except Exception as e:
             logger.error(f"Error loading discovered tokens: {e}")
         
-        return discovered
-    
-    def _save_discovered_tokens(self, tokens: List[Dict[str, Any]]):
-        """Save newly discovered tokens"""
+        # Load stats
         try:
-            # Load existing tokens
-            existing_tokens = []
-            if os.path.exists(DISCOVERY_CACHE_FILE):
-                try:
-                    with open(DISCOVERY_CACHE_FILE, 'r') as f:
-                        existing_tokens = json.load(f)
-                except:
-                    existing_tokens = []
+            if os.path.exists(self.stats_file):
+                with open(self.stats_file, "r") as f:
+                    self.stats = json.load(f)
+                    logger.info(f"Loaded discovery stats, last run: {self.stats.get('last_run')}")
+        except Exception as e:
+            logger.error(f"Error loading stats: {e}")
+    
+    def _save_discovered_tokens(self):
+        """Save discovered tokens to disk"""
+        try:
+            with open(self.tokens_file, "w") as f:
+                json.dump({"tokens": self.discovered_tokens}, f, indent=2)
             
-            # Add new tokens
-            existing_tokens.extend(tokens)
-            
-            # Save to file
-            with open(DISCOVERY_CACHE_FILE, 'w') as f:
-                json.dump(existing_tokens, f, indent=2)
-                
-            # Update discovered mints
-            for token in tokens:
-                if "mint" in token:
-                    self.discovered_mints.add(token["mint"])
-                    
-            logger.info(f"Saved {len(tokens)} newly discovered tokens")
+            logger.info(f"Saved {len(self.discovered_tokens)} discovered tokens")
         except Exception as e:
             logger.error(f"Error saving discovered tokens: {e}")
     
-    def _is_new_token(self, token: Dict[str, Any]) -> bool:
-        """
-        Check if a token is new (not previously discovered)
-        
-        Args:
-            token: Token data
-            
-        Returns:
-            True if token is new, False otherwise
-        """
-        if "mint" not in token:
-            return False
-            
-        return token["mint"] not in self.discovered_mints
-    
-    def _is_valid_token(self, token: Dict[str, Any]) -> bool:
-        """
-        Check if a token has valid data
-        
-        Args:
-            token: Token data
-            
-        Returns:
-            True if token is valid, False otherwise
-        """
-        required_fields = ["mint", "symbol", "name"]
-        for field in required_fields:
-            if field not in token or not token[field]:
-                return False
-        
-        return True
-    
-    def _format_date(self, date_str: Optional[str]) -> Optional[str]:
-        """
-        Format a date string into ISO format, handling various formats and edge cases
-        
-        Args:
-            date_str: Date string
-            
-        Returns:
-            Formatted date string or None if invalid
-        """
-        if not date_str:
-            return None
-            
-        # Try to convert to proper ISO format
+    def _save_stats(self):
+        """Save stats to disk"""
         try:
-            # Try different formats
-            formats = [
-                "%Y-%m-%dT%H:%M:%S.%fZ",  # Standard ISO format with milliseconds
-                "%Y-%m-%dT%H:%M:%SZ",     # Standard ISO format without milliseconds
-                "%Y-%m-%d %H:%M:%S",      # Simpler format
-                "%Y/%m/%d %H:%M:%S",      # Alternative format
-                "%Y-%m-%d",               # Date only
-                "%Y/%m/%d",               # Alternative date only
-            ]
+            # Update last run timestamp
+            self.stats["last_run"] = datetime.now().isoformat()
             
-            parsed_date = None
-            for fmt in formats:
+            with open(self.stats_file, "w") as f:
+                json.dump(self.stats, f, indent=2)
+            
+            logger.info(f"Saved discovery stats")
+        except Exception as e:
+            logger.error(f"Error saving stats: {e}")
+    
+    def _filter_by_keywords(self, token: Dict[str, Any]) -> bool:
+        """
+        Check if token matches memecoin keywords.
+        
+        Args:
+            token: Token data
+            
+        Returns:
+            True if token matches keywords, False otherwise
+        """
+        name = token.get("name", "").lower() if token.get("name") else ""
+        symbol = token.get("symbol", "").lower() if token.get("symbol") else ""
+        
+        return any(keyword in name or keyword in symbol for keyword in MEMECOIN_KEYWORDS)
+    
+    def _filter_by_age(self, token: Dict[str, Any], max_age_hours: int = MAX_AGE) -> Tuple[bool, Optional[float]]:
+        """
+        Check if token is within the maximum age.
+        Also returns the age in hours if available.
+        
+        Args:
+            token: Token data
+            max_age_hours: Maximum age in hours
+            
+        Returns:
+            Tuple of (passes_filter, age_in_hours)
+        """
+        # Different sources have different timestamp fields
+        timestamp_fields = ["created_at", "pairCreatedAt", "createAt", "listedSince", "createdAt"]
+        
+        # Try to find a valid timestamp
+        timestamp = None
+        for field in timestamp_fields:
+            if field in token and token[field]:
+                timestamp = token[field]
+                break
+        
+        if not timestamp:
+            # If no timestamp, we can't determine age
+            return True, None
+        
+        # Convert timestamp to seconds if needed
+        try:
+            if isinstance(timestamp, str):
+                if timestamp.isdigit():
+                    timestamp = int(timestamp)
+                else:
+                    # Try ISO format
+                    timestamp = datetime.fromisoformat(timestamp).timestamp()
+            
+            # Normalize to seconds if in milliseconds
+            if timestamp > 1000000000000:  # Timestamps after 2001 in milliseconds
+                timestamp = timestamp / 1000
+            
+            # Calculate age in hours
+            age_hours = (time.time() - timestamp) / 3600
+            
+            # Update age stats
+            if age_hours < AGE_VERY_NEW:
+                self.stats["tokens_by_age"]["very_new"] += 1
+            elif age_hours < AGE_NEW:
+                self.stats["tokens_by_age"]["new"] += 1
+            elif age_hours < AGE_RECENT:
+                self.stats["tokens_by_age"]["recent"] += 1
+            else:
+                self.stats["tokens_by_age"]["older"] += 1
+            
+            return age_hours <= max_age_hours, age_hours
+            
+        except Exception as e:
+            logger.error(f"Error parsing timestamp: {e} for timestamp {timestamp}")
+            return True, None
+    
+    def _filter_by_market_cap(
+        self, 
+        token: Dict[str, Any], 
+        min_market_cap: float = MIN_MARKET_CAP,
+        max_market_cap: float = MAX_MARKET_CAP
+    ) -> Tuple[bool, Optional[float]]:
+        """
+        Check if token is within the market cap range.
+        Also returns the market cap if available.
+        
+        Args:
+            token: Token data
+            min_market_cap: Minimum market cap
+            max_market_cap: Maximum market cap
+            
+        Returns:
+            Tuple of (passes_filter, market_cap)
+        """
+        # Different sources have different market cap fields
+        market_cap_fields = ["market_cap", "fdv", "fullyDilutedValuation", "marketCap"]
+        
+        # Try to find a valid market cap
+        market_cap = None
+        for field in market_cap_fields:
+            if field in token and token[field] and token[field] != "0":
                 try:
-                    parsed_date = datetime.strptime(date_str, fmt)
+                    market_cap = float(token[field])
                     break
                 except:
                     continue
-            
-            if parsed_date is None:
-                # Try to parse Unix timestamp (in seconds)
-                try:
-                    timestamp = float(date_str)
-                    if timestamp > 1000000000000:  # If in milliseconds
-                        timestamp /= 1000
-                    parsed_date = datetime.fromtimestamp(timestamp, tz=timezone.utc)
-                except:
-                    return None  # Unable to parse
-            
-            # Ensure the year is reasonable to avoid year 57321 error
-            if parsed_date.year < 2000 or parsed_date.year > 2100:
-                return datetime.now().isoformat()
-                
-            return parsed_date.isoformat()
-        except Exception as e:
-            logger.warning(f"Error formatting date '{date_str}': {e}")
-            return datetime.now().isoformat()  # Default to current time
-    
-    def _normalize_token(self, token: Dict[str, Any], source: str) -> Dict[str, Any]:
-        """
-        Normalize token data to a consistent format
         
-        Args:
-            token: Token data
-            source: Data source
-            
-        Returns:
-            Normalized token data
-        """
-        normalized = {
-            "mint": token.get("mint") or token.get("address") or token.get("token_address") or "",
-            "symbol": token.get("symbol") or "",
-            "name": token.get("name") or "",
-            "price_usd": float(token.get("price_usd") or token.get("price") or 0),
-            "volume_24h": float(token.get("volume_24h") or token.get("volume") or 0),
-            "market_cap": float(token.get("market_cap") or token.get("fdv") or 0),
-            "liquidity": float(token.get("liquidity") or token.get("liquidity_usd") or 0),
-            "created_at": self._format_date(token.get("created_at") or token.get("timestamp")),
-            "source": source,
-            "discovery_time": datetime.now().isoformat()
-        }
-        
-        return normalized
-    
-    def _average_price(self, token: Dict[str, Any], prices: List[float]) -> Dict[str, Any]:
-        """
-        Average price data from multiple sources
-        
-        Args:
-            token: Token data
-            prices: List of prices from different sources
-            
-        Returns:
-            Token with updated price
-        """
-        if not prices:
-            return token
-            
-        # Remove outliers
-        valid_prices = sorted(prices)
-        if len(valid_prices) >= 3:
-            valid_prices = valid_prices[1:-1]  # Remove min and max
-            
-        # Calculate average
-        avg_price = sum(valid_prices) / len(valid_prices)
-        token["price_usd"] = avg_price
-        
-        return token
-    
-    async def _check_token_age(self, mint: str) -> Tuple[bool, Optional[str]]:
-        """
-        Check if a token is new enough (< 72 hours)
-        
-        Args:
-            mint: Token mint address
-            
-        Returns:
-            Tuple of (is_new_enough, creation_date)
-        """
-        try:
-            # Try to get creation date from Helius
-            created_at = await self.alt_sources.get_token_creation_date(mint)
-            if created_at:
-                # Parse the date
-                creation_date = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
-                age = datetime.now(timezone.utc) - creation_date
-                return age < timedelta(hours=72), created_at
-        except Exception as e:
-            logger.error(f"Error checking token age: {e}")
-        
-        # If we couldn't get the age, assume it's new enough
-        return True, None
-    
-    async def _get_token_price(self, mint: str) -> float:
-        """
-        Get token price from the best available source
-        
-        Args:
-            mint: Token mint address
-            
-        Returns:
-            Token price in USD
-        """
-        try:
-            # Try to get price from BirdEye (most accurate source)
-            price = await self.birdeye.get_token_price(mint)
-            if price and price > 0:
-                return price
-                
-            # If BirdEye fails, try DexScreener
-            price = await self.dexscreener.get_token_price(mint)
-            if price and price > 0:
-                return price
-                
-            # If all else fails, try Jupiter
-            return await self.alt_sources.get_token_price(mint)
-        except Exception as e:
-            logger.error(f"Error getting token price: {e}")
-            return 0
-    
-    async def discover_tokens(self, max_tokens: int = 30) -> List[Dict[str, Any]]:
-        """
-        Discover new tokens using enhanced methods
-        
-        Args:
-            max_tokens: Maximum number of tokens to discover
-            
-        Returns:
-            List of discovered tokens
-        """
-        logger.info("Starting enhanced token discovery process, max_tokens=%d", max_tokens)
-        discovered_tokens = []
-        
-        try:
-            # First try premium search for high-quality tokens
-            logger.info("Starting premium search for high-quality tokens")
-            
+        if not market_cap:
+            # Try to calculate from price and supply
             try:
-                # Update market trends data
-                logger.info("Updating market trends data with quality-focused terms")
-                await self.dynamic_terms.update_trending_terms()
+                price = token.get("price") or token.get("priceUsd")
+                supply = token.get("supply") or token.get("totalSupply")
                 
-                # Get tokens from DexScreener using trending terms with quality focus
-                max_dexscreener = int(max_tokens * 1.5)  # Get more tokens than needed as we'll filter
-                logger.info(f"Requesting {max_dexscreener} tokens from DexScreener")
-                dexscreener_tokens = await self.dexscreener.get_tokens_with_trending_terms(max_terms=max_dexscreener)
-                
-                # Filter new tokens and normalize
-                logger.info(f"Got {len(dexscreener_tokens)} tokens from DexScreener, checking for new and valid tokens")
-                
-                # Sort tokens by quality score if available
-                if dexscreener_tokens and "quality_score" in dexscreener_tokens[0]:
-                    dexscreener_tokens.sort(key=lambda x: x.get("quality_score", 0), reverse=True)
-                    logger.info("Sorted DexScreener tokens by quality score")
-                
-                # Process the new tokens with additional pre-filter for passing criteria
-                new_dexscreener_tokens = []
-                for token in dexscreener_tokens:
-                    # Check if likely to pass filter criteria
-                    market_cap = token.get("market_cap", 0)
-                    volume_24h = token.get("volume_24h", 0)
-                    liquidity = token.get("liquidity", 0)
-                    
-                    # Prefilter for tokens that have higher chances of passing our filter
-                    if (market_cap >= 50000 and market_cap <= 12000000 and
-                        volume_24h >= 8000 and liquidity >= 15000):
-                        
-                        if self._is_new_token(token) and self._is_valid_token(token):
-                            normalized = self._normalize_token(token, "dexscreener")
-                            normalized["discovery_score"] = token.get("quality_score", 50)
-                            new_dexscreener_tokens.append(normalized)
-                
-                logger.info(f"Found {len(new_dexscreener_tokens)} new valid tokens from DexScreener")
-                        
-                # Get tokens from Helius alternative source
-                helius_tokens = await self.alt_sources.get_tokens_from_helius()
-                
-                # Filter new tokens and normalize
-                logger.info(f"Checking {len(helius_tokens)} Helius tokens")
-                
-                # Process the new tokens with additional pre-filter for passing criteria
-                new_helius_tokens = []
-                for token in helius_tokens:
-                    # Check if likely to pass filter criteria (with more relaxed criteria since Helius data is often incomplete)
-                    market_cap = token.get("market_cap", 0)
-                    volume_24h = token.get("volume_24h", 0)
-                    
-                    # Prefilter with more lenient criteria for Helius tokens
-                    # as they often have incomplete data but are valuable on-chain signals
-                    if market_cap >= 30000 or volume_24h >= 5000:
-                        if self._is_new_token(token) and self._is_valid_token(token):
-                            normalized = self._normalize_token(token, "helius")
-                            # Assign discovery score based on recency (newer = higher score)
-                            # since Helius often shows tokens earlier than other sources
-                            if "created_at" in token and token["created_at"]:
-                                try:
-                                    created_timestamp = datetime.fromisoformat(token["created_at"].replace('Z', '+00:00'))
-                                    age_hours = (datetime.now(timezone.utc) - created_timestamp).total_seconds() / 3600
-                                    # Fresher tokens get higher scores
-                                    normalized["discovery_score"] = max(10, 100 - min(90, age_hours))
-                                except:
-                                    normalized["discovery_score"] = 40
-                            else:
-                                normalized["discovery_score"] = 40
-                            new_helius_tokens.append(normalized)
-                
-                logger.info(f"Found {len(new_helius_tokens)} new valid tokens from Helius")
-                
-                # Get tokens from BirdEye
-                birdeye_tokens = []
-                try:
-                    birdeye_tokens = await self.birdeye.get_new_tokens(limit=100)
-                    logger.info(f"Got {len(birdeye_tokens)} tokens from BirdEye")
-                except Exception as e:
-                    logger.error(f"Error getting BirdEye tokens: {e}")
-                
-                # Filter new tokens and normalize with quality focus
-                logger.info(f"Checking {len(birdeye_tokens)} BirdEye tokens")
-                
-                # Process the new tokens with additional pre-filter for passing criteria
-                new_birdeye_tokens = []
-                for token in birdeye_tokens:
-                    # Check if likely to pass filter criteria
-                    market_cap = token.get("market_cap", 0)
-                    volume_24h = token.get("volume_24h", 0)
-                    liquidity = token.get("liquidity", 0)
-                    
-                    # Prefilter for tokens that have higher chances of passing our filter
-                    if (market_cap >= 60000 and market_cap <= 11500000 and
-                        (volume_24h >= 7000 or liquidity >= 20000)):
-                        
-                        if self._is_new_token(token) and self._is_valid_token(token):
-                            normalized = self._normalize_token(token, "birdeye")
-                            # BirdEye has good price data, prioritize higher market cap tokens
-                            # in the target range as they tend to have better social metrics
-                            if 100000 <= market_cap <= 5000000:
-                                normalized["discovery_score"] = 65
-                            else:
-                                normalized["discovery_score"] = 45
-                            new_birdeye_tokens.append(normalized)
-                
-                logger.info(f"Found {len(new_birdeye_tokens)} new valid tokens from BirdEye")
-                        
-                # Get tokens from Jupiter alternative source
-                jupiter_tokens = await self.alt_sources.get_tokens_from_jupiter()
-                
-                # Filter new tokens and normalize
-                logger.info(f"Checking {len(jupiter_tokens)} Jupiter tokens")
-                
-                # Process the new tokens with additional pre-filter for passing criteria
-                new_jupiter_tokens = []
-                for token in jupiter_tokens:
-                    # Check if likely to pass filter criteria
-                    market_cap = token.get("market_cap", 0)
-                    volume_24h = token.get("volume_24h", 0)
-                    liquidity = token.get("liquidity", 0)
-                    
-                    # Jupiter typically has detailed data, apply stricter prefiltering
-                    if ((market_cap >= 65000 and market_cap <= 11000000) and
-                        (volume_24h >= 9000 or liquidity >= 22000)):
-                        
-                        if self._is_new_token(token) and self._is_valid_token(token):
-                            normalized = self._normalize_token(token, "jupiter")
-                            normalized["discovery_score"] = 40  # Base score for Jupiter tokens
-                            new_jupiter_tokens.append(normalized)
-                
-                logger.info(f"Found {len(new_jupiter_tokens)} new valid tokens from Jupiter")
-                        
-                # Combine all sources with enhanced prioritization using discovery scores
-                logger.info("Combining tokens from all sources with quality prioritization")
-                combined_tokens = []
-                seen_mints = set()
-                
-                # Function to calculate a combined quality score for each token
-                def calculate_token_priority_score(token):
-                    score = token.get("discovery_score", 0)
-                    
-                    # Boost score based on key metrics
-                    market_cap = token.get("market_cap", 0)
-                    volume_24h = token.get("volume_24h", 0)
-                    liquidity = token.get("liquidity", 0)
-                    price = token.get("price_usd", 0)
-                    
-                    # Ideal market cap range (70k-11m)
-                    if 70000 <= market_cap <= 11000000:
-                        score += 20
-                        # Extra boost for sweet spot range
-                        if 100000 <= market_cap <= 5000000:
-                            score += 10
-                    
-                    # Good volume (5-min volume proxy based on 24h)
-                    if volume_24h >= 10000:
-                        score += 15
-                    
-                    # Good liquidity (easier to trade)
-                    if 25000 <= liquidity <= 300000:
-                        score += 15
-                    
-                    # Lower price tokens (under 0.01) tend to be better performing memecoins
-                    if 0.0000001 <= price <= 0.01:
-                        score += 10
-                    
-                    # Add source-based priority
-                    source = token.get("source", "")
-                    if source == "dexscreener":
-                        score += 10  # DexScreener gives best trending data
-                    elif source == "helius":
-                        score += 7   # Helius provides early on-chain activity
-                    elif source == "birdeye":
-                        score += 5   # BirdEye has good price data
-                    
-                    return score
-                
-                # Add all tokens to a single list for prioritization
-                all_tokens = []
-                all_tokens.extend([(token, "dexscreener") for token in new_dexscreener_tokens])
-                all_tokens.extend([(token, "helius") for token in new_helius_tokens])
-                all_tokens.extend([(token, "birdeye") for token in new_birdeye_tokens])
-                all_tokens.extend([(token, "jupiter") for token in new_jupiter_tokens])
-                
-                # Enhance tokens with source info if not already present
-                for token, source in all_tokens:
-                    if "source" not in token:
-                        token["source"] = source
-                
-                # Calculate priority score for each token
-                for token, _ in all_tokens:
-                    token["priority_score"] = calculate_token_priority_score(token)
-                
-                # Sort all tokens by priority score
-                sorted_tokens = [token for token, _ in sorted(
-                    all_tokens, 
-                    key=lambda x: x[0].get("priority_score", 0), 
-                    reverse=True
-                )]
-                
-                # Add tokens to combined list, avoiding duplicates
-                for token in sorted_tokens:
-                    mint = token.get("mint")
-                    if mint and mint not in seen_mints:
-                        combined_tokens.append(token)
-                        seen_mints.add(mint)
-                
-                # Take the top tokens up to max_tokens
-                discovered_tokens = combined_tokens[:max_tokens]
-                
-                logger.info(f"Combined and prioritized {len(combined_tokens)} tokens")
-                logger.info(f"Selected top {len(discovered_tokens)} tokens by quality score")
-                
-                logger.info(f"Premium search complete: found {len(discovered_tokens)} tokens")
-            except Exception as e:
-                logger.error(f"Error during premium search: {e}")
+                if price and supply:
+                    price = float(price)
+                    supply = float(supply)
+                    market_cap = price * supply
+            except:
+                pass
+        
+        if not market_cap:
+            # If no market cap, we can't filter
+            return True, None
+        
+        # Update market cap stats
+        if market_cap < 50000:
+            self.stats["tokens_by_market_cap"]["micro"] += 1
+        elif market_cap < 250000:
+            self.stats["tokens_by_market_cap"]["small"] += 1
+        elif market_cap < 1000000:
+            self.stats["tokens_by_market_cap"]["medium"] += 1
+        else:
+            self.stats["tokens_by_market_cap"]["large"] += 1
+        
+        return min_market_cap <= market_cap <= max_market_cap, market_cap
+    
+    def _filter_by_liquidity(
+        self, 
+        token: Dict[str, Any], 
+        min_liquidity: float = MIN_LIQUIDITY
+    ) -> Tuple[bool, Optional[float]]:
+        """
+        Check if token has the minimum liquidity.
+        Also returns the liquidity if available.
+        
+        Args:
+            token: Token data
+            min_liquidity: Minimum liquidity
             
-            # Save discovered tokens
-            if discovered_tokens:
-                self._save_discovered_tokens(discovered_tokens)
-        except Exception as e:
-            logger.error(f"Error in token discovery: {e}")
+        Returns:
+            Tuple of (passes_filter, liquidity)
+        """
+        # Different sources have different liquidity fields
+        liquidity_fields = ["liquidity", "liquidityUsd", "tvl"]
         
-        logger.info(f"Enhanced discovery complete: returning {len(discovered_tokens)} tokens")
-        return discovered_tokens
+        # Try to find a valid liquidity
+        liquidity = None
+        for field in liquidity_fields:
+            if field in token and token[field] and token[field] != "0":
+                try:
+                    # Handle nested structures
+                    if isinstance(token[field], dict) and "usd" in token[field]:
+                        liquidity = float(token[field]["usd"])
+                    else:
+                        liquidity = float(token[field])
+                    break
+                except:
+                    continue
         
-    async def close(self):
-        """Clean up resources"""
+        if not liquidity:
+            # If no liquidity, we can't filter
+            return True, None
+        
+        return liquidity >= min_liquidity, liquidity
+    
+    def _calculate_token_score(
+        self, 
+        token: Dict[str, Any],
+        age_hours: Optional[float] = None,
+        market_cap: Optional[float] = None,
+        liquidity: Optional[float] = None
+    ) -> float:
+        """
+        Calculate a score for the token based on various factors.
+        Higher score means better memecoin candidate.
+        
+        Args:
+            token: Token data
+            age_hours: Age in hours (optional, will be calculated if not provided)
+            market_cap: Market cap (optional, will be calculated if not provided)
+            liquidity: Liquidity (optional, will be calculated if not provided)
+            
+        Returns:
+            Score (0-100)
+        """
+        score = 50.0  # Start with a neutral score
+        
+        # Keyword matching (up to +20 points)
+        name = token.get("name", "").lower() if token.get("name") else ""
+        symbol = token.get("symbol", "").lower() if token.get("symbol") else ""
+        
+        keyword_count = sum(1 for keyword in MEMECOIN_KEYWORDS if keyword in name or keyword in symbol)
+        score += min(20, keyword_count * 5)
+        
+        # Age score (newer is better, up to +25 points)
+        if age_hours is None:
+            _, age_hours = self._filter_by_age(token)
+        
+        if age_hours is not None:
+            if age_hours < AGE_VERY_NEW:  # Very new (< 6h)
+                score += 25
+            elif age_hours < AGE_NEW:  # New (< 12h)
+                score += 20
+            elif age_hours < AGE_RECENT:  # Recent (< 24h)
+                score += 15
+            else:  # Older but still within MAX_AGE
+                score += 5
+        
+        # Market cap score (closer to target is better, up to +15 points)
+        if market_cap is None:
+            _, market_cap = self._filter_by_market_cap(token)
+        
+        if market_cap is not None:
+            # Calculate distance from target (normalized)
+            distance = abs(market_cap - TARGET_MARKET_CAP) / TARGET_MARKET_CAP
+            market_cap_score = max(0, 15 - (distance * 10))
+            score += market_cap_score
+        
+        # Liquidity score (higher is better, up to +15 points)
+        if liquidity is None:
+            _, liquidity = self._filter_by_liquidity(token)
+        
+        if liquidity is not None:
+            if liquidity >= TARGET_LIQUIDITY:
+                score += 15
+            else:
+                score += 15 * (liquidity / TARGET_LIQUIDITY)
+        
+        # Symbol quality (up to +10 points)
+        if symbol:
+            # Short symbols are good
+            if len(symbol) <= 4:
+                score += 5
+            
+            # All caps are common for memecoins
+            if symbol.isupper():
+                score += 5
+        
+        # Cap at 100
+        return min(100, score)
+    
+    async def process_token_batch(
+        self, 
+        tokens: List[Dict[str, Any]], 
+        source: str
+    ) -> List[Dict[str, Any]]:
+        """
+        Process a batch of tokens with our filtering pipeline.
+        
+        Args:
+            tokens: List of tokens to process
+            source: Source of tokens ("jupiter" or "dexscreener")
+            
+        Returns:
+            List of discovered memecoin candidates
+        """
+        candidates = []
+        total_tokens = len(tokens)
+        logger.info(f"Processing {total_tokens} tokens from {source}")
+        
+        # Track source in stats
+        if source == "jupiter":
+            self.stats["jupiter_tokens"] += total_tokens
+        elif source == "dexscreener":
+            self.stats["dexscreener_tokens"] += total_tokens
+        
+        # Update total processed tokens
+        self.stats["tokens_processed"] += total_tokens
+        
+        # Prioritize by keywords first (to avoid processing all tokens)
+        # This is efficient since it doesn't require API calls
+        keyword_filtered = []
+        for token in tokens:
+            # Skip known tokens
+            address = token.get("address")
+            if not address or address in self.known_tokens:
+                continue
+            
+            # Check keywords
+            if self._filter_by_keywords(token):
+                keyword_filtered.append(token)
+        
+        logger.info(f"Found {len(keyword_filtered)} tokens matching memecoin keywords")
+        
+        # Process each remaining token with full filter pipeline
+        for token in keyword_filtered:
+            # Add source info if not present
+            if "source" not in token:
+                token["source"] = source
+            
+            # Check age (most efficient filter to apply first)
+            age_filter, age_hours = self._filter_by_age(token)
+            if not age_filter:
+                continue
+            
+            # Check market cap next
+            market_cap_filter, market_cap = self._filter_by_market_cap(token)
+            if not market_cap_filter:
+                continue
+            
+            # Check liquidity last
+            liquidity_filter, liquidity = self._filter_by_liquidity(token)
+            if not liquidity_filter:
+                continue
+            
+            # Calculate score
+            score = self._calculate_token_score(token, age_hours, market_cap, liquidity)
+            token["discovery_score"] = score
+            
+            # Save additional metadata for filtering
+            if age_hours is not None:
+                token["age_hours"] = age_hours
+            if market_cap is not None:
+                token["calculated_market_cap"] = market_cap
+            if liquidity is not None:
+                token["calculated_liquidity"] = liquidity
+            
+            # Add discovery timestamp
+            token["discovered_at"] = time.time()
+            
+            # Add to candidates
+            candidates.append(token)
+            
+            # Add to known tokens to avoid duplicates
+            self.known_tokens.add(token["address"])
+            self.token_addresses_to_metadata[token["address"]] = token
+        
+        # Update discovered count
+        self.stats["tokens_discovered"] += len(candidates)
+        
+        logger.info(f"Discovered {len(candidates)} new memecoin candidates from {source}")
+        return candidates
+    
+    async def load_jupiter_tokens(self) -> List[Dict[str, Any]]:
+        """
+        Load tokens from Jupiter.
+        
+        Returns:
+            List of tokens
+        """
+        import aiohttp
+        
+        jupiter_url = "https://token.jup.ag/strict"
+        
         try:
-            await self.alt_sources.close()
+            async with aiohttp.ClientSession() as session:
+                async with session.get(jupiter_url, timeout=30) as response:
+                    if response.status != 200:
+                        logger.error(f"Error loading Jupiter tokens: {response.status}")
+                        return []
+                    
+                    tokens = await response.json()
+                    logger.info(f"Loaded {len(tokens)} tokens from Jupiter")
+                    return tokens
         except Exception as e:
-            logger.error(f"Error closing resources: {e}")
+            logger.error(f"Error loading Jupiter tokens: {e}")
+            return []
+    
+    async def run_discovery(self):
+        """
+        Run the token discovery process.
+        Focusing exclusively on DexScreener for high-quality tokens with better filtering.
+        """
+        logger.info("Starting focused DexScreener token discovery")
+        
+        try:
+            # Import DexScreener client here to avoid circular imports
+            from robust_dexscreener import dex_client
+            
+            # Get DexScreener tokens specifically for memecoins
+            logger.info("Loading memecoin candidates from DexScreener")
+            dex_candidates = await dex_client.discover_memecoin_candidates()
+            
+            if dex_candidates:
+                # Process DexScreener tokens
+                processed_dex_candidates = await self.process_token_batch(dex_candidates, "dexscreener")
+                self.discovered_tokens.extend(processed_dex_candidates)
+                
+                # Log discovery details
+                logger.info(f"Discovered {len(processed_dex_candidates)} new memecoin candidates from DexScreener")
+            else:
+                logger.warning("No candidates returned from DexScreener - check API access")
+            
+            # Sort discovered tokens by score (highest first)
+            self.discovered_tokens.sort(key=lambda x: x.get("discovery_score", 0), reverse=True)
+            
+            # Save results
+            self._save_discovered_tokens()
+            self._save_stats()
+            
+            logger.info(f"Discovery completed. Found {len(self.discovered_tokens)} total memecoin candidates.")
+            
+            # Return the top candidates
+            return self.discovered_tokens[:25]  # Return top 25
+            
+        except Exception as e:
+            logger.error(f"Error in discovery: {e}")
+            import traceback
+            logger.error(traceback.format_exc())
+            return []
 
-async def main():
+# For testing
+async def test_discovery():
     """Test the enhanced token discovery"""
     discovery = EnhancedTokenDiscovery()
+    candidates = await discovery.run_discovery()
     
-    try:
-        tokens = await discovery.discover_tokens(max_tokens=10)
-        print(f"Discovered {len(tokens)} tokens")
-        for token in tokens:
-            print(f"Token: {token['name']} ({token['symbol']}) at {token['mint']}")
-            print(f"  Price: ${token['price_usd']}, 24h Volume: ${token['volume_24h']}")
-    finally:
-        await discovery.close()
+    print(f"Found {len(candidates)} memecoin candidates")
+    
+    # Print top 10 candidates
+    for i, token in enumerate(candidates[:10]):
+        print(f"\n{i+1}. {token.get('symbol')} ({token.get('name')})")
+        print(f"   Address: {token.get('address')}")
+        print(f"   Score: {token.get('discovery_score', 0):.1f}")
+        print(f"   Age: {token.get('age_hours', 'Unknown')} hours")
+        print(f"   Market Cap: ${token.get('calculated_market_cap', 'Unknown')}")
+        print(f"   Liquidity: ${token.get('calculated_liquidity', 'Unknown')}")
+        print(f"   Source: {token.get('source')}")
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(test_discovery())
