@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Memecoin Discovery</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <style>
+        .token-card {
+            transition: all 0.3s ease;
+        }
+        .token-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .new-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Solana Memecoin Discovery</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#latest">Latest Discoveries</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#all">All Tokens</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">Stats</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#logs">Logs</a>
+                    </li>
+                </ul>
+                <div class="ms-auto">
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Discovery:</span>
+                        {% if discovery_running %}
+                            <span class="badge bg-success">Running</span>
+                            <button id="stopBtn" class="btn btn-sm btn-outline-danger ms-2">Stop</button>
+                        {% else %}
+                            <span class="badge bg-danger">Stopped</span>
+                            <button id="startBtn" class="btn btn-sm btn-outline-success ms-2">Start</button>
+                        {% endif %}
+                        <button id="discoverBtn" class="btn btn-sm btn-outline-info ms-2">Run Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    <h4 class="alert-heading">Optimized DexScreener Memecoin Discovery</h4>
+                    <p>This system discovers new Solana memecoins using the DexScreener API with a focus on quality over quantity.</p>
+                    <p class="mb-0">
+                        <strong>Filtering Criteria:</strong> 
+                        Age < 48h • Market Cap $10K-$10M • Min Liquidity $5K • Memecoin Keywords
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div id="stats" class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Discovery Stats</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card bg-secondary text-white">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">Total Discoveries</h6>
+                                        <h2 class="mb-0">{{ stats.discovery_runs }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-secondary text-white">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">Tokens Found</h6>
+                                        <h2 class="mb-0">{{ stats.total_tokens_found }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-secondary text-white">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">Memecoin Candidates</h6>
+                                        <h2 class="mb-0">{{ stats.memecoin_candidates }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-secondary text-white">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">Last Run</h6>
+                                        <p class="mb-0" id="lastRun">{{ stats.last_run or 'Never' }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Discoveries -->
+        <div id="latest" class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Latest Discoveries</h5>
+                        <span class="badge bg-primary">{{ latest|length }} new tokens</span>
+                    </div>
+                    <div class="card-body">
+                        {% if latest %}
+                            <div class="row">
+                                {% for token in latest %}
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card token-card h-100 position-relative">
+                                            <span class="badge bg-success new-badge">New</span>
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ token.symbol }}</h5>
+                                                <h6 class="card-subtitle mb-2 text-muted">{{ token.name }}</h6>
+                                                <div class="mb-3">
+                                                    <span class="badge bg-info me-1">${{ token.price }}</span>
+                                                    {% if token.price_change_24h %}
+                                                        {% if token.price_change_24h > 0 %}
+                                                            <span class="badge bg-success">+{{ token.price_change_24h }}%</span>
+                                                        {% else %}
+                                                            <span class="badge bg-danger">{{ token.price_change_24h }}%</span>
+                                                        {% endif %}
+                                                    {% endif %}
+                                                </div>
+                                                <p class="card-text">
+                                                    <strong>Market Cap:</strong> ${{ token.market_cap }}<br>
+                                                    <strong>Liquidity:</strong> ${{ token.liquidity }}<br>
+                                                    <strong>Source:</strong> {{ token.source }}<br>
+                                                    <strong>DEX:</strong> {{ token.dex_id }}
+                                                </p>
+                                            </div>
+                                            <div class="card-footer">
+                                                <div class="d-grid gap-2">
+                                                    <a href="https://dexscreener.com/solana/{{ token.address }}" target="_blank" class="btn btn-sm btn-primary">View on DexScreener</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-secondary">No new tokens discovered yet. The system will discover tokens every 15 minutes.</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Tokens -->
+        <div id="all" class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">All Discovered Tokens</h5>
+                        <span class="badge bg-primary">{{ tokens|length }} tokens</span>
+                    </div>
+                    <div class="card-body">
+                        {% if tokens %}
+                            <div class="row">
+                                {% for token in tokens %}
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card token-card h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ token.symbol }}</h5>
+                                                <h6 class="card-subtitle mb-2 text-muted">{{ token.name }}</h6>
+                                                <div class="mb-3">
+                                                    <span class="badge bg-info me-1">${{ token.price }}</span>
+                                                    {% if token.price_change_24h %}
+                                                        {% if token.price_change_24h > 0 %}
+                                                            <span class="badge bg-success">+{{ token.price_change_24h }}%</span>
+                                                        {% else %}
+                                                            <span class="badge bg-danger">{{ token.price_change_24h }}%</span>
+                                                        {% endif %}
+                                                    {% endif %}
+                                                </div>
+                                                <p class="card-text">
+                                                    <strong>Market Cap:</strong> ${{ token.market_cap }}<br>
+                                                    <strong>Liquidity:</strong> ${{ token.liquidity }}<br>
+                                                    <strong>Source:</strong> {{ token.source }}<br>
+                                                    <strong>DEX:</strong> {{ token.dex_id }}
+                                                </p>
+                                            </div>
+                                            <div class="card-footer">
+                                                <div class="d-grid gap-2">
+                                                    <a href="https://dexscreener.com/solana/{{ token.address }}" target="_blank" class="btn btn-sm btn-primary">View on DexScreener</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-secondary">No tokens discovered yet.</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs -->
+        <div id="logs" class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Discovery Logs</h5>
+                        <button id="refreshLogsBtn" class="btn btn-sm btn-outline-secondary">Refresh</button>
+                    </div>
+                    <div class="card-body">
+                        <pre id="logContent" class="bg-dark text-light p-3" style="height: 300px; overflow-y: scroll;"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Solana Memecoin Discovery</h5>
+                    <p>A cutting-edge Solana blockchain token discovery platform that leverages DexScreener to find potential memecoin candidates.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>© 2025 Solana Memecoin Discovery</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Format dates
+            const lastRunElement = document.getElementById('lastRun');
+            if (lastRunElement.innerText !== 'Never') {
+                const date = new Date(lastRunElement.innerText);
+                lastRunElement.innerText = date.toLocaleString();
+            }
+
+            // Load logs
+            loadLogs();
+
+            // Start button
+            const startBtn = document.getElementById('startBtn');
+            if (startBtn) {
+                startBtn.addEventListener('click', function() {
+                    fetch('/api/start', { method: 'POST' })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                location.reload();
+                            }
+                        });
+                });
+            }
+
+            // Stop button
+            const stopBtn = document.getElementById('stopBtn');
+            if (stopBtn) {
+                stopBtn.addEventListener('click', function() {
+                    fetch('/api/stop', { method: 'POST' })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                location.reload();
+                            }
+                        });
+                });
+            }
+
+            // Discover button
+            const discoverBtn = document.getElementById('discoverBtn');
+            if (discoverBtn) {
+                discoverBtn.addEventListener('click', function() {
+                    discoverBtn.disabled = true;
+                    discoverBtn.innerText = 'Discovering...';
+                    fetch('/api/discover', { method: 'POST' })
+                        .then(response => response.json())
+                        .then(data => {
+                            location.reload();
+                        });
+                });
+            }
+
+            // Refresh logs button
+            const refreshLogsBtn = document.getElementById('refreshLogsBtn');
+            if (refreshLogsBtn) {
+                refreshLogsBtn.addEventListener('click', loadLogs);
+            }
+        });
+
+        function loadLogs() {
+            fetch('/logs')
+                .then(response => response.text())
+                .then(data => {
+                    const logContent = document.getElementById('logContent');
+                    logContent.innerText = data;
+                    logContent.scrollTop = logContent.scrollHeight;
+                });
+        }
+    </script>
+</body>
+</html>
