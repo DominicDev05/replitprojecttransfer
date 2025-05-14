@@ -655,6 +655,7 @@ class UltimatePipeline:
                         logger.info(f"Searching for {token_info['symbol']} by address: {endpoint}")
                         
                         async with session.get(endpoint) as response:
+                            logger.info(f"Response status: {response.status}")
                             if response.status == 200:
                                 data = await response.json()
                                 pairs = data.get("pairs", [])
@@ -662,14 +663,27 @@ class UltimatePipeline:
                                 if pairs:
                                     logger.info(f"Found {len(pairs)} pairs for {token_info['symbol']}")
                                     
+                                    # Log all pairs for debugging
+                                    for i, pair in enumerate(pairs):
+                                        logger.info(f"Pair {i+1}: DEX={pair.get('dexId', 'unknown')}, "
+                                                   f"Liquidity=${pair.get('liquidity', {}).get('usd', 0)}, "
+                                                   f"MarketCap=${pair.get('fdv') or pair.get('marketCap', 0)}, "
+                                                   f"Volume5m=${pair.get('volume', {}).get('m5', 0)}")
+                                    
                                     # Find the largest pair by liquidity
-                                    largest_pair = max(pairs, key=lambda x: float(x.get("liquidity", {}).get("usd", 0)))
+                                    largest_pair = max(pairs, key=lambda x: float(x.get("liquidity", {}).get("usd", 0) or 0))
                                     
                                     # Check if it meets our criteria
-                                    market_cap = largest_pair.get("fdv") or largest_pair.get("marketCap")
-                                    volume_5m = largest_pair.get("volume", {}).get("m5", 0)
+                                    market_cap = largest_pair.get("fdv") or largest_pair.get("marketCap", 0)
+                                    volume_5m = float(largest_pair.get("volume", {}).get("m5", 0) or 0)
                                     
-                                    if market_cap and 40000 <= market_cap <= 15000000 and volume_5m >= 5000:
+                                    logger.info(f"Best pair for {token_info['symbol']}: "
+                                               f"DEX={largest_pair.get('dexId', 'unknown')}, "
+                                               f"Liquidity=${largest_pair.get('liquidity', {}).get('usd', 0)}, "
+                                               f"MarketCap=${market_cap}, "
+                                               f"Volume5m=${volume_5m}")
+                                    
+                                    if market_cap and 40000 <= float(market_cap) <= 15000000 and volume_5m >= 5000:
                                         logger.info(f"Found high-priority token {token_info['symbol']} meeting criteria!")
                                         logger.info(f"Market cap: ${market_cap}, Volume 5m: ${volume_5m}")
                                         
@@ -680,7 +694,7 @@ class UltimatePipeline:
                                             "symbol": token_info["symbol"],
                                             "price": float(largest_pair.get("priceUsd", 0)),
                                             "volume_5m": volume_5m,
-                                            "market_cap": market_cap,
+                                            "market_cap": float(market_cap),
                                             "age_hours": (datetime.now() - datetime.fromtimestamp(largest_pair.get("pairCreatedAt", 0)/1000)).total_seconds() / 3600,
                                             "created_at": largest_pair.get("pairCreatedAt", 0),
                                             "dex": largest_pair.get("dexId", ""),
@@ -690,6 +704,15 @@ class UltimatePipeline:
                                         }
                                         
                                         discovered_tokens.append(token)
+                                        logger.info(f"✅ Added UBER token to discovered tokens!")
+                                    else:
+                                        logger.warning(f"⚠️ UBER token did not meet criteria: "
+                                                      f"Market cap: ${market_cap} (need 40K-15M), "
+                                                      f"Volume 5m: ${volume_5m} (need >=5K)")
+                                else:
+                                    logger.warning(f"No pairs found for {token_info['symbol']} via address search")
+                            else:
+                                logger.warning(f"Failed to get response from DexScreener for {token_info['symbol']} address: {response.status}")
                         
                         # Approach 2: Search term approach
                         if not discovered_tokens:
@@ -697,9 +720,12 @@ class UltimatePipeline:
                             logger.info(f"Searching for {token_info['symbol']} by term: {term_endpoint}")
                             
                             async with session.get(term_endpoint) as response:
+                                logger.info(f"Term search response status: {response.status}")
                                 if response.status == 200:
                                     data = await response.json()
                                     all_pairs = data.get("pairs", [])
+                                    
+                                    logger.info(f"Found {len(all_pairs)} pairs for term search '{token_info['search_term']} solana'")
                                     
                                     # Filter pairs to find our target token
                                     matching_pairs = []
@@ -711,14 +737,27 @@ class UltimatePipeline:
                                     if matching_pairs:
                                         logger.info(f"Found {len(matching_pairs)} matching pairs for {token_info['symbol']} via term search")
                                         
+                                        # Log all matching pairs for debugging
+                                        for i, pair in enumerate(matching_pairs):
+                                            logger.info(f"Matching pair {i+1}: DEX={pair.get('dexId', 'unknown')}, "
+                                                      f"Liquidity=${pair.get('liquidity', {}).get('usd', 0)}, "
+                                                      f"MarketCap=${pair.get('fdv') or pair.get('marketCap', 0)}, "
+                                                      f"Volume5m=${pair.get('volume', {}).get('m5', 0)}")
+                                        
                                         # Find the largest pair by liquidity
-                                        largest_pair = max(matching_pairs, key=lambda x: float(x.get("liquidity", {}).get("usd", 0)))
+                                        largest_pair = max(matching_pairs, key=lambda x: float(x.get("liquidity", {}).get("usd", 0) or 0))
                                         
                                         # Check if it meets our criteria
-                                        market_cap = largest_pair.get("fdv") or largest_pair.get("marketCap")
-                                        volume_5m = largest_pair.get("volume", {}).get("m5", 0)
+                                        market_cap = largest_pair.get("fdv") or largest_pair.get("marketCap", 0)
+                                        volume_5m = float(largest_pair.get("volume", {}).get("m5", 0) or 0)
                                         
-                                        if market_cap and 40000 <= market_cap <= 15000000 and volume_5m >= 5000:
+                                        logger.info(f"Best matching pair for {token_info['symbol']}: "
+                                                  f"DEX={largest_pair.get('dexId', 'unknown')}, "
+                                                  f"Liquidity=${largest_pair.get('liquidity', {}).get('usd', 0)}, "
+                                                  f"MarketCap=${market_cap}, "
+                                                  f"Volume5m=${volume_5m}")
+                                        
+                                        if market_cap and 40000 <= float(market_cap) <= 15000000 and volume_5m >= 5000:
                                             logger.info(f"Found high-priority token {token_info['symbol']} meeting criteria via term search!")
                                             
                                             # Create token dictionary
@@ -728,7 +767,7 @@ class UltimatePipeline:
                                                 "symbol": token_info["symbol"],
                                                 "price": float(largest_pair.get("priceUsd", 0)),
                                                 "volume_5m": volume_5m,
-                                                "market_cap": market_cap,
+                                                "market_cap": float(market_cap),
                                                 "age_hours": (datetime.now() - datetime.fromtimestamp(largest_pair.get("pairCreatedAt", 0)/1000)).total_seconds() / 3600,
                                                 "created_at": largest_pair.get("pairCreatedAt", 0),
                                                 "dex": largest_pair.get("dexId", ""),
@@ -738,8 +777,18 @@ class UltimatePipeline:
                                             }
                                             
                                             discovered_tokens.append(token)
+                                            logger.info(f"✅ Added UBER token to discovered tokens via term search!")
+                                        else:
+                                            logger.warning(f"⚠️ UBER token did not meet criteria via term search: "
+                                                         f"Market cap: ${market_cap} (need 40K-15M), "
+                                                         f"Volume 5m: ${volume_5m} (need >=5K)")
+                                    else:
+                                        logger.warning(f"No matching pairs found for {token_info['symbol']} via term search")
+                                else:
+                                    logger.warning(f"Failed to get response from DexScreener for {token_info['symbol']} term search: {response.status}")
                     except Exception as e:
                         logger.error(f"Error during direct search for {token_info['symbol']}: {e}")
+                        logger.error(traceback.format_exc())  # Add stack trace for better debugging
                         continue
                         
             if discovered_tokens:
@@ -750,6 +799,7 @@ class UltimatePipeline:
             return discovered_tokens
         except Exception as e:
             logger.error(f"Error in direct token search: {e}")
+            logger.error(traceback.format_exc())  # Add stack trace for better debugging
             return []
     
     async def discover_tokens(self):
