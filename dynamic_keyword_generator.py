@@ -7,6 +7,7 @@ This module continuously generates new keywords for token discovery based on:
 2. Social media monitoring 
 3. Previous successful token patterns
 4. Random combinations of effective prefixes/suffixes
+5. Trending token analysis
 
 Keywords are rotated to prevent reuse within 24 hours.
 """
@@ -24,6 +25,12 @@ import requests
 import re
 from typing import List, Dict, Set, Any, Optional
 from collections import deque
+
+# Import trending token discovery
+try:
+    from trending_token_discovery import TrendingTokenDiscovery
+except ImportError:
+    TrendingTokenDiscovery = None
 
 # Configure logging
 logging.basicConfig(
@@ -63,6 +70,12 @@ class DynamicKeywordGenerator:
         self.used_keywords = {}
         # Keywords blacklist
         self.blacklist = set()
+        # Trending token discovery client
+        self.trending_discovery = TrendingTokenDiscovery() if TrendingTokenDiscovery else None
+        # Last trending refresh timestamp
+        self.last_trending_refresh = 0
+        # Trending keywords
+        self.trending_keywords = set()
         # Prefix and suffix collections for generating combinations
         self.prefixes = [
             "baby", "mega", "moon", "doge", "pepe", "cat", "shib", "inu", 
