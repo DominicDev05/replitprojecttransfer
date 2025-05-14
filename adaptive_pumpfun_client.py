@@ -174,7 +174,7 @@ class AdaptivePumpFunClient:
         self.current_base_url_index = (self.current_base_url_index + 1) % len(self.base_urls)
         logger.info(f"Rotated to PumpFun base URL: {self.base_urls[self.current_base_url_index]}")
 
-    async def _make_request(self, endpoint_type: str, url: str, params: Dict[str, Any] = None, method: str = "GET") -> Optional[Any]:
+    async def _make_request(self, endpoint_type: str, url: str, params: Optional[Dict[str, Any]] = None, method: str = "GET") -> Optional[Any]:
         """
         Make a request to the PumpFun API.
         

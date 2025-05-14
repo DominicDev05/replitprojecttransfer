@@ -431,7 +431,7 @@ class OptimizedDexDiscovery:
             
             return None
     
-    def filter_tokens_by_criteria(self, tokens: List[Dict[str, Any]], market_cap_range: Tuple[float, float] = None, min_volume_5m: float = None) -> List[Dict[str, Any]]:
+    def filter_tokens_by_criteria(self, tokens: List[Dict[str, Any]], market_cap_range: Optional[Tuple[float, float]] = None, min_volume_5m: Optional[float] = None) -> List[Dict[str, Any]]:
         """
         Filter tokens by various criteria.
         
