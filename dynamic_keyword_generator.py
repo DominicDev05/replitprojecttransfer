@@ -43,6 +43,7 @@ USED_KEYWORDS_FILE = os.path.join(DATA_DIR, "used_keywords.json")
 TRENDING_TERMS_FILE = os.path.join(DATA_DIR, "trending_terms.json")
 KEYWORD_BLACKLIST_FILE = os.path.join(DATA_DIR, "keyword_blacklist.json")
 KEYWORD_REFRESH_INTERVAL = 60  # Generate a new keyword every 60 seconds
+TRENDING_REFRESH_INTERVAL = 1200  # Regenerate trending keywords every 20 minutes (1200 seconds)
 USED_KEYWORD_EXPIRY = 86400  # 24 hours in seconds
 
 # Ensure directories exist
@@ -395,9 +396,27 @@ class DynamicKeywordGenerator:
         Returns:
             The new keyword, or None if failed
         """
-        # Try trend-based first
-        if random.random() < 0.7:
-            keyword = self.generate_trend_based_keyword()
+        # Prioritize newest trending topics (80% chance instead of 70%)
+        if random.random() < 0.8:
+            # Try to use the 10 most recent trending topics for better keyword freshness
+            if self.viral_topics and len(self.viral_topics) >= 10:
+                recent_topics = self.viral_topics[:10]  # Get 10 most recent topics
+                trend = random.choice(recent_topics)
+                # Generate keyword from recent trend
+                transformations = [
+                    lambda t: t,  # No change
+                    lambda t: f"{t}coin",
+                    lambda t: f"{t}token",
+                    lambda t: f"{t}{random.randint(1, 9999)}",
+                    lambda t: f"baby{t}",
+                    lambda t: f"{t}moon",
+                    lambda t: f"${t}",
+                ]
+                transform = random.choice(transformations)
+                keyword = transform(trend)
+            else:
+                # Fall back to standard trend-based method
+                keyword = self.generate_trend_based_keyword()
         else:
             keyword = self.generate_random_keyword()
         
@@ -428,13 +447,20 @@ class DynamicKeywordGenerator:
         # Initial cleaning
         self.clean_used_keywords()
         
+        # Perform initial trending topics update
+        self.update_trending_topics()
+        last_trending_update = time.time()
+        
         try:
             while True:
-                # Update trending topics occasionally
-                if random.random() < 0.1:  # 10% chance each iteration
+                # Update trending topics every 20 minutes
+                current_time = time.time()
+                if current_time - last_trending_update >= TRENDING_REFRESH_INTERVAL:
+                    logger.info("Scheduled update of trending topics (20-minute interval)")
                     self.update_trending_topics()
+                    last_trending_update = current_time
                 
-                # Generate a new keyword
+                # Generate a new keyword (prioritize newest patterns)
                 keyword = self.generate_new_keyword()
                 if keyword:
                     logger.info(f"Generated new keyword: {keyword}")

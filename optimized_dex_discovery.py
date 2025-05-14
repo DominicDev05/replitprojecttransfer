@@ -417,9 +417,9 @@ class OptimizedDexDiscovery:
                                            max_age_hours: int = 48, 
                                            min_market_cap: float = 50000, 
                                            max_market_cap: float = 10000000,
-                                           min_liquidity: float = 50000, 
-                                           max_liquidity: float = 300000,
-                                           min_volume_24h: float = 500000,
+                                           min_liquidity: float = 0, 
+                                           max_liquidity: float = float('inf'),
+                                           min_volume_5m: float = 5000,
                                            keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens on DEX platforms with specific filtering criteria applied BEFORE searching.
@@ -428,16 +428,16 @@ class OptimizedDexDiscovery:
             max_age_hours: Maximum age of tokens to discover (in hours)
             min_market_cap: Minimum market cap in USD
             max_market_cap: Maximum market cap in USD
-            min_liquidity: Minimum liquidity in USD
-            max_liquidity: Maximum liquidity in USD
-            min_volume_24h: Minimum 24h volume in USD
+            min_liquidity: Minimum liquidity in USD (default: 0 - not used)
+            max_liquidity: Maximum liquidity in USD (default: inf - not used)
+            min_volume_5m: Minimum 5-minute volume in USD
             keywords: Optional list of keywords to filter tokens
             
         Returns:
             List of discovered token dictionaries meeting ALL specified criteria
         """
         logger.info(f"Finding new tokens with criteria: max_age={max_age_hours}h, market_cap={min_market_cap}-{max_market_cap}, " +
-                   f"liquidity={min_liquidity}-{max_liquidity}, min_volume_24h={min_volume_24h}")
+                   f"min_volume_5m={min_volume_5m}")
         
         # First discover all potential tokens using the standard method
         all_tokens = await self.find_new_tokens(max_age_hours, keywords)
