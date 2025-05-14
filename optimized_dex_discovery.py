@@ -118,6 +118,40 @@ class OptimizedDexDiscovery:
         except Exception as e:
             logger.error(f"Error saving cache: {e}")
     
+    async def find_new_tokens_with_criteria(self, max_age_hours: int = 72,
+                              min_market_cap: float = 40000, max_market_cap: float = 15000000,
+                              min_liquidity: float = 0, max_liquidity: float = float('inf'),
+                              min_volume_5m: float = 5000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+        """
+        Find new tokens based on comprehensive criteria.
+        
+        Args:
+            max_age_hours: Maximum age of tokens to discover (in hours)
+            min_market_cap: Minimum market cap in USD
+            max_market_cap: Maximum market cap in USD
+            min_liquidity: Minimum liquidity in USD
+            max_liquidity: Maximum liquidity in USD
+            min_volume_5m: Minimum 5-minute volume in USD
+            keywords: Optional list of keywords to filter tokens
+            
+        Returns:
+            List of discovered token dictionaries
+        """
+        logger.info(f"Finding tokens with criteria: max_age={max_age_hours}h, market_cap={min_market_cap}-{max_market_cap}, volume_5m>={min_volume_5m}")
+        
+        # Discover the tokens first
+        all_tokens = await self.find_new_tokens(max_age_hours, keywords)
+        
+        # Apply market cap filter
+        market_cap_filtered = self.filter_tokens_by_criteria(
+            all_tokens,
+            market_cap_range=(min_market_cap, max_market_cap),
+            min_volume_5m=min_volume_5m
+        )
+        
+        logger.info(f"Filtered tokens from {len(all_tokens)} to {len(market_cap_filtered)} based on criteria")
+        return market_cap_filtered
+    
     async def find_new_tokens(self, max_age_hours: int = 72, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens on DEX platforms.
@@ -279,9 +313,14 @@ class OptimizedDexDiscovery:
                     # Add to processed cache
                     self.recent_pairs_cache.add(token_address)
                     
-                    # Calculate age in hours
-                    created_at = datetime.fromtimestamp(pair_created_at / 1000)
-                    age_hours = (datetime.now() - created_at).total_seconds() / 3600
+                    # Calculate age in hours with better precision
+                    try:
+                        created_at = datetime.fromtimestamp(pair_created_at / 1000)
+                        age_hours = (datetime.now() - created_at).total_seconds() / 3600
+                    except (ValueError, OverflowError, TypeError):
+                        # Handle invalid timestamps
+                        logger.warning(f"Invalid creation timestamp for pair: {pair_created_at}, using current time")
+                        age_hours = 0  # Assume it's new
                     
                     # Extract liquidity
                     liquidity_usd = pair.get("liquidity", {}).get("usd", 0)
