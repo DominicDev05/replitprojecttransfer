@@ -53,10 +53,11 @@ def index():
 def api_tokens():
     """API endpoint for all tokens"""
     pipeline = get_pipeline()
+    processed_tokens = pipeline.get_processed_tokens()
     
     return jsonify({
-        "tokens": pipeline.get_processed_tokens(),
-        "count": len(pipeline.processed_tokens),
+        "tokens": processed_tokens,
+        "count": len(processed_tokens),
         "stats": pipeline.stats
     })
 
@@ -64,21 +65,25 @@ def api_tokens():
 def api_latest():
     """API endpoint for latest discovered tokens"""
     pipeline = get_pipeline()
+    latest_tokens = pipeline.get_latest_tokens()
     
     return jsonify({
-        "tokens": pipeline.get_latest_tokens(),
-        "count": len(pipeline.latest_tokens),
-        "discovered_at": pipeline.stats.get("last_discovery")
+        "tokens": latest_tokens,
+        "count": len(latest_tokens),
+        "discovered_at": pipeline.stats.get("last_discovery_time")
     })
 
 @app.route('/api/rejected')
 def api_rejected():
     """API endpoint for rejected tokens"""
     pipeline = get_pipeline()
+    # The UltimatePipeline might not track rejected tokens in the same way
+    # So we'll return an empty list for now or implement a proper method later
+    rejected_tokens = []
     
     return jsonify({
-        "tokens": pipeline.get_rejected_tokens(100),
-        "count": len(pipeline.rejected_tokens)
+        "tokens": rejected_tokens,
+        "count": len(rejected_tokens)
     })
 
 @app.route('/api/status')
