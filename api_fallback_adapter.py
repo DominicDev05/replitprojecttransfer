@@ -54,16 +54,34 @@ class ApiFallbackAdapter:
                 return []
         
         try:
-            # Unpack criteria for the API call
+            # Log the criteria being applied
+            logger.info(f"Finding tokens with criteria via API Fallback Adapter: {discovery_criteria}")
+            
+            # Extract criteria with default values
+            max_age_hours = discovery_criteria.get("max_age_hours", 48)
+            min_market_cap = discovery_criteria.get("min_market_cap", 0)
+            max_market_cap = discovery_criteria.get("max_market_cap", float('inf'))
+            min_liquidity = discovery_criteria.get("min_liquidity", 0)
+            max_liquidity = discovery_criteria.get("max_liquidity", float('inf'))
+            min_volume_24h = discovery_criteria.get("min_volume_24h", 0)
+            keywords = discovery_criteria.get("keywords", [])
+            
+            # Make the call with properly passed parameters
             tokens = await self.fallback_manager.find_new_tokens(
-                max_age_hours=discovery_criteria.get("max_age_hours", 48),
-                min_market_cap=discovery_criteria.get("min_market_cap", 0),
-                max_market_cap=discovery_criteria.get("max_market_cap", float('inf')),
-                min_liquidity=discovery_criteria.get("min_liquidity", 0),
-                max_liquidity=discovery_criteria.get("max_liquidity", float('inf')),
-                min_volume_24h=discovery_criteria.get("min_volume_24h", 0),
-                keywords=discovery_criteria.get("keywords", [])
+                max_age_hours=max_age_hours,
+                min_market_cap=min_market_cap,
+                max_market_cap=max_market_cap,
+                min_liquidity=min_liquidity,
+                max_liquidity=max_liquidity,
+                min_volume_24h=min_volume_24h,
+                keywords=keywords
             )
+            
+            if tokens:
+                logger.info(f"Fallback adapter found {len(tokens)} tokens meeting criteria")
+            else:
+                logger.info("Fallback adapter found no tokens meeting criteria")
+                
             return tokens
         except Exception as e:
             logger.error(f"Error finding tokens with criteria: {str(e)}")
@@ -85,9 +103,17 @@ class ApiFallbackAdapter:
                 return None
         
         try:
-            return await self.fallback_manager.get_token_price(token_address)
+            logger.info(f"Getting price for token {token_address} via API Fallback Adapter")
+            price = await self.fallback_manager.get_token_price(token_address)
+            
+            if price is not None:
+                logger.info(f"API Fallback Adapter found price {price} for token {token_address}")
+            else:
+                logger.warning(f"API Fallback Adapter couldn't find price for token {token_address}")
+                
+            return price
         except Exception as e:
-            logger.error(f"Error getting token price: {str(e)}")
+            logger.error(f"Error getting token price via API Fallback Adapter: {str(e)}")
             return None
 
 # Create a singleton instance
