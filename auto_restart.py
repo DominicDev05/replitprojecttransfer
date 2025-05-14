@@ -234,31 +234,61 @@ def check_app_health():
         logger.error("Pipeline is not running - will attempt to restart it")
         # Try to restart the pipeline immediately
         try:
-            logger.info("Starting pipeline process...")
+            logger.info("Starting pipeline process with improved process management...")
             # First try start_ultimate_pipeline.py (our current pipeline)
             if os.path.exists("start_ultimate_pipeline.py"):
-                subprocess.Popen(
-                    ["python", "start_ultimate_pipeline.py"],
-                    stdout=open("pipeline_restart.log", "a"),
-                    stderr=subprocess.STDOUT
-                )
-                logger.info("Pipeline restarted (start_ultimate_pipeline.py)")
+                # Remove stale PID file if it exists
+                if os.path.exists("pipeline.pid"):
+                    try:
+                        os.remove("pipeline.pid")
+                        logger.info("Removed stale pipeline.pid file before starting new process")
+                    except Exception as e:
+                        logger.error(f"Error removing stale PID file: {e}")
+                
+                # Use nohup to ensure the process persists
+                try:
+                    # Use shell=True to properly handle redirection
+                    subprocess.run(
+                        "nohup python start_ultimate_pipeline.py > pipeline_output.log 2>&1 &", 
+                        shell=True
+                    )
+                    logger.info("Pipeline restarted with nohup (start_ultimate_pipeline.py)")
+                    
+                    # Give it a moment to create the PID file
+                    time.sleep(3)
+                    
+                    # Verify the process is running
+                    if os.path.exists("pipeline.pid"):
+                        with open("pipeline.pid", "r") as f:
+                            new_pid = int(f.read().strip())
+                        try:
+                            # Check if process exists
+                            os.kill(new_pid, 0)
+                            logger.info(f"Pipeline successfully started with PID {new_pid}")
+                        except ProcessLookupError:
+                            logger.error(f"Pipeline created PID file but process {new_pid} is not running")
+                    else:
+                        logger.warning("Pipeline started but no PID file was created")
+                except Exception as e:
+                    logger.error(f"Failed to start pipeline with nohup: {e}")
+            
             # Then try improved_token_pipeline.py
             elif os.path.exists("improved_token_pipeline.py"):
-                subprocess.Popen(
-                    ["python", "improved_token_pipeline.py"],
-                    stdout=open("pipeline_restart.log", "a"),
-                    stderr=subprocess.STDOUT
+                # Use nohup to ensure the process persists
+                subprocess.run(
+                    "nohup python improved_token_pipeline.py > pipeline_output.log 2>&1 &", 
+                    shell=True
                 )
-                logger.info("Pipeline restarted (improved_token_pipeline.py)")
+                logger.info("Pipeline restarted with nohup (improved_token_pipeline.py)")
+            
             # Fall back to continuous_pipeline.py if the other options don't exist
             elif os.path.exists("continuous_pipeline.py"):
-                subprocess.Popen(
-                    ["python", "continuous_pipeline.py"],
-                    stdout=open("continuous_pipeline.log", "a"),
-                    stderr=subprocess.STDOUT
+                # Use nohup to ensure the process persists
+                subprocess.run(
+                    "nohup python continuous_pipeline.py > continuous_pipeline.log 2>&1 &", 
+                    shell=True
                 )
-                logger.info("Pipeline restarted (continuous_pipeline.py)")
+                logger.info("Pipeline restarted with nohup (continuous_pipeline.py)")
             else:
                 logger.error("Could not find a suitable pipeline script to restart")
         except Exception as e:
