@@ -328,7 +328,31 @@ class UltimatePipeline:
             try:
                 current_time = time.time()
                 
-                # Check if it's time to run discovery
+                # Try direct token search for high-priority tokens like UBER
+                # Run this regardless of discovery interval to ensure we catch high-priority tokens
+                try:
+                    logger.info("Running direct token search for high-priority tokens...")
+                    high_priority_tokens = await self.direct_token_search()
+                    
+                    if high_priority_tokens:
+                        logger.info(f"🎯 Found {len(high_priority_tokens)} high-priority tokens via direct search")
+                        
+                        # Process discovered tokens
+                        for token in high_priority_tokens:
+                            logger.info(f"High-priority token found: {token.get('symbol', 'unknown')}, "
+                                       f"address: {token.get('address', 'unknown')}")
+                            
+                            # Add to processing queue
+                            await self.process_new_token(token)
+                            
+                        logger.info(f"Processed {len(high_priority_tokens)} high-priority tokens")
+                    else:
+                        logger.info("No high-priority tokens found via direct search")
+                except Exception as e:
+                    logger.error(f"Error in direct token search: {e}")
+                    logger.error(traceback.format_exc())
+                
+                # Check if it's time to run regular discovery
                 if current_time - self.stats["last_discovery_time"] >= self.discovery_interval:
                     logger.info("Running token discovery")
                     
