@@ -142,7 +142,7 @@ class OptimizedDexDiscovery:
         await self.ensure_session()
         
         # Discover tokens from Solana DEXes
-        solana_dexes = ["raydium", "orca", "jupiter"]
+        solana_dexes = ["raydium", "orca", "jupiter", "aldrin", "serum", "pumpfun"]
         
         all_tokens = []
         for dex in solana_dexes:
