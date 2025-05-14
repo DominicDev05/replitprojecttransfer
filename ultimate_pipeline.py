@@ -633,9 +633,9 @@ class UltimatePipeline:
             discovery_criteria = {
                 "min_market_cap": 50000,        # $50K minimum market cap
                 "max_market_cap": 10000000,     # $10M maximum market cap
-                "min_liquidity": 50000,         # $50K minimum liquidity
-                "max_liquidity": 300000,        # $300K maximum liquidity
-                "min_volume_24h": 500000,       # $500K minimum 24h volume
+                "min_liquidity": 0,             # Liquidity filter disabled
+                "max_liquidity": float('inf'),  # Liquidity filter disabled
+                "min_volume_5m": 5000,          # $5K minimum 5-minute volume
                 "max_age_hours": self.max_token_age_hours,  # 48 hours maximum age
                 "keywords": keywords            # List of keywords for filtering
             }
@@ -681,7 +681,7 @@ class UltimatePipeline:
                         max_market_cap=discovery_criteria["max_market_cap"],
                         min_liquidity=discovery_criteria["min_liquidity"],
                         max_liquidity=discovery_criteria["max_liquidity"],
-                        min_volume_24h=discovery_criteria["min_volume_24h"],
+                        min_volume_5m=discovery_criteria["min_volume_5m"],
                         keywords=discovery_criteria["keywords"]
                     )
                     

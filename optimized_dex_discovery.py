@@ -459,10 +459,10 @@ class OptimizedDexDiscovery:
             logger.info(f"Filtered tokens by liquidity: {initial_count} -> {len(all_tokens)}")
             initial_count = len(all_tokens)
         
-        # Apply volume filtering
-        if min_volume_24h > 0:
-            all_tokens = [t for t in all_tokens if t.get("volume_24h", 0) >= min_volume_24h]
-            logger.info(f"Filtered tokens by volume: {initial_count} -> {len(all_tokens)}")
+        # Apply volume filtering - use 5-minute volume instead of 24-hour volume
+        if min_volume_5m > 0:
+            all_tokens = [t for t in all_tokens if t.get("volume_5m", 0) >= min_volume_5m]
+            logger.info(f"Filtered tokens by 5-minute volume: {initial_count} -> {len(all_tokens)}")
         
         logger.info(f"Found {len(all_tokens)} tokens meeting all criteria")
         return all_tokens
