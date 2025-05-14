@@ -35,6 +35,9 @@ logging.basicConfig(
 logger = logging.getLogger("pipeline")
 
 # Constants
+### LOCKED: DO NOT MODIFY WITHOUT AUTHORIZATION ###
+# These discovery stage constants are locked and require a password to modify. 
+# See DISCOVERY_STAGE_LOCKED.md for details.
 DISCOVERY_INTERVAL = 15  # 15 seconds between checks (increased frequency)
 MAX_AGE_HOURS = 48
 MIN_MARKET_CAP = 50000  # $50K
@@ -317,6 +320,10 @@ class TokenPipeline:
     def extract_tokens_from_pairs(self, pairs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
         Extract base tokens from pairs data.
+        
+        ### LOCKED: DO NOT MODIFY WITHOUT AUTHORIZATION ###
+        This method is part of the locked discovery stage and requires a password
+        to modify. See DISCOVERY_STAGE_LOCKED.md for details.
         
         Args:
             pairs: List of token pairs from DexScreener
