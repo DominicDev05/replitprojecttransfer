@@ -476,5 +476,8 @@ async def main():
     finally:
         await alt_sources.close()
 
+# Create a singleton instance for global use
+alt_sources = AlternativeDataSources()
+
 if __name__ == "__main__":
     asyncio.run(main())

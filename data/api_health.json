@@ -3,11 +3,11 @@
     "service": "BirdEye API",
     "state": "CLOSED",
     "error_count": 0,
-    "success_count": 10,
-    "avg_response_time": 5.626678466796875e-05,
-    "last_success": 1747228812.9628642,
+    "success_count": 13,
+    "avg_response_time": 4.1961669921875e-05,
+    "last_success": 1747228920.6493747,
     "last_error": 0,
-    "last_attempt": 1747228812.9628644
+    "last_attempt": 1747228920.649375
   },
   "dexscreener": {
     "service": "DexScreener API",

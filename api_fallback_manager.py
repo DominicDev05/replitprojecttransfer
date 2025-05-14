@@ -424,10 +424,13 @@ class ApiFallbackManager:
         async def get_from_birdeye(token_address: str) -> Optional[float]:
             try:
                 logger.info(f"Attempting to use BirdEye API for price of {token_address}")
+                # This is the singleton instance created in birdeye_api_v2.py
                 if hasattr(birdeye_api_v2, 'birdeye_client'):
-                    birdeye_client = birdeye_api_v2.birdeye_client
-                    logger.info(f"BirdEye client found, making API call for {token_address}")
-                    data = await birdeye_client.get_token_price(token_address)
+                    birdeyeclient = birdeye_api_v2.birdeye_client
+                    logger.info(f"BirdEye client found, initializing session for {token_address}")
+                    await birdeyeclient.ensure_session()
+                    logger.info(f"Making API call to BirdEye for token {token_address}")
+                    data = await birdeyeclient.get_token_price(token_address)
                     logger.info(f"BirdEye API returned data: {data}")
                     if data and "value" in data:
                         logger.info(f"Successfully retrieved price {data['value']} from BirdEye")
@@ -442,14 +445,21 @@ class ApiFallbackManager:
         
         async def get_from_jupiter(token_address: str) -> Optional[float]:
             try:
+                logger.info(f"Attempting to get price for {token_address} from Jupiter via alt_sources")
                 if hasattr(alt_data_sources, 'alt_sources'):
                     alt_sources_instance = alt_data_sources.alt_sources
+                    logger.info(f"alt_sources instance found in alt_data_sources module")
+                    # Initialize session if needed
+                    await alt_sources_instance.ensure_session()
                     if hasattr(alt_sources_instance, 'get_token_price'):
-                        return await alt_sources_instance.get_token_price(token_address)
+                        logger.info(f"Making price request to Jupiter for {token_address}")
+                        price = await alt_sources_instance.get_token_price(token_address)
+                        logger.info(f"Jupiter returned price: {price}")
+                        return price
                     else:
-                        logger.warning("get_token_price not available in alt_sources")
+                        logger.warning("get_token_price method not available in alt_sources")
                 else:
-                    logger.warning("alt_sources not available in alt_data_sources module")
+                    logger.warning("alt_sources instance not available in alt_data_sources module")
             except Exception as e:
                 logger.error(f"Error getting price from Jupiter: {str(e)}")
             return None

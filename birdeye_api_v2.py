@@ -1210,5 +1210,8 @@ async def test_client():
         # Save cache
         client.save_cache()
 
+# Create a singleton instance for global use
+birdeye_client = BirdEyeClientV2()
+
 if __name__ == "__main__":
     asyncio.run(test_client())
