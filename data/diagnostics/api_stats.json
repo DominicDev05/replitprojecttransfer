@@ -1,6 +1,6 @@
 {
-  "runs": 3,
-  "last_run": 1747435964.610784,
+  "runs": 5,
+  "last_run": 1747437101.3026674,
   "service_status": {
     "birdeye": "critical",
     "dexscreener": "degraded",

@@ -46,6 +46,15 @@ async def run_healing_process():
         
         logger.info(f"Initial API status: {healthy_count} healthy, {degraded_count} degraded, {critical_count} critical, {unknown_count} unknown")
         
+        # Log detailed service status information
+        for service, result in diagnostic_results["services"].items():
+            status = result.get("status", "unknown")
+            endpoints = len(result.get("endpoints", []))
+            healthy_endpoints = sum(1 for ep in result.get("endpoints", []) if ep.get("status") == "healthy")
+            degraded_endpoints = sum(1 for ep in result.get("endpoints", []) if ep.get("status") == "degraded")
+            critical_endpoints = sum(1 for ep in result.get("endpoints", []) if ep.get("status") == "critical")
+            logger.info(f"Service {service}: {status} with {healthy_endpoints} healthy, {degraded_endpoints} degraded, {critical_endpoints} critical endpoints out of {endpoints} total")
+        
         # Run healing for services that are not healthy
         actions_taken = []
         for service, service_results in diagnostic_results["services"].items():
