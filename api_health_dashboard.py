@@ -1,198 +1,178 @@
 """
 API Health Dashboard
 
-This script shows a simple dashboard of the current API health status,
-displaying the results of the most recent diagnostics.
+This script runs diagnostics and provides a health dashboard for all API services.
+It uses the ApiDiagnostics and TokenDiscoveryDiagnostics classes to run tests.
 """
 
+import asyncio
 import json
+import logging
 import os
+import sys
 import time
-from datetime import datetime
-from typing import Dict, Any, List
+import traceback
 
-# Constants
-DATA_DIR = "data"
-DIAGNOSTICS_DIR = os.path.join(DATA_DIR, "diagnostics")
-API_STATS_FILE = os.path.join(DIAGNOSTICS_DIR, "api_stats.json")
-SERVICE_STATE_FILE = os.path.join(DIAGNOSTICS_DIR, "service_state.json")
-HEALING_HISTORY_FILE = os.path.join(DIAGNOSTICS_DIR, "healing_history.json")
-DISCOVERY_STATS_FILE = os.path.join(DIAGNOSTICS_DIR, "discovery_stats.json")
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("api_health_dashboard.log"),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+logger = logging.getLogger("api_health_dashboard")
 
-def load_json_file(file_path: str) -> Dict[str, Any]:
-    """Load a JSON file, returning an empty dict if it doesn't exist"""
-    try:
-        if os.path.exists(file_path):
-            with open(file_path, "r") as f:
-                return json.load(f)
-        return {}
-    except Exception as e:
-        print(f"Error loading {file_path}: {e}")
-        return {}
-
-def format_timestamp(timestamp: float) -> str:
-    """Format a timestamp as a readable string"""
-    return datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M:%S")
-
-def format_time_ago(timestamp: float) -> str:
-    """Format how long ago a timestamp was"""
-    seconds_ago = time.time() - timestamp
+# Import diagnostics
+try:
+    from api_self_diagnostics import ApiDiagnostics
+    from token_discovery_diagnostics import TokenDiscoveryDiagnostics
+except ImportError:
+    logger.error("Failed to import diagnostic modules. Make sure they exist.")
+    sys.exit(1)
     
-    if seconds_ago < 60:
-        return f"{int(seconds_ago)} seconds ago"
-    elif seconds_ago < 3600:
-        return f"{int(seconds_ago / 60)} minutes ago"
-    elif seconds_ago < 86400:
-        return f"{int(seconds_ago / 3600)} hours ago"
-    else:
-        return f"{int(seconds_ago / 86400)} days ago"
-
-def status_to_color(status: str) -> str:
-    """Convert a status to a color code"""
-    if status == "healthy":
-        return "\033[92m"  # Green
-    elif status == "degraded":
-        return "\033[93m"  # Yellow
-    elif status == "critical":
-        return "\033[91m"  # Red
-    else:
-        return "\033[0m"   # Default
-
-def print_api_health() -> None:
-    """Print the API health status"""
-    print("\n" + "=" * 80)
-    print(f"{'API HEALTH DASHBOARD':^80}")
-    print("=" * 80)
+class HealthDashboard:
+    """API Health Dashboard class"""
     
-    # Load data
-    api_stats = load_json_file(API_STATS_FILE)
-    service_state = load_json_file(SERVICE_STATE_FILE)
-    healing_history = load_json_file(HEALING_HISTORY_FILE)
-    discovery_stats = load_json_file(DISCOVERY_STATS_FILE)
-    
-    # Print last run time
-    last_run = api_stats.get("last_run", 0)
-    if last_run > 0:
-        print(f"\nLast Diagnostics Run: {format_timestamp(last_run)} ({format_time_ago(last_run)})")
-    else:
-        print("\nNo diagnostics have been run yet")
+    def __init__(self):
+        """Initialize the health dashboard"""
+        self.api_diagnostics = ApiDiagnostics()
+        self.token_diagnostics = TokenDiscoveryDiagnostics()
         
-    # Print service status
-    print("\nService Status:")
-    print("-" * 80)
-    print(f"{'Service':<15} {'Status':<12} {'Last Check':<25} {'Healing Attempts':<20}")
-    print("-" * 80)
-    
-    service_statuses = api_stats.get("service_status", {})
-    for service_name, status in service_statuses.items():
-        service_info = service_state.get(service_name, {})
-        last_diagnosis = service_info.get("last_diagnosis", 0)
-        last_healing = service_info.get("last_healing", 0)
+    async def run_diagnostics(self) -> dict:
+        """
+        Run full API diagnostics and return results
         
-        # Count healing attempts
-        healing_attempts = 0
-        service_history = healing_history.get("services", {}).get(service_name, [])
-        for entry in service_history:
-            if time.time() - entry.get("timestamp", 0) < 86400:  # Last 24 hours
-                healing_attempts += 1
-                
-        # Print status with color
-        color_code = status_to_color(status)
-        reset_code = "\033[0m"
+        Returns:
+            Dict with diagnostic results
+        """
+        try:
+            # Run API diagnostics
+            logger.info("Running API diagnostics...")
+            api_results = await self.api_diagnostics.diagnose_all_services()
+            
+            # Run token discovery diagnostics
+            logger.info("Running token discovery diagnostics...")
+            discovery_results = await self.token_diagnostics.diagnose_discovery_process()
+            
+            # Combine results
+            dashboard_results = {
+                "timestamp": time.time(),
+                "api_status": api_results.get("status", "unknown"),
+                "discovery_status": discovery_results.get("status", "unknown"),
+                "services": api_results.get("services", {}),
+                "discovery_issues": discovery_results.get("affected_services", []),
+                "recommendations": discovery_results.get("recommendations", [])
+            }
+            
+            # Save results
+            self._save_results(dashboard_results)
+            
+            return dashboard_results
+        except Exception as e:
+            logger.error(f"Error running diagnostics: {e}")
+            logger.error(traceback.format_exc())
+            return {
+                "timestamp": time.time(),
+                "api_status": "error",
+                "discovery_status": "error",
+                "error": str(e)
+            }
+            
+    def _save_results(self, results: dict) -> None:
+        """
+        Save dashboard results to file
         
-        print(f"{service_name:<15} {color_code}{status:<12}{reset_code} ", end="")
+        Args:
+            results: Dashboard results to save
+        """
+        try:
+            os.makedirs("data/diagnostics", exist_ok=True)
+            with open("data/diagnostics/health_dashboard.json", "w") as f:
+                json.dump(results, f, indent=2)
+        except Exception as e:
+            logger.error(f"Error saving dashboard results: {e}")
+            
+    def _format_status(self, status: str) -> str:
+        """
+        Format status for display
         
-        if last_diagnosis > 0:
-            print(f"{format_time_ago(last_diagnosis):<25} ", end="")
+        Args:
+            status: Status string
+            
+        Returns:
+            Formatted status string
+        """
+        if status == "healthy":
+            return "\033[92m✓ Healthy\033[0m"
+        elif status == "degraded":
+            return "\033[93m⚠ Degraded\033[0m"
+        elif status == "critical":
+            return "\033[91m✗ Critical\033[0m"
         else:
-            print(f"{'Never':<25} ", end="")
+            return "\033[90m? Unknown\033[0m"
             
-        print(f"{healing_attempts} (last 24h)")
+    def display_dashboard(self, results: dict) -> None:
+        """
+        Display dashboard results in terminal
         
-    # Print discovery stats
-    print("\nDiscovery Status:")
-    print("-" * 80)
-    
-    discovery_rates = discovery_stats.get("discovery_rates", {})
-    last_status = discovery_stats.get("last_status", "unknown")
-    last_run = discovery_stats.get("last_run", 0)
-    
-    color_code = status_to_color(last_status)
-    reset_code = "\033[0m"
-    
-    print(f"Overall Status: {color_code}{last_status}{reset_code}")
-    print(f"Last Run: {format_timestamp(last_run) if last_run > 0 else 'Never'} ({format_time_ago(last_run) if last_run > 0 else 'Never'})")
-    print("\nSuccess Rates:")
-    
-    for service, rate in discovery_rates.items():
-        print(f"  {service}: {rate * 100:.1f}%")
+        Args:
+            results: Dashboard results to display
+        """
+        print("\n" + "=" * 80)
+        print(f"🔍 API HEALTH DASHBOARD - {time.strftime('%Y-%m-%d %H:%M:%S')}")
+        print("=" * 80)
         
-    # Print recent healing actions
-    print("\nRecent Healing Actions:")
-    print("-" * 80)
-    
-    all_actions = []
-    for service, entries in healing_history.get("services", {}).items():
-        for entry in entries:
-            timestamp = entry.get("timestamp", 0)
-            result = entry.get("result", "unknown")
-            
-            # Only include entries from the last 24 hours
-            if time.time() - timestamp < 86400:
-                all_actions.append({
-                    "timestamp": timestamp,
-                    "service": service,
-                    "result": result,
-                    "actions": entry.get("actions", [])
-                })
-                
-    # Sort by timestamp, most recent first
-    all_actions.sort(key=lambda x: x["timestamp"], reverse=True)
-    
-    if all_actions:
-        print(f"{'Time':<25} {'Service':<15} {'Result':<10} {'Action':<30}")
+        # Overall status
+        api_status = results.get("api_status", "unknown")
+        discovery_status = results.get("discovery_status", "unknown")
+        
+        print(f"\nOverall API Status: {self._format_status(api_status)}")
+        print(f"Token Discovery Status: {self._format_status(discovery_status)}")
+        
+        # Service details
+        print("\nService Health:")
+        print("-" * 80)
+        print(f"{'Service':<20} {'Status':<20} {'Last Check':<20} {'Notes'}")
         print("-" * 80)
         
-        for action in all_actions[:10]:  # Show at most 10 actions
-            time_str = format_timestamp(action["timestamp"])
-            service = action["service"]
-            result = action["result"]
+        for service, details in results.get("services", {}).items():
+            status = details.get("status", "unknown")
+            last_check = time.strftime("%H:%M:%S", time.localtime(details.get("timestamp", 0)))
+            notes = details.get("notes", "") or details.get("error", "")
+            notes = (notes[:40] + "...") if len(notes) > 40 else notes
             
-            # Get the first action description
-            action_desc = "No actions"
-            if action["actions"]:
-                first_action = action["actions"][0]
-                action_desc = first_action.get("message", "Unknown action")
-                if len(action_desc) > 30:
-                    action_desc = action_desc[:27] + "..."
-                    
-            # Color the result
-            color_code = "\033[92m" if result == "success" else "\033[93m" if result == "partial" else "\033[91m"
-            reset_code = "\033[0m"
+            print(f"{service:<20} {self._format_status(status):<20} {last_check:<20} {notes}")
             
-            print(f"{time_str:<25} {service:<15} {color_code}{result:<10}{reset_code} {action_desc:<30}")
-            
-            # If there are multiple actions, show them indented
-            if len(action["actions"]) > 1:
-                for sub_action in action["actions"][1:3]:  # Show at most 3 more actions
-                    sub_desc = sub_action.get("message", "Unknown action")
-                    if len(sub_desc) > 30:
-                        sub_desc = sub_desc[:27] + "..."
-                    print(f"{'':<25} {'':<15} {'':<10} {sub_desc:<30}")
-                    
-                if len(action["actions"]) > 4:
-                    print(f"{'':<25} {'':<15} {'':<10} {'... and ' + str(len(action['actions']) - 3) + ' more':<30}")
-    else:
-        print("No healing actions in the last 24 hours")
+        # Discovery issues
+        if discovery_issues := results.get("discovery_issues", []):
+            print("\nToken Discovery Issues:")
+            for service in discovery_issues:
+                print(f"  - {service}")
+                
+        # Recommendations
+        if recommendations := results.get("recommendations", []):
+            print("\nRecommendations:")
+            for rec in recommendations:
+                priority = rec.get("priority", "medium")
+                service = rec.get("service", "general")
+                message = rec.get("message", "")
+                
+                priority_marker = "🔴" if priority == "critical" else "🟠" if priority == "high" else "🟡"
+                print(f"  {priority_marker} [{service}] {message}")
+                
+        print("\n" + "=" * 80)
         
-    print("\n" + "=" * 80)
-    print("Dashboard refreshed at:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-    print("=" * 80)
-
+async def main():
+    """Main function"""
+    try:
+        dashboard = HealthDashboard()
+        results = await dashboard.run_diagnostics()
+        dashboard.display_dashboard(results)
+    except Exception as e:
+        logger.error(f"Error in dashboard: {e}")
+        traceback.print_exc()
+        
 if __name__ == "__main__":
-    # Ensure directories exist
-    os.makedirs(DATA_DIR, exist_ok=True)
-    os.makedirs(DIAGNOSTICS_DIR, exist_ok=True)
-    
-    # Print the dashboard
-    print_api_health()
+    asyncio.run(main())

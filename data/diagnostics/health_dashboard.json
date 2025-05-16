@@ -1,0 +1,63 @@
+{
+  "timestamp": 1747435749.5639806,
+  "api_status": "unknown",
+  "discovery_status": "critical",
+  "services": {
+    "birdeye": {
+      "service": "birdeye",
+      "status": "unknown",
+      "timestamp": 1747435746.7034295,
+      "api_key_status": "available",
+      "endpoints": []
+    },
+    "dexscreener": {
+      "service": "dexscreener",
+      "status": "unknown",
+      "timestamp": 1747435746.7049212,
+      "endpoints": []
+    },
+    "jupiter": {
+      "service": "jupiter",
+      "status": "unknown",
+      "timestamp": 1747435746.705821,
+      "fixed_processor_available": true,
+      "endpoints": []
+    },
+    "solscan": {
+      "service": "solscan",
+      "status": "unknown",
+      "timestamp": 1747435746.7212489,
+      "api_key_status": "available",
+      "endpoints": []
+    },
+    "helius": {
+      "service": "helius",
+      "status": "unknown",
+      "timestamp": 1747435746.7221131,
+      "api_key_status": "available",
+      "endpoints": []
+    }
+  },
+  "discovery_issues": [
+    "jupiter",
+    "birdeye",
+    "solscan"
+  ],
+  "recommendations": [
+    {
+      "service": "dexscreener",
+      "message": "Use term-based search instead of address-based lookup",
+      "priority": "high"
+    },
+    {
+      "service": "general",
+      "message": "Fix critical issues with: jupiter, birdeye, solscan",
+      "priority": "critical"
+    },
+    {
+      "service": "dexscreener",
+      "message": "Setup automatic fallback from address lookup to term search",
+      "priority": "high"
+    }
+  ]
+}
