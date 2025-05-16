@@ -137,6 +137,13 @@ class UltimatePipeline:
         self.trending_discovery = TrendingTokenDiscovery()
         self.keyword_generator = DynamicKeywordGenerator()
         
+        # Self-healing components
+        self.self_healing_enabled = self_healing_enabled
+        self.self_healing_pipeline = None
+        self.last_diagnostics_run = 0
+        self.diagnostics_interval = 3600  # Run diagnostics every hour
+        self.error_counter = {}
+        
         # Pipeline statistics
         self.stats = {
             "tokens_discovered": 0,  # Number of tokens discovered (historical)
@@ -171,6 +178,16 @@ class UltimatePipeline:
         # Initialize API health monitor
         self.api_health_monitor = ApiHealthMonitor()
         self.api_health_monitor.start_monitoring()
+        
+        # Initialize self-healing pipeline if enabled
+        if self.self_healing_enabled:
+            try:
+                from api_self_healing_pipeline import SelfHealingPipeline
+                self.self_healing_pipeline = SelfHealingPipeline(pipeline=self)
+                logger.info("Self-healing pipeline initialized")
+            except ImportError:
+                logger.warning("Self-healing pipeline not available")
+                self.self_healing_enabled = False
         
         # Initialize discovery components
         self.dex_discovery = OptimizedDexDiscovery()
