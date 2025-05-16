@@ -249,15 +249,108 @@ class ApiFallbackManager:
         except Exception as e:
             logger.error(f"Error saving health state: {e}")
     
+    async def try_alternative_endpoints(self, service: str) -> bool:
+        """
+        Attempt to use alternative endpoints for a service with issues.
+        
+        Args:
+            service: The service name to try alternative endpoints for
+            
+        Returns:
+            True if an alternative endpoint was found and works, False otherwise
+        """
+        logger.info(f"Attempting to discover alternative endpoints for {service}...")
+        
+        # Service-specific alternative endpoints
+        alternative_endpoints = {
+            "birdeye": [
+                "https://public-api.birdeye.so/public",
+                "https://api.birdeye.so/api/v1",
+                "https://api.birdeye.so/defi",
+                "https://public-api-v2.birdeye.so"
+            ],
+            "dexscreener": [
+                "https://api.dexscreener.com/latest/dex",
+                "https://api2.dexscreener.com/latest/dex",
+                "https://api-staging.dexscreener.com/latest/dex"
+            ],
+            "jupiter": [
+                "https://quote-api.jup.ag/v4",
+                "https://jupiter-price-api.solflare.net/v4",
+                "https://jupiter-price-api.birdeye.so/v4"
+            ],
+            "solscan": [
+                "https://api.solscan.io",
+                "https://api-v2.solscan.io",
+                "https://public-api.solscan.io"
+            ],
+            "helius": [
+                "https://api.helius.xyz/v0",
+                "https://mainnet.helius-rpc.com"
+            ]
+        }
+        
+        # Test endpoints for the service
+        if service in alternative_endpoints:
+            await self.ensure_session()
+            
+            endpoints = alternative_endpoints[service]
+            for endpoint in endpoints:
+                test_url = ""
+                if service == "birdeye":
+                    test_url = f"{endpoint}/token_list/all"
+                elif service == "dexscreener":
+                    test_url = f"{endpoint}/search?q=solana"
+                elif service == "jupiter":
+                    test_url = f"{endpoint}/quote"
+                elif service == "solscan":
+                    test_url = f"{endpoint}/v1/tokens"
+                elif service == "helius":
+                    test_url = f"{endpoint}/token-metadata"
+                
+                if not test_url:
+                    continue
+                
+                try:
+                    # Make a simple request to test the endpoint
+                    async with self.session.get(test_url, timeout=aiohttp.ClientTimeout(total=5)) as response:
+                        if response.status == 200:
+                            # Found a working endpoint - update our configuration accordingly
+                            logger.info(f"✅ Found working alternative endpoint for {service}: {endpoint}")
+                            
+                            # Store this as the preferred endpoint for future API calls
+                            if service == "birdeye" and hasattr(birdeye_api_v2, 'UPDATE_BASE_URL'):
+                                birdeye_api_v2.UPDATE_BASE_URL(endpoint)
+                                logger.info(f"Updated BirdEye base URL to {endpoint}")
+                            elif service == "dexscreener":
+                                # Update global constant in the module
+                                import optimized_dex_discovery
+                                if hasattr(optimized_dex_discovery, 'DEXSCREENER_API_URL'):
+                                    optimized_dex_discovery.DEXSCREENER_API_URL = endpoint
+                                    logger.info(f"Updated DexScreener base URL to {endpoint}")
+                            
+                            # Reset circuit breaker for this service
+                            cb = self.circuit_breakers.get(service)
+                            if cb:
+                                cb.close()  # Close circuit since we found a working endpoint
+                            
+                            return True
+                except Exception as e:
+                    logger.warning(f"Error testing alternative endpoint {endpoint} for {service}: {e}")
+            
+            logger.warning(f"No alternative endpoints working for {service}")
+        
+        return False
+    
     async def periodic_health_check(self):
-        """Run periodic health checks on all services"""
+        """Run periodic health checks on all services and attempt to fix issues"""
         logger.info("API health monitoring started")
         
         while True:
             try:
                 # Check each service
                 for service in self.circuit_breakers:
-                    # Simplified health check - just log current status
+                    # Get the circuit breaker for this service
                     cb = self.circuit_breakers[service]
                     
                     # Get number of healthy services for each category
@@ -272,6 +365,12 @@ class ApiFallbackManager:
                     
                     if cb.state == "OPEN":
                         logger.warning(f"{service} API health check: circuit OPEN (errors: {cb.error_count})")
+                        
+                        # Try to fix the service with alternative endpoints
+                        fixed = await self.try_alternative_endpoints(service)
+                        if fixed:
+                            logger.info(f"✅ Successfully fixed {service} API with an alternative endpoint!")
+                        
                     elif cb.state == "HALF-OPEN":
                         logger.warning(f"{service} API health check: circuit HALF-OPEN (testing recovery)")
                     else:
