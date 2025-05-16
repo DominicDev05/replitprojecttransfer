@@ -247,7 +247,7 @@ class AdaptiveGoPlusClient:
         
         logger.info(f"Rotated to new GoPlus base URL: {self.base_url}")
             
-    async def _make_request(self, endpoint_type: str, url: str, params: Dict[str, Any] = None, method: str = "GET") -> Optional[Any]:
+    async def _make_request(self, endpoint_type: str, url: str, params: Dict[str, Any] = {}, method: str = "GET") -> Optional[Any]:
         """
         Make a request to the GoPlus API.
         
@@ -366,7 +366,7 @@ class AdaptiveGoPlusClient:
             
             return None
             
-    async def get_token_security(self, token_address: str, chain_id: str = None) -> Optional[Dict[str, Any]]:
+    async def get_token_security(self, token_address: str, chain_id: str = "solana") -> Optional[Dict[str, Any]]:
         """
         Get token security information from GoPlus.
         
@@ -388,7 +388,7 @@ class AdaptiveGoPlusClient:
         
         return await self._make_request("token_security", url)
         
-    async def get_address_security(self, address: str, chain_id: str = None) -> Optional[Dict[str, Any]]:
+    async def get_address_security(self, address: str, chain_id: str = "solana") -> Optional[Dict[str, Any]]:
         """
         Get address security information from GoPlus.
         
@@ -410,7 +410,7 @@ class AdaptiveGoPlusClient:
         
         return await self._make_request("address_security", url)
         
-    async def get_approval_security(self, token_address: str, chain_id: str = None) -> Optional[Dict[str, Any]]:
+    async def get_approval_security(self, token_address: str, chain_id: str = "solana") -> Optional[Dict[str, Any]]:
         """
         Get approval security information from GoPlus.
         
@@ -432,7 +432,7 @@ class AdaptiveGoPlusClient:
         
         return await self._make_request("approval_security", url)
         
-    async def get_dapp_security(self, contract_address: str, chain_id: str = None) -> Optional[Dict[str, Any]]:
+    async def get_dapp_security(self, contract_address: str, chain_id: str = "solana") -> Optional[Dict[str, Any]]:
         """
         Get dApp security information from GoPlus.
         
@@ -454,7 +454,7 @@ class AdaptiveGoPlusClient:
         
         return await self._make_request("dapp_security", url)
         
-    async def get_nft_security(self, contract_address: str, chain_id: str = None) -> Optional[Dict[str, Any]]:
+    async def get_nft_security(self, contract_address: str, chain_id: str = "solana") -> Optional[Dict[str, Any]]:
         """
         Get NFT security information from GoPlus.
         
