@@ -806,6 +806,8 @@ class SelfHealingPipeline:
                 result, actions = await self.heal_solscan_api(diagnosis_result)
             elif service == "helius":
                 result, actions = await self.heal_helius_api(diagnosis_result)
+            elif service == "goplus":
+                result, actions = await self.heal_goplus_api(diagnosis_result)
             else:
                 logger.warning(f"Unknown service: {service}")
                 return False
