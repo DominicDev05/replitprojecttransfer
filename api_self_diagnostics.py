@@ -1,713 +1,748 @@
-#!/usr/bin/env python3
 """
-API Self-Diagnostics System
+API Self-Diagnostics Module
 
-This module provides comprehensive API debugging, diagnosis, and self-healing
-capabilities for the token discovery system. It automatically detects API issues,
-tests various endpoints, and implements recovery strategies without human intervention.
-
-Key features:
-1. Comprehensive API endpoint testing
-2. Detailed error classification and diagnostics
-3. Automatic recovery strategies
-4. Health reporting and monitoring
-5. API service configuration management
+This module provides diagnostics for API services used in the token discovery pipeline,
+identifying issues with API endpoints and suggesting potential fixes.
 """
 
-import os
-import json
-import time
-import logging
-import aiohttp
 import asyncio
+import json
+import logging
+import os
+import time
 import traceback
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional, Tuple, Set, Callable
+from typing import Any, Dict, List, Optional, Tuple
+
+import aiohttp
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("api_diagnostics.log"),
+        logging.StreamHandler()
+    ]
 )
 logger = logging.getLogger("api_diagnostics")
 
-# API diagnostics configuration
-DIAGNOSTICS_CONFIG = {
-    # API services to check
-    "services": [
-        {
-            "name": "dexscreener",
-            "priority": 1,
-            "endpoints": [
-                {
-                    "name": "token_search",
-                    "url_templates": [
-                        "https://api.dexscreener.com/latest/dex/search?q={query}",
-                        "https://api.dexscreener.io/latest/dex/search?q={query}"
-                    ],
-                    "test_params": {"query": "solana"},
-                    "success_criteria": lambda r: isinstance(r, dict) and "pairs" in r and len(r.get("pairs", [])) > 0
-                },
-                {
-                    "name": "token_details",
-                    "url_templates": [
-                        "https://api.dexscreener.com/latest/dex/tokens/solana/{token_address}",
-                        "https://api.dexscreener.io/latest/dex/tokens/solana/{token_address}"
-                    ],
-                    "test_params": {"token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},  # USDC
-                    "success_criteria": lambda r: isinstance(r, dict) and "pairs" in r and len(r.get("pairs", [])) > 0
-                }
-            ]
-        },
-        {
-            "name": "jupiter",
-            "priority": 2,
-            "endpoints": [
-                {
-                    "name": "token_list",
-                    "url_templates": [
-                        "https://token.jup.ag/strict",
-                        "https://token.jup.ag/all"
-                    ],
-                    "test_params": {},
-                    "success_criteria": lambda r: isinstance(r, list) and len(r) > 100
-                },
-                {
-                    "name": "token_price",
-                    "url_templates": [
-                        "https://price.jup.ag/v4/price?ids={token_address}",
-                        "https://quote-api.jup.ag/v6/price?ids={token_address}"
-                    ],
-                    "test_params": {"token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},  # USDC
-                    "success_criteria": lambda r: isinstance(r, dict) and "data" in r
-                }
-            ]
-        },
-        {
-            "name": "birdeye",
-            "priority": 3,
-            "endpoints": [
-                {
-                    "name": "token_price",
-                    "url_templates": [
-                        "https://public-api.birdeye.so/defi/price?address={token_address}",
-                        "https://api.birdeye.so/defi/price?address={token_address}",
-                        "https://public-api.birdeye.so/public/tokenPrice?address={token_address}"
-                    ],
-                    "test_params": {"token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},  # USDC
-                    "success_criteria": lambda r: isinstance(r, dict) and (("data" in r and "value" in r["data"]) or ("result" in r and "value" in r["result"]))
-                }
-            ]
-        },
-        {
-            "name": "solscan",
-            "priority": 4,
-            "endpoints": [
-                {
-                    "name": "token_info",
-                    "url_templates": [
-                        "https://api.solscan.io/token/meta?token={token_address}",
-                        "https://public-api.solscan.io/token/meta?token={token_address}"
-                    ],
-                    "test_params": {"token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},  # USDC
-                    "success_criteria": lambda r: isinstance(r, dict) and "tokenMint" in r
-                }
-            ]
-        },
-        {
-            "name": "helius",
-            "priority": 5,
-            "headers": {
-                "x-api-key": os.environ.get("HELIUS_API_KEY", "")
-            },
-            "endpoints": [
-                {
-                    "name": "token_metadata",
-                    "url_templates": [
-                        "https://api.helius.xyz/v0/tokens/metadata?api-key={api_key}&mints={token_address}"
-                    ],
-                    "test_params": {
-                        "token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-                        "api_key": os.environ.get("HELIUS_API_KEY", "")
-                    },
-                    "success_criteria": lambda r: isinstance(r, dict) and "tokens" in r and len(r.get("tokens", [])) > 0
-                }
-            ]
+# Constants
+DATA_DIR = "data"
+DIAGNOSTICS_DIR = os.path.join(DATA_DIR, "diagnostics")
+API_ENDPOINTS_FILE = os.path.join(DATA_DIR, "api_endpoints.json")
+API_STATS_FILE = os.path.join(DIAGNOSTICS_DIR, "api_stats.json")
+
+# Default API endpoints
+DEFAULT_API_ENDPOINTS = {
+    "birdeye": {
+        "base_urls": [
+            "https://public-api.birdeye.so/v1",
+            "https://public-api.birdeye.so",
+            "https://api.birdeye.so/v1",
+            "https://api.birdeye.so"
+        ],
+        "endpoints": {
+            "price": "/public/price?address={address}",
+            "token_list": "/public/tokenlist",
+            "search": "/public/search_token?subset=SPL&query={query}"
         }
-    ],
-    
-    # Common error patterns and recovery strategies
-    "error_patterns": [
-        {
-            "type": "rate_limit",
-            "patterns": ["rate limit", "too many requests", "429"],
-            "recovery": "exponential_backoff"
-        },
-        {
-            "type": "timeout",
-            "patterns": ["timeout", "timed out", "deadline exceeded"],
-            "recovery": "retry_with_longer_timeout"
-        },
-        {
-            "type": "connection_error",
-            "patterns": ["connection", "refused", "reset", "closed"],
-            "recovery": "retry_with_different_endpoint"
-        },
-        {
-            "type": "auth_error",
-            "patterns": ["unauthorized", "forbidden", "authentication", "401", "403"],
-            "recovery": "check_api_keys"
-        },
-        {
-            "type": "not_found",
-            "patterns": ["not found", "404"],
-            "recovery": "check_parameters"
-        },
-        {
-            "type": "server_error",
-            "patterns": ["server error", "internal", "500", "502", "503", "504"],
-            "recovery": "retry_with_different_endpoint"
+    },
+    "dexscreener": {
+        "base_urls": [
+            "https://api.dexscreener.com/latest/dex",
+            "https://api-staging.dexscreener.com/latest/dex"
+        ],
+        "endpoints": {
+            "pairs": "/pairs/solana/{address}",
+            "tokens": "/tokens/solana/{address}",
+            "search": "/search?q={query}"
         }
-    ]
+    },
+    "jupiter": {
+        "base_urls": [
+            "https://quote-api.jup.ag/v6",
+            "https://price.jup.ag/v4"
+        ],
+        "endpoints": {
+            "tokens": "/tokens",
+            "price": "/price?ids={address}"
+        }
+    },
+    "solscan": {
+        "base_urls": [
+            "https://public-api.solscan.io",
+            "https://api.solscan.io"
+        ],
+        "endpoints": {
+            "token": "/token/{address}",
+            "account": "/account/{address}",
+            "token_holders": "/token/holders/{address}",
+            "token_meta": "/token/meta/{address}"
+        }
+    },
+    "helius": {
+        "base_urls": [
+            "https://api.helius.xyz/v0",
+            "https://mainnet.helius-rpc.com"
+        ],
+        "endpoints": {
+            "token_metadata": "/tokens/metadata?api-key={api_key}",
+            "token_balances": "/addresses/{address}/balances?api-key={api_key}"
+        }
+    }
 }
+
+# Ensure directories exist
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(DIAGNOSTICS_DIR, exist_ok=True)
+
+# Create default API endpoints file if it doesn't exist
+if not os.path.exists(API_ENDPOINTS_FILE):
+    with open(API_ENDPOINTS_FILE, "w") as f:
+        json.dump(DEFAULT_API_ENDPOINTS, f, indent=2)
 
 class ApiDiagnostics:
     """
-    API diagnostics and self-healing system.
+    Diagnoses API issues by testing endpoints and checking response quality.
     """
     
     def __init__(self):
-        """Initialize the API diagnostics system."""
-        self.config = DIAGNOSTICS_CONFIG
-        self.results = {}
-        self.operational_endpoints = {}
-        self.failed_endpoints = {}
-        self.last_diagnostics_run = 0
+        """Initialize the API diagnostics"""
         self.session = None
-        self.api_endpoints_file = "data/api_endpoints.json"
-        self.diagnostics_results_file = "data/api_diagnostics.json"
+        self.endpoints = self._load_endpoints()
+        self.stats = self._load_stats()
         
-        # Ensure directories exist
-        os.makedirs("data", exist_ok=True)
-        
-        # Load existing API endpoints if available
-        self._load_api_endpoints()
-    
-    def _load_api_endpoints(self) -> None:
-        """Load existing API endpoints configuration."""
+    def _load_endpoints(self) -> Dict[str, Any]:
+        """Load API endpoints from file"""
         try:
-            if os.path.exists(self.api_endpoints_file):
-                with open(self.api_endpoints_file, 'r') as f:
-                    self.operational_endpoints = json.load(f)
-                    logger.info(f"Loaded {len(self.operational_endpoints)} services from {self.api_endpoints_file}")
-            else:
-                logger.info(f"No existing API endpoints file found at {self.api_endpoints_file}")
-                self.operational_endpoints = {}
+            if os.path.exists(API_ENDPOINTS_FILE):
+                with open(API_ENDPOINTS_FILE, "r") as f:
+                    return json.load(f)
+            return DEFAULT_API_ENDPOINTS
         except Exception as e:
             logger.error(f"Error loading API endpoints: {e}")
-            self.operational_endpoints = {}
-    
-    def _save_api_endpoints(self) -> None:
-        """Save operational API endpoints to file."""
+            return DEFAULT_API_ENDPOINTS
+            
+    def _load_stats(self) -> Dict[str, Any]:
+        """Load API statistics from file"""
         try:
-            with open(self.api_endpoints_file, 'w') as f:
-                json.dump(self.operational_endpoints, f, indent=2)
-                logger.info(f"Saved API endpoints to {self.api_endpoints_file}")
+            if os.path.exists(API_STATS_FILE):
+                with open(API_STATS_FILE, "r") as f:
+                    return json.load(f)
+            return {
+                "runs": 0,
+                "last_run": 0,
+                "service_status": {},
+                "endpoint_status": {}
+            }
         except Exception as e:
-            logger.error(f"Error saving API endpoints: {e}")
-    
-    def _save_diagnostics_results(self) -> None:
-        """Save diagnostics results to file."""
+            logger.error(f"Error loading API stats: {e}")
+            return {
+                "runs": 0,
+                "last_run": 0,
+                "service_status": {},
+                "endpoint_status": {}
+            }
+            
+    def _save_stats(self) -> None:
+        """Save API statistics to file"""
         try:
-            with open(self.diagnostics_results_file, 'w') as f:
-                json.dump(self.results, f, indent=2)
-                logger.info(f"Saved diagnostics results to {self.diagnostics_results_file}")
+            with open(API_STATS_FILE, "w") as f:
+                json.dump(self.stats, f, indent=2)
         except Exception as e:
-            logger.error(f"Error saving diagnostics results: {e}")
-    
+            logger.error(f"Error saving API stats: {e}")
+            
     async def ensure_session(self) -> None:
-        """Ensure we have an active session."""
-        if self.session is None:
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
             self.session = aiohttp.ClientSession()
-    
+            
     async def close(self) -> None:
-        """Close the session."""
-        if self.session is not None:
+        """Close the session"""
+        if self.session and not self.session.closed:
             await self.session.close()
-            self.session = None
-    
-    async def _test_endpoint(self, service: str, endpoint_name: str, url_template: str, 
-                             test_params: Dict[str, Any], success_criteria: Callable,
-                             headers: Optional[Dict[str, str]] = None) -> Tuple[bool, Optional[Dict[str, Any]], Optional[str]]:
+            
+    async def test_endpoint(self, url: str, headers: Optional[Dict[str, str]] = None, 
+                            params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
-        Test a specific API endpoint.
+        Test an API endpoint.
         
         Args:
-            service: Service name
-            endpoint_name: Endpoint name
-            url_template: URL template
-            test_params: Test parameters to substitute in URL
-            success_criteria: Function to determine if response is successful
+            url: Full API URL to test
             headers: Optional headers to include
+            params: Optional query parameters
             
         Returns:
-            Tuple of (success, response_data, error_message)
+            Diagnostic results
         """
         await self.ensure_session()
         
-        # Format URL with test parameters
-        try:
-            url = url_template.format(**test_params)
-        except KeyError as e:
-            return False, None, f"Missing parameter in URL template: {e}"
-        
-        try:
-            # Make request
-            async with self.session.get(url, headers=headers, timeout=10) as response:
-                if response.status != 200:
-                    return False, None, f"HTTP error: {response.status}"
-                
-                # Parse response
-                try:
-                    data = await response.json()
-                except Exception as e:
-                    return False, None, f"Error parsing response: {e}"
-                
-                # Check if response meets success criteria
-                if success_criteria(data):
-                    return True, data, None
-                else:
-                    return False, data, "Response didn't meet success criteria"
-        except asyncio.TimeoutError:
-            return False, None, "Request timed out"
-        except Exception as e:
-            return False, None, f"Request error: {str(e)}"
-    
-    async def run_diagnostics(self, force: bool = False) -> Dict[str, Any]:
-        """
-        Run comprehensive API diagnostics.
-        
-        Args:
-            force: Force running diagnostics even if recently run
-            
-        Returns:
-            Diagnostics results
-        """
-        # Check if diagnostics were run recently (within the last hour)
-        current_time = time.time()
-        if not force and (current_time - self.last_diagnostics_run) < 3600:
-            logger.info("Skipping diagnostics: last run was less than an hour ago")
-            return self.results
-        
-        logger.info("Running API diagnostics...")
-        self.last_diagnostics_run = current_time
-        self.results = {
-            "timestamp": datetime.now().isoformat(),
-            "services": {}
+        start_time = time.time()
+        results = {
+            "url": url,
+            "status": "unknown",
+            "response_time": 0,
+            "status_code": None,
+            "error": None
         }
         
-        # Test endpoints for each service
-        for service in self.config["services"]:
-            service_name = service["name"]
-            logger.info(f"Testing service: {service_name}")
-            self.results["services"][service_name] = {
-                "endpoints": {},
-                "operational": False
+        try:
+            async with self.session.get(url, headers=headers, params=params, timeout=10) as response:
+                response_time = time.time() - start_time
+                results["response_time"] = response_time
+                results["status_code"] = response.status
+                
+                if response.status == 200:
+                    try:
+                        # Try to parse JSON to ensure it's valid
+                        data = await response.json()
+                        results["status"] = "healthy"
+                        results["data_sample"] = str(data)[:200] + "..." if len(str(data)) > 200 else str(data)
+                    except Exception as e:
+                        results["status"] = "degraded"
+                        results["error"] = f"Invalid JSON response: {str(e)}"
+                elif response.status >= 500:
+                    results["status"] = "critical"
+                    results["error"] = f"Server error: {response.status}"
+                elif response.status == 429:
+                    results["status"] = "degraded"
+                    results["error"] = "Rate limited"
+                elif response.status >= 400:
+                    results["status"] = "degraded"
+                    results["error"] = f"Client error: {response.status}"
+                else:
+                    results["status"] = "degraded"
+                    results["error"] = f"Unexpected status: {response.status}"
+                    
+                return results
+        except asyncio.TimeoutError:
+            results["status"] = "critical"
+            results["error"] = "Request timed out"
+            results["response_time"] = time.time() - start_time
+            return results
+        except Exception as e:
+            results["status"] = "critical"
+            results["error"] = f"Request failed: {str(e)}"
+            results["response_time"] = time.time() - start_time
+            return results
+            
+    async def diagnose_birdeye(self) -> Dict[str, Any]:
+        """
+        Diagnose BirdEye API.
+        
+        Returns:
+            Diagnostic results
+        """
+        logger.info("Diagnosing BirdEye API...")
+        
+        results = {
+            "service": "birdeye",
+            "status": "unknown",
+            "timestamp": time.time(),
+            "api_key_status": "unknown",
+            "endpoints": []
+        }
+        
+        # Check if API key is available
+        birdeye_api_key = os.environ.get("BIRDEYE_API_KEY")
+        if not birdeye_api_key:
+            results["api_key_status"] = "missing"
+            results["status"] = "degraded"
+            return results
+        else:
+            results["api_key_status"] = "available"
+            
+        # Test each base URL
+        birdeye_config = self.endpoints.get("birdeye", {})
+        base_urls = birdeye_config.get("base_urls", [])
+        
+        healthy_endpoints = 0
+        total_endpoints = 0
+        
+        for base_url in base_urls:
+            # Test token price endpoint
+            test_address = "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd"  # UBER
+            price_endpoint = birdeye_config.get("endpoints", {}).get("price", "")
+            
+            if not price_endpoint:
+                continue
+                
+            url = f"{base_url}{price_endpoint.replace('{address}', test_address)}"
+            headers = {
+                "X-API-KEY": birdeye_api_key
             }
             
-            # Get headers for service if any
-            headers = service.get("headers", {})
+            endpoint_result = await self.test_endpoint(url, headers=headers)
+            endpoint_result["endpoint_type"] = "price"
+            endpoint_result["base_url"] = base_url
             
-            # Initialize service in operational endpoints if not present
-            if service_name not in self.operational_endpoints:
-                self.operational_endpoints[service_name] = {}
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
             
-            # Initialize service in failed endpoints if not present
-            if service_name not in self.failed_endpoints:
-                self.failed_endpoints[service_name] = {}
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+        # Determine overall status
+        if total_endpoints == 0:
+            results["status"] = "unknown"
+        elif healthy_endpoints == 0:
+            results["status"] = "critical"
+        elif healthy_endpoints / total_endpoints < 0.5:
+            results["status"] = "degraded"
+        else:
+            results["status"] = "healthy"
             
-            # Test each endpoint
-            working_endpoints_count = 0
-            for endpoint in service["endpoints"]:
-                endpoint_name = endpoint["name"]
-                logger.info(f"Testing endpoint: {endpoint_name}")
-                self.results["services"][service_name]["endpoints"][endpoint_name] = {
-                    "url_templates": endpoint["url_templates"],
-                    "results": {}
-                }
+        # Update stats
+        self.stats["service_status"]["birdeye"] = results["status"]
+        self._save_stats()
+        
+        logger.info(f"BirdEye API diagnosis complete: {results['status']}")
+        return results
+        
+    async def diagnose_dexscreener(self) -> Dict[str, Any]:
+        """
+        Diagnose DexScreener API.
+        
+        Returns:
+            Diagnostic results
+        """
+        logger.info("Diagnosing DexScreener API...")
+        
+        results = {
+            "service": "dexscreener",
+            "status": "unknown",
+            "timestamp": time.time(),
+            "endpoints": []
+        }
+        
+        # Test each base URL
+        dexscreener_config = self.endpoints.get("dexscreener", {})
+        base_urls = dexscreener_config.get("base_urls", [])
+        
+        healthy_endpoints = 0
+        total_endpoints = 0
+        
+        for base_url in base_urls:
+            # Test token lookup endpoint
+            test_address = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"  # BONK
+            tokens_endpoint = dexscreener_config.get("endpoints", {}).get("tokens", "")
+            
+            if not tokens_endpoint:
+                continue
                 
-                # Initialize endpoint in operational endpoints if not present
-                if endpoint_name not in self.operational_endpoints[service_name]:
-                    self.operational_endpoints[service_name][endpoint_name] = {}
+            url = f"{base_url}{tokens_endpoint.replace('{address}', test_address)}"
+            
+            endpoint_result = await self.test_endpoint(url)
+            endpoint_result["endpoint_type"] = "tokens"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
                 
-                # Initialize endpoint in failed endpoints if not present
-                if endpoint_name not in self.failed_endpoints[service_name]:
-                    self.failed_endpoints[service_name][endpoint_name] = {}
+            # Test search endpoint
+            search_endpoint = dexscreener_config.get("endpoints", {}).get("search", "")
+            
+            if not search_endpoint:
+                continue
                 
-                # Test each URL template
-                working_url_found = False
-                for url_template in endpoint["url_templates"]:
-                    logger.info(f"Testing URL template: {url_template}")
-                    success, data, error = await self._test_endpoint(
-                        service_name, 
-                        endpoint_name, 
-                        url_template, 
-                        endpoint["test_params"],
-                        endpoint["success_criteria"],
-                        headers
-                    )
-                    
-                    self.results["services"][service_name]["endpoints"][endpoint_name]["results"][url_template] = {
-                        "success": success,
-                        "error": error
+            url = f"{base_url}{search_endpoint.replace('{query}', 'bonk%20solana')}"
+            
+            endpoint_result = await self.test_endpoint(url)
+            endpoint_result["endpoint_type"] = "search"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+        # Determine overall status
+        if total_endpoints == 0:
+            results["status"] = "unknown"
+        elif healthy_endpoints == 0:
+            results["status"] = "critical"
+        elif healthy_endpoints / total_endpoints < 0.5:
+            results["status"] = "degraded"
+        else:
+            results["status"] = "healthy"
+            
+        # Update stats
+        self.stats["service_status"]["dexscreener"] = results["status"]
+        self._save_stats()
+        
+        logger.info(f"DexScreener API diagnosis complete: {results['status']}")
+        return results
+        
+    async def diagnose_jupiter(self) -> Dict[str, Any]:
+        """
+        Diagnose Jupiter API.
+        
+        Returns:
+            Diagnostic results
+        """
+        logger.info("Diagnosing Jupiter API...")
+        
+        results = {
+            "service": "jupiter",
+            "status": "unknown",
+            "timestamp": time.time(),
+            "fixed_processor_available": False,
+            "endpoints": []
+        }
+        
+        # Check if fixed Jupiter processor is available
+        try:
+            from fixed_jupiter_processor import jupiter_processor
+            results["fixed_processor_available"] = True
+        except ImportError:
+            results["fixed_processor_available"] = False
+            
+        # Test each base URL
+        jupiter_config = self.endpoints.get("jupiter", {})
+        base_urls = jupiter_config.get("base_urls", [])
+        
+        healthy_endpoints = 0
+        total_endpoints = 0
+        
+        for base_url in base_urls:
+            # Test tokens endpoint
+            tokens_endpoint = jupiter_config.get("endpoints", {}).get("tokens", "")
+            
+            if not tokens_endpoint:
+                continue
+                
+            url = f"{base_url}{tokens_endpoint}"
+            
+            endpoint_result = await self.test_endpoint(url)
+            endpoint_result["endpoint_type"] = "tokens"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+            # Test price endpoint
+            test_address = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"  # BONK
+            price_endpoint = jupiter_config.get("endpoints", {}).get("price", "")
+            
+            if not price_endpoint:
+                continue
+                
+            url = f"{base_url}{price_endpoint.replace('{address}', test_address)}"
+            
+            endpoint_result = await self.test_endpoint(url)
+            endpoint_result["endpoint_type"] = "price"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+        # Determine overall status
+        if total_endpoints == 0:
+            results["status"] = "unknown"
+        elif healthy_endpoints == 0:
+            results["status"] = "critical"
+        elif healthy_endpoints / total_endpoints < 0.5:
+            results["status"] = "degraded"
+        else:
+            results["status"] = "healthy"
+            
+        # Update stats
+        self.stats["service_status"]["jupiter"] = results["status"]
+        self._save_stats()
+        
+        logger.info(f"Jupiter API diagnosis complete: {results['status']}")
+        return results
+        
+    async def diagnose_solscan(self) -> Dict[str, Any]:
+        """
+        Diagnose SolScan API.
+        
+        Returns:
+            Diagnostic results
+        """
+        logger.info("Diagnosing SolScan API...")
+        
+        results = {
+            "service": "solscan",
+            "status": "unknown",
+            "timestamp": time.time(),
+            "api_key_status": "unknown",
+            "endpoints": []
+        }
+        
+        # Check if API key is available
+        solscan_api_key = os.environ.get("SOLSCAN_API_KEY")
+        if not solscan_api_key:
+            results["api_key_status"] = "missing"
+        else:
+            results["api_key_status"] = "available"
+            
+        # Test each base URL
+        solscan_config = self.endpoints.get("solscan", {})
+        base_urls = solscan_config.get("base_urls", [])
+        
+        healthy_endpoints = 0
+        total_endpoints = 0
+        
+        for base_url in base_urls:
+            # Test token endpoint
+            test_address = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"  # BONK
+            token_endpoint = solscan_config.get("endpoints", {}).get("token", "")
+            
+            if not token_endpoint:
+                continue
+                
+            url = f"{base_url}{token_endpoint.replace('{address}', test_address)}"
+            headers = {}
+            
+            if solscan_api_key:
+                headers["Accept"] = "application/json"
+                headers["API-KEY"] = solscan_api_key
+                
+            endpoint_result = await self.test_endpoint(url, headers=headers)
+            endpoint_result["endpoint_type"] = "token"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+            # Test token metadata endpoint
+            token_meta_endpoint = solscan_config.get("endpoints", {}).get("token_meta", "")
+            
+            if not token_meta_endpoint:
+                continue
+                
+            url = f"{base_url}{token_meta_endpoint.replace('{address}', test_address)}"
+            
+            endpoint_result = await self.test_endpoint(url, headers=headers)
+            endpoint_result["endpoint_type"] = "token_meta"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+        # Determine overall status
+        if total_endpoints == 0:
+            results["status"] = "unknown"
+        elif healthy_endpoints == 0:
+            results["status"] = "critical"
+        elif healthy_endpoints / total_endpoints < 0.5:
+            results["status"] = "degraded"
+        else:
+            results["status"] = "healthy"
+            
+        # Update stats
+        self.stats["service_status"]["solscan"] = results["status"]
+        self._save_stats()
+        
+        logger.info(f"SolScan API diagnosis complete: {results['status']}")
+        return results
+        
+    async def diagnose_helius(self) -> Dict[str, Any]:
+        """
+        Diagnose Helius API.
+        
+        Returns:
+            Diagnostic results
+        """
+        logger.info("Diagnosing Helius API...")
+        
+        results = {
+            "service": "helius",
+            "status": "unknown",
+            "timestamp": time.time(),
+            "api_key_status": "unknown",
+            "endpoints": []
+        }
+        
+        # Check if API key is available
+        helius_api_key = os.environ.get("HELIUS_API_KEY")
+        if not helius_api_key:
+            results["api_key_status"] = "missing"
+            results["status"] = "degraded"
+            return results
+        else:
+            results["api_key_status"] = "available"
+            
+        # Test each base URL
+        helius_config = self.endpoints.get("helius", {})
+        base_urls = helius_config.get("base_urls", [])
+        
+        healthy_endpoints = 0
+        total_endpoints = 0
+        
+        for base_url in base_urls:
+            # Test token metadata endpoint
+            token_metadata_endpoint = helius_config.get("endpoints", {}).get("token_metadata", "")
+            
+            if not token_metadata_endpoint:
+                continue
+                
+            # Create payload for token metadata
+            payload = {
+                "mintAccounts": ["7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"]  # BONK
+            }
+            
+            url = f"{base_url}{token_metadata_endpoint.replace('{api_key}', helius_api_key)}"
+            
+            # Special handling for Helius API
+            try:
+                await self.ensure_session()
+                
+                async with self.session.post(url, json=payload, timeout=10) as response:
+                    endpoint_result = {
+                        "url": url,
+                        "endpoint_type": "token_metadata",
+                        "base_url": base_url,
+                        "status": "unknown",
+                        "response_time": 0,
+                        "status_code": response.status
                     }
                     
-                    if success:
-                        logger.info(f"✅ {service_name}/{endpoint_name}: {url_template} is working")
-                        working_url_found = True
-                        
-                        # Update operational endpoints
-                        self.operational_endpoints[service_name][endpoint_name][url_template] = {
-                            "method": "GET",
-                            "success_count": self.operational_endpoints[service_name][endpoint_name].get(url_template, {}).get("success_count", 0) + 1,
-                            "failure_count": self.operational_endpoints[service_name][endpoint_name].get(url_template, {}).get("failure_count", 0),
-                            "response_times": self.operational_endpoints[service_name][endpoint_name].get(url_template, {}).get("response_times", []) + [0.5],  # Placeholder response time
-                            "last_success": current_time,
-                            "last_failure": self.operational_endpoints[service_name][endpoint_name].get(url_template, {}).get("last_failure", 0),
-                            "success_rate": 1.0,  # Will be recalculated later
-                            "avg_response_time": 0.5  # Will be recalculated later
-                        }
-                        
-                        # Recalculate success rate and average response time
-                        success_count = self.operational_endpoints[service_name][endpoint_name][url_template]["success_count"]
-                        failure_count = self.operational_endpoints[service_name][endpoint_name][url_template]["failure_count"]
-                        total_count = success_count + failure_count
-                        if total_count > 0:
-                            self.operational_endpoints[service_name][endpoint_name][url_template]["success_rate"] = success_count / total_count
-                        
-                        response_times = self.operational_endpoints[service_name][endpoint_name][url_template]["response_times"]
-                        if response_times:
-                            self.operational_endpoints[service_name][endpoint_name][url_template]["avg_response_time"] = sum(response_times) / len(response_times)
-                        
-                        # Remove from failed endpoints if present
-                        if url_template in self.failed_endpoints[service_name][endpoint_name]:
-                            del self.failed_endpoints[service_name][endpoint_name][url_template]
+                    if response.status == 200:
+                        endpoint_result["status"] = "healthy"
+                    elif response.status >= 500:
+                        endpoint_result["status"] = "critical"
+                        endpoint_result["error"] = f"Server error: {response.status}"
                     else:
-                        logger.warning(f"❌ {service_name}/{endpoint_name}: {url_template} failed: {error}")
+                        endpoint_result["status"] = "degraded"
+                        endpoint_result["error"] = f"Status code: {response.status}"
                         
-                        # Update failed endpoints
-                        self.failed_endpoints[service_name][endpoint_name][url_template] = {
-                            "error": error,
-                            "last_failure": current_time
-                        }
-                        
-                        # Update operational endpoints if present
-                        if url_template in self.operational_endpoints[service_name][endpoint_name]:
-                            self.operational_endpoints[service_name][endpoint_name][url_template]["failure_count"] += 1
-                            self.operational_endpoints[service_name][endpoint_name][url_template]["last_failure"] = current_time
-                            
-                            # Recalculate success rate
-                            success_count = self.operational_endpoints[service_name][endpoint_name][url_template]["success_count"]
-                            failure_count = self.operational_endpoints[service_name][endpoint_name][url_template]["failure_count"]
-                            total_count = success_count + failure_count
-                            if total_count > 0:
-                                self.operational_endpoints[service_name][endpoint_name][url_template]["success_rate"] = success_count / total_count
+                    results["endpoints"].append(endpoint_result)
+                    total_endpoints += 1
+                    
+                    if endpoint_result["status"] == "healthy":
+                        healthy_endpoints += 1
+            except Exception as e:
+                endpoint_result = {
+                    "url": url,
+                    "endpoint_type": "token_metadata",
+                    "base_url": base_url,
+                    "status": "critical",
+                    "error": str(e)
+                }
                 
-                # Update working endpoints count
-                if working_url_found:
-                    working_endpoints_count += 1
-                    self.results["services"][service_name]["endpoints"][endpoint_name]["operational"] = True
-                else:
-                    self.results["services"][service_name]["endpoints"][endpoint_name]["operational"] = False
-            
-            # Update service operational status
-            if working_endpoints_count == len(service["endpoints"]):
-                self.results["services"][service_name]["operational"] = True
-            
-        # Save results
-        self._save_api_endpoints()
-        self._save_diagnostics_results()
-        
-        logger.info("API diagnostics completed")
-        return self.results
-    
-    def get_best_endpoint(self, service: str, endpoint_name: str) -> Optional[str]:
-        """
-        Get the best endpoint for a service/endpoint combination.
-        
-        Args:
-            service: Service name
-            endpoint_name: Endpoint name
-            
-        Returns:
-            Best endpoint URL or None if none available
-        """
-        # Check if service and endpoint exist in operational endpoints
-        if service not in self.operational_endpoints:
-            logger.warning(f"Service {service} not found in operational endpoints")
-            return None
-        
-        if endpoint_name not in self.operational_endpoints[service]:
-            logger.warning(f"Endpoint {endpoint_name} not found in service {service}")
-            return None
-        
-        # Get all operational endpoints for this service/endpoint
-        endpoints = self.operational_endpoints[service][endpoint_name]
-        if not endpoints:
-            logger.warning(f"No operational endpoints found for {service}/{endpoint_name}")
-            return None
-        
-        # Sort endpoints by success rate and average response time
-        sorted_endpoints = sorted(
-            endpoints.items(),
-            key=lambda x: (x[1]["success_rate"], -x[1]["avg_response_time"]),
-            reverse=True
-        )
-        
-        # Return the best endpoint
-        if sorted_endpoints:
-            return sorted_endpoints[0][0]
-        
-        return None
-    
-    def analyze_error(self, error_message: str) -> Tuple[str, str]:
-        """
-        Analyze an error message to determine the type and recovery strategy.
-        
-        Args:
-            error_message: Error message
-            
-        Returns:
-            Tuple of (error_type, recovery_strategy)
-        """
-        if not error_message:
-            return "unknown", "retry"
-        
-        error_message = error_message.lower()
-        
-        # Check for known error patterns
-        for error_pattern in self.config["error_patterns"]:
-            for pattern in error_pattern["patterns"]:
-                if pattern.lower() in error_message:
-                    return error_pattern["type"], error_pattern["recovery"]
-        
-        return "unknown", "retry"
-    
-    def suggest_recovery_action(self, service: str, endpoint_name: str, url: str, error: str) -> Dict[str, Any]:
-        """
-        Suggest a recovery action for a failed API call.
-        
-        Args:
-            service: Service name
-            endpoint_name: Endpoint name
-            url: URL that failed
-            error: Error message
-            
-        Returns:
-            Recovery action details
-        """
-        # Analyze error
-        error_type, recovery_strategy = self.analyze_error(error)
-        
-        # Generate recovery action based on strategy
-        if recovery_strategy == "exponential_backoff":
-            return {
-                "action": "wait",
-                "wait_seconds": 30,
-                "reason": f"Rate limit detected: {error_type}",
-                "next_steps": ["retry_with_backoff"]
-            }
-        elif recovery_strategy == "retry_with_longer_timeout":
-            return {
-                "action": "retry",
-                "timeout_seconds": 30,
-                "reason": f"Timeout detected: {error_type}",
-                "next_steps": ["increase_timeout"]
-            }
-        elif recovery_strategy == "retry_with_different_endpoint":
-            # Get alternative endpoint
-            alternative_endpoint = self.get_best_endpoint(service, endpoint_name)
-            if alternative_endpoint and alternative_endpoint != url:
-                return {
-                    "action": "switch_endpoint",
-                    "new_endpoint": alternative_endpoint,
-                    "reason": f"Connection error detected: {error_type}",
-                    "next_steps": ["use_alternative_endpoint"]
-                }
-            else:
-                return {
-                    "action": "wait",
-                    "wait_seconds": 60,
-                    "reason": f"Connection error detected: {error_type}, no alternative endpoints available",
-                    "next_steps": ["wait_and_retry"]
-                }
-        elif recovery_strategy == "check_api_keys":
-            return {
-                "action": "check_config",
-                "reason": f"Authentication error detected: {error_type}",
-                "next_steps": ["verify_api_keys"]
-            }
-        elif recovery_strategy == "check_parameters":
-            return {
-                "action": "check_params",
-                "reason": f"Resource not found: {error_type}",
-                "next_steps": ["verify_parameters"]
-            }
-        else:
-            return {
-                "action": "retry",
-                "reason": f"Unknown error: {error_type}",
-                "next_steps": ["general_retry"]
-            }
-    
-    def get_service_health(self, service: str) -> Dict[str, Any]:
-        """
-        Get health information for a service.
-        
-        Args:
-            service: Service name
-            
-        Returns:
-            Service health information
-        """
-        # Check if service exists
-        if service not in self.operational_endpoints:
-            return {
-                "status": "unknown",
-                "message": f"Service {service} not found",
-                "endpoints": {},
-                "last_update": datetime.now().isoformat()
-            }
-        
-        # Check if any endpoints are operational
-        endpoints = self.operational_endpoints[service]
-        operational_endpoints = []
-        failed_endpoints = []
-        
-        for endpoint_name, endpoint_data in endpoints.items():
-            # Check if any URL for this endpoint is operational
-            working_urls = [url for url, data in endpoint_data.items() 
-                            if data.get("success_rate", 0) > 0.5 and
-                            time.time() - data.get("last_success", 0) < 3600]
-            
-            if working_urls:
-                operational_endpoints.append(endpoint_name)
-            else:
-                failed_endpoints.append(endpoint_name)
-        
+                results["endpoints"].append(endpoint_result)
+                total_endpoints += 1
+                
         # Determine overall status
-        if operational_endpoints and not failed_endpoints:
-            status = "healthy"
-            message = f"All endpoints operational"
-        elif operational_endpoints and failed_endpoints:
-            status = "degraded"
-            message = f"{len(operational_endpoints)} endpoints operational, {len(failed_endpoints)} endpoints failing"
+        if total_endpoints == 0:
+            results["status"] = "unknown"
+        elif healthy_endpoints == 0:
+            results["status"] = "critical"
+        elif healthy_endpoints / total_endpoints < 0.5:
+            results["status"] = "degraded"
         else:
-            status = "critical"
-            message = f"All endpoints failing"
+            results["status"] = "healthy"
+            
+        # Update stats
+        self.stats["service_status"]["helius"] = results["status"]
+        self._save_stats()
         
-        return {
-            "status": status,
-            "message": message,
-            "operational_endpoints": operational_endpoints,
-            "failed_endpoints": failed_endpoints,
-            "last_update": datetime.now().isoformat()
-        }
-    
-    def get_overall_health(self) -> Dict[str, Any]:
+        logger.info(f"Helius API diagnosis complete: {results['status']}")
+        return results
+        
+    async def diagnose_all_services(self) -> Dict[str, Any]:
         """
-        Get overall health information for all services.
+        Diagnose all API services.
         
         Returns:
-            Overall health information
+            Diagnostic results for all services
         """
-        services_health = {}
-        for service in self.config["services"]:
-            service_name = service["name"]
-            services_health[service_name] = self.get_service_health(service_name)
+        logger.info("Running diagnostics on all API services...")
         
-        # Determine overall status
-        healthy_services = [s for s, data in services_health.items() if data["status"] == "healthy"]
-        degraded_services = [s for s, data in services_health.items() if data["status"] == "degraded"]
-        critical_services = [s for s, data in services_health.items() if data["status"] == "critical"]
-        
-        if healthy_services and not degraded_services and not critical_services:
-            status = "healthy"
-            message = "All services operational"
-        elif critical_services:
-            status = "critical"
-            message = f"{len(critical_services)} services in critical state"
-        elif degraded_services:
-            status = "degraded"
-            message = f"{len(degraded_services)} services in degraded state"
-        else:
-            status = "unknown"
-            message = "Service health unknown"
-        
-        return {
-            "status": status,
-            "message": message,
-            "services": services_health,
-            "last_update": datetime.now().isoformat()
-        }
+        try:
+            await self.ensure_session()
+            
+            # Run diagnostics for each service
+            birdeye_results = await self.diagnose_birdeye()
+            dexscreener_results = await self.diagnose_dexscreener()
+            jupiter_results = await self.diagnose_jupiter()
+            solscan_results = await self.diagnose_solscan()
+            helius_results = await self.diagnose_helius()
+            
+            # Compile results
+            results = {
+                "timestamp": time.time(),
+                "services": {
+                    "birdeye": birdeye_results,
+                    "dexscreener": dexscreener_results,
+                    "jupiter": jupiter_results,
+                    "solscan": solscan_results,
+                    "helius": helius_results
+                }
+            }
+            
+            # Update stats
+            self.stats["runs"] += 1
+            self.stats["last_run"] = results["timestamp"]
+            self._save_stats()
+            
+            # Count service status
+            healthy_count = sum(1 for svc, res in results["services"].items() if res.get("status") == "healthy")
+            degraded_count = sum(1 for svc, res in results["services"].items() if res.get("status") == "degraded")
+            critical_count = sum(1 for svc, res in results["services"].items() if res.get("status") == "critical")
+            
+            logger.info(f"API diagnostics complete: {healthy_count} healthy, {degraded_count} degraded, {critical_count} critical")
+            
+            return results
+        except Exception as e:
+            logger.error(f"Error running API diagnostics: {e}")
+            logger.error(traceback.format_exc())
+            
+            return {
+                "status": "error",
+                "timestamp": time.time(),
+                "error": str(e)
+            }
+        finally:
+            await self.close()
 
-# Initialize global instance
-api_diagnostics = ApiDiagnostics()
-
-async def test_diagnostics():
-    """Test the API diagnostics system."""
+async def main():
+    """Run API diagnostics"""
+    diagnostics = ApiDiagnostics()
+    
     try:
-        # Run diagnostics
-        results = await api_diagnostics.run_diagnostics(force=True)
+        results = await diagnostics.diagnose_all_services()
         
-        # Print results
-        print(f"\nDiagnostics results:")
-        for service_name, service_data in results["services"].items():
-            operational = "✅" if service_data["operational"] else "❌"
-            print(f"{operational} Service: {service_name}")
+        print(f"API diagnostics complete at {time.strftime('%Y-%m-%d %H:%M:%S')}")
+        
+        for service, service_results in results.get("services", {}).items():
+            print(f"\n{service.upper()} API: {service_results.get('status')}")
             
-            for endpoint_name, endpoint_data in service_data["endpoints"].items():
-                operational = "✅" if endpoint_data["operational"] else "❌"
-                print(f"  {operational} Endpoint: {endpoint_name}")
+            if service_results.get("api_key_status") == "missing":
+                print(f"  Warning: {service} API key is missing")
                 
-                for url_template, url_data in endpoint_data["results"].items():
-                    operational = "✅" if url_data["success"] else "❌"
-                    if url_data["success"]:
-                        print(f"    {operational} {url_template}")
-                    else:
-                        print(f"    {operational} {url_template}: {url_data['error']}")
+            for endpoint in service_results.get("endpoints", []):
+                status = endpoint.get("status")
+                url = endpoint.get("url", "")
+                endpoint_type = endpoint.get("endpoint_type", "unknown")
+                
+                if status == "healthy":
+                    print(f"  ✓ {endpoint_type}: {url}")
+                else:
+                    error = endpoint.get("error", "Unknown error")
+                    print(f"  ✗ {endpoint_type}: {url} - {error}")
+                    
+    except Exception as e:
+        print(f"Error running diagnostics: {e}")
+        traceback.print_exc()
         
-        # Get overall health
-        health = api_diagnostics.get_overall_health()
-        print(f"\nOverall health: {health['status']}")
-        print(f"Message: {health['message']}")
-        
-        # Test error analysis
-        test_errors = [
-            "Request timed out after 30 seconds",
-            "429 Too Many Requests",
-            "Connection refused",
-            "401 Unauthorized: Invalid API key",
-            "404 Not Found",
-            "500 Internal Server Error",
-            "Unknown error occurred"
-        ]
-        
-        print(f"\nError analysis:")
-        for error in test_errors:
-            error_type, recovery = api_diagnostics.analyze_error(error)
-            print(f"Error: {error}")
-            print(f"  Type: {error_type}")
-            print(f"  Recovery: {recovery}")
-            
-            recovery_action = api_diagnostics.suggest_recovery_action("dexscreener", "token_search", "https://api.dexscreener.com/latest/dex/search", error)
-            print(f"  Action: {recovery_action['action']}")
-            print(f"  Reason: {recovery_action['reason']}")
-            print(f"  Next steps: {', '.join(recovery_action['next_steps'])}")
-            print()
-    
-    finally:
-        await api_diagnostics.close()
-
 if __name__ == "__main__":
-    asyncio.run(test_diagnostics())
+    asyncio.run(main())

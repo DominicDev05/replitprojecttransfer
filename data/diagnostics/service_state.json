@@ -1,0 +1,28 @@
+{
+  "birdeye": {
+    "last_diagnosis": 1747435552.9602404,
+    "status": "unknown",
+    "last_healing": 1747435552.9692988,
+    "circuit_open_until": 1747521952.9692974
+  },
+  "dexscreener": {
+    "last_diagnosis": 1747435552.960798,
+    "status": "unknown"
+  },
+  "jupiter": {
+    "last_diagnosis": 1747435552.9613647,
+    "status": "unknown",
+    "last_healing": 1747435552.9656465,
+    "circuit_open_until": 1747521952.965645
+  },
+  "solscan": {
+    "last_diagnosis": 1747435552.9619617,
+    "status": "unknown",
+    "last_healing": 1747435552.9740388,
+    "circuit_open_until": 1747521952.9740374
+  },
+  "helius": {
+    "last_diagnosis": 1747435552.9625509,
+    "status": "unknown"
+  }
+}
