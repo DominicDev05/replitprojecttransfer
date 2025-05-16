@@ -179,7 +179,10 @@ class OptimizedDexDiscovery:
         solana_dexes = [
             "raydium", "orca", "jupiter", "aldrin", "serum", "pumpfun", 
             "meteora", "lifinity", "cykura", "crema", "openbook", "phoenix", 
-            "symmetric", "invariant", "mango", "drift", "zeta", "dexlab"
+            "symmetric", "invariant", "mango", "drift", "zeta", "dexlab",
+            "saros", "saber", "step", "cropper", "dradex", "marinade",
+            "tensor", "solblaze", "atrix", "goosefx", "sanctum", "solend",
+            "katana", "solaland", "mercurial", "dexalot"
         ]
         
         all_tokens = []
@@ -205,24 +208,83 @@ class OptimizedDexDiscovery:
         # Get unique tokens
         result = list(unique_tokens.values())
         
-        # Apply keyword filtering if keywords provided
+        # Apply advanced keyword filtering if keywords provided
         if keywords is not None and len(keywords) > 0:
-            logger.info(f"Filtering DexScreener tokens by {len(keywords)} keywords")
+            logger.info(f"Filtering DexScreener tokens by {len(keywords)} keywords with enhanced matching")
             filtered_tokens = []
+            matched_keywords = set()  # Track which keywords are actually finding tokens
+            
             for token in result:
-                token_name = token.get("name", "") if token else ""
-                token_name = token_name.lower() if token_name else ""
-                token_symbol = token.get("symbol", "") if token else ""
-                token_symbol = token_symbol.lower() if token_symbol else ""
+                # Extract all possible text fields that might contain keywords
+                token_name = token.get("name", "") or ""
+                token_name = token_name.lower() if isinstance(token_name, str) else ""
                 
-                # Check if any keyword is in the token name or symbol
+                token_symbol = token.get("symbol", "") or ""
+                token_symbol = token_symbol.lower() if isinstance(token_symbol, str) else ""
+                
+                # Also check baseToken and quoteToken fields that some DEXs use
+                base_token = token.get("baseToken", {})
+                base_name = base_token.get("name", "") if base_token else ""
+                base_name = base_name.lower() if isinstance(base_name, str) else ""
+                
+                base_symbol = base_token.get("symbol", "") if base_token else ""
+                base_symbol = base_symbol.lower() if isinstance(base_symbol, str) else ""
+                
+                # Create combined text for more thorough searching
+                combined_text = f"{token_name} {token_symbol} {base_name} {base_symbol}"
+                
+                # 1. Direct keyword matching (unchanged)
+                matched = False
                 for keyword in keywords:
                     keyword = keyword.lower()
-                    if keyword in token_name or keyword in token_symbol:
+                    if (keyword in token_name or keyword in token_symbol or 
+                        keyword in base_name or keyword in base_symbol):
                         filtered_tokens.append(token)
+                        matched_keywords.add(keyword)
+                        matched = True
                         break
+                
+                if matched:
+                    continue
+                
+                # 2. Enhanced matching for compound keywords (checks if parts of keywords are found)
+                for keyword in keywords:
+                    keyword = keyword.lower()
+                    
+                    # Skip very short keywords for compound matching to avoid false positives
+                    if len(keyword) < 4:
+                        continue
+                    
+                    # Split compound keywords (camelCase, snake_case, with numbers)
+                    parts = []
+                    
+                    # Split by common separators
+                    for part in re.split(r'[_\-\s\$]', keyword):
+                        if part:
+                            parts.append(part)
+                    
+                    # Split by case changes (camelCase)
+                    camel_parts = re.findall(r'[A-Z]?[a-z]+|[A-Z]+(?=[A-Z]|$)', keyword)
+                    parts.extend(p.lower() for p in camel_parts if p)
+                    
+                    # Split by numbers
+                    num_parts = re.split(r'\d+', keyword)
+                    parts.extend(p for p in num_parts if p)
+                    
+                    # Check if multiple significant parts are found (75% or more)
+                    significant_parts = [p for p in parts if len(p) >= 3]  # Only consider parts of 3+ chars
+                    if significant_parts:
+                        parts_found = sum(1 for part in significant_parts if part in combined_text)
+                        if parts_found / len(significant_parts) >= 0.75:  # 75% or more parts found
+                            filtered_tokens.append(token)
+                            matched_keywords.add(keyword)
+                            break
             
-            logger.info(f"Filtered DexScreener tokens from {len(result)} to {len(filtered_tokens)} using keywords")
+            # Log which keywords are finding tokens (helps improve keyword generation)
+            if matched_keywords:
+                logger.info(f"Effective keywords that matched tokens: {list(matched_keywords)[:10]}")
+            
+            logger.info(f"Filtered DexScreener tokens from {len(result)} to {len(filtered_tokens)} using enhanced keywords")
             result = filtered_tokens
             
         logger.info(f"Found {len(result)} unique tokens after all filtering")
