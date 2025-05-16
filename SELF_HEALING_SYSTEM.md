@@ -1,123 +1,129 @@
-# Autonomous API Self-Healing System
+# Self-Healing System Documentation
 
-This document describes the autonomous API self-healing system implemented in the Solana Token Discovery platform. The system is designed to automatically detect, diagnose, and repair issues with external API dependencies without human intervention.
+This document describes the self-healing system developed for the Solana Token Discovery pipeline, outlining its components, how it works, and how to use it effectively.
 
 ## Overview
 
-The self-healing system integrates directly with the Ultimate Pipeline and continuously monitors API health. When issues are detected, it diagnoses the root cause and applies appropriate fixes to maintain system reliability.
+The self-healing system autonomously detects and remedies API and token discovery issues without human intervention. It consists of three main components:
+
+1. **Diagnostics System**: Identifies issues with API endpoints and token discovery functionality
+2. **Healing Pipeline**: Implements fixes for identified issues
+3. **Integration Components**: Connects the self-healing system to the main pipeline
 
 ## Key Components
 
-### 1. API Self-Diagnostics (`api_self_diagnostics.py`)
+### API Self-Diagnostics
 
-This module provides comprehensive diagnostics for all external API services used in the token discovery pipeline:
+The `api_self_diagnostics.py` module tests API endpoints across multiple services:
 
-- Automatically tests endpoints from multiple API providers (BirdEye, DexScreener, Jupiter, SolScan, Helius)
-- Detects issues with API availability, rate limits, and response quality
-- Generates detailed diagnostic reports with specific issue identifications
-- Classifies service health as "healthy", "degraded", or "critical"
+- **BirdEye API**: Tests price and data endpoints
+- **DexScreener API**: Tests token lookup and search
+- **Jupiter API**: Tests price lookups
+- **SolScan API**: Tests token data retrieval
+- **Helius API**: Tests blockchain queries
 
-### 2. Token Discovery Diagnostics (`token_discovery_diagnostics.py`)
+It identifies issues and categorizes them as:
+- **Healthy**: API is working normally
+- **Degraded**: API has issues but is partially functional
+- **Critical**: API is not functioning at all
 
-Identifies issues specific to token discovery by:
+### Token Discovery Diagnostics
 
-- Testing token lookups using known test tokens
-- Verifying token search functionality across multiple providers
-- Diagnosing issues preventing successful token discovery
-- Providing detailed error reports for discovery failures
+The `token_discovery_diagnostics.py` module verifies token discovery functionality:
 
-### 3. Self-Healing Pipeline (`api_self_healing_pipeline.py`)
+- Tests token lookup via multiple services
+- Verifies search capabilities
+- Confirms data quality
+- Validates automated fallback mechanisms
 
-The core component that implements autonomous healing logic:
+### Self-Healing Pipeline
 
-- Processes diagnostic results to identify actionable fixes
-- Applies service-specific healing strategies
-- Monitors fix effectiveness and verifies recovery
-- Records healing history for future reference
-- Implements circuit-breaking to prevent repeated fixing attempts
+The `api_self_healing_pipeline.py` implements fixes for identified issues:
 
-### 4. UltimatePipeline Integration
+- Changes endpoint URLs
+- Modifies API call patterns
+- Implements fallback strategies
+- Updates configuration files
+- Manages circuit breakers for failing services
 
-The self-healing system is integrated directly into the main UltimatePipeline:
+## How Self-Healing Works
 
-- Runs as a background task alongside normal operation
-- Applies fixes without disrupting ongoing discovery
-- Automatically adapts to changing API conditions
-- Provides real-time health monitoring with minimal overhead
+1. **Detection**: Diagnostics continuously monitor API services and token discovery functionality
+2. **Analysis**: Issues are analyzed to determine root causes
+3. **Healing**: Appropriate fixes are applied based on the diagnosis
+4. **Verification**: The system verifies that the fixes resolved the issues
+5. **Reporting**: Results are logged and stored for auditing
 
-## Self-Healing Strategies
+## Self-Healing Capabilities
 
-The system implements various healing strategies for different API issues:
+The system can automatically:
 
-### BirdEye API
-- Automatic endpoint rotation for failed endpoints
-- API key validation and usage monitoring
-- Fallback to alternative data sources when needed
+- Switch between multiple API base URLs when the primary one fails
+- Adjust rate limiting parameters to avoid throttling
+- Change request patterns to optimize for service limitations
+- Configure fallback routes between different API services
+- Update internal caches to maintain service during outages
+- Self-update endpoint configurations based on API responses
 
-### DexScreener API
-- Endpoint blacklisting for consistently failing endpoints
-- Search method adjustment (address vs. term-based)
-- Rate limit awareness with automatic backoff
+## How to Run Self-Healing
 
-### Jupiter API
-- Automatic retry with exponential backoff
-- Endpoint health monitoring and rotation
-- Fixed processor activation for reliable operation
+You can run self-healing in three ways:
 
-### SolScan API
-- Response validation and error recovery
-- Alternative endpoint testing and selection
-- Circuit breaking for persistent issues
+1. **Auto-Healing**: The system automatically runs healing operations when integrated into the main pipeline
+2. **Manual Healing**: Run `python run_self_healing.py` to execute healing operations on demand
+3. **Health Dashboard**: Run `python api_health_dashboard.py` to view current API health status
 
-### Helius API
-- Request method adaptation (GET vs. POST)
-- Parameter format optimization
-- Fallback strategies for critical endpoints
+## Health Dashboard
 
-## Diagnostic Metrics
+The health dashboard provides:
 
-The system tracks various metrics to assess API health:
+- Overall API status across all services
+- Token discovery functionality status
+- Per-service health details
+- Specific recommendations for fixing issues
+- Timestamps for last checks
 
-- Response time distribution
-- Success/failure rates over time
-- Rate limit encounters
-- Data quality indicators
-- Endpoint reliability rankings
+## Integration with Main Pipeline
 
-## Autonomous Error Thresholds
+The self-healing system is integrated into the UltimatePipeline class through:
 
-The system uses configurable thresholds to trigger healing actions:
+1. **Health Monitoring**: Continuous health checks of API services
+2. **Automatic Healing**: Scheduled healing runs to fix issues
+3. **Circuit Breakers**: Prevent repeated calls to failing services
+4. **Adaptive Routing**: Dynamically adjust API service usage based on health
 
-- Error frequency thresholds trigger immediate diagnostics
-- Recovery time thresholds determine healing urgency
-- Success rate thresholds classify service health
-- Circuit breaker thresholds prevent excessive healing attempts
+## Configuration
 
-## Benefits
+No manual configuration is required. The system automatically:
 
-This self-healing system provides significant benefits:
+- Discovers available API endpoints
+- Tests endpoint reliability
+- Configures optimal settings
+- Manages service usage patterns
 
-1. **Increased Reliability**: The system can continue operating even when external APIs experience issues
-2. **Reduced Downtime**: Automatic recovery minimizes disruption to the token discovery process
-3. **Lower Maintenance**: Less human intervention required for API-related issues
-4. **Optimal Performance**: Dynamic adaptation to changing API conditions maintains performance
-5. **Enhanced Diagnostics**: Detailed reporting helps identify recurring patterns for long-term fixes
+## For Developers
 
-## Usage
+When adding new API services, make sure to:
 
-The self-healing system operates autonomously and requires no direct interaction. It is enabled by default in the UltimatePipeline and can be controlled with the following parameters:
+1. Add diagnostics for the new service in `api_self_diagnostics.py`
+2. Implement healing logic in `api_self_healing_pipeline.py`
+3. Update token discovery tests in `token_discovery_diagnostics.py` if needed
 
-```python
-# Enable/disable self-healing
-pipeline = UltimatePipeline(self_healing_enabled=True)
+## Troubleshooting
 
-# Configure diagnostic intervals
-pipeline.diagnostics_interval = 3600  # Run diagnostics every hour
+If self-healing isn't working as expected:
 
-# Configure error thresholds
-pipeline.max_healing_attempts = 5  # Maximum healing attempts per day
-```
+1. Check the logs in `api_self_healing.log`
+2. Verify that API keys are properly set in environment variables
+3. Run `python api_health_dashboard.py` to get detailed diagnostics
+4. Check circuit breaker status in `data/circuit_breakers.json`
 
-## Conclusion
+## Future Improvements
 
-The autonomous API self-healing system significantly enhances the reliability and resilience of the Solana Token Discovery platform. By automatically detecting and resolving API issues, it ensures consistent operation even in the face of external dependencies experiencing problems.
+Planned enhancements include:
+
+1. Machine learning-based anomaly detection
+2. More sophisticated healing strategies
+3. Predictive maintenance to prevent issues
+4. Extended self-healing capabilities for more components
+5. Better visualization of system health

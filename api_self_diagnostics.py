@@ -155,7 +155,8 @@ class ApiDiagnostics:
     async def ensure_session(self) -> None:
         """Ensure we have an active session"""
         if self.session is None or self.session.closed:
-            self.session = aiohttp.ClientSession()
+            timeout = aiohttp.ClientTimeout(total=10)
+            self.session = aiohttp.ClientSession(timeout=timeout)
             
     async def close(self) -> None:
         """Close the session"""

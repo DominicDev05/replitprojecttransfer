@@ -129,7 +129,7 @@ class TokenDiscoveryDiagnostics:
             # First try address-based lookup
             url = f"https://api.dexscreener.com/latest/dex/tokens/solana/{token_address}"
             
-            async with self.session.get(url, timeout=10) as response:
+            async with self.session.get(url) as response:
                 results["status_code"] = response.status
                 
                 if response.status == 200:
@@ -138,9 +138,10 @@ class TokenDiscoveryDiagnostics:
                     
                     if "pairs" in data and len(data["pairs"]) > 0:
                         results["status"] = "healthy"
+                        results["found_pairs"] = len(data["pairs"])
                     else:
                         results["status"] = "degraded"
-                        results["error"] = "No pairs found"
+                        results["error"] = "No pairs found for token"
                 elif response.status == 404:
                     results["status"] = "degraded"
                     results["error"] = "Token not found with address lookup"
@@ -157,12 +158,25 @@ class TokenDiscoveryDiagnostics:
                     else:
                         results["status"] = "critical"
                         results["error"] = "Both address and term search failed"
+                elif response.status == 429:
+                    results["status"] = "degraded"
+                    results["error"] = "Rate limited (429)"
+                    
+                    # Check for retry headers
+                    if "retry-after" in response.headers:
+                        results["retry_after"] = response.headers["retry-after"]
+                elif 500 <= response.status < 600:
+                    results["status"] = "critical" 
+                    results["error"] = f"Server error: {response.status}"
                 else:
                     results["status"] = "critical"
                     results["error"] = f"Unexpected status code: {response.status}"
         except asyncio.TimeoutError:
             results["status"] = "critical"
             results["error"] = "Request timed out"
+        except aiohttp.ClientConnectorError as conn_err:
+            results["status"] = "critical"
+            results["error"] = f"Connection error: {str(conn_err)}"
         except Exception as e:
             results["status"] = "critical"
             results["error"] = f"Request failed: {str(e)}"
