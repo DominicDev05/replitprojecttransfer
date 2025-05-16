@@ -1,8 +1,51 @@
-# Self-Healing System Documentation
-
-This document describes the self-healing system developed for the Solana Token Discovery pipeline, outlining its components, how it works, and how to use it effectively.
+# Self-Healing System
 
 ## Overview
+
+The Self-Healing System is a critical component of the Solana Token Discovery platform, designed to automatically detect and fix API-related issues without human intervention. This system ensures continuous operation of the token discovery pipeline even when external APIs experience downtime or changes.
+
+## Key Components
+
+1. **API Diagnostics**: Continuously monitors all API services for health status
+2. **Self-Healing Pipeline**: Applies fixes to degraded or critical APIs
+3. **Adaptive Clients**: API clients that can adapt to endpoint changes using health data
+
+## Implemented Services
+
+| Service | Status | Healing Capabilities |
+|---------|--------|----------------------|
+| GoPlus API | ✅ Implemented | - Endpoint health monitoring<br>- Working endpoint prioritization<br>- Health data file generation |
+| BirdEye API | ⚠️ Partially Implemented | - Coming soon |
+| DexScreener API | ⚠️ Partially Implemented | - Coming soon |
+| Jupiter API | ⚠️ Partially Implemented | - Coming soon |
+| SolScan API | ⚠️ Partially Implemented | - Coming soon |
+| Helius API | ⚠️ Partially Implemented | - Coming soon |
+
+## Technical Implementation
+
+The self-healing system follows a three-step process:
+
+1. **Diagnose**: The `ApiDiagnostics` class tests each endpoint for each API service
+2. **Heal**: The `SelfHealingPipeline` class applies appropriate fixes based on diagnosis results
+3. **Verify**: After healing, the system re-runs diagnostics to verify improvements
+
+## Healing Actions
+
+For each API service, the system can:
+- Update API configurations to prioritize working endpoints
+- Generate health data files for adaptive clients
+- Implement fallback mechanisms when primary endpoints fail
+- Reset circuit breakers for temporary failures
+
+## GoPlus API Integration
+
+GoPlus API provides critical security information for token verification. The implementation includes:
+
+1. **Diagnostics**: Tests both endpoints (`/api/v1/token_security/solana` and `/token_security/solana`)
+2. **Healing**: Creates and updates `data/goplus_health.json` with working endpoints
+3. **Adaptation**: `AdaptiveGoPlusClient` uses the health data to prioritize working endpoints
+
+## System Details
 
 The self-healing system autonomously detects and remedies API and token discovery issues without human intervention. It consists of three main components:
 
@@ -10,7 +53,7 @@ The self-healing system autonomously detects and remedies API and token discover
 2. **Healing Pipeline**: Implements fixes for identified issues
 3. **Integration Components**: Connects the self-healing system to the main pipeline
 
-## Key Components
+## Detailed Components
 
 ### API Self-Diagnostics
 

@@ -3,17 +3,17 @@
     "address": "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd",
     "name": "Uberdotfun",
     "symbol": "UBER",
-    "price": 0.002205,
-    "volume_5m": 7208.91,
-    "market_cap": 2205318.0,
-    "age_hours": 65.04963092916667,
+    "price": 0.002278,
+    "volume_5m": 7587.93,
+    "market_cap": 2278598.0,
+    "age_hours": 65.05847205194443,
     "created_at": 1747202913000,
     "dex": "meteora",
     "pair_address": "7swD9kLetbGkTybPZFBKVULiPDcqszjJFJiBawpKy2k8",
     "paired_with": "SOL",
     "source": "direct_search",
     "first_registered": 1747415618,
-    "last_updated": 1747437091,
+    "last_updated": 1747437123,
     "processing_history": [
       {
         "timestamp": 1747415618,
@@ -16831,6 +16831,16 @@
       },
       {
         "timestamp": 1747437091,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747437091,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747437123,
         "action": "update"
       }
     ],
