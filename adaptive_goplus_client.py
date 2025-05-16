@@ -51,6 +51,9 @@ class AdaptiveGoPlusClient:
             "https://api.goplusplus.io/api/v1"
         ]
         
+        # Initialize the session to None - will be created when needed
+        self.session = None
+        
         # API key - GoPlus doesn't require API key for most endpoints,
         # but we'll support it if needed in the future
         self.api_key = os.environ.get("GOPLUS_API_KEY")
@@ -290,6 +293,10 @@ class AdaptiveGoPlusClient:
             # Make request
             start_time = time.time()
             
+            # Double-check session is initialized
+            if self.session is None:
+                self.session = aiohttp.ClientSession()
+                
             if method == "GET":
                 async with self.session.get(url, params=params, headers=headers, timeout=30) as response:
                     status_code = response.status
