@@ -954,7 +954,7 @@ class SelfHealingPipeline:
             
             return False
             
-    async def monitor_and_heal(self) -> None:
+    async def monitor_and_heal(self) -> Dict[str, Any]:
         """
         Monitor and heal API services.
         """
@@ -1007,6 +1007,12 @@ class SelfHealingPipeline:
         except Exception as e:
             logger.error(f"Error in monitor_and_heal: {e}")
             logger.error(traceback.format_exc())
+            return {
+                "timestamp": time.time(),
+                "error": str(e),
+                "services_checked": 0,
+                "token_discovery_status": "unknown"
+            }
 
 async def main():
     """Run the self-healing pipeline"""

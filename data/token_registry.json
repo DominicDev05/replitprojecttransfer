@@ -3,17 +3,17 @@
     "address": "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd",
     "name": "Uberdotfun",
     "symbol": "UBER",
-    "price": 0.002234,
-    "volume_5m": 10125.12,
-    "market_cap": 2234737.0,
-    "age_hours": 64.9702167025,
+    "price": 0.002381,
+    "volume_5m": 11852.22,
+    "market_cap": 2381471.0,
+    "age_hours": 64.98614548944444,
     "created_at": 1747202913000,
     "dex": "meteora",
     "pair_address": "7swD9kLetbGkTybPZFBKVULiPDcqszjJFJiBawpKy2k8",
     "paired_with": "SOL",
     "source": "direct_search",
     "first_registered": 1747415618,
-    "last_updated": 1747436805,
+    "last_updated": 1747436863,
     "processing_history": [
       {
         "timestamp": 1747415618,
@@ -16265,6 +16265,26 @@
       },
       {
         "timestamp": 1747436805,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436847,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436847,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436863,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436863,
         "action": "process",
         "process": "security_verification",
         "result": "rejected: High security risk detected"

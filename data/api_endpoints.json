@@ -84,5 +84,11 @@
   },
   "helius": {
     "token_metadata": {}
+  },
+  "goplus": {
+    "base_urls": [
+      "https://api.gopluslabs.io/api/v1",
+      "https://api.gopluslabs.io"
+    ]
   }
 }

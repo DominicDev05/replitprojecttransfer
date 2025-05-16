@@ -1,0 +1,15 @@
+{
+  "result": "success",
+  "actions": [
+    {
+      "message": "Updated GoPlus API config to prioritize 1 working endpoints",
+      "type": "config",
+      "status": "success"
+    },
+    {
+      "message": "Updated GoPlus health data with 1 working endpoints",
+      "type": "health",
+      "status": "success"
+    }
+  ]
+}

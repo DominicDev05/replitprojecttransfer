@@ -1,0 +1,16 @@
+{
+  "last_updated": 1747436846.925084,
+  "working_endpoints": [
+    [
+      "https://api.gopluslabs.io/api/v1",
+      "token_security"
+    ]
+  ],
+  "failed_endpoints": [
+    [
+      "https://api.gopluslabs.io",
+      "token_security"
+    ]
+  ],
+  "chain_id": "solana"
+}

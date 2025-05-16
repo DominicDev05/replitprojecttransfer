@@ -98,11 +98,12 @@ async def main():
     # Run diagnostics
     diagnosis_result = await test_goplus_diagnostics()
     
-    # Run healing if not healthy
-    if diagnosis_result and diagnosis_result.get("status") != "healthy":
+    # Run healing anyway for testing purposes
+    if diagnosis_result:
+        print("\nRunning healing test even though GoPlus API is healthy (for testing purposes)")
         await test_goplus_healing(diagnosis_result)
     else:
-        print("\nGoPlus API is already healthy, no healing needed")
+        print("\nNo diagnosis results available, cannot run healing test")
         
     print("\nGoPlus API tests completed")
 
