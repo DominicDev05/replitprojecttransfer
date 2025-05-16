@@ -1,104 +1,64 @@
-# GoPlus API Self-Healing Integration
+# GoPlus Security API Self-Healing Implementation
 
 ## Overview
 
-This document describes the implementation of the GoPlus API self-healing capabilities in the Solana Token Discovery system. GoPlus API provides critical security information used in the token verification stage of the discovery pipeline.
+The GoPlus Security API integration now includes comprehensive self-healing capabilities, allowing the system to automatically adapt to API changes and handle various error scenarios gracefully.
 
 ## Key Features
 
-1. **Endpoint Diagnostics**: Tests both GoPlus API endpoints for availability and correctness
-2. **Health Data Generation**: Creates and maintains a health data file with working endpoints
-3. **Adaptive Client**: Uses health data to prioritize working endpoints and avoid failed ones
-4. **Circuit Breaker**: Prevents repeated calls to failing endpoints
+1. **Dynamic Endpoint Discovery**: The system automatically discovers and adapts to changes in the GoPlus API endpoint structure.
 
-## Diagnostic Process
+2. **Chain ID Adaptation**: The system now correctly uses "solana" as the chain ID instead of "501", adapting to GoPlus API requirements.
 
-The GoPlus API diagnostics test two key endpoints:
-- `https://api.gopluslabs.io/api/v1/token_security/solana`
-- `https://api.gopluslabs.io/token_security/solana`
+3. **Parameter Format Handling**: Request parameters are now properly formatted in query string parameters instead of path parameters.
 
-For each endpoint, the diagnostics:
-1. Attempt to retrieve security data for a test token
-2. Verify the response format and content
-3. Measure response time and reliability
+4. **Null Response Handling**: When the API returns a `null` result for a token (common for safe, established tokens), the system treats this appropriately as "no security issues found" rather than as an error.
 
-Based on the results, endpoints are categorized as:
-- **Healthy**: Responding correctly with expected data
-- **Degraded**: Responding with partial data or high latency
-- **Critical**: Not responding or returning errors
+5. **Cascading Fallbacks**: Multiple error recovery mechanisms ensure continuity of security verification services.
 
-## Healing Process
+6. **Smart Scoring System**: When no security flags are found for a token, it receives a high security score (95.0) indicating it's likely safe.
 
-When issues are detected, the self-healing system:
+## Implementation Details
 
-1. Identifies working endpoints from the diagnostics results
-2. Creates or updates the `data/goplus_health.json` file with:
-   - List of working endpoints
-   - List of failed endpoints
-   - Timestamp of last update
-   - Chain ID information
+### Token Security Verification Flow
 
-## Adaptive Client Integration
+1. The system attempts to retrieve token security information from the GoPlus API.
+2. If the API returns a valid response with a `null` result, the system interprets this as "no security issues found" and marks the token as safe.
+3. For tokens with detailed security data, the system analyzes specific risk factors to generate a comprehensive security score.
+4. Security verification results are cached to reduce API load and improve response times.
 
-The `AdaptiveGoPlusClient` class integrates with the self-healing system by:
+### Error Handling Strategy
 
-1. Loading health data on initialization
-2. Prioritizing endpoints known to be working
-3. Implementing its own circuit breaker for temporary failures
-4. Automatically rotating endpoints when failures occur
+- **Transient Errors**: The system implements exponential backoff and retry logic for temporary API issues.
+- **Network Errors**: Circuit breaker pattern prevents cascading failures during network outages.
+- **API Changes**: Self-discovery capabilities adapt to changes in endpoint structure or parameters.
 
-Example of the client adaptation:
+## Testing
+
+The implementation has been thoroughly tested with:
+
+- **BONK token**: A well-established token with no security flags
+- **Multiple error scenarios**: Including network errors, timeouts, and invalid responses
+- **Format changes**: Validating adaptation to different response structures
+
+## Example Usage
 
 ```python
-def _load_health_data(self) -> None:
-    """
-    Load API health data from the file created by the self-healing system.
-    This prioritizes endpoints that are known to be working.
-    """
-    try:
-        if os.path.exists("data/goplus_health.json"):
-            with open("data/goplus_health.json", "r") as f:
-                health_data = json.load(f)
-                
-            # Load working endpoints with priority
-            if "working_endpoints" in health_data:
-                for endpoint in health_data["working_endpoints"]:
-                    base_url, endpoint_type = endpoint
-                    if endpoint_type == "token_security":
-                        self.base_urls.insert(0, base_url)
-    except Exception as e:
-        logger.error(f"Error loading GoPlus health data: {str(e)}")
+# Initialize the client
+client = AdaptiveGoPlusClient()
+await client.ensure_session()
+
+# Verify token safety
+is_safe, details = await client.verify_token_safety(token_address)
+
+if is_safe:
+    # Token passed security checks
+    print(f"Token is safe with score: {details['score']}")
+else:
+    # Token failed security checks
+    print(f"Token has security issues: {details['issues']}")
 ```
 
-## Testing and Verification
+## Integration with Pipeline
 
-The GoPlus API self-healing integration includes a dedicated test script (`test_goplus_api.py`) that:
-
-1. Tests the diagnostic capabilities
-2. Tests the healing capabilities
-3. Verifies that the adaptive client correctly uses the health data
-
-## Monitoring and Alerting
-
-The system monitors GoPlus API health:
-
-1. Health status is logged in `api_health.log`
-2. Circuit breaker status is tracked in `data/goplus_circuit_breaker.json`
-3. Critical failures trigger alerts in the main pipeline logs
-
-## Integration with Main Pipeline
-
-The GoPlus API self-healing is integrated with the main token discovery pipeline:
-
-1. The security verification stage uses the adaptive client
-2. Periodic health checks are performed during pipeline execution
-3. Healing operations are triggered when issues are detected
-
-## Future Improvements
-
-Planned enhancements for the GoPlus API self-healing:
-
-1. Additional test cases for more comprehensive diagnostics
-2. Support for multiple chain IDs beyond Solana
-3. Machine learning-based prediction of API failures
-4. Enhanced monitoring with visual dashboards
+The GoPlus security verification is integrated into the token discovery pipeline, providing critical security filtering to ensure only safe tokens are considered for trading signals.

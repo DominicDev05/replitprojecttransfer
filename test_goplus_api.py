@@ -1,111 +1,55 @@
-"""
-Test GoPlus API Diagnostics and Healing
-
-This script tests the GoPlus API diagnostics and healing functionality.
-"""
-
 import asyncio
 import json
 import logging
-import os
-import time
-from typing import Any, Dict
+from typing import Dict, Any, List, Optional, Tuple
 
-from api_self_diagnostics import ApiDiagnostics
-from api_self_healing_pipeline import SelfHealingPipeline
+from adaptive_goplus_client import AdaptiveGoPlusClient
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("goplus_test.log"),
-        logging.StreamHandler()
-    ]
-)
-logger = logging.getLogger("goplus_test")
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
-async def test_goplus_diagnostics():
-    """Run GoPlus API diagnostics tests"""
-    diagnostics = ApiDiagnostics()
+async def test_goplus_api(token_address: str = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"):
+    """Test the GoPlus API functionality with a specific token"""
+    # Initialize client
+    client = AdaptiveGoPlusClient()
     
     try:
-        # Test GoPlus API diagnostics
-        print("Testing GoPlus API diagnostics...")
-        goplus_results = await diagnostics.diagnose_goplus()
-        print(f"GoPlus API status: {goplus_results['status']}")
+        await client.ensure_session()
         
-        # Print detailed results
-        print(f"\nDetails:")
-        print(f"- API Key Required: No")
+        # Get token security info
+        logger.info(f"Getting token security for {token_address}")
+        security_info = await client.get_token_security(token_address)
         
-        # Count endpoint statuses
-        healthy_endpoints = sum(1 for ep in goplus_results.get("endpoints", []) if ep.get("status") == "healthy")
-        degraded_endpoints = sum(1 for ep in goplus_results.get("endpoints", []) if ep.get("status") == "degraded")
-        critical_endpoints = sum(1 for ep in goplus_results.get("endpoints", []) if ep.get("status") == "critical")
-        total_endpoints = len(goplus_results.get("endpoints", []))
-        
-        print(f"- Endpoints: {healthy_endpoints} healthy, {degraded_endpoints} degraded, {critical_endpoints} critical out of {total_endpoints}")
-        
-        # Save results to file for reference
-        with open("goplus_diagnostic_results.json", "w") as f:
-            json.dump(goplus_results, f, indent=2)
+        if security_info:
+            logger.info(f"Security info response: {json.dumps(security_info, indent=2)}")
+        else:
+            logger.error("Failed to get security info")
             
-        print("\nGoPlus diagnostic results saved to goplus_diagnostic_results.json")
+        # Get token security score
+        logger.info(f"Getting security score for {token_address}")
+        score = await client.get_token_security_score(token_address)
         
-        return goplus_results
+        if score is not None:
+            logger.info(f"Security score: {score}")
+        else:
+            logger.error("Failed to get security score")
             
-    except Exception as e:
-        print(f"Error running GoPlus diagnostics: {e}")
-        return None
+        # Verify token safety
+        logger.info(f"Verifying token safety for {token_address}")
+        is_safe, details = await client.verify_token_safety(token_address)
+        
+        if is_safe:
+            logger.info(f"Token is safe: {json.dumps(details, indent=2)}")
+        else:
+            logger.warning(f"Token has security issues: {json.dumps(details, indent=2)}")
+            
     finally:
-        await diagnostics.close()
-
-async def test_goplus_healing(diagnosis_result):
-    """Test GoPlus API healing"""
-    if not diagnosis_result:
-        print("No diagnosis results available, skipping healing test")
-        return
-        
-    healing_pipeline = SelfHealingPipeline()
-    
-    try:
-        print("\nTesting GoPlus API healing...")
-        result, actions = await healing_pipeline.heal_goplus_api(diagnosis_result)
-        
-        print(f"Healing result: {result}")
-        print("\nActions taken:")
-        for action in actions:
-            print(f"- {action['type']}: {action['message']} ({action['status']})")
-            
-        # Save healing results to file for reference
-        healing_results = {
-            "result": result,
-            "actions": actions
-        }
-        with open("goplus_healing_results.json", "w") as f:
-            json.dump(healing_results, f, indent=2)
-            
-        print("\nGoPlus healing results saved to goplus_healing_results.json")
-        
-    except Exception as e:
-        print(f"Error running GoPlus healing: {e}")
-
-async def main():
-    """Run the GoPlus API tests"""
-    print("Starting GoPlus API diagnostics and healing tests...")
-    
-    # Run diagnostics
-    diagnosis_result = await test_goplus_diagnostics()
-    
-    # Run healing anyway for testing purposes
-    if diagnosis_result:
-        print("\nRunning healing test even though GoPlus API is healthy (for testing purposes)")
-        await test_goplus_healing(diagnosis_result)
-    else:
-        print("\nNo diagnosis results available, cannot run healing test")
-        
-    print("\nGoPlus API tests completed")
+        # Close session
+        await client.close()
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    # Default: Test with BONK token
+    import sys
+    token_to_test = sys.argv[1] if len(sys.argv) > 1 else "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    asyncio.run(test_goplus_api(token_to_test))

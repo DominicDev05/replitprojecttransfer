@@ -298,7 +298,9 @@ class AdaptiveGoPlusClient:
                 self.session = aiohttp.ClientSession()
                 
             if method == "GET":
-                async with self.session.get(url, params=params, headers=headers, timeout=30) as response:
+                # Use ClientTimeout object for proper typing
+                timeout = aiohttp.ClientTimeout(total=30)
+                async with self.session.get(url, params=params, headers=headers, timeout=timeout) as response:
                     status_code = response.status
                     response_text = await response.text()
             else:  # POST
