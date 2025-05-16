@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 from adaptive_goplus_client import AdaptiveGoPlusClient
 
@@ -47,6 +48,7 @@ async def test_token_security():
     success = security_info is not None
     if success:
         logger.info(f"Successfully retrieved security info: {type(security_info)}")
+        logger.info(f"Security info: {json.dumps(security_info, indent=2)}")
     else:
         logger.warning("Failed to retrieve security info")
         
