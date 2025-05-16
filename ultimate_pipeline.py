@@ -643,9 +643,12 @@ class UltimatePipeline:
                 self.stats["errors"] += 1
                 await asyncio.sleep(30)  # Wait longer on error
     
-    async def direct_token_search(self) -> List[Dict[str, Any]]:
+    async def direct_token_search(self, test_mode: bool = False) -> List[Dict[str, Any]]:
         """
         Perform direct search for high-priority tokens that might be missed by other methods.
+        
+        Args:
+            test_mode: If True, runs test cases regardless of existing registry entries
         
         This method specifically targets known tokens like Uberdotfun (UBER) that might 
         be missed due to API issues with specific DEXes like Meteora.
