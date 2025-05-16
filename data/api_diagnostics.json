@@ -1,0 +1,149 @@
+{
+  "timestamp": "2025-05-16T22:26:37.660272",
+  "services": {
+    "dexscreener": {
+      "endpoints": {
+        "token_search": {
+          "url_templates": [
+            "https://api.dexscreener.com/latest/dex/search?q={query}",
+            "https://api.dexscreener.io/latest/dex/search?q={query}"
+          ],
+          "results": {
+            "https://api.dexscreener.com/latest/dex/search?q={query}": {
+              "success": true,
+              "error": null
+            },
+            "https://api.dexscreener.io/latest/dex/search?q={query}": {
+              "success": true,
+              "error": null
+            }
+          },
+          "operational": true
+        },
+        "token_details": {
+          "url_templates": [
+            "https://api.dexscreener.com/latest/dex/tokens/solana/{token_address}",
+            "https://api.dexscreener.io/latest/dex/tokens/solana/{token_address}"
+          ],
+          "results": {
+            "https://api.dexscreener.com/latest/dex/tokens/solana/{token_address}": {
+              "success": false,
+              "error": "HTTP error: 404"
+            },
+            "https://api.dexscreener.io/latest/dex/tokens/solana/{token_address}": {
+              "success": false,
+              "error": "HTTP error: 404"
+            }
+          },
+          "operational": false
+        }
+      },
+      "operational": false
+    },
+    "jupiter": {
+      "endpoints": {
+        "token_list": {
+          "url_templates": [
+            "https://token.jup.ag/strict",
+            "https://token.jup.ag/all"
+          ],
+          "results": {
+            "https://token.jup.ag/strict": {
+              "success": true,
+              "error": null
+            },
+            "https://token.jup.ag/all": {
+              "success": true,
+              "error": null
+            }
+          },
+          "operational": true
+        },
+        "token_price": {
+          "url_templates": [
+            "https://price.jup.ag/v4/price?ids={token_address}",
+            "https://quote-api.jup.ag/v6/price?ids={token_address}"
+          ],
+          "results": {
+            "https://price.jup.ag/v4/price?ids={token_address}": {
+              "success": false,
+              "error": "Request error: Cannot connect to host price.jup.ag:443 ssl:default [No address associated with hostname]"
+            },
+            "https://quote-api.jup.ag/v6/price?ids={token_address}": {
+              "success": false,
+              "error": "HTTP error: 404"
+            }
+          },
+          "operational": false
+        }
+      },
+      "operational": false
+    },
+    "birdeye": {
+      "endpoints": {
+        "token_price": {
+          "url_templates": [
+            "https://public-api.birdeye.so/defi/price?address={token_address}",
+            "https://api.birdeye.so/defi/price?address={token_address}",
+            "https://public-api.birdeye.so/public/tokenPrice?address={token_address}"
+          ],
+          "results": {
+            "https://public-api.birdeye.so/defi/price?address={token_address}": {
+              "success": false,
+              "error": "HTTP error: 401"
+            },
+            "https://api.birdeye.so/defi/price?address={token_address}": {
+              "success": false,
+              "error": "HTTP error: 521"
+            },
+            "https://public-api.birdeye.so/public/tokenPrice?address={token_address}": {
+              "success": false,
+              "error": "HTTP error: 404"
+            }
+          },
+          "operational": false
+        }
+      },
+      "operational": false
+    },
+    "solscan": {
+      "endpoints": {
+        "token_info": {
+          "url_templates": [
+            "https://api.solscan.io/token/meta?token={token_address}",
+            "https://public-api.solscan.io/token/meta?token={token_address}"
+          ],
+          "results": {
+            "https://api.solscan.io/token/meta?token={token_address}": {
+              "success": false,
+              "error": "HTTP error: 403"
+            },
+            "https://public-api.solscan.io/token/meta?token={token_address}": {
+              "success": false,
+              "error": "HTTP error: 404"
+            }
+          },
+          "operational": false
+        }
+      },
+      "operational": false
+    },
+    "helius": {
+      "endpoints": {
+        "token_metadata": {
+          "url_templates": [
+            "https://api.helius.xyz/v0/tokens/metadata?api-key={api_key}&mints={token_address}"
+          ],
+          "results": {
+            "https://api.helius.xyz/v0/tokens/metadata?api-key={api_key}&mints={token_address}": {
+              "success": false,
+              "error": "HTTP error: 400"
+            }
+          },
+          "operational": false
+        }
+      },
+      "operational": false
+    }
+  }
+}

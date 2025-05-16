@@ -3,40 +3,68 @@
     "token_list": {
       "https://token.jup.ag/strict": {
         "method": "GET",
+        "success_count": 2,
+        "failure_count": 0,
+        "response_times": [
+          0.32898855209350586,
+          0.5
+        ],
+        "last_success": 1747434397.6601276,
+        "last_failure": 0,
+        "success_rate": 1.0,
+        "avg_response_time": 0.41449427604675293
+      },
+      "https://token.jup.ag/all": {
+        "method": "GET",
         "success_count": 1,
         "failure_count": 0,
         "response_times": [
-          0.32898855209350586
+          0.5
         ],
-        "last_success": 1747176556.6206691,
+        "last_success": 1747434397.6601276,
         "last_failure": 0,
         "success_rate": 1.0,
-        "avg_response_time": 0.32898855209350586
+        "avg_response_time": 0.5
       }
-    }
+    },
+    "token_price": {}
   },
   "dexscreener": {
     "token_search": {
       "https://api.dexscreener.com/latest/dex/search?q={query}": {
         "method": "GET",
+        "success_count": 2,
+        "failure_count": 0,
+        "response_times": [
+          0.12588047981262207,
+          0.5
+        ],
+        "last_success": 1747434397.6601276,
+        "last_failure": 0,
+        "success_rate": 1.0,
+        "avg_response_time": 0.31294023990631104
+      },
+      "https://api.dexscreener.io/latest/dex/search?q={query}": {
+        "method": "GET",
         "success_count": 1,
         "failure_count": 0,
         "response_times": [
-          0.12588047981262207
+          0.5
         ],
-        "last_success": 1747176556.746839,
+        "last_success": 1747434397.6601276,
         "last_failure": 0,
         "success_rate": 1.0,
-        "avg_response_time": 0.12588047981262207
+        "avg_response_time": 0.5
       }
-    }
+    },
+    "token_details": {}
   },
   "birdeye": {
     "token_price": {
       "https://public-api.birdeye.so/defi/price?address={token_address}": {
         "method": "GET",
         "success_count": 5,
-        "failure_count": 0,
+        "failure_count": 1,
         "response_times": [
           0.4693107604980469,
           0.44197797775268555,
@@ -45,10 +73,16 @@
           0.4041457176208496
         ],
         "last_success": 1747180066.7562842,
-        "last_failure": 0,
-        "success_rate": 1.0,
+        "last_failure": 1747434397.6601276,
+        "success_rate": 0.8333333333333334,
         "avg_response_time": 0.4936688423156738
       }
     }
+  },
+  "solscan": {
+    "token_info": {}
+  },
+  "helius": {
+    "token_metadata": {}
   }
 }

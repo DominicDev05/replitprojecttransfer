@@ -40,6 +40,15 @@ from api_cache import ApiHealthMonitor
 from dynamic_keyword_generator import DynamicKeywordGenerator
 from trending_token_discovery import TrendingTokenDiscovery
 
+# Import self-healing components
+try:
+    from api_self_diagnostics import api_diagnostics
+    from token_discovery_diagnostics import token_discovery_diagnostics
+    from api_self_healing_pipeline import self_healing_pipeline
+    self_healing_enabled = True
+except ImportError:
+    self_healing_enabled = False
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,

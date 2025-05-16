@@ -338,6 +338,51 @@ class AdaptiveJupiterClient:
         
         return None
     
+    async def search_tokens(self, query: str) -> List[Dict[str, Any]]:
+        """
+        Search for tokens using Jupiter API.
+        
+        Args:
+            query: Search query
+            
+        Returns:
+            List of matching tokens
+        """
+        # Get all tokens and filter by query
+        all_tokens = await self.get_token_list()
+        
+        if not all_tokens:
+            logger.warning("Failed to get token list for search")
+            return []
+        
+        # Convert query to lowercase for case-insensitive matching
+        query_lower = query.lower()
+        
+        # Filter tokens by query
+        matching_tokens = []
+        for token in all_tokens:
+            # Check if token name, symbol, or address matches query
+            name = token.get("name", "").lower()
+            symbol = token.get("symbol", "").lower()
+            address = token.get("address", "").lower()
+            
+            if (query_lower in name or 
+                query_lower in symbol or 
+                query_lower == address or
+                name.startswith(query_lower) or
+                symbol.startswith(query_lower)):
+                
+                # Add token to matching tokens
+                matching_tokens.append({
+                    "address": token.get("address"),
+                    "name": token.get("name"),
+                    "symbol": token.get("symbol"),
+                    "source": "jupiter"
+                })
+        
+        logger.info(f"Found {len(matching_tokens)} tokens matching query: {query}")
+        return matching_tokens
+    
     async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens from Jupiter token list.
