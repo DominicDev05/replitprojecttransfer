@@ -22,10 +22,26 @@ async def test_token_security():
     logger.info("Testing token security functionality...")
     client = AdaptiveGoPlusClient()
     
-    # Test with a known Solana token
-    test_token = "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"  # Example SOL token
+    # Test with a known Solana token - using BONK
+    test_token = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"  # BONK token
     
     logger.info(f"Getting security info for token: {test_token}")
+    
+    # Log endpoint information
+    chain_id = "solana"  # Using default Solana chain
+    # Check chain id mapping 
+    solana_chain_id = client.solana_chain_id
+    logger.info(f"Solana chain ID for GoPlus API: {solana_chain_id}")
+    
+    # Construct the endpoint - for debugging
+    endpoint = client.endpoints["token_security"].format(
+        chain_id=solana_chain_id,
+        token_address=test_token
+    )
+    full_url = f"{client.base_url}{endpoint}"
+    logger.info(f"Making request to URL: {full_url}")
+    
+    # Make the actual request
     security_info = await client.get_token_security(test_token)
     
     success = security_info is not None

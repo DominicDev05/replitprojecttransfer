@@ -60,11 +60,11 @@ class AdaptiveGoPlusClient:
         
         # Endpoints
         self.endpoints = {
-            "token_security": "/token_security/{chain_id}/{token_address}",
-            "address_security": "/address_security/{chain_id}/{address}",
-            "approval_security": "/approval_security/{chain_id}/{token_address}",
-            "dapp_security": "/dapp_security/{chain_id}/{contract_address}",
-            "nft_security": "/nft_security/{chain_id}/{contract_address}"
+            "token_security": "/token_security/{chain_id}?contract_addresses={token_address}",
+            "address_security": "/address_security/{chain_id}?address={address}",
+            "approval_security": "/approval_security/{chain_id}?token_addresses={token_address}",
+            "dapp_security": "/dapp_security/{chain_id}?contract_addresses={contract_address}",
+            "nft_security": "/nft_security/{chain_id}?contract_addresses={contract_address}"
         }
         
         # Solana chain ID for GoPlus API
