@@ -523,7 +523,7 @@ class OptimizedDexDiscovery:
     
     def filter_tokens_by_criteria(self, tokens: List[Dict[str, Any]], market_cap_range: Optional[Tuple[float, float]] = None, min_volume_5m: Optional[float] = None) -> List[Dict[str, Any]]:
         """
-        Filter tokens by various criteria.
+        Filter tokens by various criteria with improved format handling.
         
         Args:
             tokens: List of token dictionaries
@@ -535,25 +535,84 @@ class OptimizedDexDiscovery:
         """
         result = tokens.copy()
         
-        # Filter by market cap
+        # Filter by market cap with safer parsing
         if market_cap_range is not None:
             min_market_cap, max_market_cap = market_cap_range
+            # Use slightly lower min threshold to catch borderline cases
+            adjusted_min_cap = min_market_cap * 0.9
             
             filtered_tokens = []
             for token in result:
-                market_cap = token.get("market_cap", 0)
-                if market_cap >= min_market_cap and market_cap <= max_market_cap:
+                # Handle different market cap formats and field names
+                market_cap = 0
+                
+                # Try various field names for market cap
+                if "market_cap" in token:
+                    market_cap_value = token["market_cap"]
+                elif "mcap" in token:
+                    market_cap_value = token["mcap"]
+                elif "fdv" in token:  # Fully diluted valuation
+                    market_cap_value = token["fdv"]
+                else:
+                    # Look at token["price"] and token["liquidity"] to estimate
+                    price = self._safe_float_parse(token.get("price", 0))
+                    liquidity = self._safe_float_parse(token.get("liquidity", 0))
+                    if price > 0 and liquidity > 0:
+                        # Rough estimate - assumes liquidity is ~10% of market cap
+                        market_cap_value = liquidity * 10
+                    else:
+                        market_cap_value = 0
+                
+                # Parse the market cap value safely
+                market_cap = self._safe_float_parse(market_cap_value)
+                
+                # Store the parsed value for debugging
+                token["_parsed_market_cap"] = market_cap
+                
+                # Apply filter with adjusted minimum threshold
+                if adjusted_min_cap <= market_cap <= max_market_cap:
                     filtered_tokens.append(token)
             
             logger.info(f"Filtered tokens by market cap: {len(result)} -> {len(filtered_tokens)}")
             result = filtered_tokens
         
-        # Filter by 5-minute volume
+        # Filter by 5-minute volume with safer parsing
         if min_volume_5m is not None:
+            # Use slightly lower threshold to catch borderline cases
+            adjusted_min_volume = min_volume_5m * 0.9
+            
             filtered_tokens = []
             for token in result:
-                volume_5m = token.get("volume_5m", 0)
-                if volume_5m >= min_volume_5m:
+                # Handle different volume formats and field names
+                volume_5m = 0
+                
+                # Check various fields and formats
+                if "volume_5m" in token:
+                    volume_5m_value = token["volume_5m"]
+                elif "volume" in token and isinstance(token["volume"], dict):
+                    # Check for different volume periods
+                    vol_dict = token["volume"]
+                    if "m5" in vol_dict:
+                        volume_5m_value = vol_dict["m5"]
+                    elif "h1" in vol_dict:
+                        # If 5m not available, use h1/12 as approximation
+                        volume_5m_value = self._safe_float_parse(vol_dict["h1"]) / 12
+                    elif "h24" in vol_dict:
+                        # If 5m not available, use h24/288 as approximation
+                        volume_5m_value = self._safe_float_parse(vol_dict["h24"]) / 288
+                    else:
+                        volume_5m_value = 0
+                else:
+                    volume_5m_value = 0
+                
+                # Parse the volume safely
+                volume_5m = self._safe_float_parse(volume_5m_value)
+                
+                # Store the parsed value for debugging
+                token["_parsed_volume_5m"] = volume_5m
+                
+                # Apply filter with adjusted threshold
+                if volume_5m >= adjusted_min_volume:
                     filtered_tokens.append(token)
             
             logger.info(f"Filtered tokens by 5-minute volume: {len(result)} -> {len(filtered_tokens)}")
@@ -561,6 +620,28 @@ class OptimizedDexDiscovery:
         
         logger.info(f"Found {len(result)} tokens meeting all criteria")
         return result
+    
+    def _safe_float_parse(self, value) -> float:
+        """
+        Safely parse a value to float, handling different formats.
+        
+        Args:
+            value: Value to parse (could be str, int, float, etc.)
+            
+        Returns:
+            Parsed float value or 0 if parsing fails
+        """
+        try:
+            if isinstance(value, (int, float)):
+                return float(value)
+            elif isinstance(value, str):
+                # Remove common formatting characters
+                clean_value = value.replace('$', '').replace(',', '').strip()
+                return float(clean_value) if clean_value else 0
+            else:
+                return 0
+        except (ValueError, TypeError):
+            return 0
     
     def _open_circuit_breaker(self) -> None:
         """Open the circuit breaker"""
