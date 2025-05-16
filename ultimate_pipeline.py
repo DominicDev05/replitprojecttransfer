@@ -313,6 +313,11 @@ class UltimatePipeline:
                 asyncio.create_task(self.keyword_generator_task())  # Add keyword generator task
             ]
             
+            # Add self-healing task if enabled
+            if self.self_healing_enabled and self.self_healing_pipeline:
+                logger.info("Adding self-healing task to pipeline")
+                self.tasks.append(asyncio.create_task(self.self_healing_task()))
+            
             # Wait for all tasks to complete
             await asyncio.gather(*self.tasks, return_exceptions=True)
             
@@ -1372,10 +1377,56 @@ class UltimatePipeline:
                 token_address = token.get("address")
                 await self.update_token_price(token_address)
 
+    async def self_healing_task(self):
+        """Autonomous API diagnostic and self-healing task"""
+        logger.info("Starting API self-healing task")
+        
+        while self.running:
+            try:
+                # Check if it's time to run diagnostics
+                current_time = time.time()
+                if (current_time - self.last_diagnostics_run) >= self.diagnostics_interval:
+                    logger.info("Running scheduled API diagnostics and self-healing...")
+                    
+                    if self.self_healing_pipeline:
+                        await self.self_healing_pipeline.monitor_and_heal()
+                        self.last_diagnostics_run = time.time()
+                        logger.info("Self-healing check completed")
+                
+                # Record errors from API health monitor to trigger diagnostics when needed
+                if self.api_health_monitor:
+                    error_counts = self.api_health_monitor.get_error_counts()
+                    for service, count in error_counts.items():
+                        if count > 0:
+                            logger.warning(f"Detected {count} errors for {service} API")
+                            # Record error to potentially trigger diagnostics
+                            if service not in self.error_counter:
+                                self.error_counter[service] = 0
+                            self.error_counter[service] += count
+                            
+                            # If errors exceed threshold, run diagnostics immediately
+                            if self.error_counter[service] >= 5 and self.self_healing_pipeline:
+                                logger.warning(f"Error threshold exceeded for {service} API, running diagnostics...")
+                                await self.self_healing_pipeline.diagnose_service(service)
+                                self.error_counter[service] = 0
+                                self.last_diagnostics_run = time.time()
+                
+                # Wait before next check
+                await asyncio.sleep(300)  # Check every 5 minutes
+                
+            except asyncio.CancelledError:
+                logger.info("Self-healing task cancelled")
+                break
+            except Exception as e:
+                logger.error(f"Error in self-healing task: {e}")
+                logger.error(traceback.format_exc())
+                self.stats["errors"] += 1
+                await asyncio.sleep(60)  # Wait longer on error
+
 # Run the pipeline if executed directly
 if __name__ == "__main__":
     # Create pipeline
-    pipeline = UltimatePipeline()
+    pipeline = UltimatePipeline(self_healing_enabled=True)
     
     # Run pipeline
     asyncio.run(pipeline.run())

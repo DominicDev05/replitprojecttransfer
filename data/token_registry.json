@@ -3,17 +3,17 @@
     "address": "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd",
     "name": "Uberdotfun",
     "symbol": "UBER",
-    "price": 0.002431,
-    "volume_5m": 6752.74,
-    "market_cap": 2431757.0,
-    "age_hours": 64.37173322888889,
+    "price": 0.002595,
+    "volume_5m": 13361.33,
+    "market_cap": 2595650.0,
+    "age_hours": 64.41040552972223,
     "created_at": 1747202913000,
     "dex": "meteora",
     "pair_address": "7swD9kLetbGkTybPZFBKVULiPDcqszjJFJiBawpKy2k8",
     "paired_with": "SOL",
     "source": "direct_search",
     "first_registered": 1747415618,
-    "last_updated": 1747434651,
+    "last_updated": 1747434790,
     "processing_history": [
       {
         "timestamp": 1747415618,
@@ -13435,6 +13435,196 @@
       },
       {
         "timestamp": 1747434651,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434682,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434683,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434690,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434690,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434691,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434692,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434693,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434693,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434694,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434694,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434695,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434695,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434696,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434696,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434697,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434697,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434715,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434715,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434727,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434727,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434728,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434728,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434729,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434729,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434730,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434730,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434755,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434755,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434774,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434774,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434787,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434787,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434788,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434788,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434789,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434789,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747434790,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747434790,
         "action": "process",
         "process": "security_verification",
         "result": "rejected: High security risk detected"
