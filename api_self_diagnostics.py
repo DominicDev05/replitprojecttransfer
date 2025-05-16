@@ -89,6 +89,17 @@ DEFAULT_API_ENDPOINTS = {
             "token_metadata": "/tokens/metadata?api-key={api_key}",
             "token_balances": "/addresses/{address}/balances?api-key={api_key}"
         }
+    },
+    "goplus": {
+        "base_urls": [
+            "https://api.gopluslabs.io/api/v1",
+            "https://api.gopluslabs.io"
+        ],
+        "endpoints": {
+            "token_security": "/token_security/{chain_id}?contract_addresses={address}",
+            "address_security": "/address_security/{chain_id}?addresses={address}",
+            "approval_security": "/approval_security/{chain_id}?contract_addresses={address}"
+        }
     }
 }
 
@@ -239,8 +250,15 @@ class ApiDiagnostics:
             "error": None
         }
         
+        if self.session is None or self.session.closed:
+            results["status"] = "critical"
+            results["error"] = "Session unavailable"
+            results["response_time"] = time.time() - start_time
+            return results
+            
         try:
-            async with self.session.get(url, headers=headers, params=params, timeout=10) as response:
+            async with self.session.get(url, headers=headers, params=params, 
+                            timeout=aiohttp.ClientTimeout(total=10)) as response:
                 response_time = time.time() - start_time
                 results["response_time"] = response_time
                 results["status_code"] = response.status
@@ -658,7 +676,22 @@ class ApiDiagnostics:
             try:
                 await self.ensure_session()
                 
-                async with self.session.post(url, json=payload, timeout=10) as response:
+                if self.session is None or self.session.closed:
+                    endpoint_result = {
+                        "url": url,
+                        "endpoint_type": "token_metadata",
+                        "base_url": base_url,
+                        "status": "critical",
+                        "error": "Session unavailable",
+                        "response_time": 0,
+                        "status_code": None
+                    }
+                    results["endpoints"].append(endpoint_result)
+                    total_endpoints += 1
+                    continue
+                
+                async with self.session.post(url, json=payload, 
+                                    timeout=aiohttp.ClientTimeout(total=10)) as response:
                     endpoint_result = {
                         "url": url,
                         "endpoint_type": "token_metadata",
@@ -711,6 +744,70 @@ class ApiDiagnostics:
         logger.info(f"Helius API diagnosis complete: {results['status']}")
         return results
         
+    async def diagnose_goplus(self) -> Dict[str, Any]:
+        """
+        Diagnose GoPlus API.
+        
+        Returns:
+            Diagnostic results
+        """
+        logger.info("Diagnosing GoPlus API...")
+        
+        results = {
+            "service": "goplus",
+            "status": "unknown",
+            "timestamp": time.time(),
+            "api_key_status": "not_required",  # GoPlus doesn't require an API key
+            "endpoints": []
+        }
+            
+        # Test each base URL
+        goplus_config = self.endpoints.get("goplus", {})
+        base_urls = goplus_config.get("base_urls", [])
+        
+        healthy_endpoints = 0
+        total_endpoints = 0
+        
+        for base_url in base_urls:
+            # Test token security endpoint
+            token_security_endpoint = goplus_config.get("endpoints", {}).get("token_security", "")
+            
+            if not token_security_endpoint:
+                continue
+                
+            # Test with a known Solana token
+            test_address = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"  # BONK
+            chain_id = "solana"
+            
+            url = f"{base_url}{token_security_endpoint.replace('{chain_id}', chain_id).replace('{address}', test_address)}"
+            
+            endpoint_result = await self.test_endpoint(url)
+            endpoint_result["endpoint_type"] = "token_security"
+            endpoint_result["base_url"] = base_url
+            
+            results["endpoints"].append(endpoint_result)
+            total_endpoints += 1
+            
+            if endpoint_result["status"] == "healthy":
+                healthy_endpoints += 1
+                
+        # Determine overall status
+        if total_endpoints == 0:
+            results["status"] = "unknown"
+        elif healthy_endpoints == 0:
+            results["status"] = "critical"
+        elif healthy_endpoints / total_endpoints < 0.5:
+            results["status"] = "degraded"
+        else:
+            results["status"] = "healthy"
+            
+        # Update stats
+        self.stats["service_status"]["goplus"] = results["status"]
+        self._save_stats()
+        
+        logger.info(f"GoPlus API diagnosis complete: {results['status']}")
+        return results
+    
     async def diagnose_all_services(self) -> Dict[str, Any]:
         """
         Diagnose all API services.
@@ -729,6 +826,7 @@ class ApiDiagnostics:
             jupiter_results = await self.diagnose_jupiter()
             solscan_results = await self.diagnose_solscan()
             helius_results = await self.diagnose_helius()
+            goplus_results = await self.diagnose_goplus()
             
             # Compile results
             results = {
@@ -738,7 +836,8 @@ class ApiDiagnostics:
                     "dexscreener": dexscreener_results,
                     "jupiter": jupiter_results,
                     "solscan": solscan_results,
-                    "helius": helius_results
+                    "helius": helius_results,
+                    "goplus": goplus_results
                 }
             }
             

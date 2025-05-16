@@ -2,11 +2,11 @@
   "runs": 3,
   "last_run": 1747435964.610784,
   "service_status": {
-    "birdeye": "unknown",
-    "dexscreener": "unknown",
-    "jupiter": "unknown",
-    "solscan": "unknown",
-    "helius": "unknown"
+    "birdeye": "critical",
+    "dexscreener": "degraded",
+    "jupiter": "degraded",
+    "solscan": "critical",
+    "helius": "healthy"
   },
   "endpoint_status": {}
 }

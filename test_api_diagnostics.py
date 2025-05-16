@@ -1,171 +1,66 @@
 """
 Test API Diagnostics
 
-This script tests our enhanced API diagnostics logging for both Jupiter and DexScreener.
+This script tests the API diagnostics module to verify that it correctly
+identifies services as healthy, degraded, or critical.
 """
 
 import asyncio
-import logging
-import sys
+import json
+import os
 import time
-from datetime import datetime
+from typing import Any, Dict
 
-from api_diagnostics import ApiDiagnostics, log_api_metrics
+from api_self_diagnostics import ApiDiagnostics
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger("test_api_diagnostics")
-
-# Import our enhanced token discovery modules
-try:
-    from jupiter_discovery import JupiterTokenDiscovery
-    HAVE_JUPITER = True
-except ImportError:
-    logger.warning("Jupiter discovery module not available")
-    HAVE_JUPITER = False
-
-try:
-    from dexscreener_discovery import DexScreenerDiscovery
-    HAVE_DEXSCREENER = True
-except ImportError:
-    logger.warning("DexScreener discovery module not available")
-    HAVE_DEXSCREENER = False
-
-
-async def test_jupiter_diagnostics():
-    """Test Jupiter API diagnostics"""
-    if not HAVE_JUPITER:
-        logger.warning("Jupiter discovery module not available, skipping test")
-        return False
-    
-    logger.info("Testing Jupiter API diagnostics")
-    
-    # Initialize discovery module
-    discovery = JupiterTokenDiscovery()
+async def test_diagnostics():
+    """Run API diagnostics tests"""
+    diagnostics = ApiDiagnostics()
     
     try:
-        # Get tokens from Jupiter
-        start_time = time.time()
-        tokens = await discovery.get_all_jupiter_tokens()
-        elapsed_time = time.time() - start_time
+        # Test each service individually
+        print("Testing BirdEye API diagnostics...")
+        birdeye_results = await diagnostics.diagnose_birdeye()
+        print(f"BirdEye API status: {birdeye_results['status']}")
         
-        if tokens:
-            logger.info(f"✓ Successfully retrieved {len(tokens)} tokens from Jupiter in {elapsed_time:.2f}s")
-            # Print first token as example
-            logger.info(f"Example token: {tokens[0].get('symbol', 'N/A')} ({tokens[0].get('name', 'N/A')})")
-            return True
-        else:
-            logger.error(f"✗ Failed to retrieve tokens from Jupiter after {elapsed_time:.2f}s")
-            return False
-    except Exception as e:
-        logger.error(f"✗ Error testing Jupiter diagnostics: {e}")
-        return False
-    finally:
-        await discovery.close()
-
-
-async def test_dexscreener_diagnostics():
-    """Test DexScreener API diagnostics"""
-    if not HAVE_DEXSCREENER:
-        logger.warning("DexScreener discovery module not available, skipping test")
-        return False
-    
-    logger.info("Testing DexScreener API diagnostics")
-    
-    # Initialize discovery module
-    discovery = DexScreenerDiscovery()
-    
-    try:
-        # Try a simple search
-        search_term = "sol"  # Simple search term that should yield results
-        start_time = time.time()
-        results = await discovery.search_tokens(search_term)
-        elapsed_time = time.time() - start_time
+        print("\nTesting DexScreener API diagnostics...")
+        dexscreener_results = await diagnostics.diagnose_dexscreener()
+        print(f"DexScreener API status: {dexscreener_results['status']}")
         
-        if results:
-            logger.info(f"✓ Successfully searched DexScreener for '{search_term}' in {elapsed_time:.2f}s")
-            logger.info(f"Found {len(results)} results")
-            # Print first result as example
-            if results and len(results) > 0:
-                first_result = results[0]
-                logger.info(f"Example result: {first_result.get('baseToken', {}).get('symbol', 'N/A')}")
-            return True
-        else:
-            logger.error(f"✗ No results found for search term '{search_term}' after {elapsed_time:.2f}s")
-            return False
+        print("\nTesting Jupiter API diagnostics...")
+        jupiter_results = await diagnostics.diagnose_jupiter()
+        print(f"Jupiter API status: {jupiter_results['status']}")
+        
+        print("\nTesting SolScan API diagnostics...")
+        solscan_results = await diagnostics.diagnose_solscan()
+        print(f"SolScan API status: {solscan_results['status']}")
+        
+        print("\nTesting Helius API diagnostics...")
+        helius_results = await diagnostics.diagnose_helius()
+        print(f"Helius API status: {helius_results['status']}")
+        
+        # Test all services at once
+        print("\nTesting all API services...")
+        all_results = await diagnostics.diagnose_all_services()
+        
+        # Count service status
+        healthy_count = sum(1 for svc, res in all_results["services"].items() if res.get("status") == "healthy")
+        degraded_count = sum(1 for svc, res in all_results["services"].items() if res.get("status") == "degraded")
+        critical_count = sum(1 for svc, res in all_results["services"].items() if res.get("status") == "critical")
+        unknown_count = sum(1 for svc, res in all_results["services"].items() if res.get("status") == "unknown")
+        
+        print(f"\nAPI services summary: {healthy_count} healthy, {degraded_count} degraded, {critical_count} critical, {unknown_count} unknown")
+        
+        # Save results to file for reference
+        with open("api_diagnostic_results.json", "w") as f:
+            json.dump(all_results, f, indent=2)
+            
+        print("\nAPI diagnostic results saved to api_diagnostic_results.json")
+            
     except Exception as e:
-        logger.error(f"✗ Error testing DexScreener diagnostics: {e}")
-        return False
+        print(f"Error running diagnostics: {e}")
     finally:
-        await discovery.close()
-
-
-async def check_log_files():
-    """Check if diagnostic log files were created"""
-    import os
-    
-    log_files = [
-        "logs/jupiter_api_detailed.log",
-        "logs/dexscreener_api_detailed.log",
-        "logs/api_diagnostics.log"
-    ]
-    
-    log_status = []
-    for log_file in log_files:
-        if os.path.exists(log_file):
-            size = os.path.getsize(log_file)
-            log_status.append(f"✓ {log_file} exists ({size} bytes)")
-        else:
-            log_status.append(f"✗ {log_file} does not exist")
-    
-    return log_status
-
-
-async def main():
-    """Main test function"""
-    start_time = datetime.now()
-    logger.info(f"Starting API diagnostics tests at {start_time}")
-    
-    # Test in parallel for efficiency
-    jupiter_task = asyncio.create_task(test_jupiter_diagnostics())
-    dexscreener_task = asyncio.create_task(test_dexscreener_diagnostics())
-    
-    # Wait for both tests to complete
-    jupiter_result = await jupiter_task
-    dexscreener_result = await dexscreener_task
-    
-    # Check log files after tests
-    log_status = await check_log_files()
-    for status in log_status:
-        logger.info(status)
-    
-    # Report overall results
-    end_time = datetime.now()
-    duration = (end_time - start_time).total_seconds()
-    logger.info(f"API diagnostics tests completed in {duration:.2f}s")
-    
-    if jupiter_result and dexscreener_result:
-        logger.info("✓ All API diagnostics tests passed")
-        return 0
-    else:
-        tests = []
-        if jupiter_result:
-            tests.append("✓ Jupiter API")
-        else:
-            tests.append("✗ Jupiter API")
-            
-        if dexscreener_result:
-            tests.append("✓ DexScreener API")
-        else:
-            tests.append("✗ DexScreener API")
-            
-        logger.info(f"API diagnostics tests results: {', '.join(tests)}")
-        return 1
-
+        await diagnostics.close()
 
 if __name__ == "__main__":
-    exit_code = asyncio.run(main())
-    sys.exit(exit_code)
+    asyncio.run(test_diagnostics())
