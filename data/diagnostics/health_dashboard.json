@@ -1,39 +1,39 @@
 {
-  "timestamp": 1747435749.5639806,
+  "timestamp": 1747435966.1800184,
   "api_status": "unknown",
   "discovery_status": "critical",
   "services": {
     "birdeye": {
       "service": "birdeye",
       "status": "unknown",
-      "timestamp": 1747435746.7034295,
+      "timestamp": 1747435964.5961483,
       "api_key_status": "available",
       "endpoints": []
     },
     "dexscreener": {
       "service": "dexscreener",
       "status": "unknown",
-      "timestamp": 1747435746.7049212,
+      "timestamp": 1747435964.5977106,
       "endpoints": []
     },
     "jupiter": {
       "service": "jupiter",
       "status": "unknown",
-      "timestamp": 1747435746.705821,
+      "timestamp": 1747435964.5988102,
       "fixed_processor_available": true,
       "endpoints": []
     },
     "solscan": {
       "service": "solscan",
       "status": "unknown",
-      "timestamp": 1747435746.7212489,
+      "timestamp": 1747435964.6088612,
       "api_key_status": "available",
       "endpoints": []
     },
     "helius": {
       "service": "helius",
       "status": "unknown",
-      "timestamp": 1747435746.7221131,
+      "timestamp": 1747435964.609827,
       "api_key_status": "available",
       "endpoints": []
     }
