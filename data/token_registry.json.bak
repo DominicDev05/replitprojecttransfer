@@ -3,17 +3,17 @@
     "address": "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd",
     "name": "Uberdotfun",
     "symbol": "UBER",
-    "price": 0.002514,
-    "volume_5m": 5819.68,
-    "market_cap": 2514271.0,
-    "age_hours": 64.78650734555556,
+    "price": 0.002464,
+    "volume_5m": 6572.06,
+    "market_cap": 2464906.0,
+    "age_hours": 64.82134236222223,
     "created_at": 1747202913000,
     "dex": "meteora",
     "pair_address": "7swD9kLetbGkTybPZFBKVULiPDcqszjJFJiBawpKy2k8",
     "paired_with": "SOL",
     "source": "direct_search",
     "first_registered": 1747415618,
-    "last_updated": 1747436144,
+    "last_updated": 1747436269,
     "processing_history": [
       {
         "timestamp": 1747415618,
@@ -14811,6 +14811,56 @@
       },
       {
         "timestamp": 1747436144,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436144,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436253,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436253,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436263,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436263,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436264,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436264,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436265,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747436265,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747436269,
         "action": "update"
       }
     ],

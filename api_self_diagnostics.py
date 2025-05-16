@@ -117,10 +117,62 @@ class ApiDiagnostics:
         try:
             if os.path.exists(API_ENDPOINTS_FILE):
                 with open(API_ENDPOINTS_FILE, "r") as f:
-                    return json.load(f)
+                    # Try to load existing endpoints file
+                    stored_endpoints = json.load(f)
+                    
+                    # Check if file has the expected format
+                    if all(k in stored_endpoints for k in ["birdeye", "dexscreener", "jupiter", "solscan", "helius"]):
+                        # Check if each service has the expected 'base_urls' and 'endpoints' fields
+                        valid_format = True
+                        for service in ["birdeye", "dexscreener", "jupiter", "solscan", "helius"]:
+                            if not all(k in stored_endpoints.get(service, {}) for k in ["base_urls", "endpoints"]):
+                                valid_format = False
+                                break
+                                
+                        if valid_format:
+                            return stored_endpoints
+                            
+                    # If format doesn't match, use default with enhanced data
+                    logger.warning("API endpoints file has unexpected format, using defaults with enhanced data")
+                    # Keep track of working endpoint URLs from old format
+                    enhanced_endpoints = DEFAULT_API_ENDPOINTS.copy()
+                    
+                    # Process Jupiter endpoints
+                    if "jupiter" in stored_endpoints and "token_list" in stored_endpoints["jupiter"]:
+                        jupiter_urls = list(stored_endpoints["jupiter"]["token_list"].keys())
+                        if jupiter_urls:
+                            # Add any additional URLs that were successful
+                            enhanced_endpoints["jupiter"]["base_urls"] = list(set(
+                                enhanced_endpoints["jupiter"]["base_urls"] + 
+                                [url.split("/")[0] + "//" + url.split("/")[2] for url in jupiter_urls]
+                            ))
+                    
+                    # Process DexScreener endpoints        
+                    if "dexscreener" in stored_endpoints and "token_search" in stored_endpoints["dexscreener"]:
+                        dexscreener_urls = list(stored_endpoints["dexscreener"]["token_search"].keys())
+                        if dexscreener_urls:
+                            # Add any additional URLs that were successful
+                            enhanced_endpoints["dexscreener"]["base_urls"] = list(set(
+                                enhanced_endpoints["dexscreener"]["base_urls"] + 
+                                [url.split("/")[0] + "//" + url.split("/")[2] for url in dexscreener_urls]
+                            ))
+                    
+                    # Process BirdEye endpoints
+                    if "birdeye" in stored_endpoints and "token_price" in stored_endpoints["birdeye"]:
+                        birdeye_urls = list(stored_endpoints["birdeye"]["token_price"].keys())
+                        if birdeye_urls:
+                            # Add any additional URLs that were successful
+                            enhanced_endpoints["birdeye"]["base_urls"] = list(set(
+                                enhanced_endpoints["birdeye"]["base_urls"] + 
+                                [url.split("/")[0] + "//" + url.split("/")[2] for url in birdeye_urls]
+                            ))
+                    
+                    return enhanced_endpoints
+            
             return DEFAULT_API_ENDPOINTS
         except Exception as e:
             logger.error(f"Error loading API endpoints: {e}")
+            logger.error(traceback.format_exc())
             return DEFAULT_API_ENDPOINTS
             
     def _load_stats(self) -> Dict[str, Any]:
