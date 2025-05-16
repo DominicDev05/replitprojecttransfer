@@ -54,6 +54,9 @@ async def run_healing_process():
             if status not in ["healthy", "unknown"]:
                 logger.info(f"Attempting to heal {service} API ({status})...")
                 
+                result = "skipped"
+                actions = []
+                
                 if service == "birdeye":
                     result, actions = await healing_pipeline.heal_birdeye_api(service_results)
                 elif service == "dexscreener":
@@ -64,6 +67,8 @@ async def run_healing_process():
                     result, actions = await healing_pipeline.heal_solscan_api(service_results)
                 elif service == "helius":
                     result, actions = await healing_pipeline.heal_helius_api(service_results)
+                elif service == "goplus":
+                    result, actions = await healing_pipeline.heal_goplus_api(service_results)
                     
                 logger.info(f"Healing {service} API: {result}")
                 

@@ -6,7 +6,8 @@
     "dexscreener": "degraded",
     "jupiter": "degraded",
     "solscan": "critical",
-    "helius": "healthy"
+    "helius": "healthy",
+    "goplus": "healthy"
   },
   "endpoint_status": {}
 }

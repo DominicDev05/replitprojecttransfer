@@ -1,0 +1,27 @@
+{
+  "service": "goplus",
+  "status": "healthy",
+  "timestamp": 1747436757.6056137,
+  "api_key_status": "not_required",
+  "endpoints": [
+    {
+      "url": "https://api.gopluslabs.io/api/v1/token_security/solana?contract_addresses=7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+      "status": "healthy",
+      "response_time": 0.2821085453033447,
+      "status_code": 200,
+      "error": null,
+      "data_sample": "{'code': 1, 'message': 'OK', 'result': None}",
+      "endpoint_type": "token_security",
+      "base_url": "https://api.gopluslabs.io/api/v1"
+    },
+    {
+      "url": "https://api.gopluslabs.io/token_security/solana?contract_addresses=7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+      "status": "degraded",
+      "response_time": 0.20309948921203613,
+      "status_code": 404,
+      "error": "Client error: 404",
+      "endpoint_type": "token_security",
+      "base_url": "https://api.gopluslabs.io"
+    }
+  ]
+}

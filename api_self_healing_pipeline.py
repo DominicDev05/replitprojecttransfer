@@ -12,7 +12,7 @@ import logging
 import os
 import time
 import traceback
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union, cast
 
 from api_self_diagnostics import ApiDiagnostics
 from token_discovery_diagnostics import TokenDiscoveryDiagnostics
@@ -764,6 +764,114 @@ class SelfHealingPipeline:
             # No working endpoints found
             action = {
                 "message": "No working Helius API endpoints found - service may be down",
+                "type": "service",
+                "status": "failure"
+            }
+            actions.append(action)
+            return "failure", actions
+            
+    async def heal_goplus_api(self, diagnosis_result: Dict[str, Any]) -> Tuple[str, List[Dict[str, Any]]]:
+        """
+        Heal GoPlus API issues.
+        
+        Args:
+            diagnosis_result: Diagnosis results for GoPlus API
+            
+        Returns:
+            Tuple of (result, actions)
+        """
+        logger.info(f"Attempting to heal GoPlus API issues: {diagnosis_result.get('status')}")
+        
+        actions = []
+        
+        # Find working endpoints
+        working_endpoints = []
+        failed_endpoints = []
+        
+        for endpoint in diagnosis_result.get("endpoints", []):
+            base_url = endpoint.get("base_url", "")
+            endpoint_type = endpoint.get("endpoint_type", "")
+            endpoint_url = endpoint.get("url", "")
+            
+            if endpoint.get("status") == "healthy":
+                working_endpoints.append((base_url, endpoint_type))
+            else:
+                failed_endpoints.append((base_url, endpoint_type))
+                
+        # If we have working endpoints, update config to prefer those
+        if working_endpoints:
+            # Read current API endpoints config
+            try:
+                API_ENDPOINTS_FILE = os.path.join(DATA_DIR, "api_endpoints.json")
+                if os.path.exists(API_ENDPOINTS_FILE):
+                    with open(API_ENDPOINTS_FILE, "r") as f:
+                        current_endpoints = json.load(f)
+                else:
+                    current_endpoints = {}
+                    
+                # Ensure goplus section exists
+                if "goplus" not in current_endpoints:
+                    current_endpoints["goplus"] = {}
+                    
+                # Update base URLs to prioritize working ones
+                base_urls = set()
+                for base_url, _ in working_endpoints:
+                    base_urls.add(base_url)
+                for base_url, _ in failed_endpoints:
+                    base_urls.add(base_url)
+                    
+                current_endpoints["goplus"]["base_urls"] = list(base_urls)
+                
+                # Rotate base URLs to put working ones first
+                working_base_urls = [base_url for base_url, _ in working_endpoints]
+                current_endpoints["goplus"]["base_urls"].sort(key=lambda x: x not in working_base_urls)
+                
+                # Save updated config
+                with open(API_ENDPOINTS_FILE, "w") as f:
+                    json.dump(current_endpoints, f, indent=2)
+                    
+                action = {
+                    "message": f"Updated GoPlus API config to prioritize {len(working_base_urls)} working endpoints",
+                    "type": "config",
+                    "status": "success"
+                }
+                actions.append(action)
+                
+                # Update the adaptive GoPlus client configuration
+                goplus_health_file = os.path.join(DATA_DIR, "goplus_health.json")
+                health_data = {
+                    "last_updated": time.time(),
+                    "working_endpoints": working_endpoints,
+                    "failed_endpoints": failed_endpoints,
+                    "chain_id": "solana"  # Default chain ID for Solana tokens
+                }
+                
+                with open(goplus_health_file, "w") as f:
+                    json.dump(health_data, f, indent=2)
+                    
+                action = {
+                    "message": f"Updated GoPlus health data with {len(working_endpoints)} working endpoints",
+                    "type": "health",
+                    "status": "success"
+                }
+                actions.append(action)
+                return "success", actions
+                
+            except Exception as e:
+                logger.error(f"Error updating GoPlus API endpoints: {e}")
+                logger.error(traceback.format_exc())
+                
+                action = {
+                    "message": f"Failed to update GoPlus API endpoints: {str(e)}",
+                    "type": "config",
+                    "status": "failure"
+                }
+                actions.append(action)
+                return "failure", actions
+        else:
+            # No working endpoints found
+            action = {
+                "message": "No working GoPlus API endpoints found - service may be down",
                 "type": "service",
                 "status": "failure"
             }
