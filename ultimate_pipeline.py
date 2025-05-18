@@ -795,7 +795,7 @@ class UltimatePipeline:
                                                f"MarketCap=${market_cap}, "
                                                f"Volume5m=${volume_5m}")
                                     
-                                    if market_cap and 40000 <= float(market_cap) <= 15000000 and volume_5m >= 5000:
+                                    if market_cap and 40000 <= float(market_cap) <= 15000000 and volume_5m >= 1000:
                                         logger.info(f"Found high-priority token {token_info['symbol']} meeting criteria!")
                                         logger.info(f"Market cap: ${market_cap}, Volume 5m: ${volume_5m}")
                                         
@@ -978,7 +978,7 @@ class UltimatePipeline:
                 "max_market_cap": 15000000,     # $15M maximum market cap (increased from 10M)
                 "min_liquidity": 0,             # Liquidity filter disabled
                 "max_liquidity": float('inf'),  # Liquidity filter disabled
-                "min_volume_5m": 5000,          # $5K minimum 5-minute volume (decreased from 10K)
+                "min_volume_5m": 1000,          # $1K minimum 5-minute volume (decreased from 5K)
                 "max_age_hours": 72,            # 72 hours maximum age (increased from 48)
                 "keywords": keywords            # List of keywords for filtering
             }
