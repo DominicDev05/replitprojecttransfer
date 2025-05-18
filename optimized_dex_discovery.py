@@ -176,15 +176,23 @@ class OptimizedDexDiscovery:
         # Ensure session is active
         await self.ensure_session()
         
-        # Discover tokens from Solana DEXes
+        # Two approaches to discover tokens:
+        # 1. Check known Solana DEXes
+        # 2. Add a general discovery for all DEXes to catch new ones that are added
+        
+        # Known Solana DEXes (ensure both pumpfun and pumpswap are included)
         solana_dexes = [
-            "raydium", "orca", "jupiter", "aldrin", "serum", "pumpfun", 
+            "raydium", "orca", "jupiter", "aldrin", "serum", 
+            "pumpfun", "pumpswap", # Include both names to catch potential differences
             "meteora", "lifinity", "cykura", "crema", "openbook", "phoenix", 
             "symmetric", "invariant", "mango", "drift", "zeta", "dexlab",
             "saros", "saber", "step", "cropper", "dradex", "marinade",
             "tensor", "solblaze", "atrix", "goosefx", "sanctum", "solend",
             "katana", "solaland", "mercurial", "dexalot"
         ]
+        
+        # Also add a general search for all Solana DEXes
+        solana_dexes.append("solana")
         
         all_tokens = []
         for dex in solana_dexes:
@@ -443,10 +451,22 @@ class OptimizedDexDiscovery:
                     price_usd = token_data.get("price", 0)
                     volume_usd = pair.get("volume", {}).get("h24", 0)
                     
-                    # Get 5-minute volume if available
+                    # Get 5-minute volume if available (check both m5 and h5 formats)
                     volume_5m = 0
-                    if "m5" in pair.get("volume", {}):
-                        volume_5m = pair.get("volume", {}).get("m5", 0)
+                    volume_data = pair.get("volume", {})
+                    
+                    # Check multiple possible ways DexScreener reports 5-min volume
+                    if "m5" in volume_data:
+                        volume_5m = volume_data.get("m5", 0)
+                    elif "h5" in volume_data: 
+                        # Some DEXes like pumpswap use h5 instead of m5 for 5-min volume
+                        volume_5m = volume_data.get("h5", 0)
+                    
+                    logger.debug(f"Token {token_data.get('symbol')}: 5-min volume=${volume_5m}, market cap=${market_cap}")
+                    
+                    # Log if we find a token with significant 5m volume to help debug
+                    if volume_5m >= 5000:
+                        logger.info(f"⚡ High 5m volume token found: {token_data.get('symbol')} on {dex_name}, volume_5m=${volume_5m}, market_cap=${market_cap}")
                     
                     # Calculate market cap if available
                     supply = token_data.get("totalSupply", 0)
