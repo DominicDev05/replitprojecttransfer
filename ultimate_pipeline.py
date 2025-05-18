@@ -1019,7 +1019,7 @@ class UltimatePipeline:
                 try:
                     logger.info("Discovering tokens from DexScreener with filter criteria")
                     
-                    # Pass detailed criteria to DexScreener which supports pre-filtering
+                    # First try using the API-based method
                     dex_tokens = await self.dex_discovery.find_new_tokens_with_criteria(
                         max_age_hours=discovery_criteria["max_age_hours"],
                         min_market_cap=discovery_criteria["min_market_cap"],
@@ -1029,6 +1029,46 @@ class UltimatePipeline:
                         min_volume_5m=discovery_criteria["min_volume_5m"],
                         keywords=discovery_criteria["keywords"]
                     )
+                    
+                    # If API-based method doesn't find tokens, try the web scraper
+                    if not dex_tokens or len(dex_tokens) == 0:
+                        logger.info("API-based method found no tokens, trying web scraper approach")
+                        try:
+                            # Import the scraper on demand to avoid circular imports
+                            from dexscreener_scraper import DexScreenerScraper
+                            scraper = DexScreenerScraper()
+                            
+                            try:
+                                # Use the scraper to get tokens with the exact same criteria
+                                scraped_tokens = await scraper.find_tokens_with_criteria(
+                                    min_market_cap=discovery_criteria["min_market_cap"],
+                                    max_market_cap=discovery_criteria["max_market_cap"],
+                                    min_volume_5m=discovery_criteria["min_volume_5m"],
+                                    max_age_hours=discovery_criteria["max_age_hours"]
+                                )
+                                
+                                # Process scraped tokens
+                                if scraped_tokens and len(scraped_tokens) > 0:
+                                    logger.info(f"Found {len(scraped_tokens)} tokens using web scraper approach")
+                                    # Format tokens to match expected structure
+                                    for token in scraped_tokens:
+                                        # Add required fields that might be missing
+                                        if not token.get("address"):
+                                            # We don't have the address from scraping - would need to search for it
+                                            continue
+                                        if not token.get("source"):
+                                            token["source"] = "dexscreener"
+                                    
+                                    # Add valid tokens to discovered tokens
+                                    dex_tokens = [t for t in scraped_tokens if t.get("address")]
+                                else:
+                                    logger.info("Web scraper also found no tokens with criteria")
+                            finally:
+                                # Make sure to close the scraper session
+                                await scraper.close()
+                        except Exception as e:
+                            logger.error(f"Error using web scraper: {e}")
+                            logger.error(traceback.format_exc())
                     
                     logger.info(f"Found {len(dex_tokens)} tokens from DexScreener matching criteria")
                     discovered_tokens.extend(dex_tokens)
@@ -1046,6 +1086,7 @@ class UltimatePipeline:
                         logger.error(f"Error discovering tokens from DexScreener (legacy): {e}")
                 except Exception as e:
                     logger.error(f"Error discovering tokens from DexScreener: {e}")
+                    logger.error(traceback.format_exc())
             
             # Discover tokens from BirdEye with keywords
             if birdeye_healthy:

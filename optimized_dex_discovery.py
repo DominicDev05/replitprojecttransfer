@@ -194,8 +194,46 @@ class OptimizedDexDiscovery:
         try:
             logger.info("Discovering all Solana tokens from DexScreener")
             
-            # This is the same approach the website uses - get all Solana pairs
-            all_pairs_endpoint = f"{DEXSCREENER_API_URL}/pairs/solana?page=0&verified=false&tvl=500&volume=500"
+            # Query multiple pages of results to improve chances of finding tokens
+            all_tokens = []
+            
+            # Try different ways to query DexScreener
+            query_approaches = [
+                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "0"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "1"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "2"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana new"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch"}},
+            ]
+            
+            # Iterate through different approaches
+            for approach in query_approaches:
+                endpoint = approach["endpoint"]
+                params = approach["params"]
+                
+                logger.info(f"Trying DexScreener approach: {endpoint} with params {params}")
+                
+                try:
+                    url = endpoint
+                    if params:
+                        url += "?" + "&".join([f"{k}={v}" for k, v in params.items()])
+                        
+                    async with self.session.get(url, headers=headers) as response:
+                        if response.status == 200:
+                            pairs_data = await response.json()
+                            pairs = pairs_data.get("pairs", [])
+                            logger.info(f"Fetched {len(pairs)} pairs from approach {url}")
+                            
+                            # Process the pairs - will be done outside this loop
+                            all_tokens.extend(pairs)
+                        else:
+                            logger.warning(f"DexScreener API returned non-200 status: {response.status} for {url}")
+                except Exception as e:
+                    logger.error(f"Error fetching DexScreener pairs with approach {endpoint}: {e}")
+                    logger.error(traceback.format_exc())
+            
+            # Now all_tokens contains all pairs from all approaches
+            # Process them below
             
             # Make browser-like headers
             headers = {
