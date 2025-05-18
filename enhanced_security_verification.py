@@ -292,30 +292,34 @@ class EnhancedSecurityVerifier:
                 max_risk_score=70.0  # Configure risk threshold
             )
             
-            if details and "security_info" in details:
-                security_info = details["security_info"]
-                risk_score = security_info.get("risk_score", 100)
-                
-                logger.info(f"Solana Tracker security verification for {token_symbol}: "
-                           f"Risk score: {risk_score}, Safe: {is_safe}")
-                
-                # Add additional context to the result
-                result = {
-                    "passed": is_safe,
-                    "security_info": {
-                        "provider": "solana_tracker",
-                        "risk_score": risk_score,
-                        "details": security_info,
-                        "verified_at": datetime.now().isoformat(),
-                    }
+            # Extract risk information from the details
+            risk_score = details.get("risk_score", 100)
+            fallback_used = details.get("fallback_used", False)
+            warning = details.get("warning", None)
+            
+            logger.info(f"Solana Tracker security verification for {token_symbol}: "
+                       f"Risk score: {risk_score}, Safe: {is_safe}")
+            
+            # Add additional context to the result
+            result = {
+                "passed": is_safe,
+                "security_info": {
+                    "provider": "solana_tracker",
+                    "risk_score": risk_score,
+                    "details": details,
+                    "verified_at": datetime.now().isoformat(),
+                    "fallback_used": fallback_used
                 }
-                
-                if not is_safe:
-                    result["reason"] = f"Failed Solana Tracker security check (risk score: {risk_score})"
-                
-                return result
-            else:
-                logger.warning(f"Incomplete security data from Solana Tracker for {token_symbol}")
+            }
+            
+            if not is_safe:
+                result["reason"] = f"Failed Solana Tracker security check (risk score: {risk_score})"
+            
+            # Add warning message if using fallback
+            if warning:
+                result["warning"] = warning
+            
+            return result
                 return None
                 
         except Exception as e:
