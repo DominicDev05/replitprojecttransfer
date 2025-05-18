@@ -120,9 +120,9 @@ class OptimizedDexDiscovery:
             logger.error(f"Error saving cache: {e}")
     
     async def find_new_tokens_with_criteria(self, max_age_hours: int = 72,
-                              min_market_cap: float = 40000, max_market_cap: float = 15000000,
+                              min_market_cap: float = 20000, max_market_cap: float = 15000000,
                               min_liquidity: float = 0, max_liquidity: float = float('inf'),
-                              min_volume_5m: float = 300, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+                              min_volume_5m: float = 100, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens based on comprehensive criteria.
         
