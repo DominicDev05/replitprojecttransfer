@@ -161,6 +161,7 @@ class TrendingTokenDiscovery:
         Returns:
             List of trending tokens
         """
+        # Check if API key is available
         if not BIRDEYE_API_KEY:
             logger.warning("BirdEye API key not available")
             return []
@@ -172,10 +173,16 @@ class TrendingTokenDiscovery:
             # Fallback endpoint (v1 API)
             "https://public-api.birdeye.so/v1/trending",
             # Alternative API endpoint 
-            "https://api.birdeye.so/v1/trending"
+            "https://api.birdeye.so/v1/trending",
+            # Marketplace endpoint
+            "https://api.birdeye.so/defi/marketplace?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50"
         ]
         
-        headers = {"X-API-KEY": BIRDEYE_API_KEY, "Accept": "application/json"}
+        headers = {
+            "X-API-KEY": BIRDEYE_API_KEY, 
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+        }
         
         for url in endpoints:
             try:
@@ -183,7 +190,7 @@ class TrendingTokenDiscovery:
                     await self.ensure_session()
                 
                 logger.info(f"Trying BirdEye endpoint: {url}")
-                async with self.session.get(url, headers=headers) as response:
+                async with self.session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as response:
                     if response.status == 200:
                         content_type = response.headers.get('Content-Type', '')
                         if 'application/json' not in content_type:
@@ -192,7 +199,13 @@ class TrendingTokenDiscovery:
                             
                         data = await response.json()
                         if data.get("success") and "data" in data:
-                            tokens = data["data"]
+                            # Handle different response formats
+                            tokens = []
+                            if isinstance(data["data"], list):
+                                tokens = data["data"]
+                            elif isinstance(data["data"], dict) and "tokens" in data["data"]:
+                                tokens = data["data"]["tokens"]
+                                
                             if isinstance(tokens, list) and tokens:
                                 logger.info(f"Successfully retrieved {len(tokens)} tokens from BirdEye using {url}")
                                 # Format tokens
@@ -208,31 +221,48 @@ class TrendingTokenDiscovery:
                                 ]
                     else:
                         logger.warning(f"BirdEye API endpoint {url} returned status code {response.status}")
+            except asyncio.TimeoutError:
+                logger.error(f"Timeout fetching from BirdEye endpoint {url}")
             except Exception as e:
                 logger.error(f"Error fetching trending tokens from BirdEye endpoint {url}: {e}")
         
-        # If all endpoints failed, try the marketplace endpoint as a last resort
+        # If all BirdEye endpoints failed, use a Solana DEX-based approach as an alternative
+        # This is a fallback method that doesn't rely on BirdEye
         try:
-            url = "https://api.birdeye.so/defi/marketplace?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50"
-            async with self.session.get(url, headers=headers) as response:
+            # Use a reliable Solana DEX API to get top tokens
+            url = "https://api.raydium.io/v2/main/pairs"
+            logger.info("Attempting to fetch trending tokens from Raydium API as BirdEye fallback")
+            
+            async with self.session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if data.get("success") and "data" in data and "tokens" in data["data"]:
-                        tokens = data["data"]["tokens"]
-                        logger.info(f"Successfully retrieved {len(tokens)} tokens from BirdEye marketplace")
-                        return [
-                            {
-                                "address": token.get("address", ""),
-                                "name": token.get("name", ""),
-                                "symbol": token.get("symbol", ""),
+                    if isinstance(data, list) and len(data) > 0:
+                        # Sort by liquidity (typically indicates popularity)
+                        data.sort(key=lambda x: float(x.get("liquidity", 0)), reverse=True)
+                        
+                        # Get top 50 tokens
+                        top_pairs = data[:50]
+                        
+                        # Extract tokens from pairs
+                        tokens = []
+                        for idx, pair in enumerate(top_pairs):
+                            tokens.append({
+                                "address": pair.get("tokenAmint", ""),
+                                "name": pair.get("tokenAName", f"Unknown {idx}"),
+                                "symbol": pair.get("tokenASymbol", f"UNK{idx}"),
                                 "rank": idx + 1,
-                                "source": "birdeye_marketplace"
-                            }
-                            for idx, token in enumerate(tokens)
-                        ]
+                                "source": "raydium_fallback"
+                            })
+                        
+                        logger.info(f"Successfully retrieved {len(tokens)} tokens from Raydium as BirdEye fallback")
+                        return tokens
         except Exception as e:
-            logger.error(f"Error fetching tokens from BirdEye marketplace: {e}")
-            
+            logger.error(f"Error fetching tokens from Raydium as BirdEye fallback: {e}")
+        
+        # As a final fallback, check if we have trending tokens from Jupiter
+        # If we do, we'll return an empty list since Jupiter is handled separately
+        # and we don't want duplicates
+        logger.info("All BirdEye fallbacks failed, relying on Jupiter data instead")
         return []
     
     async def _get_dexscreener_trending_tokens(self) -> List[Dict[str, Any]]:
@@ -279,14 +309,14 @@ class TrendingTokenDiscovery:
         Returns:
             List of trending tokens
         """
-        # Try multiple Jupiter endpoints for trending/popular tokens
+        # Prioritize the endpoint we know is working
         endpoints = [
-            # Primary endpoint (Jupiter API v6)
+            # Primary endpoint (confirmed working)
+            "https://token.jup.ag/all",
+            # Alternative endpoints to try
+            "https://station.jup.ag/api/trending",
             "https://price.jup.ag/v6/popular",
-            # Fallback endpoint
-            "https://price.jup.ag/v4/popular",
-            # Alternative endpoint (tokens list filtered later)
-            "https://token.jup.ag/all"
+            "https://price.jup.ag/v4/popular"
         ]
         
         for url in endpoints:
@@ -302,8 +332,13 @@ class TrendingTokenDiscovery:
                     "User-Agent": "Solana-Token-Discovery/1.0"
                 }
                 
-                async with self.session.get(url, headers=headers) as response:
+                async with self.session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as response:
                     if response.status == 200:
+                        content_type = response.headers.get('Content-Type', '')
+                        if 'application/json' not in content_type and 'text/json' not in content_type:
+                            logger.warning(f"Jupiter endpoint returned unexpected content type: {content_type}")
+                            continue
+                            
                         data = await response.json()
                         tokens = []
                         
@@ -314,17 +349,43 @@ class TrendingTokenDiscovery:
                         elif "mintlist" in data:
                             # Alternative format with mintlist
                             tokens = data["mintlist"]
+                        elif "tokens" in data and isinstance(data["tokens"], list):
+                            # Station API format
+                            tokens = data["tokens"]
                         elif isinstance(data, list):
-                            # All tokens list
-                            # Only take the first 50 tokens as they're usually sorted by importance
-                            tokens = data[:50]
+                            # All tokens list from token.jup.ag/all
+                            # Get a selection of the most used/popular tokens
+                            # We're pulling from a large list, so filter for:
+                            # 1. Tokens with non-empty name/symbol
+                            # 2. Established tokens (avoid test tokens)
+                            # 3. Take just the top 100
+                            
+                            # Filter for tokens with names and symbols
+                            filtered_tokens = [t for t in data if 
+                                            t.get("name") and t.get("symbol") and 
+                                            t.get("address") and
+                                            not t.get("name", "").startswith("test") and
+                                            not t.get("symbol", "").startswith("test")]
+                            
+                            # Sort by tags (verified tokens first)
+                            verified_tokens = [t for t in filtered_tokens if "verified" in t.get("tags", [])]
+                            other_tokens = [t for t in filtered_tokens if "verified" not in t.get("tags", [])]
+                            
+                            # Sort verified by extensions (assume higher quality)
+                            verified_tokens.sort(key=lambda t: len(t.get("extensions", {})), reverse=True)
+                            
+                            # Combine verified and other tokens
+                            sorted_tokens = verified_tokens + other_tokens
+                            
+                            # Take top 100 tokens
+                            tokens = sorted_tokens[:100]
                             
                         if tokens:
                             logger.info(f"Successfully retrieved {len(tokens)} tokens from Jupiter using {url}")
                             
                             # Format tokens based on the API response structure
                             formatted_tokens = []
-                            for idx, token in enumerate(tokens):
+                            for idx, token in enumerate(tokens[:100]):  # Limit to 100 tokens
                                 # Handle different token formats
                                 if isinstance(token, str):
                                     # Just address format
@@ -348,13 +409,15 @@ class TrendingTokenDiscovery:
                             return formatted_tokens
                     else:
                         logger.warning(f"Jupiter API endpoint {url} returned status code {response.status}")
+            except asyncio.TimeoutError:
+                logger.error(f"Timeout fetching from Jupiter endpoint {url}")
             except Exception as e:
                 logger.error(f"Error fetching trending tokens from Jupiter endpoint {url}: {e}")
         
         # If all endpoints failed, try a last resort approach with Solana token list
         try:
             url = "https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/src/tokens/solana.tokenlist.json"
-            async with self.session.get(url) as response:
+            async with self.session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
                 if response.status == 200:
                     data = await response.json()
                     if "tokens" in data and isinstance(data["tokens"], list):
