@@ -52,7 +52,7 @@ class TweetScoutIntegration:
             return False
         
         # Check if circuit breaker time has expired
-        if datetime.now() > self.circuit_open_until:
+        if self.circuit_open_until and datetime.now() > self.circuit_open_until:
             self.circuit_open = False
             self.failure_count = 0
             logger.info("TweetScout API circuit breaker reset")
@@ -115,6 +115,9 @@ class TweetScoutIntegration:
         Returns:
             Twitter metrics or None if not found
         """
+        # Ensure we have a session
+        await self.ensure_session()
+        
         # Using the info endpoint to get Twitter account information
         info_endpoint = f"{BASE_URL}/info/{term}"
         
@@ -128,6 +131,10 @@ class TweetScoutIntegration:
         
         while retry_count <= max_retries:
             try:
+                # Ensure we have a valid session
+                if self.session is None or self.session.closed:
+                    await self.ensure_session()
+                    
                 timeout = aiohttp.ClientTimeout(total=10)
                 
                 async with self.session.get(info_endpoint, headers=headers, timeout=timeout) as response:

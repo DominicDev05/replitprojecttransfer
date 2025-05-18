@@ -280,13 +280,20 @@ class EnhancedSocialVerifier:
         if not TWEETSCOUT_API_KEY:
             logger.warning("TweetScout API key not provided, using simulation")
             return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
-        
-        # Check if circuit breaker is open
-        if self._check_circuit_breaker():
-            logger.warning("TweetScout API circuit breaker is open, using simulation fallback")
+            
+        # Use our improved TweetScout integration that works with the API v2
+        try:
+            token_symbol = search_terms[0].replace("$", "")
+            token_name = search_terms[1].replace("$", "") if len(search_terms) > 1 else token_symbol
+            
+            logger.info(f"Getting Twitter metrics for {token_symbol} ({token_name}) using TweetScout v2 API")
+            return await tweetscout.get_twitter_metrics(token_symbol, token_name)
+        except Exception as e:
+            logger.error(f"Error getting Twitter metrics: {str(e)}")
             return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
         
-        # Based on our testing, only the info endpoint works reliably
+        # Note: The rest of the original function is no longer needed
+        # as we're using the tweetscout integration module
         # We'll use the first search term as the Twitter username to query
         token_term = search_terms[0].replace("$", "").lower()
         
