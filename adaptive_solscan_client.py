@@ -354,6 +354,23 @@ class AdaptiveSolScanClient:
             params = {"address": token_address}
             data = await self._make_request("v2_token_meta", params)
         
+        # If direct API calls fail, try fallback
+        if not data:
+            logger.info(f"Primary API failed for token metadata, trying fallback for {token_address}")
+            try:
+                # Import here to avoid circular imports
+                from api_fallback_manager import get_fallback_manager
+                
+                # Get fallback manager
+                fallback_manager = get_fallback_manager()
+                
+                # Try fallback
+                data = await fallback_manager.get_fallback("solscan", "get_token_metadata", token_address)
+                logger.info(f"Fallback result for {token_address}: {'Success' if data else 'Failed'}")
+                
+            except Exception as e:
+                logger.error(f"Error using fallback for token metadata: {e}")
+        
         # If data is returned, cache it
         if data:
             self._add_to_cache(cache_key, data)
@@ -387,6 +404,23 @@ class AdaptiveSolScanClient:
         }
         
         data = await self._make_request("token_holders", params)
+        
+        # If direct API calls fail, try fallback
+        if not data:
+            logger.info(f"Primary API failed for token holders, trying fallback for {token_address}")
+            try:
+                # Import here to avoid circular imports
+                from api_fallback_manager import get_fallback_manager
+                
+                # Get fallback manager
+                fallback_manager = get_fallback_manager()
+                
+                # Try fallback
+                data = await fallback_manager.get_fallback("solscan", "get_token_holders", token_address, limit)
+                logger.info(f"Fallback result for holders of {token_address}: {'Success' if data else 'Failed'}")
+                
+            except Exception as e:
+                logger.error(f"Error using fallback for token holders: {e}")
         
         # If data is returned, cache it
         if data:
@@ -463,7 +497,28 @@ class AdaptiveSolScanClient:
         
         if metadata:
             # Check for verification status
-            return metadata.get("tag", {}).get("verification") == "verified"
+            verification = metadata.get("tag", {}).get("verification")
+            if verification in ["verified", "community"]:
+                return True
+            
+        # If direct API verification fails, try fallback
+        if not metadata or "verification" not in str(metadata):
+            logger.info(f"Primary API failed for token verification, trying fallback for {token_address}")
+            try:
+                # Import here to avoid circular imports
+                from api_fallback_manager import get_fallback_manager
+                
+                # Get fallback manager
+                fallback_manager = get_fallback_manager()
+                
+                # Try fallback
+                is_verified = await fallback_manager.get_fallback("solscan", "is_token_verified", token_address)
+                logger.info(f"Fallback verification result for {token_address}: {is_verified}")
+                
+                return bool(is_verified)
+                
+            except Exception as e:
+                logger.error(f"Error using fallback for token verification: {e}")
         
         return False
     

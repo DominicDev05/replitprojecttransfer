@@ -230,7 +230,7 @@ class APIFallbackManager:
             logger.error(f"Error in SolScan token metadata fallback: {e}")
             return None
     
-    async def _solscan_token_holders_fallback(self, token_address: str, limit: int = 10) -> Optional[List[Dict[str, Any]]]:
+    async def _solscan_token_holders_fallback(self, token_address: str, limit: int = 10) -> Optional[Dict[str, Any]]:
         """
         Fallback method for SolScan token holders.
         
@@ -239,7 +239,7 @@ class APIFallbackManager:
             limit: Number of holders to return
             
         Returns:
-            Token holders or None on failure
+            Token holders info or None on failure
         """
         logger.info(f"Using fallback for SolScan token holders: {token_address}")
         
@@ -270,11 +270,14 @@ class APIFallbackManager:
         try:
             # Try to check if token is in Jupiter list
             jupiter_client = await self._get_jupiter_client()
-            jupiter_token = await jupiter_client.get_token_by_address(token_address)
+            jupiter_tokens = await jupiter_client.search_tokens(token_address)
             
-            if jupiter_token:
-                # If in Jupiter list, consider it somewhat vetted
-                return True
+            if jupiter_tokens and len(jupiter_tokens) > 0:
+                for token in jupiter_tokens:
+                    # Check if any result contains our token address
+                    if token_address.lower() in str(token).lower():
+                        # If in Jupiter list, consider it somewhat vetted
+                        return True
             
             # Check if token has any activity on DexScreener
             dexscreener_client = await self._get_dexscreener_client()

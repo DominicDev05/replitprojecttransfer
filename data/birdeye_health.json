@@ -1,9 +1,1 @@
-{
-  "status": "healthy",
-  "last_updated": 1747571875.0599213,
-  "working_endpoints": [
-    "https://public-api.birdeye.so"
-  ],
-  "degraded_endpoints": [],
-  "failed_endpoints": []
-}
+{"https://public-api.birdeye.so": {"healthy": true, "last_checked": 1747572876.0865426, "failures": 0, "last_status_code": 404, "error_streak": 0, "response_times": [0.5175662040710449]}, "https://api.birdeye.so": {"healthy": true, "last_checked": 1747572876.6043553, "failures": 1, "last_status_code": 521, "error_streak": 1, "response_times": [0.19514155387878418]}, "https://api.birdeye.so/v1": {"healthy": true, "last_checked": 1747572876.7996619, "failures": 1, "last_status_code": 521, "error_streak": 1, "response_times": [0.17259669303894043]}, "https://api.birdeye.org": {"healthy": true, "last_checked": 1747572876.9724002, "failures": 1, "last_status_code": null, "error_streak": 1, "response_times": []}, "https://public-api.birdeye.so/v1": {"healthy": true, "last_checked": 1747572876.9823153, "failures": 0, "last_status_code": 200, "error_streak": 0, "response_times": [0.2348635196685791]}}
