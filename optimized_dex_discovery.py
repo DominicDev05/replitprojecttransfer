@@ -174,6 +174,10 @@ class OptimizedDexDiscovery:
                 # Search for specific keywords that often return new tokens
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana new token"}},
                 
+                # Search for Time token
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "time solana"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "time token"}},
+                
                 # Search with just "launch" as the main keyword (most specific search term)
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "launch"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch"}},

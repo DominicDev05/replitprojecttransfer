@@ -20060,5 +20060,40 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "47CsNM9ySEK4RMZDQij5vDJ7hnHR9D8M25q7yfPppump": {
+    "address": "47CsNM9ySEK4RMZDQij5vDJ7hnHR9D8M25q7yfPppump",
+    "name": "New X Crypto Account",
+    "symbol": "Woolly",
+    "price": 0.0001703,
+    "liquidity": 58154.69,
+    "volume_24h": 438744.57,
+    "market_cap": 170313.0,
+    "_parsed_volume_5m": 22530.72,
+    "age_hours": 43.59151006863064,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747592929,
+    "last_updated": 1747592929,
+    "processing_history": [
+      {
+        "timestamp": 1747592929,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747592929,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747592929,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
   }
 }
