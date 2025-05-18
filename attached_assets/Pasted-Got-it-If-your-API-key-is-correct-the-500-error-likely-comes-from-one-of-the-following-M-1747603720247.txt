@@ -1,0 +1,78 @@
+Got it. If your **API key is correct**, the 500 error likely comes from one of the following:
+
+* Malformed request (wrong query or token format)
+* API-side bug
+* Rate limiting (some APIs respond with 500 when overloaded)
+
+Let’s run **diagnostic tests** step-by-step in code. I’ll use Python with `requests`. You can copy/paste this to quickly test:
+
+---
+
+### ✅ Step-by-step Diagnostic Script
+
+```python
+import requests
+import time
+
+API_KEY = "your_api_key_here"
+BASE_URL = "https://api.mytweetscout.com/token/social"  # Replace with correct endpoint
+
+# 1. Define a list of test tokens (some real, some fake to trigger errors)
+test_tokens = [
+    "solana",       # common valid token
+    "bonk",         # memecoin
+    "dogecoin",     # other chain, check if supported
+    "invalidtoken", # non-existent
+    "",             # blank token test
+]
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}"
+}
+
+# 2. Loop through test tokens and check responses
+for token in test_tokens:
+    print(f"\n🔍 Testing token: '{token}'")
+    try:
+        response = requests.get(
+            BASE_URL,
+            headers=headers,
+            params={"token": token},
+            timeout=10
+        )
+
+        print(f"Status Code: {response.status_code}")
+        if response.status_code != 200:
+            print("⚠️ Response Body:", response.text)
+
+        else:
+            print("✅ Data received successfully.")
+            print(response.json())  # Print sample data
+
+    except requests.exceptions.RequestException as e:
+        print("❌ Request failed:", str(e))
+
+    time.sleep(1)  # Add delay to avoid hitting rate limits
+```
+
+---
+
+### 🔍 What This Script Tests:
+
+1. If **real tokens** (like Solana) work.
+2. If **fake or empty tokens** crash the API (bad error handling).
+3. If some tokens **fail silently** (404 vs. 500).
+4. If the issue is **global or token-specific**.
+5. If your headers/auth are accepted.
+
+---
+
+### 💡 What to Look For:
+
+* If **all tokens fail** → maybe auth/header issue.
+* If only **some tokens fail** → input formatting issue or API limitation.
+* If it crashes even with blank token → API bug (report it).
+
+---
+
+Let me know your results, and I’ll guide you from there. Or share the **exact endpoint** and **a token** you’re trying to check.
