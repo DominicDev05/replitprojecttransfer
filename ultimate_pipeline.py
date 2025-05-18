@@ -134,6 +134,7 @@ class UltimatePipeline:
         self.fixed_jupiter_processor = None  # Will use the fixed version if available
         self.security_verifier = None
         self.social_verifier = None
+        self.decision_engine = None  # New decision stage
         self.signal_generator = None
         self.signal_dispatcher = None
         self.api_health_monitor = None
@@ -156,6 +157,8 @@ class UltimatePipeline:
             "security_checks_failed": 0,
             "social_checks_passed": 0,
             "social_checks_failed": 0,
+            "decision_stage_passed": 0,  # New decision stage counter
+            "decision_stage_rejected": 0,  # New decision stage counter
             "buy_signals_generated": 0,
             "sell_signals_generated": 0,
             "take_profit_signals_generated": 0,
@@ -212,6 +215,9 @@ class UltimatePipeline:
         # Initialize verification components
         self.security_verifier = EnhancedSecurityVerifier()
         self.social_verifier = EnhancedSocialVerifier()
+        
+        # Initialize decision engine
+        self.decision_engine = DecisionStage()
         
         # Initialize signal components
         self.signal_generator = SignalGenerator()
@@ -310,6 +316,7 @@ class UltimatePipeline:
                 asyncio.create_task(self.process_new_tokens_task()),
                 asyncio.create_task(self.security_verification_task()),
                 asyncio.create_task(self.social_verification_task()),
+                asyncio.create_task(self.decision_stage_task()),  # Add decision stage task
                 asyncio.create_task(self.signal_generation_task()),
                 asyncio.create_task(self.price_update_task()),
                 asyncio.create_task(self.dispatch_signals_task()),
