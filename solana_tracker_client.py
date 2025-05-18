@@ -42,8 +42,11 @@ class SolanaTrackerClient:
     def __init__(self):
         """Initialize the Solana Tracker client"""
         # API configuration
-        self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY", "a0b3072d-1479-4b79-a501-ec581d867cf8")
+        self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
         self.base_url = "https://data.solanatracker.io/v1"
+        
+        if not self.api_key:
+            logger.warning("SOLANA_TRACKER_API_KEY not found in environment variables. API functionality will be limited.")
         
         # Session
         self.session = None
@@ -481,22 +484,18 @@ class SolanaTrackerClient:
         
         return is_safe, details
         
-    async def get_token_holders(self, token_address: str) -> Optional[List[Dict[str, Any]]]:
+    async def get_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Get token holders.
+        Get token data including risk information from Solana Tracker.
         
         Args:
             token_address: Token address
             
         Returns:
-            List of token holders or None on failure
+            Token data including risk information or None on failure
         """
-        endpoint = f"/token/{token_address}/holders"
-        response = await self._make_request(endpoint)
-        if not response:
-            return None
-            
-        return response.get("holders", [])
+        endpoint = f"/token/{token_address}"
+        return await self._make_request(endpoint)
         
     async def get_token_holders(self, token_address: str) -> Optional[List[Dict[str, Any]]]:
         """
