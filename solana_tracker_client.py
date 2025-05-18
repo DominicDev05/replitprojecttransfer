@@ -345,8 +345,7 @@ class SolanaTrackerClient:
             url = f"{self.base_url}{endpoint}"
             # Using authentication headers as specified in the API documentation
             headers = {
-                "x-api-key": self.api_key,
-                "Authorization": f"Bearer {self.api_key}",  # Try both auth methods
+                "x-api-key": self.api_key,  # This is the correct header for Solana Tracker API
                 "Content-Type": "application/json",
                 "Accept": "application/json",
                 "User-Agent": "SolanaTokenScanner/1.0"  # Add user agent to identify ourselves

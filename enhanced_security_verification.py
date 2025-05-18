@@ -320,8 +320,7 @@ class EnhancedSecurityVerifier:
                 result["warning"] = warning
             
             return result
-                return None
-                
+        
         except Exception as e:
             logger.error(f"Error verifying {token_symbol} with Solana Tracker: {str(e)}")
             return None
