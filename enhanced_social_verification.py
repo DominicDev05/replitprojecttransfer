@@ -247,8 +247,39 @@ class EnhancedSocialVerifier:
         # Get Twitter metrics
         twitter_data = await self._get_twitter_mentions(symbol, name)
         
-        # Calculate social score
-        social_score = self._calculate_social_score(twitter_data)
+        # Update engagement history and detect trends for tokens with addresses
+        trend_data = {}
+        if address:
+            # Store this data point in our history
+            self._update_engagement_history(address, twitter_data)
+            
+            # Check if this token is showing rising engagement trends
+            trend_data = self._detect_engagement_trend(address)
+            
+            # Add trend data to twitter metrics
+            twitter_data.update({
+                "mentions_growth": trend_data.get("mentions_growth", 0),
+                "engagement_growth": trend_data.get("engagement_growth", 0),
+                "followers_growth": trend_data.get("followers_growth", 0),
+                "is_trending": trend_data.get("is_trending", False),
+                "trend_score": trend_data.get("trend_score", 0)
+            })
+            
+            # Calculate social score with trend boost
+            if address:
+                social_score = self._calculate_social_score(twitter_data, address)
+            else:
+                social_score = self._calculate_social_score(twitter_data, "")
+            
+            # Boost score for trending tokens
+            if trend_data.get("is_trending", False):
+                # Apply trending bonus (up to 20 point boost for highly trending tokens)
+                trending_boost = min(20, trend_data.get("trend_score", 0) // 5)
+                social_score += trending_boost
+                logger.info(f"Added {trending_boost} point trending bonus to {symbol} (trend score: {trend_data.get('trend_score', 0)})")
+        else:
+            # Calculate social score without trend data
+            social_score = self._calculate_social_score(twitter_data)
         
         # Check if token passes verification
         passed = (
@@ -262,7 +293,8 @@ class EnhancedSocialVerifier:
             "passed": passed,
             "score": social_score,
             "twitter": twitter_data,
-            "failure_reason": None if passed else self._get_failure_reason(twitter_data)
+            "trending": trend_data,
+            "failure_reason": "" if passed else self._get_failure_reason(twitter_data)
         }
         
         # Cache the result
@@ -647,7 +679,7 @@ class EnhancedSocialVerifier:
         
         return result
         
-    def _calculate_social_score(self, twitter_data: Dict[str, Any], token_address: str = None) -> int:
+    def _calculate_social_score(self, twitter_data: Dict[str, Any], token_address: str = "") -> int:
         """
         Calculate a social score based on Twitter metrics.
         
@@ -679,6 +711,42 @@ class EnhancedSocialVerifier:
             elif followers_count >= 200:
                 base_score += 5
                 logger.info(f"Twitter score: +5 points for {followers_count} followers (200+)")
+                
+        # Add trend-based scoring if trend data is present
+        if twitter_data.get("is_trending", False):
+            trend_score = twitter_data.get("trend_score", 0)
+            trend_bonus = min(15, trend_score // 10)  # Max 15 bonus points
+            base_score += trend_bonus
+            logger.info(f"Twitter score: +{trend_bonus} points for trending token (trend score: {trend_score})")
+            
+        # Add growth-based scoring
+        mentions_growth = twitter_data.get("mentions_growth", 0)
+        engagement_growth = twitter_data.get("engagement_growth", 0)
+        
+        # Add bonus for high mentions growth (max 10 points)
+        if mentions_growth >= 100:  # 100%+ daily growth
+            base_score += 10
+            logger.info(f"Twitter score: +10 points for {mentions_growth}% daily mentions growth (100%+)")
+        elif mentions_growth >= 50:
+            base_score += 7
+            logger.info(f"Twitter score: +7 points for {mentions_growth}% daily mentions growth (50%+)")
+        elif mentions_growth >= 20:
+            base_score += 5
+            logger.info(f"Twitter score: +5 points for {mentions_growth}% daily mentions growth (20%+)")
+        elif mentions_growth >= 10:
+            base_score += 2
+            logger.info(f"Twitter score: +2 points for {mentions_growth}% daily mentions growth (10%+)")
+            
+        # Add bonus for high engagement growth (max 5 points)
+        if engagement_growth >= 100:  # 100%+ daily growth
+            base_score += 5
+            logger.info(f"Twitter score: +5 points for {engagement_growth}% daily engagement growth (100%+)")
+        elif engagement_growth >= 50:
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for {engagement_growth}% daily engagement growth (50%+)")
+        elif engagement_growth >= 20:
+            base_score += 1
+            logger.info(f"Twitter score: +1 point for {engagement_growth}% daily engagement growth (20%+)")
         
         # Score based on total mentions (0-25 points) - increased importance
         mentions = twitter_data["total_mentions"]
