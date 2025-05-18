@@ -38,6 +38,7 @@ logger = logging.getLogger("enhanced_social_verification")
 
 # Constants
 DEFAULT_MIN_SOCIAL_SCORE = 20  # Minimum social score (0-100)
+ENGAGEMENT_HISTORY_FILE = "data/twitter_engagement_history.json"  # File to store historical engagement data
 MIN_TWITTER_MENTIONS = 3  # Minimum number of Twitter mentions
 MIN_UNIQUE_ACCOUNTS = 2  # Minimum number of unique accounts mentioning the token
 MIN_ENGAGEMENT_RATE = 0.3  # Minimum engagement rate (%)
@@ -503,23 +504,23 @@ class EnhancedSocialVerifier:
                 base_score += 5
                 logger.info(f"Twitter score: +5 points for {followers_count} followers (200+)")
         
-        # Score based on total mentions (0-20 points)
+        # Score based on total mentions (0-25 points) - increased importance
         mentions = twitter_data["total_mentions"]
         if mentions >= 30:
-            base_score += 20
-            logger.info(f"Twitter score: +20 points for {mentions} mentions (30+)")
+            base_score += 25
+            logger.info(f"Twitter score: +25 points for {mentions} mentions (30+)")
         elif mentions >= 15:
-            base_score += 15
-            logger.info(f"Twitter score: +15 points for {mentions} mentions (15+)")
+            base_score += 20
+            logger.info(f"Twitter score: +20 points for {mentions} mentions (15+)")
         elif mentions >= 7:
-            base_score += 10
-            logger.info(f"Twitter score: +10 points for {mentions} mentions (7+)")
+            base_score += 15
+            logger.info(f"Twitter score: +15 points for {mentions} mentions (7+)")
         elif mentions >= 3:
-            base_score += 5
-            logger.info(f"Twitter score: +5 points for {mentions} mentions (3+)")
+            base_score += 10
+            logger.info(f"Twitter score: +10 points for {mentions} mentions (3+)")
         elif mentions > 0:
-            base_score += 3
-            logger.info(f"Twitter score: +3 points for {mentions} mentions (1+)")
+            base_score += 5
+            logger.info(f"Twitter score: +5 points for {mentions} mentions (1+)")
         
         # Score based on unique accounts (0-15 points)
         unique_accounts = twitter_data["unique_accounts"]
@@ -536,26 +537,53 @@ class EnhancedSocialVerifier:
             base_score += 3
             logger.info(f"Twitter score: +3 points for {unique_accounts} unique accounts (2+)")
         
-        # Score based on engagement rate (0-15 points)
+        # Score based on engagement rate (0-20 points) - increased importance
         engagement_rate = twitter_data["engagement_rate"]
         if engagement_rate >= 100:
-            base_score += 15
-            logger.info(f"Twitter score: +15 points for {engagement_rate:.1f}% engagement rate (100%+)")
+            base_score += 20
+            logger.info(f"Twitter score: +20 points for {engagement_rate:.1f}% engagement rate (100%+)")
         elif engagement_rate >= 50:
-            base_score += 12
-            logger.info(f"Twitter score: +12 points for {engagement_rate:.1f}% engagement rate (50%+)")
+            base_score += 16
+            logger.info(f"Twitter score: +16 points for {engagement_rate:.1f}% engagement rate (50%+)")
         elif engagement_rate >= 20:
-            base_score += 10
-            logger.info(f"Twitter score: +10 points for {engagement_rate:.1f}% engagement rate (20%+)")
+            base_score += 12
+            logger.info(f"Twitter score: +12 points for {engagement_rate:.1f}% engagement rate (20%+)")
         elif engagement_rate >= 10:
-            base_score += 7
-            logger.info(f"Twitter score: +7 points for {engagement_rate:.1f}% engagement rate (10%+)")
+            base_score += 8
+            logger.info(f"Twitter score: +8 points for {engagement_rate:.1f}% engagement rate (10%+)")
         elif engagement_rate >= 5:
             base_score += 5
             logger.info(f"Twitter score: +5 points for {engagement_rate:.1f}% engagement rate (5%+)")
         elif engagement_rate >= 0.3:
             base_score += 3
             logger.info(f"Twitter score: +3 points for {engagement_rate:.1f}% engagement rate (0.3%+)")
+            
+        # Score based on direct engagement metrics (likes/retweets/replies) (0-15 points) - NEW
+        total_likes = twitter_data.get("total_likes", 0)
+        total_retweets = twitter_data.get("total_retweets", 0)
+        total_replies = twitter_data.get("total_replies", 0)
+        
+        # Calculate total engagements
+        total_engagements = total_likes + total_retweets + total_replies
+        
+        if total_engagements >= 1000:
+            base_score += 15
+            logger.info(f"Twitter score: +15 points for high engagement: {total_engagements} total (1000+)")
+        elif total_engagements >= 500:
+            base_score += 12
+            logger.info(f"Twitter score: +12 points for good engagement: {total_engagements} total (500+)")
+        elif total_engagements >= 200:
+            base_score += 10
+            logger.info(f"Twitter score: +10 points for moderate engagement: {total_engagements} total (200+)")
+        elif total_engagements >= 100:
+            base_score += 7
+            logger.info(f"Twitter score: +7 points for some engagement: {total_engagements} total (100+)")
+        elif total_engagements >= 50:
+            base_score += 5
+            logger.info(f"Twitter score: +5 points for minimal engagement: {total_engagements} total (50+)")
+        elif total_engagements > 0:
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for any engagement: {total_engagements} total")
         
         # Score based on verification status (0-10 points)
         if twitter_data.get("verified", False):
