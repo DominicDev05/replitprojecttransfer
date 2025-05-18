@@ -67,12 +67,6 @@ class IntelligentDecisionEngine:
         self.model = None
         self.load_model()
         
-        # Performance metrics
-        self.success_rate = 0.0
-        self.false_positive_rate = 0.0
-        self.false_negative_rate = 0.0
-        self.calculate_performance_metrics()
-        
         # Recent feature importance (adjusted based on performance)
         self.feature_importance = {
             "price_trend": 0.2,
@@ -83,6 +77,12 @@ class IntelligentDecisionEngine:
             "engagement_growth": 0.1,
             "market_sentiment": 0.15
         }
+        
+        # Performance metrics
+        self.success_rate = 0.0
+        self.false_positive_rate = 0.0
+        self.false_negative_rate = 0.0
+        self.calculate_performance_metrics()
         
         # Prediction accuracy tracking
         self.prediction_accuracy = deque(maxlen=50)  # Track last 50 predictions

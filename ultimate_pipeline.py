@@ -532,6 +532,64 @@ class UltimatePipeline:
                 self.stats["errors"] += 1
                 await asyncio.sleep(5)  # Wait on error
     
+    async def decision_stage_task(self):
+        """Process decision stage queue"""
+        logger.info("Starting decision stage task")
+        
+        while self.running:
+            try:
+                # Get tokens from the decision stage queue
+                try:
+                    tokens = []
+                    for _ in range(self.batch_size):
+                        if self.queues[QueueTypes.DECISION_STAGE].empty():
+                            break
+                        token = await asyncio.wait_for(
+                            self.queues[QueueTypes.DECISION_STAGE].get(),
+                            timeout=1.0
+                        )
+                        tokens.append(token)
+                    
+                    if tokens:
+                        # Process tokens through decision stage
+                        result = await self.decision_engine.process_tokens(tokens)
+                        
+                        # Get tokens that passed decision criteria
+                        passed_tokens = result.get("passed", [])
+                        rejected_tokens = result.get("rejected", [])
+                        
+                        # Update statistics
+                        self.stats["decision_stage_passed"] += len(passed_tokens)
+                        self.stats["decision_stage_rejected"] += len(rejected_tokens)
+                        
+                        # Send passed tokens to signal generation
+                        for token in passed_tokens:
+                            await self.queues[QueueTypes.SIGNAL_GENERATION].put(token)
+                            logger.info(f"Token {token.get('name', 'Unknown')} passed decision stage with score {token.get('decision_score', 0)}")
+                        
+                        # Log rejected tokens
+                        for token in rejected_tokens:
+                            logger.info(f"Token {token.get('name', 'Unknown')} rejected by decision stage with score {token.get('decision_score', 0)}")
+                        
+                        # Mark tasks as done
+                        for _ in range(len(tokens)):
+                            self.queues[QueueTypes.DECISION_STAGE].task_done()
+                except asyncio.TimeoutError:
+                    # No tokens in queue, continue
+                    pass
+                
+                # Wait a bit before next check
+                await asyncio.sleep(0.1)
+                
+            except asyncio.CancelledError:
+                logger.info("Decision stage task cancelled")
+                break
+            except Exception as e:
+                logger.error(f"Error in decision stage task: {e}")
+                logger.error(traceback.format_exc())
+                self.stats["errors"] += 1
+                await asyncio.sleep(5)  # Wait on error
+    
     async def signal_generation_task(self):
         """Process signal generation queue"""
         logger.info("Starting signal generation task")
@@ -1337,8 +1395,8 @@ class UltimatePipeline:
             token_address = token.get("address")
             self.token_registry.mark_token_processed(token_address, "social_verification", "passed")
             
-            # Add to signal generation queue
-            await self.queues[QueueTypes.SIGNAL_GENERATION].put(token)
+            # Add to decision stage queue instead of directly to signal generation
+            await self.queues[QueueTypes.DECISION_STAGE].put(token)
             
             # Add to price update queue
             await self.queues[QueueTypes.PRICE_UPDATE].put(token_address)
