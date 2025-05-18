@@ -27,6 +27,23 @@ logger = logging.getLogger("discovery")
 # Create flask app
 app = Flask(__name__)
 
+# Start the workflow watchdog in the background
+def start_watchdog():
+    """Start the workflow watchdog in the background"""
+    try:
+        import subprocess
+        subprocess.Popen(
+            ["python", "workflow_watchdog.py"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE
+        )
+        logger.info("Started workflow watchdog")
+    except Exception as e:
+        logger.error(f"Failed to start workflow watchdog: {e}")
+
+# Start the watchdog when the application starts
+threading.Thread(target=start_watchdog).start()
+
 # Initialize function to start pipeline
 def init_app():
     """Initialize the app"""
