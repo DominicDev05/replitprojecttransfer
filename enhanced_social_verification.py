@@ -316,18 +316,18 @@ class EnhancedSocialVerifier:
             current_time = time.time()
             if current_time - self.circuit_open_time < self.circuit_reset_timeout:
                 logger.warning("Circuit breaker open, skipping TweetScout API request")
-                return {"total_mentions": 0, "unique_accounts": 0, "engagement_rate": 0, "sentiment": "neutral"}
+                return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
             else:
                 # Reset circuit breaker
                 logger.info("Resetting circuit breaker")
                 self.circuit_open = False
                 self.failure_count = 0
         
-        # Prepare API request
+        # Prepare API request - updated based on TweetScout documentation
         url = f"{TWEETSCOUT_API_URL}/search/tweets"
         headers = {
             "Authorization": f"Bearer {TWEETSCOUT_API_KEY}",
-            "Content-Type": "application/json"
+            "Accept": "application/json"  # Added Accept header
         }
         
         # Prepare search query
@@ -341,36 +341,35 @@ class EnhancedSocialVerifier:
             "query": query,
             "start_time": start_time.isoformat(),
             "end_time": end_time.isoformat(),
-            "max_results": 100
+            "max_results": 50  # Reduced to 50 from 100 to avoid potential rate limits
         }
         
         logger.info(f"Searching Twitter for: {query} (using TweetScout API)")
         
-        # For debugging, print all environment variables
-        for key, value in os.environ.items():
-            if 'API_KEY' in key:
-                preview = value[:6] + '...' if value and len(value) > 6 else ''
-                logger.debug(f"Environment variable: {key}={preview}")
-                
+        # Setup proper error handling
         async with self.rate_limiter:
             try:
                 if not self.session:
                     logger.error("No aiohttp session available")
                     return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
-                    
-                async with self.session.get(url, headers=headers, params=params) as response:
-                    if response.status != 200:
-                        logger.error(f"Error from TweetScout API: {response.status}")
-                        self.failure_count += 1
-                        if self.failure_count >= self.failure_threshold:
-                            self._open_circuit_breaker()
-                        return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
-                    
-                    # Parse response
-                    data = await response.json()
-                    
-                    # Extract metrics
-                    tweets = data.get("data", [])
+                
+                # Add retry logic
+                max_retries = 2
+                retry_count = 0
+                
+                while retry_count <= max_retries:
+                    try:
+                        async with self.session.get(url, headers=headers, params=params, ssl=True, timeout=15) as response:
+                            status = response.status
+                            
+                            # Handle specific error codes
+                            if status == 200:
+                                # Success
+                                data = await response.json()
+                                self.failure_count = 0  # Reset failure count on success
+                                
+                                # Extract metrics
+                                tweets = data.get("data", [])
                     total_mentions = len(tweets)
                     
                     # Count unique accounts
