@@ -192,10 +192,18 @@ class OptimizedDexDiscovery:
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana fair launch"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana trending"}},
                 
+                # Search for tokens with specific characteristics or themes
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "seed solana"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "time solana"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "buy time"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "seed token"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "time token"}},
+                
                 # Search for tokens on specific DEXes
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana raydium new"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana jupiter new"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana orca new"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana pumpswap new"}},
             ]
             
             # Iterate through different approaches
