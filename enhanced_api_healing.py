@@ -82,6 +82,20 @@ class EnhancedAPIHealing:
             "goplus": "https://api.gopluslabs.io/api/v1/token_security/solana?contract_addresses=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
         }
         
+        # Alternative endpoints to try for problematic services
+        self.alternative_endpoints = {
+            "solscan": [
+                "https://api.solscan.io/account?account=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                "https://public-api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                "https://solscan.io/api/public/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+            ],
+            "helius": [
+                "https://api.helius.xyz/v0/addresses/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/balances?api-key={API_KEY}",
+                "https://api.helius.xyz/v1/tokens?api-key={API_KEY}",
+                "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}"
+            ]
+        }
+        
         # Known working API endpoints
         self.working_endpoints = {}
         
@@ -283,9 +297,29 @@ class EnhancedAPIHealing:
                 working_endpoints.append(test_endpoint)
         else:
             failed_endpoints.append(test_endpoint)
+            
+            # For problematic services, try alternative endpoints
+            if service in self.alternative_endpoints:
+                logger.info(f"Primary endpoint for {service} failed, trying alternatives...")
+                
+                for alt_endpoint in self.alternative_endpoints[service]:
+                    logger.info(f"Testing alternative endpoint for {service}: {alt_endpoint}")
+                    is_alt_working = await self.test_service_endpoint(service, alt_endpoint)
+                    
+                    if is_alt_working:
+                        logger.info(f"Alternative endpoint for {service} is working: {alt_endpoint}")
+                        
+                        # Extract base URL
+                        parts = alt_endpoint.split("/")
+                        if len(parts) >= 3:
+                            base_url = parts[0] + "//" + parts[2]
+                            if base_url not in working_endpoints:
+                                working_endpoints.append(base_url)
+                    else:
+                        failed_endpoints.append(alt_endpoint)
         
         # Update service health
-        status = "healthy" if is_working else "critical"
+        status = "healthy" if working_endpoints else "critical"
         health_data = {
             "status": status,
             "last_updated": time.time(),
