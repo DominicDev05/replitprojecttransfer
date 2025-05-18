@@ -697,7 +697,8 @@ class UltimatePipeline:
                 {
                     "symbol": "FATGIRLS",
                     "name": "FATGIRLS",
-                    "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump"
+                    "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump",
+                    "search_term": "FATGIRLS"
                 }
             ]  # Adding FATGIRLS as a high-priority token
             

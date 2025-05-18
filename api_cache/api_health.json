@@ -1,40 +1,40 @@
 {
   "birdeye": {
     "status": "degraded",
-    "last_check": "2025-05-18T17:07:13.460553",
+    "last_check": "2025-05-18T17:08:08.887809",
     "consecutive_failures": 0,
     "endpoints": {
       "/defi/price": {
         "status": "down",
-        "last_check": "2025-05-18T17:07:13.460366",
+        "last_check": "2025-05-18T17:08:08.887629",
         "status_code": 429
       }
     }
   },
   "dexscreener": {
     "status": "degraded",
-    "last_check": "2025-05-18T17:07:13.755942",
+    "last_check": "2025-05-18T17:08:11.406129",
     "consecutive_failures": 0,
     "endpoints": {
       "/search": {
         "status": "healthy",
-        "last_check": "2025-05-18T17:07:13.555189"
+        "last_check": "2025-05-18T17:08:11.379265"
       },
       "/pairs/solana": {
         "status": "down",
-        "last_check": "2025-05-18T17:07:13.755690",
+        "last_check": "2025-05-18T17:08:11.405942",
         "status_code": 404
       }
     }
   },
   "jupiter": {
     "status": "healthy",
-    "last_check": "2025-05-18T17:07:13.945805",
+    "last_check": "2025-05-18T17:08:11.612586",
     "consecutive_failures": 0,
     "endpoints": {
       "/quote": {
         "status": "healthy",
-        "last_check": "2025-05-18T17:07:13.945681"
+        "last_check": "2025-05-18T17:08:11.612456"
       }
     }
   }

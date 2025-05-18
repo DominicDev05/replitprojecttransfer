@@ -19930,18 +19930,18 @@
   },
   "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump": {
     "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump",
-    "name": "New Bitcoin",
+    "name": "FATGIRLS",
     "symbol": "FATGIRLS",
-    "price": 6.385e-05,
+    "price": 5.297e-05,
     "liquidity": 31871.42,
     "volume_24h": 3135572.24,
-    "market_cap": 63851.0,
+    "market_cap": 52971.0,
     "_parsed_volume_5m": 2018.64,
-    "age_hours": 12.117091108059354,
-    "source": "dexscreener",
+    "age_hours": 12.324804767222222,
+    "source": "direct_search",
     "high_priority": false,
     "first_registered": 1747587347,
-    "last_updated": 1747587347,
+    "last_updated": 1747588091,
     "processing_history": [
       {
         "timestamp": 1747587347,
@@ -19952,9 +19952,18 @@
         "action": "process",
         "process": "security_verification",
         "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747588091,
+        "action": "update"
       }
     ],
-    "security_verification_result": "rejected: High security risk detected"
+    "security_verification_result": "rejected: High security risk detected",
+    "volume_5m": 6479.93,
+    "created_at": 1747543722000,
+    "dex": "pumpswap",
+    "pair_address": "D6cpGDCQzajuSVCwhCMBMahkiZCKK8KCfh42JmwfXoNM",
+    "paired_with": "SOL"
   },
   "0x30cbDfdAAB4bc15e26caF11e1a4703323d77cD3e": {
     "address": "0x30cbDfdAAB4bc15e26caF11e1a4703323d77cD3e",
@@ -19980,8 +19989,15 @@
         "action": "process",
         "process": "security_verification",
         "result": "passed"
+      },
+      {
+        "timestamp": 1747587468,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
       }
     ],
-    "security_verification_result": "passed"
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
   }
 }
