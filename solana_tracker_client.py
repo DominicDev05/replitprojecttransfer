@@ -53,10 +53,11 @@ class SolanaTrackerClient:
         # Session
         self.session = None
         
-        # Rate limiting
+        # Rate limiting - Free tier allows 1 request per second
         self.request_timestamps = []
-        self.max_requests_per_minute = 3
+        self.max_requests_per_minute = 60  # 60 requests per minute (1 per second)
         self.request_window = 60  # 1 minute in seconds
+        self.min_request_interval = 1.0  # Minimum 1 second between requests
         
         # Monthly quota tracking
         self.monthly_quota = 10000
