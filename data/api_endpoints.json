@@ -2,6 +2,8 @@
   "jupiter": {
     "base_urls": [
       "https://token.jup.ag",
+      "https://quote-api.jup.ag/v6",
+      "https://quote-api.jup.ag",
       "https://price.jup.ag"
     ],
     "token_list": {
@@ -35,6 +37,7 @@
   },
   "dexscreener": {
     "base_urls": [
+      "https://api.dexscreener.com",
       "https://api.dexscreener.com/latest/dex",
       "https://api.dexscreener.io/latest/dex"
     ],
@@ -69,6 +72,7 @@
   },
   "birdeye": {
     "base_urls": [
+      "https://public-api.birdeye.so",
       "https://public-api.birdeye.so/defi",
       "https://public-api.birdeye.so/public"
     ],
@@ -101,14 +105,15 @@
   "helius": {
     "base_urls": [
       "https://api.helius.xyz/v0",
-      "https://api.helius.xyz/v1"
+      "https://api.helius.xyz/v1",
+      "https://api.helius.xyz"
     ],
     "token_metadata": {}
   },
   "goplus": {
     "base_urls": [
-      "https://api.gopluslabs.io/api/v1",
-      "https://api.gopluslabs.io"
+      "https://api.gopluslabs.io",
+      "https://api.gopluslabs.io/api/v1"
     ]
   }
 }

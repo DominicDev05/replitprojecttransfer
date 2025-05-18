@@ -1,0 +1,9 @@
+{
+  "status": "critical",
+  "last_updated": 1747571526.802407,
+  "working_endpoints": [],
+  "degraded_endpoints": [],
+  "failed_endpoints": [
+    "https://api.helius.xyz/v0/tokens?api-key={API_KEY}"
+  ]
+}

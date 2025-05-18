@@ -1,16 +1,9 @@
 {
-  "last_updated": 1747439542.129836,
+  "status": "healthy",
+  "last_updated": 1747571527.0502396,
   "working_endpoints": [
-    [
-      "https://api.gopluslabs.io/api/v1",
-      "token_security"
-    ]
+    "https://api.gopluslabs.io"
   ],
-  "failed_endpoints": [
-    [
-      "https://api.gopluslabs.io",
-      "token_security"
-    ]
-  ],
-  "chain_id": "solana"
+  "degraded_endpoints": [],
+  "failed_endpoints": []
 }

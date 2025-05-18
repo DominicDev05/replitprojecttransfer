@@ -1,0 +1,9 @@
+{
+  "status": "healthy",
+  "last_updated": 1747571526.6650326,
+  "working_endpoints": [
+    "https://token.jup.ag"
+  ],
+  "degraded_endpoints": [],
+  "failed_endpoints": []
+}
