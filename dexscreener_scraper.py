@@ -150,8 +150,8 @@ class DexScreenerScraper:
             logger.error(traceback.format_exc())
             return []
     
-    async def find_tokens_with_criteria(self, min_market_cap: float = 40000, max_market_cap: float = 10000000, 
-                                        min_volume_5m: float = 5000, max_age_hours: int = 72) -> List[Dict[str, Any]]:
+    async def find_tokens_with_criteria(self, min_market_cap: float = 50000, max_market_cap: float = 10000000, 
+                                        min_volume_5m: float = 10000, max_age_hours: int = 48) -> List[Dict[str, Any]]:
         """
         Find tokens on DexScreener matching specific criteria
         

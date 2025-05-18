@@ -72,12 +72,13 @@ class OptimizedDexDiscovery:
         except Exception as e:
             logger.error(f"Error saving cache: {e}")
     
-    async def find_new_tokens_with_criteria(self, max_age_hours: int = 72,
-                              min_market_cap: float = 40000, max_market_cap: float = 10000000,
+    async def find_new_tokens_with_criteria(self, max_age_hours: int = 48,
+                              min_market_cap: float = 50000, max_market_cap: float = 10000000,
                               min_liquidity: float = 0, max_liquidity: float = float('inf'),
-                              min_volume_5m: float = 5000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+                              min_volume_5m: float = 10000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens based on comprehensive criteria.
+        First apply all filters, then search for tokens matching the criteria.
         
         Args:
             max_age_hours: Maximum age of tokens to discover (in hours)
@@ -85,7 +86,7 @@ class OptimizedDexDiscovery:
             max_market_cap: Maximum market cap in USD
             min_liquidity: Minimum liquidity in USD
             max_liquidity: Maximum liquidity in USD
-            min_volume_5m: Minimum 5-minute volume in USD (only used during filtering, not discovery)
+            min_volume_5m: Minimum 5-minute volume in USD
             keywords: Optional list of keywords to filter tokens
             
         Returns:
@@ -93,48 +94,35 @@ class OptimizedDexDiscovery:
         """
         logger.info(f"Finding tokens with criteria: max_age={max_age_hours}h, market_cap={min_market_cap}-{max_market_cap}, volume_5m>={min_volume_5m}")
         
-        # Discover the tokens first - without volume filtering
+        # Apply all filters first, then search for tokens matching criteria
         all_tokens = await self.find_new_tokens(max_age_hours, keywords)
         
-        # First, filter by market cap only using exact criteria (no adjustments)
-        market_cap_filtered = self.filter_tokens_by_criteria(
-            all_tokens,
-            market_cap_range=(min_market_cap, max_market_cap),
-            min_volume_5m=None  # Don't apply volume filtering here
-        )
-        logger.info(f"Filtered tokens by market cap: {len(all_tokens)} -> {len(market_cap_filtered)}")
+        # Log the total tokens found before any filtering
+        logger.info(f"Found {len(all_tokens)} tokens before applying filters")
         
-        # Log tokens that pass market cap criteria but not volume (for debugging)
-        for token in market_cap_filtered:
-            volume_5m = token.get("_parsed_volume_5m", 0)
-            address = token.get("address", "unknown")
-            name = token.get("name", "unknown")
-            symbol = token.get("symbol", "unknown")
-            age_hours = token.get("age_hours", 0)
-            market_cap = token.get("market_cap", 0)
-            
-            if volume_5m < min_volume_5m:
-                logger.debug(f"Token with insufficient 5m volume: {symbol} ({name}, {address}), volume_5m={volume_5m}, age={age_hours:.1f}h, market_cap=${market_cap:.2f}")
-        
-        # Now apply all criteria for the final list
-        result = self.filter_tokens_by_criteria(
+        # Apply all criteria at once to get tokens that match our requirements
+        filtered_tokens = self.filter_tokens_by_criteria(
             all_tokens,
             market_cap_range=(min_market_cap, max_market_cap),
             liquidity_range=(min_liquidity, max_liquidity),
             min_volume_5m=min_volume_5m
         )
-        logger.info(f"Found {len(result)} tokens meeting all criteria")
         
-        # Also return tokens filtered by market cap only for debugging
-        market_cap_only = self.filter_tokens_by_criteria(
-            all_tokens,
-            market_cap_range=(min_market_cap, max_market_cap),
-            min_volume_5m=None
-        )
-        logger.info(f"Found {len(market_cap_only)} tokens meeting market cap criteria")
-        logger.info(f"Filtered tokens from {len(all_tokens)} to {len(market_cap_only)} based on market cap only")
+        # Log detailed info about found tokens
+        logger.info(f"Found {len(filtered_tokens)} tokens meeting all criteria after filtering")
         
-        return result
+        # Log each token that passes all filters (for debugging)
+        for token in filtered_tokens:
+            address = token.get("address", "unknown")
+            name = token.get("name", "unknown")
+            symbol = token.get("symbol", "unknown")
+            volume_5m = token.get("_parsed_volume_5m", 0)
+            age_hours = token.get("age_hours", 0)
+            market_cap = token.get("market_cap", 0)
+            
+            logger.info(f"Found matching token: {symbol} ({name}, {address}), volume_5m=${volume_5m}, age={age_hours:.1f}h, market_cap=${market_cap:.2f}")
+        
+        return filtered_tokens
     
     async def find_new_tokens(self, max_age_hours: int = 72, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """

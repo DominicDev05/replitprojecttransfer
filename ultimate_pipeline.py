@@ -964,14 +964,14 @@ class UltimatePipeline:
             # Step 3: Apply filtering criteria
             logger.info("Step 3: Applying filtering criteria to keywords...")
             
-            # Define our token discovery criteria with updated parameters
+            # Define our token discovery criteria with exact parameters as specified
             discovery_criteria = {
-                "min_market_cap": 40000,        # $40K minimum market cap (lowered from 50K)
-                "max_market_cap": 15000000,     # $15M maximum market cap (increased from 10M)
+                "min_market_cap": 50000,        # $50K minimum market cap
+                "max_market_cap": 10000000,     # $10M maximum market cap
                 "min_liquidity": 0,             # Liquidity filter disabled
                 "max_liquidity": float('inf'),  # Liquidity filter disabled
-                "min_volume_5m": 1000,          # $1K minimum 5-minute volume (decreased from 5K)
-                "max_age_hours": 72,            # 72 hours maximum age (increased from 48)
+                "min_volume_5m": 10000,         # $10K minimum 5-minute volume
+                "max_age_hours": 48,            # 48 hours maximum age
                 "keywords": keywords            # List of keywords for filtering
             }
             
