@@ -76,6 +76,11 @@ class EnhancedSocialVerifier:
         self.cache_file = "data/social_cache.json"
         self.load_cache()
         
+        # Engagement history tracking
+        self.engagement_history = {}
+        self.engagement_history_file = ENGAGEMENT_HISTORY_FILE
+        self.load_engagement_history()
+        
         # Circuit breaker
         self.circuit_open = False
         self.circuit_open_time = 0
@@ -120,6 +125,68 @@ class EnhancedSocialVerifier:
                 logger.info(f"Saved {len(self.cache)} items to social cache")
         except Exception as e:
             logger.error(f"Error saving social cache: {str(e)}")
+            
+    def load_engagement_history(self):
+        """Load engagement history from file"""
+        try:
+            if os.path.exists(self.engagement_history_file):
+                with open(self.engagement_history_file, 'r') as f:
+                    self.engagement_history = json.load(f)
+                    logger.info(f"Loaded engagement history for {len(self.engagement_history)} tokens")
+            else:
+                logger.info(f"No engagement history file found at {self.engagement_history_file}, using empty history")
+                self.engagement_history = {}
+        except Exception as e:
+            logger.error(f"Error loading engagement history: {str(e)}")
+            self.engagement_history = {}
+    
+    def save_engagement_history(self):
+        """Save engagement history to file"""
+        try:
+            # Ensure directory exists
+            os.makedirs(os.path.dirname(self.engagement_history_file), exist_ok=True)
+            
+            with open(self.engagement_history_file, 'w') as f:
+                json.dump(self.engagement_history, f)
+                logger.info(f"Saved engagement history for {len(self.engagement_history)} tokens")
+        except Exception as e:
+            logger.error(f"Error saving engagement history: {str(e)}")
+            
+    def _update_engagement_history(self, token_address: str, twitter_data: Dict[str, Any]):
+        """
+        Update engagement history for a token to track changes over time
+        
+        Args:
+            token_address: Token address to track
+            twitter_data: Current Twitter metrics
+        """
+        current_time = int(time.time())
+        
+        # Extract key metrics for tracking
+        metrics = {
+            "timestamp": current_time,
+            "total_mentions": twitter_data.get("total_mentions", 0),
+            "unique_accounts": twitter_data.get("unique_accounts", 0),
+            "engagement_rate": twitter_data.get("engagement_rate", 0),
+            "followers_count": twitter_data.get("followers_count", 0),
+            "total_likes": twitter_data.get("total_likes", 0),
+            "total_retweets": twitter_data.get("total_retweets", 0),
+            "total_replies": twitter_data.get("total_replies", 0)
+        }
+        
+        # Initialize history for this token if not exists
+        if token_address not in self.engagement_history:
+            self.engagement_history[token_address] = []
+        
+        # Add new data point and limit history to last 30 days
+        self.engagement_history[token_address].append(metrics)
+        
+        # Only keep last 30 days of data (30 entries if we check once per day)
+        if len(self.engagement_history[token_address]) > 30:
+            self.engagement_history[token_address] = self.engagement_history[token_address][-30:]
+        
+        # Save history
+        self.save_engagement_history()
     
     async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
         """
@@ -472,12 +539,121 @@ class EnhancedSocialVerifier:
             "simulated": True
         }
     
-    def _calculate_social_score(self, twitter_data: Dict[str, Any]) -> int:
+    def _detect_engagement_trend(self, token_address: str) -> Dict[str, Any]:
+        """
+        Analyze engagement history to detect rising trends for a token
+        
+        Args:
+            token_address: Token address to analyze
+            
+        Returns:
+            Dictionary with trend metrics including growth percentages
+        """
+        result = {
+            "mentions_growth": 0,
+            "engagement_growth": 0,
+            "followers_growth": 0,
+            "is_trending": False,
+            "trend_score": 0
+        }
+        
+        # If no history available, return default values
+        if token_address not in self.engagement_history or len(self.engagement_history[token_address]) < 2:
+            return result
+            
+        # Get history sorted by timestamp (newest first)
+        history = sorted(self.engagement_history[token_address], key=lambda x: x["timestamp"], reverse=True)
+        
+        # Compare most recent data point with the previous one
+        latest = history[0]
+        previous = history[1]
+        
+        # Calculate time difference in hours
+        time_diff_hours = (latest["timestamp"] - previous["timestamp"]) / 3600
+        if time_diff_hours < 1:
+            time_diff_hours = 1  # Avoid division by zero
+            
+        # Calculate growth rates (normalized to per-day)
+        metrics = [
+            ("mentions_growth", "total_mentions"),
+            ("engagement_growth", "total_likes"),
+            ("followers_growth", "followers_count")
+        ]
+        
+        for result_key, metric_key in metrics:
+            current_value = latest.get(metric_key, 0)
+            previous_value = previous.get(metric_key, 0) 
+            
+            if previous_value > 0:
+                # Calculate percent growth
+                growth_percent = ((current_value - previous_value) / previous_value) * 100
+                # Normalize to daily growth
+                growth_percent_daily = growth_percent * (24 / time_diff_hours)
+                result[result_key] = round(growth_percent_daily, 2)
+            else:
+                result[result_key] = 0 if current_value == 0 else 100  # 100% growth if previous was zero
+        
+        # Calculate trend score (0-100)
+        trend_score = 0
+        
+        # Mentions growth contributes up to 40 points
+        if result["mentions_growth"] >= 100:  # 100%+ daily growth
+            trend_score += 40
+            logger.info(f"Trend score: +40 points for {result['mentions_growth']}% daily mentions growth (100%+)")
+        elif result["mentions_growth"] >= 50:
+            trend_score += 30
+            logger.info(f"Trend score: +30 points for {result['mentions_growth']}% daily mentions growth (50%+)")
+        elif result["mentions_growth"] >= 20:
+            trend_score += 20
+            logger.info(f"Trend score: +20 points for {result['mentions_growth']}% daily mentions growth (20%+)")
+        elif result["mentions_growth"] >= 10:
+            trend_score += 10
+            logger.info(f"Trend score: +10 points for {result['mentions_growth']}% daily mentions growth (10%+)")
+            
+        # Engagement growth contributes up to 40 points
+        if result["engagement_growth"] >= 100:  # 100%+ daily growth
+            trend_score += 40
+            logger.info(f"Trend score: +40 points for {result['engagement_growth']}% daily engagement growth (100%+)")
+        elif result["engagement_growth"] >= 50:
+            trend_score += 30
+            logger.info(f"Trend score: +30 points for {result['engagement_growth']}% daily engagement growth (50%+)")
+        elif result["engagement_growth"] >= 20:
+            trend_score += 20
+            logger.info(f"Trend score: +20 points for {result['engagement_growth']}% daily engagement growth (20%+)")
+        elif result["engagement_growth"] >= 10:
+            trend_score += 10
+            logger.info(f"Trend score: +10 points for {result['engagement_growth']}% daily engagement growth (10%+)")
+            
+        # Followers growth contributes up to 20 points
+        if result["followers_growth"] >= 50:  # 50%+ daily growth
+            trend_score += 20
+            logger.info(f"Trend score: +20 points for {result['followers_growth']}% daily followers growth (50%+)")
+        elif result["followers_growth"] >= 20:
+            trend_score += 15
+            logger.info(f"Trend score: +15 points for {result['followers_growth']}% daily followers growth (20%+)")
+        elif result["followers_growth"] >= 10:
+            trend_score += 10
+            logger.info(f"Trend score: +10 points for {result['followers_growth']}% daily followers growth (10%+)")
+        elif result["followers_growth"] >= 5:
+            trend_score += 5
+            logger.info(f"Trend score: +5 points for {result['followers_growth']}% daily followers growth (5%+)")
+        
+        # A token is trending if trend score is at least 50
+        result["trend_score"] = trend_score
+        result["is_trending"] = trend_score >= 50
+        
+        if result["is_trending"]:
+            logger.info(f"Token {token_address} is TRENDING with score {trend_score}/100")
+        
+        return result
+        
+    def _calculate_social_score(self, twitter_data: Dict[str, Any], token_address: str = None) -> int:
         """
         Calculate a social score based on Twitter metrics.
         
         Args:
             twitter_data: Dictionary with Twitter metrics
+            token_address: Optional token address to analyze trends
             
         Returns:
             Social score (0-100)

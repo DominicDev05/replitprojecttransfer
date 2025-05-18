@@ -20690,5 +20690,40 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "passed"
+  },
+  "DtseT8DBUusEQqbbLz3RVmDjsmTTQB3b4M7KUi3RhduR": {
+    "address": "DtseT8DBUusEQqbbLz3RVmDjsmTTQB3b4M7KUi3RhduR",
+    "name": "Solana World's Fair",
+    "symbol": "Fair",
+    "price": 6.021e-05,
+    "liquidity": 20210.12,
+    "volume_24h": 3474.51,
+    "market_cap": 150533.0,
+    "_parsed_volume_5m": 3474.51,
+    "age_hours": 0.02389479722764757,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747609786,
+    "last_updated": 1747609791,
+    "processing_history": [
+      {
+        "timestamp": 1747609786,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747609788,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747609791,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
   }
 }
