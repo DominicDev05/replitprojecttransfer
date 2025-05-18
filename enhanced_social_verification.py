@@ -353,13 +353,23 @@ class EnhancedSocialVerifier:
                     logger.error("No aiohttp session available")
                     return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
                 
+                # Initialize variables
+                tweets = []
+                total_mentions = 0
+                unique_accounts = 0
+                total_likes = 0
+                total_retweets = 0
+                total_replies = 0
+                
                 # Add retry logic
                 max_retries = 2
                 retry_count = 0
+                success = False
                 
-                while retry_count <= max_retries:
+                while retry_count <= max_retries and not success:
                     try:
-                        async with self.session.get(url, headers=headers, params=params, ssl=True, timeout=15) as response:
+                        timeout = aiohttp.ClientTimeout(total=15)
+                        async with self.session.get(url, headers=headers, params=params, ssl=True, timeout=timeout) as response:
                             status = response.status
                             
                             # Handle specific error codes
@@ -370,33 +380,48 @@ class EnhancedSocialVerifier:
                                 
                                 # Extract metrics
                                 tweets = data.get("data", [])
-                    total_mentions = len(tweets)
-                    
-                    # Count unique accounts
-                    unique_accounts = len(set(tweet.get("author_id", "") for tweet in tweets))
-                    
-                    # Calculate engagement metrics
-                    total_likes = sum(tweet.get("public_metrics", {}).get("like_count", 0) for tweet in tweets)
-                    total_retweets = sum(tweet.get("public_metrics", {}).get("retweet_count", 0) for tweet in tweets)
-                    total_replies = sum(tweet.get("public_metrics", {}).get("reply_count", 0) for tweet in tweets)
-                    
-                    # Calculate engagement rate (likes + retweets + replies) / total mentions
-                    engagement_sum = total_likes + total_retweets + total_replies
-                    engagement_rate = (engagement_sum / total_mentions) * 100 if total_mentions > 0 else 0
-                    
-                    # Analyze sentiment (simplified version)
-                    positive_count = 0
-                    negative_count = 0
-                    neutral_count = 0
-                    
-                    for tweet in tweets:
-                        text = tweet.get("text", "").lower()
-                        if any(word in text for word in ["moon", "gem", "pump", "bullish", "buy", "good", "great"]):
-                            positive_count += 1
-                        elif any(word in text for word in ["dump", "scam", "rug", "bearish", "sell", "bad", "avoid"]):
-                            negative_count += 1
-                        else:
-                            neutral_count += 1
+                                
+                                # Count metrics
+                                total_mentions = len(tweets)
+                                unique_accounts = len(set(tweet.get("author_id", "") for tweet in tweets))
+                                
+                                # Calculate engagement metrics
+                                total_likes = sum(tweet.get("public_metrics", {}).get("like_count", 0) for tweet in tweets)
+                                total_retweets = sum(tweet.get("public_metrics", {}).get("retweet_count", 0) for tweet in tweets)
+                                total_replies = sum(tweet.get("public_metrics", {}).get("reply_count", 0) for tweet in tweets)
+                                
+                                success = True
+                            else:
+                                # Error handling
+                                logger.warning(f"TweetScout API returned status {status} on attempt {retry_count+1}/{max_retries+1}")
+                                retry_count += 1
+                                await asyncio.sleep(1 * (retry_count + 1))  # Increasing backoff
+                    except Exception as e:
+                        logger.error(f"Error calling TweetScout API on attempt {retry_count+1}/{max_retries+1}: {str(e)}")
+                        retry_count += 1
+                        await asyncio.sleep(1 * (retry_count + 1))
+                
+                if not success:
+                    logger.warning(f"Failed to get data from TweetScout API after {max_retries+1} attempts, using simulation")
+                    return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
+                
+                # Calculate engagement rate (likes + retweets + replies) / total mentions
+                engagement_sum = total_likes + total_retweets + total_replies
+                engagement_rate = (engagement_sum / total_mentions) * 100 if total_mentions > 0 else 0
+                
+                # Analyze sentiment (simplified version)
+                positive_count = 0
+                negative_count = 0
+                neutral_count = 0
+                
+                for tweet in tweets:
+                    text = tweet.get("text", "").lower()
+                    if any(word in text for word in ["moon", "gem", "pump", "bullish", "buy", "good", "great"]):
+                        positive_count += 1
+                    elif any(word in text for word in ["dump", "scam", "rug", "bearish", "sell", "bad", "avoid"]):
+                        negative_count += 1
+                    else:
+                        neutral_count += 1
                     
                     # Determine overall sentiment
                     if total_mentions > 0:
