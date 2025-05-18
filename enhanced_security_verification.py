@@ -3,11 +3,11 @@
 Enhanced Security Verification Module
 
 This module provides comprehensive security verification for tokens,
-using multiple security services including GoPlus API for honeypot detection
+using multiple security services including Solana Tracker's Rugcheck API for honeypot detection
 and contract vulnerability scanning.
 
 Key features:
-1. GoPlus security API integration for comprehensive analysis
+1. Solana Tracker's Rugcheck API integration for comprehensive analysis
 2. Multi-layered verification approach
 3. Fallback verification mechanisms
 4. Caching for efficient processing
@@ -28,6 +28,7 @@ import hmac
 import hashlib
 from datetime import datetime
 from typing import Dict, List, Any, Set, Optional, Tuple
+from solana_tracker_client import SolanaTrackerClient
 
 # Configure logging
 logging.basicConfig(
@@ -40,8 +41,8 @@ logger = logging.getLogger("enhanced_security_verification")
 DATA_DIR = "data"
 CACHE_FILE = os.path.join(DATA_DIR, "security_cache.json")
 SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
-GOPLUS_API_KEY = os.environ.get("GOPLUS_API_KEY", "")
-GOPLUS_API_SECRET = os.environ.get("GOPLUS_API_SECRET", "")
+SOLANA_TRACKER_API_KEY = os.environ.get("SOLANA_TRACKER_API_KEY", "a0b3072d-1479-4b79-a501-ec581d867cf8")
+MAX_RISK_SCORE = 70.0  # Maximum acceptable risk score (0-100)
 
 # Ensure data directory exists
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -62,6 +63,9 @@ class EnhancedSecurityVerifier:
         self.session = None
         self.rate_limiter = asyncio.Semaphore(5)  # Limit to 5 concurrent requests
         
+        # Initialize Solana Tracker client
+        self.solana_tracker_client = SolanaTrackerClient()
+        
         # Cache settings
         self.cache = {}
         self.cache_ttl = 86400  # 24 hours for security info (slower to change)
@@ -74,7 +78,7 @@ class EnhancedSecurityVerifier:
         self.failure_threshold = 5
         self.failure_count = 0
         
-        logger.info("Enhanced security verifier initialized")
+        logger.info("Enhanced security verifier initialized with Solana Tracker integration")
     
     async def ensure_session(self):
         """Ensure we have an active session"""
@@ -89,6 +93,9 @@ class EnhancedSecurityVerifier:
         if self.session and not self.session.closed:
             await self.session.close()
             logger.info("Closed aiohttp session")
+            
+        # Close Solana Tracker client
+        await self.solana_tracker_client.close()
     
     def load_cache(self):
         """Load cache from file"""
@@ -198,6 +205,12 @@ class EnhancedSecurityVerifier:
             return cached_result
         
         try:
+            # Try with Solana Tracker's Rugcheck API first
+            solana_tracker_result = await self._verify_with_solana_tracker(token_address, token)
+            if solana_tracker_result:
+                # Cache the result
+                self._add_to_cache(cache_key, solana_tracker_result)
+                return solana_tracker_result
             logger.info(f"Verifying security for {token_symbol} ({token_address})")
             
             # Try GoPlus security verification first
@@ -256,6 +269,59 @@ class EnhancedSecurityVerifier:
             logger.error(traceback.format_exc())
             return {"passed": False, "reason": f"Verification error: {str(e)}"}
     
+    async def _verify_with_solana_tracker(self, token_address: str, token: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Verify token security using Solana Tracker's Rugcheck API.
+        
+        Args:
+            token_address: Token contract address
+            token: Token data dictionary
+            
+        Returns:
+            Security verification result dictionary or None on failure
+        """
+        token_symbol = token.get("symbol", "Unknown")
+        
+        try:
+            # Ensure Solana Tracker client has an active session
+            await self.solana_tracker_client.ensure_session()
+            
+            # Verify token safety using Solana Tracker
+            is_safe, details = await self.solana_tracker_client.verify_token_safety(
+                token_address,
+                max_risk_score=70.0  # Configure risk threshold
+            )
+            
+            if details and "security_info" in details:
+                security_info = details["security_info"]
+                risk_score = security_info.get("risk_score", 100)
+                
+                logger.info(f"Solana Tracker security verification for {token_symbol}: "
+                           f"Risk score: {risk_score}, Safe: {is_safe}")
+                
+                # Add additional context to the result
+                result = {
+                    "passed": is_safe,
+                    "security_info": {
+                        "provider": "solana_tracker",
+                        "risk_score": risk_score,
+                        "details": security_info,
+                        "verified_at": datetime.now().isoformat(),
+                    }
+                }
+                
+                if not is_safe:
+                    result["reason"] = f"Failed Solana Tracker security check (risk score: {risk_score})"
+                
+                return result
+            else:
+                logger.warning(f"Incomplete security data from Solana Tracker for {token_symbol}")
+                return None
+                
+        except Exception as e:
+            logger.error(f"Error verifying {token_symbol} with Solana Tracker: {str(e)}")
+            return None
+            
     async def _verify_with_goplus(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
         Verify token security using GoPlus API.
