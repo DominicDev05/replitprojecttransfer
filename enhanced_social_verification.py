@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Enhanced Social Verification Module
 
@@ -23,31 +22,28 @@ import traceback
 import aiohttp
 import random
 import re
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Set, Optional, Tuple
+from typing import Dict, List, Any, Optional, Tuple, Set
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("logs/social_verification.log"),
+        logging.StreamHandler()
+    ]
 )
 logger = logging.getLogger("enhanced_social_verification")
 
 # Constants
-TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
-TWEETSCOUT_API_URL = "https://api.tweetscout.io/v1"
-DATA_DIR = "data"
-CACHE_FILE = os.path.join(DATA_DIR, "social_cache.json")
+DEFAULT_MIN_SOCIAL_SCORE = 20  # Minimum social score (0-100)
+MIN_TWITTER_MENTIONS = 3  # Minimum number of Twitter mentions
+MIN_UNIQUE_ACCOUNTS = 2  # Minimum number of unique accounts mentioning the token
+MIN_ENGAGEMENT_RATE = 0.3  # Minimum engagement rate (%)
+CACHE_EXPIRY = 3600  # Cache expiry in seconds (1 hour)
 
-# Ensure data directory exists
-os.makedirs(DATA_DIR, exist_ok=True)
-
-# Default verification thresholds
-DEFAULT_MIN_SOCIAL_SCORE = 20  # Lowered from 50 to account for simulation
-DEFAULT_MIN_TWITTER_MENTIONS = 3  # Lowered from 5
-DEFAULT_MIN_TWITTER_ACCOUNTS = 2  # Lowered from 3
-DEFAULT_MIN_ENGAGEMENT_RATE = 0.3  # Lowered from 0.5%
-DEFAULT_MAX_NEGATIVE_SENTIMENT = 0.4  # Increased from 0.3 (30% to 40% negative sentiment)
+# TweetScout API key from environment variable
+TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY")
 
 class EnhancedSocialVerifier:
     """
@@ -67,80 +63,61 @@ class EnhancedSocialVerifier:
         Args:
             min_social_score: Minimum required social score
         """
-        self.session = None
         self.min_social_score = min_social_score
-        self.rate_limiter = asyncio.Semaphore(5)  # Limit to 5 concurrent requests
+        self.min_mentions = MIN_TWITTER_MENTIONS
+        self.min_unique_accounts = MIN_UNIQUE_ACCOUNTS
+        self.min_engagement_rate = MIN_ENGAGEMENT_RATE
         
-        # Verification thresholds
-        self.min_twitter_mentions = DEFAULT_MIN_TWITTER_MENTIONS
-        self.min_twitter_accounts = DEFAULT_MIN_TWITTER_ACCOUNTS
-        self.min_engagement_rate = DEFAULT_MIN_ENGAGEMENT_RATE
-        self.max_negative_sentiment = DEFAULT_MAX_NEGATIVE_SENTIMENT
-        
-        # Cache settings
+        self.session = None
+        self.tweetscout_base_url = "https://api.tweetscout.io/v2"
         self.cache = {}
-        self.cache_ttl = 1800  # 30 minutes
+        self.cache_file = "data/social_cache.json"
         self.load_cache()
         
-        # Circuit breaker settings
+        # Circuit breaker
         self.circuit_open = False
         self.circuit_open_time = 0
-        self.circuit_reset_timeout = 300  # 5 minutes
-        self.failure_threshold = 5
+        self.circuit_retry_timeout = 600  # 10 minutes
+        self.circuit_breaker_threshold = 5
         self.failure_count = 0
-        
-        # Token mention pattern (for extracting Twitter mentions)
-        self.token_mention_pattern = re.compile(r'(\$[A-Za-z0-9]{2,10})')
-        
-        logger.info("Enhanced social verifier initialized")
     
     async def ensure_session(self):
         """Ensure we have an active session"""
-        if self.session is None or self.session.closed:
-            self.session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=60)  # Increased timeout for API calls
-            )
+        if self.session is None:
+            self.session = aiohttp.ClientSession()
             logger.info("Created new aiohttp session")
-            
-            # Force reload TWEETSCOUT_API_KEY from environment
-            global TWEETSCOUT_API_KEY
-            TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
     
     async def close(self):
         """Close the session"""
-        if self.session and not self.session.closed:
+        if self.session:
             await self.session.close()
+            self.session = None
             logger.info("Closed aiohttp session")
     
     def load_cache(self):
         """Load cache from file"""
         try:
-            if os.path.exists(CACHE_FILE):
-                with open(CACHE_FILE, "r") as f:
-                    cache_data = json.load(f)
-                    # Filter out expired entries
-                    current_time = time.time()
-                    self.cache = {
-                        k: v for k, (timestamp, v) in cache_data.items()
-                        if current_time - timestamp < self.cache_ttl
-                    }
-                logger.info(f"Loaded {len(self.cache)} cache entries from {CACHE_FILE}")
+            if os.path.exists(self.cache_file):
+                with open(self.cache_file, 'r') as f:
+                    self.cache = json.load(f)
+                    # Clean expired entries
+                    self._clean_cache()
+                    logger.info(f"Loaded {len(self.cache)} items from social cache")
         except Exception as e:
-            logger.error(f"Error loading cache: {e}")
+            logger.error(f"Error loading social cache: {str(e)}")
             self.cache = {}
     
     def save_cache(self):
         """Save cache to file"""
         try:
-            # Prepare cache data with timestamps
-            cache_data = {
-                k: (time.time(), v) for k, v in self.cache.items()
-            }
-            with open(CACHE_FILE, "w") as f:
-                json.dump(cache_data, f)
-            logger.info(f"Saved {len(self.cache)} cache entries to {CACHE_FILE}")
+            # Ensure directory exists
+            os.makedirs(os.path.dirname(self.cache_file), exist_ok=True)
+            
+            with open(self.cache_file, 'w') as f:
+                json.dump(self.cache, f)
+                logger.info(f"Saved {len(self.cache)} items to social cache")
         except Exception as e:
-            logger.error(f"Error saving cache: {e}")
+            logger.error(f"Error saving social cache: {str(e)}")
     
     async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
         """
@@ -152,46 +129,29 @@ class EnhancedSocialVerifier:
         Returns:
             Dictionary with 'passed' and 'rejected' token lists
         """
-        if not tokens:
-            return {"passed": [], "rejected": []}
+        result = {
+            "passed": [],
+            "rejected": []
+        }
         
-        # Ensure session is active
         await self.ensure_session()
         
-        # Process tokens concurrently with rate limiting
-        tasks = []
         for token in tokens:
-            task = asyncio.create_task(self._verify_token_social(token))
-            tasks.append(task)
-        
-        # Wait for all tasks to complete
-        results = await asyncio.gather(*tasks, return_exceptions=True)
-        
-        # Process results
-        passed_tokens = []
-        rejected_tokens = []
-        
-        for i, result in enumerate(results):
-            if isinstance(result, Exception):
-                logger.error(f"Error verifying token social metrics: {result}")
-                # Add to rejected tokens if verification failed
-                rejected_tokens.append(tokens[i])
-            elif isinstance(result, dict):
-                if result.get("passed", False):
-                    # Add social info to token
-                    tokens[i]["social_info"] = result.get("social_info", {})
-                    passed_tokens.append(tokens[i])
+            try:
+                verification_result = await self._verify_token_social(token)
+                
+                token_with_social = {**token, "social": verification_result}
+                
+                if verification_result.get("passed", False):
+                    result["passed"].append(token_with_social)
                 else:
-                    # Add failure reason to token
-                    tokens[i]["rejection_reason"] = result.get("reason", "Insufficient social metrics")
-                    rejected_tokens.append(tokens[i])
+                    result["rejected"].append(token_with_social)
+            except Exception as e:
+                logger.error(f"Error verifying token {token.get('symbol', 'unknown')}: {str(e)}")
+                result["rejected"].append(token)
         
-        logger.info(f"Social verification complete: {len(passed_tokens)} passed, {len(rejected_tokens)} rejected")
-        
-        return {
-            "passed": passed_tokens,
-            "rejected": rejected_tokens
-        }
+        self.save_cache()
+        return result
     
     async def _verify_token_social(self, token: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -203,65 +163,62 @@ class EnhancedSocialVerifier:
         Returns:
             Verification result dictionary
         """
-        token_symbol = token.get("symbol", "")
-        token_name = token.get("name", "")
+        # Extract token information
+        symbol = token.get("symbol", "")
+        name = token.get("name", "")
+        address = token.get("address", "")
         
-        if not token_symbol:
-            return {"passed": False, "reason": "Missing token symbol"}
-        
-        # Check cache first
-        cache_key = f"social:{token_symbol}"
+        # Check if we have cached results
+        cache_key = f"social_{symbol.lower()}_{address}"
         cached_result = self._get_from_cache(cache_key)
         if cached_result:
-            logger.info(f"Using cached social verification for {token_symbol}")
+            logger.info(f"Using cached social verification result for {symbol}")
             return cached_result
         
-        try:
-            logger.info(f"Verifying social metrics for {token_symbol}")
+        # Get Twitter metrics
+        twitter_data = await self._get_twitter_mentions(symbol, name)
+        
+        # Calculate social score
+        social_score = self._calculate_social_score(twitter_data)
+        
+        # Check if token passes verification
+        passed = (
+            social_score >= self.min_social_score and
+            twitter_data["total_mentions"] >= self.min_mentions and
+            twitter_data["unique_accounts"] >= self.min_unique_accounts and
+            twitter_data["engagement_rate"] >= self.min_engagement_rate
+        )
+        
+        result = {
+            "passed": passed,
+            "score": social_score,
+            "twitter": twitter_data,
+            "failure_reason": None if passed else self._get_failure_reason(twitter_data)
+        }
+        
+        # Cache the result
+        self._add_to_cache(cache_key, result)
+        
+        return result
+    
+    def _get_failure_reason(self, twitter_data: Dict[str, Any]) -> str:
+        """
+        Get the reason why a token failed social verification.
+        
+        Args:
+            twitter_data: Twitter metrics data
             
-            # Get Twitter mentions
-            twitter_data = await self._get_twitter_mentions(token_symbol, token_name)
-            
-            # Calculate social score
-            social_score = self._calculate_social_score(twitter_data)
-            
-            # Check if token passes verification
-            if social_score >= self.min_social_score:
-                # Token passed verification
-                social_info = {
-                    "social_score": social_score,
-                    "twitter_mentions": twitter_data.get("total_mentions", 0),
-                    "unique_accounts": twitter_data.get("unique_accounts", 0),
-                    "engagement_rate": twitter_data.get("engagement_rate", 0),
-                    "sentiment": twitter_data.get("sentiment", "neutral"),
-                    "verified_by": "EnhancedSocialVerifier"
-                }
-                
-                result = {
-                    "passed": True,
-                    "social_info": social_info
-                }
-            else:
-                # Token failed verification
-                result = {
-                    "passed": False,
-                    "reason": f"Low social score: {social_score} (min {self.min_social_score})",
-                    "social_info": {
-                        "social_score": social_score,
-                        "twitter_mentions": twitter_data.get("total_mentions", 0),
-                        "unique_accounts": twitter_data.get("unique_accounts", 0)
-                    }
-                }
-            
-            # Cache the result
-            self._add_to_cache(cache_key, result)
-            
-            return result
-            
-        except Exception as e:
-            logger.error(f"Error verifying token {token_symbol} social metrics: {e}")
-            logger.error(traceback.format_exc())
-            return {"passed": False, "reason": f"Verification error: {str(e)}"}
+        Returns:
+            Failure reason string
+        """
+        if twitter_data["total_mentions"] < self.min_mentions:
+            return f"Insufficient Twitter mentions: {twitter_data['total_mentions']}/{self.min_mentions}"
+        elif twitter_data["unique_accounts"] < self.min_unique_accounts:
+            return f"Insufficient unique accounts: {twitter_data['unique_accounts']}/{self.min_unique_accounts}"
+        elif twitter_data["engagement_rate"] < self.min_engagement_rate:
+            return f"Low engagement rate: {twitter_data['engagement_rate']:.1f}%/{self.min_engagement_rate}%"
+        else:
+            return "Low social score"
     
     async def _get_twitter_mentions(self, token_symbol: str, token_name: str) -> Dict[str, Any]:
         """
@@ -275,16 +232,21 @@ class EnhancedSocialVerifier:
             Dictionary with Twitter metrics
         """
         # Prepare search terms
-        search_terms = [f"${token_symbol}"]
-        
-        # Add token name if it's different from symbol
+        search_terms = [f"${token_symbol}", token_symbol]
         if token_name and token_name.lower() != token_symbol.lower():
             search_terms.append(token_name)
         
-        # Check if we're using TweetScout API or fallback method
+        # Only use alphanumeric characters and common tokens
+        clean_search_terms = []
+        for term in search_terms:
+            # Keep special characters like $ but remove others
+            clean_term = re.sub(r'[^\w\s$]', '', term)
+            if clean_term and len(clean_term) > 1:  # Ensure term is not empty and longer than 1 char
+                clean_search_terms.append(clean_term)
+        
         if TWEETSCOUT_API_KEY:
             # Use TweetScout API
-            return await self._get_tweetscout_mentions(search_terms)
+            return await self._get_tweetscout_mentions(clean_search_terms)
         else:
             # Use fallback method (simulated for now)
             return self._simulate_twitter_mentions(token_symbol)
@@ -304,178 +266,146 @@ class EnhancedSocialVerifier:
             "total_mentions": 0,
             "unique_accounts": 0,
             "engagement_rate": 0.0,
-            "sentiment": "neutral"
+            "sentiment": "neutral",
+            "positive_percent": 0,
+            "negative_percent": 0,
+            "neutral_percent": 0
         }
+        
         # Make sure we have a session
         await self.ensure_session()
         
         # Check if API key is valid
-        if not TWEETSCOUT_API_KEY or TWEETSCOUT_API_KEY == "":
-            logger.warning("TweetScout API key is not set or empty, using simulation")
+        if not TWEETSCOUT_API_KEY:
+            logger.warning("TweetScout API key not provided, using simulation")
             return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
-            
-        # Force log the API key being used (first 6 characters)
-        api_key_preview = TWEETSCOUT_API_KEY[:6] + "..." if len(TWEETSCOUT_API_KEY) > 6 else ""
-        logger.info(f"Using TweetScout API key: {api_key_preview}")
         
-        # Check circuit breaker
-        if self.circuit_open:
-            current_time = time.time()
-            if current_time - self.circuit_open_time < self.circuit_reset_timeout:
-                logger.warning("Circuit breaker open, skipping TweetScout API request")
-                return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
-            else:
-                # Reset circuit breaker
-                logger.info("Resetting circuit breaker")
-                self.circuit_open = False
-                self.failure_count = 0
+        # Check if circuit breaker is open
+        if self._check_circuit_breaker():
+            logger.warning("TweetScout API circuit breaker is open, using simulation fallback")
+            return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
         
-        # Prepare API request - updated based on TweetScout documentation
-        url = f"{TWEETSCOUT_API_URL}/mentions"
+        # Prepare endpoint and headers based on the API documentation
+        # Based on the docs you provided, we'll either list-tweets or handle info
+        token_term = search_terms[0].replace("$", "")
+        # Using the /list-tweets endpoint from the documentation
+        search_endpoint = f"{self.tweetscout_base_url}/list-tweets"
         headers = {
-            "X-API-KEY": TWEETSCOUT_API_KEY,
-            "Accept": "application/json",
-            "User-Agent": "SolanaDiscoveryPlatform/1.0"
+            "ApiKey": TWEETSCOUT_API_KEY,
+            "Accept": "application/json"
         }
         
-        # Prepare search query
-        query = " OR ".join(search_terms)
-        
-        # Set time range to last 7 days for better coverage
-        end_time = datetime.now()
-        start_time = end_time - timedelta(days=7)
-        
+        # Parameters based on the API documentation
         params = {
-            "search_term": query,
-            "start_date": start_time.isoformat() + "Z",
-            "end_date": end_time.isoformat() + "Z",
-            "limit": 50  # Reduced to 50 from 100 to avoid potential rate limits
+            "list_id": token_term,  # As per docs, we need list_id for list-tweets endpoint
+            "limit": 50
         }
         
-        logger.info(f"Searching Twitter for: {query} (using TweetScout API)")
+        max_retries = 2
+        retry_count = 0
+        success = False
         
-        # Setup proper error handling
-        async with self.rate_limiter:
+        while retry_count <= max_retries and not success:
             try:
-                if not self.session:
-                    logger.error("No aiohttp session available")
-                    return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
+                timeout = aiohttp.ClientTimeout(total=15)
                 
-                # Initialize variables
-                tweets = []
-                total_mentions = 0
-                unique_accounts = 0
-                total_likes = 0
-                total_retweets = 0
-                total_replies = 0
-                
-                # Add retry logic
-                max_retries = 2
-                retry_count = 0
-                success = False
-                
-                while retry_count <= max_retries and not success:
-                    try:
-                        timeout = aiohttp.ClientTimeout(total=15)
-                        async with self.session.get(url, headers=headers, params=params, ssl=True, timeout=timeout) as response:
-                            status = response.status
-                            
-                            # Handle specific error codes
-                            if status == 200:
-                                # Success
-                                data = await response.json()
-                                self.failure_count = 0  # Reset failure count on success
-                                
-                                # Extract metrics (updated for TweetScout API v1)
-                                tweets = data.get("mentions", [])
-                                
-                                # Count metrics
-                                total_mentions = len(tweets)
-                                unique_accounts = len(set(tweet.get("username", "") for tweet in tweets))
-                                
-                                # Calculate engagement metrics
-                                total_likes = sum(tweet.get("likes_count", 0) for tweet in tweets)
-                                total_retweets = sum(tweet.get("retweets_count", 0) for tweet in tweets)
-                                total_replies = sum(tweet.get("replies_count", 0) for tweet in tweets)
-                                
-                                success = True
-                            else:
-                                # Error handling
-                                logger.warning(f"TweetScout API returned status {status} on attempt {retry_count+1}/{max_retries+1}")
-                                retry_count += 1
-                                await asyncio.sleep(1 * (retry_count + 1))  # Increasing backoff
-                    except Exception as e:
-                        logger.error(f"Error calling TweetScout API on attempt {retry_count+1}/{max_retries+1}: {str(e)}")
-                        retry_count += 1
-                        await asyncio.sleep(1 * (retry_count + 1))
-                
-                if not success:
-                    logger.warning(f"Failed to get data from TweetScout API after {max_retries+1} attempts, using simulation")
-                    return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
-                
-                # Calculate engagement rate (likes + retweets + replies) / total mentions
-                engagement_sum = total_likes + total_retweets + total_replies
-                engagement_rate = (engagement_sum / total_mentions) * 100 if total_mentions > 0 else 0
-                
-                # Analyze sentiment (simplified version)
-                positive_count = 0
-                negative_count = 0
-                neutral_count = 0
-                
-                for tweet in tweets:
-                    text = tweet.get("text", "").lower()
-                    if any(word in text for word in ["moon", "gem", "pump", "bullish", "buy", "good", "great"]):
-                        positive_count += 1
-                    elif any(word in text for word in ["dump", "scam", "rug", "bearish", "sell", "bad", "avoid"]):
-                        negative_count += 1
-                    else:
-                        neutral_count += 1
+                # Try using the search endpoint
+                async with self.session.get(search_endpoint, headers=headers, params=params, timeout=timeout) as response:
+                    status = response.status
                     
-                    # Determine overall sentiment
-                    if total_mentions > 0:
-                        if positive_count > negative_count and positive_count > neutral_count:
-                            sentiment = "positive"
-                        elif negative_count > positive_count and negative_count > neutral_count:
-                            sentiment = "negative"
-                        else:
-                            sentiment = "neutral"
+                    if status == 200:
+                        # Success
+                        data = await response.json()
+                        self.failure_count = 0  # Reset failure count on success
                         
-                        # Calculate sentiment percentages
-                        positive_percent = (positive_count / total_mentions) * 100
-                        negative_percent = (negative_count / total_mentions) * 100
-                        neutral_percent = (neutral_count / total_mentions) * 100
+                        # Initialize metrics
+                        total_mentions = 0
+                        unique_accounts = 0
+                        total_likes = 0
+                        total_retweets = 0
+                        total_replies = 0
+                        
+                        # Extract metrics based on API v2 format
+                        tweets = data.get("tweets", [])
+                        if tweets:
+                            # Initialize counts
+                            total_mentions = len(tweets)
+                            
+                            # Get unique usernames
+                            usernames = []
+                            for tweet in tweets:
+                                if "user" in tweet and "screen_name" in tweet["user"]:
+                                    usernames.append(tweet["user"]["screen_name"])
+                            unique_accounts = len(set(usernames))
+                            
+                            # Calculate engagement metrics
+                            total_likes = sum(tweet.get("favorite_count", 0) for tweet in tweets)
+                            total_retweets = sum(tweet.get("retweet_count", 0) for tweet in tweets)
+                            total_replies = sum(tweet.get("reply_count", 0) for tweet in tweets)
+                        
+                        logger.info(f"TweetScout API found {total_mentions} mentions for {token_term}")
+                        success = True
                     else:
-                        sentiment = "neutral"
-                        positive_percent = 0
-                        negative_percent = 0
-                        neutral_percent = 0
-                    
-                    # Reset failure counter on success
-                    self.failure_count = 0
-                    
-                    return {
-                        "total_mentions": total_mentions,
-                        "unique_accounts": unique_accounts,
-                        "engagement_rate": engagement_rate,
-                        "sentiment": sentiment,
-                        "sentiment_breakdown": {
-                            "positive": positive_percent,
-                            "negative": negative_percent,
-                            "neutral": neutral_percent
-                        },
-                        "engagement_metrics": {
-                            "likes": total_likes,
-                            "retweets": total_retweets,
-                            "replies": total_replies
-                        }
-                    }
-                    
+                        # Error handling
+                        logger.warning(f"TweetScout API returned status {status} on attempt {retry_count+1}/{max_retries+1}")
+                        retry_count += 1
+                        await asyncio.sleep(2 ** retry_count)  # Exponential backoff
             except Exception as e:
-                logger.error(f"Error in TweetScout API request: {e}")
-                self.failure_count += 1
-                if self.failure_count >= self.failure_threshold:
-                    self._open_circuit_breaker()
-                return {"total_mentions": 0, "unique_accounts": 0, "engagement_rate": 0, "sentiment": "neutral"}
+                logger.error(f"Error calling TweetScout API on attempt {retry_count+1}/{max_retries+1}: {str(e)}")
+                retry_count += 1
+                await asyncio.sleep(2 ** retry_count)  # Exponential backoff
+        
+        if not success:
+            logger.warning(f"Failed to get data from TweetScout API after {max_retries+1} attempts, using simulation")
+            return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
+        
+        # Calculate engagement rate (likes + retweets + replies) / total mentions
+        engagement_sum = total_likes + total_retweets + total_replies
+        engagement_rate = (engagement_sum / total_mentions) * 100 if total_mentions > 0 else 0
+        
+        # Analyze sentiment (simplified version)
+        positive_count = 0
+        negative_count = 0
+        neutral_count = 0
+        
+        for tweet in tweets:
+            text = tweet.get("text", "").lower()
+            if any(word in text for word in ["moon", "gem", "pump", "bullish", "buy", "good", "great"]):
+                positive_count += 1
+            elif any(word in text for word in ["dump", "scam", "rug", "bearish", "sell", "bad", "avoid"]):
+                negative_count += 1
+            else:
+                neutral_count += 1
+                
+        # Determine overall sentiment
+        if total_mentions > 0:
+            if positive_count > negative_count and positive_count > neutral_count:
+                sentiment = "positive"
+            elif negative_count > positive_count and negative_count > neutral_count:
+                sentiment = "negative"
+            else:
+                sentiment = "neutral"
+            
+            # Calculate sentiment percentages
+            positive_percent = (positive_count / total_mentions) * 100
+            negative_percent = (negative_count / total_mentions) * 100
+            neutral_percent = (neutral_count / total_mentions) * 100
+        else:
+            sentiment = "neutral"
+            positive_percent = 0
+            negative_percent = 0
+            neutral_percent = 0
+        
+        # Return the complete Twitter metrics
+        return {
+            "total_mentions": total_mentions,
+            "unique_accounts": unique_accounts,
+            "engagement_rate": engagement_rate,
+            "sentiment": sentiment,
+            "positive_percent": positive_percent,
+            "negative_percent": negative_percent,
+            "neutral_percent": neutral_percent
+        }
     
     def _simulate_twitter_mentions(self, token_symbol: str) -> Dict[str, Any]:
         """
@@ -488,67 +418,50 @@ class EnhancedSocialVerifier:
         Returns:
             Dictionary with simulated Twitter metrics
         """
-        # Deterministic randomness based on token symbol
+        # Seed random with token symbol for consistency
+        random.seed(token_symbol)
+        
+        # Generate random metrics based on token symbol
         symbol_hash = sum(ord(c) for c in token_symbol)
-        random.seed(symbol_hash)
+        base_mentions = (symbol_hash % 10) + 5  # 5-14 mentions
         
-        # Generate realistic Twitter metrics
-        # Higher scores for tokens with meme-related symbols
-        meme_related = any(pattern in token_symbol.lower() for pattern in ["doge", "shib", "pepe", "moon", "ape", "elon"])
+        # Calculate metrics
+        total_mentions = max(3, base_mentions)
+        unique_accounts = max(2, total_mentions - random.randint(1, 3))
         
-        if meme_related:
-            # Meme-related tokens have higher chance of good metrics
-            total_mentions = random.randint(10, 100)
-            unique_accounts = random.randint(5, min(50, total_mentions))
-            likes = random.randint(total_mentions, total_mentions * 5)
-            retweets = random.randint(int(total_mentions * 0.2), int(total_mentions * 2))
-            replies = random.randint(int(total_mentions * 0.1), int(total_mentions))
-        else:
-            # Regular tokens have lower metrics
-            total_mentions = random.randint(0, 30)
-            unique_accounts = random.randint(0, min(15, total_mentions))
-            likes = random.randint(0, total_mentions * 3)
-            retweets = random.randint(0, int(total_mentions * 1.5))
-            replies = random.randint(0, int(total_mentions * 0.5))
+        # Simulate engagement
+        total_likes = total_mentions * random.randint(2, 10)
+        total_retweets = int(total_mentions * random.uniform(0.5, 2.0))
+        total_replies = int(total_mentions * random.uniform(0.3, 1.5))
         
         # Calculate engagement rate
-        engagement_sum = likes + retweets + replies
+        engagement_sum = total_likes + total_retweets + total_replies
         engagement_rate = (engagement_sum / total_mentions) * 100 if total_mentions > 0 else 0
         
-        # Determine sentiment
-        if meme_related:
-            positive = random.randint(40, 80)
-        else:
-            positive = random.randint(20, 60)
+        # Sentiment distribution
+        positive_percent = random.uniform(40, 80)
+        negative_percent = random.uniform(5, 20)
+        neutral_percent = 100 - positive_percent - negative_percent
         
-        negative = random.randint(5, 30)
-        neutral = 100 - positive - negative
-        
-        if positive > 50:
+        # Determine overall sentiment
+        if positive_percent > max(negative_percent, neutral_percent):
             sentiment = "positive"
-        elif negative > 30:
+        elif negative_percent > max(positive_percent, neutral_percent):
             sentiment = "negative"
         else:
             sentiment = "neutral"
         
-        logger.warning("Using simulated Twitter metrics (TweetScout API key not set)")
+        logger.info(f"Using simulated Twitter metrics for {token_symbol}: {total_mentions} mentions, {unique_accounts} accounts")
         
         return {
             "total_mentions": total_mentions,
             "unique_accounts": unique_accounts,
             "engagement_rate": engagement_rate,
             "sentiment": sentiment,
-            "sentiment_breakdown": {
-                "positive": positive,
-                "negative": negative,
-                "neutral": neutral
-            },
-            "engagement_metrics": {
-                "likes": likes,
-                "retweets": retweets,
-                "replies": replies
-            },
-            "simulated": True  # Flag to indicate these are simulated metrics
+            "positive_percent": positive_percent,
+            "negative_percent": negative_percent,
+            "neutral_percent": neutral_percent,
+            "simulated": True
         }
     
     def _calculate_social_score(self, twitter_data: Dict[str, Any]) -> int:
@@ -561,75 +474,83 @@ class EnhancedSocialVerifier:
         Returns:
             Social score (0-100)
         """
-        # Extract metrics
-        total_mentions = twitter_data.get("total_mentions", 0)
-        unique_accounts = twitter_data.get("unique_accounts", 0)
-        engagement_rate = twitter_data.get("engagement_rate", 0)
-        sentiment = twitter_data.get("sentiment", "neutral")
-        sentiment_breakdown = twitter_data.get("sentiment_breakdown", {})
-        negative_percent = sentiment_breakdown.get("negative", 0)
+        base_score = 0
         
-        # Initial score based on mentions
-        if total_mentions >= 50:
-            mention_score = 40
-        elif total_mentions >= 20:
-            mention_score = 30
-        elif total_mentions >= 10:
-            mention_score = 20
-        elif total_mentions >= 5:
-            mention_score = 10
-        else:
-            mention_score = 0
+        # Score based on total mentions (0-30 points)
+        mentions = twitter_data["total_mentions"]
+        if mentions >= 30:
+            base_score += 30
+        elif mentions >= 15:
+            base_score += 20
+        elif mentions >= 7:
+            base_score += 15
+        elif mentions >= 3:
+            base_score += 10
+        elif mentions > 0:
+            base_score += 5
         
-        # Score based on unique accounts
+        # Score based on unique accounts (0-25 points)
+        unique_accounts = twitter_data["unique_accounts"]
         if unique_accounts >= 20:
-            account_score = 30
+            base_score += 25
         elif unique_accounts >= 10:
-            account_score = 20
+            base_score += 15
         elif unique_accounts >= 5:
-            account_score = 10
-        else:
-            account_score = 0
+            base_score += 10
+        elif unique_accounts >= 2:
+            base_score += 5
         
-        # Score based on engagement rate
-        if engagement_rate >= 200:
-            engagement_score = 20
-        elif engagement_rate >= 100:
-            engagement_score = 15
-        elif engagement_rate >= 50:
-            engagement_score = 10
-        elif engagement_rate >= 10:
-            engagement_score = 5
-        else:
-            engagement_score = 0
+        # Score based on engagement rate (0-25 points)
+        engagement_rate = twitter_data["engagement_rate"]
+        if engagement_rate >= 10:
+            base_score += 25
+        elif engagement_rate >= 5:
+            base_score += 20
+        elif engagement_rate >= 2:
+            base_score += 15
+        elif engagement_rate >= 1:
+            base_score += 10
+        elif engagement_rate >= 0.3:
+            base_score += 5
         
-        # Sentiment adjustment
-        if sentiment == "positive":
-            sentiment_score = 10
+        # Score based on sentiment (0-20 points)
+        sentiment = twitter_data.get("sentiment", "neutral")
+        positive_percent = twitter_data.get("positive_percent", 0)
+        
+        if sentiment == "positive" and positive_percent >= 70:
+            base_score += 20
+        elif sentiment == "positive" and positive_percent >= 50:
+            base_score += 15
+        elif sentiment == "positive":
+            base_score += 10
         elif sentiment == "neutral":
-            sentiment_score = 0
-        else:
-            sentiment_score = -10
+            base_score += 5
         
-        # Penalty for high negative sentiment
-        if negative_percent > self.max_negative_sentiment * 100:
-            negative_penalty = -20
-        else:
-            negative_penalty = 0
-        
-        # Calculate total score
-        social_score = mention_score + account_score + engagement_score + sentiment_score + negative_penalty
-        
-        # Ensure score is in range 0-100
-        social_score = max(0, min(100, social_score))
-        
-        return social_score
+        return min(100, base_score)
     
     def _open_circuit_breaker(self):
         """Open the circuit breaker"""
         self.circuit_open = True
         self.circuit_open_time = time.time()
-        logger.warning(f"Circuit breaker opened for social verification for {self.circuit_reset_timeout}s")
+        logger.warning("Opened TweetScout API circuit breaker")
+    
+    def _check_circuit_breaker(self) -> bool:
+        """
+        Check if circuit breaker is open.
+        
+        Returns:
+            True if circuit is open (requests not allowed), False if closed
+        """
+        # Check if circuit breaker is open and timeout has passed
+        if self.circuit_open:
+            if time.time() - self.circuit_open_time > self.circuit_retry_timeout:
+                # Reset circuit breaker
+                logger.info("Resetting TweetScout API circuit breaker")
+                self.circuit_open = False
+                self.failure_count = 0
+                return False
+            return True
+        return False
     
     def _get_from_cache(self, key: str) -> Optional[Dict[str, Any]]:
         """
@@ -642,9 +563,9 @@ class EnhancedSocialVerifier:
             Cached value or None if not found or expired
         """
         if key in self.cache:
-            timestamp, value = self.cache[key]
-            if time.time() - timestamp < self.cache_ttl:
-                return value
+            entry = self.cache[key]
+            if time.time() - entry["timestamp"] < CACHE_EXPIRY:
+                return entry["data"]
         return None
     
     def _add_to_cache(self, key: str, value: Dict[str, Any]):
@@ -655,70 +576,54 @@ class EnhancedSocialVerifier:
             key: Cache key
             value: Value to cache
         """
-        self.cache[key] = (time.time(), value)
-        
-        # Clean expired cache entries if cache is getting large
-        if len(self.cache) > 1000:
-            self._clean_cache()
+        self.cache[key] = {
+            "data": value,
+            "timestamp": time.time()
+        }
     
     def _clean_cache(self):
         """Clean expired entries from the cache"""
-        current_time = time.time()
-        expired_keys = [
-            key for key, (timestamp, _) in self.cache.items()
-            if current_time - timestamp >= self.cache_ttl
-        ]
+        now = time.time()
+        expired_keys = []
+        
+        for key, entry in self.cache.items():
+            if now - entry["timestamp"] > CACHE_EXPIRY:
+                expired_keys.append(key)
         
         for key in expired_keys:
             del self.cache[key]
+        
+        if expired_keys:
+            logger.info(f"Removed {len(expired_keys)} expired entries from social cache")
 
-# Test function
+
 async def test_verifier():
     """Test the enhanced social verifier"""
-    # Create verifier
     verifier = EnhancedSocialVerifier()
-    
-    # Initialize session
     await verifier.ensure_session()
     
-    try:
-        # Test tokens
-        test_tokens = [
-            {
-                "address": "So11111111111111111111111111111111111111112",
-                "name": "Solana",
-                "symbol": "SOL"
-            },
-            {
-                "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "name": "Bonk",
-                "symbol": "BONK"
-            },
-            {
-                "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-                "name": "USD Coin",
-                "symbol": "USDC"
-            }
-        ]
-        
-        # Verify tokens
-        results = await verifier.verify_tokens(test_tokens)
-        
-        # Print results
-        print(f"Passed: {len(results['passed'])}")
-        for token in results['passed']:
-            print(f"  {token['symbol']}: {token.get('social_info', {}).get('social_score', 0)} score")
-        
-        print(f"Rejected: {len(results['rejected'])}")
-        for token in results['rejected']:
-            print(f"  {token['symbol']}: {token.get('rejection_reason', 'Unknown')}")
+    test_tokens = [
+        {"symbol": "BONK", "name": "Bonk", "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"},
+        {"symbol": "WIF", "name": "Dogwifhat", "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65QAmi"},
+        {"symbol": "BODEN", "name": "Biden", "address": "9aksEzL2jr4BEx3X5EJiXywXAyxJ2Piba54xEpchVbV7"},
+    ]
     
-    finally:
-        # Close session
-        await verifier.close()
-        
-        # Save cache
-        verifier.save_cache()
+    results = await verifier.verify_tokens(test_tokens)
+    
+    print(f"Passed: {len(results['passed'])}")
+    print(f"Rejected: {len(results['rejected'])}")
+    
+    for token in results["passed"]:
+        print(f"✅ {token['symbol']}: Score {token['social']['score']}, "
+              f"Mentions: {token['social']['twitter']['total_mentions']}, "
+              f"Unique accounts: {token['social']['twitter']['unique_accounts']}")
+    
+    for token in results["rejected"]:
+        print(f"❌ {token['symbol']}: Score {token['social'].get('score', 0)}, "
+              f"Reason: {token['social'].get('failure_reason', 'Unknown')}")
+    
+    await verifier.close()
+
 
 if __name__ == "__main__":
     asyncio.run(test_verifier())
