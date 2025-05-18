@@ -20515,5 +20515,110 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "0x942AE4B3f58B43DbD8646fa656D53b4Fd815563a": {
+    "address": "0x942AE4B3f58B43DbD8646fa656D53b4Fd815563a",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 1.587e-05,
+    "liquidity": 21528.09,
+    "volume_24h": 3474.97,
+    "market_cap": 15877.0,
+    "_parsed_volume_5m": 3474.97,
+    "age_hours": 0.015934481675889758,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747597461,
+    "last_updated": 1747597462,
+    "processing_history": [
+      {
+        "timestamp": 1747597461,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747597462,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747597462,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "3pyAMfPuKvVtXvk3ePHSMntXF1a1vppQw82ytUP5PoJp": {
+    "address": "3pyAMfPuKvVtXvk3ePHSMntXF1a1vppQw82ytUP5PoJp",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 9.509e-05,
+    "liquidity": 51829.7,
+    "volume_24h": 3087.35,
+    "market_cap": 94497.0,
+    "_parsed_volume_5m": 3087.35,
+    "age_hours": 0.06851511861165364,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747597741,
+    "last_updated": 1747597741,
+    "processing_history": [
+      {
+        "timestamp": 1747597741,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747597741,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747597741,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "9dDbq1ZmZF4MwBG9hHHErGcKCAYnTzp7QZysrVJb9Tdv": {
+    "address": "9dDbq1ZmZF4MwBG9hHHErGcKCAYnTzp7QZysrVJb9Tdv",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 7.866e-05,
+    "liquidity": 43610.98,
+    "volume_24h": 2355.22,
+    "market_cap": 78167.0,
+    "_parsed_volume_5m": 2355.22,
+    "age_hours": 0.05378853752983941,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747597881,
+    "last_updated": 1747597881,
+    "processing_history": [
+      {
+        "timestamp": 1747597881,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747597881,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747597881,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
   }
 }
