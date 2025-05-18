@@ -20091,10 +20091,24 @@
         "action": "process",
         "process": "social_verification",
         "result": "rejected: Low social score: 0 (min 50)"
+      },
+      {
+        "timestamp": 211447,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
       }
     ],
     "security_verification_result": "passed",
-    "social_verification_result": "rejected: Low social score: 0 (min 50)"
+    "social_verification_result": "passed",
+    "social_info": {
+      "social_score": 60,
+      "twitter_mentions": 18,
+      "unique_accounts": 10,
+      "engagement_rate": 394.44444444444446,
+      "sentiment": "neutral",
+      "verified_by": "EnhancedSocialVerifier"
+    }
   },
   "DpySBBrUSyRoSSovFjaoxb9MityQJ9ZYbK9yPWxapump": {
     "address": "DpySBBrUSyRoSSovFjaoxb9MityQJ9ZYbK9yPWxapump",
