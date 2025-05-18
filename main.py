@@ -219,8 +219,32 @@ def logs():
     
     return Response(generate(), mimetype='text/plain')
 
+# Pipeline watchdog to ensure it stays running
+def pipeline_watchdog():
+    """Watchdog to ensure the pipeline stays running"""
+    logger.info("Starting pipeline watchdog thread")
+    while True:
+        try:
+            # Check if pipeline is running every 60 seconds
+            time.sleep(60)
+            pipeline = get_pipeline()
+            
+            if not pipeline.running:
+                logger.warning("Pipeline not running, attempting to restart")
+                pipeline.start()
+                logger.info("Pipeline restarted by watchdog")
+        except Exception as e:
+            logger.error(f"Error in pipeline watchdog: {e}")
+            # Even if there's an error, keep the watchdog running
+            time.sleep(10)  # Brief pause before retrying
+
 # Start pipeline
 init_app()
+
+# Start watchdog in a separate thread
+watchdog_thread = threading.Thread(target=pipeline_watchdog, daemon=True)
+watchdog_thread.start()
+logger.info("Pipeline watchdog started")
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

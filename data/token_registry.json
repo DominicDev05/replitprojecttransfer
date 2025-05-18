@@ -20620,5 +20620,40 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "0x71F7fd259d5a5f8b9EE7532e58a046D1Bfb66B2e": {
+    "address": "0x71F7fd259d5a5f8b9EE7532e58a046D1Bfb66B2e",
+    "name": "GENZ CURRENCY",
+    "symbol": "GENZ",
+    "price": 1.44e-06,
+    "liquidity": 2301.96,
+    "volume_24h": 1.04,
+    "market_cap": 1440.0,
+    "_parsed_volume_5m": 1.04,
+    "age_hours": 0.062177037217881946,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747600581,
+    "last_updated": 1747600583,
+    "processing_history": [
+      {
+        "timestamp": 1747600581,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747600582,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747600583,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
   }
 }
