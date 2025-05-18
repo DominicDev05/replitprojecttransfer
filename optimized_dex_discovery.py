@@ -472,11 +472,14 @@ class OptimizedDexDiscovery:
                         # Some DEXes like pumpswap use h5 instead of m5 for 5-min volume
                         volume_5m = volume_data.get("h5", 0)
                     
-                    logger.debug(f"Token {token_data.get('symbol')}: 5-min volume=${volume_5m}, market cap=${market_cap}")
+                    # Extract market cap value from token data for logging
+                    token_market_cap = token_data.get("market_cap", 0) or token_data.get("fdv", 0) or 0
+                    
+                    logger.debug(f"Token {token_data.get('symbol')}: 5-min volume=${volume_5m}, market cap=${token_market_cap}")
                     
                     # Log if we find a token with significant 5m volume to help debug
                     if volume_5m >= 5000:
-                        logger.info(f"⚡ High 5m volume token found: {token_data.get('symbol')} on {dex_name}, volume_5m=${volume_5m}, market_cap=${market_cap}")
+                        logger.info(f"⚡ High 5m volume token found: {token_data.get('symbol')} on {dex_name}, volume_5m=${volume_5m}, market_cap=${token_market_cap}")
                     
                     # Calculate market cap if available
                     supply = token_data.get("totalSupply", 0)
