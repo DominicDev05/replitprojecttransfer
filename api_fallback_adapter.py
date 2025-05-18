@@ -36,7 +36,6 @@ class ApiFallbackAdapter:
         try:
             # Import dynamically to avoid circular imports
             from api_fallback_manager import fallback_manager
-            await fallback_manager.ensure_session()
             self.fallback_manager = fallback_manager
             logger.info("API Fallback Adapter initialized successfully")
             return True

@@ -333,6 +333,9 @@ def get_fallback_manager():
         _instance = APIFallbackManager()
     return _instance
 
+# Create a singleton instance that can be imported directly
+fallback_manager = get_fallback_manager()
+
 async def test_fallbacks():
     """Test fallback mechanisms"""
     manager = get_fallback_manager()
