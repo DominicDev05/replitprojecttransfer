@@ -1,0 +1,10 @@
+{
+  "max_age_hours": 72,
+  "min_market_cap": 40000,
+  "max_market_cap": 15000000,
+  "min_liquidity": 2000,
+  "max_liquidity": 1000000000,
+  "min_volume_5m": 300,
+  "min_holders": 5,
+  "max_top_holder_pct": 50
+}
