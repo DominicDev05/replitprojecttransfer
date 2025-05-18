@@ -483,55 +483,121 @@ class EnhancedSocialVerifier:
         """
         base_score = 0
         
-        # Score based on total mentions (0-30 points)
+        # If we have follower count directly from Twitter (via TweetScout v2)
+        followers_count = twitter_data.get("followers_count", 0)
+        if followers_count > 0:
+            # Score based on follower count (0-25 points)
+            if followers_count >= 10000:
+                base_score += 25
+                logger.info(f"Twitter score: +25 points for {followers_count} followers (10K+)")
+            elif followers_count >= 5000:
+                base_score += 20
+                logger.info(f"Twitter score: +20 points for {followers_count} followers (5K+)")
+            elif followers_count >= 1000:
+                base_score += 15
+                logger.info(f"Twitter score: +15 points for {followers_count} followers (1K+)")
+            elif followers_count >= 500:
+                base_score += 10
+                logger.info(f"Twitter score: +10 points for {followers_count} followers (500+)")
+            elif followers_count >= 200:
+                base_score += 5
+                logger.info(f"Twitter score: +5 points for {followers_count} followers (200+)")
+        
+        # Score based on total mentions (0-20 points)
         mentions = twitter_data["total_mentions"]
         if mentions >= 30:
-            base_score += 30
-        elif mentions >= 15:
             base_score += 20
-        elif mentions >= 7:
+            logger.info(f"Twitter score: +20 points for {mentions} mentions (30+)")
+        elif mentions >= 15:
             base_score += 15
-        elif mentions >= 3:
+            logger.info(f"Twitter score: +15 points for {mentions} mentions (15+)")
+        elif mentions >= 7:
             base_score += 10
-        elif mentions > 0:
+            logger.info(f"Twitter score: +10 points for {mentions} mentions (7+)")
+        elif mentions >= 3:
             base_score += 5
+            logger.info(f"Twitter score: +5 points for {mentions} mentions (3+)")
+        elif mentions > 0:
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for {mentions} mentions (1+)")
         
-        # Score based on unique accounts (0-25 points)
+        # Score based on unique accounts (0-15 points)
         unique_accounts = twitter_data["unique_accounts"]
         if unique_accounts >= 20:
-            base_score += 25
+            base_score += 15
+            logger.info(f"Twitter score: +15 points for {unique_accounts} unique accounts (20+)")
         elif unique_accounts >= 10:
-            base_score += 15
+            base_score += 10
+            logger.info(f"Twitter score: +10 points for {unique_accounts} unique accounts (10+)")
         elif unique_accounts >= 5:
-            base_score += 10
+            base_score += 7
+            logger.info(f"Twitter score: +7 points for {unique_accounts} unique accounts (5+)")
         elif unique_accounts >= 2:
-            base_score += 5
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for {unique_accounts} unique accounts (2+)")
         
-        # Score based on engagement rate (0-25 points)
+        # Score based on engagement rate (0-15 points)
         engagement_rate = twitter_data["engagement_rate"]
-        if engagement_rate >= 10:
-            base_score += 25
-        elif engagement_rate >= 5:
-            base_score += 20
-        elif engagement_rate >= 2:
+        if engagement_rate >= 100:
             base_score += 15
-        elif engagement_rate >= 1:
+            logger.info(f"Twitter score: +15 points for {engagement_rate:.1f}% engagement rate (100%+)")
+        elif engagement_rate >= 50:
+            base_score += 12
+            logger.info(f"Twitter score: +12 points for {engagement_rate:.1f}% engagement rate (50%+)")
+        elif engagement_rate >= 20:
             base_score += 10
-        elif engagement_rate >= 0.3:
+            logger.info(f"Twitter score: +10 points for {engagement_rate:.1f}% engagement rate (20%+)")
+        elif engagement_rate >= 10:
+            base_score += 7
+            logger.info(f"Twitter score: +7 points for {engagement_rate:.1f}% engagement rate (10%+)")
+        elif engagement_rate >= 5:
             base_score += 5
+            logger.info(f"Twitter score: +5 points for {engagement_rate:.1f}% engagement rate (5%+)")
+        elif engagement_rate >= 0.3:
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for {engagement_rate:.1f}% engagement rate (0.3%+)")
         
-        # Score based on sentiment (0-20 points)
+        # Score based on verification status (0-10 points)
+        if twitter_data.get("verified", False):
+            base_score += 10
+            logger.info("Twitter score: +10 points for verified account")
+        
+        # Score based on tweet count (0-10 points)
+        tweets_count = twitter_data.get("tweets_count", 0)
+        if tweets_count >= 1000:
+            base_score += 10
+            logger.info(f"Twitter score: +10 points for {tweets_count} tweets (1000+)")
+        elif tweets_count >= 500:
+            base_score += 7
+            logger.info(f"Twitter score: +7 points for {tweets_count} tweets (500+)")
+        elif tweets_count >= 100:
+            base_score += 5
+            logger.info(f"Twitter score: +5 points for {tweets_count} tweets (100+)")
+        elif tweets_count >= 50:
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for {tweets_count} tweets (50+)")
+        elif tweets_count >= 10:
+            base_score += 1
+            logger.info(f"Twitter score: +1 point for {tweets_count} tweets (10+)")
+        
+        # Score based on sentiment (0-5 points)
         sentiment = twitter_data.get("sentiment", "neutral")
         positive_percent = twitter_data.get("positive_percent", 0)
         
         if sentiment == "positive" and positive_percent >= 70:
-            base_score += 20
-        elif sentiment == "positive" and positive_percent >= 50:
-            base_score += 15
-        elif sentiment == "positive":
-            base_score += 10
-        elif sentiment == "neutral":
             base_score += 5
+            logger.info(f"Twitter score: +5 points for positive sentiment ({positive_percent:.1f}%)")
+        elif sentiment == "positive" and positive_percent >= 50:
+            base_score += 3
+            logger.info(f"Twitter score: +3 points for positive sentiment ({positive_percent:.1f}%)")
+        elif sentiment == "positive":
+            base_score += 2
+            logger.info(f"Twitter score: +2 points for positive sentiment")
+        elif sentiment == "neutral":
+            base_score += 1
+            logger.info(f"Twitter score: +1 point for neutral sentiment")
+            
+        logger.info(f"Final Twitter social score: {min(100, base_score)}/100")
         
         return min(100, base_score)
     
