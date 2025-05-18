@@ -392,76 +392,111 @@ class SolanaTrackerClient:
                 
             return None
             
-    async def get_token_security(self, token_address: str) -> Optional[Dict[str, Any]]:
+    async def get_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Get token security information using the Rugcheck API.
+        Get token data including risk information from Solana Tracker.
         
         Args:
             token_address: Token address
             
         Returns:
-            Token security information or None on failure
+            Token data including risk information or None on failure
         """
-        endpoint = f"/rugcheck/token/{token_address}"
+        endpoint = f"/token/{token_address}"
         return await self._make_request(endpoint)
         
     async def get_token_risk_score(self, token_address: str) -> Optional[float]:
         """
-        Get token risk score.
+        Get token risk score using Solana Tracker API.
+        The risk score is normalized on a scale of 1-10, with higher scores indicating higher risk.
         
         Args:
             token_address: Token address
             
         Returns:
-            Risk score (0-100, higher means higher risk) or None on failure
+            Risk score (1-10, higher means higher risk) or None on failure
         """
-        security_info = await self.get_token_security(token_address)
-        if not security_info:
+        token_data = await self.get_token_data(token_address)
+        if not token_data or "risk" not in token_data:
             return None
             
-        return security_info.get("risk_score")
+        risk_data = token_data.get("risk", {})
+        return risk_data.get("score", 10)  # Default to highest risk (10) if no score is available
         
     async def verify_token_safety(self, token_address: str, 
-                                 max_risk_score: float = 70.0) -> Tuple[bool, Optional[Dict[str, Any]]]:
+                                 max_risk_score: float = 7.0) -> Tuple[bool, Optional[Dict[str, Any]]]:
         """
-        Verify if a token is safe based on security information.
+        Verify if a token is safe based on Solana Tracker risk score.
+        Risk score is from 1-10, with higher scores indicating higher risk.
         
         Args:
             token_address: Token address
-            max_risk_score: Maximum risk score allowed (0-100, higher is riskier)
+            max_risk_score: Maximum acceptable risk score (higher means riskier)
             
         Returns:
             Tuple of (is_safe, details)
         """
-        security_info = await self.get_token_security(token_address)
+        # Get token data which includes risk information
+        token_data = await self.get_token_data(token_address)
         
-        if not security_info:
-            return False, {"error": "Failed to get security information"}
+        if not token_data:
+            return False, {"error": "Failed to get token data"}
             
-        risk_score = security_info.get("risk_score", 100)  # Default to high risk if not available
+        # Check if risk data is available
+        risk_data = token_data.get("risk", {})
+        if not risk_data:
+            return False, {"error": "No risk data available for this token"}
+            
+        # Extract risk information
+        risk_score = risk_data.get("score", 10)  # Default to highest risk (10) if no score is available
+        is_rugged = risk_data.get("rugged", False)
+        risks = risk_data.get("risks", [])
         
-        is_safe = risk_score <= max_risk_score
+        # Token is considered safe if risk score is below threshold and not rugged
+        is_safe = (risk_score <= max_risk_score) and not is_rugged
         
+        # Prepare detailed response
         details = {
             "is_safe": is_safe,
             "risk_score": risk_score,
-            "security_info": security_info
+            "is_rugged": is_rugged,
+            "risks": risks,
+            "verified_at": datetime.now().isoformat()
         }
+        
+        # Add reason if token is not safe
+        if not is_safe:
+            if is_rugged:
+                details["reason"] = "Token is rugged (no liquidity)"
+            else:
+                warning_factors = [r for r in risks if r.get("level") == "warning"]
+                danger_factors = [r for r in risks if r.get("level") == "danger"]
+                
+                if danger_factors:
+                    details["reason"] = f"Token has {len(danger_factors)} danger factors"
+                elif warning_factors:
+                    details["reason"] = f"Token has {len(warning_factors)} warning factors"
+                else:
+                    details["reason"] = f"Token risk score too high ({risk_score} > {max_risk_score})"
         
         return is_safe, details
         
-    async def get_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
+    async def get_token_holders(self, token_address: str) -> Optional[List[Dict[str, Any]]]:
         """
-        Get detailed token data.
+        Get token holders.
         
         Args:
             token_address: Token address
             
         Returns:
-            Token data or None on failure
+            List of token holders or None on failure
         """
-        endpoint = f"/token/{token_address}"
-        return await self._make_request(endpoint)
+        endpoint = f"/token/{token_address}/holders"
+        response = await self._make_request(endpoint)
+        if not response:
+            return None
+            
+        return response.get("holders", [])
         
     async def get_token_holders(self, token_address: str) -> Optional[List[Dict[str, Any]]]:
         """
