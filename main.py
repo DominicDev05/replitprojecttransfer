@@ -119,6 +119,90 @@ def api_stop():
         "running": pipeline.running
     })
 
+@app.route('/api/health')
+def api_health():
+    """API endpoint for API health status"""
+    try:
+        # Load healing configuration
+        config_file = os.path.join("data", "api_healing_config.json")
+        if os.path.exists(config_file):
+            with open(config_file, "r") as f:
+                config = json.load(f)
+        else:
+            config = {}
+            
+        # Format data for the dashboard
+        result = {
+            "jupiter": {
+                "status": "failed",
+                "working_endpoints": [],
+                "failed_endpoints": []
+            },
+            "birdeye": {
+                "status": "failed",
+                "working_endpoints": [],
+                "failed_endpoints": []
+            }
+        }
+        
+        # Process Jupiter data
+        if "jupiter" in config:
+            jupiter_data = config["jupiter"]
+            working_endpoints = jupiter_data.get("working_endpoints", [])
+            failed_endpoints = jupiter_data.get("failed_endpoints", [])
+            
+            if len(working_endpoints) > 0:
+                result["jupiter"]["status"] = "healthy"
+            elif len(working_endpoints) == 0 and len(failed_endpoints) > 0:
+                result["jupiter"]["status"] = "failed"
+                
+            result["jupiter"]["working_endpoints"] = working_endpoints
+            result["jupiter"]["failed_endpoints"] = failed_endpoints
+            
+        # Process BirdEye data
+        if "birdeye" in config:
+            birdeye_data = config["birdeye"]
+            working_endpoints = birdeye_data.get("working_endpoints", [])
+            failed_endpoints = birdeye_data.get("failed_endpoints", [])
+            
+            if len(working_endpoints) > 0:
+                result["birdeye"]["status"] = "healthy"
+            elif len(working_endpoints) == 0 and len(failed_endpoints) > 0:
+                result["birdeye"]["status"] = "failed"
+                
+            result["birdeye"]["working_endpoints"] = working_endpoints
+            result["birdeye"]["failed_endpoints"] = failed_endpoints
+            
+        return jsonify(result)
+    except Exception as e:
+        logger.error(f"Error retrieving API health: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/heal', methods=['POST'])
+def api_heal():
+    """API endpoint to run API healing process"""
+    try:
+        # Execute the API healing process
+        # We'll use subprocess to run it in the background
+        import subprocess
+        subprocess.Popen(["python", "enhanced_api_healing.py"])
+        
+        return jsonify({
+            "success": True,
+            "message": "API healing process started"
+        })
+    except Exception as e:
+        logger.error(f"Error starting API healing: {e}")
+        return jsonify({
+            "success": False,
+            "error": str(e)
+        }), 500
+
+@app.route('/api/dashboard')
+def api_dashboard():
+    """API health dashboard"""
+    return render_template('api_health.html')
+
 @app.route('/logs')
 def logs():
     """Stream logs"""
