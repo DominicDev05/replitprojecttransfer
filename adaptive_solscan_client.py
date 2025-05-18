@@ -2,148 +2,115 @@
 """
 Adaptive SolScan API Client
 
-This module provides a self-healing SolScan API client that automatically
-discovers and adapts to API endpoint changes and Cloudflare restrictions.
-
-Key features:
-1. Automatic endpoint discovery and adaptation
-2. Built-in circuit breaker pattern
-3. Response caching
-4. Exponential backoff for rate limits
-5. Self-recovering from API failures
-6. Cloudflare bypass techniques
-7. Multiple alternative endpoints for SolScan data
+This module provides a self-healing SolScan API client that automatically adapts
+to API endpoint changes and limitations, with fallback mechanisms when the
+primary API endpoints are unavailable.
 """
 
 import os
 import json
 import time
-import logging
-import asyncio
-import aiohttp
 import random
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional, Tuple, Set
+import logging
+import aiohttp
+import asyncio
+from typing import Dict, List, Any, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("solscan_client.log"),
+        logging.FileHandler("adaptive_solscan.log"),
         logging.StreamHandler()
     ]
 )
-logger = logging.getLogger("adaptive_solscan_client")
-
-# Constants
-SOLSCAN_API_KEY = os.environ.get("SOLSCAN_API_KEY", "")
-BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
-HELIUS_API_KEY = os.environ.get("HELIUS_API_KEY", "")
-CACHE_DIR = "solscan_cache"
-CACHE_FILE = os.path.join(CACHE_DIR, "solscan_cache.json")
-CACHE_TTL = 3600  # 1 hour in seconds
-MAX_RETRIES = 5
-RETRY_DELAY = 2  # Initial retry delay in seconds
-CIRCUIT_BREAKER_WINDOW = 600  # 10 minutes in seconds
-CIRCUIT_BREAKER_THRESHOLD = 5  # Number of failures before opening circuit
-CIRCUIT_BREAKER_RESET_TIMEOUT = 300  # 5 minutes in seconds
-USE_ALTERNATIVE_SOURCES = True  # Enable alternative data sources when primary fails
-
-# API Base URLs and Endpoints
-PRIMARY_API_URL = "https://api.solscan.io"
-ALTERNATIVE_API_URLS = [
-    "https://public-api.solscan.io",
-    "https://solscan.io/api",
-    "https://api.solscan.io/v1",
-    "https://pro-api.solscan.io",
-    "https://pro-api.solscan.io/v1"
-]
-
-# Alternative data sources for SolScan data
-ALTERNATIVE_DATA_SOURCES = {
-    "token_info": "https://api.helius.xyz/v0/tokens-metadata?api-key={api_key}", 
-    "token_holders": "https://api.birdeye.so/api/v2/defi/token_holders?address={token_address}&offset=0&limit=20",
-    "token_price": "https://api.birdeye.so/api/v2/defi/price?address={token_address}"
-}
-
-# Ensure cache directory exists
-os.makedirs(CACHE_DIR, exist_ok=True)
+logger = logging.getLogger("adaptive_solscan")
 
 class AdaptiveSolScanClient:
     """
-    Self-healing SolScan API client that automatically adapts to API changes
-    and bypasses Cloudflare restrictions.
+    Self-healing SolScan client that adapts to API limitations and changes.
     """
     
     def __init__(self):
         """Initialize the adaptive SolScan client"""
-        self.session = None
+        # API key
+        self.api_key = os.environ.get("SOLSCAN_API_KEY")
+        
+        # Cache settings
+        self.cache_dir = "solscan_cache"
+        self.cache_file = os.path.join(self.cache_dir, "solscan_cache.json")
+        self.cache_expiry = 3600  # 1 hour cache expiry
         self.cache = {}
-        self.circuit_breaker_state = {
-            "is_open": False,
-            "failure_count": 0,
-            "last_failure_time": 0,
-            "last_success_time": 0,
-            "reset_timeout": CIRCUIT_BREAKER_RESET_TIMEOUT,
-        }
-        self.current_api_url = PRIMARY_API_URL
-        self.endpoints = {
-            "token_info": "/token/meta",
-            "token_holders": "/token/holders",
-            "token_txs": "/token/txs",
-            "account_tokens": "/account/tokens"
-        }
-        # Use a variety of user agents to bypass Cloudflare
-        self.user_agents = [
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Safari/605.1.15",
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/113.0",
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
-            "Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
-            "Mozilla/5.0 (iPad; CPU OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36 Edg/112.0.1722.48",
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36"
+        
+        # Circuit breaker
+        self.circuit_open = False
+        self.circuit_open_time = 0
+        self.circuit_reset_timeout = 300  # 5 minutes
+        
+        # API endpoints
+        self.base_endpoints = [
+            "https://api.solscan.io",
+            "https://public-api.solscan.io",
+            "https://solscan.io/api",
+            "https://pro-api.solscan.io/v1.0"
         ]
         
-        self.headers = {
-            "User-Agent": random.choice(self.user_agents),
-            "Accept": "application/json, text/plain, */*",
-            "Accept-Language": "en-US,en;q=0.9",
-            "Origin": "https://solscan.io",
-            "Referer": "https://solscan.io/",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "same-site",
-            "DNT": "1",
-            "Connection": "keep-alive"
+        # Endpoint paths
+        self.endpoint_paths = {
+            "token_meta": "/token/meta",
+            "token_holders": "/token/holders",
+            "account_info": "/account",
+            "transaction": "/transaction",
+            "v2_token_meta": "/v2/token/meta"
         }
         
-        if SOLSCAN_API_KEY:
-            self.headers["X-API-KEY"] = SOLSCAN_API_KEY
+        # Request headers
+        self.headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "Solana-Token-Discovery/1.0"
+        }
         
+        if self.api_key:
+            self.headers["token"] = self.api_key
+        
+        # Session
+        self.session = None
+        
+        # Create cache directory if it doesn't exist
+        os.makedirs(self.cache_dir, exist_ok=True)
+        
+        # Load cache
         self._load_cache()
+        
+        # Update API endpoints from config if available
+        self._load_api_endpoints()
     
     def _load_cache(self) -> None:
         """Load cache from file"""
         try:
-            if os.path.exists(CACHE_FILE):
-                with open(CACHE_FILE, "r") as f:
-                    cache_data = json.load(f)
-                    self.cache = cache_data
-                    logger.info(f"Loaded {len(self.cache)} items from cache")
+            if os.path.exists(self.cache_file):
+                with open(self.cache_file, "r") as f:
+                    self.cache = json.load(f)
+                    
+                # Remove expired cache entries
+                now = time.time()
+                for key in list(self.cache.keys()):
+                    if self.cache[key]["expires"] < now:
+                        del self.cache[key]
+                
+                logger.info(f"Loaded {len(self.cache)} SolScan cache entries")
         except Exception as e:
-            logger.error(f"Error loading cache: {e}")
+            logger.error(f"Error loading SolScan cache: {e}")
             self.cache = {}
     
     def _save_cache(self) -> None:
         """Save cache to file"""
         try:
-            with open(CACHE_FILE, "w") as f:
+            with open(self.cache_file, "w") as f:
                 json.dump(self.cache, f)
-                logger.info(f"Saved {len(self.cache)} items to cache")
         except Exception as e:
-            logger.error(f"Error saving cache: {e}")
+            logger.error(f"Error saving SolScan cache: {e}")
     
     def _get_from_cache(self, key: str) -> Optional[Any]:
         """
@@ -156,10 +123,14 @@ class AdaptiveSolScanClient:
             Cached value or None if not found or expired
         """
         if key in self.cache:
-            cache_entry = self.cache[key]
-            if time.time() < cache_entry["expiry"]:
-                logger.debug(f"Cache hit for {key}")
-                return cache_entry["value"]
+            if self.cache[key]["expires"] > time.time():
+                logger.info(f"Cache hit for {key}")
+                return self.cache[key]["data"]
+            else:
+                # Remove expired cache entry
+                del self.cache[key]
+                self._save_cache()
+                
         return None
     
     def _add_to_cache(self, key: str, value: Any) -> None:
@@ -171,20 +142,36 @@ class AdaptiveSolScanClient:
             value: Value to cache
         """
         self.cache[key] = {
-            "value": value,
-            "expiry": time.time() + CACHE_TTL
+            "data": value,
+            "expires": time.time() + self.cache_expiry
         }
-        logger.debug(f"Added {key} to cache")
-        
-        # Periodically save cache to disk
-        if random.random() < 0.1:  # ~10% chance on each cache update
-            self._save_cache()
+        self._save_cache()
+    
+    def _load_api_endpoints(self) -> None:
+        """Load API endpoints from config"""
+        try:
+            api_endpoints_file = os.path.join("data", "api_endpoints.json")
+            
+            if os.path.exists(api_endpoints_file):
+                with open(api_endpoints_file, "r") as f:
+                    endpoints_data = json.load(f)
+                    
+                    if "solscan" in endpoints_data and "base_urls" in endpoints_data["solscan"]:
+                        # Extract base URLs
+                        base_urls = endpoints_data["solscan"]["base_urls"]
+                        
+                        if base_urls:
+                            # Update base endpoints with working ones first
+                            self.base_endpoints = list(dict.fromkeys(base_urls + self.base_endpoints))
+                            logger.info(f"Updated SolScan base endpoints from config: {self.base_endpoints}")
+        except Exception as e:
+            logger.error(f"Error loading API endpoints: {e}")
     
     def _open_circuit_breaker(self) -> None:
         """Open the circuit breaker"""
-        self.circuit_breaker_state["is_open"] = True
-        self.circuit_breaker_state["last_failure_time"] = time.time()
-        logger.warning("Circuit breaker opened")
+        self.circuit_open = True
+        self.circuit_open_time = time.time()
+        logger.warning("SolScan circuit breaker opened")
     
     def _check_circuit_breaker(self) -> bool:
         """
@@ -193,16 +180,17 @@ class AdaptiveSolScanClient:
         Returns:
             True if circuit is closed (requests allowed), False if open
         """
-        # If circuit is open, check if reset timeout has elapsed
-        if self.circuit_breaker_state["is_open"]:
-            elapsed = time.time() - self.circuit_breaker_state["last_failure_time"]
-            if elapsed > self.circuit_breaker_state["reset_timeout"]:
-                logger.info("Circuit breaker reset timeout elapsed, allowing request")
-                self.circuit_breaker_state["is_open"] = False
-                self.circuit_breaker_state["failure_count"] = 0
+        if self.circuit_open:
+            # Check if enough time has passed to reset
+            if time.time() - self.circuit_open_time > self.circuit_reset_timeout:
+                # Reset circuit breaker
+                self.circuit_open = False
+                logger.info("SolScan circuit breaker reset")
                 return True
-            return False
-        return True
+            else:
+                return False
+        else:
+            return True
     
     async def ensure_session(self) -> None:
         """Ensure we have an active session"""
@@ -213,306 +201,275 @@ class AdaptiveSolScanClient:
         """Close the session"""
         if self.session and not self.session.closed:
             await self.session.close()
+            self.session = None
     
-    async def _rotate_api_url(self) -> None:
-        """Rotate to a different API URL"""
-        available_urls = ALTERNATIVE_API_URLS + [PRIMARY_API_URL]
-        # Filter out the current URL
-        available_urls = [url for url in available_urls if url != self.current_api_url]
-        if available_urls:
-            self.current_api_url = random.choice(available_urls)
-            logger.info(f"Rotated to API URL: {self.current_api_url}")
-    
-    async def _try_alternative_source(self, endpoint_type: str, params: Dict[str, Any]) -> Optional[Any]:
-        """
-        Try to get data from alternative sources when SolScan API fails.
-        
-        Args:
-            endpoint_type: Type of endpoint
-            params: Parameters for the request
-            
-        Returns:
-            Response data from alternative source or None on failure
-        """
-        if not USE_ALTERNATIVE_SOURCES:
-            logger.warning("Alternative sources are disabled, not attempting fallback")
-            return None
-            
-        try:
-            logger.info(f"🔄 Trying alternative source for {endpoint_type}")
-            logger.info(f"Parameters for request: {params}")
-            
-            # Get alternative source URL
-            if endpoint_type not in ALTERNATIVE_DATA_SOURCES:
-                logger.warning(f"❌ No alternative source available for {endpoint_type}")
-                return None
-                
-            logger.info(f"Found alternative source mapping for {endpoint_type}")
-                
-            alt_url = ALTERNATIVE_DATA_SOURCES[endpoint_type]
-            
-            # For token info endpoint
-            if endpoint_type == "token_info" and "token" in params:
-                token_address = params["token"]
-                url = alt_url.format(api_key=HELIUS_API_KEY)
-                
-                # Get from Helius
-                await self.ensure_session()
-                
-                # Rotate user agent
-                self.headers["User-Agent"] = random.choice(self.user_agents)
-                self.session.headers.update(self.headers)
-                
-                alt_params = {"mintAccounts": [token_address]}
-                
-                async with self.session.post(url, json=alt_params, timeout=10) as response:
-                    if response.status == 200:
-                        result = await response.json()
-                        
-                        if result and len(result) > 0:
-                            # Transform to SolScan format
-                            token_data = result[0] if isinstance(result, list) else result
-                            
-                            # Create SolScan-like response
-                            transformed_data = {
-                                "lamports": 0,
-                                "ownerProgram": token_data.get("programId", ""),
-                                "rentEpoch": 0,
-                                "address": token_address,
-                                "name": token_data.get("name", ""),
-                                "symbol": token_data.get("symbol", ""),
-                                "decimals": token_data.get("decimals", 0),
-                                "tokenSupply": token_data.get("supply", 0),
-                                "website": token_data.get("metadataUri", ""),
-                                "twitter": "",
-                                "coingeckoId": "",
-                                "imageUrl": token_data.get("image", ""),
-                                "metadata": token_data
-                            }
-                            
-                            logger.info(f"✅ Successfully retrieved token info from Helius alternative source")
-                            return transformed_data
-            
-            # For token price endpoint
-            elif endpoint_type == "token_price" and "token" in params:
-                token_address = params["token"]
-                url = alt_url.format(token_address=token_address)
-                
-                # Add BirdEye API key header
-                if BIRDEYE_API_KEY:
-                    self.headers["x-api-key"] = BIRDEYE_API_KEY
-                    
-                await self.ensure_session()
-                self.session.headers.update(self.headers)
-                
-                # Make the request to BirdEye
-                async with self.session.get(url, timeout=10) as response:
-                    if response.status == 200:
-                        result = await response.json()
-                        
-                        if result and "data" in result and "value" in result["data"]:
-                            price = result["data"]["value"]
-                            logger.info(f"✅ Successfully retrieved token price from BirdEye alternative source: {price}")
-                            
-                            # Create SolScan-like response
-                            transformed_data = {
-                                "price": price,
-                                "sources": ["birdeye_alternative"],
-                                "lastUpdatedAt": int(time.time())
-                            }
-                            
-                            return transformed_data
-                            
-            # For token holders endpoint
-            elif endpoint_type == "token_holders" and "token" in params:
-                token_address = params["token"]
-                url = alt_url.format(token_address=token_address)
-                
-                # Add BirdEye API key header
-                if BIRDEYE_API_KEY:
-                    self.headers["x-api-key"] = BIRDEYE_API_KEY
-                    
-                await self.ensure_session()
-                self.session.headers.update(self.headers)
-                
-                # Make the request to BirdEye
-                async with self.session.get(url, timeout=10) as response:
-                    if response.status == 200:
-                        result = await response.json()
-                        
-                        if result and "data" in result and "items" in result["data"]:
-                            holders = result["data"]["items"]
-                            logger.info(f"✅ Successfully retrieved {len(holders)} token holders from BirdEye alternative source")
-                            
-                            # Transform to SolScan format
-                            transformed_holders = []
-                            for holder in holders:
-                                transformed_holder = {
-                                    "address": holder.get("address", ""),
-                                    "amount": holder.get("amount", 0),
-                                    "percentage": holder.get("percentage", 0) * 100  # Convert decimal to percentage
-                                }
-                                transformed_holders.append(transformed_holder)
-                            
-                            return {
-                                "data": transformed_holders,
-                                "success": True
-                            }
-            
-            logger.warning(f"Alternative source attempt failed for {endpoint_type}")
-            return None
-                
-        except Exception as e:
-            logger.error(f"Error trying alternative source for {endpoint_type}: {e}")
-            return None
-    
-    async def _make_request(self, endpoint_type: str, url: str, params: Dict[str, Any] = None, method: str = "GET") -> Optional[Any]:
+    async def _make_request(self, endpoint_type: str, params: Dict[str, Any] = {}, retry_count: int = 0) -> Optional[Any]:
         """
         Make a request to the SolScan API.
         
         Args:
             endpoint_type: Type of endpoint
-            url: API URL
             params: Query parameters
-            method: HTTP method
+            retry_count: Number of retries
             
         Returns:
             Response data or None on failure
         """
         # Check if circuit breaker is open
         if not self._check_circuit_breaker():
-            logger.warning(f"Circuit breaker open, skipping request to {endpoint_type}")
+            logger.warning("SolScan circuit breaker is open, skipping request")
             return None
         
-        # Check cache first
-        cache_key = f"{endpoint_type}:{url}:{json.dumps(params or {})}"
-        cached_result = self._get_from_cache(cache_key)
-        if cached_result is not None:
-            return cached_result
-        
+        # Ensure session
         await self.ensure_session()
         
-        # Try with multiple retries and exponential backoff
-        retry_count = 0
-        max_retries = MAX_RETRIES
-        delay = RETRY_DELAY
-        
-        while retry_count < max_retries:
+        # Try each base endpoint
+        for i, base_url in enumerate(self.base_endpoints):
+            # Get endpoint path
+            path = self.endpoint_paths.get(endpoint_type)
+            
+            if not path:
+                logger.error(f"Unknown endpoint type: {endpoint_type}")
+                return None
+            
+            # Special case for v2 token meta
+            if endpoint_type == "v2_token_meta" and "v2" not in base_url:
+                continue
+            
+            # Build URL
+            url = f"{base_url}{path}"
+            
             try:
-                # Rotate user agent for each request attempt to bypass Cloudflare
-                self.headers["User-Agent"] = random.choice(self.user_agents)
-                self.session.headers.update(self.headers)
+                # Set longer timeout for SolScan
+                timeout = aiohttp.ClientTimeout(total=15)
                 
-                logger.debug(f"Making {method} request to {url} with User-Agent: {self.headers['User-Agent']}")
-                
-                # Different handling for GET vs POST
-                if method.upper() == "GET":
-                    async with self.session.get(url, params=params, timeout=10) as response:
-                        # Check if we're getting a Cloudflare challenge
-                        if response.status == 403 or response.status == 503:
-                            logger.warning(f"Received status {response.status}, possible Cloudflare challenge")
-                            
-                            # Try with a different API URL
-                            await self._rotate_api_url()
-                            
-                            # Increase delay for next retry
-                            retry_count += 1
-                            delay = delay * 2  # Exponential backoff
-                            await asyncio.sleep(delay)
-                            continue
+                # Make request
+                async with self.session.get(url, params=params, timeout=timeout) as response:
+                    # Handle rate limits
+                    if response.status == 429:
+                        logger.warning(f"Rate limited by SolScan: {url}")
                         
-                        if response.status == 200:
-                            result = await response.json()
-                            
-                            # Reset circuit breaker state on success
-                            self.circuit_breaker_state["failure_count"] = 0
-                            self.circuit_breaker_state["last_success_time"] = time.time()
-                            
-                            # Cache the result
-                            self._add_to_cache(cache_key, result)
-                            
-                            return result
+                        # Try next endpoint or wait if last endpoint
+                        if i == len(self.base_endpoints) - 1 and retry_count < 3:
+                            # Exponential backoff
+                            wait_time = (2 ** retry_count) * (random.random() + 0.5)
+                            logger.info(f"Retrying in {wait_time:.1f} seconds...")
+                            await asyncio.sleep(wait_time)
+                            return await self._make_request(endpoint_type, params, retry_count + 1)
                         else:
-                            logger.error(f"Error response from {endpoint_type}: {response.status}")
-                            
-                            # Increment failure count for circuit breaker
-                            self.circuit_breaker_state["failure_count"] += 1
-                            if self.circuit_breaker_state["failure_count"] >= CIRCUIT_BREAKER_THRESHOLD:
-                                self._open_circuit_breaker()
-                                return None
-                            
-                            # Retry with backoff
-                            retry_count += 1
-                            delay = delay * 2  # Exponential backoff
-                            await asyncio.sleep(delay)
                             continue
-                else:  # POST
-                    # For POST requests, also add additional headers to mimic browser behavior
-                    self.headers["Content-Type"] = "application/json"
-                    self.session.headers.update(self.headers)
-                    async with self.session.post(url, json=params, timeout=10) as response:
-                        # Similar logic for POST requests
-                        if response.status == 403 or response.status == 503:
-                            logger.warning(f"Received status {response.status}, possible Cloudflare challenge")
-                            await self._rotate_api_url()
-                            retry_count += 1
-                            delay = delay * 2
-                            await asyncio.sleep(delay)
-                            continue
+                    
+                    # Handle auth errors
+                    elif response.status in [401, 403]:
+                        logger.warning(f"Authentication error with SolScan: {url}")
                         
-                        if response.status == 200:
-                            result = await response.json()
-                            self.circuit_breaker_state["failure_count"] = 0
-                            self.circuit_breaker_state["last_success_time"] = time.time()
-                            self._add_to_cache(cache_key, result)
-                            return result
-                        else:
-                            logger.error(f"Error response from {endpoint_type}: {response.status}")
-                            self.circuit_breaker_state["failure_count"] += 1
-                            if self.circuit_breaker_state["failure_count"] >= CIRCUIT_BREAKER_THRESHOLD:
-                                self._open_circuit_breaker()
-                                return None
-                            retry_count += 1
-                            delay = delay * 2
-                            await asyncio.sleep(delay)
-                            continue
+                        # If we have an API key and not using it yet
+                        if self.api_key and "token" not in self.headers:
+                            self.headers["token"] = self.api_key
+                            logger.info("Added API key to headers")
                             
+                            # Retry with API key
+                            if retry_count < 2:
+                                return await self._make_request(endpoint_type, params, retry_count + 1)
+                        
+                        # Try next endpoint
+                        continue
+                    
+                    # Handle not found
+                    elif response.status == 404:
+                        logger.warning(f"Not found in SolScan: {url}")
+                        
+                        # Try next endpoint
+                        continue
+                    
+                    # Handle successful response
+                    elif response.status < 400:
+                        # Get response data
+                        data = await response.json()
+                        
+                        # Remember this base URL as it's working
+                        if base_url != self.base_endpoints[0]:
+                            # Move this base URL to the top
+                            self.base_endpoints.remove(base_url)
+                            self.base_endpoints.insert(0, base_url)
+                            logger.info(f"Moved {base_url} to top of SolScan endpoints")
+                        
+                        return data
+                    
+                    # Handle other errors
+                    else:
+                        logger.warning(f"SolScan API error: {response.status} - {url}")
+                        
+                        # Try next endpoint
+                        continue
+            
             except asyncio.TimeoutError:
-                logger.warning(f"Timeout error for {endpoint_type}, retry {retry_count+1}/{max_retries}")
-                retry_count += 1
-                delay = delay * 2
-                await asyncio.sleep(delay)
-                continue
+                logger.warning(f"SolScan request timed out: {url}")
                 
+                # Try next endpoint
+                continue
+            
             except Exception as e:
-                logger.error(f"Error making request to {endpoint_type}: {e}")
-                retry_count += 1
-                delay = delay * 2
-                await asyncio.sleep(delay)
+                logger.error(f"Error making SolScan request to {url}: {str(e)}")
+                
+                # Try next endpoint
                 continue
-                
-        logger.error(f"❌ Failed to make request to {endpoint_type} after {max_retries} retries")
         
-        # Try alternative source as a last resort
-        if params:
-            logger.info(f"🔄 Trying alternative source for {endpoint_type} after SolScan API failed")
-            logger.info(f"Parameters: {params}")
+        # If we get here, all endpoints failed
+        if retry_count < 2:
+            # Retry once more after a pause
+            wait_time = 2 + random.random()
+            logger.info(f"All SolScan endpoints failed, retrying in {wait_time:.1f} seconds...")
+            await asyncio.sleep(wait_time)
+            return await self._make_request(endpoint_type, params, retry_count + 1)
+        else:
+            # Open circuit breaker
+            self._open_circuit_breaker()
+            logger.error("All SolScan endpoints failed, giving up")
+            return None
+    
+    async def get_token_metadata(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Get token metadata from SolScan.
+        
+        Args:
+            token_address: Token address
             
-            # Call the alternative source method
-            alt_result = await self._try_alternative_source(endpoint_type, params)
+        Returns:
+            Token metadata or None on failure
+        """
+        # Check cache
+        cache_key = f"token_meta_{token_address}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            return cached_data
+        
+        # Try v1 endpoint first
+        params = {"tokenAddress": token_address}
+        data = await self._make_request("token_meta", params)
+        
+        # If that fails, try v2 endpoint
+        if not data:
+            params = {"address": token_address}
+            data = await self._make_request("v2_token_meta", params)
+        
+        # If data is returned, cache it
+        if data:
+            self._add_to_cache(cache_key, data)
+        
+        return data
+    
+    async def get_token_holders(self, token_address: str, limit: int = 10, offset: int = 0) -> Optional[Dict[str, Any]]:
+        """
+        Get token holders from SolScan.
+        
+        Args:
+            token_address: Token address
+            limit: Number of holders to return
+            offset: Offset for pagination
             
-            if alt_result:
-                logger.info(f"✅ Successfully used alternative source for {endpoint_type}")
-                logger.info(f"Alternative result: {alt_result}")
-                return alt_result
-            else:
-                logger.error(f"❌ Alternative source for {endpoint_type} also failed")
-                
-        return None
+        Returns:
+            Token holders or None on failure
+        """
+        # Check cache
+        cache_key = f"token_holders_{token_address}_{limit}_{offset}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            return cached_data
+        
+        # Make request
+        params = {
+            "tokenAddress": token_address,
+            "limit": limit,
+            "offset": offset
+        }
+        
+        data = await self._make_request("token_holders", params)
+        
+        # If data is returned, cache it
+        if data:
+            self._add_to_cache(cache_key, data)
+        
+        return data
+    
+    async def get_account_info(self, account_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Get account information from SolScan.
+        
+        Args:
+            account_address: Account address
+            
+        Returns:
+            Account information or None on failure
+        """
+        # Check cache
+        cache_key = f"account_info_{account_address}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            return cached_data
+        
+        # Make request
+        params = {"account": account_address}
+        data = await self._make_request("account_info", params)
+        
+        # If data is returned, cache it
+        if data:
+            self._add_to_cache(cache_key, data)
+        
+        return data
+    
+    async def get_transaction(self, tx_signature: str) -> Optional[Dict[str, Any]]:
+        """
+        Get transaction information from SolScan.
+        
+        Args:
+            tx_signature: Transaction signature
+            
+        Returns:
+            Transaction information or None on failure
+        """
+        # Check cache
+        cache_key = f"transaction_{tx_signature}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            return cached_data
+        
+        # Make request
+        params = {"tx": tx_signature}
+        data = await self._make_request("transaction", params)
+        
+        # If data is returned, cache it
+        if data:
+            self._add_to_cache(cache_key, data)
+        
+        return data
+    
+    async def is_token_verified(self, token_address: str) -> bool:
+        """
+        Check if a token is verified on SolScan.
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            True if token is verified, False otherwise
+        """
+        # Get token metadata
+        metadata = await self.get_token_metadata(token_address)
+        
+        if metadata:
+            # Check for verification status
+            return metadata.get("tag", {}).get("verification") == "verified"
+        
+        return False
     
     async def get_token_info(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Get token information from SolScan.
+        Get comprehensive token information from SolScan.
         
         Args:
             token_address: Token address
@@ -520,120 +477,45 @@ class AdaptiveSolScanClient:
         Returns:
             Token information or None on failure
         """
-        endpoint_type = "token_info"
-        endpoint = self.endpoints[endpoint_type]
-        url = f"{self.current_api_url}{endpoint}"
-        params = {"token": token_address}
+        # Get token metadata
+        metadata = await self.get_token_metadata(token_address)
         
-        result = await self._make_request(endpoint_type, url, params)
-        return result
-    
-    async def get_token_holders(self, token_address: str, limit: int = 20, offset: int = 0) -> Optional[List[Dict[str, Any]]]:
-        """
-        Get token holders from SolScan.
+        if not metadata:
+            return None
         
-        Args:
-            token_address: Token address
-            limit: Maximum number of holders to return
-            offset: Offset for pagination
-            
-        Returns:
-            List of token holders or None on failure
-        """
-        endpoint_type = "token_holders"
-        endpoint = self.endpoints[endpoint_type]
-        url = f"{self.current_api_url}{endpoint}"
-        params = {"token": token_address, "limit": limit, "offset": offset}
+        # Get token holders
+        holders = await self.get_token_holders(token_address, limit=5)
         
-        result = await self._make_request(endpoint_type, url, params)
-        if result and "data" in result:
-            return result["data"]
-        return None
-    
-    async def get_token_transactions(self, token_address: str, limit: int = 20, offset: int = 0) -> Optional[List[Dict[str, Any]]]:
-        """
-        Get token transactions from SolScan.
+        # Combine information
+        info = {
+            "address": token_address,
+            "metadata": metadata,
+            "holders": holders if holders else [],
+            "verified": metadata.get("tag", {}).get("verification") == "verified"
+        }
         
-        Args:
-            token_address: Token address
-            limit: Maximum number of transactions to return
-            offset: Offset for pagination
-            
-        Returns:
-            List of token transactions or None on failure
-        """
-        endpoint_type = "token_txs"
-        endpoint = self.endpoints[endpoint_type]
-        url = f"{self.current_api_url}{endpoint}"
-        params = {"token": token_address, "limit": limit, "offset": offset}
-        
-        result = await self._make_request(endpoint_type, url, params)
-        if result and "data" in result:
-            return result["data"]
-        return None
-    
-    async def get_account_tokens(self, account_address: str) -> Optional[List[Dict[str, Any]]]:
-        """
-        Get tokens owned by an account from SolScan.
-        
-        Args:
-            account_address: Account address
-            
-        Returns:
-            List of tokens owned by the account or None on failure
-        """
-        endpoint_type = "account_tokens"
-        endpoint = self.endpoints[endpoint_type]
-        url = f"{self.current_api_url}{endpoint}"
-        params = {"account": account_address}
-        
-        result = await self._make_request(endpoint_type, url, params)
-        return result
-    
-    async def find_new_tokens(self, max_age_hours: int = 48, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
-        """
-        Find new tokens from on-chain data.
-        SolScan doesn't have a direct endpoint for this, so we'll simulate by
-        querying recent transactions and extracting tokens.
-        
-        Args:
-            max_age_hours: Maximum age of tokens in hours
-            keywords: Optional list of keywords to filter tokens
-            
-        Returns:
-            List of new tokens
-        """
-        # This is a placeholder implementation
-        # In a real implementation, we would need to parse on-chain data
-        # from transactions to identify newly created tokens
-        logger.info("SolScan doesn't provide direct new token discovery, using alternative method")
-        
-        # For demonstration, return an empty list
-        # In production, you'd implement token discovery logic here
-        return []
-
-# Global client instance for singleton pattern
-solscan_client = AdaptiveSolScanClient()
+        return info
 
 async def test_client():
     """Test the adaptive SolScan client"""
-    client = solscan_client
+    client = AdaptiveSolScanClient()
     
-    # Test token info
-    sol_token_address = "So11111111111111111111111111111111111111112"
-    token_info = await client.get_token_info(sol_token_address)
-    print(f"Token info: {json.dumps(token_info, indent=2)}")
+    # Test with a well-known token (BONK)
+    token_address = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
     
-    # Test token holders
-    token_holders = await client.get_token_holders(sol_token_address, limit=5)
-    print(f"Token holders: {json.dumps(token_holders, indent=2)}")
+    # Get token info
+    info = await client.get_token_info(token_address)
     
-    # Test account tokens
-    account_address = "Ht6Byk4tUPKiWQKJg5xWZnVtTMDQWkrFciMnHc1Jk8QH"  # Random account for testing
-    account_tokens = await client.get_account_tokens(account_address)
-    print(f"Account tokens: {json.dumps(account_tokens, indent=2)}")
+    if info:
+        print(f"Token info for {token_address}:")
+        print(f"Name: {info['metadata'].get('name', 'Unknown')}")
+        print(f"Symbol: {info['metadata'].get('symbol', 'Unknown')}")
+        print(f"Verified: {info['verified']}")
+        print(f"Holders: {len(info['holders'])}")
+    else:
+        print(f"Failed to get token info for {token_address}")
     
-    # Close the session
+    # Close the client
     await client.close()
 
 if __name__ == "__main__":

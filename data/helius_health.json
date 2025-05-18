@@ -1,6 +1,6 @@
 {
   "status": "healthy",
-  "last_updated": 1747571787.407021,
+  "last_updated": 1747571877.2439618,
   "working_endpoints": [
     "https://api.helius.xyz"
   ],
@@ -8,6 +8,7 @@
   "failed_endpoints": [
     "https://api.helius.xyz/v0/tokens?api-key={API_KEY}",
     "https://api.helius.xyz/v1/tokens?api-key={API_KEY}",
-    "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}"
+    "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}",
+    "https://api.helius.xyz/v0/addresses/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/transactions?api-key={API_KEY}"
   ]
 }

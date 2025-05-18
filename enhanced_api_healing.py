@@ -87,12 +87,16 @@ class EnhancedAPIHealing:
             "solscan": [
                 "https://api.solscan.io/account?account=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
                 "https://public-api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "https://solscan.io/api/public/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+                "https://solscan.io/api/public/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                "https://pro-api.solscan.io/v1.0/token?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                "https://api.solscan.io/v2/token/meta?address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                "https://api.solscan.io/transaction?tx=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
             ],
             "helius": [
                 "https://api.helius.xyz/v0/addresses/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/balances?api-key={API_KEY}",
                 "https://api.helius.xyz/v1/tokens?api-key={API_KEY}",
-                "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}"
+                "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}",
+                "https://api.helius.xyz/v0/addresses/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/transactions?api-key={API_KEY}"
             ]
         }
         
@@ -247,8 +251,9 @@ class EnhancedAPIHealing:
                         logger.warning("No HELIUS_API_KEY environment variable found")
                         return False
                 
-                # Timeout for request
-                timeout = self.aiohttp.ClientTimeout(total=5)
+                # Timeout for request (longer timeout for slower APIs)
+                timeout_seconds = 15 if service in ["solscan", "helius"] else 10
+                timeout = self.aiohttp.ClientTimeout(total=timeout_seconds)
                 
                 # Make request
                 async with session.get(endpoint, headers=headers, timeout=timeout) as response:
