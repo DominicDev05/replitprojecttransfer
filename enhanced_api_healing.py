@@ -227,11 +227,25 @@ class EnhancedAPIHealing:
             try:
                 # Create headers with API keys if needed
                 headers = {}
+                
+                # Add BirdEye API key
                 if service == "birdeye" and os.environ.get("BIRDEYE_API_KEY"):
                     headers["X-API-KEY"] = os.environ.get("BIRDEYE_API_KEY")
-                elif service == "helius" and os.environ.get("HELIUS_API_KEY"):
-                    # Replace API key placeholder in URL
-                    endpoint = endpoint.replace("{API_KEY}", os.environ.get("HELIUS_API_KEY"))
+                
+                # Add SolScan API key if available
+                if service == "solscan" and os.environ.get("SOLSCAN_API_KEY"):
+                    headers["token"] = os.environ.get("SOLSCAN_API_KEY")
+                
+                # Handle Helius API key
+                if service == "helius":
+                    helius_api_key = os.environ.get("HELIUS_API_KEY")
+                    if helius_api_key:
+                        # Replace API key placeholder in URL safely
+                        if "{API_KEY}" in endpoint:
+                            endpoint = endpoint.replace("{API_KEY}", helius_api_key)
+                    else:
+                        logger.warning("No HELIUS_API_KEY environment variable found")
+                        return False
                 
                 # Timeout for request
                 timeout = self.aiohttp.ClientTimeout(total=5)

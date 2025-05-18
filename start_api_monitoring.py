@@ -159,6 +159,8 @@ def main():
     
     if command == "start":
         start_monitor()
+        # Don't call atexit cleanup function when using the command line
+        atexit.unregister(cleanup)
     elif command == "stop":
         stop_monitor()
     elif command == "status":
@@ -167,6 +169,8 @@ def main():
         stop_monitor()
         time.sleep(2)
         start_monitor()
+        # Don't call atexit cleanup function when using the command line
+        atexit.unregister(cleanup)
     else:
         print(f"Unknown command: {command}")
         print("Usage: python start_api_monitoring.py [start|stop|status|restart]")

@@ -1,9 +1,12 @@
 {
   "status": "critical",
-  "last_updated": 1747571526.7184145,
+  "last_updated": 1747571786.720357,
   "working_endpoints": [],
   "degraded_endpoints": [],
   "failed_endpoints": [
-    "https://api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    "https://api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "https://api.solscan.io/account?account=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "https://public-api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "https://solscan.io/api/public/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
   ]
 }

@@ -104,9 +104,9 @@
   },
   "helius": {
     "base_urls": [
+      "https://api.helius.xyz",
       "https://api.helius.xyz/v0",
-      "https://api.helius.xyz/v1",
-      "https://api.helius.xyz"
+      "https://api.helius.xyz/v1"
     ],
     "token_metadata": {}
   },

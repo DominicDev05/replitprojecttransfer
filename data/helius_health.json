@@ -1,9 +1,13 @@
 {
-  "status": "critical",
-  "last_updated": 1747571526.802407,
-  "working_endpoints": [],
+  "status": "healthy",
+  "last_updated": 1747571787.407021,
+  "working_endpoints": [
+    "https://api.helius.xyz"
+  ],
   "degraded_endpoints": [],
   "failed_endpoints": [
-    "https://api.helius.xyz/v0/tokens?api-key={API_KEY}"
+    "https://api.helius.xyz/v0/tokens?api-key={API_KEY}",
+    "https://api.helius.xyz/v1/tokens?api-key={API_KEY}",
+    "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}"
   ]
 }
