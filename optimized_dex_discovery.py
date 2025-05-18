@@ -666,9 +666,20 @@ class OptimizedDexDiscovery:
                 # Store the parsed value for debugging
                 token["_parsed_market_cap"] = market_cap
                 
+                # Get token info for logging
+                symbol = token.get("symbol", "unknown")
+                name = token.get("name", "unknown")
+                dex = token.get("dex", "unknown")
+                
                 # Apply filter with adjusted minimum threshold
                 if adjusted_min_cap <= market_cap <= max_market_cap:
                     filtered_tokens.append(token)
+                else:
+                    # Log detailed rejection reason
+                    if market_cap < adjusted_min_cap:
+                        logger.info(f"🔍 Token {symbol} ({name}) on {dex} rejected: Market cap ${market_cap} below minimum threshold ${min_market_cap}")
+                    elif market_cap > max_market_cap:
+                        logger.info(f"🔍 Token {symbol} ({name}) on {dex} rejected: Market cap ${market_cap} above maximum threshold ${max_market_cap}")
             
             logger.info(f"Filtered tokens by market cap: {len(result)} -> {len(filtered_tokens)}")
             result = filtered_tokens
