@@ -681,8 +681,7 @@ class UltimatePipeline:
         Args:
             test_mode: If True, runs test cases regardless of existing registry entries
         
-        This method specifically targets known tokens like Uberdotfun (UBER) that might 
-        be missed due to API issues with specific DEXes like Meteora.
+        This method can be used to find specific tokens when needed.
         
         Returns:
             List of discovered tokens
@@ -694,14 +693,7 @@ class UltimatePipeline:
             logger.info("Starting direct token search for high-priority tokens...")
             
             # List of high-priority tokens to directly search for
-            high_priority_searches = [
-                {
-                    "address": "8V6pDEmXV3iKC3nVjDUeDqMPBrTq8y69EovCxTokyyFd",  # Uberdotfun (UBER)
-                    "name": "Uberdotfun",
-                    "symbol": "UBER",
-                    "search_term": "uber"
-                }
-            ]
+            high_priority_searches = []  # No hard-coded tokens for now
             
             async with aiohttp.ClientSession() as session:
                 for token_info in high_priority_searches:
