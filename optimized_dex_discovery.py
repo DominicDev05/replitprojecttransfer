@@ -151,17 +151,18 @@ class OptimizedDexDiscovery:
         )
         logger.info(f"Filtered tokens by market cap: {len(all_tokens)} -> {len(market_cap_filtered)}")
         
-        # Then, apply volume filtering separately for logging purposes
-        volume_filtered = self.filter_tokens_by_criteria(
-            market_cap_filtered,
-            market_cap_range=None,  # No need to reapply market cap filter
-            min_volume_5m=min_volume_5m
-        )
-        logger.info(f"Filtered tokens by 5-minute volume: {len(market_cap_filtered)} -> {len(volume_filtered)}")
-        logger.info(f"Found {len(volume_filtered)} tokens meeting all criteria")
+        # Log tokens that pass market cap criteria but not volume (for debugging)
+        for token in market_cap_filtered:
+            symbol = token.get('symbol', 'unknown')
+            volume_5m = token.get('_parsed_volume_5m', 0)
+            if volume_5m < min_volume_5m:
+                logger.info(f"Token {symbol} meets market cap criteria but has low volume: ${volume_5m}")
         
-        logger.info(f"Filtered tokens from {len(all_tokens)} to {len(volume_filtered)} based on criteria")
-        return volume_filtered
+        # Return tokens that pass market cap filtering without volume filtering during discovery
+        # This allows us to find tokens that meet our market cap criteria even if they have low volume
+        logger.info(f"Found {len(market_cap_filtered)} tokens meeting market cap criteria")
+        logger.info(f"Filtered tokens from {len(all_tokens)} to {len(market_cap_filtered)} based on market cap only")
+        return market_cap_filtered
     
     async def find_new_tokens(self, max_age_hours: int = 72, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """

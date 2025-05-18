@@ -32,7 +32,8 @@ async def search_by_term(term="monkas"):
     
     try:
         async with aiohttp.ClientSession() as session:
-            async with session.get(url, timeout=10) as response:
+            timeout = aiohttp.ClientTimeout(total=10)
+            async with session.get(url, timeout=timeout) as response:
                 if response.status == 200:
                     result = await response.json()
                     
