@@ -120,9 +120,9 @@ class OptimizedDexDiscovery:
             logger.error(f"Error saving cache: {e}")
     
     async def find_new_tokens_with_criteria(self, max_age_hours: int = 72,
-                              min_market_cap: float = 40000, max_market_cap: float = 15000000,
+                              min_market_cap: float = 40000, max_market_cap: float = 10000000,
                               min_liquidity: float = 0, max_liquidity: float = float('inf'),
-                              min_volume_5m: float = 1000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+                              min_volume_5m: float = 5000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens based on comprehensive criteria.
         
@@ -143,14 +143,10 @@ class OptimizedDexDiscovery:
         # Discover the tokens first - without volume filtering
         all_tokens = await self.find_new_tokens(max_age_hours, keywords)
         
-        # Adjusted to LOWER the market cap range for testing - temporarily widening the filter
-        adjusted_min_market_cap = min_market_cap * 0.5  # Try with half the min market cap 
-        adjusted_max_market_cap = max_market_cap * 1.5  # Try with 50% more max market cap
-        
-        # First, filter by market cap only (with adjusted ranges)
+        # First, filter by market cap only using exact criteria (no adjustments)
         market_cap_filtered = self.filter_tokens_by_criteria(
             all_tokens,
-            market_cap_range=(adjusted_min_market_cap, adjusted_max_market_cap),
+            market_cap_range=(min_market_cap, max_market_cap),
             min_volume_5m=None  # Don't apply volume filtering here
         )
         logger.info(f"Filtered tokens by market cap: {len(all_tokens)} -> {len(market_cap_filtered)}")
