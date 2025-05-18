@@ -19927,5 +19927,33 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump": {
+    "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump",
+    "name": "New Bitcoin",
+    "symbol": "FATGIRLS",
+    "price": 6.385e-05,
+    "liquidity": 31871.42,
+    "volume_24h": 3135572.24,
+    "market_cap": 63851.0,
+    "_parsed_volume_5m": 2018.64,
+    "age_hours": 12.117091108059354,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747587347,
+    "last_updated": 1747587347,
+    "processing_history": [
+      {
+        "timestamp": 1747587347,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747587347,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      }
+    ],
+    "security_verification_result": "rejected: High security risk detected"
   }
 }
