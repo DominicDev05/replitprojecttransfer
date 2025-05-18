@@ -462,19 +462,36 @@ class OptimizedDexDiscovery:
                     price_usd = token_data.get("price", 0)
                     volume_usd = pair.get("volume", {}).get("h24", 0)
                     
-                    # Get 5-minute volume if available (check both m5 and h5 formats)
+                    # Get 5-minute volume if available (try multiple formats)
                     volume_5m = 0
                     volume_data = pair.get("volume", {})
                     
-                    # Check multiple possible ways DexScreener reports 5-min volume
-                    if "m5" in volume_data:
-                        volume_5m = volume_data.get("m5", 0)
-                    elif "h5" in volume_data: 
-                        # Some DEXes like pumpswap use h5 instead of m5 for 5-min volume
-                        volume_5m = volume_data.get("h5", 0)
+                    # Check all possible ways DexScreener reports 5-min volume
+                    if isinstance(volume_data, dict):
+                        # Method 1: Direct m5 format (most common)
+                        if "m5" in volume_data:
+                            volume_5m = float(volume_data.get("m5", 0) or 0)
+                        # Method 2: Some DEXes like pumpswap use h5 instead of m5
+                        elif "h5" in volume_data:
+                            volume_5m = float(volume_data.get("h5", 0) or 0)
+                        # Method 3: If no 5m data but has h1, estimate from that
+                        elif "h1" in volume_data and not volume_5m:
+                            h1_volume = float(volume_data.get("h1", 0) or 0)
+                            volume_5m = h1_volume / 12  # Estimate (1 hour = 12 5-minute periods)
+                        # Method 4: If all else fails and h24 exists, estimate from that
+                        elif "h24" in volume_data and not volume_5m:
+                            h24_volume = float(volume_data.get("h24", 0) or 0)
+                            volume_5m = h24_volume / 288  # Estimate (24 hours = 288 5-minute periods)
+                    # Handle case where volume_data is a direct number
+                    elif isinstance(volume_data, (int, float)):
+                        # Some DEXes might return volume directly as a number
+                        volume_5m = float(volume_data)
+                    
+                    # Log how we calculated the volume for debugging
+                    logger.debug(f"Volume data format: {type(volume_data)}")
                     
                     # Extract market cap value from token data for logging
-                    token_market_cap = token_data.get("market_cap", 0) or token_data.get("fdv", 0) or 0
+                    token_market_cap = token_data.get("market_cap", 0) or token_data.get("fdv", 0) or pair.get("fdv", 0) or 0
                     
                     logger.debug(f"Token {token_data.get('symbol')}: 5-min volume=${volume_5m}, market cap=${token_market_cap}")
                     
