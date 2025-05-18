@@ -20130,5 +20130,40 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "3EMheh5MPVWpAGDdXnGBgs6uaukKL29zv65uuXxspump": {
+    "address": "3EMheh5MPVWpAGDdXnGBgs6uaukKL29zv65uuXxspump",
+    "name": "INTERNET MONEY THINGYS",
+    "symbol": "IMT",
+    "price": 0.0002193,
+    "liquidity": 21.8,
+    "volume_24h": 81.76,
+    "market_cap": 219395.0,
+    "_parsed_volume_5m": 0.0,
+    "age_hours": 7.932821060316297,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747593468,
+    "last_updated": 1747593468,
+    "processing_history": [
+      {
+        "timestamp": 1747593468,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747593468,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747593468,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
   }
 }

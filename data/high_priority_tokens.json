@@ -5,5 +5,12 @@
     "address": "c7ebxr6hcnyyak3efoatt3znxxgm5v3ccbpp4htr6dtu",
     "pair_address": "c7ebxr6hcnyyak3efoatt3znxxgm5v3ccbpp4htr6dtu",
     "dex": "raydium"
+  },
+  {
+    "symbol": "SEED",
+    "name": "Seedcore",
+    "address": "seedEDBqu63XMdpvW2eSR9a9L1GuM1WM5BMp4nGS9Y",
+    "pair_address": "seedEDBqu63XMdpvW2eSR9a9L1GuM1WM5BMp4nGS9Y",
+    "dex": "pumpswap"
   }
 ]
