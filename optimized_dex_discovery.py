@@ -719,9 +719,18 @@ class OptimizedDexDiscovery:
                 # Store the parsed value for debugging
                 token["_parsed_volume_5m"] = volume_5m
                 
+                # Get token info for logging if not already done
+                symbol = token.get("symbol", "unknown")
+                name = token.get("name", "unknown")
+                dex = token.get("dex", "unknown")
+                
                 # Apply filter with adjusted threshold
                 if volume_5m >= adjusted_min_volume:
                     filtered_tokens.append(token)
+                else:
+                    # Log specific rejection reason with token details
+                    market_cap = token.get("_parsed_market_cap", 0)
+                    logger.info(f"🔍 Token {symbol} ({name}) on {dex} rejected: 5-minute volume ${volume_5m} below minimum threshold ${min_volume_5m}, market cap: ${market_cap}")
             
             logger.info(f"Filtered tokens by 5-minute volume: {len(result)} -> {len(filtered_tokens)}")
             result = filtered_tokens
