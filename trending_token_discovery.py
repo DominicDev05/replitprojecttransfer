@@ -165,34 +165,74 @@ class TrendingTokenDiscovery:
             logger.warning("BirdEye API key not available")
             return []
         
-        url = "https://public-api.birdeye.so/v1/trending"
-        headers = {"X-API-KEY": BIRDEYE_API_KEY}
+        # Try multiple BirdEye endpoints for trending tokens
+        endpoints = [
+            # Primary endpoint (v2 API)
+            "https://public-api.birdeye.so/v2/defi/trending?chain=solana",
+            # Fallback endpoint (v1 API)
+            "https://public-api.birdeye.so/v1/trending",
+            # Alternative API endpoint 
+            "https://api.birdeye.so/v1/trending"
+        ]
         
+        headers = {"X-API-KEY": BIRDEYE_API_KEY, "Accept": "application/json"}
+        
+        for url in endpoints:
+            try:
+                if self.session is None:
+                    await self.ensure_session()
+                
+                logger.info(f"Trying BirdEye endpoint: {url}")
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        content_type = response.headers.get('Content-Type', '')
+                        if 'application/json' not in content_type:
+                            logger.warning(f"BirdEye API returned unexpected content type: {content_type}")
+                            continue
+                            
+                        data = await response.json()
+                        if data.get("success") and "data" in data:
+                            tokens = data["data"]
+                            if isinstance(tokens, list) and tokens:
+                                logger.info(f"Successfully retrieved {len(tokens)} tokens from BirdEye using {url}")
+                                # Format tokens
+                                return [
+                                    {
+                                        "address": token.get("address", ""),
+                                        "name": token.get("name", ""),
+                                        "symbol": token.get("symbol", ""),
+                                        "rank": idx + 1,
+                                        "source": "birdeye"
+                                    }
+                                    for idx, token in enumerate(tokens)
+                                ]
+                    else:
+                        logger.warning(f"BirdEye API endpoint {url} returned status code {response.status}")
+            except Exception as e:
+                logger.error(f"Error fetching trending tokens from BirdEye endpoint {url}: {e}")
+        
+        # If all endpoints failed, try the marketplace endpoint as a last resort
         try:
-            if self.session is None:
-                await self.ensure_session()
-            
+            url = "https://api.birdeye.so/defi/marketplace?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50"
             async with self.session.get(url, headers=headers) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if data.get("success") and "data" in data:
-                        tokens = data["data"]
-                        # Format tokens
+                    if data.get("success") and "data" in data and "tokens" in data["data"]:
+                        tokens = data["data"]["tokens"]
+                        logger.info(f"Successfully retrieved {len(tokens)} tokens from BirdEye marketplace")
                         return [
                             {
                                 "address": token.get("address", ""),
                                 "name": token.get("name", ""),
                                 "symbol": token.get("symbol", ""),
                                 "rank": idx + 1,
-                                "source": "birdeye"
+                                "source": "birdeye_marketplace"
                             }
                             for idx, token in enumerate(tokens)
                         ]
-                else:
-                    logger.warning(f"BirdEye API returned status code {response.status}")
         except Exception as e:
-            logger.error(f"Error fetching trending tokens from BirdEye: {e}")
-        
+            logger.error(f"Error fetching tokens from BirdEye marketplace: {e}")
+            
         return []
     
     async def _get_dexscreener_trending_tokens(self) -> List[Dict[str, Any]]:
@@ -239,31 +279,100 @@ class TrendingTokenDiscovery:
         Returns:
             List of trending tokens
         """
-        url = "https://jupiter-price-api.quiknode.pro/v1/price-api/tokens/popular"
+        # Try multiple Jupiter endpoints for trending/popular tokens
+        endpoints = [
+            # Primary endpoint (Jupiter API v6)
+            "https://price.jup.ag/v6/popular",
+            # Fallback endpoint
+            "https://price.jup.ag/v4/popular",
+            # Alternative endpoint (tokens list filtered later)
+            "https://token.jup.ag/all"
+        ]
         
+        for url in endpoints:
+            try:
+                if self.session is None:
+                    await self.ensure_session()
+                
+                logger.info(f"Trying Jupiter endpoint: {url}")
+                
+                # Set proper headers for Jupiter API
+                headers = {
+                    "Accept": "application/json",
+                    "User-Agent": "Solana-Token-Discovery/1.0"
+                }
+                
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        tokens = []
+                        
+                        # Handle different response formats
+                        if "data" in data and isinstance(data["data"], list):
+                            # Standard popular tokens endpoint
+                            tokens = data["data"]
+                        elif "mintlist" in data:
+                            # Alternative format with mintlist
+                            tokens = data["mintlist"]
+                        elif isinstance(data, list):
+                            # All tokens list
+                            # Only take the first 50 tokens as they're usually sorted by importance
+                            tokens = data[:50]
+                            
+                        if tokens:
+                            logger.info(f"Successfully retrieved {len(tokens)} tokens from Jupiter using {url}")
+                            
+                            # Format tokens based on the API response structure
+                            formatted_tokens = []
+                            for idx, token in enumerate(tokens):
+                                # Handle different token formats
+                                if isinstance(token, str):
+                                    # Just address format
+                                    formatted_tokens.append({
+                                        "address": token,
+                                        "name": f"Unknown {idx+1}",
+                                        "symbol": f"UNK{idx+1}",
+                                        "rank": idx + 1,
+                                        "source": "jupiter"
+                                    })
+                                else:
+                                    # Standard object format
+                                    formatted_tokens.append({
+                                        "address": token.get("address", token.get("mint", "")),
+                                        "name": token.get("name", f"Unknown {idx+1}"),
+                                        "symbol": token.get("symbol", f"UNK{idx+1}"),
+                                        "rank": idx + 1,
+                                        "source": "jupiter"
+                                    })
+                            
+                            return formatted_tokens
+                    else:
+                        logger.warning(f"Jupiter API endpoint {url} returned status code {response.status}")
+            except Exception as e:
+                logger.error(f"Error fetching trending tokens from Jupiter endpoint {url}: {e}")
+        
+        # If all endpoints failed, try a last resort approach with Solana token list
         try:
-            if self.session is None:
-                await self.ensure_session()
-            
+            url = "https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/src/tokens/solana.tokenlist.json"
             async with self.session.get(url) as response:
                 if response.status == 200:
                     data = await response.json()
-                    if "data" in data:
-                        # Format tokens
+                    if "tokens" in data and isinstance(data["tokens"], list):
+                        # Sort by highest market cap/popularity (typically at the top of the token list)
+                        tokens = data["tokens"][:50]  # Take only top 50
+                        logger.info(f"Using Solana token list as fallback with {len(tokens)} tokens")
                         return [
                             {
                                 "address": token.get("address", ""),
-                                "name": token.get("name", ""),
-                                "symbol": token.get("symbol", ""),
+                                "name": token.get("name", f"Unknown {idx+1}"),
+                                "symbol": token.get("symbol", f"UNK{idx+1}"),
                                 "rank": idx + 1,
-                                "source": "jupiter"
+                                "source": "solana_tokenlist"
                             }
-                            for idx, token in enumerate(data["data"])
+                            for idx, token in enumerate(tokens)
                         ]
-                else:
-                    logger.warning(f"Jupiter API returned status code {response.status}")
         except Exception as e:
-            logger.error(f"Error fetching trending tokens from Jupiter: {e}")
+            logger.error(f"Error fetching from Solana token list: {e}")
         
         return []
     
