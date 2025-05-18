@@ -304,7 +304,9 @@ class AdaptiveGoPlusClient:
                     status_code = response.status
                     response_text = await response.text()
             else:  # POST
-                async with self.session.post(url, json=params, headers=headers, timeout=30) as response:
+                # Use ClientTimeout object for proper typing
+                timeout = aiohttp.ClientTimeout(total=30)
+                async with self.session.post(url, json=params, headers=headers, timeout=timeout) as response:
                     status_code = response.status
                     response_text = await response.text()
                     
