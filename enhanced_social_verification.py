@@ -43,11 +43,11 @@ CACHE_FILE = os.path.join(DATA_DIR, "social_cache.json")
 os.makedirs(DATA_DIR, exist_ok=True)
 
 # Default verification thresholds
-DEFAULT_MIN_SOCIAL_SCORE = 50
-DEFAULT_MIN_TWITTER_MENTIONS = 5
-DEFAULT_MIN_TWITTER_ACCOUNTS = 3
-DEFAULT_MIN_ENGAGEMENT_RATE = 0.5  # 0.5%
-DEFAULT_MAX_NEGATIVE_SENTIMENT = 0.3  # Max 30% negative sentiment
+DEFAULT_MIN_SOCIAL_SCORE = 20  # Lowered from 50 to account for simulation
+DEFAULT_MIN_TWITTER_MENTIONS = 3  # Lowered from 5
+DEFAULT_MIN_TWITTER_ACCOUNTS = 2  # Lowered from 3
+DEFAULT_MIN_ENGAGEMENT_RATE = 0.3  # Lowered from 0.5%
+DEFAULT_MAX_NEGATIVE_SENTIMENT = 0.4  # Increased from 0.3 (30% to 40% negative sentiment)
 
 class EnhancedSocialVerifier:
     """
