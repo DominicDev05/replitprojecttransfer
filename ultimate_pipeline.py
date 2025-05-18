@@ -692,30 +692,8 @@ class UltimatePipeline:
             import aiohttp
             logger.info("Starting direct token search for high-priority tokens...")
             
-            # List of high-priority tokens to directly search for
-            high_priority_searches = [
-                {
-                    "symbol": "FATGIRLS",
-                    "name": "FATGIRLS",
-                    "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump",
-                    "search_term": "FATGIRLS",
-                    "high_priority": True
-                },
-                {
-                    "symbol": "SEED",
-                    "name": "SEED Token",
-                    "address": "seedEDBqu63XMdpvW2eSR9a9L1GuM1WM5BMp4nGS9Y",
-                    "search_term": "SEED token",
-                    "high_priority": True
-                },
-                {
-                    "symbol": "TIME",
-                    "name": "Time",
-                    "address": "c7ebxr6hcnyyak3efoatt3znxxgm5v3ccbpp4htr6dtu",
-                    "search_term": "TIME token", 
-                    "high_priority": True
-                }
-            ]  # High-priority tokens with special handling needs
+            # No high-priority token list as requested by user
+            high_priority_searches = []
             
             async with aiohttp.ClientSession() as session:
                 for token_info in high_priority_searches:
