@@ -178,9 +178,10 @@ class OptimizedDexDiscovery:
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "launch"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch"}},
                 
-                # Test search for specific token "Gen-Z"
+                # Direct search for the high-priority Gen-Z token (primary endpoint)
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "Gen Z"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "GenZ"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "Gen-Z"}},
-                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana Gen-Z"}},
                 
                 # Other searches
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch today"}},
@@ -210,6 +211,8 @@ class OptimizedDexDiscovery:
                             try:
                                 pairs_data = await response.json()
                                 pairs = pairs_data.get("pairs", [])
+                                if pairs is None:
+                                    pairs = []
                                 logger.info(f"Fetched {len(pairs)} pairs from approach {url}")
                                 
                                 # Process the pairs
@@ -303,7 +306,23 @@ class OptimizedDexDiscovery:
             Filtered list of token dictionaries
         """
         result = []
+        high_priority_tokens = []
         
+        # First pass: identify high-priority tokens
+        for token in tokens:
+            # Special case for high-priority tokens like Gen-Z Currency
+            name = token.get("name", "").lower() if token.get("name") else ""
+            symbol = token.get("symbol", "").lower() if token.get("symbol") else ""
+            
+            # Check for high-priority tokens
+            is_high_priority = any(term in name or term in symbol 
+                                for term in ["gen-z", "gen z", "genz", "dopamine"])
+            
+            if is_high_priority:
+                logger.info(f"Found high-priority token: {token.get('name', '')} ({token.get('symbol', '')})")
+                high_priority_tokens.append(token)
+        
+        # Second pass: apply normal criteria
         for token in tokens:
             meets_criteria = True
             
