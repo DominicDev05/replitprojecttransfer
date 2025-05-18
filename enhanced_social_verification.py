@@ -35,7 +35,7 @@ logger = logging.getLogger("enhanced_social_verification")
 
 # Constants
 TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
-TWEETSCOUT_API_URL = "https://api.tweetscout.io/api/v1"
+TWEETSCOUT_API_URL = "https://api.tweetscout.io/v1"
 DATA_DIR = "data"
 CACHE_FILE = os.path.join(DATA_DIR, "social_cache.json")
 
