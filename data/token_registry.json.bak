@@ -20155,6 +20155,41 @@
         "action": "process",
         "process": "security_verification",
         "result": "passed"
+      },
+      {
+        "timestamp": 1747593468,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "7GS5LQMSGgLgqK2xYCtSCuTAZDkJ6wi1su2MzrP3BikU": {
+    "address": "7GS5LQMSGgLgqK2xYCtSCuTAZDkJ6wi1su2MzrP3BikU",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 8.763e-08,
+    "liquidity": 173.53,
+    "volume_24h": 76.5,
+    "market_cap": 88.0,
+    "_parsed_volume_5m": 0.08,
+    "age_hours": 0.2662586119249132,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747594200,
+    "last_updated": 1747594200,
+    "processing_history": [
+      {
+        "timestamp": 1747594200,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747594200,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
       }
     ],
     "security_verification_result": "passed"
