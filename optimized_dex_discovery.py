@@ -265,9 +265,11 @@ class OptimizedDexDiscovery:
                                             token_name = base_token.get("name", "").lower()
                                             token_symbol = base_token.get("symbol", "").lower()
                                             
-                                            if "gen-z" in token_name or "genz" in token_name or "dopamine" in token_symbol:
+                                            # Check for Gen-Z (Dopamine) or Internet token as high priority
+                                            if ("gen-z" in token_name or "genz" in token_name or "dopamine" in token_symbol or
+                                                "internet" in token_name or "internet" in token_symbol):
                                                 is_high_priority = True
-                                                logger.info(f"Found high-priority Gen-Z token: name={base_token.get('name')}, symbol={base_token.get('symbol')}")
+                                                logger.info(f"Found high-priority token: name={base_token.get('name')}, symbol={base_token.get('symbol')}")
                                                 logger.info(f"Token financial data: market_cap=${market_cap}, 5min_volume=${volume_5m}, 24h_volume=${volume_24h}")
                                             
                                             token = {
