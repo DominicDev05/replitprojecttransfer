@@ -1,0 +1,58 @@
+{
+  "last_healing": 1747579840.131883,
+  "healing_interval": 3600,
+  "jupiter": {
+    "last_healing": 1747579835.8845608,
+    "working_endpoints": [
+      {
+        "url": "https://token.jup.ag/all",
+        "tokens_count": 287863,
+        "response_time": 0.2770528793334961
+      }
+    ],
+    "failed_endpoints": [
+      {
+        "url": "https://price.jup.ag/v6/popular",
+        "error": "Cannot connect to host price.jup.ag:443 ssl:default [No address associated with hostname]"
+      },
+      {
+        "url": "https://price.jup.ag/v4/popular",
+        "error": "Cannot connect to host price.jup.ag:443 ssl:default [No address associated with hostname]"
+      },
+      {
+        "url": "https://station.jup.ag/api/popular-tokens",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://station.jup.ag/api/tokens/popular",
+        "error": "HTTP 404"
+      }
+    ]
+  },
+  "birdeye": {
+    "last_healing": 1747579839.0692863,
+    "working_endpoints": [],
+    "failed_endpoints": [
+      {
+        "url": "https://public-api.birdeye.so/v2/defi/trending?chain=solana",
+        "error": "Invalid content type: text/html; charset=utf-8"
+      },
+      {
+        "url": "https://public-api.birdeye.so/v1/trending",
+        "error": "Invalid content type: text/html; charset=utf-8"
+      },
+      {
+        "url": "https://api.birdeye.so/v1/trending",
+        "error": "HTTP 521"
+      },
+      {
+        "url": "https://api.birdeye.so/defi/marketplace?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50",
+        "error": "HTTP 521"
+      },
+      {
+        "url": "https://api.birdeye.so/v2/defi/tokens?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50&chain=solana",
+        "error": "HTTP 521"
+      }
+    ]
+  }
+}

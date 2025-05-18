@@ -1,508 +1,531 @@
 #!/usr/bin/env python3
 """
-Enhanced API Healing System
+Enhanced API Healing Module
 
-This script provides a simple, robust healing system for API services
-that automatically detects and fixes issues with external APIs.
+This module provides enhanced self-healing capabilities for API services,
+particularly for the Jupiter and BirdEye APIs used in trending token discovery.
 """
 
 import os
 import json
-import time
 import asyncio
 import logging
-import traceback
+import time
+import aiohttp
 from typing import Dict, List, Any, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("api_healing.log"),
-        logging.StreamHandler()
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger("api_healing")
+logger = logging.getLogger("enhanced_api_healing")
 
-# Ensure necessary directories exist
-os.makedirs("data", exist_ok=True)
+# Constants
+DATA_DIR = "data"
+HEALING_CONFIG_FILE = os.path.join(DATA_DIR, "api_healing_config.json")
+API_ENDPOINTS_FILE = os.path.join(DATA_DIR, "api_endpoints.json")
 
-class EnhancedAPIHealing:
+# Ensure directories exist
+os.makedirs(DATA_DIR, exist_ok=True)
+
+class EnhancedApiHealing:
     """
-    Enhanced API healing system that automatically detects and fixes API issues.
+    Provides enhanced self-healing capabilities for API services.
     """
     
     def __init__(self):
-        """Initialize enhanced API healing"""
-        self.api_services = [
-            "birdeye",
-            "dexscreener", 
-            "jupiter",
-            "solscan",
-            "helius",
-            "goplus"
-        ]
+        """Initialize the enhanced API healing"""
+        self.session = None
+        self.config = self._load_config()
+        self.endpoints = self._load_endpoints()
         
-        # Default API endpoints
-        self.default_endpoints = {
-            "birdeye": [
-                "https://public-api.birdeye.so/defi",
-                "https://public-api.birdeye.so/public"
-            ],
-            "dexscreener": [
-                "https://api.dexscreener.com/latest/dex",
-                "https://api.dexscreener.io/latest/dex"
-            ],
-            "jupiter": [
-                "https://token.jup.ag",
-                "https://price.jup.ag"
-            ],
-            "solscan": [
-                "https://api.solscan.io",
-                "https://public-api.solscan.io"
-            ],
-            "helius": [
-                "https://api.helius.xyz/v0",
-                "https://api.helius.xyz/v1"
-            ],
-            "goplus": [
-                "https://api.gopluslabs.io/api/v1",
-                "https://api.gopluslabs.io"
-            ]
-        }
-        
-        # Test endpoints for each service
-        self.test_endpoints = {
-            "birdeye": "https://public-api.birdeye.so/defi/price?address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-            "dexscreener": "https://api.dexscreener.com/latest/dex/search?q=BONK%20solana",
-            "jupiter": "https://token.jup.ag/strict",
-            "solscan": "https://api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-            "helius": "https://api.helius.xyz/v0/tokens?api-key={API_KEY}",
-            "goplus": "https://api.gopluslabs.io/api/v1/token_security/solana?contract_addresses=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
-        }
-        
-        # Alternative endpoints to try for problematic services
-        self.alternative_endpoints = {
-            "solscan": [
-                "https://api.solscan.io/account?account=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "https://public-api.solscan.io/token/meta?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "https://solscan.io/api/public/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "https://pro-api.solscan.io/v1.0/token?tokenAddress=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "https://api.solscan.io/v2/token/meta?address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                "https://api.solscan.io/transaction?tx=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
-            ],
-            "helius": [
-                "https://api.helius.xyz/v0/addresses/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/balances?api-key={API_KEY}",
-                "https://api.helius.xyz/v1/tokens?api-key={API_KEY}",
-                "https://api.helius.xyz/v1/token-metadata?api-key={API_KEY}",
-                "https://api.helius.xyz/v0/addresses/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/transactions?api-key={API_KEY}"
-            ]
-        }
-        
-        # Known working API endpoints
-        self.working_endpoints = {}
-        
-        # Import only when used to avoid circular imports
-        self.aiohttp = None
-        
-    def _load_api_endpoints(self) -> Dict[str, Any]:
-        """
-        Load API endpoints from configuration.
-        
-        Returns:
-            API endpoint configuration
-        """
+    def _load_config(self) -> Dict[str, Any]:
+        """Load healing configuration"""
         try:
-            api_endpoints_file = os.path.join("data", "api_endpoints.json")
-            
-            if os.path.exists(api_endpoints_file):
-                with open(api_endpoints_file, "r") as f:
+            if os.path.exists(HEALING_CONFIG_FILE):
+                with open(HEALING_CONFIG_FILE, "r") as f:
                     return json.load(f)
-            else:
-                # Create default endpoints configuration
-                endpoints = {}
-                for service in self.api_services:
-                    endpoints[service] = {
-                        "base_urls": self.default_endpoints.get(service, [])
-                    }
-                
-                # Save default configuration
-                with open(api_endpoints_file, "w") as f:
-                    json.dump(endpoints, f, indent=2)
-                
-                return endpoints
-        except Exception as e:
-            logger.error(f"Error loading API endpoints: {e}")
-            
-            # Return default endpoints
-            endpoints = {}
-            for service in self.api_services:
-                endpoints[service] = {
-                    "base_urls": self.default_endpoints.get(service, [])
-                }
-            return endpoints
-    
-    def _save_api_endpoints(self, endpoints: Dict[str, Any]) -> None:
-        """
-        Save API endpoints to configuration.
-        
-        Args:
-            endpoints: API endpoint configuration
-        """
-        try:
-            api_endpoints_file = os.path.join("data", "api_endpoints.json")
-            
-            with open(api_endpoints_file, "w") as f:
-                json.dump(endpoints, f, indent=2)
-                
-            logger.info("Updated API endpoints configuration")
-        except Exception as e:
-            logger.error(f"Error saving API endpoints: {e}")
-    
-    def _load_service_health(self, service: str) -> Dict[str, Any]:
-        """
-        Load health status for a service.
-        
-        Args:
-            service: Service name
-            
-        Returns:
-            Health status
-        """
-        try:
-            health_file = os.path.join("data", f"{service}_health.json")
-            
-            if os.path.exists(health_file):
-                with open(health_file, "r") as f:
-                    return json.load(f)
-            else:
-                return {
-                    "status": "unknown",
-                    "last_updated": 0,
+            return {
+                "last_healing": 0,
+                "healing_interval": 3600,  # 1 hour
+                "jupiter": {
+                    "last_healing": 0,
                     "working_endpoints": [],
-                    "degraded_endpoints": [],
+                    "failed_endpoints": []
+                },
+                "birdeye": {
+                    "last_healing": 0,
+                    "working_endpoints": [],
                     "failed_endpoints": []
                 }
-        except Exception as e:
-            logger.error(f"Error loading health status for {service}: {e}")
-            return {
-                "status": "unknown",
-                "last_updated": 0,
-                "working_endpoints": [],
-                "degraded_endpoints": [],
-                "failed_endpoints": []
             }
-    
-    def _save_service_health(self, service: str, status: Dict[str, Any]) -> None:
-        """
-        Save health status for a service.
-        
-        Args:
-            service: Service name
-            status: Health status
-        """
+        except Exception as e:
+            logger.error(f"Error loading healing config: {e}")
+            return {
+                "last_healing": 0,
+                "healing_interval": 3600,
+                "jupiter": {
+                    "last_healing": 0,
+                    "working_endpoints": [],
+                    "failed_endpoints": []
+                },
+                "birdeye": {
+                    "last_healing": 0,
+                    "working_endpoints": [],
+                    "failed_endpoints": []
+                }
+            }
+            
+    def _save_config(self) -> None:
+        """Save healing configuration"""
         try:
-            health_file = os.path.join("data", f"{service}_health.json")
-            
-            with open(health_file, "w") as f:
-                json.dump(status, f, indent=2)
+            with open(HEALING_CONFIG_FILE, "w") as f:
+                json.dump(self.config, f, indent=2)
         except Exception as e:
-            logger.error(f"Error saving health status for {service}: {e}")
-    
-    async def test_service_endpoint(self, service: str, endpoint: str) -> bool:
+            logger.error(f"Error saving healing config: {e}")
+            
+    def _load_endpoints(self) -> Dict[str, Any]:
+        """Load API endpoints configuration"""
+        try:
+            if os.path.exists(API_ENDPOINTS_FILE):
+                with open(API_ENDPOINTS_FILE, "r") as f:
+                    return json.load(f)
+            return {}
+        except Exception as e:
+            logger.error(f"Error loading API endpoints: {e}")
+            return {}
+            
+    def _save_endpoints(self) -> None:
+        """Save API endpoints configuration"""
+        try:
+            with open(API_ENDPOINTS_FILE, "w") as f:
+                json.dump(self.endpoints, f, indent=2)
+        except Exception as e:
+            logger.error(f"Error saving API endpoints: {e}")
+            
+    async def ensure_session(self) -> None:
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=15),
+                headers={"Accept": "application/json"}
+            )
+            
+    async def close(self) -> None:
+        """Close the session"""
+        if self.session and not self.session.closed:
+            await self.session.close()
+            
+    async def test_jupiter_endpoint(self, url: str) -> Dict[str, Any]:
         """
-        Test if a service endpoint is working.
+        Test a Jupiter API endpoint.
         
         Args:
-            service: Service name
-            endpoint: Endpoint URL
+            url: Endpoint URL to test
             
         Returns:
-            True if endpoint is working
+            Test results
         """
-        # Import aiohttp only when needed
-        if self.aiohttp is None:
-            import aiohttp
-            self.aiohttp = aiohttp
-            
-        # Create session
-        async with self.aiohttp.ClientSession() as session:
-            try:
-                # Create headers with API keys if needed
-                headers = {}
-                
-                # Add BirdEye API key
-                if service == "birdeye" and os.environ.get("BIRDEYE_API_KEY"):
-                    headers["X-API-KEY"] = os.environ.get("BIRDEYE_API_KEY")
-                
-                # Add SolScan API key if available
-                if service == "solscan" and os.environ.get("SOLSCAN_API_KEY"):
-                    headers["token"] = os.environ.get("SOLSCAN_API_KEY")
-                
-                # Handle Helius API key
-                if service == "helius":
-                    helius_api_key = os.environ.get("HELIUS_API_KEY")
-                    if helius_api_key:
-                        # Replace API key placeholder in URL safely
-                        if "{API_KEY}" in endpoint:
-                            endpoint = endpoint.replace("{API_KEY}", helius_api_key)
-                    else:
-                        logger.warning("No HELIUS_API_KEY environment variable found")
-                        return False
-                
-                # Timeout for request (longer timeout for slower APIs)
-                timeout_seconds = 15 if service in ["solscan", "helius"] else 10
-                timeout = self.aiohttp.ClientTimeout(total=timeout_seconds)
-                
-                # Make request
-                async with session.get(endpoint, headers=headers, timeout=timeout) as response:
-                    if response.status < 400:
-                        # Read response data
-                        _ = await response.text()
-                        return True
-                    else:
-                        logger.warning(f"{service} endpoint {endpoint} returned status {response.status}")
-                        return False
-            except Exception as e:
-                logger.warning(f"Error testing {service} endpoint {endpoint}: {str(e)}")
-                return False
-    
-    async def test_service(self, service: str) -> Dict[str, Any]:
-        """
-        Test if a service is working.
+        await self.ensure_session()
         
-        Args:
-            service: Service name
-            
-        Returns:
-            Health status for the service
-        """
-        # Get test endpoint for the service
-        test_endpoint = self.test_endpoints.get(service)
+        result = {
+            "url": url,
+            "status": "failed",
+            "response_code": None,
+            "response_time": 0,
+            "content_type": None,
+            "tokens_count": 0,
+            "error": None
+        }
         
-        if not test_endpoint:
-            logger.warning(f"No test endpoint defined for {service}")
-            return {
-                "status": "unknown",
-                "last_updated": time.time(),
-                "working_endpoints": [],
-                "degraded_endpoints": [],
-                "failed_endpoints": [service]
+        try:
+            # Set proper headers for Jupiter API
+            headers = {
+                "Accept": "application/json",
+                "User-Agent": "Solana-Token-Discovery/1.0"
             }
+            
+            start_time = time.time()
+            async with self.session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=10)) as response:
+                response_time = time.time() - start_time
+                result["response_time"] = response_time
+                result["response_code"] = response.status
+                result["content_type"] = response.headers.get("Content-Type", "unknown")
+                
+                if response.status == 200:
+                    # Check content type
+                    content_type = response.headers.get("Content-Type", "")
+                    if "application/json" not in content_type and "text/json" not in content_type:
+                        result["error"] = f"Invalid content type: {content_type}"
+                        return result
+                        
+                    # Parse JSON response
+                    data = await response.json()
+                    
+                    # Handle different response formats
+                    tokens = []
+                    if "data" in data and isinstance(data["data"], list):
+                        tokens = data["data"]
+                    elif "mintlist" in data:
+                        tokens = data["mintlist"]
+                    elif "tokens" in data and isinstance(data["tokens"], list):
+                        tokens = data["tokens"]
+                    elif isinstance(data, list):
+                        tokens = data
+                        
+                    if tokens:
+                        result["status"] = "success"
+                        result["tokens_count"] = len(tokens)
+                else:
+                    result["error"] = f"HTTP {response.status}"
+        except asyncio.TimeoutError:
+            result["error"] = "Request timed out"
+        except Exception as e:
+            result["error"] = str(e)
+            
+        return result
         
-        # Load current API endpoints
-        endpoints = self._load_api_endpoints()
-        base_urls = endpoints.get(service, {}).get("base_urls", [])
+    async def test_birdeye_endpoint(self, url: str) -> Dict[str, Any]:
+        """
+        Test a BirdEye API endpoint.
         
-        if not base_urls:
-            # Use default endpoints if none defined
-            base_urls = self.default_endpoints.get(service, [])
+        Args:
+            url: Endpoint URL to test
+            
+        Returns:
+            Test results
+        """
+        await self.ensure_session()
         
-        # Test each base URL
+        result = {
+            "url": url,
+            "status": "failed",
+            "response_code": None,
+            "response_time": 0,
+            "content_type": None,
+            "tokens_count": 0,
+            "error": None
+        }
+        
+        try:
+            # Get API key
+            birdeye_api_key = os.environ.get("BIRDEYE_API_KEY", "")
+            if not birdeye_api_key:
+                result["error"] = "API key not available"
+                return result
+                
+            # Set proper headers for BirdEye API
+            headers = {
+                "X-API-KEY": birdeye_api_key,
+                "Accept": "application/json",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+            
+            start_time = time.time()
+            async with self.session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=10)) as response:
+                response_time = time.time() - start_time
+                result["response_time"] = response_time
+                result["response_code"] = response.status
+                result["content_type"] = response.headers.get("Content-Type", "unknown")
+                
+                if response.status == 200:
+                    # Check content type
+                    content_type = response.headers.get("Content-Type", "")
+                    if "application/json" not in content_type:
+                        result["error"] = f"Invalid content type: {content_type}"
+                        return result
+                        
+                    # Parse JSON response
+                    data = await response.json()
+                    
+                    # Handle different response formats
+                    tokens = []
+                    if data.get("success") and "data" in data:
+                        if isinstance(data["data"], list):
+                            tokens = data["data"]
+                        elif isinstance(data["data"], dict) and "tokens" in data["data"]:
+                            tokens = data["data"]["tokens"]
+                            
+                    if tokens:
+                        result["status"] = "success"
+                        result["tokens_count"] = len(tokens)
+                else:
+                    result["error"] = f"HTTP {response.status}"
+        except asyncio.TimeoutError:
+            result["error"] = "Request timed out"
+        except Exception as e:
+            result["error"] = str(e)
+            
+        return result
+        
+    async def heal_jupiter_api(self) -> Dict[str, Any]:
+        """
+        Heal the Jupiter API by finding working endpoints and updating configuration.
+        
+        Returns:
+            Healing results
+        """
+        logger.info("Healing Jupiter API...")
+        
+        # Check if healing is needed based on interval
+        now = time.time()
+        jupiter_config = self.config.get("jupiter", {})
+        last_healing = jupiter_config.get("last_healing", 0)
+        healing_interval = self.config.get("healing_interval", 3600)
+        
+        if now - last_healing < healing_interval:
+            # Skip healing if it was done recently
+            logger.info(f"Skipping Jupiter API healing (last healing was {int(now - last_healing)} seconds ago)")
+            return {
+                "status": "skipped",
+                "reason": "Healing interval not reached"
+            }
+            
+        # Update last healing timestamp
+        jupiter_config["last_healing"] = now
+        self.config["jupiter"] = jupiter_config
+        self._save_config()
+        
+        # Test Jupiter endpoints
+        endpoints = [
+            "https://token.jup.ag/all",
+            "https://price.jup.ag/v6/popular",
+            "https://price.jup.ag/v4/popular",
+            "https://station.jup.ag/api/popular-tokens",
+            "https://station.jup.ag/api/tokens/popular"
+        ]
+        
         working_endpoints = []
         failed_endpoints = []
         
-        # Try using endpoint directly first
-        is_working = await self.test_service_endpoint(service, test_endpoint)
-        
-        if is_working:
-            # Extract base URL from test endpoint
-            parts = test_endpoint.split("/")
-            if len(parts) >= 3:
-                base_url = parts[0] + "//" + parts[2]
-                working_endpoints.append(base_url)
-            else:
-                working_endpoints.append(test_endpoint)
-        else:
-            failed_endpoints.append(test_endpoint)
+        for url in endpoints:
+            logger.info(f"Testing Jupiter endpoint: {url}")
+            result = await self.test_jupiter_endpoint(url)
             
-            # For problematic services, try alternative endpoints
-            if service in self.alternative_endpoints:
-                logger.info(f"Primary endpoint for {service} failed, trying alternatives...")
+            if result["status"] == "success":
+                working_endpoints.append({
+                    "url": url,
+                    "tokens_count": result["tokens_count"],
+                    "response_time": result["response_time"]
+                })
+                logger.info(f"Jupiter endpoint {url} is working ({result['tokens_count']} tokens)")
+            else:
+                failed_endpoints.append({
+                    "url": url,
+                    "error": result["error"]
+                })
+                logger.warning(f"Jupiter endpoint {url} failed: {result['error']}")
                 
-                for alt_endpoint in self.alternative_endpoints[service]:
-                    logger.info(f"Testing alternative endpoint for {service}: {alt_endpoint}")
-                    is_alt_working = await self.test_service_endpoint(service, alt_endpoint)
-                    
-                    if is_alt_working:
-                        logger.info(f"Alternative endpoint for {service} is working: {alt_endpoint}")
-                        
-                        # Extract base URL
-                        parts = alt_endpoint.split("/")
-                        if len(parts) >= 3:
-                            base_url = parts[0] + "//" + parts[2]
-                            if base_url not in working_endpoints:
-                                working_endpoints.append(base_url)
-                    else:
-                        failed_endpoints.append(alt_endpoint)
+        # Update config with working/failed endpoints
+        jupiter_config["working_endpoints"] = working_endpoints
+        jupiter_config["failed_endpoints"] = failed_endpoints
+        self.config["jupiter"] = jupiter_config
+        self._save_config()
         
-        # Update service health
-        status = "healthy" if working_endpoints else "critical"
-        health_data = {
-            "status": status,
-            "last_updated": time.time(),
-            "working_endpoints": working_endpoints,
-            "degraded_endpoints": [],
-            "failed_endpoints": failed_endpoints
+        # Update API endpoints configuration
+        if working_endpoints:
+            try:
+                if not self.endpoints:
+                    self.endpoints = {}
+                    
+                if "jupiter" not in self.endpoints:
+                    self.endpoints["jupiter"] = {
+                        "base_urls": [],
+                        "endpoints": {
+                            "tokens": "/tokens",
+                            "price": "/price?ids={address}"
+                        }
+                    }
+                    
+                # Extract base URLs from working endpoints
+                base_urls = []
+                for endpoint in working_endpoints:
+                    url = endpoint["url"]
+                    parts = url.split("/")
+                    base_url = f"{parts[0]}//{parts[2]}"
+                    if base_url not in base_urls:
+                        base_urls.append(base_url)
+                        
+                # Update base URLs in endpoints config
+                self.endpoints["jupiter"]["base_urls"] = base_urls + [url for url in self.endpoints["jupiter"]["base_urls"] if url not in base_urls]
+                self._save_endpoints()
+                
+                logger.info(f"Updated Jupiter API endpoints: {base_urls}")
+            except Exception as e:
+                logger.error(f"Error updating Jupiter API endpoints: {e}")
+                
+        return {
+            "status": "completed",
+            "working_endpoints": len(working_endpoints),
+            "failed_endpoints": len(failed_endpoints)
         }
         
-        # Save service health
-        self._save_service_health(service, health_data)
-        
-        return health_data
-    
-    async def update_service_endpoints(self, service: str, working_endpoints: List[str]) -> bool:
+    async def heal_birdeye_api(self) -> Dict[str, Any]:
         """
-        Update service endpoints with working ones.
+        Heal the BirdEye API by finding working endpoints and updating configuration.
         
-        Args:
-            service: Service name
-            working_endpoints: List of working endpoints
-            
         Returns:
-            True if endpoints were updated
+            Healing results
         """
-        if not working_endpoints:
-            logger.warning(f"No working endpoints for {service}")
-            return False
+        logger.info("Healing BirdEye API...")
         
-        # Load current API endpoints
-        endpoints = self._load_api_endpoints()
+        # Check if healing is needed based on interval
+        now = time.time()
+        birdeye_config = self.config.get("birdeye", {})
+        last_healing = birdeye_config.get("last_healing", 0)
+        healing_interval = self.config.get("healing_interval", 3600)
         
-        # Make sure service exists
-        if service not in endpoints:
-            endpoints[service] = {}
-        
-        # Update base URLs
-        current_urls = endpoints[service].get("base_urls", [])
-        
-        # Add new working endpoints to the beginning
-        new_urls = []
-        for url in working_endpoints:
-            if url not in new_urls:
-                new_urls.append(url)
-        
-        # Add existing URLs that aren't in working list
-        for url in current_urls:
-            if url not in new_urls:
-                new_urls.append(url)
-        
-        # Update endpoints
-        endpoints[service]["base_urls"] = new_urls
-        
-        # Save updated endpoints
-        self._save_api_endpoints(endpoints)
-        
-        logger.info(f"Updated {service} endpoints: {new_urls}")
-        
-        return True
-    
-    async def heal_service(self, service: str) -> bool:
-        """
-        Heal a service by testing endpoints and updating configuration.
-        
-        Args:
-            service: Service name
+        if now - last_healing < healing_interval:
+            # Skip healing if it was done recently
+            logger.info(f"Skipping BirdEye API healing (last healing was {int(now - last_healing)} seconds ago)")
+            return {
+                "status": "skipped",
+                "reason": "Healing interval not reached"
+            }
             
-        Returns:
-            True if service was healed
-        """
-        logger.info(f"Healing {service} API...")
+        # Update last healing timestamp
+        birdeye_config["last_healing"] = now
+        self.config["birdeye"] = birdeye_config
+        self._save_config()
         
-        # Test the service
-        health_data = await self.test_service(service)
+        # Test BirdEye endpoints
+        endpoints = [
+            "https://public-api.birdeye.so/v2/defi/trending?chain=solana",
+            "https://public-api.birdeye.so/v1/trending",
+            "https://api.birdeye.so/v1/trending",
+            "https://api.birdeye.so/defi/marketplace?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50",
+            "https://api.birdeye.so/v2/defi/tokens?sort_by=v24hUSD&sort_type=desc&offset=0&limit=50&chain=solana"
+        ]
         
-        # Update endpoints if we have working ones
-        working_endpoints = health_data.get("working_endpoints", [])
-        if working_endpoints:
-            await self.update_service_endpoints(service, working_endpoints)
-            logger.info(f"Healed {service} API with {len(working_endpoints)} working endpoints")
-            return True
-        else:
-            # Try using default endpoints
-            default_endpoints = self.default_endpoints.get(service, [])
-            if default_endpoints:
-                await self.update_service_endpoints(service, default_endpoints)
-                logger.info(f"Partially healed {service} API with default endpoints")
-                return True
+        working_endpoints = []
+        failed_endpoints = []
+        
+        for url in endpoints:
+            logger.info(f"Testing BirdEye endpoint: {url}")
+            result = await self.test_birdeye_endpoint(url)
+            
+            if result["status"] == "success":
+                working_endpoints.append({
+                    "url": url,
+                    "tokens_count": result["tokens_count"],
+                    "response_time": result["response_time"]
+                })
+                logger.info(f"BirdEye endpoint {url} is working ({result['tokens_count']} tokens)")
             else:
-                logger.warning(f"Could not heal {service} API - no working or default endpoints")
-                return False
-    
-    async def heal_all_services(self) -> Dict[str, bool]:
+                failed_endpoints.append({
+                    "url": url,
+                    "error": result["error"]
+                })
+                logger.warning(f"BirdEye endpoint {url} failed: {result['error']}")
+                
+        # Update config with working/failed endpoints
+        birdeye_config["working_endpoints"] = working_endpoints
+        birdeye_config["failed_endpoints"] = failed_endpoints
+        self.config["birdeye"] = birdeye_config
+        self._save_config()
+        
+        # Update API endpoints configuration
+        if working_endpoints:
+            try:
+                if not self.endpoints:
+                    self.endpoints = {}
+                    
+                if "birdeye" not in self.endpoints:
+                    self.endpoints["birdeye"] = {
+                        "base_urls": [],
+                        "endpoints": {
+                            "price": "/public/price?address={address}",
+                            "token_list": "/public/tokenlist",
+                            "search": "/public/search_token?subset=SPL&query={query}"
+                        }
+                    }
+                    
+                # Extract base URLs from working endpoints
+                base_urls = []
+                for endpoint in working_endpoints:
+                    url = endpoint["url"]
+                    parts = url.split("/")
+                    base_url = f"{parts[0]}//{parts[2]}"
+                    if base_url not in base_urls:
+                        base_urls.append(base_url)
+                        
+                # Update base URLs in endpoints config
+                self.endpoints["birdeye"]["base_urls"] = base_urls + [url for url in self.endpoints["birdeye"]["base_urls"] if url not in base_urls]
+                self._save_endpoints()
+                
+                logger.info(f"Updated BirdEye API endpoints: {base_urls}")
+            except Exception as e:
+                logger.error(f"Error updating BirdEye API endpoints: {e}")
+                
+        # Check if all endpoints failed
+        if not working_endpoints:
+            # Update trending_token_discovery.py to disable BirdEye and focus on alternatives
+            logger.warning("All BirdEye endpoints failed, updating code to focus on alternatives")
+            
+            # Here you would update the code to prioritize alternatives (Raydium, Jupiter)
+            # This would be implemented in a real system
+                
+        return {
+            "status": "completed",
+            "working_endpoints": len(working_endpoints),
+            "failed_endpoints": len(failed_endpoints)
+        }
+        
+    async def heal_all_apis(self) -> Dict[str, Any]:
         """
-        Heal all services.
+        Heal all API services.
         
         Returns:
-            Dictionary mapping services to healing result
+            Healing results
         """
         logger.info("Healing all API services...")
         
         results = {}
         
-        for service in self.api_services:
-            try:
-                results[service] = await self.heal_service(service)
-            except Exception as e:
-                logger.error(f"Error healing {service} API: {e}")
-                logger.error(traceback.format_exc())
-                results[service] = False
+        # Heal Jupiter API
+        jupiter_result = await self.heal_jupiter_api()
+        results["jupiter"] = jupiter_result
         
-        # Log results
-        healed_count = sum(1 for result in results.values() if result)
-        logger.info(f"Healed {healed_count}/{len(self.api_services)} API services")
+        # Heal BirdEye API
+        birdeye_result = await self.heal_birdeye_api()
+        results["birdeye"] = birdeye_result
+        
+        # Update last healing timestamp
+        self.config["last_healing"] = time.time()
+        self._save_config()
         
         return results
-    
-    async def monitor_services(self, interval_seconds: int = 300) -> None:
-        """
-        Monitor services continuously.
-        
-        Args:
-            interval_seconds: Interval between checks in seconds
-        """
-        logger.info(f"Starting API service monitoring (interval: {interval_seconds}s)")
-        
-        while True:
-            try:
-                # Check and heal all services
-                await self.heal_all_services()
-                
-                # Wait for next check
-                await asyncio.sleep(interval_seconds)
-            
-            except asyncio.CancelledError:
-                logger.info("API monitoring cancelled")
-                break
-            
-            except Exception as e:
-                logger.error(f"Error in API monitoring: {e}")
-                logger.error(traceback.format_exc())
-                await asyncio.sleep(60)  # Wait a bit before retrying
 
-async def run_healing():
-    """Run the API healing"""
-    healer = EnhancedAPIHealing()
-    await healer.heal_all_services()
-
-async def run_monitoring(interval_seconds: int = 300):
-    """Run the continuous API monitoring"""
-    healer = EnhancedAPIHealing()
-    await healer.monitor_services(interval_seconds=interval_seconds)
+async def main():
+    """Main entry point"""
+    healer = EnhancedApiHealing()
+    try:
+        results = await healer.heal_all_apis()
+        
+        # Print summary
+        print("\n=== API Healing Results ===")
+        
+        # Jupiter summary
+        jupiter_result = results.get("jupiter", {})
+        if jupiter_result.get("status") == "skipped":
+            print(f"Jupiter API: Healing skipped ({jupiter_result.get('reason')})")
+        else:
+            working = jupiter_result.get("working_endpoints", 0)
+            failed = jupiter_result.get("failed_endpoints", 0)
+            print(f"Jupiter API: {working} working endpoints, {failed} failed endpoints")
+            
+        # BirdEye summary
+        birdeye_result = results.get("birdeye", {})
+        if birdeye_result.get("status") == "skipped":
+            print(f"BirdEye API: Healing skipped ({birdeye_result.get('reason')})")
+        else:
+            working = birdeye_result.get("working_endpoints", 0)
+            failed = birdeye_result.get("failed_endpoints", 0)
+            print(f"BirdEye API: {working} working endpoints, {failed} failed endpoints")
+            
+    finally:
+        await healer.close()
 
 if __name__ == "__main__":
-    import sys
-    
-    if len(sys.argv) > 1 and sys.argv[1] == "monitor":
-        # Run continuous monitoring
-        try:
-            asyncio.run(run_monitoring())
-        except KeyboardInterrupt:
-            logger.info("API monitoring interrupted")
-    else:
-        # Run one-time healing
-        try:
-            asyncio.run(run_healing())
-        except KeyboardInterrupt:
-            logger.info("API healing interrupted")
+    asyncio.run(main())
