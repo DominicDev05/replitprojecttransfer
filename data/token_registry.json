@@ -19932,16 +19932,16 @@
     "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump",
     "name": "FATGIRLS",
     "symbol": "FATGIRLS",
-    "price": 5.297e-05,
+    "price": 5.032e-05,
     "liquidity": 31871.42,
     "volume_24h": 3135572.24,
-    "market_cap": 52971.0,
+    "market_cap": 50322.0,
     "_parsed_volume_5m": 2018.64,
-    "age_hours": 12.324804767222222,
+    "age_hours": 12.338016700277777,
     "source": "direct_search",
     "high_priority": false,
     "first_registered": 1747587347,
-    "last_updated": 1747588091,
+    "last_updated": 1747588138,
     "processing_history": [
       {
         "timestamp": 1747587347,
@@ -19962,10 +19962,30 @@
         "action": "process",
         "process": "security_verification",
         "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747588120,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747588120,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
+      },
+      {
+        "timestamp": 1747588138,
+        "action": "update"
+      },
+      {
+        "timestamp": 1747588138,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
       }
     ],
     "security_verification_result": "rejected: High security risk detected",
-    "volume_5m": 6479.93,
+    "volume_5m": 5709.56,
     "created_at": 1747543722000,
     "dex": "pumpswap",
     "pair_address": "D6cpGDCQzajuSVCwhCMBMahkiZCKK8KCfh42JmwfXoNM",
