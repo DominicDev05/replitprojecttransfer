@@ -46,10 +46,10 @@ class AdaptiveBirdEyeClient:
     Self-healing BirdEye API client that automatically adapts to API changes.
     """
     
-    def __init__(self):
+    def __init__(self, api_key=None):
         """Initialize the adaptive BirdEye client"""
         self.session = None
-        self.api_key = os.environ.get("BIRDEYE_API_KEY", "")
+        self.api_key = api_key or os.environ.get("BIRDEYE_API_KEY", "92bffd0284fa49a183d9fbabcaa71b83")
         self.cache = {}
         self.last_cache_save = 0
         self.rate_limited_until = 0
@@ -62,6 +62,8 @@ class AdaptiveBirdEyeClient:
         self.circuit_reset_timeout = 300  # 5 minutes
         self.failure_count = 0
         self.failure_threshold = 5
+        
+        logger.info(f"Initialized BirdEye client with API key: {self.api_key[:6]}...")
         
         # Load cache
         self._load_cache()
@@ -212,7 +214,15 @@ class AdaptiveBirdEyeClient:
         
         # Make request
         try:
-            headers = {"X-API-KEY": self.api_key}
+            # Comprehensive headers for BirdEye API
+            headers = {
+                "X-API-KEY": self.api_key,
+                "Authorization": f"Bearer {self.api_key}",
+                "Accept": "application/json",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+                "Origin": "https://birdeye.so",
+                "Referer": "https://birdeye.so/"
+            }
             
             if method == "GET":
                 async with self.session.get(url, params=params, headers=headers) as response:

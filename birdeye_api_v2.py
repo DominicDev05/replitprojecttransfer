@@ -40,7 +40,7 @@ logging.basicConfig(
 logger = logging.getLogger("birdeye_api_v2")
 
 # Constants
-BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "")
+BIRDEYE_API_KEY = os.environ.get("BIRDEYE_API_KEY", "92bffd0284fa49a183d9fbabcaa71b83")
 BIRDEYE_API_BASE = "https://public-api.birdeye.so"
 BIRDEYE_API_FALLBACK = "https://api.birdeye.so"  # Fallback endpoint 
 BIRDEYE_API_KEY_ENV = "BIRDEYE_API_KEY"  # Environment variable name
