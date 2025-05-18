@@ -352,6 +352,12 @@ class SolanaTrackerClient:
                 "User-Agent": "SolanaTokenScanner/1.0"  # Add user agent to identify ourselves
             }
             
+            # Enforce minimum delay between requests (1 second for free tier)
+            if self.request_timestamps and time.time() - self.request_timestamps[-1] < 1.0:
+                wait_time = 1.0 - (time.time() - self.request_timestamps[-1])
+                logger.info(f"Rate limiting: Waiting {wait_time:.2f}s to maintain 1 req/sec rate limit")
+                await asyncio.sleep(wait_time)
+            
             logger.info(f"Making {method} request to {url}")
             
             if method == "GET":

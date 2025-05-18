@@ -1,6 +1,6 @@
 {
   "tokens_discovered": 49,
-  "total_tokens_discovered": 14539,
+  "total_tokens_discovered": 14566,
   "tokens_processed": 5726,
   "security_checks_passed": 22,
   "security_checks_failed": 5704,
@@ -13,11 +13,11 @@
   "keywords_generated": 978,
   "errors": 0,
   "price_update_errors": 0,
-  "last_discovery_time": 1747600149.2249713,
-  "last_discovery_count": 26,
+  "last_discovery_time": 1747600172.7933967,
+  "last_discovery_count": 27,
   "last_price_update_time": 1747600103.7935946,
   "last_signal_check_time": 1747600164.0925436,
-  "last_successful_discovery": 1747600171.7918048,
+  "last_successful_discovery": 1747600194.7715127,
   "timestamp": 1747158181,
   "discoveries": {
     "total": 976,
