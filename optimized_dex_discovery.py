@@ -178,6 +178,10 @@ class OptimizedDexDiscovery:
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "launch"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch"}},
                 
+                # Test search for specific token "Gen-Z"
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "Gen-Z"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana Gen-Z"}},
+                
                 # Other searches
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch today"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana fair launch"}},
