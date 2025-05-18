@@ -19976,6 +19976,12 @@
       {
         "timestamp": 1747588138,
         "action": "update"
+      },
+      {
+        "timestamp": 1747588138,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
       }
     ],
     "security_verification_result": "rejected: High security risk detected",
@@ -20019,5 +20025,33 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "rejected: Low social score: 0 (min 50)"
+  },
+  "JEEnbsG3KnRh7gx2m6DkgyvgKgtaBSjmr7YWF1Smmoon": {
+    "address": "JEEnbsG3KnRh7gx2m6DkgyvgKgtaBSjmr7YWF1Smmoon",
+    "name": "Moonit X LaunchPad",
+    "symbol": "MXP",
+    "price": 5.04e-05,
+    "liquidity": 26239.36,
+    "volume_24h": 318373.9,
+    "market_cap": 40399.0,
+    "_parsed_volume_5m": 2023.72,
+    "age_hours": 31.93723427971734,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747592473,
+    "last_updated": 1747592473,
+    "processing_history": [
+      {
+        "timestamp": 1747592473,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747592473,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed"
   }
 }
