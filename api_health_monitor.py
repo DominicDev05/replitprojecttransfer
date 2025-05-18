@@ -1,134 +1,101 @@
-#!/usr/bin/env python3
 """
 API Health Monitor
 
-This module provides continuous monitoring of API health status and circuit breaker
-functionality for API resilience. It detects API failures and recovers gracefully.
+This module monitors the health of various API services and triggers
+self-healing processes when issues are detected.
 """
 
 import os
-import time
 import json
-import logging
+import time
 import asyncio
-import datetime
-from typing import Dict, List, Any, Optional, Tuple, Set
-import aiohttp
+import logging
 import traceback
+from typing import Dict, List, Any, Optional, Tuple
+
+from api_self_diagnostics import ApiDiagnostics
+from api_self_healing_pipeline import SelfHealingPipeline
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("api_health.log"),
+        logging.FileHandler("api_health_monitor.log"),
         logging.StreamHandler()
     ]
 )
-logger = logging.getLogger("api_health")
+logger = logging.getLogger("api_health_monitor")
 
 class APIHealthMonitor:
     """
-    Monitor API health status and manage circuit breakers
+    Monitors the health of API services and triggers self-healing processes.
     """
     
     def __init__(self):
         """Initialize the API health monitor"""
-        # API base URLs
-        self.base_urls = {
-            "solscan": "https://api.solscan.io",
-            "birdeye": "https://api.birdeye.so/api/v2",
-            "dexscreener": "https://api.dexscreener.com/latest/dex",
-            "jupiter": "https://quote-api.jup.ag/v6",
-            "helius": "https://api.helius.xyz/v0"
-        }
+        logger.info("Initializing API Health Monitor")
         
-        # API health check endpoints
-        self.health_check_endpoints = {
-            "solscan": "/v2/status",
-            "birdeye": "/status",
-            "dexscreener": "/health",
-            "jupiter": "/health",
-            "helius": "/health"
-        }
+        # Services to monitor
+        self.services = [
+            "birdeye",
+            "dexscreener",
+            "goplus",
+            "jupiter",
+            "solscan",
+            "helius"
+        ]
         
-        # API keys
-        self.api_keys = {
-            "solscan": os.environ.get("SOLSCAN_API_KEY"),
-            "birdeye": os.environ.get("BIRDEYE_API_KEY"),
-            "helius": os.environ.get("HELIUS_API_KEY")
-        }
+        # Health status for each service
+        self.health_status = {}
         
-        # API status
-        self.api_status = {}
-        for api_name in self.base_urls.keys():
-            self.api_status[api_name] = {
+        # Last healing attempt timestamp for each service
+        self.last_healing_attempt = {}
+        
+        # Healing interval in seconds
+        self.healing_interval = 3600  # 1 hour
+        
+        # Health check interval in seconds
+        self.health_check_interval = 300  # 5 minutes
+        
+        # Maximum consecutive failures before triggering healing
+        self.max_failures = 3
+        
+        # Consecutive failures for each service
+        self.consecutive_failures = {}
+        
+        # Diagnostics and healing components
+        self.diagnostics = ApiDiagnostics()
+        self.healing_pipeline = SelfHealingPipeline()
+        
+        # Initialize health status
+        for service in self.services:
+            self.health_status[service] = {
                 "status": "unknown",
-                "last_successful_check": None,
-                "current_base_url": self.base_urls[api_name],
-                "response_time": None,
-                "error_count": 0,
-                "success_count": 0,
-                "consecutive_failures": 0,
-                "circuit_open": False,
-                "last_error": None
+                "last_check": 0,
+                "details": {}
             }
-            
-        # HTTP session
-        self.session = None
+            self.last_healing_attempt[service] = 0
+            self.consecutive_failures[service] = 0
         
-        # Monitor task
-        self.monitor_task = None
+        # Ensure directories exist
+        os.makedirs("data", exist_ok=True)
+        os.makedirs("data/diagnostics", exist_ok=True)
         
-        # Running flag
-        self.is_running = False
+    async def start_monitoring(self):
+        """Start monitoring API health"""
+        logger.info("Starting API health monitoring")
         
-    async def start(self) -> None:
-        """Start the API health monitor"""
-        if self.is_running:
-            logger.warning("API Health Monitor is already running")
-            return
-            
-        logger.info("Starting API Health Monitor")
-        
-        # Create session
-        if not self.session:
-            self.session = aiohttp.ClientSession()
-            
-        # Start monitoring task
-        self.is_running = True
-        self.monitor_task = asyncio.create_task(self._monitor_apis())
-        
-    async def stop(self) -> None:
-        """Stop the API health monitor"""
-        if not self.is_running:
-            logger.warning("API Health Monitor is not running")
-            return
-            
-        logger.info("Stopping API Health Monitor")
-        
-        # Stop monitoring task
-        self.is_running = False
-        if self.monitor_task and not self.monitor_task.done():
-            self.monitor_task.cancel()
-            
-        # Close session
-        if self.session:
-            await self.session.close()
-            self.session = None
-            
-    async def _monitor_apis(self) -> None:
-        """Monitor API health status"""
-        logger.info("API health monitoring started")
-        
-        while self.is_running:
+        while True:
             try:
-                # Check all APIs
-                for api_name in self.base_urls.keys():
-                    await self._check_api_health(api_name)
-                    
+                # Check health of all services
+                await self.check_all_services()
+                
+                # Save health status to file
+                self.save_health_status()
+                
                 # Wait before next check
-                await asyncio.sleep(60)  # Check every minute
+                await asyncio.sleep(self.health_check_interval)
                 
             except asyncio.CancelledError:
                 logger.info("API health monitoring cancelled")
@@ -136,245 +103,203 @@ class APIHealthMonitor:
                 
             except Exception as e:
                 logger.error(f"Error in API health monitoring: {e}")
-                await asyncio.sleep(30)  # Wait before retry
+                logger.error(traceback.format_exc())
+                await asyncio.sleep(60)  # Wait a bit before retrying
                 
-    async def _check_api_health(self, api_name: str) -> None:
+    async def check_all_services(self):
+        """Check health of all services"""
+        logger.info("Checking health of all API services...")
+        
+        # Run diagnostics on all services
+        diagnostic_results = await self.diagnostics.diagnose_all_services()
+        
+        # Process diagnostic results
+        if "services" in diagnostic_results:
+            for service, result in diagnostic_results["services"].items():
+                self.process_service_diagnostics(service, result)
+                
+        # Log summary
+        healthy_count = sum(1 for _, status in self.health_status.items() if status.get("status") == "healthy")
+        degraded_count = sum(1 for _, status in self.health_status.items() if status.get("status") == "degraded")
+        critical_count = sum(1 for _, status in self.health_status.items() if status.get("status") == "critical")
+        unknown_count = sum(1 for _, status in self.health_status.items() if status.get("status") == "unknown")
+        
+        logger.info(f"API Health Status: {healthy_count} healthy, {degraded_count} degraded, {critical_count} critical, {unknown_count} unknown")
+                
+    def process_service_diagnostics(self, service: str, diagnosis: Dict[str, Any]):
         """
-        Check the health of an API
+        Process diagnostic results for a service.
         
         Args:
-            api_name: Name of the API to check
+            service: Service name
+            diagnosis: Diagnostic results for the service
         """
-        # Skip if circuit is open
-        if self.api_status[api_name]["circuit_open"]:
-            # Check if circuit should be closed
-            if time.time() - self.api_status[api_name].get("circuit_open_time", 0) > 300:  # 5 minutes
-                logger.info(f"Closing circuit breaker for {api_name} API")
-                self.api_status[api_name]["circuit_open"] = False
-            else:
-                return
-                
-        # Get health check URL
-        base_url = self.api_status[api_name]["current_base_url"]
-        endpoint = self.health_check_endpoints.get(api_name, "/")
-        url = f"{base_url}{endpoint}"
+        status = diagnosis.get("status", "unknown")
         
-        # Get API key if available
-        api_key = self.api_keys.get(api_name)
+        # Update health status
+        self.health_status[service] = {
+            "status": status,
+            "last_check": time.time(),
+            "details": diagnosis
+        }
         
-        # Set headers
-        headers = {}
-        if api_key:
-            if api_name == "birdeye":
-                headers["X-API-KEY"] = api_key
-            elif api_name == "solscan":
-                headers["token"] = api_key
-            elif api_name == "helius":
-                # Helius uses API key as query parameter
-                url = f"{url}?api-key={api_key}"
-        
-        # Make request
-        try:
-            start_time = time.time()
+        # Check if healing is needed
+        if status in ["critical", "degraded"]:
+            # Increment consecutive failures
+            self.consecutive_failures[service] += 1
             
-            # Ensure session is available
-            if not self.session:
-                self.session = aiohttp.ClientSession()
-                
-            # Make request with timeout
-            async with self.session.get(url, headers=headers, timeout=10) as response:
-                response_time = time.time() - start_time
-                
-                # Parse response
-                status_code = response.status
-                
-                # Check for successful response
-                if status_code < 400:
-                    # Update status
-                    self.api_status[api_name]["status"] = "healthy"
-                    self.api_status[api_name]["last_successful_check"] = datetime.datetime.now().isoformat()
-                    self.api_status[api_name]["response_time"] = response_time
-                    self.api_status[api_name]["success_count"] += 1
-                    self.api_status[api_name]["consecutive_failures"] = 0
-                    self.api_status[api_name]["last_error"] = None
+            # Log failures
+            logger.warning(f"{service} API service is {status} (failure {self.consecutive_failures[service]}/{self.max_failures})")
+            
+            # Check if healing should be triggered
+            if self.consecutive_failures[service] >= self.max_failures:
+                # Check healing interval
+                if time.time() - self.last_healing_attempt.get(service, 0) >= self.healing_interval:
+                    # Trigger healing process
+                    asyncio.create_task(self.heal_service(service, diagnosis))
                     
-                    logger.info(f"API {api_name} is healthy (response time: {response_time:.2f}s)")
-                    
+                    # Reset consecutive failures
+                    self.consecutive_failures[service] = 0
                 else:
-                    # Update status
-                    if self.api_status[api_name]["status"] == "healthy":
-                        logger.warning(f"API {api_name} health check failed with status code {status_code}")
-                        
-                    self.api_status[api_name]["status"] = "unhealthy"
-                    self.api_status[api_name]["response_time"] = response_time
-                    self.api_status[api_name]["error_count"] += 1
-                    self.api_status[api_name]["consecutive_failures"] += 1
-                    self.api_status[api_name]["last_error"] = f"Status code {status_code}"
-                    
-                    # Check if circuit breaker should be opened
-                    if self.api_status[api_name]["consecutive_failures"] >= 3:
-                        logger.warning(f"Opening circuit breaker for {api_name} API after {self.api_status[api_name]['consecutive_failures']} consecutive failures")
-                        self.api_status[api_name]["circuit_open"] = True
-                        self.api_status[api_name]["circuit_open_time"] = time.time()
-        
-        except asyncio.TimeoutError:
-            # Update status for timeout
-            if self.api_status[api_name]["status"] == "healthy":
-                logger.warning(f"API {api_name} health check timed out")
-                
-            self.api_status[api_name]["status"] = "timeout"
-            self.api_status[api_name]["response_time"] = 10.0  # Timeout value
-            self.api_status[api_name]["error_count"] += 1
-            self.api_status[api_name]["consecutive_failures"] += 1
-            self.api_status[api_name]["last_error"] = "Request timed out"
+                    # Log that healing is on cooldown
+                    cooldown_remaining = int(self.healing_interval - (time.time() - self.last_healing_attempt.get(service, 0)))
+                    logger.info(f"Healing for {service} API is on cooldown ({cooldown_remaining} seconds remaining)")
+        else:
+            # Reset consecutive failures for healthy services
+            self.consecutive_failures[service] = 0
             
-            # Check if circuit breaker should be opened
-            if self.api_status[api_name]["consecutive_failures"] >= 3:
-                logger.warning(f"Opening circuit breaker for {api_name} API after {self.api_status[api_name]['consecutive_failures']} consecutive failures")
-                self.api_status[api_name]["circuit_open"] = True
-                self.api_status[api_name]["circuit_open_time"] = time.time()
+    async def heal_service(self, service: str, diagnosis: Dict[str, Any]):
+        """
+        Heal a service.
+        
+        Args:
+            service: Service name
+            diagnosis: Diagnostic results for the service
+        """
+        logger.info(f"Attempting to heal {service} API service...")
+        
+        # Update last healing attempt timestamp
+        self.last_healing_attempt[service] = time.time()
+        
+        try:
+            # Call appropriate healing method based on service
+            result = None
+            if service == "birdeye":
+                result, _ = await self.healing_pipeline.heal_birdeye_api(diagnosis)
+            elif service == "dexscreener":
+                result, _ = await self.healing_pipeline.heal_dexscreener_api(diagnosis)
+            elif service == "jupiter":
+                result, _ = await self.healing_pipeline.heal_jupiter_api(diagnosis)
+            elif service == "solscan":
+                result, _ = await self.healing_pipeline.heal_solscan_api(diagnosis)
+            elif service == "helius":
+                result, _ = await self.healing_pipeline.heal_helius_api(diagnosis)
+            elif service == "goplus":
+                result, _ = await self.healing_pipeline.heal_goplus_api(diagnosis)
+                
+            # Log healing result
+            if result == "success":
+                logger.info(f"Successfully healed {service} API service")
+            elif result == "partial":
+                logger.info(f"Partially healed {service} API service")
+            else:
+                logger.warning(f"Failed to heal {service} API service")
+                
+            # Save individual service health file
+            self.save_service_health_file(service)
+            
+        except Exception as e:
+            logger.error(f"Error healing {service} API service: {e}")
+            logger.error(traceback.format_exc())
+    
+    def save_health_status(self):
+        """Save health status to file"""
+        try:
+            health_status_file = os.path.join("data", "api_health_status.json")
+            
+            with open(health_status_file, "w") as f:
+                json.dump({
+                    "timestamp": time.time(),
+                    "services": self.health_status
+                }, f, indent=2)
                 
         except Exception as e:
-            # Update status for error
-            if self.api_status[api_name]["status"] == "healthy":
-                logger.warning(f"API {api_name} health check failed with error: {e}")
+            logger.error(f"Error saving health status: {e}")
+            
+    def save_service_health_file(self, service: str):
+        """
+        Save individual service health file.
+        
+        Args:
+            service: Service name
+        """
+        try:
+            service_health_file = os.path.join("data", f"{service}_health.json")
+            
+            # Extract relevant information from health status
+            service_status = self.health_status.get(service, {})
+            
+            # Extract working and failed endpoints
+            working_endpoints = []
+            failed_endpoints = []
+            degraded_endpoints = []
+            endpoints = service_status.get("details", {}).get("endpoints", [])
+            
+            for endpoint in endpoints:
+                url = endpoint.get("url", "")
+                status = endpoint.get("status", "unknown")
                 
-            self.api_status[api_name]["status"] = "error"
-            self.api_status[api_name]["response_time"] = None
-            self.api_status[api_name]["error_count"] += 1
-            self.api_status[api_name]["consecutive_failures"] += 1
-            self.api_status[api_name]["last_error"] = str(e)
+                if status == "healthy":
+                    working_endpoints.append(url)
+                elif status == "degraded":
+                    degraded_endpoints.append(url)
+                else:
+                    failed_endpoints.append(url)
             
-            # Check if circuit breaker should be opened
-            if self.api_status[api_name]["consecutive_failures"] >= 3:
-                logger.warning(f"Opening circuit breaker for {api_name} API after {self.api_status[api_name]['consecutive_failures']} consecutive failures")
-                self.api_status[api_name]["circuit_open"] = True
-                self.api_status[api_name]["circuit_open_time"] = time.time()
-    
-    def get_status(self) -> Dict[str, Dict[str, Any]]:
-        """
-        Get the current status of all APIs
-        
-        Returns:
-            Dictionary with API status information
-        """
-        return self.api_status
-    
-    def get_api_status(self, api_name: str) -> Dict[str, Any]:
-        """
-        Get the current status of a specific API
-        
-        Args:
-            api_name: Name of the API
+            # Create health data
+            health_data = {
+                "last_updated": time.time(),
+                "status": service_status.get("status", "unknown"),
+                "working_endpoints": working_endpoints,
+                "degraded_endpoints": degraded_endpoints,
+                "failed_endpoints": failed_endpoints
+            }
             
-        Returns:
-            Dictionary with API status information
-        """
-        return self.api_status.get(api_name, {
-            "status": "unknown",
-            "last_successful_check": None,
-            "current_base_url": None,
-            "response_time": None,
-            "error_count": 0,
-            "success_count": 0,
-            "consecutive_failures": 0,
-            "circuit_open": False,
-            "last_error": None
-        })
-    
-    def is_api_healthy(self, api_name: str) -> bool:
-        """
-        Check if an API is healthy
-        
-        Args:
-            api_name: Name of the API
+            # Write to file
+            with open(service_health_file, "w") as f:
+                json.dump(health_data, f, indent=2)
+                
+        except Exception as e:
+            logger.error(f"Error saving {service} health file: {e}")
             
-        Returns:
-            True if the API is healthy, False otherwise
-        """
-        status = self.get_api_status(api_name)
-        return status["status"] == "healthy" and not status["circuit_open"]
-    
-    def is_circuit_open(self, api_name: str) -> bool:
-        """
-        Check if the circuit breaker is open for an API
-        
-        Args:
-            api_name: Name of the API
-            
-        Returns:
-            True if the circuit breaker is open, False otherwise
-        """
-        status = self.get_api_status(api_name)
-        return status["circuit_open"]
-    
-    def record_api_error(self, api_name: str, error: str) -> None:
-        """
-        Record an API error
-        
-        Args:
-            api_name: Name of the API
-            error: Error message
-        """
-        if api_name not in self.api_status:
-            return
-            
-        self.api_status[api_name]["error_count"] += 1
-        self.api_status[api_name]["consecutive_failures"] += 1
-        self.api_status[api_name]["last_error"] = error
-        
-        # Check if circuit breaker should be opened
-        if self.api_status[api_name]["consecutive_failures"] >= 3:
-            logger.warning(f"Opening circuit breaker for {api_name} API after {self.api_status[api_name]['consecutive_failures']} consecutive failures")
-            self.api_status[api_name]["circuit_open"] = True
-            self.api_status[api_name]["circuit_open_time"] = time.time()
-            self.api_status[api_name]["status"] = "unhealthy"
-    
-    def record_api_success(self, api_name: str) -> None:
-        """
-        Record an API success
-        
-        Args:
-            api_name: Name of the API
-        """
-        if api_name not in self.api_status:
-            return
-            
-        self.api_status[api_name]["success_count"] += 1
-        self.api_status[api_name]["consecutive_failures"] = 0
-        self.api_status[api_name]["last_successful_check"] = datetime.datetime.now().isoformat()
-        
-        # If the API was unhealthy, mark it as healthy
-        if self.api_status[api_name]["status"] != "healthy":
-            self.api_status[api_name]["status"] = "healthy"
-            logger.info(f"API {api_name} is now healthy")
-
-# Create global instance
-health_monitor = APIHealthMonitor()
-
-async def start_health_monitor():
-    """Start the API health monitor"""
-    await health_monitor.start()
-    
-async def stop_health_monitor():
-    """Stop the API health monitor"""
-    await health_monitor.stop()
-
-if __name__ == "__main__":
-    """Run as a standalone module for testing"""
-    async def main():
-        # Start health monitor
-        await start_health_monitor()
+    async def close(self):
+        """Close the API health monitor"""
+        logger.info("Closing API Health Monitor")
         
         try:
-            # Wait for some health checks to complete
-            for _ in range(10):
-                print(json.dumps(health_monitor.get_status(), indent=2))
-                await asyncio.sleep(60)
-                
-        finally:
-            # Stop health monitor
-            await stop_health_monitor()
-    
-    # Run the test
-    asyncio.run(main())
+            # Close diagnostics
+            await self.diagnostics.close()
+        except Exception as e:
+            logger.error(f"Error closing diagnostics: {e}")
+
+# Global instance
+health_monitor = APIHealthMonitor()
+
+async def start_monitoring():
+    """Start monitoring API health"""
+    try:
+        await health_monitor.start_monitoring()
+    except Exception as e:
+        logger.error(f"Error starting API health monitoring: {e}")
+        logger.error(traceback.format_exc())
+    finally:
+        await health_monitor.close()
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(start_monitoring())
+    except KeyboardInterrupt:
+        logger.info("API health monitoring interrupted")
+    except Exception as e:
+        logger.error(f"Error in API health monitoring: {e}")
+        logger.error(traceback.format_exc())

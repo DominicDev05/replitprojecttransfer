@@ -1,5 +1,9 @@
 {
   "jupiter": {
+    "base_urls": [
+      "https://token.jup.ag",
+      "https://price.jup.ag"
+    ],
     "token_list": {
       "https://token.jup.ag/strict": {
         "method": "GET",
@@ -30,6 +34,10 @@
     "token_price": {}
   },
   "dexscreener": {
+    "base_urls": [
+      "https://api.dexscreener.com/latest/dex",
+      "https://api.dexscreener.io/latest/dex"
+    ],
     "token_search": {
       "https://api.dexscreener.com/latest/dex/search?q={query}": {
         "method": "GET",
@@ -60,6 +68,10 @@
     "token_details": {}
   },
   "birdeye": {
+    "base_urls": [
+      "https://public-api.birdeye.so/defi",
+      "https://public-api.birdeye.so/public"
+    ],
     "token_price": {
       "https://public-api.birdeye.so/defi/price?address={token_address}": {
         "method": "GET",
@@ -80,9 +92,17 @@
     }
   },
   "solscan": {
+    "base_urls": [
+      "https://api.solscan.io",
+      "https://public-api.solscan.io"
+    ],
     "token_info": {}
   },
   "helius": {
+    "base_urls": [
+      "https://api.helius.xyz/v0",
+      "https://api.helius.xyz/v1"
+    ],
     "token_metadata": {}
   },
   "goplus": {
