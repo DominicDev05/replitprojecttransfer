@@ -19,7 +19,7 @@ if not logger.handlers:
     logger.addHandler(handler)
 
 # DexScreener API constants
-DEXSCREENER_API_URL = "https://api.dexscreener.com/v1/dex"
+DEXSCREENER_API_URL = "https://api.dexscreener.com/latest/dex"
 CACHE_FILE_PATH = "data/dexscreener_pairs_cache.json"
 CACHE_TTL = 600  # 10 minutes
 CIRCUIT_BREAKER_THRESHOLD = 5
@@ -164,12 +164,12 @@ class OptimizedDexDiscovery:
             
             # Try different ways to query DexScreener
             query_approaches = [
-                # Get the most recent pairs from Solana - correct endpoint structure
-                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "0"}},
+                # Get the most recent pairs from Solana - updated endpoint structure
+                {"endpoint": f"{DEXSCREENER_API_URL}/tokens/solana", "params": {}},
                 
-                # Get more pages of recent pairs
-                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "1"}},
-                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "2"}},
+                # Get specific pairs from Solana
+                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana/recent", "params": {}},
                 
                 # Search for specific keywords that often return new tokens
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana new token"}},
