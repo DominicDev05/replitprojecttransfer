@@ -23,6 +23,7 @@ import aiohttp
 import random
 import re
 from typing import Dict, List, Any, Optional, Tuple, Set
+from tweetscout_integration import tweetscout
 
 # Configure logging
 logging.basicConfig(
@@ -285,13 +286,12 @@ class EnhancedSocialVerifier:
             logger.warning("TweetScout API circuit breaker is open, using simulation fallback")
             return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
         
-        # Prepare endpoint and headers based on the API documentation
-        # For TweetScout API v2, we need to create a different implementation
-        token_term = search_terms[0].replace("$", "")
+        # Based on our testing, only the info endpoint works reliably
+        # We'll use the first search term as the Twitter username to query
+        token_term = search_terms[0].replace("$", "").lower()
         
-        # Let's try the /search endpoint which seems to be designed for this purpose
-        # Note: This might need to be adjusted based on actual API behavior
-        search_endpoint = f"{self.tweetscout_base_url}/search"
+        # Using the info endpoint to see if the token has a Twitter account
+        info_endpoint = f"{self.tweetscout_base_url}/info/{token_term}"
         
         # Headers according to the API documentation
         headers = {
@@ -299,11 +299,7 @@ class EnhancedSocialVerifier:
             "Accept": "application/json"
         }
         
-        # Parameters based on what we can gather from the documentation
-        params = {
-            "query": token_term,  # Using query parameter for search
-            "limit": 50           # Limit results
-        }
+        # No params needed for info endpoint as it's part of the URL path
         
         max_retries = 2
         retry_count = 0
