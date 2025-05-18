@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "symbol": "TIME",
+    "name": "Time",
+    "address": "c7ebxr6hcnyyak3efoatt3znxxgm5v3ccbpp4htr6dtu",
+    "pair_address": "c7ebxr6hcnyyak3efoatt3znxxgm5v3ccbpp4htr6dtu",
+    "dex": "raydium"
+  }
+]
