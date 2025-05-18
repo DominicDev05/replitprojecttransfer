@@ -98,9 +98,13 @@ class EnhancedSocialVerifier:
         """Ensure we have an active session"""
         if self.session is None or self.session.closed:
             self.session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=30)
+                timeout=aiohttp.ClientTimeout(total=60)  # Increased timeout for API calls
             )
             logger.info("Created new aiohttp session")
+            
+            # Force reload TWEETSCOUT_API_KEY from environment
+            global TWEETSCOUT_API_KEY
+            TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
     
     async def close(self):
         """Close the session"""
@@ -295,6 +299,18 @@ class EnhancedSocialVerifier:
         Returns:
             Dictionary with Twitter metrics
         """
+        # Make sure we have a session
+        await self.ensure_session()
+        
+        # Check if API key is valid
+        if not TWEETSCOUT_API_KEY or TWEETSCOUT_API_KEY == "":
+            logger.warning("TweetScout API key is not set or empty, using simulation")
+            return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
+            
+        # Force log the API key being used (first 6 characters)
+        api_key_preview = TWEETSCOUT_API_KEY[:6] + "..." if len(TWEETSCOUT_API_KEY) > 6 else ""
+        logger.info(f"Using TweetScout API key: {api_key_preview}")
+        
         # Check circuit breaker
         if self.circuit_open:
             current_time = time.time()
@@ -317,9 +333,9 @@ class EnhancedSocialVerifier:
         # Prepare search query
         query = " OR ".join(search_terms)
         
-        # Set time range to last 24 hours
+        # Set time range to last 7 days for better coverage
         end_time = datetime.now()
-        start_time = end_time - timedelta(hours=24)
+        start_time = end_time - timedelta(days=7)
         
         params = {
             "query": query,
@@ -328,15 +344,27 @@ class EnhancedSocialVerifier:
             "max_results": 100
         }
         
+        logger.info(f"Searching Twitter for: {query} (using TweetScout API)")
+        
+        # For debugging, print all environment variables
+        for key, value in os.environ.items():
+            if 'API_KEY' in key:
+                preview = value[:6] + '...' if value and len(value) > 6 else ''
+                logger.debug(f"Environment variable: {key}={preview}")
+                
         async with self.rate_limiter:
             try:
+                if not self.session:
+                    logger.error("No aiohttp session available")
+                    return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
+                    
                 async with self.session.get(url, headers=headers, params=params) as response:
                     if response.status != 200:
                         logger.error(f"Error from TweetScout API: {response.status}")
                         self.failure_count += 1
                         if self.failure_count >= self.failure_threshold:
                             self._open_circuit_breaker()
-                        return {"total_mentions": 0, "unique_accounts": 0, "engagement_rate": 0, "sentiment": "neutral"}
+                        return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
                     
                     # Parse response
                     data = await response.json()
