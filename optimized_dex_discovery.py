@@ -320,31 +320,38 @@ class OptimizedDexDiscovery:
             
             if is_high_priority:
                 logger.info(f"Found high-priority token: {token.get('name', '')} ({token.get('symbol', '')})")
+                # Add a high_priority flag to exempt this token from normal filtering
+                token["high_priority"] = True
                 high_priority_tokens.append(token)
         
         # Second pass: apply normal criteria
         for token in tokens:
             meets_criteria = True
             
-            # Filter by market cap
-            if market_cap_range is not None:
-                min_market_cap, max_market_cap = market_cap_range
-                market_cap = token.get("market_cap", 0)
-                if market_cap < min_market_cap or market_cap > max_market_cap:
-                    meets_criteria = False
-            
-            # Filter by liquidity
-            if meets_criteria and liquidity_range is not None:
-                min_liquidity, max_liquidity = liquidity_range
-                liquidity = token.get("liquidity", 0)
-                if liquidity < min_liquidity or liquidity > max_liquidity:
-                    meets_criteria = False
-            
-            # Filter by 5-minute volume
-            if meets_criteria and min_volume_5m is not None:
-                volume_5m = token.get("_parsed_volume_5m", 0)
-                if volume_5m < min_volume_5m:
-                    meets_criteria = False
+            # Skip filter criteria for high-priority tokens like Gen-Z
+            if token.get("high_priority", False):
+                meets_criteria = True
+                logger.info(f"Bypassing filters for high-priority token: {token.get('name', '')} ({token.get('symbol', '')})")
+            else:
+                # Filter by market cap
+                if market_cap_range is not None:
+                    min_market_cap, max_market_cap = market_cap_range
+                    market_cap = token.get("market_cap", 0)
+                    if market_cap < min_market_cap or market_cap > max_market_cap:
+                        meets_criteria = False
+                
+                # Filter by liquidity
+                if meets_criteria and liquidity_range is not None:
+                    min_liquidity, max_liquidity = liquidity_range
+                    liquidity = token.get("liquidity", 0)
+                    if liquidity < min_liquidity or liquidity > max_liquidity:
+                        meets_criteria = False
+                
+                # Filter by 5-minute volume
+                if meets_criteria and min_volume_5m is not None:
+                    volume_5m = token.get("_parsed_volume_5m", 0)
+                    if volume_5m < min_volume_5m:
+                        meets_criteria = False
             
             if meets_criteria:
                 result.append(token)
