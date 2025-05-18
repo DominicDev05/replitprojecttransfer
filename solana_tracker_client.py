@@ -47,6 +47,8 @@ class SolanaTrackerClient:
         
         if not self.api_key:
             logger.warning("SOLANA_TRACKER_API_KEY not found in environment variables. API functionality will be limited.")
+        else:
+            logger.info(f"Using Solana Tracker API key: {self.api_key[:5]}...{self.api_key[-5:] if len(self.api_key) > 10 else ''}")
         
         # Session
         self.session = None
@@ -341,8 +343,14 @@ class SolanaTrackerClient:
         
         try:
             url = f"{self.base_url}{endpoint}"
-            # Using the x-api-key header format instead of Bearer auth
-            headers = {"x-api-key": self.api_key}
+            # Using authentication headers as specified in the API documentation
+            headers = {
+                "x-api-key": self.api_key,
+                "Authorization": f"Bearer {self.api_key}",  # Try both auth methods
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "SolanaTokenScanner/1.0"  # Add user agent to identify ourselves
+            }
             
             logger.info(f"Making {method} request to {url}")
             
