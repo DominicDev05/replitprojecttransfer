@@ -19946,7 +19946,42 @@
       {
         "timestamp": 1747587347,
         "action": "register"
+      },
+      {
+        "timestamp": 1747587347,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: High security risk detected"
       }
-    ]
+    ],
+    "security_verification_result": "rejected: High security risk detected"
+  },
+  "0x30cbDfdAAB4bc15e26caF11e1a4703323d77cD3e": {
+    "address": "0x30cbDfdAAB4bc15e26caF11e1a4703323d77cD3e",
+    "name": "CMX Agent",
+    "symbol": "CMX",
+    "price": 0.004355,
+    "liquidity": 316198.65,
+    "volume_24h": 911342.09,
+    "market_cap": 4355429.0,
+    "_parsed_volume_5m": 4195.78,
+    "age_hours": 50.72119143249512,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747587468,
+    "last_updated": 1747587468,
+    "processing_history": [
+      {
+        "timestamp": 1747587468,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747587468,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed"
   }
 }

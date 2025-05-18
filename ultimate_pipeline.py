@@ -966,12 +966,12 @@ class UltimatePipeline:
             
             # Define our token discovery criteria with updated parameters
             discovery_criteria = {
-                "min_market_cap": 50000,        # $50K minimum market cap
+                "min_market_cap": 40000,        # $40K minimum market cap (updated from 50K)
                 "max_market_cap": 10000000,     # $10M maximum market cap
                 "min_liquidity": 0,             # Liquidity filter disabled
                 "max_liquidity": float('inf'),  # Liquidity filter disabled
-                "min_volume_5m": 2000,          # $2K minimum 5-minute volume (updated from 10K)
-                "max_age_hours": 72,            # 72 hours maximum age (updated from 48)
+                "min_volume_5m": 2000,          # $2K minimum 5-minute volume
+                "max_age_hours": 72,            # 72 hours maximum age
                 "keywords": keywords            # List of keywords for filtering
             }
             
