@@ -20704,7 +20704,7 @@
     "source": "dexscreener",
     "high_priority": false,
     "first_registered": 1747609786,
-    "last_updated": 1747609788,
+    "last_updated": 1747609791,
     "processing_history": [
       {
         "timestamp": 1747609786,
@@ -20715,8 +20715,99 @@
         "action": "process",
         "process": "security_verification",
         "result": "passed"
+      },
+      {
+        "timestamp": 1747609791,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
       }
     ],
-    "security_verification_result": "passed"
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "FGS3T6FU4KKNYssZU4eLGZb5UemUabw79tNXNLCVv1bu": {
+    "address": "FGS3T6FU4KKNYssZU4eLGZb5UemUabw79tNXNLCVv1bu",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 0.000501,
+    "liquidity": 0.0,
+    "volume_24h": 4207723.34,
+    "market_cap": 501040.0,
+    "_parsed_volume_5m": 32017.147878889726,
+    "age_hours": 13.825284670884875,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747612263,
+    "last_updated": 1747612263,
+    "processing_history": [
+      {
+        "timestamp": 1747612263,
+        "action": "register"
+      }
+    ]
+  },
+  "3LftBHyopqExL67YtJwE2ayzJm562nGPQXTUwxf2tqxg": {
+    "address": "3LftBHyopqExL67YtJwE2ayzJm562nGPQXTUwxf2tqxg",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 0.000211,
+    "liquidity": 0.0,
+    "volume_24h": 1334418.58,
+    "market_cap": 211052.0,
+    "_parsed_volume_5m": 7794.858418019451,
+    "age_hours": 15.982784675021701,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747612263,
+    "last_updated": 1747612263,
+    "processing_history": [
+      {
+        "timestamp": 1747612263,
+        "action": "register"
+      }
+    ]
+  },
+  "F9R25VjE9QMfRPYM5NS4tcYTgNhh6vU8orCggFhr5XzX": {
+    "address": "F9R25VjE9QMfRPYM5NS4tcYTgNhh6vU8orCggFhr5XzX",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 0.0003636,
+    "liquidity": 0.0,
+    "volume_24h": 660174.81,
+    "market_cap": 363631.0,
+    "_parsed_volume_5m": 4695.347997190131,
+    "age_hours": 13.45695135172526,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747612264,
+    "last_updated": 1747612264,
+    "processing_history": [
+      {
+        "timestamp": 1747612264,
+        "action": "register"
+      }
+    ]
+  },
+  "XVKWh9d3CtfkmGWe22sNdj9pE7sexZ6xiR9uqt1pump": {
+    "address": "XVKWh9d3CtfkmGWe22sNdj9pE7sexZ6xiR9uqt1pump",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 0.0001031,
+    "liquidity": 9.29,
+    "volume_24h": 522515.65,
+    "market_cap": 103116.0,
+    "_parsed_volume_5m": 3511.773170999091,
+    "age_hours": 11.477506914130316,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747612264,
+    "last_updated": 1747612264,
+    "processing_history": [
+      {
+        "timestamp": 1747612264,
+        "action": "register"
+      }
+    ]
   }
 }

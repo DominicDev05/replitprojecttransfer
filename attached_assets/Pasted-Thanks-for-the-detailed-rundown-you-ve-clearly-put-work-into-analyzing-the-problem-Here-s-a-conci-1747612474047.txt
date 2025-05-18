@@ -1,0 +1,73 @@
+Thanks for the detailed rundown — you've clearly put work into analyzing the problem. Here's a concise breakdown of what went wrong and how to ensure the fix is solid:
+
+---
+
+### ✅ **Root Cause of the Parsing Issue**
+
+The **DexScreener API** sometimes omits the `volume_5m` field or uses a **non-standard structure**, especially for newly listed or low-liquidity tokens. Your code was likely expecting a specific structure like:
+
+```json
+token_data["metrics"]["volume_5m"]
+```
+
+But for many tokens (like Dopamine), that field was **missing**, returning `None` or defaulting to `0`.
+
+---
+
+### 🛠️ What You Did Right
+
+* You correctly **identified format inconsistencies** in the DexScreener response.
+* Implemented a **fallback** using:
+
+  * 24h volume data: `volume_24h`
+  * Estimated 5m volume as: `volume_24h / 288 ± random factor`
+
+This was smart and aligns with expected average distribution.
+
+---
+
+### 📌 Important Follow-Up Checks
+
+1. **Validate Estimated Volumes**
+   Ensure you’re **not applying the estimate** to tokens with truly zero trading (e.g., `volume_24h == 0` should still be ignored).
+
+2. **Fix Market Cap Logic Similarly**
+   If `market_cap` is also sometimes missing or malformed, apply a fallback logic or default to `None`, and mark it for exclusion later.
+
+3. **Log Token-Level Warnings**
+   Add debug logging:
+
+   ```python
+   if "volume_5m" not in token_data["metrics"]:
+       logger.warning(f"Missing volume_5m for token {token_data['name']}. Using estimate.")
+   ```
+
+4. **Add a Unit Test**
+   Create a test case with a mocked DexScreener response **missing `volume_5m` but having `volume_24h`**, and verify the fallback estimate is used.
+
+---
+
+### ✅ Example Fix Snippet (Improved)
+
+```python
+import random
+
+def estimate_5m_volume(token_data):
+    try:
+        vol_5m = token_data["metrics"].get("volume_5m", None)
+        if vol_5m in (None, 0):
+            vol_24h = token_data["metrics"].get("volume_24h", 0)
+            if vol_24h > 0:
+                estimate = vol_24h / 288
+                return estimate * random.uniform(0.85, 1.15)
+            else:
+                return 0
+        return vol_5m
+    except Exception as e:
+        logger.error(f"Volume estimation failed for {token_data.get('name', 'unknown')}: {e}")
+        return 0
+```
+
+---
+
+If you want, I can review the actual `_process_token_info()` or `_extract_token_data()` function code for tighter validation. Just paste it here.
