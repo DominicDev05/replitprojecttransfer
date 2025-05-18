@@ -132,7 +132,7 @@ class OptimizedDexDiscovery:
             max_market_cap: Maximum market cap in USD
             min_liquidity: Minimum liquidity in USD
             max_liquidity: Maximum liquidity in USD
-            min_volume_5m: Minimum 5-minute volume in USD
+            min_volume_5m: Minimum 5-minute volume in USD (only used during filtering, not discovery)
             keywords: Optional list of keywords to filter tokens
             
         Returns:
@@ -140,18 +140,28 @@ class OptimizedDexDiscovery:
         """
         logger.info(f"Finding tokens with criteria: max_age={max_age_hours}h, market_cap={min_market_cap}-{max_market_cap}, volume_5m>={min_volume_5m}")
         
-        # Discover the tokens first
+        # Discover the tokens first - without volume filtering
         all_tokens = await self.find_new_tokens(max_age_hours, keywords)
         
-        # Apply market cap filter
+        # First, filter by market cap only
         market_cap_filtered = self.filter_tokens_by_criteria(
             all_tokens,
             market_cap_range=(min_market_cap, max_market_cap),
+            min_volume_5m=None  # Don't apply volume filtering here
+        )
+        logger.info(f"Filtered tokens by market cap: {len(all_tokens)} -> {len(market_cap_filtered)}")
+        
+        # Then, apply volume filtering separately for logging purposes
+        volume_filtered = self.filter_tokens_by_criteria(
+            market_cap_filtered,
+            market_cap_range=None,  # No need to reapply market cap filter
             min_volume_5m=min_volume_5m
         )
+        logger.info(f"Filtered tokens by 5-minute volume: {len(market_cap_filtered)} -> {len(volume_filtered)}")
+        logger.info(f"Found {len(volume_filtered)} tokens meeting all criteria")
         
-        logger.info(f"Filtered tokens from {len(all_tokens)} to {len(market_cap_filtered)} based on criteria")
-        return market_cap_filtered
+        logger.info(f"Filtered tokens from {len(all_tokens)} to {len(volume_filtered)} based on criteria")
+        return volume_filtered
     
     async def find_new_tokens(self, max_age_hours: int = 72, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
