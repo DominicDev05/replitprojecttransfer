@@ -43,7 +43,7 @@ class SolanaTrackerClient:
         """Initialize the Solana Tracker client"""
         # API configuration
         self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY", "a0b3072d-1479-4b79-a501-ec581d867cf8")
-        self.base_url = "https://api.solanatracker.io/v1"
+        self.base_url = "https://data.solanatracker.io/v1"
         
         # Session
         self.session = None
@@ -338,7 +338,8 @@ class SolanaTrackerClient:
         
         try:
             url = f"{self.base_url}{endpoint}"
-            headers = {"Authorization": f"Bearer {self.api_key}"}
+            # Using the x-api-key header format instead of Bearer auth
+            headers = {"x-api-key": self.api_key}
             
             logger.info(f"Making {method} request to {url}")
             
