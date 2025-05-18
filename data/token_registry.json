@@ -19893,5 +19893,39 @@
       }
     ],
     "security_verification_result": "rejected: High security risk detected"
+  },
+  "4ttPqZqrm2cLwF2NeNMA2tPA341MQA2AybEBMGfJpump": {
+    "address": "4ttPqZqrm2cLwF2NeNMA2tPA341MQA2AybEBMGfJpump",
+    "name": "Kingnet AI Agent",
+    "symbol": "Joi",
+    "price": 7.978e-05,
+    "liquidity": 33636.26,
+    "volume_24h": 1048402.81,
+    "market_cap": 79786.0,
+    "_parsed_volume_5m": 10237.63,
+    "age_hours": 17.630105806410047,
+    "source": "dexscreener",
+    "first_registered": 1747586931,
+    "last_updated": 1747586931,
+    "processing_history": [
+      {
+        "timestamp": 1747586931,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747586931,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747586931,
+        "action": "process",
+        "process": "social_verification",
+        "result": "rejected: Low social score: 0 (min 50)"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "rejected: Low social score: 0 (min 50)"
   }
 }

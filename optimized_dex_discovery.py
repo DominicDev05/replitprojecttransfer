@@ -228,17 +228,60 @@ class OptimizedDexDiscovery:
                                         if base_token and base_token.get("address"):
                                             # Create token entry
                                             token_address = base_token.get("address")
+                                            # Get volume data with proper error handling
+                                            try:
+                                                volume_data = pair.get("volume", {})
+                                                if isinstance(volume_data, dict):
+                                                    volume_5m = volume_data.get("m5", 0)
+                                                    volume_24h = volume_data.get("h24", 0)
+                                                else:
+                                                    # Handle case where volume might be a direct value or another format
+                                                    volume_5m = 0
+                                                    volume_24h = 0
+                                                    logger.warning(f"Unexpected volume data format: {volume_data}")
+                                            except Exception as e:
+                                                logger.error(f"Error parsing volume data: {e}")
+                                                volume_5m = 0
+                                                volume_24h = 0
+                                            
+                                            # Get market cap with robust error handling
+                                            try:
+                                                # Try multiple possible field names for market cap
+                                                market_cap = 0
+                                                if pair.get("marketCap") is not None:
+                                                    market_cap = pair.get("marketCap")
+                                                elif pair.get("fdv") is not None:
+                                                    market_cap = pair.get("fdv")
+                                                elif "marketCap" in pair:
+                                                    market_cap = pair["marketCap"]
+                                                elif "fdv" in pair:
+                                                    market_cap = pair["fdv"]
+                                            except Exception as e:
+                                                logger.error(f"Error parsing market cap data: {e}")
+                                                market_cap = 0
+                                                
+                                            # Debug log detailed token data
+                                            is_high_priority = False
+                                            token_name = base_token.get("name", "").lower()
+                                            token_symbol = base_token.get("symbol", "").lower()
+                                            
+                                            if "gen-z" in token_name or "genz" in token_name or "dopamine" in token_symbol:
+                                                is_high_priority = True
+                                                logger.info(f"Found high-priority Gen-Z token: name={base_token.get('name')}, symbol={base_token.get('symbol')}")
+                                                logger.info(f"Token financial data: market_cap=${market_cap}, 5min_volume=${volume_5m}, 24h_volume=${volume_24h}")
+                                            
                                             token = {
                                                 "address": token_address,
                                                 "name": base_token.get("name", ""),
                                                 "symbol": base_token.get("symbol", ""),
                                                 "price": float(pair.get("priceUsd", 0)),
-                                                "liquidity": float(pair.get("liquidity", {}).get("usd", 0)),
-                                                "volume_24h": float(pair.get("volume", {}).get("h24", 0)),
-                                                "market_cap": float(base_token.get("marketCap", 0)),
-                                                "_parsed_volume_5m": float(pair.get("volume", {}).get("m5", 0)),
+                                                "liquidity": float(pair.get("liquidity", {}).get("usd", 0) if isinstance(pair.get("liquidity"), dict) else 0),
+                                                "volume_24h": float(volume_24h),
+                                                "market_cap": float(market_cap),
+                                                "_parsed_volume_5m": float(volume_5m),
                                                 "age_hours": (datetime.now().timestamp() * 1000 - pair_created_at) / (60 * 60 * 1000),
-                                                "source": "dexscreener"
+                                                "source": "dexscreener",
+                                                "high_priority": is_high_priority
                                             }
                                             all_tokens.append(token)
                                             
