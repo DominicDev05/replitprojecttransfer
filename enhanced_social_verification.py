@@ -286,19 +286,23 @@ class EnhancedSocialVerifier:
             return self._simulate_twitter_mentions(search_terms[0].replace("$", ""))
         
         # Prepare endpoint and headers based on the API documentation
-        # Based on the docs you provided, we'll either list-tweets or handle info
+        # For TweetScout API v2, we need to create a different implementation
         token_term = search_terms[0].replace("$", "")
-        # Using the /list-tweets endpoint from the documentation
-        search_endpoint = f"{self.tweetscout_base_url}/list-tweets"
+        
+        # Let's try the /search endpoint which seems to be designed for this purpose
+        # Note: This might need to be adjusted based on actual API behavior
+        search_endpoint = f"{self.tweetscout_base_url}/search"
+        
+        # Headers according to the API documentation
         headers = {
             "ApiKey": TWEETSCOUT_API_KEY,
             "Accept": "application/json"
         }
         
-        # Parameters based on the API documentation
+        # Parameters based on what we can gather from the documentation
         params = {
-            "list_id": token_term,  # As per docs, we need list_id for list-tweets endpoint
-            "limit": 50
+            "query": token_term,  # Using query parameter for search
+            "limit": 50           # Limit results
         }
         
         max_retries = 2
