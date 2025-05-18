@@ -693,7 +693,13 @@ class UltimatePipeline:
             logger.info("Starting direct token search for high-priority tokens...")
             
             # List of high-priority tokens to directly search for
-            high_priority_searches = []  # No hard-coded tokens for now
+            high_priority_searches = [
+                {
+                    "symbol": "FATGIRLS",
+                    "name": "FATGIRLS",
+                    "address": "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump"
+                }
+            ]  # Adding FATGIRLS as a high-priority token
             
             async with aiohttp.ClientSession() as session:
                 for token_info in high_priority_searches:
