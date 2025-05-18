@@ -69,7 +69,7 @@ class ApiFallbackAdapter:
             max_market_cap = discovery_criteria.get("max_market_cap", 15000000)  # Increased from 10M to 15M
             min_liquidity = discovery_criteria.get("min_liquidity", 0)
             max_liquidity = discovery_criteria.get("max_liquidity", float('inf'))
-            min_volume_5m = discovery_criteria.get("min_volume_5m", 5000)  # Lowered from 10K to 5K
+            min_volume_5m = discovery_criteria.get("min_volume_5m", 1000)  # Lowered from 5K to 1K
             keywords = discovery_criteria.get("keywords", [])
             
             # Make the call with properly passed parameters
