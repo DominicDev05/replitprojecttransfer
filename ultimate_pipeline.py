@@ -33,6 +33,7 @@ from enhanced_solscan import EnhancedSolscanClient
 from streaming_jupiter_processor import StreamingJupiterProcessor
 from enhanced_security_verification import EnhancedSecurityVerifier
 from enhanced_social_verification import EnhancedSocialVerifier
+from decision_stage import DecisionStage
 from token_registry import TokenRegistry
 from signal_generator import SignalGenerator
 from signal_dispatcher import SignalDispatcher
@@ -81,6 +82,7 @@ class QueueTypes:
     NEW_TOKEN = "new_token"
     SECURITY_CHECK = "security_check"
     SOCIAL_CHECK = "social_check"
+    DECISION_STAGE = "decision_stage"  # New decision stage
     SIGNAL_GENERATION = "signal_generation"
     PRICE_UPDATE = "price_update"
 
@@ -118,6 +120,7 @@ class UltimatePipeline:
             QueueTypes.NEW_TOKEN: asyncio.Queue(),
             QueueTypes.SECURITY_CHECK: asyncio.Queue(),
             QueueTypes.SOCIAL_CHECK: asyncio.Queue(),
+            QueueTypes.DECISION_STAGE: asyncio.Queue(),  # New decision stage queue
             QueueTypes.SIGNAL_GENERATION: asyncio.Queue(),
             QueueTypes.PRICE_UPDATE: asyncio.Queue()
         }
