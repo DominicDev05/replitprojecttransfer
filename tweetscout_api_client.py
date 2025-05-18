@@ -32,7 +32,7 @@ logging.basicConfig(
 logger = logging.getLogger("tweetscout_api")
 
 # Constants
-TWEETSCOUT_API_URL = "https://api.tweetscout.io/api/v1"
+TWEETSCOUT_API_URL = "https://api.tweetscout.io/v1"
 TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
 CACHE_FILE = "data/tweetscout_cache.json"
 HEALTH_FILE = "data/tweetscout_health.json"

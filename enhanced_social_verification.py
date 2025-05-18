@@ -299,6 +299,13 @@ class EnhancedSocialVerifier:
         Returns:
             Dictionary with Twitter metrics
         """
+        # Default return value to ensure we always return a dictionary
+        default_return = {
+            "total_mentions": 0,
+            "unique_accounts": 0,
+            "engagement_rate": 0.0,
+            "sentiment": "neutral"
+        }
         # Make sure we have a session
         await self.ensure_session()
         
@@ -324,10 +331,11 @@ class EnhancedSocialVerifier:
                 self.failure_count = 0
         
         # Prepare API request - updated based on TweetScout documentation
-        url = f"{TWEETSCOUT_API_URL}/search/tweets"
+        url = f"{TWEETSCOUT_API_URL}/mentions"
         headers = {
-            "Authorization": f"Bearer {TWEETSCOUT_API_KEY}",
-            "Accept": "application/json"  # Added Accept header
+            "X-API-KEY": TWEETSCOUT_API_KEY,
+            "Accept": "application/json",
+            "User-Agent": "SolanaDiscoveryPlatform/1.0"
         }
         
         # Prepare search query
@@ -338,10 +346,10 @@ class EnhancedSocialVerifier:
         start_time = end_time - timedelta(days=7)
         
         params = {
-            "query": query,
-            "start_time": start_time.isoformat(),
-            "end_time": end_time.isoformat(),
-            "max_results": 50  # Reduced to 50 from 100 to avoid potential rate limits
+            "search_term": query,
+            "start_date": start_time.isoformat() + "Z",
+            "end_date": end_time.isoformat() + "Z",
+            "limit": 50  # Reduced to 50 from 100 to avoid potential rate limits
         }
         
         logger.info(f"Searching Twitter for: {query} (using TweetScout API)")
@@ -378,17 +386,17 @@ class EnhancedSocialVerifier:
                                 data = await response.json()
                                 self.failure_count = 0  # Reset failure count on success
                                 
-                                # Extract metrics
-                                tweets = data.get("data", [])
+                                # Extract metrics (updated for TweetScout API v1)
+                                tweets = data.get("mentions", [])
                                 
                                 # Count metrics
                                 total_mentions = len(tweets)
-                                unique_accounts = len(set(tweet.get("author_id", "") for tweet in tweets))
+                                unique_accounts = len(set(tweet.get("username", "") for tweet in tweets))
                                 
                                 # Calculate engagement metrics
-                                total_likes = sum(tweet.get("public_metrics", {}).get("like_count", 0) for tweet in tweets)
-                                total_retweets = sum(tweet.get("public_metrics", {}).get("retweet_count", 0) for tweet in tweets)
-                                total_replies = sum(tweet.get("public_metrics", {}).get("reply_count", 0) for tweet in tweets)
+                                total_likes = sum(tweet.get("likes_count", 0) for tweet in tweets)
+                                total_retweets = sum(tweet.get("retweets_count", 0) for tweet in tweets)
+                                total_replies = sum(tweet.get("replies_count", 0) for tweet in tweets)
                                 
                                 success = True
                             else:
