@@ -176,15 +176,21 @@ class OptimizedDexDiscovery:
             
             # Try different ways to query DexScreener
             query_approaches = [
-                # Get the most recent pairs from Solana - this is similar to the "Last 24 hours" tab
-                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "0"}},
+                # Get the most recent pairs from Solana - fixed endpoint structure
+                {"endpoint": f"{DEXSCREENER_API_URL}/chains/solana/pairs", "params": {"page": "0"}},
                 
                 # Get more pages of recent pairs
-                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "1"}},
-                {"endpoint": f"{DEXSCREENER_API_URL}/pairs/solana", "params": {"page": "2"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/chains/solana/pairs", "params": {"page": "1"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/chains/solana/pairs", "params": {"page": "2"}},
                 
                 # Search for specific keywords that often return new tokens
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana new token"}},
+                
+                # Search with just "launch" as the main keyword (most specific search term)
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "launch"}},
+                {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch"}},
+                
+                # Other searches
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana launch today"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana fair launch"}},
                 {"endpoint": f"{DEXSCREENER_API_URL}/search", "params": {"q": "solana trending"}},
