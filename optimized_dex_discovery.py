@@ -187,33 +187,65 @@ class OptimizedDexDiscovery:
         # Ensure session is active
         await self.ensure_session()
         
-        # Two approaches to discover tokens:
-        # 1. Check known Solana DEXes
-        # 2. Add a general discovery for all DEXes to catch new ones that are added
-        
-        # Known Solana DEXes (ensure both pumpfun and pumpswap are included)
-        solana_dexes = [
-            "raydium", "orca", "jupiter", "aldrin", "serum", 
-            "pumpfun", "pumpswap", # Include both names to catch potential differences
-            "meteora", "lifinity", "cykura", "crema", "openbook", "phoenix", 
-            "symmetric", "invariant", "mango", "drift", "zeta", "dexlab",
-            "saros", "saber", "step", "cropper", "dradex", "marinade",
-            "tensor", "solblaze", "atrix", "goosefx", "sanctum", "solend",
-            "katana", "solaland", "mercurial", "dexalot"
-        ]
-        
-        # Also add a general search for all Solana DEXes
-        solana_dexes.append("solana")
-        
         all_tokens = []
-        for dex in solana_dexes:
+        
+        # CHANGE APPROACH: Instead of querying individual DEXes, query the main endpoint
+        # This matches how the DexScreener website works - it gets all Solana pairs and filters
+        try:
+            logger.info("Discovering all Solana tokens from DexScreener")
+            
+            # This is the same approach the website uses - get all Solana pairs
+            all_pairs_endpoint = f"{DEXSCREENER_API_URL}/pairs/solana?page=0&verified=false&tvl=500&volume=500"
+            
+            # Make browser-like headers
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
+                "Accept": "application/json",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": "https://dexscreener.com/",
+                "Origin": "https://dexscreener.com"
+            }
+            
+            # Fetch all pairs
             try:
-                logger.info(f"Discovering tokens from {dex}")
-                dex_tokens = await self._discover_from_dex(dex, max_age_hours)
-                logger.info(f"Found {len(dex_tokens)} tokens from {dex}")
-                all_tokens.extend(dex_tokens)
+                async with self.session.get(all_pairs_endpoint, headers=headers) as response:
+                    if response.status == 200:
+                        pairs_data = await response.json()
+                        logger.info(f"Fetched {len(pairs_data.get('pairs', []))} total pairs from Solana chain")
+                        
+                        # Process the pairs
+                        cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
+                        cutoff_timestamp = int(cutoff_time.timestamp() * 1000)  # Convert to milliseconds
+                        
+                        for pair in pairs_data.get("pairs", []):
+                            # Check if the pair is not too old
+                            pair_created_at = pair.get("pairCreatedAt", 0)
+                            if pair_created_at and int(pair_created_at) >= cutoff_timestamp:
+                                # Extract base token info
+                                base_token = pair.get("baseToken", {})
+                                if base_token and base_token.get("address"):
+                                    # Create token entry
+                                    token = {
+                                        "address": base_token.get("address"),
+                                        "name": base_token.get("name", ""),
+                                        "symbol": base_token.get("symbol", ""),
+                                        "price": float(pair.get("priceUsd", 0)),
+                                        "liquidity": float(pair.get("liquidity", {}).get("usd", 0)),
+                                        "volume_24h": float(pair.get("volume", {}).get("h24", 0)),
+                                        "market_cap": float(base_token.get("marketCap", 0)),
+                                        "_parsed_volume_5m": float(pair.get("volume", {}).get("m5", 0)),
+                                        "age_hours": (datetime.now().timestamp() * 1000 - pair_created_at) / (60 * 60 * 1000),
+                                        "source": "dexscreener"
+                                    }
+                                    all_tokens.append(token)
+                    else:
+                        logger.warning(f"DexScreener API returned non-200 status: {response.status}")
             except Exception as e:
-                logger.error(f"Error discovering tokens from {dex}: {e}")
+                logger.error(f"Error fetching all Solana pairs: {e}")
+                logger.error(traceback.format_exc())
+        except Exception as e:
+            logger.error(f"Error in main token discovery: {e}")
+            logger.error(traceback.format_exc())
         
         # Remove duplicates by address
         unique_tokens = {}
@@ -337,9 +369,12 @@ class OptimizedDexDiscovery:
         cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
         cutoff_timestamp = int(cutoff_time.timestamp() * 1000)  # Convert to milliseconds
         
-        # Try two different approaches for getting pairs
-        # First, try the standard DEX search
-        endpoint = f"{DEXSCREENER_API_URL}/search?q={dex_name}%20solana&limit=100"
+        # Modify approach to match DexScreener website behavior
+        # Change to querying "solana" with chain specified directly
+        endpoint = f"{DEXSCREENER_API_URL}/pairs/solana"
+        if dex_name.lower() != "solana":
+            # For specific DEXes, filter by the DEX if it's not "solana" (which means all DEXes)
+            endpoint = f"{DEXSCREENER_API_URL}/search?q={dex_name}%20solana&limit=100"
         
         # Special case for Meteora which doesn't work with the standard endpoint
         # This is a more reliable approach for DEXes that might have endpoint issues
