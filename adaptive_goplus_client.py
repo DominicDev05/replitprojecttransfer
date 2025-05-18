@@ -54,9 +54,10 @@ class AdaptiveGoPlusClient:
         # Initialize the session to None - will be created when needed
         self.session = None
         
-        # API key - GoPlus doesn't require API key for most endpoints,
-        # but we'll support it if needed in the future
+        # GoPlus API Key for Bearer token authentication
         self.api_key = os.environ.get("GOPLUS_API_KEY")
+        if not self.api_key:
+            logger.warning("GOPLUS_API_KEY not found in environment variables. Some security checks may fail.")
         
         # Endpoints
         self.endpoints = {
@@ -285,10 +286,10 @@ class AdaptiveGoPlusClient:
         await self.ensure_session()
         
         try:
-            # Set headers
+            # Set headers with Bearer token for GoPlus API
             headers = {}
             if self.api_key:
-                headers["X-API-KEY"] = self.api_key
+                headers["Authorization"] = f"Bearer {self.api_key}"
                 
             # Make request
             start_time = time.time()
