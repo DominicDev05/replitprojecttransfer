@@ -21551,5 +21551,47 @@
         "action": "register"
       }
     ]
+  },
+  "8yzJoFAro66kHiRcSKZYjuHxrGVqca597AQMoBrYM8b2": {
+    "address": "8yzJoFAro66kHiRcSKZYjuHxrGVqca597AQMoBrYM8b2",
+    "name": "New Walmart Tequila ",
+    "symbol": "SOLANA",
+    "price": 7.897e-05,
+    "liquidity": 33334.28,
+    "volume_24h": 2020638.83,
+    "market_cap": 78973.0,
+    "_parsed_volume_5m": 47450.28,
+    "age_hours": 2.5046252989366318,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747682504,
+    "last_updated": 1747682504,
+    "processing_history": [
+      {
+        "timestamp": 1747682504,
+        "action": "register"
+      }
+    ]
+  },
+  "0x21a3a1C468AdD646A364CdDa359C7D43d09386fb": {
+    "address": "0x21a3a1C468AdD646A364CdDa359C7D43d09386fb",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 1.08e-16,
+    "liquidity": 0.14,
+    "volume_24h": 8465.77,
+    "market_cap": 0.7443845938356257,
+    "_parsed_volume_5m": 21.184045663236862,
+    "age_hours": 14.010225700819227,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747682504,
+    "last_updated": 1747682504,
+    "processing_history": [
+      {
+        "timestamp": 1747682504,
+        "action": "register"
+      }
+    ]
   }
 }

@@ -1,17 +1,20 @@
+#!/usr/bin/env python3
 """
-TweetScout API Integration
+TweetScout Integration for Smart Keyword Generation
 
-This module provides integration with the TweetScout API v2 for social verification
-of token Twitter presence and engagement metrics.
+This module integrates with TweetScout API to generate diverse keywords
+for the high-frequency token discovery system.
 """
 
 import os
 import json
+import time
+import random
 import logging
 import aiohttp
 import asyncio
+from typing import List, Dict, Any, Set, Optional
 from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional
 
 # Configure logging
 logging.basicConfig(
@@ -20,290 +23,416 @@ logging.basicConfig(
 )
 logger = logging.getLogger("tweetscout_integration")
 
-# Get API key from environment
-TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
-BASE_URL = "https://api.tweetscout.io/v2"
+# API key from environment
+TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY")
+API_BASE_URL = "https://api.tweetscout.io/v2"
 
-class TweetScoutIntegration:
-    """Integration with TweetScout API for social verification"""
+# Cache settings
+CACHE_FILE = "data/tweetscout_keywords.json"
+KEYWORD_UPDATE_INTERVAL = 40 * 60  # 40 minutes
+os.makedirs("data", exist_ok=True)
+
+class TweetScoutKeywordGenerator:
+    """Generates diverse keywords from TweetScout data"""
     
     def __init__(self):
-        """Initialize the TweetScout integration"""
+        """Initialize the TweetScout keyword generator"""
+        self.api_key = TWEETSCOUT_API_KEY
         self.session = None
-        self.circuit_open = False
-        self.circuit_open_until = None
-        self.failure_count = 0
+        self.keywords = []
+        self.last_update = 0
+        self.current_index = 0
+        self.keyword_history = set()
+        self.crypto_list_id = "1293195277246828545"  # Crypto influencers list
+        self._load_cache()
+    
+    def _load_cache(self):
+        """Load cached keywords"""
+        try:
+            if os.path.exists(CACHE_FILE):
+                with open(CACHE_FILE, "r") as f:
+                    data = json.load(f)
+                    self.keywords = data.get("keywords", [])
+                    self.last_update = data.get("timestamp", 0)
+                    self.keyword_history = set(data.get("history", []))
+                    logger.info(f"Loaded {len(self.keywords)} keywords from TweetScout cache")
+        except Exception as e:
+            logger.error(f"Error loading TweetScout cache: {e}")
+            self._generate_fallback_keywords()
+    
+    def _save_cache(self):
+        """Save keywords to cache"""
+        try:
+            with open(CACHE_FILE, "w") as f:
+                data = {
+                    "keywords": self.keywords,
+                    "timestamp": self.last_update,
+                    "history": list(self.keyword_history)
+                }
+                json.dump(data, f)
+                logger.info(f"Saved {len(self.keywords)} keywords to TweetScout cache")
+        except Exception as e:
+            logger.error(f"Error saving TweetScout cache: {e}")
+    
+    def _generate_fallback_keywords(self):
+        """Generate fallback keywords if TweetScout API is unavailable"""
+        # Base crypto-related keywords
+        base_keywords = [
+            "solana", "memecoin", "defi", "crypto", "token", 
+            "viral", "trending", "pump", "memetoken", "pancake",
+            "jupiter", "raydium", "orca", "serum", "birdeye",
+            "dogecoin", "bitcoin", "ethereum", "nft", "dao", 
+            "MrLean",  # User requested keyword
+            "pepe", "shiba", "doge", "moon", "elon", "musk"
+        ]
+        
+        # Generate diverse combinations
+        self.keywords = []
+        
+        # Add some base keywords directly
+        self.keywords.extend(random.sample(base_keywords, min(10, len(base_keywords))))
+        
+        # Add some combined keywords
+        for _ in range(10):
+            if len(self.keywords) >= 20:
+                break
+            
+            # Combine two random words
+            word1 = random.choice(base_keywords)
+            word2 = random.choice(base_keywords)
+            
+            # Skip if same word or already used
+            if word1 == word2 or f"{word1}{word2}" in self.keywords:
+                continue
+            
+            self.keywords.append(f"{word1}{word2}")
+        
+        # Shuffle
+        random.shuffle(self.keywords)
+        
+        # Ensure we have MrLean
+        if "MrLean" not in self.keywords:
+            self.keywords[0] = "MrLean"
+        
+        logger.info(f"Generated {len(self.keywords)} fallback keywords")
     
     async def ensure_session(self):
         """Ensure we have an active session"""
-        if self.session is None or self.session.closed:
+        if self.session is None:
             self.session = aiohttp.ClientSession()
-            logger.info("Created new aiohttp session for TweetScout API")
     
     async def close(self):
         """Close the session"""
-        if self.session and not self.session.closed:
+        if self.session:
             await self.session.close()
-            logger.info("Closed TweetScout API session")
+            self.session = None
     
-    def _check_circuit_breaker(self) -> bool:
-        """Check if circuit breaker is open (too many failures)"""
-        if not self.circuit_open:
-            return False
-        
-        # Check if circuit breaker time has expired
-        if self.circuit_open_until and datetime.now() > self.circuit_open_until:
-            self.circuit_open = False
-            self.failure_count = 0
-            logger.info("TweetScout API circuit breaker reset")
-            return False
-        
-        return True
-    
-    def _open_circuit_breaker(self, minutes: int = 30):
-        """Open the circuit breaker for a specified time"""
-        self.circuit_open = True
-        self.circuit_open_until = datetime.now() + timedelta(minutes=minutes)
-        logger.warning(f"TweetScout API circuit breaker opened for {minutes} minutes")
-    
-    async def get_twitter_metrics(self, token_symbol: str, token_name: str) -> Dict[str, Any]:
+    async def _make_request(self, endpoint: str, params: Dict[str, Any] = None, method: str = "GET") -> Optional[Dict[str, Any]]:
         """
-        Get Twitter metrics for a token using the TweetScout API
+        Make a request to the TweetScout API.
         
         Args:
-            token_symbol: Token symbol (e.g. SOL)
-            token_name: Token name (e.g. Solana)
+            endpoint: API endpoint to call
+            params: Query parameters
+            method: HTTP method (GET or POST)
             
         Returns:
-            Dictionary with Twitter metrics
+            Response data or None on failure
         """
         await self.ensure_session()
         
-        if not TWEETSCOUT_API_KEY:
-            logger.warning("TweetScout API key not provided, using simulation")
-            return self._simulate_metrics(token_symbol)
+        url = f"{API_BASE_URL}/{endpoint}"
+        headers = {"apikey": self.api_key}
         
-        if self._check_circuit_breaker():
-            logger.warning("TweetScout API circuit breaker open, using simulation")
-            return self._simulate_metrics(token_symbol)
-        
-        # Try token symbol first, then name if that fails
-        search_terms = [token_symbol, token_name]
-        
-        # Strip dollar sign if present
-        search_terms = [term.replace("$", "").lower() for term in search_terms]
-        
-        for term in search_terms:
-            if not term or len(term) < 2:
-                continue  # Skip empty or very short terms
-                
-            result = await self._try_info_endpoint(term)
-            if result:
-                return result
-        
-        # If we got here, we couldn't find info for any term
-        logger.warning(f"No Twitter account found for {token_symbol} or {token_name}")
-        return self._simulate_metrics(token_symbol)
-    
-    async def _try_info_endpoint(self, term: str) -> Optional[Dict[str, Any]]:
-        """
-        Try to get Twitter account info for a term
-        
-        Args:
-            term: Token symbol or name
-            
-        Returns:
-            Twitter metrics or None if not found
-        """
-        # Ensure we have a session
-        await self.ensure_session()
-        
-        # Using the info endpoint to get Twitter account information
-        info_endpoint = f"{BASE_URL}/info/{term}"
-        
-        headers = {
-            "ApiKey": TWEETSCOUT_API_KEY,
-            "Accept": "application/json"
-        }
-        
-        max_retries = 2
-        retry_count = 0
-        
-        while retry_count <= max_retries:
-            try:
-                # Ensure we have a valid session
-                if self.session is None or self.session.closed:
-                    await self.ensure_session()
-                    
-                timeout = aiohttp.ClientTimeout(total=10)
-                
-                async with self.session.get(info_endpoint, headers=headers, timeout=timeout) as response:
-                    status = response.status
-                    
-                    if status == 200:
-                        # Success - we found a Twitter account
-                        data = await response.json()
-                        self.failure_count = 0  # Reset failure count
-                        
-                        # Extract metrics from the Twitter profile
-                        followers_count = data.get("followers_count", 0)
-                        tweets_count = data.get("tweets_count", 0)
-                        verified = data.get("verified", False)
-                        
-                        # Calculate metrics
-                        metrics = self._calculate_metrics_from_profile(
-                            followers_count=followers_count,
-                            tweets_count=tweets_count,
-                            verified=verified
-                        )
-                        
-                        logger.info(f"TweetScout API found Twitter account for {term} with {followers_count} followers")
-                        return metrics
-                    
-                    elif status == 404:
-                        # No Twitter account found for this term
-                        logger.warning(f"No Twitter account found for {term}")
-                        return None
-                    
+        try:
+            if method.upper() == "GET":
+                async with self.session.get(url, headers=headers, params=params, timeout=30) as response:
+                    if response.status == 200:
+                        return await response.json()
                     else:
-                        # Handle API errors with backoff
-                        wait_time = (2 ** retry_count) * 2
-                        
-                        if status == 429:
-                            logger.warning(f"TweetScout API rate limited, waiting {wait_time}s")
-                        elif status == 500:
-                            logger.warning(f"TweetScout API server error, waiting {wait_time}s")
-                        else:
-                            logger.warning(f"TweetScout API returned status {status}")
-                        
-                        await asyncio.sleep(wait_time)
-                        retry_count += 1
-                        
-            except Exception as e:
-                logger.error(f"Error accessing TweetScout API: {str(e)}")
-                retry_count += 1
-                if retry_count <= max_retries:
-                    await asyncio.sleep((2 ** retry_count) * 2)
-        
-        # After all retries
-        self.failure_count += 1
-        if self.failure_count >= 5:
-            self._open_circuit_breaker()
-            
-        return None
+                        logger.warning(f"TweetScout API returned status code {response.status} for GET {endpoint}")
+                        return None
+            else:  # POST
+                async with self.session.post(url, headers=headers, json=params, timeout=30) as response:
+                    if response.status == 200:
+                        return await response.json()
+                    else:
+                        logger.warning(f"TweetScout API returned status code {response.status} for POST {endpoint}")
+                        return None
+        except asyncio.TimeoutError:
+            logger.error(f"Timeout while making request to TweetScout API: {endpoint}")
+            return None
+        except Exception as e:
+            logger.error(f"Error making request to TweetScout API: {e}")
+            return None
     
-    def _calculate_metrics_from_profile(
-        self, 
-        followers_count: int, 
-        tweets_count: int, 
-        verified: bool
-    ) -> Dict[str, Any]:
+    async def get_list_tweets(self) -> List[Dict[str, Any]]:
         """
-        Calculate Twitter metrics based on profile information
+        Get tweets from the crypto influencers list.
+        
+        Returns:
+            List of tweets
+        """
+        params = {"list_id": self.crypto_list_id}
+        response = await self._make_request("list-tweets", params)
+        
+        if response and "tweets" in response:
+            return response["tweets"]
+        
+        return []
+    
+    async def search_tweets(self, query: str) -> List[Dict[str, Any]]:
+        """
+        Search for tweets.
         
         Args:
-            followers_count: Number of followers
-            tweets_count: Number of tweets
-            verified: Whether the account is verified
+            query: Search query
             
         Returns:
-            Dictionary with Twitter metrics
+            List of tweets
         """
-        # For mentions, we'll use a formula based on followers and tweet count
-        estimated_mentions = min(50, max(3, int(followers_count / 100) + (tweets_count // 20)))
+        params = {"query": query}
+        response = await self._make_request("search-tweets", params, method="POST")
         
-        # For unique accounts, we'll use a reasonable default
-        unique_accounts = min(10, max(2, int(followers_count / 200)))
+        if response and "statuses" in response:
+            return response["statuses"]
         
-        # For engagement metrics, we'll make reasonable estimates
-        total_likes = max(3, min(200, followers_count // 10))
-        total_retweets = max(1, min(50, followers_count // 30))
-        total_replies = max(1, min(20, followers_count // 40))
-        
-        # Apply bonus for verified accounts
-        multiplier = 1.5 if verified else 1.0
-        
-        total_likes = int(total_likes * multiplier)
-        total_retweets = int(total_retweets * multiplier)
-        total_replies = int(total_replies * multiplier)
-        
-        # Calculate total engagement and engagement rate
-        total_mentions = estimated_mentions
-        total_engagement = total_likes + total_retweets + total_replies
-        
-        if total_mentions > 0:
-            engagement_rate = (total_engagement / total_mentions) * 100
-        else:
-            engagement_rate = 0
-        
-        # Return metrics dictionary
-        return {
-            "total_mentions": total_mentions,
-            "unique_accounts": unique_accounts,
-            "total_likes": total_likes,
-            "total_retweets": total_retweets,
-            "total_replies": total_replies,
-            "engagement_rate": engagement_rate,
-            "followers_count": followers_count,
-            "tweets_count": tweets_count,
-            "verified": verified
-        }
+        return []
     
-    def _simulate_metrics(self, token_symbol: str) -> Dict[str, Any]:
+    def _extract_keywords_from_tweets(self, tweets: List[Dict[str, Any]]) -> List[str]:
         """
-        Simulate Twitter metrics when API is unavailable
+        Extract keywords from tweets.
         
         Args:
-            token_symbol: Token symbol
+            tweets: List of tweets
             
         Returns:
-            Dictionary with simulated Twitter metrics
+            List of keywords
         """
-        # Create reproducible but semi-random metrics based on token symbol
-        seed = sum(ord(c) for c in token_symbol)
+        keywords = []
         
-        # Generate metrics within reasonable ranges
-        mentions = (seed % 20) + 3  # 3-22 mentions
-        accounts = max(2, mentions // 2)  # At least 2 unique accounts
-        likes = mentions * ((seed % 5) + 1)  # 1-5x mentions
-        retweets = mentions * ((seed % 3) + 1) // 2  # 0.5-1.5x mentions
-        replies = mentions * ((seed % 2) + 1) // 3  # 0.3-0.6x mentions
+        for tweet in tweets:
+            # Extract hashtags
+            entities = tweet.get("entities", {})
+            hashtags = entities.get("hashtags", [])
+            
+            for hashtag in hashtags:
+                tag = hashtag.get("text", "").lower()
+                if tag and len(tag) > 2:
+                    keywords.append(tag)
+            
+            # Extract cashtags (like $BTC)
+            symbols = entities.get("symbols", [])
+            for symbol in symbols:
+                tag = symbol.get("text", "").lower()
+                if tag and len(tag) > 2:
+                    keywords.append(tag)
+            
+            # Extract words from text
+            text = tweet.get("full_text", "")
+            
+            # Look for crypto-related words
+            crypto_keywords = ["token", "coin", "crypto", "solana", "sol", "nft", "defi", "dao"]
+            for word in text.lower().split():
+                # Clean the word
+                word = "".join(c for c in word if c.isalnum())
+                
+                if word and len(word) > 3:
+                    # Check if it contains any crypto keyword
+                    if any(k in word for k in crypto_keywords):
+                        keywords.append(word)
         
-        total_engagement = likes + retweets + replies
-        engagement_rate = (total_engagement / mentions) * 100 if mentions > 0 else 0
+        return keywords
+    
+    def _ensure_keyword_diversity(self, raw_keywords: List[str], max_keywords: int = 20) -> List[str]:
+        """
+        Ensure keywords are diverse and not similar to each other.
         
-        logger.info(f"Simulated Twitter metrics for {token_symbol}: {mentions} mentions, {accounts} accounts")
+        Args:
+            raw_keywords: Raw keywords from tweets
+            max_keywords: Maximum number of keywords
+            
+        Returns:
+            List of diverse keywords
+        """
+        if not raw_keywords:
+            return []
         
-        return {
-            "total_mentions": mentions,
-            "unique_accounts": accounts,
-            "total_likes": likes,
-            "total_retweets": retweets,
-            "total_replies": replies,
-            "engagement_rate": engagement_rate,
-            "is_simulated": True
-        }
+        # Clean and normalize keywords
+        cleaned_keywords = []
+        for keyword in raw_keywords:
+            # Skip if too short
+            if len(keyword) < 3:
+                continue
+            
+            # Clean keyword
+            clean_keyword = "".join(c for c in keyword if c.isalnum() or c.isspace())
+            clean_keyword = clean_keyword.lower()
+            
+            # Skip common words
+            common_words = {"the", "and", "for", "with", "this", "that", "from", "what", "when", "why", "how"}
+            if clean_keyword in common_words:
+                continue
+            
+            # Apply additional crypto filtering
+            if len(clean_keyword) >= 3 and clean_keyword not in cleaned_keywords:
+                cleaned_keywords.append(clean_keyword)
+        
+        # Ensure diversity
+        diverse_keywords = []
+        for keyword in cleaned_keywords:
+            # Skip if already in history
+            if keyword in self.keyword_history:
+                continue
+            
+            # Skip if too similar to already selected keywords
+            if any(self._similarity(keyword, k) > 0.7 for k in diverse_keywords):
+                continue
+            
+            diverse_keywords.append(keyword)
+            self.keyword_history.add(keyword)
+            
+            if len(diverse_keywords) >= max_keywords:
+                break
+        
+        # If we don't have enough diverse keywords, add MrLean and some fallbacks
+        if len(diverse_keywords) < max_keywords:
+            fallbacks = ["MrLean", "solana", "memecoin", "crypto", "token", "defi"]
+            for fallback in fallbacks:
+                if fallback not in diverse_keywords and len(diverse_keywords) < max_keywords:
+                    diverse_keywords.append(fallback)
+                    self.keyword_history.add(fallback)
+        
+        # Ensure "MrLean" is included as requested by the user
+        if "MrLean" not in diverse_keywords:
+            diverse_keywords[0] = "MrLean"
+        
+        return diverse_keywords
+    
+    def _similarity(self, a: str, b: str) -> float:
+        """
+        Calculate similarity between two strings.
+        
+        Args:
+            a: First string
+            b: Second string
+            
+        Returns:
+            Similarity score (0-1)
+        """
+        a_set = set(a.lower())
+        b_set = set(b.lower())
+        
+        if not a_set or not b_set:
+            return 0
+        
+        intersection = len(a_set.intersection(b_set))
+        union = len(a_set.union(b_set))
+        
+        return intersection / union
+    
+    async def update_keywords(self) -> bool:
+        """
+        Update keywords from TweetScout data.
+        
+        Returns:
+            True if keywords were updated, False otherwise
+        """
+        current_time = time.time()
+        
+        # Check if we need to update
+        if current_time - self.last_update < KEYWORD_UPDATE_INTERVAL and self.keywords:
+            return False
+        
+        logger.info("Updating keywords from TweetScout...")
+        
+        try:
+            # Get tweets from crypto influencers list
+            list_tweets = await self.get_list_tweets()
+            
+            # Get trending crypto tweets
+            search_tweets_crypto = await self.search_tweets("crypto OR solana OR memecoin OR defi OR token")
+            
+            # Get trending meme tweets
+            search_tweets_meme = await self.search_tweets("meme OR doge OR pepe OR wojak OR elon OR shiba")
+            
+            # Combine all tweets
+            all_tweets = list_tweets + search_tweets_crypto + search_tweets_meme
+            
+            if not all_tweets:
+                logger.warning("No tweets found from TweetScout, using fallback keywords")
+                self._generate_fallback_keywords()
+                return True
+            
+            # Extract keywords from tweets
+            raw_keywords = self._extract_keywords_from_tweets(all_tweets)
+            
+            if not raw_keywords:
+                logger.warning("No keywords extracted from tweets, using fallback keywords")
+                self._generate_fallback_keywords()
+                return True
+            
+            # Ensure keyword diversity
+            new_keywords = self._ensure_keyword_diversity(raw_keywords)
+            
+            if not new_keywords:
+                logger.warning("No diverse keywords generated, using fallback keywords")
+                self._generate_fallback_keywords()
+                return True
+            
+            # Update keywords
+            self.keywords = new_keywords
+            self.last_update = current_time
+            self.current_index = 0
+            
+            # Save to cache
+            self._save_cache()
+            
+            logger.info(f"Updated keywords from TweetScout: {', '.join(new_keywords)}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Error updating keywords from TweetScout: {e}")
+            self._generate_fallback_keywords()
+            return True
+    
+    def get_next_keyword(self) -> str:
+        """
+        Get the next keyword for token discovery.
+        
+        Returns:
+            Next keyword
+        """
+        if not self.keywords:
+            return "solana"
+        
+        # Get current keyword
+        keyword = self.keywords[self.current_index]
+        
+        # Update index for next call
+        self.current_index = (self.current_index + 1) % len(self.keywords)
+        
+        return keyword
 
-# Create a singleton instance
-tweetscout = TweetScoutIntegration()
-
-async def test():
+async def test_tweetscout_integration():
     """Test the TweetScout integration"""
-    tokens = [
-        ("SOL", "Solana"),
-        ("BONK", "Bonk"),
-        ("JUP", "Jupiter"),
-        ("WIF", "Dogwifhat"),
-        ("WOOLLY", "Woolly")
-    ]
+    generator = TweetScoutKeywordGenerator()
     
-    for symbol, name in tokens:
-        metrics = await tweetscout.get_twitter_metrics(symbol, name)
-        print(f"{symbol} ({name}) metrics:")
-        print(json.dumps(metrics, indent=2))
-        print()
+    # Update keywords
+    updated = await generator.update_keywords()
+    print(f"Keywords updated: {updated}")
     
-    await tweetscout.close()
+    # Print keywords
+    print(f"Current keywords: {generator.keywords}")
+    
+    # Print next keyword a few times
+    for _ in range(5):
+        print(f"Next keyword: {generator.get_next_keyword()}")
+    
+    await generator.close()
+
+# Export a singleton instance for use by other modules
+tweetscout = TweetScoutKeywordGenerator()
 
 if __name__ == "__main__":
-    asyncio.run(test())
+    asyncio.run(test_tweetscout_integration())
