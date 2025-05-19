@@ -1,0 +1,21 @@
+{
+  "signal_type": "buy",
+  "token_address": "test_token_address",
+  "token_symbol": "TEST",
+  "token_name": "Test Token",
+  "token_price": 0.0001,
+  "market_cap": 1000000,
+  "liquidity": 50000,
+  "volume_24h": 200000,
+  "age_hours": 12,
+  "confidence": 85,
+  "reason": "New token with strong metrics",
+  "timestamp": 1747660509,
+  "data": {
+    "security_info": {
+      "is_honeypot": false,
+      "is_open_source": true,
+      "owner_percent": 25
+    }
+  }
+}
