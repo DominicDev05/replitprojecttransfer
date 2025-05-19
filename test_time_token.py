@@ -24,7 +24,7 @@ async def test_time_token():
     # Import modules
     sys.path.append(".")
     from early_token_signals import EarlyTokenSignalGenerator
-    from token_tracking import TokenTracking
+    from token_tracking import TokenTracker
     
     # Create TIME token test data
     time_token = {
@@ -39,8 +39,7 @@ async def test_time_token():
     }
     
     # Initialize components
-    token_tracking = TokenTracking()
-    early_signals = EarlyTokenSignalGenerator(token_tracking)
+    early_signals = EarlyTokenSignalGenerator()
     
     # Process the token
     logger.info(f"Testing token: {time_token['symbol']} ({time_token['name']})")
@@ -50,22 +49,24 @@ async def test_time_token():
     
     # Process the token through the early signals path
     tokens = [time_token]
-    results = await early_signals.process_discovered_tokens(tokens)
+    # Parse the volume for compatibility with qualification checks
+    time_token["_parsed_volume_5m"] = time_token["volume_5m"]
+    signals = await early_signals.process_token_batch(tokens)
     
-    logger.info(f"Results: {results}")
+    logger.info(f"Generated {len(signals)} signals")
     
-    # Check if signal was created
-    early_signal_file = os.path.join("signals/early_stage", f"{time_token['symbol']}_{time_token['address']}.json")
-    
-    if os.path.exists(early_signal_file):
-        with open(early_signal_file, "r") as f:
-            signal_data = json.load(f)
-        logger.info(f"Successfully generated signal for {time_token['symbol']}!")
-        logger.info(f"Signal details: {signal_data}")
-        logger.info(f"Confidence score: {signal_data.get('confidence_score', 'N/A')}%")
+    # Check for signals in the return value
+    if signals:
+        signal = signals[0]
+        logger.info(f"Successfully generated signal for {signal['symbol']}!")
+        logger.info(f"Signal details:")
+        logger.info(f"  Market Cap: ${signal.get('market_cap', 'N/A')}")
+        logger.info(f"  Volume 5m: ${signal.get('volume_5m', 'N/A')}")
+        logger.info(f"  Age: {signal.get('age_hours', 'N/A')} hours")
+        logger.info(f"  Confidence score: {signal.get('confidence_score', 'N/A')}%")
         return True
     else:
-        logger.error(f"No signal file found for {time_token['symbol']}")
+        logger.error(f"No signal generated for {time_token['symbol']}")
         return False
 
 if __name__ == "__main__":
