@@ -21005,7 +21005,7 @@
     "source": "dexscreener",
     "high_priority": true,
     "first_registered": 1747651966,
-    "last_updated": 1747651967,
+    "last_updated": 1747651968,
     "processing_history": [
       {
         "timestamp": 1747651966,
@@ -21016,9 +21016,16 @@
         "action": "process",
         "process": "security_verification",
         "result": "passed"
+      },
+      {
+        "timestamp": 1747651968,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
       }
     ],
-    "security_verification_result": "passed"
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
   },
   "ak7yktwrVqE9dQWacJq9yd2pX3zPxFeNxvxAhfcvjEW": {
     "address": "ak7yktwrVqE9dQWacJq9yd2pX3zPxFeNxvxAhfcvjEW",
