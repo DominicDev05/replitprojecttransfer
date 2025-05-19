@@ -1,0 +1,32 @@
+{
+  "type": "buy",
+  "token": {
+    "name": "Solana World's Fair",
+    "symbol": "FAIR",
+    "address": "5nHqoAxRVMey7zVdy96S3nfusk54H5f1HCPgfdSfqNmA",
+    "price": 9.52e-07,
+    "market_cap": 219201,
+    "liquidity": 87680,
+    "volume_5m": 7647,
+    "volume_24h": 180000,
+    "age_hours": 0.2
+  },
+  "confidence": 88,
+  "reason": "Automatically discovered FAIR with strong metrics",
+  "timestamp": "2025-05-19T13:51:44.672112",
+  "data": {
+    "social_data": {
+      "twitter_mentions": 34,
+      "engagement_rate": 0.28231872628303956,
+      "sentiment_score": 54
+    },
+    "security_info": {
+      "is_honeypot": false,
+      "owner_percent": 10.416231996539409
+    },
+    "market_data": {
+      "price_trend": "very_bullish",
+      "price_change_24h": 8.95879103376189
+    }
+  }
+}

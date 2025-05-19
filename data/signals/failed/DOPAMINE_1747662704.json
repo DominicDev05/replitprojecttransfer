@@ -1,0 +1,32 @@
+{
+  "type": "buy",
+  "token": {
+    "name": "Gen-Z Currency",
+    "symbol": "DOPAMINE",
+    "address": "47ALSR8TTgb3QxFmRnHwbHmsfB6zDGELitrsF2Hxpump",
+    "price": 4.23e-07,
+    "market_cap": 97854,
+    "liquidity": 39141,
+    "volume_5m": 1247,
+    "volume_24h": 3897191,
+    "age_hours": 21.9
+  },
+  "confidence": 93,
+  "reason": "Automatically discovered DOPAMINE with strong metrics",
+  "timestamp": "2025-05-19T13:51:44.673311",
+  "data": {
+    "social_data": {
+      "twitter_mentions": 22,
+      "engagement_rate": 0.8716973362043297,
+      "sentiment_score": 78
+    },
+    "security_info": {
+      "is_honeypot": false,
+      "owner_percent": 20.97450812526318
+    },
+    "market_data": {
+      "price_trend": "very_bullish",
+      "price_change_24h": 25.266116113554197
+    }
+  }
+}

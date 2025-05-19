@@ -1,0 +1,32 @@
+{
+  "type": "buy",
+  "token": {
+    "name": "What if you could buy Time?",
+    "symbol": "TIME",
+    "address": "5bRJ6mHSTmb6XHy9m7J9DAYyAYdzjDS4Fuo22ScEpump",
+    "price": 7.54e-07,
+    "market_cap": 80291,
+    "liquidity": 32116,
+    "volume_5m": 4668,
+    "volume_24h": 140000,
+    "age_hours": 1.9
+  },
+  "confidence": 80,
+  "reason": "Automatically discovered TIME with strong metrics",
+  "timestamp": "2025-05-19T13:52:55.499023",
+  "data": {
+    "social_data": {
+      "twitter_mentions": 40,
+      "engagement_rate": 0.463081149888348,
+      "sentiment_score": 77
+    },
+    "security_info": {
+      "is_honeypot": false,
+      "owner_percent": 19.405009356500766
+    },
+    "market_data": {
+      "price_trend": "bullish",
+      "price_change_24h": 24.20241216168988
+    }
+  }
+}
