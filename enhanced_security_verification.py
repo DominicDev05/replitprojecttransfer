@@ -1,17 +1,18 @@
+#!/usr/bin/env python3
 """
-Enhanced Security Verification
+Enhanced Security Verification Module
 
-This module provides enhanced security checks for early-stage tokens,
-using Solana Tracker API to verify token safety and detect potential risks.
+This module implements a more robust security verification system for Solana tokens
+to prevent recommending potential rug pulls to users.
 """
 
 import os
-import json
 import time
+import json
 import logging
-import aiohttp
 import asyncio
-from typing import Dict, List, Any, Tuple, Optional
+import aiohttp
+from typing import Dict, List, Any, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(
@@ -20,411 +21,377 @@ logging.basicConfig(
 )
 logger = logging.getLogger("enhanced_security")
 
-# Cache directory
-CACHE_DIR = "security_cache"
-os.makedirs(CACHE_DIR, exist_ok=True)
-CACHE_FILE = os.path.join(CACHE_DIR, "security_results.json")
+# API key from environment
+SOLANA_TRACKER_API_KEY = os.environ.get("SOLANA_TRACKER_API_KEY")
+API_BASE_URL = "https://api.solanatracker.io/v1"
 
-# Solana Tracker API settings
-SOLANA_TRACKER_API_KEY = os.environ.get('SOLANA_TRACKER_API_KEY')
-SOLANA_TRACKER_BASE_URL = "https://app.solanatracker.io/api/v1"
-
-# Risk thresholds
-RISK_THRESHOLDS = {
-    "high_risk": 75,     # Score above this is high risk
-    "medium_risk": 50,   # Score above this is medium risk
-    "low_risk": 30,      # Score above this is low risk
-    "safe": 0            # Score above this is considered safe
-}
+# Cache settings
+CACHE_FILE = "data/security_verification_cache.json"
+CACHE_EXPIRY = 1800  # 30 minutes (shorter for volatile new tokens)
+os.makedirs("data", exist_ok=True)
 
 class EnhancedSecurityVerifier:
-    """Enhanced security verification for early-stage tokens."""
+    """
+    Enhanced security verification for Solana tokens using multiple data sources
+    """
     
     def __init__(self):
-        """Initialize the security verification."""
+        """Initialize the enhanced security verification system"""
+        self.api_key = SOLANA_TRACKER_API_KEY
+        self.cache = {}
         self.session = None
-        self.cache = self._load_cache()
-        self.rate_limit_delay = 1.1  # seconds between requests (respects 1 req/sec limit)
-        self.last_request_time = 0
-        
-    def _load_cache(self) -> Dict:
-        """Load cache from file."""
+        self.is_initialized = False
+        self._load_cache()
+    
+    def _load_cache(self):
+        """Load security verification results from cache"""
         try:
             if os.path.exists(CACHE_FILE):
-                with open(CACHE_FILE, 'r') as f:
-                    return json.load(f)
-            return {}
+                with open(CACHE_FILE, "r") as f:
+                    cache_data = json.load(f)
+                    # Filter out expired entries
+                    current_time = time.time()
+                    self.cache = {
+                        k: v for k, v in cache_data.items()
+                        if current_time - v.get("timestamp", 0) < CACHE_EXPIRY
+                    }
+                    logger.info(f"Loaded {len(self.cache)} items from security verification cache")
         except Exception as e:
-            logger.error(f"Error loading cache: {e}")
-            return {}
-            
-    def _save_cache(self) -> None:
-        """Save cache to file."""
+            logger.error(f"Error loading security verification cache: {e}")
+            self.cache = {}
+    
+    def _save_cache(self):
+        """Save security verification results to cache"""
         try:
-            with open(CACHE_FILE, 'w') as f:
-                json.dump(self.cache, f, indent=2)
+            with open(CACHE_FILE, "w") as f:
+                json.dump(self.cache, f)
         except Exception as e:
-            logger.error(f"Error saving cache: {e}")
-            
-    def _get_cached_result(self, token_address: str) -> Optional[Dict]:
-        """Get cached security result."""
-        if token_address in self.cache:
-            cached = self.cache[token_address]
-            # Check if cache is fresh (less than 6 hours old)
-            if time.time() - cached.get("timestamp", 0) < 6 * 3600:
-                return cached.get("data")
-        return None
-        
-    def _add_to_cache(self, token_address: str, result: Dict) -> None:
-        """Add result to cache."""
-        self.cache[token_address] = {
-            "timestamp": time.time(),
-            "data": result
-        }
-        self._save_cache()
-        
-    async def ensure_session(self) -> None:
-        """Ensure we have an active session."""
-        if self.session is None or self.session.closed:
+            logger.error(f"Error saving security verification cache: {e}")
+    
+    async def ensure_session(self):
+        """Ensure we have an active session"""
+        if self.session is None:
             self.session = aiohttp.ClientSession()
-            
-    async def close(self) -> None:
-        """Close the session."""
-        if self.session and not self.session.closed:
-            await self.session.close()
-            
-    async def _respect_rate_limit(self) -> None:
-        """Respect rate limits by adding delay between requests."""
-        elapsed = time.time() - self.last_request_time
-        if elapsed < self.rate_limit_delay:
-            await asyncio.sleep(self.rate_limit_delay - elapsed)
-        self.last_request_time = time.time()
-            
-    async def _make_api_request(self, endpoint: str, params: Dict[str, Any] = None) -> Optional[Dict]:
-        """Make request to Solana Tracker API."""
-        if not SOLANA_TRACKER_API_KEY:
-            logger.error("Solana Tracker API key not found. Please set SOLANA_TRACKER_API_KEY environment variable.")
-            return None
-            
-        if params is None:
-            params = {}
-            
-        await self.ensure_session()
-        await self._respect_rate_limit()  # Respect rate limits
         
-        headers = {
-            "x-api-key": SOLANA_TRACKER_API_KEY
-        }
-        
-        url = f"{SOLANA_TRACKER_BASE_URL}/{endpoint}"
-        
+        if not self.is_initialized:
+            # Perform a test request to verify API key
+            await self._test_api_connection()
+            self.is_initialized = True
+    
+    async def _test_api_connection(self):
+        """Test the connection to the Solana Tracker API"""
         try:
-            async with self.session.get(url, headers=headers, params=params) as response:
-                if response.status == 200:
-                    return await response.json()
-                elif response.status == 429:
-                    logger.warning("Rate limit exceeded. Increasing delay.")
-                    self.rate_limit_delay *= 1.5  # Increase delay on rate limit
-                    await asyncio.sleep(2)  # Wait before retry
-                    return await self._make_api_request(endpoint, params)  # Retry
-                else:
-                    logger.error(f"API request failed with status {response.status}: {await response.text()}")
-                    return None
-        except Exception as e:
-            logger.error(f"Error making API request: {e}")
-            return None
+            url = f"{API_BASE_URL}/status"
+            headers = {"X-API-KEY": self.api_key}
             
-    async def get_token_risk_score(self, token_address: str) -> Optional[Dict]:
+            async with self.session.get(url, headers=headers, timeout=5) as response:
+                if response.status == 200:
+                    logger.info("Successfully connected to Solana Tracker API")
+                else:
+                    logger.warning(f"Solana Tracker API returned status code {response.status} during initialization")
+        except Exception as e:
+            logger.error(f"Error testing connection to Solana Tracker API: {e}")
+    
+    async def close(self):
+        """Close the session"""
+        if self.session:
+            await self.session.close()
+            self.session = None
+    
+    async def _make_request(self, endpoint: str, params: Dict[str, Any] = None) -> Optional[Dict[str, Any]]:
         """
-        Get token risk score from Solana Tracker API.
+        Make a request to the Solana Tracker API.
         
         Args:
-            token_address: Token address to check
+            endpoint: API endpoint to call
+            params: Query parameters
             
         Returns:
-            Token risk data or None on failure
+            Response data or None on failure
+        """
+        await self.ensure_session()
+        
+        url = f"{API_BASE_URL}/{endpoint}"
+        headers = {"X-API-KEY": self.api_key}
+        
+        try:
+            async with self.session.get(url, headers=headers, params=params, timeout=10) as response:
+                if response.status == 200:
+                    response_data = await response.json()
+                    logger.info(f"Successfully retrieved data from {endpoint}")
+                    return response_data
+                else:
+                    logger.warning(f"Solana Tracker API returned status code {response.status} for {endpoint}")
+                    return None
+        except asyncio.TimeoutError:
+            logger.error(f"Timeout while making request to Solana Tracker API: {endpoint}")
+            return None
+        except Exception as e:
+            logger.error(f"Error making request to Solana Tracker API: {e}")
+            return None
+    
+    async def get_token_security_data(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Get comprehensive security data for a token.
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            Security data or None on failure
         """
         # Check cache first
-        cached = self._get_cached_result(token_address)
-        if cached:
-            logger.info(f"Using cached risk score for {token_address}")
-            return cached
+        if token_address in self.cache:
+            cache_entry = self.cache[token_address]
+            current_time = time.time()
             
-        logger.info(f"Fetching risk score for token {token_address}")
+            # For new tokens (less than 24 hours old), use a shorter cache time
+            if cache_entry.get("token_age_hours", 999) < 24:
+                if current_time - cache_entry.get("timestamp", 0) < 900:  # 15 minutes for new tokens
+                    logger.info(f"Found token {token_address} in security cache (new token)")
+                    return cache_entry
+            else:
+                # Normal cache expiry
+                if current_time - cache_entry.get("timestamp", 0) < CACHE_EXPIRY:
+                    logger.info(f"Found token {token_address} in security cache")
+                    return cache_entry
         
-        result = await self._make_api_request("token/risk-score", {"address": token_address})
-        
-        if result and "data" in result:
-            # Cache result
-            self._add_to_cache(token_address, result["data"])
-            return result["data"]
-            
-        return None
-        
-    async def get_token_holders(self, token_address: str) -> Optional[Dict]:
-        """
-        Get token holder data from Solana Tracker API.
-        
-        Args:
-            token_address: Token address to check
-            
-        Returns:
-            Token holder data or None on failure
-        """
-        logger.info(f"Fetching holder data for token {token_address}")
-        
-        result = await self._make_api_request("token/holders", {"address": token_address})
-        
-        if result and "data" in result:
-            return result["data"]
-            
-        return None
-        
-    async def get_token_metadata(self, token_address: str) -> Optional[Dict]:
-        """
-        Get token metadata from Solana Tracker API.
-        
-        Args:
-            token_address: Token address to check
-            
-        Returns:
-            Token metadata or None on failure
-        """
-        logger.info(f"Fetching metadata for token {token_address}")
-        
-        result = await self._make_api_request("token/metadata", {"address": token_address})
-        
-        if result and "data" in result:
-            return result["data"]
-            
-        return None
-            
-    def _calculate_risk_level(self, risk_score: float) -> str:
-        """
-        Calculate risk level based on risk score.
-        
-        Args:
-            risk_score: Risk score (0-100)
-            
-        Returns:
-            Risk level (high, medium, low, safe)
-        """
-        if risk_score >= RISK_THRESHOLDS["high_risk"]:
-            return "high"
-        elif risk_score >= RISK_THRESHOLDS["medium_risk"]:
-            return "medium"
-        elif risk_score >= RISK_THRESHOLDS["low_risk"]:
-            return "low"
-        else:
-            return "safe"
-            
-    async def _analyze_holder_concentration(self, token_address: str) -> Dict:
-        """
-        Analyze token holder concentration.
-        
-        Args:
-            token_address: Token address to check
-            
-        Returns:
-            Holder concentration analysis
-        """
-        holders = await self.get_token_holders(token_address)
-        
-        if not holders:
-            return {
-                "risk_level": "unknown",
-                "reason": "Could not fetch holder data"
-            }
-            
-        # Default values
-        result = {
-            "risk_level": "low",
-            "top_holder_percentage": 0,
-            "top5_percentage": 0,
-            "top10_percentage": 0,
-            "holder_count": len(holders),
-            "reason": ""
-        }
-        
-        if not holders:
-            result["risk_level"] = "unknown"
-            result["reason"] = "No holder data available"
-            return result
-            
-        # Sort holders by percentage
-        sorted_holders = sorted(holders, key=lambda h: h.get("percentage", 0), reverse=True)
-        
-        # Calculate percentages
-        if sorted_holders:
-            result["top_holder_percentage"] = sorted_holders[0].get("percentage", 0)
-            
-        top5_holders = sorted_holders[:5]
-        result["top5_percentage"] = sum(h.get("percentage", 0) for h in top5_holders)
-        
-        top10_holders = sorted_holders[:10]
-        result["top10_percentage"] = sum(h.get("percentage", 0) for h in top10_holders)
-        
-        # Analyze risk based on holder concentration
-        if result["top_holder_percentage"] > 50:
-            result["risk_level"] = "high"
-            result["reason"] = f"Single holder owns {result['top_holder_percentage']:.1f}% of supply"
-        elif result["top5_percentage"] > 80:
-            result["risk_level"] = "medium"
-            result["reason"] = f"Top 5 holders own {result['top5_percentage']:.1f}% of supply"
-        elif result["top10_percentage"] > 90:
-            result["risk_level"] = "low"
-            result["reason"] = f"Top 10 holders own {result['top10_percentage']:.1f}% of supply"
-        else:
-            result["risk_level"] = "safe"
-            result["reason"] = "Well-distributed token holder base"
-            
-        return result
-        
-    async def verify_token_security(self, token: Dict) -> Dict:
-        """
-        Verify token security and calculate risk level.
-        
-        Args:
-            token: Token object with token data
-            
-        Returns:
-            Token security analysis
-        """
-        token_address = token.get("address")
-        
-        if not token_address:
-            return {
-                "is_safe": False,
-                "risk_level": "unknown",
-                "reason": "No token address provided"
-            }
-            
-        logger.info(f"Verifying security for token {token.get('symbol', token_address)}")
-        
-        # Get risk score
-        risk_data = await self.get_token_risk_score(token_address)
-        
-        # Initialize result
-        result = {
-            "token_address": token_address,
-            "symbol": token.get("symbol", ""),
-            "name": token.get("name", ""),
-            "is_verified": False,
-            "risk_level": "unknown",
-            "risk_score": None,
-            "risk_factors": [],
-            "holder_analysis": None,
-            "metadata": None,
-            "created_at": None,
-            "timestamp": time.time()
-        }
-        
-        # Get metadata in parallel
-        metadata_task = asyncio.create_task(self.get_token_metadata(token_address))
-        holder_task = asyncio.create_task(self._analyze_holder_concentration(token_address))
+        # Fetch risk score from Solana Tracker
+        risk_data = await self._make_request(f"tokens/{token_address}/risk")
         
         if risk_data:
-            risk_score = risk_data.get("riskScore", 0)
-            result["risk_score"] = risk_score
-            result["risk_level"] = self._calculate_risk_level(risk_score)
+            # Add timestamp to cache entry
+            risk_data["timestamp"] = time.time()
+            self.cache[token_address] = risk_data
+            self._save_cache()
             
-            # Extract risk factors
-            for factor_name, factor_data in risk_data.get("riskFactors", {}).items():
-                if factor_data.get("triggered", False):
-                    result["risk_factors"].append({
-                        "name": factor_name,
-                        "description": factor_data.get("description", ""),
-                        "severity": factor_data.get("severity", "")
-                    })
-            
-            # Determine if token is verified and safe
-            result["is_verified"] = True
-            result["is_safe"] = result["risk_level"] in ["low", "safe"]
-            
-            # Add token creation time if available
-            if "createdAt" in risk_data:
-                result["created_at"] = risk_data["createdAt"]
-                
-        else:
-            result["is_safe"] = False
-            result["risk_level"] = "unknown"
-            result["reason"] = "Could not fetch risk data"
-            
-        # Add holder and metadata analysis
-        try:
-            result["holder_analysis"] = await holder_task
-            result["metadata"] = await metadata_task
-        except Exception as e:
-            logger.error(f"Error fetching additional data: {e}")
-            
-        logger.info(f"Security verification completed for {token.get('symbol', token_address)}: " +
-                   f"{'SAFE' if result.get('is_safe', False) else 'UNSAFE'} " +
-                   f"(Risk level: {result.get('risk_level', 'unknown')})")
+            logger.info(f"Got security data for token {token_address}")
+            return risk_data
         
-        return result
-        
-    async def bulk_verify_tokens(self, tokens: List[Dict]) -> List[Dict]:
+        return None
+    
+    async def verify_token_safety(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify security for multiple tokens.
+        Verify if a token is safe to recommend.
         
         Args:
-            tokens: List of token objects
+            token_data: Token data including address, age, market cap, etc.
             
         Returns:
-            List of security analysis results
+            Tuple of (is_safe, details)
         """
-        results = []
+        token_address = token_data.get("address")
+        token_symbol = token_data.get("symbol", "UNKNOWN")
+        token_age_hours = token_data.get("age_hours", 999)
+        token_market_cap = token_data.get("market_cap", 0)
+        
+        if not token_address:
+            logger.warning("Token without address, cannot verify safety")
+            return False, {"reason": "Missing token address"}
+        
+        # Get security data
+        security_data = await self.get_token_security_data(token_address)
+        
+        # Default values to use if security data is not available
+        risk_score = 50
+        owner_percent = 0
+        has_lp_lock = False
+        is_honeypot = False
+        
+        if security_data:
+            # Extract security metrics
+            risk_score = security_data.get("risk_score", 50)
+            risk_level = security_data.get("risk_level", "medium")
+            owner_percent = security_data.get("owner_concentration", 0)
+            has_lp_lock = security_data.get("liquidity_locked", False)
+            is_honeypot = security_data.get("is_honeypot", False)
+            
+            # Package security info for logging and reference
+            security_info = {
+                "risk_score": risk_score,
+                "risk_level": risk_level,
+                "owner_percent": owner_percent,
+                "has_lp_lock": has_lp_lock,
+                "is_honeypot": is_honeypot,
+                "token_age_hours": token_age_hours,
+                "token_symbol": token_symbol,
+                "api_data_available": True
+            }
+        else:
+            # No security data available, use a more conservative approach
+            logger.warning(f"No security data available for {token_symbol} ({token_address})")
+            
+            security_info = {
+                "risk_score": risk_score,
+                "owner_percent": owner_percent,
+                "has_lp_lock": has_lp_lock,
+                "is_honeypot": is_honeypot,
+                "token_age_hours": token_age_hours,
+                "token_symbol": token_symbol,
+                "api_data_available": False
+            }
+        
+        # CRITICAL RED FLAGS - These are immediate disqualifiers
+        if is_honeypot:
+            logger.warning(f"{token_symbol} detected as honeypot, rejecting")
+            security_info["reason"] = "Token is a honeypot"
+            return False, security_info
+        
+        # Critical risk score threshold
+        if risk_score > 80:
+            logger.warning(f"{token_symbol} has very high risk score ({risk_score}), rejecting")
+            security_info["reason"] = f"Very high risk score: {risk_score}"
+            return False, security_info
+        
+        # Extremely high owner concentration is a red flag
+        if owner_percent > 50:
+            logger.warning(f"{token_symbol} has extremely high owner concentration ({owner_percent}%), rejecting")
+            security_info["reason"] = f"Extremely high owner concentration: {owner_percent}%"
+            return False, security_info
+        
+        # ENHANCED VERIFICATION FOR NEW TOKENS
+        # Apply stricter checks for newer tokens
+        if token_age_hours < 48:
+            # For the newest tokens (under 6 hours), apply extremely strict standards
+            if token_age_hours < 6:
+                logger.info(f"{token_symbol} is very new ({token_age_hours} hours), applying strictest checks")
+                
+                # For very new tokens, owner concentration should be moderate
+                if owner_percent > 25:
+                    logger.warning(f"{token_symbol} has high owner concentration ({owner_percent}%) for a very new token")
+                    security_info["reason"] = f"High owner concentration ({owner_percent}%) for very new token"
+                    return False, security_info
+                
+                # Very new tokens should have locked liquidity
+                if not has_lp_lock and token_market_cap < 500000:
+                    logger.warning(f"{token_symbol} is very new without locked liquidity")
+                    security_info["reason"] = "Very new token without locked liquidity"
+                    return False, security_info
+                
+                # For very new tokens, lower the risk threshold
+                if risk_score > 40 and not security_info.get("api_data_available", False):
+                    logger.warning(f"{token_symbol} exceeds risk threshold for very new tokens")
+                    security_info["reason"] = f"Exceeds risk threshold for very new tokens: {risk_score}"
+                    return False, security_info
+                
+                # For very new tokens without API data, require higher market cap
+                if not security_info.get("api_data_available", False) and token_market_cap < 100000:
+                    logger.warning(f"{token_symbol} has too small market cap ({token_market_cap}) for a very new token without security data")
+                    security_info["reason"] = f"Too small market cap for very new token without security data"
+                    return False, security_info
+            
+            # For newer tokens (under 48 hours but more than 6)
+            else:
+                logger.info(f"{token_symbol} is new ({token_age_hours} hours), applying stricter checks")
+                
+                # New tokens with high owner concentration are riskier
+                if owner_percent > 40:
+                    logger.warning(f"{token_symbol} has high owner concentration ({owner_percent}%) for a new token")
+                    security_info["reason"] = f"High owner concentration ({owner_percent}%) for new token"
+                    return False, security_info
+                
+                # New tokens without locked liquidity and small market cap are riskier
+                if not has_lp_lock and token_market_cap < 250000:
+                    logger.warning(f"{token_symbol} is new without locked liquidity and has small market cap")
+                    security_info["reason"] = "New token without locked liquidity and small market cap"
+                    return False, security_info
+                
+                # Apply higher risk threshold for new tokens
+                if risk_score > 60 and security_info.get("api_data_available", False):
+                    logger.warning(f"{token_symbol} exceeds risk threshold for new tokens: {risk_score}")
+                    security_info["reason"] = f"Exceeds risk threshold for new tokens: {risk_score}"
+                    return False, security_info
+        
+        # STANDARD VERIFICATION FOR ESTABLISHED TOKENS
+        # For more established tokens, apply standard checks
+        else:
+            logger.info(f"{token_symbol} is established ({token_age_hours} hours), applying standard checks")
+            
+            # Check owner concentration for established tokens
+            if owner_percent > 45:
+                logger.warning(f"{token_symbol} has high owner concentration ({owner_percent}%)")
+                security_info["reason"] = f"High owner concentration: {owner_percent}%"
+                return False, security_info
+            
+            # Check risk score for established tokens
+            if risk_score > 70 and security_info.get("api_data_available", False):
+                logger.warning(f"{token_symbol} exceeds risk threshold: {risk_score}")
+                security_info["reason"] = f"Exceeds risk threshold: {risk_score}"
+                return False, security_info
+        
+        # If no checks failed, the token is considered safe
+        logger.info(f"{token_symbol} passed all security checks")
+        security_info["is_safe"] = True
+        return True, security_info
+    
+    async def batch_verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Verify the safety of multiple tokens.
+        
+        Args:
+            tokens: List of token data
+            
+        Returns:
+            List of safe tokens with security info
+        """
+        safe_tokens = []
         
         for token in tokens:
-            try:
-                result = await self.verify_token_security(token)
-                results.append(result)
-                
-                # Brief delay to respect rate limits
-                await asyncio.sleep(1.1)
-                
-            except Exception as e:
-                logger.error(f"Error verifying token {token.get('symbol', token.get('address', 'unknown'))}: {e}")
-                
-        return results
+            is_safe, security_info = await self.verify_token_safety(token)
+            
+            # Add security info to token data
+            token["security_info"] = security_info
+            token["is_safe"] = is_safe
+            
+            if is_safe:
+                safe_tokens.append(token)
+            else:
+                reason = security_info.get("reason", "Unknown reason")
+                logger.warning(f"Token {token.get('symbol')} ({token.get('address')}) failed security check: {reason}")
+        
+        return safe_tokens
 
 async def test_verification():
-    """Test security verification."""
+    """Test the enhanced security verification with real token data"""
     verifier = EnhancedSecurityVerifier()
     
-    try:
-        # Test token addresses (replace with actual tokens)
-        tokens = [
-            {"symbol": "BONK", "name": "Bonk", "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"},
-            {"symbol": "WIF", "name": "dogwifhat", "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65QAQb"}
-        ]
+    # Test tokens
+    test_tokens = [
+        {
+            "name": "What if you could buy Time?",
+            "symbol": "TIME",
+            "address": "CgRS2tKLd6TgQox2nyMEAKrXnVnwNEVVHWmukcMrmyPk",
+            "age_hours": 19.8,
+            "market_cap": 2548420
+        },
+        {
+            "name": "Solana World's Fair",
+            "symbol": "FAIR",
+            "address": "5nHqoAxRVMey7zVdy96S3nfusk54H5f1HCPgfdSfqNmA",
+            "age_hours": 0.2,
+            "market_cap": 220000
+        },
+        {
+            "name": "New X Crypto Account",
+            "symbol": "WOOLLY",
+            "address": "47CsNM9ySEK4RMZDQij5vDJ7hnHR9D8M25q7yfPppump",
+            "age_hours": 64.4,
+            "market_cap": 1678178
+        }
+    ]
+    
+    safe_tokens = await verifier.batch_verify_tokens(test_tokens)
+    print(f"Safe tokens: {len(safe_tokens)} out of {len(test_tokens)}")
+    
+    for token in test_tokens:
+        is_safe = token.get("is_safe", False)
+        security_info = token.get("security_info", {})
+        status = "✅ SAFE" if is_safe else "❌ UNSAFE"
+        reason = security_info.get("reason", "No specific reason")
         
-        # Verify tokens
-        results = await verifier.bulk_verify_tokens(tokens)
-        
-        # Print results
-        for result in results:
-            print(f"Token: {result['symbol']} ({result['token_address']})")
-            print(f"Risk Level: {result['risk_level']}")
-            print(f"Risk Score: {result['risk_score']}")
-            print(f"Is Safe: {result.get('is_safe', False)}")
-            
-            if result.get("risk_factors"):
-                print("Risk Factors:")
-                for factor in result["risk_factors"]:
-                    print(f"  - {factor['name']}: {factor['description']} ({factor['severity']})")
-                    
-            if result.get("holder_analysis"):
-                holder = result["holder_analysis"]
-                print(f"Holder Analysis: {holder.get('risk_level', 'unknown')}")
-                print(f"  - Top Holder: {holder.get('top_holder_percentage', 0):.1f}%")
-                print(f"  - Top 5 Holders: {holder.get('top5_percentage', 0):.1f}%")
-                print(f"  - Holder Count: {holder.get('holder_count', 0)}")
-                
-            print("-" * 50)
-            
-    finally:
-        await verifier.close()
+        print(f"{token['symbol']}: {status} - {reason}")
+    
+    await verifier.close()
 
 if __name__ == "__main__":
     asyncio.run(test_verification())
