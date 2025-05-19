@@ -6,12 +6,16 @@ import random
 import logging
 import requests
 import threading
+import asyncio
 from datetime import datetime
 from typing import Dict, List, Any
 from flask import Flask, jsonify, render_template, request, Response
 
 # Import the pipeline adapter for UltimatePipeline
 from ultimate_pipeline_adapter import get_pipeline
+
+# Import the rapid token discovery system
+from auto_start_discovery import start_discovery_thread
 
 # Configure logging
 logging.basicConfig(
@@ -262,6 +266,13 @@ init_app()
 watchdog_thread = threading.Thread(target=pipeline_watchdog, daemon=True)
 watchdog_thread.start()
 logger.info("Pipeline watchdog started")
+
+# Start rapid token discovery system (scanning every 30 seconds)
+try:
+    discovery_thread = start_discovery_thread()
+    logger.info("High-frequency token discovery system started")
+except Exception as e:
+    logger.error(f"Failed to start high-frequency token discovery: {e}")
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

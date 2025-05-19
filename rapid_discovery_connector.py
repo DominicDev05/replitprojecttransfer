@@ -80,8 +80,6 @@ class RapidDiscoveryConnector:
             # Use the OptimizedDexDiscovery to search for tokens
             tokens = await self.dex_discovery.find_new_tokens(
                 max_age_hours=72,
-                market_cap_range=(40000, 10000000),
-                volume_5m_min=2000,
                 keywords=[keyword]
             )
             
@@ -91,8 +89,13 @@ class RapidDiscoveryConnector:
                 
                 # Forward to pipeline if available
                 if self.pipeline:
-                    # Using process_new_tokens from UltimatePipeline
-                    await self.pipeline.process_discovered_tokens(tokens)
+                    # Process tokens using the appropriate method in the pipeline
+                    if hasattr(self.pipeline, 'process_discovered_tokens'):
+                        await self.pipeline.process_discovered_tokens(tokens)
+                    elif hasattr(self.pipeline, 'process_new_tokens'):
+                        await self.pipeline.process_new_tokens(tokens)
+                    elif hasattr(self.pipeline, 'add_tokens'):
+                        await self.pipeline.add_tokens(tokens)
             else:
                 logger.info(f"No new tokens found with keyword '{keyword}'")
             
