@@ -13,20 +13,20 @@
   },
   "confidence": 93,
   "reason": "Automatically discovered DOPAMINE with strong metrics",
-  "timestamp": "2025-05-19T13:53:31.038874",
+  "timestamp": "2025-05-19T13:56:18.928083",
   "data": {
     "social_data": {
-      "twitter_mentions": 23,
-      "engagement_rate": 0.35736683515813117,
-      "sentiment_score": 89
+      "twitter_mentions": 43,
+      "engagement_rate": 0.7829293441265626,
+      "sentiment_score": 87
     },
     "security_info": {
       "is_honeypot": false,
-      "owner_percent": 12.838576653303619
+      "owner_percent": 20.156108594877946
     },
     "market_data": {
       "price_trend": "very_bullish",
-      "price_change_24h": 17.558091913710257
+      "price_change_24h": 20.1768593997582
     }
   }
 }
