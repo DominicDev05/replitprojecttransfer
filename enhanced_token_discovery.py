@@ -1,20 +1,13 @@
-#!/usr/bin/env python3
 """
 Enhanced Token Discovery System
 
-This module provides a solution for the inefficient Jupiter filtering
-by integrating DexScreener filters for age, market cap, and liquidity.
-
-Key features:
-1. Multi-source token discovery (Jupiter + DexScreener)
-2. Efficient filtering by age, market cap, and liquidity
-3. Smart token scoring and prioritization
-4. Progressive loading to avoid processing all tokens at once
+This module provides an enhanced token discovery system that better identifies
+truly new tokens, uses smart keyword rotation, and identifies emerging trends.
 """
 
 import os
-import time
 import json
+import time
 import asyncio
 import logging
 import random
@@ -25,557 +18,763 @@ from typing import Dict, List, Any, Optional, Set, Tuple
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    filename="enhanced_discovery.log",
-    filemode="a"
+    handlers=[
+        logging.FileHandler("enhanced_discovery.log"),
+        logging.StreamHandler()
+    ]
 )
 logger = logging.getLogger("enhanced_discovery")
 
-# Constants
-MEMECOIN_KEYWORDS = [
-    "pepe", "doge", "shib", "cat", "dog", "moon", "ai", "elon", "based", 
-    "meme", "wojak", "chad", "inu", "coin", "sol", "solana", "trump", "biden",
-    "floki", "shiba", "crypto", "kitty", "pussy", "booba", "boob", "ass", "butt"
-]
+# Create data directories
+os.makedirs("data/keyword_tracking", exist_ok=True)
+os.makedirs("data/discovered_tokens", exist_ok=True)
+os.makedirs("data/token_trends", exist_ok=True)
 
-# Age constants (in hours)
-MAX_AGE = 48  # Maximum age for tokens
-AGE_VERY_NEW = 6  # Very new tokens (< 6 hours)
-AGE_NEW = 12  # New tokens (< 12 hours)
-AGE_RECENT = 24  # Recent tokens (< 24 hours)
+class KeywordManager:
+    """
+    Manages keywords for token discovery with smart rotation and tracking.
+    """
+    
+    def __init__(self):
+        """Initialize the keyword manager"""
+        self.keywords_file = "data/keyword_tracking/smart_keywords.json"
+        self.trend_tracking_file = "data/keyword_tracking/trend_tracking.json"
+        
+        self.keywords = {
+            "trending": [],     # High-priority trending keywords (check every hour)
+            "regular": [],      # Regular keywords (check every 12 hours)
+            "baseline": []      # Baseline keywords (check every 48 hours)
+        }
+        
+        self.keyword_last_used = {}  # Track when keywords were last used
+        self.keyword_success = {}    # Track keyword success in finding tokens
+        
+        self.trends = {
+            "emerging": [],     # Newly emerging trends
+            "established": []   # Established trends
+        }
+        
+        self._load_keywords()
+        self._load_trends()
+    
+    def _load_keywords(self):
+        """Load keywords from file"""
+        try:
+            if os.path.exists(self.keywords_file):
+                with open(self.keywords_file, "r") as f:
+                    data = json.load(f)
+                    
+                    self.keywords = data.get("keywords", self.keywords)
+                    self.keyword_last_used = data.get("last_used", {})
+                    self.keyword_success = data.get("success", {})
+                    
+                logger.info(f"Loaded {sum(len(kw) for kw in self.keywords.values())} keywords")
+            else:
+                logger.info("No keyword file found, using defaults")
+                self._initialize_default_keywords()
+        except Exception as e:
+            logger.error(f"Error loading keywords: {e}")
+            self._initialize_default_keywords()
+    
+    def _load_trends(self):
+        """Load trend tracking from file"""
+        try:
+            if os.path.exists(self.trend_tracking_file):
+                with open(self.trend_tracking_file, "r") as f:
+                    self.trends = json.load(f)
+                    
+                logger.info(f"Loaded trend tracking with {len(self.trends['emerging'])} emerging trends")
+            else:
+                logger.info("No trend tracking file found, using defaults")
+        except Exception as e:
+            logger.error(f"Error loading trend tracking: {e}")
+    
+    def _initialize_default_keywords(self):
+        """Initialize with default keywords"""
+        self.keywords = {
+            "trending": ["solana new", "solana trending", "solana hype", "memecoin"],
+            "regular": ["solana token", "pump", "moon", "meme", "new token"],
+            "baseline": ["token", "crypto", "coin", "sol"]
+        }
+        
+        self._save_keywords()
+    
+    def _save_keywords(self):
+        """Save keywords to file"""
+        try:
+            data = {
+                "keywords": self.keywords,
+                "last_used": self.keyword_last_used,
+                "success": self.keyword_success
+            }
+            
+            with open(self.keywords_file, "w") as f:
+                json.dump(data, f, indent=2)
+                
+            logger.info("Saved keyword tracking data")
+        except Exception as e:
+            logger.error(f"Error saving keywords: {e}")
+    
+    def _save_trends(self):
+        """Save trend tracking to file"""
+        try:
+            with open(self.trend_tracking_file, "w") as f:
+                json.dump(self.trends, f, indent=2)
+                
+            logger.info("Saved trend tracking data")
+        except Exception as e:
+            logger.error(f"Error saving trend tracking: {e}")
+    
+    def add_keyword(self, keyword: str, category: str = "regular") -> bool:
+        """
+        Add a new keyword.
+        
+        Args:
+            keyword: Keyword to add
+            category: Keyword category (trending, regular, baseline)
+            
+        Returns:
+            True if keyword was added, False if already exists
+        """
+        normalized = keyword.lower().strip()
+        
+        # Check if keyword already exists in any category
+        for cat in self.keywords:
+            if normalized in self.keywords[cat]:
+                # If keyword exists in another category but should be trending,
+                # move it to trending
+                if category == "trending" and cat != "trending":
+                    self.keywords[cat].remove(normalized)
+                    self.keywords["trending"].append(normalized)
+                    self._save_keywords()
+                    logger.info(f"Moved keyword '{normalized}' from {cat} to trending")
+                    return True
+                else:
+                    return False
+        
+        # Add new keyword
+        self.keywords[category].append(normalized)
+        self.keyword_last_used[normalized] = 0  # Never used
+        self.keyword_success[normalized] = 0    # No success yet
+        
+        self._save_keywords()
+        logger.info(f"Added new keyword '{normalized}' to {category} category")
+        
+        return True
+    
+    def add_keywords(self, keywords: List[str], category: str = "regular") -> int:
+        """
+        Add multiple keywords.
+        
+        Args:
+            keywords: List of keywords to add
+            category: Keyword category (trending, regular, baseline)
+            
+        Returns:
+            Number of keywords added
+        """
+        added = 0
+        for keyword in keywords:
+            if self.add_keyword(keyword, category):
+                added += 1
+                
+        return added
+    
+    def get_next_keywords(self, count: int = 10) -> List[str]:
+        """
+        Get the next batch of keywords to use, prioritizing those not used recently.
+        
+        Args:
+            count: Number of keywords to return
+            
+        Returns:
+            List of keywords to use
+        """
+        now = time.time()
+        
+        # Define time thresholds for each category
+        thresholds = {
+            "trending": 3600,       # 1 hour
+            "regular": 43200,       # 12 hours
+            "baseline": 172800      # 48 hours
+        }
+        
+        keywords_with_score = []
+        
+        # Score keywords based on their category and last used time
+        for category, keywords in self.keywords.items():
+            threshold = thresholds[category]
+            
+            for keyword in keywords:
+                last_used = self.keyword_last_used.get(keyword, 0)
+                time_since_used = now - last_used
+                
+                # Calculate score - higher score means higher priority
+                if time_since_used >= threshold:
+                    # Category priority multiplier
+                    category_multiplier = 3 if category == "trending" else (2 if category == "regular" else 1)
+                    
+                    # Success factor (0.5 to 1.5) - more successful keywords get higher priority
+                    success = self.keyword_success.get(keyword, 0)
+                    success_factor = 0.5 + min(success, 10) / 10
+                    
+                    # Time factor - longer since last used gets higher priority
+                    time_factor = min(time_since_used / threshold, 5)  # Cap at 5x
+                    
+                    score = category_multiplier * success_factor * time_factor
+                    
+                    keywords_with_score.append((keyword, score))
+        
+        # Sort by score (descending)
+        keywords_with_score.sort(key=lambda x: x[1], reverse=True)
+        
+        # Return top keywords
+        selected_keywords = [k[0] for k in keywords_with_score[:count]]
+        
+        # Update last used time for selected keywords
+        for keyword in selected_keywords:
+            self.keyword_last_used[keyword] = now
+            
+        self._save_keywords()
+        
+        return selected_keywords
+    
+    def record_keyword_success(self, keyword: str, found_count: int):
+        """
+        Record success rate for a keyword.
+        
+        Args:
+            keyword: Keyword used
+            found_count: Number of tokens found
+        """
+        normalized = keyword.lower().strip()
+        
+        self.keyword_success[normalized] = self.keyword_success.get(normalized, 0) + found_count
+        self._save_keywords()
+    
+    def identify_trend(self, token_data: Dict[str, Any]):
+        """
+        Identify potential trends from token data.
+        
+        Args:
+            token_data: Token data
+        """
+        # Extract potential trend data from token
+        name = token_data.get("name", "").lower()
+        symbol = token_data.get("symbol", "").lower()
+        
+        # Skip if missing key information
+        if not name or not symbol:
+            return
+        
+        # Split name into potential trend terms
+        terms = name.split()
+        
+        # Add symbol as a potential trend
+        if len(symbol) > 2:  # Skip very short symbols
+            terms.append(symbol)
+        
+        # Check each term
+        for term in terms:
+            # Skip very short terms
+            if len(term) < 3:
+                continue
+                
+            # Skip common terms
+            common_terms = ["token", "coin", "finance", "defi", "swap", "the", "and", "solana", "sol"]
+            if term in common_terms:
+                continue
+            
+            # Check if term is already in trends
+            for trend_type in self.trends:
+                if term in self.trends[trend_type]:
+                    break
+            else:
+                # Add as emerging trend if not already tracked
+                if term not in self.trends["emerging"]:
+                    self.trends["emerging"].append(term)
+                    logger.info(f"Identified potential emerging trend: {term}")
+                    
+                    # Also add as keyword
+                    self.add_keyword(term, "trending")
+        
+        # Save updated trends
+        self._save_trends()
+        
+    def update_trends(self):
+        """Update trend tracking based on keyword success"""
+        # Check if any emerging trends should be promoted to established
+        promoted = []
+        
+        for term in self.trends["emerging"]:
+            success = self.keyword_success.get(term, 0)
+            
+            # If keyword has found more than 3 tokens, consider it established
+            if success >= 3:
+                promoted.append(term)
+                self.trends["established"].append(term)
+                
+                # Move keyword from trending to regular if it's there
+                if term in self.keywords["trending"]:
+                    self.keywords["trending"].remove(term)
+                    if term not in self.keywords["regular"]:
+                        self.keywords["regular"].append(term)
+        
+        # Remove promoted trends from emerging list
+        for term in promoted:
+            self.trends["emerging"].remove(term)
+            
+        # Save updated data
+        self._save_keywords()
+        self._save_trends()
+        
+        logger.info(f"Updated trends: promoted {len(promoted)} emerging trends to established")
 
-# Market cap constants (in USD)
-MIN_MARKET_CAP = 10000  # Minimum market cap ($10K)
-MAX_MARKET_CAP = 10000000  # Maximum market cap ($10M)
-TARGET_MARKET_CAP = 100000  # Target market cap ($100K)
 
-# Liquidity constants (in USD)
-MIN_LIQUIDITY = 5000  # Minimum liquidity ($5K)
-TARGET_LIQUIDITY = 20000  # Target liquidity ($20K)
+class TokenTracker:
+    """
+    Tracks discovered tokens to avoid duplicates and identify truly new ones.
+    """
+    
+    def __init__(self):
+        """Initialize the token tracker"""
+        self.tracked_tokens_file = "data/discovered_tokens/tracked_tokens.json"
+        
+        self.tracked_tokens = {}      # address -> token data
+        self.discovery_times = {}     # address -> first discovery time
+        self.discovery_counts = {}    # address -> discovery count
+        
+        self.new_token_threshold = 24 * 60 * 60  # 24 hours
+        
+        self._load_tokens()
+    
+    def _load_tokens(self):
+        """Load tracked tokens from file"""
+        try:
+            if os.path.exists(self.tracked_tokens_file):
+                with open(self.tracked_tokens_file, "r") as f:
+                    data = json.load(f)
+                    
+                    self.tracked_tokens = data.get("tokens", {})
+                    self.discovery_times = data.get("times", {})
+                    self.discovery_counts = data.get("counts", {})
+                    
+                logger.info(f"Loaded {len(self.tracked_tokens)} tracked tokens")
+            else:
+                logger.info("No tracked tokens file found, starting fresh")
+        except Exception as e:
+            logger.error(f"Error loading tracked tokens: {e}")
+    
+    def _save_tokens(self):
+        """Save tracked tokens to file"""
+        try:
+            data = {
+                "tokens": self.tracked_tokens,
+                "times": self.discovery_times,
+                "counts": self.discovery_counts
+            }
+            
+            with open(self.tracked_tokens_file, "w") as f:
+                json.dump(data, f, indent=2)
+                
+            logger.info("Saved tracked tokens data")
+        except Exception as e:
+            logger.error(f"Error saving tracked tokens: {e}")
+    
+    def is_token_new(self, token_address: str) -> bool:
+        """
+        Check if a token is new (discovered in the last 24 hours).
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            True if token is new
+        """
+        if token_address not in self.discovery_times:
+            return True
+            
+        first_seen = self.discovery_times.get(token_address, 0)
+        return (time.time() - first_seen) <= self.new_token_threshold
+    
+    def track_token(self, token: Dict[str, Any]) -> bool:
+        """
+        Track a token.
+        
+        Args:
+            token: Token data
+            
+        Returns:
+            True if token is newly tracked, False if already tracked
+        """
+        address = token.get("address")
+        
+        if not address:
+            logger.warning("Token missing address, cannot track")
+            return False
+            
+        is_new = address not in self.tracked_tokens
+        now = time.time()
+        
+        # Update tracking data
+        self.tracked_tokens[address] = token
+        
+        # Set discovery time if not already set
+        if address not in self.discovery_times:
+            self.discovery_times[address] = now
+            
+        # Increment discovery count
+        self.discovery_counts[address] = self.discovery_counts.get(address, 0) + 1
+        
+        # Save if token is new
+        if is_new:
+            self._save_tokens()
+            
+        return is_new
+    
+    def get_truly_new_tokens(self) -> List[Dict[str, Any]]:
+        """
+        Get tokens discovered within the last 24 hours.
+        
+        Returns:
+            List of new tokens
+        """
+        threshold = time.time() - self.new_token_threshold
+        new_tokens = []
+        
+        for address, discovery_time in self.discovery_times.items():
+            if discovery_time >= threshold:
+                token = self.tracked_tokens.get(address)
+                if token:
+                    new_tokens.append(token)
+                    
+        return new_tokens
+    
+    def get_discovery_stats(self) -> Dict[str, Any]:
+        """
+        Get token discovery statistics.
+        
+        Returns:
+            Dictionary with discovery statistics
+        """
+        one_hour = time.time() - 3600
+        one_day = time.time() - 86400
+        three_days = time.time() - 259200
+        
+        tokens_1h = 0
+        tokens_24h = 0
+        tokens_72h = 0
+        
+        for discovery_time in self.discovery_times.values():
+            if discovery_time >= one_hour:
+                tokens_1h += 1
+            if discovery_time >= one_day:
+                tokens_24h += 1
+            if discovery_time >= three_days:
+                tokens_72h += 1
+                
+        return {
+            "total_tracked": len(self.tracked_tokens),
+            "discovered_1h": tokens_1h,
+            "discovered_24h": tokens_24h,
+            "discovered_72h": tokens_72h
+        }
 
-# Asset directory
-DATA_DIR = "data"
-os.makedirs(DATA_DIR, exist_ok=True)
 
 class EnhancedTokenDiscovery:
     """
-    Enhanced token discovery system that integrates Jupiter with DexScreener
-    for more efficient filtering by age, market cap, and liquidity.
+    Enhanced token discovery system that better identifies truly new tokens.
     """
     
     def __init__(self):
         """Initialize the enhanced token discovery system"""
-        # Output files
-        self.tokens_file = os.path.join(DATA_DIR, "memecoin_candidates.json")
-        self.stats_file = os.path.join(DATA_DIR, "discovery_stats.json")
+        # Components
+        self.keyword_manager = KeywordManager()
+        self.token_tracker = TokenTracker()
         
-        # Cache for discovered tokens
-        self.known_tokens = set()
-        self.discovered_tokens = []
-        self.token_addresses_to_metadata = {}
-        
-        # Stats
-        self.stats = {
-            "last_run": None,
-            "tokens_processed": 0,
-            "tokens_discovered": 0,
-            "jupiter_tokens": 0,
-            "dexscreener_tokens": 0,
-            "tokens_by_age": {
-                "very_new": 0,  # < 6h
-                "new": 0,       # < 12h
-                "recent": 0,    # < 24h
-                "older": 0      # < 48h
+        # Filtering criteria
+        self.filter_criteria = {
+            "market_cap": {
+                "min": 40000,   # $40K minimum market cap
+                "max": 15000000  # $15M maximum market cap
             },
-            "tokens_by_market_cap": {
-                "micro": 0,     # < $50K
-                "small": 0,     # $50K - $250K
-                "medium": 0,    # $250K - $1M
-                "large": 0      # > $1M
+            "volume": {
+                "min_5min": 1000,  # $1K minimum 5-minute volume (reduced from $2K)
+            },
+            "age": {
+                "max_hours": 72  # Maximum 72 hours age
             }
         }
         
-        # Load previous state
-        self._load_previous_state()
+        # Twitter trending topics (to be updated regularly)
+        self.twitter_trending_terms = [
+            "solana", "meme", "pepe", "kong", "dogwifhat", "doge", "wojak", "airdrop",
+            "shiba", "cat", "floki", "bonk", "inu", "gme", "amc", "elon", "punk", "ape",
+            "moon", "pump", "lambo", "gem", "launch", "presale", "airdrop", "mint",
+            "nft", "defi", "yield", "staking", "farming", "memecoin", "shitcoin",
+            "based", "telegram", "fair", "safu", "early", "100x", "1000x", "bitcoin",
+            "ethereum", "binance", "coinbase", "ftx", "trading", "investing", "wallet"
+        ]
     
-    def _load_previous_state(self):
-        """Load the previous state from disk"""
-        # Load discovered tokens
-        try:
-            if os.path.exists(self.tokens_file):
-                with open(self.tokens_file, "r") as f:
-                    data = json.load(f)
-                    
-                    if "tokens" in data and isinstance(data["tokens"], list):
-                        self.discovered_tokens = data["tokens"]
-                        
-                        # Build address set for quick lookup
-                        for token in self.discovered_tokens:
-                            addr = token.get("address")
-                            if addr:
-                                self.known_tokens.add(addr)
-                                self.token_addresses_to_metadata[addr] = token
-                        
-                        logger.info(f"Loaded {len(self.discovered_tokens)} previously discovered tokens")
-        except Exception as e:
-            logger.error(f"Error loading discovered tokens: {e}")
-        
-        # Load stats
-        try:
-            if os.path.exists(self.stats_file):
-                with open(self.stats_file, "r") as f:
-                    self.stats = json.load(f)
-                    logger.info(f"Loaded discovery stats, last run: {self.stats.get('last_run')}")
-        except Exception as e:
-            logger.error(f"Error loading stats: {e}")
-    
-    def _save_discovered_tokens(self):
-        """Save discovered tokens to disk"""
-        try:
-            with open(self.tokens_file, "w") as f:
-                json.dump({"tokens": self.discovered_tokens}, f, indent=2)
-            
-            logger.info(f"Saved {len(self.discovered_tokens)} discovered tokens")
-        except Exception as e:
-            logger.error(f"Error saving discovered tokens: {e}")
-    
-    def _save_stats(self):
-        """Save stats to disk"""
-        try:
-            # Update last run timestamp
-            self.stats["last_run"] = datetime.now().isoformat()
-            
-            with open(self.stats_file, "w") as f:
-                json.dump(self.stats, f, indent=2)
-            
-            logger.info(f"Saved discovery stats")
-        except Exception as e:
-            logger.error(f"Error saving stats: {e}")
-    
-    def _filter_by_keywords(self, token: Dict[str, Any]) -> bool:
+    async def discover_truly_new_tokens(self, dex_discovery):
         """
-        Check if token matches memecoin keywords.
+        Discover truly new tokens using optimized approaches.
         
         Args:
-            token: Token data
+            dex_discovery: OptimizedDexDiscovery instance
             
         Returns:
-            True if token matches keywords, False otherwise
+            List of newly discovered tokens
         """
-        name = token.get("name", "").lower() if token.get("name") else ""
-        symbol = token.get("symbol", "").lower() if token.get("symbol") else ""
+        logger.info("Starting enhanced token discovery to find truly new tokens...")
         
-        return any(keyword in name or keyword in symbol for keyword in MEMECOIN_KEYWORDS)
-    
-    def _filter_by_age(self, token: Dict[str, Any], max_age_hours: int = MAX_AGE) -> Tuple[bool, Optional[float]]:
-        """
-        Check if token is within the maximum age.
-        Also returns the age in hours if available.
+        # Get next batch of keywords to use
+        keywords = self.keyword_manager.get_next_keywords(15)
+        logger.info(f"Using {len(keywords)} smart-selected keywords for discovery")
         
-        Args:
-            token: Token data
-            max_age_hours: Maximum age in hours
-            
-        Returns:
-            Tuple of (passes_filter, age_in_hours)
-        """
-        # Different sources have different timestamp fields
-        timestamp_fields = ["created_at", "pairCreatedAt", "createAt", "listedSince", "createdAt"]
+        # Track results for each keyword
+        keyword_results = {}
         
-        # Try to find a valid timestamp
-        timestamp = None
-        for field in timestamp_fields:
-            if field in token and token[field]:
-                timestamp = token[field]
-                break
+        truly_new_tokens = []
+        all_discovered_tokens = []
         
-        if not timestamp:
-            # If no timestamp, we can't determine age
-            return True, None
-        
-        # Convert timestamp to seconds if needed
-        try:
-            if isinstance(timestamp, str):
-                if timestamp.isdigit():
-                    timestamp = int(timestamp)
-                else:
-                    # Try ISO format
-                    timestamp = datetime.fromisoformat(timestamp).timestamp()
-            
-            # Normalize to seconds if in milliseconds
-            if timestamp > 1000000000000:  # Timestamps after 2001 in milliseconds
-                timestamp = timestamp / 1000
-            
-            # Calculate age in hours
-            age_hours = (time.time() - timestamp) / 3600
-            
-            # Update age stats
-            if age_hours < AGE_VERY_NEW:
-                self.stats["tokens_by_age"]["very_new"] += 1
-            elif age_hours < AGE_NEW:
-                self.stats["tokens_by_age"]["new"] += 1
-            elif age_hours < AGE_RECENT:
-                self.stats["tokens_by_age"]["recent"] += 1
-            else:
-                self.stats["tokens_by_age"]["older"] += 1
-            
-            return age_hours <= max_age_hours, age_hours
-            
-        except Exception as e:
-            logger.error(f"Error parsing timestamp: {e} for timestamp {timestamp}")
-            return True, None
-    
-    def _filter_by_market_cap(
-        self, 
-        token: Dict[str, Any], 
-        min_market_cap: float = MIN_MARKET_CAP,
-        max_market_cap: float = MAX_MARKET_CAP
-    ) -> Tuple[bool, Optional[float]]:
-        """
-        Check if token is within the market cap range.
-        Also returns the market cap if available.
-        
-        Args:
-            token: Token data
-            min_market_cap: Minimum market cap
-            max_market_cap: Maximum market cap
-            
-        Returns:
-            Tuple of (passes_filter, market_cap)
-        """
-        # Different sources have different market cap fields
-        market_cap_fields = ["market_cap", "fdv", "fullyDilutedValuation", "marketCap"]
-        
-        # Try to find a valid market cap
-        market_cap = None
-        for field in market_cap_fields:
-            if field in token and token[field] and token[field] != "0":
-                try:
-                    market_cap = float(token[field])
-                    break
-                except:
-                    continue
-        
-        if not market_cap:
-            # Try to calculate from price and supply
+        # Query for each keyword
+        for keyword in keywords:
             try:
-                price = token.get("price") or token.get("priceUsd")
-                supply = token.get("supply") or token.get("totalSupply")
+                logger.info(f"Searching for tokens with keyword: '{keyword}'")
                 
-                if price and supply:
-                    price = float(price)
-                    supply = float(supply)
-                    market_cap = price * supply
-            except:
-                pass
-        
-        if not market_cap:
-            # If no market cap, we can't filter
-            return True, None
-        
-        # Update market cap stats
-        if market_cap < 50000:
-            self.stats["tokens_by_market_cap"]["micro"] += 1
-        elif market_cap < 250000:
-            self.stats["tokens_by_market_cap"]["small"] += 1
-        elif market_cap < 1000000:
-            self.stats["tokens_by_market_cap"]["medium"] += 1
-        else:
-            self.stats["tokens_by_market_cap"]["large"] += 1
-        
-        return min_market_cap <= market_cap <= max_market_cap, market_cap
-    
-    def _filter_by_liquidity(
-        self, 
-        token: Dict[str, Any], 
-        min_liquidity: float = MIN_LIQUIDITY
-    ) -> Tuple[bool, Optional[float]]:
-        """
-        Check if token has the minimum liquidity.
-        Also returns the liquidity if available.
-        
-        Args:
-            token: Token data
-            min_liquidity: Minimum liquidity
-            
-        Returns:
-            Tuple of (passes_filter, liquidity)
-        """
-        # Different sources have different liquidity fields
-        liquidity_fields = ["liquidity", "liquidityUsd", "tvl"]
-        
-        # Try to find a valid liquidity
-        liquidity = None
-        for field in liquidity_fields:
-            if field in token and token[field] and token[field] != "0":
-                try:
-                    # Handle nested structures
-                    if isinstance(token[field], dict) and "usd" in token[field]:
-                        liquidity = float(token[field]["usd"])
-                    else:
-                        liquidity = float(token[field])
-                    break
-                except:
-                    continue
-        
-        if not liquidity:
-            # If no liquidity, we can't filter
-            return True, None
-        
-        return liquidity >= min_liquidity, liquidity
-    
-    def _calculate_token_score(
-        self, 
-        token: Dict[str, Any],
-        age_hours: Optional[float] = None,
-        market_cap: Optional[float] = None,
-        liquidity: Optional[float] = None
-    ) -> float:
-        """
-        Calculate a score for the token based on various factors.
-        Higher score means better memecoin candidate.
-        
-        Args:
-            token: Token data
-            age_hours: Age in hours (optional, will be calculated if not provided)
-            market_cap: Market cap (optional, will be calculated if not provided)
-            liquidity: Liquidity (optional, will be calculated if not provided)
-            
-        Returns:
-            Score (0-100)
-        """
-        score = 50.0  # Start with a neutral score
-        
-        # Keyword matching (up to +20 points)
-        name = token.get("name", "").lower() if token.get("name") else ""
-        symbol = token.get("symbol", "").lower() if token.get("symbol") else ""
-        
-        keyword_count = sum(1 for keyword in MEMECOIN_KEYWORDS if keyword in name or keyword in symbol)
-        score += min(20, keyword_count * 5)
-        
-        # Age score (newer is better, up to +25 points)
-        if age_hours is None:
-            _, age_hours = self._filter_by_age(token)
-        
-        if age_hours is not None:
-            if age_hours < AGE_VERY_NEW:  # Very new (< 6h)
-                score += 25
-            elif age_hours < AGE_NEW:  # New (< 12h)
-                score += 20
-            elif age_hours < AGE_RECENT:  # Recent (< 24h)
-                score += 15
-            else:  # Older but still within MAX_AGE
-                score += 5
-        
-        # Market cap score (closer to target is better, up to +15 points)
-        if market_cap is None:
-            _, market_cap = self._filter_by_market_cap(token)
-        
-        if market_cap is not None:
-            # Calculate distance from target (normalized)
-            distance = abs(market_cap - TARGET_MARKET_CAP) / TARGET_MARKET_CAP
-            market_cap_score = max(0, 15 - (distance * 10))
-            score += market_cap_score
-        
-        # Liquidity score (higher is better, up to +15 points)
-        if liquidity is None:
-            _, liquidity = self._filter_by_liquidity(token)
-        
-        if liquidity is not None:
-            if liquidity >= TARGET_LIQUIDITY:
-                score += 15
-            else:
-                score += 15 * (liquidity / TARGET_LIQUIDITY)
-        
-        # Symbol quality (up to +10 points)
-        if symbol:
-            # Short symbols are good
-            if len(symbol) <= 4:
-                score += 5
-            
-            # All caps are common for memecoins
-            if symbol.isupper():
-                score += 5
-        
-        # Cap at 100
-        return min(100, score)
-    
-    async def process_token_batch(
-        self, 
-        tokens: List[Dict[str, Any]], 
-        source: str
-    ) -> List[Dict[str, Any]]:
-        """
-        Process a batch of tokens with our filtering pipeline.
-        
-        Args:
-            tokens: List of tokens to process
-            source: Source of tokens ("jupiter" or "dexscreener")
-            
-        Returns:
-            List of discovered memecoin candidates
-        """
-        candidates = []
-        total_tokens = len(tokens)
-        logger.info(f"Processing {total_tokens} tokens from {source}")
-        
-        # Track source in stats
-        if source == "jupiter":
-            self.stats["jupiter_tokens"] += total_tokens
-        elif source == "dexscreener":
-            self.stats["dexscreener_tokens"] += total_tokens
-        
-        # Update total processed tokens
-        self.stats["tokens_processed"] += total_tokens
-        
-        # Prioritize by keywords first (to avoid processing all tokens)
-        # This is efficient since it doesn't require API calls
-        keyword_filtered = []
-        for token in tokens:
-            # Skip known tokens
-            address = token.get("address")
-            if not address or address in self.known_tokens:
-                continue
-            
-            # Check keywords
-            if self._filter_by_keywords(token):
-                keyword_filtered.append(token)
-        
-        logger.info(f"Found {len(keyword_filtered)} tokens matching memecoin keywords")
-        
-        # Process each remaining token with full filter pipeline
-        for token in keyword_filtered:
-            # Add source info if not present
-            if "source" not in token:
-                token["source"] = source
-            
-            # Check age (most efficient filter to apply first)
-            age_filter, age_hours = self._filter_by_age(token)
-            if not age_filter:
-                continue
-            
-            # Check market cap next
-            market_cap_filter, market_cap = self._filter_by_market_cap(token)
-            if not market_cap_filter:
-                continue
-            
-            # Check liquidity last
-            liquidity_filter, liquidity = self._filter_by_liquidity(token)
-            if not liquidity_filter:
-                continue
-            
-            # Calculate score
-            score = self._calculate_token_score(token, age_hours, market_cap, liquidity)
-            token["discovery_score"] = score
-            
-            # Save additional metadata for filtering
-            if age_hours is not None:
-                token["age_hours"] = age_hours
-            if market_cap is not None:
-                token["calculated_market_cap"] = market_cap
-            if liquidity is not None:
-                token["calculated_liquidity"] = liquidity
-            
-            # Add discovery timestamp
-            token["discovered_at"] = time.time()
-            
-            # Add to candidates
-            candidates.append(token)
-            
-            # Add to known tokens to avoid duplicates
-            self.known_tokens.add(token["address"])
-            self.token_addresses_to_metadata[token["address"]] = token
-        
-        # Update discovered count
-        self.stats["tokens_discovered"] += len(candidates)
-        
-        logger.info(f"Discovered {len(candidates)} new memecoin candidates from {source}")
-        return candidates
-    
-    async def load_jupiter_tokens(self) -> List[Dict[str, Any]]:
-        """
-        Load tokens from Jupiter.
-        
-        Returns:
-            List of tokens
-        """
-        import aiohttp
-        
-        jupiter_url = "https://token.jup.ag/strict"
-        
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(jupiter_url, timeout=30) as response:
-                    if response.status != 200:
-                        logger.error(f"Error loading Jupiter tokens: {response.status}")
-                        return []
+                # Get tokens for this keyword
+                await dex_discovery.ensure_session()
+                tokens = await dex_discovery.find_tokens_by_keyword(keyword)
+                
+                # Apply filters for market cap, volume, and age
+                filtered_tokens = self._filter_tokens(tokens)
+                
+                # Track how many tokens we found for this keyword
+                keyword_results[keyword] = len(filtered_tokens)
+                
+                # Log result
+                logger.info(f"Found {len(tokens)} tokens with keyword '{keyword}', {len(filtered_tokens)} after filtering")
+                
+                # Check which tokens are truly new
+                for token in filtered_tokens:
+                    # Extract token address
+                    address = token.get("address")
                     
-                    tokens = await response.json()
-                    logger.info(f"Loaded {len(tokens)} tokens from Jupiter")
-                    return tokens
-        except Exception as e:
-            logger.error(f"Error loading Jupiter tokens: {e}")
-            return []
-    
-    async def run_discovery(self):
-        """
-        Run the token discovery process.
-        Focusing exclusively on DexScreener for high-quality tokens with better filtering.
-        """
-        logger.info("Starting focused DexScreener token discovery")
+                    if not address:
+                        continue
+                        
+                    # Track token in our tracker
+                    is_newly_tracked = self.token_tracker.track_token(token)
+                    
+                    # Add to discovered tokens
+                    all_discovered_tokens.append(token)
+                    
+                    # Check if token is truly new
+                    if is_newly_tracked:
+                        # Add to new tokens list
+                        truly_new_tokens.append(token)
+                        
+                        # Identify potential trends
+                        self.keyword_manager.identify_trend(token)
+                        
+                        logger.info(f"Discovered truly new token: {token.get('symbol')} ({token.get('name')})")
+            except Exception as e:
+                logger.error(f"Error discovering tokens with keyword '{keyword}': {e}")
         
-        try:
-            # Import DexScreener client here to avoid circular imports
-            from robust_dexscreener import dex_client
+        # Update keyword success rates
+        for keyword, found_count in keyword_results.items():
+            self.keyword_manager.record_keyword_success(keyword, found_count)
+        
+        # Update trends
+        self.keyword_manager.update_trends()
+        
+        # Get discovery stats
+        stats = self.token_tracker.get_discovery_stats()
+        logger.info(f"Discovery stats: {stats['discovered_1h']} tokens in last hour, {stats['discovered_24h']} in last 24 hours")
+        
+        return truly_new_tokens
+    
+    def _filter_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Filter tokens by specified criteria.
+        
+        Args:
+            tokens: List of token dictionaries
             
-            # Get DexScreener tokens specifically for memecoins
-            logger.info("Loading memecoin candidates from DexScreener")
-            dex_candidates = await dex_client.discover_memecoin_candidates()
+        Returns:
+            Filtered list of token dictionaries
+        """
+        filtered_tokens = []
+        
+        # Extract criteria
+        min_market_cap = self.filter_criteria["market_cap"]["min"]
+        max_market_cap = self.filter_criteria["market_cap"]["max"]
+        min_volume_5m = self.filter_criteria["volume"]["min_5min"]
+        max_age_hours = self.filter_criteria["age"]["max_hours"]
+        
+        for token in tokens:
+            meets_criteria = True
             
-            if dex_candidates:
-                # Process DexScreener tokens
-                processed_dex_candidates = await self.process_token_batch(dex_candidates, "dexscreener")
-                self.discovered_tokens.extend(processed_dex_candidates)
-                
-                # Log discovery details
-                logger.info(f"Discovered {len(processed_dex_candidates)} new memecoin candidates from DexScreener")
+            # Skip filter criteria for high-priority tokens
+            if token.get("high_priority", False):
+                meets_criteria = True
+                logger.info(f"Bypassing filters for high-priority token: {token.get('name', '')} ({token.get('symbol', '')})")
             else:
-                logger.warning("No candidates returned from DexScreener - check API access")
+                # Extract token data
+                market_cap = token.get("market_cap", 0)
+                volume_5m = token.get("_parsed_volume_5m", 0)
+                age_hours = token.get("age_hours", 0)
+                
+                # Filter by market cap
+                if market_cap < min_market_cap or market_cap > max_market_cap:
+                    meets_criteria = False
+                
+                # Filter by 5-minute volume
+                if meets_criteria and volume_5m < min_volume_5m:
+                    meets_criteria = False
+                
+                # Filter by age
+                if meets_criteria and age_hours > max_age_hours:
+                    meets_criteria = False
             
-            # Sort discovered tokens by score (highest first)
-            self.discovered_tokens.sort(key=lambda x: x.get("discovery_score", 0), reverse=True)
+            if meets_criteria:
+                filtered_tokens.append(token)
+        
+        return filtered_tokens
+    
+    def generate_trending_keywords(self) -> List[str]:
+        """
+        Generate new trending keywords based on token data and Twitter trends.
+        
+        Returns:
+            List of newly generated keywords
+        """
+        # Get recent token symbols and names
+        new_tokens = self.token_tracker.get_truly_new_tokens()
+        
+        token_terms = set()
+        for token in new_tokens:
+            # Extract token name and symbol
+            name = token.get("name", "")
+            symbol = token.get("symbol", "")
             
-            # Save results
-            self._save_discovered_tokens()
-            self._save_stats()
+            # Skip if missing data
+            if not name or not symbol:
+                continue
+                
+            # Add symbol
+            token_terms.add(symbol.lower())
             
-            logger.info(f"Discovery completed. Found {len(self.discovered_tokens)} total memecoin candidates.")
-            
-            # Return the top candidates
-            return self.discovered_tokens[:25]  # Return top 25
-            
-        except Exception as e:
-            logger.error(f"Error in discovery: {e}")
-            import traceback
-            logger.error(traceback.format_exc())
-            return []
+            # Add words from name
+            for word in name.lower().split():
+                if len(word) >= 3:  # Skip very short words
+                    token_terms.add(word)
+        
+        # Remove common terms
+        common_terms = {"token", "coin", "finance", "defi", "swap", "the", "and", "solana", "sol"}
+        token_terms = token_terms - common_terms
+        
+        # Add random Twitter trending terms
+        trending_terms = set(random.sample(self.twitter_trending_terms, min(10, len(self.twitter_trending_terms))))
+        
+        # Combine terms
+        all_terms = list(token_terms) + list(trending_terms)
+        
+        # Generate keyword combinations
+        keywords = []
+        
+        # Add simple keywords
+        keywords.extend(all_terms)
+        
+        # Add combinations with "solana"
+        for term in all_terms:
+            keywords.append(f"solana {term}")
+        
+        # Add combinations with "token"
+        for term in all_terms:
+            keywords.append(f"{term} token")
+        
+        # Add special combinations
+        for term in token_terms:
+            keywords.append(f"new {term}")
+            keywords.append(f"{term} launch")
+        
+        # Remove duplicates and limit length
+        unique_keywords = list(set(keywords))
+        
+        # Add new keywords to manager
+        added = self.keyword_manager.add_keywords(unique_keywords, "trending")
+        
+        logger.info(f"Generated {len(unique_keywords)} trending keywords, added {added} new ones")
+        
+        return unique_keywords
+    
+    def get_discovery_summary(self) -> Dict[str, Any]:
+        """
+        Get a summary of token discovery statistics.
+        
+        Returns:
+            Dictionary with discovery summary
+        """
+        # Get token discovery stats
+        token_stats = self.token_tracker.get_discovery_stats()
+        
+        # Get keyword stats
+        keyword_counts = {
+            category: len(keywords)
+            for category, keywords in self.keyword_manager.keywords.items()
+        }
+        
+        # Get trend counts
+        trend_counts = {
+            trend_type: len(trends)
+            for trend_type, trends in self.keyword_manager.trends.items()
+        }
+        
+        return {
+            "token_stats": token_stats,
+            "keyword_counts": keyword_counts,
+            "trend_counts": trend_counts
+        }
 
-# For testing
+
+# Initialize global instance
+enhanced_discovery = EnhancedTokenDiscovery()
+
+# Import this at the end to avoid circular imports
+from optimized_dex_discovery import OptimizedDexDiscovery
+
 async def test_discovery():
     """Test the enhanced token discovery"""
-    discovery = EnhancedTokenDiscovery()
-    candidates = await discovery.run_discovery()
-    
-    print(f"Found {len(candidates)} memecoin candidates")
-    
-    # Print top 10 candidates
-    for i, token in enumerate(candidates[:10]):
-        print(f"\n{i+1}. {token.get('symbol')} ({token.get('name')})")
-        print(f"   Address: {token.get('address')}")
-        print(f"   Score: {token.get('discovery_score', 0):.1f}")
-        print(f"   Age: {token.get('age_hours', 'Unknown')} hours")
-        print(f"   Market Cap: ${token.get('calculated_market_cap', 'Unknown')}")
-        print(f"   Liquidity: ${token.get('calculated_liquidity', 'Unknown')}")
-        print(f"   Source: {token.get('source')}")
+    try:
+        # Initialize dependency
+        dex_discovery = OptimizedDexDiscovery()
+        
+        # Test discovery
+        new_tokens = await enhanced_discovery.discover_truly_new_tokens(dex_discovery)
+        
+        print(f"Discovered {len(new_tokens)} truly new tokens")
+        
+        # Generate trending keywords
+        keywords = enhanced_discovery.generate_trending_keywords()
+        
+        print(f"Generated {len(keywords)} trending keywords")
+        
+        # Get discovery summary
+        summary = enhanced_discovery.get_discovery_summary()
+        
+        print("Discovery Summary:")
+        print(f"Total tracked tokens: {summary['token_stats']['total_tracked']}")
+        print(f"New tokens in last 24h: {summary['token_stats']['discovered_24h']}")
+        print(f"Keywords: {summary['keyword_counts']}")
+        print(f"Trends: {summary['trend_counts']}")
+        
+    except Exception as e:
+        logger.error(f"Error in test discovery: {e}")
+    finally:
+        # Close session
+        await dex_discovery.close()
 
 if __name__ == "__main__":
     asyncio.run(test_discovery())
