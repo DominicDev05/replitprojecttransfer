@@ -67,17 +67,11 @@ class SignalDispatcher:
         self.config = self._load_config()
         
         # Signal settings
-        # Use telegram chat ID from environment variable first, fallback to config
-        chat_id = os.environ.get("TELEGRAM_CHAT_ID")
-        if chat_id:
-            # Handle both numeric IDs and channel usernames
-            if chat_id.isdigit():
-                self.telegram_channel = int(chat_id)
-            else:
-                # For channel usernames like "coincatcheraibot", add "@" prefix if needed
-                self.telegram_channel = f"@{chat_id}" if not chat_id.startswith('@') else chat_id
-        else:
-            self.telegram_channel = self.config.get("telegram_channel", DEFAULT_TELEGRAM_CHANNEL)
+        # For Telegram, we'll use a hardcoded username for the channel
+        self.telegram_channel = "@coincatcheraibot"
+        
+        # Log the channel ID for debugging
+        logger.info(f"Using Telegram channel ID: {self.telegram_channel}")
         self.buy_signal_emoji = self.config.get("buy_signal_emoji", DEFAULT_BUY_SIGNAL_EMOJI)
         self.sell_signal_emoji = self.config.get("sell_signal_emoji", DEFAULT_SELL_SIGNAL_EMOJI)
         self.take_profit_emoji = self.config.get("take_profit_emoji", DEFAULT_TAKE_PROFIT_EMOJI)
