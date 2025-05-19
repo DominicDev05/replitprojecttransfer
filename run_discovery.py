@@ -34,17 +34,17 @@ os.makedirs("data/discovery_results", exist_ok=True)
 RESULTS_FILE = "data/discovery_results/discovered_tokens.json"
 STATS_FILE = "data/discovery_results/stats.json"
 
-# Very relaxed filter criteria to catch more tokens
+# Updated filter criteria with improved parameters
 FILTER_CRITERIA = {
     "market_cap": {
-        "min": 5000,     # $5K minimum (super low)
-        "max": 20000000  # $20M maximum
+        "min": 40000,     # $40K minimum
+        "max": 20000000   # $20M maximum
     },
     "volume": {
-        "min_5min": 100,  # $100 minimum 5-minute volume (very low)
+        "min_5min": 300,  # $300 minimum 5-minute volume
     },
     "age": {
-        "max_hours": 168  # 7 days maximum age
+        "max_hours": 48   # 48 hours (2 days) maximum age
     }
 }
 
