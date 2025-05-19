@@ -225,21 +225,42 @@ class EarlyTokenSignalGenerator:
         """
         logger.info(f"Processing {len(tokens)} tokens for early-stage signals")
         
+        # Import here to avoid circular imports
+        import token_tracking
+        
+        # Filter out already processed tokens
+        new_tokens = token_tracking.filter_new_tokens(tokens)
+        
+        if len(new_tokens) < len(tokens):
+            logger.info(f"Filtered out {len(tokens) - len(new_tokens)} already processed tokens")
+        
         signals = []
         
-        for token in tokens:
+        for token in new_tokens:
             # Get social data for this token if available
             token_social = None
             if social_data and token.get("address") in social_data:
                 token_social = social_data[token.get("address")]
                 
-            # Generate signal
-            signal = await self.generate_signal(token, token_social)
-            
-            if signal:
-                signals.append(signal)
+            # Check if token qualifies as early-stage
+            if await self.qualify_early_token(token):
+                # Generate signal
+                signal = await self.generate_signal(token, token_social)
+                
+                if signal:
+                    signals.append(signal)
+                    
+                    # Mark as processed and add to early tokens
+                    token_tracking.add_early_token(token)
+                    
+            else:
+                # Token doesn't qualify as early-stage, but still mark as seen
+                # and add to normal tokens for standard pipeline
+                token_tracking.add_normal_token(token)
         
         logger.info(f"Generated {len(signals)} early-stage signals")
+        token_counts = token_tracking.get_token_counts()
+        logger.info(f"Token tracking counts: {token_counts}")
         
         return signals
 
