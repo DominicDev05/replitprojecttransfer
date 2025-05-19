@@ -1,237 +1,209 @@
 """
-Run Security Verification
+Run security verification on discovered tokens
 
-This script runs security verification checks on tokens that have passed the initial filtering stage.
+This script scans early-stage tokens and checks their security profile
+using Solana Tracker API.
 """
 
 import asyncio
 import json
-import logging
 import os
-import time
-from typing import List, Dict, Any
+import logging
+from typing import Dict, List, Any
 
-# Import the security verification module
-try:
-    from security_adapter import verify_batch_tokens
-    # Legacy function for backward compatibility
-    from security_verification import verify_token_security
-    logger.info("Security verification adapter loaded successfully")
-except ImportError as e:
-    logger.error(f"Failed to import security verification: {str(e)}")
-    raise
-
-# Import token filtering module if available
-try:
-    from token_filter import filter_tokens
-    has_filter = True
-except ImportError:
-    has_filter = False
-    logging.warning("Token filter module not available - will process all input tokens")
+from integrate_security_verification import verify_token_batch, log_token_risk_factors
 
 # Configure logging
 logging.basicConfig(
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    level=logging.INFO
-)
-logger = logging.getLogger("security_verification_runner")
-
-# Path to save verification results
-VERIFICATION_RESULTS_PATH = "data/security_verification_results.json"
-os.makedirs(os.path.dirname(VERIFICATION_RESULTS_PATH), exist_ok=True)
-
-def load_filtered_tokens() -> List[Dict[str, Any]]:
-    """
-    Load tokens that have passed the initial filtering stage
-    
-    Returns:
-        List of filtered token data
-    """
-    # In a production system, this would load from a database
-    # For this example, we'll load from a JSON file
-    try:
-        filtered_tokens_path = "data/filtered_tokens.json"
-        if os.path.exists(filtered_tokens_path):
-            with open(filtered_tokens_path, "r") as f:
-                tokens = json.load(f)
-                logger.info(f"Loaded {len(tokens)} filtered tokens from file")
-                return tokens
-    except Exception as e:
-        logger.error(f"Error loading filtered tokens: {str(e)}")
-    
-    # If no tokens found, return sample tokens for testing
-    logger.warning("No filtered tokens found - using sample tokens")
-    return [
-        {
-            "address": "So11111111111111111111111111111111111111112",
-            "name": "Wrapped SOL",
-            "symbol": "wSOL",
-            "age_hours": 24,
-            "market_cap": 100000,
-            "liquidity": 50000
-        },
-        {
-            "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-            "name": "USD Coin",
-            "symbol": "USDC",
-            "age_hours": 36,
-            "market_cap": 200000,
-            "liquidity": 80000
-        },
-        {
-            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-            "name": "Bonk",
-            "symbol": "BONK",
-            "age_hours": 12,
-            "market_cap": 75000,
-            "liquidity": 30000
-        }
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("security_verification.log"),
+        logging.StreamHandler()
     ]
+)
+logger = logging.getLogger("security_runner")
 
-def save_verification_results(results: Dict[str, Dict[str, Any]]):
+# Directory paths
+DATA_DIR = "data/discovery_results"
+os.makedirs(DATA_DIR, exist_ok=True)
+RESULTS_DIR = "data/security_results"
+os.makedirs(RESULTS_DIR, exist_ok=True)
+
+async def load_discovered_tokens(filename: str = "data/discovery_results/discovered_tokens.json") -> List[Dict]:
     """
-    Save security verification results to file
+    Load discovered tokens from file.
     
     Args:
-        results: Dictionary mapping token addresses to verification results
+        filename: Path to discovered tokens file
+        
+    Returns:
+        List of discovered tokens
     """
     try:
-        with open(VERIFICATION_RESULTS_PATH, "w") as f:
-            json.dump(results, f, indent=2)
-        logger.info(f"Saved verification results to {VERIFICATION_RESULTS_PATH}")
-    except Exception as e:
-        logger.error(f"Error saving verification results: {str(e)}")
-
-async def run_verification():
-    """Run the security verification process"""
-    start_time = time.time()
-    
-    # Load tokens to verify
-    tokens = load_filtered_tokens()
-    if not tokens:
-        logger.error("No tokens to verify")
-        return
-    
-    # Get token addresses
-    token_addresses = [token["address"] for token in tokens]
-    logger.info(f"Verifying {len(token_addresses)} tokens")
-    
-    # Run security verification
-    try:
-        verification_results = await verify_batch_tokens(token_addresses)
-        
-        # Process results
-        passed_tokens = 0
-        failed_tokens = 0
-        for address, result in verification_results.items():
-            if result["passed"]:
-                passed_tokens += 1
-                logger.info(f"Token {address} PASSED security verification")
-            else:
-                failed_tokens += 1
-                logger.warning(f"Token {address} FAILED security verification: {', '.join(result['issues'])}")
-        
-        # Save results
-        save_verification_results(verification_results)
-        
-        # Log summary
-        elapsed_time = time.time() - start_time
-        logger.info(f"Security verification completed in {elapsed_time:.2f} seconds")
-        logger.info(f"Results: {passed_tokens} passed, {failed_tokens} failed")
-        
-        print(f"Security verification completed:")
-        print(f"  - {len(token_addresses)} tokens verified")
-        print(f"  - {passed_tokens} passed ({passed_tokens/len(token_addresses)*100:.1f}%)")
-        print(f"  - {failed_tokens} failed ({failed_tokens/len(token_addresses)*100:.1f}%)")
-        print(f"  - Verification time: {elapsed_time:.2f} seconds")
-        
-    except Exception as e:
-        logger.error(f"Error in security verification: {str(e)}", exc_info=True)
-        print(f"Error in security verification: {str(e)}")
-
-async def run_full_pipeline():
-    """Run the full pipeline: filtering + security verification"""
-    if not has_filter:
-        logger.warning("Token filter module not available - running security verification only")
-        await run_verification()
-        return
-    
-    start_time = time.time()
-    
-    # Load tokens to process
-    # In a production system, this would load from a token discovery module or database
-    # For this example, we'll use sample tokens
-    discovered_tokens = [
-        # Sample tokens for testing
-        {
-            "address": "So11111111111111111111111111111111111111112",
-            "name": "Wrapped SOL",
-            "symbol": "wSOL",
-            "age_hours": 24,
-            "market_cap": 100000,
-            "liquidity": 50000
-        },
-        {
-            "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-            "name": "USD Coin",
-            "symbol": "USDC",
-            "age_hours": 36,
-            "market_cap": 200000,
-            "liquidity": 80000
-        },
-        # More tokens would be here in a real system
-    ]
-    
-    logger.info(f"Processing {len(discovered_tokens)} discovered tokens")
-    
-    # 1. Run token filtering
-    filtered_tokens = filter_tokens(discovered_tokens)
-    logger.info(f"Filtering passed {len(filtered_tokens)} tokens, rejected {len(discovered_tokens) - len(filtered_tokens)}")
-    
-    # Save filtered tokens
-    filtered_tokens_path = "data/filtered_tokens.json"
-    try:
-        os.makedirs(os.path.dirname(filtered_tokens_path), exist_ok=True)
-        with open(filtered_tokens_path, "w") as f:
-            json.dump(filtered_tokens, f, indent=2)
-        logger.info(f"Saved {len(filtered_tokens)} filtered tokens to {filtered_tokens_path}")
-    except Exception as e:
-        logger.error(f"Error saving filtered tokens: {str(e)}")
-    
-    # 2. Run security verification on filtered tokens
-    token_addresses = [token["address"] for token in filtered_tokens]
-    verification_results = await verify_batch_tokens(token_addresses)
-    
-    # Process verification results
-    passed_tokens = 0
-    failed_tokens = 0
-    for address, result in verification_results.items():
-        if result["passed"]:
-            passed_tokens += 1
+        if os.path.exists(filename):
+            with open(filename, 'r') as f:
+                discovered = json.load(f)
+                
+            # Convert dictionary to list of tokens
+            tokens = []
+            for address, data in discovered.items():
+                token = data.get("token", {})
+                token["address"] = address  # Ensure address is included
+                tokens.append(token)
+                
+            logger.info(f"Loaded {len(tokens)} tokens from {filename}")
+            return tokens
         else:
-            failed_tokens += 1
+            logger.warning(f"File not found: {filename}")
+            return []
+    except Exception as e:
+        logger.error(f"Error loading tokens: {e}")
+        return []
+        
+async def load_pipeline_tokens() -> List[Dict]:
+    """
+    Load tokens directly from the database.
     
-    # Save verification results
-    save_verification_results(verification_results)
+    Returns:
+        List of tokens from database
+    """
+    # This is a placeholder - in a real implementation you would
+    # query the database directly here
+    try:
+        # For now, use sample tokens for testing
+        tokens = [
+            {
+                "symbol": "TIME", 
+                "name": "What if you could buy Time?", 
+                "address": "FGS3T6FU4KKNYssZU4eLGZb5UemUabw79tNXNLCVv1bu",
+                "market_cap": 501040.0
+            },
+            {
+                "symbol": "IMT", 
+                "name": "INTERNET MONEY THINGYS", 
+                "address": "3EMheh5MPVWpAGDdXnGBgs6uaukKL29zv65uuXxspump",
+                "market_cap": 185164.0
+            },
+            {
+                "symbol": "WOOLLY", 
+                "name": "New X Crypto Account", 
+                "address": "47CsNM9ySEK4RMZDQij5vDJ7hnHR9D8M25q7yfPppump",
+                "market_cap": 1033564.0
+            }
+        ]
+        
+        logger.info(f"Loaded {len(tokens)} tokens from pipeline")
+        return tokens
+    except Exception as e:
+        logger.error(f"Error loading pipeline tokens: {e}")
+        return []
+        
+async def save_verification_results(results: List[Dict]) -> None:
+    """
+    Save verification results to file.
     
-    # Log summary
-    elapsed_time = time.time() - start_time
-    logger.info(f"Full pipeline completed in {elapsed_time:.2f} seconds")
-    logger.info(f"Filtering: {len(filtered_tokens)}/{len(discovered_tokens)} passed ({len(filtered_tokens)/len(discovered_tokens)*100:.1f}%)")
-    if token_addresses:
-        logger.info(f"Security: {passed_tokens}/{len(token_addresses)} passed ({passed_tokens/len(token_addresses)*100:.1f}%)")
+    Args:
+        results: Verification results to save
+    """
+    try:
+        filename = os.path.join(RESULTS_DIR, "security_verification.json")
+        
+        # Save results as a dictionary keyed by token address
+        results_dict = {r.get("token_address"): r for r in results}
+        
+        with open(filename, 'w') as f:
+            json.dump(results_dict, f, indent=2)
+            
+        logger.info(f"Saved verification results for {len(results)} tokens to {filename}")
+    except Exception as e:
+        logger.error(f"Error saving verification results: {e}")
+        
+async def record_issues(results: List[Dict]) -> None:
+    """
+    Record security issues for analysis.
     
-    print(f"Pipeline execution completed:")
-    print(f"  - {len(discovered_tokens)} tokens discovered")
-    print(f"  - {len(filtered_tokens)} passed filtering ({len(filtered_tokens)/len(discovered_tokens)*100:.1f}%)")
-    if token_addresses:
-        print(f"  - {passed_tokens} passed security ({passed_tokens/len(token_addresses)*100:.1f}%)")
-    print(f"  - Execution time: {elapsed_time:.2f} seconds")
+    Args:
+        results: Verification results
+    """
+    try:
+        issues = []
+        
+        for result in results:
+            if not result.get("is_safe", False):
+                # This token has security issues
+                issues.append({
+                    "token_address": result.get("token_address"),
+                    "symbol": result.get("symbol"),
+                    "name": result.get("name"),
+                    "risk_level": result.get("risk_level"),
+                    "risk_score": result.get("risk_score"),
+                    "risk_factors": result.get("risk_factors", []),
+                    "holder_analysis": result.get("holder_analysis")
+                })
+                
+        if issues:
+            filename = os.path.join(RESULTS_DIR, "security_issues.json")
+            
+            with open(filename, 'w') as f:
+                json.dump(issues, f, indent=2)
+                
+            logger.info(f"Recorded {len(issues)} tokens with security issues")
+            
+            # Log summary of issues
+            logger.info("Security issues summary:")
+            for issue in issues:
+                logger.info(f"  - {issue.get('symbol')} ({issue.get('name')}): {issue.get('risk_level').upper()} risk")
+    except Exception as e:
+        logger.error(f"Error recording issues: {e}")
+        
+async def main():
+    """Main entry point."""
+    logger.info("Starting security verification")
+    
+    # Load tokens from both sources
+    discovered_tokens = await load_discovered_tokens()
+    pipeline_tokens = await load_pipeline_tokens()
+    
+    # Combine tokens, preferring discovered tokens if duplicates
+    address_map = {}
+    for token in discovered_tokens + pipeline_tokens:
+        address = token.get("address")
+        if address and address not in address_map:
+            address_map[address] = token
+            
+    tokens = list(address_map.values())
+    
+    if not tokens:
+        logger.warning("No tokens found to verify")
+        return
+        
+    logger.info(f"Verifying security for {len(tokens)} tokens")
+    
+    # Verify token security
+    results = await verify_token_batch(tokens)
+    
+    if not results:
+        logger.warning("No verification results returned")
+        return
+        
+    # Log results
+    for result in results:
+        log_token_risk_factors(result)
+        
+    # Save results
+    await save_verification_results(results)
+    
+    # Record issues
+    await record_issues(results)
+    
+    # Summary
+    safe_tokens = [r for r in results if r.get("is_safe", False)]
+    unsafe_tokens = [r for r in results if not r.get("is_safe", False)]
+    
+    logger.info(f"Security verification completed for {len(results)} tokens")
+    logger.info(f"Safe tokens: {len(safe_tokens)}")
+    logger.info(f"Unsafe tokens: {len(unsafe_tokens)}")
 
 if __name__ == "__main__":
-    if has_filter:
-        print("Running full pipeline: filtering + security verification")
-        asyncio.run(run_full_pipeline())
-    else:
-        print("Running security verification only")
-        asyncio.run(run_verification())
+    asyncio.run(main())

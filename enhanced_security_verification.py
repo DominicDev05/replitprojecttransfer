@@ -100,11 +100,14 @@ class EnhancedSecurityVerifier:
             await asyncio.sleep(self.rate_limit_delay - elapsed)
         self.last_request_time = time.time()
             
-    async def _make_api_request(self, endpoint: str, params: Dict = {}) -> Optional[Dict]:
+    async def _make_api_request(self, endpoint: str, params: Dict[str, Any] = None) -> Optional[Dict]:
         """Make request to Solana Tracker API."""
         if not SOLANA_TRACKER_API_KEY:
             logger.error("Solana Tracker API key not found. Please set SOLANA_TRACKER_API_KEY environment variable.")
             return None
+            
+        if params is None:
+            params = {}
             
         await self.ensure_session()
         await self._respect_rate_limit()  # Respect rate limits
@@ -387,7 +390,7 @@ class EnhancedSecurityVerifier:
 
 async def test_verification():
     """Test security verification."""
-    verifier = EnhancedSecurityVerification()
+    verifier = EnhancedSecurityVerifier()
     
     try:
         # Test token addresses (replace with actual tokens)
