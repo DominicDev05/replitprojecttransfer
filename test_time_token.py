@@ -26,11 +26,11 @@ async def test_time_token():
     from early_token_signals import EarlyTokenSignalGenerator
     from token_tracking import TokenTracker
     
-    # Create TIME token test data
+    # Create TIME token test data with a unique address to ensure fresh processing
     time_token = {
         "name": "What if you could buy Time?",
         "symbol": "TIME",
-        "address": "5bRJ6mHSTmb6XHy9m7J9DAYyAYdzjDS4Fuo22ScEpump",
+        "address": "UniqueTestAddr123XYZ9m7J9DAYyAYdzjDS4Fuo22ScEpump",
         "market_cap": 80291.00,
         "volume_5m": 3144.15,
         "volume_24h": 140000.00,
