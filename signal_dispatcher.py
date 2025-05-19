@@ -74,8 +74,8 @@ class SignalDispatcher:
             if chat_id.isdigit():
                 self.telegram_channel = int(chat_id)
             else:
-                # For channel usernames like "coincatcheraibot"
-                self.telegram_channel = chat_id
+                # For channel usernames like "coincatcheraibot", add "@" prefix if needed
+                self.telegram_channel = f"@{chat_id}" if not chat_id.startswith('@') else chat_id
         else:
             self.telegram_channel = self.config.get("telegram_channel", DEFAULT_TELEGRAM_CHANNEL)
         self.buy_signal_emoji = self.config.get("buy_signal_emoji", DEFAULT_BUY_SIGNAL_EMOJI)
@@ -130,8 +130,10 @@ class SignalDispatcher:
                 logger.error("Telegram API credentials missing. Set TELEGRAM_API_ID, TELEGRAM_API_HASH, and TELEGRAM_BOT_TOKEN environment variables.")
                 return False
             
-            # Initialize client
-            self.telegram_client = TelegramClient('bot_signal_sender', int(api_id), api_hash)
+            # Initialize client with a unique session name (using timestamp)
+            import time
+            session_name = f'bot_signal_sender_{int(time.time())}'
+            self.telegram_client = TelegramClient(session_name, int(api_id), api_hash)
             await self.telegram_client.start(bot_token=bot_token)
             
             logger.info("Telegram client initialized")
