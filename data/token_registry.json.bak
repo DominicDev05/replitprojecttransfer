@@ -20970,7 +20970,7 @@
     "source": "dexscreener",
     "high_priority": true,
     "first_registered": 1747616710,
-    "last_updated": 1747616711,
+    "last_updated": 1747616712,
     "processing_history": [
       {
         "timestamp": 1747616710,
@@ -20981,8 +20981,190 @@
         "action": "process",
         "process": "security_verification",
         "result": "passed"
+      },
+      {
+        "timestamp": 1747616712,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "Bd8wReuu3VU6RaK1E1br4yrJ924DCtB2YhRfwh2Wa7h6": {
+    "address": "Bd8wReuu3VU6RaK1E1br4yrJ924DCtB2YhRfwh2Wa7h6",
+    "name": "Genz trader",
+    "symbol": "LYNK",
+    "price": 0.01755,
+    "liquidity": 17.24,
+    "volume_24h": 23591.44,
+    "market_cap": 1755566.0,
+    "_parsed_volume_5m": 69.4173344217393,
+    "age_hours": 4.431616727498373,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747651966,
+    "last_updated": 1747651967,
+    "processing_history": [
+      {
+        "timestamp": 1747651966,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747651967,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
       }
     ],
     "security_verification_result": "passed"
+  },
+  "ak7yktwrVqE9dQWacJq9yd2pX3zPxFeNxvxAhfcvjEW": {
+    "address": "ak7yktwrVqE9dQWacJq9yd2pX3zPxFeNxvxAhfcvjEW",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 0.0008854,
+    "liquidity": 863.59,
+    "volume_24h": 6796.11,
+    "market_cap": 885458.0,
+    "_parsed_volume_5m": 20.981458631653776,
+    "age_hours": 4.827231399129232,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747651966,
+    "last_updated": 1747651966,
+    "processing_history": [
+      {
+        "timestamp": 1747651966,
+        "action": "register"
+      }
+    ]
+  },
+  "CDs9ngz14pXtznrmN5ngjJTEERmFovM62BWo2kvHgQdv": {
+    "address": "CDs9ngz14pXtznrmN5ngjJTEERmFovM62BWo2kvHgQdv",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 3.017e-05,
+    "liquidity": 0.0,
+    "volume_24h": 4662786.29,
+    "market_cap": 30177.0,
+    "_parsed_volume_5m": 21259.50894765732,
+    "age_hours": 5.8061207119411895,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747651966,
+    "last_updated": 1747651966,
+    "processing_history": [
+      {
+        "timestamp": 1747651966,
+        "action": "register"
+      }
+    ]
+  },
+  "J4sJRGUy6W7S2NnRZbfoHHp5A3dtrXBDcXJzUjL6cqjL": {
+    "address": "J4sJRGUy6W7S2NnRZbfoHHp5A3dtrXBDcXJzUjL6cqjL",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 0.0003097,
+    "liquidity": 0.0,
+    "volume_24h": 2464537.15,
+    "market_cap": 309702.0,
+    "_parsed_volume_5m": 12256.88387944814,
+    "age_hours": 6.590009695027669,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747651966,
+    "last_updated": 1747651966,
+    "processing_history": [
+      {
+        "timestamp": 1747651966,
+        "action": "register"
+      }
+    ]
+  },
+  "2d5abePur2DvFbQmrGy57onSPciD8Gvr77wmyeMySwgF": {
+    "address": "2d5abePur2DvFbQmrGy57onSPciD8Gvr77wmyeMySwgF",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 0.0023,
+    "liquidity": 0.0,
+    "volume_24h": 2616.99,
+    "market_cap": 8973176.0,
+    "_parsed_volume_5m": 5.596249662925116,
+    "age_hours": 7.096399246148003,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747651966,
+    "last_updated": 1747651966,
+    "processing_history": [
+      {
+        "timestamp": 1747651966,
+        "action": "register"
+      }
+    ]
+  },
+  "3zgDqpe7b5MLMvWumXq9Syhs8nNFrK7kUAst9FFqyD5x": {
+    "address": "3zgDqpe7b5MLMvWumXq9Syhs8nNFrK7kUAst9FFqyD5x",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 0.0001372,
+    "liquidity": 0.44,
+    "volume_24h": 3318.13,
+    "market_cap": 136357.0,
+    "_parsed_volume_5m": 9.481310300686783,
+    "age_hours": 6.603344399142795,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747651967,
+    "last_updated": 1747651967,
+    "processing_history": [
+      {
+        "timestamp": 1747651967,
+        "action": "register"
+      }
+    ]
+  },
+  "DuGPnqCTKtvVTVoV9fFqUsKMR1kNYGUAdXPfVtMtqzdR": {
+    "address": "DuGPnqCTKtvVTVoV9fFqUsKMR1kNYGUAdXPfVtMtqzdR",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 0.0009389,
+    "liquidity": 51596.11,
+    "volume_24h": 6308465.29,
+    "market_cap": 938951.0,
+    "_parsed_volume_5m": 88490.11,
+    "age_hours": 5.264934814181857,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747651967,
+    "last_updated": 1747651967,
+    "processing_history": [
+      {
+        "timestamp": 1747651967,
+        "action": "register"
+      }
+    ]
+  },
+  "2cotuTNnfE2yN7zwi2R7sQaPQ1o5ToXR3e34FqWNMGvW": {
+    "address": "2cotuTNnfE2yN7zwi2R7sQaPQ1o5ToXR3e34FqWNMGvW",
+    "name": "New Solana Name",
+    "symbol": "Selena",
+    "price": 0.001165,
+    "liquidity": 55836.24,
+    "volume_24h": 352262.54,
+    "market_cap": 1165736.0,
+    "_parsed_volume_5m": 287183.5,
+    "age_hours": 0.09318171162923176,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747651967,
+    "last_updated": 1747651967,
+    "processing_history": [
+      {
+        "timestamp": 1747651967,
+        "action": "register"
+      }
+    ]
   }
 }
