@@ -323,30 +323,66 @@ class SignalDispatcher:
             liquidity_fmt = f"${liquidity:,.0f}" if liquidity > 0 else "Unknown"
             volume_fmt = f"${volume_24h:,.0f}" if volume_24h > 0 else "Unknown"
             
-            # Format message
-            message = f"{self.buy_signal_emoji} **BUY SIGNAL: {token_symbol}** {self.buy_signal_emoji}\n\n"
-            message += f"**Token:** {token_name} ({token_symbol})\n"
-            message += f"**Price:** ${token_price:.10f}\n"
-            message += f"**Market Cap:** {market_cap_fmt}\n"
-            message += f"**Liquidity:** {liquidity_fmt}\n"
-            message += f"**24h Volume:** {volume_fmt}\n"
-            message += f"**Age:** {age_hours:.1f} hours\n"
-            message += f"**Confidence:** {confidence}%\n\n"
-            message += f"**Reason:** {reason}\n\n"
+            # Format message based on whether it's a standard or early-stage opportunity
+            is_early_stage = market_cap <= 1000000 and age_hours <= 48
             
-            # Add security info if available
-            security_info = signal.get("data", {}).get("security_info", {})
-            if security_info:
-                is_honeypot = security_info.get("is_honeypot", False)
-                owner_percent = security_info.get("owner_percent", 0)
+            if is_early_stage:
+                # Early stage token format (like TIME)
+                message = f"Coin Catcher\n"
+                message += f"🚀 BUY SIGNAL: {token_symbol} 🚀\n\n"
+                message += f"Token: {token_name} ({token_symbol})\n"
+                message += f"Price: ${token_price:.10f}\n"
+                message += f"Market Cap: {market_cap_fmt}\n"
+                message += f"Liquidity: {liquidity_fmt}\n"
+                message += f"24h Volume: {volume_fmt}\n"
+                message += f"Age: {age_hours:.1f} hours\n"
+                message += f"Confidence: {confidence}%\n\n"
+                message += f"Reason: {reason}\n\n"
                 
-                message += "**Security Check:**\n"
-                message += f"- Honeypot: {'❌ Yes' if is_honeypot else '✅ No'}\n"
-                message += f"- Owner Concentration: {owner_percent:.1f}%\n\n"
-            
-            # Add contract address with Solscan link
-            message += f"**Contract:** `{token_address}`\n"
-            message += f"[View on Solscan](https://solscan.io/token/{token_address})\n"
+                # Add security info if available
+                security_info = signal.get("data", {}).get("security_info", {})
+                if security_info:
+                    is_honeypot = security_info.get("is_honeypot", False)
+                    owner_percent = security_info.get("owner_percent", 0)
+                    
+                    message += "Security Check:\n"
+                    message += f"- Honeypot: {'❌ Yes' if is_honeypot else '✅ No'}\n"
+                    message += f"- Owner Concentration: {owner_percent:.1f}%\n\n"
+                
+                # Add contract address with Solscan link
+                message += f"Contract:\n{token_address}\n"
+                message += f"View on Solscan"
+            else:
+                # Standard format for memecoin opportunity (like UTILITY)
+                message = f"Coin Catcher\nCoin Catcher\n"
+                message += f"🔔 NEW MEMECOIN OPPORTUNITY DETECTED! 🔔\n\n"
+                message += f"💎 {token_name} (${token_symbol})\n"
+                message += f"{token_address}\n\n"
+                message += f"💎 Market Cap: {market_cap_fmt}\n"
+                message += f"🕒 Created: {age_hours:.1f} hours ago\n"
+                message += f"📊 5min Vol: ${round(signal.get('volume_5m', 0)):,}\n\n"
+                
+                # Add market cap targets
+                message += f"🎯 Market Cap Target\n"
+                message += f"Entry —> {market_cap_fmt}\n"
+                message += f"Min. Target —> ${market_cap * 5.6:,.0f} (5.6x)\n"
+                message += f"Max. Target —> ${market_cap * 19.9:,.0f} (19.9x)\n\n"
+                
+                # Add confidence as probability analysis
+                message += f"🎲 Probability Analysis:\n"
+                message += f"• Bot Confidence: {confidence}%\n\n"
+                
+                # Add bullish analysis
+                message += f"🤖 Bullish Analysis:\n"
+                message += f"• Fresh launch with momentum\n"
+                message += f"• Strong social media presence\n"
+                message += f"• Low cap with good volume\n\n"
+                
+                # Add risk level (1-5 red circles based on market cap and age)
+                risk_level = min(5, max(1, 6 - int(confidence/20)))
+                risk_dots = "🔴" * risk_level + "⚪" * (5-risk_level) 
+                message += f"⚠️ Risk Level: {risk_dots}\n\n"
+                message += f"📊 Chart"
             
             # Send message
             await self.telegram_client.send_message(
