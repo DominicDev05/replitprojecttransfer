@@ -23,7 +23,7 @@ async def test_time_token():
     
     # Import modules
     sys.path.append(".")
-    from early_token_signals import EarlyTokenSignals
+    from early_token_signals import EarlyTokenSignalGenerator
     from token_tracking import TokenTracking
     
     # Create TIME token test data
@@ -40,7 +40,7 @@ async def test_time_token():
     
     # Initialize components
     token_tracking = TokenTracking()
-    early_signals = EarlyTokenSignals(token_tracking)
+    early_signals = EarlyTokenSignalGenerator(token_tracking)
     
     # Process the token
     logger.info(f"Testing token: {time_token['symbol']} ({time_token['name']})")
