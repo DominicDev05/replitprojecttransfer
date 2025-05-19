@@ -20816,5 +20816,75 @@
         "action": "register"
       }
     ]
+  },
+  "GAP8NPqnYrmpdAtnyipVQYyvnN4YiPzzek8HSg14Pump": {
+    "address": "GAP8NPqnYrmpdAtnyipVQYyvnN4YiPzzek8HSg14Pump",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 0.001043,
+    "liquidity": 104187.74,
+    "volume_24h": 4024.51,
+    "market_cap": 10437703.0,
+    "_parsed_volume_5m": 4024.51,
+    "age_hours": 0.016373671332465277,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747612918,
+    "last_updated": 1747612920,
+    "processing_history": [
+      {
+        "timestamp": 1747612918,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747612920,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747612920,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "BkxFdc6zAFBHi6MQgNqfChNxaXLXkxgAac9n8f4EdoCm": {
+    "address": "BkxFdc6zAFBHi6MQgNqfChNxaXLXkxgAac9n8f4EdoCm",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 3.939e-05,
+    "liquidity": 23341.77,
+    "volume_24h": 590.72,
+    "market_cap": 39150.0,
+    "_parsed_volume_5m": 590.72,
+    "age_hours": 0.014862696668836805,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747613119,
+    "last_updated": 1747613121,
+    "processing_history": [
+      {
+        "timestamp": 1747613119,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747613120,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747613121,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
   }
 }
