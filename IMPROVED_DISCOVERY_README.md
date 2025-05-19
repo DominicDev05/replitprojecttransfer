@@ -1,49 +1,72 @@
-# Improved Token Discovery Pipeline
+# Enhanced Token Discovery System
 
-## Optimizations Implemented
+This document explains the improvements made to the token discovery system to better discover new tokens matching our criteria.
 
-1. **Multi-Source Token Discovery**
-   - Added Helius API as an alternative source for on-chain token discovery
-   - Implemented parallel discovery using both DexScreener and Helius
-   - Combined results from multiple sources to maximize token discovery
+## Key Improvements
 
-2. **Parallelization Improvements**
-   - Increased maximum parallel search requests from 5 to 10
-   - Implemented proper session management and reuse for efficient network usage
-   - Added graceful error handling in all API requests
+1. **Smart Keyword Rotation**
+   - Trending keywords are checked more frequently (up to every hour)
+   - Regular keywords are checked every 12 hours
+   - Baseline keywords are checked every 48 hours
+   - System tracks which keywords produce the best results and prioritizes them
 
-3. **Dynamic Search Term Optimization**
-   - Reduced trending term refresh interval from 6 hours to 20 minutes
-   - Added expanded default search term list with 50+ memecoin-related keywords
-   - Improved the prioritization of trending search terms
+2. **Rate Limit Aware Discovery**
+   - Respects API rate limits to avoid 429 errors
+   - Implements exponential backoff when limits are hit
+   - Staggers requests to avoid overwhelming APIs
+   - Tracks success/failure rates for each endpoint
 
-4. **Reliability Enhancements**
-   - Added session validation before API calls to prevent session-related errors
-   - Improved API timeout handling with proper ClientTimeout objects
-   - Enhanced error recovery with proper session closing and cleanup
+3. **Relaxed Discovery Criteria**
+   - Market cap minimum reduced from $40K to $20K
+   - 5-minute volume minimum reduced from $2K to $500
+   - Maximum age increased from 72 to 96 hours
+   - Helps discover more promising tokens earlier
 
-## Expected Improvements
+4. **Duplicate Token Prevention**
+   - Tracks all discovered tokens to avoid processing the same token multiple times
+   - Properly identifies truly new tokens (discovered in the last 24 hours)
+   - Maintains statistics on discovery rates and token freshness
 
-The optimized discovery pipeline is expected to:
+5. **Trending Keyword Generation**
+   - Automatically generates new keywords matching current trends
+   - Analyzes successful tokens to identify narrative patterns
+   - Rotates in new trending keywords as they emerge
 
-1. **Increase Discovery Rate**: From ~16 tokens per 20 minutes to 40+ tokens per cycle by using multiple sources and increased parallelism.
+## Components
 
-2. **Improve Token Recency**: Find tokens sooner after launch by more frequent trending term updates and on-chain discovery.
+### Better Token Discovery
+Implements smart keyword rotation and tracking to better identify truly new tokens.
 
-3. **Reduce API Failures**: Better handling of API timeouts and session management to minimize failed requests.
+### Rate-Limited Discovery
+Ensures we respect API rate limits while discovering tokens, implementing proper backoff strategies.
 
-4. **Optimize Resource Usage**: Proper resource cleanup and session management to avoid memory leaks and connection issues.
+### Advanced Discovery Connector
+Combines multiple discovery strategies into a unified system that can be easily integrated with the main pipeline.
 
-## Architecture
+## Usage
 
-The discovery pipeline now follows this process:
+The advanced discovery connector can be used to discover new tokens:
 
-1. Get recent pairs directly from DexScreener (highest priority for newest tokens)
-2. Simultaneously:
-   - Discover trends and search DexScreener with those terms
-   - Use Helius API to find tokens directly from on-chain data
-3. Combine all discovered tokens, removing duplicates
-4. Pre-filter tokens to focus on those meeting basic criteria
-5. Return filtered tokens for full processing by the main pipeline
+```python
+import asyncio
+from advanced_token_discovery_connector import discover_tokens, get_discovery_summary
 
-This multi-source approach ensures we discover more tokens and are less dependent on any single API's limitations or outages.
+async def find_new_tokens():
+    # Discover new tokens
+    tokens = await discover_tokens()
+    
+    # Get discovery summary
+    summary = await get_discovery_summary()
+    
+    return tokens, summary
+
+# Run the discovery process
+tokens, summary = asyncio.run(find_new_tokens())
+```
+
+## Integration with Pipeline
+
+The discovery system outputs discovered tokens to a JSON file in the following location:
+- `data/advanced_discovery/discovered_tokens.json`
+
+This file can be read by the main pipeline to process newly discovered tokens for security and social verification.
