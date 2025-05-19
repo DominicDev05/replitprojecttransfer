@@ -20886,5 +20886,110 @@
     ],
     "security_verification_result": "passed",
     "social_verification_result": "passed"
+  },
+  "GrgjbSENn4rVi8onexN7gKg4u6xt85f1kTcbtiSDtime": {
+    "address": "GrgjbSENn4rVi8onexN7gKg4u6xt85f1kTcbtiSDtime",
+    "name": "Tethegamer",
+    "symbol": "Tethegamer",
+    "price": 2.86,
+    "liquidity": 75376.7,
+    "volume_24h": 297429.23,
+    "market_cap": 286291.0,
+    "_parsed_volume_5m": 12677.28,
+    "age_hours": 3.5933889402940538,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747615619,
+    "last_updated": 1747615621,
+    "processing_history": [
+      {
+        "timestamp": 1747615619,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747615620,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747615621,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "2YLjY53bLtsJn3Aq2wFHdF2fUeTPqYDcbNPWJ6w9pump": {
+    "address": "2YLjY53bLtsJn3Aq2wFHdF2fUeTPqYDcbNPWJ6w9pump",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 0.001,
+    "liquidity": 2001848.63,
+    "volume_24h": 5048.0,
+    "market_cap": 7773456.0,
+    "_parsed_volume_5m": 5048.0,
+    "age_hours": 0.014091978081597222,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747616084,
+    "last_updated": 1747616090,
+    "processing_history": [
+      {
+        "timestamp": 1747616084,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747616086,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747616090,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "7Sj51NrEVG3MruUUbLsq5osKSTmxaGLkpPXNdTKi7VbC": {
+    "address": "7Sj51NrEVG3MruUUbLsq5osKSTmxaGLkpPXNdTKi7VbC",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 0.0002897,
+    "liquidity": 25357.48,
+    "volume_24h": 5536.07,
+    "market_cap": 289755.0,
+    "_parsed_volume_5m": 5536.07,
+    "age_hours": 0.012342716674804688,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747616710,
+    "last_updated": 1747616712,
+    "processing_history": [
+      {
+        "timestamp": 1747616710,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747616711,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747616712,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
   }
 }
