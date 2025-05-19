@@ -1,0 +1,131 @@
+Here’s a clear breakdown of how to fix the three issues in your token discovery pipeline:
+
+⸻
+
+✅ Issue 1: Bot Crashed and Didn’t Reboot Automatically
+
+🔧 Fix:
+	1.	Enable auto-restart in your process manager (e.g., pm2, supervisor, systemd):
+	•	If you’re using pm2:
+
+pm2 start ultimate_pipeline.py --name CoinCatcher --watch
+pm2 save
+pm2 startup
+
+
+	•	This ensures the bot:
+	•	Restarts on crash
+	•	Restarts on reboot
+	•	Watches for file changes
+
+	2.	Add top-level error handler in your main script:
+
+try:
+    run_pipeline()
+except Exception as e:
+    logger.exception("Fatal error occurred. Bot will restart if managed by PM2.")
+    sys.exit(1)  # triggers auto-restart
+
+
+
+⸻
+
+✅ Issue 2: Solana Tracker API returns 403
+
+❗ Root Cause:
+	•	403 = “Forbidden”, usually means:
+	•	Invalid/missing API key
+	•	Key doesn’t have required permissions
+	•	You’re hitting a protected endpoint without access
+
+🔧 Fix:
+	1.	Double-check that the API key is passed in all requests:
+
+headers = {
+    "accept": "application/json",
+    "Authorization": f"Bearer {os.getenv('SOLSCAN_API_KEY')}"
+}
+
+
+	2.	Check Solana Tracker API docs:
+	•	You may need to upgrade the plan or activate specific endpoints.
+	3.	Add fallback logic:
+
+try:
+    response = requests.get(url, headers=headers)
+    if response.status_code == 403:
+        logger.error("Access forbidden: Check API key permissions.")
+        return {"passed": [], "rejected": [{"reason": "API Forbidden"}]}
+except requests.RequestException as e:
+    logger.error(f"Solana Tracker failed: {e}")
+
+
+
+⸻
+
+✅ Issue 3: TweetScout API returns 502
+
+❗ Root Cause:
+	•	502 = Bad Gateway, meaning TweetScout’s server is probably down or not reachable.
+	•	This is a TweetScout problem, not yours — but you need graceful handling.
+
+🔧 Fix:
+	1.	Wrap requests in try-except and fallback gracefully:
+
+def fetch_twitter_data(token):
+    try:
+        res = requests.get(tweetscout_url, headers=...)
+        if res.status_code == 502:
+            logger.warning("TweetScout server error. Skipping...")
+            return {"mentions": 0, "error": "Temporary API outage"}
+        return res.json()
+    except Exception as e:
+        logger.error(f"TweetScout failed: {e}")
+        return {"mentions": 0, "error": "Exception"}
+
+
+	2.	Add retry logic (optional):
+
+from tenacity import retry, stop_after_attempt, wait_fixed
+
+@retry(stop=stop_after_attempt(3), wait=wait_fixed(2))
+def fetch_with_retry(...):
+    ...
+
+
+
+⸻
+
+🧠 Optional Improvements
+
+🔁 1. Self-Healing API Integration
+
+Add a health-check for each API and only use it if it’s online:
+
+def is_api_healthy(api_name):
+    try:
+        if api_name == "tweetscout":
+            response = requests.get("https://api.tweetscout.io/ping")
+        elif api_name == "solscan":
+            response = requests.get("https://pro-api.solscan.io/ping")
+        return response.status_code == 200
+    except:
+        return False
+
+📊 2. Logging + Alerting
+
+Use logging alerts (email, Discord, Telegram) to alert you if APIs fail.
+
+⸻
+
+📋 Action Items for You:
+
+Task	Action
+🔑 Solana Tracker API Key	Please check if your key has risk data access or send me docs/API plan info
+🛠 TweetScout API	Confirm if there’s a status page or support email for 502 issues
+🔄 Process Manager	Let me know if you use pm2, supervisor, Docker, etc., for crash auto-restart setup
+
+
+⸻
+
+Would you like help editing the actual Python code files (enhanced_security_verification.py, tweetscout_api_client.py, etc.)? If yes, send me the current versions, and I’ll patch them line by line.
