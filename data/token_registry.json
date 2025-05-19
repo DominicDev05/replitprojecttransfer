@@ -21278,5 +21278,47 @@
         "action": "register"
       }
     ]
+  },
+  "47ALSR8TTgb3QxFmRnHwbHmsfB6zDGELitrsF2Hxpump": {
+    "address": "47ALSR8TTgb3QxFmRnHwbHmsfB6zDGELitrsF2Hxpump",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 1.198e-07,
+    "liquidity": 1.28,
+    "volume_24h": 193984.87,
+    "market_cap": 1198.0,
+    "_parsed_volume_5m": 816.7178391369368,
+    "age_hours": 21.733549948594835,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747661923,
+    "last_updated": 1747661923,
+    "processing_history": [
+      {
+        "timestamp": 1747661923,
+        "action": "register"
+      }
+    ]
+  },
+  "4o5tuY7pT6Ps3tQTmzp8VP7hBSdBthitPHyu4XEkpump": {
+    "address": "4o5tuY7pT6Ps3tQTmzp8VP7hBSdBthitPHyu4XEkpump",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 1.158e-07,
+    "liquidity": 0.97,
+    "volume_24h": 150763.93,
+    "market_cap": 1158.0,
+    "_parsed_volume_5m": 503.3460772165947,
+    "age_hours": 9.65327222032335,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747661923,
+    "last_updated": 1747661923,
+    "processing_history": [
+      {
+        "timestamp": 1747661923,
+        "action": "register"
+      }
+    ]
   }
 }
