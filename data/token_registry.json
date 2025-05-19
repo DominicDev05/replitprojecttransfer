@@ -21593,5 +21593,68 @@
         "action": "register"
       }
     ]
+  },
+  "TU6x2QQoiU6TU6iePvV9Kacv2fADvMT2F6": {
+    "address": "TU6x2QQoiU6TU6iePvV9Kacv2fADvMT2F6",
+    "name": "FAIR DAO COIN",
+    "symbol": "FAIR",
+    "price": 0.0005586,
+    "liquidity": 109786.75,
+    "volume_24h": 143087.81,
+    "market_cap": 558654.0,
+    "_parsed_volume_5m": 29900.39,
+    "age_hours": 0.2717722808837891,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747683382,
+    "last_updated": 1747683382,
+    "processing_history": [
+      {
+        "timestamp": 1747683382,
+        "action": "register"
+      }
+    ]
+  },
+  "0xc68A4fc882d560D8eEc687517811122e1bfEe469": {
+    "address": "0xc68A4fc882d560D8eEc687517811122e1bfEe469",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 4.269e-15,
+    "liquidity": 0.1,
+    "volume_24h": 8640.05,
+    "market_cap": 0.5092068141201436,
+    "_parsed_volume_5m": 23.372801711498813,
+    "age_hours": 13.999483159450955,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747684130,
+    "last_updated": 1747684130,
+    "processing_history": [
+      {
+        "timestamp": 1747684130,
+        "action": "register"
+      }
+    ]
+  },
+  "FT6YYNubHAFrkoVzhGCPSyxMiizYnnyEJev4rAJgM3Fm": {
+    "address": "FT6YYNubHAFrkoVzhGCPSyxMiizYnnyEJev4rAJgM3Fm",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 1.384e-08,
+    "liquidity": 21.96,
+    "volume_24h": 7.8,
+    "market_cap": 14.0,
+    "_parsed_volume_5m": 0.019491875989062393,
+    "age_hours": 30.82474762688531,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747686104,
+    "last_updated": 1747686104,
+    "processing_history": [
+      {
+        "timestamp": 1747686104,
+        "action": "register"
+      }
+    ]
   }
 }

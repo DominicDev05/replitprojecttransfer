@@ -23,7 +23,7 @@ logger = logging.getLogger("enhanced_security")
 
 # API key from environment
 SOLANA_TRACKER_API_KEY = os.environ.get("SOLANA_TRACKER_API_KEY")
-API_BASE_URL = "https://api.solanatracker.io/v1"
+API_BASE_URL = "https://data.solanatracker.io/v1"  # Fixed the correct base URL
 
 # Cache settings
 CACHE_FILE = "data/security_verification_cache.json"
