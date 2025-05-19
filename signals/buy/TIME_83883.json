@@ -1,0 +1,12 @@
+{
+  "type": "buy",
+  "symbol": "TIME",
+  "name": "What if you could buy Time?",
+  "address": "UniqueTestAddr123XYZ9m7J9DAYyAYdzjDS4Fuo22ScEpump",
+  "market_cap": 80291.0,
+  "volume_5m": 3144.15,
+  "age_hours": 0.5,
+  "confidence_score": 80.0,
+  "early_stage": true,
+  "message": "\ud83d\udd25 EARLY STAGE BUY SIGNAL: TIME \ud83d\udd25\n\n\ud83d\udcb0 Market Cap: $80,291.00\n\ud83d\udcca Volume (5m): $3,144.15\n\u23f1\ufe0f Age: 0.5 hours\n\u2728 Confidence: 80.0%\n\n\ud83d\udd0d What if you could buy Time?\n\ud83d\udcdd Address: UniqueTestAddr123XYZ9m7J9DAYyAYdzjDS4Fuo22ScEpump\n\nThis is an early-stage opportunity with high growth potential."
+}

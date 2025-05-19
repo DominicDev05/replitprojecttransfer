@@ -26,13 +26,6 @@ MAIN_SIGNALS_DIR = "signals"
 async def connect_to_dispatcher():
     """Connect early signals to the main signal dispatcher."""
     
-    # Import modules
-    from signal_dispatcher import SignalDispatcher
-    
-    # Initialize dispatcher
-    dispatcher = SignalDispatcher()
-    await dispatcher.initialize()
-    
     # Get early signals
     early_signals = get_early_signals()
     if not early_signals:
@@ -41,24 +34,36 @@ async def connect_to_dispatcher():
     
     logger.info(f"Found {len(early_signals)} early signals to dispatch")
     
-    # Dispatch each signal
+    # Create signals directory structure
+    buy_signals_dir = os.path.join(MAIN_SIGNALS_DIR, "buy")
+    os.makedirs(buy_signals_dir, exist_ok=True)
+    
+    # Convert early signals to regular buy signals
     dispatched_count = 0
     for signal in early_signals:
         try:
             # Format as buy signal
             signal_data = format_as_buy_signal(signal)
             
-            # Dispatch signal
-            success = await dispatcher.dispatch_signal(signal_data)
-            if success:
-                dispatched_count += 1
-                # Mark as dispatched to avoid duplicate notifications
-                mark_as_dispatched(signal["file_path"])
+            # Create a unique filename based on symbol and timestamp
+            timestamp = int(asyncio.get_event_loop().time())
+            filename = f"{signal_data['symbol']}_{timestamp}.json"
+            target_file = os.path.join(buy_signals_dir, filename)
+            
+            # Save as a regular buy signal
+            with open(target_file, "w") as f:
+                json.dump(signal_data, f, indent=2)
+            
+            logger.info(f"Converted early signal to buy signal: {target_file}")
+            dispatched_count += 1
+            
+            # Mark original as dispatched to avoid duplicate notifications
+            mark_as_dispatched(signal["file_path"])
+            
         except Exception as e:
             logger.error(f"Error dispatching signal for {signal.get('symbol')}: {e}")
     
-    logger.info(f"Successfully dispatched {dispatched_count} early signals")
-    await dispatcher.close()
+    logger.info(f"Successfully processed {dispatched_count} early signals")
 
 def get_early_signals() -> List[Dict[str, Any]]:
     """
