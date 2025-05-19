@@ -350,6 +350,19 @@ class EnhancedSecurityVerifier:
                 logger.warning(f"Token {token.get('symbol')} ({token.get('address')}) failed security check: {reason}")
         
         return safe_tokens
+        
+    # Add alias for compatibility with existing code
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Alias for batch_verify_tokens for compatibility with existing code.
+        
+        Args:
+            tokens: List of token data
+            
+        Returns:
+            List of safe tokens with security info
+        """
+        return await self.batch_verify_tokens(tokens)
 
 async def test_verification():
     """Test the enhanced security verification with real token data"""

@@ -21404,5 +21404,152 @@
         "action": "register"
       }
     ]
+  },
+  "291cfRbzNR4ZMYLvjQ9kEMbikqj32Rrw2RFBZQozqqc5": {
+    "address": "291cfRbzNR4ZMYLvjQ9kEMbikqj32Rrw2RFBZQozqqc5",
+    "name": "New Walmart Tequila ",
+    "symbol": "SOLANA",
+    "price": 0.003019,
+    "liquidity": 96265.12,
+    "volume_24h": 1618783.2,
+    "market_cap": 3019547.0,
+    "_parsed_volume_5m": 118780.32,
+    "age_hours": 0.9795331308322482,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747678792,
+    "last_updated": 1747678792,
+    "processing_history": [
+      {
+        "timestamp": 1747678792,
+        "action": "register"
+      }
+    ]
+  },
+  "0xCc40aA943cC9baD3c032177D74294fAfC896711F": {
+    "address": "0xCc40aA943cC9baD3c032177D74294fAfC896711F",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 3.619e-17,
+    "liquidity": 0.01,
+    "volume_24h": 34814.25,
+    "market_cap": 0.08424949199729882,
+    "_parsed_volume_5m": 110.70578229429394,
+    "age_hours": 3.918307651909722,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747678793,
+    "last_updated": 1747678793,
+    "processing_history": [
+      {
+        "timestamp": 1747678793,
+        "action": "register"
+      }
+    ]
+  },
+  "0x4b21cBf2a19f6dc71Edb42b6b92C17494FCA5D1e": {
+    "address": "0x4b21cBf2a19f6dc71Edb42b6b92C17494FCA5D1e",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 8.824e-15,
+    "liquidity": 0.14,
+    "volume_24h": 9666.71,
+    "market_cap": 0.7244676126439588,
+    "_parsed_volume_5m": 22.72889427723847,
+    "age_hours": 15.733307718031142,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747678793,
+    "last_updated": 1747678793,
+    "processing_history": [
+      {
+        "timestamp": 1747678793,
+        "action": "register"
+      }
+    ]
+  },
+  "2ZhqYupoPA7fKuKBApkGmxGwc2P52sBR2zdpNmWZpump": {
+    "address": "2ZhqYupoPA7fKuKBApkGmxGwc2P52sBR2zdpNmWZpump",
+    "name": "New Walmart Tequila",
+    "symbol": "SOLANA",
+    "price": 9.785e-05,
+    "liquidity": 17.67,
+    "volume_24h": 2293259.01,
+    "market_cap": 97850.0,
+    "_parsed_volume_5m": 8958.276983102975,
+    "age_hours": 0.9793404780409071,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747678793,
+    "last_updated": 1747678793,
+    "processing_history": [
+      {
+        "timestamp": 1747678793,
+        "action": "register"
+      }
+    ]
+  },
+  "89Kf8GJpPWRrV1TuzHWCcsmvdufvWBQumTRzTjRwPump": {
+    "address": "89Kf8GJpPWRrV1TuzHWCcsmvdufvWBQumTRzTjRwPump",
+    "name": "New Walmart Tequila",
+    "symbol": "SOLANA",
+    "price": 6.515e-05,
+    "liquidity": 19.2,
+    "volume_24h": 2626843.75,
+    "market_cap": 65157.0,
+    "_parsed_volume_5m": 9668.805242926785,
+    "age_hours": 0.7448960547553168,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747678793,
+    "last_updated": 1747678793,
+    "processing_history": [
+      {
+        "timestamp": 1747678793,
+        "action": "register"
+      }
+    ]
+  },
+  "0xC5b63bb0D3CF6d234419D2F33F70Fdcd6050582E": {
+    "address": "0xC5b63bb0D3CF6d234419D2F33F70Fdcd6050582E",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 1.108e-13,
+    "liquidity": 0.14,
+    "volume_24h": 8769.07,
+    "market_cap": 0.721391673870872,
+    "_parsed_volume_5m": 19.48476720977477,
+    "age_hours": 15.747340969713,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747681287,
+    "last_updated": 1747681287,
+    "processing_history": [
+      {
+        "timestamp": 1747681287,
+        "action": "register"
+      }
+    ]
+  },
+  "4PWBUuKyAKCxt7ABmR769mTqvMuQiBL33DdCKVtVPump": {
+    "address": "4PWBUuKyAKCxt7ABmR769mTqvMuQiBL33DdCKVtVPump",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 8.919e-05,
+    "liquidity": 104180.76,
+    "volume_24h": 831055.83,
+    "market_cap": 89197.0,
+    "_parsed_volume_5m": 186552.57,
+    "age_hours": 0.4007097752549913,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747681287,
+    "last_updated": 1747681287,
+    "processing_history": [
+      {
+        "timestamp": 1747681287,
+        "action": "register"
+      }
+    ]
   }
 }
