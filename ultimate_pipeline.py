@@ -1354,9 +1354,15 @@ class UltimatePipeline:
         # Verify tokens
         results = await self.security_verifier.verify_tokens(tokens)
         
-        # Process results
-        passed_tokens = results.get("passed", [])
-        rejected_tokens = results.get("rejected", [])
+        # Process results - the security verifier returns a list of safe tokens
+        # Handle both return types - either a dict with passed/rejected or a direct list of passed tokens
+        if isinstance(results, dict):
+            passed_tokens = results.get("passed", [])
+            rejected_tokens = results.get("rejected", [])
+        else:
+            # The verifier is returning just a list of safe tokens
+            passed_tokens = results
+            rejected_tokens = [t for t in tokens if t not in passed_tokens]
         
         logger.info(f"Security check results: {len(passed_tokens)} passed, {len(rejected_tokens)} rejected")
         

@@ -21656,5 +21656,26 @@
         "action": "register"
       }
     ]
+  },
+  "0x9479F1412ee4A7b053f200Cb786DBa7753C60aA8": {
+    "address": "0x9479F1412ee4A7b053f200Cb786DBa7753C60aA8",
+    "name": "Launch Coin on Pump.tires",
+    "symbol": "LAUNCH",
+    "price": 4.187e-05,
+    "liquidity": 16369.12,
+    "volume_24h": 19914.77,
+    "market_cap": 41880.0,
+    "_parsed_volume_5m": 3474.64,
+    "age_hours": 0.2489053163655599,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747686291,
+    "last_updated": 1747686291,
+    "processing_history": [
+      {
+        "timestamp": 1747686291,
+        "action": "register"
+      }
+    ]
   }
 }
