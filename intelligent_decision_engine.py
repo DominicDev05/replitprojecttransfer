@@ -23,6 +23,9 @@ from datetime import datetime, timedelta
 import pickle
 from collections import deque
 
+# Import the pattern analyzer for statistical decision making
+from token_pattern_analyzer import TokenPatternAnalyzer
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -67,15 +70,20 @@ class IntelligentDecisionEngine:
         self.model = None
         self.load_model()
         
+        # Initialize token pattern analyzer for statistical comparison
+        self.pattern_analyzer = TokenPatternAnalyzer()
+        
         # Recent feature importance (adjusted based on performance)
         self.feature_importance = {
-            "price_trend": 0.2,
+            "price_trend": 0.15,  # Reduced slightly to make room for pattern factors
             "price_volatility": 0.1,
             "social_score": 0.15,
-            "trending_score": 0.2,
+            "trending_score": 0.15,  # Reduced slightly to make room for pattern factors
             "mentions_growth": 0.1,
             "engagement_growth": 0.1,
-            "market_sentiment": 0.15
+            "market_sentiment": 0.15,
+            "pattern_match": 0.05,   # New: weight for pattern matching score
+            "similar_success": 0.05   # New: weight for similar tokens success rate
         }
         
         # Performance metrics
@@ -701,12 +709,49 @@ class IntelligentDecisionEngine:
         sentiment_data = self.analyze_market_sentiment(token, social_data)
         instagram_data = self.analyze_instagram_data(token)
         
+        # Run pattern analysis to compare with historical tokens
+        pattern_analysis = self.pattern_analyzer.analyze_token_pattern(token)
+        
+        # Check for red flags identified from historical failures
+        red_flags = pattern_analysis.get("red_flags", []) if pattern_analysis.get("success", False) else []
+        
+        # Get success blueprint
+        success_blueprint = pattern_analysis.get("success_blueprint", {}) if pattern_analysis.get("success", False) else {}
+        
+        # Calculate scores based on pattern matching
+        pattern_match_score = 0
+        similar_success_score = 0
+        
+        if pattern_analysis.get("success", False):
+            # Blueprint match percentage (0-100)
+            if "blueprint_match" in pattern_analysis and "overall_match" in pattern_analysis["blueprint_match"]:
+                pattern_match_score = pattern_analysis["blueprint_match"]["overall_match"]
+            
+            # Statistical probability of success (0-1) * 100
+            if "statistical_probability" in pattern_analysis:
+                similar_success_score = pattern_analysis["statistical_probability"] * 100
+        
+        # Log pattern analysis results
+        if pattern_analysis.get("success", False):
+            similar_tokens = pattern_analysis.get("similar_tokens", [])
+            similar_count = len(similar_tokens)
+            successful_count = len([t for t in similar_tokens if t.get("was_successful", False)])
+            
+            logger.info(f"Pattern analysis for {token.get('symbol', '')}: found {similar_count} similar tokens, {successful_count} successful")
+            logger.info(f"Pattern match score: {pattern_match_score:.1f}, Similar success score: {similar_success_score:.1f}")
+            
+            if red_flags:
+                logger.warning(f"Found {len(red_flags)} red flags for {token.get('symbol', '')}")
+                for flag in red_flags:
+                    logger.warning(f"RED FLAG - {flag.get('severity', 'MEDIUM')}: {flag.get('reason', 'Unknown issue')}")
+        
         # Combined analysis data
         analysis_data = {
             "price_data": price_data,
             "social_data": social_data,
             "sentiment_data": sentiment_data,
-            "instagram_data": instagram_data
+            "instagram_data": instagram_data,
+            "pattern_analysis": pattern_analysis
         }
         
         # Calculate decision score components
@@ -745,8 +790,25 @@ class IntelligentDecisionEngine:
                 contributors.append("positive sentiment")
             if fundamental_score >= 70:
                 contributors.append("strong fundamentals")
+            if pattern_match_score >= 70:
+                contributors.append("match to successful token patterns")
+            if similar_success_score >= 70:
+                contributors.append("similarity to historically successful tokens")
                 
             reason += ", ".join(contributors)
+            
+            # Add pattern insights if available
+            if pattern_analysis.get("success", False):
+                similar_tokens = pattern_analysis.get("similar_tokens", [])
+                successful_similar = [t for t in similar_tokens if t.get("was_successful", False)]
+                if successful_similar:
+                    # Add information about similar successful tokens
+                    top_similar = successful_similar[0]
+                    reason += f". Shares pattern with {top_similar.get('symbol', '')} ({top_similar.get('similarity', 0):.0%} similar)"
+                
+                # Add blueprint match information
+                if "blueprint_match" in pattern_analysis and pattern_analysis["blueprint_match"].get("overall_match", 0) > 60:
+                    reason += f". Strong match ({pattern_analysis['blueprint_match']['overall_match']:.0f}%) to success blueprint"
             
             # Add success probability and targets to reason
             reason += f". Estimated success probability: {success_probability:.0%}"
@@ -763,6 +825,18 @@ class IntelligentDecisionEngine:
                 weaknesses.append("negative market sentiment")
             if fundamental_score < 50:
                 weaknesses.append("poor fundamentals")
+            if pattern_match_score < 40:
+                weaknesses.append("poor match to successful token patterns")
+            if similar_success_score < 40:
+                weaknesses.append("low similarity to historically successful tokens")
+            
+            # Add red flags if present
+            if red_flags:
+                high_flags = [f.get("reason", "unknown issue") for f in red_flags if f.get("severity") == "HIGH"]
+                if high_flags:
+                    weaknesses.append(f"critical red flags: {', '.join(high_flags)}")
+                elif red_flag_penalty > 0:
+                    weaknesses.append(f"detected {len(red_flags)} pattern-based risk factors")
                 
             reason += ", ".join(weaknesses)
         
