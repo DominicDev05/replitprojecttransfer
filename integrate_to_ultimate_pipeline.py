@@ -28,7 +28,7 @@ os.makedirs("signals/early_stage", exist_ok=True)
 os.makedirs("data/token_tracking", exist_ok=True)
 
 PIPELINE_MODULE_PATH = "ultimate_pipeline.py"
-INTEGRATION_POINT = "async def _discover_tokens"
+INTEGRATION_POINT = "async def discover_tokens"
 
 class UltimatePipelineIntegration:
     """Direct integration with the ultimate pipeline."""

@@ -25,6 +25,8 @@ import queue
 import random
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Set, Optional, Tuple, Union
+from integrate_early_signals_pipeline import EarlySignalsIntegration
+
 
 # Import pipeline components
 from optimized_dex_discovery import OptimizedDexDiscovery
@@ -1057,6 +1059,17 @@ class UltimatePipeline:
         4. Search using filtered keywords
         """
         discovered_tokens = []
+
+        # Process tokens with early signals system
+        try:
+            early_results = await self.early_signals.process_discovered_tokens(tokens)
+            logger.info(f"Early signals processed {early_results.get('processed', 0)} tokens: "
+                      f"{early_results.get('early_signals', 0)} early signals, "
+                      f"{early_results.get('normal_tokens', 0)} normal tokens")
+        except Exception as e:
+            logger.error(f"Error processing early signals: {e}")
+            # Continue with normal pipeline
+
         
         try:
             logger.info("Starting the 4-step token discovery process...")
@@ -1551,6 +1564,9 @@ class UltimatePipeline:
             for token in tokens_with_signals:
                 token_address = token.get("address")
                 await self.update_token_price(token_address)
+        # Early signals integration
+        self.early_signals = EarlySignalsIntegration()
+
 
     async def self_healing_task(self):
         """Autonomous API diagnostic and self-healing task"""

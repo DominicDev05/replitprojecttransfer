@@ -26,5 +26,19 @@
     "market_cap": 185164.0,
     "volume_5m": 304.5,
     "age_hours": 24.5
+  },
+  "5bRJ6mHSTmb6XHy9m7J9DAYyAYdzjDS4Fuo22ScEpump": {
+    "token": {
+      "symbol": "TIME",
+      "name": "What if you could buy Time?",
+      "address": "5bRJ6mHSTmb6XHy9m7J9DAYyAYdzjDS4Fuo22ScEpump",
+      "market_cap": 80291.0,
+      "_parsed_volume_5m": 3144.15,
+      "age_hours": 0.5
+    },
+    "added_at": 1747658137.549159,
+    "market_cap": 80291.0,
+    "volume_5m": 3144.15,
+    "age_hours": 0.5
   }
 }
