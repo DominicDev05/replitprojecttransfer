@@ -13,20 +13,20 @@
   },
   "confidence": 80,
   "reason": "Automatically discovered TIME with strong metrics",
-  "timestamp": "2025-05-19T13:51:44.670218",
+  "timestamp": "2025-05-19T13:53:31.036030",
   "data": {
     "social_data": {
-      "twitter_mentions": 23,
-      "engagement_rate": 0.3270154509887607,
-      "sentiment_score": 67
+      "twitter_mentions": 9,
+      "engagement_rate": 0.20879714256935136,
+      "sentiment_score": 81
     },
     "security_info": {
       "is_honeypot": false,
-      "owner_percent": 16.60549945552302
+      "owner_percent": 19.55856401124288
     },
     "market_data": {
       "price_trend": "bullish",
-      "price_change_24h": 27.22903002975302
+      "price_change_24h": 25.951126346354627
     }
   }
 }

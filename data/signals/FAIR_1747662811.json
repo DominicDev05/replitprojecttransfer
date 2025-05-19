@@ -13,20 +13,20 @@
   },
   "confidence": 88,
   "reason": "Automatically discovered FAIR with strong metrics",
-  "timestamp": "2025-05-19T13:52:55.500699",
+  "timestamp": "2025-05-19T13:53:31.037585",
   "data": {
     "social_data": {
-      "twitter_mentions": 5,
-      "engagement_rate": 0.3187056967695098,
-      "sentiment_score": 70
+      "twitter_mentions": 9,
+      "engagement_rate": 0.58286993754903,
+      "sentiment_score": 66
     },
     "security_info": {
       "is_honeypot": false,
-      "owner_percent": 11.879358963641073
+      "owner_percent": 19.95821321791722
     },
     "market_data": {
       "price_trend": "very_bullish",
-      "price_change_24h": 16.78519564386797
+      "price_change_24h": 24.129491472066004
     }
   }
 }
