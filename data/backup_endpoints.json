@@ -1,0 +1,30 @@
+{
+  "birdeye": [
+    "https://api.birdeye.so",
+    "https://public-api.birdeye.so"
+  ],
+  "dexscreener": [
+    "https://api.dexscreener.com",
+    "https://api-staging.dexscreener.com"
+  ],
+  "jupiter": [
+    "https://token.jup.ag",
+    "https://price.jup.ag"
+  ],
+  "solscan": [
+    "https://api.solscan.io",
+    "https://public-api.solscan.io"
+  ],
+  "helius": [
+    "https://api.helius.xyz",
+    "https://rpc.helius.xyz"
+  ],
+  "goplus": [
+    "https://api.gopluslabs.io",
+    "https://api-security.gopluslabs.io"
+  ],
+  "tweetscout": [
+    "https://api.tweetscout.io",
+    "https://v2.api.tweetscout.io"
+  ]
+}

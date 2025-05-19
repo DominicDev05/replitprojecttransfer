@@ -1,0 +1,51 @@
+{
+  "birdeye": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.1746552
+  },
+  "dexscreener": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.1746562
+  },
+  "goplus": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.1746569
+  },
+  "jupiter": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.1746576
+  },
+  "solscan": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.174658
+  },
+  "helius": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.1746588
+  },
+  "tweetscout": {
+    "status": "unknown",
+    "last_healing": 0,
+    "healing_failures": 0,
+    "circuit_open_until": 0,
+    "last_updated": 1747614471.1746593
+  }
+}
