@@ -36,6 +36,41 @@ class TokenTracker:
         self.early_tokens = self._load_early_tokens()
         self.normal_tokens = self._load_normal_tokens()
         
+    def is_token_processed(self, token_address: str) -> bool:
+        """
+        Check if a token has already been processed.
+        
+        Args:
+            token_address: Token address to check
+            
+        Returns:
+            True if token has been processed, False otherwise
+        """
+        return token_address in self.processed_tokens
+    
+    def remove_token_from_processed(self, token_address: str) -> None:
+        """
+        Remove a token from the processed list.
+        Used for testing purposes.
+        
+        Args:
+            token_address: Token address to remove
+        """
+        if token_address in self.processed_tokens:
+            self.processed_tokens.remove(token_address)
+            logger.info(f"Removed {token_address} from processed tokens")
+            self._save_processed_tokens()
+            
+        if token_address in self.early_tokens:
+            self.early_tokens.remove(token_address)
+            logger.info(f"Removed {token_address} from early stage tokens")
+            self._save_early_tokens()
+            
+        if token_address in self.normal_tokens:
+            self.normal_tokens.remove(token_address)
+            logger.info(f"Removed {token_address} from normal tokens")
+            self._save_normal_tokens()
+        
     def _load_processed_tokens(self) -> Set[str]:
         """
         Load processed token addresses from file.
