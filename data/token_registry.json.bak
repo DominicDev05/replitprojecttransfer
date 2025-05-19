@@ -21362,5 +21362,26 @@
         "action": "register"
       }
     ]
+  },
+  "0x4086A6693EffF3E1bB69D8cA7a89819eB1f7BBbA": {
+    "address": "0x4086A6693EffF3E1bB69D8cA7a89819eB1f7BBbA",
+    "name": "Gen-Z Currency ",
+    "symbol": "Dopamine",
+    "price": 1.555e-06,
+    "liquidity": 1547.54,
+    "volume_24h": 787.99,
+    "market_cap": 1556.0,
+    "_parsed_volume_5m": 1.6085365214937688,
+    "age_hours": 18.28676823364258,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747666713,
+    "last_updated": 1747666713,
+    "processing_history": [
+      {
+        "timestamp": 1747666713,
+        "action": "register"
+      }
+    ]
   }
 }
