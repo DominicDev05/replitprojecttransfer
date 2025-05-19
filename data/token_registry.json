@@ -21194,5 +21194,47 @@
         "action": "register"
       }
     ]
+  },
+  "26c4UjhKE2yX77G28q56af45s7267SP2YCBpEzk98F1s": {
+    "address": "26c4UjhKE2yX77G28q56af45s7267SP2YCBpEzk98F1s",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 6.965e-05,
+    "liquidity": 38929.66,
+    "volume_24h": 2039.27,
+    "market_cap": 69213.0,
+    "_parsed_volume_5m": 2039.27,
+    "age_hours": 0.04500512166341146,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747656039,
+    "last_updated": 1747656039,
+    "processing_history": [
+      {
+        "timestamp": 1747656039,
+        "action": "register"
+      }
+    ]
+  },
+  "BCMCdeLFjuhqxRoTbww8nDtPwbpVPazEUo8YKbK8Pump": {
+    "address": "BCMCdeLFjuhqxRoTbww8nDtPwbpVPazEUo8YKbK8Pump",
+    "name": "Gen-Z Currency",
+    "symbol": "Dopamine",
+    "price": 6.388e-07,
+    "liquidity": 8.25,
+    "volume_24h": 1060134.81,
+    "market_cap": 6388.0,
+    "_parsed_volume_5m": 4954.829944215015,
+    "age_hours": 8.15664496500651,
+    "source": "dexscreener",
+    "high_priority": true,
+    "first_registered": 1747657374,
+    "last_updated": 1747657374,
+    "processing_history": [
+      {
+        "timestamp": 1747657374,
+        "action": "register"
+      }
+    ]
   }
 }
