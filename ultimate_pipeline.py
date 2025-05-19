@@ -1060,15 +1060,7 @@ class UltimatePipeline:
         """
         discovered_tokens = []
 
-        # Process tokens with early signals system
-        try:
-            early_results = await self.early_signals.process_discovered_tokens(tokens)
-            logger.info(f"Early signals processed {early_results.get('processed', 0)} tokens: "
-                      f"{early_results.get('early_signals', 0)} early signals, "
-                      f"{early_results.get('normal_tokens', 0)} normal tokens")
-        except Exception as e:
-            logger.error(f"Error processing early signals: {e}")
-            # Continue with normal pipeline
+        # We'll process tokens with early signals system after discovery
 
         
         try:

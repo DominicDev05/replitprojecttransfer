@@ -21236,5 +21236,26 @@
         "action": "register"
       }
     ]
+  },
+  "FGAAPfyhTANJ3n5iU37cHYUvcYQ5Qob1oFLSuQqDGxpM": {
+    "address": "FGAAPfyhTANJ3n5iU37cHYUvcYQ5Qob1oFLSuQqDGxpM",
+    "name": "Solana World's Fair",
+    "symbol": "Fair",
+    "price": 0.0001421,
+    "liquidity": 17818.55,
+    "volume_24h": 2521.6,
+    "market_cap": 824236.0,
+    "_parsed_volume_5m": 2521.6,
+    "age_hours": 0.04259306328667535,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747658354,
+    "last_updated": 1747658354,
+    "processing_history": [
+      {
+        "timestamp": 1747658354,
+        "action": "register"
+      }
+    ]
   }
 }
