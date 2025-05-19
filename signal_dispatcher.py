@@ -375,20 +375,84 @@ class SignalDispatcher:
             message += f"🕒 Created: {age_hours:.1f} hours ago\n"
             message += f"📊 5min Vol: ${round(volume_5m):,}\n\n"
             
+            # Calculate custom multipliers based on token metrics
+            # Base multipliers that will be adjusted
+            min_multiplier = 3.0
+            max_multiplier = 10.0
+            
+            # Adjust multipliers based on market cap (smaller caps have higher potential)
+            if market_cap < 100000:
+                min_multiplier += 2.0
+                max_multiplier += 10.0
+            elif market_cap < 500000:
+                min_multiplier += 1.0
+                max_multiplier += 5.0
+            
+            # Adjust based on age (newer tokens have higher potential)
+            if age_hours < 6:
+                min_multiplier += 1.5
+                max_multiplier += 5.0
+            elif age_hours < 24:
+                min_multiplier += 0.5
+                max_multiplier += 2.0
+                
+            # Adjust based on volume (higher volume suggests higher potential)
+            vol_to_cap_ratio = volume_5m / market_cap if market_cap > 0 else 0
+            if vol_to_cap_ratio > 0.05:  # 5% of market cap in 5min is very high
+                min_multiplier += 1.0
+                max_multiplier += 5.0
+            elif vol_to_cap_ratio > 0.01:  # 1% is still significant
+                min_multiplier += 0.5
+                max_multiplier += 2.0
+                
+            # Cap maximum multipliers at reasonable limits
+            min_multiplier = min(8.0, min_multiplier)
+            max_multiplier = min(30.0, max_multiplier)
+            max_multiplier = max(min_multiplier * 2, max_multiplier)  # Ensure max is at least 2x min
+            
+            # Round to 1 decimal place for display
+            min_multiplier = round(min_multiplier, 1)
+            max_multiplier = round(max_multiplier, 1)
+            
             # Market cap targets
             message += f"🎯 Market Cap Target\n"
             message += f"Entry —> {market_cap_fmt}\n"
-            message += f"Min. Target —> ${market_cap * 5.6:,.0f} (5.6x)\n"
-            message += f"Max. Target —> ${market_cap * 19.9:,.0f} (19.9x)\n\n"
+            message += f"Min. Target —> ${market_cap * min_multiplier:,.0f} ({min_multiplier}x)\n"
+            message += f"Max. Target —> ${market_cap * max_multiplier:,.0f} ({max_multiplier}x)\n\n"
             
             # Add confidence as probability analysis
             message += f"🎲 Probability Analysis:\n"
             message += f"• Bot Confidence: {confidence}%\n\n"
             
-            # Add bullish analysis
+            # Add bullish analysis with social sentiment and market trends
             message += f"🤖 Bullish Analysis:\n"
+            
+            # Include standard bullish factors
             for factor in bullish_factors:
                 message += f"{factor}\n"
+            
+            # Add social sentiment analysis based on token data
+            social_data = signal.get("data", {}).get("social_data", {})
+            twitter_mentions = social_data.get("twitter_mentions", 0)
+            engagement_rate = social_data.get("engagement_rate", 0)
+            sentiment_score = social_data.get("sentiment_score", 0)
+            
+            # Add social sentiment if we have data
+            if twitter_mentions > 10 or engagement_rate > 0.5:
+                message += f"• Gaining traction in social media\n"
+            
+            # Add market sentiment/trend indicators if available
+            market_data = signal.get("data", {}).get("market_data", {})
+            price_trend = market_data.get("price_trend", "neutral")
+            if price_trend == "bullish":
+                message += f"• Positive price action forming\n"
+            elif price_trend == "very_bullish":
+                message += f"• Strong upward price momentum\n"
+                
+            # Add general market sentiment if above average
+            if sentiment_score > 60:
+                message += f"• Overall positive market sentiment\n"
+            
             message += "\n"
             
             # Add security info if available (only for early stage tokens)
