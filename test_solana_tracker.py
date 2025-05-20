@@ -1,75 +1,101 @@
 #!/usr/bin/env python3
 """
-Test script for Solana Tracker integration with FATGIRLS token verification
+Test script for Solana Tracker API authentication
+This script will help us determine the exact authentication method needed
 """
 
-import asyncio
 import os
-import json
-from solana_tracker_client import SolanaTrackerClient
+import asyncio
+import aiohttp
+import logging
 
-async def test_fatgirls_verification():
-    """Test verification of FATGIRLS token using Solana Tracker"""
-    # Set up client
-    client = SolanaTrackerClient()
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger("test_solana_tracker")
+
+async def test_authentication_methods():
+    """Test various authentication methods for Solana Tracker API"""
+    api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
     
-    try:
-        # FATGIRLS token address from the logs
-        fatgirls_address = "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump"
-        
-        # Test both direct security verification
-        print(f"\n--- Testing security verification for FATGIRLS token ---")
-        print(f"Token address: {fatgirls_address}")
-        
-        # Verify token security
-        is_safe, details = await client.verify_token_safety(fatgirls_address)
-        
-        # Print results
-        print(f"\nVerification Results:")
-        print(f"Is token safe: {is_safe}")
-        
-        if details and "security_info" in details:
-            security_info = details.get("security_info", {})
-            risk_score = security_info.get("risk_score", "N/A")
-            print(f"Risk score: {risk_score}")
+    if not api_key:
+        logger.error("SOLANA_TRACKER_API_KEY environment variable not set")
+        return
+    
+    # Test URLs
+    base_urls = [
+        "https://data.solanatracker.io/api",
+        "https://data.solanatracker.io",
+        "https://api.solanatracker.io"
+    ]
+    
+    # Test endpoints
+    endpoints = [
+        "v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC token
+    ]
+    
+    # Test authentication methods
+    auth_methods = [
+        # Headers
+        {"method": "header", "name": "apiKey", "value": api_key},
+        {"method": "header", "name": "x-api-key", "value": api_key},
+        {"method": "header", "name": "X-API-KEY", "value": api_key},
+        {"method": "header", "name": "Authorization", "value": f"Bearer {api_key}"},
+        {"method": "header", "name": "Authorization", "value": api_key},
+        # Query params
+        {"method": "param", "name": "apiKey", "value": api_key},
+        {"method": "param", "name": "api_key", "value": api_key},
+        {"method": "param", "name": "key", "value": api_key},
+    ]
+    
+    async with aiohttp.ClientSession() as session:
+        for base_url in base_urls:
+            logger.info(f"Testing base URL: {base_url}")
             
-            # Print detailed information
-            print("\nDetailed Security Information:")
-            for key, value in security_info.items():
-                if isinstance(value, dict):
-                    print(f"{key}:")
-                    for sub_key, sub_value in value.items():
-                        print(f"  {sub_key}: {sub_value}")
-                else:
-                    print(f"{key}: {value}")
-        else:
-            print("No detailed security information available")
-            
-        # Get additional token information if available
-        print("\n--- Retrieving additional token information ---")
-        token_data = await client.get_token_data(fatgirls_address)
-        
-        if token_data:
-            print("\nToken Data:")
-            print(json.dumps(token_data, indent=2))
-        else:
-            print("Failed to retrieve token data")
-        
-        # Get token holders
-        print("\n--- Retrieving token holders ---")
-        holders = await client.get_token_holders(fatgirls_address)
-        
-        if holders:
-            print(f"\nTop 5 holders:")
-            for i, holder in enumerate(holders[:5]):
-                print(f"{i+1}. Address: {holder.get('address', 'N/A')}, Percentage: {holder.get('percentage', 'N/A')}%")
-        else:
-            print("Failed to retrieve token holders")
-            
-    finally:
-        # Close session
-        await client.close()
-        print("\nClient session closed")
+            for endpoint in endpoints:
+                logger.info(f"Testing endpoint: {endpoint}")
+                
+                for auth in auth_methods:
+                    auth_type = auth["method"]
+                    auth_name = auth["name"]
+                    auth_value = auth["value"]
+                    
+                    url = f"{base_url}/{endpoint}"
+                    
+                    try:
+                        if auth_type == "header":
+                            headers = {auth_name: auth_value}
+                            logger.info(f"Trying with header: {auth_name}")
+                            async with session.get(url, headers=headers, timeout=10) as response:
+                                status = response.status
+                                content = await response.text()
+                                logger.info(f"Status: {status}, Response: {content[:100]}")
+                                
+                                if status == 200:
+                                    logger.info("SUCCESS! Found working authentication method:")
+                                    logger.info(f"Base URL: {base_url}")
+                                    logger.info(f"Header: {auth_name}: {auth_value}")
+                                    return
+                        else:  # param
+                            params = {auth_name: auth_value}
+                            logger.info(f"Trying with query param: {auth_name}")
+                            async with session.get(url, params=params, timeout=10) as response:
+                                status = response.status
+                                content = await response.text()
+                                logger.info(f"Status: {status}, Response: {content[:100]}")
+                                
+                                if status == 200:
+                                    logger.info("SUCCESS! Found working authentication method:")
+                                    logger.info(f"Base URL: {base_url}")
+                                    logger.info(f"Query param: {auth_name}={auth_value}")
+                                    return
+                    except Exception as e:
+                        logger.error(f"Error testing {auth_type} {auth_name}: {e}")
+
+async def main():
+    """Run all tests"""
+    logger.info("Starting Solana Tracker API authentication tests")
+    await test_authentication_methods()
+    logger.info("Tests completed")
 
 if __name__ == "__main__":
-    asyncio.run(test_fatgirls_verification())
+    asyncio.run(main())

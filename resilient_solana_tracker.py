@@ -40,9 +40,10 @@ class ResilientSolanaTrackerClient:
         self.session = None
         self.working_header_format = None
         
-        # According to Solana Tracker API docs, x-api-key is the correct header
+        # According to Solana Tracker API testing, apiKey is the correct header
         # Put the documented format first, then try variations as fallback
         self.header_formats = [
+            {"apiKey": self.api_key},  # This is the one that the API expects based on our testing
             {"x-api-key": self.api_key},
             {"X-API-KEY": self.api_key},
             {"ApiKey": self.api_key},
