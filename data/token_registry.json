@@ -21677,5 +21677,89 @@
         "action": "register"
       }
     ]
+  },
+  "0xF0Be3321813383F3F7D385257d5863Bf6eD6AD42": {
+    "address": "0xF0Be3321813383F3F7D385257d5863Bf6eD6AD42",
+    "name": "Launch Coin on Pump.tires",
+    "symbol": "LAUNCH",
+    "price": 0.001135,
+    "liquidity": 103372.63,
+    "volume_24h": 284347.74,
+    "market_cap": 216648.0,
+    "_parsed_volume_5m": 45265.55,
+    "age_hours": 0.6171668013509115,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747691529,
+    "last_updated": 1747691529,
+    "processing_history": [
+      {
+        "timestamp": 1747691529,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747691529,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: Unknown reason"
+      }
+    ],
+    "security_verification_result": "rejected: Unknown reason"
+  },
+  "J8wbDmjJ9sJNptG6sv4TanUtwKTZJBY2joQvsf6pump": {
+    "address": "J8wbDmjJ9sJNptG6sv4TanUtwKTZJBY2joQvsf6pump",
+    "name": "Peanut Butter Jelly Time",
+    "symbol": "PBJT",
+    "price": 0.001362,
+    "liquidity": 138618.56,
+    "volume_24h": 3961886.73,
+    "market_cap": 1362721.0,
+    "_parsed_volume_5m": 246702.85,
+    "age_hours": 1.9375995713975696,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747702524,
+    "last_updated": 1747702524,
+    "processing_history": [
+      {
+        "timestamp": 1747702524,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747702524,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: Unknown reason"
+      }
+    ],
+    "security_verification_result": "rejected: Unknown reason"
+  },
+  "2QSMgicMR52t27xM6PYgSiuJhuB6PRTvGJu5FuTBpump": {
+    "address": "2QSMgicMR52t27xM6PYgSiuJhuB6PRTvGJu5FuTBpump",
+    "name": "Launch On Discord",
+    "symbol": "LAUNCHCORD",
+    "price": 6.711e-05,
+    "liquidity": 29006.04,
+    "volume_24h": 512219.6,
+    "market_cap": 67119.0,
+    "_parsed_volume_5m": 3774.49,
+    "age_hours": 1.1024631608072917,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747702524,
+    "last_updated": 1747702524,
+    "processing_history": [
+      {
+        "timestamp": 1747702524,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747702524,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: Unknown reason"
+      }
+    ],
+    "security_verification_result": "rejected: Unknown reason"
   }
 }
