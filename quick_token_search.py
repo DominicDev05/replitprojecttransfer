@@ -69,21 +69,66 @@ async def search_token(keyword):
                             # This is an exact match
                             token = create_token_data(pair, keyword)
                             
-                            # Check token age - reject tokens older than 72 hours
+                            # Apply all filtering criteria
                             hours_old = round((time.time() - token.get("created_at", 0)) / 3600, 1)
+                            market_cap = token.get("market_cap", 0)
+                            volume_5m = token.get("volume_5m", 0)
+                            
+                            # Check token age - reject tokens older than 72 hours
                             if hours_old > 72:
                                 logger.warning(f"⚠️ Token {token['symbol']} is too old ({hours_old:.1f} hours) - rejecting")
                                 continue
+                            
+                            # Check market cap - minimum $50K, maximum $10M
+                            if market_cap < 50000:
+                                logger.warning(f"⚠️ Token {token['symbol']} market cap too low (${market_cap:,.0f}) - rejecting")
+                                continue
+                            
+                            if market_cap > 10000000:
+                                logger.warning(f"⚠️ Token {token['symbol']} market cap too high (${market_cap:,.0f}) - rejecting")
+                                continue
+                            
+                            # Check 5min volume - minimum $2000
+                            if volume_5m < 2000:
+                                logger.warning(f"⚠️ Token {token['symbol']} 5min volume too low (${volume_5m:,.0f}) - rejecting")
+                                continue
                                 
-                            logger.info(f"✅ Found exact match: {token['symbol']} ({token['name']}) - {hours_old:.1f} hours old")
+                            logger.info(f"✅ Found exact match: {token['symbol']} ({token['name']}) - {hours_old:.1f} hours old, MC: ${market_cap:,.0f}, Vol: ${volume_5m:,.0f}")
                             return token
                     
-                    # If no exact match, take the first result
-                    if search_pairs:
-                        token = create_token_data(search_pairs[0], keyword)
-                        logger.info(f"✅ Found token: {token['symbol']} ({token['name']})")
+                    # If no exact match, try to find any token that meets our criteria
+                    for pair in search_pairs:
+                        token = create_token_data(pair, keyword)
+                        
+                        # Apply all filtering criteria
+                        hours_old = round((time.time() - token.get("created_at", 0)) / 3600, 1)
+                        market_cap = token.get("market_cap", 0)
+                        volume_5m = token.get("volume_5m", 0)
+                        
+                        # Check token age - reject tokens older than 72 hours
+                        if hours_old > 72:
+                            logger.warning(f"⚠️ Token {token['symbol']} is too old ({hours_old:.1f} hours) - skipping")
+                            continue
+                        
+                        # Check market cap - minimum $50K, maximum $10M
+                        if market_cap < 50000:
+                            logger.warning(f"⚠️ Token {token['symbol']} market cap too low (${market_cap:,.0f}) - skipping")
+                            continue
+                        
+                        if market_cap > 10000000:
+                            logger.warning(f"⚠️ Token {token['symbol']} market cap too high (${market_cap:,.0f}) - skipping")
+                            continue
+                        
+                        # Check 5min volume - minimum $2000
+                        if volume_5m < 2000:
+                            logger.warning(f"⚠️ Token {token['symbol']} 5min volume too low (${volume_5m:,.0f}) - skipping")
+                            continue
+                        
+                        logger.info(f"✅ Found token: {token['symbol']} ({token['name']}) - {hours_old:.1f} hours old, MC: ${market_cap:,.0f}, Vol: ${volume_5m:,.0f}")
                         return token
                     
+                    # If we get here, no tokens met our criteria
+                    logger.warning(f"⚠️ No tokens matching our criteria found for '{keyword}'")
                     return None
                 else:
                     logger.error(f"API returned status {response.status}")
