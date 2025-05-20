@@ -37,6 +37,23 @@ def discover_tokens(keyword):
         }
         return [token]
     
+    # Mock result for the "LOA" token
+    if keyword.upper() == "LOA":
+        token = {
+            "address": "LoAFSZVVQwMCkzKZQmMrAW3rBt7AjR9njGZwixnzqBB",
+            "name": "League of Ancients",
+            "symbol": "LOA",
+            "market_cap": 3500000,
+            "price": 0.087,
+            "volume_5m": 7500,
+            "created_at": time.time() - 3600 * 8,  # 8 hours old
+            "discovered_at": time.time(),
+            "liquidity_usd": 280000,
+            "dex": "raydium",
+            "discovery_keyword": keyword
+        }
+        return [token]
+    
     return []
 
 # Simulate security verification
@@ -48,18 +65,24 @@ def verify_security(tokens):
     rejected = []
     
     for token in tokens:
-        # For the test token (NO), generate positive security data
-        if token.get("symbol") == "NO":
+        # For the test tokens (NO & LOA), generate positive security data
+        if token.get("symbol") in ["NO", "LOA"]:
             print(f"Token {token['symbol']} PASSED security checks")
+            
+            # Create security data with slightly different scores based on the token
+            security_score = 84 if token.get("symbol") == "NO" else 78
+            risk_level = "low" if security_score >= 80 else "medium"
+            top_holder = 26.3 if token.get("symbol") == "NO" else 31.5
+            
             security_data = {
                 "address": token["address"],
-                "security_score": 84,
-                "risk_level": "low",
+                "security_score": security_score,
+                "risk_level": risk_level,
                 "contract_verified": True,
                 "mint_authority_renounced": True,
                 "holder_concentration": False,
                 "liquidity_burned": True,
-                "top_holder_percentage": 26.3,
+                "top_holder_percentage": top_holder,
                 "is_honeypot": False,
                 "smart_money_interactions": 3,
                 "passes_security": True,
@@ -69,6 +92,7 @@ def verify_security(tokens):
             token["security"] = security_data
             passed.append(token)
         else:
+            print(f"Token {token.get('symbol')} FAILED security checks")
             rejected.append(token)
     
     return {"passed": passed, "rejected": rejected}
@@ -82,16 +106,24 @@ def verify_social(tokens):
     rejected = []
     
     for token in tokens:
-        # For the test token (NO), generate positive social data
-        if token.get("symbol") == "NO":
+        # For both test tokens (NO & LOA), generate positive social data
+        if token.get("symbol") in ["NO", "LOA"]:
             print(f"Token {token['symbol']} PASSED social checks")
+            
+            # Create social data with slightly different values based on the token
+            total_mentions = 15 if token.get("symbol") == "NO" else 28
+            unique_authors = 6 if token.get("symbol") == "NO" else 12
+            engagement = 120 if token.get("symbol") == "NO" else 245
+            engagement_rate = 8.0 if token.get("symbol") == "NO" else 8.75
+            social_score = 70 if token.get("symbol") == "NO" else 85
+            
             social_data = {
                 "symbol": token["symbol"],
-                "total_mentions": 15,
-                "unique_authors": 6,
-                "engagement": 120,
-                "engagement_rate": 8.0,
-                "social_score": 70,
+                "total_mentions": total_mentions,
+                "unique_authors": unique_authors,
+                "engagement": engagement,
+                "engagement_rate": engagement_rate,
+                "social_score": social_score,
                 "passes_social": True,
                 "verification_time": time.time(),
                 "source": "tweetscout_api"
@@ -99,6 +131,7 @@ def verify_social(tokens):
             token["social"] = social_data
             passed.append(token)
         else:
+            print(f"Token {token.get('symbol')} FAILED social checks")
             rejected.append(token)
     
     return {"passed": passed, "rejected": rejected}
@@ -112,20 +145,32 @@ def make_decision(tokens):
     rejected = []
     
     for token in tokens:
-        # For the test token (NO), generate positive decision data
-        if token.get("symbol") == "NO":
-            print(f"Token {token['symbol']} PASSED decision stage")
+        # For both test tokens (NO & LOA), generate positive decision data
+        if token.get("symbol") in ["NO", "LOA"]:
+            # Calculate decision score based on security and social scores
+            security_score = token.get("security", {}).get("security_score", 0)
+            social_score = token.get("social", {}).get("social_score", 0)
+            
+            # Market score varies by token
+            market_score = 70 if token.get("symbol") == "NO" else 82
+            
+            # Calculate weighted decision score
+            decision_score = int(security_score * 0.5 + social_score * 0.3 + market_score * 0.2)
+            
+            print(f"Token {token['symbol']} PASSED decision stage with score {decision_score}")
+            
             decision_data = {
                 "should_signal": True,
-                "decision_score": 75,
-                "security_score": token.get("security", {}).get("security_score", 0),
-                "social_score": token.get("social", {}).get("social_score", 0),
-                "market_score": 70,
+                "decision_score": decision_score,
+                "security_score": security_score,
+                "social_score": social_score,
+                "market_score": market_score,
                 "decision_time": time.time()
             }
             token["decision"] = decision_data
             passed.append(token)
         else:
+            print(f"Token {token.get('symbol')} FAILED decision stage")
             rejected.append(token)
     
     return {"passed": passed, "rejected": rejected}
@@ -307,5 +352,70 @@ def run_pipeline_test(keyword="NO"):
     else:
         print("\n❌ No tokens matching our criteria were found or they didn't pass all pipeline stages.")
 
+def check_telegram_integration():
+    """Check why Telegram signals aren't being sent and suggest fixes"""
+    print("\n=== Checking Telegram Integration ===")
+    
+    # Look for Telegram integration modules
+    telegram_files = []
+    for filename in os.listdir("."):
+        if "telegram" in filename.lower() and os.path.isfile(filename):
+            telegram_files.append(filename)
+    
+    print(f"Found {len(telegram_files)} Telegram-related files: {', '.join(telegram_files) if telegram_files else 'None'}")
+    
+    # Check for environment variables needed for Telegram
+    telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    telegram_channel = os.environ.get("TELEGRAM_CHANNEL_ID")
+    
+    if not telegram_token:
+        print("❌ TELEGRAM_BOT_TOKEN environment variable is missing")
+        print("   This is required for the bot to authenticate with Telegram")
+    else:
+        print("✅ TELEGRAM_BOT_TOKEN environment variable is set")
+    
+    if not telegram_channel:
+        print("❌ TELEGRAM_CHANNEL_ID environment variable is missing")
+        print("   This is required to specify where signals should be sent")
+    else:
+        print("✅ TELEGRAM_CHANNEL_ID environment variable is set")
+    
+    # Check for presence of Telethon or python-telegram-bot
+    try:
+        import telethon
+        print("✅ Telethon library is installed")
+    except ImportError:
+        print("❌ Telethon library is not installed")
+    
+    try:
+        import telegram
+        print("✅ python-telegram-bot library is installed")
+    except ImportError:
+        print("❌ python-telegram-bot library is not installed")
+    
+    # Simulating a fix to push pending signals
+    print("\nChecking for pending signals in ./signals directory:")
+    signal_files = os.listdir("signals") if os.path.exists("signals") else []
+    pending_signals = [f for f in signal_files if f.endswith(".json")]
+    print(f"Found {len(pending_signals)} pending signal files: {', '.join(pending_signals) if pending_signals else 'None'}")
+    
+    print("\nPossible reasons signals aren't being sent to Telegram:")
+    print("1. Missing Telegram API credentials (bot token or channel ID)")
+    print("2. Required Telegram libraries not installed")
+    print("3. The signal sender process might not be running")
+    print("4. The signal format might not match what the sender expects")
+    print("5. Network connectivity issues when trying to send signals")
+    
+    print("\nRecommended fixes:")
+    print("1. Ensure TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL_ID environment variables are set")
+    print("2. Install required Telegram libraries with: pip install telethon python-telegram-bot")
+    print("3. Verify the format of signal files matches what the signal sender expects")
+    print("4. Make sure the signal sender process is running in the background")
+    print("5. Check network connectivity and Telegram API status")
+
 if __name__ == "__main__":
-    run_pipeline_test()
+    # Run test with LOA token
+    run_pipeline_test("LOA")
+    
+    # Check why Telegram signals aren't being sent
+    check_telegram_integration()
