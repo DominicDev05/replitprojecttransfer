@@ -21761,5 +21761,96 @@
       }
     ],
     "security_verification_result": "rejected: Unknown reason"
+  },
+  "Avax7z4Cd46sqdEV1WhePkj2P6LCs8wcmmdXPxChpump": {
+    "address": "Avax7z4Cd46sqdEV1WhePkj2P6LCs8wcmmdXPxChpump",
+    "name": "Solana Trench Rooms",
+    "symbol": "STR",
+    "price": 0.0009871,
+    "liquidity": 136702.02,
+    "volume_24h": 15979636.26,
+    "market_cap": 987140.0,
+    "_parsed_volume_5m": 20020.35,
+    "age_hours": 7.563339212443034,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747770596,
+    "last_updated": 1747770596,
+    "processing_history": [
+      {
+        "timestamp": 1747770596,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747770596,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747770596,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "7AXZ1CmqYjfrKjFrR1Kk96rTfjd2U85o2YGGeoBUpump": {
+    "address": "7AXZ1CmqYjfrKjFrR1Kk96rTfjd2U85o2YGGeoBUpump",
+    "name": "solana brainrot",
+    "symbol": "solrot",
+    "price": 0.0001197,
+    "liquidity": 38242.57,
+    "volume_24h": 357132.71,
+    "market_cap": 119785.0,
+    "_parsed_volume_5m": 66748.55,
+    "age_hours": 0.4541725513373481,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747770596,
+    "last_updated": 1747770596,
+    "processing_history": [
+      {
+        "timestamp": 1747770596,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747770596,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: Unknown reason"
+      }
+    ],
+    "security_verification_result": "rejected: Unknown reason"
+  },
+  "45zyjKJ7Aqu8iofWEm5GuSAkY7eJ3sLMAbPeY96Apump": {
+    "address": "45zyjKJ7Aqu8iofWEm5GuSAkY7eJ3sLMAbPeY96Apump",
+    "name": "Hyperstition",
+    "symbol": "NEWS",
+    "price": 0.0007938,
+    "liquidity": 106420.78,
+    "volume_24h": 5273581.46,
+    "market_cap": 793852.0,
+    "_parsed_volume_5m": 88319.06,
+    "age_hours": 2.1551031424967446,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747770596,
+    "last_updated": 1747770597,
+    "processing_history": [
+      {
+        "timestamp": 1747770596,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747770597,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: Unknown reason"
+      }
+    ],
+    "security_verification_result": "rejected: Unknown reason"
   }
 }
