@@ -1,0 +1,54 @@
+{
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/7nhu75hg3qymsnqj9fujjhh3lh46kauxaea3wyb8wqqw",
+  "pairAddress": "7nhu75HG3qymSnqj9FuJjhh3Lh46kAUxaeA3wyb8wqqW",
+  "baseToken": {
+    "address": "fdgr4odmimrZf3C5y7nAoZQdeYPCozXN74ppQTUpump",
+    "name": "Hyperstition",
+    "symbol": "NEWS"
+  },
+  "quoteToken": {
+    "address": "So11111111111111111111111111111111111111112",
+    "name": "Wrapped SOL",
+    "symbol": "SOL"
+  },
+  "priceNative": "0.00000004290",
+  "priceUsd": "0.000007196",
+  "txns": {
+    "m5": {
+      "buys": 0,
+      "sells": 0
+    },
+    "h1": {
+      "buys": 0,
+      "sells": 0
+    },
+    "h6": {
+      "buys": 33,
+      "sells": 17
+    },
+    "h24": {
+      "buys": 33,
+      "sells": 17
+    }
+  },
+  "volume": {
+    "h24": 573.87,
+    "h6": 573.87,
+    "h1": 0,
+    "m5": 0
+  },
+  "priceChange": {
+    "h6": -50.03,
+    "h24": -50.03
+  },
+  "liquidity": {
+    "usd": 0.02,
+    "base": 1003.315,
+    "quote": 0.0001231
+  },
+  "fdv": 7196,
+  "marketCap": 7196,
+  "pairCreatedAt": 1747763051000
+}
