@@ -11,10 +11,10 @@ import json
 import time
 import logging
 import asyncio
+import aiohttp
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 from flask import Flask, render_template, jsonify, request, redirect, url_for
-from datetime import datetime
 
 # Import our custom components
 from solana_token_security import TokenSecurityVerifier
@@ -186,43 +186,38 @@ async def discover_tokens():
             # Update timestamp
             system_status["last_discovery_run"] = time.time()
             
-            # Simulate token discovery (in a real implementation, this would
-            # query various APIs to find matching tokens)
-            # For this example, we'll just create a dummy token
-            token_address = f"DUMMY_{int(time.time())}"
-            token_data = {
-                "address": token_address,
-                "name": f"Token {keyword}",
-                "symbol": keyword[:4].upper(),
-                "market_cap": 100000,
-                "volume_5m": 500,
-                "price": 0.001,
-                "discovered_at": time.time(),
-                "discovery_keyword": keyword
-            }
+            # Search for real tokens using keyword
+            found_tokens = await search_real_tokens(keyword)
             
-            # Verify token safety
-            is_safe, security_details = await security_verifier.verify_token_safety(
-                token_address,
-                max_risk_score=config["max_risk_score"],
-                require_verification=config["require_verified"]
-            )
-            
-            # Only process safe tokens
-            if is_safe:
-                token_data["security"] = security_details
-                token_data["safety_summary"] = security_verifier.get_safety_summary(
-                    token_address, security_details
+            for token_address, token_data in found_tokens.items():
+                # Check if we already have this token
+                if token_address in discovered_tokens:
+                    logger.info(f"Token already discovered: {token_data['name']} ({token_address})")
+                    continue
+                
+                # Verify token safety
+                is_safe, security_details = await security_verifier.verify_token_safety(
+                    token_address,
+                    max_risk_score=config["max_risk_score"],
+                    require_verification=config["require_verified"]
                 )
                 
-                # Store the token
-                discovered_tokens[token_address] = token_data
-                system_status["tokens_discovered"] += 1
-                logger.info(f"Discovered new token: {token_data['name']} ({token_address})")
-            else:
-                logger.info(f"Rejected unsafe token: {token_address}")
-            
-            system_status["security_checks"] += 1
+                # Only process safe tokens
+                if is_safe:
+                    token_data["security"] = security_details
+                    token_data["safety_summary"] = security_verifier.get_safety_summary(
+                        token_address, security_details
+                    )
+                    token_data["is_safe"] = True
+                    
+                    # Store the token
+                    discovered_tokens[token_address] = token_data
+                    system_status["tokens_discovered"] += 1
+                    logger.info(f"Discovered new token: {token_data['name']} ({token_address})")
+                else:
+                    logger.info(f"Rejected unsafe token: {token_address}")
+                
+                system_status["security_checks"] += 1
             
             # Update trending tokens periodically
             current_time = time.time()
@@ -238,6 +233,160 @@ async def discover_tokens():
             logger.error(f"Error in token discovery: {e}")
             await asyncio.sleep(10)  # Wait a bit longer on error
 
+async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Search for real tokens on Solana using the given keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    logger.info(f"Searching for real tokens with keyword: {keyword}")
+    
+    try:
+        # Try to fetch tokens from Jupiter API
+        jupiter_tokens = await fetch_jupiter_tokens(keyword)
+        tokens.update(jupiter_tokens)
+        logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
+    except Exception as e:
+        logger.error(f"Error fetching tokens from Jupiter: {e}")
+    
+    try:
+        # Try to fetch tokens from DexScreener
+        dexscreener_tokens = await fetch_dexscreener_tokens(keyword)
+        tokens.update(dexscreener_tokens)
+        logger.info(f"Found {len(dexscreener_tokens)} tokens from DexScreener")
+    except Exception as e:
+        logger.error(f"Error fetching tokens from DexScreener: {e}")
+    
+    # Filter tokens based on our criteria
+    filtered_tokens = {}
+    for address, token in tokens.items():
+        # Apply our filtering criteria
+        market_cap = token.get("market_cap", 0)
+        volume_5m = token.get("volume_5m", 0)
+        
+        if (market_cap >= config["min_market_cap"] and 
+            market_cap <= config["max_market_cap"] and
+            volume_5m >= config["min_5min_volume"]):
+            filtered_tokens[address] = token
+    
+    logger.info(f"Filtered from {len(tokens)} to {len(filtered_tokens)} tokens matching criteria")
+    return filtered_tokens
+
+async def fetch_jupiter_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Fetch tokens from Jupiter API matching the keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    
+    try:
+        # Use aiohttp to fetch data
+        async with aiohttp.ClientSession() as session:
+            # Get all tokens from Jupiter
+            async with session.get("https://token.jup.ag/all") as response:
+                if response.status == 200:
+                    all_tokens = await response.json()
+                    
+                    # Filter by keyword
+                    for token in all_tokens:
+                        name = token.get("name", "").lower()
+                        symbol = token.get("symbol", "").lower()
+                        tags = token.get("tags", [])
+                        
+                        # Check if keyword matches
+                        if (keyword.lower() in name or 
+                            keyword.lower() in symbol or 
+                            any(keyword.lower() in tag.lower() for tag in tags)):
+                            
+                            # Get token details
+                            address = token.get("address", "")
+                            
+                            # Get approximate market cap and volume
+                            market_cap = token.get("market_cap", 0) or 0  # Default to 0 if None
+                            price = token.get("price", 0) or 0  # Default to 0 if None
+                            
+                            # Add to tokens
+                            tokens[address] = {
+                                "address": address,
+                                "name": token.get("name", "Unknown"),
+                                "symbol": token.get("symbol", "???"),
+                                "market_cap": market_cap,
+                                "price": price,
+                                "volume_5m": 0,  # Jupiter doesn't provide 5-min volume
+                                "discovered_at": time.time(),
+                                "discovery_keyword": keyword
+                            }
+        
+        return tokens
+    except Exception as e:
+        logger.error(f"Error in Jupiter token fetch: {e}")
+        return {}
+
+async def fetch_dexscreener_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Fetch tokens from DexScreener API matching the keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    
+    try:
+        # Use aiohttp to fetch data
+        async with aiohttp.ClientSession() as session:
+            # Search for tokens by keyword
+            url = f"https://api.dexscreener.com/latest/dex/search?q={keyword}&chain=solana"
+            async with session.get(url) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    pairs = data.get("pairs", [])
+                    
+                    for pair in pairs:
+                        # Get token details
+                        address = pair.get("baseToken", {}).get("address", "")
+                        name = pair.get("baseToken", {}).get("name", "")
+                        symbol = pair.get("baseToken", {}).get("symbol", "")
+                        
+                        # Calculate approximate market cap
+                        market_cap = pair.get("fdv", 0)  # Fully diluted valuation
+                        
+                        # Get price and volume
+                        price = float(pair.get("priceUsd", 0) or 0)
+                        volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
+                        
+                        # Estimate 5-minute volume from 24-hour volume
+                        volume_5m = volume_24h / 288  # 24 hours = 288 5-minute periods
+                        
+                        # Add to tokens
+                        tokens[address] = {
+                            "address": address,
+                            "name": name,
+                            "symbol": symbol,
+                            "market_cap": market_cap,
+                            "price": price,
+                            "volume_5m": volume_5m,
+                            "discovered_at": time.time(),
+                            "discovery_keyword": keyword
+                        }
+        
+        return tokens
+    except Exception as e:
+        logger.error(f"Error in DexScreener token fetch: {e}")
+        return {}
+
 async def update_trending_tokens():
     """Update trending tokens and generate keywords"""
     global trending_tokens
@@ -245,17 +394,52 @@ async def update_trending_tokens():
     logger.info("Updating trending tokens and keywords")
     
     try:
-        # In a real implementation, this would fetch trending tokens from
-        # various APIs. For this example, we'll use dummy data
-        trending_tokens = [
-            {"name": "Solana Floor", "symbol": "FLOOR", "market_cap": 5000000},
-            {"name": "Bonk", "symbol": "BONK", "market_cap": 12000000},
-            {"name": "Dogwifhat", "symbol": "WIF", "market_cap": 8000000},
-            {"name": "Wen Token", "symbol": "WEN", "market_cap": 3000000},
-            {"name": "Silly Dragon", "symbol": "SILLY", "market_cap": 1500000},
-            {"name": "Meme Kombat", "symbol": "MK", "market_cap": 6000000},
-            {"name": "Toshi", "symbol": "TOSHI", "market_cap": 2500000}
-        ]
+        # Fetch real trending tokens from various APIs
+        # Try to get trending tokens from Jupiter
+        fetched_tokens = []
+        
+        try:
+            async with aiohttp.ClientSession() as session:
+                # Try Jupiter first
+                async with session.get("https://token.jup.ag/trending") as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        for token in data:
+                            fetched_tokens.append({
+                                "name": token.get("name", "Unknown"),
+                                "symbol": token.get("symbol", "???"),
+                                "market_cap": token.get("market_cap", 0) or 0
+                            })
+                    else:
+                        # Fallback to getting top volume tokens from DexScreener
+                        url = "https://api.dexscreener.com/latest/dex/tokens?chain=solana&sort=volume&limit=20"
+                        async with session.get(url) as response:
+                            if response.status == 200:
+                                data = await response.json()
+                                tokens = data.get("tokens", [])
+                                for token in tokens:
+                                    fetched_tokens.append({
+                                        "name": token.get("name", "Unknown"),
+                                        "symbol": token.get("symbol", "???"),
+                                        "market_cap": token.get("fdv", 0) or 0
+                                    })
+        except Exception as e:
+            logger.error(f"Error fetching trending tokens: {e}")
+            
+        # If we couldn't fetch any tokens, use the default list
+        if not fetched_tokens:
+            fetched_tokens = [
+                {"name": "Solana Floor", "symbol": "FLOOR", "market_cap": 5000000},
+                {"name": "Bonk", "symbol": "BONK", "market_cap": 12000000},
+                {"name": "Dogwifhat", "symbol": "WIF", "market_cap": 8000000},
+                {"name": "Wen Token", "symbol": "WEN", "market_cap": 3000000},
+                {"name": "Silly Dragon", "symbol": "SILLY", "market_cap": 1500000},
+                {"name": "Meme Kombat", "symbol": "MK", "market_cap": 6000000},
+                {"name": "Toshi", "symbol": "TOSHI", "market_cap": 2500000}
+            ]
+        
+        # Update trending tokens
+        trending_tokens = fetched_tokens
         
         # Generate keywords from trending tokens
         added_count = await keyword_generator.update_keywords_from_trending(trending_tokens)
