@@ -32,7 +32,7 @@ class ResilientSolanaTrackerClient:
         """Initialize the client with robust error handling"""
         self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
         # Updated base URL based on API provider's documentation
-        self.base_url = "https://data.solanatracker.io"
+        self.base_url = "https://data.solanatracker.io/api"
         self.cache_file = cache_file
         self.cache = {}
         self.last_requests = {}
@@ -254,11 +254,52 @@ class ResilientSolanaTrackerClient:
             except Exception as e:
                 logger.warning(f"Exception with alternate base URL {alt_base_url} for {endpoint}: {e}")
                 
-        # Try all header formats
-        for header_format in self.header_formats:
+        # Based on Solana Tracker API documentation, use the x-api-key header for authentication
+        # This is the official, documented way to authenticate with their API
+        try:
+            headers = {"x-api-key": self.api_key}
+            logger.info(f"Making authenticated request to {url} using x-api-key header (as per API documentation)")
+            async with self.session.request(method, url, headers=headers, params=params, timeout=15) as response:
+                if response.status == 200:
+                    logger.info(f"Success with x-api-key header for {endpoint}")
+                    result = await response.json()
+                    if method == "GET":
+                        self._add_to_cache(cache_key, result)
+                    
+                    # Remember this format works
+                    self.working_header_format = headers
+                    self._save_cache()
+                    
+                    return result
+                elif response.status == 401 or response.status == 403:
+                    # Authentication failure
+                    response_text = await response.text()
+                    logger.warning(f"Authentication failed for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
+                    # Continue to try alternate approaches
+                elif response.status == 502 and retry_count < 3:
+                    # Retry with exponential backoff on 502 (server error)
+                    retry_delay = 2 ** retry_count
+                    logger.warning(f"Got 502 for {endpoint}, retrying in {retry_delay}s")
+                    await asyncio.sleep(retry_delay)
+                    return await self._make_request(endpoint, params, method, False, retry_count + 1)
+                elif response.status == 429:
+                    # Rate limited, back off and retry
+                    logger.warning(f"Rate limited on {endpoint}, backing off")
+                    await asyncio.sleep(10 + random.random() * 5)
+                    return await self._make_request(endpoint, params, method, False, retry_count + 1)
+                else:
+                    response_text = await response.text()
+                    logger.warning(f"Failed with x-api-key header for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
+        except asyncio.TimeoutError:
+            logger.warning(f"Timeout with x-api-key header for {endpoint}")
+        except Exception as e:
+            logger.error(f"Error with x-api-key header for {endpoint}: {e}")
+            
+        # Try alternate header formats as fallback
+        for header_format in self.header_formats[1:]:  # Skip the first one as we already tried it
             format_name = list(header_format.keys())[0]
             try:
-                logger.info(f"Trying {endpoint} with {format_name} header...")
+                logger.info(f"Trying fallback: {endpoint} with {format_name} header...")
                 async with self.session.request(method, url, headers=header_format, params=params, timeout=15) as response:
                     if response.status == 200:
                         logger.info(f"Success with {format_name} header for {endpoint}")
@@ -271,24 +312,11 @@ class ResilientSolanaTrackerClient:
                         self._save_cache()
                         
                         return result
-                    elif response.status == 502 and retry_count < 3:
-                        # Retry with exponential backoff on 502 (server error)
-                        retry_delay = 2 ** retry_count
-                        logger.warning(f"Got 502 for {endpoint}, retrying in {retry_delay}s")
-                        await asyncio.sleep(retry_delay)
-                        return await self._make_request(endpoint, params, method, False, retry_count + 1)
-                    elif response.status == 429:
-                        # Rate limited, back off and retry
-                        logger.warning(f"Rate limited on {endpoint}, backing off")
-                        await asyncio.sleep(10 + random.random() * 5)
-                        return await self._make_request(endpoint, params, method, False, retry_count + 1)
                     else:
                         response_text = await response.text()
                         logger.warning(f"Failed with {format_name} for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
-            except asyncio.TimeoutError:
-                logger.warning(f"Timeout with {format_name} header for {endpoint}")
             except Exception as e:
-                logger.error(f"Error with {format_name} header for {endpoint}: {e}")
+                logger.warning(f"Exception with {format_name} header for {endpoint}: {e}")
         
         # All attempts failed, try to return cached data even if expired for GET requests
         if method == "GET" and cache_key in self.cache:
