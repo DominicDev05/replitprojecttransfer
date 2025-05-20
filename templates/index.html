@@ -123,31 +123,31 @@
 
                 <h4>Recently Discovered Tokens</h4>
                 <div class="row">
-                    {% for token in discovered_tokens.values() %}
+                    {% for token in discovered_tokens %}
                     <div class="col-md-6">
-                        <div class="card token-card {% if token.get('is_safe', True) %}token-safe{% else %}token-unsafe{% endif %}">
+                        <div class="card token-card {% if token.is_safe|default(True) %}token-safe{% else %}token-unsafe{% endif %}">
                             <div class="card-body">
-                                <h5 class="card-title">{{ token.get('name', 'Unknown Token') }} 
-                                    <span class="badge bg-primary">{{ token.get('symbol', '???') }}</span>
+                                <h5 class="card-title">{{ token.name|default('Unknown Token') }} 
+                                    <span class="badge bg-primary">{{ token.symbol|default('???') }}</span>
                                 </h5>
                                 <div class="mb-2">
-                                    <small class="text-muted">{{ token.get('address', '') }}</small>
+                                    <small class="text-muted">{{ token.address|default('') }}</small>
                                 </div>
                                 <div class="mb-2">
-                                    <span class="badge bg-info badge-small">Market Cap: ${{ token.get('market_cap', 0) | int | format_number }}</span>
-                                    <span class="badge bg-secondary badge-small">5m Vol: ${{ token.get('volume_5m', 0) | format_number }}</span>
-                                    <span class="badge bg-dark badge-small">Price: ${{ token.get('price', 0) | format_number }}</span>
+                                    <span class="badge bg-info badge-small">Market Cap: ${{ token.market_cap|default(0)|int|format_number }}</span>
+                                    <span class="badge bg-secondary badge-small">5m Vol: ${{ token.volume_5m|default(0)|format_number }}</span>
+                                    <span class="badge bg-dark badge-small">Price: ${{ token.price|default(0)|format_number }}</span>
                                 </div>
                                 <p class="card-text">
-                                    <small>Found via: {{ token.get('discovery_keyword', 'Unknown') }}</small>
+                                    <small>Found via: {{ token.discovery_keyword|default('Unknown') }}</small>
                                 </p>
                                 <div class="mt-2">
-                                    {% if token.get('safety_summary') %}
-                                    <p class="small">{{ token.get('safety_summary') | safe }}</p>
+                                    {% if token.safety_summary %}
+                                    <p class="small">{{ token.safety_summary|safe }}</p>
                                     {% endif %}
                                 </div>
                                 <div class="text-end">
-                                    <small class="text-muted">Discovered: {{ token.get('discovered_at', 0) | int | timestamp_format }}</small>
+                                    <small class="text-muted">Discovered: {{ token.discovered_at|default(0)|int|timestamp_format }}</small>
                                 </div>
                             </div>
                         </div>

@@ -86,9 +86,11 @@ background_tasks = []
 @app.route('/')
 def index():
     """Render the main dashboard"""
+    # Use dict.values() directly to resolve template issue
+    tokens_list = list(discovered_tokens.values())
     return render_template(
         'index.html',
-        discovered_tokens=discovered_tokens,
+        discovered_tokens=tokens_list,
         trending_tokens=trending_tokens,
         system_status=system_status,
         config=config
