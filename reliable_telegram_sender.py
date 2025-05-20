@@ -153,16 +153,16 @@ def test():
     """Run a quick test"""
     # Test data
     token_data = {
-        'symbol': 'TEST',
-        'name': 'Test Token',
-        'address': 'Soln3Ah3XVVdS5YKRmTJagw6G7FKzk5ZWj3CeLSKSKNS',
-        'confidence_score': 86,
-        'market_cap': 800000,
-        'volume_5min': 42000,
-        'liquidity': 75000,
+        'symbol': 'LOA',
+        'name': 'League of Ancients',
+        'address': 'LoAFSZVVQwMCkzKZQmMrAW3rBt7AjR9njGZwixnzqBB',
+        'confidence_score': 80,
+        'market_cap': 3500000,
+        'volume_5min': 7500,
+        'liquidity': 280000,
         'age_hours': 8,
-        'social_score': 78,
-        'risk_level': 1
+        'social_score': 85,
+        'risk_level': 3
     }
     
     # Send test message

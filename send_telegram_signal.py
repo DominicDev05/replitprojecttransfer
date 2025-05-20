@@ -8,7 +8,8 @@ import os
 import logging
 import json
 from dotenv import load_dotenv
-from telegram import Bot
+from telegram.ext import Application
+from telegram.bot import Bot
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
