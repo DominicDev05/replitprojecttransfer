@@ -1,0 +1,265 @@
+Solana Data API
+Documentation
+The Solana Tracker API gives you powerful, real-time access to the Solana ecosystem with comprehensive data endpoints for:
+
+Token Data: Complete token information, metadata, holders, and creation details
+Market Metrics: Real-time price, liquidity, market cap, and volume statistics
+Price Analysis: Historical prices, ATH values, and price changes across customizable timeframes
+Transaction Data: Detailed transaction history, trade analytics, and token flows
+Wallet Tracking: Portfolio tracking, token holdings, and trader performance
+Chart Visualization: OHLCV data with flexible timeframes from seconds to months
+Profit Analytics: PnL calculations, trader rankings, and performance metrics
+Perfect for developers, traders, analytics platforms, and dApps requiring reliable, comprehensive Solana blockchain data.
+
+📚 Looking for WebSocket (Datastream) functionality? Check out our WebSocket Documentation
+
+Contents
+Authentication
+Subscription Plans
+Token Endpoints
+Price Endpoints
+Wallet Endpoints
+Trade Endpoints
+Chart Data
+PnL (Profit and Loss) Endpoints
+Top Traders
+Additional Endpoints
+Pagination
+Extra Information
+Authentication
+Base URL: https://data.solanatracker.io
+
+Include your API Key (available after subscription) in the x-api-key header with each API call.
+
+Subscription Plans and Limits
+Plan	Price	Requests/Month	Rate Limit	Additional Features
+Free	Free	10,000	1/second	-
+Starter	€14.99/month	50,000	None	-
+Advanced	€50/month	200,000	None	-
+Pro	€200/month	1,000,000	None	-
+Premium	€397/month	10,000,000	None	WebSocket access
+Business	€599/month	25,000,000	None	WebSocket access
+Enterprise	€1499/month	100,000,000	None	WebSocket access
+Enterprise Plus	Custom	Unlimited	None	Custom package
+💡 Want to try the WebSocket or have package questions? Email us at contact@solanatracker.io
+
+SDK's
+💡 Just added!
+
+Official Javascript/Typescript SDK
+
+Token Endpoints
+GET /tokens/{tokenAddress} - Get Token Information
+
+
+
+GET /tokens/by-pool/{poolAddress} - Get Token by Pool Address
+
+
+
+GET /tokens/{tokenAddress}/holders - Get Token Holders
+
+
+
+GET /tokens/{tokenAddress}/holders/top - Get Top 20 Token Holders
+
+
+
+
+GET /tokens/{tokenAddress}/ath - Get All-Time High Price
+
+
+
+GET /deployer/{wallet} - Get Tokens by Deployer
+
+
+
+GET /search - Advanced Token Search
+
+
+
+
+GET /tokens/latest - Get Latest Tokens
+
+
+
+
+
+POST /tokens/multi - Get Multiple Tokens
+
+
+
+GET /tokens/trending - Get Trending Tokens
+
+
+
+
+GET /tokens/volume - Get Tokens by Volume
+
+
+
+
+GET /tokens/multi/all - Get Token Overview
+
+
+
+GET /tokens/multi/graduated - Get Graduated Tokens
+
+
+Price Endpoints
+GET /price - Get Token Price
+
+
+
+
+GET /price/history - Get Historic Price Information
+
+
+
+
+GET /price/history/timestamp - Get Price at Specific Timestamp
+
+
+
+GET /price/history/range - Get lowest and highest price in time range
+
+
+
+POST /price - Post Token Price
+
+
+
+GET/POST /price/multi - Get Multiple Token Prices
+
+
+
+Wallet Endpoints
+GET /wallet/{owner} - Get Wallet Tokens
+
+
+
+GET /wallet/{owner}/basic - Get Basic Wallet Information
+
+
+
+GET /wallet/{owner}/page/{page} - Get Wallet Tokens with Pagination
+
+
+GET /wallet/{owner}/trades - Get Wallet Trades
+
+
+
+
+Trade Endpoints
+GET /trades/{tokenAddress} - Get Token Trades
+
+
+
+
+GET /trades/{tokenAddress}/{poolAddress} - Get Pool-Specific Trades
+
+
+GET /trades/{tokenAddress}/{poolAddress}/{owner} - Get User-Specific Pool Trades
+
+
+GET /trades/{tokenAddress}/by-wallet/{owner} - Get User-Specific Token Trades
+
+
+
+
+Chart Data
+GET /chart/{token} - Get OHLCV Data for a token / pool
+
+
+
+
+
+
+
+GET /holders/chart/{token} - Get Holders Chart Data
+
+
+
+
+PnL Data
+GET /pnl/{wallet} - Get Wallet PnL
+
+
+
+
+
+GET /first-buyers/{token} - Get First Token Buyers
+
+
+
+GET /pnl/{wallet}/{token} - Get Token-Specific PnL
+
+
+
+Top Traders
+GET /top-traders/all - Get Top Traders (All Tokens)
+
+
+
+
+
+GET /top-traders/{token} - Get Top Traders for Specific Token
+
+
+
+Additional Endpoints
+GET /stats/{token} - Get Token Stats
+
+
+
+Pagination
+All trade endpoints use cursor-based pagination. Use the nextCursor value from the response as the cursor parameter in subsequent requests until hasNextPage is false.
+
+Example usage:
+
+
+GET /trades/{tokenAddress}
+GET /trades/{tokenAddress}?cursor=1723726185254
+The cursor is based on the time field of the trades.
+
+Extra Information
+If a token was bundled, it will have the bundleId on the pool object. Example:
+
+
+{
+  "poolId": "ELBKHojRoP8oKu67zTeKxPb3Exz81pmCbro4yDjpump",
+  "liquidity": {
+    "quote": 60.246977672,
+    "usd": 10227.888120255442
+  },
+  "price": {
+    "quote": 2.8189642105022452e-8,
+    "usd": 0.000004785642645344013
+  },
+  "tokenSupply": 1000000000,
+  "lpBurn": 100,
+  "tokenAddress": "ELBKHojRoP8oKu67zTeKxPb3Exz81pmCbro4yDjpump",
+  "marketCap": {
+    "quote": 28.18964210502245,
+    "usd": 4785.642645344013
+  },
+  "decimals": 6,
+  "security": {
+    "freezeAuthority": null,
+    "mintAuthority": null
+  },
+  "quoteToken": "So11111111111111111111111111111111111111112",
+  "market": "pumpfun",
+  "curvePercentage": 0.5546182621565947,
+  "curve": "BvRVC3sSA3qPscfyxLEP8EZxt3EjoBQigJMgcdQt4CfF",
+  "deployer": "HvFsFTB59XWFmRcXN6noEuej5GBd2yZnYDDmnHtYiECz",
+  "lastUpdated": 1740318305150,
+  "createdAt": 1740318255995,
+  "txns": {
+    "buys": 6,
+    "total": 11,
+    "volume": 832,
+    "sells": 4
+  },
+  "bundleId": "1a4ef430786340775d41a48a7648e633d2e3e711743c808851c260bf9af0153f"
+}

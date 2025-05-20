@@ -177,6 +177,82 @@ class ResilientSolanaTrackerClient:
                 logger.warning(f"Error using cached header format: {e}")
                 self.working_header_format = None
         
+        # Try API key in query parameters with different formats
+        query_param_formats = [
+            {'apikey': self.api_key},
+            {'key': self.api_key},
+            {'api_key': self.api_key},
+            {'token': self.api_key},
+            {'access_token': self.api_key},
+            {'auth': self.api_key}
+        ]
+        
+        # Try with query parameters
+        for query_format in query_param_formats:
+            format_name = list(query_format.keys())[0]
+            query_params = params.copy() if params else {}
+            query_params.update(query_format)
+            
+            try:
+                logger.info(f"Trying {endpoint} with {format_name} query parameter...")
+                async with self.session.request(method, url, params=query_params, timeout=15) as response:
+                    if response.status == 200:
+                        logger.info(f"Success with {format_name} query parameter for {endpoint}")
+                        result = await response.json()
+                        if method == "GET":
+                            self._add_to_cache(cache_key, result)
+                        return result
+                    else:
+                        response_text = await response.text()
+                        logger.warning(f"Failed with {format_name} query parameter for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
+            except Exception as e:
+                logger.warning(f"Exception with {format_name} query parameter for {endpoint}: {e}")
+                
+        # Try API key in the path (some APIs use this format)
+        try:
+            path_with_key_url = f"{self.base_url}/{endpoint}/key/{self.api_key}"
+            logger.info(f"Trying with API key in path: {path_with_key_url}")
+            async with self.session.request(method, path_with_key_url, params=params, timeout=15) as response:
+                if response.status == 200:
+                    logger.info(f"Success with API key in path for {endpoint}")
+                    result = await response.json()
+                    if method == "GET":
+                        self._add_to_cache(cache_key, result)
+                    return result
+                else:
+                    response_text = await response.text()
+                    logger.warning(f"Failed with API key in path for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
+        except Exception as e:
+            logger.warning(f"Exception with API key in path for {endpoint}: {e}")
+            
+        # Try with different base URLs
+        alternate_base_urls = [
+            "https://data.solanatracker.io/api",
+            "https://api.solanatracker.io/v1",
+            "https://api.solanatracker.io/api"
+        ]
+        
+        for alt_base_url in alternate_base_urls:
+            alt_url = f"{alt_base_url}/{endpoint}"
+            try:
+                logger.info(f"Trying alternate base URL: {alt_url}")
+                query_params = params.copy() if params else {}
+                query_params.update({'apikey': self.api_key})
+                
+                async with self.session.request(method, alt_url, params=query_params, timeout=15) as response:
+                    if response.status == 200:
+                        logger.info(f"Success with alternate base URL {alt_base_url} for {endpoint}")
+                        result = await response.json()
+                        if method == "GET":
+                            self._add_to_cache(cache_key, result)
+                        self.base_url = alt_base_url  # Update base URL for future requests
+                        return result
+                    else:
+                        response_text = await response.text()
+                        logger.warning(f"Failed with alternate base URL {alt_base_url} for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
+            except Exception as e:
+                logger.warning(f"Exception with alternate base URL {alt_base_url} for {endpoint}: {e}")
+                
         # Try all header formats
         for header_format in self.header_formats:
             format_name = list(header_format.keys())[0]
@@ -207,7 +283,7 @@ class ResilientSolanaTrackerClient:
                         return await self._make_request(endpoint, params, method, False, retry_count + 1)
                     else:
                         response_text = await response.text()
-                        logger.warning(f"Failed with {format_name} for {endpoint}. Status: {response.status}, Response: {response_text[:200]}")
+                        logger.warning(f"Failed with {format_name} for {endpoint}. Status: {response.status}, Response: {response_text[:100]}")
             except asyncio.TimeoutError:
                 logger.warning(f"Timeout with {format_name} header for {endpoint}")
             except Exception as e:
