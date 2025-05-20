@@ -14,19 +14,18 @@ import traceback
 from typing import List, Dict, Any, Optional, Set
 from datetime import datetime
 
-# Import all pipeline stages
-from trending_keyword_generator import TrendingKeywordGenerator
-from optimized_dex_discovery import OptimizedDexDiscovery
-from security_verification import SecurityVerification
-from social_verification import SocialVerification
-from decision_stage import DecisionStage
+# Import all pipeline stages - using relative imports
+from .trending_keyword_generator import TrendingKeywordGenerator
+from .optimized_dex_discovery import OptimizedDexDiscovery
+from .security_verification import SecurityVerification
+from .social_verification import SocialVerification
+from .decision_stage import DecisionStage
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("logs/main_pipeline.log", mode="a"),
         logging.StreamHandler()
     ]
 )

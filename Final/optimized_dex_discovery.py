@@ -25,7 +25,6 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("logs/optimized_dex_discovery.log", mode="a"),
         logging.StreamHandler()
     ]
 )

@@ -24,7 +24,6 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("logs/decision_stage.log", mode="a"),
         logging.StreamHandler()
     ]
 )
