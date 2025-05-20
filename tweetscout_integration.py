@@ -142,7 +142,15 @@ class TweetScoutKeywordGenerator:
         await self.ensure_session()
         
         url = f"{API_BASE_URL}/{endpoint}"
-        headers = {"apikey": self.api_key}
+        
+        # Try multiple header formats to handle possible API changes
+        headers = {
+            "x-api-key": self.api_key,
+            "apikey": self.api_key,
+            "Authorization": f"Bearer {self.api_key}",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0"
+        }
         
         try:
             if method.upper() == "GET":
@@ -150,14 +158,32 @@ class TweetScoutKeywordGenerator:
                     if response.status == 200:
                         return await response.json()
                     else:
-                        logger.warning(f"TweetScout API returned status code {response.status} for GET {endpoint}")
+                        response_text = await response.text()
+                        logger.warning(f"TweetScout API returned status code {response.status} for GET {endpoint}: {response_text[:200]}")
+                        
+                        # Try alternative endpoint format if we get a 404
+                        if response.status == 404:
+                            alt_url = f"{API_BASE_URL.replace('/v2', '/v1')}/{endpoint}"
+                            logger.info(f"Trying alternative endpoint: {alt_url}")
+                            async with self.session.get(alt_url, headers=headers, params=params, timeout=30) as alt_response:
+                                if alt_response.status == 200:
+                                    return await alt_response.json()
                         return None
             else:  # POST
                 async with self.session.post(url, headers=headers, json=params, timeout=30) as response:
                     if response.status == 200:
                         return await response.json()
                     else:
-                        logger.warning(f"TweetScout API returned status code {response.status} for POST {endpoint}")
+                        response_text = await response.text()
+                        logger.warning(f"TweetScout API returned status code {response.status} for POST {endpoint}: {response_text[:200]}")
+                        
+                        # Try alternative endpoint format if we get a 404
+                        if response.status == 404:
+                            alt_url = f"{API_BASE_URL.replace('/v2', '/v1')}/{endpoint}"
+                            logger.info(f"Trying alternative endpoint: {alt_url}")
+                            async with self.session.post(alt_url, headers=headers, json=params, timeout=30) as alt_response:
+                                if alt_response.status == 200:
+                                    return await alt_response.json()
                         return None
         except asyncio.TimeoutError:
             logger.error(f"Timeout while making request to TweetScout API: {endpoint}")
