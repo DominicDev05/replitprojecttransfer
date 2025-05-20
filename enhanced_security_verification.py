@@ -82,13 +82,23 @@ class EnhancedSecurityVerifier:
         """Test the connection to the Solana Tracker API"""
         try:
             url = f"{API_BASE_URL}/status"
-            headers = {"X-API-KEY": self.api_key}
+            # Try multiple header formats to ensure compatibility
+            headers = {
+                "x-api-key": self.api_key,
+                "X-API-KEY": self.api_key,
+                "Authorization": f"Bearer {self.api_key}",
+                "Accept": "application/json"
+            }
             
             async with self.session.get(url, headers=headers, timeout=5) as response:
                 if response.status == 200:
                     logger.info("Successfully connected to Solana Tracker API")
+                elif response.status == 403:
+                    response_text = await response.text()
+                    logger.warning(f"Authentication issue with Solana Tracker API: {response_text[:200]}")
                 else:
-                    logger.warning(f"Solana Tracker API returned status code {response.status} during initialization")
+                    response_text = await response.text()
+                    logger.warning(f"Solana Tracker API returned status code {response.status} during initialization: {response_text[:200]}")
         except Exception as e:
             logger.error(f"Error testing connection to Solana Tracker API: {e}")
     
@@ -112,16 +122,41 @@ class EnhancedSecurityVerifier:
         await self.ensure_session()
         
         url = f"{API_BASE_URL}/{endpoint}"
-        headers = {"X-API-KEY": self.api_key}
+        
+        # Try multiple header formats to ensure compatibility with API changes
+        headers = {
+            "x-api-key": self.api_key,
+            "X-API-KEY": self.api_key,
+            "Authorization": f"Bearer {self.api_key}",
+            "Accept": "application/json",
+            "User-Agent": "SolanaTokenScanner/2.0"
+        }
         
         try:
+            # Log the request (without the full API key for security)
+            masked_key = self.api_key[:5] + "..." + self.api_key[-5:] if len(self.api_key or "") > 10 else "Not set"
+            logger.info(f"Making request to Solana Tracker API: {url} with API key {masked_key}")
+            
             async with self.session.get(url, headers=headers, params=params, timeout=10) as response:
                 if response.status == 200:
                     response_data = await response.json()
                     logger.info(f"Successfully retrieved data from {endpoint}")
                     return response_data
                 else:
-                    logger.warning(f"Solana Tracker API returned status code {response.status} for {endpoint}")
+                    response_text = await response.text()
+                    logger.warning(f"Solana Tracker API returned status code {response.status} for {endpoint}: {response_text[:200]}")
+                    
+                    # Try an alternative version of the endpoint if we get a 404
+                    if response.status == 404:
+                        alt_url = url.replace("/v1/", "/api/v1/")
+                        logger.info(f"Trying alternative endpoint format: {alt_url}")
+                        
+                        async with self.session.get(alt_url, headers=headers, params=params, timeout=10) as alt_response:
+                            if alt_response.status == 200:
+                                response_data = await alt_response.json()
+                                logger.info(f"Successfully retrieved data from alternative endpoint")
+                                return response_data
+                    
                     return None
         except asyncio.TimeoutError:
             logger.error(f"Timeout while making request to Solana Tracker API: {endpoint}")
