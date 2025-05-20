@@ -188,7 +188,7 @@ class ResilientSecurityVerifier:
                 return cache_entry
         
         # Check API health
-        api_healthy = await check_api_health()
+        api_healthy = await self.check_api_health()
         
         if not api_healthy:
             logger.warning(f"Solana Tracker API is unavailable, using fallback data for {token_address}")

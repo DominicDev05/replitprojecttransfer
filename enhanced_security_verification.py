@@ -191,19 +191,126 @@ class EnhancedSecurityVerifier:
                     logger.info(f"Found token {token_address} in security cache")
                     return cache_entry
         
-        # Fetch risk score from Solana Tracker
-        risk_data = await self._make_request(f"tokens/{token_address}/risk")
+        # Try multiple Solana Tracker API endpoints to get risk score data
+        endpoints = [
+            f"tokens/{token_address}/risk",  # Standard endpoint
+            f"token/{token_address}/risk",   # Alternative format
+            f"api/v1/tokens/{token_address}/risk",  # With API prefix
+            f"token/risk/{token_address}"    # Another possible format
+        ]
+        
+        risk_data = None
+        
+        for endpoint in endpoints:
+            logger.info(f"Trying to get risk data from endpoint: {endpoint}")
+            risk_data = await self._make_request(endpoint)
+            
+            if risk_data:
+                logger.info(f"Successfully got risk data from endpoint: {endpoint}")
+                break
         
         if risk_data:
+            # Process and normalize the risk data
+            processed_data = self._process_risk_data(risk_data, token_address)
+            
             # Add timestamp to cache entry
-            risk_data["timestamp"] = time.time()
-            self.cache[token_address] = risk_data
+            processed_data["timestamp"] = time.time()
+            self.cache[token_address] = processed_data
             self._save_cache()
             
             logger.info(f"Got security data for token {token_address}")
-            return risk_data
+            return processed_data
         
+        logger.warning(f"Failed to get security data for token {token_address} from all endpoints")
         return None
+        
+    def _process_risk_data(self, risk_data: Dict[str, Any], token_address: str) -> Dict[str, Any]:
+        """
+        Process and normalize risk data from Solana Tracker.
+        
+        Args:
+            risk_data: Raw risk data from API
+            token_address: Token address
+            
+        Returns:
+            Processed security data
+        """
+        processed_data = {
+            "token_address": token_address,
+            "timestamp": time.time()
+        }
+        
+        # Check if the response has the expected risk structure from the docs
+        if "risk" in risk_data:
+            risk_info = risk_data["risk"]
+            
+            # Extract the normalized risk score (1-10)
+            processed_data["risk_score"] = risk_info.get("score", 5) * 10  # Convert 1-10 to our 0-100 scale
+            
+            # Extract rugged status
+            processed_data["is_honeypot"] = risk_info.get("rugged", False)
+            
+            # Check for serious risk factors
+            risks = risk_info.get("risks", [])
+            
+            # Set default values
+            processed_data["liquidity_locked"] = True  # Assume locked liquidity by default
+            processed_data["owner_concentration"] = 20  # Default owner concentration
+            
+            for risk in risks:
+                risk_name = risk.get("name", "").lower()
+                risk_level = risk.get("level", "").lower()
+                
+                # Check for mint authority risks
+                if "mint authority" in risk_name:
+                    processed_data["mint_authority_enabled"] = True
+                
+                # Check for freeze authority risks
+                if "freeze authority" in risk_name:
+                    processed_data["freeze_authority_enabled"] = True
+                
+                # Check for LP token risks
+                if "lp" in risk_name and "burn" in risk_name:
+                    processed_data["liquidity_locked"] = False
+                
+                # Check for liquidity risks
+                if ("liquidity" in risk_name and risk_level == "danger"):
+                    processed_data["low_liquidity"] = True
+                
+                # Check for holder concentration
+                if "single holder" in risk_name or "group ownership" in risk_name:
+                    # Extract ownership percentage if available in the description
+                    description = risk.get("description", "")
+                    import re
+                    ownership_match = re.search(r'(\d+)%', description)
+                    if ownership_match:
+                        processed_data["owner_concentration"] = int(ownership_match.group(1))
+                    else:
+                        # If percentage not found, use a default based on risk level
+                        if risk_level == "danger":
+                            processed_data["owner_concentration"] = 60
+                        elif risk_level == "warning":
+                            processed_data["owner_concentration"] = 40
+            
+            # If no specific owner concentration was found, derive from risk score
+            if "owner_concentration" not in processed_data:
+                # Higher risk score generally means higher owner concentration
+                if processed_data["risk_score"] > 70:
+                    processed_data["owner_concentration"] = 50
+                elif processed_data["risk_score"] > 50:
+                    processed_data["owner_concentration"] = 30
+                else:
+                    processed_data["owner_concentration"] = 20
+        else:
+            # If the expected structure is not found, use default values
+            processed_data["risk_score"] = 50
+            processed_data["risk_level"] = "medium"
+            processed_data["owner_concentration"] = 20
+            processed_data["liquidity_locked"] = False
+            processed_data["is_honeypot"] = False
+        
+        logger.info(f"Processed risk data for {token_address}: Score={processed_data.get('risk_score')}, Owner%={processed_data.get('owner_concentration')}")
+        return processed_data
     
     async def verify_token_safety(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
