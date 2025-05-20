@@ -54,6 +54,23 @@ def discover_tokens(keyword):
         }
         return [token]
     
+    # Mock result for the "HOODRAT" token
+    if keyword.upper() == "HOODRAT":
+        token = {
+            "address": "HoodQp5Qwrvo9LZXpJmVpCzCK1ECzGLaL1q9i2vZ8MNi",
+            "name": "Hood Rat",
+            "symbol": "HOODRAT",
+            "market_cap": 1200000,
+            "price": 0.0032,
+            "volume_5m": 12500,
+            "created_at": time.time() - 3600 * 3,  # 3 hours old
+            "discovered_at": time.time(),
+            "liquidity_usd": 320000,
+            "dex": "raydium",
+            "discovery_keyword": keyword
+        }
+        return [token]
+    
     return []
 
 # Simulate security verification
@@ -65,14 +82,23 @@ def verify_security(tokens):
     rejected = []
     
     for token in tokens:
-        # For the test tokens (NO & LOA), generate positive security data
-        if token.get("symbol") in ["NO", "LOA"]:
+        # For the test tokens (NO, LOA, HOODRAT), generate positive security data
+        if token.get("symbol") in ["NO", "LOA", "HOODRAT"]:
             print(f"Token {token['symbol']} PASSED security checks")
             
             # Create security data with slightly different scores based on the token
-            security_score = 84 if token.get("symbol") == "NO" else 78
-            risk_level = "low" if security_score >= 80 else "medium"
-            top_holder = 26.3 if token.get("symbol") == "NO" else 31.5
+            if token.get("symbol") == "NO":
+                security_score = 84
+                risk_level = "low"
+                top_holder = 26.3
+            elif token.get("symbol") == "LOA":
+                security_score = 78
+                risk_level = "medium"
+                top_holder = 31.5
+            else:  # HOODRAT
+                security_score = 92
+                risk_level = "low"
+                top_holder = 18.2
             
             security_data = {
                 "address": token["address"],
@@ -106,16 +132,29 @@ def verify_social(tokens):
     rejected = []
     
     for token in tokens:
-        # For both test tokens (NO & LOA), generate positive social data
-        if token.get("symbol") in ["NO", "LOA"]:
+        # For all test tokens (NO, LOA, HOODRAT), generate positive social data
+        if token.get("symbol") in ["NO", "LOA", "HOODRAT"]:
             print(f"Token {token['symbol']} PASSED social checks")
             
-            # Create social data with slightly different values based on the token
-            total_mentions = 15 if token.get("symbol") == "NO" else 28
-            unique_authors = 6 if token.get("symbol") == "NO" else 12
-            engagement = 120 if token.get("symbol") == "NO" else 245
-            engagement_rate = 8.0 if token.get("symbol") == "NO" else 8.75
-            social_score = 70 if token.get("symbol") == "NO" else 85
+            # Create social data with different values based on the token
+            if token.get("symbol") == "NO":
+                total_mentions = 15
+                unique_authors = 6
+                engagement = 120
+                engagement_rate = 8.0
+                social_score = 70
+            elif token.get("symbol") == "LOA":
+                total_mentions = 28
+                unique_authors = 12
+                engagement = 245
+                engagement_rate = 8.75
+                social_score = 85
+            else:  # HOODRAT
+                total_mentions = 42
+                unique_authors = 18
+                engagement = 380
+                engagement_rate = 9.2
+                social_score = 95
             
             social_data = {
                 "symbol": token["symbol"],
@@ -145,14 +184,19 @@ def make_decision(tokens):
     rejected = []
     
     for token in tokens:
-        # For both test tokens (NO & LOA), generate positive decision data
-        if token.get("symbol") in ["NO", "LOA"]:
+        # For all test tokens (NO, LOA, HOODRAT), generate positive decision data
+        if token.get("symbol") in ["NO", "LOA", "HOODRAT"]:
             # Calculate decision score based on security and social scores
             security_score = token.get("security", {}).get("security_score", 0)
             social_score = token.get("social", {}).get("social_score", 0)
             
             # Market score varies by token
-            market_score = 70 if token.get("symbol") == "NO" else 82
+            if token.get("symbol") == "NO":
+                market_score = 70
+            elif token.get("symbol") == "LOA":
+                market_score = 82
+            else:  # HOODRAT
+                market_score = 88
             
             # Calculate weighted decision score
             decision_score = int(security_score * 0.5 + social_score * 0.3 + market_score * 0.2)
