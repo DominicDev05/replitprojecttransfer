@@ -1,0 +1,27 @@
+{
+  "token_name": "hood rat",
+  "token_symbol": "hoodrat",
+  "token_address": "GNYLexaKyy7GHX8wiKVCmohNcuh6fvtrFkPsbVypump",
+  "market_cap": 544070.0,
+  "price": 0.0,
+  "volume_5m": 7248.24,
+  "hours_since_creation": 7.9,
+  "discovery_keyword": "hoodrat",
+  "entry_market_cap": 544070.0,
+  "min_target_market_cap": 2720350.0,
+  "max_target_market_cap": 6528840.0,
+  "entry_price": 0.0,
+  "min_target_price": 0.0,
+  "max_target_price": 0.0,
+  "risk_level": 1,
+  "confidence_score": 82,
+  "bullish_reasons": [
+    "Strong social presence with 13 mentions",
+    "High security score of 82",
+    "Rising volume and liquidity indicate growing interest"
+  ],
+  "take_profit_target": 100,
+  "stop_loss": -10,
+  "signal_time": 1747784125.489849,
+  "dex": "pumpswap"
+}

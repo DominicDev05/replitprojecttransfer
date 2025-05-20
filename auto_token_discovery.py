@@ -47,7 +47,40 @@ async def discover_tokens(keyword):
     try:
         from optimized_dex_discovery import OptimizedDexDiscovery
         discovery = OptimizedDexDiscovery()
-        tokens = await discovery.search_tokens(keyword)
+        
+        # First try to find tokens by criteria with the keyword
+        tokens = await discovery.find_new_tokens(max_age_hours=72, keywords=[keyword])
+        
+        # If no specific tokens were found, use the keyword as a search term and look for recent tokens
+        if not tokens:
+            # Add dynamic search to existing code
+            url = f"https://api.dexscreener.com/latest/dex/search?q={keyword}"
+            async with aiohttp.ClientSession() as session:
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        tokens = []
+                        
+                        for pair in pairs:
+                            if "baseToken" in pair and pair["baseToken"].get("symbol", "").upper() == keyword.upper():
+                                base_token = pair["baseToken"]
+                                created_at = pair.get("pairCreatedAt", 0)
+                                
+                                token = {
+                                    "address": base_token.get("address"),
+                                    "name": base_token.get("name"),
+                                    "symbol": base_token.get("symbol"),
+                                    "market_cap": float(pair.get("fdv", 0)),
+                                    "price": float(base_token.get("price", 0)),
+                                    "volume_5m": float(pair.get("volume", {}).get("m5", 0)),
+                                    "created_at": created_at / 1000 if created_at else time.time() - 3600,  
+                                    "discovered_at": time.time(),
+                                    "liquidity_usd": float(pair.get("liquidity", {}).get("usd", 0)),
+                                    "dex": pair.get("dexId", "unknown"),
+                                    "discovery_keyword": keyword
+                                }
+                                tokens.append(token)
         
         if tokens:
             logger.info(f"✅ Found {len(tokens)} tokens matching '{keyword}'")
