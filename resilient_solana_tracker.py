@@ -47,7 +47,11 @@ class ResilientSolanaTrackerClient:
             {"ApiKey": self.api_key},
             {"api-key": self.api_key},
             {"Authorization": f"Bearer {self.api_key}"},
-            {"API-KEY": self.api_key}
+            {"Authorization": self.api_key},
+            {"API-KEY": self.api_key},
+            {"token": self.api_key},
+            {"Token": self.api_key},
+            {"api_key": self.api_key}
         ]
         
         # Load cached data
