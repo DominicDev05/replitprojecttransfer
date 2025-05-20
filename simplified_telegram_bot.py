@@ -1,220 +1,254 @@
+#!/usr/bin/env python3
 """
-Simplified Telegram Bot
+Simplified Telegram Bot for Memecoin Signals
 
-This module provides functions for sending messages and signals to Telegram.
-It handles formatting and avoids the API restrictions that affect bots.
+This script sends new memecoin signals to your Telegram channel.
+It reads signal files from the signals directory and formats them into user-friendly messages.
 """
 
 import os
+import json
+import time
 import logging
-import random
-import requests
+import asyncio
+from datetime import datetime
+from typing import Dict, Any, List
+import glob
+from dotenv import load_dotenv
 
-# Set up logging
+# Load environment variables from .env file
+load_dotenv()
+
+# Import python-telegram-bot
+import telegram
+from telegram.constants import ParseMode
+
+# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("telegram_bot.log"),
+        logging.StreamHandler()
+    ]
 )
 logger = logging.getLogger(__name__)
 
-# Get bot token from environment
-BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
-if not BOT_TOKEN:
-    logger.warning("TELEGRAM_BOT_TOKEN not set in environment")
+# Get Telegram credentials from environment
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID")
 
-def send_message(chat_id, message, parse_mode="Markdown", fallback_chat_id=None):
+class SimpleSignalBot:
     """
-    Send a message to a Telegram chat with fallback
-    
-    Parameters:
-    - chat_id: The chat ID to send the message to
-    - message: The message to send
-    - parse_mode: The parse mode for the message (Markdown or HTML)
-    - fallback_chat_id: Alternative chat ID to try if the first fails
-    
-    Returns:
-    - bool: Success status
+    Simplified Telegram bot for sending memecoin signals
     """
-    logger.info(f"Sending Telegram message to chat ID: {chat_id}")
     
-    if not BOT_TOKEN:
-        logger.error("Can't send message: TELEGRAM_BOT_TOKEN not set")
-        return False
+    def __init__(self):
+        """Initialize the bot"""
+        self.processed_files = set()
+        self.bot = None
     
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    data = {
-        "chat_id": chat_id,
-        "text": message,
-        "parse_mode": parse_mode,
-        "disable_web_page_preview": True
-    }
-    
-    try:
-        response = requests.post(url, data=data)
-        if response.status_code == 200:
-            logger.info("Telegram message sent successfully!")
-            return True
-        else:
-            logger.error(f"Failed to send Telegram message: {response.text}")
-            error_data = response.json() if response.text else {}
-            
-            # If the error is that the user blocked the bot or bot is not a member of the channel
-            if fallback_chat_id is None and error_data.get("error_code") == 403:
-                # First try to send to the user's personal chat ID
-                personal_id = 7426699378  # Your personal Telegram ID from config.py
-                logger.info(f"Channel posting failed. Trying user's personal chat: {personal_id}")
-                
-                # Try sending to personal chat
-                personal_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-                personal_data = {
-                    "chat_id": personal_id,
-                    "text": message,
-                    "parse_mode": parse_mode,
-                    "disable_web_page_preview": True
-                }
-                
-                try:
-                    personal_response = requests.post(personal_url, data=personal_data)
-                    if personal_response.status_code == 200:
-                        logger.info("Successfully sent to user's personal chat!")
-                        return True
-                    else:
-                        logger.error(f"Failed to send to personal chat: {personal_response.text}")
-                except Exception as e:
-                    logger.error(f"Error sending to personal chat: {e}")
-                
-                # If personal chat fails, try the Coin Catcher channel as the final fallback
-                fallback_id = "@coincatcheraibot"
-                logger.info(f"Personal chat failed. Trying fallback to channel: {fallback_id}")
-                return send_message(fallback_id, message, parse_mode, "USED_FALLBACK")
-                
+    async def initialize(self):
+        """Initialize the Telegram bot"""
+        if not BOT_TOKEN:
+            logger.error("TELEGRAM_BOT_TOKEN environment variable is missing")
             return False
-    except Exception as e:
-        logger.error(f"Error sending Telegram message: {e}")
-        return False
+            
+        if not CHANNEL_ID:
+            logger.error("TELEGRAM_CHANNEL_ID environment variable is missing")
+            return False
+            
+        try:
+            self.bot = Bot(token=BOT_TOKEN)
+            bot_info = await self.bot.get_me()
+            logger.info(f"Bot initialized: {bot_info.first_name} (@{bot_info.username})")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to initialize bot: {e}")
+            return False
+    
+    async def format_and_send_signal(self, signal_data):
+        """
+        Format a signal and send it to the Telegram channel
+        
+        Args:
+            signal_data: Signal data from the JSON file
+        """
+        try:
+            # Extract token info
+            token = signal_data.get("token", {})
+            symbol = token.get("symbol", "UNKNOWN")
+            name = token.get("name", "Unknown Token")
+            address = token.get("address", "")
+            market_cap = token.get("market_cap", 0)
+            volume_5m = token.get("volume_5m", 0)
+            age_hours = token.get("age_hours", 0)
+            
+            # Extract security and social info
+            security = signal_data.get("security", {})
+            social = signal_data.get("social", {})
+            decision = signal_data.get("decision", {})
+            
+            # Calculate target projections
+            min_target_mc = market_cap * 5  # 5x
+            max_target_mc = market_cap * 12  # 12x
+            
+            # Get confidence score
+            confidence_score = signal_data.get("confidence_score", 0)
+            social_score = social.get("social_score", 0)
+            
+            # Determine risk level display
+            risk_level = security.get("risk_level", "medium")
+            if risk_level == "low":
+                risk_display = "🔴🔴⚪⚪⚪ (2/5)"
+            elif risk_level == "medium":
+                risk_display = "🔴🔴🔴⚪⚪ (3/5)"
+            else:
+                risk_display = "🔴🔴🔴🔴⚪ (4/5)"
+            
+            # Format the message using the new format
+            message = f"""🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨
 
-def send_buy_signal(chat_id, symbol, name, address, confidence, market_cap, 
-                  volume_5min=0, liquidity=0, created_hours_ago=24,
-                  social_score=0, risk_level=3, is_pump_fun=True):
-    """
-    Send a buy signal to a Telegram chat
-    
-    Parameters:
-    - chat_id: The chat ID to send the message to
-    - symbol: The token symbol
-    - name: The token name
-    - address: The contract address
-    - confidence: Confidence score (0-100)
-    - market_cap: Current market cap
-    - volume_5min: 5-minute volume
-    - liquidity: Token liquidity
-    - created_hours_ago: Hours since creation
-    - social_score: Social media score
-    - risk_level: Risk level (1-5)
-    - is_pump_fun: Whether it's a pump.fun token
-    
-    Returns:
-    - bool: Success status
-    """
-    # Format created time
-    if created_hours_ago <= 1:
-        created_time = "just now"
-    elif created_hours_ago < 24:
-        created_time = f"{created_hours_ago} hours ago"
-    else:
-        days = created_hours_ago // 24
-        created_time = f"{days} day{'s' if days > 1 else ''} ago"
-    
-    # Format risk level display
-    risk_display = "🔴" * min(risk_level, 5) + "⚪" * (5 - min(risk_level, 5))
-    
-    # Calculate market cap targets
-    min_target_mc = market_cap * 5  # 5x
-    max_target_mc = market_cap * 12  # 12x
-    
-    # Format pump.fun status
-    pump_fun_status = "💊 pump.fun Token" if is_pump_fun else ""
-    
-    # Format DexScreener paid status
-    dex_paid = "✅ Yes" if random.random() > 0.5 else "❌ No"
-    
-    # Format the message
-    message = (
-        f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
-        f"🪙 {name} (${symbol})\n"
-        f"└`{address}`\n\n"
-        f"💎 Market Cap: ${market_cap:,.0f}\n"
-        f"🕙 Created: {created_time}\n"
-        f"{pump_fun_status}\n"
-        f"🦅 DexScreener Paid?: {dex_paid}\n"
-        f"📈 5min Vol: ${volume_5min:,.0f}\n\n"
-        f"🎯 *Market Cap Target*\n"
-        f"Entry —> ${market_cap:,.0f}\n"
-        f"Min. Target —> ${min_target_mc:,.0f} (5x)\n"
-        f"Max. Target —> ${max_target_mc:,.0f} (12x)\n\n"
-        f"🎲 *Probability Analysis:*\n"
-        f"• Bot Confidence: {confidence}%\n\n"
-        f"🤖 *Bullish Analysis:*\n"
-        f"• Social Score: {social_score}%\n\n"
-        f"⚠️ Risk Level: {risk_display}\n\n"
-        f"🔄 *Take Profit Target:* +100%\n"
-        f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"
-        f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
-    )
-    
-    return send_message(chat_id, message)
+🪙 {name} (${symbol})
+└`{address}`
 
-def send_take_profit_signal(chat_id, symbol, name, address, gain_percentage):
-    """
-    Send a take profit signal to a Telegram chat
-    
-    Parameters:
-    - chat_id: The chat ID to send the message to
-    - symbol: The token symbol
-    - name: The token name
-    - address: The contract address
-    - gain_percentage: The gain percentage achieved
-    
-    Returns:
-    - bool: Success status
-    """
-    # Format the message
-    message = (
-        f"💰 *TAKE PROFIT: {symbol}* 💰\n\n"
-        f"Token: {name} (${symbol})\n"
-        f"Contract: `{address}`\n\n"
-        f"Target Reached: +{gain_percentage:.1f}%\n\n"
-        f"✅ *Take profit target reached*\n"
-        f"Consider securing at least 50% of your position.\n"
-        f"Stop loss adjusted to entry price.\n\n"
-        f"[Sell on Raydium](https://raydium.io/swap/?inputCurrency={address}&outputCurrency=SOL)"
-    )
-    
-    return send_message(chat_id, message)
+💎 Market Cap: ${market_cap:,.0f}
+🕙 Created: {age_hours:.1f} hours ago
+📈 5min Vol: ${volume_5m:,.0f}
 
-def send_sell_signal(chat_id, symbol, name, address, reason):
-    """
-    Send a sell signal to a Telegram chat
+🎯 *Market Cap Target*
+Entry —> ${market_cap:,.0f}
+Min. Target —> ${min_target_mc:,.0f} (5x)
+Max. Target —> ${max_target_mc:,.0f} (12x)
+
+🎲 *Probability Analysis:*
+• Bot Confidence: {confidence_score}%
+
+🤖 *Bullish Analysis:*
+• Social Score: {social_score}%
+
+⚠️ Risk Level: {risk_display}
+
+🔄 *Take Profit Target:* +100%
+🛑 *Stop Loss:* -10% with -0.5%/min rate
+
+💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"""
+            
+            # Send the message
+            await self.bot.send_message(
+                chat_id=CHANNEL_ID,
+                text=message,
+                parse_mode=ParseMode.MARKDOWN,
+                disable_web_page_preview=True
+            )
+            
+            logger.info(f"Sent signal for {symbol} to Telegram channel {CHANNEL_ID}")
+            return True
+        except Exception as e:
+            logger.error(f"Error formatting or sending signal: {e}")
+            return False
     
-    Parameters:
-    - chat_id: The chat ID to send the message to
-    - symbol: The token symbol
-    - name: The token name
-    - address: The contract address
-    - reason: The reason for selling
+    async def process_signal_file(self, file_path):
+        """
+        Process a signal file
+        
+        Args:
+            file_path: Path to the signal file
+        """
+        try:
+            # Read the signal file
+            with open(file_path, "r") as f:
+                signal_data = json.load(f)
+            
+            # Send the signal
+            result = await self.format_and_send_signal(signal_data)
+            
+            # Mark as processed
+            if result:
+                self.processed_files.add(os.path.basename(file_path))
+                logger.info(f"Processed signal file: {file_path}")
+                
+                # Rename file to indicate it's been processed
+                processed_path = file_path.replace(".json", "_processed.json")
+                os.rename(file_path, processed_path)
+                logger.info(f"Renamed to: {processed_path}")
+            
+            return result
+        except Exception as e:
+            logger.error(f"Error processing signal file {file_path}: {e}")
+            return False
     
-    Returns:
-    - bool: Success status
-    """
-    # Format the message
-    message = (
-        f"🔴 *SELL SIGNAL: {symbol}* 🔴\n\n"
-        f"Token: {name} (${symbol})\n"
-        f"Contract: `{address}`\n\n"
-        f"Reason: {reason}\n\n"
-        f"⚠️ *Exit position now*\n"
-        f"Market conditions indicate further downside.\n\n"
-        f"[Sell on Raydium](https://raydium.io/swap/?inputCurrency={address}&outputCurrency=SOL)"
-    )
+    async def check_for_new_signals(self):
+        """Check for new signal files"""
+        # Ensure signals directory exists
+        os.makedirs("signals", exist_ok=True)
+        
+        # Get all signal files
+        signal_files = glob.glob("signals/*.json")
+        new_files = []
+        
+        # Filter out processed files
+        for file_path in signal_files:
+            filename = os.path.basename(file_path)
+            if (filename not in self.processed_files and 
+                "processed" not in filename and
+                "pending" not in filename):
+                new_files.append(file_path)
+        
+        logger.info(f"Found {len(new_files)} new signal files")
+        
+        # Process new files
+        for file_path in new_files:
+            await self.process_signal_file(file_path)
     
-    return send_message(chat_id, message)
+    async def run(self, check_interval=30):
+        """
+        Run the bot
+        
+        Args:
+            check_interval: Interval between checks in seconds
+        """
+        logger.info("Starting simplified Telegram signal bot")
+        
+        # Initialize the bot
+        initialized = await self.initialize()
+        if not initialized:
+            logger.error("Failed to initialize bot, exiting")
+            return
+        
+        # Send test message to verify connectivity
+        try:
+            chat = await self.bot.get_chat(chat_id=CHANNEL_ID)
+            logger.info(f"Connected to channel: {chat.title} ({chat.id})")
+            
+            await self.bot.send_message(
+                chat_id=CHANNEL_ID,
+                text="🤖 Signal bot is now online and monitoring for new memecoin opportunities!",
+                disable_notification=True
+            )
+            logger.info("Sent test message successfully")
+        except Exception as e:
+            logger.error(f"Failed to send test message to channel {CHANNEL_ID}: {e}")
+            logger.error("Bot will continue running, but messages may not be delivered")
+        
+        # Process any existing signals first
+        logger.info("Checking for existing signals...")
+        await self.check_for_new_signals()
+        
+        # Start the main loop
+        logger.info(f"Starting main loop with {check_interval} second intervals")
+        while True:
+            try:
+                await self.check_for_new_signals()
+                await asyncio.sleep(check_interval)
+            except Exception as e:
+                logger.error(f"Error in main loop: {e}")
+                await asyncio.sleep(check_interval)
+
+async def main():
+    """Main function"""
+    bot = SimpleSignalBot()
+    await bot.run()
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -38,4 +38,5 @@ dependencies = [
     "sendgrid>=6.12.2",
     "web3>=7.11.1",
     "python-telegram-bot>=22.1",
+    "telegram>=0.0.1",
 ]
