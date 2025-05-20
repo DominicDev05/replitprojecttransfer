@@ -2,27 +2,18 @@
 """
 TweetScout API Client
 
-This module provides a reliable TweetScout API client that automatically
-adapts to API changes and failures. TweetScout provides social media metrics
-for token verification.
-
-Key features:
-1. Multiple endpoint support
-2. Built-in circuit breaker
-3. Response caching
-4. Rate limiting with exponential backoff
-5. Self-healing recovery
+This module provides a client for the TweetScout API to get trending discussions
+and social sentiment for Solana tokens.
 """
 
 import os
-import json
 import time
+import json
+import random
 import logging
-import aiohttp
 import asyncio
-from datetime import datetime, timedelta
+import aiohttp
 from typing import Dict, List, Any, Optional, Tuple
-from urllib.parse import urljoin
 
 # Configure logging
 logging.basicConfig(
@@ -31,90 +22,63 @@ logging.basicConfig(
 )
 logger = logging.getLogger("tweetscout_api")
 
-# Constants
-TWEETSCOUT_API_URL = "https://api.tweetscout.io/v2"
-TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY", "")
-CACHE_FILE = "data/tweetscout_cache.json"
-HEALTH_FILE = "data/tweetscout_health.json"
-CACHE_EXPIRY = 3600  # 1 hour
+# API key from environment
+TWEETSCOUT_API_KEY = os.environ.get("TWEETSCOUT_API_KEY")
+API_BASE_URL = "https://api.tweetscout.io/v2"
 
-class TweetScoutClient:
+# Cache settings
+CACHE_FILE = "data/tweetscout_api_cache.json"
+CACHE_EXPIRY = 3600  # 1 hour
+os.makedirs("data", exist_ok=True)
+
+class TweetScoutAPIClient:
     """
-    Reliable TweetScout API client with error handling and fallbacks
+    Client for the TweetScout API to get trending discussions and social sentiment
+    for Solana tokens.
     """
     
     def __init__(self):
-        """Initialize the TweetScout client"""
-        self.session = None
+        """Initialize the TweetScout API client"""
         self.api_key = TWEETSCOUT_API_KEY
-        self.base_url = TWEETSCOUT_API_URL
         self.cache = {}
-        self.health_data = {
-            "last_checked": 0,
-            "endpoints": {}
-        }
+        self.session = None
+        self.last_request_time = 0
+        self.request_interval = 2  # 2 seconds between requests to avoid rate limits
         self.circuit_open = False
         self.circuit_open_time = 0
         self.circuit_reset_timeout = 300  # 5 minutes
         self.failure_count = 0
-        self.failure_threshold = 3
-        self.rate_limiter = asyncio.Semaphore(5)  # Max 5 concurrent requests
-        self.last_request_time = 0
-        self.min_request_interval = 0.5  # 2 requests per second max
-        
-        # Endpoints for different search types
-        self.endpoints = {
-            "search_tweets": "/search/tweets",
-            "trending_topics": "/trending/topics",
-            "account_info": "/info-id/{user_id}"
-        }
-        
-        # Load cache and health data
+        self.failure_threshold = 5
         self._load_cache()
-        self._load_health_data()
-        
-        logger.info("TweetScout API client initialized")
     
-    def _load_cache(self) -> None:
+    def _load_cache(self):
         """Load cache from file"""
         try:
             if os.path.exists(CACHE_FILE):
                 with open(CACHE_FILE, "r") as f:
-                    self.cache = json.load(f)
-                logger.info(f"Loaded {len(self.cache)} entries from TweetScout cache")
+                    cache_data = json.load(f)
+                    # Filter out expired entries
+                    current_time = time.time()
+                    self.cache = {
+                        k: v for k, v in cache_data.items()
+                        if current_time - v.get("timestamp", 0) < CACHE_EXPIRY
+                    }
+                    logger.info(f"Loaded {len(self.cache)} items from TweetScout API cache")
         except Exception as e:
-            logger.error(f"Error loading TweetScout cache: {e}")
+            logger.error(f"Error loading TweetScout API cache: {e}")
             self.cache = {}
     
-    def _save_cache(self) -> None:
+    def _save_cache(self):
         """Save cache to file"""
         try:
-            # Create directory if it doesn't exist
-            os.makedirs(os.path.dirname(CACHE_FILE), exist_ok=True)
-            
-            # Clean expired entries before saving
-            self._clean_cache()
-            
             with open(CACHE_FILE, "w") as f:
                 json.dump(self.cache, f)
-                
-            logger.debug(f"Saved {len(self.cache)} entries to TweetScout cache")
         except Exception as e:
-            logger.error(f"Error saving TweetScout cache: {e}")
-    
-    def _clean_cache(self) -> None:
-        """Remove expired entries from cache"""
-        now = time.time()
-        expired_keys = [k for k, v in self.cache.items() if v.get("timestamp", 0) + CACHE_EXPIRY < now]
-        for key in expired_keys:
-            del self.cache[key]
-        
-        if expired_keys:
-            logger.debug(f"Removed {len(expired_keys)} expired entries from TweetScout cache")
+            logger.error(f"Error saving TweetScout API cache: {e}")
     
     def _get_from_cache(self, key: str) -> Optional[Any]:
         """
-        Get a value from cache if it exists and is not expired
+        Get a value from cache.
         
         Args:
             key: Cache key
@@ -123,16 +87,17 @@ class TweetScoutClient:
             Cached value or None if not found or expired
         """
         if key in self.cache:
-            entry = self.cache[key]
-            if entry.get("timestamp", 0) + CACHE_EXPIRY > time.time():
-                logger.debug(f"Cache hit for {key}")
-                return entry.get("data")
-        
+            cache_entry = self.cache[key]
+            current_time = time.time()
+            
+            if current_time - cache_entry.get("timestamp", 0) < CACHE_EXPIRY:
+                return cache_entry.get("data")
+                
         return None
     
-    def _add_to_cache(self, key: str, value: Any) -> None:
+    def _add_to_cache(self, key: str, value: Any):
         """
-        Add a value to cache
+        Add a value to cache.
         
         Args:
             key: Cache key
@@ -143,454 +108,521 @@ class TweetScoutClient:
             "timestamp": time.time()
         }
         
-        # Save cache periodically (1% chance)
-        if time.time() % 100 < 1:
+        # Save to disk if we have a lot of items or it's been a while
+        if len(self.cache) % 20 == 0:
             self._save_cache()
     
-    def _load_health_data(self) -> None:
-        """Load API health data from file"""
-        try:
-            if os.path.exists(HEALTH_FILE):
-                with open(HEALTH_FILE, "r") as f:
-                    self.health_data = json.load(f)
-                logger.info(f"Loaded TweetScout API health data")
-        except Exception as e:
-            logger.error(f"Error loading TweetScout health data: {e}")
-            self.health_data = {
-                "last_checked": 0,
-                "endpoints": {}
-            }
-    
-    def _save_health_data(self) -> None:
-        """Save API health data to file"""
-        try:
-            # Create directory if it doesn't exist
-            os.makedirs(os.path.dirname(HEALTH_FILE), exist_ok=True)
-            
-            with open(HEALTH_FILE, "w") as f:
-                json.dump(self.health_data, f)
-                
-            logger.debug(f"Saved TweetScout API health data")
-        except Exception as e:
-            logger.error(f"Error saving TweetScout health data: {e}")
-    
-    def _open_circuit_breaker(self) -> None:
+    def _open_circuit_breaker(self):
         """Open the circuit breaker"""
         self.circuit_open = True
         self.circuit_open_time = time.time()
-        logger.warning("TweetScout API circuit breaker opened")
+        logger.warning("Circuit breaker opened for TweetScout API due to repeated failures")
     
     def _check_circuit_breaker(self) -> bool:
         """
-        Check if circuit breaker is open
+        Check if circuit breaker is open.
         
         Returns:
             True if circuit is closed (requests allowed), False if open
         """
         if not self.circuit_open:
             return True
-        
-        # Check if circuit reset timeout has expired
-        if time.time() - self.circuit_open_time > self.circuit_reset_timeout:
-            logger.info("TweetScout API circuit breaker reset")
+            
+        current_time = time.time()
+        if current_time - self.circuit_open_time > self.circuit_reset_timeout:
             self.circuit_open = False
             self.failure_count = 0
+            logger.info("Circuit breaker reset for TweetScout API")
             return True
-        
+            
         return False
     
-    async def ensure_session(self) -> None:
+    async def ensure_session(self):
         """Ensure we have an active session"""
-        if self.session is None or self.session.closed:
-            self.session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=30)
-            )
-            logger.info("Created new aiohttp session for TweetScout API")
-            
-            # Reload API key from environment
-            self.api_key = os.environ.get("TWEETSCOUT_API_KEY", "")
-            if self.api_key:
-                api_key_preview = self.api_key[:6] + "..." if len(self.api_key) > 6 else ""
-                logger.info(f"Using TweetScout API key: {api_key_preview}")
+        if self.session is None:
+            self.session = aiohttp.ClientSession()
     
-    async def close(self) -> None:
+    async def close(self):
         """Close the session"""
-        if self.session and not self.session.closed:
+        if self.session:
             await self.session.close()
-            logger.info("Closed TweetScout API session")
+            self.session = None
     
-    async def check_api_health(self) -> Dict[str, Any]:
+    async def _make_request(self, endpoint: str, method: str = "GET", 
+                           params: Optional[Dict[str, Any]] = None, 
+                           json_data: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
         """
-        Check the health of all TweetScout API endpoints
-        
-        Returns:
-            Dictionary with health status for each endpoint
-        """
-        # Skip if checked recently (within 5 minutes)
-        if time.time() - self.health_data.get("last_checked", 0) < 300:
-            return self.health_data
-        
-        await self.ensure_session()
-        
-        health_results = {"endpoints": {}}
-        
-        # Check trending endpoint as a simple test
-        endpoint = self.endpoints["trending_topics"]
-        url = urljoin(self.base_url, endpoint)
-        
-        try:
-            # Make request with small timeout
-            timeout = aiohttp.ClientTimeout(total=5)
-            headers = {
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json"
-            }
-            
-            async with self.session.get(url, headers=headers, timeout=timeout) as response:
-                status = response.status
-                healthy = status == 200
-                
-                # Update health data
-                health_results["endpoints"][endpoint] = {
-                    "healthy": healthy,
-                    "status_code": status,
-                    "timestamp": time.time()
-                }
-                
-                if healthy:
-                    logger.info(f"TweetScout API endpoint {endpoint} is healthy")
-                else:
-                    logger.warning(f"TweetScout API endpoint {endpoint} returned status {status}")
-        
-        except Exception as e:
-            logger.error(f"Error checking TweetScout API health for {endpoint}: {e}")
-            health_results["endpoints"][endpoint] = {
-                "healthy": False,
-                "error": str(e),
-                "timestamp": time.time()
-            }
-        
-        # Update and save health data
-        health_results["last_checked"] = time.time()
-        self.health_data = health_results
-        self._save_health_data()
-        
-        return health_results
-    
-    async def _make_request(
-        self, 
-        endpoint_type: str, 
-        params: Dict[str, Any] = None, 
-        method: str = "GET",
-        max_retries: int = 3
-    ) -> Optional[Any]:
-        """
-        Make a request to the TweetScout API
+        Make a request to the TweetScout API.
         
         Args:
-            endpoint_type: Type of endpoint (must be in self.endpoints)
-            params: Query parameters
-            method: HTTP method
-            max_retries: Maximum number of retries
+            endpoint: API endpoint to call
+            method: HTTP method (GET or POST)
+            params: Query parameters for GET requests
+            json_data: JSON data for POST requests
             
         Returns:
             Response data or None on failure
         """
-        # Check if we have the API key
-        if not self.api_key:
-            logger.error("TweetScout API key not set")
-            return None
-        
         # Check circuit breaker
         if not self._check_circuit_breaker():
-            logger.warning("TweetScout API circuit breaker open, skipping request")
+            logger.warning(f"Circuit breaker open, skipping request to {endpoint}")
             return None
-        
-        # Ensure we have a session
-        await self.ensure_session()
-        
-        # Get endpoint from type
-        if endpoint_type not in self.endpoints:
-            logger.error(f"Unknown TweetScout API endpoint type: {endpoint_type}")
-            return None
-        
-        endpoint = self.endpoints[endpoint_type]
-        url = urljoin(self.base_url, endpoint)
-        
-        # Format URL if it contains parameters
-        if "{" in url and params:
-            for param_name, param_value in params.items():
-                if "{" + param_name + "}" in url:
-                    url = url.replace("{" + param_name + "}", str(param_value))
-                    # Remove from params to avoid duplicate
-                    params = {k: v for k, v in params.items() if k != param_name}
-        
-        # Prepare headers
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json"
-        }
         
         # Rate limiting
-        now = time.time()
-        if now - self.last_request_time < self.min_request_interval:
-            await asyncio.sleep(self.min_request_interval - (now - self.last_request_time))
+        current_time = time.time()
+        time_since_last_request = current_time - self.last_request_time
+        
+        if time_since_last_request < self.request_interval:
+            await asyncio.sleep(self.request_interval - time_since_last_request)
         
         self.last_request_time = time.time()
         
-        # Make the request with retries
-        retry_count = 0
-        last_error = None
+        # Make the request
+        await self.ensure_session()
         
-        while retry_count < max_retries:
-            try:
-                async with self.rate_limiter:
-                    if method == "GET":
-                        async with self.session.get(url, headers=headers, params=params) as response:
-                            status = response.status
-                            
-                            # Handle different status codes
-                            if status == 200:
-                                # Success, reset failure count
-                                self.failure_count = 0
-                                
-                                # Parse response
-                                try:
-                                    data = await response.json()
-                                    return data
-                                except Exception as e:
-                                    logger.error(f"Error parsing TweetScout API response: {e}")
-                                    last_error = e
-                                    retry_count += 1
-                                    await asyncio.sleep(1 * (2 ** retry_count))  # Exponential backoff
-                                    continue
-                            
-                            elif status == 429:
-                                # Rate limited, extract retry-after header and wait
-                                retry_after = response.headers.get("Retry-After", "5")
-                                try:
-                                    wait_time = float(retry_after)
-                                except ValueError:
-                                    wait_time = 5
-                                
-                                logger.warning(f"TweetScout API rate limited, waiting {wait_time}s")
-                                await asyncio.sleep(wait_time)
-                                retry_count += 1
-                                continue
-                            
-                            elif status == 401 or status == 403:
-                                # Auth failure, might be invalid API key
-                                logger.error(f"TweetScout API authentication failure: {status}")
-                                self.failure_count += 1
-                                if self.failure_count >= self.failure_threshold:
-                                    self._open_circuit_breaker()
-                                return None
-                            
-                            elif status >= 500:
-                                # Server error, retry with backoff
-                                logger.warning(f"TweetScout API server error: {status}")
-                                retry_count += 1
-                                await asyncio.sleep(1 * (2 ** retry_count))  # Exponential backoff
-                                continue
-                            
-                            else:
-                                # Other error
-                                logger.error(f"TweetScout API error: {status}")
-                                self.failure_count += 1
-                                if self.failure_count >= self.failure_threshold:
-                                    self._open_circuit_breaker()
-                                return None
-                    
+        url = f"{API_BASE_URL}/{endpoint}"
+        
+        # Header format is "x-api-key" according to documentation
+        headers = {"x-api-key": self.api_key}
+        
+        try:
+            if method.upper() == "GET":
+                async with self.session.get(url, headers=headers, params=params, timeout=20) as response:
+                    if response.status == 200:
+                        result = await response.json()
+                        # Reset failure count on success
+                        self.failure_count = 0
+                        logger.debug(f"Successfully retrieved data from {endpoint}")
+                        return result
                     else:
-                        # POST and other methods not implemented yet
-                        logger.error(f"Unsupported HTTP method: {method}")
+                        response_text = await response.text()
+                        self.failure_count += 1
+                        logger.warning(f"TweetScout API returned status code {response.status} for {method} {endpoint}: {response_text[:200]}")
+                        
+                        if self.failure_count >= self.failure_threshold:
+                            self._open_circuit_breaker()
+                            
                         return None
+            elif method.upper() == "POST":
+                async with self.session.post(url, headers=headers, json=json_data, timeout=20) as response:
+                    if response.status == 200:
+                        result = await response.json()
+                        # Reset failure count on success
+                        self.failure_count = 0
+                        logger.debug(f"Successfully sent data to {endpoint}")
+                        return result
+                    else:
+                        response_text = await response.text()
+                        self.failure_count += 1
+                        logger.warning(f"TweetScout API returned status code {response.status} for {method} {endpoint}: {response_text[:200]}")
+                        
+                        if self.failure_count >= self.failure_threshold:
+                            self._open_circuit_breaker()
+                            
+                        return None
+        except asyncio.TimeoutError:
+            self.failure_count += 1
+            logger.error(f"Timeout while making request to TweetScout API: {endpoint}")
             
-            except asyncio.TimeoutError:
-                logger.warning(f"TweetScout API request timed out (retry {retry_count+1}/{max_retries})")
-                retry_count += 1
-                await asyncio.sleep(1 * (2 ** retry_count))  # Exponential backoff
-                continue
+            if self.failure_count >= self.failure_threshold:
+                self._open_circuit_breaker()
+                
+            return None
+        except Exception as e:
+            self.failure_count += 1
+            logger.error(f"Error making request to TweetScout API: {e}")
             
-            except Exception as e:
-                logger.error(f"Error making TweetScout API request: {e}")
-                last_error = e
-                retry_count += 1
-                await asyncio.sleep(1 * (2 ** retry_count))  # Exponential backoff
-                continue
-        
-        # All retries failed
-        logger.error(f"TweetScout API request failed after {max_retries} retries: {last_error}")
-        self.failure_count += 1
-        if self.failure_count >= self.failure_threshold:
-            self._open_circuit_breaker()
-        
-        return None
+            if self.failure_count >= self.failure_threshold:
+                self._open_circuit_breaker()
+                
+            return None
     
-    async def search_tweets(
-        self, 
-        query: str, 
-        days_back: int = 7,
-        max_results: int = 100
-    ) -> Dict[str, Any]:
+    async def get_list_tweets(self, list_id: str, cursor: Optional[str] = None) -> Optional[Dict[str, Any]]:
         """
-        Search for tweets matching a query
+        Get tweets from a Twitter list.
+        
+        Args:
+            list_id: Twitter list ID
+            cursor: Pagination cursor
+            
+        Returns:
+            List tweets data or None on failure
+        """
+        # Check cache first
+        cache_key = f"list_tweets_{list_id}_{cursor}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            logger.info(f"Using cached list tweets for list {list_id}")
+            return cached_data
+        
+        # Build params
+        params = {"list_id": list_id}
+        if cursor:
+            params["cursor"] = cursor
+        
+        # Make request
+        result = await self._make_request("list-tweets", "GET", params)
+        
+        if result:
+            self._add_to_cache(cache_key, result)
+            
+        return result
+    
+    async def search_tweets(self, query: str, cursor: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        """
+        Search for tweets.
         
         Args:
             query: Search query
-            days_back: Number of days back to search
-            max_results: Maximum number of results to return
+            cursor: Pagination cursor
             
         Returns:
-            Dictionary with search results
+            Search results or None on failure
         """
         # Check cache first
-        cache_key = f"tweet_search:{query}:{days_back}"
-        cached = self._get_from_cache(cache_key)
-        if cached:
-            return cached
+        cache_key = f"search_tweets_{query}_{cursor}"
+        cached_data = self._get_from_cache(cache_key)
         
-        # Set time range
-        end_time = datetime.now()
-        start_time = end_time - timedelta(days=days_back)
+        if cached_data:
+            logger.info(f"Using cached search results for query '{query}'")
+            return cached_data
         
-        # Prepare parameters
-        params = {
-            "query": query,
-            "start_time": start_time.isoformat(),
-            "end_time": end_time.isoformat(),
-            "max_results": max_results
-        }
+        # Build params
+        params = {"query": query}
+        if cursor:
+            params["cursor"] = cursor
         
         # Make request
-        logger.info(f"Searching tweets for: {query} (last {days_back} days)")
-        data = await self._make_request("search_tweets", params)
+        result = await self._make_request("search-tweets", "GET", params)
         
-        if not data:
-            return {
-                "success": False,
-                "tweets": [],
-                "metadata": {
-                    "total_tweets": 0
-                }
-            }
-        
-        # Format results
-        tweets = data.get("data", [])
-        result = {
-            "success": True,
-            "tweets": tweets,
-            "metadata": {
-                "total_tweets": len(tweets)
-            }
-        }
-        
-        # Add metrics
-        unique_accounts = len(set(tweet.get("author_id", "") for tweet in tweets))
-        engagement = sum(tweet.get("public_metrics", {}).get("like_count", 0) + 
-                        tweet.get("public_metrics", {}).get("retweet_count", 0) + 
-                        tweet.get("public_metrics", {}).get("reply_count", 0) 
-                        for tweet in tweets)
-        
-        result["metrics"] = {
-            "total_tweets": len(tweets),
-            "unique_accounts": unique_accounts,
-            "total_engagement": engagement,
-            "engagement_rate": engagement / len(tweets) if tweets else 0
-        }
-        
-        # Cache results
-        self._add_to_cache(cache_key, result)
-        
+        if result:
+            self._add_to_cache(cache_key, result)
+            
         return result
     
-    async def get_trending_topics(self) -> List[Dict[str, Any]]:
+    async def get_user_tweets(self, username: str, cursor: Optional[str] = None) -> Optional[Dict[str, Any]]:
         """
-        Get trending topics
-        
-        Returns:
-            List of trending topics
-        """
-        # Check cache first
-        cache_key = "trending_topics"
-        cached = self._get_from_cache(cache_key)
-        if cached:
-            return cached
-        
-        # Make request
-        logger.info("Getting trending topics")
-        data = await self._make_request("trending_topics")
-        
-        if not data:
-            return []
-        
-        # Extract trends
-        trends = data.get("data", [])
-        
-        # Cache results
-        self._add_to_cache(cache_key, trends)
-        
-        return trends
-    
-    async def get_account_info(self, user_id: str) -> Optional[Dict[str, Any]]:
-        """
-        Get basic account information for a Twitter user
+        Get tweets from a user's timeline.
         
         Args:
-            user_id: Twitter user ID
+            username: Twitter username
+            cursor: Pagination cursor
             
         Returns:
-            Dictionary with account information or None on failure
+            User tweets or None on failure
         """
         # Check cache first
-        cache_key = f"account_info:{user_id}"
-        cached = self._get_from_cache(cache_key)
-        if cached:
-            return cached
+        cache_key = f"user_tweets_{username}_{cursor}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            logger.info(f"Using cached tweets for user @{username}")
+            return cached_data
+        
+        # Build params
+        params = {"username": username}
+        if cursor:
+            params["cursor"] = cursor
         
         # Make request
-        logger.info(f"Getting account info for user: {user_id}")
-        params = {"user_id": user_id}
-        data = await self._make_request("account_info", params)
+        result = await self._make_request("user-tweets", "GET", params)
         
-        if not data:
-            return None
+        if result:
+            self._add_to_cache(cache_key, result)
+            
+        return result
+    
+    async def get_followers_stats(self, query: str) -> Optional[Dict[str, Any]]:
+        """
+        Get stats about a user's followers.
         
-        # Cache results
-        self._add_to_cache(cache_key, data)
+        Args:
+            query: Twitter username or list name
+            
+        Returns:
+            Followers stats or None on failure
+        """
+        # Check cache first
+        cache_key = f"followers_stats_{query}"
+        cached_data = self._get_from_cache(cache_key)
         
-        return data
+        if cached_data:
+            logger.info(f"Using cached followers stats for '{query}'")
+            return cached_data
+        
+        # Build params
+        params = {"query": query}
+        
+        # Make request
+        result = await self._make_request("followers-stats", "GET", params)
+        
+        if result:
+            self._add_to_cache(cache_key, result)
+            
+        return result
+    
+    async def extract_token_mentions(self, tweets: List[Dict[str, Any]]) -> List[str]:
+        """
+        Extract token mentions from tweets.
+        
+        Args:
+            tweets: List of tweets
+            
+        Returns:
+            List of token symbols or addresses
+        """
+        token_mentions = []
+        
+        for tweet in tweets:
+            text = tweet.get("full_text", "")
+            
+            # Extract cashtags like $SOL
+            import re
+            cashtags = re.findall(r'\$([A-Za-z0-9_]+)', text)
+            for cashtag in cashtags:
+                if len(cashtag) >= 2 and len(cashtag) <= 10:
+                    token_mentions.append(cashtag)
+            
+            # Extract Solana addresses (if any)
+            sol_addresses = re.findall(r'[A-HJ-NP-Za-km-z1-9]{32,44}', text)
+            token_mentions.extend(sol_addresses)
+        
+        # Return unique mentions
+        return list(set(token_mentions))
+    
+    async def get_token_social_data(self, token_symbol: str) -> Dict[str, Any]:
+        """
+        Get social data for a token.
+        
+        Args:
+            token_symbol: Token symbol or name
+            
+        Returns:
+            Social data including mentions, sentiment, and trending status
+        """
+        # Check cache first
+        cache_key = f"token_social_{token_symbol.lower()}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            logger.info(f"Using cached social data for token {token_symbol}")
+            return cached_data
+        
+        # Search for token mentions
+        search_results = await self.search_tweets(f"${token_symbol} solana")
+        
+        if not search_results:
+            search_results = await self.search_tweets(token_symbol)
+        
+        tweets = search_results.get("tweets", []) if search_results else []
+        
+        # Calculate social metrics
+        mention_count = len(tweets)
+        
+        # Calculate basic sentiment
+        positive_count = 0
+        negative_count = 0
+        
+        for tweet in tweets:
+            text = tweet.get("full_text", "").lower()
+            
+            # Very basic sentiment detection
+            positive_terms = ["moon", "bullish", "buy", "up", "good", "great", "amazing"]
+            negative_terms = ["dump", "bearish", "sell", "down", "bad", "terrible", "scam"]
+            
+            for term in positive_terms:
+                if term in text:
+                    positive_count += 1
+                    break
+                    
+            for term in negative_terms:
+                if term in text:
+                    negative_count += 1
+                    break
+        
+        # Calculate sentiment ratio (0.5 is neutral)
+        sentiment = 0.5  # default neutral
+        if positive_count + negative_count > 0:
+            sentiment = positive_count / (positive_count + negative_count)
+        
+        # Check if trending
+        is_trending = mention_count > 5
+        
+        # Package data
+        social_data = {
+            "mention_count": mention_count,
+            "sentiment": sentiment,
+            "is_trending": is_trending,
+            "positive_count": positive_count,
+            "negative_count": negative_count,
+            "tweets": tweets[:5]  # Store a few sample tweets
+        }
+        
+        # Cache the result
+        self._add_to_cache(cache_key, social_data)
+        
+        return social_data
+    
+    async def get_trending_tokens(self) -> List[str]:
+        """
+        Get trending token symbols from Twitter.
+        
+        Returns:
+            List of trending token symbols
+        """
+        # Try multiple crypto-related lists
+        crypto_lists = [
+            "1405205204938407939",  # Popular crypto list
+            "1341106312784326657",  # Another crypto list
+            "917756082387668992"     # Third crypto list
+        ]
+        
+        all_tweets = []
+        
+        for list_id in crypto_lists:
+            list_data = await self.get_list_tweets(list_id)
+            
+            if list_data:
+                tweets = list_data.get("tweets", [])
+                all_tweets.extend(tweets)
+                
+                if len(all_tweets) >= 100:
+                    break
+        
+        # If we couldn't get list tweets, try search fallback
+        if len(all_tweets) < 10:
+            search_queries = ["solana token", "solana memecoin", "solana crypto"]
+            
+            for query in search_queries:
+                search_data = await self.search_tweets(query)
+                
+                if search_data:
+                    tweets = search_data.get("tweets", [])
+                    all_tweets.extend(tweets)
+                    
+                    if len(all_tweets) >= 100:
+                        break
+        
+        # Extract token mentions
+        token_mentions = await self.extract_token_mentions(all_tweets)
+        
+        return token_mentions
+    
+    async def get_trending_keywords(self) -> List[str]:
+        """
+        Get trending keywords from Twitter.
+        
+        Returns:
+            List of trending keywords related to Solana tokens
+        """
+        # Try to get tweets from multiple sources
+        all_tweets = []
+        
+        # Try list tweets first
+        list_data = await self.get_list_tweets("1405205204938407939")  # Popular crypto list
+        
+        if list_data:
+            tweets = list_data.get("tweets", [])
+            all_tweets.extend(tweets)
+        
+        # Try search as backup
+        if len(all_tweets) < 20:
+            search_terms = ["solana new token", "solana launch", "solana gem"]
+            
+            for term in search_terms:
+                search_data = await self.search_tweets(term)
+                
+                if search_data:
+                    tweets = search_data.get("tweets", [])
+                    all_tweets.extend(tweets)
+                    
+                    if len(all_tweets) >= 50:
+                        break
+        
+        # Try user tweets as last resort
+        if len(all_tweets) < 20:
+            user_accounts = ["solana", "solanagems", "SolanaDaily"]
+            
+            for username in user_accounts:
+                user_data = await self.get_user_tweets(username)
+                
+                if user_data:
+                    tweets = user_data.get("tweets", [])
+                    all_tweets.extend(tweets)
+                    
+                    if len(all_tweets) >= 50:
+                        break
+        
+        # Extract keywords from tweets
+        keywords = []
+        
+        for tweet in all_tweets:
+            text = tweet.get("full_text", "")
+            
+            # Extract hashtags and cashtags
+            import re
+            hashtags = re.findall(r'#(\w+)', text)
+            cashtags = re.findall(r'\$(\w+)', text)
+            
+            # Add with proper prefixes
+            for tag in hashtags:
+                if len(tag) > 2:
+                    keywords.append(f"#{tag.lower()}")
+            
+            for tag in cashtags:
+                if len(tag) > 2:
+                    keywords.append(f"${tag.lower()}")
+            
+            # Extract words that might be tokens
+            words = text.split()
+            for word in words:
+                word = word.strip().lower()
+                
+                # Words that might be tokens: uppercase, or contain "coin", "token", etc.
+                if (word.isupper() and len(word) >= 3 and len(word) <= 8) or \
+                   any(term in word for term in ["token", "coin", "nft", "swap", "dex"]):
+                    keywords.append(word)
+        
+        # Deduplicate and filter nonsense
+        unique_keywords = []
+        for kw in keywords:
+            kw = kw.lower()
+            if (len(kw) >= 3 and len(kw) <= 20) and kw not in unique_keywords:
+                unique_keywords.append(kw)
+        
+        # If we have too few keywords, add some common ones
+        if len(unique_keywords) < 10:
+            common_keywords = [
+                "solana", "memecoin", "airdrop", "presale", "jupiter", "raydium", 
+                "bonk", "pump", "launchpad", "meme"
+            ]
+            for kw in common_keywords:
+                if kw not in unique_keywords:
+                    unique_keywords.append(kw)
+        
+        return unique_keywords[:50]  # Limit to 50 keywords
 
 async def test_client():
     """Test the TweetScout API client"""
-    logger.info("Testing TweetScout API client")
+    client = TweetScoutAPIClient()
     
-    client = TweetScoutClient()
-    await client.ensure_session()
-    
-    # Check API health
-    logger.info("Checking API health")
-    health = await client.check_api_health()
-    logger.info(f"API health: {health}")
-    
-    # Get trending topics
-    logger.info("Getting trending topics")
-    trends = await client.get_trending_topics()
-    logger.info(f"Found {len(trends)} trending topics")
-    if trends:
-        logger.info(f"Top trending topic: {trends[0]}")
-    
-    # Search for tweets
-    logger.info("Searching for tweets")
-    search_result = await client.search_tweets("Solana")
-    tweets = search_result.get("tweets", [])
-    logger.info(f"Found {len(tweets)} tweets about Solana")
-    if tweets:
-        logger.info(f"Tweet 1: {tweets[0].get('text', '')}")
-    
-    # Clean up
-    await client.close()
-    logger.info("Test complete")
+    try:
+        # Get trending tokens
+        trending_tokens = await client.get_trending_tokens()
+        print(f"Trending tokens: {trending_tokens[:10]}")
+        
+        # Get trending keywords
+        trending_keywords = await client.get_trending_keywords()
+        print(f"Trending keywords: {trending_keywords[:10]}")
+        
+        # Get token social data
+        if trending_tokens:
+            token = trending_tokens[0]
+            social_data = await client.get_token_social_data(token)
+            print(f"Social data for {token}: {social_data}")
+    finally:
+        await client.close()
 
 if __name__ == "__main__":
     asyncio.run(test_client())

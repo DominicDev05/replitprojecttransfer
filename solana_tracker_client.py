@@ -1,187 +1,84 @@
+#!/usr/bin/env python3
 """
-Solana Tracker Client
+Solana Tracker Security API Client
 
-This module provides integration with the Solana Tracker API for token security verification
-and analysis. It implements rate limiting to ensure we don't exceed the API usage limits.
-
-Key features:
-1. Token security verification using the Rugcheck API
-2. Rate limiting (max 3 requests per minute)
-3. Caching to minimize API calls
-4. Circuit breaker pattern for reliability
-5. Fallback mechanisms
+This module provides a client for the Solana Tracker API to get security and risk
+information for Solana tokens.
 """
 
 import os
 import time
 import json
-import asyncio
+import re
 import logging
-import random
-from typing import Dict, List, Optional, Any, Tuple
+import asyncio
 import aiohttp
-from datetime import datetime, timedelta
+from typing import Dict, List, Any, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("solana_tracker.log"),
-        logging.StreamHandler()
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger("solana_tracker")
 
-class SolanaTrackerClient:
+# API key from environment
+SOLANA_TRACKER_API_KEY = os.environ.get("SOLANA_TRACKER_API_KEY")
+API_BASE_URL = "https://data.solanatracker.io/v1"
+
+# Cache settings
+CACHE_FILE = "data/solana_tracker_cache.json"
+CACHE_EXPIRY = 3600  # 1 hour
+os.makedirs("data", exist_ok=True)
+
+class SolanaTrackerAPIClient:
     """
-    Client for interacting with the Solana Tracker API.
-    Implements rate limiting and circuit breaker pattern.
+    Client for the Solana Tracker API to get security and risk information
+    for Solana tokens.
     """
     
     def __init__(self):
-        """Initialize the Solana Tracker client"""
-        # API configuration
-        self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
-        self.base_url = "https://data.solanatracker.io/v1"
-        
-        if not self.api_key:
-            logger.warning("SOLANA_TRACKER_API_KEY not found in environment variables. API functionality will be limited.")
-        else:
-            logger.info(f"Using Solana Tracker API key: {self.api_key[:5]}...{self.api_key[-5:] if len(self.api_key) > 10 else ''}")
-        
-        # Session
+        """Initialize the Solana Tracker API client"""
+        self.api_key = SOLANA_TRACKER_API_KEY
+        self.cache = {}
         self.session = None
-        
-        # Rate limiting - Free tier allows 1 request per second
-        self.request_timestamps = []
-        self.max_requests_per_minute = 60  # 60 requests per minute (1 per second)
-        self.request_window = 60  # 1 minute in seconds
-        self.min_request_interval = 1.0  # Minimum 1 second between requests
-        
-        # Monthly quota tracking
-        self.monthly_quota = 10000
-        self.current_month = datetime.now().month
-        self.current_year = datetime.now().year
-        self.monthly_request_count = 0
-        self.quota_file = "data/solana_tracker_quota.json"
-        self._load_quota_data()
-        
-        # Circuit breaker
+        self.last_request_time = 0
+        self.request_interval = 2  # 2 seconds between requests to avoid rate limits
         self.circuit_open = False
         self.circuit_open_time = 0
-        self.consecutive_failures = 0
-        self.max_consecutive_failures = 3
         self.circuit_reset_timeout = 300  # 5 minutes
-        
-        # Cache
-        self.cache = {}
-        self.cache_expiry = {}
-        self.cache_duration = 3600  # 1 hour
-        self._load_cache()
-        
-        # Statistics
-        self.request_count = 0
-        self.success_count = 0
         self.failure_count = 0
-        self.cache_hit_count = 0
-        
-        logger.info("Solana Tracker client initialized")
-        
-    def _load_cache(self) -> None:
+        self.failure_threshold = 5
+        self._load_cache()
+    
+    def _load_cache(self):
         """Load cache from file"""
         try:
-            cache_file = "data/solana_tracker_cache.json"
-            if os.path.exists(cache_file):
-                with open(cache_file, "r") as f:
+            if os.path.exists(CACHE_FILE):
+                with open(CACHE_FILE, "r") as f:
                     cache_data = json.load(f)
-                    self.cache = cache_data.get("cache", {})
-                    self.cache_expiry = {k: float(v) for k, v in cache_data.get("expiry", {}).items()}
-                    logger.info(f"Loaded {len(self.cache)} items from cache")
-                    
-                    # Clean expired items
+                    # Filter out expired entries
                     current_time = time.time()
-                    expired_keys = [k for k, v in self.cache_expiry.items() if v < current_time]
-                    for key in expired_keys:
-                        if key in self.cache:
-                            del self.cache[key]
-                        if key in self.cache_expiry:
-                            del self.cache_expiry[key]
-                    
-                    if expired_keys:
-                        logger.info(f"Removed {len(expired_keys)} expired items from cache")
+                    self.cache = {
+                        k: v for k, v in cache_data.items()
+                        if current_time - v.get("timestamp", 0) < CACHE_EXPIRY
+                    }
+                    logger.info(f"Loaded {len(self.cache)} items from Solana Tracker API cache")
         except Exception as e:
-            logger.error(f"Error loading cache: {e}")
+            logger.error(f"Error loading Solana Tracker API cache: {e}")
             self.cache = {}
-            self.cache_expiry = {}
     
-    def _load_quota_data(self) -> None:
-        """Load monthly quota data from file"""
-        try:
-            if os.path.exists(self.quota_file):
-                with open(self.quota_file, "r") as f:
-                    quota_data = json.load(f)
-                    
-                    # Check if we need to reset for a new month
-                    saved_month = quota_data.get("month", 0)
-                    saved_year = quota_data.get("year", 0)
-                    
-                    if saved_month != self.current_month or saved_year != self.current_year:
-                        # New month, reset counter
-                        self.monthly_request_count = 0
-                        logger.info(f"New month detected. Reset monthly request count.")
-                    else:
-                        self.monthly_request_count = quota_data.get("count", 0)
-                        logger.info(f"Loaded quota data: {self.monthly_request_count}/{self.monthly_quota} requests used this month")
-            else:
-                # File doesn't exist, initialize with zeros
-                self.monthly_request_count = 0
-                self._save_quota_data()
-        except Exception as e:
-            logger.error(f"Error loading quota data: {e}")
-            self.monthly_request_count = 0
-            
-    def _save_quota_data(self) -> None:
-        """Save monthly quota data to file"""
-        try:
-            # Ensure directory exists
-            os.makedirs(os.path.dirname(self.quota_file), exist_ok=True)
-            
-            quota_data = {
-                "month": self.current_month,
-                "year": self.current_year,
-                "count": self.monthly_request_count,
-                "quota": self.monthly_quota,
-                "updated_at": datetime.now().isoformat()
-            }
-            
-            with open(self.quota_file, "w") as f:
-                json.dump(quota_data, f)
-        except Exception as e:
-            logger.error(f"Error saving quota data: {e}")
-    
-    def _save_cache(self) -> None:
+    def _save_cache(self):
         """Save cache to file"""
         try:
-            # Ensure directory exists
-            os.makedirs("data", exist_ok=True)
-            
-            cache_data = {
-                "cache": self.cache,
-                "expiry": self.cache_expiry,
-                "updated_at": datetime.now().isoformat()
-            }
-            
-            with open("data/solana_tracker_cache.json", "w") as f:
-                json.dump(cache_data, f)
-                
-            logger.info(f"Saved {len(self.cache)} items to cache")
+            with open(CACHE_FILE, "w") as f:
+                json.dump(self.cache, f)
         except Exception as e:
-            logger.error(f"Error saving cache: {e}")
-            
+            logger.error(f"Error saving Solana Tracker API cache: {e}")
+    
     def _get_from_cache(self, key: str) -> Optional[Any]:
         """
-        Get a value from the cache if it exists and is not expired.
+        Get a value from cache.
         
         Args:
             key: Cache key
@@ -189,34 +86,38 @@ class SolanaTrackerClient:
         Returns:
             Cached value or None if not found or expired
         """
-        if key in self.cache and key in self.cache_expiry:
-            if self.cache_expiry[key] > time.time():
-                self.cache_hit_count += 1
-                return self.cache[key]
+        if key in self.cache:
+            cache_entry = self.cache[key]
+            current_time = time.time()
+            
+            if current_time - cache_entry.get("timestamp", 0) < CACHE_EXPIRY:
+                return cache_entry.get("data")
                 
         return None
-        
-    def _add_to_cache(self, key: str, value: Any) -> None:
+    
+    def _add_to_cache(self, key: str, value: Any):
         """
-        Add a value to the cache.
+        Add a value to cache.
         
         Args:
             key: Cache key
             value: Value to cache
         """
-        self.cache[key] = value
-        self.cache_expiry[key] = time.time() + self.cache_duration
+        self.cache[key] = {
+            "data": value,
+            "timestamp": time.time()
+        }
         
-        # Save cache periodically
-        if self.request_count % 10 == 0:
+        # Save to disk if we have a lot of items or it's been a while
+        if len(self.cache) % 10 == 0:
             self._save_cache()
-            
-    def _open_circuit_breaker(self) -> None:
+    
+    def _open_circuit_breaker(self):
         """Open the circuit breaker"""
         self.circuit_open = True
         self.circuit_open_time = time.time()
-        logger.warning(f"Circuit breaker opened for Solana Tracker API")
-        
+        logger.warning("Circuit breaker opened for Solana Tracker API due to repeated failures")
+    
     def _check_circuit_breaker(self) -> bool:
         """
         Check if circuit breaker is open.
@@ -224,370 +125,505 @@ class SolanaTrackerClient:
         Returns:
             True if circuit is closed (requests allowed), False if open
         """
-        # Check if circuit is open
-        if self.circuit_open:
-            # Check if circuit reset timeout has elapsed
-            if time.time() - self.circuit_open_time > self.circuit_reset_timeout:
-                logger.info(f"Circuit breaker reset timeout elapsed for Solana Tracker API, closing circuit")
-                self.circuit_open = False
-                self.consecutive_failures = 0
-                return True
-            else:
-                return False
-                
-        return True
-        
-    def _check_rate_limit(self) -> bool:
-        """
-        Check if we're within rate limits.
-        
-        Returns:
-            True if request is allowed, False if rate limited
-        """
+        if not self.circuit_open:
+            return True
+            
         current_time = time.time()
-        
-        # Remove timestamps older than the window
-        self.request_timestamps = [ts for ts in self.request_timestamps 
-                                  if ts > current_time - self.request_window]
-                                  
-        # Check if we've exceeded the limit
-        if len(self.request_timestamps) >= self.max_requests_per_minute:
-            oldest_timestamp = min(self.request_timestamps)
-            wait_time = self.request_window - (current_time - oldest_timestamp)
-            logger.warning(f"Rate limit reached. Need to wait {wait_time:.2f} seconds.")
-            return False
+        if current_time - self.circuit_open_time > self.circuit_reset_timeout:
+            self.circuit_open = False
+            self.failure_count = 0
+            logger.info("Circuit breaker reset for Solana Tracker API")
+            return True
             
-        return True
-        
-    def _check_quota(self) -> bool:
-        """
-        Check if we're within the monthly quota.
-        
-        Returns:
-            True if request is allowed, False if quota exceeded
-        """
-        # Check for month change
-        now = datetime.now()
-        if now.month != self.current_month or now.year != self.current_year:
-            self.current_month = now.month
-            self.current_year = now.year
-            self.monthly_request_count = 0
-            logger.info("New month started. Reset monthly request count.")
-            
-        # Check quota
-        if self.monthly_request_count >= self.monthly_quota:
-            logger.warning(f"Monthly quota exceeded: {self.monthly_request_count}/{self.monthly_quota}")
-            return False
-            
-        return True
-        
-    async def ensure_session(self) -> None:
+        return False
+    
+    async def ensure_session(self):
         """Ensure we have an active session"""
-        if not self.session:
+        if self.session is None:
             self.session = aiohttp.ClientSession()
-            
-    async def close(self) -> None:
+    
+    async def close(self):
         """Close the session"""
         if self.session:
             await self.session.close()
             self.session = None
-            
-    async def _make_request(self, endpoint: str, params: Dict[str, Any] = None, method: str = "GET") -> Optional[Any]:
+    
+    async def _make_request(self, endpoint: str, method: str = "GET", 
+                           params: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
         """
-        Make a request to the Solana Tracker API with rate limiting.
+        Make a request to the Solana Tracker API.
         
         Args:
-            endpoint: API endpoint
-            params: Query parameters
-            method: HTTP method
+            endpoint: API endpoint to call
+            method: HTTP method (GET or POST)
+            params: Query parameters for the request
             
         Returns:
             Response data or None on failure
         """
         # Check circuit breaker
         if not self._check_circuit_breaker():
-            logger.warning(f"Circuit breaker open for Solana Tracker API, request blocked")
-            self.failure_count += 1
+            logger.warning(f"Circuit breaker open, skipping request to {endpoint}")
             return None
-            
-        # Check monthly quota
-        if not self._check_quota():
-            logger.warning(f"Monthly quota exceeded, request blocked")
-            self.failure_count += 1
-            return None
-            
-        # Check rate limit
-        if not self._check_rate_limit():
-            logger.warning(f"Rate limit exceeded, request blocked")
-            wait_time = 60 / self.max_requests_per_minute
-            logger.info(f"Waiting {wait_time:.2f} seconds before retry...")
-            await asyncio.sleep(wait_time)
-            return await self._make_request(endpoint, params, method)
-            
-        # Get from cache
-        cache_key = f"{endpoint}:{json.dumps(params or {}, sort_keys=True)}"
-        cached_value = self._get_from_cache(cache_key)
-        if cached_value is not None:
-            return cached_value
-            
-        # Increment request counts
-        self.request_count += 1
-        self.monthly_request_count += 1
-        self.request_timestamps.append(time.time())
         
-        # Save quota data periodically
-        if self.request_count % 5 == 0:
-            self._save_quota_data()
-            
-        # Ensure session
+        # Rate limiting
+        current_time = time.time()
+        time_since_last_request = current_time - self.last_request_time
+        
+        if time_since_last_request < self.request_interval:
+            await asyncio.sleep(self.request_interval - time_since_last_request)
+        
+        self.last_request_time = time.time()
+        
+        # Make the request
         await self.ensure_session()
         
+        url = f"{API_BASE_URL}/{endpoint}"
+        
+        # Try multiple header formats to ensure compatibility
+        headers = {
+            "x-api-key": self.api_key,
+            "X-API-KEY": self.api_key,
+            "Authorization": f"Bearer {self.api_key}",
+            "Accept": "application/json",
+            "User-Agent": "SolanaTokenScanner/2.0"
+        }
+        
         try:
-            url = f"{self.base_url}{endpoint}"
-            # Using authentication headers as specified in the API documentation
-            headers = {
-                "x-api-key": self.api_key,  # This is the correct header for Solana Tracker API
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "User-Agent": "SolanaTokenScanner/1.0"  # Add user agent to identify ourselves
-            }
+            # Log the request (without the full API key for security)
+            masked_key = self.api_key[:5] + "..." + self.api_key[-5:] if len(self.api_key or "") > 10 else "Not set"
+            logger.debug(f"Making request to Solana Tracker API: {url} with API key {masked_key}")
             
-            # Enforce minimum delay between requests (1 second for free tier)
-            if self.request_timestamps and time.time() - self.request_timestamps[-1] < 1.0:
-                wait_time = 1.0 - (time.time() - self.request_timestamps[-1])
-                logger.info(f"Rate limiting: Waiting {wait_time:.2f}s to maintain 1 req/sec rate limit")
-                await asyncio.sleep(wait_time)
-            
-            logger.info(f"Making {method} request to {url}")
-            
-            if method == "GET":
-                async with self.session.get(url, params=params, headers=headers, timeout=30) as response:
+            if method.upper() == "GET":
+                async with self.session.get(url, headers=headers, params=params, timeout=10) as response:
                     if response.status == 200:
-                        self.success_count += 1
-                        self.consecutive_failures = 0
-                        data = await response.json()
-                        self._add_to_cache(cache_key, data)
-                        return data
+                        result = await response.json()
+                        # Reset failure count on success
+                        self.failure_count = 0
+                        logger.debug(f"Successfully retrieved data from {endpoint}")
+                        return result
                     else:
-                        self.failure_count += 1
-                        self.consecutive_failures += 1
-                        error_text = await response.text()
-                        logger.error(f"Error from Solana Tracker API ({response.status}): {error_text}")
+                        response_text = await response.text()
+                        logger.warning(f"Solana Tracker API returned status code {response.status} for {endpoint}: {response_text[:200]}")
                         
-                        # Open circuit breaker if too many consecutive failures
-                        if self.consecutive_failures >= self.max_consecutive_failures:
+                        # Increment failure counter
+                        self.failure_count += 1
+                        
+                        # Try alternative endpoint format if we get a 404
+                        if response.status == 404 and "/v1/" in url:
+                            alt_url = url.replace("/v1/", "/api/v1/")
+                            logger.info(f"Trying alternative endpoint format: {alt_url}")
+                            
+                            async with self.session.get(alt_url, headers=headers, params=params, timeout=10) as alt_response:
+                                if alt_response.status == 200:
+                                    result = await alt_response.json()
+                                    logger.info(f"Successfully retrieved data from alternative endpoint")
+                                    self.failure_count = 0
+                                    return result
+                                else:
+                                    alt_text = await alt_response.text()
+                                    logger.warning(f"Alternative endpoint also failed with status {alt_response.status}: {alt_text[:200]}")
+                        
+                        if self.failure_count >= self.failure_threshold:
                             self._open_circuit_breaker()
                             
                         return None
-            elif method == "POST":
-                async with self.session.post(url, json=params, headers=headers, timeout=30) as response:
-                    if response.status == 200:
-                        self.success_count += 1
-                        self.consecutive_failures = 0
-                        data = await response.json()
-                        self._add_to_cache(cache_key, data)
-                        return data
-                    else:
-                        self.failure_count += 1
-                        self.consecutive_failures += 1
-                        error_text = await response.text()
-                        logger.error(f"Error from Solana Tracker API ({response.status}): {error_text}")
-                        
-                        # Open circuit breaker if too many consecutive failures
-                        if self.consecutive_failures >= self.max_consecutive_failures:
-                            self._open_circuit_breaker()
-                            
-                        return None
-        except Exception as e:
+            else:
+                logger.warning(f"Method {method} not supported for Solana Tracker API")
+                return None
+                
+        except asyncio.TimeoutError:
             self.failure_count += 1
-            self.consecutive_failures += 1
-            logger.error(f"Exception making request to Solana Tracker API: {str(e)}")
+            logger.error(f"Timeout while making request to Solana Tracker API: {endpoint}")
             
-            # Open circuit breaker if too many consecutive failures
-            if self.consecutive_failures >= self.max_consecutive_failures:
+            if self.failure_count >= self.failure_threshold:
                 self._open_circuit_breaker()
                 
             return None
+        except Exception as e:
+            self.failure_count += 1
+            logger.error(f"Error making request to Solana Tracker API: {e}")
             
-    async def get_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token data including risk information from Solana Tracker.
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            Token data including risk information or None on failure
-        """
-        endpoint = f"/token/{token_address}"
-        return await self._make_request(endpoint)
-        
-    async def get_token_risk_score(self, token_address: str) -> Optional[float]:
-        """
-        Get token risk score using Solana Tracker API.
-        The risk score is normalized on a scale of 1-10, with higher scores indicating higher risk.
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            Risk score (1-10, higher means higher risk) or None on failure
-        """
-        token_data = await self.get_token_data(token_address)
-        if not token_data or "risk" not in token_data:
+            if self.failure_count >= self.failure_threshold:
+                self._open_circuit_breaker()
+                
             return None
-            
-        risk_data = token_data.get("risk", {})
-        return risk_data.get("score", 10)  # Default to highest risk (10) if no score is available
-        
-    async def verify_token_safety(self, token_address: str, 
-                                 max_risk_score: float = 7.0) -> Tuple[bool, Optional[Dict[str, Any]]]:
+    
+    async def get_token_risk_score(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Verify if a token is safe based on Solana Tracker risk score.
-        Risk score is from 1-10, with higher scores indicating higher risk.
+        Get token risk score from Solana Tracker API.
         
         Args:
             token_address: Token address
-            max_risk_score: Maximum acceptable risk score (higher means riskier)
+            
+        Returns:
+            Risk score data or None on failure
+        """
+        # Check cache first
+        cache_key = f"risk_score_{token_address}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            logger.info(f"Using cached risk score data for token {token_address[:8]}...")
+            return cached_data
+        
+        # Try multiple possible endpoints
+        endpoints = [
+            f"tokens/{token_address}/risk",  # Standard endpoint
+            f"token/{token_address}/risk",   # Alternative format
+            f"risk/{token_address}"          # Another potential format
+        ]
+        
+        for endpoint in endpoints:
+            result = await self._make_request(endpoint)
+            
+            if result:
+                self._add_to_cache(cache_key, result)
+                return result
+        
+        logger.warning(f"Failed to get risk score for token {token_address[:8]}...")
+        return None
+    
+    async def process_risk_data(self, risk_data: Dict[str, Any], token_address: str) -> Dict[str, Any]:
+        """
+        Process and normalize risk data from Solana Tracker.
+        
+        Args:
+            risk_data: Raw risk data from API
+            token_address: Token address
+            
+        Returns:
+            Processed security data
+        """
+        processed_data = {
+            "token_address": token_address,
+            "timestamp": time.time()
+        }
+        
+        # Check if the response has the expected risk structure
+        if "risk" in risk_data:
+            risk_info = risk_data["risk"]
+            
+            # Extract the normalized risk score (1-10)
+            processed_data["risk_score"] = risk_info.get("score", 5) * 10  # Convert 1-10 to 0-100 scale
+            
+            # Extract rugged status
+            processed_data["is_honeypot"] = risk_info.get("rugged", False)
+            
+            # Check for serious risk factors
+            risks = risk_info.get("risks", [])
+            
+            # Set default values
+            processed_data["liquidity_locked"] = True  # Assume locked liquidity by default
+            processed_data["owner_concentration"] = 20  # Default owner concentration
+            
+            for risk in risks:
+                risk_name = risk.get("name", "").lower()
+                risk_level = risk.get("level", "").lower()
+                
+                # Check for mint authority risks
+                if "mint authority" in risk_name:
+                    processed_data["mint_authority_enabled"] = True
+                
+                # Check for freeze authority risks
+                if "freeze authority" in risk_name:
+                    processed_data["freeze_authority_enabled"] = True
+                
+                # Check for LP token risks
+                if "lp" in risk_name and "burn" in risk_name:
+                    processed_data["liquidity_locked"] = False
+                
+                # Check for liquidity risks
+                if ("liquidity" in risk_name and risk_level == "danger"):
+                    processed_data["low_liquidity"] = True
+                
+                # Check for holder concentration
+                if "single holder" in risk_name or "group ownership" in risk_name:
+                    # Extract ownership percentage if available in the description
+                    description = risk.get("description", "")
+                    ownership_match = re.search(r'(\d+)%', description)
+                    if ownership_match:
+                        processed_data["owner_concentration"] = int(ownership_match.group(1))
+                    else:
+                        # If percentage not found, use a default based on risk level
+                        if risk_level == "danger":
+                            processed_data["owner_concentration"] = 60
+                        elif risk_level == "warning":
+                            processed_data["owner_concentration"] = 40
+            
+            # If no specific owner concentration was found, derive from risk score
+            if "owner_concentration" not in processed_data:
+                # Higher risk score generally means higher owner concentration
+                if processed_data["risk_score"] > 70:
+                    processed_data["owner_concentration"] = 50
+                elif processed_data["risk_score"] > 50:
+                    processed_data["owner_concentration"] = 30
+                else:
+                    processed_data["owner_concentration"] = 20
+                    
+            # Set risk level based on risk score
+            if processed_data["risk_score"] >= 70:
+                processed_data["risk_level"] = "high"
+            elif processed_data["risk_score"] >= 40:
+                processed_data["risk_level"] = "medium"
+            else:
+                processed_data["risk_level"] = "low"
+        else:
+            # If the expected structure is not found, use default values
+            processed_data["risk_score"] = 50
+            processed_data["risk_level"] = "medium"
+            processed_data["owner_concentration"] = 20
+            processed_data["liquidity_locked"] = False
+            processed_data["is_honeypot"] = False
+        
+        logger.info(f"Processed risk data for {token_address[:8]}...: "
+                   f"Score={processed_data.get('risk_score')}, "
+                   f"Level={processed_data.get('risk_level')}, "
+                   f"Owner%={processed_data.get('owner_concentration')}")
+        
+        return processed_data
+    
+    async def get_token_security_data(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Get comprehensive security data for a token.
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            Security data or None on failure
+        """
+        # Check cache first
+        cache_key = f"security_data_{token_address}"
+        cached_data = self._get_from_cache(cache_key)
+        
+        if cached_data:
+            logger.info(f"Using cached security data for token {token_address[:8]}...")
+            return cached_data
+        
+        # Get risk score data
+        risk_data = await self.get_token_risk_score(token_address)
+        
+        if risk_data:
+            # Process and normalize the risk data
+            security_data = await self.process_risk_data(risk_data, token_address)
+            
+            # Cache the processed data
+            self._add_to_cache(cache_key, security_data)
+            
+            return security_data
+        
+        logger.warning(f"Failed to get security data for token {token_address[:8]}...")
+        return None
+    
+    async def verify_token_safety(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+        """
+        Verify if a token is safe to recommend.
+        
+        Args:
+            token_data: Token data including address, age, market cap, etc.
             
         Returns:
             Tuple of (is_safe, details)
         """
-        # Get token data which includes risk information
-        token_data = await self.get_token_data(token_address)
+        token_address = token_data.get("address")
+        token_symbol = token_data.get("symbol", "UNKNOWN")
+        token_age_hours = token_data.get("age_hours", 999)
+        token_market_cap = token_data.get("market_cap", 0)
         
-        if not token_data:
-            logger.warning(f"Failed to get token data from Solana Tracker API for {token_address}, using fallback assessment")
-            # Implement fallback logic - conditionally approve with warning
-            # This is important to keep the pipeline running when the API is unavailable
-            # Set a moderate risk score as a safety measure
-            return True, {
-                "is_safe": True,
-                "risk_score": 5.0,  # Medium risk as fallback
-                "is_rugged": False,
-                "warning": "Using fallback security assessment - Solana Tracker API unavailable",
-                "fallback_used": True,
-                "verified_at": datetime.now().isoformat()
-            }
+        if not token_address:
+            logger.warning("Token without address, cannot verify safety")
+            return False, {"reason": "Missing token address"}
+        
+        # Get security data
+        security_data = await self.get_token_security_data(token_address)
+        
+        if not security_data:
+            logger.warning(f"Could not get security data for {token_symbol} ({token_address[:8]}...)")
             
-        # Check if risk data is available
-        risk_data = token_data.get("risk", {})
-        if not risk_data:
-            logger.warning(f"No risk data available for token {token_address}")
-            # Handle case with missing risk data but other token data available
-            return True, {
-                "is_safe": True,
-                "risk_score": 5.0,  # Medium risk as fallback
-                "is_rugged": False,
-                "warning": "Limited security data available - proceeding with caution",
-                "fallback_used": True,
-                "verified_at": datetime.now().isoformat()
-            }
-            
-        # Extract risk information
-        risk_score = risk_data.get("score", 10)  # Default to highest risk (10) if no score is available
-        is_rugged = risk_data.get("rugged", False)
-        risks = risk_data.get("risks", [])
+            # For established tokens, we can be more lenient if security data is missing
+            if token_age_hours > 48 and token_market_cap > 500000:
+                logger.info(f"Using default security values for established token {token_symbol}")
+                security_data = {
+                    "risk_score": 50,
+                    "risk_level": "medium",
+                    "owner_concentration": 30,
+                    "liquidity_locked": True,
+                    "is_honeypot": False,
+                    "fallback": True
+                }
+            else:
+                # For newer tokens, we need security data
+                return False, {"reason": "Could not verify token security"}
         
-        # Token is considered safe if risk score is below threshold and not rugged
-        is_safe = (risk_score <= max_risk_score) and not is_rugged
+        # Extract security info
+        risk_score = security_data.get("risk_score", 50)
+        risk_level = security_data.get("risk_level", "medium")
+        owner_percent = security_data.get("owner_concentration", 0)
+        has_lp_lock = security_data.get("liquidity_locked", False)
+        is_honeypot = security_data.get("is_honeypot", False)
+        is_fallback = security_data.get("fallback", False)
         
-        # Prepare detailed response
-        details = {
-            "is_safe": is_safe,
+        # Package security info for logging and reference
+        security_info = {
             "risk_score": risk_score,
-            "is_rugged": is_rugged,
-            "risks": risks,
-            "verified_at": datetime.now().isoformat()
+            "risk_level": risk_level,
+            "owner_percent": owner_percent,
+            "has_lp_lock": has_lp_lock,
+            "is_honeypot": is_honeypot,
+            "token_age_hours": token_age_hours,
+            "token_symbol": token_symbol,
+            "using_fallback": is_fallback
         }
         
-        # Add reason if token is not safe
-        if not is_safe:
-            if is_rugged:
-                details["reason"] = "Token is rugged (no liquidity)"
-            else:
-                warning_factors = [r for r in risks if r.get("level") == "warning"]
-                danger_factors = [r for r in risks if r.get("level") == "danger"]
+        # CRITICAL RED FLAGS - These are immediate disqualifiers
+        if is_honeypot:
+            logger.warning(f"{token_symbol} detected as honeypot, rejecting")
+            security_info["reason"] = "Token is a honeypot"
+            return False, security_info
+        
+        # Critical risk score threshold
+        if risk_score > 80:
+            logger.warning(f"{token_symbol} has very high risk score ({risk_score}), rejecting")
+            security_info["reason"] = f"Very high risk score: {risk_score}"
+            return False, security_info
+        
+        # Extremely high owner concentration is a red flag
+        if owner_percent > 50:
+            logger.warning(f"{token_symbol} has extremely high owner concentration ({owner_percent}%), rejecting")
+            security_info["reason"] = f"Extremely high owner concentration: {owner_percent}%"
+            return False, security_info
+        
+        # ENHANCED VERIFICATION FOR NEW TOKENS
+        # Apply stricter checks for newer tokens
+        if token_age_hours < 48:
+            # For the newest tokens (under 6 hours), apply extremely strict standards
+            if token_age_hours < 6:
+                logger.info(f"{token_symbol} is very new ({token_age_hours} hours), applying strictest checks")
                 
-                if danger_factors:
-                    details["reason"] = f"Token has {len(danger_factors)} danger factors"
-                elif warning_factors:
-                    details["reason"] = f"Token has {len(warning_factors)} warning factors"
-                else:
-                    details["reason"] = f"Token risk score too high ({risk_score} > {max_risk_score})"
+                # For very new tokens, owner concentration should be moderate
+                if owner_percent > 25:
+                    logger.warning(f"{token_symbol} has high owner concentration ({owner_percent}%) for a very new token")
+                    security_info["reason"] = f"High owner concentration ({owner_percent}%) for very new token"
+                    return False, security_info
+                
+                # Very new tokens should have locked liquidity
+                if not has_lp_lock and token_market_cap < 500000:
+                    logger.warning(f"{token_symbol} is very new without locked liquidity")
+                    security_info["reason"] = "Very new token without locked liquidity"
+                    return False, security_info
+                
+                # For very new tokens, lower the risk threshold
+                if risk_score > 40 and is_fallback:
+                    logger.warning(f"{token_symbol} exceeds risk threshold for very new tokens with fallback data")
+                    security_info["reason"] = f"Exceeds risk threshold for very new tokens with fallback data: {risk_score}"
+                    return False, security_info
+                
+                # For very new tokens with fallback data, require higher market cap
+                if is_fallback and token_market_cap < 100000:
+                    logger.warning(f"{token_symbol} has too small market cap ({token_market_cap}) for a very new token with fallback data")
+                    security_info["reason"] = f"Too small market cap for very new token with fallback data"
+                    return False, security_info
+            
+            # For newer tokens (under 48 hours but more than 6)
+            else:
+                logger.info(f"{token_symbol} is new ({token_age_hours} hours), applying stricter checks")
+                
+                # New tokens with high owner concentration are riskier
+                if owner_percent > 40:
+                    logger.warning(f"{token_symbol} has high owner concentration ({owner_percent}%) for a new token")
+                    security_info["reason"] = f"High owner concentration ({owner_percent}%) for new token"
+                    return False, security_info
+                
+                # New tokens without locked liquidity and small market cap are riskier
+                if not has_lp_lock and token_market_cap < 250000:
+                    logger.warning(f"{token_symbol} is new without locked liquidity and has small market cap")
+                    security_info["reason"] = "New token without locked liquidity and small market cap"
+                    return False, security_info
+                
+                # Apply higher risk threshold for new tokens
+                if risk_score > 60 and not is_fallback:
+                    logger.warning(f"{token_symbol} exceeds risk threshold for new tokens: {risk_score}")
+                    security_info["reason"] = f"Exceeds risk threshold for new tokens: {risk_score}"
+                    return False, security_info
         
-        return is_safe, details
+        # STANDARD VERIFICATION FOR ESTABLISHED TOKENS
+        # For more established tokens, apply standard checks
+        else:
+            logger.info(f"{token_symbol} is established ({token_age_hours} hours), applying standard checks")
+            
+            # Check owner concentration for established tokens
+            if owner_percent > 45:
+                logger.warning(f"{token_symbol} has high owner concentration ({owner_percent}%)")
+                security_info["reason"] = f"High owner concentration: {owner_percent}%"
+                return False, security_info
+            
+            # Check risk score for established tokens
+            if risk_score > 70 and not is_fallback:
+                logger.warning(f"{token_symbol} exceeds risk threshold: {risk_score}")
+                security_info["reason"] = f"Exceeds risk threshold: {risk_score}"
+                return False, security_info
         
-    async def get_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
+        # If no checks failed, the token is considered safe
+        logger.info(f"{token_symbol} passed all security checks")
+        security_info["is_safe"] = True
+        return True, security_info
+    
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Get token data including risk information from Solana Tracker.
+        Verify the safety of multiple tokens.
         
         Args:
-            token_address: Token address
+            tokens: List of token data
             
         Returns:
-            Token data including risk information or None on failure
+            List of safe tokens with security info
         """
-        endpoint = f"/token/{token_address}"
-        return await self._make_request(endpoint)
+        safe_tokens = []
         
-    async def get_token_holders(self, token_address: str) -> Optional[List[Dict[str, Any]]]:
-        """
-        Get token holders.
-        
-        Args:
-            token_address: Token address
+        for token in tokens:
+            is_safe, security_info = await self.verify_token_safety(token)
             
-        Returns:
-            List of token holders or None on failure
-        """
-        endpoint = f"/token/{token_address}/holders"
-        result = await self._make_request(endpoint)
-        return result.get("holders") if result else None
-        
-    async def get_token_volume(self, token_address: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token volume data.
-        
-        Args:
-            token_address: Token address
+            # Add security info to token data
+            token["security_info"] = security_info
+            token["is_safe"] = is_safe
             
-        Returns:
-            Token volume data or None on failure
-        """
-        endpoint = f"/token/{token_address}/volume"
-        return await self._make_request(endpoint)
+            if is_safe:
+                safe_tokens.append(token)
+            else:
+                reason = security_info.get("reason", "Unknown reason")
+                logger.warning(f"Token {token.get('symbol')} ({token.get('address')[:8]}...) failed security check: {reason}")
         
-    async def get_token_price(self, token_address: str) -> Optional[float]:
-        """
-        Get token price.
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            Token price in USD or None on failure
-        """
-        endpoint = f"/token/{token_address}/price"
-        result = await self._make_request(endpoint)
-        return result.get("price") if result else None
+        return safe_tokens
 
 async def test_client():
-    """Test the Solana Tracker client"""
-    client = SolanaTrackerClient()
+    """Test the Solana Tracker API client"""
+    client = SolanaTrackerAPIClient()
     
     try:
-        # Test token address (replace with a real Solana token)
+        # Test with a sample token
         token_address = "71QXMcNExFJMvGZ88dF5Q6v5f4c36BsdvTrun61mpump"  # FATGIRLS token
         
-        # Test security verification
-        is_safe, details = await client.verify_token_safety(token_address)
+        # Get risk score
+        risk_data = await client.get_token_risk_score(token_address)
+        print(f"Risk data: {risk_data}")
         
+        # Get security data
+        security_data = await client.get_token_security_data(token_address)
+        print(f"Security data: {security_data}")
+        
+        # Test token verification
+        token_data = {
+            "address": token_address,
+            "symbol": "FATGIRLS",
+            "name": "FATGIRLS",
+            "age_hours": 24,
+            "market_cap": 500000
+        }
+        
+        is_safe, security_info = await client.verify_token_safety(token_data)
         print(f"Token safety: {is_safe}")
-        if details and "security_info" in details:
-            security_info = details["security_info"]
-            print(f"Risk score: {security_info.get('risk_score', 'N/A')}")
-            print(f"Rugcheck details: {json.dumps(security_info, indent=2)}")
+        print(f"Security info: {security_info}")
         
     finally:
         await client.close()
