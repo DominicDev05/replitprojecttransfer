@@ -84,8 +84,16 @@ class ImprovedSignalSender:
             entry_mcap = signal.get("entry_market_cap", market_cap)
             min_target = signal.get("min_target_market_cap", entry_mcap * 5)
             max_target = signal.get("max_target_market_cap", entry_mcap * 12)
-            min_multiplier = 5.0 if entry_mcap == 0 else min_target / entry_mcap
-            max_multiplier = 12.0 if entry_mcap == 0 else max_target / entry_mcap
+            
+            # Get the multipliers directly if available, otherwise calculate them
+            min_multiplier = signal.get("min_multiplier")
+            max_multiplier = signal.get("max_multiplier")
+            
+            # If multipliers aren't in the signal, calculate them from the targets
+            if min_multiplier is None:
+                min_multiplier = 5.0 if entry_mcap == 0 else min_target / entry_mcap
+            if max_multiplier is None:
+                max_multiplier = 12.0 if entry_mcap == 0 else max_target / entry_mcap
             
             # Extract confidence and bullish reasons
             confidence = signal.get("confidence_score", 75)
