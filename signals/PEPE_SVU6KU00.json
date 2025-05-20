@@ -1,0 +1,27 @@
+{
+  "token_name": "Pepe the Rapist",
+  "token_symbol": "PEPE",
+  "token_address": "4yRtaLycyB5t3ensrr8ud8Deq7TDeKZAZJDRsJahpump",
+  "market_cap": 4427.0,
+  "price": 0.0,
+  "volume_5m": 1873.9385069444445,
+  "hours_since_creation": 20.0,
+  "discovery_keyword": "pepe",
+  "entry_market_cap": 4427.0,
+  "min_target_market_cap": 31005.276265159726,
+  "max_target_market_cap": 77416.51253031944,
+  "entry_price": 0.0,
+  "min_target_price": 0.0,
+  "max_target_price": 0.0,
+  "risk_level": 2,
+  "confidence_score": 81,
+  "bullish_reasons": [
+    "Strong social presence with 31 mentions",
+    "High security score of 89",
+    "Rising volume and liquidity indicate growing interest"
+  ],
+  "take_profit_target": 100,
+  "stop_loss": -10,
+  "signal_time": 1747784695.5357618,
+  "dex": "pumpswap"
+}

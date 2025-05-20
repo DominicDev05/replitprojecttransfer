@@ -68,7 +68,14 @@ async def search_token(keyword):
                         if base_token and base_token.get("symbol", "").upper() == keyword.upper():
                             # This is an exact match
                             token = create_token_data(pair, keyword)
-                            logger.info(f"✅ Found exact match: {token['symbol']} ({token['name']})")
+                            
+                            # Check token age - reject tokens older than 72 hours
+                            hours_old = round((time.time() - token.get("created_at", 0)) / 3600, 1)
+                            if hours_old > 72:
+                                logger.warning(f"⚠️ Token {token['symbol']} is too old ({hours_old:.1f} hours) - rejecting")
+                                continue
+                                
+                            logger.info(f"✅ Found exact match: {token['symbol']} ({token['name']}) - {hours_old:.1f} hours old")
                             return token
                     
                     # If no exact match, take the first result
@@ -227,18 +234,80 @@ def generate_signal(token):
     """
     logger.info(f"📊 Generating signal for {token['symbol']}")
     
-    # Calculate target prices
+    # Calculate dynamic target prices based on token metrics
     entry_price = token["price"]
-    min_target_price = entry_price * 5  # 5x
-    max_target_price = entry_price * 12  # 12x
-    
     entry_mcap = token["market_cap"]
-    min_target_mcap = entry_mcap * 5  # 5x
-    max_target_mcap = entry_mcap * 12  # 12x
+    hours_old = round((time.time() - token.get("created_at", 0)) / 3600, 1)
+    volume_5m = token.get("volume_5m", 0)
+    social_score = token.get("social", {}).get("social_score", 0)
+    
+    # Calculate dynamic multipliers based on token characteristics
+    # Newer tokens with higher volume and social engagement have higher potential
+    base_min_multiplier = 3.0  # Base minimum multiplier
+    base_max_multiplier = 8.0  # Base maximum multiplier
+    
+    # Adjust for age - newer tokens have higher potential
+    age_factor = max(0, 1.0 - (hours_old / 72.0))  # 1.0 for brand new, 0.0 for 72h old
+    
+    # Adjust for volume - higher volume suggests more interest and potential
+    volume_factor = min(1.0, volume_5m / 10000.0)  # 1.0 for $10k+ 5min volume
+    
+    # Adjust for social metrics - higher social engagement suggests more potential
+    social_factor = social_score / 100.0  # 0.0 to 1.0 based on social score
+    
+    # Calculate final multipliers
+    min_multiplier = base_min_multiplier + (age_factor * 4.0) + (volume_factor * 2.0) + (social_factor * 1.0)
+    max_multiplier = base_max_multiplier + (age_factor * 8.0) + (volume_factor * 4.0) + (social_factor * 4.0)
+    
+    # Ensure reasonable ranges
+    min_multiplier = max(2.0, min(8.0, min_multiplier))  # 2x to 8x
+    max_multiplier = max(min_multiplier * 1.5, min(25.0, max_multiplier))  # 1.5x min to 25x
+    
+    # Calculate target prices
+    min_target_price = entry_price * min_multiplier
+    max_target_price = entry_price * max_multiplier
+    
+    # Calculate target market caps
+    min_target_mcap = entry_mcap * min_multiplier
+    max_target_mcap = entry_mcap * max_multiplier
+    
+    logger.info(f"Calculated targets for {token['symbol']}: {min_multiplier:.1f}x/{max_multiplier:.1f}x")
     
     # Create a signal
-    hours_old = round((time.time() - token.get("created_at", 0)) / 3600, 1)
-    risk_level = random.randint(1, 5)
+    # Calculate risk level based on token metrics (1 = lowest risk, 5 = highest risk)
+    security_score = token.get("security", {}).get("security_score", 0)
+    
+    # Base risk calculation on security score, age, and market cap
+    # Higher security score = lower risk
+    # Newer tokens = higher risk
+    # Lower market cap = higher risk
+    
+    # Security factor (0-5 scale, inverted from security score)
+    security_factor = max(0, 5 - (security_score / 20))  # 0 for perfect security, 5 for poor
+    
+    # Age factor (0-5 scale, higher for newer tokens)
+    age_factor = max(0, 5 - (hours_old / 14.4))  # 5 for brand new, 0 for 72h tokens
+    
+    # Market cap factor (0-5 scale, higher for smaller market caps)
+    mcap_factor = 0
+    if entry_mcap < 100000:  # Under $100k
+        mcap_factor = 5
+    elif entry_mcap < 500000:  # $100k-$500k
+        mcap_factor = 4
+    elif entry_mcap < 1000000:  # $500k-$1M
+        mcap_factor = 3
+    elif entry_mcap < 5000000:  # $1M-$5M
+        mcap_factor = 2
+    elif entry_mcap < 10000000:  # $5M-$10M
+        mcap_factor = 1
+    
+    # Calculate weighted risk score
+    risk_score = (security_factor * 0.5) + (age_factor * 0.3) + (mcap_factor * 0.2)
+    
+    # Convert to 1-5 scale
+    risk_level = max(1, min(5, round(risk_score)))
+    
+    logger.info(f"Calculated risk level for {token['symbol']}: {risk_level}/5")
     
     signal = {
         "token_name": token["name"],
@@ -252,6 +321,8 @@ def generate_signal(token):
         "entry_market_cap": entry_mcap,
         "min_target_market_cap": min_target_mcap,
         "max_target_market_cap": max_target_mcap,
+        "min_multiplier": min_multiplier,
+        "max_multiplier": max_multiplier,
         "entry_price": entry_price,
         "min_target_price": min_target_price,
         "max_target_price": max_target_price,
