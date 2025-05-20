@@ -77,14 +77,7 @@ config = {
     "max_risk_score": 75,  # Maximum risk score (0-100, lower is better)
     "discovery_interval": 30,  # Token discovery interval (seconds)
     "keyword_refresh_interval": 2400,  # Keyword refresh interval: 40 minutes
-    "require_verified": False,  # Require tokens to have verified contracts
-    "min_market_cap": 40000,
-    "max_market_cap": 15000000,
-    "min_5min_volume": 300,
-    "discovery_interval": 30,  # seconds
-    "keyword_refresh_interval": 40 * 60,  # 40 minutes
-    "require_verified": False,
-    "max_risk_score": 7.0
+    "require_verified": False  # Require tokens to have verified contracts
 }
 
 # Background tasks
