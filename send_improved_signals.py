@@ -70,42 +70,50 @@ class ImprovedSignalSender:
             Formatted message
         """
         try:
-            # Extract token info
-            token = signal.get("token", {})
-            symbol = token.get("symbol", "UNKNOWN")
-            name = token.get("name", "Unknown Token")
-            address = token.get("address", "")
-            market_cap = token.get("market_cap", 0)
-            volume_5m = token.get("volume_5m", 0)
-            created_time = token.get("created_time", "recently")
+            # Direct extraction from the root level of JSON structure
+            # This matches the structure we saw in the signal files
+            symbol = signal.get("token_symbol", "UNKNOWN")
+            name = signal.get("token_name", "Unknown Token")
+            address = signal.get("token_address", "")
+            market_cap = signal.get("market_cap", 0)
+            volume_5m = signal.get("volume_5m", 0)
+            hours_since_creation = signal.get("hours_since_creation", 0)
+            created_time = f"{hours_since_creation:.1f} hours ago" if hours_since_creation else "recently"
             
-            # Extract targets
-            targets = signal.get("targets", {})
-            min_target = targets.get("min_target", market_cap * 5)
-            min_multiplier = targets.get("min_multiplier", 5.0)
-            max_target = targets.get("max_target", market_cap * 12)
-            max_multiplier = targets.get("max_multiplier", 12.0)
+            # Extract or calculate targets
+            entry_mcap = signal.get("entry_market_cap", market_cap)
+            min_target = signal.get("min_target_market_cap", entry_mcap * 5)
+            max_target = signal.get("max_target_market_cap", entry_mcap * 12)
+            min_multiplier = 5.0 if entry_mcap == 0 else min_target / entry_mcap
+            max_multiplier = 12.0 if entry_mcap == 0 else max_target / entry_mcap
             
             # Extract confidence and bullish reasons
             confidence = signal.get("confidence_score", 75)
             bullish_reasons = signal.get("bullish_reasons", [])
             
-            # Extract risk level
-            risk = signal.get("risk", {})
-            risk_display = risk.get("display", "🔴🔴🔴⚪⚪ (3/5)")
+            # Extract risk level and format display
+            risk_level = signal.get("risk_level", 3)
+            risk_display = "🔴" * risk_level + "⚪" * (5 - risk_level) + f" ({risk_level}/5)"
             
             # Format the message
+            # Ensure we have valid numbers to avoid errors
+            safe_market_cap = max(0, float(market_cap))
+            safe_volume_5m = max(0, float(volume_5m))
+            safe_entry_mcap = max(0, float(entry_mcap))
+            safe_min_target = max(0, float(min_target))
+            safe_max_target = max(0, float(max_target))
+            
             message = (
                 f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
                 f"🪙 {name} (${symbol})\n"
                 f"└`{address}`\n\n"
-                f"💎 Market Cap: ${market_cap:,.0f}\n"
+                f"💎 Market Cap: ${safe_market_cap:,.0f}\n"
                 f"🕙 Created: {created_time}\n"
-                f"📈 5min Vol: ${volume_5m:,.0f}\n\n"
+                f"📈 5min Vol: ${safe_volume_5m:,.0f}\n\n"
                 f"🎯 *Market Cap Target*\n"
-                f"Entry —> ${market_cap:,.0f}\n"
-                f"Min. Target —> ${min_target:,.0f} ({min_multiplier:.1f}x)\n"
-                f"Max. Target —> ${max_target:,.0f} ({max_multiplier:.1f}x)\n\n"
+                f"Entry —> ${safe_entry_mcap:,.0f}\n"
+                f"Min. Target —> ${safe_min_target:,.0f} ({min_multiplier:.1f}x)\n"
+                f"Max. Target —> ${safe_max_target:,.0f} ({max_multiplier:.1f}x)\n\n"
                 f"🎲 *Probability Analysis:*\n"
                 f"• Bot Confidence: {confidence}%\n\n"
                 f"🤖 *Bullish Analysis:*\n"
@@ -121,8 +129,8 @@ class ImprovedSignalSender:
             # Add risk level and trading parameters
             message += (
                 f"\n⚠️ Risk Level: {risk_display}\n\n"
-                f"🔄 *Take Profit Target:* +100%\n"
-                f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"
+                f"🔄 *Take Profit Target:* +{signal.get('take_profit_target', 100)}%\n"
+                f"🛑 *Stop Loss:* {signal.get('stop_loss', -10)}% with -0.5%/min rate\n\n"
                 f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
             )
             

@@ -1,0 +1,27 @@
+{
+  "token_name": "Sol",
+  "token_symbol": "Sol",
+  "token_address": "6fH5quaXK2kNLRqNiH1N3ZDb5X7uaitmW67HdYn9Az2m",
+  "market_cap": 166589889866.0,
+  "price": 0.0,
+  "volume_5m": 0.008923611111111111,
+  "hours_since_creation": 3124.3,
+  "discovery_keyword": "sol",
+  "entry_market_cap": 166589889866.0,
+  "min_target_market_cap": 832949449330.0,
+  "max_target_market_cap": 1999078678392.0,
+  "entry_price": 0.0,
+  "min_target_price": 0.0,
+  "max_target_price": 0.0,
+  "risk_level": 1,
+  "confidence_score": 84,
+  "bullish_reasons": [
+    "Strong social presence with 42 mentions",
+    "High security score of 82",
+    "Rising volume and liquidity indicate growing interest"
+  ],
+  "take_profit_target": 100,
+  "stop_loss": -10,
+  "signal_time": 1747784420.8472948,
+  "dex": "raydium"
+}
