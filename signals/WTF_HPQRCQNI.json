@@ -1,0 +1,27 @@
+{
+  "token_name": "Meme Games WTF",
+  "token_symbol": "WTF",
+  "token_address": "AgDNMAi8r2QS1FQEeTHLsZSmkQKCK7xXP2bR7jQ2pump",
+  "market_cap": 1774092.0,
+  "price": 0.0,
+  "volume_5m": 58.32,
+  "hours_since_creation": 4139.7,
+  "discovery_keyword": "WTF",
+  "entry_market_cap": 1774092.0,
+  "min_target_market_cap": 8870460.0,
+  "max_target_market_cap": 21289104.0,
+  "entry_price": 0.0,
+  "min_target_price": 0.0,
+  "max_target_price": 0.0,
+  "risk_level": 5,
+  "confidence_score": 86,
+  "bullish_reasons": [
+    "Strong social presence with 46 mentions",
+    "High security score of 88",
+    "Rising volume and liquidity indicate growing interest"
+  ],
+  "take_profit_target": 100,
+  "stop_loss": -10,
+  "signal_time": 1747784250.9692657,
+  "dex": "raydium"
+}
