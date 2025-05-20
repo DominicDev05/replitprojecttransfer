@@ -21852,5 +21852,68 @@
       }
     ],
     "security_verification_result": "rejected: Unknown reason"
+  },
+  "3c5QBWtic6qSJdwoAzDreP3orMHUHrs1xah1BiwHpump": {
+    "address": "3c5QBWtic6qSJdwoAzDreP3orMHUHrs1xah1BiwHpump",
+    "name": "Git Agent",
+    "symbol": "GITA",
+    "price": 0.000371,
+    "liquidity": 67639.4,
+    "volume_24h": 367544.39,
+    "market_cap": 371090.0,
+    "_parsed_volume_5m": 13689.84,
+    "age_hours": 29.72746079474555,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747772571,
+    "last_updated": 1747772571,
+    "processing_history": [
+      {
+        "timestamp": 1747772571,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747772571,
+        "action": "process",
+        "process": "security_verification",
+        "result": "passed"
+      },
+      {
+        "timestamp": 1747772571,
+        "action": "process",
+        "process": "social_verification",
+        "result": "passed"
+      }
+    ],
+    "security_verification_result": "passed",
+    "social_verification_result": "passed"
+  },
+  "CEc52tsffhZaATwH4mviDTTxsBaRq2UQWT6UaPNEBTty": {
+    "address": "CEc52tsffhZaATwH4mviDTTxsBaRq2UQWT6UaPNEBTty",
+    "name": "What if you could buy Time?",
+    "symbol": "Time",
+    "price": 4.407e-05,
+    "liquidity": 4.56,
+    "volume_24h": 499817.79,
+    "market_cap": 44077.0,
+    "_parsed_volume_5m": 2459.3622841691977,
+    "age_hours": 11.656016686062284,
+    "source": "dexscreener",
+    "high_priority": false,
+    "first_registered": 1747772571,
+    "last_updated": 1747772571,
+    "processing_history": [
+      {
+        "timestamp": 1747772571,
+        "action": "register"
+      },
+      {
+        "timestamp": 1747772571,
+        "action": "process",
+        "process": "security_verification",
+        "result": "rejected: Unknown reason"
+      }
+    ],
+    "security_verification_result": "rejected: Unknown reason"
   }
 }

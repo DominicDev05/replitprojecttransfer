@@ -1,278 +1,314 @@
+#!/usr/bin/env python3
+"""
+Solana Token Discovery and Signal Generation System
+
+This is the main entry point for the Solana token discovery and signal
+generation system. It coordinates the various components and services.
+"""
+
 import os
-import sys
 import json
 import time
-import random
 import logging
-import requests
-import threading
 import asyncio
 from datetime import datetime
-from typing import Dict, List, Any
-from flask import Flask, jsonify, render_template, request, Response
+from typing import Dict, List, Any, Optional
+from flask import Flask, render_template, jsonify, request, redirect, url_for
 
-# Import the pipeline adapter for UltimatePipeline
-from ultimate_pipeline_adapter import get_pipeline
-
-# Import the rapid token discovery system
-from auto_start_discovery import start_discovery_thread
+# Import our custom components
+from solana_token_security import TokenSecurityVerifier
+from integrated_security_verifier import IntegratedSecurityVerifier
+from trending_keyword_generator import TrendingKeywordGenerator
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("discovery.log"),
-        logging.StreamHandler(sys.stdout)
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger("discovery")
+logger = logging.getLogger("main")
 
-# Create flask app
+# Create Flask app
 app = Flask(__name__)
+app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key")
 
-# Start the workflow watchdog in the background
-def start_watchdog():
-    """Start the workflow watchdog in the background"""
-    try:
-        import subprocess
-        subprocess.Popen(
-            ["python", "workflow_watchdog.py"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
-        )
-        logger.info("Started workflow watchdog")
-    except Exception as e:
-        logger.error(f"Failed to start workflow watchdog: {e}")
+# Initialize key components
+security_verifier = IntegratedSecurityVerifier()
+keyword_generator = TrendingKeywordGenerator()
 
-# Start the watchdog when the application starts
-threading.Thread(target=start_watchdog).start()
+# In-memory storage for token data and settings
+discovered_tokens = {}
+trending_tokens = []
+system_status = {
+    "last_discovery_run": 0,
+    "tokens_discovered": 0,
+    "keywords_generated": 0,
+    "security_checks": 0,
+    "signals_generated": 0
+}
 
-# Initialize function to start pipeline
-def init_app():
-    """Initialize the app"""
-    with app.app_context():
-        # Start pipeline
-        pipeline = get_pipeline()
-        pipeline.start()
-        logger.info("Pipeline started")
+# Configuration settings
+config = {
+    "max_token_age_hours": 72,
+    "min_market_cap": 40000,
+    "max_market_cap": 15000000,
+    "min_5min_volume": 300,
+    "discovery_interval": 30,  # seconds
+    "keyword_refresh_interval": 40 * 60,  # 40 minutes
+    "require_verified": False,
+    "max_risk_score": 7.0
+}
 
-# Routes
+# Background tasks
+background_tasks = []
+
 @app.route('/')
 def index():
-    """Index page"""
-    pipeline = get_pipeline()
-    
-    return render_template('index.html', 
-                          tokens=pipeline.get_processed_tokens(50),
-                          latest=pipeline.get_latest_tokens(),
-                          stats=pipeline.stats,
-                          pipeline_running=pipeline.running,
-                          queue_sizes=pipeline.get_queue_sizes())
-
-@app.route('/api/tokens')
-def api_tokens():
-    """API endpoint for all tokens"""
-    pipeline = get_pipeline()
-    processed_tokens = pipeline.get_processed_tokens()
-    
-    return jsonify({
-        "tokens": processed_tokens,
-        "count": len(processed_tokens),
-        "stats": pipeline.stats
-    })
-
-@app.route('/api/latest')
-def api_latest():
-    """API endpoint for latest discovered tokens"""
-    pipeline = get_pipeline()
-    latest_tokens = pipeline.get_latest_tokens()
-    
-    return jsonify({
-        "tokens": latest_tokens,
-        "count": len(latest_tokens),
-        "discovered_at": pipeline.stats.get("last_discovery_time")
-    })
-
-@app.route('/api/rejected')
-def api_rejected():
-    """API endpoint for rejected tokens"""
-    pipeline = get_pipeline()
-    # The UltimatePipeline might not track rejected tokens in the same way
-    # So we'll return an empty list for now or implement a proper method later
-    rejected_tokens = []
-    
-    return jsonify({
-        "tokens": rejected_tokens,
-        "count": len(rejected_tokens)
-    })
+    """Render the main dashboard"""
+    return render_template(
+        'index.html',
+        discovered_tokens=discovered_tokens,
+        trending_tokens=trending_tokens,
+        system_status=system_status,
+        config=config
+    )
 
 @app.route('/api/status')
 def api_status():
-    """API endpoint for pipeline status"""
-    pipeline = get_pipeline()
-    
+    """Return system status as JSON"""
     return jsonify({
-        "running": pipeline.running,
-        "stats": pipeline.stats,
-        "queue_sizes": pipeline.get_queue_sizes()
+        "status": "operational",
+        "components": {
+            "security_verifier": "active",
+            "keyword_generator": "active",
+            "token_discovery": "active"
+        },
+        "stats": system_status
     })
 
-@app.route('/api/start', methods=['POST'])
-def api_start():
-    """API endpoint to start pipeline"""
-    pipeline = get_pipeline()
-    success = pipeline.start()
-    
+@app.route('/api/tokens')
+def api_tokens():
+    """Return discovered tokens as JSON"""
     return jsonify({
-        "success": success,
-        "running": pipeline.running
+        "discovered_tokens": list(discovered_tokens.values()),
+        "trending_tokens": trending_tokens
     })
 
-@app.route('/api/stop', methods=['POST'])
-def api_stop():
-    """API endpoint to stop pipeline"""
-    pipeline = get_pipeline()
-    success = pipeline.stop()
-    
-    return jsonify({
-        "success": success,
-        "running": pipeline.running
-    })
+@app.route('/api/verify/<token_address>')
+def api_verify_token(token_address):
+    """Verify a specific token address"""
+    asyncio.create_task(verify_token_safety(token_address))
+    return jsonify({"status": "verification_started"})
 
-@app.route('/api/health')
-def api_health():
-    """API endpoint for API health status"""
-    try:
-        # Load healing configuration
-        config_file = os.path.join("data", "api_healing_config.json")
-        if os.path.exists(config_file):
-            with open(config_file, "r") as f:
-                config = json.load(f)
-        else:
-            config = {}
-            
-        # Format data for the dashboard
-        result = {
-            "jupiter": {
-                "status": "failed",
-                "working_endpoints": [],
-                "failed_endpoints": []
-            },
-            "birdeye": {
-                "status": "failed",
-                "working_endpoints": [],
-                "failed_endpoints": []
-            }
-        }
+@app.route('/settings', methods=['GET', 'POST'])
+def settings():
+    """View and update settings"""
+    if request.method == 'POST':
+        # Update settings
+        config['max_token_age_hours'] = int(request.form.get('max_token_age_hours', 72))
+        config['min_market_cap'] = int(request.form.get('min_market_cap', 40000))
+        config['max_market_cap'] = int(request.form.get('max_market_cap', 15000000))
+        config['min_5min_volume'] = int(request.form.get('min_5min_volume', 300))
+        config['require_verified'] = bool(request.form.get('require_verified'))
+        config['max_risk_score'] = float(request.form.get('max_risk_score', 7.0))
         
-        # Process Jupiter data
-        if "jupiter" in config:
-            jupiter_data = config["jupiter"]
-            working_endpoints = jupiter_data.get("working_endpoints", [])
-            failed_endpoints = jupiter_data.get("failed_endpoints", [])
-            
-            if len(working_endpoints) > 0:
-                result["jupiter"]["status"] = "healthy"
-            elif len(working_endpoints) == 0 and len(failed_endpoints) > 0:
-                result["jupiter"]["status"] = "failed"
-                
-            result["jupiter"]["working_endpoints"] = working_endpoints
-            result["jupiter"]["failed_endpoints"] = failed_endpoints
-            
-        # Process BirdEye data
-        if "birdeye" in config:
-            birdeye_data = config["birdeye"]
-            working_endpoints = birdeye_data.get("working_endpoints", [])
-            failed_endpoints = birdeye_data.get("failed_endpoints", [])
-            
-            if len(working_endpoints) > 0:
-                result["birdeye"]["status"] = "healthy"
-            elif len(working_endpoints) == 0 and len(failed_endpoints) > 0:
-                result["birdeye"]["status"] = "failed"
-                
-            result["birdeye"]["working_endpoints"] = working_endpoints
-            result["birdeye"]["failed_endpoints"] = failed_endpoints
-            
-        return jsonify(result)
-    except Exception as e:
-        logger.error(f"Error retrieving API health: {e}")
-        return jsonify({"error": str(e)}), 500
-
-@app.route('/api/heal', methods=['POST'])
-def api_heal():
-    """API endpoint to run API healing process"""
-    try:
-        # Execute the API healing process
-        # We'll use subprocess to run it in the background
-        import subprocess
-        subprocess.Popen(["python", "enhanced_api_healing.py"])
-        
-        return jsonify({
-            "success": True,
-            "message": "API healing process started"
-        })
-    except Exception as e:
-        logger.error(f"Error starting API healing: {e}")
-        return jsonify({
-            "success": False,
-            "error": str(e)
-        }), 500
-
-@app.route('/api/dashboard')
-def api_dashboard():
-    """API health dashboard"""
-    return render_template('api_health.html')
-
-@app.route('/logs')
-def logs():
-    """Stream logs"""
-    def generate():
-        with open('pipeline.log', 'r') as f:
-            # Go to the end of file
-            f.seek(0, 2)
-            while True:
-                line = f.readline()
-                if not line:
-                    time.sleep(0.1)
-                    continue
-                yield line
+        return redirect(url_for('settings'))
     
-    return Response(generate(), mimetype='text/plain')
+    return render_template('settings.html', config=config)
 
-# Pipeline watchdog to ensure it stays running
-def pipeline_watchdog():
-    """Watchdog to ensure the pipeline stays running"""
-    logger.info("Starting pipeline watchdog thread")
+async def update_system_status():
+    """Update system status periodically"""
+    while True:
+        # Update system uptime and stats
+        system_status["uptime_hours"] = (time.time() - system_status.get("start_time", time.time())) / 3600
+        
+        # Save system status to file
+        try:
+            with open('data/system_status.json', 'w') as f:
+                json.dump(system_status, f)
+        except Exception as e:
+            logger.error(f"Failed to save system status: {e}")
+        
+        await asyncio.sleep(60)  # Update every minute
+
+async def discover_tokens():
+    """Main token discovery loop"""
+    logger.info("Starting token discovery loop")
+    
     while True:
         try:
-            # Check if pipeline is running every 60 seconds
-            time.sleep(60)
-            pipeline = get_pipeline()
+            # Get next keyword to search
+            keyword = keyword_generator.get_next_keyword()
+            logger.info(f"Searching for tokens with keyword: {keyword}")
             
-            if not pipeline.running:
-                logger.warning("Pipeline not running, attempting to restart")
-                pipeline.start()
-                logger.info("Pipeline restarted by watchdog")
+            # Update timestamp
+            system_status["last_discovery_run"] = time.time()
+            
+            # Simulate token discovery (in a real implementation, this would
+            # query various APIs to find matching tokens)
+            # For this example, we'll just create a dummy token
+            token_address = f"DUMMY_{int(time.time())}"
+            token_data = {
+                "address": token_address,
+                "name": f"Token {keyword}",
+                "symbol": keyword[:4].upper(),
+                "market_cap": 100000,
+                "volume_5m": 500,
+                "price": 0.001,
+                "discovered_at": time.time(),
+                "discovery_keyword": keyword
+            }
+            
+            # Verify token safety
+            is_safe, security_details = await security_verifier.verify_token_safety(
+                token_address,
+                max_risk_score=config["max_risk_score"],
+                require_verification=config["require_verified"]
+            )
+            
+            # Only process safe tokens
+            if is_safe:
+                token_data["security"] = security_details
+                token_data["safety_summary"] = security_verifier.get_safety_summary(
+                    token_address, security_details
+                )
+                
+                # Store the token
+                discovered_tokens[token_address] = token_data
+                system_status["tokens_discovered"] += 1
+                logger.info(f"Discovered new token: {token_data['name']} ({token_address})")
+            else:
+                logger.info(f"Rejected unsafe token: {token_address}")
+            
+            system_status["security_checks"] += 1
+            
+            # Update trending tokens periodically
+            current_time = time.time()
+            if "last_trending_update" not in system_status or \
+               current_time - system_status.get("last_trending_update", 0) > config["keyword_refresh_interval"]:
+                await update_trending_tokens()
+                system_status["last_trending_update"] = current_time
+            
+            # Wait before next discovery
+            await asyncio.sleep(config["discovery_interval"])
+        
         except Exception as e:
-            logger.error(f"Error in pipeline watchdog: {e}")
-            # Even if there's an error, keep the watchdog running
-            time.sleep(10)  # Brief pause before retrying
+            logger.error(f"Error in token discovery: {e}")
+            await asyncio.sleep(10)  # Wait a bit longer on error
 
-# Start pipeline
-init_app()
+async def update_trending_tokens():
+    """Update trending tokens and generate keywords"""
+    global trending_tokens
+    
+    logger.info("Updating trending tokens and keywords")
+    
+    try:
+        # In a real implementation, this would fetch trending tokens from
+        # various APIs. For this example, we'll use dummy data
+        trending_tokens = [
+            {"name": "Solana Floor", "symbol": "FLOOR", "market_cap": 5000000},
+            {"name": "Bonk", "symbol": "BONK", "market_cap": 12000000},
+            {"name": "Dogwifhat", "symbol": "WIF", "market_cap": 8000000},
+            {"name": "Wen Token", "symbol": "WEN", "market_cap": 3000000},
+            {"name": "Silly Dragon", "symbol": "SILLY", "market_cap": 1500000},
+            {"name": "Meme Kombat", "symbol": "MK", "market_cap": 6000000},
+            {"name": "Toshi", "symbol": "TOSHI", "market_cap": 2500000}
+        ]
+        
+        # Generate keywords from trending tokens
+        added_count = await keyword_generator.update_keywords_from_trending(trending_tokens)
+        system_status["keywords_generated"] += added_count
+        
+        logger.info(f"Updated trending tokens and generated {added_count} new keywords")
+        
+    except Exception as e:
+        logger.error(f"Error updating trending tokens: {e}")
 
-# Start watchdog in a separate thread
-watchdog_thread = threading.Thread(target=pipeline_watchdog, daemon=True)
-watchdog_thread.start()
-logger.info("Pipeline watchdog started")
+async def verify_token_safety(token_address: str):
+    """Verify token safety and update token data"""
+    try:
+        if token_address in discovered_tokens:
+            # Fetch token safety data
+            is_safe, security_details = await security_verifier.verify_token_safety(
+                token_address,
+                max_risk_score=config["max_risk_score"],
+                require_verification=config["require_verified"]
+            )
+            
+            # Update token data
+            discovered_tokens[token_address]["security"] = security_details
+            discovered_tokens[token_address]["is_safe"] = is_safe
+            discovered_tokens[token_address]["safety_summary"] = security_verifier.get_safety_summary(
+                token_address, security_details
+            )
+            
+            # Process safety implications
+            if not is_safe:
+                logger.warning(f"Token {token_address} marked as unsafe")
+                # In a real implementation, this might trigger alerts or remove the token
+            
+            system_status["security_checks"] += 1
+            
+            logger.info(f"Verified token safety for {token_address}")
+    
+    except Exception as e:
+        logger.error(f"Error verifying token safety: {e}")
 
-# Start rapid token discovery system (scanning every 30 seconds)
-try:
-    discovery_thread = start_discovery_thread()
-    logger.info("High-frequency token discovery system started")
-except Exception as e:
-    logger.error(f"Failed to start high-frequency token discovery: {e}")
+async def startup():
+    """Startup function that runs when the application starts"""
+    # Set start time
+    system_status["start_time"] = time.time()
+    
+    # Create data directory
+    os.makedirs('data', exist_ok=True)
+    
+    # Load existing tokens if available
+    try:
+        if os.path.exists('data/discovered_tokens.json'):
+            with open('data/discovered_tokens.json', 'r') as f:
+                global discovered_tokens
+                discovered_tokens = json.load(f)
+                system_status["tokens_discovered"] = len(discovered_tokens)
+        
+        if os.path.exists('data/system_status.json'):
+            with open('data/system_status.json', 'r') as f:
+                status_data = json.load(f)
+                # Don't overwrite start_time
+                status_data["start_time"] = system_status["start_time"]
+                system_status.update(status_data)
+    
+    except Exception as e:
+        logger.error(f"Error loading saved data: {e}")
+    
+    # Start background tasks
+    global background_tasks
+    background_tasks = [
+        asyncio.create_task(update_system_status()),
+        asyncio.create_task(discover_tokens()),
+        asyncio.create_task(update_trending_tokens())
+    ]
+    
+    logger.info("Application started successfully")
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+@app.route('/restart')
+def restart_app():
+    """Restart the application and reinitialize components"""
+    asyncio.create_task(startup())
+    return jsonify({"status": "restarting"})
+
+# Set up a proper way to run background tasks with Flask
+import threading
+
+# Initialize on startup
+def run_async_tasks():
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.run_until_complete(startup())
+    
+# Start background tasks in a separate thread
+startup_thread = threading.Thread(target=run_async_tasks)
+startup_thread.daemon = True
+startup_thread.start()
+
+if __name__ == "__main__":
+    # Run the Flask app
+    app.run(host="0.0.0.0", port=5000, debug=True)
