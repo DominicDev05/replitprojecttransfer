@@ -14,6 +14,7 @@ import asyncio
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 from flask import Flask, render_template, jsonify, request, redirect, url_for
+from datetime import datetime
 
 # Import our custom components
 from solana_token_security import TokenSecurityVerifier
@@ -30,6 +31,27 @@ logger = logging.getLogger("main")
 # Create Flask app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key")
+
+# Add custom Jinja filters
+@app.template_filter('timestamp_format')
+def timestamp_format(timestamp):
+    """Format a timestamp as a human-readable date/time"""
+    if not timestamp:
+        return "Never"
+    return datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M:%S')
+
+@app.template_filter('format_number')
+def format_number(value):
+    """Format a number with thousands separators"""
+    try:
+        if isinstance(value, str):
+            value = float(value)
+        if value > 1:
+            return f"{value:,.2f}"
+        else:
+            return f"{value:.6f}"
+    except (ValueError, TypeError):
+        return value
 
 # Initialize key components
 security_verifier = IntegratedSecurityVerifier()
@@ -88,8 +110,9 @@ def api_status():
 @app.route('/api/tokens')
 def api_tokens():
     """Return discovered tokens as JSON"""
+    token_list = list(discovered_tokens.values())
     return jsonify({
-        "discovered_tokens": list(discovered_tokens.values()),
+        "discovered_tokens": token_list,
         "trending_tokens": trending_tokens
     })
 

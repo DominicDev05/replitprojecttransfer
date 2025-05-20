@@ -123,7 +123,7 @@
 
                 <h4>Recently Discovered Tokens</h4>
                 <div class="row">
-                    {% for token_address, token in discovered_tokens.items() %}
+                    {% for token in discovered_tokens.values() %}
                     <div class="col-md-6">
                         <div class="card token-card {% if token.get('is_safe', True) %}token-safe{% else %}token-unsafe{% endif %}">
                             <div class="card-body">
