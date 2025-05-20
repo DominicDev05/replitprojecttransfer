@@ -1,0 +1,31 @@
+{
+  "token": {
+    "address": "4AJ2XcJft9zqAuoGtvPkH9hzhz4NSKEjZ2EKH7XBj6PC",
+    "symbol": "NO",
+    "name": "Nocturne",
+    "price": 0.12,
+    "market_cap": 5000000,
+    "volume_5m": 5000,
+    "liquidity_usd": 200000,
+    "created_at": 1747694774.2539167,
+    "age_hours": 24.00000067273776,
+    "dex": "raydium"
+  },
+  "security": {
+    "score": 80,
+    "contract_verified": true,
+    "mint_authority_renounced": true
+  },
+  "social": {
+    "score": 70,
+    "total_mentions": 15,
+    "unique_authors": 6
+  },
+  "decision": {
+    "score": 75.6
+  },
+  "signal_type": "buy",
+  "confidence_score": 75,
+  "generated_at": 1747781174.2563434,
+  "timestamp": "2025-05-20T22:46:14.256347"
+}
