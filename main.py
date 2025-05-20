@@ -68,9 +68,16 @@ system_status = {
     "signals_generated": 0
 }
 
-# Configuration settings
+# Discovery Configuration
 config = {
-    "max_token_age_hours": 72,
+    "min_market_cap": 50000,  # Minimum market cap: $50K
+    "max_market_cap": 10000000,  # Maximum market cap: $10M
+    "min_5min_volume": 2000,  # Minimum 5-minute volume: $2000
+    "max_token_age_hours": 72,  # Maximum token age: 72 hours
+    "max_risk_score": 75,  # Maximum risk score (0-100, lower is better)
+    "discovery_interval": 30,  # Token discovery interval (seconds)
+    "keyword_refresh_interval": 2400,  # Keyword refresh interval: 40 minutes
+    "require_verified": False,  # Require tokens to have verified contracts
     "min_market_cap": 40000,
     "max_market_cap": 15000000,
     "min_5min_volume": 300,
@@ -236,6 +243,7 @@ async def discover_tokens():
 async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     """
     Search for real tokens on Solana using the given keyword.
+    Primary discovery system is DexScreener.
     
     Args:
         keyword: Search keyword
@@ -247,15 +255,7 @@ async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     logger.info(f"Searching for real tokens with keyword: {keyword}")
     
     try:
-        # Try to fetch tokens from Jupiter API
-        jupiter_tokens = await fetch_jupiter_tokens(keyword)
-        tokens.update(jupiter_tokens)
-        logger.info(f"Found {len(jupiter_tokens)} tokens from Jupiter")
-    except Exception as e:
-        logger.error(f"Error fetching tokens from Jupiter: {e}")
-    
-    try:
-        # Try to fetch tokens from DexScreener
+        # Primary discovery through DexScreener
         dexscreener_tokens = await fetch_dexscreener_tokens(keyword)
         tokens.update(dexscreener_tokens)
         logger.info(f"Found {len(dexscreener_tokens)} tokens from DexScreener")
@@ -264,14 +264,22 @@ async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     
     # Filter tokens based on our criteria
     filtered_tokens = {}
+    current_time = time.time()
+    
     for address, token in tokens.items():
         # Apply our filtering criteria
         market_cap = token.get("market_cap", 0)
         volume_5m = token.get("volume_5m", 0)
+        token_age_hours = (current_time - token.get("created_at", current_time)) / 3600
         
-        if (market_cap >= config["min_market_cap"] and 
-            market_cap <= config["max_market_cap"] and
-            volume_5m >= config["min_5min_volume"]):
+        # Apply the filters:
+        # 1. Age < 72h
+        # 2. 5min volume > 2000
+        # 3. Market cap between 50k-10M
+        if (token_age_hours < config["max_token_age_hours"] and
+            volume_5m > config["min_5min_volume"] and
+            market_cap >= config["min_market_cap"] and 
+            market_cap <= config["max_market_cap"]):
             filtered_tokens[address] = token
     
     logger.info(f"Filtered from {len(tokens)} to {len(filtered_tokens)} tokens matching criteria")
@@ -367,8 +375,17 @@ async def fetch_dexscreener_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
                         price = float(pair.get("priceUsd", 0) or 0)
                         volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
                         
-                        # Estimate 5-minute volume from 24-hour volume
-                        volume_5m = volume_24h / 288  # 24 hours = 288 5-minute periods
+                        # Use 5m volume if available, otherwise estimate from 24h
+                        volume_5m = float(pair.get("volume", {}).get("m5", 0) or 0)
+                        if volume_5m == 0 and volume_24h > 0:
+                            # Estimate 5-minute volume from 24-hour volume as fallback
+                            volume_5m = volume_24h / 288  # 24 hours = 288 5-minute periods
+                        
+                        # Get creation timestamp if available, otherwise use pair creation time
+                        created_at = pair.get("pairCreatedAt", 0) / 1000
+                        if created_at == 0:
+                            # Fallback: if time not available, assume it's recent but apply age check
+                            created_at = time.time() - 24 * 3600  # Assume 24 hours old
                         
                         # Add to tokens
                         tokens[address] = {
@@ -379,8 +396,68 @@ async def fetch_dexscreener_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
                             "price": price,
                             "volume_5m": volume_5m,
                             "discovered_at": time.time(),
-                            "discovery_keyword": keyword
+                            "created_at": created_at,
+                            "discovery_keyword": keyword,
+                            "liquidity_usd": pair.get("liquidity", {}).get("usd", 0) or 0,
+                            "dex": pair.get("dexId", "Unknown")
                         }
+            
+            # Get newly listed pairs from DEX
+            try:
+                url = "https://api.dexscreener.com/latest/dex/pairs/solana?sort=createdAt&order=desc&limit=20"
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        for pair in pairs:
+                            address = pair.get("baseToken", {}).get("address", "")
+                            
+                            # Skip if we already have this token
+                            if address in tokens:
+                                continue
+                            
+                            # Check if token name or symbol matches keywords
+                            name = pair.get("baseToken", {}).get("name", "").lower()
+                            symbol = pair.get("baseToken", {}).get("symbol", "").lower()
+                            
+                            if (keyword.lower() in name or 
+                                keyword.lower() in symbol):
+                                
+                                # Calculate approximate market cap
+                                market_cap = pair.get("fdv", 0)  # Fully diluted valuation
+                                
+                                # Get price and volume
+                                price = float(pair.get("priceUsd", 0) or 0)
+                                volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
+                                
+                                # Use 5m volume if available, otherwise estimate from 24h
+                                volume_5m = float(pair.get("volume", {}).get("m5", 0) or 0)
+                                if volume_5m == 0 and volume_24h > 0:
+                                    # Estimate 5-minute volume from 24-hour volume as fallback
+                                    volume_5m = volume_24h / 288
+                                
+                                # Get creation timestamp
+                                created_at = pair.get("pairCreatedAt", 0) / 1000
+                                if created_at == 0:
+                                    created_at = time.time() - 24 * 3600  # Assume 24 hours old
+                                
+                                # Add to tokens
+                                tokens[address] = {
+                                    "address": address,
+                                    "name": pair.get("baseToken", {}).get("name", ""),
+                                    "symbol": pair.get("baseToken", {}).get("symbol", ""),
+                                    "market_cap": market_cap,
+                                    "price": price,
+                                    "volume_5m": volume_5m,
+                                    "discovered_at": time.time(),
+                                    "created_at": created_at,
+                                    "discovery_keyword": keyword,
+                                    "liquidity_usd": pair.get("liquidity", {}).get("usd", 0) or 0,
+                                    "dex": pair.get("dexId", "Unknown")
+                                }
+            except Exception as e:
+                logger.error(f"Error fetching newest tokens from DexScreener: {e}")
         
         return tokens
     except Exception as e:
@@ -394,37 +471,41 @@ async def update_trending_tokens():
     logger.info("Updating trending tokens and keywords")
     
     try:
-        # Fetch real trending tokens from various APIs
-        # Try to get trending tokens from Jupiter
+        # Get trending tokens from DexScreener
         fetched_tokens = []
         
         try:
             async with aiohttp.ClientSession() as session:
-                # Try Jupiter first
-                async with session.get("https://token.jup.ag/trending") as response:
+                # Get top volume tokens from DexScreener (main source)
+                url = "https://api.dexscreener.com/latest/dex/tokens/solana?sort=volume&limit=25"
+                async with session.get(url) as response:
                     if response.status == 200:
                         data = await response.json()
-                        for token in data:
+                        tokens_data = data.get("tokens", [])
+                        for token in tokens_data:
+                            name = token.get("name", "Unknown")
+                            symbol = token.get("symbol", "???")
+                            
+                            # Skip if name or symbol is missing
+                            if not name or not symbol:
+                                continue
+                                
+                            # Get market cap from pairs
+                            pairs = token.get("pairs", [])
+                            market_cap = 0
+                            
+                            if pairs:
+                                # Use the first pair for market cap
+                                market_cap = pairs[0].get("fdv", 0) or 0
+                            
+                            # Add to trending tokens
                             fetched_tokens.append({
-                                "name": token.get("name", "Unknown"),
-                                "symbol": token.get("symbol", "???"),
-                                "market_cap": token.get("market_cap", 0) or 0
+                                "name": name,
+                                "symbol": symbol,
+                                "market_cap": market_cap
                             })
-                    else:
-                        # Fallback to getting top volume tokens from DexScreener
-                        url = "https://api.dexscreener.com/latest/dex/tokens?chain=solana&sort=volume&limit=20"
-                        async with session.get(url) as response:
-                            if response.status == 200:
-                                data = await response.json()
-                                tokens = data.get("tokens", [])
-                                for token in tokens:
-                                    fetched_tokens.append({
-                                        "name": token.get("name", "Unknown"),
-                                        "symbol": token.get("symbol", "???"),
-                                        "market_cap": token.get("fdv", 0) or 0
-                                    })
         except Exception as e:
-            logger.error(f"Error fetching trending tokens: {e}")
+            logger.error(f"Error fetching trending tokens from DexScreener: {e}")
             
         # If we couldn't fetch any tokens, use the default list
         if not fetched_tokens:
