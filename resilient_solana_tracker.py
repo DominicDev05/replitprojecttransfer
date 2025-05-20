@@ -32,7 +32,7 @@ class ResilientSolanaTrackerClient:
         """Initialize the client with robust error handling"""
         self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
         # Updated base URL based on API provider's documentation
-        self.base_url = "https://data.solanatracker.io/v1"
+        self.base_url = "https://data.solanatracker.io"
         self.cache_file = cache_file
         self.cache = {}
         self.last_requests = {}
@@ -40,10 +40,11 @@ class ResilientSolanaTrackerClient:
         self.session = None
         self.working_header_format = None
         
-        # Header format variations to try
+        # According to Solana Tracker API docs, x-api-key is the correct header
+        # Put the documented format first, then try variations as fallback
         self.header_formats = [
-            {"X-API-KEY": self.api_key},
             {"x-api-key": self.api_key},
+            {"X-API-KEY": self.api_key},
             {"ApiKey": self.api_key},
             {"api-key": self.api_key},
             {"Authorization": f"Bearer {self.api_key}"},
@@ -309,7 +310,8 @@ class ResilientSolanaTrackerClient:
             Risk score data or None on failure
         """
         try:
-            result = await self._make_request(f"token/{token_address}")
+            # Based on Solana Tracker documentation, the correct endpoint is /v1/tokens/{tokenAddress}
+            result = await self._make_request(f"v1/tokens/{token_address}")
             if result and 'risk' in result:
                 logger.info(f"Got risk score {result['risk'].get('score', 'N/A')} for token {token_address}")
                 return result['risk']

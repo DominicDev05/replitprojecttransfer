@@ -1,0 +1,356 @@
+Solana Data API
+WebSocket - Data Stream
+The WebSocket API is only available for Premium, Business, and Enterprise plans.
+
+With the WebSocket API, you can stream:
+
+Parsed transactions (per pair or for a wallet)
+New pools/tokens
+Price updates
+Pool updates
+Token updates
+Pumpfun Graduating / Graduated
+Pumpfun Bonding Curve Percentage
+Other market-related data in real time.
+WebSocketService Class
+Below is the WebSocketService class for managing WebSocket connections and room subscriptions.
+
+Javascript
+Python
+
+import EventEmitter from "eventemitter3";
+ 
+class WebSocketService {
+  constructor(wsUrl) {
+    this.wsUrl = wsUrl;
+    this.socket = null;
+    this.transactionSocket = null;
+    this.reconnectAttempts = 0;
+    this.reconnectDelay = 2500;
+    this.reconnectDelayMax = 4500;
+    this.randomizationFactor = 0.5;
+    this.emitter = new EventEmitter();
+    this.subscribedRooms = new Set();
+    this.transactions = new Set();
+    this.connect();
+ 
+    if (typeof window !== "undefined") {
+      window.addEventListener("beforeunload", this.disconnect.bind(this));
+    }
+  }
+ 
+  async connect() {
+    if (this.socket && this.transactionSocket) {
+      return;
+    }
+ 
+    try {
+      this.socket = new WebSocket(this.wsUrl);
+      this.transactionSocket = new WebSocket(this.wsUrl);
+      this.setupSocketListeners(this.socket, "main");
+      this.setupSocketListeners(this.transactionSocket, "transaction");
+    } catch (e) {
+      console.error("Error connecting to WebSocket:", e);
+      this.reconnect();
+    }
+  }
+ 
+  setupSocketListeners(socket, type) {
+    socket.onopen = () => {
+      console.log(`Connected to ${type} WebSocket server`);
+      this.reconnectAttempts = 0;
+      this.resubscribeToRooms();
+    };
+ 
+    socket.onclose = () => {
+      console.log(`Disconnected from ${type} WebSocket server`);
+      if (type === "main") this.socket = null;
+      if (type === "transaction") this.transactionSocket = null;
+      this.reconnect();
+    };
+ 
+    socket.onmessage = (event) => {
+      try {
+        const message = JSON.parse(event.data);
+        if (message.type === "message") {
+          if (message.data?.tx && this.transactions.has(message.data.tx)) {
+            return;
+          } else if (message.data?.tx) {
+            this.transactions.add(message.data.tx);
+          }
+          if (message.room.includes('price:')) {
+            this.emitter.emit(`price-by-token:${message.data.token}`, message.data);
+          }
+          this.emitter.emit(message.room, message.data);
+        }
+      } catch (error) {
+        console.error("Error processing message:", error);
+      }
+    };
+  }
+ 
+  disconnect() {
+    if (this.socket) {
+      this.socket.close();
+      this.socket = null;
+    }
+    if (this.transactionSocket) {
+      this.transactionSocket.close();
+      this.transactionSocket = null;
+    }
+    this.subscribedRooms.clear();
+    this.transactions.clear();
+  }
+ 
+  reconnect() {
+    console.log("Reconnecting to WebSocket server");
+    const delay = Math.min(
+      this.reconnectDelay * Math.pow(2, this.reconnectAttempts),
+      this.reconnectDelayMax
+    );
+    const jitter = delay * this.randomizationFactor;
+    const reconnectDelay = delay + Math.random() * jitter;
+ 
+    setTimeout(() => {
+      this.reconnectAttempts++;
+      this.connect();
+    }, reconnectDelay);
+  }
+ 
+  joinRoom(room) {
+    this.subscribedRooms.add(room);
+    const socket = room.includes("transaction")
+      ? this.transactionSocket
+      : this.socket;
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ type: "join", room }));
+    }
+  }
+ 
+  leaveRoom(room) {
+    this.subscribedRooms.delete(room);
+    const socket = room.includes("transaction")
+      ? this.transactionSocket
+      : this.socket;
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ type: "leave", room }));
+    }
+  }
+ 
+  on(room, listener) {
+    this.emitter.on(room, listener);
+  }
+ 
+  off(room, listener) {
+    this.emitter.off(room, listener);
+  }
+ 
+  getSocket() {
+    return this.socket;
+  }
+ 
+  resubscribeToRooms() {
+    if (
+      this.socket &&
+      this.socket.readyState === WebSocket.OPEN &&
+      this.transactionSocket &&
+      this.transactionSocket.readyState === WebSocket.OPEN
+    ) {
+      for (const room of this.subscribedRooms) {
+        const socket = room.includes("transaction")
+          ? this.transactionSocket
+          : this.socket;
+        socket.send(JSON.stringify({ type: "join", room }));
+      }
+    }
+  }
+}
+ 
+export default WebSocketService;
+Room Types and Usage
+Latest Tokens/Pools
+Pool Changes
+Transactions
+Price Updates
+Wallet Transactions
+Graduating/Graduated
+Metadata
+Holders
+Token Changes
+Latest Tokens/Pools
+Room Name: latest
+Description: Receive updates about the latest tokens and pools.
+
+
+{
+  "token": {
+    "name": "Token Name",
+    "symbol": "DANCE",
+    "mint": "AmJaZvdNptvofC4qe3tvuBNgqLm65p1of5pk6JFHpump",
+    "uri": "https://cf-ipfs.com/ipfs/QmVrh4ER81fns3S4QU48WiBuhiusc1KsCxsM8mSs1bEGPv",
+    "decimals": 6,
+    "hasFileMetaData": true,
+    "createdOn": "https://pump.fun"
+  },
+  "pools": [
+    {
+      "liquidity": {
+        "quote": 62,
+        "usd": 8907.761583907999
+      },
+      "price": {
+        "quote": 2.9853991922957425e-8,
+        "usd": 0.000004289229715768062
+      },
+      "tokenSupply": 1000000000000000,
+      "lpBurn": 100,
+      "tokenAddress": "AmJaZvdNptvofC4qe3tvuBNgqLm65p1of5pk6JFHpump",
+      "marketCap": {
+        "quote": 29.853991922957423,
+        "usd": 4289.229715768061
+      },
+      "decimals": 6,
+      "security": {
+        "freezeAuthority": null,
+        "mintAuthority": null
+      },
+      "quoteToken": "So11111111111111111111111111111111111111112",
+      "market": "pumpfun",
+      "deployer": "4Rz5xqikxtZ2s7wE9uQ6n2oLXQi6K65XGoYpKxf24Hqo",
+      "openTime": 0,
+      "poolId": "GmJaZvdNptvofC4qe3tvuBNgqLm65p1of5pk6JFHpump"
+    }
+  ],
+  "events": {
+    "30m": {
+      "priceChangePercentage": 0
+    },
+    "1h": {
+      "priceChangePercentage": 0
+    },
+    "4h": {
+      "priceChangePercentage": 0
+    },
+    "24h": {
+      "priceChangePercentage": 0
+    }
+  },
+  "risk": {
+    "rugged": false,
+    "risks": [
+      {
+        "name": "No social media",
+        "description": "This token has no social media links",
+        "level": "warning",
+        "score": 2000
+      },
+      {
+        "name": "Pump.fun contracts can be changed at any time",
+        "description": "Pump.fun contracts can be changed by Pump.fun at any time",
+        "level": "warning",
+        "score": 10
+      },
+      {
+        "name": "Bonding curve not complete",
+        "description": "No raydium liquidity pool, bonding curve not complete",
+        "level": "warning",
+        "score": 4000
+      }
+    ],
+    "score": 5
+  }
+}
+Usage Examples
+Here are examples of how to use each room type:
+
+
+const wsService = new WebSocketService("wss://websocket-url-here.com");
+ 
+// 1. Latest Tokens/Pools
+wsService.joinRoom("latest");
+wsService.on("latest", (data) => {
+  console.log("Latest token/pool update:", data);
+});
+ 
+// 2. Pool Changes
+wsService.joinRoom(`pool:${poolId}`);
+wsService.on(`pool:${poolId}`, (data) => {
+  console.log(`Pool ${poolId} update:`, data);
+});
+ 
+// 3. Pair Transactions
+wsService.joinRoom(`transaction:${tokenAddress}:${poolId}`);
+wsService.on(`transaction:${tokenAddress}:${poolId}`, (data) => {
+  console.log(`New transaction for ${tokenAddress} in pool ${poolId}:`, data);
+});
+ 
+// 4. Transactions
+wsService.joinRoom(`transaction:${tokenAddress}`);
+wsService.on(`transaction:${tokenAddress}`, (data) => {
+  console.log(`New transaction for ${tokenAddress}:`, data);
+});
+ 
+// 5. Pair and Wallet Transactions
+wsService.joinRoom(`transaction:${tokenAddress}:${poolId}:${walletAddress}`);
+wsService.on(
+  `transaction:${tokenAddress}:${poolId}:${walletAddress}`,
+  (data) => {
+    console.log(
+      `New transaction for ${tokenAddress} in pool ${poolId} for wallet ${walletAddress}:`,
+      data
+    );
+  }
+);
+ 
+// 6. Price Updates
+wsService.joinRoom(`price:${poolId}`);
+wsService.on(`price:${poolId}`, (data) => {
+  console.log(`Price update for pool ${poolId}:`, data);
+});
+ 
+wsService.joinRoom(`price-by-token:${tokenId}`);
+wsService.on(`price-by-token:${tokenId}`, (data) => {
+  console.log(`Price update for token ${tokenId}:`, data);
+});
+ 
+// 7. Wallet Transactions
+wsService.joinRoom(`wallet:${walletAddress}`);
+wsService.on(`wallet:${walletAddress}`, (data) => {
+  console.log(`New transaction for wallet ${walletAddress}:`, data);
+});
+ 
+// 8. Graduating tokens
+wsService.joinRoom("graduating");
+wsService.on("graduating", (data) => {
+  console.log("Latest graduating token", data);
+});
+ 
+// Graduating with custom market cap
+wsService.joinRoom("graduating:sol:175");
+wsService.on("graduating:sol:175", (data) => {
+  console.log("Latest graduating token", data);
+});
+ 
+// 9. Graduated tokens
+wsService.joinRoom("graduated");
+wsService.on("graduated", (data) => {
+  console.log("Latest graduated token", data);
+});
+ 
+// 10. Metadata
+wsService.joinRoom(`metadata:${tokenAddress}`);
+wsService.on(`metadata:${tokenAddress}`, (data) => {
+  console.log("Metadata updated", data);
+});
+ 
+// 11. Holders update
+wsService.joinRoom(`holders:${tokenAddress}`);
+wsService.on(`holders:${tokenAddress}`, (data) => {
+  console.log("Total holders count for token has been updated", data);
+});
+ 
+// 12. Token Changes
+wsService.joinRoom(`token:${tokenAddress}`);
+wsService.on(`token:${tokenAddress}`, (data) => {
+  console.log(`Token ${tokenAddress} update:`, data);
+});
