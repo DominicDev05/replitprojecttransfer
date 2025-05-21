@@ -168,9 +168,13 @@ class FilterBasedDiscovery:
         # Track the newest token timestamp
         newest_token_timestamp = 0
         
-        # Get tokens using multiple approaches
+        # Use GraphQL-based discovery (much more comprehensive)
         await self._discover_tokens_from_recent_pairs()
-        await self._discover_tokens_from_new_pairs()
+        
+        # Only use the search method as a fallback if we didn't find enough tokens
+        if len(self.discovered_tokens) < 5:
+            logger.info("GraphQL didn't find enough tokens, trying search method as fallback")
+            await self._discover_tokens_from_new_pairs()
         
         # Find the newest token timestamp
         for token_address, token_data in self.discovered_tokens.items():
@@ -371,7 +375,7 @@ class FilterBasedDiscovery:
         Create a token data dictionary from a DexScreener pair if it matches our criteria
         
         Args:
-            pair: The pair data from DexScreener
+            pair: The pair data from DexScreener (REST API or GraphQL)
             
         Returns:
             Token data dictionary or None if it doesn't match criteria
@@ -392,12 +396,13 @@ class FilterBasedDiscovery:
             if token_address in self.discovered_tokens:
                 return None
             
-            # Get creation time
+            # Get creation time - might be in pairCreatedAt (REST API) or converted from createdAt (GraphQL)
             created_at = pair.get("pairCreatedAt", 0)
             if not created_at:
                 return None
             
-            created_at = created_at / 1000  # Convert from milliseconds
+            if isinstance(created_at, int):
+                created_at = created_at / 1000  # Convert from milliseconds if needed
             
             # Check if token is newer than our last discovery run's newest token
             if self.last_min_timestamp > 0 and created_at <= self.last_min_timestamp:
@@ -415,8 +420,12 @@ class FilterBasedDiscovery:
                 logger.debug(f"Token {base_token.get('symbol')} too old: {age_hours:.1f} hours")
                 return None
             
-            # Get market cap
-            market_cap = float(pair.get("fdv", 0))
+            # Get market cap - might be fdv or marketCap depending on source
+            market_cap = 0
+            if "marketCap" in pair and pair["marketCap"]:
+                market_cap = float(pair["marketCap"])
+            elif "fdv" in pair and pair["fdv"]:
+                market_cap = float(pair["fdv"])
             
             # Check market cap
             if market_cap < MIN_MARKET_CAP:
@@ -432,14 +441,24 @@ class FilterBasedDiscovery:
             volume_5m = 0
             
             if isinstance(volume_data, dict):
-                volume_5m = float(volume_data.get("m5", 0))
-                if volume_5m == 0:
-                    volume_5m = float(volume_data.get("h24", 0)) / 288  # Estimate from 24h
+                # Try to get 5min volume, fall back to 24h if needed
+                if "m5" in volume_data and volume_data["m5"]:
+                    volume_5m = float(volume_data["m5"])
+                elif "h24" in volume_data and volume_data["h24"]:
+                    volume_5m = float(volume_data["h24"]) / 288  # Estimate from 24h
             
             # Check 5min volume
             if volume_5m < MIN_VOLUME_5M:
                 logger.debug(f"Token {base_token.get('symbol')} 5min volume too low: ${volume_5m:,.0f}")
                 return None
+            
+            # Get price
+            if "priceUsd" in pair:
+                price = float(pair["priceUsd"]) if pair["priceUsd"] else 0
+            elif "priceUsd" in base_token:
+                price = float(base_token["priceUsd"]) if base_token["priceUsd"] else 0
+            else:
+                price = 0
             
             # Create token data
             token = {
@@ -447,11 +466,11 @@ class FilterBasedDiscovery:
                 "name": base_token.get("name", "Unknown"),
                 "symbol": base_token.get("symbol", "UNK"),
                 "market_cap": market_cap,
-                "price": float(base_token.get("priceUsd", 0)),
+                "price": price,
                 "volume_5m": volume_5m,
                 "created_at": created_at,
                 "discovered_at": current_time,
-                "liquidity_usd": float(pair.get("liquidity", {}).get("usd", 0)),
+                "liquidity_usd": float(pair.get("liquidity", {}).get("usd", 0)) if pair.get("liquidity") else 0,
                 "dex": pair.get("dexId", "unknown"),
                 "pair_address": pair.get("pairAddress", ""),
                 "chain_id": pair.get("chainId", "solana")
