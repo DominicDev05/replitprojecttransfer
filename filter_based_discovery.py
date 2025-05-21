@@ -168,13 +168,8 @@ class FilterBasedDiscovery:
         # Track the newest token timestamp
         newest_token_timestamp = 0
         
-        # Use GraphQL-based discovery (much more comprehensive)
+        # Use our comprehensive discovery method that searches multiple endpoints
         await self._discover_tokens_from_recent_pairs()
-        
-        # Only use the search method as a fallback if we didn't find enough tokens
-        if len(self.discovered_tokens) < 5:
-            logger.info("GraphQL didn't find enough tokens, trying search method as fallback")
-            await self._discover_tokens_from_new_pairs()
         
         # Find the newest token timestamp
         for token_address, token_data in self.discovered_tokens.items():
@@ -199,133 +194,110 @@ class FilterBasedDiscovery:
         return self.discovered_tokens
     
     async def _discover_tokens_from_recent_pairs(self) -> None:
-        """Discover tokens from DexScreener using GraphQL API with filters"""
+        """Discover tokens from DexScreener using direct API with filters"""
         try:
-            # Make browser-like headers
+            # First try to use the search endpoint with specific tokens to filter
+            search_queries = [
+                "new",
+                "sol new",
+                "solana launch",
+                "meme",
+                "ai",
+                "solana ai",
+                "solana meme"
+            ]
+            
             headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
                 "Accept": "application/json",
                 "Accept-Language": "en-US,en;q=0.9",
                 "Referer": "https://dexscreener.com/",
-                "Origin": "https://dexscreener.com",
-                "Content-Type": "application/json"
+                "Origin": "https://dexscreener.com"
             }
             
-            # GraphQL endpoint
-            url = "https://api.dexscreener.com/graphql"
+            total_discovered = 0
             
-            # GraphQL query for filtered token search
-            query = """
-            query SearchPairs($query: String, $filters: PairFiltersInput, $limit: Int, $offset: Int, $sort: PairSortInput) {
-              pairs(query: $query, filters: $filters, limit: $limit, offset: $offset, sort: $sort) {
-                items {
-                  id
-                  pairAddress
-                  chainId
-                  dexId
-                  baseToken { name symbol address }
-                  quoteToken { symbol }
-                  priceUsd
-                  fdv
-                  marketCap
-                  txns { m5 { buys sells } }
-                  volume { m5 h1 h24 }
-                  createdAt
-                }
-                pageInfo {
-                  totalPages
-                  hasNextPage
-                }
-              }
-            }
-            """
-            
-            # Convert hours to minutes for filter
-            age_minutes = MAX_AGE_HOURS * 60
-            
-            # Variables for the GraphQL query
-            variables = {
-                "query": "",
-                "filters": {
-                    "chainIds": ["solana"],
-                    "marketCapUsd": {"min": MIN_MARKET_CAP, "max": MAX_MARKET_CAP},
-                    "ageMinutes": {"min": 0, "max": age_minutes},
-                    "volume": {"min": MIN_VOLUME_5M}  # Minimum volume filter
-                },
-                "limit": 50,  # Get 50 results per page
-                "offset": 0,
-                "sort": {
-                    "field": "createdAt",  # Sort by creation time
-                    "direction": "DESC"    # Most recent first
-                }
-            }
-            
-            payload = {
-                "operationName": "SearchPairs",
-                "query": query,
-                "variables": variables
-            }
-            
-            # Track pagination
-            has_next_page = True
-            offset = 0
-            total_tokens = 0
-            
-            # Get results with pagination
-            while has_next_page and offset < 200:  # Limit to 200 tokens max (4 pages)
-                payload["variables"]["offset"] = offset
+            # Try each search query to maximize our token discovery
+            for query in search_queries:
+                url = f"{DEXSCREENER_API_URL}/search?q={query}"
                 
-                async with self.session.post(url, headers=headers, json=payload) as response:
-                    if response.status == 200:
-                        data = await response.json()
-                        
-                        # Extract tokens from response
-                        if "data" in data and "pairs" in data["data"]:
-                            pairs = data["data"]["pairs"]["items"]
-                            page_info = data["data"]["pairs"]["pageInfo"]
-                            has_next_page = page_info.get("hasNextPage", False)
+                try:
+                    async with self.session.get(url, headers=headers) as response:
+                        if response.status == 200:
+                            data = await response.json()
+                            pairs = data.get("pairs", [])
                             
-                            logger.info(f"Found {len(pairs)} tokens from GraphQL (page {offset//50 + 1})")
+                            logger.info(f"Found {len(pairs)} pairs from search '{query}'")
+                            
+                            # Filter for Solana pairs first
+                            solana_pairs = [p for p in pairs if p.get("chainId") == "solana"]
+                            logger.info(f"Found {len(solana_pairs)} Solana pairs from search '{query}'")
                             
                             # Process each pair
-                            for pair in pairs:
-                                # Format pair to match our expected structure
-                                formatted_pair = {
-                                    "pairAddress": pair.get("pairAddress", ""),
-                                    "chainId": pair.get("chainId", "solana"),
-                                    "dexId": pair.get("dexId", ""),
-                                    "baseToken": pair.get("baseToken", {}),
-                                    "quoteToken": pair.get("quoteToken", {}),
-                                    "priceUsd": pair.get("priceUsd", "0"),
-                                    "fdv": pair.get("fdv", 0),
-                                    "volume": {
-                                        "m5": pair.get("volume", {}).get("m5", 0),
-                                        "h1": pair.get("volume", {}).get("h1", 0),
-                                        "h24": pair.get("volume", {}).get("h24", 0)
-                                    },
-                                    "liquidity": {"usd": 0},  # Default as it's not in GraphQL response
-                                    "pairCreatedAt": int(pair.get("createdAt", 0)) * 1000  # Convert to milliseconds
-                                }
-                                
-                                token = self._create_token_from_pair(formatted_pair)
+                            for pair in solana_pairs:
+                                token = self._create_token_from_pair(pair)
                                 if token:
                                     # Add to discovered tokens if it passes criteria and isn't processed
-                                    self.discovered_tokens[token["address"]] = token
-                                    total_tokens += 1
+                                    if token["address"] not in self.discovered_tokens:
+                                        self.discovered_tokens[token["address"]] = token
+                                        total_discovered += 1
                         else:
-                            logger.error("Unexpected GraphQL response structure")
-                            has_next_page = False
-                    else:
-                        logger.error(f"Failed to query GraphQL: {response.status}")
-                        has_next_page = False
-                
-                # Move to next page
-                offset += 50
+                            logger.error(f"Failed to search for '{query}': {response.status}")
+                except Exception as e:
+                    logger.error(f"Error searching for '{query}': {e}")
             
-            logger.info(f"Total tokens discovered through GraphQL: {total_tokens}")
+            # Also try to use the recent pairs endpoint as additional source
+            try:
+                recent_url = f"{DEXSCREENER_API_URL}/pairs/solana/created"
+                
+                async with self.session.get(recent_url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} recent created pairs from DexScreener")
+                        
+                        # Process each pair
+                        for pair in pairs:
+                            token = self._create_token_from_pair(pair)
+                            if token:
+                                # Add to discovered tokens if it passes criteria and isn't processed
+                                if token["address"] not in self.discovered_tokens:
+                                    self.discovered_tokens[token["address"]] = token
+                                    total_discovered += 1
+                    else:
+                        logger.error(f"Failed to get recent created pairs: {response.status}")
+            except Exception as e:
+                logger.error(f"Error getting recent created pairs: {e}")
+            
+            # Try trending pairs as another source
+            try:
+                trending_url = f"{DEXSCREENER_API_URL}/pairs/solana/trending"
+                
+                async with self.session.get(trending_url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} trending pairs from DexScreener")
+                        
+                        # Process each pair
+                        for pair in pairs:
+                            token = self._create_token_from_pair(pair)
+                            if token:
+                                # Add to discovered tokens if it passes criteria and isn't processed
+                                if token["address"] not in self.discovered_tokens:
+                                    self.discovered_tokens[token["address"]] = token
+                                    total_discovered += 1
+                    else:
+                        logger.error(f"Failed to get trending pairs: {response.status}")
+            except Exception as e:
+                logger.error(f"Error getting trending pairs: {e}")
+            
+            logger.info(f"Total tokens discovered through all methods: {total_discovered}")
             
         except Exception as e:
-            logger.error(f"Error discovering tokens from GraphQL API: {e}")
+            logger.error(f"Error discovering tokens from DexScreener API: {e}")
     
     async def _discover_tokens_from_new_pairs(self) -> None:
         """Discover tokens using searches targeted at finding new tokens"""
