@@ -399,37 +399,101 @@ class ImprovedSolanaTrackerDiscovery:
             Formatted token data or None if invalid
         """
         try:
+            # Log the full token data for debugging
+            logger.debug(f"Raw token data: {json.dumps(token_data, indent=2)}")
+            
             # Extract data based on the actual API response structure
             address = token_data.get('address')
             if not address:
+                address = token_data.get('tokenAddress')
+            if not address:
+                address = token_data.get('mintAddress')
+            if not address:
                 return None
+            
+            # Get token name and symbol
+            name = token_data.get('name')
+            if not name:
+                name = token_data.get('tokenName', 'Unknown')
+            
+            symbol = token_data.get('symbol')
+            if not symbol:
+                symbol = token_data.get('tokenSymbol', 'UNK')
             
             # Get creation time
             created_at_ms = token_data.get('createdAt')
+            if not created_at_ms:
+                created_at_ms = token_data.get('mintTimestamp')
             created_at = created_at_ms / 1000 if created_at_ms else time.time()
             
-            # Calculate current price
-            supply = token_data.get('totalSupply', 0)
+            # Get financial metrics
             market_cap = token_data.get('marketCap', 0)
-            price = market_cap / supply if supply > 0 else 0
+            if not market_cap:
+                market_cap = token_data.get('fdv', 0)  # Fully diluted valuation
             
-            # Format token
-            return {
+            # Ensure market cap is numeric
+            try:
+                market_cap = float(market_cap)
+            except (ValueError, TypeError):
+                market_cap = 0
+            
+            # Calculate or get price
+            price = token_data.get('price', 0)
+            if not price:
+                price = token_data.get('priceUsd', 0)
+            
+            # Ensure price is numeric
+            try:
+                price = float(price)
+            except (ValueError, TypeError):
+                price = 0
+            
+            # Get supply info
+            supply = token_data.get('totalSupply', 0)
+            if not supply:
+                supply = token_data.get('supply', 0)
+            
+            # Get volume
+            volume_24h = token_data.get('volume24h', 0)
+            if not volume_24h:
+                volume_24h = token_data.get('volume', 0)
+            
+            # Get liquidity
+            liquidity = token_data.get('liquidity', 0)
+            if not liquidity:
+                liquidity = token_data.get('liquidityUsd', 0)
+            
+            # Calculate derived values
+            volume_1h = volume_24h / 24 if volume_24h else 0
+            volume_5m = volume_1h / 12 if volume_1h else 0
+            
+            # Check if we have market cap, if not calculate it from price and supply
+            if market_cap == 0 and price > 0 and supply > 0:
+                market_cap = price * supply
+            
+            # Format token with all possible fields
+            formatted_token = {
                 "address": address,
-                "name": token_data.get('name', 'Unknown'),
-                "symbol": token_data.get('symbol', 'UNK'),
+                "name": name,
+                "symbol": symbol,
                 "price": price,
                 "market_cap": market_cap,
                 "circulating_supply": supply,
-                "volume_24h": token_data.get('volume24h', 0),
-                "volume_1h": token_data.get('volume24h', 0) / 24 if token_data.get('volume24h') else 0,
-                "volume_5m": token_data.get('volume24h', 0) / (24 * 12) if token_data.get('volume24h') else 0,
-                "liquidity_usd": token_data.get('liquidity', 0),
+                "volume_24h": volume_24h,
+                "volume_1h": volume_1h,
+                "volume_5m": volume_5m,
+                "liquidity_usd": liquidity,
                 "created_at": created_at,
                 "age_hours": (time.time() - created_at) / 3600,
                 "chain_id": "solana",
                 "discovered_at": time.time()
             }
+            
+            # Log the formatted token for debugging
+            logger.debug(f"Formatted token: {json.dumps(formatted_token, indent=2)}")
+            
+            return formatted_token
+            
         except Exception as e:
             logger.error(f"Error formatting token data: {e}")
             return None
