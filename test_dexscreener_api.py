@@ -1,15 +1,16 @@
+#!/usr/bin/env python3
 """
-Test DexScreener API Endpoints
-
-This script directly tests DexScreener API endpoints with various parameters
-to identify which endpoints and search terms work reliably.
+Test script for DexScreener API.
+Checks if the DexScreener API is working correctly.
 """
 
-import asyncio
-import aiohttp
+import os
 import json
+import asyncio
 import logging
-from datetime import datetime
+from typing import Dict, Any, List, Optional
+
+import aiohttp
 
 # Configure logging
 logging.basicConfig(
@@ -18,186 +19,176 @@ logging.basicConfig(
 )
 logger = logging.getLogger("dexscreener_test")
 
-# Base URL
-DEXSCREENER_BASE = "https://api.dexscreener.com/latest/dex"
-
-# Test endpoints
-ENDPOINTS = [
-    f"{DEXSCREENER_BASE}/search?q=",            # Search endpoint
-    f"{DEXSCREENER_BASE}/pairs/solana/",        # Specific pair endpoint
-    f"{DEXSCREENER_BASE}/tokens/solana/",       # Token endpoint
-    f"{DEXSCREENER_BASE}/pairs/solana/recent",  # Recent pairs endpoint
-]
-
-# Test search terms
-SEARCH_TERMS = [
-    "sol",
-    "bonk",
-    "wen",
-    "doge",
-    "pepe",
-    "wof",
-    "wojak",
-    "meme",
-    "cat",
-    "dog",
-    "moon"
-]
-
-# Sample tokens to test by address
-TOKEN_ADDRESSES = [
-    "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",  # BONK
-    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
-    "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",   # mSOL
-    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",  # BONK
-]
-
-
-async def test_endpoint(session, url, name=None):
-    """
-    Test a specific endpoint
+class DexScreenerTester:
+    """Tester for DexScreener API"""
     
-    Args:
-        session: aiohttp.ClientSession
-        url: URL to test
-        name: Name for the test (optional)
+    def __init__(self):
+        """Initialize the tester"""
+        self.session = None
         
-    Returns:
-        tuple: (success, data)
-    """
-    try:
-        logger.info(f"Testing endpoint: {url}")
-        async with session.get(url, timeout=10) as response:
-            if response.status == 200:
-                data = await response.json()
+        # We'll test multiple base URLs since the API might have moved
+        self.base_urls = [
+            "https://api.dexscreener.com/latest",  # Standard endpoint
+            "https://dexscreener.com/api/latest",  # Alternative
+            "https://api.dexscreener.io/latest",   # Another possible domain
+            "https://dexscreener.io/api/latest"    # Another alternative
+        ]
+    
+    async def ensure_session(self):
+        """Ensure we have an active session"""
+        if self.session is None or self.session.closed:
+            self.session = aiohttp.ClientSession(headers={
+                "Accept": "application/json",
+                "User-Agent": "DexScreenerTester/1.0"
+            })
+            logger.info("Created new API session")
+    
+    async def close(self):
+        """Close the session"""
+        if self.session and not self.session.closed:
+            await self.session.close()
+        logger.info("Closed API session")
+    
+    async def test_endpoints(self):
+        """Test various DexScreener API endpoints across multiple possible URLs"""
+        await self.ensure_session()
+        
+        # Test standard endpoints used in our discovery system
+        endpoints = [
+            {"path": "/dex/pairs/solana", "name": "Solana Pairs"},
+            {"path": "/dex/search?q=solana", "name": "Search for Solana"},
+            {"path": "/dex/tokens/{address}", "name": "Token Info", "address_param": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"}  # Placeholder
+        ]
+        
+        results = {}
+        working_base_url = None
+        
+        # Try each base URL with the endpoints
+        for base_url in self.base_urls:
+            logger.info(f"Testing with base URL: {base_url}")
+            base_results = {}
+            success_count = 0
+            
+            for endpoint in endpoints:
+                path = endpoint["path"]
+                if "{address}" in path and "address_param" in endpoint:
+                    path = path.replace("{address}", endpoint["address_param"])
                 
-                # Describe what we got
-                if isinstance(data, dict):
-                    if "pairs" in data and isinstance(data["pairs"], list):
-                        logger.info(f"✓ Success! Found {len(data['pairs'])} pairs")
-                        
-                        # Show sample result
-                        if len(data["pairs"]) > 0:
-                            pair = data["pairs"][0]
-                            base_token = pair.get("baseToken", {})
-                            quote_token = pair.get("quoteToken", {})
-                            price_usd = pair.get("priceUsd", "N/A")
-                            
-                            logger.info(f"  Sample: {base_token.get('symbol', 'N/A')}/{quote_token.get('symbol', 'N/A')} - ${price_usd}")
-                            
-                        return True, data
-                    else:
-                        keys = list(data.keys())
-                        logger.info(f"✓ Success! Response has keys: {keys}")
-                        return True, data
-                elif isinstance(data, list):
-                    logger.info(f"✓ Success! Got list with {len(data)} items")
-                    return True, data
-                else:
-                    logger.info(f"✓ Success! Got response of type {type(data)}")
-                    return True, data
-            else:
-                logger.error(f"✗ Error status {response.status} for {url}")
+                url = f"{base_url}{path}"
+                
                 try:
-                    error_text = await response.text()
-                    logger.error(f"  Error details: {error_text[:200]}")
-                except:
-                    pass
-                return False, None
-    except Exception as e:
-        logger.error(f"✗ Exception testing {url}: {str(e)}")
-        return False, None
-
-
-async def test_search_terms(session):
-    """Test all search terms"""
-    logger.info("\n=== Testing Search Terms ===")
-    results = {}
-    
-    for term in SEARCH_TERMS:
-        url = f"{DEXSCREENER_BASE}/search?q={term}"
-        success, data = await test_endpoint(session, url, f"Search '{term}'")
+                    logger.info(f"Testing endpoint: {endpoint['name']} ({url})")
+                    async with self.session.get(url) as response:
+                        status = response.status
+                        
+                        if status == 200:
+                            data = await response.json()
+                            base_results[endpoint['name']] = {
+                                "status": status,
+                                "success": True,
+                                "sample": self._get_sample(data)
+                            }
+                            logger.info(f"✅ {endpoint['name']}: Success (Status: {status})")
+                            success_count += 1
+                        else:
+                            text = await response.text()
+                            base_results[endpoint['name']] = {
+                                "status": status,
+                                "success": False,
+                                "error": text
+                            }
+                            logger.error(f"❌ {endpoint['name']}: Failed (Status: {status}) - {text}")
+                except Exception as e:
+                    base_results[endpoint['name']] = {
+                        "status": None,
+                        "success": False,
+                        "error": str(e)
+                    }
+                    logger.error(f"❌ {endpoint['name']}: Exception - {e}")
+            
+            # Store results for this base URL
+            results[base_url] = {
+                "results": base_results,
+                "success_count": success_count,
+                "total": len(endpoints)
+            }
+            
+            # If we found a working base URL, remember it
+            if success_count > 0:
+                working_base_url = base_url
+                logger.info(f"Found working base URL: {base_url}")
+                break
         
-        results[term] = {
-            "success": success,
-            "count": len(data.get("pairs", [])) if success and isinstance(data, dict) and "pairs" in data else 0
-        }
+        # Save results to file
+        with open("dexscreener_test_results.json", "w") as f:
+            json.dump(results, f, indent=2)
         
-        # Prevent rate limiting
-        await asyncio.sleep(2)
+        # Print recommended configuration
+        if working_base_url:
+            logger.info(f"✅ DexScreener API is working with base URL: {working_base_url}")
+            logger.info("Recommended configuration:")
+            logger.info(f"BASE_URL = \"{working_base_url}\"")
+            return working_base_url
+        else:
+            logger.error("❌ DexScreener API test failed for all base URLs!")
+            return None
     
-    # Report results
-    logger.info("\nSearch Term Results:")
-    for term, result in results.items():
-        status = "✓" if result["success"] and result["count"] > 0 else "✗"
-        logger.info(f"  {status} {term}: {'Success' if result['success'] else 'Failed'} ({result['count']} pairs)")
-    
-    # Recommend best terms
-    working_terms = [term for term, result in results.items() if result["success"] and result["count"] > 0]
-    if working_terms:
-        logger.info(f"\nRecommended search terms: {', '.join(working_terms)}")
-    else:
-        logger.warning("No working search terms found")
-
-
-async def test_token_addresses(session):
-    """Test token addresses"""
-    logger.info("\n=== Testing Token Addresses ===")
-    results = {}
-    
-    for address in TOKEN_ADDRESSES:
-        url = f"{DEXSCREENER_BASE}/tokens/solana/{address}"
-        success, data = await test_endpoint(session, url, f"Token {address}")
-        
-        results[address] = {
-            "success": success,
-            "count": len(data.get("pairs", [])) if success and isinstance(data, dict) and "pairs" in data else 0
-        }
-        
-        # Prevent rate limiting
-        await asyncio.sleep(2)
-    
-    # Report results
-    logger.info("\nToken Address Results:")
-    for address, result in results.items():
-        status = "✓" if result["success"] and result["count"] > 0 else "✗"
-        logger.info(f"  {status} {address}: {'Success' if result['success'] else 'Failed'} ({result['count']} pairs)")
-
-
-async def test_recent_pairs(session):
-    """Test recent pairs endpoint"""
-    logger.info("\n=== Testing Recent Pairs Endpoint ===")
-    url = f"{DEXSCREENER_BASE}/pairs/solana/recent"
-    success, data = await test_endpoint(session, url, "Recent pairs")
-    
-    if success and isinstance(data, dict) and "pairs" in data:
-        logger.info(f"✓ Recent pairs endpoint working! {len(data['pairs'])} pairs found")
-        
-        # Show most recent pairs
-        if len(data["pairs"]) > 0:
-            logger.info("\nMost recent pairs:")
-            for i, pair in enumerate(data["pairs"][:5]):
-                base_token = pair.get("baseToken", {})
-                quote_token = pair.get("quoteToken", {})
-                price_usd = pair.get("priceUsd", "N/A")
-                
-                logger.info(f"  {i+1}. {base_token.get('symbol', 'N/A')}/{quote_token.get('symbol', 'N/A')} - ${price_usd}")
-    else:
-        logger.error("✗ Recent pairs endpoint not working")
-
+    def _get_sample(self, data):
+        """Extract a sample from the response data"""
+        if isinstance(data, list):
+            return data[:2] if len(data) > 0 else []
+        elif isinstance(data, dict):
+            if "pairs" in data and isinstance(data["pairs"], list):
+                return {"pairs": data["pairs"][:2]} if len(data["pairs"]) > 0 else {"pairs": []}
+            else:
+                return {k: v for k, v in list(data.items())[:5]}
+        return data
 
 async def main():
-    """Run all tests"""
-    logger.info(f"Starting DexScreener API tests at {datetime.now()}")
-    
-    # Create one session for all requests
-    async with aiohttp.ClientSession() as session:
-        await test_search_terms(session)
-        await test_token_addresses(session)
-        await test_recent_pairs(session)
-    
-    logger.info(f"\nTests completed at {datetime.now()}")
-
+    """Run the DexScreener API test"""
+    tester = DexScreenerTester()
+    try:
+        working_url = await tester.test_endpoints()
+        if working_url:
+            logger.info("✅ DexScreener API is working!")
+            
+            # Test GraphQL endpoint if we found a working base URL
+            graphql_url = working_url.replace("/latest", "/graphql")
+            logger.info(f"Testing GraphQL endpoint: {graphql_url}")
+            
+            try:
+                async with tester.session.post(
+                    graphql_url,
+                    json={
+                        "query": """
+                        {
+                          tokenSearch(
+                            query: "SOL"
+                            first: 5
+                            filter: {
+                              chain: "solana"
+                            }
+                          ) {
+                            items {
+                              address
+                              name
+                              symbol
+                            }
+                          }
+                        }
+                        """
+                    }
+                ) as response:
+                    if response.status == 200:
+                        logger.info("✅ GraphQL endpoint is also working!")
+                    else:
+                        logger.warning(f"GraphQL endpoint returned status {response.status}")
+            except Exception as e:
+                logger.warning(f"GraphQL endpoint test failed: {e}")
+        else:
+            logger.error("❌ DexScreener API test failed completely!")
+    finally:
+        await tester.close()
 
 if __name__ == "__main__":
     asyncio.run(main())

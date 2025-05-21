@@ -1,0 +1,322 @@
+{
+  "https://api.dexscreener.com/latest": {
+    "results": {
+      "Solana Pairs": {
+        "status": 404,
+        "success": false,
+        "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /latest/dex/pairs/solana</pre>\n<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'9437088e0f3375f1',t:'MTc0Nzg2MTU0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>\n</html>\n"
+      },
+      "Search for Solana": {
+        "status": 200,
+        "success": true,
+        "sample": {
+          "pairs": [
+            {
+              "chainId": "osmosis",
+              "dexId": "osmosis",
+              "url": "https://dexscreener.com/osmosis/1960",
+              "pairAddress": "1960",
+              "baseToken": {
+                "address": "factory/osmo1n3n75av8awcnw4jl62n3l48e6e4sxqmaf97w5ua6ddu4s475q5qq9udvx4/alloyed/allSOL",
+                "name": "Solana",
+                "symbol": "SOL"
+              },
+              "quoteToken": {
+                "address": "ibc/498A0751C798A0D9A389AA3691123DADA57DAA4FE165D5C75894505B876BA6E4",
+                "name": "USDC",
+                "symbol": "USDC"
+              },
+              "priceNative": "169.5754",
+              "priceUsd": "169.57",
+              "txns": {
+                "m5": {
+                  "buys": 6,
+                  "sells": 8
+                },
+                "h1": {
+                  "buys": 34,
+                  "sells": 46
+                },
+                "h6": {
+                  "buys": 530,
+                  "sells": 629
+                },
+                "h24": {
+                  "buys": 995,
+                  "sells": 1025
+                }
+              },
+              "volume": {
+                "h24": 185215.09,
+                "h6": 103302.71,
+                "h1": 8772.63,
+                "m5": 781.19
+              },
+              "priceChange": {
+                "m5": -0.28,
+                "h1": -0.84,
+                "h6": -1.71,
+                "h24": 0.61
+              },
+              "liquidity": {
+                "usd": 100394.7,
+                "base": 198.2186,
+                "quote": 66781
+              },
+              "fdv": 3614220,
+              "marketCap": 3614220
+            },
+            {
+              "chainId": "pulsechain",
+              "dexId": "pulsex",
+              "url": "https://dexscreener.com/pulsechain/0x30fe90b1ad644970c48a6b5886ec39b1e3df97ee",
+              "pairAddress": "0x30fe90B1ad644970C48a6B5886EC39B1e3df97Ee",
+              "labels": [
+                "v2"
+              ],
+              "baseToken": {
+                "address": "0x873301F2B4B83FeaFF04121B68eC9231B29Ce0df",
+                "name": "SOLANA",
+                "symbol": "SOL"
+              },
+              "quoteToken": {
+                "address": "0xA1077a294dDE1B09bB078844df40758a5D0f9a27",
+                "name": "Wrapped Pulse",
+                "symbol": "WPLS"
+              },
+              "priceNative": "6.6889",
+              "priceUsd": "0.0002885",
+              "txns": {
+                "m5": {
+                  "buys": 2,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 5,
+                  "sells": 1
+                },
+                "h6": {
+                  "buys": 12,
+                  "sells": 11
+                },
+                "h24": {
+                  "buys": 45,
+                  "sells": 22
+                }
+              },
+              "volume": {
+                "h24": 4662.79,
+                "h6": 479.02,
+                "h1": 105.56,
+                "m5": 13.27
+              },
+              "priceChange": {
+                "m5": 0.56,
+                "h1": 2.36,
+                "h6": 0.49,
+                "h24": -7.58
+              },
+              "liquidity": {
+                "usd": 57802.73,
+                "base": 100167287,
+                "quote": 670010970
+              },
+              "fdv": 288531,
+              "marketCap": 288531,
+              "pairCreatedAt": 1738492765000,
+              "info": {
+                "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/pulsechain/0x873301f2b4b83feaff04121b68ec9231b29ce0df.png?key=e0f4bc",
+                "header": "https://dd.dexscreener.com/ds-data/tokens/pulsechain/0x873301f2b4b83feaff04121b68ec9231b29ce0df/header.png?key=e0f4bc",
+                "openGraph": "https://cdn.dexscreener.com/token-images/og/pulsechain/0x873301f2b4b83feaff04121b68ec9231b29ce0df?timestamp=1747861500000",
+                "websites": [],
+                "socials": [
+                  {
+                    "type": "twitter",
+                    "url": "https://x.com/SolOnPulse"
+                  },
+                  {
+                    "type": "telegram",
+                    "url": "https://t.me/SolanaBackshots"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "Token Info": {
+        "status": 200,
+        "success": true,
+        "sample": {
+          "pairs": [
+            {
+              "chainId": "solana",
+              "dexId": "raydium",
+              "url": "https://dexscreener.com/solana/eydgeu9bdg7m6zk4byerxbn4ncj129wzptv23dbkfslg",
+              "pairAddress": "EyDgEU9BdG7m6ZK4bYERxbN4NCJ129WzPtv23dBkfsLg",
+              "baseToken": {
+                "address": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+                "name": "Samoyed Coin",
+                "symbol": "SAMO"
+              },
+              "quoteToken": {
+                "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+                "name": "Raydium",
+                "symbol": "RAY"
+              },
+              "priceNative": "0.001272",
+              "priceUsd": "0.004084",
+              "txns": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 32,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 155,
+                  "sells": 150
+                },
+                "h24": {
+                  "buys": 880,
+                  "sells": 776
+                }
+              },
+              "volume": {
+                "h24": 119064.68,
+                "h6": 14511.27,
+                "h1": 398.03,
+                "m5": 0
+              },
+              "priceChange": {
+                "h1": -0.18,
+                "h6": -2.61,
+                "h24": 7.02
+              },
+              "liquidity": {
+                "usd": 285799.3,
+                "base": 35028201,
+                "quote": 44463
+              },
+              "fdv": 23431609,
+              "marketCap": 19388683,
+              "pairCreatedAt": 1669602310000,
+              "info": {
+                "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU.png?key=403121",
+                "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/header.png?key=403121",
+                "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU?timestamp=1747861500000",
+                "websites": [
+                  {
+                    "label": "Website",
+                    "url": "https://samoyedcoin.com"
+                  }
+                ],
+                "socials": [
+                  {
+                    "type": "twitter",
+                    "url": "https://x.com/samoyedcoin"
+                  },
+                  {
+                    "type": "telegram",
+                    "url": "https://t.me/samoyedcoin"
+                  },
+                  {
+                    "type": "discord",
+                    "url": "https://discord.gg/samofamo"
+                  }
+                ]
+              }
+            },
+            {
+              "chainId": "solana",
+              "dexId": "orca",
+              "url": "https://dexscreener.com/solana/epvp7qmyaf21vvjacdb3vfkn6nnxqsf4rgyu8sd6bkow",
+              "pairAddress": "Epvp7qMYAF21VVjacdB3VfKn6nnXQSF4rGYu8sD6Bkow",
+              "labels": [
+                "v2"
+              ],
+              "baseToken": {
+                "address": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+                "name": "Samoyed Coin",
+                "symbol": "SAMO"
+              },
+              "quoteToken": {
+                "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "name": "USD Coin",
+                "symbol": "USDC"
+              },
+              "priceNative": "0.004086",
+              "priceUsd": "0.004086",
+              "txns": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 24
+                },
+                "h6": {
+                  "buys": 199,
+                  "sells": 115
+                },
+                "h24": {
+                  "buys": 1035,
+                  "sells": 875
+                }
+              },
+              "volume": {
+                "h24": 139535.01,
+                "h6": 10979.97,
+                "h1": 342.78,
+                "m5": 0
+              },
+              "priceChange": {
+                "h1": -1.02,
+                "h6": -2.54,
+                "h24": 7.14
+              },
+              "liquidity": {
+                "usd": 298899.68,
+                "base": 36516297,
+                "quote": 149660
+              },
+              "fdv": 23444513,
+              "marketCap": 19399360,
+              "pairCreatedAt": 1669603374000,
+              "info": {
+                "imageUrl": "https://dd.dexscreener.com/ds-data/tokens/solana/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU.png?key=403121",
+                "header": "https://dd.dexscreener.com/ds-data/tokens/solana/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/header.png?key=403121",
+                "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU?timestamp=1747861500000",
+                "websites": [
+                  {
+                    "label": "Website",
+                    "url": "https://samoyedcoin.com"
+                  }
+                ],
+                "socials": [
+                  {
+                    "type": "twitter",
+                    "url": "https://x.com/samoyedcoin"
+                  },
+                  {
+                    "type": "telegram",
+                    "url": "https://t.me/samoyedcoin"
+                  },
+                  {
+                    "type": "discord",
+                    "url": "https://discord.gg/samofamo"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "success_count": 2,
+    "total": 3
+  }
+}
