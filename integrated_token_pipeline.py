@@ -461,26 +461,44 @@ class IntegratedTokenPipeline:
         # Perform social verification
         logger.info(f"Performing social verification for token: {token['symbol']}")
         
-        # Call the social verification component
-        verified_token = await self.social_verification.verify_token(token)
-        
-        # Check if verification was successful
-        if verified_token and verified_token.get("social", {}).get("passed", False):
-            logger.info(f"Token {token['symbol']} passed social verification")
+        try:
+            # First build a list containing just this token
+            token_list = [token]
             
-            # Move token to social verification stage
-            self.stages["social_verification"] = verified_token
-            self.stages["security_verification"] = None
-            self._save_pipeline_state()
+            # Call the social verifier
+            verified_tokens = await self.social_verifier.verify_tokens(token_list)
             
-            # Update statistics
-            self.stats["social_passed"] += 1
+            # Check if we got any verified tokens back
+            if verified_tokens and len(verified_tokens) > 0:
+                # We passed social verification
+                verified_token = verified_tokens[0]
+                logger.info(f"Token {token['symbol']} passed social verification")
+                
+                # Move token to social verification stage
+                self.stages["social_verification"] = verified_token
+                self.stages["security_verification"] = None
+                self._save_pipeline_state()
+                
+                # Update statistics
+                self.stats["social_passed"] += 1
+                
+                return True
+            else:
+                logger.info(f"Token {token['symbol']} failed social verification")
+                
+                # Mark token as processed since it failed verification
+                self.discovery.mark_token_as_processed(token["address"])
+                
+                # Remove token from security verification stage
+                self.stages["security_verification"] = None
+                self._save_pipeline_state()
+                
+                return False
+        except Exception as e:
+            logger.error(f"Error during social verification for {token['symbol']}: {e}")
+            logger.error(traceback.format_exc())
             
-            return True
-        else:
-            logger.info(f"Token {token['symbol']} failed social verification")
-            
-            # Mark token as processed since it failed verification
+            # Mark token as processed due to error
             self.discovery.mark_token_as_processed(token["address"])
             
             # Remove token from security verification stage
@@ -573,7 +591,7 @@ class IntegratedTokenPipeline:
             
             # Send signal to Telegram
             logger.info(f"Sending signal for token: {token['symbol']}")
-            sent = await self.telegram_sender.send_signal(signal)
+            sent = reliable_telegram_sender.send_buy_signal(signal)
             
             if sent:
                 logger.info(f"Signal for {token['symbol']} sent to Telegram")
