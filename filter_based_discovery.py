@@ -149,15 +149,21 @@ class FilterBasedDiscovery:
     
     async def ensure_sessions(self):
         """Ensure all API client sessions are initialized"""
-        await self.dexscreener.ensure_session()
-        await self.birdeye.ensure_session()
-        await self.jupiter.ensure_session()
+        if hasattr(self.dexscreener, 'ensure_session'):
+            await self.dexscreener.ensure_session()
+        if hasattr(self.birdeye, 'ensure_session'):
+            await self.birdeye.ensure_session()
+        if hasattr(self.jupiter, 'ensure_session'):
+            await self.jupiter.ensure_session()
     
     async def close(self):
         """Close all API client sessions"""
-        await self.dexscreener.close()
-        await self.birdeye.close()
-        await self.jupiter.close()
+        if hasattr(self.dexscreener, 'close'):
+            await self.dexscreener.close()
+        if hasattr(self.birdeye, 'close'):
+            await self.birdeye.close()
+        if hasattr(self.jupiter, 'close'):
+            await self.jupiter.close()
     
     async def _discover_with_dexscreener(self) -> List[Dict[str, Any]]:
         """
@@ -244,8 +250,21 @@ class FilterBasedDiscovery:
             
             logger.info("Discovering new tokens with BirdEye")
             
-            # Get recent tokens from BirdEye
-            tokens = await self.birdeye.find_new_tokens(max_age_hours=self.criteria["max_age_hours"])
+            # Get recent tokens from BirdEye - check if method exists
+            if hasattr(self.birdeye, 'find_new_tokens'):
+                tokens = await self.birdeye.find_new_tokens(max_age_hours=self.criteria["max_age_hours"])
+            elif hasattr(self.birdeye, 'search_tokens'):
+                # Fallback to search_tokens with common meme terms
+                search_terms = ["meme", "pepe", "doge", "cat", "ai", "elon", "sol"]
+                all_tokens = []
+                for term in search_terms:
+                    results = await self.birdeye.search_tokens(term)
+                    if results:
+                        all_tokens.extend(results)
+                tokens = all_tokens
+            else:
+                logger.warning("BirdEye client does not support token discovery methods")
+                tokens = []
             
             if not tokens:
                 logger.warning("BirdEye returned no tokens")
@@ -316,8 +335,24 @@ class FilterBasedDiscovery:
             
             logger.info("Discovering new tokens with Jupiter")
             
-            # Get recent tokens from Jupiter
-            tokens = await self.jupiter.get_recent_tokens()
+            # Get recent tokens from Jupiter - check if method exists
+            tokens = []
+            if hasattr(self.jupiter, 'get_recent_tokens'):
+                tokens = await self.jupiter.get_recent_tokens()
+            else:
+                logger.warning("Jupiter client does not support get_recent_tokens method")
+                # Try any other available methods
+                if hasattr(self.jupiter, 'get_tokens'):
+                    tokens = await self.jupiter.get_tokens()
+                elif hasattr(self.jupiter, 'search_tokens'):
+                    # Fallback to search with common meme terms
+                    search_terms = ["meme", "sol", "coin", "ai"]
+                    all_tokens = []
+                    for term in search_terms:
+                        results = await self.jupiter.search_tokens(term)
+                        if results:
+                            all_tokens.extend(results)
+                    tokens = all_tokens
             
             if not tokens:
                 logger.warning("Jupiter returned no tokens")
