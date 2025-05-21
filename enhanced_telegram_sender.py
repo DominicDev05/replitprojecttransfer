@@ -62,21 +62,26 @@ class EnhancedTelegramSender:
         market_cap = token_data.get('market_cap', 0)
         volume_5m = token_data.get('volume_5m', 0)
         
-        # Calculate market cap targets using machine learning-like approach
-        # For smaller caps (under $1M), higher multiples are possible
-        multiplier_min = 3.6
-        multiplier_max = 10.8
+        # Import and use our enhanced target calculator
+        from enhanced_target_calculator import calculate_enhanced_targets
         
-        # Adjust multipliers based on market cap size
-        if market_cap < 100000:  # Very low cap
-            multiplier_min = 5.0
-            multiplier_max = 15.0
-        elif market_cap > 5000000:  # Larger cap
-            multiplier_min = 2.5
-            multiplier_max = 8.0
-            
-        min_target = market_cap * multiplier_min
-        max_target = market_cap * multiplier_max
+        # Calculate enhanced targets using our new system
+        enhanced_data = calculate_enhanced_targets({
+            'market_cap': market_cap,
+            'price': token_data.get('price', 0),
+            'circulating_supply': token_data.get('circulating_supply', 0),
+            'security_score': security_score,
+            'social_score': social_score,
+            'age_hours': age_hours,
+            'symbol': token_symbol,
+            'name': token_name
+        })
+        
+        # Extract the calculated values
+        min_target = enhanced_data['min_target_market_cap']
+        max_target = enhanced_data['max_target_market_cap']
+        multiplier_min = enhanced_data['roi_multiplier_min']
+        multiplier_max = enhanced_data['roi_multiplier_max']
         
         # Calculate bot confidence based on security and social scores
         security_score = token_data.get("security_score", 50)
