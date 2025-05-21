@@ -571,7 +571,11 @@ class UnifiedDiscoverySystem:
             tasks.append(source.discover_tokens(criteria))
         
         # Wait for all discovery tasks to complete
-        results = await asyncio.gather(*tasks, return_exceptions=True)
+        try:
+            results = await asyncio.gather(*tasks, return_exceptions=True)
+        except Exception as e:
+            logger.error(f"Error gathering discovery results: {e}")
+            results = [[] for _ in self.sources]  # Empty results for all sources
         
         # Process results from each source
         for i, result in enumerate(results):

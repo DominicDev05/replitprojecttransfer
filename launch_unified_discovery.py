@@ -18,10 +18,14 @@ from typing import Dict, Any, List, Optional
 from final_unified_discovery import UnifiedDiscoverySystem
 
 # Configure logging
+# Make sure log directory exists
+os.makedirs('logs', exist_ok=True)
+
+# Setup file logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    filename='discovery_bot.log'
+    filename='logs/discovery_bot.log'
 )
 logger = logging.getLogger("discovery_bot")
 
