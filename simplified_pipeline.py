@@ -234,11 +234,11 @@ class TokenPipeline:
         total_score = (
             token["security_score"] * 0.4 +  # 40% weight on security
             token["social_score"] * 0.3 +    # 30% weight on social
-            min(100, token["volume_5m"] / 1000) * 0.3  # 30% weight on volume
+            min(100, token["volume_5m"] / 500) * 0.3  # 30% weight on volume (adjusted to allow more tokens)
         )
         
         token["decision_score"] = total_score
-        token["signal_worthy"] = total_score >= 70  # Generate signal if score >= 70
+        token["signal_worthy"] = total_score >= 55  # Lowered threshold to allow more signals (was 70)
         
         # Calculate price targets
         current_price = token["price"]
