@@ -164,13 +164,7 @@ class SolanaTrackerDiscovery:
                     return []
                 
                 data = await response.json()
-                # Check if the response is already a list of tokens 
-                if isinstance(data, list):
-                    tokens = data
-                else:
-                    # Otherwise extract tokens from the response object
-                    tokens = data.get("tokens", [])
-                
+                tokens = data.get("tokens", [])
                 logger.info(f"Got {len(tokens)} latest tokens from Solana Tracker API")
                 
                 # Filter and format tokens
@@ -205,13 +199,7 @@ class SolanaTrackerDiscovery:
                     return []
                 
                 data = await response.json()
-                # Check if the response is already a list of tokens
-                if isinstance(data, list):
-                    tokens = data
-                else:
-                    # Otherwise extract tokens from the response object
-                    tokens = data.get("tokens", [])
-                
+                tokens = data.get("tokens", [])
                 logger.info(f"Got {len(tokens)} trending tokens from Solana Tracker API")
                 
                 # Filter and format tokens
@@ -259,13 +247,7 @@ class SolanaTrackerDiscovery:
                     return []
                 
                 data = await response.json()
-                # Check if the response is already a list of tokens
-                if isinstance(data, list):
-                    tokens = data
-                else:
-                    # Otherwise extract tokens from the response object
-                    tokens = data.get("tokens", [])
-                
+                tokens = data.get("tokens", [])
                 logger.info(f"Got {len(tokens)} tokens from search API")
                 
                 # Filter and format tokens
