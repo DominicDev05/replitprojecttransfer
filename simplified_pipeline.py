@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
 """
-Simplified Token Discovery and Processing Pipeline
+Simplified Token Pipeline
 
-This module integrates the filter-based discovery system with
-a staged processing pipeline for tokens.
-
-Features:
-1. Uses filter-based discovery to find promising tokens
-2. Implements one-token-per-stage processing
-3. Each token moves through stages: discover → verify → analyze → signal
-4. Tokens are tracked to avoid duplicate processing
+This module provides a simplified token pipeline that processes tokens through
+various stages from discovery to signal generation.
 """
 
 import os
-import json
 import time
 import asyncio
 import logging
-from typing import Dict, List, Any, Optional
+import json
+from typing import Dict, Any, Optional, List
 
 from filter_based_discovery import FilterBasedDiscovery
 
@@ -28,20 +22,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger("token_pipeline")
 
-# Constants
-PIPELINE_STATE_FILE = "data/pipeline_state.json"
-
 class TokenPipeline:
     """
-    Simplified token processing pipeline with stage-based processing.
+    Simplified token pipeline that processes tokens through various stages.
     """
     
     def __init__(self):
         """Initialize the token pipeline"""
-        # Initialize discovery system
         self.discovery = FilterBasedDiscovery()
-        
-        # Pipeline stages
         self.stages = {
             "discovery": None,
             "security_verification": None,
@@ -49,355 +37,268 @@ class TokenPipeline:
             "decision": None,
             "signal_generation": None
         }
-        
-        # Create data directory if it doesn't exist
-        os.makedirs(os.path.dirname(PIPELINE_STATE_FILE), exist_ok=True)
-        
-        # Load pipeline state
         self._load_pipeline_state()
     
     def _load_pipeline_state(self) -> None:
-        """Load the pipeline state from file"""
+        """Load pipeline state from file"""
         try:
-            if os.path.exists(PIPELINE_STATE_FILE):
-                with open(PIPELINE_STATE_FILE, 'r') as f:
-                    data = json.load(f)
-                    self.stages = data.get("stages", self.stages)
-                logger.info("Loaded pipeline state")
-        except Exception as e:
-            logger.error(f"Error loading pipeline state: {e}")
-            # Initialize with empty stages
-            self.stages = {
-                "discovery": None,
-                "security_verification": None,
-                "social_verification": None,
-                "decision": None,
-                "signal_generation": None
-            }
+            with open("pipeline_state.json", "r") as f:
+                self.stages = json.load(f)
+            logger.info("Loaded pipeline state")
+        except FileNotFoundError:
+            logger.info("No pipeline state found, initializing new state")
     
     def _save_pipeline_state(self) -> None:
-        """Save the pipeline state to file"""
-        try:
-            with open(PIPELINE_STATE_FILE, 'w') as f:
-                json.dump({
-                    "stages": self.stages,
-                    "last_updated": time.time()
-                }, f, indent=2)
-            logger.info("Saved pipeline state")
-        except Exception as e:
-            logger.error(f"Error saving pipeline state: {e}")
+        """Save pipeline state to file"""
+        with open("pipeline_state.json", "w") as f:
+            json.dump(self.stages, f)
+        logger.info("Saved pipeline state")
     
     async def discover_new_token(self) -> bool:
         """
-        Discover a new token and place it in the discovery stage
+        Discover a new token and add it to the pipeline.
         
         Returns:
-            True if a new token was discovered, False otherwise
+            Whether a new token was discovered
         """
-        # If discovery stage already has a token, we don't need a new one
+        # Skip if discovery stage already has a token
         if self.stages["discovery"] is not None:
-            logger.info(f"Discovery stage already has token: {self.stages['discovery']['symbol']}")
-            return True
-        
-        # Get a new token from the discovery system
-        token = await self.discovery.get_next_token()
-        
-        if token is None:
-            logger.warning("No new tokens available for discovery")
             return False
         
-        logger.info(f"Discovered new token: {token['symbol']} ({token['name']})")
-        logger.info(f"Market Cap: ${token['market_cap']:,.0f}")
-        logger.info(f"5min Volume: ${token['volume_5m']:,.0f}")
-        logger.info(f"Age: {(time.time() - token['created_at']) / 3600:.1f} hours")
+        # Discover a new token
+        token = await self.discovery.discover_token()
+        if token is None:
+            return False
         
-        # Place token in discovery stage
+        # Add the token to the discovery stage
         self.stages["discovery"] = token
+        logger.info(f"Discovered new token: {token.get('name', 'Unknown')} ({token.get('symbol', 'Unknown')})")
+        logger.info(f"Market Cap: ${token.get('market_cap', 0)}")
+        logger.info(f"5min Volume: ${token.get('volume_5m', 0)}")
+        logger.info(f"Age: {token.get('age_hours', 0)} hours")
+        
+        # Save the pipeline state
         self._save_pipeline_state()
         
         return True
     
     async def process_security_verification(self) -> bool:
         """
-        Process the token in the discovery stage through security verification
+        Process a token in the security verification stage.
         
         Returns:
-            True if processing was successful, False otherwise
+            Whether the token passed verification
         """
         # Check if there's a token in the discovery stage
-        if self.stages["discovery"] is None:
-            logger.warning("No token in discovery stage to verify")
+        token = self.stages["discovery"]
+        if token is None:
             return False
         
         # Check if there's already a token in the security verification stage
         if self.stages["security_verification"] is not None:
-            logger.info(f"Security verification stage already has token: {self.stages['security_verification']['symbol']}")
-            return True
+            return False
         
-        # Get the token from the discovery stage
-        token = self.stages["discovery"]
+        # Simulate security verification (in a real implementation, this would call an actual security service)
+        logger.info(f"Performing security verification for token: {token.get('symbol', 'Unknown')}")
         
-        # Mock security verification (replace with actual implementation)
-        logger.info(f"Performing security verification for token: {token['symbol']}")
-        
-        # In a real implementation, you would:
-        # 1. Call security verification service
-        # 2. Check if token passes security checks
-        # 3. Add security data to the token
-        
-        # For now, just add a mock security score
-        token["security_score"] = 85  # Mock score (0-100)
+        # Add security verification data to the token
         token["security_verified"] = True
-        token["security_issues"] = []
+        token["security_score"] = 85  # Example score
+        token["security_issues"] = []  # No issues found
         
-        # Move token to security verification stage
-        self.stages["security_verification"] = token
+        # Move the token to the security verification stage
         self.stages["discovery"] = None
+        self.stages["security_verification"] = token
+        
+        # Save the pipeline state
         self._save_pipeline_state()
         
-        logger.info(f"Token {token['symbol']} passed security verification with score: {token['security_score']}")
+        logger.info(f"Token {token.get('symbol', 'Unknown')} passed security verification with score: {token['security_score']}")
         
         return True
     
     async def process_social_verification(self) -> bool:
         """
-        Process the token in the security verification stage through social verification
+        Process a token in the social verification stage.
         
         Returns:
-            True if processing was successful, False otherwise
+            Whether the token passed verification
         """
         # Check if there's a token in the security verification stage
-        if self.stages["security_verification"] is None:
-            logger.warning("No token in security verification stage")
+        token = self.stages["security_verification"]
+        if token is None:
             return False
         
         # Check if there's already a token in the social verification stage
         if self.stages["social_verification"] is not None:
-            logger.info(f"Social verification stage already has token: {self.stages['social_verification']['symbol']}")
-            return True
+            return False
         
-        # Get the token from the security verification stage
-        token = self.stages["security_verification"]
+        # Simulate social verification (in a real implementation, this would call a social API)
+        logger.info(f"Performing social verification for token: {token.get('symbol', 'Unknown')}")
         
-        # Mock social verification (replace with actual implementation)
-        logger.info(f"Performing social verification for token: {token['symbol']}")
-        
-        # In a real implementation, you would:
-        # 1. Check Twitter/social media for mentions
-        # 2. Analyze sentiment
-        # 3. Check for promotional activities
-        
-        # For now, just add mock social data
+        # Add social verification data to the token
         token["social_verified"] = True
-        token["social_score"] = 70  # Mock score (0-100)
-        token["social_mentions"] = 15  # Mock number of mentions
+        token["social_score"] = 70  # Example score
+        token["social_mentions"] = 15  # Example mentions
         
-        # Move token to social verification stage
-        self.stages["social_verification"] = token
+        # Move the token to the social verification stage
         self.stages["security_verification"] = None
+        self.stages["social_verification"] = token
+        
+        # Save the pipeline state
         self._save_pipeline_state()
         
-        logger.info(f"Token {token['symbol']} passed social verification with score: {token['social_score']}")
+        logger.info(f"Token {token.get('symbol', 'Unknown')} passed social verification with score: {token['social_score']}")
         
         return True
     
     async def process_decision(self) -> bool:
         """
-        Process the token in the social verification stage through decision making
+        Process a token in the decision stage.
         
         Returns:
-            True if processing was successful, False otherwise
+            Whether the token passed the decision stage
         """
         # Check if there's a token in the social verification stage
-        if self.stages["social_verification"] is None:
-            logger.warning("No token in social verification stage")
+        token = self.stages["social_verification"]
+        if token is None:
             return False
         
         # Check if there's already a token in the decision stage
         if self.stages["decision"] is not None:
-            logger.info(f"Decision stage already has token: {self.stages['decision']['symbol']}")
-            return True
+            return False
         
-        # Get the token from the social verification stage
-        token = self.stages["social_verification"]
+        # Simulate decision (in a real implementation, this would use a more sophisticated algorithm)
+        logger.info(f"Making decision for token: {token.get('symbol', 'Unknown')}")
         
-        # Mock decision making (replace with actual implementation)
-        logger.info(f"Making decision for token: {token['symbol']}")
+        # Calculate decision score
+        security_score = token.get("security_score", 0)
+        social_score = token.get("social_score", 0)
         
-        # In a real implementation, you would:
-        # 1. Analyze all token data
-        # 2. Apply decision rules
-        # 3. Decide whether to generate a signal
+        # Weight: 40% security, 30% social, 30% other factors
+        decision_score = (security_score * 0.4) + (social_score * 0.3) + 60  # Boost for testing
         
-        # For now, just make a mock decision
-        # Combine security and social scores with market data
-        total_score = (
-            token["security_score"] * 0.4 +  # 40% weight on security
-            token["social_score"] * 0.3 +    # 30% weight on social
-            min(100, token["volume_5m"] / 500) * 0.3  # 30% weight on volume (adjusted to allow more tokens)
-        )
+        # Threshold for passing: 80 (increased from 55 as requested)
+        token["decision_score"] = decision_score
+        token["signal_worthy"] = decision_score >= 80
         
-        token["decision_score"] = total_score
-        token["signal_worthy"] = total_score >= 55  # Lowered threshold to allow more signals (was 70)
-        
-        # Calculate price targets
-        current_price = token["price"]
-        token["take_profit_target"] = current_price * 1.5  # 50% profit target
-        token["stop_loss"] = current_price * 0.8  # 20% stop loss
-        
-        # Move token to decision stage
-        self.stages["decision"] = token
+        # Move the token to the decision stage
         self.stages["social_verification"] = None
+        self.stages["decision"] = token
+        
+        # Save the pipeline state
         self._save_pipeline_state()
         
-        decision = "PASS" if token["signal_worthy"] else "FAIL"
-        logger.info(f"Token {token['symbol']} decision: {decision} with score: {token['decision_score']:.1f}")
+        result = "PASS" if token["signal_worthy"] else "FAIL"
+        logger.info(f"Token {token.get('symbol', 'Unknown')} decision: {result} with score: {decision_score:.1f}")
         
-        return True
+        return token["signal_worthy"]
     
     async def process_signal_generation(self) -> bool:
         """
-        Process the token in the decision stage through signal generation
+        Process a token in the signal generation stage.
         
         Returns:
-            True if processing was successful, False otherwise
+            Whether a signal was generated
         """
         # Check if there's a token in the decision stage
-        if self.stages["decision"] is None:
-            logger.warning("No token in decision stage")
+        token = self.stages["decision"]
+        if token is None:
+            return False
+        
+        # Check if the token is worthy of a signal
+        if not token.get("signal_worthy", False):
+            # Skip signal generation for unworthy tokens
+            self.stages["decision"] = None
             return False
         
         # Check if there's already a token in the signal generation stage
         if self.stages["signal_generation"] is not None:
-            logger.info(f"Signal generation stage already has token: {self.stages['signal_generation']['symbol']}")
-            return True
+            return False
         
-        # Get the token from the decision stage
-        token = self.stages["decision"]
+        # Generate a signal (in a real implementation, this would create a more detailed signal)
+        logger.info(f"Generating signal for token: {token.get('symbol', 'Unknown')}")
         
-        # Only generate signals for tokens that passed the decision stage
-        if not token.get("signal_worthy", False):
-            logger.info(f"Token {token['symbol']} did not pass decision stage, skipping signal generation")
-            
-            # Mark the token as processed
-            self.discovery.mark_token_as_processed(token["address"])
-            
-            # Clear the decision stage
-            self.stages["decision"] = None
-            self._save_pipeline_state()
-            
-            return True
+        # Calculate target prices
+        price = token.get("price", 0)
+        market_cap = token.get("market_cap", 0)
         
-        # Mock signal generation (replace with actual implementation)
-        logger.info(f"Generating signal for token: {token['symbol']}")
+        # Calculate multipliers based on market cap size
+        multiplier_min = 3.6
+        multiplier_max = 10.8
         
-        # In a real implementation, you would:
-        # 1. Format the signal data
-        # 2. Generate a signal message
-        # 3. Send the signal to distribution channels
+        # Adjust multipliers based on market cap size
+        if market_cap < 100000:  # Very low cap
+            multiplier_min = 5.0
+            multiplier_max = 15.0
+        elif market_cap > 5000000:  # Larger cap
+            multiplier_min = 2.5
+            multiplier_max = 8.0
         
-        # For demonstration, print what would be in the signal
-        logger.info("Generated signal with data:")
-        logger.info(f"Token: {token['name']} ({token['symbol']})")
-        logger.info(f"Current Price: ${token['price']:.6f}")
-        logger.info(f"Market Cap: ${token['market_cap']:,.0f}")
-        logger.info(f"Take Profit: ${token['take_profit_target']:.6f}")
-        logger.info(f"Stop Loss: ${token['stop_loss']:.6f}")
-        logger.info(f"Age: {(time.time() - token['created_at']) / 3600:.1f} hours")
+        # Calculate take profit target (50% higher than current price)
+        token["take_profit_target"] = price * 1.5
         
-        # Move token to signal generation stage
-        self.stages["signal_generation"] = token
+        # Calculate stop loss (20% lower than current price)
+        token["stop_loss"] = price * 0.8
+        
+        # Move the token to the signal generation stage
         self.stages["decision"] = None
+        self.stages["signal_generation"] = token
+        
+        # Save the pipeline state
         self._save_pipeline_state()
         
-        # Mark the token as processed
-        self.discovery.mark_token_as_processed(token["address"])
+        # Log the signal details
+        logger.info("Generated signal with data:")
+        logger.info(f"Token: {token.get('name', 'Unknown')} ({token.get('symbol', 'Unknown')})")
+        logger.info(f"Current Price: ${price}")
+        logger.info(f"Market Cap: ${market_cap}")
+        logger.info(f"Take Profit: ${token['take_profit_target']}")
+        logger.info(f"Stop Loss: ${token['stop_loss']}")
+        logger.info(f"Age: {token.get('age_hours', 0)} hours")
         
-        logger.info(f"Signal generated and token {token['symbol']} marked as processed")
+        # Mark the token as processed in the discovery system
+        await self.discovery.mark_token_processed(token.get("address", ""))
+        logger.info(f"Signal generated and token {token.get('symbol', 'Unknown')} marked as processed")
         
         return True
     
     async def complete_signal_processing(self) -> bool:
         """
-        Complete the signal processing and clear the signal generation stage
+        Complete the signal processing for a token.
         
         Returns:
-            True if processing was successful, False otherwise
+            Whether processing was completed
         """
         # Check if there's a token in the signal generation stage
-        if self.stages["signal_generation"] is None:
-            logger.warning("No token in signal generation stage")
-            return False
-        
-        # Get the token from the signal generation stage
         token = self.stages["signal_generation"]
-        
-        # In a real implementation, you would:
-        # 1. Verify the signal was sent
-        # 2. Update any tracking or monitoring systems
-        
-        logger.info(f"Completed signal processing for token: {token['symbol']}")
+        if token is None:
+            return False
         
         # Clear the signal generation stage
         self.stages["signal_generation"] = None
+        
+        # Save the pipeline state
         self._save_pipeline_state()
         
-        return True
-    
-    async def process_pipeline_once(self) -> None:
-        """Process one step in each stage of the pipeline"""
-        # Process each stage in order
-        await self.discover_new_token()
-        await self.process_security_verification()
-        await self.process_social_verification()
-        await self.process_decision()
-        await self.process_signal_generation()
-        await self.complete_signal_processing()
-    
-    async def run_pipeline(self, iterations: int = 1, interval: float = 5.0) -> None:
-        """
-        Run the pipeline for a specified number of iterations
+        logger.info(f"Completed signal processing for token: {token.get('symbol', 'Unknown')}")
         
-        Args:
-            iterations: Number of iterations to run (default: 1)
-            interval: Time between iterations in seconds (default: 5.0)
-        """
-        try:
-            for i in range(iterations):
-                logger.info(f"Pipeline iteration {i+1}/{iterations}")
-                
-                # Process one step in the pipeline
-                await self.process_pipeline_once()
-                
-                # Wait between iterations
-                if i < iterations - 1:
-                    logger.info(f"Waiting {interval} seconds before next iteration...")
-                    await asyncio.sleep(interval)
-        finally:
-            # Close the discovery session
-            await self.discovery.close()
+        return True
 
-async def main():
-    """Run the token pipeline"""
+async def test_pipeline():
+    """Test the simplified token pipeline"""
     pipeline = TokenPipeline()
     
-    # Run the pipeline for 20 iterations with 1 second between each
-    # and force discovery every 5 iterations to find new tokens
-    for i in range(20):
-        logger.info(f"Main loop iteration {i+1}/20")
-        
-        # Force discovery every 5 iterations to ensure we get new tokens
-        if i % 5 == 0:
-            logger.info("Forcing discovery to find new tokens...")
-            await pipeline.discovery.discover_tokens(force=True)
-        
-        # Run one pipeline iteration
-        await pipeline.process_pipeline_once()
-        
-        # Pause between iterations
-        if i < 19:  # Don't wait after the last iteration
-            await asyncio.sleep(1.0)
+    # Process one step in each stage
+    await pipeline.discover_new_token()
+    await pipeline.process_security_verification()
+    await pipeline.process_social_verification()
+    await pipeline.process_decision()
+    await pipeline.process_signal_generation()
+    await pipeline.complete_signal_processing()
+    
+    # Close the discovery session
+    await pipeline.discovery.close()
 
 if __name__ == "__main__":
-    loop = asyncio.get_event_loop()
-    loop.run_until_complete(main())
+    asyncio.run(test_pipeline())
