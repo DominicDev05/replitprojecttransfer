@@ -2,14 +2,14 @@
 """
 Filter-Based Token Discovery System
 
-This module implements a token discovery approach that uses filtering criteria
-rather than keywords to find promising tokens on Solana.
+This module provides a queue-based discovery system that:
+1. Finds all tokens matching our criteria (age, market cap, volume)
+2. Randomly selects one token that hasn't been processed before
+3. Tracks processed tokens to avoid duplicates
 
-Key features:
-1. Configurable filtering criteria (age, market cap, volume, etc.)
-2. Multi-source discovery (uses multiple data sources)
-3. Token tracking to avoid duplicate processing
-4. Automatic timestamp-based prioritization of newer tokens
+Usage:
+    discovery = FilterBasedDiscovery()
+    token = await discovery.get_next_token()
 """
 
 import os
@@ -19,482 +19,385 @@ import random
 import logging
 import asyncio
 from typing import Dict, List, Any, Optional, Set
-from datetime import datetime
-
-# Import API clients
-from adaptive_dexscreener_client import AdaptiveDexScreenerClient
-from adaptive_birdeye_client import AdaptiveBirdEyeClient
-from adaptive_jupiter_client import AdaptiveJupiterClient
+import aiohttp
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler("logs/filter_discovery.log")
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger("filter_discovery")
 
-# Create necessary directories
-os.makedirs("logs", exist_ok=True)
-os.makedirs("data", exist_ok=True)
-os.makedirs("token_cache", exist_ok=True)
-
 # Constants
-DISCOVERY_CACHE_FILE = "token_cache/discovery_cache.json"
-PROCESSED_TOKENS_FILE = "token_cache/processed_tokens.json"
-DISCOVERED_TOKENS_FILE = "token_cache/discovered_tokens.json"
+DEXSCREENER_API_URL = "https://api.dexscreener.com/latest/dex"
+PROCESSED_TOKENS_FILE = "data/processed_tokens.json"
+DISCOVERED_TOKENS_FILE = "data/discovered_tokens.json"
+MAX_AGE_HOURS = 72
+MIN_MARKET_CAP = 30000  # $30K - Lowered from $50K
+MAX_MARKET_CAP = 15000000  # $15M - Increased from $10M 
+MIN_VOLUME_5M = 1000  # $1K - Lowered from $2K
 
 class FilterBasedDiscovery:
     """
-    Filter-based token discovery system that finds promising tokens
-    based on configurable criteria rather than keywords.
+    Queue-based token discovery system that finds tokens based on 
+    filtering criteria rather than keywords.
     """
     
     def __init__(self):
-        """Initialize the filter-based discovery system"""
-        # Initialize API clients
-        self.dexscreener = AdaptiveDexScreenerClient()
-        self.birdeye = AdaptiveBirdEyeClient()
-        self.jupiter = AdaptiveJupiterClient()
+        """Initialize the discovery system"""
+        self.session = None
+        self.processed_tokens = set()
+        self.discovered_tokens = {}
+        self.last_discovery_time = 0
+        self.discovery_interval = 300  # 5 minutes between full discoveries
+        self.last_min_timestamp = 0  # Timestamp for the newest token from last run
         
-        # Discovery criteria
-        self.criteria = {
-            "max_age_hours": 72,  # Maximum age in hours
-            "min_market_cap": 30000,  # Minimum market cap in USD (lowered from 50K)
-            "max_market_cap": 15000000,  # Maximum market cap in USD (raised from 10M)
-            "min_volume_5m": 1000,  # Minimum 5-minute volume in USD (lowered from 2K)
-            "min_liquidity": 5000  # Minimum liquidity in USD
-        }
+        # Create data directory if it doesn't exist
+        os.makedirs(os.path.dirname(PROCESSED_TOKENS_FILE), exist_ok=True)
         
-        # Token tracking
-        self.discovered_tokens = {}  # Maps token address to token data
-        self.processed_tokens = set()  # Set of processed token addresses
-        self.discovery_timestamp = 0  # Last discovery timestamp
-        
-        # Discovery queue (for token-by-token processing)
-        self.discovery_queue = []
-        
-        # Load cached data
-        self._load_cache()
-        
-        logger.info("Initialized FilterBasedDiscovery")
-        logger.info(f"Discovery criteria: {self.criteria}")
+        # Load processed tokens list
+        self._load_processed_tokens()
+        self._load_discovered_tokens()
     
-    def _load_cache(self):
-        """Load cached discovery data"""
+    def _load_processed_tokens(self) -> None:
+        """Load the list of tokens we've already processed"""
         try:
-            # Load discovered tokens
-            if os.path.exists(DISCOVERED_TOKENS_FILE):
-                with open(DISCOVERED_TOKENS_FILE, "r") as f:
-                    self.discovered_tokens = json.load(f)
-                logger.info(f"Loaded {len(self.discovered_tokens)} discovered tokens from cache")
-            
-            # Load processed tokens
             if os.path.exists(PROCESSED_TOKENS_FILE):
-                with open(PROCESSED_TOKENS_FILE, "r") as f:
-                    self.processed_tokens = set(json.load(f))
-                logger.info(f"Loaded {len(self.processed_tokens)} processed tokens from cache")
-            
-            # Load discovery metadata
-            if os.path.exists(DISCOVERY_CACHE_FILE):
-                with open(DISCOVERY_CACHE_FILE, "r") as f:
-                    cache = json.load(f)
-                    self.discovery_timestamp = cache.get("timestamp", 0)
-                logger.info(f"Loaded discovery cache (timestamp: {self.discovery_timestamp})")
-            
+                with open(PROCESSED_TOKENS_FILE, 'r') as f:
+                    data = json.load(f)
+                    self.processed_tokens = set(data.get("processed_tokens", []))
+                    # Load timestamp of last discovery if available
+                    self.last_min_timestamp = data.get("last_min_timestamp", 0)
+                logger.info(f"Loaded {len(self.processed_tokens)} processed tokens")
+                if self.last_min_timestamp > 0:
+                    timestamp_date = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(self.last_min_timestamp))
+                    logger.info(f"Will look for tokens newer than {timestamp_date}")
         except Exception as e:
-            logger.error(f"Error loading discovery cache: {e}")
+            logger.error(f"Error loading processed tokens: {e}")
+            self.processed_tokens = set()
+            self.last_min_timestamp = 0
     
-    def _save_cache(self):
-        """Save discovery data to cache"""
+    def _save_processed_tokens(self) -> None:
+        """Save the list of tokens we've already processed"""
         try:
-            # Save discovery metadata
-            with open(DISCOVERY_CACHE_FILE, "w") as f:
+            with open(PROCESSED_TOKENS_FILE, 'w') as f:
                 json.dump({
-                    "timestamp": self.discovery_timestamp,
-                    "criteria": self.criteria,
-                    "tokens_count": len(self.discovered_tokens)
-                }, f, indent=2)
-            
-            # Save discovered tokens
-            with open(DISCOVERED_TOKENS_FILE, "w") as f:
-                json.dump(self.discovered_tokens, f, indent=2)
-            
-            # Save processed tokens
-            with open(PROCESSED_TOKENS_FILE, "w") as f:
-                json.dump(list(self.processed_tokens), f, indent=2)
-            
-            # logger.info("Saved discovery cache")
-            
+                    "processed_tokens": list(self.processed_tokens),
+                    "last_updated": time.time(),
+                    "last_min_timestamp": self.last_min_timestamp
+                }, f)
+            logger.info(f"Saved {len(self.processed_tokens)} processed tokens")
         except Exception as e:
-            logger.error(f"Error saving discovery cache: {e}")
+            logger.error(f"Error saving processed tokens: {e}")
     
-    def mark_token_as_processed(self, token_address: str):
+    def _load_discovered_tokens(self) -> None:
+        """Load previously discovered tokens that haven't been processed yet"""
+        try:
+            if os.path.exists(DISCOVERED_TOKENS_FILE):
+                with open(DISCOVERED_TOKENS_FILE, 'r') as f:
+                    self.discovered_tokens = json.load(f)
+                logger.info(f"Loaded {len(self.discovered_tokens)} discovered tokens")
+        except Exception as e:
+            logger.error(f"Error loading discovered tokens: {e}")
+            self.discovered_tokens = {}
+    
+    def _save_discovered_tokens(self) -> None:
+        """Save tokens we've discovered but haven't processed yet"""
+        try:
+            with open(DISCOVERED_TOKENS_FILE, 'w') as f:
+                json.dump(self.discovered_tokens, f)
+            logger.info(f"Saved {len(self.discovered_tokens)} discovered tokens")
+        except Exception as e:
+            logger.error(f"Error saving discovered tokens: {e}")
+    
+    def mark_token_as_processed(self, token_address: str) -> None:
         """
-        Mark a token as processed so it won't be returned again
+        Mark a token as processed so we don't select it again
         
         Args:
-            token_address: Token address to mark as processed
+            token_address: The token address to mark as processed
         """
-        if token_address in self.discovered_tokens:
-            if token_address not in self.processed_tokens:
-                self.processed_tokens.add(token_address)
-                # Remove from discovery queue if present
-                self.discovery_queue = [t for t in self.discovery_queue if t["address"] != token_address]
-                self._save_cache()
-                # logger.info(f"Marked token {token_address} as processed")
+        if token_address and token_address not in self.processed_tokens:
+            self.processed_tokens.add(token_address)
+            
+            # Remove from discovered tokens if it's there
+            if token_address in self.discovered_tokens:
+                del self.discovered_tokens[token_address]
+                
+            # Save both files
+            self._save_processed_tokens()
+            self._save_discovered_tokens()
     
-    async def ensure_sessions(self):
-        """Ensure all API client sessions are initialized"""
-        if hasattr(self.dexscreener, 'ensure_session'):
-            await self.dexscreener.ensure_session()
-        if hasattr(self.birdeye, 'ensure_session'):
-            await self.birdeye.ensure_session()
-        if hasattr(self.jupiter, 'ensure_session'):
-            await self.jupiter.ensure_session()
+    async def ensure_session(self) -> None:
+        """Ensure we have an active session"""
+        if self.session is None:
+            self.session = aiohttp.ClientSession()
     
-    async def close(self):
-        """Close all API client sessions"""
-        if hasattr(self.dexscreener, 'close'):
-            await self.dexscreener.close()
-        if hasattr(self.birdeye, 'close'):
-            await self.birdeye.close()
-        if hasattr(self.jupiter, 'close'):
-            await self.jupiter.close()
+    async def close(self) -> None:
+        """Close the session"""
+        if self.session:
+            await self.session.close()
+            self.session = None
     
-    async def _discover_with_dexscreener(self) -> List[Dict[str, Any]]:
+    async def discover_tokens(self, force: bool = False) -> Dict[str, Dict[str, Any]]:
         """
-        Discover tokens using DexScreener
-        
-        Returns:
-            List of discovered tokens
-        """
-        try:
-            await self.ensure_sessions()
-            
-            logger.info("Discovering new tokens with DexScreener")
-            
-            # Get recent tokens from DexScreener
-            tokens = await self.dexscreener.get_recent_tokens()
-            
-            if not tokens:
-                logger.warning("DexScreener returned no tokens")
-                return []
-            
-            logger.info(f"DexScreener returned {len(tokens)} tokens")
-            
-            # Filter tokens based on criteria
-            filtered_tokens = []
-            
-            for token in tokens:
-                try:
-                    # Extract token data
-                    address = token.get("address")
-                    
-                    # Skip if already processed
-                    if address in self.processed_tokens:
-                        continue
-                    
-                    # Skip if already discovered
-                    if address in self.discovered_tokens:
-                        continue
-                    
-                    # Extract token metrics
-                    price = token.get("price", 0)
-                    market_cap = token.get("market_cap", 0)
-                    volume_5m = token.get("volume_5m", 0)
-                    liquidity = token.get("liquidity_usd", 0)
-                    created_at = token.get("created_at", 0)
-                    
-                    # Calculate token age in hours
-                    current_time = time.time()
-                    age_hours = (current_time - created_at) / 3600 if created_at > 0 else 999
-                    
-                    # Apply filtering criteria
-                    if (
-                        address and
-                        age_hours <= self.criteria["max_age_hours"] and
-                        market_cap >= self.criteria["min_market_cap"] and
-                        market_cap <= self.criteria["max_market_cap"] and
-                        volume_5m >= self.criteria["min_volume_5m"] and
-                        liquidity >= self.criteria["min_liquidity"]
-                    ):
-                        # Add discovery metadata
-                        token["discovery_source"] = "dexscreener"
-                        token["discovery_time"] = current_time
-                        token["age_hours"] = age_hours
-                        
-                        filtered_tokens.append(token)
-                except Exception as e:
-                    logger.error(f"Error filtering DexScreener token: {e}")
-            
-            logger.info(f"Filtered {len(filtered_tokens)} tokens from DexScreener matching criteria")
-            return filtered_tokens
-            
-        except Exception as e:
-            logger.error(f"Error discovering tokens with DexScreener: {e}")
-            return []
-    
-    async def _discover_with_birdeye(self) -> List[Dict[str, Any]]:
-        """
-        Discover tokens using BirdEye
-        
-        Returns:
-            List of discovered tokens
-        """
-        try:
-            await self.ensure_sessions()
-            
-            logger.info("Discovering new tokens with BirdEye")
-            
-            # Get recent tokens from BirdEye - check if method exists
-            if hasattr(self.birdeye, 'find_new_tokens'):
-                tokens = await self.birdeye.find_new_tokens(max_age_hours=self.criteria["max_age_hours"])
-            elif hasattr(self.birdeye, 'search_tokens'):
-                # Fallback to search_tokens with common meme terms
-                search_terms = ["meme", "pepe", "doge", "cat", "ai", "elon", "sol"]
-                all_tokens = []
-                for term in search_terms:
-                    results = await self.birdeye.search_tokens(term)
-                    if results:
-                        all_tokens.extend(results)
-                tokens = all_tokens
-            else:
-                logger.warning("BirdEye client does not support token discovery methods")
-                tokens = []
-            
-            if not tokens:
-                logger.warning("BirdEye returned no tokens")
-                return []
-            
-            logger.info(f"BirdEye returned {len(tokens)} tokens")
-            
-            # Filter tokens based on criteria
-            filtered_tokens = []
-            
-            for token in tokens:
-                try:
-                    # Extract token data
-                    address = token.get("address")
-                    
-                    # Skip if already processed
-                    if address in self.processed_tokens:
-                        continue
-                    
-                    # Skip if already discovered
-                    if address in self.discovered_tokens:
-                        continue
-                    
-                    # Extract token metrics
-                    market_cap = token.get("market_cap", 0)
-                    volume_5m = token.get("volume_5m", 0)
-                    liquidity = token.get("liquidity_usd", 0)
-                    created_at = token.get("created_at", 0)
-                    
-                    # Calculate token age in hours
-                    current_time = time.time()
-                    age_hours = (current_time - created_at) / 3600 if created_at > 0 else 999
-                    
-                    # Apply filtering criteria
-                    if (
-                        address and
-                        age_hours <= self.criteria["max_age_hours"] and
-                        market_cap >= self.criteria["min_market_cap"] and
-                        market_cap <= self.criteria["max_market_cap"] and
-                        volume_5m >= self.criteria["min_volume_5m"] and
-                        liquidity >= self.criteria["min_liquidity"]
-                    ):
-                        # Add discovery metadata
-                        token["discovery_source"] = "birdeye"
-                        token["discovery_time"] = current_time
-                        token["age_hours"] = age_hours
-                        
-                        filtered_tokens.append(token)
-                except Exception as e:
-                    logger.error(f"Error filtering BirdEye token: {e}")
-            
-            logger.info(f"Filtered {len(filtered_tokens)} tokens from BirdEye matching criteria")
-            return filtered_tokens
-            
-        except Exception as e:
-            logger.error(f"Error discovering tokens with BirdEye: {e}")
-            return []
-    
-    async def _discover_with_jupiter(self) -> List[Dict[str, Any]]:
-        """
-        Discover tokens using Jupiter
-        
-        Returns:
-            List of discovered tokens
-        """
-        try:
-            await self.ensure_sessions()
-            
-            logger.info("Discovering new tokens with Jupiter")
-            
-            # Get recent tokens from Jupiter - check if method exists
-            tokens = []
-            if hasattr(self.jupiter, 'get_recent_tokens'):
-                tokens = await self.jupiter.get_recent_tokens()
-            else:
-                logger.warning("Jupiter client does not support get_recent_tokens method")
-                # Try any other available methods
-                if hasattr(self.jupiter, 'get_tokens'):
-                    tokens = await self.jupiter.get_tokens()
-                elif hasattr(self.jupiter, 'search_tokens'):
-                    # Fallback to search with common meme terms
-                    search_terms = ["meme", "sol", "coin", "ai"]
-                    all_tokens = []
-                    for term in search_terms:
-                        results = await self.jupiter.search_tokens(term)
-                        if results:
-                            all_tokens.extend(results)
-                    tokens = all_tokens
-            
-            if not tokens:
-                logger.warning("Jupiter returned no tokens")
-                return []
-            
-            logger.info(f"Jupiter returned {len(tokens)} tokens")
-            
-            # Filter tokens based on criteria
-            filtered_tokens = []
-            
-            for token in tokens:
-                try:
-                    # Extract token data
-                    address = token.get("address")
-                    
-                    # Skip if already processed
-                    if address in self.processed_tokens:
-                        continue
-                    
-                    # Skip if already discovered
-                    if address in self.discovered_tokens:
-                        continue
-                    
-                    # Extract token metrics
-                    market_cap = token.get("market_cap", 0)
-                    volume_5m = token.get("volume_5m", 0)
-                    liquidity = token.get("liquidity_usd", 0)
-                    created_at = token.get("created_at", 0)
-                    
-                    # Calculate token age in hours
-                    current_time = time.time()
-                    age_hours = (current_time - created_at) / 3600 if created_at > 0 else 999
-                    
-                    # Apply filtering criteria
-                    if (
-                        address and
-                        age_hours <= self.criteria["max_age_hours"] and
-                        market_cap >= self.criteria["min_market_cap"] and
-                        market_cap <= self.criteria["max_market_cap"] and
-                        volume_5m >= self.criteria["min_volume_5m"] and
-                        liquidity >= self.criteria["min_liquidity"]
-                    ):
-                        # Add discovery metadata
-                        token["discovery_source"] = "jupiter"
-                        token["discovery_time"] = current_time
-                        token["age_hours"] = age_hours
-                        
-                        filtered_tokens.append(token)
-                except Exception as e:
-                    logger.error(f"Error filtering Jupiter token: {e}")
-            
-            logger.info(f"Filtered {len(filtered_tokens)} tokens from Jupiter matching criteria")
-            return filtered_tokens
-            
-        except Exception as e:
-            logger.error(f"Error discovering tokens with Jupiter: {e}")
-            return []
-    
-    async def discover_tokens(self, force: bool = False) -> List[Dict[str, Any]]:
-        """
-        Discover tokens from multiple sources based on filtering criteria
+        Discover tokens that match our criteria
         
         Args:
-            force: Force discovery even if it was recently done
-            
+            force: Force a new discovery even if it hasn't been long enough
+                  since the last one
+                  
         Returns:
-            List of discovered tokens
+            Dictionary of token addresses to token data
         """
         current_time = time.time()
         
-        # Check if we need to perform discovery (at least 5 minutes since last)
-        if not force and current_time - self.discovery_timestamp < 300:
-            logger.info("Skipping discovery, was done recently")
-            return list(self.discovered_tokens.values())
+        # Check if we should do a new discovery
+        if not force and current_time - self.last_discovery_time < self.discovery_interval:
+            logger.info("Using cached discovered tokens (discovery interval not reached)")
+            return self.discovered_tokens
         
-        logger.info("Starting token discovery with filter-based approach")
+        logger.info("Starting new token discovery with filtering criteria")
         
-        # Get tokens from each source
-        dexscreener_tokens = await self._discover_with_dexscreener()
-        birdeye_tokens = await self._discover_with_birdeye()
-        jupiter_tokens = await self._discover_with_jupiter()
+        # Ensure session is active
+        await self.ensure_session()
         
-        all_tokens = []
-        all_tokens.extend(dexscreener_tokens)
-        all_tokens.extend(birdeye_tokens)
-        all_tokens.extend(jupiter_tokens)
+        # Clear the current discovered tokens
+        self.discovered_tokens = {}
         
-        # Remove duplicates by address
-        unique_tokens = {}
-        for token in all_tokens:
-            address = token.get("address")
-            if address and address not in unique_tokens:
-                unique_tokens[address] = token
+        # Track the newest token timestamp
+        newest_token_timestamp = 0
         
-        logger.info(f"Discovered {len(unique_tokens)} unique tokens in total")
+        # Get tokens using multiple approaches
+        await self._discover_tokens_from_recent_pairs()
+        await self._discover_tokens_from_new_pairs()
         
-        # Add to discovered tokens
-        for address, token in unique_tokens.items():
-            if address not in self.discovered_tokens and address not in self.processed_tokens:
-                self.discovered_tokens[address] = token
+        # Find the newest token timestamp
+        for token_address, token_data in self.discovered_tokens.items():
+            created_at = token_data.get("created_at", 0)
+            if created_at > newest_token_timestamp:
+                newest_token_timestamp = created_at
+        
+        # Update timestamp for next discovery run
+        if newest_token_timestamp > 0:
+            self.last_min_timestamp = newest_token_timestamp
+            timestamp_date = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(newest_token_timestamp))
+            logger.info(f"Next discovery will look for tokens newer than {timestamp_date}")
+        
+        # Update last discovery time
+        self.last_discovery_time = current_time
+        
+        # Save discovered tokens and processed tokens (to save timestamp)
+        self._save_discovered_tokens()
+        self._save_processed_tokens()
+        
+        logger.info(f"Discovered {len(self.discovered_tokens)} tokens matching criteria")
+        return self.discovered_tokens
+    
+    async def _discover_tokens_from_recent_pairs(self) -> None:
+        """Discover tokens from recent pairs endpoint"""
+        try:
+            # Make browser-like headers
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
+                "Accept": "application/json",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": "https://dexscreener.com/",
+                "Origin": "https://dexscreener.com"
+            }
+            
+            # Get recent pairs from Solana
+            url = f"{DEXSCREENER_API_URL}/pairs/solana/recent"
+            
+            async with self.session.get(url, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    pairs = data.get("pairs", [])
+                    
+                    logger.info(f"Found {len(pairs)} recent pairs from DexScreener")
+                    
+                    # Process each pair
+                    for pair in pairs:
+                        token = self._create_token_from_pair(pair)
+                        if token:
+                            # Add to discovered tokens if it passes criteria and isn't processed
+                            self.discovered_tokens[token["address"]] = token
+                else:
+                    logger.error(f"Failed to get recent pairs: {response.status}")
+        except Exception as e:
+            logger.error(f"Error discovering tokens from recent pairs: {e}")
+    
+    async def _discover_tokens_from_new_pairs(self) -> None:
+        """Discover tokens using searches targeted at finding new tokens"""
+        try:
+            # Make browser-like headers
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
+                "Accept": "application/json",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": "https://dexscreener.com/",
+                "Origin": "https://dexscreener.com"
+            }
+            
+            # Search queries that often reveal new tokens
+            search_queries = [
+                "solana new token",
+                "solana launch",
+                "solana launch today",
+                "solana trending",
+                "new sol",
+                "sol new"
+            ]
+            
+            for query in search_queries:
+                url = f"{DEXSCREENER_API_URL}/search?q={query}"
                 
-                # Add to discovery queue if not already there
-                if not any(t.get("address") == address for t in self.discovery_queue):
-                    self.discovery_queue.append(token)
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} pairs from search '{query}'")
+                        
+                        # Process each pair
+                        for pair in pairs:
+                            token = self._create_token_from_pair(pair)
+                            if token:
+                                # Add to discovered tokens if it passes criteria and isn't processed
+                                self.discovered_tokens[token["address"]] = token
+                    else:
+                        logger.error(f"Failed to search for '{query}': {response.status}")
+        except Exception as e:
+            logger.error(f"Error discovering tokens from searches: {e}")
+    
+    def _create_token_from_pair(self, pair: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Create a token data dictionary from a DexScreener pair if it matches our criteria
         
-        # Sort discovery queue by age (newest first)
-        self.discovery_queue.sort(key=lambda t: t.get("created_at", 0), reverse=True)
-        
-        # Update discovery timestamp
-        self.discovery_timestamp = current_time
-        
-        # Save cache
-        self._save_cache()
-        
-        logger.info(f"Token discovery complete: {len(self.discovered_tokens)} total discovered, {len(self.discovery_queue)} in queue")
-        return list(self.discovered_tokens.values())
+        Args:
+            pair: The pair data from DexScreener
+            
+        Returns:
+            Token data dictionary or None if it doesn't match criteria
+        """
+        try:
+            # Extract base token info
+            base_token = pair.get("baseToken", {})
+            if not base_token or not base_token.get("address"):
+                return None
+            
+            token_address = base_token.get("address")
+            
+            # Skip if we've already processed this token
+            if token_address in self.processed_tokens:
+                return None
+            
+            # Skip if we already have this token in discovered tokens
+            if token_address in self.discovered_tokens:
+                return None
+            
+            # Get creation time
+            created_at = pair.get("pairCreatedAt", 0)
+            if not created_at:
+                return None
+            
+            created_at = created_at / 1000  # Convert from milliseconds
+            
+            # Check if token is newer than our last discovery run's newest token
+            if self.last_min_timestamp > 0 and created_at <= self.last_min_timestamp:
+                # Only apply this filter if we have a previous timestamp and we're looking for newer tokens
+                # We still want to keep all tokens that match criteria in the initial discovery
+                if len(self.discovered_tokens) > 3:  # Only skip if we already have some tokens
+                    logger.debug(f"Token {base_token.get('symbol')} older than last run's newest token")
+                    return None
+            
+            # Check token age
+            current_time = time.time()
+            age_hours = (current_time - created_at) / 3600
+            
+            if age_hours > MAX_AGE_HOURS:
+                logger.debug(f"Token {base_token.get('symbol')} too old: {age_hours:.1f} hours")
+                return None
+            
+            # Get market cap
+            market_cap = float(pair.get("fdv", 0))
+            
+            # Check market cap
+            if market_cap < MIN_MARKET_CAP:
+                logger.debug(f"Token {base_token.get('symbol')} market cap too low: ${market_cap:,.0f}")
+                return None
+            
+            if market_cap > MAX_MARKET_CAP:
+                logger.debug(f"Token {base_token.get('symbol')} market cap too high: ${market_cap:,.0f}")
+                return None
+            
+            # Get volume data
+            volume_data = pair.get("volume", {})
+            volume_5m = 0
+            
+            if isinstance(volume_data, dict):
+                volume_5m = float(volume_data.get("m5", 0))
+                if volume_5m == 0:
+                    volume_5m = float(volume_data.get("h24", 0)) / 288  # Estimate from 24h
+            
+            # Check 5min volume
+            if volume_5m < MIN_VOLUME_5M:
+                logger.debug(f"Token {base_token.get('symbol')} 5min volume too low: ${volume_5m:,.0f}")
+                return None
+            
+            # Create token data
+            token = {
+                "address": token_address,
+                "name": base_token.get("name", "Unknown"),
+                "symbol": base_token.get("symbol", "UNK"),
+                "market_cap": market_cap,
+                "price": float(base_token.get("priceUsd", 0)),
+                "volume_5m": volume_5m,
+                "created_at": created_at,
+                "discovered_at": current_time,
+                "liquidity_usd": float(pair.get("liquidity", {}).get("usd", 0)),
+                "dex": pair.get("dexId", "unknown"),
+                "pair_address": pair.get("pairAddress", ""),
+                "chain_id": pair.get("chainId", "solana")
+            }
+            
+            logger.info(f"Found token that matches criteria: {token['symbol']} (${token['address']}) - "
+                      f"Age: {age_hours:.1f}h, MC: ${market_cap:,.0f}, Vol: ${volume_5m:,.0f}")
+            
+            return token
+            
+        except Exception as e:
+            logger.error(f"Error creating token from pair: {e}")
+            return None
     
     async def get_next_token(self) -> Optional[Dict[str, Any]]:
         """
-        Get the next token for processing
+        Get the next unprocessed token from the discovery system
         
         Returns:
-            Next token or None if no tokens available
+            Token data or None if no tokens are available
         """
-        # Check if discovery queue is empty - run discovery if needed
-        if not self.discovery_queue:
-            logger.info("Discovery queue empty, running discovery")
-            await self.discover_tokens()
+        # Discover tokens if needed
+        tokens = await self.discover_tokens()
         
-        # If still empty, no tokens available
-        if not self.discovery_queue:
+        if not tokens:
             logger.warning("No tokens available for processing")
             return None
         
-        # Get random token from the top 30% of the queue (biased toward newest)
-        queue_size = len(self.discovery_queue)
-        selection_size = max(1, int(queue_size * 0.3))
+        # Get list of unprocessed tokens
+        unprocessed_tokens = [addr for addr in tokens.keys() if addr not in self.processed_tokens]
         
-        token_index = random.randint(0, selection_size - 1) if selection_size > 1 else 0
-        selected_token = self.discovery_queue.pop(token_index)
+        if not unprocessed_tokens:
+            logger.warning("All discovered tokens have been processed")
+            return None
         
-        logger.info(f"Selected token {selected_token['symbol']} from discovery queue (position {token_index+1}/{queue_size})")
+        # Randomly select a token
+        random_address = random.choice(unprocessed_tokens)
+        selected_token = tokens.get(random_address)
+        
+        if selected_token:
+            logger.info(f"Selected token for processing: {selected_token['symbol']} ({selected_token['address']})")
+        
         return selected_token
 
 async def test_discovery():
@@ -503,33 +406,39 @@ async def test_discovery():
     
     try:
         # Discover tokens
+        logger.info("Discovering tokens...")
         tokens = await discovery.discover_tokens(force=True)
         
-        logger.info(f"Discovered {len(tokens)} tokens")
+        logger.info(f"Discovered {len(tokens)} tokens total")
         
-        # Get tokens one by one
-        tokens_processed = 0
-        while tokens_processed < 5:
-            token = await discovery.get_next_token()
-            
-            if not token:
-                logger.warning("No more tokens available")
-                break
-            
-            # Print token info
-            logger.info(f"Token {tokens_processed+1}: {token['symbol']} ({token['name']})")
-            logger.info(f"  Address: {token['address']}")
-            logger.info(f"  Price: ${token.get('price', 0)}")
-            logger.info(f"  Market Cap: ${token.get('market_cap', 0):,.0f}")
-            logger.info(f"  Volume (5m): ${token.get('volume_5m', 0):,.0f}")
-            logger.info(f"  Age: {token.get('age_hours', 0):.1f} hours")
-            logger.info(f"  Discovery Source: {token.get('discovery_source', 'unknown')}")
+        # Get a token for processing
+        logger.info("Getting a token for processing...")
+        token = await discovery.get_next_token()
+        
+        if token:
+            logger.info(f"Selected token: {token['symbol']} ({token['name']})")
+            logger.info(f"Market Cap: ${token['market_cap']:,.0f}")
+            logger.info(f"5min Volume: ${token['volume_5m']:,.0f}")
+            logger.info(f"Age: {(time.time() - token['created_at']) / 3600:.1f} hours")
             
             # Mark as processed
+            logger.info(f"Marking token as processed: {token['address']}")
             discovery.mark_token_as_processed(token['address'])
             
-            tokens_processed += 1
-        
+            # Get another token
+            logger.info("Getting another token...")
+            token2 = await discovery.get_next_token()
+            
+            if token2:
+                logger.info(f"Selected second token: {token2['symbol']} ({token2['name']})")
+                logger.info(f"Market Cap: ${token2['market_cap']:,.0f}")
+                logger.info(f"5min Volume: ${token2['volume_5m']:,.0f}")
+                logger.info(f"Age: {(time.time() - token2['created_at']) / 3600:.1f} hours")
+            else:
+                logger.info("No more tokens available")
+        else:
+            logger.info("No tokens available for processing")
+    
     finally:
         await discovery.close()
 
