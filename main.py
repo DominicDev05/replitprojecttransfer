@@ -58,15 +58,35 @@ security_verifier = IntegratedSecurityVerifier()
 keyword_generator = TrendingKeywordGenerator()
 
 # In-memory storage for token data and settings
-discovered_tokens = {}
+discovered_tokens = {}  # Dictionary of token_address -> token_data
 trending_tokens = []
 system_status = {
     "last_discovery_run": 0,
     "tokens_discovered": 0,
     "keywords_generated": 0,
     "security_checks": 0,
-    "signals_generated": 0
+    "signals_generated": 0,
+    "start_time": time.time()
 }
+
+# Load discovered tokens from file for better integration with our discovery bot
+def load_discovered_tokens_from_file():
+    """Load discovered tokens from file created by our discovery bot"""
+    global discovered_tokens
+    try:
+        with open('data/discovered_tokens.json', 'r') as f:
+            tokens_list = json.load(f)
+            # Convert list to dictionary indexed by address
+            for token in tokens_list:
+                address = token.get('address')
+                if address:
+                    discovered_tokens[address] = token
+            logger.info(f"Loaded {len(discovered_tokens)} tokens from discovery bot")
+    except (FileNotFoundError, json.JSONDecodeError) as e:
+        logger.warning(f"Could not load discovered tokens from file: {e}")
+
+# Load tokens initially
+load_discovered_tokens_from_file()
 
 # Discovery Configuration
 config = {
