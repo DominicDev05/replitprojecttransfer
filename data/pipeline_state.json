@@ -1,21 +1,10 @@
 {
-  "running": false,
-  "start_time": null,
-  "iterations": 0,
-  "last_run": null,
-  "discovery": {
-    "total_tokens": 0,
-    "tokens_per_minute": 0
+  "stages": {
+    "discovery": null,
+    "security_verification": null,
+    "social_verification": null,
+    "decision": null,
+    "signal_generation": null
   },
-  "filtering": {
-    "total_input": 0,
-    "total_passed": 0,
-    "pass_rate": 0,
-    "rejection_reasons": {}
-  },
-  "security": {
-    "total_input": 0,
-    "total_passed": 0,
-    "pass_rate": 0
-  }
+  "last_updated": 1747786456.5452101
 }
