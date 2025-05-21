@@ -65,6 +65,10 @@ class EnhancedTelegramSender:
         # Import and use our enhanced target calculator
         from enhanced_target_calculator import calculate_enhanced_targets
         
+        # Get security and social scores
+        security_score = token_data.get("security_score", 50)
+        social_score = token_data.get("social_score", 50)
+        
         # Calculate enhanced targets using our new system
         enhanced_data = calculate_enhanced_targets({
             'market_cap': market_cap,
@@ -83,9 +87,7 @@ class EnhancedTelegramSender:
         multiplier_min = enhanced_data['roi_multiplier_min']
         multiplier_max = enhanced_data['roi_multiplier_max']
         
-        # Calculate bot confidence based on security and social scores
-        security_score = token_data.get("security_score", 50)
-        social_score = token_data.get("social_score", 50)
+        # Use the security and social scores we already got
         decision_score = token_data.get("decision_score", 50)
         
         # Convert to a confidence percentage (higher is better)
@@ -302,8 +304,10 @@ def test_sender():
         "price": 0.000125,
         "volume_5m": 1382,
         "created_at": time.time() - 11 * 3600,  # 11 hours ago
+        "age_hours": 11.0,  # Add explicit age hours
         "discovered_at": time.time(),
         "liquidity_usd": 30000,
+        "circulating_supply": 1000000000,  # 1 billion tokens
         "dex": "raydium",
         "pair_address": "B1Uz83yQC3aphKk8EdZ53VFWkQb9o6DKFWG3xRKopump",
         "chain_id": "solana",
