@@ -79,19 +79,20 @@
     "token_price": {
       "https://public-api.birdeye.so/defi/price?address={token_address}": {
         "method": "GET",
-        "success_count": 5,
+        "success_count": 6,
         "failure_count": 1,
         "response_times": [
           0.4693107604980469,
           0.44197797775268555,
           0.38867759704589844,
           0.7642321586608887,
-          0.4041457176208496
+          0.4041457176208496,
+          0.42683839797973633
         ],
-        "last_success": 1747180066.7562842,
+        "last_success": 1747788092.7494178,
         "last_failure": 1747434397.6601276,
-        "success_rate": 0.8333333333333334,
-        "avg_response_time": 0.4936688423156738
+        "success_rate": 0.8571428571428571,
+        "avg_response_time": 0.4825304349263509
       }
     }
   },

@@ -46,7 +46,7 @@ class AdaptiveBirdEyeClient:
     Self-healing BirdEye API client that automatically adapts to API changes.
     """
     
-    def __init__(self, api_key= "45b3777320fe43f3b8def4c887d98efc"
+    def __init__(self, api_key="45b3777320fe43f3b8def4c887d98efc"):
         """Initialize the adaptive BirdEye client"""
         self.session = None
         self.api_key = "45b3777320fe43f3b8def4c887d98efc"
