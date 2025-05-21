@@ -180,8 +180,8 @@ class EnhancedTelegramSender:
 
 🎯 Market Cap Target
 Entry —> ${market_cap:,}
-Min. Target —> ${min_target:,.0f} ({multiplier_min}x)
-Max. Target —> ${max_target:,.0f} ({multiplier_max}x)
+Min. Target —> ${min_target:,.0f} ({multiplier_min:.1f}x)
+Max. Target —> ${max_target:,.0f} ({multiplier_max:.1f}x)
 
 🎲 Probability Analysis:
 • Bot Confidence: {confidence:.0f}%
