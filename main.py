@@ -651,11 +651,12 @@ def _jinja2_filter_format_number(number):
     """Format a number with commas"""
     return f"{number:,.0f}"
 
-# Start the pipeline automatically when app starts
-@app.before_first_request
-def start_app():
-    """Start the pipeline when the app first loads"""
+# For newer Flask versions, use this approach instead of before_first_request
+@app.route('/start_pipeline', methods=['GET'])
+def start_app_route():
+    """Start the pipeline via a route"""
     start_pipeline()
+    return redirect(url_for('index'))
 
 if __name__ == "__main__":
     # Create a test signal to make sure everything is working
