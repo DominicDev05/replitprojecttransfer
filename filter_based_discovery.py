@@ -50,6 +50,7 @@ class FilterBasedDiscovery:
         self.discovered_tokens = {}
         self.last_discovery_time = 0
         self.discovery_interval = 300  # 5 minutes between full discoveries
+        self.last_min_timestamp = 0  # Timestamp for the newest token from last run
         
         # Create data directory if it doesn't exist
         os.makedirs(os.path.dirname(PROCESSED_TOKENS_FILE), exist_ok=True)
@@ -65,10 +66,16 @@ class FilterBasedDiscovery:
                 with open(PROCESSED_TOKENS_FILE, 'r') as f:
                     data = json.load(f)
                     self.processed_tokens = set(data.get("processed_tokens", []))
+                    # Load timestamp of last discovery if available
+                    self.last_min_timestamp = data.get("last_min_timestamp", 0)
                 logger.info(f"Loaded {len(self.processed_tokens)} processed tokens")
+                if self.last_min_timestamp > 0:
+                    timestamp_date = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(self.last_min_timestamp))
+                    logger.info(f"Will look for tokens newer than {timestamp_date}")
         except Exception as e:
             logger.error(f"Error loading processed tokens: {e}")
             self.processed_tokens = set()
+            self.last_min_timestamp = 0
     
     def _save_processed_tokens(self) -> None:
         """Save the list of tokens we've already processed"""
@@ -76,7 +83,8 @@ class FilterBasedDiscovery:
             with open(PROCESSED_TOKENS_FILE, 'w') as f:
                 json.dump({
                     "processed_tokens": list(self.processed_tokens),
-                    "last_updated": time.time()
+                    "last_updated": time.time(),
+                    "last_min_timestamp": self.last_min_timestamp
                 }, f)
             logger.info(f"Saved {len(self.processed_tokens)} processed tokens")
         except Exception as e:
@@ -157,15 +165,31 @@ class FilterBasedDiscovery:
         # Clear the current discovered tokens
         self.discovered_tokens = {}
         
+        # Track the newest token timestamp
+        newest_token_timestamp = 0
+        
         # Get tokens using multiple approaches
         await self._discover_tokens_from_recent_pairs()
         await self._discover_tokens_from_new_pairs()
         
+        # Find the newest token timestamp
+        for token_address, token_data in self.discovered_tokens.items():
+            created_at = token_data.get("created_at", 0)
+            if created_at > newest_token_timestamp:
+                newest_token_timestamp = created_at
+        
+        # Update timestamp for next discovery run
+        if newest_token_timestamp > 0:
+            self.last_min_timestamp = newest_token_timestamp
+            timestamp_date = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(newest_token_timestamp))
+            logger.info(f"Next discovery will look for tokens newer than {timestamp_date}")
+        
         # Update last discovery time
         self.last_discovery_time = current_time
         
-        # Save discovered tokens
+        # Save discovered tokens and processed tokens (to save timestamp)
         self._save_discovered_tokens()
+        self._save_processed_tokens()
         
         logger.info(f"Discovered {len(self.discovered_tokens)} tokens matching criteria")
         return self.discovered_tokens
@@ -278,6 +302,14 @@ class FilterBasedDiscovery:
                 return None
             
             created_at = created_at / 1000  # Convert from milliseconds
+            
+            # Check if token is newer than our last discovery run's newest token
+            if self.last_min_timestamp > 0 and created_at <= self.last_min_timestamp:
+                # Only apply this filter if we have a previous timestamp and we're looking for newer tokens
+                # We still want to keep all tokens that match criteria in the initial discovery
+                if len(self.discovered_tokens) > 3:  # Only skip if we already have some tokens
+                    logger.debug(f"Token {base_token.get('symbol')} older than last run's newest token")
+                    return None
             
             # Check token age
             current_time = time.time()
