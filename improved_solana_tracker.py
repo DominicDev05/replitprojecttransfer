@@ -1,401 +1,472 @@
 #!/usr/bin/env python3
 """
-Enhanced Solana Tracker API Client
+Improved Solana Tracker Discovery
 
-This module provides a more resilient Solana Tracker API client that handles
-authentication issues, server errors, and implements smart fallbacks.
-
-Features:
-1. Multiple authentication header formats
-2. Smart caching for reliability during outages
-3. Exponential backoff for rate limits
-4. Detailed risk score analysis
+This module provides an improved token discovery system using the
+Solana Tracker API with proper endpoint handling and rate limiting.
 """
 
 import os
 import time
 import json
-import random
 import asyncio
 import logging
-from typing import Dict, List, Any, Optional, Tuple
+import random
+from datetime import datetime
+from typing import Dict, Any, List, Optional, Set
+
 import aiohttp
-from datetime import datetime, timedelta
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 logger = logging.getLogger("improved_solana_tracker")
 
-# Cache settings
-CACHE_FILE = "solana_tracker_cache.json"
-CACHE_EXPIRY = 3600 * 24  # 24 hours for token security data
-
-class ImprovedSolanaTrackerClient:
-    """Enhanced Solana Tracker API client with resilient error handling"""
+class ImprovedSolanaTrackerDiscovery:
+    """
+    Improved token discovery using Solana Tracker API.
+    """
     
-    def __init__(self, cache_file: str = CACHE_FILE):
-        """Initialize the client with robust error handling"""
+    def __init__(self):
+        """Initialize the discovery system"""
+        # Correct API URL from error message
+        self.base_url = "https://data.solanatracker.io"
         self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
-        # Updated base URL per the API's error message
-        self.base_url = "https://data.solanatracker.io/v1"
-        self.cache_file = cache_file
-        self.cache = {}
-        self.last_requests = {}
-        self.min_request_interval = 1.0  # seconds
+        
+        if not self.api_key:
+            logger.warning("SOLANA_TRACKER_API_KEY not found in environment! API access will fail.")
+        else:
+            logger.info("SOLANA_TRACKER_API_KEY found in environment")
+            
         self.session = None
-        self.working_header_format = None
-        
-        # Header format variations to try
-        self.header_formats = [
-            {"X-API-KEY": self.api_key},
-            {"x-api-key": self.api_key},
-            {"ApiKey": self.api_key},
-            {"api-key": self.api_key},
-            {"Authorization": f"Bearer {self.api_key}"},
-            {"Auth": self.api_key},
-            {"API-KEY": self.api_key}
-        ]
-        
-        # Load cached data
-        self._load_cache()
+        self.discovery_queue = []
+        self.processed_tokens = set()
+        self.token_cache = {}
+        self.last_cache_save = 0
+        self.cache_file = "improved_solana_tracker_cache.json"
+        self.processed_tokens_file = "improved_solana_tracker_processed.json"
+        self._load_token_cache()
+        self._load_processed_tokens()
     
-    def _load_cache(self) -> None:
-        """Load cache from file"""
+    def _load_token_cache(self) -> None:
+        """Load token cache from file"""
         try:
-            if os.path.exists(self.cache_file):
-                with open(self.cache_file, 'r') as f:
-                    data = json.load(f)
-                    self.cache = data.get('cache', {})
-                    self.working_header_format = data.get('working_header_format')
-                    logger.info(f"Loaded {len(self.cache)} items from cache")
-                    if self.working_header_format:
-                        logger.info(f"Loaded working header format: {list(self.working_header_format.keys())[0]}")
-        except Exception as e:
-            logger.error(f"Error loading cache: {e}")
-            self.cache = {}
+            with open(self.cache_file, "r") as f:
+                self.token_cache = json.load(f)
+            logger.info(f"Loaded {len(self.token_cache)} items from token cache")
+        except (FileNotFoundError, json.JSONDecodeError):
+            logger.info("No valid token cache found, starting fresh")
+            self.token_cache = {}
     
-    def _save_cache(self) -> None:
-        """Save cache to file"""
-        try:
-            data = {
-                'cache': self.cache,
-                'working_header_format': self.working_header_format,
-            }
-            with open(self.cache_file, 'w') as f:
-                json.dump(data, f)
-            logger.info(f"Saved {len(self.cache)} items to cache")
-        except Exception as e:
-            logger.error(f"Error saving cache: {e}")
-    
-    def _get_from_cache(self, key: str) -> Optional[Any]:
-        """Get a value from cache if not expired"""
-        if key in self.cache:
-            timestamp, value = self.cache[key]
-            if time.time() - timestamp < CACHE_EXPIRY:
-                return value
-        return None
-    
-    def _add_to_cache(self, key: str, value: Any) -> None:
-        """Add a value to cache"""
-        self.cache[key] = (time.time(), value)
+    def _save_token_cache(self) -> None:
+        """Save token cache to file"""
+        current_time = time.time()
+        if current_time - self.last_cache_save < 60:
+            return
         
-        # Save cache periodically (every 50 items or once per hour)
-        if len(self.cache) % 50 == 0 or not hasattr(self, 'last_save') or time.time() - self.last_save > 3600:
-            self._save_cache()
-            self.last_save = time.time()
+        with open(self.cache_file, "w") as f:
+            json.dump(self.token_cache, f)
+        
+        self.last_cache_save = current_time
+        logger.info(f"Saved token cache")
+    
+    def _load_processed_tokens(self) -> None:
+        """Load processed tokens from file"""
+        try:
+            with open(self.processed_tokens_file, "r") as f:
+                self.processed_tokens = set(json.load(f))
+            logger.info(f"Loaded {len(self.processed_tokens)} processed tokens")
+        except (FileNotFoundError, json.JSONDecodeError):
+            logger.info("No processed tokens file found, starting fresh")
+            self.processed_tokens = set()
+    
+    def _save_processed_tokens(self) -> None:
+        """Save processed tokens to file"""
+        with open(self.processed_tokens_file, "w") as f:
+            json.dump(list(self.processed_tokens), f)
+        logger.info(f"Saved {len(self.processed_tokens)} processed tokens")
     
     async def ensure_session(self) -> None:
         """Ensure we have an active session"""
         if self.session is None or self.session.closed:
-            self.session = aiohttp.ClientSession()
-            self.last_save = time.time()
+            headers = {
+                "Accept": "application/json",
+                "User-Agent": "SolanaTrackerDiscovery/1.0"
+            }
+            
+            if self.api_key:
+                # Try both header formats since we're not sure which one the API expects
+                headers["Authorization"] = f"Bearer {self.api_key}"
+                headers["X-API-KEY"] = self.api_key
+                
+            self.session = aiohttp.ClientSession(headers=headers)
+            logger.info("Created new API session")
     
     async def close(self) -> None:
-        """Close the session and save cache"""
+        """Close the session"""
         if self.session and not self.session.closed:
             await self.session.close()
-        self._save_cache()
+        logger.info("Closed API session")
     
-    async def _throttle_request(self, endpoint: str) -> None:
-        """Throttle requests to avoid rate limiting"""
-        now = time.time()
-        if endpoint in self.last_requests:
-            elapsed = now - self.last_requests[endpoint]
-            if elapsed < self.min_request_interval:
-                await asyncio.sleep(self.min_request_interval - elapsed)
-        self.last_requests[endpoint] = time.time()
-    
-    async def _make_request(self, 
-                           endpoint: str, 
-                           params: Optional[Dict[str, Any]] = None, 
-                           method: str = "GET",
-                           use_cached_working_format: bool = True,
-                           retry_count: int = 0) -> Optional[Any]:
+    async def discover_tokens(self, criteria: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         """
-        Make a request to the Solana Tracker API with multiple authentication attempts
+        Discover tokens from Solana Tracker API based on criteria.
         
         Args:
-            endpoint: API endpoint (without base URL)
-            params: Query parameters
-            method: HTTP method
-            use_cached_working_format: Whether to try cached working format first
-            retry_count: Number of retries attempted
+            criteria: Discovery criteria
             
         Returns:
-            API response or None if all attempts failed
+            List of discovered tokens
+        """
+        # Default criteria
+        if criteria is None:
+            criteria = {
+                "max_age_hours": 72,
+                "min_market_cap": 30000,
+                "max_market_cap": 15000000,
+                "min_volume_5m": 1000,
+                "min_liquidity": 5000
+            }
+        
+        logger.info(f"Criteria: {criteria}")
+        
+        # Ensure session
+        await self.ensure_session()
+        
+        # Try all discovery methods and combine results
+        all_tokens = []
+        
+        # Method 1: Latest tokens
+        latest_tokens = await self._get_latest_tokens()
+        if latest_tokens:
+            all_tokens.extend(latest_tokens)
+        
+        # Method 2: Trending tokens
+        trending_tokens = await self._get_trending_tokens()
+        if trending_tokens:
+            all_tokens.extend(trending_tokens)
+        
+        # Method 3: Search by criteria
+        search_tokens = await self._search_tokens_by_criteria(criteria)
+        if search_tokens:
+            all_tokens.extend(search_tokens)
+            
+        # Filter out duplicates by address
+        unique_tokens = {}
+        for token in all_tokens:
+            address = token.get('address')
+            if address and address not in unique_tokens and address not in self.processed_tokens:
+                # Filter by criteria
+                if self._matches_criteria(token, criteria):
+                    unique_tokens[address] = token
+        
+        # Extract values
+        discovered_tokens = list(unique_tokens.values())
+        
+        logger.info(f"Discovered {len(discovered_tokens)} tokens matching criteria")
+        return discovered_tokens
+    
+    async def get_next_token(self) -> Optional[Dict[str, Any]]:
+        """
+        Get the next token for processing.
+        
+        Returns:
+            Token data or None if no tokens available
+        """
+        # If queue is empty, try to discover more tokens
+        if not self.discovery_queue:
+            tokens = await self.discover_tokens()
+            self.discovery_queue.extend(tokens)
+        
+        # Get next token from queue
+        if self.discovery_queue:
+            token = self.discovery_queue.pop(0)
+            token_address = token.get('address', '')
+            logger.info(f"Selected token for processing: {token.get('symbol', 'Unknown')} ({token_address})")
+            return token
+        
+        logger.warning("No tokens available for processing")
+        return None
+    
+    def mark_token_processed(self, token_address: str) -> None:
+        """
+        Mark a token as processed.
+        
+        Args:
+            token_address: Token address
+        """
+        if token_address:
+            self.processed_tokens.add(token_address)
+            self._save_processed_tokens()
+            logger.info(f"Marked token {token_address} as processed")
+    
+    def _matches_criteria(self, token: Dict[str, Any], criteria: Dict[str, Any]) -> bool:
+        """
+        Check if a token matches the criteria.
+        
+        Args:
+            token: Token data
+            criteria: Discovery criteria
+            
+        Returns:
+            Whether the token matches the criteria
+        """
+        # Check market cap
+        market_cap = token.get('market_cap', 0)
+        min_market_cap = criteria.get('min_market_cap', 0)
+        max_market_cap = criteria.get('max_market_cap', float('inf'))
+        if market_cap < min_market_cap or market_cap > max_market_cap:
+            return False
+        
+        # Check age
+        created_at = token.get('created_at', 0)
+        max_age_hours = criteria.get('max_age_hours', 72)
+        if created_at > 0:
+            age_hours = (time.time() - created_at) / 3600
+            if age_hours > max_age_hours:
+                return False
+        
+        # Check volume
+        volume_5m = token.get('volume_5m', 0)
+        min_volume_5m = criteria.get('min_volume_5m', 0)
+        if volume_5m < min_volume_5m:
+            return False
+        
+        # Check liquidity
+        liquidity = token.get('liquidity_usd', 0)
+        min_liquidity = criteria.get('min_liquidity', 0)
+        if liquidity < min_liquidity:
+            return False
+        
+        return True
+    
+    async def _make_request(self, endpoint: str, params: Optional[Dict[str, Any]] = None, 
+                          max_retries: int = 3) -> Optional[Any]:
+        """
+        Make a request to the Solana Tracker API with retry logic.
+        
+        Args:
+            endpoint: API endpoint
+            params: Query parameters
+            max_retries: Maximum number of retries
+            
+        Returns:
+            Response data or None on failure
         """
         await self.ensure_session()
         
-        # Prepare URL and cache key
-        url = f"{self.base_url}/{endpoint}"
-        cache_key = f"{url}:{json.dumps(params or {})}"
+        url = f"{self.base_url}{endpoint}"
+        logger.info(f"Making request to Solana Tracker API: {url}" + 
+                   (f" with params: {params}" if params else ""))
         
-        # Check cache first for GET requests
-        if method == "GET":
-            cached_result = self._get_from_cache(cache_key)
-            if cached_result:
-                logger.info(f"Using cached response for {endpoint}")
-                return cached_result
-        
-        # Throttle requests
-        await self._throttle_request(endpoint)
-        
-        # If we know a working format, try it first
-        if use_cached_working_format and self.working_header_format:
+        for attempt in range(max_retries):
             try:
-                headers = self.working_header_format
-                logger.info(f"Trying cached header format for {endpoint}")
-                async with self.session.request(method, url, headers=headers, params=params, timeout=10) as response:
+                async with self.session.get(url, params=params) as response:
                     if response.status == 200:
-                        result = await response.json()
-                        if method == "GET":
-                            self._add_to_cache(cache_key, result)
-                        return result
+                        return await response.json()
+                    elif response.status == 429:  # Rate limit
+                        wait_time = random.uniform(1, 5) * (attempt + 1)
+                        logger.warning(f"Rate limited, waiting {wait_time:.1f}s before retry")
+                        await asyncio.sleep(wait_time)
                     else:
-                        # If the cached format no longer works, clear it and try all formats
-                        logger.warning(f"Cached header format failed with status {response.status}")
-                        self.working_header_format = None
+                        text = await response.text()
+                        logger.error(f"Solana Tracker API error: {response.status} - {text}")
+                        return None
             except Exception as e:
-                logger.warning(f"Error using cached header format: {e}")
-                self.working_header_format = None
+                logger.error(f"Error making request to Solana Tracker API: {e}")
+                # Add exponential backoff
+                await asyncio.sleep(random.uniform(1, 3) * (attempt + 1))
         
-        # Try all header formats
-        for header_format in self.header_formats:
-            format_name = list(header_format.keys())[0]
-            try:
-                logger.info(f"Trying {endpoint} with {format_name} header...")
-                async with self.session.request(method, url, headers=header_format, params=params, timeout=10) as response:
-                    if response.status == 200:
-                        logger.info(f"Success with {format_name} header for {endpoint}")
-                        result = await response.json()
-                        if method == "GET":
-                            self._add_to_cache(cache_key, result)
-                        
-                        # Remember this format works
-                        self.working_header_format = header_format
-                        self._save_cache()
-                        
-                        return result
-                    elif response.status == 502 and retry_count < 3:
-                        # Retry with exponential backoff on 502 (server error)
-                        retry_delay = 2 ** retry_count
-                        logger.warning(f"Got 502 for {endpoint}, retrying in {retry_delay}s")
-                        await asyncio.sleep(retry_delay)
-                        return await self._make_request(endpoint, params, method, False, retry_count + 1)
-                    elif response.status == 429:
-                        # Rate limited, back off and retry
-                        logger.warning(f"Rate limited on {endpoint}, backing off")
-                        await asyncio.sleep(10 + random.random() * 5)
-                        return await self._make_request(endpoint, params, method, False, retry_count + 1)
-                    else:
-                        response_text = await response.text()
-                        logger.warning(f"Failed with {format_name} for {endpoint}. Status: {response.status}, Response: {response_text[:200]}")
-            except asyncio.TimeoutError:
-                logger.warning(f"Timeout with {format_name} header for {endpoint}")
-            except Exception as e:
-                logger.error(f"Error with {format_name} header for {endpoint}: {e}")
-        
-        # All attempts failed, try to return cached data even if expired for GET requests
-        if method == "GET" and cache_key in self.cache:
-            _, value = self.cache[cache_key]
-            logger.warning(f"Using expired cache for {endpoint} as all attempts failed")
-            return value
-            
-        logger.error(f"All attempts failed for {endpoint}")
         return None
     
-    async def get_token_risk_score(self, token_address: str) -> Optional[Dict[str, Any]]:
+    async def _get_latest_tokens(self) -> List[Dict[str, Any]]:
         """
-        Get token risk score from Solana Tracker
+        Get latest tokens from Solana Tracker API.
         
-        Args:
-            token_address: Token address
-            
         Returns:
-            Risk score data or None on failure
+            List of latest tokens
         """
+        logger.info("Discovering latest tokens from Solana Tracker API")
+        
         try:
-            result = await self._make_request(f"token/{token_address}")
-            if result and 'risk' in result:
-                logger.info(f"Got risk score {result['risk'].get('score', 'N/A')} for token {token_address}")
-                return result['risk']
-            elif result:
-                logger.warning(f"No risk data found in response for token {token_address}")
-                return {"score": None, "risks": [], "rugged": False}
-            else:
-                logger.error(f"Failed to get risk score for token {token_address}")
-                return None
+            data = await self._make_request("/tokens/latest")
+            if not data:
+                return []
+            
+            # Check if data is a list or has a data field
+            tokens = data if isinstance(data, list) else data.get('data', [])
+            
+            logger.info(f"Got {len(tokens)} latest tokens")
+            
+            # Convert to our token format
+            formatted_tokens = []
+            for token in tokens:
+                formatted = self._format_token(token)
+                if formatted:
+                    formatted_tokens.append(formatted)
+            
+            return formatted_tokens
         except Exception as e:
-            logger.error(f"Error getting risk score for token {token_address}: {e}")
-            return None
-    
-    async def verify_token_safety(self, token_address: str, max_risk_score: int = 7) -> Tuple[bool, Optional[Dict[str, Any]]]:
-        """
-        Verify if a token is safe based on its risk score
-        
-        Args:
-            token_address: Token address
-            max_risk_score: Maximum allowed risk score (1-10, higher means more risk)
-            
-        Returns:
-            Tuple of (is_safe, details)
-        """
-        risk_data = await self.get_token_risk_score(token_address)
-        
-        if not risk_data:
-            logger.warning(f"Could not verify safety for token {token_address} due to API failure")
-            # Default to considering it risky if we can't verify
-            return False, {"error": "Could not verify token safety", "fallback": True}
-        
-        # Check if token is rugged
-        if risk_data.get('rugged', False):
-            logger.warning(f"Token {token_address} is marked as rugged")
-            return False, {"is_safe": False, "reason": "Token is rugged", "risk_data": risk_data}
-        
-        # Get risk score (1-10)
-        risk_score = risk_data.get('score')
-        if risk_score is None:
-            logger.warning(f"No risk score available for token {token_address}")
-            # Default to considering it medium risk if no score is available
-            return True, {"is_safe": True, "warning": "No risk score available", "risk_data": risk_data}
-        
-        # Check if risk score is acceptable
-        is_safe = risk_score <= max_risk_score
-        
-        if is_safe:
-            logger.info(f"Token {token_address} passed safety check with risk score {risk_score}")
-        else:
-            logger.warning(f"Token {token_address} failed safety check with risk score {risk_score}")
-        
-        return is_safe, {
-            "is_safe": is_safe, 
-            "risk_score": risk_score, 
-            "max_allowed": max_risk_score,
-            "risk_data": risk_data
-        }
-    
-    async def get_risk_factors(self, token_address: str) -> List[Dict[str, Any]]:
-        """
-        Get detailed risk factors for a token
-        
-        Args:
-            token_address: Token address
-            
-        Returns:
-            List of risk factors
-        """
-        risk_data = await self.get_token_risk_score(token_address)
-        
-        if not risk_data or 'risks' not in risk_data:
+            logger.error(f"Error discovering latest tokens: {e}")
             return []
-        
-        return risk_data['risks']
     
-    def analyze_risk_factors(self, risk_factors: List[Dict[str, Any]]) -> Dict[str, Any]:
+    async def _get_trending_tokens(self) -> List[Dict[str, Any]]:
         """
-        Analyze risk factors and categorize them
+        Get trending tokens from Solana Tracker API.
+        
+        Returns:
+            List of trending tokens
+        """
+        logger.info("Discovering trending tokens from Solana Tracker API")
+        
+        try:
+            data = await self._make_request("/tokens/trending")
+            if not data:
+                return []
+            
+            # Check if data is a list or has a data field
+            tokens = data if isinstance(data, list) else data.get('data', [])
+            
+            logger.info(f"Got {len(tokens)} trending tokens")
+            
+            # Convert to our token format
+            formatted_tokens = []
+            for token in tokens:
+                formatted = self._format_token(token)
+                if formatted:
+                    formatted_tokens.append(formatted)
+            
+            return formatted_tokens
+        except Exception as e:
+            logger.error(f"Error discovering trending tokens: {e}")
+            return []
+    
+    async def _search_tokens_by_criteria(self, criteria: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """
+        Search for tokens by criteria using Solana Tracker API.
         
         Args:
-            risk_factors: List of risk factors
+            criteria: Discovery criteria
             
         Returns:
-            Categorized risk analysis
+            List of tokens matching criteria
         """
-        if not risk_factors:
-            return {
-                "warning_factors": [],
-                "danger_factors": [],
-                "liquidity_factors": [],
-                "total_warning_count": 0,
-                "total_danger_count": 0,
-                "total_liquidity_issues": 0
-            }
+        logger.info("Searching for tokens by criteria from Solana Tracker API")
         
-        warning_factors = []
-        danger_factors = []
-        liquidity_factors = []
-        
-        for factor in risk_factors:
-            level = factor.get('level', 'unknown').lower()
-            name = factor.get('name', 'Unknown risk')
-            
-            # Categorize by level and name
-            if 'liquidity' in name.lower():
-                liquidity_factors.append(factor)
-            elif level == 'warning':
-                warning_factors.append(factor)
-            elif level == 'danger':
-                danger_factors.append(factor)
-            else:
-                # Default to warning for unknown levels
-                warning_factors.append(factor)
-        
-        return {
-            "warning_factors": warning_factors,
-            "danger_factors": danger_factors,
-            "liquidity_factors": liquidity_factors,
-            "total_warning_count": len(warning_factors),
-            "total_danger_count": len(danger_factors),
-            "total_liquidity_issues": len(liquidity_factors)
+        # Convert criteria to API parameters
+        params = {
+            "createdAfter": int((time.time() - criteria.get("max_age_hours", 72) * 3600) * 1000),
+            "minLiquidity": criteria.get("min_liquidity", 5000),
+            "minMarketCap": criteria.get("min_market_cap", 30000),
+            "maxMarketCap": criteria.get("max_market_cap", 15000000),
+            "limit": 50,
+            "sort": "createdAt:desc"
         }
-    
-    def __del__(self):
-        """Clean up resources"""
+        
         try:
-            if hasattr(self, 'session') and self.session and not self.session.closed:
-                # Create a new event loop for the close operation
-                loop = asyncio.new_event_loop()
-                asyncio.set_event_loop(loop)
-                loop.run_until_complete(self.close())
-                loop.close()
-        except:
-            pass
+            data = await self._make_request("/search", params)
+            if not data:
+                return []
+            
+            # Check if data is a list or has a data field
+            tokens = data if isinstance(data, list) else data.get('data', [])
+            
+            logger.info(f"Got {len(tokens)} tokens from search API")
+            
+            # Convert to our token format
+            formatted_tokens = []
+            for token in tokens:
+                formatted = self._format_token(token)
+                if formatted:
+                    formatted_tokens.append(formatted)
+            
+            logger.info(f"Filtered to {len(formatted_tokens)} tokens matching criteria")
+            return formatted_tokens
+        except Exception as e:
+            logger.error(f"Error searching for tokens: {e}")
+            return []
+    
+    def _format_token(self, token_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Format token data to our standard format.
+        
+        Args:
+            token_data: Token data from API
+            
+        Returns:
+            Formatted token data or None if invalid
+        """
+        try:
+            # Extract data based on the actual API response structure
+            address = token_data.get('address')
+            if not address:
+                return None
+            
+            # Get creation time
+            created_at_ms = token_data.get('createdAt')
+            created_at = created_at_ms / 1000 if created_at_ms else time.time()
+            
+            # Calculate current price
+            supply = token_data.get('totalSupply', 0)
+            market_cap = token_data.get('marketCap', 0)
+            price = market_cap / supply if supply > 0 else 0
+            
+            # Format token
+            return {
+                "address": address,
+                "name": token_data.get('name', 'Unknown'),
+                "symbol": token_data.get('symbol', 'UNK'),
+                "price": price,
+                "market_cap": market_cap,
+                "circulating_supply": supply,
+                "volume_24h": token_data.get('volume24h', 0),
+                "volume_1h": token_data.get('volume24h', 0) / 24 if token_data.get('volume24h') else 0,
+                "volume_5m": token_data.get('volume24h', 0) / (24 * 12) if token_data.get('volume24h') else 0,
+                "liquidity_usd": token_data.get('liquidity', 0),
+                "created_at": created_at,
+                "age_hours": (time.time() - created_at) / 3600,
+                "chain_id": "solana",
+                "discovered_at": time.time()
+            }
+        except Exception as e:
+            logger.error(f"Error formatting token data: {e}")
+            return None
 
-
-async def test():
-    """Test the improved Solana Tracker client"""
-    client = ImprovedSolanaTrackerClient()
+async def test_discovery():
+    """Test the improved Solana Tracker discovery"""
+    discovery = ImprovedSolanaTrackerDiscovery()
     
     try:
-        # Test with a known token address
-        token_address = "SoCRATEST11111111111111111111111111111111"  # Example token, replace with a real one
+        print("\nTesting Improved Solana Tracker Discovery...")
         
-        # Test risk score retrieval
-        risk_data = await client.get_token_risk_score(token_address)
-        print(f"Risk data for {token_address}: {risk_data}")
+        # Discover tokens
+        tokens = await discovery.discover_tokens()
         
-        # Test safety verification
-        is_safe, details = await client.verify_token_safety(token_address)
-        print(f"Safety verdict for {token_address}: {is_safe}")
-        print(f"Safety details: {details}")
+        print(f"\nDiscovered {len(tokens)} tokens")
         
-        # Test risk factor analysis
-        if risk_data and 'risks' in risk_data:
-            analysis = client.analyze_risk_factors(risk_data['risks'])
-            print(f"Risk analysis: {analysis}")
+        # Show details for first few tokens
+        for i, token in enumerate(tokens[:3]):
+            print(f"\nToken {i+1}: {token['name']} ({token['symbol']})")
+            print(f"Address: {token['address']}")
+            print(f"Market Cap: ${token['market_cap']:,}")
+            print(f"Age: {token['age_hours']:.1f} hours")
+            print(f"Volume (5min): ${token['volume_5m']:,.2f}")
+        
+        # Get next token for processing
+        print("\nGetting next token for processing...")
+        token = await discovery.get_next_token()
+        
+        if token:
+            print(f"Selected token: {token['name']} ({token['symbol']})")
+            print(f"Address: {token['address']}")
+            
+            # Mark as processed
+            discovery.mark_token_processed(token['address'])
+            print(f"Marked token as processed")
     finally:
-        await client.close()
-
+        await discovery.close()
 
 if __name__ == "__main__":
-    asyncio.run(test())
+    asyncio.run(test_discovery())
