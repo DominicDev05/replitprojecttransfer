@@ -195,7 +195,7 @@ class FilterBasedDiscovery:
         return self.discovered_tokens
     
     async def _discover_tokens_from_recent_pairs(self) -> None:
-        """Discover tokens from recent pairs endpoint"""
+        """Discover tokens from DexScreener using GraphQL API with filters"""
         try:
             # Make browser-like headers
             headers = {
@@ -203,29 +203,125 @@ class FilterBasedDiscovery:
                 "Accept": "application/json",
                 "Accept-Language": "en-US,en;q=0.9",
                 "Referer": "https://dexscreener.com/",
-                "Origin": "https://dexscreener.com"
+                "Origin": "https://dexscreener.com",
+                "Content-Type": "application/json"
             }
             
-            # Get recent pairs from Solana
-            url = f"{DEXSCREENER_API_URL}/pairs/solana/recent"
+            # GraphQL endpoint
+            url = "https://api.dexscreener.com/graphql"
             
-            async with self.session.get(url, headers=headers) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    pairs = data.get("pairs", [])
-                    
-                    logger.info(f"Found {len(pairs)} recent pairs from DexScreener")
-                    
-                    # Process each pair
-                    for pair in pairs:
-                        token = self._create_token_from_pair(pair)
-                        if token:
-                            # Add to discovered tokens if it passes criteria and isn't processed
-                            self.discovered_tokens[token["address"]] = token
-                else:
-                    logger.error(f"Failed to get recent pairs: {response.status}")
+            # GraphQL query for filtered token search
+            query = """
+            query SearchPairs($query: String, $filters: PairFiltersInput, $limit: Int, $offset: Int, $sort: PairSortInput) {
+              pairs(query: $query, filters: $filters, limit: $limit, offset: $offset, sort: $sort) {
+                items {
+                  id
+                  pairAddress
+                  chainId
+                  dexId
+                  baseToken { name symbol address }
+                  quoteToken { symbol }
+                  priceUsd
+                  fdv
+                  marketCap
+                  txns { m5 { buys sells } }
+                  volume { m5 h1 h24 }
+                  createdAt
+                }
+                pageInfo {
+                  totalPages
+                  hasNextPage
+                }
+              }
+            }
+            """
+            
+            # Convert hours to minutes for filter
+            age_minutes = MAX_AGE_HOURS * 60
+            
+            # Variables for the GraphQL query
+            variables = {
+                "query": "",
+                "filters": {
+                    "chainIds": ["solana"],
+                    "marketCapUsd": {"min": MIN_MARKET_CAP, "max": MAX_MARKET_CAP},
+                    "ageMinutes": {"min": 0, "max": age_minutes},
+                    "volume": {"min": MIN_VOLUME_5M}  # Minimum volume filter
+                },
+                "limit": 50,  # Get 50 results per page
+                "offset": 0,
+                "sort": {
+                    "field": "createdAt",  # Sort by creation time
+                    "direction": "DESC"    # Most recent first
+                }
+            }
+            
+            payload = {
+                "operationName": "SearchPairs",
+                "query": query,
+                "variables": variables
+            }
+            
+            # Track pagination
+            has_next_page = True
+            offset = 0
+            total_tokens = 0
+            
+            # Get results with pagination
+            while has_next_page and offset < 200:  # Limit to 200 tokens max (4 pages)
+                payload["variables"]["offset"] = offset
+                
+                async with self.session.post(url, headers=headers, json=payload) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        
+                        # Extract tokens from response
+                        if "data" in data and "pairs" in data["data"]:
+                            pairs = data["data"]["pairs"]["items"]
+                            page_info = data["data"]["pairs"]["pageInfo"]
+                            has_next_page = page_info.get("hasNextPage", False)
+                            
+                            logger.info(f"Found {len(pairs)} tokens from GraphQL (page {offset//50 + 1})")
+                            
+                            # Process each pair
+                            for pair in pairs:
+                                # Format pair to match our expected structure
+                                formatted_pair = {
+                                    "pairAddress": pair.get("pairAddress", ""),
+                                    "chainId": pair.get("chainId", "solana"),
+                                    "dexId": pair.get("dexId", ""),
+                                    "baseToken": pair.get("baseToken", {}),
+                                    "quoteToken": pair.get("quoteToken", {}),
+                                    "priceUsd": pair.get("priceUsd", "0"),
+                                    "fdv": pair.get("fdv", 0),
+                                    "volume": {
+                                        "m5": pair.get("volume", {}).get("m5", 0),
+                                        "h1": pair.get("volume", {}).get("h1", 0),
+                                        "h24": pair.get("volume", {}).get("h24", 0)
+                                    },
+                                    "liquidity": {"usd": 0},  # Default as it's not in GraphQL response
+                                    "pairCreatedAt": int(pair.get("createdAt", 0)) * 1000  # Convert to milliseconds
+                                }
+                                
+                                token = self._create_token_from_pair(formatted_pair)
+                                if token:
+                                    # Add to discovered tokens if it passes criteria and isn't processed
+                                    self.discovered_tokens[token["address"]] = token
+                                    total_tokens += 1
+                        else:
+                            logger.error("Unexpected GraphQL response structure")
+                            has_next_page = False
+                    else:
+                        logger.error(f"Failed to query GraphQL: {response.status}")
+                        has_next_page = False
+                
+                # Move to next page
+                offset += 50
+            
+            logger.info(f"Total tokens discovered through GraphQL: {total_tokens}")
+            
         except Exception as e:
-            logger.error(f"Error discovering tokens from recent pairs: {e}")
+            logger.error(f"Error discovering tokens from GraphQL API: {e}")
     
     async def _discover_tokens_from_new_pairs(self) -> None:
         """Discover tokens using searches targeted at finding new tokens"""
