@@ -33,9 +33,9 @@ DEXSCREENER_API_URL = "https://api.dexscreener.com/latest/dex"
 PROCESSED_TOKENS_FILE = "data/processed_tokens.json"
 DISCOVERED_TOKENS_FILE = "data/discovered_tokens.json"
 MAX_AGE_HOURS = 72
-MIN_MARKET_CAP = 50000  # $50K
-MAX_MARKET_CAP = 10000000  # $10M
-MIN_VOLUME_5M = 2000  # $2K
+MIN_MARKET_CAP = 30000  # $30K - Lowered from $50K
+MAX_MARKET_CAP = 15000000  # $15M - Increased from $10M 
+MIN_VOLUME_5M = 1000  # $1K - Lowered from $2K
 
 class FilterBasedDiscovery:
     """

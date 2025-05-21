@@ -381,8 +381,22 @@ async def main():
     """Run the token pipeline"""
     pipeline = TokenPipeline()
     
-    # Run the pipeline for 10 iterations with 2 seconds between each
-    await pipeline.run_pipeline(iterations=10, interval=2.0)
+    # Run the pipeline for 20 iterations with 1 second between each
+    # and force discovery every 5 iterations to find new tokens
+    for i in range(20):
+        logger.info(f"Main loop iteration {i+1}/20")
+        
+        # Force discovery every 5 iterations to ensure we get new tokens
+        if i % 5 == 0:
+            logger.info("Forcing discovery to find new tokens...")
+            await pipeline.discovery.discover_tokens(force=True)
+        
+        # Run one pipeline iteration
+        await pipeline.process_pipeline_once()
+        
+        # Pause between iterations
+        if i < 19:  # Don't wait after the last iteration
+            await asyncio.sleep(1.0)
 
 if __name__ == "__main__":
     loop = asyncio.get_event_loop()
