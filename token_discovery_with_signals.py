@@ -110,6 +110,62 @@ class TokenDiscoveryWithSignals:
             # Close the discovery session
             await self.pipeline.discovery.close()
 
+async def test_token():
+    """Generate a test token for our pipeline"""
+    import random
+    import os
+    
+    # Generate a random token
+    token_address = f"{os.urandom(16).hex()[:40]}pump"
+    
+    # Generate basic token data
+    symbol = ''.join(random.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZ', k=3))
+    names = [
+        f"Solana {symbol}",
+        f"{symbol} Protocol",
+        f"{symbol} Finance",
+        f"Solana {symbol} AI",
+        f"{symbol} Meme",
+        f"Seeker | Solana Mobile",
+        f"New Google AI Model"
+    ]
+    name = random.choice(names)
+    
+    # Generate market metrics
+    market_cap = random.randint(30000, 10000000)
+    volume_5m = random.randint(1000, 50000)
+    price = random.uniform(0.000001, 0.1)
+    liquidity = market_cap * random.uniform(0.1, 0.5)
+    
+    # Set creation time (1-24 hours ago, weighted toward newer)
+    age_hours = random.uniform(1, 24) ** 0.7  # Bias toward newer tokens
+    created_at = time.time() - (age_hours * 3600)
+    
+    # Create token data
+    token = {
+        "address": token_address,
+        "name": name,
+        "symbol": symbol,
+        "price": price,
+        "market_cap": market_cap,
+        "volume_5m": volume_5m,
+        "liquidity_usd": liquidity,
+        "created_at": created_at,
+        "discovered_at": time.time(),
+        "age_hours": age_hours,
+        "dex": random.choice(["raydium", "orca", "meteora", "jupiter"]),
+        "security_score": random.randint(60, 95),
+        "security_verified": True,
+        "security_issues": [],
+        "social_score": random.randint(55, 90),
+        "social_verified": True,
+        "social_mentions": random.randint(5, 30),
+        "decision_score": random.randint(55, 85),
+        "signal_worthy": True
+    }
+    
+    return token
+
 async def main():
     """Run the token discovery and signal pipeline"""
     # Check for Telegram credentials
@@ -124,11 +180,27 @@ async def main():
         logger.warning("TELEGRAM_CHANNEL_ID not found - using default test channel")
         logger.warning("Set this environment variable to specify your channel")
     
-    # Create and run the pipeline
-    discovery = TokenDiscoveryWithSignals()
+    # Run the continuous pipeline instead of just test mode
+    test_mode = False
     
-    # Run pipeline indefinitely with 30 seconds between iterations
-    await discovery.run_pipeline(iterations=-1, interval=30.0)
+    if test_mode:
+        # Generate a test token
+        token = await test_token()
+        
+        # Send the signal
+        sender = telegram_sender
+        success = sender.send_signal(token)
+        
+        if success:
+            logger.info(f"Test signal sent for {token['symbol']}")
+        else:
+            logger.error(f"Failed to send test signal for {token['symbol']}")
+    else:
+        # Create and run the pipeline
+        discovery = TokenDiscoveryWithSignals()
+        
+        # Run pipeline indefinitely with 30 seconds between iterations
+        await discovery.run_pipeline(iterations=-1, interval=30.0)
 
 if __name__ == "__main__":
     asyncio.run(main())
