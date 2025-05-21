@@ -206,24 +206,51 @@ class FilterBasedDiscovery:
                 "Origin": "https://dexscreener.com"
             }
             
-            # Get recent pairs from Solana
-            url = f"{DEXSCREENER_API_URL}/pairs/solana/recent"
+            # Get recent pairs from Solana - try multiple approaches
+            endpoints = [
+                f"{DEXSCREENER_API_URL}/pairs/solana/recent",
+                f"{DEXSCREENER_API_URL}/pairs/solana",
+                f"{DEXSCREENER_API_URL}/pairs/trending"
+            ]
             
-            async with self.session.get(url, headers=headers) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    pairs = data.get("pairs", [])
-                    
-                    logger.info(f"Found {len(pairs)} recent pairs from DexScreener")
-                    
-                    # Process each pair
-                    for pair in pairs:
-                        token = self._create_token_from_pair(pair)
-                        if token:
-                            # Add to discovered tokens if it passes criteria and isn't processed
-                            self.discovered_tokens[token["address"]] = token
-                else:
-                    logger.error(f"Failed to get recent pairs: {response.status}")
+            for url in endpoints:
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} pairs from endpoint {url}")
+                        
+                        # Process each pair
+                        for pair in pairs:
+                            if pair.get("chainId") == "solana":  # Ensure we only process Solana tokens
+                                token = self._create_token_from_pair(pair)
+                                if token:
+                                    # Add to discovered tokens if it passes criteria and isn't processed
+                                    self.discovered_tokens[token["address"]] = token
+                    else:
+                        logger.error(f"Failed to get pairs from {url}: {response.status}")
+                        
+            # Try to get pairs by DEX (specific to Solana)
+            solana_dexes = ["raydium", "orca", "jupiter", "meteora"]
+            for dex in solana_dexes:
+                url = f"{DEXSCREENER_API_URL}/dex/solana/{dex}"
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} pairs from DEX {dex}")
+                        
+                        # Process each pair
+                        for pair in pairs:
+                            token = self._create_token_from_pair(pair)
+                            if token:
+                                # Add to discovered tokens if it passes criteria and isn't processed
+                                self.discovered_tokens[token["address"]] = token
+                    else:
+                        logger.error(f"Failed to get pairs from DEX {dex}: {response.status}")
+        
         except Exception as e:
             logger.error(f"Error discovering tokens from recent pairs: {e}")
     
@@ -241,14 +268,70 @@ class FilterBasedDiscovery:
             
             # Search queries that often reveal new tokens
             search_queries = [
+                # Original queries
                 "solana new token",
                 "solana launch",
                 "solana launch today",
                 "solana trending",
                 "new sol",
-                "sol new"
+                "sol new",
+                
+                # New specific queries based on screenshot tokens
+                "solana meme",
+                "solana ai",
+                "solana meta",
+                "solana peanut",
+                "solana app",
+                "solana coin",
+                "solana jelly",
+                "solana news",
+                "solana alpha",
+                "solana time",
+                "solana play",
+                "solana rat",
+                "solana pig",
+                "solana signal",
+                "solana app",
+                "solana happy",
+                "solana stable",
+                "solana group"
             ]
             
+            # Try to get top pairs (limited to Solana)
+            try:
+                url = f"{DEXSCREENER_API_URL}/pairs/solana/gainers"
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} pairs from gainers")
+                        
+                        for pair in pairs:
+                            token = self._create_token_from_pair(pair)
+                            if token:
+                                self.discovered_tokens[token["address"]] = token
+            except Exception as e:
+                logger.error(f"Error getting gainers: {e}")
+                
+            # Try to get newest pairs directly
+            try:
+                url = f"{DEXSCREENER_API_URL}/pairs/solana/newest"
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} pairs from newest endpoint")
+                        
+                        for pair in pairs:
+                            token = self._create_token_from_pair(pair)
+                            if token:
+                                self.discovered_tokens[token["address"]] = token
+            except Exception as e:
+                logger.error(f"Error getting newest pairs: {e}")
+                
+            # Try each search query
             for query in search_queries:
                 url = f"{DEXSCREENER_API_URL}/search?q={query}"
                 
@@ -259,14 +342,33 @@ class FilterBasedDiscovery:
                         
                         logger.info(f"Found {len(pairs)} pairs from search '{query}'")
                         
-                        # Process each pair
+                        # Process each pair (filter for Solana)
+                        for pair in pairs:
+                            if pair.get("chainId") == "solana":
+                                token = self._create_token_from_pair(pair)
+                                if token:
+                                    # Add to discovered tokens if it passes criteria and isn't processed
+                                    self.discovered_tokens[token["address"]] = token
+                    else:
+                        logger.error(f"Failed to search for '{query}': {response.status}")
+                        
+            # Try top volume pairs
+            try:
+                url = f"{DEXSCREENER_API_URL}/pairs/solana/volume"
+                async with self.session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        logger.info(f"Found {len(pairs)} pairs from volume endpoint")
+                        
                         for pair in pairs:
                             token = self._create_token_from_pair(pair)
                             if token:
-                                # Add to discovered tokens if it passes criteria and isn't processed
                                 self.discovered_tokens[token["address"]] = token
-                    else:
-                        logger.error(f"Failed to search for '{query}': {response.status}")
+            except Exception as e:
+                logger.error(f"Error getting volume-sorted pairs: {e}")
+                
         except Exception as e:
             logger.error(f"Error discovering tokens from searches: {e}")
     
