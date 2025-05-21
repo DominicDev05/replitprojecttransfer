@@ -1,0 +1,10 @@
+{
+  "stages": {
+    "discovery": null,
+    "security_verification": null,
+    "social_verification": null,
+    "decision": null,
+    "signal_generation": null
+  },
+  "last_updated": 1747787068.6332154
+}

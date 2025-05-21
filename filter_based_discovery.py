@@ -266,35 +266,18 @@ class FilterBasedDiscovery:
                 "Origin": "https://dexscreener.com"
             }
             
-            # Search queries that often reveal new tokens
+            # Search queries that often reveal new tokens - limited to most successful ones
             search_queries = [
-                # Original queries
+                # Top performing queries
                 "solana new token",
                 "solana launch",
-                "solana launch today",
                 "solana trending",
                 "new sol",
-                "sol new",
                 
-                # New specific queries based on screenshot tokens
+                # Add just a few specific token type searches
                 "solana meme",
-                "solana ai",
-                "solana meta",
                 "solana peanut",
-                "solana app",
-                "solana coin",
-                "solana jelly",
-                "solana news",
-                "solana alpha",
-                "solana time",
-                "solana play",
-                "solana rat",
-                "solana pig",
-                "solana signal",
-                "solana app",
-                "solana happy",
-                "solana stable",
-                "solana group"
+                "solana time"
             ]
             
             # Try to get top pairs (limited to Solana)
