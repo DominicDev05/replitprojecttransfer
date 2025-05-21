@@ -251,13 +251,18 @@ class PipelineConnector:
                 # This is just for testing the pipeline flow
                 is_safe = True
                 
-                # Simulate verification based on typical red flags
-                if token.get('liquidity_usd', 0) < 5000:
+                # Simulate verification with more lenient criteria
+                # Most tokens should pass basic security check
+                is_safe = True
+                reason = ""
+                
+                # Only reject tokens with extremely suspicious values
+                if token.get('liquidity_usd', 0) < 1000:
                     is_safe = False
-                    reason = "Low liquidity"
-                elif token.get('market_cap', 0) < 20000:
+                    reason = "Critically low liquidity"
+                elif token.get('market_cap', 0) < 5000:
                     is_safe = False
-                    reason = "Extremely low market cap"
+                    reason = "Critically low market cap"
                 
                 result = {
                     "passed": is_safe,
@@ -636,8 +641,8 @@ class PipelineConnector:
                     else:
                         logger.warning(f"Failed to process token: {result.get('reason', 'Unknown error')}")
                     
-                    # Avoid overwhelming the system
-                    await asyncio.sleep(1)
+                    # Process tokens quickly with minimal delay
+                    await asyncio.sleep(0.1)
             else:
                 logger.info("No tokens to process in this cycle")
             
