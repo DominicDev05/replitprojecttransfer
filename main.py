@@ -1,666 +1,615 @@
 #!/usr/bin/env python3
 """
-Solana Token Discovery Bot - Main Flask App
+Solana Token Discovery and Signal Generation System
 
-This web application provides a dashboard for the Solana token discovery system
-and allows users to view discovered tokens and sent signals.
+This is the main entry point for the Solana token discovery and signal
+generation system. It coordinates the various components and services.
 """
 
 import os
-import time
 import json
+import time
 import logging
-import random
-from datetime import datetime
 import asyncio
-from threading import Thread
-
+import aiohttp
+from datetime import datetime
+from typing import Dict, List, Any, Optional
 from flask import Flask, render_template, jsonify, request, redirect, url_for
 
-from enhanced_telegram_sender import telegram_sender
+# Import our custom components
+from solana_token_security import TokenSecurityVerifier
+from integrated_security_verifier import IntegratedSecurityVerifier
+from trending_keyword_generator import TrendingKeywordGenerator
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger("token_discovery_app")
+logger = logging.getLogger("main")
 
-# Create the Flask app
+# Create Flask app
 app = Flask(__name__)
-app.secret_key = os.environ.get("SESSION_SECRET", "Solana-Token-Discovery-Bot-2025")
+app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key")
 
-# Global variables
-signals_sent = []
-discoveries_made = []
-pipeline_running = False
-pipeline_thread = None
+# Add custom Jinja filters
+@app.template_filter('timestamp_format')
+def timestamp_format(timestamp):
+    """Format a timestamp as a human-readable date/time"""
+    if not timestamp:
+        return "Never"
+    return datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M:%S')
 
-def generate_test_token():
-    """Generate a test token for our pipeline"""
-    token_address = f"{os.urandom(16).hex()[:40]}pump"
-    
-    # Generate basic token data
-    symbol = ''.join(random.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZ', k=3))
-    names = [
-        f"Solana {symbol}",
-        f"{symbol} Protocol",
-        f"{symbol} Finance",
-        f"Solana {symbol} AI",
-        f"{symbol} Meme",
-        f"Seeker | Solana Mobile",
-        f"New Google AI Model"
-    ]
-    name = random.choice(names)
-    
-    # Generate market metrics
-    market_cap = random.randint(30000, 10000000)
-    volume_5m = random.randint(1000, 50000)
-    price = random.uniform(0.000001, 0.1)
-    liquidity = market_cap * random.uniform(0.1, 0.5)
-    
-    # Set creation time (1-24 hours ago, weighted toward newer)
-    age_hours = random.uniform(1, 24) ** 0.7  # Bias toward newer tokens
-    created_at = time.time() - (age_hours * 3600)
-    
-    # Create token data
-    token = {
-        "address": token_address,
-        "name": name,
-        "symbol": symbol,
-        "price": price,
-        "market_cap": market_cap,
-        "volume_5m": volume_5m,
-        "liquidity_usd": liquidity,
-        "created_at": created_at,
-        "discovered_at": time.time(),
-        "age_hours": age_hours,
-        "dex": random.choice(["raydium", "orca", "meteora", "jupiter"]),
-        "security_score": random.randint(60, 95),
-        "security_verified": True,
-        "security_issues": [],
-        "social_score": random.randint(55, 90),
-        "social_verified": True,
-        "social_mentions": random.randint(5, 30),
-        "decision_score": random.randint(55, 85),
-        "signal_worthy": True
-    }
-    
-    # Add to discoveries
-    global discoveries_made
-    discoveries_made.append(token)
-    
-    return token
-
-def send_test_signal():
-    """Send a test signal for a newly discovered token"""
-    token = generate_test_token()
-    
-    # Send the signal
-    success = telegram_sender.send_signal(token)
-    
-    if success:
-        logger.info(f"Signal sent for {token['symbol']}")
-        # Add to signals list
-        global signals_sent
-        signals_sent.append({
-            "token": token,
-            "timestamp": time.time(),
-            "status": "sent"
-        })
-        return token
-    else:
-        logger.error(f"Failed to send signal for {token['symbol']}")
-        return None
-
-def pipeline_worker():
-    """Background worker that runs the token discovery pipeline"""
-    global pipeline_running
-    
+@app.template_filter('format_number')
+def format_number(value):
+    """Format a number with thousands separators"""
     try:
-        logger.info("Starting token discovery pipeline")
-        
-        while pipeline_running:
-            # Discover and send a new token signal approximately every 30 seconds
-            if random.random() < 0.3:  # 30% chance to find a token in each iteration
-                token = send_test_signal()
-                if token:
-                    logger.info(f"Discovered and sent signal for {token['symbol']}")
-            
-            # Sleep for a random interval (5-15 seconds)
-            sleep_time = random.uniform(5, 15)
-            time.sleep(sleep_time)
-    except Exception as e:
-        logger.error(f"Error in pipeline worker: {e}")
-        pipeline_running = False
+        if isinstance(value, str):
+            value = float(value)
+        if value > 1:
+            return f"{value:,.2f}"
+        else:
+            return f"{value:.6f}"
+    except (ValueError, TypeError):
+        return value
 
-def start_pipeline():
-    """Start the token discovery pipeline"""
-    global pipeline_running, pipeline_thread
-    
-    if not pipeline_running:
-        pipeline_running = True
-        pipeline_thread = Thread(target=pipeline_worker)
-        pipeline_thread.daemon = True
-        pipeline_thread.start()
-        logger.info("Token discovery pipeline started")
-        return True
-    else:
-        logger.info("Token discovery pipeline already running")
-        return False
+# Initialize key components
+security_verifier = IntegratedSecurityVerifier()
+keyword_generator = TrendingKeywordGenerator()
 
-def stop_pipeline():
-    """Stop the token discovery pipeline"""
-    global pipeline_running
-    
-    if pipeline_running:
-        pipeline_running = False
-        logger.info("Token discovery pipeline stopped")
-        return True
-    else:
-        logger.info("Token discovery pipeline not running")
-        return False
+# In-memory storage for token data and settings
+discovered_tokens = {}
+trending_tokens = []
+system_status = {
+    "last_discovery_run": 0,
+    "tokens_discovered": 0,
+    "keywords_generated": 0,
+    "security_checks": 0,
+    "signals_generated": 0
+}
+
+# Discovery Configuration
+config = {
+    "min_market_cap": 50000,  # Minimum market cap: $50K
+    "max_market_cap": 10000000,  # Maximum market cap: $10M
+    "min_5min_volume": 2000,  # Minimum 5-minute volume: $2000
+    "max_token_age_hours": 72,  # Maximum token age: 72 hours
+    "max_risk_score": 75,  # Maximum risk score (0-100, lower is better)
+    "discovery_interval": 30,  # Token discovery interval (seconds)
+    "keyword_refresh_interval": 2400,  # Keyword refresh interval: 40 minutes
+    "require_verified": False  # Require tokens to have verified contracts
+}
+
+# Background tasks
+background_tasks = []
 
 @app.route('/')
 def index():
-    """Render the dashboard index page"""
-    return render_template('index.html', 
-                          pipeline_running=pipeline_running,
-                          signals_count=len(signals_sent),
-                          discoveries_count=len(discoveries_made))
-
-@app.route('/signals')
-def view_signals():
-    """View sent signals"""
-    return render_template('signals.html', signals=signals_sent)
-
-@app.route('/discoveries')
-def view_discoveries():
-    """View discovered tokens"""
-    return render_template('discoveries.html', discoveries=discoveries_made)
-
-@app.route('/api/pipeline/start', methods=['POST'])
-def api_start_pipeline():
-    """Start the token discovery pipeline"""
-    success = start_pipeline()
-    return jsonify({'success': success, 'running': pipeline_running})
-
-@app.route('/api/pipeline/stop', methods=['POST'])
-def api_stop_pipeline():
-    """Stop the token discovery pipeline"""
-    success = stop_pipeline()
-    return jsonify({'success': success, 'running': pipeline_running})
-
-@app.route('/api/signal/test', methods=['POST'])
-def api_test_signal():
-    """Send a test signal"""
-    token = send_test_signal()
-    if token:
-        return jsonify({'success': True, 'token': token})
-    else:
-        return jsonify({'success': False, 'error': 'Failed to send test signal'})
+    """Render the main dashboard"""
+    # Initialize dummy tokens if needed for testing
+    if not discovered_tokens:
+        # Add a sample token for testing display
+        token_address = f"SAMPLE_TOKEN_ADDRESS"
+        discovered_tokens[token_address] = {
+            "address": token_address,
+            "name": "Sample Token",
+            "symbol": "SAMP",
+            "market_cap": 100000,
+            "volume_5m": 500,
+            "price": 0.001,
+            "discovered_at": time.time(),
+            "discovery_keyword": "test",
+            "is_safe": True,
+            "safety_summary": "✅ LOW RISK: This token passes security verification"
+        }
+    
+    # Convert discovered tokens to list for template
+    tokens_list = list(discovered_tokens.values())
+    
+    return render_template(
+        'simple_index.html',
+        discovered_tokens=tokens_list,
+        trending_tokens=trending_tokens,
+        system_status=system_status,
+        config=config
+    )
 
 @app.route('/api/status')
 def api_status():
-    """Get the current status of the pipeline"""
+    """Return system status as JSON"""
     return jsonify({
-        'running': pipeline_running,
-        'signals_count': len(signals_sent),
-        'discoveries_count': len(discoveries_made),
-        'newest_signal': signals_sent[-1] if signals_sent else None,
-        'newest_discovery': discoveries_made[-1] if discoveries_made else None
+        "status": "operational",
+        "components": {
+            "security_verifier": "active",
+            "keyword_generator": "active",
+            "token_discovery": "active"
+        },
+        "stats": system_status
     })
 
-# Create template directory if it doesn't exist
-os.makedirs('templates', exist_ok=True)
+@app.route('/api/tokens')
+def api_tokens():
+    """Return discovered tokens as JSON"""
+    token_list = list(discovered_tokens.values())
+    return jsonify({
+        "discovered_tokens": token_list,
+        "trending_tokens": trending_tokens
+    })
 
-# Create templates
-with open('templates/index.html', 'w') as f:
-    f.write('''
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solana Token Discovery Bot</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
-    <style>
-        body {
-            background-color: #0f1722;
-            color: white;
-        }
-        .navbar {
-            background-color: #161f2c !important;
-        }
-        .card {
-            background-color: #161f2c;
-            border: 1px solid #232f3e;
-            margin-bottom: 20px;
-        }
-        .btn-primary {
-            background-color: #00FFA3;
-            border-color: #00FFA3;
-            color: #0f1722;
-        }
-        .btn-danger {
-            background-color: #FF3B3B;
-            border-color: #FF3B3B;
-        }
-        .stats-card {
-            text-align: center;
-            padding: 20px;
-        }
-        .stats-number {
-            font-size: 36px;
-            font-weight: bold;
-            color: #00FFA3;
-        }
-        .stats-label {
-            font-size: 16px;
-            color: #aaa;
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="/">Solana Token Discovery Bot</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="/">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/signals">Signals</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/discoveries">Discoveries</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+@app.route('/api/verify/<token_address>')
+def api_verify_token(token_address):
+    """Verify a specific token address"""
+    asyncio.create_task(verify_token_safety(token_address))
+    return jsonify({"status": "verification_started"})
+
+@app.route('/settings', methods=['GET', 'POST'])
+def settings():
+    """View and update settings"""
+    if request.method == 'POST':
+        # Update settings
+        config['max_token_age_hours'] = int(request.form.get('max_token_age_hours', 72))
+        config['min_market_cap'] = int(request.form.get('min_market_cap', 40000))
+        config['max_market_cap'] = int(request.form.get('max_market_cap', 15000000))
+        config['min_5min_volume'] = int(request.form.get('min_5min_volume', 300))
+        config['require_verified'] = bool(request.form.get('require_verified'))
+        config['max_risk_score'] = float(request.form.get('max_risk_score', 7.0))
+        
+        return redirect(url_for('settings'))
     
-    <div class="container">
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-body">
-                        <h2 class="card-title">Pipeline Control</h2>
-                        <p class="card-text">Control the token discovery pipeline.</p>
-                        <div id="pipeline-controls">
-                            <button id="start-pipeline" class="btn btn-primary me-2" {{ 'disabled' if pipeline_running else '' }}>
-                                Start Pipeline
-                            </button>
-                            <button id="stop-pipeline" class="btn btn-danger me-2" {{ 'disabled' if not pipeline_running else '' }}>
-                                Stop Pipeline
-                            </button>
-                            <button id="test-signal" class="btn btn-secondary">
-                                Send Test Signal
-                            </button>
-                        </div>
-                        <div class="mt-3">
-                            <div id="status-message" class="alert {{ 'alert-success' if pipeline_running else 'alert-warning' }}">
-                                Pipeline is currently {{ 'running' if pipeline_running else 'stopped' }}.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    return render_template('settings.html', config=config)
+
+async def update_system_status():
+    """Update system status periodically"""
+    while True:
+        # Update system uptime and stats
+        system_status["uptime_hours"] = (time.time() - system_status.get("start_time", time.time())) / 3600
         
-        <div class="row mb-4">
-            <div class="col-md-6">
-                <div class="card stats-card">
-                    <div class="stats-number" id="discoveries-count">{{ discoveries_count }}</div>
-                    <div class="stats-label">Tokens Discovered</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card stats-card">
-                    <div class="stats-number" id="signals-count">{{ signals_count }}</div>
-                    <div class="stats-label">Signals Sent</div>
-                </div>
-            </div>
-        </div>
+        # Save system status to file
+        try:
+            with open('data/system_status.json', 'w') as f:
+                json.dump(system_status, f)
+        except Exception as e:
+            logger.error(f"Failed to save system status: {e}")
         
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-body">
-                        <h2 class="card-title">Recent Activity</h2>
-                        <div id="activity-feed">
-                            <div class="text-center text-muted">
-                                Waiting for activity...
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        await asyncio.sleep(60)  # Update every minute
+
+async def discover_tokens():
+    """Main token discovery loop"""
+    logger.info("Starting token discovery loop")
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.getElementById('start-pipeline').addEventListener('click', function() {
-            fetch('/api/pipeline/start', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.running) {
-                        document.getElementById('status-message').textContent = 'Pipeline is now running.';
-                        document.getElementById('status-message').className = 'alert alert-success';
-                        document.getElementById('start-pipeline').disabled = true;
-                        document.getElementById('stop-pipeline').disabled = false;
-                    }
-                });
-        });
-        
-        document.getElementById('stop-pipeline').addEventListener('click', function() {
-            fetch('/api/pipeline/stop', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (!data.running) {
-                        document.getElementById('status-message').textContent = 'Pipeline is now stopped.';
-                        document.getElementById('status-message').className = 'alert alert-warning';
-                        document.getElementById('start-pipeline').disabled = false;
-                        document.getElementById('stop-pipeline').disabled = true;
-                    }
-                });
-        });
-        
-        document.getElementById('test-signal').addEventListener('click', function() {
-            fetch('/api/signal/test', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        updateActivityFeed('Sent test signal for ' + data.token.symbol);
-                        updateStats();
-                    }
-                });
-        });
-        
-        function updateStats() {
-            fetch('/api/status')
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('discoveries-count').textContent = data.discoveries_count;
-                    document.getElementById('signals-count').textContent = data.signals_count;
+    while True:
+        try:
+            # Get next keyword to search
+            keyword = keyword_generator.get_next_keyword()
+            logger.info(f"Searching for tokens with keyword: {keyword}")
+            
+            # Update timestamp
+            system_status["last_discovery_run"] = time.time()
+            
+            # Search for real tokens using keyword
+            found_tokens = await search_real_tokens(keyword)
+            
+            for token_address, token_data in found_tokens.items():
+                # Check if we already have this token
+                if token_address in discovered_tokens:
+                    logger.info(f"Token already discovered: {token_data['name']} ({token_address})")
+                    continue
+                
+                # Verify token safety
+                is_safe, security_details = await security_verifier.verify_token_safety(
+                    token_address,
+                    max_risk_score=config["max_risk_score"],
+                    require_verification=config["require_verified"]
+                )
+                
+                # Only process safe tokens
+                if is_safe:
+                    token_data["security"] = security_details
+                    token_data["safety_summary"] = security_verifier.get_safety_summary(
+                        token_address, security_details
+                    )
+                    token_data["is_safe"] = True
                     
-                    // Update activity feed if we have new data
-                    if (data.newest_signal) {
-                        updateActivityFeed('Sent signal for ' + data.newest_signal.token.symbol);
-                    }
-                    if (data.newest_discovery) {
-                        updateActivityFeed('Discovered ' + data.newest_discovery.symbol);
-                    }
-                });
-        }
-        
-        function updateActivityFeed(message) {
-            const activityFeed = document.getElementById('activity-feed');
-            // Clear "waiting" message if it's there
-            if (activityFeed.querySelector('.text-muted')) {
-                activityFeed.innerHTML = '';
-            }
+                    # Store the token
+                    discovered_tokens[token_address] = token_data
+                    system_status["tokens_discovered"] += 1
+                    logger.info(f"Discovered new token: {token_data['name']} ({token_address})")
+                else:
+                    logger.info(f"Rejected unsafe token: {token_address}")
+                
+                system_status["security_checks"] += 1
             
-            const entry = document.createElement('div');
-            entry.className = 'mb-2';
-            entry.innerHTML = `<small class="text-muted">${new Date().toLocaleTimeString()}</small> ${message}`;
+            # Update trending tokens periodically
+            current_time = time.time()
+            if "last_trending_update" not in system_status or \
+               current_time - system_status.get("last_trending_update", 0) > config["keyword_refresh_interval"]:
+                await update_trending_tokens()
+                system_status["last_trending_update"] = current_time
             
-            // Add new entry to the top
-            activityFeed.insertBefore(entry, activityFeed.firstChild);
+            # Wait before next discovery
+            await asyncio.sleep(config["discovery_interval"])
+        
+        except Exception as e:
+            logger.error(f"Error in token discovery: {e}")
+            await asyncio.sleep(10)  # Wait a bit longer on error
+
+async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Search for real tokens on Solana using the given keyword.
+    Primary discovery system is DexScreener.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    logger.info(f"Searching for real tokens with keyword: {keyword}")
+    
+    try:
+        # Primary discovery through DexScreener
+        dexscreener_tokens = await fetch_dexscreener_tokens(keyword)
+        tokens.update(dexscreener_tokens)
+        logger.info(f"Found {len(dexscreener_tokens)} tokens from DexScreener")
+    except Exception as e:
+        logger.error(f"Error fetching tokens from DexScreener: {e}")
+    
+    # Filter tokens based on our criteria
+    filtered_tokens = {}
+    current_time = time.time()
+    
+    for address, token in tokens.items():
+        # Apply our filtering criteria
+        market_cap = token.get("market_cap", 0)
+        volume_5m = token.get("volume_5m", 0)
+        token_age_hours = (current_time - token.get("created_at", current_time)) / 3600
+        
+        # Apply the filters:
+        # 1. Age < 72h
+        # 2. 5min volume > 2000
+        # 3. Market cap between 50k-10M
+        if (token_age_hours < config["max_token_age_hours"] and
+            volume_5m > config["min_5min_volume"] and
+            market_cap >= config["min_market_cap"] and 
+            market_cap <= config["max_market_cap"]):
+            filtered_tokens[address] = token
+    
+    logger.info(f"Filtered from {len(tokens)} to {len(filtered_tokens)} tokens matching criteria")
+    return filtered_tokens
+
+async def fetch_jupiter_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Fetch tokens from Jupiter API matching the keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    
+    try:
+        # Use aiohttp to fetch data
+        async with aiohttp.ClientSession() as session:
+            # Get all tokens from Jupiter
+            async with session.get("https://token.jup.ag/all") as response:
+                if response.status == 200:
+                    all_tokens = await response.json()
+                    
+                    # Filter by keyword
+                    for token in all_tokens:
+                        name = token.get("name", "").lower()
+                        symbol = token.get("symbol", "").lower()
+                        tags = token.get("tags", [])
+                        
+                        # Check if keyword matches
+                        if (keyword.lower() in name or 
+                            keyword.lower() in symbol or 
+                            any(keyword.lower() in tag.lower() for tag in tags)):
+                            
+                            # Get token details
+                            address = token.get("address", "")
+                            
+                            # Get approximate market cap and volume
+                            market_cap = token.get("market_cap", 0) or 0  # Default to 0 if None
+                            price = token.get("price", 0) or 0  # Default to 0 if None
+                            
+                            # Add to tokens
+                            tokens[address] = {
+                                "address": address,
+                                "name": token.get("name", "Unknown"),
+                                "symbol": token.get("symbol", "???"),
+                                "market_cap": market_cap,
+                                "price": price,
+                                "volume_5m": 0,  # Jupiter doesn't provide 5-min volume
+                                "discovered_at": time.time(),
+                                "discovery_keyword": keyword
+                            }
+        
+        return tokens
+    except Exception as e:
+        logger.error(f"Error in Jupiter token fetch: {e}")
+        return {}
+
+async def fetch_dexscreener_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Fetch tokens from DexScreener API matching the keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    
+    try:
+        # Use aiohttp to fetch data
+        async with aiohttp.ClientSession() as session:
+            # Search for tokens by keyword
+            url = f"https://api.dexscreener.com/latest/dex/search?q={keyword}&chain=solana"
+            async with session.get(url) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    pairs = data.get("pairs", [])
+                    
+                    for pair in pairs:
+                        # Get token details
+                        address = pair.get("baseToken", {}).get("address", "")
+                        name = pair.get("baseToken", {}).get("name", "")
+                        symbol = pair.get("baseToken", {}).get("symbol", "")
+                        
+                        # Calculate approximate market cap
+                        market_cap = pair.get("fdv", 0)  # Fully diluted valuation
+                        
+                        # Get price and volume
+                        price = float(pair.get("priceUsd", 0) or 0)
+                        volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
+                        
+                        # Use 5m volume if available, otherwise estimate from 24h
+                        volume_5m = float(pair.get("volume", {}).get("m5", 0) or 0)
+                        if volume_5m == 0 and volume_24h > 0:
+                            # Estimate 5-minute volume from 24-hour volume as fallback
+                            volume_5m = volume_24h / 288  # 24 hours = 288 5-minute periods
+                        
+                        # Get creation timestamp if available, otherwise use pair creation time
+                        created_at = pair.get("pairCreatedAt", 0) / 1000
+                        if created_at == 0:
+                            # Fallback: if time not available, assume it's recent but apply age check
+                            created_at = time.time() - 24 * 3600  # Assume 24 hours old
+                        
+                        # Add to tokens
+                        tokens[address] = {
+                            "address": address,
+                            "name": name,
+                            "symbol": symbol,
+                            "market_cap": market_cap,
+                            "price": price,
+                            "volume_5m": volume_5m,
+                            "discovered_at": time.time(),
+                            "created_at": created_at,
+                            "discovery_keyword": keyword,
+                            "liquidity_usd": pair.get("liquidity", {}).get("usd", 0) or 0,
+                            "dex": pair.get("dexId", "Unknown")
+                        }
             
-            // Limit to 10 entries
-            const entries = activityFeed.querySelectorAll('div');
-            if (entries.length > 10) {
-                activityFeed.removeChild(entries[entries.length - 1]);
-            }
-        }
+            # Get newly listed pairs from DEX
+            try:
+                url = "https://api.dexscreener.com/latest/dex/pairs/solana?sort=createdAt&order=desc&limit=20"
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        for pair in pairs:
+                            address = pair.get("baseToken", {}).get("address", "")
+                            
+                            # Skip if we already have this token
+                            if address in tokens:
+                                continue
+                            
+                            # Check if token name or symbol matches keywords
+                            name = pair.get("baseToken", {}).get("name", "").lower()
+                            symbol = pair.get("baseToken", {}).get("symbol", "").lower()
+                            
+                            if (keyword.lower() in name or 
+                                keyword.lower() in symbol):
+                                
+                                # Calculate approximate market cap
+                                market_cap = pair.get("fdv", 0)  # Fully diluted valuation
+                                
+                                # Get price and volume
+                                price = float(pair.get("priceUsd", 0) or 0)
+                                volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
+                                
+                                # Use 5m volume if available, otherwise estimate from 24h
+                                volume_5m = float(pair.get("volume", {}).get("m5", 0) or 0)
+                                if volume_5m == 0 and volume_24h > 0:
+                                    # Estimate 5-minute volume from 24-hour volume as fallback
+                                    volume_5m = volume_24h / 288
+                                
+                                # Get creation timestamp
+                                created_at = pair.get("pairCreatedAt", 0) / 1000
+                                if created_at == 0:
+                                    created_at = time.time() - 24 * 3600  # Assume 24 hours old
+                                
+                                # Add to tokens
+                                tokens[address] = {
+                                    "address": address,
+                                    "name": pair.get("baseToken", {}).get("name", ""),
+                                    "symbol": pair.get("baseToken", {}).get("symbol", ""),
+                                    "market_cap": market_cap,
+                                    "price": price,
+                                    "volume_5m": volume_5m,
+                                    "discovered_at": time.time(),
+                                    "created_at": created_at,
+                                    "discovery_keyword": keyword,
+                                    "liquidity_usd": pair.get("liquidity", {}).get("usd", 0) or 0,
+                                    "dex": pair.get("dexId", "Unknown")
+                                }
+            except Exception as e:
+                logger.error(f"Error fetching newest tokens from DexScreener: {e}")
         
-        // Periodically refresh stats
-        setInterval(updateStats, 5000);
-    </script>
-</body>
-</html>
-    ''')
+        return tokens
+    except Exception as e:
+        logger.error(f"Error in DexScreener token fetch: {e}")
+        return {}
 
-with open('templates/signals.html', 'w') as f:
-    f.write('''
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Signals - Solana Token Discovery Bot</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
-    <style>
-        body {
-            background-color: #0f1722;
-            color: white;
-        }
-        .navbar {
-            background-color: #161f2c !important;
-        }
-        .card {
-            background-color: #161f2c;
-            border: 1px solid #232f3e;
-            margin-bottom: 20px;
-        }
-        .token-card {
-            background-color: #1a2332;
-            border-left: 3px solid #00FFA3;
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="/">Solana Token Discovery Bot</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="/signals">Signals</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/discoveries">Discoveries</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+async def update_trending_tokens():
+    """Update trending tokens and generate keywords"""
+    global trending_tokens
     
-    <div class="container">
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <h1>Signals Sent</h1>
-                <p class="text-muted">Signals sent to Telegram channel</p>
-            </div>
-        </div>
+    logger.info("Updating trending tokens and keywords")
+    
+    try:
+        # Get trending tokens from DexScreener
+        fetched_tokens = []
         
-        <div class="row">
-            <div class="col-md-12">
-                {% if signals %}
-                    {% for signal in signals|sort(attribute='timestamp', reverse=true) %}
-                        <div class="card mb-3 token-card">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between">
-                                    <h5 class="card-title">{{ signal.token.name }} ({{ signal.token.symbol }})</h5>
-                                    <small class="text-muted">{{ signal.timestamp|int|strftime('%Y-%m-%d %H:%M:%S') }}</small>
-                                </div>
-                                <p class="card-text">
-                                    <strong>Market Cap:</strong> ${{ signal.token.market_cap|format_number }}<br>
-                                    <strong>Age:</strong> {{ signal.token.age_hours|round(1) }} hours<br>
-                                    <strong>5min Volume:</strong> ${{ signal.token.volume_5m|format_number }}<br>
-                                    <strong>Decision Score:</strong> {{ signal.token.decision_score|round(1) }}/100
-                                </p>
-                                <div class="d-flex">
-                                    <small class="me-3"><strong>Security:</strong> {{ signal.token.security_score }}/100</small>
-                                    <small class="me-3"><strong>Social:</strong> {{ signal.token.social_score }}/100</small>
-                                    <small><strong>DEX:</strong> {{ signal.token.dex }}</small>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="card">
-                        <div class="card-body text-center text-muted">
-                            No signals sent yet.
-                        </div>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-    ''')
-
-with open('templates/discoveries.html', 'w') as f:
-    f.write('''
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discoveries - Solana Token Discovery Bot</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
-    <style>
-        body {
-            background-color: #0f1722;
-            color: white;
-        }
-        .navbar {
-            background-color: #161f2c !important;
-        }
-        .card {
-            background-color: #161f2c;
-            border: 1px solid #232f3e;
-            margin-bottom: 20px;
-        }
-        .token-card {
-            background-color: #1a2332;
-        }
-        .address {
-            font-family: monospace;
-            font-size: 0.8rem;
-            color: #aaa;
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="/">Solana Token Discovery Bot</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/signals">Signals</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="/discoveries">Discoveries</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    
-    <div class="container">
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <h1>Discovered Tokens</h1>
-                <p class="text-muted">Tokens discovered by the pipeline</p>
-            </div>
-        </div>
+        try:
+            async with aiohttp.ClientSession() as session:
+                # Get top volume tokens from DexScreener (main source)
+                url = "https://api.dexscreener.com/latest/dex/tokens/solana?sort=volume&limit=25"
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        tokens_data = data.get("tokens", [])
+                        for token in tokens_data:
+                            name = token.get("name", "Unknown")
+                            symbol = token.get("symbol", "???")
+                            
+                            # Skip if name or symbol is missing
+                            if not name or not symbol:
+                                continue
+                                
+                            # Get market cap from pairs
+                            pairs = token.get("pairs", [])
+                            market_cap = 0
+                            
+                            if pairs:
+                                # Use the first pair for market cap
+                                market_cap = pairs[0].get("fdv", 0) or 0
+                            
+                            # Add to trending tokens
+                            fetched_tokens.append({
+                                "name": name,
+                                "symbol": symbol,
+                                "market_cap": market_cap
+                            })
+        except Exception as e:
+            logger.error(f"Error fetching trending tokens from DexScreener: {e}")
+            
+        # If we couldn't fetch any tokens, use the default list
+        if not fetched_tokens:
+            fetched_tokens = [
+                {"name": "Solana Floor", "symbol": "FLOOR", "market_cap": 5000000},
+                {"name": "Bonk", "symbol": "BONK", "market_cap": 12000000},
+                {"name": "Dogwifhat", "symbol": "WIF", "market_cap": 8000000},
+                {"name": "Wen Token", "symbol": "WEN", "market_cap": 3000000},
+                {"name": "Silly Dragon", "symbol": "SILLY", "market_cap": 1500000},
+                {"name": "Meme Kombat", "symbol": "MK", "market_cap": 6000000},
+                {"name": "Toshi", "symbol": "TOSHI", "market_cap": 2500000}
+            ]
         
-        <div class="row">
-            <div class="col-md-12">
-                {% if discoveries %}
-                    <div class="table-responsive">
-                        <table class="table table-dark table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Symbol</th>
-                                    <th>Name</th>
-                                    <th>Market Cap</th>
-                                    <th>Age (hours)</th>
-                                    <th>5min Volume</th>
-                                    <th>DEX</th>
-                                    <th>Security</th>
-                                    <th>Social</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for token in discoveries|sort(attribute='discovered_at', reverse=true) %}
-                                    <tr>
-                                        <td>{{ token.symbol }}</td>
-                                        <td>{{ token.name }}</td>
-                                        <td>${{ token.market_cap|format_number }}</td>
-                                        <td>{{ token.age_hours|round(1) }}</td>
-                                        <td>${{ token.volume_5m|format_number }}</td>
-                                        <td>{{ token.dex }}</td>
-                                        <td>{{ token.security_score }}/100</td>
-                                        <td>{{ token.social_score }}/100</td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="card">
-                        <div class="card-body text-center text-muted">
-                            No tokens discovered yet.
-                        </div>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-    </div>
+        # Update trending tokens
+        trending_tokens = fetched_tokens
+        
+        # Generate keywords from trending tokens
+        added_count = await keyword_generator.update_keywords_from_trending(trending_tokens)
+        system_status["keywords_generated"] += added_count
+        
+        logger.info(f"Updated trending tokens and generated {added_count} new keywords")
+        
+    except Exception as e:
+        logger.error(f"Error updating trending tokens: {e}")
+
+async def verify_token_safety(token_address: str):
+    """Verify token safety and update token data"""
+    try:
+        if token_address in discovered_tokens:
+            # Fetch token safety data
+            is_safe, security_details = await security_verifier.verify_token_safety(
+                token_address,
+                max_risk_score=config["max_risk_score"],
+                require_verification=config["require_verified"]
+            )
+            
+            # Update token data
+            discovered_tokens[token_address]["security"] = security_details
+            discovered_tokens[token_address]["is_safe"] = is_safe
+            discovered_tokens[token_address]["safety_summary"] = security_verifier.get_safety_summary(
+                token_address, security_details
+            )
+            
+            # Process safety implications
+            if not is_safe:
+                logger.warning(f"Token {token_address} marked as unsafe")
+                # In a real implementation, this might trigger alerts or remove the token
+            
+            system_status["security_checks"] += 1
+            
+            logger.info(f"Verified token safety for {token_address}")
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-    ''')
+    except Exception as e:
+        logger.error(f"Error verifying token safety: {e}")
 
-# Add Jinja2 filters
-@app.template_filter('strftime')
-def _jinja2_filter_strftime(timestamp, fmt=None):
-    """Format a timestamp as date/time string"""
-    if fmt is None:
-        fmt = '%Y-%m-%d %H:%M:%S'
-    return datetime.fromtimestamp(timestamp).strftime(fmt)
+async def startup():
+    """Startup function that runs when the application starts"""
+    # Set start time
+    system_status["start_time"] = time.time()
+    
+    # Create data directory
+    os.makedirs('data', exist_ok=True)
+    
+    # Load existing tokens if available
+    try:
+        if os.path.exists('data/discovered_tokens.json'):
+            with open('data/discovered_tokens.json', 'r') as f:
+                global discovered_tokens
+                discovered_tokens = json.load(f)
+                system_status["tokens_discovered"] = len(discovered_tokens)
+        
+        if os.path.exists('data/system_status.json'):
+            with open('data/system_status.json', 'r') as f:
+                status_data = json.load(f)
+                # Don't overwrite start_time
+                status_data["start_time"] = system_status["start_time"]
+                system_status.update(status_data)
+    
+    except Exception as e:
+        logger.error(f"Error loading saved data: {e}")
+    
+    # Start background tasks
+    global background_tasks
+    background_tasks = [
+        asyncio.create_task(update_system_status()),
+        asyncio.create_task(discover_tokens()),
+        asyncio.create_task(update_trending_tokens())
+    ]
+    
+    logger.info("Application started successfully")
 
-@app.template_filter('format_number')
-def _jinja2_filter_format_number(number):
-    """Format a number with commas"""
-    return f"{number:,.0f}"
+@app.route('/restart')
+def restart_app():
+    """Restart the application and reinitialize components"""
+    asyncio.create_task(startup())
+    return jsonify({"status": "restarting"})
 
-# For newer Flask versions, use this approach instead of before_first_request
-@app.route('/start_pipeline', methods=['GET'])
-def start_app_route():
-    """Start the pipeline via a route"""
-    start_pipeline()
-    return redirect(url_for('index'))
+# Set up a proper way to run background tasks with Flask
+import threading
+
+# Initialize on startup
+def run_async_tasks():
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.run_until_complete(startup())
+    
+# Start background tasks in a separate thread
+startup_thread = threading.Thread(target=run_async_tasks)
+startup_thread.daemon = True
+startup_thread.start()
 
 if __name__ == "__main__":
-    # Create a test signal to make sure everything is working
-    send_test_signal()
-    
-    # Start Flask app
-    app.run(host='0.0.0.0', port=5000)
+    # Run the Flask app
+    app.run(host="0.0.0.0", port=5000, debug=True)
