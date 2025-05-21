@@ -17,16 +17,19 @@ import json
 import time
 import asyncio
 import logging
-from typing import Dict, List, Any, Optional
+import traceback
+from typing import Dict, List, Any, Optional, Union
 from datetime import datetime
 
-# Import our filter-based discovery system
+# Import filter-based discovery system (implement this separately)
 from filter_based_discovery import FilterBasedDiscovery
 
-# Import verification components (these should be the existing ones)
-from security_verification import SecurityVerification
-from social_verification import SocialVerification
-from reliable_telegram_sender import ReliableTelegramSender
+# Import verification components
+from security_verification import SecurityVerifier
+from social_verification import SocialVerifier
+
+# Import signal sender
+import reliable_telegram_sender
 
 # Configure logging
 logging.basicConfig(
@@ -255,11 +258,10 @@ class IntegratedTokenPipeline:
         """Initialize the integrated pipeline"""
         # Initialize pipeline components
         self.discovery = FilterBasedDiscovery()
-        self.security_verification = SecurityVerification()
-        self.social_verification = SocialVerification()
+        self.security_verifier = SecurityVerifier()
+        self.social_verifier = SocialVerifier()
         self.decision_stage = DecisionStage()
         self.signal_generator = SignalGenerator()
-        self.telegram_sender = ReliableTelegramSender()
         
         # Pipeline stages
         self.stages = {
@@ -388,26 +390,46 @@ class IntegratedTokenPipeline:
         # Perform security verification
         logger.info(f"Performing security verification for token: {token['symbol']}")
         
-        # Call the security verification component
-        verified_token = await self.security_verification.verify_token(token)
-        
-        # Check if verification was successful
-        if verified_token and verified_token.get("security", {}).get("passed", False):
-            logger.info(f"Token {token['symbol']} passed security verification")
+        try:
+            # Call the security verifier
+            token_address = token["address"]
+            security_result = await self.security_verifier.verify_token(token_address)
             
-            # Move token to security verification stage
-            self.stages["security_verification"] = verified_token
-            self.stages["discovery"] = None
-            self._save_pipeline_state()
+            # Check if verification was successful
+            if security_result.get("passed", False):
+                logger.info(f"Token {token['symbol']} passed security verification")
+                
+                # Add security data to token
+                token["security"] = security_result
+                token["security_verified"] = True
+                
+                # Move token to security verification stage
+                self.stages["security_verification"] = token
+                self.stages["discovery"] = None
+                self._save_pipeline_state()
+                
+                # Update statistics
+                self.stats["security_passed"] += 1
+                
+                return True
+            else:
+                logger.info(f"Token {token['symbol']} failed security verification")
+                issues = security_result.get("issues", ["Unknown issue"])
+                logger.info(f"Security issues: {', '.join(issues)}")
+                
+                # Mark token as processed since it failed verification
+                self.discovery.mark_token_as_processed(token["address"])
+                
+                # Remove token from discovery stage
+                self.stages["discovery"] = None
+                self._save_pipeline_state()
+                
+                return False
+        except Exception as e:
+            logger.error(f"Error during security verification for {token['symbol']}: {e}")
+            logger.error(traceback.format_exc())
             
-            # Update statistics
-            self.stats["security_passed"] += 1
-            
-            return True
-        else:
-            logger.info(f"Token {token['symbol']} failed security verification")
-            
-            # Mark token as processed since it failed verification
+            # Mark token as processed due to error
             self.discovery.mark_token_as_processed(token["address"])
             
             # Remove token from discovery stage
