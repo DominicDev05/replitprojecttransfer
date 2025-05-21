@@ -76,6 +76,8 @@ def load_discovered_tokens_from_file():
     try:
         with open('data/discovered_tokens.json', 'r') as f:
             tokens_list = json.load(f)
+            # Ensure discovered_tokens is a dictionary
+            discovered_tokens = {}
             # Convert list to dictionary indexed by address
             for token in tokens_list:
                 address = token.get('address')
@@ -84,6 +86,8 @@ def load_discovered_tokens_from_file():
             logger.info(f"Loaded {len(discovered_tokens)} tokens from discovery bot")
     except (FileNotFoundError, json.JSONDecodeError) as e:
         logger.warning(f"Could not load discovered tokens from file: {e}")
+        # Initialize empty dictionary if file not found
+        discovered_tokens = {}
 
 # Load tokens initially
 load_discovered_tokens_from_file()
@@ -124,7 +128,10 @@ def index():
         }
     
     # Convert discovered tokens to list for template
-    tokens_list = list(discovered_tokens.values())
+    if isinstance(discovered_tokens, dict):
+        tokens_list = list(discovered_tokens.values())
+    else:
+        tokens_list = discovered_tokens if isinstance(discovered_tokens, list) else []
     
     return render_template(
         'simple_index.html',
