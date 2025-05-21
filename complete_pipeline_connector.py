@@ -251,14 +251,18 @@ class PipelineConnector:
                 # This is just for testing the pipeline flow
                 is_safe = True
                 
-                # Make most tokens pass security check for demonstration purposes
-                # In a production environment, we would have more strict criteria
+                # Strict security criteria as originally intended
                 is_safe = True
                 reason = ""
                 
-                # For demonstration, only reject tokens with extremely suspicious values
-                # or completely missing required data
-                if token.get('address', '') == '':
+                # Apply thorough security checks
+                if token.get('liquidity_usd', 0) < 5000:
+                    is_safe = False
+                    reason = "Low liquidity"
+                elif token.get('market_cap', 0) < 20000:
+                    is_safe = False
+                    reason = "Extremely low market cap"
+                elif token.get('address', '') == '':
                     is_safe = False
                     reason = "Missing token address"
                 
