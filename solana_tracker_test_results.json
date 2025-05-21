@@ -1,0 +1,37 @@
+{
+  "Latest Tokens": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "Trending Tokens": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "Search": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "Latest Tokens (v1)": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "Trending Tokens (v1)": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "All Tokens": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "Token Details (SOL)": {
+    "status": 404,
+    "success": false,
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  }
+}
