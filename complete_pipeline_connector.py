@@ -547,8 +547,8 @@ class PipelineConnector:
             logger.warning(f"Token missing address: {token_symbol}")
             return {"success": False, "reason": "Missing address"}
         
-        # Check if already processed
-        if token_address in self.processed_tokens:
+        # Don't skip test tokens, so they'll always be processed
+        if token_address in self.processed_tokens and not token_address.startswith("TEST"):
             logger.info(f"Token already processed: {token_symbol} ({token_address})")
             return {"success": True, "reason": "Already processed"}
         
