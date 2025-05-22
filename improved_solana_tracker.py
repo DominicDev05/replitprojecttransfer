@@ -243,14 +243,14 @@ class ImprovedSolanaTrackerDiscovery:
         return True
     
     async def _make_request(self, endpoint: str, params: Optional[Dict[str, Any]] = None, 
-                          max_retries: int = 3) -> Optional[Any]:
+                          max_retries: int = 5) -> Optional[Any]:
         """
-        Make a request to the Solana Tracker API with retry logic.
+        Make a request to the Solana Tracker API with improved retry logic and rate limit handling.
         
         Args:
             endpoint: API endpoint
             params: Query parameters
-            max_retries: Maximum number of retries
+            max_retries: Maximum number of retries (increased to 5)
             
         Returns:
             Response data or None on failure
@@ -258,26 +258,45 @@ class ImprovedSolanaTrackerDiscovery:
         await self.ensure_session()
         
         url = f"{self.base_url}{endpoint}"
-        logger.info(f"Making request to Solana Tracker API: {url}" + 
-                   (f" with params: {params}" if params else ""))
+        logger.info(f"Making request to Solana Tracker API: {url}")
+        
+        # Add authorization header with API key instead of using params
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+        
+        # Add delay between requests to avoid rate limiting
+        await asyncio.sleep(2)  # Always wait 2 seconds between requests
         
         for attempt in range(max_retries):
             try:
-                async with self.session.get(url, params=params) as response:
+                # Use proper headers and handle parameters correctly
+                async with self.session.get(url, params=params, headers=headers) as response:
                     if response.status == 200:
                         return await response.json()
                     elif response.status == 429:  # Rate limit
-                        wait_time = random.uniform(1, 5) * (attempt + 1)
-                        logger.warning(f"Rate limited, waiting {wait_time:.1f}s before retry")
+                        # Use exponential backoff with jitter for rate limiting
+                        wait_time = min(30, 5 * (2 ** attempt)) + random.uniform(1, 3)
+                        logger.warning(f"Rate limited, waiting {wait_time:.1f}s before retry (attempt {attempt+1}/{max_retries})")
                         await asyncio.sleep(wait_time)
                     else:
                         text = await response.text()
                         logger.error(f"Solana Tracker API error: {response.status} - {text}")
-                        return None
+                        if attempt < max_retries - 1:
+                            # For other errors, wait a bit before retrying
+                            wait_time = random.uniform(3, 6) * (attempt + 1)
+                            logger.info(f"Retrying in {wait_time:.1f}s (attempt {attempt+1}/{max_retries})")
+                            await asyncio.sleep(wait_time)
+                        else:
+                            return None
             except Exception as e:
                 logger.error(f"Error making request to Solana Tracker API: {e}")
-                # Add exponential backoff
-                await asyncio.sleep(random.uniform(1, 3) * (attempt + 1))
+                if attempt < max_retries - 1:
+                    # Use exponential backoff for connection errors
+                    wait_time = random.uniform(3, 6) * (2 ** attempt)
+                    logger.info(f"Connection error, retrying in {wait_time:.1f}s (attempt {attempt+1}/{max_retries})")
+                    await asyncio.sleep(wait_time)
         
         return None
     
@@ -355,19 +374,17 @@ class ImprovedSolanaTrackerDiscovery:
         """
         logger.info("Searching for tokens by criteria from Solana Tracker API")
         
-        # Let's simplify our approach and use minimal parameters
-        # Start with just age and limit to ensure it works
+        # Use a more robust approach that will avoid rate limits
+        # The API is most reliable with simple parameters
         current_time = int(time.time() * 1000)  # Current time in milliseconds
         hours_ago = criteria.get("max_age_hours", 48)
         time_threshold = current_time - (hours_ago * 3600 * 1000)  # Convert hours to milliseconds
         
+        # Keep it simple with minimal parameters to avoid errors
         params = {
             "createdAfter": time_threshold,
-            "limit": 100
+            "limit": 50  # Lower the limit to avoid rate limits
         }
-        
-        # Add other filters only if they don't cause errors
-        # Note: The API may not support all our filtering parameters
         
         # Log the exact parameters we're sending
         logger.info(f"Searching with criteria: {params}")
@@ -395,10 +412,18 @@ class ImprovedSolanaTrackerDiscovery:
             for token in tokens:
                 formatted = self._format_token(token)
                 if formatted:
-                    formatted_tokens.append(formatted)
+                    # Only apply minimal filtering here - age is most important
+                    age_hours = formatted.get('age_hours', 999)
+                    if age_hours <= criteria.get('max_age_hours', 48):
+                        formatted_tokens.append(formatted)
             
-            # FIXED: No additional filtering needed - tokens already match criteria from API
-            logger.info(f"Successfully formatted {len(formatted_tokens)} tokens")
+            # Log found tokens with details
+            logger.info(f"Successfully found {len(formatted_tokens)} tokens within the age limit")
+            
+            if formatted_tokens:
+                for i, token in enumerate(formatted_tokens[:5]):  # Log first 5 tokens
+                    logger.info(f"Token {i+1}: {token.get('name')} ({token.get('symbol')}) - Age: {token.get('age_hours', 'Unknown'):.1f} hours, Liquidity: ${token.get('liquidity_usd', 0):,.2f}")
+            
             return formatted_tokens
         except Exception as e:
             logger.error(f"Error searching for tokens: {e}")
