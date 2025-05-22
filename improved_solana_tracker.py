@@ -123,50 +123,31 @@ class ImprovedSolanaTrackerDiscovery:
         # Default criteria - relaxed to find more tokens
         if criteria is None:
             criteria = {
-                "max_age_hours": 168,  # 7 days
+                "max_age_hours": 48,  # Default to 48 hours to focus on newer tokens
                 "min_market_cap": 10000,
                 "max_market_cap": 25000000,
                 "min_volume_5m": 500,
-                "min_liquidity": 1000
+                "min_liquidity": 5000  # Higher liquidity threshold for quality tokens
             }
         
-        logger.info(f"Criteria: {criteria}")
+        logger.info(f"Criteria for API search: {criteria}")
         
         # Ensure session
         await self.ensure_session()
         
-        # Try all discovery methods and combine results
-        all_tokens = []
-        
-        # Method 1: Latest tokens
-        latest_tokens = await self._get_latest_tokens()
-        if latest_tokens:
-            all_tokens.extend(latest_tokens)
-        
-        # Method 2: Trending tokens
-        trending_tokens = await self._get_trending_tokens()
-        if trending_tokens:
-            all_tokens.extend(trending_tokens)
-        
-        # Method 3: Search by criteria
+        # IMPORTANT CHANGE: Only use direct search with all criteria applied at the API level
+        # This ensures we're only getting tokens that already match our requirements
         search_tokens = await self._search_tokens_by_criteria(criteria)
-        if search_tokens:
-            all_tokens.extend(search_tokens)
             
-        # Filter out duplicates by address
-        unique_tokens = {}
-        for token in all_tokens:
+        # Filter already processed tokens
+        filtered_tokens = []
+        for token in search_tokens:
             address = token.get('address')
-            if address and address not in unique_tokens and address not in self.processed_tokens:
-                # Filter by criteria
-                if self._matches_criteria(token, criteria):
-                    unique_tokens[address] = token
+            if address and address not in self.processed_tokens:
+                filtered_tokens.append(token)
         
-        # Extract values
-        discovered_tokens = list(unique_tokens.values())
-        
-        logger.info(f"Discovered {len(discovered_tokens)} tokens matching criteria")
-        return discovered_tokens
+        logger.info(f"Discovered {len(filtered_tokens)} new tokens exactly matching criteria")
+        return filtered_tokens
     
     async def get_next_token(self) -> Optional[Dict[str, Any]]:
         """
@@ -375,55 +356,69 @@ class ImprovedSolanaTrackerDiscovery:
         """
         logger.info("Searching for tokens by criteria from Solana Tracker API")
         
-        # Use a more robust approach that will avoid rate limits
-        # The API is most reliable with simple parameters
+        # Calculate time threshold for token age
         current_time = int(time.time() * 1000)  # Current time in milliseconds
         hours_ago = criteria.get("max_age_hours", 48)
         time_threshold = current_time - (hours_ago * 3600 * 1000)  # Convert hours to milliseconds
         
-        # Keep it simple with minimal parameters to avoid errors
+        # BUILD COMPLETE SEARCH PARAMETERS - Apply ALL filters directly at the API level
         params = {
-            "createdAfter": time_threshold,
-            "limit": 50  # Lower the limit to avoid rate limits
+            "createdAfter": time_threshold,  # Token age filter
+            "limit": 50                      # Result limit
         }
         
+        # Add minimum liquidity filter
+        if "min_liquidity" in criteria and criteria["min_liquidity"] > 0:
+            params["minLiquidity"] = criteria["min_liquidity"]
+            
+        # Add market cap filters
+        if "min_market_cap" in criteria and criteria["min_market_cap"] > 0:
+            params["minMarketCap"] = criteria["min_market_cap"]
+            
+        if "max_market_cap" in criteria and criteria["max_market_cap"] > 0:
+            params["maxMarketCap"] = criteria["max_market_cap"]
+            
+        # Add volume filter
+        if "min_volume_5m" in criteria and criteria["min_volume_5m"] > 0:
+            params["minVolume"] = criteria["min_volume_5m"]
+            
         # Log the exact parameters we're sending
-        logger.info(f"Searching with criteria: {params}")
+        logger.info(f"Searching with API filters applied: {params}")
         
         try:
-            # FIXED: Use the correct tokens/search endpoint
+            # Make API request with ALL filters applied at the API level
             data = await self._make_request("/tokens/search", params)
             if not data:
                 logger.warning("No data returned from tokens/search endpoint")
                 return []
             
-            # Check if data is a list or has a data field
-            tokens = data if isinstance(data, list) else data.get('data', [])
+            # Parse response structure correctly
+            if isinstance(data, dict) and "items" in data:
+                tokens = data["items"]
+            else:
+                tokens = data if isinstance(data, list) else data.get('data', [])
             
             if not tokens:
                 logger.warning("No tokens found in search response")
-                # Try to log the full response to understand the format
-                logger.debug(f"Full response: {data}")
+                logger.debug(f"Full response structure: {type(data)} with keys: {data.keys() if isinstance(data, dict) else 'Not a dict'}")
                 return []
                 
-            logger.info(f"Got {len(tokens)} tokens from search API that match our criteria")
+            logger.info(f"Got {len(tokens)} tokens from search API that EXACTLY match our criteria")
             
-            # Convert to our token format
+            # Convert to our token format - these tokens already match ALL criteria
+            # since we applied the filters directly at the API level
             formatted_tokens = []
             for token in tokens:
                 formatted = self._format_token(token)
                 if formatted:
-                    # Only apply minimal filtering here - age is most important
-                    age_hours = formatted.get('age_hours', 999)
-                    if age_hours <= criteria.get('max_age_hours', 48):
-                        formatted_tokens.append(formatted)
+                    formatted_tokens.append(formatted)
             
             # Log found tokens with details
-            logger.info(f"Successfully found {len(formatted_tokens)} tokens within the age limit")
+            logger.info(f"Successfully found {len(formatted_tokens)} tokens that EXACTLY match our criteria")
             
             if formatted_tokens:
                 for i, token in enumerate(formatted_tokens[:5]):  # Log first 5 tokens
-                    logger.info(f"Token {i+1}: {token.get('name')} ({token.get('symbol')}) - Age: {token.get('age_hours', 'Unknown'):.1f} hours, Liquidity: ${token.get('liquidity_usd', 0):,.2f}")
+                    logger.info(f"Token {i+1}: {token.get('name')} ({token.get('symbol')}) - Age: {token.get('age_hours', 'Unknown'):.1f} hours, Liquidity: ${token.get('liquidity_usd', 0):,.2f}, Market Cap: ${token.get('market_cap', 0):,.2f}")
             
             return formatted_tokens
         except Exception as e:
