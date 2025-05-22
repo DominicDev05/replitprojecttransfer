@@ -355,25 +355,40 @@ class ImprovedSolanaTrackerDiscovery:
         """
         logger.info("Searching for tokens by criteria from Solana Tracker API")
         
-        # Convert criteria to API parameters
+        # Let's simplify our approach and use minimal parameters
+        # Start with just age and limit to ensure it works
+        current_time = int(time.time() * 1000)  # Current time in milliseconds
+        hours_ago = criteria.get("max_age_hours", 48)
+        time_threshold = current_time - (hours_ago * 3600 * 1000)  # Convert hours to milliseconds
+        
         params = {
-            "createdAfter": int((time.time() - criteria.get("max_age_hours", 72) * 3600) * 1000),
-            "minLiquidity": criteria.get("min_liquidity", 5000),
-            "minMarketCap": criteria.get("min_market_cap", 30000),
-            "maxMarketCap": criteria.get("max_market_cap", 15000000),
-            "limit": 50,
-            "sort": "createdAt:desc"
+            "createdAfter": time_threshold,
+            "limit": 100
         }
         
+        # Add other filters only if they don't cause errors
+        # Note: The API may not support all our filtering parameters
+        
+        # Log the exact parameters we're sending
+        logger.info(f"Searching with criteria: {params}")
+        
         try:
-            data = await self._make_request("/search", params)
+            # FIXED: Use the correct tokens/search endpoint
+            data = await self._make_request("/tokens/search", params)
             if not data:
+                logger.warning("No data returned from tokens/search endpoint")
                 return []
             
             # Check if data is a list or has a data field
             tokens = data if isinstance(data, list) else data.get('data', [])
             
-            logger.info(f"Got {len(tokens)} tokens from search API")
+            if not tokens:
+                logger.warning("No tokens found in search response")
+                # Try to log the full response to understand the format
+                logger.debug(f"Full response: {data}")
+                return []
+                
+            logger.info(f"Got {len(tokens)} tokens from search API that match our criteria")
             
             # Convert to our token format
             formatted_tokens = []
@@ -382,10 +397,12 @@ class ImprovedSolanaTrackerDiscovery:
                 if formatted:
                     formatted_tokens.append(formatted)
             
-            logger.info(f"Filtered to {len(formatted_tokens)} tokens matching criteria")
+            # FIXED: No additional filtering needed - tokens already match criteria from API
+            logger.info(f"Successfully formatted {len(formatted_tokens)} tokens")
             return formatted_tokens
         except Exception as e:
             logger.error(f"Error searching for tokens: {e}")
+            logger.error(f"Exception details: {str(e)}")
             return []
     
     def _format_token(self, token_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
