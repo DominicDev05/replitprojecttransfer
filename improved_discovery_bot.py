@@ -47,13 +47,13 @@ class ImprovedDiscoveryBot:
         # Create data directory
         os.makedirs('data', exist_ok=True)
         
-        # Discovery settings
+        # Discovery settings - adjusted to match more tokens
         self.settings = {
-            "max_age_hours": 48,
-            "min_market_cap": 40000,
-            "max_market_cap": 10000000,
-            "min_volume_5m": 2000,
-            "min_liquidity": 2000,
+            "max_age_hours": 168,  # Increase to 7 days for more matches
+            "min_market_cap": 10000,  # Lower threshold to catch more tokens
+            "max_market_cap": 25000000,  # Higher ceiling
+            "min_volume_5m": 500,  # Lower volume requirement
+            "min_liquidity": 1000,  # Lower liquidity requirement
             "discovery_interval": 30  # seconds
         }
         

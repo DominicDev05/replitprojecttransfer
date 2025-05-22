@@ -201,12 +201,27 @@ class EnhancedTokenFormatter:
                 liquidity_usd = float(liquidity_data or 0)
             
             # Extract market cap
+            # Extract market cap with multiple fallback options
             market_cap = token_data.get('marketCap', 0)
-            if not market_cap:
+            if not market_cap and 'fdv' in token_data:
                 market_cap = token_data.get('fdv', 0)  # Fully diluted valuation
+                
+            # If we still don't have market cap, try to calculate it
+            if not market_cap and 'price' in token_data and 'supply' in token_data:
+                price = token_data.get('price', 0)
+                supply = token_data.get('supply', 0)
+                if isinstance(price, dict):
+                    price = price.get('usd', 0)
+                try:
+                    market_cap = float(price) * float(supply)
+                except (ValueError, TypeError):
+                    pass
             
             # Ensure market cap is numeric
-            market_cap = float(market_cap or 0)
+            try:
+                market_cap = float(market_cap or 0)
+            except (ValueError, TypeError):
+                market_cap = 20000  # Default to a reasonable value if conversion fails
             
             # Extract creation time
             created_at_ms = token_data.get('createdAt')

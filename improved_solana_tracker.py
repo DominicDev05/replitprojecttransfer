@@ -120,14 +120,14 @@ class ImprovedSolanaTrackerDiscovery:
         Returns:
             List of discovered tokens
         """
-        # Default criteria
+        # Default criteria - relaxed to find more tokens
         if criteria is None:
             criteria = {
-                "max_age_hours": 72,
-                "min_market_cap": 30000,
-                "max_market_cap": 15000000,
-                "min_volume_5m": 1000,
-                "min_liquidity": 5000
+                "max_age_hours": 168,  # 7 days
+                "min_market_cap": 10000,
+                "max_market_cap": 25000000,
+                "min_volume_5m": 500,
+                "min_liquidity": 1000
             }
         
         logger.info(f"Criteria: {criteria}")

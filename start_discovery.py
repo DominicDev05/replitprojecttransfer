@@ -1,75 +1,57 @@
 #!/usr/bin/env python3
 """
-Simple Discovery Pipeline Starter
+Start Discovery
 
-This script provides a simplified way to start the token discovery process
-without any complex dependencies.
+This script starts the improved discovery bot with relaxed criteria
+to find more tokens that match our parameters.
 """
 
 import os
-import sys
-import subprocess
-import time
-import signal
-import atexit
+import json
+import asyncio
+import logging
+from improved_discovery_bot import ImprovedDiscoveryBot
 
-# Constants
-PID_FILE = "discovery_process.pid"
-LOG_FILE = "discovery_process.log"
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    filename='logs/start_discovery.log'
+)
+logger = logging.getLogger("start_discovery")
 
-def cleanup():
-    """Clean up on exit"""
-    if os.path.exists(PID_FILE):
-        try:
-            with open(PID_FILE, "r") as f:
-                pid = int(f.read().strip())
-            
-            # Try to terminate the process
-            try:
-                os.kill(pid, signal.SIGTERM)
-                print(f"Sent SIGTERM to process {pid}")
-            except OSError:
-                pass
-            
-            # Remove PID file
-            os.remove(PID_FILE)
-            print(f"Removed PID file {PID_FILE}")
-        except Exception as e:
-            print(f"Error during cleanup: {e}")
-
-# Register cleanup function
-atexit.register(cleanup)
-
-def start_discovery():
-    """Start the discovery process"""
-    print("Starting token discovery process")
+async def main():
+    """Main entry point"""
+    print("\n===== STARTING DISCOVERY BOT WITH RELAXED CRITERIA =====")
+    print("This will find more tokens for our pipeline")
+    print("Press Ctrl+C to stop\n")
     
-    # Command to run the discovery script
-    cmd = [sys.executable, "self_healing_pipeline.py"]
+    # Create discovery bot
+    discovery_bot = ImprovedDiscoveryBot()
     
-    # Start process with output to log file
-    with open(LOG_FILE, "w") as log:
-        process = subprocess.Popen(
-            cmd,
-            stdout=log,
-            stderr=log
-        )
+    # Set relaxed criteria
+    discovery_bot.settings = {
+        "max_age_hours": 168,      # 7 days
+        "min_market_cap": 10000,   # $10K
+        "max_market_cap": 25000000, # $25M
+        "min_volume_5m": 500,      # $500
+        "min_liquidity": 1000,     # $1K
+        "discovery_interval": 30   # seconds
+    }
     
-    # Write PID to file
-    with open(PID_FILE, "w") as f:
-        f.write(str(process.pid))
+    # Log criteria
+    print("Using relaxed discovery criteria:")
+    print(f"  Maximum age: {discovery_bot.settings['max_age_hours']} hours")
+    print(f"  Market cap range: ${discovery_bot.settings['min_market_cap']} - ${discovery_bot.settings['max_market_cap']}")
+    print(f"  Minimum 5-min volume: ${discovery_bot.settings['min_volume_5m']}")
+    print(f"  Minimum liquidity: ${discovery_bot.settings['min_liquidity']}")
+    print("")
     
-    print(f"Started discovery process with PID {process.pid}")
-    print(f"Log file: {LOG_FILE}")
-    print(f"PID file: {PID_FILE}")
-    
-    # Wait for process to finish
+    # Run discovery loop
     try:
-        process.wait()
+        await discovery_bot.run_discovery_loop()
     except KeyboardInterrupt:
-        print("Keyboard interrupt received, stopping process")
-        process.terminate()
-        process.wait()
+        print("\nDiscovery bot stopped by user")
 
 if __name__ == "__main__":
-    start_discovery()
+    asyncio.run(main())
