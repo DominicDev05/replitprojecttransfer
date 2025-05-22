@@ -260,20 +260,20 @@ class ImprovedSolanaTrackerDiscovery:
         url = f"{self.base_url}{endpoint}"
         logger.info(f"Making request to Solana Tracker API: {url}")
         
-        # Try different authentication method - API key as a query parameter
-        if params is None:
-            params = {}
-        
-        # Add API key to query parameters instead of header
-        params["apiKey"] = self.api_key
+        # Use the correct header format from documentation:
+        # "Include your API Key in the x-api-key header with each API call"
+        headers = {
+            "x-api-key": self.api_key,
+            "Content-Type": "application/json"
+        }
         
         # Add delay between requests to avoid rate limiting
         await asyncio.sleep(2)  # Always wait 2 seconds between requests
         
         for attempt in range(max_retries):
             try:
-                # Use parameters for authentication instead of headers
-                async with self.session.get(url, params=params) as response:
+                # Use proper header format for authentication
+                async with self.session.get(url, params=params, headers=headers) as response:
                     if response.status == 200:
                         return await response.json()
                     elif response.status == 429:  # Rate limit
