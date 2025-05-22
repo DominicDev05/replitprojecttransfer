@@ -49,7 +49,7 @@ class ImprovedDiscoveryBot:
         
         # Discovery settings - adjusted to match more tokens
         self.settings = {
-            "max_age_hours": 168,  # Increase to 7 days for more matches
+            "max_age_hours": 48,  # Changed to 48 hours (2 days) to focus on newer tokens
             "min_market_cap": 10000,  # Lower threshold to catch more tokens
             "max_market_cap": 25000000,  # Higher ceiling
             "min_volume_5m": 500,  # Lower volume requirement
