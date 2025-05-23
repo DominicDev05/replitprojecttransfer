@@ -323,15 +323,19 @@ class SocialVerifier:
         
         avg_sentiment = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 50
         
-        # More balanced volume scoring
-        if tweet_count >= 30:
+        # Dynamic volume scoring that rewards higher tweet counts
+        if tweet_count >= 100:
             volume_score = 100
-        elif tweet_count >= 15:
-            volume_score = 80 + (tweet_count - 15) * 1.33  # 80-100
+        elif tweet_count >= 50:
+            volume_score = 85 + (tweet_count - 50) * 0.3   # 85-100
+        elif tweet_count >= 25:
+            volume_score = 70 + (tweet_count - 25) * 0.6   # 70-85
+        elif tweet_count >= 10:
+            volume_score = 50 + (tweet_count - 10) * 1.33  # 50-70
         elif tweet_count >= 5:
-            volume_score = 50 + (tweet_count - 5) * 3      # 50-80
+            volume_score = 30 + (tweet_count - 5) * 4      # 30-50
         else:
-            volume_score = tweet_count * 10                # 0-50
+            volume_score = tweet_count * 6                 # 0-30
         
         volume_score = min(100, volume_score)
         
