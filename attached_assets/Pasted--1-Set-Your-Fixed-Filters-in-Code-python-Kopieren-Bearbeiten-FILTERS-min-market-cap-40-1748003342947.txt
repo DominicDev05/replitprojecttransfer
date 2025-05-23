@@ -1,0 +1,106 @@
+🔁 1. Set Your Fixed Filters in Code
+python
+Kopieren
+Bearbeiten
+FILTERS = {
+    "min_market_cap": 40000,
+    "max_market_cap": 10000000,
+    "min_volume_5min": 2000,
+    "max_age_hours": 48
+}
+📦 2. Discovery Loop (Scheduled Task)
+python
+Kopieren
+Bearbeiten
+import time
+
+def run_discovery_loop():
+    while True:
+        print("🔍 Starting token discovery...")
+        try:
+            tokens = search_tokens(FILTERS)
+            if tokens:
+                print(f"✅ Found {len(tokens)} matching tokens.")
+                process_tokens(tokens)  # send to pipeline
+            else:
+                print("❌ No matching tokens found.")
+        except Exception as e:
+            print(f"⚠️ Discovery failed: {e}")
+
+        time.sleep(30)  # wait 30s before next round
+🧠 3. Full Discovery + GraphQL System
+Reusing from before:
+
+python
+Kopieren
+Bearbeiten
+from datetime import datetime, timedelta
+import requests
+
+def get_created_at_gte(hours):
+    return (datetime.utcnow() - timedelta(hours=hours)).isoformat() + "Z"
+
+def build_graphql_query(filters):
+    created_at = get_created_at_gte(filters["max_age_hours"])
+    return f"""
+    {{
+      pairs(
+        where: {{
+          baseToken: {{ blockchain: "solana" }}
+          marketCapUsd_gte: {filters["min_market_cap"]}
+          marketCapUsd_lte: {filters["max_market_cap"]}
+          volume: {{ h5_gte: {filters["min_volume_5min"]} }}
+          createdAt_gte: "{created_at}"
+        }}
+        order: {{ createdAt: DESC }}
+        first: 100
+      ) {{
+        baseToken {{ name symbol address }}
+        marketCapUsd
+        liquidity {{ usd }}
+        volume {{ h5 }}
+        createdAt
+      }}
+    }}
+    """
+
+def fetch_tokens_from_graphql(query):
+    headers = {
+        "Content-Type": "application/json",
+        "Referer": "https://dexscreener.com/",
+        "Origin": "https://dexscreener.com",
+        "User-Agent": "Mozilla/5.0"
+    }
+    url = "https://api.dexscreener.com/graphql"
+    res = requests.post(url, json={"query": query}, headers=headers)
+    if res.status_code != 200:
+        raise Exception(f"GraphQL error {res.status_code} - {res.text}")
+    return res.json()["data"]["pairs"]
+
+def normalize_token_data(raw_tokens):
+    return [
+        {
+            "name": t["baseToken"]["name"],
+            "symbol": t["baseToken"]["symbol"],
+            "address": t["baseToken"]["address"],
+            "market_cap": float(t["marketCapUsd"]),
+            "liquidity": float(t["liquidity"]["usd"]),
+            "volume_5min": float(t["volume"]["h5"]),
+            "created_at": t["createdAt"]
+        }
+        for t in raw_tokens
+    ]
+
+def search_tokens(filters):
+    query = build_graphql_query(filters)
+    raw = fetch_tokens_from_graphql(query)
+    return normalize_token_data(raw)
+🔁 4. Hook Into Your Pipeline
+python
+Kopieren
+Bearbeiten
+def process_tokens(tokens):
+    secure = run_security_check(tokens)
+    social = run_social_check(secure)
+    final = decision_filter(social)
+    send_telegram_signals(final)
