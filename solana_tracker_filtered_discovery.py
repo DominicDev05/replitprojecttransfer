@@ -82,26 +82,19 @@ class SolanaTrackerFilteredDiscovery:
                 logger.error(f"Solana Tracker API error {response.status_code}: {response.text}")
                 return []
             
-            # Parse response
+            # Parse response according to Solana Tracker API format
             response_data = response.json()
             
-            # Debug: Log the structure of the first few items to understand format
-            if response_data and len(response_data) > 0:
-                logger.info(f"Sample token structure: {list(response_data[0].keys()) if isinstance(response_data[0], dict) else 'Not a dict'}")
+            # Check if response was successful
+            if response_data.get("status") != "success":
+                logger.error(f"Solana Tracker API returned error: {response_data}")
+                return []
             
-            # Handle different response formats
-            tokens = response_data
-            if isinstance(response_data, dict):
-                if "data" in response_data:
-                    tokens = response_data["data"]
-                elif "tokens" in response_data:
-                    tokens = response_data["tokens"]
-                elif "results" in response_data:
-                    tokens = response_data["results"]
+            # Extract tokens from the 'data' field
+            tokens = response_data.get("data", [])
             
-            # Ensure it's a list
             if not isinstance(tokens, list):
-                logger.warning(f"Unexpected response format: {type(tokens)}")
+                logger.warning(f"Unexpected response format: expected list, got {type(tokens)}")
                 return []
             
             logger.info(f"Successfully fetched {len(tokens)} pre-filtered tokens from Solana Tracker")
@@ -129,9 +122,9 @@ class SolanaTrackerFilteredDiscovery:
                 normalized = {
                     "name": token.get("name", "Unknown"),
                     "symbol": token.get("symbol", "Unknown"),
-                    "address": token.get("tokenAddress", token.get("address", "")),
-                    "market_cap": float(token.get("marketCap", 0)),
-                    "liquidity": float(token.get("liquidity", 0)),
+                    "address": token.get("mint", ""),  # Solana Tracker uses 'mint' for token address
+                    "market_cap": float(token.get("marketCapUsd", 0)),
+                    "liquidity": float(token.get("liquidityUsd", 0)),
                     "price": float(token.get("price", 0)),
                     "created_at": token.get("createdAt", 0),
                     "source": "SolanaTracker_Filtered"

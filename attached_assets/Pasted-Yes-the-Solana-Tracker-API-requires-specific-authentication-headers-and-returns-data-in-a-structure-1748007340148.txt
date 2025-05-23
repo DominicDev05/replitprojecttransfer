@@ -1,0 +1,114 @@
+Yes, the Solana Tracker API requires specific authentication headers and returns data in a structured format that may differ from initial expectations. Here's how to ensure proper authentication and handle the response correctly:
+
+🔐 Authentication Requirements
+To authenticate with the Solana Tracker API, include your API key in the request headers.
+
+Header:
+
+http
+Copy
+Edit
+X-API-KEY: YOUR_API_KEY
+Replace YOUR_API_KEY with your actual API key obtained from Solana Tracker.
+
+📥 Response Structure
+The /search endpoint returns a JSON object with a data field containing an array of token objects. Each token object includes details such as:
+
+mint: Token address
+
+name: Token name
+
+symbol: Token symbol
+
+marketCapUsd: Market capitalization in USD
+
+liquidityUsd: Liquidity in USD
+
+createdAt: Creation timestamp (Unix time in milliseconds)
+docs.solanatracker.io
++2
+GitHub
++2
+docs.solanatracker.io
++2
+GitHub
+
+Example Response:
+
+json
+Copy
+Edit
+{
+  "status": "success",
+  "data": [
+    {
+      "mint": "TokenAddress1",
+      "name": "Token Name 1",
+      "symbol": "TN1",
+      "marketCapUsd": 50000,
+      "liquidityUsd": 2500,
+      "createdAt": 1672531200000
+    },
+    {
+      "mint": "TokenAddress2",
+      "name": "Token Name 2",
+      "symbol": "TN2",
+      "marketCapUsd": 75000,
+      "liquidityUsd": 3000,
+      "createdAt": 1672617600000
+    }
+    // ... more tokens
+  ]
+}
+🛠️ Handling the Response
+To process the response:
+
+Parse the JSON response.
+
+Access the data array.
+
+Iterate over each token object to extract the desired information.
+docs.solanatracker.io
++4
+docs.solanatracker.io
++4
+docs.solanatracker.io
++4
+
+Example in Python:
+
+python
+Copy
+Edit
+import requests
+import time
+
+API_KEY = "YOUR_API_KEY"
+timestamp_48h_ago = int((time.time() - 48 * 3600) * 1000)
+
+url = "https://data.solanatracker.io/search"
+params = {
+    "minMarketCap": 40000,
+    "maxMarketCap": 10000000,
+    "minLiquidity": 2000,
+    "minCreatedAt": timestamp_48h_ago
+}
+headers = {
+    "X-API-KEY": API_KEY
+}
+
+response = requests.get(url, params=params, headers=headers)
+data = response.json()
+
+if data.get("status") == "success":
+    tokens = data.get("data", [])
+    for token in tokens:
+        print(f"Token: {token['name']} ({token['symbol']})")
+        print(f"  Address: {token['mint']}")
+        print(f"  Market Cap: ${token['marketCapUsd']}")
+        print(f"  Liquidity: ${token['liquidityUsd']}")
+        print(f"  Created At: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(token['createdAt'] / 1000))}")
+        print()
+else:
+    print("Failed to retrieve data:", data)
+By ensuring the correct authentication headers are included and properly parsing the structured response, you can effectively utilize the Solana Tracker API for your token discovery needs.
