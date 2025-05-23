@@ -238,8 +238,12 @@ async def discover_tokens():
                 # Process each token through your existing pipeline
                 for token_data in filtered_tokens:
                     token_address = token_data.get("address")
+                    token_name = token_data.get("name", "")
+                    token_symbol = token_data.get("symbol", "")
                     
-                    if not token_address:
+                    # Skip tokens with invalid data
+                    if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
+                        logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
                         continue
                     
                     # Check if we already have this token
@@ -273,8 +277,12 @@ async def discover_tokens():
                             token_data["social_summary"] = social_verifier.get_social_summary(social_details)
                             
                             # Stage 4: Decision & Signal Generation
-                            logger.info(f"🎯 Making final decision for {token_data['name']}")
-                            should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
+                            logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
+                            try:
+                                should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
+                            except Exception as e:
+                                logger.error(f"Error in decision generation: {e}")
+                                continue
                             
                             if should_signal:
                                 # Generate Telegram signal
@@ -299,14 +307,14 @@ async def discover_tokens():
                                     "timestamp": time.time()
                                 })
                             else:
-                                logger.info(f"📊 Token {token_data['name']} did not meet signal criteria")
+                                logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria")
                         else:
-                            logger.info(f"❌ Token {token_data['name']} failed social verification")
+                            logger.info(f"❌ Token {token_data.get('name', 'Unknown')} failed social verification")
                         
                         # Store the token (regardless of social/signal outcome for tracking)
                         discovered_tokens[token_address] = token_data
                         system_status["tokens_discovered"] += 1
-                        logger.info(f"✅ Processed token: {token_data['name']} ({token_address})")
+                        logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
                     else:
                         logger.info(f"❌ Rejected unsafe token: {token_address}")
                     

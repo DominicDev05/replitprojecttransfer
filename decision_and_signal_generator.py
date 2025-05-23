@@ -58,9 +58,15 @@ class DecisionAndSignalGenerator:
             token_name = token_data.get("name", "Unknown")
             logger.info(f"🎯 Making decision for {token_name}")
             
-            # Extract verification results
+            # Safely extract verification results
             security_data = token_data.get("security", {})
             social_data = token_data.get("social", {})
+            
+            # Ensure we have valid data structures
+            if not isinstance(security_data, dict):
+                security_data = {}
+            if not isinstance(social_data, dict):
+                social_data = {}
             
             # Calculate decision score
             decision_score = self._calculate_decision_score(token_data, security_data, social_data)
@@ -79,12 +85,13 @@ class DecisionAndSignalGenerator:
                 "reasoning": self._generate_reasoning(decision_score, token_data)
             }
             
-            logger.info(f"Decision for {token_name}: {'✅ SIGNAL' if should_signal else '❌ NO SIGNAL'} ({signal_type})")
+            logger.info(f"Decision for {token_name}: {'✅ SIGNAL' if should_signal else '❌ NO SIGNAL'} ({signal_type}, Score: {decision_score:.1f})")
             
             return should_signal, signal_type, decision_details
             
         except Exception as e:
             logger.error(f"Error making decision for {token_data.get('name', 'Unknown')}: {e}")
+            logger.error(f"Token data structure: {type(token_data)}")
             return False, "NONE", {"error": str(e)}
     
     def _calculate_decision_score(self, token_data: Dict[str, Any], 
