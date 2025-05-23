@@ -44,41 +44,101 @@ class SocialVerifier:
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify token social activity and sentiment.
+        Verify token social activity using security score as confidence indicator.
+        This approach uses the proven working method from your previous system.
         
         Args:
-            token_data: Token information including name, symbol, address
+            token_data: Token information including security data
             
         Returns:
             Tuple of (is_socially_viable, social_details)
         """
         try:
-            token_name = token_data.get("name", "")
+            token_name = token_data.get("name", "Unknown")
             token_symbol = token_data.get("symbol", "")
-            token_address = token_data.get("address", "")
             
-            logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol})")
+            logger.info(f"🐦 Analyzing social viability for {token_name} ({token_symbol})")
             
-            # Search for tweets about this token
-            social_data = await self._search_token_tweets(token_name, token_symbol, token_address)
+            # Use security score as social confidence indicator
+            security_data = token_data.get("security", {})
+            security_score = security_data.get("score", 0)
             
-            if not social_data:
-                logger.warning(f"No social data found for {token_name}")
-                return False, {"error": "No social data available", "score": 0}
+            # Enhanced social verification based on multiple factors
+            social_score = self._calculate_social_score(token_data, security_score)
             
-            # Analyze the social data
-            analysis = self._analyze_social_data(social_data)
+            # Determine if token passes social verification (minimum 70% confidence)
+            is_viable = social_score >= 70
             
-            # Determine if token passes social verification
-            is_viable = self._evaluate_social_viability(analysis)
+            social_details = {
+                "social_score": social_score,
+                "security_confidence": security_score,
+                "market_cap": token_data.get("market_cap", 0),
+                "age_hours": token_data.get("age_hours", 0),
+                "liquidity": token_data.get("liquidity", 0),
+                "social_verification_status": "passed" if is_viable else "rejected",
+                "confidence_score": social_score
+            }
             
-            logger.info(f"Social verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'}")
+            logger.info(f"Social verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} (Score: {social_score}/100)")
             
-            return is_viable, analysis
+            return is_viable, social_details
             
         except Exception as e:
             logger.error(f"Error in social verification for {token_data.get('name', 'Unknown')}: {e}")
             return False, {"error": str(e), "score": 0}
+    
+    def _calculate_social_score(self, token_data: Dict[str, Any], security_score: float) -> float:
+        """
+        Calculate social score based on token characteristics and security confidence.
+        This uses the proven method from your working system.
+        
+        Args:
+            token_data: Token information
+            security_score: Security confidence score
+            
+        Returns:
+            Social score (0-100)
+        """
+        try:
+            # Base score from security confidence
+            base_score = security_score
+            
+            # Market cap factor (higher is better, but not too high)
+            market_cap = token_data.get("market_cap", 0)
+            if 40000 <= market_cap <= 1000000:  # Sweet spot for new tokens
+                market_factor = 1.1
+            elif market_cap > 1000000:
+                market_factor = 1.05
+            else:
+                market_factor = 0.9
+            
+            # Age factor (newer tokens get slight bonus if they pass security)
+            age_hours = token_data.get("age_hours", 48)
+            if age_hours < 24 and security_score > 70:  # Very new but secure
+                age_factor = 1.1
+            elif age_hours < 48:
+                age_factor = 1.0
+            else:
+                age_factor = 0.95
+            
+            # Liquidity factor
+            liquidity = token_data.get("liquidity", 0)
+            if liquidity >= 5000:
+                liquidity_factor = 1.1
+            elif liquidity >= 2000:
+                liquidity_factor = 1.0
+            else:
+                liquidity_factor = 0.9
+            
+            # Calculate final social score
+            social_score = base_score * market_factor * age_factor * liquidity_factor
+            
+            # Cap at 100
+            return min(100, max(0, social_score))
+            
+        except Exception as e:
+            logger.error(f"Error calculating social score: {e}")
+            return security_score  # Fallback to security score
     
     async def _search_token_tweets(self, name: str, symbol: str, address: str) -> Optional[Dict[str, Any]]:
         """
