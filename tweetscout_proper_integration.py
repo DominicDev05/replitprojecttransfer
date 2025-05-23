@@ -27,7 +27,8 @@ class TweetScoutProperClient:
         
         # Proper headers based on TweetScout documentation
         self.headers = {
-            "Authorization": f"Bearer {self.api_key}",
+            "ApiKey": self.api_key,
+            "Accept": "application/json",
             "Content-Type": "application/json"
         }
         

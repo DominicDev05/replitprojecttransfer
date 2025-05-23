@@ -1,0 +1,160 @@
+/list-tweets Get tweets from a Twitter list
+get
+https://api.tweetscout.io/v2/list-tweets
+Retrieve tweets from a specified Twitter list by providing the list ID as a query parameter. You can also use the cursor for pagination to fetch additional tweets. The response includes tweet details, such as text, retweet count, favorite count, creation date, and user information. The next_cursor is included for paginating through further results.
+
+Request
+Query Parameters
+list_id
+string
+required
+list_id required, cursor optional
+
+cursor
+string
+list id required, cursor optional
+
+Responses
+200
+400
+403
+404
+500
+OK
+
+Body
+
+application/json
+
+application/json
+responses
+/
+200
+next_cursor
+string
+tweets
+array[object]
+bookmark_count
+integer
+conversation_id_str
+string
+created_at
+string
+entities
+array[object]
+favorite_count
+integer
+full_text
+string
+id_str
+string
+in_reply_to_status_id_str
+string
+is_quote_status
+boolean
+quote_count
+integer
+quoted_status
+object
+reply_count
+integer
+retweet_count
+integer
+retweeted_status
+object
+user
+object
+view_count
+integer
+ApiKey
+:
+123
+list_id*
+:
+string
+cursor
+:
+string
+Send API Request
+curl --request GET \
+  --url https://api.tweetscout.io/v2/list-tweets \
+  --header 'Accept: application/json' \
+  --header 'ApiKey: 123'
+{
+  "next_cursor": "string",
+  "tweets": [
+    {
+      "bookmark_count": 0,
+      "conversation_id_str": "string",
+      "created_at": "string",
+      "entities": [
+        {
+          "link": "string",
+          "preview": "string",
+          "type": "string"
+        }
+      ],
+      "favorite_count": 0,
+      "full_text": "string",
+      "id_str": "string",
+      "in_reply_to_status_id_str": "string",
+      "is_quote_status": true,
+      "quote_count": 0,
+      "quoted_status": {
+        "created_at": "string",
+        "favorite_count": 0,
+        "full_text": "string",
+        "id_str": "string",
+        "quote_count": 0,
+        "retweet_count": 0,
+        "user": {
+          "avatar": "string",
+          "can_dm": true,
+          "created_at": "string",
+          "description": "string",
+          "followers_count": 0,
+          "friends_count": 0,
+          "id_str": "string",
+          "name": "string",
+          "screen_name": "string",
+          "statuses_count": 0
+        }
+      },
+      "reply_count": 0,
+      "retweet_count": 0,
+      "retweeted_status": {
+        "created_at": "string",
+        "favorite_count": 0,
+        "full_text": "string",
+        "id_str": "string",
+        "quote_count": 0,
+        "retweet_count": 0,
+        "user": {
+          "avatar": "string",
+          "can_dm": true,
+          "created_at": "string",
+          "description": "string",
+          "followers_count": 0,
+          "friends_count": 0,
+          "id_str": "string",
+          "name": "string",
+          "screen_name": "string",
+          "statuses_count": 0
+        }
+      },
+      "user": {
+        "avatar": "string",
+        "can_dm": true,
+        "created_at": "string",
+        "description": "string",
+        "followers_count": 0,
+        "friends_count": 0,
+        "id_str": "string",
+        "name": "string",
+        "screen_name": "string",
+        "statuses_count": 0
+      },
+      "view_count": 0
+    }
+  ]
+}

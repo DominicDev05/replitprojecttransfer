@@ -25,10 +25,11 @@ class SocialVerifier:
     
     def __init__(self):
         """Initialize the social verifier"""
-        self.api_key = os.getenv("TWEETSCOUT_API_KEY")
+        self.api_key = "4d96907e-5221-474a-ad3a-4fd8053e1c0e"
         self.base_url = "https://api.tweetscout.io/v2"
         self.headers = {
-            "Authorization": f"Bearer {self.api_key}",
+            "ApiKey": self.api_key,
+            "Accept": "application/json",
             "Content-Type": "application/json"
         }
         
