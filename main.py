@@ -238,25 +238,24 @@ async def discover_tokens():
                 # Process each token through your existing pipeline
                 tokens_processed = 0
                 for token_data in filtered_tokens:
-                    try:
-                        token_address = token_data.get("address")
-                        token_name = token_data.get("name", "")
-                        token_symbol = token_data.get("symbol", "")
-                        
-                        # Skip tokens with invalid data
-                        if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
-                            logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
-                            continue
-                        
-                        tokens_processed += 1
-                        if tokens_processed > 20:  # Limit processing to prevent overload
-                            logger.info(f"Processed 20 tokens this cycle, continuing in next cycle...")
-                            break
-                        
-                        # Check if we already have this token
-                        if token_address in discovered_tokens:
-                            logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
-                            continue
+                    token_address = token_data.get("address")
+                    token_name = token_data.get("name", "")
+                    token_symbol = token_data.get("symbol", "")
+                    
+                    # Skip tokens with invalid data
+                    if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
+                        logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
+                        continue
+                    
+                    tokens_processed += 1
+                    if tokens_processed > 20:  # Limit processing to prevent overload
+                        logger.info(f"Processed 20 tokens this cycle, continuing in next cycle...")
+                        break
+                    
+                    # Check if we already have this token
+                    if token_address in discovered_tokens:
+                        logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
+                        continue
                         
                         # Verify token safety using your existing security pipeline
                         is_safe, security_details = await security_verifier.verify_token_safety(
@@ -326,10 +325,6 @@ async def discover_tokens():
                         logger.info(f"❌ Rejected unsafe token: {token_address}")
                     
                     system_status["security_checks"] += 1
-                    
-                    except Exception as token_error:
-                        logger.error(f"Error processing token {token_data.get('name', 'Unknown')}: {token_error}")
-                        continue  # Skip this token and process the next one
                 
                 logger.info(f"Completed processing cycle - processed {tokens_processed} tokens")
             else:
