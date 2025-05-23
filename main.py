@@ -257,14 +257,14 @@ async def discover_tokens():
                         logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
                         continue
                     
-                    # Stage 2: Security Verification using Solana Tracker RugCheck
+                    # Stage 2: Security Verification using Solana Tracker Risk API
                     logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
-                    from solana_tracker_rugcheck import SolanaTrackerRugCheck
-                    rugcheck = SolanaTrackerRugCheck()
+                    from solana_tracker_risk_api import SolanaTrackerRiskAPI
+                    risk_api = SolanaTrackerRiskAPI()
                     try:
-                        is_safe, details = await rugcheck.verify_token_safety(token_address)
+                        is_safe, details = await risk_api.verify_token_safety(token_address)
                     finally:
-                        await rugcheck.close()
+                        await risk_api.close()
                     
                     if is_safe:
                         # Token passed security verification
