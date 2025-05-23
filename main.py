@@ -236,31 +236,38 @@ async def discover_tokens():
                 logger.info(f"✅ Found {len(filtered_tokens)} pre-filtered tokens from Solana Tracker")
                 
                 # Process each token through your existing pipeline
+                tokens_processed = 0
                 for token_data in filtered_tokens:
-                    token_address = token_data.get("address")
-                    token_name = token_data.get("name", "")
-                    token_symbol = token_data.get("symbol", "")
-                    
-                    # Skip tokens with invalid data
-                    if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
-                        logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
-                        continue
-                    
-                    # Check if we already have this token
-                    if token_address in discovered_tokens:
-                        logger.info(f"Token already discovered: {token_data['name']} ({token_address})")
-                        continue
-                    
-                    # Verify token safety using your existing security pipeline
-                    is_safe, security_details = await security_verifier.verify_token_safety(
-                        token_address,
-                        max_risk_score=config["max_risk_score"],
-                        require_verification=config["require_verified"]
-                    )
-                    
-                    # Only process safe tokens
-                    if is_safe:
-                        token_data["security"] = security_details
+                    try:
+                        token_address = token_data.get("address")
+                        token_name = token_data.get("name", "")
+                        token_symbol = token_data.get("symbol", "")
+                        
+                        # Skip tokens with invalid data
+                        if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
+                            logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
+                            continue
+                        
+                        tokens_processed += 1
+                        if tokens_processed > 20:  # Limit processing to prevent overload
+                            logger.info(f"Processed 20 tokens this cycle, continuing in next cycle...")
+                            break
+                        
+                        # Check if we already have this token
+                        if token_address in discovered_tokens:
+                            logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
+                            continue
+                        
+                        # Verify token safety using your existing security pipeline
+                        is_safe, security_details = await security_verifier.verify_token_safety(
+                            token_address,
+                            max_risk_score=config["max_risk_score"],
+                            require_verification=config["require_verified"]
+                        )
+                        
+                        # Only process safe tokens
+                        if is_safe:
+                            token_data["security"] = security_details
                         token_data["safety_summary"] = security_verifier.get_safety_summary(
                             token_address, security_details
                         )
@@ -319,6 +326,12 @@ async def discover_tokens():
                         logger.info(f"❌ Rejected unsafe token: {token_address}")
                     
                     system_status["security_checks"] += 1
+                    
+                    except Exception as token_error:
+                        logger.error(f"Error processing token {token_data.get('name', 'Unknown')}: {token_error}")
+                        continue  # Skip this token and process the next one
+                
+                logger.info(f"Completed processing cycle - processed {tokens_processed} tokens")
             else:
                 logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
             
@@ -335,7 +348,8 @@ async def discover_tokens():
         
         except Exception as e:
             logger.error(f"⚠️ Error in Solana Tracker discovery: {e}")
-            await asyncio.sleep(30)  # Wait shorter time on error
+            logger.info("Continuing with next discovery cycle...")
+            await asyncio.sleep(10)  # Shorter wait, continue processing
 
 async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     """
