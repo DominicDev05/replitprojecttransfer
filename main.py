@@ -291,6 +291,7 @@ async def discover_tokens():
                     
                     if is_safe:
                         # Token passed security verification
+                        logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {details['risk_score']}/10)")
                         token_data["security"] = details
                         token_data["is_safe"] = True
                         token_data["discovery_method"] = "SolanaTracker_Filtered"
