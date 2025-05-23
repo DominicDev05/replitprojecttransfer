@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""
+Solana Tracker Filtered Token Discovery System
+
+A focused discovery system using Solana Tracker API with server-side filtering.
+Only returns tokens that already meet all specified criteria.
+"""
+
+import time
+import json
+import asyncio
+import logging
+import requests
+from datetime import datetime, timedelta
+from typing import Dict, List, Any, Optional
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger("solana_tracker_discovery")
+
+class SolanaTrackerFilteredDiscovery:
+    """
+    Solana Tracker-based discovery system with server-side filtering.
+    Only fetches tokens that already meet all criteria - no local filtering needed.
+    """
+    
+    def __init__(self, api_key: str):
+        """Initialize the Solana Tracker discovery system"""
+        self.api_key = api_key
+        self.base_url = "https://data.solanatracker.io"
+        self.headers = {
+            "x-api-key": self.api_key,
+            "Accept": "application/json"
+        }
+        
+        # Filter criteria - applied at API level (server-side)
+        self.filters = {
+            "min_market_cap": 40000,
+            "max_market_cap": 10000000,
+            "min_liquidity": 2000,  # Approximates 5-minute volume
+            "max_age_hours": 48
+        }
+        
+        logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
+    
+    def get_timestamp_48h_ago(self) -> int:
+        """Get timestamp in milliseconds for 48 hours ago"""
+        return int((time.time() - 48 * 3600) * 1000)
+    
+    def search_filtered_tokens(self) -> List[Dict[str, Any]]:
+        """
+        Search for tokens using Solana Tracker API with server-side filtering.
+        
+        Returns:
+            List of tokens that meet ALL criteria (pre-filtered by API)
+        """
+        try:
+            logger.info("🔍 Searching for pre-filtered tokens via Solana Tracker API...")
+            
+            # Build API request with all filters applied server-side
+            url = f"{self.base_url}/search"
+            
+            # Calculate timestamp for 48 hours ago
+            timestamp_48h_ago = self.get_timestamp_48h_ago()
+            
+            params = {
+                "minMarketCap": self.filters["min_market_cap"],
+                "maxMarketCap": self.filters["max_market_cap"],
+                "minLiquidity": self.filters["min_liquidity"],
+                "minCreatedAt": timestamp_48h_ago
+            }
+            
+            logger.info(f"API params: {params}")
+            
+            response = requests.get(url, headers=self.headers, params=params, timeout=30)
+            
+            if response.status_code != 200:
+                logger.error(f"Solana Tracker API error {response.status_code}: {response.text}")
+                return []
+            
+            # Parse response
+            tokens = response.json()
+            
+            # Handle different response formats
+            if isinstance(tokens, dict):
+                if "data" in tokens:
+                    tokens = tokens["data"]
+                elif "tokens" in tokens:
+                    tokens = tokens["tokens"]
+                elif "results" in tokens:
+                    tokens = tokens["results"]
+            
+            # Ensure it's a list
+            if not isinstance(tokens, list):
+                logger.warning(f"Unexpected response format: {type(tokens)}")
+                return []
+            
+            logger.info(f"Successfully fetched {len(tokens)} pre-filtered tokens from Solana Tracker")
+            return tokens
+            
+        except Exception as e:
+            logger.error(f"Error fetching tokens from Solana Tracker API: {e}")
+            return []
+    
+    def normalize_token_data(self, raw_tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Convert Solana Tracker API response to normalized format.
+        
+        Args:
+            raw_tokens: Raw token data from Solana Tracker API
+            
+        Returns:
+            List of normalized token data
+        """
+        normalized_tokens = []
+        
+        for token in raw_tokens:
+            try:
+                # Extract token information from Solana Tracker format
+                normalized = {
+                    "name": token.get("name", "Unknown"),
+                    "symbol": token.get("symbol", "Unknown"),
+                    "address": token.get("tokenAddress", token.get("address", "")),
+                    "market_cap": float(token.get("marketCap", 0)),
+                    "liquidity": float(token.get("liquidity", 0)),
+                    "price": float(token.get("price", 0)),
+                    "created_at": token.get("createdAt", 0),
+                    "source": "SolanaTracker_Filtered"
+                }
+                
+                # Calculate age in hours if timestamp available
+                if normalized["created_at"]:
+                    try:
+                        created_time = datetime.fromtimestamp(normalized["created_at"] / 1000)
+                        age_hours = (datetime.utcnow() - created_time).total_seconds() / 3600
+                        normalized["age_hours"] = age_hours
+                    except:
+                        normalized["age_hours"] = 0
+                else:
+                    normalized["age_hours"] = 0
+                
+                # Add volume estimation (liquidity as proxy)
+                normalized["volume_5min"] = normalized["liquidity"]  # Approximate
+                
+                # Only add tokens with valid data
+                if normalized["address"] and normalized["market_cap"] > 0:
+                    normalized_tokens.append(normalized)
+                
+            except Exception as e:
+                logger.warning(f"Error normalizing token data: {e}")
+                continue
+        
+        logger.info(f"Normalized {len(normalized_tokens)} tokens with valid data")
+        return normalized_tokens
+    
+    def discover_tokens(self) -> List[Dict[str, Any]]:
+        """
+        Main discovery method - returns only tokens meeting ALL criteria.
+        No local filtering needed - all filtering done server-side.
+        
+        Returns:
+            List of tokens that passed all filters at API level
+        """
+        logger.info("🎯 Starting Solana Tracker filtered token discovery...")
+        
+        # Get pre-filtered tokens from Solana Tracker
+        raw_tokens = self.search_filtered_tokens()
+        
+        if not raw_tokens:
+            logger.warning("No tokens returned from Solana Tracker API")
+            return []
+        
+        # Normalize the data
+        normalized_tokens = self.normalize_token_data(raw_tokens)
+        
+        # Log results
+        if normalized_tokens:
+            logger.info(f"✅ Found {len(normalized_tokens)} tokens meeting ALL criteria!")
+            
+            # Show top results
+            for i, token in enumerate(normalized_tokens[:3]):
+                logger.info(f"Token {i+1}: {token['name']} ({token['symbol']}) - "
+                          f"Age: {token['age_hours']:.1f}h, "
+                          f"Market Cap: ${token['market_cap']:,.0f}, "
+                          f"Liquidity: ${token['liquidity']:,.0f}")
+        else:
+            logger.warning("❌ No valid tokens found meeting criteria")
+        
+        return normalized_tokens
+    
+    def run_discovery_loop(self, interval_seconds: int = 60):
+        """
+        Run continuous discovery loop every 60 seconds.
+        
+        Args:
+            interval_seconds: Seconds between discovery cycles
+        """
+        logger.info(f"🔁 Starting Solana Tracker discovery loop (every {interval_seconds}s)")
+        
+        cycle_count = 0
+        while True:
+            try:
+                cycle_count += 1
+                logger.info(f"🔍 Discovery cycle #{cycle_count} starting...")
+                
+                tokens = self.discover_tokens()
+                
+                if tokens:
+                    logger.info(f"✅ Cycle #{cycle_count} complete: {len(tokens)} tokens found")
+                    # Feed into your pipeline
+                    self.process_tokens(tokens)
+                else:
+                    logger.info(f"❌ Cycle #{cycle_count} complete: no matching tokens")
+                
+            except Exception as e:
+                logger.error(f"⚠️ Discovery cycle #{cycle_count} failed: {e}")
+            
+            logger.info(f"⏱️ Waiting {interval_seconds}s before next cycle...")
+            time.sleep(interval_seconds)
+    
+    def process_tokens(self, tokens: List[Dict[str, Any]]):
+        """
+        Process discovered tokens through the pipeline.
+        
+        Args:
+            tokens: List of discovered tokens
+        """
+        logger.info(f"🔄 Processing {len(tokens)} tokens through pipeline...")
+        
+        # TODO: Connect to your existing pipeline stages:
+        # 1. Security Check (AlphaMemeAnalyzer, GoPlus)
+        # 2. Social Check (TweetScout) 
+        # 3. Decision Filter
+        # 4. Signal Generation (Telegram)
+        
+        # For now, save the discovered tokens
+        self.save_discovered_tokens(tokens)
+    
+    def save_discovered_tokens(self, tokens: List[Dict[str, Any]]):
+        """Save discovered tokens to file."""
+        try:
+            filename = f"data/solana_tracker_filtered_tokens_{int(time.time())}.json"
+            with open(filename, 'w') as f:
+                json.dump(tokens, f, indent=2)
+            logger.info(f"💾 Saved {len(tokens)} tokens to {filename}")
+        except Exception as e:
+            logger.error(f"Error saving tokens: {e}")
+
+
+# Test function
+async def test_solana_tracker_discovery():
+    """Test the Solana Tracker filtered discovery system"""
+    # We'll need your Solana Tracker API key here
+    api_key = "YOUR_SOLANA_TRACKER_API_KEY"  # You'll need to provide this
+    
+    discovery = SolanaTrackerFilteredDiscovery(api_key)
+    
+    logger.info("Testing Solana Tracker filtered token discovery...")
+    tokens = discovery.discover_tokens()
+    
+    if tokens:
+        logger.info(f"✅ Test successful: Found {len(tokens)} pre-filtered tokens")
+        
+        # Show detailed results for first few tokens
+        for i, token in enumerate(tokens[:5]):
+            logger.info(f"\nToken {i+1}: {token['name']} ({token['symbol']})")
+            logger.info(f"  Address: {token['address']}")
+            logger.info(f"  Age: {token['age_hours']:.1f} hours")
+            logger.info(f"  Market Cap: ${token['market_cap']:,.0f}")
+            logger.info(f"  Liquidity: ${token['liquidity']:,.0f}")
+            logger.info(f"  Price: ${token['price']:.8f}")
+    else:
+        logger.warning("❌ Test failed: No tokens found")
+    
+    return len(tokens) > 0
+
+
+if __name__ == "__main__":
+    # Run test
+    asyncio.run(test_solana_tracker_discovery())
