@@ -347,7 +347,7 @@ async def discover_tokens():
                                     logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria")
                             
                             # Store the token (regardless of social/signal outcome for tracking)
-                            discovered_tokens[token_address] = token_data
+                            discovered_tokens.append(token_data)
                             system_status["tokens_discovered"] += 1
                             logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
                         else:
