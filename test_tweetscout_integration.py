@@ -15,7 +15,7 @@ async def test_tweetscout_integration():
     print("\n1. Testing direct TweetScout API call...")
     
     headers = {
-        "X-API-KEY": "4d96907e-5221-474a-ad3a-4fd8053e1c0e",
+        "Authorization": "Bearer 4d96907e-5221-474a-ad3a-4fd8053e1c0e",
         "Accept": "application/json",
         "Content-Type": "application/json"
     }
