@@ -366,8 +366,9 @@ async def discover_tokens():
                         system_status["security_checks"] += 1
                     
                     except Exception as e:
+                        import traceback
                         logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
-                        logger.debug(f"Full error details: {type(e).__name__}: {str(e)}")
+                        logger.error(f"Full traceback: {traceback.format_exc()}")
                         logger.info("Continuing to next token...")
                 
                 logger.info(f"Completed processing cycle - processed {tokens_processed} tokens")
