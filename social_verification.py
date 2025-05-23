@@ -201,7 +201,21 @@ class SocialVerifier:
                     
                     if response.status_code == 200:
                         data = response.json()
-                        tweets = data.get("tweets", [])
+                        
+                        # Handle different response formats from TweetScout API
+                        if isinstance(data, list):
+                            # If response is directly a list of tweets
+                            tweets = data
+                        elif isinstance(data, dict):
+                            # If response is a dict containing tweets
+                            tweets = data.get("tweets", data.get("data", []))
+                        else:
+                            tweets = []
+                        
+                        # Ensure tweets is always a list
+                        if not isinstance(tweets, list):
+                            tweets = []
+                            
                         all_tweets.extend(tweets)
                         logger.info(f"TweetScout found {len(tweets)} tweets for query: {query}")
                     else:
