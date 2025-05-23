@@ -1,0 +1,137 @@
+{
+  "security_DkdHUAX3VoHgimimajEDC2B2gG4KznuQeyTFC5812e9s": {
+    "data": {
+      "token_info": {
+        "token": {
+          "name": "mockJUP",
+          "symbol": "mockJUP",
+          "mint": "DkdHUAX3VoHgimimajEDC2B2gG4KznuQeyTFC5812e9s",
+          "uri": "https://pub-cbb33da4f32f410580fc64b0a16759fc.r2.dev/metadata/DkdHUAX3VoHgimimajEDC2B2gG4KznuQeyTFC5812e9s.json",
+          "decimals": 6,
+          "isMutable": true,
+          "image": "https://image.solanatracker.io/proxy?url=https%3A%2F%2Fpub-cbb33da4f32f410580fc64b0a16759fc.r2.dev%2Fimages%2FDkdHUAX3VoHgimimajEDC2B2gG4KznuQeyTFC5812e9s",
+          "description": "",
+          "hasFileMetaData": true,
+          "strictSocials": {},
+          "creation": {
+            "creator": "B5Jfe6oUg7FuDHBdwXQJs1LAgwqKHxLRbzjCu5Sr2qQT",
+            "created_tx": "35nkPUYQ3BEdxCuGuv1GezCrTYq3cYxygh1txbaDmMbdUbrkjoioTvvQfQ79hN6d2hT7fuQcFLqrnouiUBxW6dm6",
+            "created_time": 1747988900
+          }
+        },
+        "pools": [
+          {
+            "poolId": "8jwdf5gS5h94gkYghsvB4XoAQ7kujsFsE9fkmzeFUSHy",
+            "liquidity": {
+              "quote": 540210.4152458877,
+              "usd": 99998275.093144
+            },
+            "price": {
+              "quote": 0.009555286495959596,
+              "usd": 0.009555286495959596
+            },
+            "tokenSupply": 100000000,
+            "lpBurn": 100,
+            "tokenAddress": "DkdHUAX3VoHgimimajEDC2B2gG4KznuQeyTFC5812e9s",
+            "marketCap": {
+              "quote": 955528.6495959596,
+              "usd": 955528.6495959596
+            },
+            "market": "meteora-curve",
+            "meteoraCurve": {
+              "baseLiquidity": {
+                "base": 99998258.451968,
+                "usd": 99998258.451968
+              },
+              "quoteLiquidity": {
+                "quote": 16.641176,
+                "usd": 16.641176
+              },
+              "fee": 1
+            },
+            "quoteToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "decimals": 6,
+            "curve": "8jwdf5gS5h94gkYghsvB4XoAQ7kujsFsE9fkmzeFUSHy",
+            "curvePercentage": 0,
+            "security": {
+              "freezeAuthority": null,
+              "mintAuthority": null
+            },
+            "deployer": "B5Jfe6oUg7FuDHBdwXQJs1LAgwqKHxLRbzjCu5Sr2qQT",
+            "lastUpdated": 1747989095167,
+            "createdAt": 1747988900136,
+            "txns": {
+              "buys": 2,
+              "total": 2,
+              "volume": 16,
+              "sells": 0
+            }
+          }
+        ],
+        "events": {
+          "1m": {
+            "priceChangePercentage": 0
+          },
+          "5m": {
+            "priceChangePercentage": 0
+          },
+          "15m": {
+            "priceChangePercentage": 0
+          },
+          "30m": {
+            "priceChangePercentage": 0
+          },
+          "1h": {
+            "priceChangePercentage": 0
+          },
+          "2h": {
+            "priceChangePercentage": 0
+          },
+          "3h": {
+            "priceChangePercentage": 0
+          },
+          "4h": {
+            "priceChangePercentage": 0
+          },
+          "5h": {
+            "priceChangePercentage": 0
+          },
+          "6h": {
+            "priceChangePercentage": 0
+          },
+          "12h": {
+            "priceChangePercentage": 0.0003155489927643054
+          },
+          "24h": {
+            "priceChangePercentage": 0.0003155489927643054
+          }
+        },
+        "risk": {
+          "rugged": false,
+          "risks": [
+            {
+              "name": "No social media",
+              "description": "This token has no social media links",
+              "level": "warning",
+              "score": 2000
+            },
+            {
+              "name": "Bonding curve not complete",
+              "description": "Bonding curve not complete",
+              "level": "warning",
+              "score": 4000
+            }
+          ],
+          "score": 4
+        },
+        "buys": 0,
+        "sells": 0,
+        "txns": 0,
+        "holders": 2
+      },
+      "holders": [],
+      "analysis_timestamp": 31092.179229624
+    },
+    "timestamp": 31092.179266994
+  }
+}
