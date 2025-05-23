@@ -300,13 +300,23 @@ async def discover_tokens():
                             
                             # Stage 3: Social Verification
                             logger.info(f"🐦 Running social verification for {token_data['name']}")
-                            is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
-                            
-                            if is_socially_viable:
-                                token_data["social"] = social_details
-                                token_data["social_summary"] = social_verifier.get_social_summary(social_details)
+                            try:
+                                is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
                                 
-                                # Stage 4: Decision & Signal Generation
+                                if is_socially_viable:
+                                    token_data["social"] = social_details
+                                    token_data["social_summary"] = social_verifier.get_social_summary(social_details)
+                                else:
+                                    # Store failed social verification details safely
+                                    token_data["social"] = social_details if isinstance(social_details, dict) else {"error": "Social verification failed", "social_score": 0}
+                                    logger.info(f"❌ Token {token_data['name']} failed social verification")
+                            except Exception as social_error:
+                                logger.error(f"Social verification error for {token_data['name']}: {social_error}")
+                                token_data["social"] = {"error": str(social_error), "social_score": 0}
+                                is_socially_viable = False
+                            
+                            # Stage 4: Decision & Signal Generation (only for socially viable tokens)
+                            if is_socially_viable:
                                 logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
                                 try:
                                     should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
@@ -359,6 +369,7 @@ async def discover_tokens():
                     
                     except Exception as e:
                         logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
+                        logger.debug(f"Full error details: {type(e).__name__}: {str(e)}")
                         logger.info("Continuing to next token...")
                 
                 logger.info(f"Completed processing cycle - processed {tokens_processed} tokens")
