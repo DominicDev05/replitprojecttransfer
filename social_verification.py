@@ -45,48 +45,70 @@ class SocialVerifier:
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify token social activity using security score as confidence indicator.
-        This approach uses the proven working method from your previous system.
+        Verify token social activity using TweetScout API for real Twitter data.
         
         Args:
-            token_data: Token information including security data
+            token_data: Token information including name, symbol, address
             
         Returns:
             Tuple of (is_socially_viable, social_details)
         """
         try:
-            token_name = token_data.get("name", "Unknown")
+            token_name = token_data.get("name", "")
             token_symbol = token_data.get("symbol", "")
+            token_address = token_data.get("address", "")
             
-            logger.info(f"🐦 Analyzing social viability for {token_name} ({token_symbol})")
+            logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
             
-            # Use security score as social confidence indicator
-            security_data = token_data.get("security", {})
-            security_score = security_data.get("score", 0)
+            # Search for tweets about this token using TweetScout API
+            social_data = await self._search_token_tweets(token_name, token_symbol, token_address)
             
-            # Enhanced social verification based on multiple factors
-            social_score = self._calculate_social_score(token_data, security_score)
+            if social_data and social_data.get("tweets"):
+                # Analyze the real Twitter data
+                analysis = self._analyze_social_data(social_data)
+                
+                # Determine if token passes social verification
+                is_viable = self._evaluate_social_viability(analysis)
+                
+                # Add TweetScout data
+                analysis["api_source"] = "TweetScout"
+                analysis["search_queries"] = social_data.get("search_queries", [])
+                analysis["social_verification_status"] = "passed" if is_viable else "rejected"
+                
+                logger.info(f"TweetScout verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} "
+                           f"(Score: {analysis.get('social_score', 0)}/100, Tweets: {analysis.get('tweet_count', 0)})")
+                
+                return is_viable, analysis
             
-            # Determine if token passes social verification (minimum 70% confidence)
-            is_viable = social_score >= 70
-            
-            social_details = {
-                "social_score": social_score,
-                "security_confidence": security_score,
-                "market_cap": token_data.get("market_cap", 0),
-                "age_hours": token_data.get("age_hours", 0),
-                "liquidity": token_data.get("liquidity", 0),
-                "social_verification_status": "passed" if is_viable else "rejected",
-                "confidence_score": social_score
-            }
-            
-            logger.info(f"Social verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} (Score: {social_score}/100)")
-            
-            return is_viable, social_details
+            else:
+                # No Twitter data found - use security-based fallback
+                logger.info(f"No Twitter data found for {token_name}, using fallback scoring")
+                security_data = token_data.get("security", {})
+                security_score = security_data.get("score", 0)
+                
+                # Fallback scoring based on security confidence
+                fallback_score = min(75, security_score * 0.8) if security_score >= 70 else 25
+                is_viable = fallback_score >= 50
+                
+                fallback_details = {
+                    "social_score": fallback_score,
+                    "tweet_count": 0,
+                    "engagement_score": 0,
+                    "sentiment_score": 50,
+                    "unique_users": 0,
+                    "api_source": "Fallback",
+                    "security_confidence": security_score,
+                    "social_verification_status": "passed" if is_viable else "rejected"
+                }
+                
+                logger.info(f"Fallback verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} "
+                           f"(Score: {fallback_score}/100)")
+                
+                return is_viable, fallback_details
             
         except Exception as e:
             logger.error(f"Error in social verification for {token_data.get('name', 'Unknown')}: {e}")
-            return False, {"error": str(e), "score": 0}
+            return False, {"error": str(e), "social_score": 0, "api_source": "Error"}
     
     def _calculate_social_score(self, token_data: Dict[str, Any], security_score: float) -> float:
         """
@@ -143,7 +165,7 @@ class SocialVerifier:
     
     async def _search_token_tweets(self, name: str, symbol: str, address: str) -> Optional[Dict[str, Any]]:
         """
-        Search for tweets mentioning the token.
+        Search for tweets mentioning the token using TweetScout API.
         
         Args:
             name: Token name
@@ -154,8 +176,12 @@ class SocialVerifier:
             Tweet search results or None
         """
         try:
-            # Build search query
-            search_queries = [symbol, f"${symbol}", name]
+            import requests
+            
+            # Build search queries
+            search_queries = [f"${symbol}", symbol] if symbol else []
+            if name and name.lower() != "undefined":
+                search_queries.append(name)
             
             all_tweets = []
             
@@ -163,35 +189,50 @@ class SocialVerifier:
                 if not query or len(query) < 2:
                     continue
                     
-                # Search tweets using TweetScout API
-                url = f"{self.base_url}/tweets/search"
-                params = {
-                    "query": query,
-                    "count": 50,
-                    "result_type": "recent"
-                }
-                
-                response = requests.get(url, headers=self.headers, params=params, timeout=30)
-                
-                if response.status_code == 200:
-                    data = response.json()
-                    tweets = data.get("tweets", [])
-                    all_tweets.extend(tweets)
-                    logger.info(f"Found {len(tweets)} tweets for query: {query}")
-                else:
-                    logger.warning(f"TweetScout API error {response.status_code} for query: {query}")
+                try:
+                    # Use TweetScout search-tweets endpoint (POST)
+                    url = f"{self.base_url}/search-tweets"
+                    payload = {
+                        "query": query,
+                        "count": 30
+                    }
+                    
+                    response = requests.post(url, headers=self.headers, json=payload, timeout=30)
+                    
+                    if response.status_code == 200:
+                        data = response.json()
+                        tweets = data.get("tweets", [])
+                        all_tweets.extend(tweets)
+                        logger.info(f"TweetScout found {len(tweets)} tweets for query: {query}")
+                    else:
+                        logger.warning(f"TweetScout API error {response.status_code} for query: {query}")
+                        
+                except Exception as e:
+                    logger.warning(f"TweetScout API request failed for {query}: {e}")
+                    continue
             
-            if all_tweets:
+            # Remove duplicate tweets by ID
+            unique_tweets = []
+            seen_ids = set()
+            
+            for tweet in all_tweets:
+                tweet_id = tweet.get('id_str', '')
+                if tweet_id and tweet_id not in seen_ids:
+                    unique_tweets.append(tweet)
+                    seen_ids.add(tweet_id)
+            
+            if unique_tweets:
+                logger.info(f"TweetScout found {len(unique_tweets)} unique tweets total")
                 return {
-                    "tweets": all_tweets,
-                    "total_count": len(all_tweets),
+                    "tweets": unique_tweets,
+                    "total_count": len(unique_tweets),
                     "search_queries": search_queries
                 }
             
             return None
             
         except Exception as e:
-            logger.error(f"Error searching tweets: {e}")
+            logger.error(f"Error in TweetScout search: {e}")
             return None
     
     def _analyze_social_data(self, social_data: Dict[str, Any]) -> Dict[str, Any]:
