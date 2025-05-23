@@ -256,20 +256,19 @@ async def discover_tokens():
                     if token_address in discovered_tokens:
                         logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
                         continue
-                        
-                        # Verify token safety using your existing security pipeline
-                        is_safe, security_details = await security_verifier.verify_token_safety(
-                            token_address,
-                            max_risk_score=config["max_risk_score"],
-                            require_verification=config["require_verified"]
-                        )
-                        
-                        # Only process safe tokens
-                        if is_safe:
-                            token_data["security"] = security_details
-                        token_data["safety_summary"] = security_verifier.get_safety_summary(
-                            token_address, security_details
-                        )
+                    
+                    # Stage 2: Security Verification using Solana Tracker RugCheck
+                    logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
+                    from solana_tracker_rugcheck import SolanaTrackerRugCheck
+                    rugcheck = SolanaTrackerRugCheck()
+                    try:
+                        is_safe, details = await rugcheck.verify_token_safety(token_address)
+                    finally:
+                        await rugcheck.close()
+                    
+                    if is_safe:
+                        # Token passed security verification
+                        token_data["security"] = details
                         token_data["is_safe"] = True
                         token_data["discovery_method"] = "SolanaTracker_Filtered"
                         token_data["discovered_at"] = time.time()
