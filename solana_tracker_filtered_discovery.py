@@ -6,6 +6,7 @@ A focused discovery system using Solana Tracker API with server-side filtering.
 Only returns tokens that already meet all specified criteria.
 """
 
+import os
 import time
 import json
 import asyncio
@@ -27,9 +28,9 @@ class SolanaTrackerFilteredDiscovery:
     Only fetches tokens that already meet all criteria - no local filtering needed.
     """
     
-    def __init__(self, api_key: str):
+    def __init__(self, api_key: str = None):
         """Initialize the Solana Tracker discovery system"""
-        self.api_key = api_key
+        self.api_key = api_key or os.getenv("SOLANA_TRACKER_API_KEY")
         self.base_url = "https://data.solanatracker.io"
         self.headers = {
             "x-api-key": self.api_key,
@@ -253,10 +254,7 @@ class SolanaTrackerFilteredDiscovery:
 # Test function
 async def test_solana_tracker_discovery():
     """Test the Solana Tracker filtered discovery system"""
-    # We'll need your Solana Tracker API key here
-    api_key = "YOUR_SOLANA_TRACKER_API_KEY"  # You'll need to provide this
-    
-    discovery = SolanaTrackerFilteredDiscovery(api_key)
+    discovery = SolanaTrackerFilteredDiscovery()
     
     logger.info("Testing Solana Tracker filtered token discovery...")
     tokens = discovery.discover_tokens()
