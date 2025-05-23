@@ -75,7 +75,7 @@ class DecisionAndSignalGenerator:
             signal_type = self._determine_signal_type(decision_score, token_data)
             
             # Check if we should generate a signal
-            should_signal = decision_score >= 60  # Minimum threshold for any signal
+            should_signal = decision_score >= 45  # More realistic threshold for early-stage tokens
             
             decision_details = {
                 "decision_score": decision_score,
@@ -112,9 +112,9 @@ class DecisionAndSignalGenerator:
         liquidity = token_data.get("liquidity", 0)
         age_hours = token_data.get("age_hours", 999)
         
-        # Calculate component scores
-        security_component = security_score * 0.4     # 40% weight
-        social_component = social_score * 0.3         # 30% weight
+        # Calculate component scores - more balanced for early tokens
+        security_component = security_score * 0.3     # 30% weight (reduced from 40%)
+        social_component = social_score * 0.5         # 50% weight (increased from 30%)
         
         # Market cap score (prefer mid-range)
         if 100000 <= market_cap <= 5000000:
