@@ -20,6 +20,7 @@ from flask import Flask, render_template, jsonify, request, redirect, url_for
 from solana_token_security import TokenSecurityVerifier
 from integrated_security_verifier import IntegratedSecurityVerifier
 from trending_keyword_generator import TrendingKeywordGenerator
+from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 
 # Configure logging
 logging.basicConfig(
@@ -106,6 +107,10 @@ config = {
 
 # Background tasks
 background_tasks = []
+
+# Initialize Solana Tracker Discovery System
+solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
+logger.info("Initialized Solana Tracker filtered discovery system")
 
 @app.route('/')
 def index():
@@ -201,50 +206,64 @@ async def update_system_status():
         await asyncio.sleep(60)  # Update every minute
 
 async def discover_tokens():
-    """Main token discovery loop"""
-    logger.info("Starting token discovery loop")
+    """
+    Main Solana Tracker filtered discovery loop - finds pre-filtered tokens every 60 seconds.
+    Uses server-side filtering to only get tokens meeting your exact criteria.
+    """
+    logger.info("Starting Solana Tracker filtered discovery loop")
     
     while True:
         try:
-            # Get next keyword to search
-            keyword = keyword_generator.get_next_keyword()
-            logger.info(f"Searching for tokens with keyword: {keyword}")
+            logger.info("🔍 Running Solana Tracker filtered discovery...")
             
             # Update timestamp
             system_status["last_discovery_run"] = time.time()
             
-            # Search for real tokens using keyword
-            found_tokens = await search_real_tokens(keyword)
+            # Get pre-filtered tokens from Solana Tracker
+            filtered_tokens = solana_tracker_discovery.discover_tokens()
             
-            for token_address, token_data in found_tokens.items():
-                # Check if we already have this token
-                if token_address in discovered_tokens:
-                    logger.info(f"Token already discovered: {token_data['name']} ({token_address})")
-                    continue
+            if filtered_tokens:
+                logger.info(f"✅ Found {len(filtered_tokens)} pre-filtered tokens from Solana Tracker")
                 
-                # Verify token safety
-                is_safe, security_details = await security_verifier.verify_token_safety(
-                    token_address,
-                    max_risk_score=config["max_risk_score"],
-                    require_verification=config["require_verified"]
-                )
-                
-                # Only process safe tokens
-                if is_safe:
-                    token_data["security"] = security_details
-                    token_data["safety_summary"] = security_verifier.get_safety_summary(
-                        token_address, security_details
-                    )
-                    token_data["is_safe"] = True
+                # Process each token through your existing pipeline
+                for token_data in filtered_tokens:
+                    token_address = token_data.get("address")
                     
-                    # Store the token
-                    discovered_tokens[token_address] = token_data
-                    system_status["tokens_discovered"] += 1
-                    logger.info(f"Discovered new token: {token_data['name']} ({token_address})")
-                else:
-                    logger.info(f"Rejected unsafe token: {token_address}")
-                
-                system_status["security_checks"] += 1
+                    if not token_address:
+                        continue
+                    
+                    # Check if we already have this token
+                    if token_address in discovered_tokens:
+                        logger.info(f"Token already discovered: {token_data['name']} ({token_address})")
+                        continue
+                    
+                    # Verify token safety using your existing security pipeline
+                    is_safe, security_details = await security_verifier.verify_token_safety(
+                        token_address,
+                        max_risk_score=config["max_risk_score"],
+                        require_verification=config["require_verified"]
+                    )
+                    
+                    # Only process safe tokens
+                    if is_safe:
+                        token_data["security"] = security_details
+                        token_data["safety_summary"] = security_verifier.get_safety_summary(
+                            token_address, security_details
+                        )
+                        token_data["is_safe"] = True
+                        token_data["discovery_method"] = "SolanaTracker_Filtered"
+                        token_data["discovered_at"] = time.time()
+                        
+                        # Store the token
+                        discovered_tokens[token_address] = token_data
+                        system_status["tokens_discovered"] += 1
+                        logger.info(f"✅ Discovered new safe token: {token_data['name']} ({token_address})")
+                    else:
+                        logger.info(f"❌ Rejected unsafe token: {token_address}")
+                    
+                    system_status["security_checks"] += 1
+            else:
+                logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
             
             # Update trending tokens periodically
             current_time = time.time()
@@ -253,12 +272,13 @@ async def discover_tokens():
                 await update_trending_tokens()
                 system_status["last_trending_update"] = current_time
             
-            # Wait before next discovery
-            await asyncio.sleep(config["discovery_interval"])
+            # Wait 60 seconds before next discovery cycle
+            logger.info("⏱️ Waiting 60 seconds before next discovery...")
+            await asyncio.sleep(60)
         
         except Exception as e:
-            logger.error(f"Error in token discovery: {e}")
-            await asyncio.sleep(10)  # Wait a bit longer on error
+            logger.error(f"⚠️ Error in Solana Tracker discovery: {e}")
+            await asyncio.sleep(30)  # Wait shorter time on error
 
 async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     """
