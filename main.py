@@ -21,6 +21,8 @@ from solana_token_security import TokenSecurityVerifier
 from integrated_security_verifier import IntegratedSecurityVerifier
 from trending_keyword_generator import TrendingKeywordGenerator
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
+from social_verification import SocialVerifier
+from decision_and_signal_generator import DecisionAndSignalGenerator
 
 # Configure logging
 logging.basicConfig(
@@ -111,6 +113,14 @@ background_tasks = []
 # Initialize Solana Tracker Discovery System
 solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
 logger.info("Initialized Solana Tracker filtered discovery system")
+
+# Initialize Social Verification System
+social_verifier = SocialVerifier()
+logger.info("Initialized Social Verification system")
+
+# Initialize Decision and Signal Generator
+decision_generator = DecisionAndSignalGenerator()
+logger.info("Initialized Decision and Signal Generator")
 
 @app.route('/')
 def index():
@@ -254,10 +264,49 @@ async def discover_tokens():
                         token_data["discovery_method"] = "SolanaTracker_Filtered"
                         token_data["discovered_at"] = time.time()
                         
-                        # Store the token
+                        # Stage 3: Social Verification
+                        logger.info(f"🐦 Running social verification for {token_data['name']}")
+                        is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
+                        
+                        if is_socially_viable:
+                            token_data["social"] = social_details
+                            token_data["social_summary"] = social_verifier.get_social_summary(social_details)
+                            
+                            # Stage 4: Decision & Signal Generation
+                            logger.info(f"🎯 Making final decision for {token_data['name']}")
+                            should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
+                            
+                            if should_signal:
+                                # Generate Telegram signal
+                                telegram_message = decision_generator.generate_telegram_signal(
+                                    token_data, signal_type, decision_details
+                                )
+                                
+                                # Add signal data to token
+                                token_data["signal"] = {
+                                    "type": signal_type,
+                                    "message": telegram_message,
+                                    "generated_at": time.time()
+                                }
+                                
+                                logger.info(f"🚀 Generated {signal_type} signal for {token_data['name']}")
+                                
+                                # Save signal for Telegram bot
+                                decision_generator.save_signal({
+                                    "token": token_data,
+                                    "signal_type": signal_type,
+                                    "message": telegram_message,
+                                    "timestamp": time.time()
+                                })
+                            else:
+                                logger.info(f"📊 Token {token_data['name']} did not meet signal criteria")
+                        else:
+                            logger.info(f"❌ Token {token_data['name']} failed social verification")
+                        
+                        # Store the token (regardless of social/signal outcome for tracking)
                         discovered_tokens[token_address] = token_data
                         system_status["tokens_discovered"] += 1
-                        logger.info(f"✅ Discovered new safe token: {token_data['name']} ({token_address})")
+                        logger.info(f"✅ Processed token: {token_data['name']} ({token_address})")
                     else:
                         logger.info(f"❌ Rejected unsafe token: {token_address}")
                     
