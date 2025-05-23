@@ -257,14 +257,37 @@ async def discover_tokens():
                         logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
                         continue
                     
-                    # Stage 2: Security Verification using Solana Tracker Risk API
+                    # Stage 2: Security Verification using existing token data
                     logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
-                    from solana_tracker_risk_api import SolanaTrackerRiskAPI
-                    risk_api = SolanaTrackerRiskAPI()
-                    try:
-                        is_safe, details = await risk_api.verify_token_safety(token_address)
-                    finally:
-                        await risk_api.close()
+                    
+                    # Extract security info from existing token data (no additional API calls)
+                    security = token_data.get('security', {})
+                    risk_info = token_data.get('risk', {})
+                    
+                    # Calculate risk score based on available data
+                    risk_score = risk_info.get('score', 5.0)
+                    risk_factors = []
+                    
+                    # Check for dangerous factors
+                    if security.get('freezeAuthority'):
+                        risk_score += 2.0
+                        risk_factors.append("Has freeze authority")
+                    if security.get('mintAuthority'):
+                        risk_score += 1.5
+                        risk_factors.append("Has mint authority")
+                    if risk_info.get('rugged', False):
+                        risk_score = 10.0
+                        risk_factors.append("Token is rugged")
+                    
+                    # Assess safety
+                    is_safe = risk_score <= 7.0
+                    details = {
+                        'source': 'Discovery Data Analysis',
+                        'risk_score': min(risk_score, 10.0),
+                        'risk_factors': risk_factors,
+                        'is_safe': is_safe,
+                        'token_name': token_data.get('name', 'Unknown')
+                    }
                     
                     if is_safe:
                         # Token passed security verification
