@@ -83,16 +83,21 @@ class SolanaTrackerFilteredDiscovery:
                 return []
             
             # Parse response
-            tokens = response.json()
+            response_data = response.json()
+            
+            # Debug: Log the structure of the first few items to understand format
+            if response_data and len(response_data) > 0:
+                logger.info(f"Sample token structure: {list(response_data[0].keys()) if isinstance(response_data[0], dict) else 'Not a dict'}")
             
             # Handle different response formats
-            if isinstance(tokens, dict):
-                if "data" in tokens:
-                    tokens = tokens["data"]
-                elif "tokens" in tokens:
-                    tokens = tokens["tokens"]
-                elif "results" in tokens:
-                    tokens = tokens["results"]
+            tokens = response_data
+            if isinstance(response_data, dict):
+                if "data" in response_data:
+                    tokens = response_data["data"]
+                elif "tokens" in response_data:
+                    tokens = response_data["tokens"]
+                elif "results" in response_data:
+                    tokens = response_data["results"]
             
             # Ensure it's a list
             if not isinstance(tokens, list):
