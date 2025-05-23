@@ -322,7 +322,17 @@ async def discover_tokens():
                         system_status["tokens_discovered"] += 1
                         logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
                     else:
-                        logger.info(f"❌ Rejected unsafe token: {token_address}")
+                        # Log detailed rejection reason
+                        if 'details' in locals() and details:
+                            risk_score = details.get('risk_score', 'Unknown')
+                            risk_factors = details.get('risk_factors', [])
+                            source = details.get('source', 'Security System')
+                            logger.info(f"❌ Rejected unsafe token: {token_address}")
+                            logger.info(f"   📊 Risk Score: {risk_score}/10 | Source: {source}")
+                            if risk_factors:
+                                logger.info(f"   ⚠️  Risk Factors: {', '.join(risk_factors[:3])}")  # Show first 3 factors
+                        else:
+                            logger.info(f"❌ Rejected unsafe token: {token_address} (No details available)")
                     
                     system_status["security_checks"] += 1
                 
