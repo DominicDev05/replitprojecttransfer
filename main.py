@@ -238,126 +238,128 @@ async def discover_tokens():
                 # Process each token through your existing pipeline
                 tokens_processed = 0
                 for token_data in filtered_tokens:
-                    token_address = token_data.get("address")
-                    token_name = token_data.get("name", "")
-                    token_symbol = token_data.get("symbol", "")
-                    
-                    # Skip tokens with invalid data
-                    if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
-                        logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
-                        continue
-                    
-                    tokens_processed += 1
-                    if tokens_processed > 20:  # Limit processing to prevent overload
-                        logger.info(f"Processed 20 tokens this cycle, continuing in next cycle...")
-                        break
-                    
-                    # Check if we already have this token
-                    if token_address in discovered_tokens:
-                        logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
-                        continue
-                    
-                    # Stage 2: Security Verification using existing token data
-                    logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
-                    
-                    # Extract security info from existing token data (no additional API calls)
-                    security = token_data.get('security', {})
-                    risk_info = token_data.get('risk', {})
-                    
-                    # Calculate risk score based on available data
-                    risk_score = risk_info.get('score', 5.0)
-                    risk_factors = []
-                    
-                    # Check for dangerous factors
-                    if security.get('freezeAuthority'):
-                        risk_score += 2.0
-                        risk_factors.append("Has freeze authority")
-                    if security.get('mintAuthority'):
-                        risk_score += 1.5
-                        risk_factors.append("Has mint authority")
-                    if risk_info.get('rugged', False):
-                        risk_score = 10.0
-                        risk_factors.append("Token is rugged")
-                    
-                    # Assess safety
-                    is_safe = risk_score <= 7.0
-                    details = {
-                        'source': 'Discovery Data Analysis',
-                        'risk_score': min(risk_score, 10.0),
-                        'risk_factors': risk_factors,
-                        'is_safe': is_safe,
-                        'token_name': token_data.get('name', 'Unknown')
-                    }
-                    
-                    if is_safe:
-                        # Token passed security verification
-                        logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {details['risk_score']}/10)")
-                        token_data["security"] = details
-                        token_data["is_safe"] = True
-                        token_data["discovery_method"] = "SolanaTracker_Filtered"
-                        token_data["discovered_at"] = time.time()
+                    try:
+                        token_address = token_data.get("address")
+                        token_name = token_data.get("name", "")
+                        token_symbol = token_data.get("symbol", "")
                         
-                        # Stage 3: Social Verification
-                        logger.info(f"🐦 Running social verification for {token_data['name']}")
-                        is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
+                        # Skip tokens with invalid data
+                        if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
+                            logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
+                            continue
                         
-                        if is_socially_viable:
-                            token_data["social"] = social_details
-                            token_data["social_summary"] = social_verifier.get_social_summary(social_details)
+                        tokens_processed += 1
+                        if tokens_processed > 20:  # Limit processing to prevent overload
+                            logger.info(f"Processed 20 tokens this cycle, continuing in next cycle...")
+                            break
+                        
+                        # Check if we already have this token
+                        if token_address in discovered_tokens:
+                            logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
+                            continue
+                        
+                        # Stage 2: Security Verification using existing token data
+                        logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
+                        
+                        # Extract security info from existing token data (no additional API calls)
+                        security = token_data.get('security', {})
+                        risk_info = token_data.get('risk', {})
+                        
+                        # Calculate risk score based on available data
+                        risk_score = risk_info.get('score', 5.0)
+                        risk_factors = []
+                        
+                        # Check for dangerous factors
+                        if security.get('freezeAuthority'):
+                            risk_score += 2.0
+                            risk_factors.append("Has freeze authority")
+                        if security.get('mintAuthority'):
+                            risk_score += 1.5
+                            risk_factors.append("Has mint authority")
+                        if risk_info.get('rugged', False):
+                            risk_score = 10.0
+                            risk_factors.append("Token is rugged")
+                        
+                        # Assess safety
+                        is_safe = risk_score <= 7.0
+                        details = {
+                            'source': 'Discovery Data Analysis',
+                            'risk_score': min(risk_score, 10.0),
+                            'risk_factors': risk_factors,
+                            'is_safe': is_safe,
+                            'token_name': token_data.get('name', 'Unknown')
+                        }
+                        
+                        if is_safe:
+                            # Token passed security verification
+                            logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {details['risk_score']}/10)")
+                            token_data["security"] = details
+                            token_data["is_safe"] = True
+                            token_data["discovery_method"] = "SolanaTracker_Filtered"
+                            token_data["discovered_at"] = time.time()
                             
-                            # Stage 4: Decision & Signal Generation
-                            logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
-                            try:
-                                should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
-                            except Exception as e:
-                                logger.error(f"Error in decision generation: {e}")
-                                continue
+                            # Stage 3: Social Verification
+                            logger.info(f"🐦 Running social verification for {token_data['name']}")
+                            is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
                             
-                            if should_signal:
-                                # Generate Telegram signal
-                                telegram_message = decision_generator.generate_telegram_signal(
-                                    token_data, signal_type, decision_details
-                                )
+                            if is_socially_viable:
+                                token_data["social"] = social_details
+                                token_data["social_summary"] = social_verifier.get_social_summary(social_details)
                                 
-                                # Add signal data to token
-                                token_data["signal"] = {
-                                    "type": signal_type,
-                                    "message": telegram_message,
-                                    "generated_at": time.time()
-                                }
+                                # Stage 4: Decision & Signal Generation
+                                logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
+                                try:
+                                    should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
+                                except Exception as e:
+                                    logger.error(f"Error in decision generation: {e}")
+                                    continue
                                 
-                                logger.info(f"🚀 Generated {signal_type} signal for {token_data['name']}")
-                                
-                                # Save signal for Telegram bot
-                                decision_generator.save_signal({
-                                    "token": token_data,
-                                    "signal_type": signal_type,
-                                    "message": telegram_message,
-                                    "timestamp": time.time()
-                                })
+                                if should_signal:
+                                    # Generate Telegram signal
+                                    telegram_message = decision_generator.generate_telegram_signal(
+                                        token_data, signal_type, decision_details
+                                    )
+                                    
+                                    logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
+                                    logger.info(f"Signal Type: {signal_type}")
+                                    logger.info(f"Telegram Message Preview: {telegram_message[:100]}...")
+                                    
+                                    # Save signal data
+                                    token_data["signal"] = {
+                                        "type": signal_type,
+                                        "message": telegram_message,
+                                        "details": decision_details,
+                                        "generated_at": time.time()
+                                    }
+                                    
+                                    system_status["signals_generated"] += 1
+                                else:
+                                    logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria")
                             else:
-                                logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria")
+                                logger.info(f"❌ Token {token_data.get('name', 'Unknown')} failed social verification")
+                            
+                            # Store the token (regardless of social/signal outcome for tracking)
+                            discovered_tokens[token_address] = token_data
+                            system_status["tokens_discovered"] += 1
+                            logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
                         else:
-                            logger.info(f"❌ Token {token_data.get('name', 'Unknown')} failed social verification")
+                            # Log detailed rejection reason
+                            if 'details' in locals() and details:
+                                risk_score = details.get('risk_score', 'Unknown')
+                                risk_factors = details.get('risk_factors', [])
+                                source = details.get('source', 'Security System')
+                                logger.info(f"❌ Rejected unsafe token: {token_address}")
+                                logger.info(f"   📊 Risk Score: {risk_score}/10 | Source: {source}")
+                                if risk_factors:
+                                    logger.info(f"   ⚠️  Risk Factors: {', '.join(risk_factors[:3])}")  # Show first 3 factors
+                            else:
+                                logger.info(f"❌ Rejected unsafe token: {token_address} (No details available)")
                         
-                        # Store the token (regardless of social/signal outcome for tracking)
-                        discovered_tokens[token_address] = token_data
-                        system_status["tokens_discovered"] += 1
-                        logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
-                    else:
-                        # Log detailed rejection reason
-                        if 'details' in locals() and details:
-                            risk_score = details.get('risk_score', 'Unknown')
-                            risk_factors = details.get('risk_factors', [])
-                            source = details.get('source', 'Security System')
-                            logger.info(f"❌ Rejected unsafe token: {token_address}")
-                            logger.info(f"   📊 Risk Score: {risk_score}/10 | Source: {source}")
-                            if risk_factors:
-                                logger.info(f"   ⚠️  Risk Factors: {', '.join(risk_factors[:3])}")  # Show first 3 factors
-                        else:
-                            logger.info(f"❌ Rejected unsafe token: {token_address} (No details available)")
+                        system_status["security_checks"] += 1
                     
-                    system_status["security_checks"] += 1
+                    except Exception as e:
+                        logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
+                        logger.info("Continuing to next token...")
                 
                 logger.info(f"Completed processing cycle - processed {tokens_processed} tokens")
             else:
