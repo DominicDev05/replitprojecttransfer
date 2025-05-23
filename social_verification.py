@@ -274,11 +274,16 @@ class SocialVerifier:
         sentiment_scores = []
         
         for tweet in tweets:
-            # Engagement = likes + retweets + replies
-            likes = tweet.get("likes", 0)
-            retweets = tweet.get("retweets", 0)
-            replies = tweet.get("replies", 0)
-            total_engagement += likes + retweets + replies
+            # TweetScout API uses different field names for engagement metrics
+            # Check multiple possible field names for engagement data
+            likes = tweet.get("favorite_count", tweet.get("likes", tweet.get("public_metrics", {}).get("like_count", 0)))
+            retweets = tweet.get("retweet_count", tweet.get("retweets", tweet.get("public_metrics", {}).get("retweet_count", 0)))
+            replies = tweet.get("reply_count", tweet.get("replies", tweet.get("public_metrics", {}).get("reply_count", 0)))
+            quotes = tweet.get("quote_count", tweet.get("public_metrics", {}).get("quote_count", 0))
+            
+            # Total engagement includes all interaction types
+            tweet_engagement = likes + retweets + replies + quotes
+            total_engagement += tweet_engagement
             
             # Simple sentiment analysis based on keywords
             text = tweet.get("text", "").lower()
