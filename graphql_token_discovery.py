@@ -59,79 +59,80 @@ class GraphQLTokenDiscovery:
         cutoff_time = datetime.utcnow() - timedelta(hours=hours)
         return cutoff_time.isoformat() + "Z"
     
-    def build_graphql_query(self, filters: Dict[str, Any]) -> str:
+    def fetch_recent_tokens(self) -> List[Dict[str, Any]]:
         """
-        Build GraphQL query with all filters applied.
+        Fetch recent Solana tokens from DexScreener API.
         
-        Args:
-            filters: Filter criteria
-            
-        Returns:
-            GraphQL query string
-        """
-        created_at = self.get_created_at_gte(filters["max_age_hours"])
-        
-        query = f"""
-        {{
-          pairs(
-            where: {{
-              baseToken: {{ blockchain: "solana" }}
-              marketCapUsd_gte: {filters["min_market_cap"]}
-              marketCapUsd_lte: {filters["max_market_cap"]}
-              volume: {{ h5_gte: {filters["min_volume_5min"]} }}
-              createdAt_gte: "{created_at}"
-            }}
-            order: {{ createdAt: DESC }}
-            first: 100
-          ) {{
-            baseToken {{ name symbol address }}
-            marketCapUsd
-            liquidity {{ usd }}
-            volume {{ h5 }}
-            createdAt
-            pairAddress
-          }}
-        }}
-        """
-        
-        return query
-    
-    def fetch_tokens_from_graphql(self, query: str) -> List[Dict[str, Any]]:
-        """
-        Execute GraphQL query and return token data.
-        
-        Args:
-            query: GraphQL query string
-            
         Returns:
             List of token pairs from API
         """
         try:
-            response = requests.post(
-                self.api_url,
-                json={"query": query},
-                headers=self.headers,
-                timeout=30
-            )
+            # Use DexScreener's search API to find recent Solana tokens
+            url = "https://api.dexscreener.com/latest/dex/search/?q=solana"
+            
+            response = requests.get(url, headers=self.headers, timeout=30)
             
             if response.status_code != 200:
-                logger.error(f"GraphQL API error {response.status_code}: {response.text}")
+                logger.error(f"DexScreener API error {response.status_code}: {response.text}")
                 return []
             
             data = response.json()
+            pairs = data.get("pairs", [])
             
-            if "errors" in data:
-                logger.error(f"GraphQL query errors: {data['errors']}")
-                return []
+            # Filter for Solana pairs only
+            solana_pairs = [p for p in pairs if p.get("chainId") == "solana"]
             
-            pairs = data.get("data", {}).get("pairs", [])
-            logger.info(f"Successfully fetched {len(pairs)} token pairs from GraphQL API")
-            
-            return pairs
+            logger.info(f"Successfully fetched {len(solana_pairs)} Solana token pairs from DexScreener API")
+            return solana_pairs
             
         except Exception as e:
-            logger.error(f"Error fetching tokens from GraphQL API: {e}")
+            logger.error(f"Error fetching tokens from DexScreener API: {e}")
             return []
+    
+    def apply_filters(self, pairs: List[Dict[str, Any]], filters: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """
+        Apply filters to the fetched token pairs.
+        
+        Args:
+            pairs: Raw token pairs from API
+            filters: Filter criteria
+            
+        Returns:
+            Filtered token pairs
+        """
+        filtered_pairs = []
+        current_time = datetime.utcnow()
+        
+        for pair in pairs:
+            try:
+                # Get market cap
+                market_cap = pair.get("marketCap", 0) or 0
+                if market_cap < filters["min_market_cap"] or market_cap > filters["max_market_cap"]:
+                    continue
+                
+                # Get 5-minute volume
+                volume_5m = pair.get("volume", {}).get("m5", 0) or 0
+                if volume_5m < filters["min_volume_5min"]:
+                    continue
+                
+                # Check token age
+                pair_created_at = pair.get("pairCreatedAt")
+                if pair_created_at:
+                    try:
+                        created_time = datetime.fromtimestamp(pair_created_at / 1000)
+                        age_hours = (current_time - created_time).total_seconds() / 3600
+                        if age_hours > filters["max_age_hours"]:
+                            continue
+                    except:
+                        continue  # Skip if can't parse time
+                
+                filtered_pairs.append(pair)
+                
+            except Exception as e:
+                logger.warning(f"Error filtering pair: {e}")
+                continue
+        
+        return filtered_pairs
     
     def normalize_token_data(self, raw_tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """

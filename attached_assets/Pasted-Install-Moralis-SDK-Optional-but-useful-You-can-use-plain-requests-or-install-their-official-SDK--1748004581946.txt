@@ -1,0 +1,109 @@
+Install Moralis SDK (Optional but useful)
+You can use plain requests, or install their official SDK:
+
+bash
+Kopieren
+Bearbeiten
+pip install moralis
+But you don’t need it — we'll just use requests.
+
+🔧 3. Build the API Request
+Here’s the JSON payload you’ll send:
+
+python
+Kopieren
+Bearbeiten
+FILTER_PAYLOAD = {
+    "chain": "solana",
+    "filters": [
+        {
+            "metric": "marketCap",
+            "gt": "40000",
+            "lt": "10000000"
+        },
+        {
+            "metric": "tokenAge",
+            "lt": "48"
+        },
+        {
+            "metric": "volumeUsd",
+            "timeFrame": "fiveMinutes",
+            "gt": "2000"
+        }
+    ],
+    "sortBy": {
+        "metric": "volumeUsd",
+        "timeFrame": "fiveMinutes",
+        "type": "DESC"
+    },
+    "limit": 100
+}
+📡 4. Send the API Request with Your Key
+python
+Kopieren
+Bearbeiten
+import requests
+
+def fetch_tokens_from_moralis(api_key):
+    url = "https://token-api.moralis.io/v0/tokens/filtered"
+
+    headers = {
+        "X-API-Key": api_key,
+        "Content-Type": "application/json"
+    }
+
+    response = requests.post(url, json=FILTER_PAYLOAD, headers=headers)
+    
+    if response.status_code != 200:
+        raise Exception(f"Moralis API error {response.status_code}: {response.text}")
+    
+    return response.json()["result"]
+📃 5. Process the Results
+python
+Kopieren
+Bearbeiten
+def normalize_tokens(results):
+    tokens = []
+    for t in results:
+        tokens.append({
+            "symbol": t["symbol"],
+            "name": t["name"],
+            "address": t["address"],
+            "market_cap": float(t["marketCapUsd"]),
+            "volume_5min": float(t["volumeUsd"]["fiveMinutes"]),
+            "age_hours": float(t["tokenAge"]),
+            "liquidity": float(t.get("liquidityUsd", 0))
+        })
+    return tokens
+🔁 6. Run It in a Scheduled Discovery Loop
+python
+Kopieren
+Bearbeiten
+import time
+
+def run_moralis_discovery(api_key):
+    while True:
+        try:
+            print("🛰️ Discovering tokens via Moralis...")
+            raw = fetch_tokens_from_moralis(api_key)
+            tokens = normalize_tokens(raw)
+            print(f"✅ Found {len(tokens)} tokens.")
+            process_tokens(tokens)  # send to your pipeline
+        except Exception as e:
+            print(f"⚠️ Error: {e}")
+
+        time.sleep(60)  # wait 60 seconds
+✅ 7. Full Integration Plan
+Stage	Tool/API
+Discovery (filtered)	✅ Moralis
+Security Check	Your GoPlus client
+Social Check	TweetScout
+Signal Generation	Your Telegram bot
+
+🚨 Notes
+This endpoint is rate-limited, even on Business. Default: ~10–30 calls/min.
+
+Data is live, updated every ~1 minute
+
+Great for real-time trending token discovery
+
