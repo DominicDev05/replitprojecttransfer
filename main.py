@@ -345,8 +345,6 @@ async def discover_tokens():
                                     system_status["signals_generated"] += 1
                                 else:
                                     logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria")
-                            else:
-                                logger.info(f"❌ Token {token_data.get('name', 'Unknown')} failed social verification")
                             
                             # Store the token (regardless of social/signal outcome for tracking)
                             discovered_tokens[token_address] = token_data

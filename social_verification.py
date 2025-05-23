@@ -216,7 +216,16 @@ class SocialVerifier:
             seen_ids = set()
             
             for tweet in all_tweets:
-                tweet_id = tweet.get('id_str', '')
+                # Handle different tweet ID formats from TweetScout API
+                if isinstance(tweet, dict):
+                    tweet_id = tweet.get('id_str', tweet.get('id', ''))
+                    if not tweet_id:
+                        # Use text as fallback identifier if no ID available
+                        tweet_id = str(hash(tweet.get('text', '')))
+                else:
+                    # Skip non-dict entries
+                    continue
+                    
                 if tweet_id and tweet_id not in seen_ids:
                     unique_tweets.append(tweet)
                     seen_ids.add(tweet_id)
