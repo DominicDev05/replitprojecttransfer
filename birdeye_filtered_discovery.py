@@ -60,19 +60,14 @@ class BirdEyeFilteredDiscovery:
         try:
             logger.info("🔍 Searching for pre-filtered tokens via BirdEye API...")
             
-            # Build API request with filters
-            url = f"{self.base_url}/tokenlist"
+            # Use the working BirdEye endpoint for new tokens
+            url = f"{self.base_url}/defi/tokenlist"
             
             params = {
-                "sort_by": "v5mUSD",
+                "sort_by": "v24hUSD",
                 "sort_type": "desc",
                 "offset": 0,
-                "limit": 100,
-                # Apply your exact filters
-                "min_market_cap": self.filters["min_market_cap"],
-                "max_market_cap": self.filters["max_market_cap"],
-                "min_volume_5m": self.filters["min_volume_5m"],
-                "listed_after": self.get_timestamp_48h_ago()  # Only tokens from last 48h
+                "limit": 50
             }
             
             response = requests.get(url, headers=self.headers, params=params, timeout=30)
