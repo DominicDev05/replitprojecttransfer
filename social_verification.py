@@ -304,18 +304,55 @@ class SocialVerifier:
             sentiment = self._calculate_sentiment(text)
             sentiment_scores.append(sentiment)
         
-        # Calculate scores
+        # Calculate scores with more balanced approach
         avg_engagement = total_engagement / tweet_count if tweet_count > 0 else 0
-        engagement_score = min(100, avg_engagement * 2)  # Scale to 0-100
+        
+        # More realistic engagement scoring
+        if avg_engagement >= 50:
+            engagement_score = 100
+        elif avg_engagement >= 20:
+            engagement_score = 80 + (avg_engagement - 20) * 0.67  # 80-100
+        elif avg_engagement >= 5:
+            engagement_score = 60 + (avg_engagement - 5) * 1.33   # 60-80
+        elif avg_engagement >= 1:
+            engagement_score = 40 + (avg_engagement - 1) * 5      # 40-60
+        else:
+            engagement_score = avg_engagement * 40                 # 0-40
+        
+        engagement_score = min(100, engagement_score)
         
         avg_sentiment = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 50
         
-        # Overall social score (0-100)
+        # More balanced volume scoring
+        if tweet_count >= 30:
+            volume_score = 100
+        elif tweet_count >= 15:
+            volume_score = 80 + (tweet_count - 15) * 1.33  # 80-100
+        elif tweet_count >= 5:
+            volume_score = 50 + (tweet_count - 5) * 3      # 50-80
+        else:
+            volume_score = tweet_count * 10                # 0-50
+        
+        volume_score = min(100, volume_score)
+        
+        # More forgiving user diversity scoring
+        if unique_users >= 10:
+            diversity_score = 100
+        elif unique_users >= 5:
+            diversity_score = 70 + (unique_users - 5) * 6  # 70-100
+        elif unique_users >= 2:
+            diversity_score = 40 + (unique_users - 2) * 10 # 40-70
+        else:
+            diversity_score = unique_users * 20            # 0-40
+        
+        diversity_score = min(100, diversity_score)
+        
+        # New balanced social score (0-100)
         social_score = (
-            min(100, tweet_count * 10) * 0.3 +      # Tweet volume (30%)
-            engagement_score * 0.4 +                 # Engagement (40%)
-            avg_sentiment * 0.2 +                    # Sentiment (20%)
-            min(100, unique_users * 20) * 0.1        # User diversity (10%)
+            volume_score * 0.25 +        # Tweet volume (25%)
+            engagement_score * 0.35 +    # Engagement (35%)
+            avg_sentiment * 0.25 +       # Sentiment (25%)
+            diversity_score * 0.15       # User diversity (15%)
         )
         
         return {
