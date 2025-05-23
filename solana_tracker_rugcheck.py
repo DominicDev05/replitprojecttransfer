@@ -115,16 +115,25 @@ class SolanaTrackerRugCheck:
             headers = {"x-api-key": self.api_key}
             url = f"{self.base_url}/tokens/{token_address}"
             
-            async with self.session.get(url, headers=headers) as response:
+            # Add timeout for API calls
+            timeout = aiohttp.ClientTimeout(total=10)  # 10 second timeout
+            async with self.session.get(url, headers=headers, timeout=timeout) as response:
                 if response.status == 200:
                     token_data = await response.json()
+                    logger.info(f"Got token data for {token_address}")
                     
-                    # Get holder information
-                    holders_url = f"{self.base_url}/tokens/{token_address}/holders"
-                    async with self.session.get(holders_url, headers=headers) as holders_response:
-                        holders_data = []
-                        if holders_response.status == 200:
-                            holders_data = await holders_response.json()
+                    # Get holder information with timeout and fallback
+                    holders_data = []
+                    try:
+                        holders_url = f"{self.base_url}/tokens/{token_address}/holders"
+                        async with self.session.get(holders_url, headers=headers, timeout=timeout) as holders_response:
+                            if holders_response.status == 200:
+                                holders_data = await holders_response.json()
+                                logger.info(f"Got {len(holders_data)} holders for {token_address}")
+                            else:
+                                logger.warning(f"Failed to get holders for {token_address}: {holders_response.status}")
+                    except Exception as e:
+                        logger.warning(f"Timeout getting holders for {token_address}, proceeding without holder data: {e}")
                     
                     # Combine data
                     security_data = {
