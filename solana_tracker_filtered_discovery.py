@@ -208,7 +208,7 @@ class SolanaTrackerFilteredDiscovery:
                         
                         # Return this single good token immediately
                         if normalized["address"] and normalized["market_cap"] > 0:
-                            logger.info(f"✅ Returning 1 high-quality token instead of processing all {len(token_list)} tokens")
+                            logger.info(f"✅ Returning 1 high-quality token instead of processing all remaining tokens")
                             return [normalized]
                         
                 else:
