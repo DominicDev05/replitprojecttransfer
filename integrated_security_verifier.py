@@ -40,9 +40,16 @@ class IntegratedSecurityVerifier:
     
     def __init__(self):
         """Initialize the integrated security verifier"""
-        # Primary security verifier (AlphaMemeAnalyzer-based)
-        self.primary_verifier = TokenSecurityVerifier()
-        logger.info("Initialized AlphaMemeAnalyzer security verifier as primary method")
+        # Primary security verifier (Real Solana Tracker Risk API)
+        try:
+            from real_solana_tracker_security import RealSolanaTrackerSecurity
+            self.primary_verifier = RealSolanaTrackerSecurity()
+            logger.info("Initialized Real Solana Tracker Risk API as primary method")
+        except Exception as e:
+            logger.error(f"Failed to initialize Real Solana Tracker Security: {e}")
+            # Fallback to original system
+            self.primary_verifier = TokenSecurityVerifier()
+            logger.info("Fallback to AlphaMemeAnalyzer security verifier")
         
         # Fallback verifiers
         self.solana_tracker = None
