@@ -337,7 +337,11 @@ async def discover_tokens():
                             # Stage 3: Social Verification
                             logger.info(f"🐦 Running social verification for {token_data['name']}")
                             try:
-                                is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
+                                # Add timeout protection for social verification
+                                is_socially_viable, social_details = await asyncio.wait_for(
+                                    social_verifier.verify_token_social(token_data),
+                                    timeout=30.0  # 30 second timeout
+                                )
                                 
                                 if is_socially_viable:
                                     token_data["social"] = social_details
