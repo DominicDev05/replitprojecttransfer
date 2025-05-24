@@ -288,6 +288,7 @@ async def discover_tokens():
                         # Skip if token name was processed in last 24 hours
                         if token_name in discovered_token_memory:
                             logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                            processed_tokens.add(token_address)  # Mark as processed to avoid reprocessing
                             continue
                         
                         # Found unprocessed token - process it completely
@@ -420,11 +421,12 @@ async def discover_tokens():
                         break  # Break after processing one token
                 
                 if not token_found:
-                    logger.info("No unprocessed tokens found in this cycle")
+                    logger.info("No unprocessed tokens found in this cycle - continuing discovery")
+                    # Wait 3 seconds to respect API rate limits, then continue discovery
+                    await asyncio.sleep(3)
+                    continue
             else:
                 logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
-            
-            # Removed keyword generation as requested
             
             # Wait 60 seconds before next discovery cycle
             logger.info("⏱️ Waiting 60 seconds before next discovery...")
@@ -663,7 +665,7 @@ async def update_trending_tokens():
     """Update trending tokens and generate keywords"""
     global trending_tokens
     
-    logger.info("Updating trending tokens and keywords")
+    # Keywords completely removed as requested
     
     try:
         # Get trending tokens from DexScreener

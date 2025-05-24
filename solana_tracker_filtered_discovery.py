@@ -194,9 +194,9 @@ class SolanaTrackerFilteredDiscovery:
                     
                     logger.info(f"🔐 Real risk score: {risk_score}/10 for {normalized['name']} - Factors: {risk_factors[:2]}")
                     
-                    # CHECK: If this token has good risk (4/10 or below), add it to results
+                    # CHECK: If this token has good risk (4/10 or below), stop and return it immediately
                     if risk_score <= 4.0:
-                        logger.info(f"🎯 FOUND GOOD TOKEN! {normalized['name']} has risk {risk_score}/10")
+                        logger.info(f"🎯 FOUND GOOD TOKEN! {normalized['name']} has risk {risk_score}/10 - Stopping discovery to process this token")
                         
                         # Extract security data from detailed response if available
                         if detailed_data and "pools" in detailed_data:
@@ -206,11 +206,10 @@ class SolanaTrackerFilteredDiscovery:
                                 if security_data:
                                     normalized["security"] = security_data
                         
-                        # Add this good token to results and continue checking more
+                        # Return this single good token immediately
                         if normalized["address"] and normalized["market_cap"] > 0:
-                            normalized_tokens.append(normalized)
-                            logger.info(f"✅ Added {normalized['name']} to good tokens list")
-                        # Continue checking remaining tokens
+                            logger.info("✅ Returning 1 high-quality token for pipeline processing")
+                            return [normalized]
                         
                 else:
                     # Fallback if detailed data not available

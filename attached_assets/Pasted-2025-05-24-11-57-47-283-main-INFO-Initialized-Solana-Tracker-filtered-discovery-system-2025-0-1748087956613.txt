@@ -1,0 +1,23 @@
+2025-05-24 11:57:47,283 - main - INFO - Initialized Solana Tracker filtered discovery system
+2025-05-24 11:57:47,283 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-05-24 11:57:47,283 - main - INFO - Initialized Social Verification system
+2025-05-24 11:57:47,283 - decision_signal - INFO - Decision and Signal Generator initialized
+2025-05-24 11:57:47,283 - main - INFO - Initialized Decision and Signal Generator
+2025-05-24 11:57:47,289 - main - INFO - Application started successfully
+2025-05-24 11:57:47,291 - main - INFO - Starting Solana Tracker filtered discovery loop
+2025-05-24 11:57:47,291 - main - INFO - 📂 Loaded 1 tokens from 24-hour memory
+2025-05-24 11:57:47,291 - main - INFO - 🔍 Running Solana Tracker filtered discovery...
+2025-05-24 11:57:47,291 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-05-24 11:57:47,291 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-05-24 11:57:47,291 - solana_tracker_discovery - INFO - API params: {'minMarketCap': 40000, 'maxMarketCap': 10000000, 'minLiquidity': 2000, 'minCreatedAt': 1747915067291}
+2025-05-24 11:57:48,719 - solana_tracker_discovery - INFO - Successfully fetched 486 pre-filtered tokens from Solana Tracker
+2025-05-24 11:57:48,719 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Doge In Space (4fRAzgxAUMz6wHk5Ys42xP9wmSFh9qsWZ5Bb87LK3zb6)
+2025-05-24 11:57:51,262 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Doge In Space - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 11:57:51,263 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! Doge In Space has risk 4/10 - Stopping discovery to process this token
+2025-05-24 11:57:51,263 - solana_tracker_discovery - INFO - ✅ Returning 1 high-quality token for pipeline processing
+2025-05-24 11:57:51,263 - solana_tracker_discovery - INFO - ✅ Found 1 tokens meeting ALL criteria!
+2025-05-24 11:57:51,263 - solana_tracker_discovery - INFO - Token 1: Doge In Space (DISA) - Age: 2.2h, Market Cap: $955,526, Liquidity: $100,000,000
+2025-05-24 11:57:51,263 - main - INFO - ✅ Found 1 pre-filtered tokens from Solana Tracker
+2025-05-24 11:57:51,263 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 11:57:51,263 - main - INFO - No unprocessed tokens found in this cycle - continuing discovery
+2025-05-24 11:57:51,264 - main - INFO - Updating trending tokens and keywords

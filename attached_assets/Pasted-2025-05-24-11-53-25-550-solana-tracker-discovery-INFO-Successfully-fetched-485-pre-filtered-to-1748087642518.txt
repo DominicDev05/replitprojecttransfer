@@ -1,0 +1,28 @@
+2025-05-24 11:53:25,550 - solana_tracker_discovery - INFO - Successfully fetched 485 pre-filtered tokens from Solana Tracker
+2025-05-24 11:53:25,550 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Doge In Space (4fRAzgxAUMz6wHk5Ys42xP9wmSFh9qsWZ5Bb87LK3zb6)
+2025-05-24 11:53:27,773 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Doge In Space - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 11:53:27,773 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! Doge In Space has risk 4/10
+2025-05-24 11:53:27,773 - solana_tracker_discovery - INFO - ✅ Added Doge In Space to good tokens list
+2025-05-24 11:53:27,773 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for ben (2pxZjYqC3DnusDbvTPwP8rRR1YA35aGGw398TjZZCNDL)
+2025-05-24 11:53:30,406 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for ben - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 11:53:30,406 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! ben has risk 4/10
+2025-05-24 11:53:30,406 - solana_tracker_discovery - INFO - ✅ Added ben to good tokens list
+2025-05-24 11:53:30,406 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for SGD (3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7)
+2025-05-24 11:53:32,934 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for SGD - Factors: ['LP Burned', 'Single Holder Ownership']
+2025-05-24 11:53:32,934 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Blood Moon (FVpKfQPXrVRYePh4UtpYGUnxrxxADsgfZXmxQ7J6GEDA)
+2025-05-24 11:53:35,497 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Blood Moon - Factors: ['No social media', 'LP Burned']
+2025-05-24 11:53:35,497 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! Blood Moon has risk 4/10
+2025-05-24 11:53:35,497 - solana_tracker_discovery - INFO - ✅ Added Blood Moon to good tokens list
+2025-05-24 11:53:35,497 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Sushi Cat (8WUyfx64DkmBwN2FyqcztUktTrqNqPUFsb1dyWVJobJx)
+2025-05-24 11:53:38,057 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Sushi Cat - Factors: ['No social media', 'LP Burned']
+2025-05-24 11:53:38,057 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! Sushi Cat has risk 4/10
+2025-05-24 11:53:38,057 - solana_tracker_discovery - INFO - ✅ Added Sushi Cat to good tokens list
+2025-05-24 11:53:38,057 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for zaza (GoFnnYAGY8NEP53u5vbzuGEafL3DF9TkaQhLY7dxXmjw)
+2025-05-24 11:53:40,300 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for zaza - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:53:40,300 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for AI in One (DHe91nSG1HH1269EGHF3fLVoqimAvX3guy3a7VVu5KZb)
+2025-05-24 11:53:42,913 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for AI in One - Factors: ['No social media', 'Rugged']
+2025-05-24 11:53:42,913 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Luca Netz 🐧✳️ (8wP5hecsBmr2gccjQRYwBaKjewSeS4FsraHpxr1BqPhg)
+2025-05-24 11:53:45,484 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for Luca Netz 🐧✳️ - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:53:45,484 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for CoinStore (DEMDMRsVrjJL6LpH4wCoh2ngQUVpzPHNqra1Cc3cvHCp)
+2025-05-24 11:53:48,078 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for CoinStore - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:53:48,078 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Peanut The Dog (73yWwwQHxLueM3ucNFrghGi2mEv6vLy2oHkWDM9qH8D2)
