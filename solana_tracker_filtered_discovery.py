@@ -139,14 +139,8 @@ class SolanaTrackerFilteredDiscovery:
             List of normalized token data with authentic risk scores
         """
         normalized_tokens = []
-        tokens_checked = 0
-        max_tokens_to_check = 20  # Limit to first 20 tokens for efficiency
         
         for token in raw_tokens:
-            tokens_checked += 1
-            if tokens_checked > max_tokens_to_check:
-                logger.info(f"📊 Reached limit of {max_tokens_to_check} tokens checked. Found {len(normalized_tokens)} good tokens.")
-                break
             try:
                 # Extract basic token information
                 token_address = token.get("mint", "")
@@ -183,29 +177,6 @@ class SolanaTrackerFilteredDiscovery:
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
                     logger.info(f"✅ Added token to batch: {normalized['name']} - Pipeline will handle security verification")
-                        
-                else:
-                    # Fallback if detailed data not available
-                    normalized["risk"] = {
-                        "score": 5.0,
-                        "rugged": False,
-                        "risks": [],
-                        "risk_factors": [],
-                        "source": "Risk data unavailable"
-                    }
-                    logger.warning(f"⚠️ No risk data available for {normalized['name']}")
-                
-                # Extract security data from detailed response if available (for higher risk tokens)
-                if detailed_data and "pools" in detailed_data:
-                    pools = detailed_data.get("pools", [])
-                    if pools and len(pools) > 0:
-                        security_data = pools[0].get("security", {})
-                        if security_data:
-                            normalized["security"] = security_data
-                
-                # Only add tokens with valid data (continue with higher risk tokens)
-                if normalized["address"] and normalized["market_cap"] > 0:
-                    normalized_tokens.append(normalized)
                 
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")

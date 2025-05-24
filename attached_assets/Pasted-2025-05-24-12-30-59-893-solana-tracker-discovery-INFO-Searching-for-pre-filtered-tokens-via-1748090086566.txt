@@ -1,0 +1,82 @@
+2025-05-24 12:30:59,893 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-05-24 12:30:59,893 - solana_tracker_discovery - INFO - API params: {'minMarketCap': 40000, 'maxMarketCap': 10000000, 'minLiquidity': 2000, 'minCreatedAt': 1747917059893}
+[2025-05-24 12:30:59 +0000] [9656] [INFO] Handling signal: winch
+[2025-05-24 12:31:00 +0000] [9656] [INFO] Handling signal: winch
+[2025-05-24 12:31:00 +0000] [9656] [INFO] Handling signal: winch
+[2025-05-24 12:31:00 +0000] [9656] [INFO] Handling signal: winch
+[2025-05-24 12:31:00 +0000] [9656] [INFO] Handling signal: winch
+[2025-05-24 12:31:00 +0000] [9656] [INFO] Handling signal: winch
+[2025-05-24 12:31:00 +0000] [9656] [INFO] Handling signal: winch
+2025-05-24 12:31:01,369 - solana_tracker_discovery - INFO - Successfully fetched 489 pre-filtered tokens from Solana Tracker
+2025-05-24 12:31:01,369 - solana_tracker_discovery - INFO - ✅ Added token to batch: Doge In Space - Pipeline will handle security verification
+2025-05-24 12:31:01,369 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,369 - solana_tracker_discovery - INFO - ✅ Added token to batch: ben - Pipeline will handle security verification
+2025-05-24 12:31:01,369 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,369 - solana_tracker_discovery - INFO - ✅ Added token to batch: SGD - Pipeline will handle security verification
+2025-05-24 12:31:01,369 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,369 - solana_tracker_discovery - INFO - ✅ Added token to batch: Blood Moon - Pipeline will handle security verification
+2025-05-24 12:31:01,369 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,369 - solana_tracker_discovery - INFO - ✅ Added token to batch: Sushi Cat - Pipeline will handle security verification
+2025-05-24 12:31:01,369 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: ITRIX - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: Nitro - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: AI in One - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: Infinite Boost & Solana Glitch - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: ONCO - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: Buy The Dips - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: ERIC TRUMP - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: baddiecoin - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: Peanut The Dog - Pipeline will handle security verification
+2025-05-24 12:31:01,370 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,370 - solana_tracker_discovery - INFO - ✅ Added token to batch: AppleAi - Pipeline will handle security verification
+2025-05-24 12:31:01,371 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - ✅ Added token to batch: TokenOS AI - Pipeline will handle security verification
+2025-05-24 12:31:01,371 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - ✅ Added token to batch: Juntos Crypto - Pipeline will handle security verification
+2025-05-24 12:31:01,371 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - ✅ Added token to batch: Luca Netz 🐧✳️ - Pipeline will handle security verification
+2025-05-24 12:31:01,371 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - ✅ Added token to batch: zaza - Pipeline will handle security verification
+2025-05-24 12:31:01,371 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - ✅ Added token to batch: CoinStore - Pipeline will handle security verification
+2025-05-24 12:31:01,371 - solana_tracker_discovery - WARNING - Error normalizing token data: name 'detailed_data' is not defined
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - 📊 Reached limit of 20 tokens checked. Found 20 good tokens.
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - Normalized 20 tokens with valid data
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - ✅ Found 20 tokens meeting ALL criteria!
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - Token 1: Doge In Space (DISA) - Age: 2.8h, Market Cap: $955,526, Liquidity: $100,000,000
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - Token 2: ben (BEN) - Age: 15.5h, Market Cap: $5,178,868, Liquidity: $5,127,089
+2025-05-24 12:31:01,371 - solana_tracker_discovery - INFO - Token 3: SGD (SGD) - Age: 7.5h, Market Cap: $7,799,026, Liquidity: $779,903
+2025-05-24 12:31:01,371 - main - INFO - ✅ Found 20 pre-filtered tokens from Solana Tracker
+2025-05-24 12:31:01,371 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ben - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping SGD - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Blood Moon - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Sushi Cat - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ITRIX - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - 🎯 Processing token: Nitro (NITRO )
+2025-05-24 12:31:01,372 - main - INFO - 📝 Added Nitro to 24-hour memory
+2025-05-24 12:31:01,372 - main - INFO - 🔒 Running security verification for Nitro
+2025-05-24 12:31:01,372 - main - INFO - ❌ Rejected unsafe token: FEHXY8XdsN3PQj3eiobR45QHgMsoDXrSctpLwESDYnBo
+2025-05-24 12:31:01,372 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping AI in One - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Infinite Boost & Solana Glitch - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ONCO - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Buy The Dips - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ERIC TRUMP - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping baddiecoin - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Peanut The Dog - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping AppleAi - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping TokenOS AI - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping Juntos Crypto - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping Luca Netz 🐧✳️ - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping zaza - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping CoinStore - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏱️ Waiting 60 seconds before next discovery...

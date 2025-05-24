@@ -1,0 +1,26 @@
+2025-05-24 12:31:01,371 - main - INFO - ✅ Found 20 pre-filtered tokens from Solana Tracker
+2025-05-24 12:31:01,371 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ben - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping SGD - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Blood Moon - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Sushi Cat - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ITRIX - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - 🎯 Processing token: Nitro (NITRO )
+2025-05-24 12:31:01,372 - main - INFO - 📝 Added Nitro to 24-hour memory
+2025-05-24 12:31:01,372 - main - INFO - 🔒 Running security verification for Nitro
+2025-05-24 12:31:01,372 - main - INFO - ❌ Rejected unsafe token: FEHXY8XdsN3PQj3eiobR45QHgMsoDXrSctpLwESDYnBo
+2025-05-24 12:31:01,372 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping AI in One - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Infinite Boost & Solana Glitch - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ONCO - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Buy The Dips - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping ERIC TRUMP - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping baddiecoin - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping Peanut The Dog - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping AppleAi - processed within last 24 hours
+2025-05-24 12:31:01,372 - main - INFO - ⏭️ Skipping TokenOS AI - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping Juntos Crypto - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping Luca Netz 🐧✳️ - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping zaza - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏭️ Skipping CoinStore - processed within last 24 hours
+2025-05-24 12:31:01,373 - main - INFO - ⏱️ Waiting 60 seconds before next discovery...
