@@ -329,7 +329,7 @@ async def discover_tokens():
                         
                         # Add 5-second delay after security verification to prevent rate limiting
                         logger.info("⏱️ Waiting 5 seconds after security scan...")
-                        await asyncio.sleep(5)
+                        time.sleep(5)  # Use synchronous sleep instead of async
                         logger.info(f"🔍 DEBUG: After delay, is_safe={is_safe}, risk_score={risk_score}")
                         
                         if is_safe:
