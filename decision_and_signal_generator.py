@@ -238,29 +238,33 @@ class DecisionAndSignalGenerator:
             liquidity = token_data.get("liquidity", 0)
             age_hours = token_data.get("age_hours", 0)
             
-            # Extract scores
-            security_score = token_data.get("security", {}).get("score", 0)
+            # Extract scores - fix security score extraction
+            security_data = token_data.get("security", {})
+            # Convert risk score (0-10) to security score (0-100) - lower risk = higher security
+            risk_score = security_data.get("risk_score", 10)
+            security_score = max(0, 100 - (risk_score * 10))  # Convert 5.0 risk -> 50 security
+            
             social_score = token_data.get("social", {}).get("social_score", 0)
             decision_score = decision_details.get("decision_score", 0)
             
-            # Format message
-            message = f"""{emoji} **{signal_type}** - {name} ({symbol})
+            # Format message for Telegram (fix formatting issues)
+            message = f"""{emoji} *{signal_type}* - {name} ({symbol})
 
-🏷️ **Token Info:**
+🏷️ *Token Info:*
 📍 Address: `{address[:8]}...{address[-8:]}`
 💰 Market Cap: ${market_cap:,.0f}
 💧 Liquidity: ${liquidity:,.0f}
 ⏰ Age: {age_hours:.1f} hours
 
-📊 **Scores:**
-🔒 Security: {security_score}/100
-🐦 Social: {social_score}/100
+📊 *Scores:*
+🔒 Security: {security_score:.0f}/100
+🐦 Social: {social_score:.1f}/100
 🎯 Decision: {decision_score:.1f}/100
 
-⚡ **Priority:** {priority}
-🕐 **Time:** {datetime.now().strftime('%H:%M:%S')}
+⚡ *Priority:* {priority}
+🕐 *Time:* {datetime.now().strftime('%H:%M:%S')}
 
-💡 **Analysis:** {decision_details.get('reasoning', 'N/A')}"""
+💡 *Analysis:* {decision_details.get('reasoning', 'Token meets minimum thresholds')}"""
 
             # Actually send the message to Telegram
             if TELEGRAM_AVAILABLE:
