@@ -59,9 +59,11 @@ class SocialVerifier:
             token_address = token_data.get("address", "")
             
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
+            logger.info(f"🔍 DEBUG: About to call TweetScout API for {token_name}")
             
             # Search for tweets about this token using TweetScout API
             social_data = await self._search_token_tweets(token_name, token_symbol, token_address)
+            logger.info(f"🔍 DEBUG: TweetScout API returned for {token_name}")
             
             if social_data and social_data.get("tweets"):
                 # Analyze the real Twitter data
