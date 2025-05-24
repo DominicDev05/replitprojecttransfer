@@ -152,11 +152,11 @@ class DecisionAndSignalGenerator:
         Returns:
             Signal type string
         """
-        if decision_score >= 85:
+        if decision_score >= 65:
             return "STRONG_BUY"
-        elif decision_score >= 70:
+        elif decision_score >= 50:
             return "BUY"
-        elif decision_score >= 60:
+        elif decision_score >= 45:
             return "WATCH"
         else:
             return "NONE"
