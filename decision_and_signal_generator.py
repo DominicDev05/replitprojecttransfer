@@ -17,6 +17,15 @@ from datetime import datetime
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger("decision_signal")
 
+# Import your existing Telegram sender
+try:
+    from reliable_telegram_sender import send_message
+    TELEGRAM_AVAILABLE = True
+    logger.info("Telegram sender successfully imported")
+except ImportError:
+    TELEGRAM_AVAILABLE = False
+    logger.warning("Telegram sender not available")
+
 class DecisionAndSignalGenerator:
     """
     Decision and signal generation system for tokens that have passed
@@ -253,6 +262,19 @@ class DecisionAndSignalGenerator:
 
 💡 **Analysis:** {decision_details.get('reasoning', 'N/A')}"""
 
+            # Actually send the message to Telegram
+            if TELEGRAM_AVAILABLE:
+                try:
+                    success = send_message(message)
+                    if success:
+                        logger.info(f"📤 Successfully sent Telegram signal for {name}")
+                    else:
+                        logger.error(f"❌ Failed to send Telegram signal for {name}")
+                except Exception as e:
+                    logger.error(f"❌ Error sending Telegram message: {e}")
+            else:
+                logger.warning("📵 Telegram sender not available - signal not sent")
+            
             return message
             
         except Exception as e:
