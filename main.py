@@ -418,7 +418,7 @@ async def discover_tokens():
                         logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
                         logger.error(f"Full traceback: {traceback.format_exc()}")
                         logger.info("Continuing to next token...")
-                        break  # Break after processing one token
+                        continue  # Continue to next token in the batch
                 
                 if not token_found:
                     logger.info("No unprocessed tokens found in this cycle - continuing discovery")
