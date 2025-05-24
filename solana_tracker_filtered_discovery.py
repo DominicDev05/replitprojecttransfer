@@ -104,25 +104,54 @@ class SolanaTrackerFilteredDiscovery:
             logger.error(f"Error fetching tokens from Solana Tracker API: {e}")
             return []
     
+    def fetch_detailed_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """
+        Fetch detailed token data including risk information from individual token endpoint.
+        
+        Args:
+            token_address: Token mint address
+            
+        Returns:
+            Detailed token data with risk information or None if failed
+        """
+        try:
+            url = f"{self.base_url}/tokens/{token_address}"
+            response = requests.get(url, headers=self.headers, timeout=15)
+            
+            if response.status_code == 200:
+                return response.json()
+            else:
+                logger.warning(f"Failed to fetch detailed data for {token_address}: {response.status_code}")
+                return None
+                
+        except Exception as e:
+            logger.warning(f"Error fetching detailed token data for {token_address}: {e}")
+            return None
+
     def normalize_token_data(self, raw_tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Convert Solana Tracker API response to normalized format.
+        Convert Solana Tracker API response to normalized format with real risk data.
         
         Args:
             raw_tokens: Raw token data from Solana Tracker API
             
         Returns:
-            List of normalized token data
+            List of normalized token data with authentic risk scores
         """
         normalized_tokens = []
         
         for token in raw_tokens:
             try:
+                # Extract basic token information
+                token_address = token.get("mint", "")
+                if not token_address:
+                    continue
+                
                 # Extract token information from Solana Tracker format
                 normalized = {
                     "name": token.get("name", "Unknown"),
                     "symbol": token.get("symbol", "Unknown"),
-                    "address": token.get("mint", ""),  # Solana Tracker uses 'mint' for token address
+                    "address": token_address,
                     "market_cap": float(token.get("marketCapUsd", 0)),
                     "liquidity": float(token.get("liquidityUsd", 0)),
                     "price": float(token.get("price", 0)),
@@ -144,29 +173,42 @@ class SolanaTrackerFilteredDiscovery:
                 # Add volume estimation (liquidity as proxy)
                 normalized["volume_5min"] = normalized["liquidity"]  # Approximate
                 
-                # Extract REAL risk data from Solana Tracker response
-                risk_data = token.get("risk", {})
-                if risk_data:
+                # Fetch REAL risk data from detailed endpoint
+                logger.info(f"🔍 Fetching detailed risk data for {normalized['name']} ({token_address})")
+                detailed_data = self.fetch_detailed_token_data(token_address)
+                
+                if detailed_data and "risk" in detailed_data:
+                    risk_data = detailed_data["risk"]
+                    risk_score = risk_data.get("score", 5.0)
+                    risk_factors = [risk.get("name", "Unknown") for risk in risk_data.get("risks", [])]
+                    
                     normalized["risk"] = {
-                        "score": risk_data.get("score", 5.0),
+                        "score": float(risk_score),
                         "rugged": risk_data.get("rugged", False),
                         "risks": risk_data.get("risks", []),
-                        "source": "Solana Tracker API"
+                        "risk_factors": risk_factors,
+                        "source": "Solana Tracker Risk API"
                     }
-                    logger.info(f"🔐 Extracted real risk score {risk_data.get('score', 5.0)}/10 for {normalized['name']}")
+                    
+                    logger.info(f"🔐 Real risk score: {risk_score}/10 for {normalized['name']} - Factors: {risk_factors[:2]}")
                 else:
-                    # No risk data available from API
+                    # Fallback if detailed data not available
                     normalized["risk"] = {
                         "score": 5.0,
                         "rugged": False,
                         "risks": [],
-                        "source": "No risk data available"
+                        "risk_factors": [],
+                        "source": "Risk data unavailable"
                     }
+                    logger.warning(f"⚠️ No risk data available for {normalized['name']}")
                 
-                # Extract security data if available
-                security_data = token.get("security", {})
-                if security_data:
-                    normalized["security"] = security_data
+                # Extract security data from detailed response if available
+                if detailed_data and "pools" in detailed_data:
+                    pools = detailed_data.get("pools", [])
+                    if pools and len(pools) > 0:
+                        security_data = pools[0].get("security", {})
+                        if security_data:
+                            normalized["security"] = security_data
                 
                 # Only add tokens with valid data
                 if normalized["address"] and normalized["market_cap"] > 0:
