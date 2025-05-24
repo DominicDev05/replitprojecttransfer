@@ -224,6 +224,8 @@ async def discover_tokens():
     
     # Track processed tokens to avoid duplicate work
     processed_tokens = set()
+    # Track discovered token names with timestamps (24-hour memory)
+    discovered_token_memory = {}
     
     while True:
         try:
@@ -231,6 +233,17 @@ async def discover_tokens():
             
             # Update timestamp
             system_status["last_discovery_run"] = time.time()
+            
+            # Clean up old tokens from memory (remove tokens older than 24 hours)
+            current_time = time.time()
+            tokens_to_remove = []
+            for token_name, timestamp in discovered_token_memory.items():
+                if current_time - timestamp > 86400:  # 24 hours = 86400 seconds
+                    tokens_to_remove.append(token_name)
+            
+            for token_name in tokens_to_remove:
+                del discovered_token_memory[token_name]
+                logger.info(f"🗑️ Removed {token_name} from 24-hour memory")
             
             # Get pre-filtered tokens from Solana Tracker
             filtered_tokens = solana_tracker_discovery.discover_tokens()
