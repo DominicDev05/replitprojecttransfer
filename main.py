@@ -261,6 +261,9 @@ async def discover_tokens():
                         # Stage 2: Security Verification using existing token data
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
                         
+                        # Add 30-second delay to avoid API rate limits on security checks
+                        await asyncio.sleep(30)
+                        
                         # Extract security info from existing token data (no additional API calls)
                         security = token_data.get('security', {})
                         risk_info = token_data.get('risk', {})
@@ -280,8 +283,8 @@ async def discover_tokens():
                             risk_score = 10.0
                             risk_factors.append("Token is rugged")
                         
-                        # Assess safety
-                        is_safe = risk_score <= 7.0
+                        # Assess safety - only accept very low risk tokens (4/10 or below)
+                        is_safe = risk_score <= 4.0
                         details = {
                             'source': 'Discovery Data Analysis',
                             'risk_score': min(risk_score, 10.0),
