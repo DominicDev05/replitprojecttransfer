@@ -193,6 +193,24 @@ class SolanaTrackerFilteredDiscovery:
                     }
                     
                     logger.info(f"🔐 Real risk score: {risk_score}/10 for {normalized['name']} - Factors: {risk_factors[:2]}")
+                    
+                    # CHECK: If this token has good risk (4/10 or below), stop and return it immediately
+                    if risk_score <= 4.0:
+                        logger.info(f"🎯 FOUND GOOD TOKEN! {normalized['name']} has risk {risk_score}/10 - Stopping discovery to process this token")
+                        
+                        # Extract security data from detailed response if available
+                        if detailed_data and "pools" in detailed_data:
+                            pools = detailed_data.get("pools", [])
+                            if pools and len(pools) > 0:
+                                security_data = pools[0].get("security", {})
+                                if security_data:
+                                    normalized["security"] = security_data
+                        
+                        # Return this single good token immediately
+                        if normalized["address"] and normalized["market_cap"] > 0:
+                            logger.info(f"✅ Returning 1 high-quality token instead of processing all {len(token_list)} tokens")
+                            return [normalized]
+                        
                 else:
                     # Fallback if detailed data not available
                     normalized["risk"] = {
@@ -204,7 +222,7 @@ class SolanaTrackerFilteredDiscovery:
                     }
                     logger.warning(f"⚠️ No risk data available for {normalized['name']}")
                 
-                # Extract security data from detailed response if available
+                # Extract security data from detailed response if available (for higher risk tokens)
                 if detailed_data and "pools" in detailed_data:
                     pools = detailed_data.get("pools", [])
                     if pools and len(pools) > 0:
@@ -212,7 +230,7 @@ class SolanaTrackerFilteredDiscovery:
                         if security_data:
                             normalized["security"] = security_data
                 
-                # Only add tokens with valid data
+                # Only add tokens with valid data (continue with higher risk tokens)
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
                 
