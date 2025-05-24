@@ -106,15 +106,19 @@ class RealSolanaTrackerSecurity:
         try:
             await self.ensure_session()
             
-            url = f"{self.base_url}/tokens/{token_address}/risk"
+            url = f"{self.base_url}/risk"
             headers = {
-                'Authorization': f'Bearer {self.api_key}',
+                'X-API-KEY': self.api_key,
                 'Content-Type': 'application/json'
+            }
+            
+            params = {
+                'address': token_address
             }
             
             logger.info(f"Fetching real risk score for {token_address}")
             
-            async with self.session.get(url, headers=headers) as response:
+            async with self.session.get(url, headers=headers, params=params) as response:
                 if response.status == 200:
                     data = await response.json()
                     
