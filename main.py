@@ -224,8 +224,21 @@ async def discover_tokens():
     
     # Track processed tokens to avoid duplicate work
     processed_tokens = set()
-    # Track discovered token names with timestamps (24-hour memory)
-    discovered_token_memory = {}
+    # Load 24-hour memory from file
+    memory_file = "token_memory_24h.json"
+    
+    def load_token_memory():
+        try:
+            if os.path.exists(memory_file):
+                with open(memory_file, 'r') as f:
+                    memory = json.load(f)
+                logger.info(f"📂 Loaded {len(memory)} tokens from 24-hour memory")
+                return memory
+        except Exception as e:
+            logger.error(f"Error loading token memory: {e}")
+        return {}
+    
+    discovered_token_memory = load_token_memory()
     
     while True:
         try:
@@ -283,9 +296,14 @@ async def discover_tokens():
                         
                         # Add to processed list immediately to avoid reprocessing
                         processed_tokens.add(token_address)
-                        # Add token name to 24-hour memory
+                        # Add token name to 24-hour memory and save to file
                         discovered_token_memory[token_name] = current_time
-                        logger.info(f"📝 Added {token_name} to 24-hour memory")
+                        try:
+                            with open(memory_file, 'w') as f:
+                                json.dump(discovered_token_memory, f)
+                            logger.info(f"📝 Added {token_name} to 24-hour memory")
+                        except Exception as e:
+                            logger.error(f"Error saving token memory: {e}")
                         
                         # Stage 2: Security Verification using existing token data
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
