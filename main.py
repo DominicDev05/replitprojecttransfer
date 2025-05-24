@@ -411,6 +411,9 @@ async def discover_tokens():
                                 logger.info(f"❌ Rejected unsafe token: {token_address} (No details available)")
                         
                         system_status["security_checks"] += 1
+                        
+                        # Break out of the token processing loop to continue with next token
+                        break
                     
                     except Exception as e:
                         import traceback
