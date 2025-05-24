@@ -1,0 +1,27 @@
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - ✅ Added token to batch: BoneN - Pipeline will handle security verification
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - ✅ Added token to batch: digital terror ism - Pipeline will handle security verification
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - ✅ Added token to batch: TestToken - Pipeline will handle security verification
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - ✅ Added token to batch: Yapper - Pipeline will handle security verification
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - ✅ Added token to batch: Chat3 - Pipeline will handle security verification
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - Normalized 480 tokens with valid data
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - ✅ Found 480 tokens meeting ALL criteria!
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - Token 1: Doge In Space (DISA) - Age: 13.6h, Market Cap: $955,534, Liquidity: $100,000,000
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - Token 2: SGD (SGD) - Age: 18.3h, Market Cap: $7,799,026, Liquidity: $779,903
+2025-05-24 23:21:07,672 - solana_tracker_discovery - INFO - Token 3: KOLar (KOL) - Age: 6.8h, Market Cap: $7,110,249, Liquidity: $501,343
+2025-05-24 23:21:07,673 - main - INFO - ✅ Found 480 pre-filtered tokens from Solana Tracker
+2025-05-24 23:21:07,673 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 23:21:07,673 - main - INFO - ⏭️ Skipping SGD - processed within last 24 hours
+2025-05-24 23:21:07,673 - main - INFO - ⏭️ Skipping KOLar - processed within last 24 hours
+2025-05-24 23:21:07,673 - main - INFO - ⏭️ Skipping Blood Moon - processed within last 24 hours
+2025-05-24 23:21:07,673 - main - INFO - 🎯 Processing token: Test (TEST)
+2025-05-24 23:21:07,673 - main - INFO - 📝 Added Test to 24-hour memory
+2025-05-24 23:21:07,673 - main - INFO - 🔒 Running security verification for Test
+2025-05-24 23:21:07,673 - integrated_security - INFO - Successfully verified B1pCYsUJGJDiHDPH1H2E81u3JaCiyQdAZvEwVa5xbonk using AlphaMemeAnalyzer
+2025-05-24 23:21:07,673 - main - INFO - 📊 Risk Assessment: 6.0/10 | Source: AlphaMemeAnalyzer
+2025-05-24 23:21:07,674 - main - INFO - ❌ Token rejected: Risk score 6.0/10 exceeds threshold of 4.0/10
+2025-05-24 23:21:07,674 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-24 23:21:12,674 - main - INFO - 🔍 DEBUG: After delay, is_safe=False, risk_score=6.0
+2025-05-24 23:21:12,674 - main - INFO - ❌ Rejected unsafe token: B1pCYsUJGJDiHDPH1H2E81u3JaCiyQdAZvEwVa5xbonk
+2025-05-24 23:21:12,674 - main - INFO -    📊 Risk Score: 6.0/10 | Source: AlphaMemeAnalyzer
+2025-05-24 23:21:12,674 - main - INFO -    ⚠️  Risk Factors: Contract not verified, Mint authority active
+2025-05-24 23:21:12,674 - main - INFO - ⏱️ Waiting 60 seconds before next discovery...

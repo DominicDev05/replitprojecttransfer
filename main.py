@@ -412,8 +412,8 @@ async def discover_tokens():
                         
                         system_status["security_checks"] += 1
                         
-                        # Break out of the token processing loop to continue with next token
-                        break
+                        # Continue to next token in the list (remove break to process all tokens)
+                        continue
                     
                     except Exception as e:
                         import traceback
