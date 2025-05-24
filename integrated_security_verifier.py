@@ -88,8 +88,7 @@ class IntegratedSecurityVerifier:
         try:
             is_safe, details = await self.primary_verifier.verify_token_safety(
                 token_address=token_address,
-                max_risk_score=max_risk_score,
-                require_verification=require_verification
+                max_risk_score=max_risk_score
             )
             logger.info(f"Successfully verified {token_address} using AlphaMemeAnalyzer")
             return is_safe, details
