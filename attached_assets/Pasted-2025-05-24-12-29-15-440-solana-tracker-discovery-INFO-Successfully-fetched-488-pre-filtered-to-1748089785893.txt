@@ -1,0 +1,16 @@
+2025-05-24 12:29:15,440 - solana_tracker_discovery - INFO - Successfully fetched 488 pre-filtered tokens from Solana Tracker
+2025-05-24 12:29:15,440 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Doge In Space (4fRAzgxAUMz6wHk5Ys42xP9wmSFh9qsWZ5Bb87LK3zb6)
+2025-05-24 12:29:17,994 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Doge In Space - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 12:29:17,994 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! Doge In Space has risk 4/10 - Adding to results and continuing discovery
+2025-05-24 12:29:17,994 - solana_tracker_discovery - INFO - ✅ Added good token to batch. Total good tokens found: 1
+2025-05-24 12:29:17,994 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for ben (2pxZjYqC3DnusDbvTPwP8rRR1YA35aGGw398TjZZCNDL)
+2025-05-24 12:29:20,592 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for ben - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 12:29:20,592 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! ben has risk 4/10 - Adding to results and continuing discovery
+2025-05-24 12:29:20,593 - solana_tracker_discovery - INFO - ✅ Added good token to batch. Total good tokens found: 2
+2025-05-24 12:29:20,593 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for SGD (3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7)
+2025-05-24 12:29:22,820 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for SGD - Factors: ['LP Burned', 'Single Holder Ownership']
+2025-05-24 12:29:22,820 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Blood Moon (FVpKfQPXrVRYePh4UtpYGUnxrxxADsgfZXmxQ7J6GEDA)
+2025-05-24 12:29:25,371 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Blood Moon - Factors: ['No social media', 'LP Burned']
+2025-05-24 12:29:25,371 - solana_tracker_discovery - INFO - 🎯 FOUND GOOD TOKEN! Blood Moon has risk 4/10 - Adding to results and continuing discovery
+2025-05-24 12:29:25,371 - solana_tracker_discovery - INFO - ✅ Added good token to batch. Total good tokens found: 4
+2025-05-24 12:29:25,372 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Sushi 

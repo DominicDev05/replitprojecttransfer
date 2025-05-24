@@ -179,46 +179,10 @@ class SolanaTrackerFilteredDiscovery:
                 # Add volume estimation (liquidity as proxy)
                 normalized["volume_5min"] = normalized["liquidity"]  # Approximate
                 
-                # Fetch REAL risk data from detailed endpoint with delay to avoid rate limits
-                logger.info(f"🔍 Fetching detailed risk data for {normalized['name']} ({token_address})")
-                import time
-                time.sleep(2)  # 2-second delay between API calls to avoid rate limits
-                detailed_data = self.fetch_detailed_token_data(token_address)
-                
-                if detailed_data and "risk" in detailed_data:
-                    risk_data = detailed_data["risk"]
-                    risk_score = risk_data.get("score", 5.0)
-                    risk_factors = [risk.get("name", "Unknown") for risk in risk_data.get("risks", [])]
-                    
-                    normalized["risk"] = {
-                        "score": float(risk_score),
-                        "rugged": risk_data.get("rugged", False),
-                        "risks": risk_data.get("risks", []),
-                        "risk_factors": risk_factors,
-                        "source": "Solana Tracker Risk API"
-                    }
-                    
-                    logger.info(f"🔐 Real risk score: {risk_score}/10 for {normalized['name']} - Factors: {risk_factors[:2]}")
-                    
-                    # CHECK: If this token has good risk (4/10 or below), add it to results but continue checking others
-                    if risk_score <= 4.0:
-                        logger.info(f"🎯 FOUND GOOD TOKEN! {normalized['name']} has risk {risk_score}/10 - Adding to results and continuing discovery")
-                        
-                        # Extract security data from detailed response if available
-                        if detailed_data and "pools" in detailed_data:
-                            pools = detailed_data.get("pools", [])
-                            if pools and len(pools) > 0:
-                                security_data = pools[0].get("security", {})
-                                if security_data:
-                                    normalized["security"] = security_data
-                        
-                        # Add this good token to results and continue checking others
-                        if normalized["address"] and normalized["market_cap"] > 0:
-                            normalized_tokens.append(normalized)
-                            logger.info(f"✅ Added good token to batch. Total good tokens found: {len(normalized_tokens)}")
-                            
-                            # Continue to next token to find more good ones
-                            continue
+                # Add basic token data without security filtering - let pipeline handle security
+                if normalized["address"] and normalized["market_cap"] > 0:
+                    normalized_tokens.append(normalized)
+                    logger.info(f"✅ Added token to batch: {normalized['name']} - Pipeline will handle security verification")
                         
                 else:
                     # Fallback if detailed data not available
