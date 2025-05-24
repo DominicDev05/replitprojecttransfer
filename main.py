@@ -272,12 +272,20 @@ async def discover_tokens():
                             processed_tokens.add(token_address)  # Mark as processed
                             continue
                         
+                        # Skip if token name was processed in last 24 hours
+                        if token_name in discovered_token_memory:
+                            logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                            continue
+                        
                         # Found unprocessed token - process it completely
                         token_found = True
                         logger.info(f"🎯 Processing token: {token_name} ({token_symbol})")
                         
                         # Add to processed list immediately to avoid reprocessing
                         processed_tokens.add(token_address)
+                        # Add token name to 24-hour memory
+                        discovered_token_memory[token_name] = current_time
+                        logger.info(f"📝 Added {token_name} to 24-hour memory")
                         
                         # Stage 2: Security Verification using existing token data
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
@@ -391,17 +399,14 @@ async def discover_tokens():
                         logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
                         logger.error(f"Full traceback: {traceback.format_exc()}")
                         logger.info("Continuing to next token...")
+                        break  # Break after processing one token
                 
-                logger.info(f"Completed processing cycle - processed {tokens_processed} tokens")
+                if not token_found:
+                    logger.info("No unprocessed tokens found in this cycle")
             else:
                 logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
             
-            # Update trending tokens periodically
-            current_time = time.time()
-            if "last_trending_update" not in system_status or \
-               current_time - system_status.get("last_trending_update", 0) > config["keyword_refresh_interval"]:
-                await update_trending_tokens()
-                system_status["last_trending_update"] = current_time
+            # Skip keyword generation (not needed)
             
             # Wait 60 seconds before next discovery cycle
             logger.info("⏱️ Waiting 60 seconds before next discovery...")
