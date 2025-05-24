@@ -198,12 +198,12 @@ class DecisionAndSignalGenerator:
         Returns:
             Reasoning string
         """
-        if decision_score >= 85:
-            return "Exceptional token with high security and social scores"
-        elif decision_score >= 70:
-            return "Strong token with good fundamentals and community interest"
-        elif decision_score >= 60:
-            return "Promising token worth monitoring"
+        if decision_score >= 65:
+            return "Strong token with excellent social momentum and security fundamentals"
+        elif decision_score >= 50:
+            return "Promising early-stage token with growing social activity"
+        elif decision_score >= 45:
+            return "Quality token meeting minimum criteria with potential upside"
         else:
             return "Token does not meet minimum thresholds"
     
@@ -247,24 +247,24 @@ class DecisionAndSignalGenerator:
             social_score = token_data.get("social", {}).get("social_score", 0)
             decision_score = decision_details.get("decision_score", 0)
             
-            # Format message for Telegram (fix formatting issues)
-            message = f"""{emoji} *{signal_type}* - {name} ({symbol})
+            # Format message for Telegram (clean formatting)
+            message = f"""{emoji} {signal_type} - {name} ({symbol})
 
-🏷️ *Token Info:*
-📍 Address: `{address[:8]}...{address[-8:]}`
+🏷️ Token Info:
+📍 Address: {address[:8]}...{address[-8:]}
 💰 Market Cap: ${market_cap:,.0f}
 💧 Liquidity: ${liquidity:,.0f}
 ⏰ Age: {age_hours:.1f} hours
 
-📊 *Scores:*
+📊 Scores:
 🔒 Security: {security_score:.0f}/100
 🐦 Social: {social_score:.1f}/100
 🎯 Decision: {decision_score:.1f}/100
 
-⚡ *Priority:* {priority}
-🕐 *Time:* {datetime.now().strftime('%H:%M:%S')}
+⚡ Priority: {priority}
+🕐 Time: {datetime.now().strftime('%H:%M:%S')}
 
-💡 *Analysis:* {decision_details.get('reasoning', 'Token meets minimum thresholds')}"""
+💡 Analysis: {decision_details.get('reasoning', 'Token meets minimum thresholds')}"""
 
             # Actually send the message to Telegram
             if TELEGRAM_AVAILABLE:
