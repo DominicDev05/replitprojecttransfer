@@ -173,8 +173,10 @@ class SolanaTrackerFilteredDiscovery:
                 # Add volume estimation (liquidity as proxy)
                 normalized["volume_5min"] = normalized["liquidity"]  # Approximate
                 
-                # Fetch REAL risk data from detailed endpoint
+                # Fetch REAL risk data from detailed endpoint with delay to avoid rate limits
                 logger.info(f"🔍 Fetching detailed risk data for {normalized['name']} ({token_address})")
+                import time
+                time.sleep(2)  # 2-second delay between API calls to avoid rate limits
                 detailed_data = self.fetch_detailed_token_data(token_address)
                 
                 if detailed_data and "risk" in detailed_data:
