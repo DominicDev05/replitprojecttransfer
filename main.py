@@ -315,7 +315,12 @@ async def discover_tokens():
                         # Always show the risk score regardless of pass/fail
                         risk_score = details.get('risk_score', 'Unknown')
                         source = details.get('source', 'Unknown')
-                        logger.info(f"📊 Risk Assessment: {risk_score}/10 | Source: {source}")
+                        # Clean up decimal precision for display
+                        if isinstance(risk_score, (int, float)):
+                            risk_display = f"{risk_score:.1f}"
+                        else:
+                            risk_display = str(risk_score)
+                        logger.info(f"📊 Risk Assessment: {risk_display}/10 | Source: {source}")
                         
                         # Override security decision based on risk score threshold (4.0/10)
                         if isinstance(risk_score, (int, float)) and risk_score > 4.0:
@@ -328,7 +333,8 @@ async def discover_tokens():
                         
                         if is_safe:
                             # Token passed security verification
-                            logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {details['risk_score']}/10)")
+                            logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {risk_display}/10)")
+                            logger.info(f"🔄 Continuing to social verification for {token_data.get('name', 'Unknown')}")
                             token_data["security"] = details
                             token_data["is_safe"] = True
                             token_data["discovery_method"] = "SolanaTracker_Filtered"
