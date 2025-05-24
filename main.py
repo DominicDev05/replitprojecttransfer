@@ -424,7 +424,7 @@ async def discover_tokens():
             else:
                 logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
             
-            # Skip keyword generation (not needed)
+            # Removed keyword generation as requested
             
             # Wait 60 seconds before next discovery cycle
             logger.info("⏱️ Waiting 60 seconds before next discovery...")
