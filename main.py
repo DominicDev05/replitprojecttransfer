@@ -306,37 +306,11 @@ async def discover_tokens():
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
                         
-                        # Stage 2: Security Verification using existing token data
+                        # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
                         
-                        # Extract security info from existing token data (no additional API calls)
-                        security = token_data.get('security', {})
-                        risk_info = token_data.get('risk', {})
-                        
-                        # Calculate risk score based on available data
-                        risk_score = risk_info.get('score', 5.0)
-                        risk_factors = []
-                        
-                        # Check for dangerous factors
-                        if security.get('freezeAuthority'):
-                            risk_score += 2.0
-                            risk_factors.append("Has freeze authority")
-                        if security.get('mintAuthority'):
-                            risk_score += 1.5
-                            risk_factors.append("Has mint authority")
-                        if risk_info.get('rugged', False):
-                            risk_score = 10.0
-                            risk_factors.append("Token is rugged")
-                        
-                        # Assess safety - only accept very low risk tokens (4/10 or below)
-                        is_safe = risk_score <= 4.0
-                        details = {
-                            'source': 'Discovery Data Analysis',
-                            'risk_score': min(risk_score, 10.0),
-                            'risk_factors': risk_factors,
-                            'is_safe': is_safe,
-                            'token_name': token_data.get('name', 'Unknown')
-                        }
+                        # Use the proper integrated security verifier that calls real APIs
+                        is_safe, details = await security_verifier.verify_token_safety(token_address)
                         
                         if is_safe:
                             # Token passed security verification

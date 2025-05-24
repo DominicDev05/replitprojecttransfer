@@ -1,0 +1,1913 @@
+2025-05-24 12:38:48,007 - main - INFO - ✅ Found 487 pre-filtered tokens from Solana Tracker
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping ben - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping SGD - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping Blood Moon - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping Sushi Cat - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping ITRIX - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping Gobli - processed within last 24 hours
+2025-05-24 12:38:48,007 - main - INFO - ⏭️ Skipping Nitro - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping SadMouse - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping AI in One - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping Infinite Boost & Solana Glitch - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping ONCO - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping Buy The Dips - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping ERIC TRUMP - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping baddiecoin - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping Peanut The Dog - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping AppleAi - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping TokenOS AI - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping Juntos Crypto - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping Luca Netz 🐧✳️ - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping zaza - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping CoinStore - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping gibcat - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - ⏭️ Skipping POPCat - processed within last 24 hours
+2025-05-24 12:38:48,008 - main - INFO - 🎯 Processing token: GoodBoy 🐕‍🦺 (GOODBOY)
+2025-05-24 12:38:48,008 - main - INFO - 📝 Added GoodBoy 🐕‍🦺 to 24-hour memory
+2025-05-24 12:38:48,008 - main - INFO - 🔒 Running security verification for GoodBoy 🐕‍🦺
+2025-05-24 12:38:48,009 - main - INFO - ❌ Rejected unsafe token: 8MgbvcJV46J94tBjZaX2FVj7pRWnFc31ScGzUfvtzYw8
+2025-05-24 12:38:48,009 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,009 - main - INFO - ⏭️ Skipping Blood Moon - processed within last 24 hours
+2025-05-24 12:38:48,009 - main - INFO - 🎯 Processing token: MoonFart ($MFART)
+2025-05-24 12:38:48,009 - main - INFO - 📝 Added MoonFart to 24-hour memory
+2025-05-24 12:38:48,009 - main - INFO - 🔒 Running security verification for MoonFart
+2025-05-24 12:38:48,009 - main - INFO - ❌ Rejected unsafe token: HePdTJS53rL8mXfmgBC19jhg9o1TmD9G1xkn6CM5N8qe
+2025-05-24 12:38:48,009 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,009 - main - INFO - ⏭️ Skipping Sushi Cat - processed within last 24 hours
+2025-05-24 12:38:48,009 - main - INFO - 🎯 Processing token: World's wallet (WW)
+2025-05-24 12:38:48,010 - main - INFO - 📝 Added World's wallet to 24-hour memory
+2025-05-24 12:38:48,010 - main - INFO - 🔒 Running security verification for World's wallet
+2025-05-24 12:38:48,010 - main - INFO - ❌ Rejected unsafe token: V2HNuVtSquDTMXqPSPH4oF9wsTEeVNk5p4fSqsiwv48
+2025-05-24 12:38:48,010 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,010 - main - INFO - 🎯 Processing token: Pepe Ball (PepeBall)
+2025-05-24 12:38:48,011 - main - INFO - 📝 Added Pepe Ball to 24-hour memory
+2025-05-24 12:38:48,011 - main - INFO - 🔒 Running security verification for Pepe Ball
+2025-05-24 12:38:48,011 - main - INFO - ❌ Rejected unsafe token: CKGxQcCeVCZYWHM67u2uj5k1onwZJ1mXVwYDuos59w9e
+2025-05-24 12:38:48,011 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,011 - main - INFO - 🎯 Processing token: BEERCOIN2.0 ($BEER2)
+2025-05-24 12:38:48,011 - main - INFO - 📝 Added BEERCOIN2.0 to 24-hour memory
+2025-05-24 12:38:48,011 - main - INFO - 🔒 Running security verification for BEERCOIN2.0
+2025-05-24 12:38:48,011 - main - INFO - ❌ Rejected unsafe token: EEjDNAJWTXfyPtUeSenzTFw7zvVrAwHs7bPVPGK8bUub
+2025-05-24 12:38:48,011 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,011 - main - INFO - 🎯 Processing token: PUFF DOG (PUFF)
+2025-05-24 12:38:48,017 - main - INFO - 📝 Added PUFF DOG to 24-hour memory
+2025-05-24 12:38:48,017 - main - INFO - 🔒 Running security verification for PUFF DOG
+2025-05-24 12:38:48,017 - main - INFO - ❌ Rejected unsafe token: 8EQ3fTAtHKGTug8XzKRT8mYQXGF4GFgY3AP12RbTFcWh
+2025-05-24 12:38:48,017 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,017 - main - INFO - 🎯 Processing token: The Suprised Dog (BELLE)
+2025-05-24 12:38:48,019 - main - INFO - 📝 Added The Suprised Dog to 24-hour memory
+2025-05-24 12:38:48,019 - main - INFO - 🔒 Running security verification for The Suprised Dog
+2025-05-24 12:38:48,019 - main - INFO - ❌ Rejected unsafe token: BZjZnnF7zApmZwpvCPRMu1QH195v5iU4xvB5DqP6MYf5
+2025-05-24 12:38:48,019 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,019 - main - INFO - 🎯 Processing token: Whorevard (Whore)
+2025-05-24 12:38:48,019 - main - INFO - 📝 Added Whorevard to 24-hour memory
+2025-05-24 12:38:48,019 - main - INFO - 🔒 Running security verification for Whorevard
+2025-05-24 12:38:48,019 - main - INFO - ❌ Rejected unsafe token: 7PHjq23fmRYVxhmv9HpAvb6uV85t2m59Yyq7kV3NbmJi
+2025-05-24 12:38:48,019 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,019 - main - INFO - 🎯 Processing token: AGISTRY (AGI)
+2025-05-24 12:38:48,020 - main - INFO - 📝 Added AGISTRY to 24-hour memory
+2025-05-24 12:38:48,020 - main - INFO - 🔒 Running security verification for AGISTRY
+2025-05-24 12:38:48,020 - main - INFO - ❌ Rejected unsafe token: AucLkFfajewE2iDsN4tZmymu9RbhVfh5LbGqHjMvMNtf
+2025-05-24 12:38:48,020 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,020 - main - INFO - ⏭️ Skipping BEERCOIN2.0 - processed within last 24 hours
+2025-05-24 12:38:48,020 - main - INFO - 🎯 Processing token: xencat (XENCAT)
+2025-05-24 12:38:48,020 - main - INFO - 📝 Added xencat to 24-hour memory
+2025-05-24 12:38:48,020 - main - INFO - 🔒 Running security verification for xencat
+2025-05-24 12:38:48,020 - main - INFO - ❌ Rejected unsafe token: BT63TAS6poN72RpwKKEteQxwwVCrQXVoWjCFotwSjbmd
+2025-05-24 12:38:48,020 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,020 - main - INFO - 🎯 Processing token: BumBum (BUMBUM)
+2025-05-24 12:38:48,021 - main - INFO - 📝 Added BumBum to 24-hour memory
+2025-05-24 12:38:48,021 - main - INFO - 🔒 Running security verification for BumBum
+2025-05-24 12:38:48,021 - main - INFO - ❌ Rejected unsafe token: BggR8UVZjyYbd3muciRutmdjMqLr1SZCzTmdxZCRrPom
+2025-05-24 12:38:48,021 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,021 - main - INFO - 🎯 Processing token: TON - Tonken Ton (TON )
+2025-05-24 12:38:48,021 - main - INFO - 📝 Added TON - Tonken Ton to 24-hour memory
+2025-05-24 12:38:48,021 - main - INFO - 🔒 Running security verification for TON - Tonken Ton
+2025-05-24 12:38:48,021 - main - INFO - ❌ Rejected unsafe token: F9jUrU5VrucaQbmkNuut4higCT5Bs5h8iBa93XSi8RB2
+2025-05-24 12:38:48,021 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,021 - main - INFO - 🎯 Processing token: Miso Dog (MISO)
+2025-05-24 12:38:48,022 - main - INFO - 📝 Added Miso Dog to 24-hour memory
+2025-05-24 12:38:48,022 - main - INFO - 🔒 Running security verification for Miso Dog
+2025-05-24 12:38:48,022 - main - INFO - ❌ Rejected unsafe token: CHmMKhLVshoMC7BKXpmAvmHhCAFw1z7sV1z8rpGY86AY
+2025-05-24 12:38:48,022 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,022 - main - INFO - 🎯 Processing token: MEGA PUMP (MEGA)
+2025-05-24 12:38:48,022 - main - INFO - 📝 Added MEGA PUMP to 24-hour memory
+2025-05-24 12:38:48,022 - main - INFO - 🔒 Running security verification for MEGA PUMP
+2025-05-24 12:38:48,022 - main - INFO - ❌ Rejected unsafe token: FDLv3N5pVbZGa1cxWmGyXj2sQhDiry23rBPpxzFnCNDL
+2025-05-24 12:38:48,022 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,022 - main - INFO - ⏭️ Skipping MEGA PUMP - processed within last 24 hours
+2025-05-24 12:38:48,022 - main - INFO - 🎯 Processing token: Dorae (Dorae)
+2025-05-24 12:38:48,023 - main - INFO - 📝 Added Dorae to 24-hour memory
+2025-05-24 12:38:48,023 - main - INFO - 🔒 Running security verification for Dorae
+2025-05-24 12:38:48,023 - main - INFO - ❌ Rejected unsafe token: AiWeWgtrnkGua6pHxQ7G2PSJwvML2Hd9Y53vgn9MCNDL
+2025-05-24 12:38:48,023 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,023 - main - INFO - ⏭️ Skipping MEGA PUMP - processed within last 24 hours
+2025-05-24 12:38:48,023 - main - INFO - ⏭️ Skipping Dorae - processed within last 24 hours
+2025-05-24 12:38:48,023 - main - INFO - ⏭️ Skipping MEGA PUMP - processed within last 24 hours
+2025-05-24 12:38:48,023 - main - INFO - ⏭️ Skipping MEGA PUMP - processed within last 24 hours
+2025-05-24 12:38:48,023 - main - INFO - 🎯 Processing token: dorae (DORAE)
+2025-05-24 12:38:48,023 - main - INFO - 📝 Added dorae to 24-hour memory
+2025-05-24 12:38:48,023 - main - INFO - 🔒 Running security verification for dorae
+2025-05-24 12:38:48,023 - main - INFO - ❌ Rejected unsafe token: 6mmaRDUtJhrsgtX9J4LkshQ5iAnTgfNx3mZZXXPHCNDL
+2025-05-24 12:38:48,024 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,024 - main - INFO - ⏭️ Skipping MEGA PUMP - processed within last 24 hours
+2025-05-24 12:38:48,024 - main - INFO - 🎯 Processing token: LABUBU (LABUBU)
+2025-05-24 12:38:48,024 - main - INFO - 📝 Added LABUBU to 24-hour memory
+2025-05-24 12:38:48,024 - main - INFO - 🔒 Running security verification for LABUBU
+2025-05-24 12:38:48,024 - main - INFO - ❌ Rejected unsafe token: 3ZssbQsR8ZbTPW2CGhe3cVDE7mcLbmwnRkgcL74Qpump
+2025-05-24 12:38:48,024 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,024 - main - INFO - 🎯 Processing token: ZEREUSAI (ZEREUS)
+2025-05-24 12:38:48,024 - main - INFO - 📝 Added ZEREUSAI to 24-hour memory
+2025-05-24 12:38:48,024 - main - INFO - 🔒 Running security verification for ZEREUSAI
+2025-05-24 12:38:48,024 - main - INFO - ❌ Rejected unsafe token: FA7BUyYa1kGaLq34YTnMPPaCYcT1r8PWxM5yqjxALEwJ
+2025-05-24 12:38:48,024 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,024 - main - INFO - 🎯 Processing token: BRIXJOINBRIXCOM (BRIX)
+2025-05-24 12:38:48,025 - main - INFO - 📝 Added BRIXJOINBRIXCOM to 24-hour memory
+2025-05-24 12:38:48,025 - main - INFO - 🔒 Running security verification for BRIXJOINBRIXCOM
+2025-05-24 12:38:48,025 - main - INFO - ❌ Rejected unsafe token: 5XEStNFNenRkAB9BtfteEL7yeM5XDZb8TZaPMJvNaPwx
+2025-05-24 12:38:48,025 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,025 - main - INFO - 🎯 Processing token: Ivanka Trump (Ivanka)
+2025-05-24 12:38:48,025 - main - INFO - 📝 Added Ivanka Trump to 24-hour memory
+2025-05-24 12:38:48,025 - main - INFO - 🔒 Running security verification for Ivanka Trump
+2025-05-24 12:38:48,025 - main - INFO - ❌ Rejected unsafe token: 7zikvdNJeswi4byc2MTzbt9XoyGXCrbgBEg8huauY2Qj
+2025-05-24 12:38:48,025 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,025 - main - INFO - 🎯 Processing token: forg (forg)
+2025-05-24 12:38:48,025 - main - INFO - 📝 Added forg to 24-hour memory
+2025-05-24 12:38:48,025 - main - INFO - 🔒 Running security verification for forg
+2025-05-24 12:38:48,026 - main - INFO - ❌ Rejected unsafe token: EYk5NdLHq4jMSCQPNPx4sDKJtnZSdTM5BhkBzfbzPump
+2025-05-24 12:38:48,026 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,026 - main - INFO - 🎯 Processing token: retardcoin (retard)
+2025-05-24 12:38:48,026 - main - INFO - 📝 Added retardcoin to 24-hour memory
+2025-05-24 12:38:48,026 - main - INFO - 🔒 Running security verification for retardcoin
+2025-05-24 12:38:48,026 - main - INFO - ❌ Rejected unsafe token: FtTSDNLD5mMLn3anqEQpy44cRdrtAJRrLX2MKXxfpump
+2025-05-24 12:38:48,026 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,026 - main - INFO - 🎯 Processing token: Tiktok (Tiktok)
+2025-05-24 12:38:48,026 - main - INFO - 📝 Added Tiktok to 24-hour memory
+2025-05-24 12:38:48,026 - main - INFO - 🔒 Running security verification for Tiktok
+2025-05-24 12:38:48,026 - main - INFO - ❌ Rejected unsafe token: 7P3NtcWzmHobdunRB6ARzLxemtUKTNcPTLYUWZLs71iG
+2025-05-24 12:38:48,026 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,026 - main - INFO - 🎯 Processing token: COUPLECOIN (COUPLECOIN)
+2025-05-24 12:38:48,027 - main - INFO - 📝 Added COUPLECOIN to 24-hour memory
+2025-05-24 12:38:48,027 - main - INFO - 🔒 Running security verification for COUPLECOIN
+2025-05-24 12:38:48,027 - main - INFO - ❌ Rejected unsafe token: DPZNiAdh2ZkfeMYvzka9AkfZeYSG4JTvEkhAJEQHHNFy
+2025-05-24 12:38:48,027 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,027 - main - INFO - 🎯 Processing token: Moon Rocks (MROCKS)
+2025-05-24 12:38:48,027 - main - INFO - 📝 Added Moon Rocks to 24-hour memory
+2025-05-24 12:38:48,027 - main - INFO - 🔒 Running security verification for Moon Rocks
+2025-05-24 12:38:48,027 - main - INFO - ❌ Rejected unsafe token: moon3CP11XLvrAxUPBnPtueDEJvmjqAyZwPuq7wBC1y
+2025-05-24 12:38:48,027 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,027 - main - INFO - 🎯 Processing token: bin pastornuk (bin)
+2025-05-24 12:38:48,028 - main - INFO - 📝 Added bin pastornuk to 24-hour memory
+2025-05-24 12:38:48,028 - main - INFO - 🔒 Running security verification for bin pastornuk
+2025-05-24 12:38:48,028 - main - INFO - ❌ Rejected unsafe token: BTFQTRXxHRf8ZLykP82ZqVEszqsqJ7vA5PKUcrf4PUMP
+2025-05-24 12:38:48,028 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,028 - main - INFO - 🎯 Processing token: Justice For Saphi (Saphi)
+2025-05-24 12:38:48,029 - main - INFO - 📝 Added Justice For Saphi to 24-hour memory
+2025-05-24 12:38:48,029 - main - INFO - 🔒 Running security verification for Justice For Saphi
+2025-05-24 12:38:48,029 - main - INFO - ❌ Rejected unsafe token: HCdrCaxiG5Cn6cdNtGUJeBYbaPWVnEfensZWCv9PPUMP
+2025-05-24 12:38:48,029 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,029 - main - INFO - 🎯 Processing token: Nudaeng Dog (Nudaeng)
+2025-05-24 12:38:48,029 - main - INFO - 📝 Added Nudaeng Dog to 24-hour memory
+2025-05-24 12:38:48,029 - main - INFO - 🔒 Running security verification for Nudaeng Dog
+2025-05-24 12:38:48,029 - main - INFO - ❌ Rejected unsafe token: 9eb2619bconRRcSPQzz8MG48Q8vMr4D4wksrevwypump
+2025-05-24 12:38:48,029 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,029 - main - INFO - 🎯 Processing token: DeepSeekAI (DEEPSEEK)
+2025-05-24 12:38:48,030 - main - INFO - 📝 Added DeepSeekAI to 24-hour memory
+2025-05-24 12:38:48,030 - main - INFO - 🔒 Running security verification for DeepSeekAI
+2025-05-24 12:38:48,030 - main - INFO - ❌ Rejected unsafe token: DbQQUPXGiNmgxqC1oGcj7bnVPeACiuV1gT6ci7ErPump
+2025-05-24 12:38:48,030 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,030 - main - INFO - 🎯 Processing token: Bwindi Community Hospital (BCH)
+2025-05-24 12:38:48,030 - main - INFO - 📝 Added Bwindi Community Hospital to 24-hour memory
+2025-05-24 12:38:48,030 - main - INFO - 🔒 Running security verification for Bwindi Community Hospital
+2025-05-24 12:38:48,030 - main - INFO - ❌ Rejected unsafe token: nmKSRuMZcRrUfLRDphDD3gFULKispiT5QYsUrxTPUMP
+2025-05-24 12:38:48,030 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,030 - main - INFO - 🎯 Processing token: Cow of Truth (COW)
+2025-05-24 12:38:48,030 - main - INFO - 📝 Added Cow of Truth to 24-hour memory
+2025-05-24 12:38:48,030 - main - INFO - 🔒 Running security verification for Cow of Truth
+2025-05-24 12:38:48,031 - main - INFO - ❌ Rejected unsafe token: rKi2wvyZy2FvXGNWVrz4xFpGHYXdHxFiTcrfcZppump
+2025-05-24 12:38:48,031 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,031 - main - INFO - 🎯 Processing token: NEW TRUMP OIL COIN (BlackGold)
+2025-05-24 12:38:48,031 - main - INFO - 📝 Added NEW TRUMP OIL COIN to 24-hour memory
+2025-05-24 12:38:48,031 - main - INFO - 🔒 Running security verification for NEW TRUMP OIL COIN
+2025-05-24 12:38:48,031 - main - INFO - ❌ Rejected unsafe token: 76MvMbkwqboUEesKbyqKUJuTsi3nSBLjYphFewKZPump
+2025-05-24 12:38:48,031 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,031 - main - INFO - 🎯 Processing token: Sorry (SRY)
+2025-05-24 12:38:48,031 - main - INFO - 📝 Added Sorry to 24-hour memory
+2025-05-24 12:38:48,031 - main - INFO - 🔒 Running security verification for Sorry
+2025-05-24 12:38:48,032 - main - INFO - ❌ Rejected unsafe token: 3gh9ofmjD7acmNpMo41UvyRqoQvaH7N3mypHScziUSRY
+2025-05-24 12:38:48,032 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,032 - main - INFO - 🎯 Processing token: XBT (XBT)
+2025-05-24 12:38:48,032 - main - INFO - 📝 Added XBT to 24-hour memory
+2025-05-24 12:38:48,032 - main - INFO - 🔒 Running security verification for XBT
+2025-05-24 12:38:48,032 - main - INFO - ❌ Rejected unsafe token: Er8sawBcLbbJNgHWnpLx6aaD1WR7wfWTWxNyWLEFpump
+2025-05-24 12:38:48,032 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,032 - main - INFO - 🎯 Processing token: PALARONG MASCOT (Filo)
+2025-05-24 12:38:48,032 - main - INFO - 📝 Added PALARONG MASCOT to 24-hour memory
+2025-05-24 12:38:48,032 - main - INFO - 🔒 Running security verification for PALARONG MASCOT
+2025-05-24 12:38:48,032 - main - INFO - ❌ Rejected unsafe token: 7PswLwM7ELh6M6Ljpgz9s1bWjg9eVJxtkC2MPHXM25ja
+2025-05-24 12:38:48,032 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,032 - main - INFO - 🎯 Processing token: AXIOMFM (AXIOM)
+2025-05-24 12:38:48,040 - main - INFO - 📝 Added AXIOMFM to 24-hour memory
+2025-05-24 12:38:48,040 - main - INFO - 🔒 Running security verification for AXIOMFM
+2025-05-24 12:38:48,040 - main - INFO - ❌ Rejected unsafe token: ECe4xRyzXVDgmUhvP3scTEPFnnMxwK7T34i91J3JsA2p
+2025-05-24 12:38:48,040 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,040 - main - INFO - 🎯 Processing token: rot (rot)
+2025-05-24 12:38:48,046 - main - INFO - 📝 Added rot to 24-hour memory
+2025-05-24 12:38:48,046 - main - INFO - 🔒 Running security verification for rot
+2025-05-24 12:38:48,047 - main - INFO - ❌ Rejected unsafe token: DF6fsgjCqNMkyaAu2P1dSnvCfwQLTWBqXC9BmzGKpump
+2025-05-24 12:38:48,047 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,047 - main - INFO - 🎯 Processing token: fig (fig)
+2025-05-24 12:38:48,049 - main - INFO - 📝 Added fig to 24-hour memory
+2025-05-24 12:38:48,049 - main - INFO - 🔒 Running security verification for fig
+2025-05-24 12:38:48,049 - main - INFO - ❌ Rejected unsafe token: CNu64E17R9XiiyvMRECQwJxuTA1Cu9MR9jSyaG6mPUMP
+2025-05-24 12:38:48,049 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,049 - main - INFO - 🎯 Processing token: CHITCH (CHITCH)
+2025-05-24 12:38:48,051 - main - INFO - 📝 Added CHITCH to 24-hour memory
+2025-05-24 12:38:48,051 - main - INFO - 🔒 Running security verification for CHITCH
+2025-05-24 12:38:48,051 - main - INFO - ❌ Rejected unsafe token: 5XC35X1VpH1imqyyA7hHXaRMyVwBe6aLSP7nJvqLgyzH
+2025-05-24 12:38:48,051 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,051 - main - INFO - 🎯 Processing token: FLOCHATAI (FLO)
+2025-05-24 12:38:48,055 - main - INFO - 📝 Added FLOCHATAI to 24-hour memory
+2025-05-24 12:38:48,055 - main - INFO - 🔒 Running security verification for FLOCHATAI
+2025-05-24 12:38:48,056 - main - INFO - ❌ Rejected unsafe token: Ek4HPfPv7DBVjB7KV4hQfUY2hfQAek9gVypPrKV6tKG3
+2025-05-24 12:38:48,056 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,056 - main - INFO - 🎯 Processing token: Glitchvirus (XENO)
+2025-05-24 12:38:48,058 - main - INFO - 📝 Added Glitchvirus to 24-hour memory
+2025-05-24 12:38:48,058 - main - INFO - 🔒 Running security verification for Glitchvirus
+2025-05-24 12:38:48,058 - main - INFO - ❌ Rejected unsafe token: 8eA5CixbWLNQk9oVanFyS3RDUcriyMCNd7i3ARrCPump
+2025-05-24 12:38:48,058 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,058 - main - INFO - 🎯 Processing token: CALAI (CALAI)
+2025-05-24 12:38:48,062 - main - INFO - 📝 Added CALAI to 24-hour memory
+2025-05-24 12:38:48,062 - main - INFO - 🔒 Running security verification for CALAI
+2025-05-24 12:38:48,062 - main - INFO - ❌ Rejected unsafe token: C1JJ5Er5X9rYravD8WdCjAKjrrxkoCuU1JukHVaKbMKZ
+2025-05-24 12:38:48,062 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,062 - main - INFO - 🎯 Processing token: LOUIS VUITTON (LV)
+2025-05-24 12:38:48,065 - main - INFO - 📝 Added LOUIS VUITTON to 24-hour memory
+2025-05-24 12:38:48,065 - main - INFO - 🔒 Running security verification for LOUIS VUITTON
+2025-05-24 12:38:48,065 - main - INFO - ❌ Rejected unsafe token: 4baApqW3mJNWfesa8MA6BSYrQoEAVbmAdhNbvEJGpump
+2025-05-24 12:38:48,065 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,065 - main - INFO - 🎯 Processing token: INTUU (INTUU)
+2025-05-24 12:38:48,067 - main - INFO - 📝 Added INTUU to 24-hour memory
+2025-05-24 12:38:48,067 - main - INFO - 🔒 Running security verification for INTUU
+2025-05-24 12:38:48,067 - main - INFO - ❌ Rejected unsafe token: HQgeBXbsHcseSoFpRedG1H1cGzV9hhCX8K71MDam2Suf
+2025-05-24 12:38:48,067 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,067 - main - INFO - 🎯 Processing token: FASHAI (FASH)
+2025-05-24 12:38:48,069 - main - INFO - 📝 Added FASHAI to 24-hour memory
+2025-05-24 12:38:48,069 - main - INFO - 🔒 Running security verification for FASHAI
+2025-05-24 12:38:48,069 - main - INFO - ❌ Rejected unsafe token: 7bXRKw7pkr4SNgeSyJyVQNaMDYvnCgCr2NwRcWJNsAaM
+2025-05-24 12:38:48,069 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,070 - main - INFO - ⏭️ Skipping Nudaeng Dog - processed within last 24 hours
+2025-05-24 12:38:48,070 - main - INFO - 🎯 Processing token: FartCat (Fartcat)
+2025-05-24 12:38:48,071 - main - INFO - 📝 Added FartCat to 24-hour memory
+2025-05-24 12:38:48,071 - main - INFO - 🔒 Running security verification for FartCat
+2025-05-24 12:38:48,072 - main - INFO - ❌ Rejected unsafe token: Ga9qQtHr7EGuyv6P9grUiTt52h4zRhBPBDvMtwvpPump
+2025-05-24 12:38:48,072 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,072 - main - INFO - 🎯 Processing token: HPBN (HPBN)
+2025-05-24 12:38:48,074 - main - INFO - 📝 Added HPBN to 24-hour memory
+2025-05-24 12:38:48,074 - main - INFO - 🔒 Running security verification for HPBN
+2025-05-24 12:38:48,075 - main - INFO - ❌ Rejected unsafe token: 9TpcuLC8DrQHPuseigjLQpmTEABsebmei9MLQ7vsVAJo
+2025-05-24 12:38:48,075 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,075 - main - INFO - 🎯 Processing token: bork (bork)
+2025-05-24 12:38:48,076 - main - INFO - 📝 Added bork to 24-hour memory
+2025-05-24 12:38:48,076 - main - INFO - 🔒 Running security verification for bork
+2025-05-24 12:38:48,076 - main - INFO - ❌ Rejected unsafe token: AsGxSANnbCzbEvu6NqrQUF8Y2J1gmwUw37rXQP2seb4C
+2025-05-24 12:38:48,076 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,076 - main - INFO - 🎯 Processing token: XGENTS (XGENTS)
+2025-05-24 12:38:48,077 - main - INFO - 📝 Added XGENTS to 24-hour memory
+2025-05-24 12:38:48,077 - main - INFO - 🔒 Running security verification for XGENTS
+2025-05-24 12:38:48,077 - main - INFO - ❌ Rejected unsafe token: J8CgKwC2nXL6Sw4qSEbgrsFVBCwvDvWRqfpg22Vx3Bk3
+2025-05-24 12:38:48,077 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,077 - main - INFO - 🎯 Processing token: LUMEN (LUMEN)
+2025-05-24 12:38:48,078 - main - INFO - 📝 Added LUMEN to 24-hour memory
+2025-05-24 12:38:48,078 - main - INFO - 🔒 Running security verification for LUMEN
+2025-05-24 12:38:48,078 - main - INFO - ❌ Rejected unsafe token: GEtMC8Y26V72iCxoxb3MKayjDU2ae7uf5M7mgkUUn61m
+2025-05-24 12:38:48,078 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,078 - main - INFO - 🎯 Processing token: A2Z (A2Z)
+2025-05-24 12:38:48,083 - main - INFO - 📝 Added A2Z to 24-hour memory
+2025-05-24 12:38:48,083 - main - INFO - 🔒 Running security verification for A2Z
+2025-05-24 12:38:48,083 - main - INFO - ❌ Rejected unsafe token: 3RDovkAsgEnA69fuENvwGhhtqhkzbdTzdtLHxzgxYs3k
+2025-05-24 12:38:48,083 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,083 - main - INFO - 🎯 Processing token: STRUCTIFY (STRUCTIFY)
+2025-05-24 12:38:48,083 - main - INFO - 📝 Added STRUCTIFY to 24-hour memory
+2025-05-24 12:38:48,084 - main - INFO - 🔒 Running security verification for STRUCTIFY
+2025-05-24 12:38:48,084 - main - INFO - ❌ Rejected unsafe token: 5zgEKaKygbyusETk44JF14JtDbzZJUhLnn83WVi67Qre
+2025-05-24 12:38:48,084 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,084 - main - INFO - 🎯 Processing token: Pizcoin (10000BTC)
+2025-05-24 12:38:48,086 - main - INFO - 📝 Added Pizcoin to 24-hour memory
+2025-05-24 12:38:48,086 - main - INFO - 🔒 Running security verification for Pizcoin
+2025-05-24 12:38:48,086 - main - INFO - ❌ Rejected unsafe token: 9qsadhc6uEptERp2Vjhp68k85soiMaQawthUstRwPump
+2025-05-24 12:38:48,086 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,086 - main - INFO - 🎯 Processing token: BLUERAGESOFTWARE (BLUE)
+2025-05-24 12:38:48,087 - main - INFO - 📝 Added BLUERAGESOFTWARE to 24-hour memory
+2025-05-24 12:38:48,087 - main - INFO - 🔒 Running security verification for BLUERAGESOFTWARE
+2025-05-24 12:38:48,087 - main - INFO - ❌ Rejected unsafe token: 4ouXHTksCUbPD36jyvTW1nE7WFqAbxHoWXK5oa9zb7eT
+2025-05-24 12:38:48,087 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,087 - main - INFO - 🎯 Processing token: 46th President (AutoPen)
+2025-05-24 12:38:48,088 - main - INFO - 📝 Added 46th President to 24-hour memory
+2025-05-24 12:38:48,088 - main - INFO - 🔒 Running security verification for 46th President
+2025-05-24 12:38:48,088 - main - INFO - ❌ Rejected unsafe token: GaiZU4GVyTG5ZaPXZXbq2LmgdWgjR3rxieSnFoNjPump
+2025-05-24 12:38:48,088 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,088 - main - INFO - ⏭️ Skipping Gobli - processed within last 24 hours
+2025-05-24 12:38:48,088 - main - INFO - ⏭️ Skipping forg - processed within last 24 hours
+2025-05-24 12:38:48,088 - main - INFO - 🎯 Processing token: IRLDEFI (IRLD)
+2025-05-24 12:38:48,088 - main - INFO - 📝 Added IRLDEFI to 24-hour memory
+2025-05-24 12:38:48,088 - main - INFO - 🔒 Running security verification for IRLDEFI
+2025-05-24 12:38:48,088 - main - INFO - ❌ Rejected unsafe token: FY1jwK4fJ7eJdTU5cBdMEqgrSP2ijcWpX6NUoqYb7cg7
+2025-05-24 12:38:48,089 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,089 - main - INFO - ⏭️ Skipping Glitchvirus - processed within last 24 hours
+2025-05-24 12:38:48,089 - main - INFO - 🎯 Processing token: Tariff Free BTC (TFBTC)
+2025-05-24 12:38:48,091 - main - INFO - 📝 Added Tariff Free BTC to 24-hour memory
+2025-05-24 12:38:48,091 - main - INFO - 🔒 Running security verification for Tariff Free BTC
+2025-05-24 12:38:48,091 - main - INFO - ❌ Rejected unsafe token: 73o5pmY7TAw5T7VDdb8jZDkwKj5FuQmYFqhEqeGzPUMP
+2025-05-24 12:38:48,091 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,091 - main - INFO - ⏭️ Skipping rot - processed within last 24 hours
+2025-05-24 12:38:48,091 - main - INFO - 🎯 Processing token: McBarron’$ (McTrump)
+2025-05-24 12:38:48,091 - main - INFO - 📝 Added McBarron’$ to 24-hour memory
+2025-05-24 12:38:48,091 - main - INFO - 🔒 Running security verification for McBarron’$
+2025-05-24 12:38:48,091 - main - INFO - ❌ Rejected unsafe token: 6EeCMEuRTWjkX97L3P8hvzaZyrs4ygPfFRtMbqEk4gNt
+2025-05-24 12:38:48,092 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,092 - main - INFO - 🎯 Processing token: PORNHUB OFFICIAL (PORNHUB)
+2025-05-24 12:38:48,092 - main - INFO - 📝 Added PORNHUB OFFICIAL to 24-hour memory
+2025-05-24 12:38:48,092 - main - INFO - 🔒 Running security verification for PORNHUB OFFICIAL
+2025-05-24 12:38:48,092 - main - INFO - ❌ Rejected unsafe token: 6UfAbeSJ53E8UHxLYKUJ9zedArSCgSmA58wSRnqbpump
+2025-05-24 12:38:48,092 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,092 - main - INFO - ⏭️ Skipping Cow of Truth - processed within last 24 hours
+2025-05-24 12:38:48,092 - main - INFO - 🎯 Processing token: bob (bob)
+2025-05-24 12:38:48,093 - main - INFO - 📝 Added bob to 24-hour memory
+2025-05-24 12:38:48,093 - main - INFO - 🔒 Running security verification for bob
+2025-05-24 12:38:48,093 - main - INFO - ❌ Rejected unsafe token: J7m19vC632pa2zEAs9V4iuGDeDnNeUyr8MryqUNvpump
+2025-05-24 12:38:48,093 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,093 - main - INFO - ⏭️ Skipping rot - processed within last 24 hours
+2025-05-24 12:38:48,093 - main - INFO - ⏭️ Skipping BEERCOIN2.0 - processed within last 24 hours
+2025-05-24 12:38:48,093 - main - INFO - ⏭️ Skipping forg - processed within last 24 hours
+2025-05-24 12:38:48,093 - main - INFO - 🎯 Processing token: Trolleus Maximus (TM)
+2025-05-24 12:38:48,094 - main - INFO - 📝 Added Trolleus Maximus to 24-hour memory
+2025-05-24 12:38:48,094 - main - INFO - 🔒 Running security verification for Trolleus Maximus
+2025-05-24 12:38:48,094 - main - INFO - ❌ Rejected unsafe token: J2i8DQRqwSQ7SiMjG55GhaKLaYg8wDWMweyLEh9rPump
+2025-05-24 12:38:48,094 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,094 - main - INFO - ⏭️ Skipping fig - processed within last 24 hours
+2025-05-24 12:38:48,094 - main - INFO - ⏭️ Skipping fig - processed within last 24 hours
+2025-05-24 12:38:48,094 - main - INFO - 🎯 Processing token: WeChat (WECHAT)
+2025-05-24 12:38:48,095 - main - INFO - 📝 Added WeChat to 24-hour memory
+2025-05-24 12:38:48,095 - main - INFO - 🔒 Running security verification for WeChat
+2025-05-24 12:38:48,095 - main - INFO - ❌ Rejected unsafe token: 2QhxYKW5n3ytdRPeeXwd39i5sEZWqNd2Y4uZB7BQpump
+2025-05-24 12:38:48,095 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,095 - main - INFO - 🎯 Processing token: Facebook (FACEBOOK)
+2025-05-24 12:38:48,095 - main - INFO - 📝 Added Facebook to 24-hour memory
+2025-05-24 12:38:48,095 - main - INFO - 🔒 Running security verification for Facebook
+2025-05-24 12:38:48,096 - main - INFO - ❌ Rejected unsafe token: 7eQ5PnjsxF2ufmt6PfT7FqaXAMj9NXJGRnuPEqGpPUMP
+2025-05-24 12:38:48,096 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,096 - main - INFO - 🎯 Processing token: Mooner Of The United States (MOTUS)
+2025-05-24 12:38:48,098 - main - INFO - 📝 Added Mooner Of The United States to 24-hour memory
+2025-05-24 12:38:48,098 - main - INFO - 🔒 Running security verification for Mooner Of The United States
+2025-05-24 12:38:48,098 - main - INFO - ❌ Rejected unsafe token: T3VPJeKAJ6zcWVuyMkBf1e3NP6qQ8E5EqrZNDnkPUMP
+2025-05-24 12:38:48,098 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,098 - main - INFO - ⏭️ Skipping ZEREUSAI - processed within last 24 hours
+2025-05-24 12:38:48,098 - main - INFO - ⏭️ Skipping rot - processed within last 24 hours
+2025-05-24 12:38:48,098 - main - INFO - 🎯 Processing token: Xylo (XYLO)
+2025-05-24 12:38:48,100 - main - INFO - 📝 Added Xylo to 24-hour memory
+2025-05-24 12:38:48,100 - main - INFO - 🔒 Running security verification for Xylo
+2025-05-24 12:38:48,101 - main - INFO - ❌ Rejected unsafe token: XYLadwBpuTsCVMruFquXV7hXMoggFF4Nv7Z69xBdDro
+2025-05-24 12:38:48,101 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,101 - main - INFO - 🎯 Processing token: gib (gib)
+2025-05-24 12:38:48,103 - main - INFO - 📝 Added gib to 24-hour memory
+2025-05-24 12:38:48,103 - main - INFO - 🔒 Running security verification for gib
+2025-05-24 12:38:48,103 - main - INFO - ❌ Rejected unsafe token: Ewei8exiQtFYDWejvic5jY5iJzc9r1iBQWXYvZt3PUMP
+2025-05-24 12:38:48,103 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,103 - main - INFO - ⏭️ Skipping Bwindi Community Hospital - processed within last 24 hours
+2025-05-24 12:38:48,103 - main - INFO - ⏭️ Skipping PALARONG MASCOT - processed within last 24 hours
+2025-05-24 12:38:48,104 - main - INFO - 🎯 Processing token: assdaq (ASSDAQ)
+2025-05-24 12:38:48,104 - main - INFO - 📝 Added assdaq to 24-hour memory
+2025-05-24 12:38:48,104 - main - INFO - 🔒 Running security verification for assdaq
+2025-05-24 12:38:48,104 - main - INFO - ❌ Rejected unsafe token: BLvHXjiuTArY323oPr8N6HwexQFTFKhQq4ALdNiVpump
+2025-05-24 12:38:48,104 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,104 - main - INFO - ⏭️ Skipping ZEREUSAI - processed within last 24 hours
+2025-05-24 12:38:48,104 - main - INFO - ⏭️ Skipping McBarron’$ - processed within last 24 hours
+2025-05-24 12:38:48,104 - main - INFO - ⏭️ Skipping Bwindi Community Hospital - processed within last 24 hours
+2025-05-24 12:38:48,104 - main - INFO - 🎯 Processing token: MoonFrog ($MFROG)
+2025-05-24 12:38:48,105 - main - INFO - 📝 Added MoonFrog to 24-hour memory
+2025-05-24 12:38:48,105 - main - INFO - 🔒 Running security verification for MoonFrog
+2025-05-24 12:38:48,105 - main - INFO - ❌ Rejected unsafe token: GRwDhZS7uKG2A8iiLiXkaiPpn2ne7ArA5TSU4oN1Pump
+2025-05-24 12:38:48,105 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,105 - main - INFO - ⏭️ Skipping Pepe Ball - processed within last 24 hours
+2025-05-24 12:38:48,105 - main - INFO - ⏭️ Skipping FartCat - processed within last 24 hours
+2025-05-24 12:38:48,105 - main - INFO - 🎯 Processing token: Hood Kitty (HOODKITTY)
+2025-05-24 12:38:48,106 - main - INFO - 📝 Added Hood Kitty to 24-hour memory
+2025-05-24 12:38:48,106 - main - INFO - 🔒 Running security verification for Hood Kitty
+2025-05-24 12:38:48,106 - main - INFO - ❌ Rejected unsafe token: DLUkpnUq6iAhfhyj8GTC6EdvAfDpwg1zJecbYuqcPump
+2025-05-24 12:38:48,106 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,106 - main - INFO - ⏭️ Skipping gib - processed within last 24 hours
+2025-05-24 12:38:48,106 - main - INFO - ⏭️ Skipping gib - processed within last 24 hours
+2025-05-24 12:38:48,106 - main - INFO - 🎯 Processing token: AddyZynRedbullCokeMDMA600MG (stimmy)
+2025-05-24 12:38:48,107 - main - INFO - 📝 Added AddyZynRedbullCokeMDMA600MG to 24-hour memory
+2025-05-24 12:38:48,107 - main - INFO - 🔒 Running security verification for AddyZynRedbullCokeMDMA600MG
+2025-05-24 12:38:48,107 - main - INFO - ❌ Rejected unsafe token: E3vmGK5mt5onL41rdbSs4WoM6Sbc96JC4zdMAxuzPUMP
+2025-05-24 12:38:48,107 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,107 - main - INFO - 🎯 Processing token: The Swarm (SWARM)
+2025-05-24 12:38:48,107 - main - INFO - 📝 Added The Swarm to 24-hour memory
+2025-05-24 12:38:48,108 - main - INFO - 🔒 Running security verification for The Swarm
+2025-05-24 12:38:48,108 - main - INFO - ❌ Rejected unsafe token: 2VaXsyCXJ6cgGUCPx9rQpGoAhF4JCvCvxosCFUVxPump
+2025-05-24 12:38:48,108 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,108 - main - INFO - ⏭️ Skipping forg - processed within last 24 hours
+2025-05-24 12:38:48,108 - main - INFO - 🎯 Processing token: The Cult Of Plankton (PLANKTON)
+2025-05-24 12:38:48,108 - main - INFO - 📝 Added The Cult Of Plankton to 24-hour memory
+2025-05-24 12:38:48,109 - main - INFO - 🔒 Running security verification for The Cult Of Plankton
+2025-05-24 12:38:48,109 - main - INFO - ❌ Rejected unsafe token: EKiU2rHMwDmMBrAdQuVGkjsHgBw6kKpbMACGHvYEPump
+2025-05-24 12:38:48,109 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,109 - main - INFO - ⏭️ Skipping gib - processed within last 24 hours
+2025-05-24 12:38:48,109 - main - INFO - 🎯 Processing token: FIRST PEPE THE FROG (PEPE)
+2025-05-24 12:38:48,109 - main - INFO - 📝 Added FIRST PEPE THE FROG to 24-hour memory
+2025-05-24 12:38:48,110 - main - INFO - 🔒 Running security verification for FIRST PEPE THE FROG
+2025-05-24 12:38:48,110 - main - INFO - ❌ Rejected unsafe token: FCC9HvaiasNQU7sW5FemAAaMKF945pybahmUuvP5pump
+2025-05-24 12:38:48,110 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,110 - main - INFO - 🎯 Processing token: AEternal AI (AEternal)
+2025-05-24 12:38:48,110 - main - INFO - 📝 Added AEternal AI to 24-hour memory
+2025-05-24 12:38:48,111 - main - INFO - 🔒 Running security verification for AEternal AI
+2025-05-24 12:38:48,111 - main - INFO - ❌ Rejected unsafe token: DZpHTRmktQnTZuZcrnxcdAxkujJWLbLRDibWjokcbonk
+2025-05-24 12:38:48,111 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,111 - main - INFO - 🎯 Processing token: A Traders Story (Gobby)
+2025-05-24 12:38:48,117 - main - INFO - 📝 Added A Traders Story to 24-hour memory
+2025-05-24 12:38:48,117 - main - INFO - 🔒 Running security verification for A Traders Story
+2025-05-24 12:38:48,117 - main - INFO - ❌ Rejected unsafe token: GVkENhpgqMyCMbpytNA4wvE1oWE7WtdvgWitfV3QPUMP
+2025-05-24 12:38:48,117 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,117 - main - INFO - 🎯 Processing token: Prince Michael (MICHAEL)
+2025-05-24 12:38:48,117 - main - INFO - 📝 Added Prince Michael to 24-hour memory
+2025-05-24 12:38:48,118 - main - INFO - 🔒 Running security verification for Prince Michael
+2025-05-24 12:38:48,118 - main - INFO - ❌ Rejected unsafe token: 78dWsnuFQW1x3DiY3vLQFVGee2Bst7tQcUj5PvbUbonk
+2025-05-24 12:38:48,118 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,118 - main - INFO - 🎯 Processing token: Tiki the foster dog (TIKI)
+2025-05-24 12:38:48,118 - main - INFO - 📝 Added Tiki the foster dog to 24-hour memory
+2025-05-24 12:38:48,118 - main - INFO - 🔒 Running security verification for Tiki the foster dog
+2025-05-24 12:38:48,118 - main - INFO - ❌ Rejected unsafe token: 9gZd8Nv8Hut8tLq2NFt1DiYZ2pNGKNxT27oJFjJVbonk
+2025-05-24 12:38:48,118 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,119 - main - INFO - ⏭️ Skipping Prince Michael - processed within last 24 hours
+2025-05-24 12:38:48,119 - main - INFO - ⏭️ Skipping Prince Michael - processed within last 24 hours
+2025-05-24 12:38:48,119 - main - INFO - ⏭️ Skipping BEERCOIN2.0 - processed within last 24 hours
+2025-05-24 12:38:48,119 - main - INFO - 🎯 Processing token: Bonk 2.0 (Bonk2)
+2025-05-24 12:38:48,119 - main - INFO - 📝 Added Bonk 2.0 to 24-hour memory
+2025-05-24 12:38:48,119 - main - INFO - 🔒 Running security verification for Bonk 2.0
+2025-05-24 12:38:48,119 - main - INFO - ❌ Rejected unsafe token: 24b6CmLcbgcfc2jEBC56MuA5QsPps1sLzUZ7HHtVbonk
+2025-05-24 12:38:48,119 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,119 - main - INFO - ⏭️ Skipping The Swarm - processed within last 24 hours
+2025-05-24 12:38:48,119 - main - INFO - 🎯 Processing token: just a chill rat (chillrat)
+2025-05-24 12:38:48,120 - main - INFO - 📝 Added just a chill rat to 24-hour memory
+2025-05-24 12:38:48,120 - main - INFO - 🔒 Running security verification for just a chill rat
+2025-05-24 12:38:48,120 - main - INFO - ❌ Rejected unsafe token: 8R2pqcMVenV6JKFeyQKzXiXCpdDoK7X9KKSBpyzaXWqg
+2025-05-24 12:38:48,120 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,120 - main - INFO - 🎯 Processing token: SCLHEALTH (SCL)
+2025-05-24 12:38:48,121 - main - INFO - 📝 Added SCLHEALTH to 24-hour memory
+2025-05-24 12:38:48,121 - main - INFO - 🔒 Running security verification for SCLHEALTH
+2025-05-24 12:38:48,121 - main - INFO - ❌ Rejected unsafe token: 8KBCr7WhAc6jKBD6j3JKC17UPYqMeLuj5EzwR5cvZneP
+2025-05-24 12:38:48,121 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,121 - main - INFO - ⏭️ Skipping ZEREUSAI - processed within last 24 hours
+2025-05-24 12:38:48,121 - main - INFO - 🎯 Processing token: WAVELET (WAVE)
+2025-05-24 12:38:48,123 - main - INFO - 📝 Added WAVELET to 24-hour memory
+2025-05-24 12:38:48,123 - main - INFO - 🔒 Running security verification for WAVELET
+2025-05-24 12:38:48,123 - main - INFO - ❌ Rejected unsafe token: DrEqbFquh36XivAHu56GEQ5LX6FJMFWNEGN69G7xSnvr
+2025-05-24 12:38:48,123 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,123 - main - INFO - 🎯 Processing token: Club Penguin Coin (CPC)
+2025-05-24 12:38:48,124 - main - INFO - 📝 Added Club Penguin Coin to 24-hour memory
+2025-05-24 12:38:48,124 - main - INFO - 🔒 Running security verification for Club Penguin Coin
+2025-05-24 12:38:48,124 - main - INFO - ❌ Rejected unsafe token: GDENMuoqPt3WM61JjNCTu2kL4DDj8s4X9AagKAzXpump
+2025-05-24 12:38:48,124 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,124 - main - INFO - 🎯 Processing token: NEW INDONESIA MASCOT (KUJO)
+2025-05-24 12:38:48,125 - main - INFO - 📝 Added NEW INDONESIA MASCOT to 24-hour memory
+2025-05-24 12:38:48,125 - main - INFO - 🔒 Running security verification for NEW INDONESIA MASCOT
+2025-05-24 12:38:48,125 - main - INFO - ❌ Rejected unsafe token: HmxXEvTQK2FR2rwLYoFfE2CxNzQ8sgTZ6YbfY2XQkhg6
+2025-05-24 12:38:48,125 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,125 - main - INFO - 🎯 Processing token: NEW MAGA CULT (TRUMPISM)
+2025-05-24 12:38:48,126 - main - INFO - 📝 Added NEW MAGA CULT to 24-hour memory
+2025-05-24 12:38:48,126 - main - INFO - 🔒 Running security verification for NEW MAGA CULT
+2025-05-24 12:38:48,126 - main - INFO - ❌ Rejected unsafe token: HCyitBP9iwc2bVM4oxEx54jhFj12moys9UgNmnFTPUMP
+2025-05-24 12:38:48,126 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,126 - main - INFO - 🎯 Processing token: AGENTFORGE (FRGE)
+2025-05-24 12:38:48,129 - main - INFO - 📝 Added AGENTFORGE to 24-hour memory
+2025-05-24 12:38:48,129 - main - INFO - 🔒 Running security verification for AGENTFORGE
+2025-05-24 12:38:48,129 - main - INFO - ❌ Rejected unsafe token: HR65mGBpPzGgPfkjmUuys5qSfmpus5jK6AupzN9oxF3a
+2025-05-24 12:38:48,130 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,130 - main - INFO - ⏭️ Skipping LOUIS VUITTON - processed within last 24 hours
+2025-05-24 12:38:48,130 - main - INFO - 🎯 Processing token: BRAVERAPP (BRAVER)
+2025-05-24 12:38:48,130 - main - INFO - 📝 Added BRAVERAPP to 24-hour memory
+2025-05-24 12:38:48,131 - main - INFO - 🔒 Running security verification for BRAVERAPP
+2025-05-24 12:38:48,131 - main - INFO - ❌ Rejected unsafe token: 5VP6TZ5m5j8wBGE4kLcqwrkvNaiZXprZfzjKU5Xsj2bD
+2025-05-24 12:38:48,131 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,131 - main - INFO - 🎯 Processing token: PASTERBLOCKS (PBLOCKS)
+2025-05-24 12:38:48,131 - main - INFO - 📝 Added PASTERBLOCKS to 24-hour memory
+2025-05-24 12:38:48,131 - main - INFO - 🔒 Running security verification for PASTERBLOCKS
+2025-05-24 12:38:48,131 - main - INFO - ❌ Rejected unsafe token: mK3Zov48trNYLXkLG8JivmaV6r9tzTrU14iCjXBZE5g
+2025-05-24 12:38:48,132 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,132 - main - INFO - 🎯 Processing token: BINPASTORNUK (BIN)
+2025-05-24 12:38:48,132 - main - INFO - 📝 Added BINPASTORNUK to 24-hour memory
+2025-05-24 12:38:48,132 - main - INFO - 🔒 Running security verification for BINPASTORNUK
+2025-05-24 12:38:48,133 - main - INFO - ❌ Rejected unsafe token: BfhVSr7npypzvQFFGoccdoah49UrQav49AUdu3LdnmQ4
+2025-05-24 12:38:48,133 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,133 - main - INFO - 🎯 Processing token: ONZO (ONZO)
+2025-05-24 12:38:48,137 - main - INFO - 📝 Added ONZO to 24-hour memory
+2025-05-24 12:38:48,137 - main - INFO - 🔒 Running security verification for ONZO
+2025-05-24 12:38:48,137 - main - INFO - ❌ Rejected unsafe token: BvaLMnaqjb8KnYnAMyqBzoocg4wDRgNGdABj2fPrNZPc
+2025-05-24 12:38:48,137 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,137 - main - INFO - 🎯 Processing token: NEPTUNE (NEPTUNE)
+2025-05-24 12:38:48,138 - main - INFO - 📝 Added NEPTUNE to 24-hour memory
+2025-05-24 12:38:48,138 - main - INFO - 🔒 Running security verification for NEPTUNE
+2025-05-24 12:38:48,138 - main - INFO - ❌ Rejected unsafe token: G9rQvHmFe3RYrRnfCVKkKYE43o5WhBTTUvAbnpmA3mDc
+2025-05-24 12:38:48,138 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,138 - main - INFO - 🎯 Processing token: DREAMFITS (DREAMFITS)
+2025-05-24 12:38:48,141 - main - INFO - 📝 Added DREAMFITS to 24-hour memory
+2025-05-24 12:38:48,141 - main - INFO - 🔒 Running security verification for DREAMFITS
+2025-05-24 12:38:48,141 - main - INFO - ❌ Rejected unsafe token: BU7mwa2w5emHQdbh2uuuWt22xP6wLJUuu8HHRejMU9tx
+2025-05-24 12:38:48,141 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,141 - main - INFO - 🎯 Processing token: CHARLES (KING)
+2025-05-24 12:38:48,142 - main - INFO - 📝 Added CHARLES to 24-hour memory
+2025-05-24 12:38:48,142 - main - INFO - 🔒 Running security verification for CHARLES
+2025-05-24 12:38:48,142 - main - INFO - ❌ Rejected unsafe token: GjecYetDaCWezDLZRKeyQUJB4zZEcZMWb35HgjUrpump
+2025-05-24 12:38:48,143 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,143 - main - INFO - 🎯 Processing token: NIRVALIS (NIS)
+2025-05-24 12:38:48,143 - main - INFO - 📝 Added NIRVALIS to 24-hour memory
+2025-05-24 12:38:48,143 - main - INFO - 🔒 Running security verification for NIRVALIS
+2025-05-24 12:38:48,143 - main - INFO - ❌ Rejected unsafe token: DR16TdrfrLVQTs1egvDjYbixrSgJdRgaNxYvRLo8Cwqy
+2025-05-24 12:38:48,144 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,144 - main - INFO - 🎯 Processing token: CLOVER (CLOVER)
+2025-05-24 12:38:48,145 - main - INFO - 📝 Added CLOVER to 24-hour memory
+2025-05-24 12:38:48,145 - main - INFO - 🔒 Running security verification for CLOVER
+2025-05-24 12:38:48,145 - main - INFO - ❌ Rejected unsafe token: FphM5ig4VYTuUeQyHVGn58MuvYgchBozfAtcKRtdE12m
+2025-05-24 12:38:48,145 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,145 - main - INFO - 🎯 Processing token: OBLIQ (OBLIQ)
+2025-05-24 12:38:48,145 - main - INFO - 📝 Added OBLIQ to 24-hour memory
+2025-05-24 12:38:48,146 - main - INFO - 🔒 Running security verification for OBLIQ
+2025-05-24 12:38:48,146 - main - INFO - ❌ Rejected unsafe token: 7DHv9xih4LKQEiFQBF1WhWNbZ8B532kskS376FxidFbu
+2025-05-24 12:38:48,146 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,146 - main - INFO - 🎯 Processing token: MAGGIESMOVIESSECONDSHOT (MAGGI)
+2025-05-24 12:38:48,146 - main - INFO - 📝 Added MAGGIESMOVIESSECONDSHOT to 24-hour memory
+2025-05-24 12:38:48,146 - main - INFO - 🔒 Running security verification for MAGGIESMOVIESSECONDSHOT
+2025-05-24 12:38:48,147 - main - INFO - ❌ Rejected unsafe token: 2bBByNnUySzo48nMgbNHG3nefTePSphCUBLTDR58jUpp
+2025-05-24 12:38:48,147 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,147 - main - INFO - 🎯 Processing token: AUDITBRIDGE (AUDT)
+2025-05-24 12:38:48,149 - main - INFO - 📝 Added AUDITBRIDGE to 24-hour memory
+2025-05-24 12:38:48,149 - main - INFO - 🔒 Running security verification for AUDITBRIDGE
+2025-05-24 12:38:48,149 - main - INFO - ❌ Rejected unsafe token: Dk8VjxjKET9CsbiuCa7PzoypJtwZtWz3vissR4a7bHeC
+2025-05-24 12:38:48,149 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,149 - main - INFO - 🎯 Processing token: AIXAUTONOMOUSAGENT (AIX)
+2025-05-24 12:38:48,150 - main - INFO - 📝 Added AIXAUTONOMOUSAGENT to 24-hour memory
+2025-05-24 12:38:48,150 - main - INFO - 🔒 Running security verification for AIXAUTONOMOUSAGENT
+2025-05-24 12:38:48,150 - main - INFO - ❌ Rejected unsafe token: 84GNcuzLdcXnEgYtcm5oYWWN4nR8d4nPKRy7aiyTitic
+2025-05-24 12:38:48,150 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,150 - main - INFO - 🎯 Processing token: CULTIVATION (CTVN)
+2025-05-24 12:38:48,157 - main - INFO - 📝 Added CULTIVATION to 24-hour memory
+2025-05-24 12:38:48,157 - main - INFO - 🔒 Running security verification for CULTIVATION
+2025-05-24 12:38:48,157 - main - INFO - ❌ Rejected unsafe token: D7NcZroDaoEyXYLMGn6HcLw5gZVFSucvcwhQNaB1e3yE
+2025-05-24 12:38:48,157 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,157 - main - INFO - 🎯 Processing token: RYZERAPP (RYZER)
+2025-05-24 12:38:48,158 - main - INFO - 📝 Added RYZERAPP to 24-hour memory
+2025-05-24 12:38:48,158 - main - INFO - 🔒 Running security verification for RYZERAPP
+2025-05-24 12:38:48,158 - main - INFO - ❌ Rejected unsafe token: FzjM5ZzK87JLq3JzJJKAba44r56QFXK6PvuwG3Yo25BR
+2025-05-24 12:38:48,158 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,158 - main - INFO - 🎯 Processing token: TECHTALK (TECH)
+2025-05-24 12:38:48,161 - main - INFO - 📝 Added TECHTALK to 24-hour memory
+2025-05-24 12:38:48,161 - main - INFO - 🔒 Running security verification for TECHTALK
+2025-05-24 12:38:48,161 - main - INFO - ❌ Rejected unsafe token: FgvjeZq1WjibYj62XZyD3Txmitd8f2SqRPHA4amEYYf5
+2025-05-24 12:38:48,161 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,161 - main - INFO - 🎯 Processing token: HOUSERAPP (HOUSER)
+2025-05-24 12:38:48,162 - main - INFO - 📝 Added HOUSERAPP to 24-hour memory
+2025-05-24 12:38:48,162 - main - INFO - 🔒 Running security verification for HOUSERAPP
+2025-05-24 12:38:48,162 - main - INFO - ❌ Rejected unsafe token: FCwdVz2swvSu8NfU2HMqWXHvS8thnGoFe7CTrzUZUhDW
+2025-05-24 12:38:48,162 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,162 - main - INFO - 🎯 Processing token: MOONBULL (MOONBULL)
+2025-05-24 12:38:48,164 - main - INFO - 📝 Added MOONBULL to 24-hour memory
+2025-05-24 12:38:48,164 - main - INFO - 🔒 Running security verification for MOONBULL
+2025-05-24 12:38:48,164 - main - INFO - ❌ Rejected unsafe token: HNpgy6PeFoPgSsA4iAySUq7qav5r98c4Kz1km6SNKuPE
+2025-05-24 12:38:48,164 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,164 - main - INFO - 🎯 Processing token: BLACKBLANK (BLANK)
+2025-05-24 12:38:48,165 - main - INFO - 📝 Added BLACKBLANK to 24-hour memory
+2025-05-24 12:38:48,165 - main - INFO - 🔒 Running security verification for BLACKBLANK
+2025-05-24 12:38:48,165 - main - INFO - ❌ Rejected unsafe token: HUmkTfSDCdZGEacqVUy1hb9JgbrEMVfbyZUebizMkjiQ
+2025-05-24 12:38:48,165 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,165 - main - INFO - 🎯 Processing token: SEVENSEVENSIX (776)
+2025-05-24 12:38:48,166 - main - INFO - 📝 Added SEVENSEVENSIX to 24-hour memory
+2025-05-24 12:38:48,166 - main - INFO - 🔒 Running security verification for SEVENSEVENSIX
+2025-05-24 12:38:48,166 - main - INFO - ❌ Rejected unsafe token: D2inUFUiXN7dRGKPLohAK4pajQhY51rrMkYP6D49dnmy
+2025-05-24 12:38:48,166 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,166 - main - INFO - ⏭️ Skipping BINPASTORNUK - processed within last 24 hours
+2025-05-24 12:38:48,166 - main - INFO - 🎯 Processing token: ZEITAI (ZEIT)
+2025-05-24 12:38:48,170 - main - INFO - 📝 Added ZEITAI to 24-hour memory
+2025-05-24 12:38:48,170 - main - INFO - 🔒 Running security verification for ZEITAI
+2025-05-24 12:38:48,170 - main - INFO - ❌ Rejected unsafe token: 8DQM2X8b8uXuixuw18FyYDq8UtoqwDJYN15W698WvoWC
+2025-05-24 12:38:48,170 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,170 - main - INFO - 🎯 Processing token: WEB3MUGGER (WEB3MUGGER)
+2025-05-24 12:38:48,171 - main - INFO - 📝 Added WEB3MUGGER to 24-hour memory
+2025-05-24 12:38:48,171 - main - INFO - 🔒 Running security verification for WEB3MUGGER
+2025-05-24 12:38:48,171 - main - INFO - ❌ Rejected unsafe token: 25U1goz5jKNK6S985AcMNYZbgtw7H4kAgLgZgtcswWXe
+2025-05-24 12:38:48,171 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,171 - main - INFO - 🎯 Processing token: SCAN (SCAN)
+2025-05-24 12:38:48,173 - main - INFO - 📝 Added SCAN to 24-hour memory
+2025-05-24 12:38:48,173 - main - INFO - 🔒 Running security verification for SCAN
+2025-05-24 12:38:48,173 - main - INFO - ❌ Rejected unsafe token: Exdu7ceZrRgmC9KsgwmPNG2iEQ56uRs5JgP33Cz4yzzT
+2025-05-24 12:38:48,173 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,173 - main - INFO - 🎯 Processing token: SANTA (SANTA)
+2025-05-24 12:38:48,175 - main - INFO - 📝 Added SANTA to 24-hour memory
+2025-05-24 12:38:48,175 - main - INFO - 🔒 Running security verification for SANTA
+2025-05-24 12:38:48,176 - main - INFO - ❌ Rejected unsafe token: DMkxWB8RATPJQibgVGEHt4j1LeY6oWWpm9gqp7hv8rzu
+2025-05-24 12:38:48,176 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,176 - main - INFO - 🎯 Processing token: MYAICOIN (MYAICOIN)
+2025-05-24 12:38:48,176 - main - INFO - 📝 Added MYAICOIN to 24-hour memory
+2025-05-24 12:38:48,176 - main - INFO - 🔒 Running security verification for MYAICOIN
+2025-05-24 12:38:48,177 - main - INFO - ❌ Rejected unsafe token: 5tRVw27KQ7f7xy3YKQuddDdK75JVE3gBmWZv8sFRbH8p
+2025-05-24 12:38:48,177 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,177 - main - INFO - 🎯 Processing token: ASDSGAS (ASD3)
+2025-05-24 12:38:48,177 - main - INFO - 📝 Added ASDSGAS to 24-hour memory
+2025-05-24 12:38:48,177 - main - INFO - 🔒 Running security verification for ASDSGAS
+2025-05-24 12:38:48,178 - main - INFO - ❌ Rejected unsafe token: 82eeZ7mPhVQknYcPqfFCWtvJL3jtBdwwuv6ALMv1RxqW
+2025-05-24 12:38:48,178 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,178 - main - INFO - ⏭️ Skipping BINPASTORNUK - processed within last 24 hours
+2025-05-24 12:38:48,178 - main - INFO - 🎯 Processing token: ONYX (ONYX)
+2025-05-24 12:38:48,185 - main - INFO - 📝 Added ONYX to 24-hour memory
+2025-05-24 12:38:48,185 - main - INFO - 🔒 Running security verification for ONYX
+2025-05-24 12:38:48,185 - main - INFO - ❌ Rejected unsafe token: 5obPbU8yUExpr1Qv263XUhUJZy3cCeZiAYennUU3zG5n
+2025-05-24 12:38:48,185 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,185 - main - INFO - 🎯 Processing token: JUPITERPIG (JUPPIG)
+2025-05-24 12:38:48,186 - main - INFO - 📝 Added JUPITERPIG to 24-hour memory
+2025-05-24 12:38:48,186 - main - INFO - 🔒 Running security verification for JUPITERPIG
+2025-05-24 12:38:48,186 - main - INFO - ❌ Rejected unsafe token: 2M2jZBLHTcDE4y59Hp15VR9WBmX1jAWvK8GaiwYFYkLv
+2025-05-24 12:38:48,186 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,186 - main - INFO - 🎯 Processing token: KEKIUS (KEKIUS)
+2025-05-24 12:38:48,188 - main - INFO - 📝 Added KEKIUS to 24-hour memory
+2025-05-24 12:38:48,188 - main - INFO - 🔒 Running security verification for KEKIUS
+2025-05-24 12:38:48,188 - main - INFO - ❌ Rejected unsafe token: Bz4Wrwa53HCRs1XkG4LzTREa6tov7Znb5eUfXsFgjDmh
+2025-05-24 12:38:48,188 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,188 - main - INFO - 🎯 Processing token: TOKENOSAI (TOS)
+2025-05-24 12:38:48,189 - main - INFO - 📝 Added TOKENOSAI to 24-hour memory
+2025-05-24 12:38:48,189 - main - INFO - 🔒 Running security verification for TOKENOSAI
+2025-05-24 12:38:48,189 - main - INFO - ❌ Rejected unsafe token: AcRUyjtZMjBmXU7AjFMsLS2AxtfJJBuiFPj49MjTXSBz
+2025-05-24 12:38:48,189 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,189 - main - INFO - 🎯 Processing token: ASKOSIS (OSIS)
+2025-05-24 12:38:48,191 - main - INFO - 📝 Added ASKOSIS to 24-hour memory
+2025-05-24 12:38:48,191 - main - INFO - 🔒 Running security verification for ASKOSIS
+2025-05-24 12:38:48,191 - main - INFO - ❌ Rejected unsafe token: 7N17ndWuKvusYro9GXmu2qmrSTUmRDaynnqegQKUaViG
+2025-05-24 12:38:48,191 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,192 - main - INFO - 🎯 Processing token: TEST (TESTICKERS)
+2025-05-24 12:38:48,192 - main - INFO - 📝 Added TEST to 24-hour memory
+2025-05-24 12:38:48,192 - main - INFO - 🔒 Running security verification for TEST
+2025-05-24 12:38:48,192 - main - INFO - ❌ Rejected unsafe token: BaqJksFoYxnf1m5KTASc4khW8HFNC7ijkbzkXSKsBjLz
+2025-05-24 12:38:48,192 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,193 - main - INFO - ⏭️ Skipping RYZERAPP - processed within last 24 hours
+2025-05-24 12:38:48,193 - main - INFO - 🎯 Processing token: A (A)
+2025-05-24 12:38:48,193 - main - INFO - 📝 Added A to 24-hour memory
+2025-05-24 12:38:48,194 - main - INFO - 🔒 Running security verification for A
+2025-05-24 12:38:48,194 - main - INFO - ❌ Rejected unsafe token: 53wGHrZMgJRHaRSNrvbbJnKekUvH5qJ8qfE9cMjUM7KW
+2025-05-24 12:38:48,194 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,194 - main - INFO - 🎯 Processing token: BELIEVESCAN (BSCAN)
+2025-05-24 12:38:48,196 - main - INFO - 📝 Added BELIEVESCAN to 24-hour memory
+2025-05-24 12:38:48,196 - main - INFO - 🔒 Running security verification for BELIEVESCAN
+2025-05-24 12:38:48,196 - main - INFO - ❌ Rejected unsafe token: 7yVPgFVSPRdsnqc47d6YkDiCdb1i4zmvKntkPFfBGoMD
+2025-05-24 12:38:48,196 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,196 - main - INFO - 🎯 Processing token: MOONTRADERS (MNTDRS)
+2025-05-24 12:38:48,198 - main - INFO - 📝 Added MOONTRADERS to 24-hour memory
+2025-05-24 12:38:48,198 - main - INFO - 🔒 Running security verification for MOONTRADERS
+2025-05-24 12:38:48,198 - main - INFO - ❌ Rejected unsafe token: 2GV3M9Tb3b4J2ffdJRLyWrPoYCmtCuTXxVFMyFxj3sQK
+2025-05-24 12:38:48,198 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,198 - main - INFO - 🎯 Processing token: FLYWHEEL (FLYWHEEL)
+2025-05-24 12:38:48,199 - main - INFO - 📝 Added FLYWHEEL to 24-hour memory
+2025-05-24 12:38:48,199 - main - INFO - 🔒 Running security verification for FLYWHEEL
+2025-05-24 12:38:48,199 - main - INFO - ❌ Rejected unsafe token: yRp9MqfoRpy1ztKox9HzTx1WXyN3YTpX4wkVFvQuGLf
+2025-05-24 12:38:48,199 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,199 - main - INFO - 🎯 Processing token: CUMROCKET (CUMMIES)
+2025-05-24 12:38:48,200 - main - INFO - 📝 Added CUMROCKET to 24-hour memory
+2025-05-24 12:38:48,200 - main - INFO - 🔒 Running security verification for CUMROCKET
+2025-05-24 12:38:48,200 - main - INFO - ❌ Rejected unsafe token: 4Dxw3R87nuvLgnKx5wrgw1Ty4fhMPDgDzHTy71KSgdmS
+2025-05-24 12:38:48,200 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,200 - main - INFO - 🎯 Processing token: CLUELY (CLUELY)
+2025-05-24 12:38:48,201 - main - INFO - 📝 Added CLUELY to 24-hour memory
+2025-05-24 12:38:48,201 - main - INFO - 🔒 Running security verification for CLUELY
+2025-05-24 12:38:48,201 - main - INFO - ❌ Rejected unsafe token: ar1LQj1yttE6Au9pT8ZSFrYigb4vLTbP7BXJtDp8UXo
+2025-05-24 12:38:48,201 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,201 - main - INFO - 🎯 Processing token: TSET (TSET)
+2025-05-24 12:38:48,203 - main - INFO - 📝 Added TSET to 24-hour memory
+2025-05-24 12:38:48,203 - main - INFO - 🔒 Running security verification for TSET
+2025-05-24 12:38:48,203 - main - INFO - ❌ Rejected unsafe token: HJHFvadtw1hfgHFJk1xnGf2oTfWZ6p3hMyxcrXz4Rpga
+2025-05-24 12:38:48,203 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,203 - main - INFO - 🎯 Processing token: SAMSUB (SAMSUB)
+2025-05-24 12:38:48,207 - main - INFO - 📝 Added SAMSUB to 24-hour memory
+2025-05-24 12:38:48,207 - main - INFO - 🔒 Running security verification for SAMSUB
+2025-05-24 12:38:48,207 - main - INFO - ❌ Rejected unsafe token: 8bKuvsATabxnLnaQogzzwuv2XrMhDjuZ8ZjBgPEqgRqE
+2025-05-24 12:38:48,207 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,207 - main - INFO - 🎯 Processing token: MEMEMAN (MEMEMAN)
+2025-05-24 12:38:48,208 - main - INFO - 📝 Added MEMEMAN to 24-hour memory
+2025-05-24 12:38:48,208 - main - INFO - 🔒 Running security verification for MEMEMAN
+2025-05-24 12:38:48,208 - main - INFO - ❌ Rejected unsafe token: 2Bb4HYFS1BsBwGhpPkt7KxxqDzPN27JTRizxK8VEvH6b
+2025-05-24 12:38:48,208 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,208 - main - INFO - 🎯 Processing token: WOOF (WT)
+2025-05-24 12:38:48,209 - main - INFO - 📝 Added WOOF to 24-hour memory
+2025-05-24 12:38:48,209 - main - INFO - 🔒 Running security verification for WOOF
+2025-05-24 12:38:48,209 - main - INFO - ❌ Rejected unsafe token: 7a3oPAGEGrpgLrTFX5dLaztru8bMAVT9So1622XkPDcm
+2025-05-24 12:38:48,209 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,209 - main - INFO - 🎯 Processing token: DEXTORO (DTR)
+2025-05-24 12:38:48,211 - main - INFO - 📝 Added DEXTORO to 24-hour memory
+2025-05-24 12:38:48,211 - main - INFO - 🔒 Running security verification for DEXTORO
+2025-05-24 12:38:48,211 - main - INFO - ❌ Rejected unsafe token: 53WzST4t84i94cFcvPUkmyssscQUMUFGeW6f5kPU2WM6
+2025-05-24 12:38:48,211 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,211 - main - INFO - 🎯 Processing token: ORACLEAI (ORACLE)
+2025-05-24 12:38:48,212 - main - INFO - 📝 Added ORACLEAI to 24-hour memory
+2025-05-24 12:38:48,212 - main - INFO - 🔒 Running security verification for ORACLEAI
+2025-05-24 12:38:48,212 - main - INFO - ❌ Rejected unsafe token: 9izHHTpDoih3yAn1U18KsD8B9q47qC6e2tzXwNr2Q5aQ
+2025-05-24 12:38:48,212 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,212 - main - INFO - 🎯 Processing token: NODEGOAI (NODEGO)
+2025-05-24 12:38:48,214 - main - INFO - 📝 Added NODEGOAI to 24-hour memory
+2025-05-24 12:38:48,214 - main - INFO - 🔒 Running security verification for NODEGOAI
+2025-05-24 12:38:48,215 - main - INFO - ❌ Rejected unsafe token: BbaqDkTzJBuGjGEZUaCa9tHx4qYtK2tZFZZyhKA9NmHC
+2025-05-24 12:38:48,215 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,215 - main - INFO - 🎯 Processing token: NEURANEST (NNST)
+2025-05-24 12:38:48,215 - main - INFO - 📝 Added NEURANEST to 24-hour memory
+2025-05-24 12:38:48,215 - main - INFO - 🔒 Running security verification for NEURANEST
+2025-05-24 12:38:48,215 - main - INFO - ❌ Rejected unsafe token: DtrqLa6pQ4iR6CHnZtKrSbqEQnteyzgSrX6ebdqsG6Ti
+2025-05-24 12:38:48,215 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,216 - main - INFO - 🎯 Processing token: HUSH (HUSH)
+2025-05-24 12:38:48,220 - main - INFO - 📝 Added HUSH to 24-hour memory
+2025-05-24 12:38:48,220 - main - INFO - 🔒 Running security verification for HUSH
+2025-05-24 12:38:48,220 - main - INFO - ❌ Rejected unsafe token: 9ez4drfZ3gJJimyU88ab56wUvj8Vu7EsUSEwSnfuXsxr
+2025-05-24 12:38:48,220 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,220 - main - INFO - ⏭️ Skipping DREAMFITS - processed within last 24 hours
+2025-05-24 12:38:48,221 - main - INFO - 🎯 Processing token: GIGACHADGAREN (GIGA)
+2025-05-24 12:38:48,221 - main - INFO - 📝 Added GIGACHADGAREN to 24-hour memory
+2025-05-24 12:38:48,221 - main - INFO - 🔒 Running security verification for GIGACHADGAREN
+2025-05-24 12:38:48,221 - main - INFO - ❌ Rejected unsafe token: 54o4XoRkwhpBJSyo9Hg6HyC5gwsPMHJpELRnCtuGBNyf
+2025-05-24 12:38:48,222 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,222 - main - INFO - 🎯 Processing token: COINWAR (COINWAR)
+2025-05-24 12:38:48,222 - main - INFO - 📝 Added COINWAR to 24-hour memory
+2025-05-24 12:38:48,222 - main - INFO - 🔒 Running security verification for COINWAR
+2025-05-24 12:38:48,222 - main - INFO - ❌ Rejected unsafe token: H6boQ85gDkV1XjCriGAcx3osL56ZnzETXGA9xk2tsGUj
+2025-05-24 12:38:48,222 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,222 - main - INFO - 🎯 Processing token: SEKO (SEKO)
+2025-05-24 12:38:48,225 - main - INFO - 📝 Added SEKO to 24-hour memory
+2025-05-24 12:38:48,225 - main - INFO - 🔒 Running security verification for SEKO
+2025-05-24 12:38:48,225 - main - INFO - ❌ Rejected unsafe token: 5WWYTwqUiJimD4141gsd4DiY4xyowvZ3xLF5sHsjwrLT
+2025-05-24 12:38:48,225 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,225 - main - INFO - 🎯 Processing token: QUANTUMZENO (ZENO)
+2025-05-24 12:38:48,226 - main - INFO - 📝 Added QUANTUMZENO to 24-hour memory
+2025-05-24 12:38:48,226 - main - INFO - 🔒 Running security verification for QUANTUMZENO
+2025-05-24 12:38:48,226 - main - INFO - ❌ Rejected unsafe token: 6NUYeg18wLJwVLXVUAeXjnp54JNbrkRUuCm8PerQpPYv
+2025-05-24 12:38:48,226 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,226 - main - INFO - 🎯 Processing token: NODEFY (NODEFY)
+2025-05-24 12:38:48,227 - main - INFO - 📝 Added NODEFY to 24-hour memory
+2025-05-24 12:38:48,227 - main - INFO - 🔒 Running security verification for NODEFY
+2025-05-24 12:38:48,227 - main - INFO - ❌ Rejected unsafe token: 8c4cEoxatSiEKBc3ir4febw5MSUQn2FeLpUHKYCWuEZ6
+2025-05-24 12:38:48,227 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,227 - main - INFO - 🎯 Processing token: BELI (IU)
+2025-05-24 12:38:48,228 - main - INFO - 📝 Added BELI to 24-hour memory
+2025-05-24 12:38:48,228 - main - INFO - 🔒 Running security verification for BELI
+2025-05-24 12:38:48,228 - main - INFO - ❌ Rejected unsafe token: J1QxhYF95PHbJZBpgvnovmgXr5ejumC5Zj2zCFgKkpYU
+2025-05-24 12:38:48,228 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,228 - main - INFO - 🎯 Processing token: RILEY (RILEY)
+2025-05-24 12:38:48,228 - main - INFO - 📝 Added RILEY to 24-hour memory
+2025-05-24 12:38:48,229 - main - INFO - 🔒 Running security verification for RILEY
+2025-05-24 12:38:48,229 - main - INFO - ❌ Rejected unsafe token: 471c9oJdJmEtHB5MAnk3XipENCGowsAayn35v3NAyM2c
+2025-05-24 12:38:48,229 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,229 - main - INFO - 🎯 Processing token: HENRYS (HENRYS)
+2025-05-24 12:38:48,231 - main - INFO - 📝 Added HENRYS to 24-hour memory
+2025-05-24 12:38:48,231 - main - INFO - 🔒 Running security verification for HENRYS
+2025-05-24 12:38:48,231 - main - INFO - ❌ Rejected unsafe token: 6x79Hn9z4dAuWMpH6hN7CVytXSzsn9pEeN6oEp5Dqswh
+2025-05-24 12:38:48,231 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,231 - main - INFO - 🎯 Processing token: PUMPPOSTAI (PPAI)
+2025-05-24 12:38:48,233 - main - INFO - 📝 Added PUMPPOSTAI to 24-hour memory
+2025-05-24 12:38:48,233 - main - INFO - 🔒 Running security verification for PUMPPOSTAI
+2025-05-24 12:38:48,233 - main - INFO - ❌ Rejected unsafe token: G7kxnWERCiQ3SZnauAd3f618SnvyqEfD243meWJvCSic
+2025-05-24 12:38:48,233 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,233 - main - INFO - 🎯 Processing token: CTCONFESSIONS (CTC)
+2025-05-24 12:38:48,234 - main - INFO - 📝 Added CTCONFESSIONS to 24-hour memory
+2025-05-24 12:38:48,234 - main - INFO - 🔒 Running security verification for CTCONFESSIONS
+2025-05-24 12:38:48,234 - main - INFO - ❌ Rejected unsafe token: HNo88JjGcAmDywZksebgNaXXhoC3zWVa9xzDoqe2zUhT
+2025-05-24 12:38:48,234 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,234 - main - INFO - 🎯 Processing token: DEEPAI (DEEPAI)
+2025-05-24 12:38:48,236 - main - INFO - 📝 Added DEEPAI to 24-hour memory
+2025-05-24 12:38:48,237 - main - INFO - 🔒 Running security verification for DEEPAI
+2025-05-24 12:38:48,237 - main - INFO - ❌ Rejected unsafe token: Fe4TZsDDufidF9VNRMhgjFnewrtNKFs8NSTFeBGz2KCM
+2025-05-24 12:38:48,237 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,237 - main - INFO - 🎯 Processing token: CEVO (CEV)
+2025-05-24 12:38:48,239 - main - INFO - 📝 Added CEVO to 24-hour memory
+2025-05-24 12:38:48,239 - main - INFO - 🔒 Running security verification for CEVO
+2025-05-24 12:38:48,239 - main - INFO - ❌ Rejected unsafe token: C4FrRGFiCrXCeu5hjB1HaQb6eF8AVqX8ZKWakW2qHrdf
+2025-05-24 12:38:48,239 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,239 - main - INFO - 🎯 Processing token: NNN (NNN)
+2025-05-24 12:38:48,241 - main - INFO - 📝 Added NNN to 24-hour memory
+2025-05-24 12:38:48,241 - main - INFO - 🔒 Running security verification for NNN
+2025-05-24 12:38:48,241 - main - INFO - ❌ Rejected unsafe token: 6gqkqPyHyX83q2MfMX54ouS35UmphYEHFJkyodTVjYm7
+2025-05-24 12:38:48,241 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,241 - main - INFO - 🎯 Processing token: SOLANASPINNER (SPIN)
+2025-05-24 12:38:48,242 - main - INFO - 📝 Added SOLANASPINNER to 24-hour memory
+2025-05-24 12:38:48,242 - main - INFO - 🔒 Running security verification for SOLANASPINNER
+2025-05-24 12:38:48,242 - main - INFO - ❌ Rejected unsafe token: 8wrFRQXJtrGXfPpvpEhKtfbjZMwS7nB7jn5XjThWE9Dn
+2025-05-24 12:38:48,242 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,242 - main - INFO - 🎯 Processing token: TRYTOHACKME (HACKME2)
+2025-05-24 12:38:48,243 - main - INFO - 📝 Added TRYTOHACKME to 24-hour memory
+2025-05-24 12:38:48,243 - main - INFO - 🔒 Running security verification for TRYTOHACKME
+2025-05-24 12:38:48,243 - main - INFO - ❌ Rejected unsafe token: 9DoYev66Lb1c4SMMDJybJarUh7bWhPTKzt5EFDezanj3
+2025-05-24 12:38:48,243 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,243 - main - INFO - 🎯 Processing token: GREENBASTARD (GB)
+2025-05-24 12:38:48,248 - main - INFO - 📝 Added GREENBASTARD to 24-hour memory
+2025-05-24 12:38:48,248 - main - INFO - 🔒 Running security verification for GREENBASTARD
+2025-05-24 12:38:48,248 - main - INFO - ❌ Rejected unsafe token: JAVnHqPTm7BUQN3AkRRZTTmHH7iDr896yycb61VaYP84
+2025-05-24 12:38:48,248 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,248 - main - INFO - 🎯 Processing token: MAKEMERICH (MAKE)
+2025-05-24 12:38:48,249 - main - INFO - 📝 Added MAKEMERICH to 24-hour memory
+2025-05-24 12:38:48,249 - main - INFO - 🔒 Running security verification for MAKEMERICH
+2025-05-24 12:38:48,249 - main - INFO - ❌ Rejected unsafe token: 9K1auCKD6KHmRWYWGZvqWco36PSdWczQ2EgSGqB8Q7wA
+2025-05-24 12:38:48,250 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,250 - main - INFO - 🎯 Processing token: ONLYFANS (ONLYFANS)
+2025-05-24 12:38:48,251 - main - INFO - 📝 Added ONLYFANS to 24-hour memory
+2025-05-24 12:38:48,252 - main - INFO - 🔒 Running security verification for ONLYFANS
+2025-05-24 12:38:48,252 - main - INFO - ❌ Rejected unsafe token: A51SDNk44e9HcN9HpdftimcpKSHgZFZgoPduM4fuUSvj
+2025-05-24 12:38:48,252 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,252 - main - INFO - 🎯 Processing token: DUMPCOIN (DUMPCOIN)
+2025-05-24 12:38:48,252 - main - INFO - 📝 Added DUMPCOIN to 24-hour memory
+2025-05-24 12:38:48,252 - main - INFO - 🔒 Running security verification for DUMPCOIN
+2025-05-24 12:38:48,252 - main - INFO - ❌ Rejected unsafe token: FD7VydcwjcnpbrFdvf6RgMzyT3N21HnFKM2o9PqA4Uns
+2025-05-24 12:38:48,252 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,253 - main - INFO - 🎯 Processing token: BADAF (ULOOKED)
+2025-05-24 12:38:48,255 - main - INFO - 📝 Added BADAF to 24-hour memory
+2025-05-24 12:38:48,255 - main - INFO - 🔒 Running security verification for BADAF
+2025-05-24 12:38:48,255 - main - INFO - ❌ Rejected unsafe token: ATPnziiYB6jjm6topyvUQzFn5AQ3GbVdzjA9CviPRtSj
+2025-05-24 12:38:48,255 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,255 - main - INFO - 🎯 Processing token: LYMPHOMA (LYMPH)
+2025-05-24 12:38:48,256 - main - INFO - 📝 Added LYMPHOMA to 24-hour memory
+2025-05-24 12:38:48,256 - main - INFO - 🔒 Running security verification for LYMPHOMA
+2025-05-24 12:38:48,256 - main - INFO - ❌ Rejected unsafe token: 58aPhJ8buhmRiJgUu8FrSywZpfwuZegeg4K5JKJ7vvKN
+2025-05-24 12:38:48,256 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,256 - main - INFO - ⏭️ Skipping TEST - processed within last 24 hours
+2025-05-24 12:38:48,256 - main - INFO - ⏭️ Skipping BINPASTORNUK - processed within last 24 hours
+2025-05-24 12:38:48,256 - main - INFO - 🎯 Processing token: SIDELINED (SIDELINED)
+2025-05-24 12:38:48,261 - main - INFO - 📝 Added SIDELINED to 24-hour memory
+2025-05-24 12:38:48,261 - main - INFO - 🔒 Running security verification for SIDELINED
+2025-05-24 12:38:48,261 - main - INFO - ❌ Rejected unsafe token: EUDEYsTo7AdzXiEYZ9kVwCwVju8SdwhifvFmRM4PAVZY
+2025-05-24 12:38:48,261 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,261 - main - INFO - 🎯 Processing token: INTEGRITYDAO (ID)
+2025-05-24 12:38:48,263 - main - INFO - 📝 Added INTEGRITYDAO to 24-hour memory
+2025-05-24 12:38:48,263 - main - INFO - 🔒 Running security verification for INTEGRITYDAO
+2025-05-24 12:38:48,263 - main - INFO - ❌ Rejected unsafe token: RpWbRKBKfAsCL94F28bD5e9SMPto7RU1QcFJ2Ubt73J
+2025-05-24 12:38:48,263 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,263 - main - INFO - 🎯 Processing token: PRESTIAI (PRESTIAI)
+2025-05-24 12:38:48,264 - main - INFO - 📝 Added PRESTIAI to 24-hour memory
+2025-05-24 12:38:48,264 - main - INFO - 🔒 Running security verification for PRESTIAI
+2025-05-24 12:38:48,264 - main - INFO - ❌ Rejected unsafe token: BhxQSziyL3iA2BxXqdwECPJKaSr3o9xk9CXVE4YGnWPf
+2025-05-24 12:38:48,264 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,264 - main - INFO - ⏭️ Skipping MYAICOIN - processed within last 24 hours
+2025-05-24 12:38:48,264 - main - INFO - 🎯 Processing token: BEEORDER (BEEORDER)
+2025-05-24 12:38:48,274 - main - INFO - 📝 Added BEEORDER to 24-hour memory
+2025-05-24 12:38:48,274 - main - INFO - 🔒 Running security verification for BEEORDER
+2025-05-24 12:38:48,274 - main - INFO - ❌ Rejected unsafe token: 6NWA5p15Z5TqQdbR3eK5hrxffyoQF3vexGh2gEupDbNu
+2025-05-24 12:38:48,274 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,274 - main - INFO - 🎯 Processing token: MEGAX (MEGAX)
+2025-05-24 12:38:48,276 - main - INFO - 📝 Added MEGAX to 24-hour memory
+2025-05-24 12:38:48,276 - main - INFO - 🔒 Running security verification for MEGAX
+2025-05-24 12:38:48,276 - main - INFO - ❌ Rejected unsafe token: 93mrRGTi6bfUw6b345r7nxG8Fjy4T4sY6EFv2CqKXGDQ
+2025-05-24 12:38:48,276 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,276 - main - INFO - 🎯 Processing token: EGITOKEN (EGI)
+2025-05-24 12:38:48,278 - main - INFO - 📝 Added EGITOKEN to 24-hour memory
+2025-05-24 12:38:48,279 - main - INFO - 🔒 Running security verification for EGITOKEN
+2025-05-24 12:38:48,279 - main - INFO - ❌ Rejected unsafe token: EUgNCsy8QjU7NrkBJhqdqAWwaybYq7SKJy4ySnsufrMx
+2025-05-24 12:38:48,279 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,279 - main - INFO - ⏭️ Skipping BLACKBLANK - processed within last 24 hours
+2025-05-24 12:38:48,279 - main - INFO - 🎯 Processing token: FEELSFUCKINGGOODMAN (FFGM)
+2025-05-24 12:38:48,280 - main - INFO - 📝 Added FEELSFUCKINGGOODMAN to 24-hour memory
+2025-05-24 12:38:48,280 - main - INFO - 🔒 Running security verification for FEELSFUCKINGGOODMAN
+2025-05-24 12:38:48,280 - main - INFO - ❌ Rejected unsafe token: Df74Jvf2jCSUFC3hYJ5q7QFTu53iKfW63kRmiq4VZSp9
+2025-05-24 12:38:48,280 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,280 - main - INFO - 🎯 Processing token: CATS (CATS)
+2025-05-24 12:38:48,282 - main - INFO - 📝 Added CATS to 24-hour memory
+2025-05-24 12:38:48,282 - main - INFO - 🔒 Running security verification for CATS
+2025-05-24 12:38:48,282 - main - INFO - ❌ Rejected unsafe token: 413uuooa6gPajcXocALHiL4qXB1TAQ4m1wgS4icdAuUg
+2025-05-24 12:38:48,282 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,282 - main - INFO - 🎯 Processing token: PONDERAI (PONDER)
+2025-05-24 12:38:48,283 - main - INFO - 📝 Added PONDERAI to 24-hour memory
+2025-05-24 12:38:48,283 - main - INFO - 🔒 Running security verification for PONDERAI
+2025-05-24 12:38:48,283 - main - INFO - ❌ Rejected unsafe token: 5GSXyok2zZWMonvXPEQJyyLgsLFDW67j6BoquqFxTjjE
+2025-05-24 12:38:48,283 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,283 - main - INFO - 🎯 Processing token: FORGE (FRGE)
+2025-05-24 12:38:48,284 - main - INFO - 📝 Added FORGE to 24-hour memory
+2025-05-24 12:38:48,284 - main - INFO - 🔒 Running security verification for FORGE
+2025-05-24 12:38:48,284 - main - INFO - ❌ Rejected unsafe token: ZwwbdJWQgAEoGYx824eK713G2qyQWk2MK3yns9Ve5Sx
+2025-05-24 12:38:48,284 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,284 - main - INFO - 🎯 Processing token: QNT (QNT)
+2025-05-24 12:38:48,287 - main - INFO - 📝 Added QNT to 24-hour memory
+2025-05-24 12:38:48,287 - main - INFO - 🔒 Running security verification for QNT
+2025-05-24 12:38:48,287 - main - INFO - ❌ Rejected unsafe token: EZK9iioBM1qEPTXydgEvTiC7urHngnV1Ld7mfXqi9rKJ
+2025-05-24 12:38:48,287 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,287 - main - INFO - ⏭️ Skipping MAKEMERICH - processed within last 24 hours
+2025-05-24 12:38:48,287 - main - INFO - 🎯 Processing token: TESTING (YAPPER)
+2025-05-24 12:38:48,288 - main - INFO - 📝 Added TESTING to 24-hour memory
+2025-05-24 12:38:48,288 - main - INFO - 🔒 Running security verification for TESTING
+2025-05-24 12:38:48,288 - main - INFO - ❌ Rejected unsafe token: C8GZ3Q7TLc3dExugBoYDwakt5vpxf41hQDw791ecGVEm
+2025-05-24 12:38:48,288 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,288 - main - INFO - 🎯 Processing token: LOVERSCOIN (LOVERSCOIN)
+2025-05-24 12:38:48,289 - main - INFO - 📝 Added LOVERSCOIN to 24-hour memory
+2025-05-24 12:38:48,289 - main - INFO - 🔒 Running security verification for LOVERSCOIN
+2025-05-24 12:38:48,289 - main - INFO - ❌ Rejected unsafe token: 3CnXdHRJ3VKgBSQ2Ey2igmQcfQ4EcRPYAF6KPmTiVoqh
+2025-05-24 12:38:48,289 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,289 - main - INFO - 🎯 Processing token: VOLUME (VOLUME)
+2025-05-24 12:38:48,290 - main - INFO - 📝 Added VOLUME to 24-hour memory
+2025-05-24 12:38:48,290 - main - INFO - 🔒 Running security verification for VOLUME
+2025-05-24 12:38:48,290 - main - INFO - ❌ Rejected unsafe token: 2RxR8SGbNXdKc7AHT9UqfD4E9W6pvGaUgtGudhv9LgME
+2025-05-24 12:38:48,290 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,290 - main - INFO - ⏭️ Skipping BINPASTORNUK - processed within last 24 hours
+2025-05-24 12:38:48,290 - main - INFO - 🎯 Processing token: CHECKMVP (CMVP)
+2025-05-24 12:38:48,300 - main - INFO - 📝 Added CHECKMVP to 24-hour memory
+2025-05-24 12:38:48,300 - main - INFO - 🔒 Running security verification for CHECKMVP
+2025-05-24 12:38:48,300 - main - INFO - ❌ Rejected unsafe token: EygawwoQjM5d9eEJJ72c8hB4XvbBqJksjxxuFvxhwEPP
+2025-05-24 12:38:48,300 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,301 - main - INFO - 🎯 Processing token: AIBUNNY (BUNNY)
+2025-05-24 12:38:48,303 - main - INFO - 📝 Added AIBUNNY to 24-hour memory
+2025-05-24 12:38:48,303 - main - INFO - 🔒 Running security verification for AIBUNNY
+2025-05-24 12:38:48,303 - main - INFO - ❌ Rejected unsafe token: DJLZUM2RiqC5Mp7YL4uNo4BiQnp4dz4mb5DrmAz9j85f
+2025-05-24 12:38:48,303 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,303 - main - INFO - 🎯 Processing token: PASTERLOCK (PASTERLOCK)
+2025-05-24 12:38:48,304 - main - INFO - 📝 Added PASTERLOCK to 24-hour memory
+2025-05-24 12:38:48,304 - main - INFO - 🔒 Running security verification for PASTERLOCK
+2025-05-24 12:38:48,304 - main - INFO - ❌ Rejected unsafe token: FiGzvnp2wc8THcJysvx8btgK3Y8tC9GnZDGxoASy7T1T
+2025-05-24 12:38:48,304 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,304 - main - INFO - 🎯 Processing token: FSDFSEFSEFSEF (TICKING)
+2025-05-24 12:38:48,306 - main - INFO - 📝 Added FSDFSEFSEFSEF to 24-hour memory
+2025-05-24 12:38:48,306 - main - INFO - 🔒 Running security verification for FSDFSEFSEFSEF
+2025-05-24 12:38:48,306 - main - INFO - ❌ Rejected unsafe token: Ey1CAvFm1wyU3rsdtyUcqcUTrQoZAArHgZhBf8Knmj5b
+2025-05-24 12:38:48,306 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,307 - main - INFO - 🎯 Processing token: MYFITNESSPAL (FITNESSPAL)
+2025-05-24 12:38:48,309 - main - INFO - 📝 Added MYFITNESSPAL to 24-hour memory
+2025-05-24 12:38:48,309 - main - INFO - 🔒 Running security verification for MYFITNESSPAL
+2025-05-24 12:38:48,309 - main - INFO - ❌ Rejected unsafe token: 5V4DQbfaJamXs8HQGBQhDiyopouFB4ZQpHL7S845vrCH
+2025-05-24 12:38:48,309 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,309 - main - INFO - 🎯 Processing token: DWOG (DWOG)
+2025-05-24 12:38:48,312 - main - INFO - 📝 Added DWOG to 24-hour memory
+2025-05-24 12:38:48,312 - main - INFO - 🔒 Running security verification for DWOG
+2025-05-24 12:38:48,312 - main - INFO - ❌ Rejected unsafe token: FL66CAqDT4aFnpWMdCbDAXqaBY7YiXszL4h7CmZ6im1u
+2025-05-24 12:38:48,312 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,312 - main - INFO - 🎯 Processing token: LORDKEK (LORDKEK)
+2025-05-24 12:38:48,313 - main - INFO - 📝 Added LORDKEK to 24-hour memory
+2025-05-24 12:38:48,313 - main - INFO - 🔒 Running security verification for LORDKEK
+2025-05-24 12:38:48,313 - main - INFO - ❌ Rejected unsafe token: EvJU2Kp2yopjvaXwPibo64cdrn8u2CwjN3G63ooDnHYc
+2025-05-24 12:38:48,313 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,313 - main - INFO - 🎯 Processing token: FREEPALESTINE (FP)
+2025-05-24 12:38:48,317 - main - INFO - 📝 Added FREEPALESTINE to 24-hour memory
+2025-05-24 12:38:48,317 - main - INFO - 🔒 Running security verification for FREEPALESTINE
+2025-05-24 12:38:48,317 - main - INFO - ❌ Rejected unsafe token: j88dfxX5jq5jHm1YR6dT3wD8Wd8ssmz6RviZgYSCMgS
+2025-05-24 12:38:48,318 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,318 - main - INFO - 🎯 Processing token: FROGE (FROGE)
+2025-05-24 12:38:48,320 - main - INFO - 📝 Added FROGE to 24-hour memory
+2025-05-24 12:38:48,320 - main - INFO - 🔒 Running security verification for FROGE
+2025-05-24 12:38:48,320 - main - INFO - ❌ Rejected unsafe token: 6oBAd4f41WsnzZ8P5g9ZUsjQx4ikXN3wCL81WRHmsCGZ
+2025-05-24 12:38:48,320 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,320 - main - INFO - 🎯 Processing token: CROC (CROC)
+2025-05-24 12:38:48,335 - main - INFO - 📝 Added CROC to 24-hour memory
+2025-05-24 12:38:48,335 - main - INFO - 🔒 Running security verification for CROC
+2025-05-24 12:38:48,335 - main - INFO - ❌ Rejected unsafe token: FChhEB7btZzSd5o6YJcyRqwRSQGeXAVLioWQeQLekvL6
+2025-05-24 12:38:48,336 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,336 - main - INFO - ⏭️ Skipping FLYWHEEL - processed within last 24 hours
+2025-05-24 12:38:48,336 - main - INFO - 🎯 Processing token: WALLYAI (WALLY)
+2025-05-24 12:38:48,338 - main - INFO - 📝 Added WALLYAI to 24-hour memory
+2025-05-24 12:38:48,338 - main - INFO - 🔒 Running security verification for WALLYAI
+2025-05-24 12:38:48,338 - main - INFO - ❌ Rejected unsafe token: 95ehFTt2RwEY51rFmqaPPpWrHg9FPkrgoDmgUfZcrqd9
+2025-05-24 12:38:48,338 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,339 - main - INFO - ⏭️ Skipping WOOF - processed within last 24 hours
+2025-05-24 12:38:48,339 - main - INFO - ⏭️ Skipping ZEREUSAI - processed within last 24 hours
+2025-05-24 12:38:48,339 - main - INFO - 🎯 Processing token: LAUNCHCOINTRACKER (TRACKER)
+2025-05-24 12:38:48,341 - main - INFO - 📝 Added LAUNCHCOINTRACKER to 24-hour memory
+2025-05-24 12:38:48,341 - main - INFO - 🔒 Running security verification for LAUNCHCOINTRACKER
+2025-05-24 12:38:48,341 - main - INFO - ❌ Rejected unsafe token: 66Tv6qJkvroumjxrT9Bk5uVWMYETm3UCNtz7dWwZhMnu
+2025-05-24 12:38:48,341 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,341 - main - INFO - ⏭️ Skipping XGENTS - processed within last 24 hours
+2025-05-24 12:38:48,341 - main - INFO - 🎯 Processing token: UNSTABLECOIN (USC)
+2025-05-24 12:38:48,344 - main - INFO - 📝 Added UNSTABLECOIN to 24-hour memory
+2025-05-24 12:38:48,344 - main - INFO - 🔒 Running security verification for UNSTABLECOIN
+2025-05-24 12:38:48,344 - main - INFO - ❌ Rejected unsafe token: 2aiHfartznFa1Bj8StNH5K9qP9aiWmVuaunSs4BmeD8R
+2025-05-24 12:38:48,344 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,344 - main - INFO - 🎯 Processing token: TOMANDJERRY (TOMJERRY)
+2025-05-24 12:38:48,347 - main - INFO - 📝 Added TOMANDJERRY to 24-hour memory
+2025-05-24 12:38:48,347 - main - INFO - 🔒 Running security verification for TOMANDJERRY
+2025-05-24 12:38:48,347 - main - INFO - ❌ Rejected unsafe token: 7emeMUkkRxtaf9WznJ4GnafqaSQ7zhQLJzuhGTs8dfoE
+2025-05-24 12:38:48,347 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,347 - main - INFO - 🎯 Processing token: MARTINMARCELINOGOSAL (PAPAMARTIN)
+2025-05-24 12:38:48,348 - main - INFO - 📝 Added MARTINMARCELINOGOSAL to 24-hour memory
+2025-05-24 12:38:48,348 - main - INFO - 🔒 Running security verification for MARTINMARCELINOGOSAL
+2025-05-24 12:38:48,349 - main - INFO - ❌ Rejected unsafe token: YN34r5FtHE1kcGGQMMZsMp3XfPnSHtGyZsbeevvYaSc
+2025-05-24 12:38:48,349 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,349 - main - INFO - 🎯 Processing token: PROJECTDELTA (PD)
+2025-05-24 12:38:48,351 - main - INFO - 📝 Added PROJECTDELTA to 24-hour memory
+2025-05-24 12:38:48,351 - main - INFO - 🔒 Running security verification for PROJECTDELTA
+2025-05-24 12:38:48,351 - main - INFO - ❌ Rejected unsafe token: raZJ4A9FbiMi6rcMzV3N1p695KK4E1dT8LbzhoJBJTm
+2025-05-24 12:38:48,351 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,351 - main - INFO - 🎯 Processing token: PRODUCEDBYFEES (PRODBYFEES)
+2025-05-24 12:38:48,353 - main - INFO - 📝 Added PRODUCEDBYFEES to 24-hour memory
+2025-05-24 12:38:48,353 - main - INFO - 🔒 Running security verification for PRODUCEDBYFEES
+2025-05-24 12:38:48,353 - main - INFO - ❌ Rejected unsafe token: GyxfiXziM1BKVd5eqcGcnTNLGN8o8x7SfR8cLGFq2UAx
+2025-05-24 12:38:48,353 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,354 - main - INFO - 🎯 Processing token: POYO (POYO)
+2025-05-24 12:38:48,356 - main - INFO - 📝 Added POYO to 24-hour memory
+2025-05-24 12:38:48,356 - main - INFO - 🔒 Running security verification for POYO
+2025-05-24 12:38:48,356 - main - INFO - ❌ Rejected unsafe token: rFUXmVyvwncMfn9EXBYNFknHAWje2Djb4xhPCiYMqpr
+2025-05-24 12:38:48,356 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,356 - main - INFO - ⏭️ Skipping BELIEVESCAN - processed within last 24 hours
+2025-05-24 12:38:48,356 - main - INFO - ⏭️ Skipping bin pastornuk - processed within last 24 hours
+2025-05-24 12:38:48,356 - main - INFO - 🎯 Processing token: ZYFAI (ZYFAI)
+2025-05-24 12:38:48,360 - main - INFO - 📝 Added ZYFAI to 24-hour memory
+2025-05-24 12:38:48,360 - main - INFO - 🔒 Running security verification for ZYFAI
+2025-05-24 12:38:48,360 - main - INFO - ❌ Rejected unsafe token: FUW7s8UvTauZyHCfqoSYTnGcHWwespbnasEYKJaZZb1z
+2025-05-24 12:38:48,360 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,360 - main - INFO - 🎯 Processing token: ONLYFANSASSET (ONLYFANS)
+2025-05-24 12:38:48,369 - main - INFO - 📝 Added ONLYFANSASSET to 24-hour memory
+2025-05-24 12:38:48,369 - main - INFO - 🔒 Running security verification for ONLYFANSASSET
+2025-05-24 12:38:48,369 - main - INFO - ❌ Rejected unsafe token: GBqLkW1XBxbh2iLmShwUz63JERBZa4WFdoGTUw9wccN1
+2025-05-24 12:38:48,369 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,369 - main - INFO - 🎯 Processing token: NUTZUCK (NUTZ)
+2025-05-24 12:38:48,372 - main - INFO - 📝 Added NUTZUCK to 24-hour memory
+2025-05-24 12:38:48,372 - main - INFO - 🔒 Running security verification for NUTZUCK
+2025-05-24 12:38:48,372 - main - INFO - ❌ Rejected unsafe token: HNv5EAqwp9nSTAWZ3kwU1oB8XKW4z32NYqKoUR4sobWa
+2025-05-24 12:38:48,372 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,372 - main - INFO - 🎯 Processing token: HYPECOIN (HYPE)
+2025-05-24 12:38:48,377 - main - INFO - 📝 Added HYPECOIN to 24-hour memory
+2025-05-24 12:38:48,377 - main - INFO - 🔒 Running security verification for HYPECOIN
+2025-05-24 12:38:48,377 - main - INFO - ❌ Rejected unsafe token: 3h5TPUdDrpRCNq5C5wJRJJdLvVvuF5izsrGAKWWRducS
+2025-05-24 12:38:48,377 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,377 - main - INFO - 🎯 Processing token: PACERSCOIN (PACERS)
+2025-05-24 12:38:48,378 - main - INFO - 📝 Added PACERSCOIN to 24-hour memory
+2025-05-24 12:38:48,378 - main - INFO - 🔒 Running security verification for PACERSCOIN
+2025-05-24 12:38:48,378 - main - INFO - ❌ Rejected unsafe token: 8khKQGFPsBnAoJuSvsxkBmo8xuP7U447mVLXiHt6CDZ4
+2025-05-24 12:38:48,378 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,378 - main - INFO - 🎯 Processing token: ZKMEME (ZK)
+2025-05-24 12:38:48,388 - main - INFO - 📝 Added ZKMEME to 24-hour memory
+2025-05-24 12:38:48,388 - main - INFO - 🔒 Running security verification for ZKMEME
+2025-05-24 12:38:48,388 - main - INFO - ❌ Rejected unsafe token: Gc4aTkjhXU2xY7676mXK62Ln3L4JxsG2uTqMsdqDcEqB
+2025-05-24 12:38:48,388 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,389 - main - INFO - 🎯 Processing token: SPHYNXOR (SPHYNX)
+2025-05-24 12:38:48,400 - main - INFO - 📝 Added SPHYNXOR to 24-hour memory
+2025-05-24 12:38:48,400 - main - INFO - 🔒 Running security verification for SPHYNXOR
+2025-05-24 12:38:48,400 - main - INFO - ❌ Rejected unsafe token: 8PFY7EP38AczKYZeaQMmfMY6x1grpXn6DLiURSrWuhva
+2025-05-24 12:38:48,400 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,400 - main - INFO - 🎯 Processing token: TRADETRACKR (TRACKR)
+2025-05-24 12:38:48,410 - main - INFO - 📝 Added TRADETRACKR to 24-hour memory
+2025-05-24 12:38:48,410 - main - INFO - 🔒 Running security verification for TRADETRACKR
+2025-05-24 12:38:48,410 - main - INFO - ❌ Rejected unsafe token: 5bAdeJ6K6iFZ5B9wCJi6e9diSPb3Mf6xgGmuAWnEmMYR
+2025-05-24 12:38:48,410 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,410 - main - INFO - 🎯 Processing token: SPACETARIFF (SPT)
+2025-05-24 12:38:48,412 - main - INFO - 📝 Added SPACETARIFF to 24-hour memory
+2025-05-24 12:38:48,413 - main - INFO - 🔒 Running security verification for SPACETARIFF
+2025-05-24 12:38:48,413 - main - INFO - ❌ Rejected unsafe token: FvqYJfNSFRDZMhUfzSR73q2X8tuUKhcCmUkCoEKQkK4U
+2025-05-24 12:38:48,413 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,413 - main - INFO - 🎯 Processing token: ROBIN (ROBIN)
+2025-05-24 12:38:48,414 - main - INFO - 📝 Added ROBIN to 24-hour memory
+2025-05-24 12:38:48,414 - main - INFO - 🔒 Running security verification for ROBIN
+2025-05-24 12:38:48,414 - main - INFO - ❌ Rejected unsafe token: 3Qa4FRYa52FGLvDpvzW4PRkDGxZwQUB8GufR4NQ7MFxR
+2025-05-24 12:38:48,414 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,414 - main - INFO - 🎯 Processing token: NOFAP (NOFAP)
+2025-05-24 12:38:48,416 - main - INFO - 📝 Added NOFAP to 24-hour memory
+2025-05-24 12:38:48,416 - main - INFO - 🔒 Running security verification for NOFAP
+2025-05-24 12:38:48,416 - main - INFO - ❌ Rejected unsafe token: 4C57ck9d8HdQTPscvFUHBRZ7cidb872QRVkAjJngPD4x
+2025-05-24 12:38:48,416 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,416 - main - INFO - ⏭️ Skipping DWOG - processed within last 24 hours
+2025-05-24 12:38:48,417 - main - INFO - 🎯 Processing token: SLOTHY (SLOTHY)
+2025-05-24 12:38:48,419 - main - INFO - 📝 Added SLOTHY to 24-hour memory
+2025-05-24 12:38:48,419 - main - INFO - 🔒 Running security verification for SLOTHY
+2025-05-24 12:38:48,419 - main - INFO - ❌ Rejected unsafe token: BpS6VHKqUApBHtRkFN4ytRGzfnAoaca65dZPf8BdRQho
+2025-05-24 12:38:48,419 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,419 - main - INFO - 🎯 Processing token: PEPOSOL (PEPO)
+2025-05-24 12:38:48,429 - main - INFO - 📝 Added PEPOSOL to 24-hour memory
+2025-05-24 12:38:48,429 - main - INFO - 🔒 Running security verification for PEPOSOL
+2025-05-24 12:38:48,429 - main - INFO - ❌ Rejected unsafe token: 62Eht7ZSK2HCDmGA4gkmpMVyuFDpHFcifGKqUnVhJaf4
+2025-05-24 12:38:48,429 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,429 - main - INFO - 🎯 Processing token: EASLO (EASLO)
+2025-05-24 12:38:48,430 - main - INFO - 📝 Added EASLO to 24-hour memory
+2025-05-24 12:38:48,430 - main - INFO - 🔒 Running security verification for EASLO
+2025-05-24 12:38:48,430 - main - INFO - ❌ Rejected unsafe token: ExVBY87e6mJD2k6D3pTQFpVnBXDytaU1gdvegxePjV2f
+2025-05-24 12:38:48,430 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,430 - main - INFO - ⏭️ Skipping QUANTUMZENO - processed within last 24 hours
+2025-05-24 12:38:48,431 - main - INFO - 🎯 Processing token: PLS (PLS)
+2025-05-24 12:38:48,710 - main - INFO - 📝 Added PLS to 24-hour memory
+2025-05-24 12:38:48,711 - main - INFO - 🔒 Running security verification for PLS
+2025-05-24 12:38:48,711 - main - INFO - ❌ Rejected unsafe token: 8VYsygdTwxdjUsU3iCcg2AEXvMzC3wqi4o16nD5azWxA
+2025-05-24 12:38:48,711 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,711 - main - INFO - 🎯 Processing token: HYPOALPHALABS (HPPK)
+2025-05-24 12:38:48,713 - main - INFO - 📝 Added HYPOALPHALABS to 24-hour memory
+2025-05-24 12:38:48,713 - main - INFO - 🔒 Running security verification for HYPOALPHALABS
+2025-05-24 12:38:48,713 - main - INFO - ❌ Rejected unsafe token: hSr6pJYavUFmxcSkn3iHaDooKjdYdE6sv8c2s5eqd7B
+2025-05-24 12:38:48,713 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,713 - main - INFO - ⏭️ Skipping TEST - processed within last 24 hours
+2025-05-24 12:38:48,713 - main - INFO - 🎯 Processing token: BEHAPPY (HAPPY)
+2025-05-24 12:38:48,715 - main - INFO - 📝 Added BEHAPPY to 24-hour memory
+2025-05-24 12:38:48,715 - main - INFO - 🔒 Running security verification for BEHAPPY
+2025-05-24 12:38:48,715 - main - INFO - ❌ Rejected unsafe token: 7fgZPTwSihyoEaJvZeXDhRipi64VFRg8WBLpX16umg3V
+2025-05-24 12:38:48,716 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,716 - main - INFO - 🎯 Processing token: LAUNCH (LAUNCH)
+2025-05-24 12:38:48,717 - main - INFO - 📝 Added LAUNCH to 24-hour memory
+2025-05-24 12:38:48,717 - main - INFO - 🔒 Running security verification for LAUNCH
+2025-05-24 12:38:48,717 - main - INFO - ❌ Rejected unsafe token: GzVWtBBGyiz9KbNW4H9oQMwBXDxUjpvjbN6Vx8pVgua1
+2025-05-24 12:38:48,717 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,717 - main - INFO - 🎯 Processing token: PAWS (PAWS)
+2025-05-24 12:38:48,721 - main - INFO - 📝 Added PAWS to 24-hour memory
+2025-05-24 12:38:48,721 - main - INFO - 🔒 Running security verification for PAWS
+2025-05-24 12:38:48,721 - main - INFO - ❌ Rejected unsafe token: AaQ1eBmBkNiBf8H1C2NLVeknaU7AqxKiKzdBxR6HyEyN
+2025-05-24 12:38:48,721 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,721 - main - INFO - 🎯 Processing token: RUNNIT (RUNNIT)
+2025-05-24 12:38:48,723 - main - INFO - 📝 Added RUNNIT to 24-hour memory
+2025-05-24 12:38:48,724 - main - INFO - 🔒 Running security verification for RUNNIT
+2025-05-24 12:38:48,724 - main - INFO - ❌ Rejected unsafe token: HA9nghiTLMeRbBA1X8UX32aoZMBzTqVB42VPPx6pN4vA
+2025-05-24 12:38:48,724 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,724 - main - INFO - 🎯 Processing token: METALGLASSCOIN (MESS)
+2025-05-24 12:38:48,725 - main - INFO - 📝 Added METALGLASSCOIN to 24-hour memory
+2025-05-24 12:38:48,725 - main - INFO - 🔒 Running security verification for METALGLASSCOIN
+2025-05-24 12:38:48,725 - main - INFO - ❌ Rejected unsafe token: 5ePRDUD1wEtkqqYhtgt2QGg3PCtHj2ih8ncdqGEGF2eN
+2025-05-24 12:38:48,725 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,725 - main - INFO - 🎯 Processing token: SDFSD (FIN)
+2025-05-24 12:38:48,727 - main - INFO - 📝 Added SDFSD to 24-hour memory
+2025-05-24 12:38:48,727 - main - INFO - 🔒 Running security verification for SDFSD
+2025-05-24 12:38:48,727 - main - INFO - ❌ Rejected unsafe token: CoV36nE7Letb3RYUo9Bjdg5WjEDdrDt6DMNfGkACafKX
+2025-05-24 12:38:48,727 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,727 - main - INFO - 🎯 Processing token: SUPERCASHACQUISITIONMETHOD (SCAM)
+2025-05-24 12:38:48,729 - main - INFO - 📝 Added SUPERCASHACQUISITIONMETHOD to 24-hour memory
+2025-05-24 12:38:48,729 - main - INFO - 🔒 Running security verification for SUPERCASHACQUISITIONMETHOD
+2025-05-24 12:38:48,730 - main - INFO - ❌ Rejected unsafe token: 79t6H7U52aAY7soG2cKouXzJRvgY2WkYgMQeVvde4xLC
+2025-05-24 12:38:48,730 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,730 - main - INFO - 🎯 Processing token: NODEDEFIAGENT (NDA)
+2025-05-24 12:38:48,730 - main - INFO - 📝 Added NODEDEFIAGENT to 24-hour memory
+2025-05-24 12:38:48,730 - main - INFO - 🔒 Running security verification for NODEDEFIAGENT
+2025-05-24 12:38:48,730 - main - INFO - ❌ Rejected unsafe token: F6XeDXMFeZUXWLNosFCgCgEiPGoCb4L634B1FeRJiQDr
+2025-05-24 12:38:48,731 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,731 - main - INFO - 🎯 Processing token: TOLAM (TOLAM)
+2025-05-24 12:38:48,733 - main - INFO - 📝 Added TOLAM to 24-hour memory
+2025-05-24 12:38:48,733 - main - INFO - 🔒 Running security verification for TOLAM
+2025-05-24 12:38:48,733 - main - INFO - ❌ Rejected unsafe token: AQ8tzmuf1Xr812ZYMuaDrf2CiVwdFAWQ77WDpqtxuBvo
+2025-05-24 12:38:48,733 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,733 - main - INFO - 🎯 Processing token: MRLEOPARD (LEOPARD)
+2025-05-24 12:38:48,735 - main - INFO - 📝 Added MRLEOPARD to 24-hour memory
+2025-05-24 12:38:48,735 - main - INFO - 🔒 Running security verification for MRLEOPARD
+2025-05-24 12:38:48,735 - main - INFO - ❌ Rejected unsafe token: DvP9RMuJRApEgjmt23cC6eRMpR6vxdZe6cAzJPLcrHnj
+2025-05-24 12:38:48,735 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,735 - main - INFO - 🎯 Processing token: PAPAMARTIN (PAPAMARTIN)
+2025-05-24 12:38:48,736 - main - INFO - 📝 Added PAPAMARTIN to 24-hour memory
+2025-05-24 12:38:48,736 - main - INFO - 🔒 Running security verification for PAPAMARTIN
+2025-05-24 12:38:48,736 - main - INFO - ❌ Rejected unsafe token: GFATnFpzdnmDBdhmW4QTKZQL34rspcH4uCjsEYnQWZV
+2025-05-24 12:38:48,736 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,736 - main - INFO - 🎯 Processing token: FX1HUBS (FX1)
+2025-05-24 12:38:48,738 - main - INFO - 📝 Added FX1HUBS to 24-hour memory
+2025-05-24 12:38:48,738 - main - INFO - 🔒 Running security verification for FX1HUBS
+2025-05-24 12:38:48,738 - main - INFO - ❌ Rejected unsafe token: z7CvU6dtEaN2PNPSBLEhmFY3MoiTKbv1QQhPQMQrWBF
+2025-05-24 12:38:48,738 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,738 - main - INFO - ⏭️ Skipping TEST - processed within last 24 hours
+2025-05-24 12:38:48,738 - main - INFO - 🎯 Processing token: MAKINGOPPORUNITYSOUTNOTHING (MOON)
+2025-05-24 12:38:48,739 - main - INFO - 📝 Added MAKINGOPPORUNITYSOUTNOTHING to 24-hour memory
+2025-05-24 12:38:48,739 - main - INFO - 🔒 Running security verification for MAKINGOPPORUNITYSOUTNOTHING
+2025-05-24 12:38:48,739 - main - INFO - ❌ Rejected unsafe token: AwZ8pV3PxHba2WETe21fNx3xy5P85DxFs4Y3K9GYmMN8
+2025-05-24 12:38:48,739 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,739 - main - INFO - 🎯 Processing token: GOOGLEDOGGDOG (GDOG)
+2025-05-24 12:38:48,740 - main - INFO - 📝 Added GOOGLEDOGGDOG to 24-hour memory
+2025-05-24 12:38:48,740 - main - INFO - 🔒 Running security verification for GOOGLEDOGGDOG
+2025-05-24 12:38:48,740 - main - INFO - ❌ Rejected unsafe token: Dkt5EG4uLAdf9qo5Ho23cipyofK88W5ef4jzd2QKZMgL
+2025-05-24 12:38:48,740 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,740 - main - INFO - 🎯 Processing token: TRUMPBELIEVE (TRUMPBE)
+2025-05-24 12:38:48,742 - main - INFO - 📝 Added TRUMPBELIEVE to 24-hour memory
+2025-05-24 12:38:48,742 - main - INFO - 🔒 Running security verification for TRUMPBELIEVE
+2025-05-24 12:38:48,742 - main - INFO - ❌ Rejected unsafe token: CwjWhDDM2FEmpAKMhy7U2QXC5BbNusuJ8Tgrp6a4zAzg
+2025-05-24 12:38:48,742 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,742 - main - INFO - 🎯 Processing token: THENASADAD (NASADAD)
+2025-05-24 12:38:48,744 - main - INFO - 📝 Added THENASADAD to 24-hour memory
+2025-05-24 12:38:48,744 - main - INFO - 🔒 Running security verification for THENASADAD
+2025-05-24 12:38:48,744 - main - INFO - ❌ Rejected unsafe token: D1wvEBLVptZ5AqqRhsqbCaD7q39auz5GPj7wPTJSefQy
+2025-05-24 12:38:48,744 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,744 - main - INFO - 🎯 Processing token: BELIEVEINPASTERNAK (BELIEP)
+2025-05-24 12:38:48,745 - main - INFO - 📝 Added BELIEVEINPASTERNAK to 24-hour memory
+2025-05-24 12:38:48,745 - main - INFO - 🔒 Running security verification for BELIEVEINPASTERNAK
+2025-05-24 12:38:48,745 - main - INFO - ❌ Rejected unsafe token: FzkfP8nZAZLfiPT5nKsSHrBiMEUoe2EyyYm81WghUAaa
+2025-05-24 12:38:48,745 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,746 - main - INFO - 🎯 Processing token: BILLYJOEL (BILLYJOEL)
+2025-05-24 12:38:48,746 - main - INFO - 📝 Added BILLYJOEL to 24-hour memory
+2025-05-24 12:38:48,747 - main - INFO - 🔒 Running security verification for BILLYJOEL
+2025-05-24 12:38:48,747 - main - INFO - ❌ Rejected unsafe token: 25h5qwdAirCUJ6FpkVZsSHke28AcAsxpp3R24AwHfNQi
+2025-05-24 12:38:48,747 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,747 - main - INFO - 🎯 Processing token: MOONCAT (MOONCAT)
+2025-05-24 12:38:48,750 - main - INFO - 📝 Added MOONCAT to 24-hour memory
+2025-05-24 12:38:48,750 - main - INFO - 🔒 Running security verification for MOONCAT
+2025-05-24 12:38:48,750 - main - INFO - ❌ Rejected unsafe token: 9saQhVvr78pNX5QqWRCvJN6eP1UCtkRWvyEMpbY8cj9x
+2025-05-24 12:38:48,750 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,750 - main - INFO - 🎯 Processing token: SAMEIDEADIFFERENTBUDGET (SAID)
+2025-05-24 12:38:48,751 - main - INFO - 📝 Added SAMEIDEADIFFERENTBUDGET to 24-hour memory
+2025-05-24 12:38:48,751 - main - INFO - 🔒 Running security verification for SAMEIDEADIFFERENTBUDGET
+2025-05-24 12:38:48,752 - main - INFO - ❌ Rejected unsafe token: EoTa7AvS25fmkakD1Yh2zZmD2LSqX2TGsu2pqrituCEq
+2025-05-24 12:38:48,752 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,752 - main - INFO - 🎯 Processing token: MAMUTCOIN (MMC)
+2025-05-24 12:38:48,753 - main - INFO - 📝 Added MAMUTCOIN to 24-hour memory
+2025-05-24 12:38:48,753 - main - INFO - 🔒 Running security verification for MAMUTCOIN
+2025-05-24 12:38:48,753 - main - INFO - ❌ Rejected unsafe token: 5SVFwQsvLYYvbBaNgPsYho7LoZgBEkBR7uCjWgYzuNFk
+2025-05-24 12:38:48,753 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,753 - main - INFO - 🎯 Processing token: BANKR (BANKR)
+2025-05-24 12:38:48,756 - main - INFO - 📝 Added BANKR to 24-hour memory
+2025-05-24 12:38:48,756 - main - INFO - 🔒 Running security verification for BANKR
+2025-05-24 12:38:48,756 - main - INFO - ❌ Rejected unsafe token: 8kx96RzDwSukhAvZ5jaw46MiQHJXKLJAbaKzmRPvQH7E
+2025-05-24 12:38:48,756 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,756 - main - INFO - 🎯 Processing token: ADIFYL (ADIFYL)
+2025-05-24 12:38:48,762 - main - INFO - 📝 Added ADIFYL to 24-hour memory
+2025-05-24 12:38:48,762 - main - INFO - 🔒 Running security verification for ADIFYL
+2025-05-24 12:38:48,762 - main - INFO - ❌ Rejected unsafe token: FbAArxLs3QcidRgoybof8TGqEs9AxaLuqghvXk28qokS
+2025-05-24 12:38:48,762 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,762 - main - INFO - 🎯 Processing token: RAHMATHIDAYAT (RH)
+2025-05-24 12:38:48,771 - main - INFO - 📝 Added RAHMATHIDAYAT to 24-hour memory
+2025-05-24 12:38:48,771 - main - INFO - 🔒 Running security verification for RAHMATHIDAYAT
+2025-05-24 12:38:48,771 - main - INFO - ❌ Rejected unsafe token: FWxEuvhtwUdeBeBr34EwyUcR2TcWf2qEt8ZmyTaDF1ra
+2025-05-24 12:38:48,771 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,771 - main - INFO - 🎯 Processing token: MOONMUSK (MMUSK)
+2025-05-24 12:38:48,779 - main - INFO - 📝 Added MOONMUSK to 24-hour memory
+2025-05-24 12:38:48,779 - main - INFO - 🔒 Running security verification for MOONMUSK
+2025-05-24 12:38:48,779 - main - INFO - ❌ Rejected unsafe token: H1zFh2W6ozg1hnVKE5S87h4ieoF9KJPuxzXM9TBTynHe
+2025-05-24 12:38:48,779 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,779 - main - INFO - 🎯 Processing token: IMMUTABLEAZDO (AZDO)
+2025-05-24 12:38:48,788 - main - INFO - 📝 Added IMMUTABLEAZDO to 24-hour memory
+2025-05-24 12:38:48,788 - main - INFO - 🔒 Running security verification for IMMUTABLEAZDO
+2025-05-24 12:38:48,788 - main - INFO - ❌ Rejected unsafe token: DjFvMyvse9vAYsUKyhwFXshYHyMRk2eS1eEp7rwWtSLH
+2025-05-24 12:38:48,788 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,788 - main - INFO - ⏭️ Skipping SUPERCASHACQUISITIONMETHOD - processed within last 24 hours
+2025-05-24 12:38:48,788 - main - INFO - ⏭️ Skipping SCLHEALTH - processed within last 24 hours
+2025-05-24 12:38:48,788 - main - INFO - 🎯 Processing token: WALLETCONNECT (WCT)
+2025-05-24 12:38:48,792 - main - INFO - 📝 Added WALLETCONNECT to 24-hour memory
+2025-05-24 12:38:48,792 - main - INFO - 🔒 Running security verification for WALLETCONNECT
+2025-05-24 12:38:48,792 - main - INFO - ❌ Rejected unsafe token: BB4c5E4CcVEoKjcWfk3qHQBHvQVjfiFoaN6CHjxCYkmk
+2025-05-24 12:38:48,792 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,792 - main - INFO - 🎯 Processing token: ONEDOLLARCOIN (ONEDOLLAR)
+2025-05-24 12:38:48,802 - main - INFO - 📝 Added ONEDOLLARCOIN to 24-hour memory
+2025-05-24 12:38:48,802 - main - INFO - 🔒 Running security verification for ONEDOLLARCOIN
+2025-05-24 12:38:48,802 - main - INFO - ❌ Rejected unsafe token: D4f7awx9uEjVve8ykWk7V3yAq5SG4kZSpD49LTaF1cMj
+2025-05-24 12:38:48,802 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,802 - main - INFO - 🎯 Processing token: SATOSINAKAMOTO (SATOSI)
+2025-05-24 12:38:48,818 - main - INFO - 📝 Added SATOSINAKAMOTO to 24-hour memory
+2025-05-24 12:38:48,818 - main - INFO - 🔒 Running security verification for SATOSINAKAMOTO
+2025-05-24 12:38:48,818 - main - INFO - ❌ Rejected unsafe token: Dkk2jKX5VZpTmZgv3dv7Y4bVS6u1JUWneD6bgJbKJJZP
+2025-05-24 12:38:48,818 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,818 - main - INFO - ⏭️ Skipping PAWS - processed within last 24 hours
+2025-05-24 12:38:48,818 - main - INFO - ⏭️ Skipping SATOSINAKAMOTO - processed within last 24 hours
+2025-05-24 12:38:48,818 - main - INFO - 🎯 Processing token: CODINGFRIENDS (CF)
+2025-05-24 12:38:48,825 - main - INFO - 📝 Added CODINGFRIENDS to 24-hour memory
+2025-05-24 12:38:48,825 - main - INFO - 🔒 Running security verification for CODINGFRIENDS
+2025-05-24 12:38:48,825 - main - INFO - ❌ Rejected unsafe token: 9o1hQnALoocwi13VPDvwDEPHiWzQGH24NfiGsphUcZ2A
+2025-05-24 12:38:48,825 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,825 - main - INFO - 🎯 Processing token: MOONPEPE (PEPEMOON)
+2025-05-24 12:38:48,828 - main - INFO - 📝 Added MOONPEPE to 24-hour memory
+2025-05-24 12:38:48,828 - main - INFO - 🔒 Running security verification for MOONPEPE
+2025-05-24 12:38:48,828 - main - INFO - ❌ Rejected unsafe token: FTga5uopnkY6LuzuVLXMnYrnu6eNkq1DG8FoB8LgZ1w3
+2025-05-24 12:38:48,828 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:48,828 - main - INFO - 🎯 Processing token: PEPEXPUMPFUNFUSION (PEPEFUN)
+2025-05-24 12:38:49,057 - main - INFO - 📝 Added PEPEXPUMPFUNFUSION to 24-hour memory
+2025-05-24 12:38:49,057 - main - INFO - 🔒 Running security verification for PEPEXPUMPFUNFUSION
+2025-05-24 12:38:49,057 - main - INFO - ❌ Rejected unsafe token: 4b9GM5xMx963SJ4T5wjQr4L2cux8Liwg83qaY8ZKm5nQ
+2025-05-24 12:38:49,057 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,057 - main - INFO - 🎯 Processing token: HH (GGH)
+2025-05-24 12:38:49,064 - main - INFO - 📝 Added HH to 24-hour memory
+2025-05-24 12:38:49,064 - main - INFO - 🔒 Running security verification for HH
+2025-05-24 12:38:49,064 - main - INFO - ❌ Rejected unsafe token: AqsJpQcBKryBp5DuKWFtkRXfF81rd1pnHA1ohYXAyK34
+2025-05-24 12:38:49,064 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,064 - main - INFO - 🎯 Processing token: CHILLPASTERNAKPNUTMOODENGHOUSE (CHILL)
+2025-05-24 12:38:49,066 - main - INFO - 📝 Added CHILLPASTERNAKPNUTMOODENGHOUSE to 24-hour memory
+2025-05-24 12:38:49,066 - main - INFO - 🔒 Running security verification for CHILLPASTERNAKPNUTMOODENGHOUSE
+2025-05-24 12:38:49,066 - main - INFO - ❌ Rejected unsafe token: ENKoYofADqoq39nUjS4J7nCfxTVuXPfEyxcfnkAZ6fZZ
+2025-05-24 12:38:49,066 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,066 - main - INFO - 🎯 Processing token: AVENUEUS (AVENUE)
+2025-05-24 12:38:49,069 - main - INFO - 📝 Added AVENUEUS to 24-hour memory
+2025-05-24 12:38:49,069 - main - INFO - 🔒 Running security verification for AVENUEUS
+2025-05-24 12:38:49,069 - main - INFO - ❌ Rejected unsafe token: 2QRvUE63JerJjFjLex7myr8Jtp9GhT6rAAnihM5pnpyB
+2025-05-24 12:38:49,069 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,069 - main - INFO - 🎯 Processing token: THETHREAD (THREAD)
+2025-05-24 12:38:49,074 - main - INFO - 📝 Added THETHREAD to 24-hour memory
+2025-05-24 12:38:49,074 - main - INFO - 🔒 Running security verification for THETHREAD
+2025-05-24 12:38:49,074 - main - INFO - ❌ Rejected unsafe token: 3BNFsd4r9SFvE2JYnQXr2fEfgDzB2WQWEG6PYvqgijYB
+2025-05-24 12:38:49,074 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,074 - main - INFO - 🎯 Processing token: PROJECT11 (11)
+2025-05-24 12:38:49,082 - main - INFO - 📝 Added PROJECT11 to 24-hour memory
+2025-05-24 12:38:49,082 - main - INFO - 🔒 Running security verification for PROJECT11
+2025-05-24 12:38:49,082 - main - INFO - ❌ Rejected unsafe token: 5jGTUhwPFVkokgfR8MKFvCDN4tWLDG5sQ7fZEpnseXwz
+2025-05-24 12:38:49,082 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,082 - main - INFO - 🎯 Processing token: IANISPASCARUCOIN (IPC)
+2025-05-24 12:38:49,090 - main - INFO - 📝 Added IANISPASCARUCOIN to 24-hour memory
+2025-05-24 12:38:49,090 - main - INFO - 🔒 Running security verification for IANISPASCARUCOIN
+2025-05-24 12:38:49,090 - main - INFO - ❌ Rejected unsafe token: 2u7LKHoorCyfWurZTQUyZhBkDww5vQSkUqBewi2mH3CR
+2025-05-24 12:38:49,090 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,090 - main - INFO - 🎯 Processing token: FRIDAYNIGHTBLOCKBUSTER (FRIDAY)
+2025-05-24 12:38:49,324 - main - INFO - 📝 Added FRIDAYNIGHTBLOCKBUSTER to 24-hour memory
+2025-05-24 12:38:49,324 - main - INFO - 🔒 Running security verification for FRIDAYNIGHTBLOCKBUSTER
+2025-05-24 12:38:49,324 - main - INFO - ❌ Rejected unsafe token: CQeuxv2vfFx928YFw9HU8YrYv4UdFHavopdtZy9kTW6k
+2025-05-24 12:38:49,324 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,324 - main - INFO - 🎯 Processing token: CATWITMEN (CATWITMEN)
+2025-05-24 12:38:49,333 - main - INFO - 📝 Added CATWITMEN to 24-hour memory
+2025-05-24 12:38:49,333 - main - INFO - 🔒 Running security verification for CATWITMEN
+2025-05-24 12:38:49,333 - main - INFO - ❌ Rejected unsafe token: s3gPWEfPRRTNt4cqz4DKDJHa3m81qiQf83KgP9LGDy8
+2025-05-24 12:38:49,333 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,333 - main - INFO - 🎯 Processing token: LOCKIN (LOCKIN)
+2025-05-24 12:38:49,340 - main - INFO - 📝 Added LOCKIN to 24-hour memory
+2025-05-24 12:38:49,340 - main - INFO - 🔒 Running security verification for LOCKIN
+2025-05-24 12:38:49,340 - main - INFO - ❌ Rejected unsafe token: JDMNcfn9yQWtUdheY4EjRM1Yye3Z6ZtR3hzfDWGfVjpD
+2025-05-24 12:38:49,340 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,340 - main - INFO - 🎯 Processing token: SPANK (SPANK)
+2025-05-24 12:38:49,343 - main - INFO - 📝 Added SPANK to 24-hour memory
+2025-05-24 12:38:49,343 - main - INFO - 🔒 Running security verification for SPANK
+2025-05-24 12:38:49,343 - main - INFO - ❌ Rejected unsafe token: Fx4kDyKq3r7eq5QMQKz1GVAR2pcSxs1noBimWNqGtE2N
+2025-05-24 12:38:49,343 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,343 - main - INFO - 🎯 Processing token: OMNI (OMNI)
+2025-05-24 12:38:49,346 - main - INFO - 📝 Added OMNI to 24-hour memory
+2025-05-24 12:38:49,346 - main - INFO - 🔒 Running security verification for OMNI
+2025-05-24 12:38:49,346 - main - INFO - ❌ Rejected unsafe token: Crdpkjq73GLnD2rK7GSCnpYxhfSiY7fukhBLvbMi1E45
+2025-05-24 12:38:49,347 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,347 - main - INFO - ⏭️ Skipping ONEDOLLARCOIN - processed within last 24 hours
+2025-05-24 12:38:49,347 - main - INFO - 🎯 Processing token: BELIEVEXCLIZA (BEVEZA)
+2025-05-24 12:38:49,352 - main - INFO - 📝 Added BELIEVEXCLIZA to 24-hour memory
+2025-05-24 12:38:49,352 - main - INFO - 🔒 Running security verification for BELIEVEXCLIZA
+2025-05-24 12:38:49,352 - main - INFO - ❌ Rejected unsafe token: 9dkUnLX2APQ93CeeexJS3RLkLrcZFDKaMbgppe4i91bp
+2025-05-24 12:38:49,352 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,352 - main - INFO - 🎯 Processing token: TST (TST)
+2025-05-24 12:38:49,363 - main - INFO - 📝 Added TST to 24-hour memory
+2025-05-24 12:38:49,363 - main - INFO - 🔒 Running security verification for TST
+2025-05-24 12:38:49,363 - main - INFO - ❌ Rejected unsafe token: AMc4SQrfwczCSHu21SsMMFMNN5m1CEgQj77WeR9TpZhD
+2025-05-24 12:38:49,363 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,363 - main - INFO - 🎯 Processing token: LAUNCHASSPUMP (LASSP)
+2025-05-24 12:38:49,372 - main - INFO - 📝 Added LAUNCHASSPUMP to 24-hour memory
+2025-05-24 12:38:49,372 - main - INFO - 🔒 Running security verification for LAUNCHASSPUMP
+2025-05-24 12:38:49,372 - main - INFO - ❌ Rejected unsafe token: AymU7Uv5p7JsYjY4LEEG5aPvH5JzCGwgnjxGcZUwcxVu
+2025-05-24 12:38:49,373 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,373 - main - INFO - 🎯 Processing token: KITTEN (KITTEN)
+2025-05-24 12:38:49,385 - main - INFO - 📝 Added KITTEN to 24-hour memory
+2025-05-24 12:38:49,385 - main - INFO - 🔒 Running security verification for KITTEN
+2025-05-24 12:38:49,386 - main - INFO - ❌ Rejected unsafe token: 4tYJpVi3Ku4egtnxqSnRsvcMvBxrEUFrA3HviQMwbTwX
+2025-05-24 12:38:49,386 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,386 - main - INFO - 🎯 Processing token: TICKER (TICKER)
+2025-05-24 12:38:49,388 - main - INFO - 📝 Added TICKER to 24-hour memory
+2025-05-24 12:38:49,388 - main - INFO - 🔒 Running security verification for TICKER
+2025-05-24 12:38:49,388 - main - INFO - ❌ Rejected unsafe token: 93fFRhVo9HDZVYmghLHiw12q8PzJaAVsgS4m5GVKTHUG
+2025-05-24 12:38:49,388 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,388 - main - INFO - 🎯 Processing token: SPADA (SPADA)
+2025-05-24 12:38:49,389 - main - INFO - 📝 Added SPADA to 24-hour memory
+2025-05-24 12:38:49,389 - main - INFO - 🔒 Running security verification for SPADA
+2025-05-24 12:38:49,389 - main - INFO - ❌ Rejected unsafe token: 9nkK7yy24VtpAmHnWHmABBDwMBq17zYRdY1JZmHW2ja4
+2025-05-24 12:38:49,389 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,390 - main - INFO - ⏭️ Skipping LAUNCHASSPUMP - processed within last 24 hours
+2025-05-24 12:38:49,390 - main - INFO - 🎯 Processing token: FLATEARTH (FLAT)
+2025-05-24 12:38:49,390 - main - INFO - 📝 Added FLATEARTH to 24-hour memory
+2025-05-24 12:38:49,390 - main - INFO - 🔒 Running security verification for FLATEARTH
+2025-05-24 12:38:49,390 - main - INFO - ❌ Rejected unsafe token: CRsnmz9nSoVP4uzfxZLNBjedwohLqEc9E3hdYnzCowg2
+2025-05-24 12:38:49,390 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,391 - main - INFO - 🎯 Processing token: MOPEEONSOL (MOPEE)
+2025-05-24 12:38:49,391 - main - INFO - 📝 Added MOPEEONSOL to 24-hour memory
+2025-05-24 12:38:49,392 - main - INFO - 🔒 Running security verification for MOPEEONSOL
+2025-05-24 12:38:49,392 - main - INFO - ❌ Rejected unsafe token: Bi2JK4ADUhyZ3AUNjVc3Ls1iqBZ9sAts1LUzNqijUqi
+2025-05-24 12:38:49,392 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,392 - main - INFO - 🎯 Processing token: DEN (DEN)
+2025-05-24 12:38:49,393 - main - INFO - 📝 Added DEN to 24-hour memory
+2025-05-24 12:38:49,393 - main - INFO - 🔒 Running security verification for DEN
+2025-05-24 12:38:49,393 - main - INFO - ❌ Rejected unsafe token: AvzVouUnm69EX7cYcYzna2toLKsaBYpiTRpqgT7cNUgS
+2025-05-24 12:38:49,393 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,393 - main - INFO - ⏭️ Skipping PUMPPOSTAI - processed within last 24 hours
+2025-05-24 12:38:49,393 - main - INFO - 🎯 Processing token: BOOPONLAUNCH (BOOP)
+2025-05-24 12:38:49,394 - main - INFO - 📝 Added BOOPONLAUNCH to 24-hour memory
+2025-05-24 12:38:49,394 - main - INFO - 🔒 Running security verification for BOOPONLAUNCH
+2025-05-24 12:38:49,394 - main - INFO - ❌ Rejected unsafe token: 9KppMRaVDaGy5zzxcghXFghha7nniXjmqCcCffxMiKDN
+2025-05-24 12:38:49,394 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,394 - main - INFO - 🎯 Processing token: WARPCASTSOL (WARPSOL)
+2025-05-24 12:38:49,395 - main - INFO - 📝 Added WARPCASTSOL to 24-hour memory
+2025-05-24 12:38:49,395 - main - INFO - 🔒 Running security verification for WARPCASTSOL
+2025-05-24 12:38:49,395 - main - INFO - ❌ Rejected unsafe token: EiBzdYZUte4UXUfZkTLpzu2nMeDnMWohuNMeYoZi4fJ8
+2025-05-24 12:38:49,395 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,395 - main - INFO - ⏭️ Skipping TEST - processed within last 24 hours
+2025-05-24 12:38:49,395 - main - INFO - 🎯 Processing token: MOONTOM (MOONTOM)
+2025-05-24 12:38:49,396 - main - INFO - 📝 Added MOONTOM to 24-hour memory
+2025-05-24 12:38:49,396 - main - INFO - 🔒 Running security verification for MOONTOM
+2025-05-24 12:38:49,396 - main - INFO - ❌ Rejected unsafe token: B6NNTncLYAZ6XBbYXqfrjf1b8BJpG2wnV1dLiWq1pnoo
+2025-05-24 12:38:49,396 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,397 - main - INFO - 🎯 Processing token: LOSDL (BEAT)
+2025-05-24 12:38:49,398 - main - INFO - 📝 Added LOSDL to 24-hour memory
+2025-05-24 12:38:49,398 - main - INFO - 🔒 Running security verification for LOSDL
+2025-05-24 12:38:49,398 - main - INFO - ❌ Rejected unsafe token: 3gXCqNAsRUGR97FxbS3Mk84DKsAmFC7JGzu3ogFNB6P2
+2025-05-24 12:38:49,398 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,398 - main - INFO - 🎯 Processing token: LOOP (LOOP)
+2025-05-24 12:38:49,400 - main - INFO - 📝 Added LOOP to 24-hour memory
+2025-05-24 12:38:49,400 - main - INFO - 🔒 Running security verification for LOOP
+2025-05-24 12:38:49,400 - main - INFO - ❌ Rejected unsafe token: HTpHPtYq8U5T2wtMGLSbEgCmHspBMVD4XsR5bZZbhRax
+2025-05-24 12:38:49,400 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,400 - main - INFO - 🎯 Processing token: CRANKHOES (CHOE)
+2025-05-24 12:38:49,402 - main - INFO - 📝 Added CRANKHOES to 24-hour memory
+2025-05-24 12:38:49,402 - main - INFO - 🔒 Running security verification for CRANKHOES
+2025-05-24 12:38:49,402 - main - INFO - ❌ Rejected unsafe token: Mg5C4DYDZ7Vu4PDnPwCH6tUWvMc3Xe6XcMitfb9q2yx
+2025-05-24 12:38:49,402 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,402 - main - INFO - 🎯 Processing token: PEPEDOG (PEPEDOG)
+2025-05-24 12:38:49,403 - main - INFO - 📝 Added PEPEDOG to 24-hour memory
+2025-05-24 12:38:49,403 - main - INFO - 🔒 Running security verification for PEPEDOG
+2025-05-24 12:38:49,403 - main - INFO - ❌ Rejected unsafe token: 6MVgUSLJQ54XreLHSdss8FJ52injupaSHB92N9FnSR3o
+2025-05-24 12:38:49,403 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,403 - main - INFO - 🎯 Processing token: BRAINCANCER (BRAIN)
+2025-05-24 12:38:49,404 - main - INFO - 📝 Added BRAINCANCER to 24-hour memory
+2025-05-24 12:38:49,404 - main - INFO - 🔒 Running security verification for BRAINCANCER
+2025-05-24 12:38:49,404 - main - INFO - ❌ Rejected unsafe token: HWu5XFUNSKF4vLBG78KvhiqwgtQ9YmBV1bJZVTCigZAa
+2025-05-24 12:38:49,404 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,404 - main - INFO - ⏭️ Skipping BINPASTORNUK - processed within last 24 hours
+2025-05-24 12:38:49,405 - main - INFO - 🎯 Processing token: MEMEREKTYOUAGAIN (MRYA)
+2025-05-24 12:38:49,408 - main - INFO - 📝 Added MEMEREKTYOUAGAIN to 24-hour memory
+2025-05-24 12:38:49,408 - main - INFO - 🔒 Running security verification for MEMEREKTYOUAGAIN
+2025-05-24 12:38:49,408 - main - INFO - ❌ Rejected unsafe token: H7H22SHuxpRSog5Vg4SYhcABKi13GWF3vzZ7Zri7U1JC
+2025-05-24 12:38:49,408 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,408 - main - INFO - ⏭️ Skipping TRYTOHACKME - processed within last 24 hours
+2025-05-24 12:38:49,408 - main - INFO - 🎯 Processing token: FAITHFI (FAITHFI)
+2025-05-24 12:38:49,410 - main - INFO - 📝 Added FAITHFI to 24-hour memory
+2025-05-24 12:38:49,410 - main - INFO - 🔒 Running security verification for FAITHFI
+2025-05-24 12:38:49,410 - main - INFO - ❌ Rejected unsafe token: 3rU1LqhuYy59Fw84BRoBoftTGGjhh6jhYCXq2NgYwP1Z
+2025-05-24 12:38:49,410 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,410 - main - INFO - 🎯 Processing token: HAPPYWAR (HPY)
+2025-05-24 12:38:49,413 - main - INFO - 📝 Added HAPPYWAR to 24-hour memory
+2025-05-24 12:38:49,413 - main - INFO - 🔒 Running security verification for HAPPYWAR
+2025-05-24 12:38:49,413 - main - INFO - ❌ Rejected unsafe token: 4AgwAVUoCY6MJhh5y8DjiPZeD4WMPSWrpbtQz2LDYaKF
+2025-05-24 12:38:49,413 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,413 - main - INFO - 🎯 Processing token: NET (NET)
+2025-05-24 12:38:49,416 - main - INFO - 📝 Added NET to 24-hour memory
+2025-05-24 12:38:49,416 - main - INFO - 🔒 Running security verification for NET
+2025-05-24 12:38:49,416 - main - INFO - ❌ Rejected unsafe token: 56g1D4LmSh5jFvjWXehXD7vdmcRzz2TwELfusBVGBKjD
+2025-05-24 12:38:49,416 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,416 - main - INFO - 🎯 Processing token: MAXSNARLCOIN (MAXSNARL)
+2025-05-24 12:38:49,428 - main - INFO - 📝 Added MAXSNARLCOIN to 24-hour memory
+2025-05-24 12:38:49,428 - main - INFO - 🔒 Running security verification for MAXSNARLCOIN
+2025-05-24 12:38:49,428 - main - INFO - ❌ Rejected unsafe token: 4NrPTsQ8MfV61oB7JzgmNcFqjj2nFpRNjwPgqKaYQbWu
+2025-05-24 12:38:49,428 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,428 - main - INFO - 🎯 Processing token: STONEWAY (STWY)
+2025-05-24 12:38:49,430 - main - INFO - 📝 Added STONEWAY to 24-hour memory
+2025-05-24 12:38:49,430 - main - INFO - 🔒 Running security verification for STONEWAY
+2025-05-24 12:38:49,430 - main - INFO - ❌ Rejected unsafe token: CmgoqKN23CMJFVu1hReDLskc4271v3Fp6NaoPqf8xabY
+2025-05-24 12:38:49,430 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,430 - main - INFO - ⏭️ Skipping MAMUTCOIN - processed within last 24 hours
+2025-05-24 12:38:49,430 - main - INFO - 🎯 Processing token: ETERNA (ETERNA)
+2025-05-24 12:38:49,432 - main - INFO - 📝 Added ETERNA to 24-hour memory
+2025-05-24 12:38:49,432 - main - INFO - 🔒 Running security verification for ETERNA
+2025-05-24 12:38:49,432 - main - INFO - ❌ Rejected unsafe token: 7Ge8hcQ43AaZYysu9uPGnEDs5UGfcSeL45f9Tp6WZdv5
+2025-05-24 12:38:49,432 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,432 - main - INFO - 🎯 Processing token: BMONEY (BMONEY)
+2025-05-24 12:38:49,433 - main - INFO - 📝 Added BMONEY to 24-hour memory
+2025-05-24 12:38:49,433 - main - INFO - 🔒 Running security verification for BMONEY
+2025-05-24 12:38:49,433 - main - INFO - ❌ Rejected unsafe token: ExcQgtHapUBoyRpXjLkBFA4piJA8R6KrnhTZMUZBwWFW
+2025-05-24 12:38:49,433 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,433 - main - INFO - 🎯 Processing token: NIGGERCUPSEY (NG)
+2025-05-24 12:38:49,434 - main - INFO - 📝 Added NIGGERCUPSEY to 24-hour memory
+2025-05-24 12:38:49,434 - main - INFO - 🔒 Running security verification for NIGGERCUPSEY
+2025-05-24 12:38:49,434 - main - INFO - ❌ Rejected unsafe token: 8nP1c1UhmD1TV1ewWGXnpQ5eDbcYc1kQkmjJUbjrZ35S
+2025-05-24 12:38:49,434 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,435 - main - INFO - 🎯 Processing token: CUPSEYSTOPCLIPPING (CSC)
+2025-05-24 12:38:49,435 - main - INFO - 📝 Added CUPSEYSTOPCLIPPING to 24-hour memory
+2025-05-24 12:38:49,436 - main - INFO - 🔒 Running security verification for CUPSEYSTOPCLIPPING
+2025-05-24 12:38:49,436 - main - INFO - ❌ Rejected unsafe token: DmucXgV9wNcbkhtZJ87EekTcCv3AaHQeyvfxPuxFMRTq
+2025-05-24 12:38:49,436 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,436 - main - INFO - 🎯 Processing token: GENAIMUSICSTUDIO (FEEMUSIC)
+2025-05-24 12:38:49,437 - main - INFO - 📝 Added GENAIMUSICSTUDIO to 24-hour memory
+2025-05-24 12:38:49,437 - main - INFO - 🔒 Running security verification for GENAIMUSICSTUDIO
+2025-05-24 12:38:49,437 - main - INFO - ❌ Rejected unsafe token: 5PG4J2edoWW3VaGdCHzh9xrE8LxEmNn2ybkgeVN18Gcw
+2025-05-24 12:38:49,437 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,437 - main - INFO - 🎯 Processing token: CEASY (CSY)
+2025-05-24 12:38:49,438 - main - INFO - 📝 Added CEASY to 24-hour memory
+2025-05-24 12:38:49,438 - main - INFO - 🔒 Running security verification for CEASY
+2025-05-24 12:38:49,438 - main - INFO - ❌ Rejected unsafe token: HUCYKa2paHgoodQCANeTGqLeBTPxGzHpR2jPjvWYXCQX
+2025-05-24 12:38:49,438 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,439 - main - INFO - 🎯 Processing token: RILEYTEST (RILEY)
+2025-05-24 12:38:49,440 - main - INFO - 📝 Added RILEYTEST to 24-hour memory
+2025-05-24 12:38:49,440 - main - INFO - 🔒 Running security verification for RILEYTEST
+2025-05-24 12:38:49,440 - main - INFO - ❌ Rejected unsafe token: GZpBdaP7sBFDcL7Z2wCyiwG8o6Tc6RiT8kn7bJvmEyuC
+2025-05-24 12:38:49,440 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,440 - main - INFO - 🎯 Processing token: OCEANGATE (OCEANGATE)
+2025-05-24 12:38:49,442 - main - INFO - 📝 Added OCEANGATE to 24-hour memory
+2025-05-24 12:38:49,442 - main - INFO - 🔒 Running security verification for OCEANGATE
+2025-05-24 12:38:49,442 - main - INFO - ❌ Rejected unsafe token: GfuvLtqwnZ61NYG9q5vfF4gkdyzsdASLmvg3mzoZbZCg
+2025-05-24 12:38:49,442 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,443 - main - INFO - 🎯 Processing token: HAKUNAMATATA (HMT)
+2025-05-24 12:38:49,444 - main - INFO - 📝 Added HAKUNAMATATA to 24-hour memory
+2025-05-24 12:38:49,444 - main - INFO - 🔒 Running security verification for HAKUNAMATATA
+2025-05-24 12:38:49,444 - main - INFO - ❌ Rejected unsafe token: Ca12vrN3ERc4bTFwz4HUwWz6JiLWBVTZJuXSSJGJzBLf
+2025-05-24 12:38:49,444 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,444 - main - INFO - ⏭️ Skipping FRIDAYNIGHTBLOCKBUSTER - processed within last 24 hours
+2025-05-24 12:38:49,444 - main - INFO - 🎯 Processing token: TEAMPORYGON (PORY)
+2025-05-24 12:38:49,445 - main - INFO - 📝 Added TEAMPORYGON to 24-hour memory
+2025-05-24 12:38:49,446 - main - INFO - 🔒 Running security verification for TEAMPORYGON
+2025-05-24 12:38:49,446 - main - INFO - ❌ Rejected unsafe token: AbJgi9GqDXX9UA6jb4Zeyom4HRkcpGNswxCRjQLuZbtJ
+2025-05-24 12:38:49,446 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,446 - main - INFO - 🎯 Processing token: RABBITHAT (RH)
+2025-05-24 12:38:49,447 - main - INFO - 📝 Added RABBITHAT to 24-hour memory
+2025-05-24 12:38:49,447 - main - INFO - 🔒 Running security verification for RABBITHAT
+2025-05-24 12:38:49,447 - main - INFO - ❌ Rejected unsafe token: 6yHHus491ywX7ys8dwFFJHTVHtuDd48jCZrMvjneNQsv
+2025-05-24 12:38:49,447 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,447 - main - INFO - 🎯 Processing token: HHGF (ZOZO)
+2025-05-24 12:38:49,448 - main - INFO - 📝 Added HHGF to 24-hour memory
+2025-05-24 12:38:49,448 - main - INFO - 🔒 Running security verification for HHGF
+2025-05-24 12:38:49,448 - main - INFO - ❌ Rejected unsafe token: EEvoAJcCTspGUwjSM6eH48ChL7Z9LqHScvtPSj3YGRoR
+2025-05-24 12:38:49,448 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,448 - main - INFO - 🎯 Processing token: YUIKAWAIIAI (YUI)
+2025-05-24 12:38:49,450 - main - INFO - 📝 Added YUIKAWAIIAI to 24-hour memory
+2025-05-24 12:38:49,450 - main - INFO - 🔒 Running security verification for YUIKAWAIIAI
+2025-05-24 12:38:49,450 - main - INFO - ❌ Rejected unsafe token: 3K2cvi77FUmsshLFSNuMaPoogbdtZLxNioP92fEHvgUp
+2025-05-24 12:38:49,450 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,450 - main - INFO - ⏭️ Skipping TEST - processed within last 24 hours
+2025-05-24 12:38:49,450 - main - INFO - 🎯 Processing token: DICKBUTT (DICKBUTT)
+2025-05-24 12:38:49,457 - main - INFO - 📝 Added DICKBUTT to 24-hour memory
+2025-05-24 12:38:49,457 - main - INFO - 🔒 Running security verification for DICKBUTT
+2025-05-24 12:38:49,457 - main - INFO - ❌ Rejected unsafe token: XbfdQZrezbmVbZNkWVWFDxi43p7UDQSbkwn4KfH6Xu6
+2025-05-24 12:38:49,458 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,458 - main - INFO - 🎯 Processing token: BELIVGAME (BELIV)
+2025-05-24 12:38:49,459 - main - INFO - 📝 Added BELIVGAME to 24-hour memory
+2025-05-24 12:38:49,459 - main - INFO - 🔒 Running security verification for BELIVGAME
+2025-05-24 12:38:49,459 - main - INFO - ❌ Rejected unsafe token: C434GAaqEsa76zn6q6woudquM38HpZM17QyfZhmt2VKb
+2025-05-24 12:38:49,459 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,459 - main - INFO - 🎯 Processing token: LOCKEDINMODE (LOCKIN)
+2025-05-24 12:38:49,469 - main - INFO - 📝 Added LOCKEDINMODE to 24-hour memory
+2025-05-24 12:38:49,469 - main - INFO - 🔒 Running security verification for LOCKEDINMODE
+2025-05-24 12:38:49,469 - main - INFO - ❌ Rejected unsafe token: 3G4aytbFZ7HvqJi5XpehGcBUhVTr7PfueEe8m9Pc3Day
+2025-05-24 12:38:49,469 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,469 - main - INFO - 🎯 Processing token: SUBSTANCEC (SUBSTANCEC)
+2025-05-24 12:38:49,481 - main - INFO - 📝 Added SUBSTANCEC to 24-hour memory
+2025-05-24 12:38:49,482 - main - INFO - 🔒 Running security verification for SUBSTANCEC
+2025-05-24 12:38:49,482 - main - INFO - ❌ Rejected unsafe token: 59XesMoDQPX9uKjcjKn59C9Bz28q5WLMnCYAzcpWv4zM
+2025-05-24 12:38:49,482 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,482 - main - INFO - ⏭️ Skipping ZKMEME - processed within last 24 hours
+2025-05-24 12:38:49,482 - main - INFO - ⏭️ Skipping STONEWAY - processed within last 24 hours
+2025-05-24 12:38:49,482 - main - INFO - 🎯 Processing token: LOLCAT (LOLCAT)
+2025-05-24 12:38:49,490 - main - INFO - 📝 Added LOLCAT to 24-hour memory
+2025-05-24 12:38:49,490 - main - INFO - 🔒 Running security verification for LOLCAT
+2025-05-24 12:38:49,490 - main - INFO - ❌ Rejected unsafe token: F4EhMDpYqjvYF7yjSzZXQyaNaHMkB1fNzrU9DLRNGE4X
+2025-05-24 12:38:49,490 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,490 - main - INFO - ⏭️ Skipping TEST - processed within last 24 hours
+2025-05-24 12:38:49,490 - main - INFO - 🎯 Processing token: JOKEOFTHEDAY (JOKE)
+2025-05-24 12:38:49,497 - main - INFO - 📝 Added JOKEOFTHEDAY to 24-hour memory
+2025-05-24 12:38:49,497 - main - INFO - 🔒 Running security verification for JOKEOFTHEDAY
+2025-05-24 12:38:49,498 - main - INFO - ❌ Rejected unsafe token: BenFA8CBByky1WqnnrMZ7gJqukxK5GB4fugjcrvZZzTw
+2025-05-24 12:38:49,498 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,498 - main - INFO - 🎯 Processing token: SENDMESOL (SENDME)
+2025-05-24 12:38:49,508 - main - INFO - 📝 Added SENDMESOL to 24-hour memory
+2025-05-24 12:38:49,508 - main - INFO - 🔒 Running security verification for SENDMESOL
+2025-05-24 12:38:49,508 - main - INFO - ❌ Rejected unsafe token: FUSu4cD6q5RzcpSxW9Q6bN6XNu6fj5LTiAkwszdtXLFY
+2025-05-24 12:38:49,508 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,508 - main - INFO - 🎯 Processing token: Stimulation Coin (ADHD)
+2025-05-24 12:38:49,514 - main - INFO - 📝 Added Stimulation Coin to 24-hour memory
+2025-05-24 12:38:49,514 - main - INFO - 🔒 Running security verification for Stimulation Coin
+2025-05-24 12:38:49,514 - main - INFO - ❌ Rejected unsafe token: 3zpkTL4HrGDH6qGF51NnBQXjX14vBxbEQLHWcY1fPump
+2025-05-24 12:38:49,514 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,514 - main - INFO - 🎯 Processing token: SELFIE2ANIME (S2A)
+2025-05-24 12:38:49,525 - main - INFO - 📝 Added SELFIE2ANIME to 24-hour memory
+2025-05-24 12:38:49,525 - main - INFO - 🔒 Running security verification for SELFIE2ANIME
+2025-05-24 12:38:49,525 - main - INFO - ❌ Rejected unsafe token: 7NZg6S4ZY5BG952Jh4Pxc2hvpwE9pEHBLFyieqCtx5eA
+2025-05-24 12:38:49,525 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,525 - main - INFO - ⏭️ Skipping OCEANGATE - processed within last 24 hours
+2025-05-24 12:38:49,525 - main - INFO - ⏭️ Skipping TRYTOHACKME - processed within last 24 hours
+2025-05-24 12:38:49,525 - main - INFO - 🎯 Processing token: Alexis Ohanian (u/kn0thing)
+2025-05-24 12:38:49,533 - main - INFO - 📝 Added Alexis Ohanian to 24-hour memory
+2025-05-24 12:38:49,533 - main - INFO - 🔒 Running security verification for Alexis Ohanian
+2025-05-24 12:38:49,533 - main - INFO - ❌ Rejected unsafe token: C1V2XguY4SZUiABY5sBhBxJtrx7VjngzrHepGUvpUTJP
+2025-05-24 12:38:49,533 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,533 - main - INFO - ⏭️ Skipping TRYTOHACKME - processed within last 24 hours
+2025-05-24 12:38:49,533 - main - INFO - ⏭️ Skipping ORACLEAI - processed within last 24 hours
+2025-05-24 12:38:49,533 - main - INFO - ⏭️ Skipping gib - processed within last 24 hours
+2025-05-24 12:38:49,533 - main - INFO - 🎯 Processing token: mdmepe (MDPP)
+2025-05-24 12:38:49,536 - main - INFO - 📝 Added mdmepe to 24-hour memory
+2025-05-24 12:38:49,536 - main - INFO - 🔒 Running security verification for mdmepe
+2025-05-24 12:38:49,536 - main - INFO - ❌ Rejected unsafe token: BPsm7Njvp73j5Y3xqn9cCmRoUqwC835PormGotG9pump
+2025-05-24 12:38:49,536 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,536 - main - INFO - 🎯 Processing token: Cloak (CLOAK )
+2025-05-24 12:38:49,550 - main - INFO - 📝 Added Cloak to 24-hour memory
+2025-05-24 12:38:49,550 - main - INFO - 🔒 Running security verification for Cloak
+2025-05-24 12:38:49,550 - main - INFO - ❌ Rejected unsafe token: 4VrptKpUBEfBPv3u5vDjnoZrRGNTUeExSvwmt5y4HL6w
+2025-05-24 12:38:49,550 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,550 - main - INFO - 🎯 Processing token: OKX-Unfree (OKX-Unfree)
+2025-05-24 12:38:49,556 - main - INFO - 📝 Added OKX-Unfree to 24-hour memory
+2025-05-24 12:38:49,556 - main - INFO - 🔒 Running security verification for OKX-Unfree
+2025-05-24 12:38:49,556 - main - INFO - ❌ Rejected unsafe token: AbMkanzNML9c9j8TcyJo8bpSxJzsApudyZ6sMcabX6bU
+2025-05-24 12:38:49,556 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,556 - main - INFO - 🎯 Processing token: Eric Trump's Dog (BENTRUMP)
+2025-05-24 12:38:49,557 - main - INFO - 📝 Added Eric Trump's Dog to 24-hour memory
+2025-05-24 12:38:49,557 - main - INFO - 🔒 Running security verification for Eric Trump's Dog
+2025-05-24 12:38:49,558 - main - INFO - ❌ Rejected unsafe token: F6H9gAtDfwYsrCk7nkqAt9bUgbQRg85ZR4ziNYKfe3Zv
+2025-05-24 12:38:49,558 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,558 - main - INFO - 🎯 Processing token: RQN (RQN)
+2025-05-24 12:38:49,564 - main - INFO - 📝 Added RQN to 24-hour memory
+2025-05-24 12:38:49,564 - main - INFO - 🔒 Running security verification for RQN
+2025-05-24 12:38:49,564 - main - INFO - ❌ Rejected unsafe token: 8hFBx2Aocgeuy9sasca9zTvg4W3skh96LPMynn37ZJTo
+2025-05-24 12:38:49,564 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,564 - main - INFO - 🎯 Processing token: Token Sound (Token)
+2025-05-24 12:38:49,569 - main - INFO - 📝 Added Token Sound to 24-hour memory
+2025-05-24 12:38:49,570 - main - INFO - 🔒 Running security verification for Token Sound
+2025-05-24 12:38:49,570 - main - INFO - ❌ Rejected unsafe token: BTYTB7Z8n4rPMEn28CdzwV2vMcUo2h9dGryz5dBwwA2d
+2025-05-24 12:38:49,570 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,570 - main - INFO - 🎯 Processing token: Zorgo the Zany (ZORGO)
+2025-05-24 12:38:49,581 - main - INFO - 📝 Added Zorgo the Zany to 24-hour memory
+2025-05-24 12:38:49,581 - main - INFO - 🔒 Running security verification for Zorgo the Zany
+2025-05-24 12:38:49,581 - main - INFO - ❌ Rejected unsafe token: 9YHomKaVacxCmzNmuY8pFDWd3wAPTQXVWiGrXHA7bonk
+2025-05-24 12:38:49,581 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,581 - main - INFO - ⏭️ Skipping forg - processed within last 24 hours
+2025-05-24 12:38:49,581 - main - INFO - 🎯 Processing token: Plankton (PLANK)
+2025-05-24 12:38:49,584 - main - INFO - 📝 Added Plankton to 24-hour memory
+2025-05-24 12:38:49,584 - main - INFO - 🔒 Running security verification for Plankton
+2025-05-24 12:38:49,584 - main - INFO - ❌ Rejected unsafe token: 8YzqkMLBWLFhHogfYzDjQrNYgyaB5sr5ZScrfUn5pLnK
+2025-05-24 12:38:49,584 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,584 - main - INFO - 🎯 Processing token: L.G.B.T ($LGBT)
+2025-05-24 12:38:49,592 - main - INFO - 📝 Added L.G.B.T to 24-hour memory
+2025-05-24 12:38:49,592 - main - INFO - 🔒 Running security verification for L.G.B.T
+2025-05-24 12:38:49,592 - main - INFO - ❌ Rejected unsafe token: 54QtK87td7skimismTyxe4VsKxKx9Qeh5dtKgHozpump
+2025-05-24 12:38:49,593 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,593 - main - INFO - 🎯 Processing token: flywheel (fly)
+2025-05-24 12:38:49,595 - main - INFO - 📝 Added flywheel to 24-hour memory
+2025-05-24 12:38:49,595 - main - INFO - 🔒 Running security verification for flywheel
+2025-05-24 12:38:49,596 - main - INFO - ❌ Rejected unsafe token: 2z7AFfUmzsFEpMcMyVDjU8PZ2pnUfLBFw5jm3BppmSTc
+2025-05-24 12:38:49,596 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,596 - main - INFO - 🎯 Processing token: puepue (Puepue)
+2025-05-24 12:38:49,600 - main - INFO - 📝 Added puepue to 24-hour memory
+2025-05-24 12:38:49,601 - main - INFO - 🔒 Running security verification for puepue
+2025-05-24 12:38:49,601 - main - INFO - ❌ Rejected unsafe token: DM65xcZkSas2LgJxeksNe5CqCjj8pQorYnM43fJ6em1h
+2025-05-24 12:38:49,601 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,601 - main - INFO - 🎯 Processing token: Trado Owl Arlo (ARLO)
+2025-05-24 12:38:49,615 - main - INFO - 📝 Added Trado Owl Arlo to 24-hour memory
+2025-05-24 12:38:49,615 - main - INFO - 🔒 Running security verification for Trado Owl Arlo
+2025-05-24 12:38:49,615 - main - INFO - ❌ Rejected unsafe token: 9QQJivEGxJfiKRFyYmVim4wLCEtcXUHz9E2FgkVtZ5Ph
+2025-05-24 12:38:49,615 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,615 - main - INFO - 🎯 Processing token: AHuWqO (AHu)
+2025-05-24 12:38:49,616 - main - INFO - 📝 Added AHuWqO to 24-hour memory
+2025-05-24 12:38:49,616 - main - INFO - 🔒 Running security verification for AHuWqO
+2025-05-24 12:38:49,616 - main - INFO - ❌ Rejected unsafe token: 6oz6FqbXM92isj99TYf7jWmvBnR7paEQZ8UM3V2tRYiE
+2025-05-24 12:38:49,616 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,616 - main - INFO - 🎯 Processing token: Solana's Stablecoin (USX)
+2025-05-24 12:38:49,618 - main - INFO - 📝 Added Solana's Stablecoin to 24-hour memory
+2025-05-24 12:38:49,618 - main - INFO - 🔒 Running security verification for Solana's Stablecoin
+2025-05-24 12:38:49,618 - main - INFO - ❌ Rejected unsafe token: 4fUuhtxuqpkonfEAChooeLz4SwB3qqbKebSgLZXapump
+2025-05-24 12:38:49,618 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,618 - main - INFO - ⏭️ Skipping Hood Kitty - processed within last 24 hours
+2025-05-24 12:38:49,618 - main - INFO - 🎯 Processing token: foreignbengals (BAKI)
+2025-05-24 12:38:49,621 - main - INFO - 📝 Added foreignbengals to 24-hour memory
+2025-05-24 12:38:49,621 - main - INFO - 🔒 Running security verification for foreignbengals
+2025-05-24 12:38:49,621 - main - INFO - ❌ Rejected unsafe token: 2HdWbXVkK63tykoZywyThjpVWXPZyCqdZgcLNodqbonk
+2025-05-24 12:38:49,621 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,621 - main - INFO - 🎯 Processing token: Sorry on Sol (SORRY)
+2025-05-24 12:38:49,623 - main - INFO - 📝 Added Sorry on Sol to 24-hour memory
+2025-05-24 12:38:49,623 - main - INFO - 🔒 Running security verification for Sorry on Sol
+2025-05-24 12:38:49,623 - main - INFO - ❌ Rejected unsafe token: FsJPaGc3mp47JvqpbqYqZd5BW9vadf99Nv2hysQto7ia
+2025-05-24 12:38:49,623 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,623 - main - INFO - 🎯 Processing token: moonwalker (moonwalker)
+2025-05-24 12:38:49,624 - main - INFO - 📝 Added moonwalker to 24-hour memory
+2025-05-24 12:38:49,624 - main - INFO - 🔒 Running security verification for moonwalker
+2025-05-24 12:38:49,624 - main - INFO - ❌ Rejected unsafe token: 3W7zVK1niRQHC3pzEqkhenBQ3cHLhHnkoBnMMub3pump
+2025-05-24 12:38:49,624 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,624 - main - INFO - 🎯 Processing token: Lofi Alon Radio (LOFI)
+2025-05-24 12:38:49,626 - main - INFO - 📝 Added Lofi Alon Radio to 24-hour memory
+2025-05-24 12:38:49,626 - main - INFO - 🔒 Running security verification for Lofi Alon Radio
+2025-05-24 12:38:49,626 - main - INFO - ❌ Rejected unsafe token: 3Rt1ECTzyFLStjVzbcPDg58eagKmg75HsvUtFCHspump
+2025-05-24 12:38:49,626 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,626 - main - INFO - 🎯 Processing token: 0x6B7774CB12ed7573a7586E7D0e62a2A563dDd3f0 (SOPH)
+2025-05-24 12:38:49,627 - main - INFO - 📝 Added 0x6B7774CB12ed7573a7586E7D0e62a2A563dDd3f0 to 24-hour memory
+2025-05-24 12:38:49,627 - main - INFO - 🔒 Running security verification for 0x6B7774CB12ed7573a7586E7D0e62a2A563dDd3f0
+2025-05-24 12:38:49,627 - main - INFO - ❌ Rejected unsafe token: x6BQAvrkNEC17rUXBPqShGzGaujWNBqgD6qKcqWeuUf
+2025-05-24 12:38:49,627 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,627 - main - INFO - ⏭️ Skipping Trolleus Maximus - processed within last 24 hours
+2025-05-24 12:38:49,627 - main - INFO - 🎯 Processing token: MOONBIRD (MOONBIRD)
+2025-05-24 12:38:49,632 - main - INFO - 📝 Added MOONBIRD to 24-hour memory
+2025-05-24 12:38:49,632 - main - INFO - 🔒 Running security verification for MOONBIRD
+2025-05-24 12:38:49,632 - main - INFO - ❌ Rejected unsafe token: 9H2KeaQgcgZRguJtKp15VC32xeErmWFqxAUyEyinpump
+2025-05-24 12:38:49,632 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,633 - main - INFO - 🎯 Processing token: Headless Chicken Sea Monster (HCSM)
+2025-05-24 12:38:49,635 - main - INFO - 📝 Added Headless Chicken Sea Monster to 24-hour memory
+2025-05-24 12:38:49,635 - main - INFO - 🔒 Running security verification for Headless Chicken Sea Monster
+2025-05-24 12:38:49,635 - main - INFO - ❌ Rejected unsafe token: 3HDo3ejPK3cMd7mXdMfbosH3GPrguxqUbaumYt5Tpump
+2025-05-24 12:38:49,635 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,635 - main - INFO - 🎯 Processing token: pipi (pipi)
+2025-05-24 12:38:49,638 - main - INFO - 📝 Added pipi to 24-hour memory
+2025-05-24 12:38:49,638 - main - INFO - 🔒 Running security verification for pipi
+2025-05-24 12:38:49,638 - main - INFO - ❌ Rejected unsafe token: 9FyjWbEWamhYchzmx4gPtncnRn8BEcJoiN5VHwEMpump
+2025-05-24 12:38:49,638 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,638 - main - INFO - 🎯 Processing token: YEEZY SEASON 10 (10)
+2025-05-24 12:38:49,639 - main - INFO - 📝 Added YEEZY SEASON 10 to 24-hour memory
+2025-05-24 12:38:49,639 - main - INFO - 🔒 Running security verification for YEEZY SEASON 10
+2025-05-24 12:38:49,640 - main - INFO - ❌ Rejected unsafe token: EGEBBgQifeL2v3VzpAAm1zah4HkMTAPK5HtaZfwPpump
+2025-05-24 12:38:49,640 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,640 - main - INFO - 🎯 Processing token: modl (modl)
+2025-05-24 12:38:49,641 - main - INFO - 📝 Added modl to 24-hour memory
+2025-05-24 12:38:49,641 - main - INFO - 🔒 Running security verification for modl
+2025-05-24 12:38:49,641 - main - INFO - ❌ Rejected unsafe token: 536r9cpUmLGhXMUpcLSGQqD4d9rSrwTqa4XpV5CMpump
+2025-05-24 12:38:49,641 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,641 - main - INFO - 🎯 Processing token: moonpepe (moonpepe)
+2025-05-24 12:38:49,642 - main - INFO - 📝 Added moonpepe to 24-hour memory
+2025-05-24 12:38:49,642 - main - INFO - 🔒 Running security verification for moonpepe
+2025-05-24 12:38:49,642 - main - INFO - ❌ Rejected unsafe token: N8MoArPsERqUwd1gProg5siKQ6nDqea22GCSN8Gpump
+2025-05-24 12:38:49,642 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,642 - main - INFO - 🎯 Processing token: CRANK HOG (HOG)
+2025-05-24 12:38:49,644 - main - INFO - 📝 Added CRANK HOG to 24-hour memory
+2025-05-24 12:38:49,644 - main - INFO - 🔒 Running security verification for CRANK HOG
+2025-05-24 12:38:49,644 - main - INFO - ❌ Rejected unsafe token: Bq5HDsfh4k32dxvV3274aDH8XHGY3t9pbf11TdHapump
+2025-05-24 12:38:49,644 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,644 - main - INFO - ⏭️ Skipping Nudaeng Dog - processed within last 24 hours
+2025-05-24 12:38:49,644 - main - INFO - 🎯 Processing token: Peep (PEEP)
+2025-05-24 12:38:49,645 - main - INFO - 📝 Added Peep to 24-hour memory
+2025-05-24 12:38:49,645 - main - INFO - 🔒 Running security verification for Peep
+2025-05-24 12:38:49,645 - main - INFO - ❌ Rejected unsafe token: BBV7ts8VkypXK8jLk3B2Xpu5fVkewH37DBDUnBiNpump
+2025-05-24 12:38:49,646 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,646 - main - INFO - 🎯 Processing token: japanese dog (jog)
+2025-05-24 12:38:49,651 - main - INFO - 📝 Added japanese dog to 24-hour memory
+2025-05-24 12:38:49,651 - main - INFO - 🔒 Running security verification for japanese dog
+2025-05-24 12:38:49,651 - main - INFO - ❌ Rejected unsafe token: F973qy9TNYywv7mW7zsYDeSoxeNxjajiQpSY9MYnpXXg
+2025-05-24 12:38:49,651 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,651 - main - INFO - 🎯 Processing token: Collies (Collies)
+2025-05-24 12:38:49,654 - main - INFO - 📝 Added Collies to 24-hour memory
+2025-05-24 12:38:49,654 - main - INFO - 🔒 Running security verification for Collies
+2025-05-24 12:38:49,654 - main - INFO - ❌ Rejected unsafe token: A15y4AUrNwxZu9qSiXuZjVsMDLUGEEGaAc6mEAfSpump
+2025-05-24 12:38:49,654 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,654 - main - INFO - 🎯 Processing token: MOONBIRDS (MOONBIRDS)
+2025-05-24 12:38:49,657 - main - INFO - 📝 Added MOONBIRDS to 24-hour memory
+2025-05-24 12:38:49,657 - main - INFO - 🔒 Running security verification for MOONBIRDS
+2025-05-24 12:38:49,657 - main - INFO - ❌ Rejected unsafe token: D9niM43mjEf324WkA9BHsrQBfh5RfKhJZbMNFuxepump
+2025-05-24 12:38:49,658 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,658 - main - INFO - 🎯 Processing token: Theranos (THERANOS)
+2025-05-24 12:38:49,663 - main - INFO - 📝 Added Theranos to 24-hour memory
+2025-05-24 12:38:49,664 - main - INFO - 🔒 Running security verification for Theranos
+2025-05-24 12:38:49,664 - main - INFO - ❌ Rejected unsafe token: GNxYv32buvqPS7M2GuXHxSxSN8weEkQiRuD575LXRYvu
+2025-05-24 12:38:49,664 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,664 - main - INFO - 🎯 Processing token: Mario Kart Cow (Cow)
+2025-05-24 12:38:49,671 - main - INFO - 📝 Added Mario Kart Cow to 24-hour memory
+2025-05-24 12:38:49,671 - main - INFO - 🔒 Running security verification for Mario Kart Cow
+2025-05-24 12:38:49,671 - main - INFO - ❌ Rejected unsafe token: CK9H4BAg9MHpjncNwaoRLiLZeDHUzii7EdA2AS1pump
+2025-05-24 12:38:49,671 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,671 - main - INFO - 🎯 Processing token: Chrome Critters (CC)
+2025-05-24 12:38:49,677 - main - INFO - 📝 Added Chrome Critters to 24-hour memory
+2025-05-24 12:38:49,677 - main - INFO - 🔒 Running security verification for Chrome Critters
+2025-05-24 12:38:49,677 - main - INFO - ❌ Rejected unsafe token: HW1WKD6c3Q5WnTbanCq4Mb3XP4LNnGyVWwxi6MQzpump
+2025-05-24 12:38:49,677 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,677 - main - INFO - 🎯 Processing token: PHP USD (PHP )
+2025-05-24 12:38:49,682 - main - INFO - 📝 Added PHP USD to 24-hour memory
+2025-05-24 12:38:49,682 - main - INFO - 🔒 Running security verification for PHP USD
+2025-05-24 12:38:49,682 - main - INFO - ❌ Rejected unsafe token: 2p6vGr1D4caYDoHpf1b3apefmmF1vY8Kd6dqUWkw5YB7
+2025-05-24 12:38:49,682 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,682 - main - INFO - ⏭️ Skipping A Traders Story - processed within last 24 hours
+2025-05-24 12:38:49,682 - main - INFO - 🎯 Processing token: Resisted Ai (RESAI)
+2025-05-24 12:38:49,685 - main - INFO - 📝 Added Resisted Ai to 24-hour memory
+2025-05-24 12:38:49,685 - main - INFO - 🔒 Running security verification for Resisted Ai
+2025-05-24 12:38:49,685 - main - INFO - ❌ Rejected unsafe token: 4SsvMffwPJH99GYyXgXwSEMcGKW9BNFGwUyfJtUZpump
+2025-05-24 12:38:49,685 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,685 - main - INFO - 🎯 Processing token: GTA V NEW CURRENCY (Tinkle)
+2025-05-24 12:38:49,688 - main - INFO - 📝 Added GTA V NEW CURRENCY to 24-hour memory
+2025-05-24 12:38:49,688 - main - INFO - 🔒 Running security verification for GTA V NEW CURRENCY
+2025-05-24 12:38:49,689 - main - INFO - ❌ Rejected unsafe token: 93ArgLpNvhUnZSKxtg2GbZZdizYA5Z3Jty4mrNgApump
+2025-05-24 12:38:49,689 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,689 - main - INFO - 🎯 Processing token: buh the bear (buh)
+2025-05-24 12:38:49,692 - main - INFO - 📝 Added buh the bear to 24-hour memory
+2025-05-24 12:38:49,692 - main - INFO - 🔒 Running security verification for buh the bear
+2025-05-24 12:38:49,692 - main - INFO - ❌ Rejected unsafe token: HrLmhCjqEzVS7fJ7mSjM1q7thQn1mwqWbiRbLLUCpump
+2025-05-24 12:38:49,692 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,692 - main - INFO - 🎯 Processing token: Next Big Thing (NBT)
+2025-05-24 12:38:49,695 - main - INFO - 📝 Added Next Big Thing to 24-hour memory
+2025-05-24 12:38:49,695 - main - INFO - 🔒 Running security verification for Next Big Thing
+2025-05-24 12:38:49,695 - main - INFO - ❌ Rejected unsafe token: 7a8sVBPtamzGNCB7wUpuwdMDrsEq9N7F9i1xugTKpump
+2025-05-24 12:38:49,695 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,695 - main - INFO - 🎯 Processing token: YZY SZN X (YZY)
+2025-05-24 12:38:49,697 - main - INFO - 📝 Added YZY SZN X to 24-hour memory
+2025-05-24 12:38:49,697 - main - INFO - 🔒 Running security verification for YZY SZN X
+2025-05-24 12:38:49,697 - main - INFO - ❌ Rejected unsafe token: 5zwdHSnHgKySYQEfUqGKf2hx76rCKJ9qZqdPTVwrpump
+2025-05-24 12:38:49,697 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,697 - main - INFO - 🎯 Processing token: betPOP (POP)
+2025-05-24 12:38:49,700 - main - INFO - 📝 Added betPOP to 24-hour memory
+2025-05-24 12:38:49,700 - main - INFO - 🔒 Running security verification for betPOP
+2025-05-24 12:38:49,700 - main - INFO - ❌ Rejected unsafe token: 3yHgTeP1gJXYxpSsYWEw9H4kk7ASQdwT2AbGNooapump
+2025-05-24 12:38:49,700 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,700 - main - INFO - 🎯 Processing token: Baguette (BAGUETTE)
+2025-05-24 12:38:49,703 - main - INFO - 📝 Added Baguette to 24-hour memory
+2025-05-24 12:38:49,703 - main - INFO - 🔒 Running security verification for Baguette
+2025-05-24 12:38:49,703 - main - INFO - ❌ Rejected unsafe token: BCkCLhYvuW1k1eNq5AJwJgyWsqTjYeN3Vbz5XY3hbonk
+2025-05-24 12:38:49,703 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,703 - main - INFO - 🎯 Processing token: this will moon (Moonbag)
+2025-05-24 12:38:49,712 - main - INFO - 📝 Added this will moon to 24-hour memory
+2025-05-24 12:38:49,712 - main - INFO - 🔒 Running security verification for this will moon
+2025-05-24 12:38:49,712 - main - INFO - ❌ Rejected unsafe token: HECvYwEKuPsdWMsdNhcT8FvPnkf6fJGs9QD6JQzKtmFa
+2025-05-24 12:38:49,712 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,712 - main - INFO - 🎯 Processing token: Swasticoin (卍)
+2025-05-24 12:38:49,720 - main - INFO - 📝 Added Swasticoin to 24-hour memory
+2025-05-24 12:38:49,720 - main - INFO - 🔒 Running security verification for Swasticoin
+2025-05-24 12:38:49,720 - main - INFO - ❌ Rejected unsafe token: 7BF2txv33G5RQYTbMxqe2L8AM6BadDdZtTPbqapUCUZV
+2025-05-24 12:38:49,720 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,720 - main - INFO - 🎯 Processing token: moonelon (moonelon)
+2025-05-24 12:38:49,729 - main - INFO - 📝 Added moonelon to 24-hour memory
+2025-05-24 12:38:49,729 - main - INFO - 🔒 Running security verification for moonelon
+2025-05-24 12:38:49,729 - main - INFO - ❌ Rejected unsafe token: 3tQsTemLZBRspAWBmmrdk5A8Mbq3KPrLfQGU99fSeC4J
+2025-05-24 12:38:49,729 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,729 - main - INFO - 🎯 Processing token: Shiny Object Syndrome (SOS)
+2025-05-24 12:38:49,734 - main - INFO - 📝 Added Shiny Object Syndrome to 24-hour memory
+2025-05-24 12:38:49,735 - main - INFO - 🔒 Running security verification for Shiny Object Syndrome
+2025-05-24 12:38:49,735 - main - INFO - ❌ Rejected unsafe token: x69natd3WYcP94zk3uVhhRSQCCPyFfbdSECxtMsbMCF
+2025-05-24 12:38:49,735 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,735 - main - INFO - 🎯 Processing token: BABYGT3 This is MY ride! (BABYGT3)
+2025-05-24 12:38:49,739 - main - INFO - 📝 Added BABYGT3 This is MY ride! to 24-hour memory
+2025-05-24 12:38:49,739 - main - INFO - 🔒 Running security verification for BABYGT3 This is MY ride!
+2025-05-24 12:38:49,739 - main - INFO - ❌ Rejected unsafe token: BzX4MQGkunUJb9PLL9AB89F5PNLD2rv2ySekMXShpump
+2025-05-24 12:38:49,739 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,739 - main - INFO - 🎯 Processing token: Kai (Kai)
+2025-05-24 12:38:49,741 - main - INFO - 📝 Added Kai to 24-hour memory
+2025-05-24 12:38:49,741 - main - INFO - 🔒 Running security verification for Kai
+2025-05-24 12:38:49,741 - main - INFO - ❌ Rejected unsafe token: 36uCqwW8CmEhwErCT6HagfjQJq2hoDxfEWqxgHsXpump
+2025-05-24 12:38:49,741 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,741 - main - INFO - 🎯 Processing token: Purradise😻Coin (PURRADISE)
+2025-05-24 12:38:49,744 - main - INFO - 📝 Added Purradise😻Coin to 24-hour memory
+2025-05-24 12:38:49,744 - main - INFO - 🔒 Running security verification for Purradise😻Coin
+2025-05-24 12:38:49,744 - main - INFO - ❌ Rejected unsafe token: 59zGW3Ux8GTJ8Vr4Pg9Whqo9ZxioMihZ7A6FFaEppump
+2025-05-24 12:38:49,745 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,745 - main - INFO - 🎯 Processing token: MIND of Pepe (MIND)
+2025-05-24 12:38:49,747 - main - INFO - 📝 Added MIND of Pepe to 24-hour memory
+2025-05-24 12:38:49,747 - main - INFO - 🔒 Running security verification for MIND of Pepe
+2025-05-24 12:38:49,747 - main - INFO - ❌ Rejected unsafe token: 2opuC6tUFcxh6YD2BLsQdVTyuBtNuiAw2JU45gQapump
+2025-05-24 12:38:49,747 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,747 - main - INFO - 🎯 Processing token: New Robinhood AI (ARISTOTLE)
+2025-05-24 12:38:49,748 - main - INFO - 📝 Added New Robinhood AI to 24-hour memory
+2025-05-24 12:38:49,748 - main - INFO - 🔒 Running security verification for New Robinhood AI
+2025-05-24 12:38:49,748 - main - INFO - ❌ Rejected unsafe token: 2MLwYCTZdRBJFqAMPGhd2KSxK3aatZeriLSoHH6ipump
+2025-05-24 12:38:49,748 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,748 - main - INFO - ⏭️ Skipping rot - processed within last 24 hours
+2025-05-24 12:38:49,748 - main - INFO - 🎯 Processing token: MYRS USD (MYRS )
+2025-05-24 12:38:49,750 - main - INFO - 📝 Added MYRS USD to 24-hour memory
+2025-05-24 12:38:49,750 - main - INFO - 🔒 Running security verification for MYRS USD
+2025-05-24 12:38:49,750 - main - INFO - ❌ Rejected unsafe token: FM8rajBYCbB86jXMgeRBjd91UHLMryLz2gdyxDNwqQo
+2025-05-24 12:38:49,750 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,750 - main - INFO - 🎯 Processing token: Cinnamoroll (Cinna)
+2025-05-24 12:38:49,751 - main - INFO - 📝 Added Cinnamoroll to 24-hour memory
+2025-05-24 12:38:49,751 - main - INFO - 🔒 Running security verification for Cinnamoroll
+2025-05-24 12:38:49,752 - main - INFO - ❌ Rejected unsafe token: 4qAuzae9gSP8GYDu9XvvB6es8tGEj6SPw7WSAatJgKYn
+2025-05-24 12:38:49,752 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,752 - main - INFO - ⏭️ Skipping FartCat - processed within last 24 hours
+2025-05-24 12:38:49,752 - main - INFO - 🎯 Processing token: NiggaFormer (NigForma)
+2025-05-24 12:38:49,754 - main - INFO - 📝 Added NiggaFormer to 24-hour memory
+2025-05-24 12:38:49,754 - main - INFO - 🔒 Running security verification for NiggaFormer
+2025-05-24 12:38:49,754 - main - INFO - ❌ Rejected unsafe token: FLWECBdCVqVbCqHVYLQZ7ALisZAMMYFJXS45bi8shuDb
+2025-05-24 12:38:49,754 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,754 - main - INFO - ⏭️ Skipping HPBN - processed within last 24 hours
+2025-05-24 12:38:49,754 - main - INFO - ⏭️ Skipping CHITCH - processed within last 24 hours
+2025-05-24 12:38:49,754 - main - INFO - 🎯 Processing token: PSG1 (PSG1)
+2025-05-24 12:38:49,755 - main - INFO - 📝 Added PSG1 to 24-hour memory
+2025-05-24 12:38:49,755 - main - INFO - 🔒 Running security verification for PSG1
+2025-05-24 12:38:49,756 - main - INFO - ❌ Rejected unsafe token: HM4h3L1AcrkX12kCz6hnadc3U51bH132bWp8cB3eGEw7
+2025-05-24 12:38:49,756 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,756 - main - INFO - ⏭️ Skipping INTUU - processed within last 24 hours
+2025-05-24 12:38:49,756 - main - INFO - ⏭️ Skipping IRLDEFI - processed within last 24 hours
+2025-05-24 12:38:49,756 - main - INFO - ⏭️ Skipping XGENTS - processed within last 24 hours
+2025-05-24 12:38:49,756 - main - INFO - ⏭️ Skipping ZEREUSAI - processed within last 24 hours
+2025-05-24 12:38:49,756 - main - INFO - ⏭️ Skipping BLUERAGESOFTWARE - processed within last 24 hours
+2025-05-24 12:38:49,756 - main - INFO - 🎯 Processing token: FIGHTFORINES (INES)
+2025-05-24 12:38:49,757 - main - INFO - 📝 Added FIGHTFORINES to 24-hour memory
+2025-05-24 12:38:49,757 - main - INFO - 🔒 Running security verification for FIGHTFORINES
+2025-05-24 12:38:49,757 - main - INFO - ❌ Rejected unsafe token: 7hYTZQvLt5vNi367jQsm2jQamAmoPi78MDB7AbXgtnqe
+2025-05-24 12:38:49,757 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,757 - main - INFO - ⏭️ Skipping AVENUEUS - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping LUMEN - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping FASHAI - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping LOCKIN - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping CALAI - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping FLOCHATAI - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping A2Z - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping COUPLECOIN - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping BRIXJOINBRIXCOM - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - ⏭️ Skipping PSG1 - processed within last 24 hours
+2025-05-24 12:38:49,758 - main - INFO - 🎯 Processing token: TOLY (TOLY)
+2025-05-24 12:38:49,759 - main - INFO - 📝 Added TOLY to 24-hour memory
+2025-05-24 12:38:49,759 - main - INFO - 🔒 Running security verification for TOLY
+2025-05-24 12:38:49,759 - main - INFO - ❌ Rejected unsafe token: 7mQPjX1qCbD5QTA585fZ3D8wMoUPkbSbkCyjyD56aFUF
+2025-05-24 12:38:49,759 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,760 - main - INFO - ⏭️ Skipping AXIOMFM - processed within last 24 hours
+2025-05-24 12:38:49,760 - main - INFO - ⏭️ Skipping TokenOS AI - processed within last 24 hours
+2025-05-24 12:38:49,760 - main - INFO - 🎯 Processing token: Musk Hulk (MUSKHULK)
+2025-05-24 12:38:49,763 - main - INFO - 📝 Added Musk Hulk to 24-hour memory
+2025-05-24 12:38:49,763 - main - INFO - 🔒 Running security verification for Musk Hulk
+2025-05-24 12:38:49,763 - main - INFO - ❌ Rejected unsafe token: BPzS1AeqUGK1Z5QGeC6FDpnZWKJbE7FcBa5doADvT3TV
+2025-05-24 12:38:49,764 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,764 - main - INFO - 🎯 Processing token: MOG COIN (MOG)
+2025-05-24 12:38:49,768 - main - INFO - 📝 Added MOG COIN to 24-hour memory
+2025-05-24 12:38:49,768 - main - INFO - 🔒 Running security verification for MOG COIN
+2025-05-24 12:38:49,768 - main - INFO - ❌ Rejected unsafe token: 9QmTppLbZEZreaJV8ywCRFJYHNXoS26VQVu3J2McZ6qe
+2025-05-24 12:38:49,768 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,768 - main - INFO - ⏭️ Skipping BABYGT3 This is MY ride! - processed within last 24 hours
+2025-05-24 12:38:49,769 - main - INFO - 🎯 Processing token: Phoenix Legend (Phoenix)
+2025-05-24 12:38:49,774 - main - INFO - 📝 Added Phoenix Legend to 24-hour memory
+2025-05-24 12:38:49,774 - main - INFO - 🔒 Running security verification for Phoenix Legend
+2025-05-24 12:38:49,774 - main - INFO - ❌ Rejected unsafe token: E9EmPq8YXXdWNdGXdQJu2BqefL7WFZRT5i3KbwvHgJ4Z
+2025-05-24 12:38:49,774 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,774 - main - INFO - 🎯 Processing token: FTE (FTE)
+2025-05-24 12:38:49,777 - main - INFO - 📝 Added FTE to 24-hour memory
+2025-05-24 12:38:49,777 - main - INFO - 🔒 Running security verification for FTE
+2025-05-24 12:38:49,777 - main - INFO - ❌ Rejected unsafe token: 6XhwSJNoB85jkkDaqW8mWEwEvrhHXbnRj7PZZVsdgnFo
+2025-05-24 12:38:49,777 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,778 - main - INFO - 🎯 Processing token: VORILLA (VORILLA)
+2025-05-24 12:38:49,780 - main - INFO - 📝 Added VORILLA to 24-hour memory
+2025-05-24 12:38:49,780 - main - INFO - 🔒 Running security verification for VORILLA
+2025-05-24 12:38:49,780 - main - INFO - ❌ Rejected unsafe token: 9yBdZfRA2tc7BrWoSP8YyXqz8f5YktmbDAebszWZX5nP
+2025-05-24 12:38:49,780 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,781 - main - INFO - 🎯 Processing token: USDD  (USDD)
+2025-05-24 12:38:49,785 - main - INFO - 📝 Added USDD  to 24-hour memory
+2025-05-24 12:38:49,785 - main - INFO - 🔒 Running security verification for USDD 
+2025-05-24 12:38:49,785 - main - INFO - ❌ Rejected unsafe token: EKvdYFF5eweSdFnvYHwzcWpxZDgsWXDepLDcTjLVoFXb
+2025-05-24 12:38:49,785 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,785 - main - INFO - 🎯 Processing token: HODL (HODL)
+2025-05-24 12:38:49,791 - main - INFO - 📝 Added HODL to 24-hour memory
+2025-05-24 12:38:49,791 - main - INFO - 🔒 Running security verification for HODL
+2025-05-24 12:38:49,791 - main - INFO - ❌ Rejected unsafe token: EpXBP1mNofE6j55wAty4poUh4cJPQS7NWDdCD9HSpump
+2025-05-24 12:38:49,791 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,791 - main - INFO - 🎯 Processing token: digital terror ism (tism)
+2025-05-24 12:38:49,796 - main - INFO - 📝 Added digital terror ism to 24-hour memory
+2025-05-24 12:38:49,796 - main - INFO - 🔒 Running security verification for digital terror ism
+2025-05-24 12:38:49,796 - main - INFO - ❌ Rejected unsafe token: E3VS6KPKxJruW6g3mSdWVsGog24buWsLiPkQ8qKqpump
+2025-05-24 12:38:49,796 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,797 - main - INFO - 🎯 Processing token: Yapper (YAPPER)
+2025-05-24 12:38:49,810 - main - INFO - 📝 Added Yapper to 24-hour memory
+2025-05-24 12:38:49,810 - main - INFO - 🔒 Running security verification for Yapper
+2025-05-24 12:38:49,810 - main - INFO - ❌ Rejected unsafe token: H1aoUqmp2vJu5o8w3o8LjrN6jKyWErS69PtYxGhfoXxf
+2025-05-24 12:38:49,810 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,810 - main - INFO - 🎯 Processing token: Osaka Protocol (OSAK)
+2025-05-24 12:38:49,820 - main - INFO - 📝 Added Osaka Protocol to 24-hour memory
+2025-05-24 12:38:49,820 - main - INFO - 🔒 Running security verification for Osaka Protocol
+2025-05-24 12:38:49,820 - main - INFO - ❌ Rejected unsafe token: NKaTB5vC3srLog8W7jzdjnejig2iH8eDpkDM31Dosak
+2025-05-24 12:38:49,821 - main - INFO -    📊 Risk Score: 5.0/10 | Source: Discovery Data Analysis
+2025-05-24 12:38:49,821 - main - INFO - ⏱️ Waiting 60 seconds before next discovery...
