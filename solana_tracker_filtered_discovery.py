@@ -139,8 +139,14 @@ class SolanaTrackerFilteredDiscovery:
             List of normalized token data with authentic risk scores
         """
         normalized_tokens = []
+        tokens_checked = 0
+        max_tokens_to_check = 20  # Limit to first 20 tokens for efficiency
         
         for token in raw_tokens:
+            tokens_checked += 1
+            if tokens_checked > max_tokens_to_check:
+                logger.info(f"📊 Reached limit of {max_tokens_to_check} tokens checked. Found {len(normalized_tokens)} good tokens.")
+                break
             try:
                 # Extract basic token information
                 token_address = token.get("mint", "")
@@ -194,9 +200,9 @@ class SolanaTrackerFilteredDiscovery:
                     
                     logger.info(f"🔐 Real risk score: {risk_score}/10 for {normalized['name']} - Factors: {risk_factors[:2]}")
                     
-                    # CHECK: If this token has good risk (4/10 or below), stop and return it immediately
+                    # CHECK: If this token has good risk (4/10 or below), add it to results but continue checking others
                     if risk_score <= 4.0:
-                        logger.info(f"🎯 FOUND GOOD TOKEN! {normalized['name']} has risk {risk_score}/10 - Stopping discovery to process this token")
+                        logger.info(f"🎯 FOUND GOOD TOKEN! {normalized['name']} has risk {risk_score}/10 - Adding to results and continuing discovery")
                         
                         # Extract security data from detailed response if available
                         if detailed_data and "pools" in detailed_data:
@@ -206,10 +212,13 @@ class SolanaTrackerFilteredDiscovery:
                                 if security_data:
                                     normalized["security"] = security_data
                         
-                        # Return this single good token immediately
+                        # Add this good token to results and continue checking others
                         if normalized["address"] and normalized["market_cap"] > 0:
-                            logger.info("✅ Returning 1 high-quality token for pipeline processing")
-                            return [normalized]
+                            normalized_tokens.append(normalized)
+                            logger.info(f"✅ Added good token to batch. Total good tokens found: {len(normalized_tokens)}")
+                            
+                            # Continue to next token to find more good ones
+                            continue
                         
                 else:
                     # Fallback if detailed data not available
