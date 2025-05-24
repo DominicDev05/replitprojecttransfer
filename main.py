@@ -343,12 +343,14 @@ async def discover_tokens():
                             
                             # Stage 3: Social Verification
                             logger.info(f"🐦 Running social verification for {token_data['name']}")
+                            logger.info(f"📡 Starting social media lookup for {token_data['name']}")
                             try:
                                 # Add timeout protection for social verification
                                 is_socially_viable, social_details = await asyncio.wait_for(
                                     social_verifier.verify_token_social(token_data),
-                                    timeout=30.0  # 30 second timeout
+                                    timeout=15.0  # 15 second timeout
                                 )
+                                logger.info(f"👀 Social verification completed for {token_data['name']}")
                                 
                                 if is_socially_viable:
                                     token_data["social"] = social_details
@@ -357,8 +359,12 @@ async def discover_tokens():
                                     # Store failed social verification details safely
                                     token_data["social"] = social_details if isinstance(social_details, dict) else {"error": "Social verification failed", "social_score": 0}
                                     logger.info(f"❌ Token {token_data['name']} failed social verification")
+                            except asyncio.TimeoutError:
+                                logger.error(f"❌ Social verification timeout (15s) for {token_data['name']}")
+                                token_data["social"] = {"error": "timeout", "social_score": 0}
+                                is_socially_viable = False
                             except Exception as social_error:
-                                logger.error(f"Social verification error for {token_data['name']}: {social_error}")
+                                logger.exception(f"❌ Social verification failed for {token_data['name']}: {str(social_error)}")
                                 token_data["social"] = {"error": str(social_error), "social_score": 0}
                                 is_socially_viable = False
                             

@@ -1,0 +1,30 @@
+2025-05-24 23:41:35,120 - main - INFO - ✅ Found 481 pre-filtered tokens from Solana Tracker
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping SGD - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping KOLar - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Blood Moon - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Test - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Sushi Cat - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping PONY🦄🌈 - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Circumcised Dog Coin - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Tiktok - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping DOGE - Tonken Doge - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping SpongeDoge - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Huffy Cat - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Palladium Coin - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping AI in One - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping Peanut The Dog - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping TokenOS AI - processed within last 24 hours
+2025-05-24 23:41:35,120 - main - INFO - ⏭️ Skipping ITRIX - processed within last 24 hours
+2025-05-24 23:41:35,121 - main - INFO - ⏭️ Skipping Gobli - processed within last 24 hours
+2025-05-24 23:41:35,121 - main - INFO - ⏭️ Skipping zaza - processed within last 24 hours
+2025-05-24 23:41:35,121 - main - INFO - 🎯 Processing token: Nitro (NITRO )
+2025-05-24 23:41:35,121 - main - INFO - 📝 Added Nitro to 24-hour memory
+2025-05-24 23:41:35,121 - main - INFO - 🔒 Running security verification for Nitro
+2025-05-24 23:41:35,121 - integrated_security - INFO - Successfully verified FEHXY8XdsN3PQj3eiobR45QHgMsoDXrSctpLwESDYnBo using AlphaMemeAnalyzer
+2025-05-24 23:41:35,121 - main - INFO - 📊 Risk Assessment: 3.0/10 | Source: AlphaMemeAnalyzer
+2025-05-24 23:41:35,121 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-24 23:41:40,121 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=3.0000000000000004
+2025-05-24 23:41:40,121 - main - INFO - ✅ Token Nitro PASSED security verification (Risk: 3.0/10)
+2025-05-24 23:41:40,121 - main - INFO - 🔄 Continuing to social verification for Nitro
+2025-05-24 23:41:40,122 - main - INFO - 🐦 Running social verification for Nitro
