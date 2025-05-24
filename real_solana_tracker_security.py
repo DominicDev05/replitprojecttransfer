@@ -117,10 +117,9 @@ class RealSolanaTrackerSecurity:
             
             logger.info(f"Fetching real risk score for {token_address}")
             
-            async with asyncio.wait_for(
-                self.session.get(url, headers=headers, params=params), 
-                timeout=10.0
-            ) as response:
+            try:
+                timeout = aiohttp.ClientTimeout(total=10)
+                async with self.session.get(url, headers=headers, params=params, timeout=timeout) as response:
                 if response.status == 200:
                     data = await response.json()
                     

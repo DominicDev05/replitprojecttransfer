@@ -1,0 +1,23 @@
+ will handle security verification
+2025-05-24 12:58:47,737 - solana_tracker_discovery - INFO - Normalized 485 tokens with valid data
+2025-05-24 12:58:47,737 - solana_tracker_discovery - INFO - ✅ Found 485 tokens meeting ALL criteria!
+2025-05-24 12:58:47,737 - solana_tracker_discovery - INFO - Token 1: Doge In Space (DISA) - Age: 3.3h, Market Cap: $955,526, Liquidity: $100,000,000
+2025-05-24 12:58:47,737 - solana_tracker_discovery - INFO - Token 2: ben (BEN) - Age: 16.0h, Market Cap: $5,178,868, Liquidity: $5,127,089
+2025-05-24 12:58:47,737 - solana_tracker_discovery - INFO - Token 3: SGD (SGD) - Age: 7.9h, Market Cap: $7,799,026, Liquidity: $779,903
+2025-05-24 12:58:47,738 - main - INFO - ✅ Found 485 pre-filtered tokens from Solana Tracker
+2025-05-24 12:58:47,738 - main - INFO - ⏭️ Skipping Doge In Space - processed within last 24 hours
+2025-05-24 12:58:47,738 - main - INFO - ⏭️ Skipping ben - processed within last 24 hours
+2025-05-24 12:58:47,738 - main - INFO - 🎯 Processing token: SGD (SGD)
+2025-05-24 12:58:47,739 - main - INFO - 📝 Added SGD to 24-hour memory
+2025-05-24 12:58:47,739 - main - INFO - 🔒 Running security verification for SGD
+2025-05-24 12:58:47,739 - real_solana_security - INFO - Fetching real risk score for 3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7
+/home/runner/workspace/real_solana_tracker_security.py:120: RuntimeWarning: coroutine 'wait_for' was never awaited
+  async with asyncio.wait_for(
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/real_solana_tracker_security.py:120: RuntimeWarning: coroutine 'ClientSession._request' was never awaited
+  async with asyncio.wait_for(
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+2025-05-24 12:58:47,741 - real_solana_security - ERROR - Error fetching risk score for 3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7: 'coroutine' object does not support the asynchronous context manager protocol
+2025-05-24 12:58:47,741 - real_solana_security - WARNING - No risk data available for 3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7, marking as medium risk
+2025-05-24 12:58:47,742 - integrated_security - INFO - Successfully verified 3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7 using AlphaMemeAnalyzer
+2025-05-24 12:58:47,742 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
