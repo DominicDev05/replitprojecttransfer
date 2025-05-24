@@ -144,6 +144,30 @@ class SolanaTrackerFilteredDiscovery:
                 # Add volume estimation (liquidity as proxy)
                 normalized["volume_5min"] = normalized["liquidity"]  # Approximate
                 
+                # Extract REAL risk data from Solana Tracker response
+                risk_data = token.get("risk", {})
+                if risk_data:
+                    normalized["risk"] = {
+                        "score": risk_data.get("score", 5.0),
+                        "rugged": risk_data.get("rugged", False),
+                        "risks": risk_data.get("risks", []),
+                        "source": "Solana Tracker API"
+                    }
+                    logger.info(f"🔐 Extracted real risk score {risk_data.get('score', 5.0)}/10 for {normalized['name']}")
+                else:
+                    # No risk data available from API
+                    normalized["risk"] = {
+                        "score": 5.0,
+                        "rugged": False,
+                        "risks": [],
+                        "source": "No risk data available"
+                    }
+                
+                # Extract security data if available
+                security_data = token.get("security", {})
+                if security_data:
+                    normalized["security"] = security_data
+                
                 # Only add tokens with valid data
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
