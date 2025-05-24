@@ -312,6 +312,11 @@ async def discover_tokens():
                         # Use the proper integrated security verifier that calls real APIs
                         is_safe, details = await security_verifier.verify_token_safety(token_address)
                         
+                        # Always show the risk score regardless of pass/fail
+                        risk_score = details.get('risk_score', 'Unknown')
+                        source = details.get('source', 'Unknown')
+                        logger.info(f"📊 Risk Assessment: {risk_score}/10 | Source: {source}")
+                        
                         # Add 5-second delay after security verification to prevent rate limiting
                         logger.info("⏱️ Waiting 5 seconds after security scan...")
                         await asyncio.sleep(5)
