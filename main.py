@@ -19,7 +19,7 @@ from flask import Flask, render_template, jsonify, request, redirect, url_for
 # Import our custom components
 from solana_token_security import TokenSecurityVerifier
 from integrated_security_verifier import IntegratedSecurityVerifier
-from trending_keyword_generator import TrendingKeywordGenerator
+# Trending keywords removed as requested
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from social_verification import SocialVerifier
 from decision_and_signal_generator import DecisionAndSignalGenerator
@@ -58,7 +58,7 @@ def format_number(value):
 
 # Initialize key components
 security_verifier = IntegratedSecurityVerifier()
-keyword_generator = TrendingKeywordGenerator()
+# Trending keywords removed as requested
 
 # In-memory storage for token data and settings
 discovered_tokens = {}  # Dictionary of token_address -> token_data
@@ -717,11 +717,9 @@ async def update_trending_tokens():
         # Update trending tokens
         trending_tokens = fetched_tokens
         
-        # Generate keywords from trending tokens
-        added_count = await keyword_generator.update_keywords_from_trending(trending_tokens)
-        system_status["keywords_generated"] += added_count
+        # Keyword generation removed as requested
         
-        logger.info(f"Updated trending tokens and generated {added_count} new keywords")
+        logger.info("Updated trending tokens")
         
     except Exception as e:
         logger.error(f"Error updating trending tokens: {e}")
