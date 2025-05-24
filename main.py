@@ -317,6 +317,11 @@ async def discover_tokens():
                         source = details.get('source', 'Unknown')
                         logger.info(f"📊 Risk Assessment: {risk_score}/10 | Source: {source}")
                         
+                        # Override security decision based on risk score threshold (4.0/10)
+                        if isinstance(risk_score, (int, float)) and risk_score > 4.0:
+                            is_safe = False
+                            logger.info(f"❌ Token rejected: Risk score {risk_score}/10 exceeds threshold of 4.0/10")
+                        
                         # Add 5-second delay after security verification to prevent rate limiting
                         logger.info("⏱️ Waiting 5 seconds after security scan...")
                         await asyncio.sleep(5)
