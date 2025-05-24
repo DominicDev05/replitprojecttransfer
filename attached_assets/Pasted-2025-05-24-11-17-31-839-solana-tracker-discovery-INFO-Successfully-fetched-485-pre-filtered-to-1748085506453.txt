@@ -1,0 +1,39 @@
+2025-05-24 11:17:31,839 - solana_tracker_discovery - INFO - Successfully fetched 485 pre-filtered tokens from Solana Tracker
+2025-05-24 11:17:31,840 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Doge In Space (4fRAzgxAUMz6wHk5Ys42xP9wmSFh9qsWZ5Bb87LK3zb6)
+2025-05-24 11:17:34,398 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Doge In Space - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 11:17:34,398 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Candle HIGH (2pxZjYqC3DnusDbvTPwP8rRR1YA35aGGw398TjZZCNDL)
+2025-05-24 11:17:36,983 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Candle HIGH - Factors: ['No social media', 'Bonding curve not complete']
+2025-05-24 11:17:36,983 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for SGD (3Z9AEqEkF9Z3MeKQ7FsHSDGV6Meog2DsjKzSa9CwJij7)
+2025-05-24 11:17:39,570 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for SGD - Factors: ['LP Burned', 'Single Holder Ownership']
+2025-05-24 11:17:39,570 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Sushi Cat (8WUyfx64DkmBwN2FyqcztUktTrqNqPUFsb1dyWVJobJx)
+2025-05-24 11:17:42,144 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Sushi Cat - Factors: ['No social media', 'LP Burned']
+2025-05-24 11:17:42,144 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Blood Moon (FVpKfQPXrVRYePh4UtpYGUnxrxxADsgfZXmxQ7J6GEDA)
+2025-05-24 11:17:44,713 - solana_tracker_discovery - INFO - 🔐 Real risk score: 4/10 for Blood Moon - Factors: ['No social media', 'LP Burned']
+2025-05-24 11:17:44,713 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for ITRIX (FZG2wKCFPfVatYxbAsw9LT5smq8rtLtwcWkSqYGj5hZp)
+2025-05-24 11:17:47,249 - solana_tracker_discovery - INFO - 🔐 Real risk score: 6/10 for ITRIX - Factors: ['Low Liquidity', 'LP Burned']
+2025-05-24 11:17:47,249 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for AppleAi (916WZZKhqjzWn1dNPufweN4BMeWkfzR7gufQFYrDTZcU)
+2025-05-24 11:17:49,806 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for AppleAi - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:17:49,811 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Juntos Crypto (1wNThzNzcgnxKDY23QKy4DWANK98cVmkBhn8h2cf5b4)
+2025-05-24 11:17:52,079 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for Juntos Crypto - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:17:52,079 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Luca Netz 🐧✳️ (8wP5hecsBmr2gccjQRYwBaKjewSeS4FsraHpxr1BqPhg)
+2025-05-24 11:17:54,297 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for Luca Netz 🐧✳️ - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:17:54,297 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for baddiecoin (2yeRNABHsMU29i6GhjEUVJxzjaUsZaXLSGi9M7UHTvM8)
+2025-05-24 11:17:57,045 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for baddiecoin - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:17:57,045 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for CoinStore (DEMDMRsVrjJL6LpH4wCoh2ngQUVpzPHNqra1Cc3cvHCp)
+2025-05-24 11:17:59,266 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for CoinStore - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:17:59,266 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Peanut The Dog (73yWwwQHxLueM3ucNFrghGi2mEv6vLy2oHkWDM9qH8D2)
+2025-05-24 11:18:01,903 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for Peanut The Dog - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:18:01,903 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for ONCO (3WCjdCX8zPvJ8AK6m9AMDPZLkkUNRRFN4aVdE1qEqLgk)
+2025-05-24 11:18:04,148 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for ONCO - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:18:04,148 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for ERIC TRUMP (ECAqLsYHyjDzst72x6J8aX2VPoN6zxz3xbUvUFhBjZ4B)
+2025-05-24 11:18:06,375 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for ERIC TRUMP - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:18:06,375 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for AI in One (DHe91nSG1HH1269EGHF3fLVoqimAvX3guy3a7VVu5KZb)
+2025-05-24 11:18:08,943 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for AI in One - Factors: ['No social media', 'Rugged']
+2025-05-24 11:18:08,944 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Infinite Boost & Solana Glitch (AZGdq829HKJeuTEfYTAgwo5BmPtwBqNkCBn2owp7vXeM)
+2025-05-24 11:18:11,510 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for Infinite Boost & Solana Glitch - Factors: ['Rugged', 'LP Burned']
+2025-05-24 11:18:11,510 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for AGISTRY (AucLkFfajewE2iDsN4tZmymu9RbhVfh5LbGqHjMvMNtf)
+2025-05-24 11:18:14,093 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for AGISTRY - Factors: ['Rugged', 'Price Decrease']
+2025-05-24 11:18:14,093 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for Pepe Ball (CKGxQcCeVCZYWHM67u2uj5k1onwZJ1mXVwYDuos59w9e)
+2025-05-24 11:18:16,626 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10 for Pepe Ball - Factors: ['No social media', 'Rugged']
+2025-05-24 11:18:16,626 - solana_tracker_discovery - INFO - 🔍 Fetching detailed risk data for BEERCOIN2.0 (95zAoBxULXKtCyPYPiphegHi1gooqUHkhdXknJt47vMw)
+2025-05-24 11:18:18,851 - solana_tracker_discovery - INFO - 🔐 Real risk score: 10/10

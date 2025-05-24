@@ -222,6 +222,9 @@ async def discover_tokens():
     """
     logger.info("Starting Solana Tracker filtered discovery loop")
     
+    # Track processed tokens to avoid duplicate work
+    processed_tokens = set()
+    
     while True:
         try:
             logger.info("🔍 Running Solana Tracker filtered discovery...")
@@ -235,8 +238,8 @@ async def discover_tokens():
             if filtered_tokens:
                 logger.info(f"✅ Found {len(filtered_tokens)} pre-filtered tokens from Solana Tracker")
                 
-                # Process each token through your existing pipeline
-                tokens_processed = 0
+                # Find first unprocessed token and process it completely
+                token_found = False
                 for token_data in filtered_tokens:
                     try:
                         token_address = token_data.get("address")
@@ -245,24 +248,26 @@ async def discover_tokens():
                         
                         # Skip tokens with invalid data
                         if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
-                            logger.info(f"Skipping token with invalid data: {token_name} ({token_symbol})")
                             continue
                         
-                        tokens_processed += 1
-                        if tokens_processed > 20:  # Limit processing to prevent overload
-                            logger.info(f"Processed 20 tokens this cycle, continuing in next cycle...")
-                            break
+                        # Skip if already processed (passed or rejected)
+                        if token_address in processed_tokens:
+                            continue
                         
-                        # Check if we already have this token
+                        # Skip if already discovered in current session
                         if token_address in discovered_tokens:
-                            logger.info(f"Token already discovered: {token_data.get('name', 'Unknown')} ({token_address})")
+                            processed_tokens.add(token_address)  # Mark as processed
                             continue
+                        
+                        # Found unprocessed token - process it completely
+                        token_found = True
+                        logger.info(f"🎯 Processing token: {token_name} ({token_symbol})")
+                        
+                        # Add to processed list immediately to avoid reprocessing
+                        processed_tokens.add(token_address)
                         
                         # Stage 2: Security Verification using existing token data
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
-                        
-                        # Add 30-second delay to avoid API rate limits on security checks
-                        await asyncio.sleep(30)
                         
                         # Extract security info from existing token data (no additional API calls)
                         security = token_data.get('security', {})
