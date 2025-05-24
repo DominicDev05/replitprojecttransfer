@@ -25,10 +25,9 @@ class RealSolanaTrackerSecurity:
     
     def __init__(self):
         """Initialize the real security verifier"""
-        self.api_key = os.environ.get('SOLANA_TRACKER_API_KEY')
-        if not self.api_key:
-            logger.error("SOLANA_TRACKER_API_KEY not found in environment")
-            raise ValueError("Solana Tracker API key is required")
+        # Use provided API key
+        self.api_key = "801e2e2b-eae6-44c2-87d1-24ad43ecf6bf"
+        logger.info("Using provided Solana Tracker API key")
         
         self.base_url = "https://data.solanatracker.io"
         self.session = None
@@ -122,15 +121,45 @@ class RealSolanaTrackerSecurity:
                 if response.status == 200:
                     data = await response.json()
                     
-                    # Extract risk information
+                    # Extract risk information from the API response format
+                    risk_info = data.get("risk", {})
+                    risks_list = risk_info.get("risks", [])
+                    risk_score = risk_info.get("score", 5.0)
+                    is_rugged = risk_info.get("rugged", False)
+                    
+                    # Extract risk factor details
+                    risk_factors = []
+                    danger_factors = []
+                    warning_factors = []
+                    
+                    for risk in risks_list:
+                        risk_name = risk.get("name", "Unknown risk")
+                        risk_level = risk.get("level", "warning")
+                        risk_factors.append(risk_name)
+                        
+                        if risk_level == "danger":
+                            danger_factors.append(risk_name)
+                        else:
+                            warning_factors.append(risk_name)
+                    
+                    # Determine risk level based on score
+                    if risk_score <= 2:
+                        risk_level = "low"
+                    elif risk_score <= 5:
+                        risk_level = "medium"
+                    elif risk_score <= 8:
+                        risk_level = "high"
+                    else:
+                        risk_level = "very_high"
+                    
                     risk_data = {
-                        "risk_score": data.get("riskScore", 5.0),
-                        "risk_level": data.get("riskLevel", "medium"),
-                        "risk_factors": data.get("riskFactors", []),
-                        "security_checks": data.get("securityChecks", {}),
-                        "liquidity_risk": data.get("liquidityRisk", "unknown"),
-                        "holder_risk": data.get("holderRisk", "unknown"),
-                        "contract_risk": data.get("contractRisk", "unknown"),
+                        "risk_score": float(risk_score),
+                        "risk_level": risk_level,
+                        "risk_factors": risk_factors,
+                        "danger_factors": danger_factors,
+                        "warning_factors": warning_factors,
+                        "is_rugged": is_rugged,
+                        "total_risks": len(risks_list),
                         "source": "Solana Tracker Risk API",
                         "timestamp": time.time()
                     }
@@ -265,8 +294,8 @@ async def test_real_security():
     verifier = RealSolanaTrackerSecurity()
     
     try:
-        # Test with a known token
-        test_address = "So11111111111111111111111111111111111111112"  # Wrapped SOL
+        # Test with a real token from the pipeline
+        test_address = "4fRAzgxAUMz6wHk5Ys42xP9wmSFh9qsWZ5Bb87LK3zb6"  # Doge In Space
         
         print(f"Testing real security verification for {test_address}")
         
