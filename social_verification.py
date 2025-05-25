@@ -86,14 +86,22 @@ class SocialVerifier:
             token_symbol = token_data.get("symbol", "")
             token_address = token_data.get("address", "")
             
+            print("✅ Reached line 89 - Starting social analysis")
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
+            
+            print("✅ Reached line 90 - About to log DEBUG")
             logger.info(f"🔍 DEBUG: About to call TweetScout API for {token_name}")
             
+            print("✅ Reached line 91 - About to start try block")
             # Search for tweets about this token using TweetScout search-tweets endpoint
             try:
+                print("✅ Reached line 94 - Inside try block")
                 logger.info(f"🚀 Starting TweetScout API call for {token_name}")
+                
+                print("✅ Reached line 95 - About to log DEBUG with sync method")
                 logger.info(f"🔧 DEBUG: About to call sync method with name={token_name}, symbol={token_symbol}")
                 
+                print("✅ Reached line 97 - Expert diagnostic section")
                 # Expert diagnostic code - test exactly where it fails
                 print("📍 Reached BEFORE method call")
                 try:

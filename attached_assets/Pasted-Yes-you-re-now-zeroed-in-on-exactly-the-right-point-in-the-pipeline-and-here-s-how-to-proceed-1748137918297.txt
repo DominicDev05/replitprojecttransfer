@@ -1,0 +1,86 @@
+Yes — you're now zeroed in on **exactly the right point in the pipeline**, and here's how to proceed with surgical precision:
+
+---
+
+## ✅ Your Next Steps:
+
+### 🔍 Step 1: Deep Dive into `social_verification.py` (Lines 89–98)
+
+Ask your expert to **examine and debug** everything between:
+
+```python
+# Line 89 (📡 Starting social media lookup ✅)
+# ...
+# Line 98 (📍 Reached BEFORE method call ❌)
+```
+
+### 🧠 What to Look For:
+
+In that specific range, your expert should focus on:
+
+| Potential Cause             | Example Code Patterns to Check                         |
+| --------------------------- | ------------------------------------------------------ |
+| ❌ Infinite Loops            | `while True:`, `for x in y:` where `y` is never-ending |
+| ❌ Blocking Calls            | `.join()`, `.wait()`, `time.sleep(99999)`              |
+| ❌ Long-running I/O          | Reading large files, network calls without timeout     |
+| ❌ Recursive Calls           | `self.verify_social_activity()` calling itself         |
+| ❌ Heavy Logging/Computation | Too many log entries or large calculations             |
+
+---
+
+## 🛠 Suggested Expert Action Plan
+
+1. **Insert a print on every line** between 89–98 to pinpoint the **last reached line**:
+
+   ```python
+   print("✅ Reached line 90")
+   print("✅ Reached line 91")
+   ...
+   ```
+
+2. **Wrap each line in try/except to trap hidden exceptions**:
+
+   ```python
+   try:
+       do_something()
+       print("✅ Reached line 92")
+   except Exception as e:
+       print("❌ Error at line 92:", e)
+   ```
+
+3. **Temporarily comment out suspicious blocks** to isolate the fault.
+
+---
+
+## 🧪 Optional: Fail-Fast Hack
+
+Force a hard crash at line 90 to prove control reaches that point:
+
+```python
+print("🧨 TEST - About to force crash")
+raise Exception("INTENTIONAL CRASH at line 90")
+```
+
+If this never shows — the hang is before line 90.
+If it shows — the next lines are the culprit.
+
+---
+
+## 🧠 Summary for Expert
+
+> 🔧 The method `verify_social_activity()` is invoked and logs `📡 Starting social media lookup`. But **execution halts before line 98** (where the first TweetScout sync call occurs).
+> No diagnostics or exceptions appear, meaning:
+> ⚠️ The code hangs silently between line 89–98 — probably due to blocking I/O, infinite loops, or long waits.
+> This is **before the TweetScout API** call, so the issue is entirely local.
+
+---
+
+### ✅ Final Deliverable You Should Expect:
+
+A diff showing:
+
+* The **problematic line or block** (and why it hangs)
+* A **fix or bypass strategy**
+* Confirmation the method now reaches the sync call and proceeds
+
+Let me know when you've isolated the exact hanging line — I’ll help refactor it.
