@@ -426,6 +426,15 @@ async def discover_tokens():
                                         
                                         signal_type = analysis.get("signal_type", "BUY")
                                         
+                                        # Collect data for ML training
+                                        try:
+                                            from ml_target_predictor import MLTargetPredictor
+                                            predictor = MLTargetPredictor()
+                                            predictor.collect_token_data(token_data)
+                                            logger.info(f"📊 Token data collected for ML training")
+                                        except Exception as e:
+                                            logger.warning(f"Failed to collect ML data: {e}")
+                                        
                                         logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
                                         logger.info(f"Signal Type: {signal_type} | Score: {score:.1f}/100")
                                         logger.info(f"Telegram Sent: {'✅' if success else '❌'}")

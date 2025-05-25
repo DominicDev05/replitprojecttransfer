@@ -116,19 +116,27 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Format risk level display
         risk_display = "🔴" * min(risk_level, 5) + "⚪" * (5 - min(risk_level, 5))
         
-        # Calculate market cap targets based on confidence score
-        if confidence >= 90:
-            min_multiplier = 10
-            max_multiplier = 25
-        elif confidence >= 80:
-            min_multiplier = 7
-            max_multiplier = 17.5
-        elif confidence >= 70:
-            min_multiplier = 4
-            max_multiplier = 10
-        else:  # 60-69
-            min_multiplier = 2
-            max_multiplier = 5
+        # Use ML-powered target prediction
+        from ml_target_predictor import MLTargetPredictor
+        
+        try:
+            predictor = MLTargetPredictor()
+            min_multiplier, max_multiplier, ml_confidence = predictor.predict_targets(token_data)
+            
+            # Update confidence with ML prediction confidence if available
+            if ml_confidence > confidence:
+                confidence = ml_confidence
+                
+            logger.info(f"🤖 ML Target Prediction: {min_multiplier:.1f}x - {max_multiplier:.1f}x (Confidence: {ml_confidence:.1f}%)")
+        except Exception as e:
+            logger.warning(f"ML prediction failed, using fallback: {e}")
+            # Fallback to enhanced logic
+            if confidence >= 85:
+                min_multiplier, max_multiplier = 6.0, 15.0
+            elif confidence >= 75:
+                min_multiplier, max_multiplier = 4.0, 10.0
+            else:
+                min_multiplier, max_multiplier = 3.0, 7.0
         
         min_target_mc = int(market_cap * min_multiplier)
         max_target_mc = int(market_cap * max_multiplier)
