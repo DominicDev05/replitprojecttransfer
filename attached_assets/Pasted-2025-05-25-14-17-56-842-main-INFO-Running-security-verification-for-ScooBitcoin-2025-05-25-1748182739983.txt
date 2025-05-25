@@ -1,0 +1,40 @@
+2025-05-25 14:17:56,842 - main - INFO - 🔒 Running security verification for ScooBitcoin
+2025-05-25 14:17:56,842 - integrated_security - INFO - Successfully verified CoQwjgqLJjWBin5AJRQF391zQJYaGxVLVctctrXdC7gr using AlphaMemeAnalyzer
+2025-05-25 14:17:56,842 - main - INFO - 📊 Risk Assessment: 3.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 14:17:56,842 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 14:18:01,842 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=3.0000000000000004
+2025-05-25 14:18:01,842 - main - INFO - ✅ Token ScooBitcoin PASSED security verification (Risk: 3.0/10)
+2025-05-25 14:18:01,842 - main - INFO - 🔄 Continuing to social verification for ScooBitcoin
+2025-05-25 14:18:01,842 - main - INFO - 🐦 Running social verification for ScooBitcoin
+2025-05-25 14:18:01,842 - main - INFO - 📡 Starting social media lookup for ScooBitcoin
+🔧 EXPERT TEST: About to await social verification for ScooBitcoin
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for ScooBitcoin
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-05-25 14:18:01,843 - social_verification - INFO - 🐦 Analyzing social activity for ScooBitcoin (SBT)
+2025-05-25 14:18:01,843 - social_verification - INFO - 🔍 TweetScout search strategies for ScooBitcoin: ['ScooBitcoin', 'SBT', '$SBT']
+2025-05-25 14:18:01,843 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='ScooBitcoin'
+2025-05-25 14:18:06,452 - social_verification - INFO - ✅ TweetScout success for query 'ScooBitcoin': 19 tweets found
+2025-05-25 14:18:06,452 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Sun May 25 14:14:35 +0000 2025', 'id_str': '1926643060361797861', 'full_text': 'Who is a $SBT holder ?\n\nWho jumped in the bus ? https://pbs.twimg.com/media/GrzPpenXsAESGz8.jpg', 'user': {'id_str': '1793552907033362432', 'name': 'ScooBitcoin', 'screen_name': 'ScooBitcoin', 'description': '$SBT - ScooBitcoin - Next biggest memecoin on Solana. CA : B4yAo7hGvRbgcnLLrVcE6SrzzvDcFsVsNgydwZr8pump', 'followers_count': 706, 'friends_count': 0, 'statuses_count': 20, 'created_at': 'Thu May 23 08:01:59 +0000 2024', 'can_dm': True, 'avatar': 'https://pbs.twimg.com/profile_images/1925511281714331648/p0qllPzr_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 6, 'retweet_count': 6, 'favorite_count': 11, 'bookmark_count': 0, 'quote_count': 0, 'view_count': 110, 'is_quote_status': False, 'conversation_id_str': '1926643060361797861', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'photo', 'link': 'https://pbs.twimg.com/media/GrzPpenXsAESGz8.jpg', 'preview': ''}]}
+2025-05-25 14:18:06,452 - social_verification - INFO - 🔍 SOCIAL SCORE BREAKDOWN:
+2025-05-25 14:18:06,452 - social_verification - INFO -   Mentions: 19
+2025-05-25 14:18:06,452 - social_verification - INFO -   Avg Engagement: 69.63157894736842
+2025-05-25 14:18:06,452 - social_verification - INFO -   Avg Sentiment: 50.0
+2025-05-25 14:18:06,452 - social_verification - INFO -   Volume Score: 100
+2025-05-25 14:18:06,452 - social_verification - INFO -   Engagement Score: 100
+2025-05-25 14:18:06,452 - social_verification - INFO -   Final Score: 90.0
+2025-05-25 14:18:06,452 - social_verification - INFO - 🔍 VERIFICATION CRITERIA:
+2025-05-25 14:18:06,452 - social_verification - INFO -   Score ≥65: 90.0 ✅
+2025-05-25 14:18:06,452 - social_verification - INFO -   Tweets ≥5: 19 ✅
+2025-05-25 14:18:06,452 - social_verification - INFO -   Users ≥3: 0 ❌
+2025-05-25 14:18:06,452 - social_verification - INFO - Social verification for ScooBitcoin: ❌ FAIL (Score: 90.0/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 4.61 seconds
+🔧 EXPERT TEST: await completed for ScooBitcoin
+🔧 EXPERT TEST: Returned from social verification for ScooBitcoin
+2025-05-25 14:18:06,453 - main - INFO - 👀 Social verification completed for ScooBitcoin
+2025-05-25 14:18:06,453 - main - INFO - ❌ Token ScooBitcoin failed social verification
+2025-05-25 14:18:06,453 - main - INFO - ✅ Processed token: ScooBitcoin (CoQwjgqLJjWBin5AJRQF391zQJYaGxVLVctctrXdC7gr)

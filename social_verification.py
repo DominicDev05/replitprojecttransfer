@@ -237,10 +237,12 @@ class SocialVerifier:
                 engagement = likes + (retweets * 2) + (replies * 3) + quotes
                 total_engagement += engagement
                 
-                # Track unique users
-                user_id = tweet.get('author_id', '')
-                if user_id:
-                    unique_users.add(user_id)
+                # Track unique users - TweetScout format
+                user_id = tweet.get('user', {}).get('id_str', '')
+                screen_name = tweet.get('user', {}).get('screen_name', '')
+                user_identifier = user_id or screen_name
+                if user_identifier:
+                    unique_users.add(user_identifier)
                 
                 # Simple sentiment analysis
                 text = tweet.get('text', '').lower()
