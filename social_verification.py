@@ -51,23 +51,185 @@ class SocialVerifier:
         logger.info("⚠️ Skipping TweetScout API test to prevent hanging - using fallback scoring")
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
-        """Expert's simplified test - strip everything to isolate the issue"""
-        from datetime import datetime
-        print(f"[{datetime.utcnow()}] 🚨 ENTERED verify_token_social - EXPERT TEST")
-        print(f"[{datetime.utcnow()}] ✅ TEST START for {token_data.get('name', 'Unknown')}")
+        """
+        Real social verification using TweetScout API to analyze token social activity.
         
-        try:
-            await asyncio.sleep(0.1)  # Very short sleep to test async
-            print(f"[{datetime.utcnow()}] ✅ Async sleep completed")
+        Args:
+            token_data: Token information including name, symbol, address
             
-            # Return success immediately
-            result = True, {"social_score": 85, "api_source": "Expert_Test_Success"}
-            print(f"[{datetime.utcnow()}] ✅ TEST END for {token_data.get('name', 'Unknown')} - RETURNING SUCCESS")
-            return result
+        Returns:
+            Tuple of (is_socially_viable, social_details)
+        """
+        try:
+            token_name = token_data.get("name", "")
+            token_symbol = token_data.get("symbol", "")
+            
+            logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol})")
+            
+            # Get social metrics using TweetScout
+            social_metrics = await self._get_social_metrics(token_symbol)
+            
+            if not social_metrics:
+                # If no social data, use fallback scoring based on security
+                logger.info(f"No TweetScout data for {token_name}, using fallback scoring")
+                return self._fallback_social_scoring(token_data)
+            
+            # Calculate social score
+            social_score = social_metrics.get('total_social_score', 0)
+            mention_count = social_metrics.get('mention_count_24h', 0)
+            unique_users = social_metrics.get('unique_users', 0)
+            
+            # Determine if token passes social verification
+            is_viable = (
+                social_score >= 50 and
+                mention_count >= self.criteria["min_tweet_count"] and
+                unique_users >= self.criteria["min_unique_users"]
+            )
+            
+            social_details = {
+                "social_score": social_score,
+                "mention_count_24h": mention_count,
+                "engagement_24h": social_metrics.get('engagement_24h', 0),
+                "sentiment_score": social_metrics.get('sentiment_score', 50),
+                "momentum_score": social_metrics.get('momentum_score', 0),
+                "viral_score": social_metrics.get('viral_score', 0),
+                "unique_users": unique_users,
+                "api_source": "TweetScout",
+                "social_verification_status": "passed" if is_viable else "rejected"
+            }
+            
+            logger.info(f"Social verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} (Score: {social_score}/100)")
+            
+            return is_viable, social_details
             
         except Exception as e:
-            print(f"[{datetime.utcnow()}] ❌ ERROR in test: {e}")
-            return False, {"social_score": 0, "api_source": "Expert_Test_Error"}
+            logger.error(f"Error in social verification for {token_data.get('name', 'Unknown')}: {e}")
+            # Use fallback on error
+            return self._fallback_social_scoring(token_data)
+    
+    async def _get_social_metrics(self, token_symbol: str) -> Optional[Dict[str, Any]]:
+        """Get social metrics from TweetScout API"""
+        try:
+            import aiohttp
+            
+            # Search for tweets about this token
+            search_url = f"{self.base_url}/search-tweets"
+            params = {
+                "q": f"{token_symbol}",
+                "count": 50,
+                "timeframe": "24h"
+            }
+            
+            async with aiohttp.ClientSession(headers=self.headers) as session:
+                async with session.post(search_url, json=params, timeout=aiohttp.ClientTimeout(total=5)) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        tweets = data.get('tweets', [])
+                        
+                        if not tweets:
+                            return None
+                        
+                        # Analyze tweet data
+                        total_engagement = 0
+                        unique_users = set()
+                        sentiment_scores = []
+                        
+                        for tweet in tweets:
+                            # Calculate engagement
+                            likes = tweet.get('public_metrics', {}).get('like_count', 0)
+                            retweets = tweet.get('public_metrics', {}).get('retweet_count', 0)
+                            replies = tweet.get('public_metrics', {}).get('reply_count', 0)
+                            engagement = likes + (retweets * 2) + (replies * 3)
+                            total_engagement += engagement
+                            
+                            # Track unique users
+                            user_id = tweet.get('author_id', '')
+                            if user_id:
+                                unique_users.add(user_id)
+                            
+                            # Simple sentiment analysis
+                            text = tweet.get('text', '').lower()
+                            sentiment = self._calculate_sentiment(text)
+                            sentiment_scores.append(sentiment)
+                        
+                        # Calculate metrics
+                        mention_count = len(tweets)
+                        avg_sentiment = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 50
+                        avg_engagement = total_engagement / mention_count if mention_count > 0 else 0
+                        
+                        # Calculate social score components
+                        volume_score = min(100, mention_count * 10)  # Scale mentions
+                        engagement_score = min(100, avg_engagement * 2)  # Scale engagement
+                        sentiment_score = avg_sentiment
+                        
+                        # Calculate total social score (Volume 40%, Engagement 40%, Sentiment 20%)
+                        total_score = (volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2)
+                        
+                        return {
+                            "mention_count_24h": mention_count,
+                            "engagement_24h": total_engagement,
+                            "sentiment_score": round(avg_sentiment, 2),
+                            "momentum_score": volume_score,
+                            "viral_score": engagement_score,
+                            "unique_users": len(unique_users),
+                            "total_social_score": round(total_score, 2)
+                        }
+                    else:
+                        logger.warning(f"TweetScout API error {response.status} for {token_symbol}")
+                        return None
+                        
+        except Exception as e:
+            logger.error(f"Error getting social metrics from TweetScout: {e}")
+            return None
+    
+    def _calculate_sentiment(self, text: str) -> float:
+        """Simple sentiment analysis based on keywords"""
+        positive_keywords = ['good', 'great', 'excellent', 'amazing', 'bullish', 'moon', 'rocket', 'buy', 'pump', 'gem']
+        negative_keywords = ['bad', 'terrible', 'awful', 'bearish', 'dump', 'sell', 'crash', 'scam', 'rug', 'avoid']
+        
+        text_lower = text.lower()
+        positive_count = sum(1 for word in positive_keywords if word in text_lower)
+        negative_count = sum(1 for word in negative_keywords if word in text_lower)
+        
+        if positive_count > negative_count:
+            return min(100, 50 + (positive_count - negative_count) * 10)
+        elif negative_count > positive_count:
+            return max(0, 50 - (negative_count - positive_count) * 10)
+        else:
+            return 50  # Neutral sentiment
+    
+    def _fallback_social_scoring(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+        """Fallback scoring when no social data is available"""
+        security_data = token_data.get("security", {})
+        risk_score = security_data.get("score", 5.0)
+        
+        # Convert risk score (lower=better) to social score (higher=better)
+        # Risk 0-2 = Social 70-85, Risk 3-4 = Social 50-70, Risk 5+ = Social 25-50
+        if risk_score <= 2.0:
+            fallback_score = 70 + (2.0 - risk_score) * 7.5  # 70-85
+        elif risk_score <= 4.0:
+            fallback_score = 50 + (4.0 - risk_score) * 10    # 50-70
+        else:
+            fallback_score = max(25, 50 - (risk_score - 4.0) * 5)  # 25-50
+        
+        is_viable = fallback_score >= 50
+        
+        fallback_details = {
+            "social_score": round(fallback_score, 2),
+            "mention_count_24h": 0,
+            "engagement_24h": 0,
+            "sentiment_score": 50,
+            "momentum_score": 0,
+            "viral_score": 0,
+            "unique_users": 0,
+            "api_source": "Fallback",
+            "security_based": True,
+            "social_verification_status": "passed" if is_viable else "rejected"
+        }
+        
+        logger.info(f"Fallback scoring: {'✅ PASS' if is_viable else '❌ FAIL'} (Score: {fallback_score}/100, Risk: {risk_score}/10)")
+        
+        return is_viable, fallback_details
     
     def get_social_summary(self, social_details: Dict[str, Any]) -> str:
         """Generate a human-readable summary of social verification results."""
