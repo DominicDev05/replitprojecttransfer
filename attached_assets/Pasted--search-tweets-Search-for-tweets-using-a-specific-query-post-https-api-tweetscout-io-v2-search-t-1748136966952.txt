@@ -1,0 +1,176 @@
+/search-tweets Search for tweets using a specific query
+post
+https://api.tweetscout.io/v2/search-tweets
+Retrieve tweets that match a specific query, replicating Twitter’s search functionality. The request requires a “query” parameter to specify the search terms and accepts an optional “next_cursor” for paginating through additional tweets. The response includes a list of tweets with details such as text, creation date, author handle, engagement metrics (retweets, and replies) and more info, along with a “next_cursor” for fetching further results.
+
+Request
+Body
+
+application/json
+
+application/json
+query required, next_cursor optional
+
+next_cursor
+string
+Example:
+JKHSJFHADUYJKSDy2y3u123
+order
+string
+Example:
+popular
+query
+string
+Example:
+elonmusk
+Responses
+200
+400
+403
+404
+500
+OK
+
+Body
+
+application/json
+
+application/json
+responses
+/
+200
+next_cursor
+string
+Example:
+JKHSJFHADUYJKSDy2y3u123
+tweets
+array[object]
+bookmark_count
+integer
+conversation_id_str
+string
+created_at
+string
+entities
+array[object]
+favorite_count
+integer
+full_text
+string
+id_str
+string
+in_reply_to_status_id_str
+string
+is_quote_status
+boolean
+quote_count
+integer
+quoted_status
+object
+reply_count
+integer
+retweet_count
+integer
+retweeted_status
+object
+user
+object
+view_count
+integer
+ApiKey
+:
+123
+{
+  "next_cursor": "JKHSJFHADUYJKSDy2y3u123",
+  "order": "popular",
+  "query": "elonmusk"
+}
+{
+  "next_cursor": "JKHSJFHADUYJKSDy2y3u123",
+  "order": "popular",
+  "query": "elonmusk"
+}
+Send API Request
+curl --request POST \
+  --url https://api.tweetscout.io/v2/search-tweets \
+  --header 'Accept: application/json' \
+  --header 'ApiKey: 123' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "next_cursor": "JKHSJFHADUYJKSDy2y3u123",
+  "order": "popular",
+  "query": "elonmusk"
+}'
+{
+  "next_cursor": "JKHSJFHADUYJKSDy2y3u123",
+  "tweets": [
+    {
+      "bookmark_count": 0,
+      "conversation_id_str": "string",
+      "created_at": "string",
+      "entities": [
+        {
+          "link": "string",
+          "preview": "string",
+          "type": "string"
+        }
+      ],
+      "favorite_count": 0,
+      "full_text": "string",
+      "id_str": "string",
+      "in_reply_to_status_id_str": "string",
+      "is_quote_status": true,
+      "quote_count": 0,
+      "quoted_status": {
+        "created_at": "string",
+        "favorite_count": 0,
+        "full_text": "string",
+        "id_str": "string",
+        "quote_count": 0,
+        "retweet_count": 0,
+        "user": {
+          "avatar": "string",
+          "can_dm": true,
+          "created_at": "string",
+          "description": "string",
+          "followers_count": 0,
+          "friends_count": 0,
+          "id_str": "string",
+          "name": "string",
+          "screen_name": "string",
+          "statuses_count": 0
+        }
+      },
+      "reply_count": 0,
+      "retweet_count": 0,
+      "retweeted_status": {
+        "created_at": "string",
+        "favorite_count": 0,
+        "full_text": "string",
+        "id_str": "string",
+        "quote_count": 0,
+        "retweet_count": 0,
+        "user": {
+          "avatar": "string",
+          "can_dm": true,
+          "created_at": "string",
+          "description": "string",
+          "followers_count": 0,
+          "friends_count": 0,
+          "id_str": "string",
+          "name": "string",
+          "screen_name": "string",
+          "statuses_count": 0
+        }
+      },
+      "user": {
+        "avatar": "string",
+        "can_dm": true,
+        "created_at": "string",
+        "description": "string",
+        "followers_count": 0,
+        "friends_count": 0,
+        "id_str": "string",
+        "name": "string",
+        "screen_name": "string",
+        "statuses_count": 0
