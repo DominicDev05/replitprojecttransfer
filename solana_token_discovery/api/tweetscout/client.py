@@ -244,11 +244,44 @@ class TweetScoutAPIClient(BaseAPIClient):
             )
             raise
 
+    async def _call_api(self, token_symbol: str) -> Dict[str, Any]:
+        """Make API call to TweetScout"""
+        if not self.session:
+            self.session = aiohttp.ClientSession()
+
+        url = f"{self.BASE_URL}/v2/search-tweets"
+        payload = {
+            "query": f"${token_symbol}",
+            "count": 100
+        }
+
+        async with self.session.post(url, headers=self.get_headers(), json=payload, timeout=30) as response:
+            if response.status == 200:
+                data = await response.json()
+                tweets = data.get('tweets', [])
+                
+                if not tweets:
+                    return None
+                    
+                engagement = sum(t.get('engagement', 0) for t in tweets)
+                sentiment = sum(t.get('sentiment_score', 0) for t in tweets) / len(tweets) if tweets else 0
+
+                return {
+                    "total_social_score": min(engagement / 100, 100),
+                    "mention_count_24h": len(tweets),
+                    "engagement_24h": engagement,
+                    "sentiment_score": sentiment,
+                    "momentum_score": len([t for t in tweets if t.get('created_at', 0) > time.time() - 3600]),
+                    "viral_score": len([t for t in tweets if t.get('engagement', 0) > 1000])
+                }
+            else:
+                logger.error(f"TweetScout API error {response.status}: {await response.text()}")
+                return None
+
     async def calculate_social_score(self, token_symbol: str) -> Dict[str, Any]:
         """Calculate social metrics score for a token"""
         try:
             logger.info(f"Making TweetScout API call for {token_symbol}")
-            # Make API request to TweetScout
             result = await self._call_api(token_symbol)
 
             if not result:
