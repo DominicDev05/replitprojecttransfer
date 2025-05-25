@@ -33,9 +33,8 @@ class SocialVerifier:
             logger.error("❌ TWEETSCOUT_API_KEY not found in environment variables!")
             
         self.headers = {
-            "X-API-KEY": self.api_key,
-            "Accept": "application/json",
-            "Content-Type": "application/json"
+            "ApiKey": self.api_key,
+            "Accept": "application/json"
         }
         
         logger.info(f"🔑 TweetScout API Key loaded: {'✅ Found' if self.api_key else '❌ Missing'}")
