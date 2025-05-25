@@ -24,6 +24,7 @@ from integrated_security_verifier import IntegratedSecurityVerifier
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from social_verification import SocialVerifier
 from decision_maker import IntelligentDecisionMaker
+from token_data_validator import validate_token_before_processing
 
 # Configure logging
 logging.basicConfig(
@@ -311,6 +312,31 @@ async def discover_tokens():
                             logger.info(f"📝 Added {token_name} to 24-hour memory")
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
+                        
+                        # Stage 1: Token Data Validation (NEW - blocks fake/test tokens)
+                        logger.info(f"🔍 Validating token data for {token_name}")
+                        
+                        # Validate token authenticity before wasting time on security checks
+                        token_market_cap = token_data.get('market_cap', 0)
+                        token_created_at = token_data.get('created_at') or token_data.get('createdAt')
+                        
+                        is_valid, validated_data, rejection_reason = validate_token_before_processing(
+                            token_name, 
+                            token_symbol, 
+                            token_address,
+                            token_market_cap,
+                            token_created_at
+                        )
+                        
+                        if not is_valid:
+                            logger.warning(f"❌ Token validation FAILED for {token_name}: {rejection_reason}")
+                            logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                            continue
+                        
+                        logger.info(f"✅ Token validation PASSED for {token_name}")
+                        if validated_data:
+                            logger.info(f"📊 Real market cap: ${validated_data['market_cap']:,.2f}")
+                            logger.info(f"💧 Real liquidity: ${validated_data['liquidity_usd']:,.2f}")
                         
                         # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")

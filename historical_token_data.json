@@ -20,5 +20,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-25T18:42:13.890299",
+    "name": "Test",
+    "symbol": "TEST",
+    "address": "5Secjaugxgpt5CkydMHkMx2tyftxRzZyevzAju8c9n87",
+    "initial_market_cap": 681384.7032023264,
+    "age_hours": 7.31501765,
+    "volume_5min": 679681.2461454179,
+    "liquidity": 679681.2461454179,
+    "social_score": 78.0,
+    "mention_count": 19,
+    "engagement_24h": 308232,
+    "unique_users": 15,
+    "sentiment_score": 70.0,
+    "risk_score": 1.9999999999999996,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
