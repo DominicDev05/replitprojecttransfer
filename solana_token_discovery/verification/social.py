@@ -1,7 +1,3 @@
-` tags.
-
-```
-<replit_final_file>
 """
 Social Verification Module
 
@@ -13,48 +9,29 @@ import os
 import time
 import json
 import logging
-import asyncio
-import aiohttp
-from typing import List, Dict, Any, Optional, Set, Tuple
+from typing import Dict, List, Any, Optional, Tuple
 
 from solana_token_discovery.api.tweetscout.client import TweetScoutAPIClient
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler()
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger("social_verification")
 
 class SocialVerification:
-    """
-    Social verification component that analyzes token community interest.
-    """
-
     def __init__(self):
-        """Initialize the social verification component"""
+        """Initialize social verification component"""
+        self.tweetscout_client = TweetScoutAPIClient()
+        self.min_social_score = 20
+        self.min_mentions = 3
         self.session = None
         self.cache = {}
         self.cache_file = "social_cache/social_verification.json"
         self.last_cache_save = 0
         self.cache_save_interval = 300  # 5 minutes
-
-        # TweetScout API client
-        self.tweetscout_client = TweetScoutAPIClient()
-
-        # Verification thresholds
-        self.min_mentions = 3
-        self.min_unique_accounts = 2
-        self.min_engagement_rate = 0.3  # 0.3%
-        self.min_social_score = 20  # 0-100
-
-        # Load cache if exists
         self._load_cache()
-
-        logger.info("Initialized SocialVerification")
 
     def _load_cache(self) -> None:
         """Load cache from file"""
@@ -79,69 +56,63 @@ class SocialVerification:
         except Exception as e:
             logger.error(f"Error saving social cache: {str(e)}")
 
+    async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+        """Verify social metrics for a single token"""
+        try:
+            token_name = token_data.get('name', '')
+            token_symbol = token_data.get('symbol', '')
+
+            logger.info(f"Verifying social metrics for {token_name} ({token_symbol})")
+
+            # Get social metrics from TweetScout
+            social_metrics = await self.tweetscout_client.calculate_social_score(token_symbol)
+
+            if not social_metrics:
+                logger.info(f"No social data found for {token_symbol}")
+                return False, {"error": "No social data", "score": 0}
+
+            # Calculate final social score
+            social_score = social_metrics.get('total_social_score', 0)
+            mention_count = social_metrics.get('mention_count_24h', 0)
+
+            # Determine if token passes verification
+            is_viable = (social_score >= self.min_social_score and 
+                        mention_count >= self.min_mentions)
+
+            details = {
+                "social_score": social_score,
+                "mention_count_24h": mention_count,
+                "engagement_24h": social_metrics.get('engagement_24h', 0),
+                "sentiment_score": social_metrics.get('sentiment_score', 0),
+                "momentum_score": social_metrics.get('momentum_score', 0),
+                "viral_score": social_metrics.get('viral_score', 0)
+            }
+
+            status = "✅ PASS" if is_viable else "❌ FAIL"
+            logger.info(f"Social verification for {token_symbol}: {status} (Score: {social_score}/100)")
+
+            return is_viable, details
+
+        except Exception as e:
+            logger.error(f"Error in social verification for {token_data.get('symbol', '')}: {e}")
+            return False, {"error": str(e), "score": 0}
+
     async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
-        """
-        Verify social presence of multiple tokens.
-
-        Args:
-            tokens: List of token dictionaries
-
-        Returns:
-            Dictionary with 'passed' and 'rejected' token lists
-        """
+        """Verify multiple tokens"""
         result = {
             "passed": [],
             "rejected": []
         }
 
-        if not tokens:
-            logger.info("No tokens to verify for social presence")
-            return result
-
-        logger.info(f"Verifying social presence for {len(tokens)} tokens")
-
         for token in tokens:
-            try:
-                token_symbol = token.get("symbol")
-                if not token_symbol:
-                    logger.warning(f"Token missing symbol, skipping: {token}")
-                    continue
+            is_viable, details = await self.verify_token_social(token)
+            token["social"] = details
 
-                # Get social metrics
-                social_data = await self.tweetscout_client.calculate_social_score(token_symbol)
-
-                # Skip if no data
-                if not social_data:
-                    result["rejected"].append(token)
-                    continue
-
-                # Extract metrics
-                metrics = {
-                    'social_score': social_data.get('total_social_score', 0),
-                    'mention_count_24h': social_data.get('mention_count_24h', 0),
-                    'engagement_24h': social_data.get('engagement_24h', 0),
-                    'sentiment_score': social_data.get('sentiment_score', 0),
-                    'momentum_score': social_data.get('momentum_score', 0),
-                    'viral_score': social_data.get('viral_score', 0)
-                }
-
-                # Add metrics to token data
-                token["social"] = metrics
-
-                # Check if passes criteria
-                if (metrics['mention_count_24h'] >= self.min_mentions and
-                    metrics['social_score'] >= self.min_social_score):
-                    logger.info(f"Token {token_symbol} PASSED social checks with score {metrics['social_score']}")
-                    result["passed"].append(token)
-                else:
-                    logger.info(f"Token {token_symbol} FAILED social checks with score {metrics['social_score']}")
-                    result["rejected"].append(token)
-
-            except Exception as e:
-                logger.error(f"Error verifying social presence for token {token.get('symbol', '')}: {str(e)}")
+            if is_viable:
+                result["passed"].append(token)
+            else:
                 result["rejected"].append(token)
 
-        logger.info(f"Social verification complete: {len(result['passed'])} passed, {len(result['rejected'])} rejected")
         return result
 
     async def close(self):
