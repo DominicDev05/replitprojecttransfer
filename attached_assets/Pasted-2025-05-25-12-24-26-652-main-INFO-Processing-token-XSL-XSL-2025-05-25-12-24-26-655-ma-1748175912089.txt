@@ -1,0 +1,33 @@
+2025-05-25 12:24:26,652 - main - INFO - 🎯 Processing token: XSL (XSL)
+2025-05-25 12:24:26,655 - main - INFO - 📝 Added XSL to 24-hour memory
+2025-05-25 12:24:26,655 - main - INFO - 🔒 Running security verification for XSL
+2025-05-25 12:24:26,655 - integrated_security - INFO - Successfully verified EEudKPjNdVKPKRzz2WLacggdMpAc1wBeGeWtiffGXeuQ using AlphaMemeAnalyzer
+2025-05-25 12:24:26,655 - main - INFO - 📊 Risk Assessment: 3.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 12:24:26,655 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 12:24:31,655 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=3.0000000000000004
+2025-05-25 12:24:31,655 - main - INFO - ✅ Token XSL PASSED security verification (Risk: 3.0/10)
+2025-05-25 12:24:31,655 - main - INFO - 🔄 Continuing to social verification for XSL
+2025-05-25 12:24:31,656 - main - INFO - 🐦 Running social verification for XSL
+2025-05-25 12:24:31,656 - main - INFO - 📡 Starting social media lookup for XSL
+🔧 EXPERT TEST: About to await social verification for XSL
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for XSL
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-05-25 12:24:31,657 - social_verification - INFO - 🐦 Analyzing social activity for XSL (XSL)
+2025-05-25 12:24:31,657 - social_verification - INFO - 🔍 TweetScout search strategies for XSL: ['XSL', '$XSL']
+2025-05-25 12:24:31,657 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='XSL'
+2025-05-25 12:24:31,799 - social_verification - WARNING - TweetScout API error 400 for query 'XSL': {'message': 'query is required'}
+2025-05-25 12:24:31,800 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$XSL'
+2025-05-25 12:24:31,926 - social_verification - WARNING - TweetScout API error 400 for query '$XSL': {'message': 'query is required'}
+2025-05-25 12:24:31,926 - social_verification - WARNING - All TweetScout queries failed for XSL
+2025-05-25 12:24:31,926 - social_verification - INFO - ❌ No TweetScout data for XSL - social verification FAILED
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 0.27 seconds
+🔧 EXPERT TEST: await completed for XSL
+🔧 EXPERT TEST: Returned from social verification for XSL
+2025-05-25 12:24:31,926 - main - INFO - 👀 Social verification completed for XSL
+2025-05-25 12:24:31,926 - main - INFO - ❌ Token XSL failed social verification
+2025-05-25 12:24:31,926 - main - INFO - ✅ Processed token: XSL (EEudKPjNdVKPKRzz2WLacggdMpAc1wBeGeWtiffGXeuQ)

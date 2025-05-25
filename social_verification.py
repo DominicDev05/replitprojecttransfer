@@ -180,9 +180,8 @@ class SocialVerifier:
                 try:
                     search_url = f"{self.base_url}/search-tweets"
                     params = {
-                        "q": query,
-                        "count": 50,
-                        "timeframe": "24h"
+                        "query": query,
+                        "order": "popular"
                     }
                     
                     logger.info(f"📡 TweetScout request: {search_url} with query='{query}'")
