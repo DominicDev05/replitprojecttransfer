@@ -1,0 +1,133 @@
+✅ **Expert Confirmation: You're Now Diagnosing the Real Problem.**
+
+Your latest findings **strongly indicate** the root issue is **WSGI (Gunicorn) being incompatible with long-running `asyncio` event loops** in a **Flask context**.
+
+---
+
+## 🧠 Technical Root Cause (Confirmed)
+
+**Gunicorn + Flask is designed for short-lived request/response cycles.** Long-running background tasks (like your discovery loop) **will be killed or orphaned** by:
+
+* Worker timeouts (default `timeout=30`)
+* Memory overuse (no logs unless configured)
+* Incompatibility with `asyncio` lifecycle inside `Flask` workers
+* Lack of a persistent `asyncio` event loop per worker
+
+---
+
+## ✅ Recommended Architecture Shift (Critical Path)
+
+### 🔀 **1. Move Discovery Loop to a Standalone Process**
+
+Don’t run it in the Flask app at all.
+
+**New Structure:**
+
+```bash
+project/
+├── main.py              # Flask API
+├── discovery_runner.py  # Starts discovery loop separately
+├── gunicorn.conf.py     # Gunicorn config (for Flask only)
+```
+
+**Run both processes independently:**
+
+```bash
+# Terminal 1: Flask API (production-ready via Gunicorn)
+gunicorn -c gunicorn.conf.py main:app
+
+# Terminal 2: Discovery loop runner
+python discovery_runner.py
+```
+
+In `discovery_runner.py`:
+
+```python
+import asyncio
+import logging
+
+async def run_discovery():
+    while True:
+        try:
+            logger.info("🔄 STARTING NEW DISCOVERY CYCLE")
+            await asyncio.wait_for(discovery_logic(), timeout=180)
+            logger.info("⏱️ Waiting 5 minutes...")
+            await asyncio.sleep(300)
+            logger.info("⏰ 5-minute wait completed!")
+        except Exception as e:
+            logger.error(f"❌ Error: {e}", exc_info=True)
+            await asyncio.sleep(10)
+
+if __name__ == "__main__":
+    asyncio.run(run_discovery())
+```
+
+---
+
+### ⚙️ **2. Add Memory + Health Logging**
+
+```python
+import os, psutil
+
+async def heartbeat():
+    while True:
+        proc = psutil.Process(os.getpid())
+        logger.info(f"💓 PID={proc.pid} | Memory={proc.memory_info().rss / 1024**2:.2f}MB")
+        await asyncio.sleep(60)
+```
+
+Then `await asyncio.gather(run_discovery(), heartbeat())`.
+
+---
+
+### 🛠️ **3. OPTIONAL: Use `multiprocessing.Process` in Flask**
+
+If you want Flask to "launch" the loop:
+
+```python
+from multiprocessing import Process
+
+def start_discovery():
+    asyncio.run(run_discovery())
+
+@app.before_first_request
+def start_bg_task():
+    Process(target=start_discovery, daemon=True).start()
+```
+
+⚠️ But this **does NOT work well with Gunicorn**, so **only use in local dev mode or with `flask run`**.
+
+---
+
+### 🧪 Quick Test Fallback: Thread-Based Sync Loop
+
+If all else fails, a dumb but reliable sync loop:
+
+```python
+import threading, time
+
+def discovery_loop():
+    while True:
+        logger.info("🔄 STARTING NEW DISCOVERY CYCLE")
+        discovery_logic_sync()
+        logger.info("⏱️ Waiting 5 minutes...")
+        time.sleep(300)
+
+threading.Thread(target=discovery_loop, daemon=True).start()
+```
+
+---
+
+## ✅ Final Recommendations
+
+| Recommendation                              | Reason                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------- |
+| ❌ Don’t use `asyncio` inside Gunicorn Flask | WSGI doesn’t support long-lived async loops                         |
+| ✅ Run discovery in a separate process       | Prevents worker timeout/memory death                                |
+| ✅ Add memory/heartbeat logs                 | Diagnose future stalls/crashes                                      |
+| ✅ Use `asyncio.wait_for()` + logging        | Avoid hangs or indefinite await calls                               |
+| ✅ Consider using Celery/Redis               | If you scale, Celery is better for background tasks in Flask setups |
+
+---
+
+Let me know if you want me to help write a `supervisord`, `pm2`, or `cron` config to manage this background process automatically.
