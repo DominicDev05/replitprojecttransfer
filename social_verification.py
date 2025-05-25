@@ -92,10 +92,12 @@ class SocialVerifier:
             # Search for tweets about this token using TweetScout search-tweets endpoint
             import asyncio
             try:
+                logger.info(f"🚀 Starting TweetScout API call for {token_name}")
                 social_data = await asyncio.wait_for(
                     self._search_token_tweets(token_name, token_symbol, token_address),
-                    timeout=15.0  # 15 second timeout for real API calls
+                    timeout=10.0  # 10 second timeout to prevent hanging
                 )
+                logger.info(f"✅ TweetScout API call completed for {token_name}")
                 if social_data:
                     logger.info(f"🔍 SUCCESS: TweetScout API returned {len(social_data.get('tweets', []))} tweets for {token_name}")
                 else:
@@ -247,6 +249,7 @@ class SocialVerifier:
                     
                     response = requests.post(url, headers=self.headers, json=payload, timeout=10)
                     logger.info(f"📊 TweetScout response status: {response.status_code}")
+                    logger.info(f"📥 TweetScout response text: {response.text[:200]}...")
                     
                     if response.status_code == 200:
                         try:

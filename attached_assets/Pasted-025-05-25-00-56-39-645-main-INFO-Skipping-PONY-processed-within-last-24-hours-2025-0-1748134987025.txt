@@ -1,0 +1,28 @@
+025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping PONY🦄🌈 - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Modl AI - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping DOGE - Tonken Doge - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Pups 🌎☮️ - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Slippi Seal - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping The PEPE Dog  - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Ghost Ai - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Phantom Guy - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping XRP - Tonken Xrp - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Zebec Networkㅤ - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping FckGriffin - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping The Suprised Dog - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Crooky Meme - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping Zebec Networkㅤ - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping SendyHQ - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - ⏭️ Skipping FASHAI - processed within last 24 hours
+2025-05-25 00:56:39,645 - main - INFO - 🎯 Processing token: WIZARDS OF DOGE (WOD)
+2025-05-25 00:56:39,646 - main - INFO - 📝 Added WIZARDS OF DOGE to 24-hour memory
+2025-05-25 00:56:39,646 - main - INFO - 🔒 Running security verification for WIZARDS OF DOGE
+2025-05-25 00:56:39,646 - integrated_security - INFO - Successfully verified 92yrFzsXFNSzsH76hgqN422cftdGB8F2pyfTqqjNBQ14 using AlphaMemeAnalyzer
+2025-05-25 00:56:39,646 - main - INFO - 📊 Risk Assessment: 3.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 00:56:39,646 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+[2025-05-25 00:56:39 +0000] [5322] [INFO] Handling signal: winch
+2025-05-25 00:56:44,646 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=3.0000000000000004
+2025-05-25 00:56:44,646 - main - INFO - ✅ Token WIZARDS OF DOGE PASSED security verification (Risk: 3.0/10)
+2025-05-25 00:56:44,646 - main - INFO - 🔄 Continuing to social verification for WIZARDS OF DOGE
+2025-05-25 00:56:44,646 - main - INFO - 🐦 Running social verification for WIZARDS OF DOGE
+2025-05-25 00:56:44,646 - main - INFO - 📡 Starting social media lookup for WIZARDS OF DOGE
