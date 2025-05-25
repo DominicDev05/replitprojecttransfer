@@ -72,18 +72,12 @@ class SocialVerifier:
             logger.error(f"❌ TweetScout API connection test failed: {e}")
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
-        """
-        Verify token social activity using TweetScout API for real Twitter data.
-        
-        Args:
-            token_data: Token information including name, symbol, address
-            
-        Returns:
-            Tuple of (is_socially_viable, social_details)
-        """
-        try:
-            print("🚨 ENTERED verify_social_activity method")
-            token_name = token_data.get("name", "")
+        """Expert's simplified test - strip everything to isolate the issue"""
+        print("🚨 ENTERED verify_token_social - EXPERT TEST")
+        print(f"✅ TEST START for {token_data.get('name', 'Unknown')}")
+        await asyncio.sleep(1)
+        print(f"✅ TEST END for {token_data.get('name', 'Unknown')}")
+        return True, {"social_score": 75, "api_source": "Expert_Test"}
             print(f"🚨 Got token_name: {token_name}")
             token_symbol = token_data.get("symbol", "")
             print(f"🚨 Got token_symbol: {token_symbol}")

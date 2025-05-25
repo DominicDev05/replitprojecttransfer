@@ -1,0 +1,85 @@
+🚨 CRITICAL FIX REQUIRED: verify_token_social() Coroutine Starts but NEVER Executes
+We’ve fully isolated the bug:
+The coroutine verify_token_social() is awaited correctly — but its first line never runs. That means:
+
+✅ await works
+❌ Method body never starts executing
+💡 Diagnostic Conclusion: Something is blocking execution before or at the moment the coroutine starts.
+🔍 What You MUST Check and Fix
+1. Check for Misbehaving Decorators or Inheritance
+If verify_token_social() has any decorators like @some_async_wrapper or @timeout — comment them out and test again.
+
+Also check if the SocialVerifier class does anything unusual in its constructor (__init__) or uses metaclass magic that may block coroutine methods from running.
+
+➡️ Action: Temporarily strip the method to:
+
+python
+Kopieren
+Bearbeiten
+class SocialVerifier:
+    async def verify_token_social(self, token_data):
+        print("🚨 ENTERED verify_token_social")
+And see if that line prints.
+
+2. Try Running the Coroutine Outside the Class
+Move the method temporarily outside the class, and run it with:
+
+python
+Kopieren
+Bearbeiten
+async def verify_token_social(token_data):
+    print("🚨 ENTERED verify_token_social")
+
+# then call
+await verify_token_social({'name': 'Test'})
+➡️ If this works: the problem is in the class or how it's instantiated.
+
+3. Validate Instantiation of SocialVerifier
+Make sure social_verifier = SocialVerifier() is being executed properly and not inside a dead coroutine or invalid scope. Add a print in __init__ like:
+
+python
+Kopieren
+Bearbeiten
+class SocialVerifier:
+    def __init__(self):
+        print("✅ SocialVerifier INIT complete")
+➡️ If this doesn’t show: the class is never being properly constructed — or fails silently.
+
+4. Check if verify_token_social() is Shadowed
+Make sure you don’t have:
+
+A duplicate method with the same name in another imported file
+
+Another verify_token_social = something_else statement overwriting the method
+
+Run:
+
+bash
+Kopieren
+Bearbeiten
+grep -Rn "verify_token_social" .
+➡️ This will show you if you’re overwriting or redefining it somewhere else.
+
+5. Temporarily Replace It With a Simple Coroutine
+Replace verify_token_social() with this to isolate the problem:
+
+python
+Kopieren
+Bearbeiten
+class SocialVerifier:
+    async def verify_token_social(self, token_data):
+        print("✅ TEST START")
+        await asyncio.sleep(1)
+        print("✅ TEST END")
+➡️ If you still don’t see logs, the problem is not in the method but in the environment calling it.
+
+🧠 Summary for Fix
+✅ The coroutine is being awaited
+
+❌ The coroutine body never starts
+
+🧪 So you must isolate what's preventing execution: decorators, bad class design, overwritten functions, or dead instantiations
+
+Once you get the first print to show, everything else will work.
+
+Let me know once you’ve done this and paste your updated verify_token_social() code here.
