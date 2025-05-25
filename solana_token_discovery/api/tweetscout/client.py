@@ -44,7 +44,7 @@ class TweetScoutAPIClient(BaseAPIClient):
 
         # TweetScout uses X-API-KEY header for authentication
         if self.api_key:
-            headers['X-API-KEY'] = self.api_key
+            headers['ApiKey'] = self.api_key
             # Remove the default Bearer auth if added by the parent class
             headers.pop('Authorization', None)
 
@@ -256,17 +256,23 @@ class TweetScoutAPIClient(BaseAPIClient):
             "count": 100
         }
         headers = {
-            'X-API-KEY': self.api_key,
+            'ApiKey': self.api_key,
             'Content-Type': 'application/json',
             'Accept': 'application/json'
         }
 
         async with self.session.post(url, headers=headers, json=payload, timeout=30) as response:
+            response_text = await response.text()
+            self.logger.debug(f"TweetScout API response status: {response.status}")
+            self.logger.debug(f"TweetScout API response headers: {response.headers}")
+            self.logger.debug(f"TweetScout API response body: {response_text}")
+            
             if response.status == 200:
                 data = await response.json()
                 tweets = data.get('tweets', [])
 
                 if not tweets:
+                    self.logger.warning(f"No tweets found for token {token_symbol}")
                     return None
 
                 engagement = sum(t.get('engagement', 0) for t in tweets)
