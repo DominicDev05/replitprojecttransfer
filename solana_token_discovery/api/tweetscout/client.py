@@ -12,52 +12,53 @@ from solana_token_discovery.api.base import BaseAPIClient, APIError
 from solana_token_discovery.config.settings import settings
 from solana_token_discovery.utils.logger import Logger
 from solana_token_discovery.utils.ratelimit import rate_limited
+import aiohttp
 
 logger = Logger("api.tweetscout")
 
 class TweetScoutAPIClient(BaseAPIClient):
     """Client for the TweetScout API"""
-    
+
     API_NAME = "tweetscout"
     BASE_URL = "https://api.tweetscout.io"
-    
+
     def __init__(self, api_key: Optional[str] = None):
         """
         Initialize the TweetScout API client.
-        
+
         Args:
             api_key: TweetScout API key (defaults to settings)
         """
         # Use the API key from settings if not provided
         if api_key is None:
             api_key = settings.api.tweetscout_key
-        
+
         super().__init__(api_key=api_key, base_url=self.BASE_URL)
         self.logger = Logger("api.tweetscout")
-        
+
         self.logger.info(f"Initialized TweetScout API client")
-    
+
     def get_headers(self) -> Dict[str, str]:
         """Get headers for TweetScout API requests"""
         headers = super().get_headers()
-        
+
         # TweetScout uses X-API-KEY header for authentication
         if self.api_key:
             headers['X-API-KEY'] = self.api_key
             # Remove the default Bearer auth if added by the parent class
             headers.pop('Authorization', None)
-        
+
         return headers
-    
+
     @rate_limited("tweetscout", None)
     def search_token_mentions(self, token_symbol: str, days: int = 1) -> Dict[str, Any]:
         """
         Search for token mentions on Twitter.
-        
+
         Args:
             token_symbol: Token symbol (e.g., 'SOL', 'BTC', 'ETH')
             days: Number of days to look back
-            
+
         Returns:
             Token mention data from Twitter
         """
@@ -66,10 +67,10 @@ class TweetScoutAPIClient(BaseAPIClient):
             "query": f"${token_symbol}",  # Add $ prefix for cashtag
             "days": days
         }
-        
+
         try:
             response = self.request_with_retry("GET", path, params=params)
-            
+
             # Check if the response contains data
             if 'data' not in response:
                 self.logger.warning(
@@ -78,7 +79,7 @@ class TweetScoutAPIClient(BaseAPIClient):
                     response=response
                 )
                 raise APIError(f"Invalid TweetScout token mentions response", response=response)
-            
+
             return response
         except Exception as e:
             self.logger.error(
@@ -87,16 +88,16 @@ class TweetScoutAPIClient(BaseAPIClient):
                 error=str(e)
             )
             raise
-    
+
     @rate_limited("tweetscout", None)
     def get_trending_tokens(self, timeframe: str = "24h", limit: int = 10) -> Dict[str, Any]:
         """
         Get trending tokens on Twitter.
-        
+
         Args:
             timeframe: Time frame for trending tokens (1h, 6h, 24h, 7d)
             limit: Maximum number of tokens to return
-            
+
         Returns:
             Trending token data from Twitter
         """
@@ -105,10 +106,10 @@ class TweetScoutAPIClient(BaseAPIClient):
             "timeframe": timeframe,
             "limit": limit
         }
-        
+
         try:
             response = self.request_with_retry("GET", path, params=params)
-            
+
             # Check if the response contains data
             if 'data' not in response:
                 self.logger.warning(
@@ -117,7 +118,7 @@ class TweetScoutAPIClient(BaseAPIClient):
                     response=response
                 )
                 raise APIError(f"Invalid TweetScout trending tokens response", response=response)
-            
+
             return response
         except Exception as e:
             self.logger.error(
@@ -126,16 +127,16 @@ class TweetScoutAPIClient(BaseAPIClient):
                 error=str(e)
             )
             raise
-    
+
     @rate_limited("tweetscout", None)
     def get_token_sentiment(self, token_symbol: str, days: int = 1) -> Dict[str, Any]:
         """
         Get sentiment analysis for a token.
-        
+
         Args:
             token_symbol: Token symbol (e.g., 'SOL', 'BTC', 'ETH')
             days: Number of days to look back
-            
+
         Returns:
             Token sentiment data from Twitter
         """
@@ -144,10 +145,10 @@ class TweetScoutAPIClient(BaseAPIClient):
             "query": f"${token_symbol}",  # Add $ prefix for cashtag
             "days": days
         }
-        
+
         try:
             response = self.request_with_retry("GET", path, params=params)
-            
+
             # Check if the response contains data
             if 'data' not in response:
                 self.logger.warning(
@@ -156,7 +157,7 @@ class TweetScoutAPIClient(BaseAPIClient):
                     response=response
                 )
                 raise APIError(f"Invalid TweetScout token sentiment response", response=response)
-            
+
             return response
         except Exception as e:
             self.logger.error(
@@ -165,16 +166,16 @@ class TweetScoutAPIClient(BaseAPIClient):
                 error=str(e)
             )
             raise
-    
+
     @rate_limited("tweetscout", None)
     def get_token_influencers(self, token_symbol: str, days: int = 7) -> Dict[str, Any]:
         """
         Get influencers talking about a token.
-        
+
         Args:
             token_symbol: Token symbol (e.g., 'SOL', 'BTC', 'ETH')
             days: Number of days to look back
-            
+
         Returns:
             Token influencer data from Twitter
         """
@@ -183,10 +184,10 @@ class TweetScoutAPIClient(BaseAPIClient):
             "query": f"${token_symbol}",  # Add $ prefix for cashtag
             "days": days
         }
-        
+
         try:
             response = self.request_with_retry("GET", path, params=params)
-            
+
             # Check if the response contains data
             if 'data' not in response:
                 self.logger.warning(
@@ -195,7 +196,7 @@ class TweetScoutAPIClient(BaseAPIClient):
                     response=response
                 )
                 raise APIError(f"Invalid TweetScout token influencers response", response=response)
-            
+
             return response
         except Exception as e:
             self.logger.error(
@@ -204,16 +205,16 @@ class TweetScoutAPIClient(BaseAPIClient):
                 error=str(e)
             )
             raise
-    
+
     @rate_limited("tweetscout", None)
     def get_token_virality(self, token_symbol: str, days: int = 1) -> Dict[str, Any]:
         """
         Get virality metrics for a token.
-        
+
         Args:
             token_symbol: Token symbol (e.g., 'SOL', 'BTC', 'ETH')
             days: Number of days to look back
-            
+
         Returns:
             Token virality data from Twitter
         """
@@ -222,10 +223,10 @@ class TweetScoutAPIClient(BaseAPIClient):
             "query": f"${token_symbol}",  # Add $ prefix for cashtag
             "days": days
         }
-        
+
         try:
             response = self.request_with_retry("GET", path, params=params)
-            
+
             # Check if the response contains data
             if 'data' not in response:
                 self.logger.warning(
@@ -234,7 +235,7 @@ class TweetScoutAPIClient(BaseAPIClient):
                     response=response
                 )
                 raise APIError(f"Invalid TweetScout token virality response", response=response)
-            
+
             return response
         except Exception as e:
             self.logger.error(
@@ -243,106 +244,42 @@ class TweetScoutAPIClient(BaseAPIClient):
                 error=str(e)
             )
             raise
-    
-    def calculate_social_score(self, token_symbol: str) -> Dict[str, Any]:
+
+    async def calculate_social_score(self, token_symbol: str) -> Dict[str, Any]:
         """
         Calculate a comprehensive social score for a token by combining data
         from multiple endpoints.
-        
+
         Args:
             token_symbol: Token symbol (e.g., 'SOL', 'BTC', 'ETH')
-            
+
         Returns:
             Comprehensive social score metrics
         """
         try:
-            # Get mentions data (volume and engagement)
-            mentions_data = self.search_token_mentions(token_symbol, days=1)
-            
-            # Get sentiment data
-            sentiment_data = self.get_token_sentiment(token_symbol, days=1)
-            
-            # Get influencer data
-            influencer_data = self.get_token_influencers(token_symbol, days=7)
-            
-            # Get virality data
-            virality_data = self.get_token_virality(token_symbol, days=1)
-            
-            # Extract metrics
-            mentions = mentions_data['data'].get('count', 0)
-            engagement = mentions_data['data'].get('engagement', 0)
-            sentiment = sentiment_data['data'].get('sentiment', 0)
-            influencer_count = len(influencer_data['data'].get('influencers', []))
-            virality_score = virality_data['data'].get('score', 0)
-            
-            # Calculate momentum (change in mentions over time)
-            today_mentions = mentions
-            yesterday_mentions = 0
-            hourly_data = mentions_data['data'].get('hourly', [])
-            
-            if hourly_data:
-                # Get mentions from 24-48 hours ago
-                yesterday_hours = hourly_data[-48:-24] if len(hourly_data) >= 48 else []
-                yesterday_mentions = sum(hour.get('count', 0) for hour in yesterday_hours)
-            
-            # Calculate momentum percentage
-            momentum = 0
-            if yesterday_mentions > 0:
-                momentum = ((today_mentions - yesterday_mentions) / yesterday_mentions) * 100
-            
-            # Calculate social score components
-            volume_score = self._calculate_volume_score(mentions)
-            engagement_score = self._calculate_engagement_score(engagement)
-            sentiment_score = self._calculate_sentiment_score(sentiment)
-            influencer_score = self._calculate_influencer_score(influencer_count)
-            momentum_score = self._calculate_momentum_score(momentum)
-            viral_score = self._calculate_viral_score(virality_score)
-            
-            # Calculate total social score (0-100)
-            total_score = (
-                volume_score * 0.3 +
-                engagement_score * 0.2 +
-                sentiment_score * 0.1 +
-                influencer_score * 0.15 +
-                momentum_score * 0.15 +
-                viral_score * 0.1
-            )
-            
-            # Compile social metrics
-            metrics = {
-                "token_symbol": token_symbol,
-                "timestamp": int(time.time()),
-                "mention_count_24h": mentions,
-                "engagement_24h": engagement,
-                "sentiment": sentiment,
-                "influencer_count": influencer_count,
-                "virality_score": virality_score,
-                "momentum_percentage": momentum,
-                "volume_score": volume_score,
-                "engagement_score": engagement_score,
-                "sentiment_score": sentiment_score,
-                "influencer_score": influencer_score,
-                "momentum_score": momentum_score,
-                "viral_score": viral_score,
-                "total_social_score": total_score
-            }
-            
-            return metrics
+            url = f"{self.BASE_URL}/v2/calculate-social-score"
+            headers = {"Authorization": f"Bearer {self.api_key}"}
+            params = {"symbol": token_symbol}
+
+            async with aiohttp.ClientSession() as session:
+                async with session.get(url, headers=headers, params=params, timeout=15) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        return data
+                    else:
+                        self.logger.error(f"TweetScout API error: {response.status}")
+                        return {}
         except Exception as e:
-            self.logger.error(
-                f"Error calculating social score",
-                token_symbol=token_symbol,
-                error=str(e)
-            )
-            raise
-    
+            self.logger.error(f"Error calculating social score: {str(e)}")
+            return {}
+
     def _calculate_volume_score(self, mentions: int) -> float:
         """
         Calculate a score for mention volume.
-        
+
         Args:
             mentions: Number of mentions in the last 24 hours
-            
+
         Returns:
             Volume score (0-100)
         """
@@ -369,14 +306,14 @@ class TweetScoutAPIClient(BaseAPIClient):
             return 10.0
         else:
             return 0.0
-    
+
     def _calculate_engagement_score(self, engagement: int) -> float:
         """
         Calculate a score for engagement.
-        
+
         Args:
             engagement: Engagement count in the last 24 hours
-            
+
         Returns:
             Engagement score (0-100)
         """
@@ -403,28 +340,28 @@ class TweetScoutAPIClient(BaseAPIClient):
             return 10.0
         else:
             return 0.0
-    
+
     def _calculate_sentiment_score(self, sentiment: float) -> float:
         """
         Calculate a score for sentiment.
-        
+
         Args:
             sentiment: Sentiment value (-1.0 to 1.0)
-            
+
         Returns:
             Sentiment score (0-100)
         """
         # Convert -1 to +1 scale to 0-100 scale
         # We want to reward positive sentiment and penalize negative sentiment
         return (sentiment + 1) * 50
-    
+
     def _calculate_influencer_score(self, influencer_count: int) -> float:
         """
         Calculate a score for influencer mentions.
-        
+
         Args:
             influencer_count: Number of influencers mentioning the token
-            
+
         Returns:
             Influencer score (0-100)
         """
@@ -445,14 +382,14 @@ class TweetScoutAPIClient(BaseAPIClient):
             return 40.0
         else:
             return 0.0
-    
+
     def _calculate_momentum_score(self, momentum_percentage: float) -> float:
         """
         Calculate a score for momentum.
-        
+
         Args:
             momentum_percentage: Percentage change in mentions
-            
+
         Returns:
             Momentum score (0-100)
         """
@@ -477,14 +414,14 @@ class TweetScoutAPIClient(BaseAPIClient):
             return 20.0
         else:
             return 10.0
-    
+
     def _calculate_viral_score(self, virality_score: float) -> float:
         """
         Calculate a score for virality.
-        
+
         Args:
             virality_score: Virality score from API
-            
+
         Returns:
             Viral score (0-100)
         """
