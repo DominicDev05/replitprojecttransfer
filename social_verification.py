@@ -217,6 +217,8 @@ class SocialVerifier:
         Returns:
             Tweet search results or None
         """
+        logger.info(f"🎯 SYNC METHOD CALLED for token: {name}")
+        logger.info(f"🎯 Method parameters: name={name}, symbol={symbol}")
         try:
             import requests
             
