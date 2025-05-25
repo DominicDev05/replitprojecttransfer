@@ -70,18 +70,28 @@ class SocialVerifier:
             social_metrics = await self._get_social_metrics(token_symbol)
             
             if not social_metrics:
-                # If no social data, use fallback scoring based on security
-                logger.info(f"No TweetScout data for {token_name}, using fallback scoring")
-                return self._fallback_social_scoring(token_data)
+                # If no social data, token fails social verification
+                logger.info(f"❌ No TweetScout data for {token_name} - social verification FAILED")
+                return False, {
+                    "social_score": 0,
+                    "mention_count_24h": 0,
+                    "engagement_24h": 0,
+                    "sentiment_score": 0,
+                    "momentum_score": 0,
+                    "viral_score": 0,
+                    "unique_users": 0,
+                    "api_source": "TweetScout",
+                    "social_verification_status": "failed_no_data"
+                }
             
             # Calculate social score
             social_score = social_metrics.get('total_social_score', 0)
             mention_count = social_metrics.get('mention_count_24h', 0)
             unique_users = social_metrics.get('unique_users', 0)
             
-            # Determine if token passes social verification
+            # Determine if token passes social verification (65 points minimum)
             is_viable = (
-                social_score >= 50 and
+                social_score >= 65 and
                 mention_count >= self.criteria["min_tweet_count"] and
                 unique_users >= self.criteria["min_unique_users"]
             )
@@ -104,8 +114,18 @@ class SocialVerifier:
             
         except Exception as e:
             logger.error(f"Error in social verification for {token_data.get('name', 'Unknown')}: {e}")
-            # Use fallback on error
-            return self._fallback_social_scoring(token_data)
+            # Return failure on error - no fallback
+            return False, {
+                "social_score": 0,
+                "mention_count_24h": 0,
+                "engagement_24h": 0,
+                "sentiment_score": 0,
+                "momentum_score": 0,
+                "viral_score": 0,
+                "unique_users": 0,
+                "api_source": "Error",
+                "social_verification_status": "failed_error"
+            }
     
     async def _get_social_metrics(self, token_symbol: str) -> Optional[Dict[str, Any]]:
         """Get social metrics from TweetScout API"""
