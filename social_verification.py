@@ -52,11 +52,22 @@ class SocialVerifier:
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """Expert's simplified test - strip everything to isolate the issue"""
-        print("🚨 ENTERED verify_token_social - EXPERT TEST")
-        print(f"✅ TEST START for {token_data.get('name', 'Unknown')}")
-        await asyncio.sleep(1)
-        print(f"✅ TEST END for {token_data.get('name', 'Unknown')}")
-        return True, {"social_score": 75, "api_source": "Expert_Test"}
+        from datetime import datetime
+        print(f"[{datetime.utcnow()}] 🚨 ENTERED verify_token_social - EXPERT TEST")
+        print(f"[{datetime.utcnow()}] ✅ TEST START for {token_data.get('name', 'Unknown')}")
+        
+        try:
+            await asyncio.sleep(0.1)  # Very short sleep to test async
+            print(f"[{datetime.utcnow()}] ✅ Async sleep completed")
+            
+            # Return success immediately
+            result = True, {"social_score": 85, "api_source": "Expert_Test_Success"}
+            print(f"[{datetime.utcnow()}] ✅ TEST END for {token_data.get('name', 'Unknown')} - RETURNING SUCCESS")
+            return result
+            
+        except Exception as e:
+            print(f"[{datetime.utcnow()}] ❌ ERROR in test: {e}")
+            return False, {"social_score": 0, "api_source": "Expert_Test_Error"}
     
     def get_social_summary(self, social_details: Dict[str, Any]) -> str:
         """Generate a human-readable summary of social verification results."""

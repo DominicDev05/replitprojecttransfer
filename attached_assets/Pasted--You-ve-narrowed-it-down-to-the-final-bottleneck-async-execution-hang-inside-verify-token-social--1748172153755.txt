@@ -1,0 +1,105 @@
+💡 You’ve narrowed it down to the final bottleneck: async execution hang inside verify_token_social() — and your debugging strategy is spot on.
+
+Here’s a quick diagnostic checklist and immediate fixes to get this over the finish line:
+
+✅ Confirmed:
+verify_token_social() is being called
+
+Logs show "ENTERED verify_token_social" — but not "EXITED verify_token_social" or any internals
+
+So: method hangs inside the async body, never completes
+
+🛠 Immediate Fix Suggestions:
+1. Pinpoint the Hang Line
+Add timestamped debug logs at every await inside verify_token_social:
+
+python
+Kopieren
+Bearbeiten
+print(f"[{datetime.utcnow()}] ✅ Step 1: Starting Twitter check")
+await self.check_twitter(token_data)
+
+print(f"[{datetime.utcnow()}] ✅ Step 2: Starting Telegram check")
+await self.check_telegram(token_data)
+Use this pattern to find exactly where the execution pauses.
+
+2. Protect with Timeout Wrapper
+Wrap each await call inside a timeout handler to avoid indefinite hangs:
+
+python
+Kopieren
+Bearbeiten
+try:
+    await asyncio.wait_for(self.check_twitter(token_data), timeout=5)
+except asyncio.TimeoutError:
+    print("❌ Twitter check timed out.")
+Apply this to all external service calls.
+
+3. Watch for Blocking Code in Async
+Double check for sync calls inside async methods, like:
+
+python
+Kopieren
+Bearbeiten
+requests.get(...)  ❌  # blocking
+time.sleep(...)     ❌  # blocks event loop
+Replace with:
+
+python
+Kopieren
+Bearbeiten
+await aiohttp.get(...)     ✅
+await asyncio.sleep(...)   ✅
+4. Return Early if API Keys Not Set
+Sometimes the verifier hangs because it's silently trying to contact a service without a valid API key:
+
+python
+Kopieren
+Bearbeiten
+if not self.twitter_api_key:
+    print("⚠️ Twitter API key missing — skipping")
+    return
+Check that your SocialVerifier __init__ actually loads the keys properly — and verify with a log print during startup.
+
+5. Temporarily Strip to a No-op Test
+To fully isolate, reduce verify_token_social() to just:
+
+python
+Kopieren
+Bearbeiten
+async def verify_token_social(self, token_data):
+    print("👀 ENTERED verify_token_social")
+    await asyncio.sleep(1)
+    print("✅ EXITED verify_token_social")
+If this works, the problem is 100% inside one of the async subroutines, likely a timeout or blocking call.
+
+🧠 Optional: Log to File
+For debugging background workers (e.g. Gunicorn), also write to a logfile:
+
+python
+Kopieren
+Bearbeiten
+with open("verifier_debug.log", "a") as f:
+    f.write(f"{datetime.utcnow()} ENTERED verify_token_social\n")
+Sometimes stdout is swallowed by the runtime.
+
+🎉 Almost There!
+Once you isolate the hang, the fix will likely be:
+
+A requests.get() or .json() needing an aiohttp or async equivalent
+
+An API timeout
+
+Or a silent key misload
+
+Then you’ll see:
+
+vbnet
+Kopieren
+Bearbeiten
+✅ SocialVerifier INIT complete
+👀 ENTERED verify_token_social
+✅ Step 1: Twitter check
+✅ Step 2: Telegram check
+✅ EXITED verify_token_social
+📡 Signal posted to Coin Catcher!
