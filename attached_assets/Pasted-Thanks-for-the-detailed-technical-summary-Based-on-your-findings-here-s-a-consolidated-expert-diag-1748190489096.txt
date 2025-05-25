@@ -1,0 +1,105 @@
+Thanks for the detailed technical summary. Based on your findings, here's a consolidated expert diagnosis and a reliable action plan to resolve the issue.
+
+🔍 Diagnosis Summary
+The while True loop structure is syntactically correct, but:
+
+Async blocking or never-resolving coroutines in the discovery_logic() function (or equivalent block) likely hang the event loop.
+
+No actual crash happens, so it logs the "⏱️ Waiting..." message, then idles permanently.
+
+Since there’s a broad except clause, critical exceptions or deadlocks are being silently retried or ignored, masking the real cause.
+
+✅ Confirmed Working Path
+✅ Discovery logic runs once.
+
+✅ Sleep of 5 minutes is initiated.
+
+❌ Loop never continues.
+
+❌ No visible exceptions.
+
+This is symptomatic of:
+
+A blocking or long-running await (never returning).
+
+An unawaited coroutine that is initiated but never runs due to event loop mismanagement.
+
+✅ Recommended Fix Plan (Robust & Observable)
+🔧 Fix 1: Add Better Logging at Each Step
+Replace your loop like this:
+
+python
+Kopieren
+Bearbeiten
+while True:
+    try:
+        logger.info("🔄 STARTING NEW DISCOVERY CYCLE")
+
+        # Add timeout to prevent infinite blocking
+        try:
+            await asyncio.wait_for(run_discovery(), timeout=180)  # Replace with actual function
+        except asyncio.TimeoutError:
+            logger.error("⚠️ Discovery logic timed out! Skipping to next cycle...")
+
+        logger.info("⏱️ Waiting 5 minutes before next discovery...")
+        await asyncio.sleep(300)
+        logger.info("⏰ 5-minute wait completed, continuing loop...")
+
+    except Exception as e:
+        logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
+        logger.error(traceback.format_exc())
+        await asyncio.sleep(10)
+🔧 Fix 2: Isolate and Test run_discovery() for Infinite Awaits
+Check whether any await inside your logic is waiting on a non-resolving coroutine, e.g.:
+
+await some_http_call_that_never_returns()
+
+Deadlocks from awaiting within asyncio.gather() or asyncio.run() in async context
+
+Calls that depend on never-firing events or streams
+
+To debug, wrap suspicious awaits in:
+
+python
+Kopieren
+Bearbeiten
+try:
+    result = await asyncio.wait_for(some_async_call(), timeout=10)
+except asyncio.TimeoutError:
+    logger.warning("⚠️ some_async_call() timed out")
+🔧 Fix 3: Add Failsafe Watchdog Coroutine (Optional)
+If you're not sure where the system stalls, run a watchdog:
+
+python
+Kopieren
+Bearbeiten
+async def watchdog():
+    while True:
+        logger.info(f"⏱️ Loop heartbeat at {datetime.utcnow().isoformat()}Z")
+        await asyncio.sleep(60)
+
+async def main():
+    await asyncio.gather(
+        discovery_loop(),
+        watchdog()
+    )
+🧪 Fix 4: Test with Shorter Sleep During Debugging
+Temporarily reduce the 5-minute sleep to 5 seconds while testing to confirm the loop cycles.
+
+🧼 Fix 5: Don’t Swallow All Exceptions
+Refine except Exception as e: to log the context, or narrow it down by adding finally: logging.
+
+✅ Final Checklist
+ Add step-by-step logs inside run_discovery()
+
+ Wrap all major awaits in asyncio.wait_for(...)
+
+ Ensure nothing is accidentally awaited twice or forgotten
+
+ Confirm asyncio.run() is NOT called inside any coroutine
+
+ Test with faster loop (e.g., sleep 5s)
+
+ Add a watchdog heartbeat for visibility
+
+Let me know if you want help inspecting the run_discovery() code directly — I can point out common async pitfalls.

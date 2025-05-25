@@ -246,6 +246,7 @@ async def discover_tokens():
     
     while True:
         try:
+            logger.info("🔄 STARTING NEW DISCOVERY CYCLE")
             logger.info("🔍 Running Solana Tracker filtered discovery...")
             
             # Update timestamp
@@ -494,10 +495,12 @@ async def discover_tokens():
             # Wait 5 minutes before next discovery cycle
             logger.info("⏱️ Waiting 5 minutes before next discovery...")
             await asyncio.sleep(300)  # 5 minutes = 300 seconds
+            logger.info("⏰ 5-minute wait completed, continuing loop...")
         
         except Exception as e:
-            logger.error(f"⚠️ Error in Solana Tracker discovery: {e}")
-            logger.info("Continuing with next discovery cycle...")
+            import traceback
+            logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
+            logger.error(f"Full traceback: {traceback.format_exc()}")
             await asyncio.sleep(10)  # Shorter wait, continue processing
 
 async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
