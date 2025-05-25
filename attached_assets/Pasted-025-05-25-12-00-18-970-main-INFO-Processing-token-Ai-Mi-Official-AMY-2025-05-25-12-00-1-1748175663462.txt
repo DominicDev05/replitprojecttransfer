@@ -1,0 +1,28 @@
+025-05-25 12:00:18,970 - main - INFO - 🎯 Processing token: Ai-Mi Official (AMY)
+2025-05-25 12:00:18,973 - main - INFO - 📝 Added Ai-Mi Official to 24-hour memory
+2025-05-25 12:00:18,974 - main - INFO - 🔒 Running security verification for Ai-Mi Official
+2025-05-25 12:00:18,982 - integrated_security - INFO - Successfully verified 4Y8Z3NWnCfNWFA4sc6uMXWXpdnwEK6yekPKK1XurpWWs using AlphaMemeAnalyzer
+2025-05-25 12:00:18,982 - main - INFO - 📊 Risk Assessment: 3.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 12:00:18,982 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 12:00:23,982 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=3.0000000000000004
+2025-05-25 12:00:23,982 - main - INFO - ✅ Token Ai-Mi Official PASSED security verification (Risk: 3.0/10)
+2025-05-25 12:00:23,982 - main - INFO - 🔄 Continuing to social verification for Ai-Mi Official
+2025-05-25 12:00:23,982 - main - INFO - 🐦 Running social verification for Ai-Mi Official
+2025-05-25 12:00:23,982 - main - INFO - 📡 Starting social media lookup for Ai-Mi Official
+🔧 EXPERT TEST: About to await social verification for Ai-Mi Official
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_calculate_sentiment', '_fallback_social_scoring', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for Ai-Mi Official
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-05-25 12:00:23,983 - social_verification - INFO - 🐦 Analyzing social activity for Ai-Mi Official (AMY)
+2025-05-25 12:00:24,123 - social_verification - WARNING - TweetScout API error 400 for AMY
+2025-05-25 12:00:24,124 - social_verification - INFO - ❌ No TweetScout data for Ai-Mi Official - social verification FAILED
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 0.14 seconds
+🔧 EXPERT TEST: await completed for Ai-Mi Official
+🔧 EXPERT TEST: Returned from social verification for Ai-Mi Official
+2025-05-25 12:00:24,124 - main - INFO - 👀 Social verification completed for Ai-Mi Official
+2025-05-25 12:00:24,124 - main - INFO - ❌ Token Ai-Mi Official failed social verification
+2025-05-25 12:00:24,124 - main - INFO - ✅ Processed token: Ai-Mi Official (4Y8Z3NWnCfNWFA4sc6uMXWXpdnwEK6yekPKK1XurpWWs)
