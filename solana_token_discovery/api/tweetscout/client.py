@@ -50,9 +50,16 @@ class TweetScoutAPIClient:
             "count": count
         }
 
+        headers = self.get_headers()
+        self.logger.debug(f"Making request to {url} with headers: {headers}")
+        self.logger.debug(f"Request payload: {payload}")
+
         try:
-            async with self.session.post(url, headers=self.get_headers(), json=payload, timeout=30) as response:
+            async with self.session.post(url, headers=headers, json=payload, timeout=30) as response:
                 response_text = await response.text()
+                self.logger.debug(f"Response status: {response.status}")
+                self.logger.debug(f"Response headers: {response.headers}")
+                self.logger.debug(f"Response body: {response_text[:200]}")
                 self.logger.debug(f"TweetScout API response status: {response.status}")
                 self.logger.debug(f"TweetScout API response headers: {response.headers}")
                 self.logger.debug(f"TweetScout API response body: {response_text}")
