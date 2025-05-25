@@ -210,7 +210,12 @@ class SocialVerifier:
                         "count": 30
                     }
                     
-                    response = requests.post(url, headers=self.headers, json=payload, timeout=15)
+                    logger.info(f"🔍 Searching TweetScout for: {query}")
+                    logger.info(f"🔗 TweetScout URL: {url}")
+                    logger.info(f"📦 Payload: {payload}")
+                    
+                    response = requests.post(url, headers=self.headers, json=payload, timeout=10)
+                    logger.info(f"📊 TweetScout response status: {response.status_code}")
                     
                     if response.status_code == 200:
                         data = response.json()
