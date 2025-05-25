@@ -244,44 +244,22 @@ class TweetScoutAPIClient(BaseAPIClient):
             )
             raise
 
-    async def calculate_social_score(self, token_symbol: str):
-        """Calculate social score for token"""
+    async def calculate_social_score(self, token_symbol: str) -> Dict[str, Any]:
+        """Calculate social metrics score for a token"""
         try:
-            if not self.session:
-                self.session = aiohttp.ClientSession()
+            logger.info(f"Making TweetScout API call for {token_symbol}")
+            # Make API request to TweetScout
+            result = await self._call_api(token_symbol)
 
-            url = f"{self.BASE_URL}/v2/search-tweets"
-            payload = {
-                "query": f"${token_symbol}",
-                "count": 100
-            }
+            if not result:
+                logger.error(f"TweetScout API returned empty result for {token_symbol}")
+                return None
 
-            async with self.session.post(url, headers=self.get_headers(), json=payload, timeout=30) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    tweets = data.get('tweets', [])
-
-                    if not tweets:
-                        self.logger.info(f"No tweets found for {token_symbol}")
-                        return None
-
-                    engagement = sum(t.get('engagement', 0) for t in tweets)
-                    sentiment = sum(t.get('sentiment_score', 0) for t in tweets) / len(tweets)
-
-                    return {
-                        "total_social_score": min(engagement / 100, 100),
-                        "mention_count_24h": len(tweets),
-                        "engagement_24h": engagement,
-                        "sentiment_score": sentiment,
-                        "momentum_score": len([t for t in tweets if t.get('created_at', 0) > time.time() - 3600]),
-                        "viral_score": len([t for t in tweets if t.get('engagement', 0) > 1000])
-                    }
-                else:
-                    self.logger.error(f"TweetScout API error {response.status}: {await response.text()}")
-                    return None
+            logger.info(f"TweetScout API response for {token_symbol}: {result}")
+            return result
 
         except Exception as e:
-            self.logger.error(f"Error in TweetScout API call: {str(e)}")
+            logger.error(f"TweetScout API error for {token_symbol}: {str(e)}")
             return None
 
     async def close(self):
