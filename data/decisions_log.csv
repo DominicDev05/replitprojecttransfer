@@ -1,0 +1,3 @@
+timestamp,token_name,token_symbol,token_address,decision,score,weighted_score,social_score,sentiment_score,security_score,age_score,holders_score,volume_score,engagement_score,liquidity_score
+2025-05-25T14:19:58.222912,Unicorg Forg Dust,UFD,6cSTnksuBX8qBxqrJPKkR1xu9jp7rJERFS7CVva8PYzQ,buy,72.86670827636478,72.86670827636478,90.0,50.0,100.0,100,0,0,0,87.33416552729557
+2025-05-25T14:20:07.379269,BALLS,BALLS,94JM5C3gH15aVDTumEPowx54YdF7vXsyGPxAmCU8moon,buy,69.63864657637336,69.63864657637336,90.0,50.0,80.0,100,0,0,0,82.77293152746729
