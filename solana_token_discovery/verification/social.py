@@ -64,12 +64,19 @@ class SocialVerification:
 
             logger.info(f"Verifying social metrics for {token_name} ({token_symbol})")
 
-            # Get social metrics from TweetScout
-            social_metrics = await self.tweetscout_client.calculate_social_score(token_symbol)
-
-            if not social_metrics:
-                logger.info(f"No social data found for {token_symbol}")
-                return False, {"error": "No social data", "score": 0}
+            try:
+                logger.info(f"Calling TweetScout API for {token_symbol}")
+                social_metrics = await self.tweetscout_client.calculate_social_score(token_symbol)
+                
+                if not social_metrics:
+                    logger.info(f"No social data found for {token_symbol}")
+                    return False, {"error": "No social data", "score": 0}
+                    
+                logger.info(f"Received TweetScout response for {token_symbol}: {social_metrics}")
+                
+            except Exception as e:
+                logger.error(f"TweetScout API error for {token_symbol}: {str(e)}")
+                return False, {"error": f"API error: {str(e)}", "score": 0}
 
             # Calculate final social score
             social_score = social_metrics.get('total_social_score', 0)
