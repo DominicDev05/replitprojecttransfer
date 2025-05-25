@@ -357,6 +357,12 @@ async def discover_tokens():
                             if not social_verifier:
                                 raise Exception("❌ FATAL: social_verifier is None or not initialized")
                             
+                            # Force proper initialization if needed
+                            if not hasattr(social_verifier, 'api_key') or not social_verifier.api_key:
+                                print("🔧 FORCING SocialVerifier re-initialization...")
+                                social_verifier = SocialVerifier()
+                                print("🔧 SocialVerifier re-initialized successfully")
+                            
                             try:
                                 # Add timeout protection for social verification
                                 print(f"🔧 EXPERT TEST: Entering await block for {token_data['name']}")
