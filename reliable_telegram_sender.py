@@ -116,29 +116,55 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Format risk level display
         risk_display = "🔴" * min(risk_level, 5) + "⚪" * (5 - min(risk_level, 5))
         
-        # Calculate market cap targets
-        min_target_mc = market_cap * 5  # 5x
-        max_target_mc = market_cap * 12  # 12x
+        # Calculate market cap targets based on confidence score
+        if confidence >= 90:
+            min_multiplier = 10
+            max_multiplier = 25
+        elif confidence >= 80:
+            min_multiplier = 7
+            max_multiplier = 17.5
+        elif confidence >= 70:
+            min_multiplier = 4
+            max_multiplier = 10
+        else:  # 60-69
+            min_multiplier = 2
+            max_multiplier = 5
+        
+        min_target_mc = int(market_cap * min_multiplier)
+        max_target_mc = int(market_cap * max_multiplier)
+        
+        # Generate bullish analysis based on strong points
+        bullish_reasons = []
+        if social_score >= 70:
+            bullish_reasons.append("Strong social momentum")
+        if volume_5min >= 5000:
+            bullish_reasons.append("High trading volume")
+        if risk_level <= 3:
+            bullish_reasons.append("Low security risk")
+        if created_hours_ago <= 12:
+            bullish_reasons.append("Early discovery opportunity")
+        
+        # Limit to top 3 reasons
+        bullish_reasons = bullish_reasons[:3]
+        bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
         
         # Format the message
         message = (
-            f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
+            f"🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n\n"
             f"🪙 {name} (${symbol})\n"
-            f"└`{address}`\n\n"
+            f"└{address}\n\n"
             f"💎 Market Cap: ${market_cap:,.0f}\n"
-            f"🕙 Created: {created_time}\n"
+            f"🕙 Created: {created_hours_ago:.1f} hours ago\n"
             f"📈 5min Vol: ${volume_5min:,.0f}\n\n"
-            f"🎯 *Market Cap Target*\n"
+            f"🎯 Market Cap Target\n"
             f"Entry —> ${market_cap:,.0f}\n"
-            f"Min. Target —> ${min_target_mc:,.0f} (5x)\n"
-            f"Max. Target —> ${max_target_mc:,.0f} (12x)\n\n"
-            f"🎲 *Probability Analysis:*\n"
+            f"Min. Target —> ${min_target_mc:,.0f} ({min_multiplier}x)\n"
+            f"Max. Target —> ${max_target_mc:,.0f} ({max_multiplier}x)\n\n"
+            f"🎲 Probability Analysis:\n"
             f"• Bot Confidence: {confidence}%\n\n"
-            f"🤖 *Bullish Analysis:*\n"
-            f"• Social Score: {social_score}%\n\n"
-            f"⚠️ Risk Level: {risk_display}\n\n"
-            f"🔄 *Take Profit Target:* +100%\n"
-            f"🛑 *Stop Loss:* -10% with -0.5%/min rate\n\n"
+            f"🤖 Bullish Analysis:\n"
+            f"{bullish_analysis}\n\n"
+            f"⚠ Risk Level: {risk_display}\n\n"
             f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
         )
         
