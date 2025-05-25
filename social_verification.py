@@ -96,19 +96,10 @@ class SocialVerifier:
                     "social_verification_status": "no_data"
                 }
             
-            # Calculate social score from metrics
+            # Use the social score calculated in _analyze_tweets (no re-calculation)
+            social_score = social_metrics.get("total_social_score", 0)
             mention_count = social_metrics.get("mention_count_24h", 0)
-            engagement = social_metrics.get("engagement_24h", 0)
-            sentiment = social_metrics.get("sentiment_score", 50)
             unique_users = social_metrics.get("unique_users", 0)
-            
-            # Calculate social score using weighted formula
-            # Volume (40%) + Engagement (40%) + Sentiment (20%)
-            volume_score = min(100, mention_count * 10)  # Scale mentions
-            engagement_score = min(100, engagement * 2) if engagement > 0 else 0  # Scale engagement properly
-            sentiment_score = sentiment
-            
-            social_score = (volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2)
             
             # Check if token meets social verification criteria (65+ points required)
             is_viable = (

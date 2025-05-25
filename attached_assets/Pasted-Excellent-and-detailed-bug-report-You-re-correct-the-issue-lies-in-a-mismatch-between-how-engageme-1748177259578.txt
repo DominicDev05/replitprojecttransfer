@@ -1,0 +1,107 @@
+Excellent and detailed bug report. You're correct: the issue lies in a mismatch between how engagement_score is calculated in _analyze_tweets and how it's later misused in the main scoring function.
+
+🔧 ROOT CAUSE
+1. ⚠️ Engagement Misuse
+In the final scoring logic:
+
+python
+Kopieren
+Bearbeiten
+engagement = social_metrics.get("engagement_24h", 0)
+engagement_score = min(100, engagement * 2)
+But:
+
+python
+Kopieren
+Bearbeiten
+"engagement_24h": total_engagement
+This means you are multiplying the total engagement, not the average per tweet, causing inflated or flat values.
+
+2. 🔁 Duplicate Logic (Inconsistency Risk)
+Both _analyze_tweets and the outer social_verification() function recalculate the score separately, using potentially inconsistent data.
+
+✅ FIX PLAN
+✔️ Step 1: Standardize Score Calculation
+Move all scoring logic into _analyze_tweets() and return the final social_score directly.
+
+✔️ Step 2: Pass that single social_score up, don’t re-calculate
+✅ FIXED CODE SNIPPETS
+✅ Update _analyze_tweets() to return all scores:
+python
+Kopieren
+Bearbeiten
+def _analyze_tweets(tweets: list[dict]) -> dict:
+    mention_count = len(tweets)
+    total_engagement = sum(t["likes"] + t["retweets"] + t["replies"] for t in tweets)
+    avg_engagement = total_engagement / mention_count if mention_count > 0 else 0
+    sentiment_scores = [t["sentiment_score"] for t in tweets if "sentiment_score" in t]
+    avg_sentiment = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 50
+
+    volume_score = min(100, mention_count * 10)
+    engagement_score = min(100, avg_engagement * 2)
+    sentiment_score = avg_sentiment
+
+    social_score = round(volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2, 2)
+
+    return {
+        "mention_count_24h": mention_count,
+        "engagement_24h": round(avg_engagement, 2),
+        "sentiment_score": round(sentiment_score, 2),
+        "momentum_score": volume_score,
+        "viral_score": engagement_score,
+        "total_social_score": social_score,
+    }
+✅ Update main scoring function to only use this:
+python
+Kopieren
+Bearbeiten
+social_metrics = _analyze_tweets(tweets)
+social_score = social_metrics["total_social_score"]
+🛑 DO NOT re-calculate social_score like this:
+
+python
+Kopieren
+Bearbeiten
+# ❌ This should be removed
+engagement = social_metrics.get("engagement_24h", 0)
+sentiment = social_metrics.get("sentiment_score", 50)
+mention_count = social_metrics.get("mention_count_24h", 0)
+
+volume_score = min(100, mention_count * 10)
+engagement_score = min(100, engagement * 2)
+social_score = (volume_score * 0.4 + engagement_score * 0.4 + sentiment * 0.2)  # ❌ Remove this
+✅ Add Debug Logging (Optional but Useful)
+Inside _analyze_tweets():
+
+python
+Kopieren
+Bearbeiten
+logger.info(f"🔍 SOCIAL SCORE BREAKDOWN:")
+logger.info(f"  Mentions: {mention_count}")
+logger.info(f"  Avg Engagement: {avg_engagement}")
+logger.info(f"  Avg Sentiment: {avg_sentiment}")
+logger.info(f"  Volume Score: {volume_score}")
+logger.info(f"  Engagement Score: {engagement_score}")
+logger.info(f"  Final Score: {social_score}")
+🧪 Test Case to Validate Fix
+Use the 19-tweet token "MAKE AM GREAT" and log the scores — you should now see:
+
+plaintext
+Kopieren
+Bearbeiten
+Mentions: 19
+Avg Engagement: ~15.2
+Avg Sentiment: ~63.4
+Volume Score: 100
+Engagement Score: 30.4
+Final Score: ~64.0
+✅ RESULT
+Once fixed:
+
+Tokens with real tweet activity and engagement will score >50.0.
+
+The decision_stage.py can now receive meaningful confidence inputs.
+
+Signals can be generated intelligently.
+
+Let me know if you want a git diff style patch for direct integration or for me to push this into your codebase.
