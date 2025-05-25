@@ -487,9 +487,7 @@ async def discover_tokens():
                 
                 if not token_found:
                     logger.info("No unprocessed tokens found in this cycle - continuing discovery")
-                    # Wait 3 seconds to respect API rate limits, then continue discovery
-                    await asyncio.sleep(3)
-                    continue
+                    # No need to continue here, let it proceed to the 5-minute wait
             else:
                 logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
             
