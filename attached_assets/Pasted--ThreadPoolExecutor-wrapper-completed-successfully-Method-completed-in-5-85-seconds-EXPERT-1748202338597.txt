@@ -1,0 +1,177 @@
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 5.85 seconds
+🔧 EXPERT TEST: await completed for Decentralized USD
+🔧 EXPERT TEST: Returned from social verification for Decentralized USD
+2025-05-25 19:44:55,564 - main - INFO - 👀 Social verification completed for Decentralized USD
+2025-05-25 19:44:55,564 - main - INFO - ❌ Token Decentralized USD failed social verification
+2025-05-25 19:44:55,564 - main - INFO - ✅ Processed token: Decentralized USD (EfrWDHrZiUn8n6B68bvkRgk46hChVsPesmbG81LdSgBF)
+2025-05-25 19:44:55,564 - main - INFO - 🎯 Processing token: Test (TEST)
+2025-05-25 19:44:55,565 - main - INFO - 📝 Added Test to 24-hour memory
+2025-05-25 19:44:55,565 - main - INFO - 🔍 Validating market cap for Test
+2025-05-25 19:44:55,716 - market_validator - WARNING - ❌ No trading pairs found for 5Secjaugxgpt5CkydMHkMx2tyftxRzZyevzAju8c9n87
+2025-05-25 19:44:55,716 - main - WARNING - ❌ Market validation FAILED for Test: No real trading activity found
+2025-05-25 19:44:55,716 - main - INFO - ✅ Processed token: Test (5Secjaugxgpt5CkydMHkMx2tyftxRzZyevzAju8c9n87)
+2025-05-25 19:44:55,716 - main - INFO - 🎯 Processing token: test (test)
+2025-05-25 19:44:55,717 - main - INFO - 📝 Added test to 24-hour memory
+2025-05-25 19:44:55,717 - main - INFO - 🔍 Validating market cap for test
+2025-05-25 19:44:55,860 - market_validator - WARNING - ❌ No Solana pairs found for 53CxW4XkbZBoXvjAmLdvoGyv1BrP3E5kAxY3Kz5bbonk
+2025-05-25 19:44:55,860 - main - WARNING - ❌ Market validation FAILED for test: No Solana trading pairs found
+2025-05-25 19:44:55,860 - main - INFO - ✅ Processed token: test (53CxW4XkbZBoXvjAmLdvoGyv1BrP3E5kAxY3Kz5bbonk)
+2025-05-25 19:44:55,860 - main - INFO - 🎯 Processing token: CHFTP (CHF)
+2025-05-25 19:44:55,861 - main - INFO - 📝 Added CHFTP to 24-hour memory
+2025-05-25 19:44:55,861 - main - INFO - 🔍 Validating market cap for CHFTP
+2025-05-25 19:44:56,010 - market_validator - INFO - ✅ Market validation PASSED for ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum
+2025-05-25 19:44:56,010 - market_validator - INFO -    💰 Market Cap: $1,261,106.00
+2025-05-25 19:44:56,010 - market_validator - INFO -    💧 Liquidity: $343,815.85
+2025-05-25 19:44:56,010 - main - INFO - ✅ Market validation PASSED for CHFTP
+2025-05-25 19:44:56,010 - main - INFO - 📊 Real market cap: $1,261,106.00
+2025-05-25 19:44:56,010 - main - INFO - 💧 Real liquidity: $343,815.85
+2025-05-25 19:44:56,010 - main - INFO - 🔒 Running security verification for CHFTP
+2025-05-25 19:44:56,010 - solana_security - INFO - Using cached safety verification for ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum
+2025-05-25 19:44:56,010 - integrated_security - INFO - Successfully verified ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum using AlphaMemeAnalyzer
+2025-05-25 19:44:56,010 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 19:44:56,010 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 19:45:01,010 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=1.9999999999999996
+2025-05-25 19:45:01,010 - main - INFO - ✅ Token CHFTP PASSED security verification (Risk: 2.0/10)
+2025-05-25 19:45:01,011 - main - INFO - 🔄 Continuing to social verification for CHFTP
+2025-05-25 19:45:01,011 - main - INFO - 🐦 Running social verification for CHFTP
+2025-05-25 19:45:01,011 - main - INFO - 📡 Starting social media lookup for CHFTP
+🔧 EXPERT TEST: About to await social verification for CHFTP
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for CHFTP
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-05-25 19:45:01,012 - social_verification - INFO - 🐦 Analyzing social activity for CHFTP (CHF)
+2025-05-25 19:45:01,012 - social_verification - INFO - 🔍 TweetScout search strategies for CHFTP: ['CHFTP', 'CHF', '$CHF']
+2025-05-25 19:45:01,012 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='CHFTP'
+2025-05-25 19:45:04,661 - social_verification - INFO - ✅ TweetScout success for query 'CHFTP': 19 tweets found
+2025-05-25 19:45:04,661 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Thu Sep 29 16:38:04 +0000 2016', 'id_str': '781533512843272193', 'full_text': 'İşte PKK mağarasından çıkanlar http://hry.yt/cHFtp https://pbs.twimg.com/media/CtiQlJ3XEAgeoWJ.jpg', 'user': {'id_str': '65642163', 'name': 'Hürriyet.com.tr', 'screen_name': 'Hurriyet', 'description': "Türkiye'nin açılış sayfası!", 'followers_count': 4243711, 'friends_count': 37, 'statuses_count': 717072, 'created_at': 'Fri Aug 14 14:06:22 +0000 2009', 'can_dm': True, 'avatar': 'https://pbs.twimg.com/profile_images/1717038957693714432/1yDfJ8x2_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 0, 'retweet_count': 2, 'favorite_count': 12, 'bookmark_count': 0, 'quote_count': 1, 'view_count': 0, 'is_quote_status': False, 'conversation_id_str': '781533512843272193', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'photo', 'link': 'https://pbs.twimg.com/media/CtiQlJ3XEAgeoWJ.jpg', 'preview': ''}]}
+2025-05-25 19:45:04,662 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-05-25 19:45:04,662 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-05-25 19:45:04,662 - social_verification - INFO -   🔥 Avg Engagement: 13.6 → Engagement Score: 0/100
+2025-05-25 19:45:04,662 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-05-25 19:45:04,662 - social_verification - INFO -   👥 Unique Users: 19 (Multiplier: 1.0)
+2025-05-25 19:45:04,662 - social_verification - INFO -   🧮 Base Score: 38.0
+2025-05-25 19:45:04,662 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-05-25 19:45:04,662 - social_verification - INFO -   🎯 Final Score: 38.0/100
+2025-05-25 19:45:04,662 - social_verification - INFO - 🔍 STRICT VERIFICATION CRITERIA:
+2025-05-25 19:45:04,662 - social_verification - INFO -   Score ≥70: 38.0 ❌
+2025-05-25 19:45:04,662 - social_verification - INFO -   Tweets ≥15: 19 ✅
+2025-05-25 19:45:04,662 - social_verification - INFO -   Users ≥8: 19 ✅
+2025-05-25 19:45:04,662 - social_verification - INFO -   Avg Engagement ≥500: 13.6 ❌
+2025-05-25 19:45:04,662 - social_verification - INFO - Social verification for CHFTP: ❌ FAIL (Score: 38.0/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 3.65 seconds
+🔧 EXPERT TEST: await completed for CHFTP
+🔧 EXPERT TEST: Returned from social verification for CHFTP
+2025-05-25 19:45:04,663 - main - INFO - 👀 Social verification completed for CHFTP
+2025-05-25 19:45:04,663 - main - INFO - ❌ Token CHFTP failed social verification
+2025-05-25 19:45:04,663 - main - INFO - ✅ Processed token: CHFTP (ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum)
+2025-05-25 19:45:04,663 - main - INFO - 🎯 Processing token: Juai Juai Cat (JUAIJUAI)
+2025-05-25 19:45:04,663 - main - INFO - 📝 Added Juai Juai Cat to 24-hour memory
+2025-05-25 19:45:04,663 - main - INFO - 🔍 Validating market cap for Juai Juai Cat
+2025-05-25 19:45:04,801 - market_validator - WARNING - ❌ Insufficient liquidity: $1.19
+2025-05-25 19:45:04,801 - main - WARNING - ❌ Market validation FAILED for Juai Juai Cat: Insufficient liquidity: $1.19
+2025-05-25 19:45:04,801 - main - INFO - ✅ Processed token: Juai Juai Cat (2NUUpof44fSZHAMowWxFXFAS1zGME5GjaUPiNBuuFssd)
+2025-05-25 19:45:04,801 - main - INFO - 🎯 Processing token: COMMUNITY COIN (COMMUNITY)
+2025-05-25 19:45:04,803 - main - INFO - 📝 Added COMMUNITY COIN to 24-hour memory
+2025-05-25 19:45:04,803 - main - INFO - 🔍 Validating market cap for COMMUNITY COIN
+2025-05-25 19:45:04,852 - market_validator - WARNING - ❌ Insufficient liquidity: $0.38
+2025-05-25 19:45:04,853 - main - WARNING - ❌ Market validation FAILED for COMMUNITY COIN: Insufficient liquidity: $0.38
+2025-05-25 19:45:04,853 - main - INFO - ✅ Processed token: COMMUNITY COIN (FLS6x4cEdZF3MMDdUVcWu8ubEQErKxxogjXXBCirSmCV)
+2025-05-25 19:45:04,853 - main - INFO - 🎯 Processing token: ISABELLA (QUEEN)
+2025-05-25 19:45:04,854 - main - INFO - 📝 Added ISABELLA to 24-hour memory
+2025-05-25 19:45:04,854 - main - INFO - 🔍 Validating market cap for ISABELLA
+2025-05-25 19:45:04,998 - market_validator - WARNING - ❌ Insufficient liquidity: $0.38
+2025-05-25 19:45:04,998 - main - WARNING - ❌ Market validation FAILED for ISABELLA: Insufficient liquidity: $0.38
+2025-05-25 19:45:04,998 - main - INFO - ✅ Processed token: ISABELLA (Hn3mwYd4S1iXvw7ygBELyiLfA36jqYcSV16155ZiigKQ)
+2025-05-25 19:45:04,998 - main - INFO - 🎯 Processing token: Dragon Alpha (DGZK)
+2025-05-25 19:45:04,998 - main - INFO - 📝 Added Dragon Alpha to 24-hour memory
+2025-05-25 19:45:04,998 - main - INFO - 🔍 Validating market cap for Dragon Alpha
+2025-05-25 19:45:05,135 - market_validator - WARNING - ❌ Insufficient liquidity: $0.29
+2025-05-25 19:45:05,138 - main - WARNING - ❌ Market validation FAILED for Dragon Alpha: Insufficient liquidity: $0.29
+2025-05-25 19:45:05,138 - main - INFO - ✅ Processed token: Dragon Alpha (AtY9vSUXsjgujvrud6SwfhdxstBDq3u9LCfSwXDErASE)
+2025-05-25 19:45:05,138 - main - INFO - 🎯 Processing token: Weapon Intelligence (WPN)
+2025-05-25 19:45:05,139 - main - INFO - 📝 Added Weapon Intelligence to 24-hour memory
+2025-05-25 19:45:05,139 - main - INFO - 🔍 Validating market cap for Weapon Intelligence
+2025-05-25 19:45:05,301 - market_validator - WARNING - ❌ Insufficient liquidity: $0.23
+2025-05-25 19:45:05,302 - main - WARNING - ❌ Market validation FAILED for Weapon Intelligence: Insufficient liquidity: $0.23
+2025-05-25 19:45:05,302 - main - INFO - ✅ Processed token: Weapon Intelligence (9g5uqcVrEWFMtcAxZjuZWA3iXGKVKx4chtYvQa6Ka7uv)
+2025-05-25 19:45:05,302 - main - INFO - 🎯 Processing token: WAGMI DOGE 2.0 (WAG2)
+2025-05-25 19:45:05,302 - main - INFO - 📝 Added WAGMI DOGE 2.0 to 24-hour memory
+2025-05-25 19:45:05,303 - main - INFO - 🔍 Validating market cap for WAGMI DOGE 2.0
+2025-05-25 19:45:05,410 - market_validator - WARNING - ❌ Insufficient liquidity: $0.43
+2025-05-25 19:45:05,410 - main - WARNING - ❌ Market validation FAILED for WAGMI DOGE 2.0: Insufficient liquidity: $0.43
+2025-05-25 19:45:05,410 - main - INFO - ✅ Processed token: WAGMI DOGE 2.0 (G4s7fzcrtzFDnQJ9b957t8bpzhkVppXZcrPgLL8JMat3)
+2025-05-25 19:45:05,410 - main - INFO - 🎯 Processing token: RATDOG by Matt Furie (RATDOG)
+2025-05-25 19:45:05,411 - main - INFO - 📝 Added RATDOG by Matt Furie to 24-hour memory
+2025-05-25 19:45:05,411 - main - INFO - 🔍 Validating market cap for RATDOG by Matt Furie
+2025-05-25 19:45:05,567 - market_validator - WARNING - ❌ Insufficient liquidity: $0.12
+2025-05-25 19:45:05,568 - main - WARNING - ❌ Market validation FAILED for RATDOG by Matt Furie: Insufficient liquidity: $0.12
+2025-05-25 19:45:05,568 - main - INFO - ✅ Processed token: RATDOG by Matt Furie (GH8xEfmLr84kDsjfLDoCYy3JytNC8H6ufGRVKwpUiwBG)
+2025-05-25 19:45:05,568 - main - INFO - 🎯 Processing token:  Zorro the cat (ZORRO)
+2025-05-25 19:45:05,568 - main - INFO - 📝 Added  Zorro the cat to 24-hour memory
+2025-05-25 19:45:05,568 - main - INFO - 🔍 Validating market cap for  Zorro the cat
+2025-05-25 19:45:05,693 - market_validator - WARNING - ❌ Insufficient liquidity: $0.34
+2025-05-25 19:45:05,693 - main - WARNING - ❌ Market validation FAILED for  Zorro the cat: Insufficient liquidity: $0.34
+2025-05-25 19:45:05,693 - main - INFO - ✅ Processed token:  Zorro the cat (Dzi9emxCkYik4icG4APBVHjms9BhYWJndXsboKYhutBQ)
+2025-05-25 19:45:05,694 - main - INFO - 🎯 Processing token: WIZARDS OF DOGE (WOD)
+2025-05-25 19:45:05,694 - main - INFO - 📝 Added WIZARDS OF DOGE to 24-hour memory
+2025-05-25 19:45:05,694 - main - INFO - 🔍 Validating market cap for WIZARDS OF DOGE
+2025-05-25 19:45:05,819 - market_validator - WARNING - ❌ Insufficient liquidity: $0.38
+2025-05-25 19:45:05,819 - main - WARNING - ❌ Market validation FAILED for WIZARDS OF DOGE: Insufficient liquidity: $0.38
+2025-05-25 19:45:05,819 - main - INFO - ✅ Processed token: WIZARDS OF DOGE (78aGMHNs1XFGSWUj2HnpYzioLAEQdjbUjCNp6AdHmnqy)
+2025-05-25 19:45:05,819 - main - INFO - 🎯 Processing token: Goats (GOATS)
+2025-05-25 19:45:05,819 - main - INFO - 📝 Added Goats to 24-hour memory
+2025-05-25 19:45:05,819 - main - INFO - 🔍 Validating market cap for Goats
+2025-05-25 19:45:05,915 - market_validator - WARNING - ❌ Insufficient liquidity: $0.29
+2025-05-25 19:45:05,915 - main - WARNING - ❌ Market validation FAILED for Goats: Insufficient liquidity: $0.29
+2025-05-25 19:45:05,915 - main - INFO - ✅ Processed token: Goats (Dx1VaDNBfvxeyQ7QLf6wdiF3i12T6Ke7dZDGA1zVWnCf)
+2025-05-25 19:45:05,915 - main - INFO - 🎯 Processing token: Viral TikTok Cat (SONYA)
+2025-05-25 19:45:05,915 - main - INFO - 📝 Added Viral TikTok Cat to 24-hour memory
+2025-05-25 19:45:05,915 - main - INFO - 🔍 Validating market cap for Viral TikTok Cat
+2025-05-25 19:45:05,937 - market_validator - WARNING - ❌ Insufficient liquidity: $0.38
+2025-05-25 19:45:05,937 - main - WARNING - ❌ Market validation FAILED for Viral TikTok Cat: Insufficient liquidity: $0.38
+2025-05-25 19:45:05,937 - main - INFO - ✅ Processed token: Viral TikTok Cat (FmSNf61as8HbVpqTWzGvXxfLNCMXi7HGpMsVqLRHJpRX)
+2025-05-25 19:45:05,937 - main - INFO - 🎯 Processing token: Image Crusha (ICR)
+2025-05-25 19:45:05,937 - main - INFO - 📝 Added Image Crusha to 24-hour memory
+2025-05-25 19:45:05,937 - main - INFO - 🔍 Validating market cap for Image Crusha
+2025-05-25 19:45:06,084 - market_validator - WARNING - ❌ Insufficient liquidity: $0.22
+2025-05-25 19:45:06,084 - main - WARNING - ❌ Market validation FAILED for Image Crusha: Insufficient liquidity: $0.22
+2025-05-25 19:45:06,084 - main - INFO - ✅ Processed token: Image Crusha (FwMCrgqq1oMJJd8Fn2RuJV8Zu6xbXTHkT69qVXbiJhzV)
+2025-05-25 19:45:06,084 - main - INFO - 🎯 Processing token: UnidentifiedFinancialOpportunity (UFO)
+2025-05-25 19:45:06,085 - main - INFO - 📝 Added UnidentifiedFinancialOpportunity to 24-hour memory
+2025-05-25 19:45:06,085 - main - INFO - 🔍 Validating market cap for UnidentifiedFinancialOpportunity
+2025-05-25 19:45:06,135 - market_validator - WARNING - ❌ Insufficient liquidity: $0.21
+2025-05-25 19:45:06,135 - main - WARNING - ❌ Market validation FAILED for UnidentifiedFinancialOpportunity: Insufficient liquidity: $0.21
+2025-05-25 19:45:06,135 - main - INFO - ✅ Processed token: UnidentifiedFinancialOpportunity (kf1HemnreG6GZNhtnK4cMU4vDqSnMyfuSKLpFT6dhBn)
+2025-05-25 19:45:06,135 - main - INFO - 🎯 Processing token: Risk Of Insolvency (ROI)
+2025-05-25 19:45:06,136 - main - INFO - 📝 Added Risk Of Insolvency to 24-hour memory
+2025-05-25 19:45:06,136 - main - INFO - 🔍 Validating market cap for Risk Of Insolvency
+2025-05-25 19:45:06,208 - market_validator - WARNING - ❌ Insufficient liquidity: $0.38
+2025-05-25 19:45:06,208 - main - WARNING - ❌ Market validation FAILED for Risk Of Insolvency: Insufficient liquidity: $0.38
+2025-05-25 19:45:06,208 - main - INFO - ✅ Processed token: Risk Of Insolvency (Ch3GewXbTxhms77pjbdPfLVCfWAA2N5ooBpMsgTooPzq)
+2025-05-25 19:45:06,208 - main - INFO - 🎯 Processing token: MARK (MARK)
+2025-05-25 19:45:06,209 - main - INFO - 📝 Added MARK to 24-hour memory
+2025-05-25 19:45:06,209 - main - INFO - 🔍 Validating market cap for MARK
+2025-05-25 19:45:06,325 - market_validator - WARNING - ❌ Insufficient liquidity: $0.38
+2025-05-25 19:45:06,325 - main - WARNING - ❌ Market validation FAILED for MARK: Insufficient liquidity: $0.38
+2025-05-25 19:45:06,325 - main - INFO - ✅ Processed token: MARK (EbFab3mhwL1buDVYRS5zNzcWQLujJBUypHTUCCGmNXbr)
+2025-05-25 19:45:06,325 - main - INFO - 🎯 Processing token: PEPE PUMP (PEPUMP)
+2025-05-25 19:45:06,326 - main - INFO - 📝 Added PEPE PUMP to 24-hour memory
+2025-05-25 19:45:06,326 - main - INFO - 🔍 Validating market cap for PEPE PUMP
+2025-05-25 19:45:06,463 - market_validator - INFO - ✅ Market validation PASSED for 4vRuo7xrDXtQLHKUR43zMKPgJtns88zBeXhDtWjCpump
+2025-05-25 19:45:06,464 - market_validator - INFO -    💰 Market Cap: $1,575,084.00
+2025-05-25 19:45:06,464 - market_validator - INFO -    💧 Liquidity: $305,347.88
+2025-05-25 19:45:06,464 - main - INFO - ✅ Market validation PASSED for PEPE PUMP
+2025-05-25 19:45:06,464 - main - INFO - 📊 Real market cap: $1,575,084.00
+2025-05-25 19:45:06,464 - main - INFO - 💧 Real liquidity: $305,347.88
+2025-05-25 19:45:06,464 - main - INFO - 🔒 Running security verification for PEPE PUMP
+2025-05-25 19:45:06,464 - integrated_security - INFO - Successfully verified 4vRuo7xrDXtQLHKUR43zMKPgJtns88zBeXhDtWjCpump using AlphaMemeAnalyzer
+2025-05-25 19:45:06,464 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 19:45:06,464 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+[2025-05-25 19:45:09 +0000] [5494] [INFO] Handling signal: term
+[2025-05-25 19:45:09 +0000] [5505] [INFO] Worker exiting (pid: 5505)
+[2025-05-25 19:45:10 +0000] [5494] [INFO] Shutting down: Master
