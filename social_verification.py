@@ -185,6 +185,7 @@ class SocialVerifier:
                                 
                                 if tweets:
                                     logger.info(f"✅ TweetScout success for query '{query}': {len(tweets)} tweets found")
+                                    logger.info(f"🔍 DEBUG: First tweet structure: {tweets[0] if tweets else 'No tweets'}")
                                     return await self._analyze_tweets(tweets)
                                 else:
                                     logger.info(f"📭 TweetScout: No tweets found for query '{query}'")
@@ -250,6 +251,18 @@ class SocialVerifier:
             engagement_score = min(100, avg_engagement * 2)  # Scale engagement
             sentiment_score = avg_sentiment
             
+            # Calculate final social score
+            final_social_score = round((volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2), 2)
+            
+            # Debug logging
+            logger.info(f"🔍 SOCIAL SCORE BREAKDOWN:")
+            logger.info(f"  Mentions: {mention_count}")
+            logger.info(f"  Avg Engagement: {avg_engagement}")
+            logger.info(f"  Avg Sentiment: {avg_sentiment}")
+            logger.info(f"  Volume Score: {volume_score}")
+            logger.info(f"  Engagement Score: {engagement_score}")
+            logger.info(f"  Final Score: {final_social_score}")
+            
             return {
                 "mention_count_24h": mention_count,
                 "engagement_24h": total_engagement,
@@ -257,7 +270,7 @@ class SocialVerifier:
                 "momentum_score": volume_score,
                 "viral_score": engagement_score,
                 "unique_users": len(unique_users),
-                "total_social_score": round((volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2), 2)
+                "total_social_score": final_social_score
             }
             
         except Exception as e:
