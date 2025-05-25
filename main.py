@@ -118,6 +118,7 @@ logger.info("Initialized Solana Tracker filtered discovery system")
 print("🔧 Creating SocialVerifier now...")
 social_verifier = SocialVerifier()
 print("🔧 Created social_verifier instance.")
+print(f"🔧 Verifier type after creation: {type(social_verifier)}")
 logger.info("Initialized Social Verification system")
 
 # Initialize Decision and Signal Generator
@@ -351,6 +352,10 @@ async def discover_tokens():
                             print(f"🔧 EXPERT TEST: About to await social verification for {token_data['name']}")
                             print(f"🔧 social_verifier type = {type(social_verifier)}")
                             print(f"🔧 social_verifier dir = {dir(social_verifier)}")
+                            
+                            # Safety check to ensure proper initialization
+                            if not social_verifier:
+                                raise Exception("❌ FATAL: social_verifier is None or not initialized")
                             
                             try:
                                 # Add timeout protection for social verification
