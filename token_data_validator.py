@@ -212,7 +212,7 @@ class TokenDataValidator:
 validator = TokenDataValidator()
 
 def validate_token_before_processing(token_name: str, token_symbol: str, 
-                                   token_address: str, reported_market_cap: float = None) -> Tuple[bool, Optional[Dict[str, Any]], str]:
+                                   token_address: str, reported_market_cap: float = None, token_created_at: int = None) -> Tuple[bool, Optional[Dict[str, Any]], str]:
     """
     Convenience function to validate a token before processing.
     
@@ -221,11 +221,12 @@ def validate_token_before_processing(token_name: str, token_symbol: str,
         token_symbol: Token symbol
         token_address: Token contract address
         reported_market_cap: Market cap reported by discovery API
+        token_created_at: Token creation timestamp
         
     Returns:
         Tuple of (is_valid, validated_data, rejection_reason)
     """
-    return validator.validate_token(token_name, token_symbol, token_address, reported_market_cap)
+    return validator.validate_token(token_name, token_symbol, token_address, reported_market_cap, token_created_at)
 
 if __name__ == "__main__":
     # Test with the problematic baker_r3 token
