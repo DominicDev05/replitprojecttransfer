@@ -115,7 +115,9 @@ solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
 logger.info("Initialized Solana Tracker filtered discovery system")
 
 # Initialize Social Verification System
+print("🔧 Creating SocialVerifier now...")
 social_verifier = SocialVerifier()
+print("🔧 Created social_verifier instance.")
 logger.info("Initialized Social Verification system")
 
 # Initialize Decision and Signal Generator
@@ -347,6 +349,8 @@ async def discover_tokens():
                             
                             # Expert's diagnostic test - confirm the coroutine starts
                             print(f"🔧 EXPERT TEST: About to await social verification for {token_data['name']}")
+                            print(f"🔧 social_verifier type = {type(social_verifier)}")
+                            print(f"🔧 social_verifier dir = {dir(social_verifier)}")
                             
                             try:
                                 # Add timeout protection for social verification
@@ -356,6 +360,7 @@ async def discover_tokens():
                                     timeout=15.0  # 15 second timeout
                                 )
                                 print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")
+                                print(f"🔧 EXPERT TEST: Returned from social verification for {token_data['name']}")
                                 logger.info(f"👀 Social verification completed for {token_data['name']}")
                                 
                                 if is_socially_viable:
