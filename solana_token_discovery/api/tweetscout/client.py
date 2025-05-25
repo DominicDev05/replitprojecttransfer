@@ -1,9 +1,6 @@
 """
-TweetScout API Client
-
-Client for interacting with the TweetScout API to get social sentiment data.
+The code is modified by adding error handling, logging, and proper API methods to the TweetScout client.
 """
-
 import time
 from typing import Dict, List, Optional, Any, Tuple, Union
 from datetime import datetime, timedelta
@@ -13,6 +10,8 @@ from solana_token_discovery.config.settings import settings
 from solana_token_discovery.utils.logger import Logger
 from solana_token_discovery.utils.ratelimit import rate_limited
 import aiohttp
+import os
+import logging
 
 logger = Logger("api.tweetscout")
 
@@ -245,33 +244,50 @@ class TweetScoutAPIClient(BaseAPIClient):
             )
             raise
 
-    async def calculate_social_score(self, token_symbol: str) -> Dict[str, Any]:
-        """
-        Calculate a comprehensive social score for a token by combining data
-        from multiple endpoints.
-
-        Args:
-            token_symbol: Token symbol (e.g., 'SOL', 'BTC', 'ETH')
-
-        Returns:
-            Comprehensive social score metrics
-        """
+    async def calculate_social_score(self, token_symbol: str):
+        """Calculate social score for token"""
         try:
-            url = f"{self.BASE_URL}/v2/calculate-social-score"
-            headers = {"Authorization": f"Bearer {self.api_key}"}
-            params = {"symbol": token_symbol}
+            if not self.session:
+                self.session = aiohttp.ClientSession()
 
-            async with aiohttp.ClientSession() as session:
-                async with session.get(url, headers=headers, params=params, timeout=15) as response:
-                    if response.status == 200:
-                        data = await response.json()
-                        return data
-                    else:
-                        self.logger.error(f"TweetScout API error: {response.status}")
-                        return {}
+            url = f"{self.BASE_URL}/v2/search-tweets"
+            payload = {
+                "query": f"${token_symbol}",
+                "count": 100
+            }
+
+            async with self.session.post(url, headers=self.get_headers(), json=payload, timeout=30) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    tweets = data.get('tweets', [])
+
+                    if not tweets:
+                        self.logger.info(f"No tweets found for {token_symbol}")
+                        return None
+
+                    engagement = sum(t.get('engagement', 0) for t in tweets)
+                    sentiment = sum(t.get('sentiment_score', 0) for t in tweets) / len(tweets)
+
+                    return {
+                        "total_social_score": min(engagement / 100, 100),
+                        "mention_count_24h": len(tweets),
+                        "engagement_24h": engagement,
+                        "sentiment_score": sentiment,
+                        "momentum_score": len([t for t in tweets if t.get('created_at', 0) > time.time() - 3600]),
+                        "viral_score": len([t for t in tweets if t.get('engagement', 0) > 1000])
+                    }
+                else:
+                    self.logger.error(f"TweetScout API error {response.status}: {await response.text()}")
+                    return None
+
         except Exception as e:
-            self.logger.error(f"Error calculating social score: {str(e)}")
-            return {}
+            self.logger.error(f"Error in TweetScout API call: {str(e)}")
+            return None
+
+    async def close(self):
+        """Close the client session"""
+        if self.session:
+            await self.session.close()
 
     def _calculate_volume_score(self, mentions: int) -> float:
         """
