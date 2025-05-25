@@ -418,47 +418,52 @@ async def discover_tokens():
                                     decision, score, analysis = decision_maker.evaluate_token(token_data)
                                     
                                     if decision in ["buy", "strong_buy"]:
-                                        # Use the proper reliable telegram sender with new format
-                                        from reliable_telegram_sender import send_buy_signal
+                                        # Import reliable telegram sender
+                                        from reliable_telegram_sender import send_message
                                         
-                                        # Prepare token data for new signal format
-                                        token_data["confidence_score"] = score
-                                        token_data["volume_5min"] = token_data.get("volume_5min", 0)
-                                        token_data["social_score"] = token_data.get("social", {}).get("social_score", 0)
-                                        token_data["risk_level"] = token_data.get("security", {}).get("risk_score", 5)
+                                        # Generate Telegram signal
+                                        signal_type = analysis.get("signal_type", "BUY")
+                                        priority = analysis.get("priority", "MEDIUM")
+                                        reasoning = analysis.get("reasoning", "")
                                         
-                                        # Send using new format
-                                        telegram_success = send_buy_signal(token_data)
+                                        # Format Telegram message
+                                        name = token_data.get("name", "Unknown")
+                                        symbol = token_data.get("symbol", "???")
+                                        address = token_data.get("address", "")
+                                        market_cap = token_data.get("market_cap", 0)
+                                        liquidity = token_data.get("liquidity", 0)
+                                        age_hours = token_data.get("age_hours", 0)
                                         
-                                        if telegram_success:
-                                            logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
-                                            logger.info(f"Signal Type: {analysis.get('signal_type', 'BUY')} | Score: {score:.1f}/100")
-                                            logger.info(f"Telegram Sent: ✅")
-                                        else:
-                                            logger.error(f"❌ Failed to send Telegram signal for {token_data.get('name', 'Unknown')}")
-                                    else:
-                                        logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria (Score: {score:.1f}/100)")
-                                except Exception as e:
-                                    logger.error(f"Error in decision making: {e}")
-                            else:
-                                logger.info(f"❌ Token {token_data['name']} failed social verification")
-                        else:
-                            logger.info(f"❌ Token {token_data.get('name', 'Unknown')} failed security verification (Risk: {risk_display}/10)")
-                        
-                        logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
-                        
-                    except Exception as e:
-                        logger.error(f"Error processing token {token_address}: {e}")
-                        # Continue with next token
-                
-                # Wait before next discovery cycle
-                logger.info("⏱️ Waiting 30 minutes before next discovery...")
-                time.sleep(1800)  # 30 minutes
-                
-            except Exception as e:
-                logger.error(f"Error in discovery loop: {e}")
-                logger.info("⏱️ Waiting 5 minutes before retry...")
-                time.sleep(300)  # 5 minutes
+                                        # Get security and social scores
+                                        security_data = token_data.get("security", {})
+                                        risk_score = security_data.get("risk_score", 10)
+                                        security_score = max(0, 100 - (risk_score * 10))
+                                        social_score = token_data.get("social", {}).get("social_score", 0)
+                                        
+                                        emoji = "🚀" if decision == "strong_buy" else "📈"
+                                        
+                                        telegram_message = f"""{emoji} {signal_type} - {name} ({symbol})
+
+🏷️ Token Info:
+📍 Address: {address[:8]}...{address[-8:]}
+💰 Market Cap: ${market_cap:,.0f}
+💧 Liquidity: ${liquidity:,.0f}
+⏰ Age: {age_hours:.1f} hours
+
+📊 Scores:
+🔒 Security: {security_score:.0f}/100
+🐦 Social: {social_score:.1f}/100
+🎯 Decision: {score:.1f}/100
+
+⚡ Priority: {priority}
+🕐 Time: {datetime.now().strftime('%H:%M:%S')}
+
+💡 Analysis: {reasoning}"""
+                                        
+                                        # Send to Telegram
+                                        success = send_message(telegram_message)
+                                        
+                                        logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
                                         logger.info(f"Signal Type: {signal_type} | Score: {score:.1f}/100")
                                         logger.info(f"Telegram Sent: {'✅' if success else '❌'}")
                                         
