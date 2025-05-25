@@ -82,9 +82,13 @@ class SocialVerifier:
             Tuple of (is_socially_viable, social_details)
         """
         try:
+            print("🚨 ENTERED verify_social_activity method")
             token_name = token_data.get("name", "")
+            print(f"🚨 Got token_name: {token_name}")
             token_symbol = token_data.get("symbol", "")
+            print(f"🚨 Got token_symbol: {token_symbol}")
             token_address = token_data.get("address", "")
+            print(f"🚨 Got token_address: {token_address}")
             
             print("✅ Reached line 89 - Starting social analysis")
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
