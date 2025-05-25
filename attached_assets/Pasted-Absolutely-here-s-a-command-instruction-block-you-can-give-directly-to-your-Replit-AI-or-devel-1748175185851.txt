@@ -1,0 +1,86 @@
+Absolutely — here’s a **command/instruction block** you can give directly to your Replit AI or developer bot to build the **Decision Stage** of your CoinCatcher bot using scoring + machine learning:
+
+---
+
+### 🧠 Replit Bot Instruction – Decision Stage with Scoring + Machine Learning
+
+````markdown
+### 📦 Module: decision_maker.py
+
+Build a new module `decision_maker.py` that will take all token data (social, sentiment, security, etc.) and return a final decision: `"buy"` or `"skip"`.
+
+---
+
+### 🔢 Scoring System (Weighted Formula)
+
+Use this formula to compute a total score for each token:
+
+```python
+score = (
+    token["social_score"] * 0.40 +
+    token["sentiment_score"] * 0.15 +
+    (100 - token["security_risk_score"]) * 0.15 +  # safer = better
+    normalize(token["age_in_minutes"]) * 0.10 +     # newer = better
+    normalize(token["holders_count"]) * 0.05 +
+    normalize(token["volume_24h"]) * 0.05 +
+    normalize(token["engagement_score"]) * 0.05
+)
+````
+
+Define a helper function `normalize(value)` to scale data between 0-100 using either min-max scaling or log scale for skewed data.
+
+---
+
+### ✅ Buy Signal Threshold
+
+```python
+if score >= 65:
+    return "buy"
+else:
+    return "skip"
+```
+
+---
+
+### 🤖 Machine Learning Integration (v2)
+
+Add an optional method to **train a model** based on past signals:
+
+1. Store a dataset of token features + outcomes (`buy` or `skip`).
+2. Use a lightweight classifier (e.g., `RandomForestClassifier` or `XGBoost`) from `scikit-learn`.
+3. Train on features: `social_score, sentiment_score, security_risk_score, age, holders, volume, engagement`.
+4. During inference, compare ML prediction with the score-based result.
+5. If both agree on `"buy"` → stronger signal.
+
+---
+
+### 🧪 Usage
+
+Expose the main method:
+
+```python
+def evaluate_token(token_data: Dict[str, Any]) -> Tuple[str, float]:
+    """
+    Returns decision ("buy"/"skip") and raw score (0-100).
+    """
+```
+
+You can import this module in your pipeline and call:
+
+```python
+decision, score = evaluate_token(token_data)
+```
+
+---
+
+### Notes
+
+* Future: Save past token results to `decisions_log.csv` for ML training.
+* Consider `joblib` to persist ML models after training.
+
+```
+
+---
+
+Let me know if you also want me to generate the actual Python code file (`decision_maker.py`) based on this plan.
+```

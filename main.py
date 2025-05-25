@@ -22,7 +22,7 @@ from integrated_security_verifier import IntegratedSecurityVerifier
 # Trending keywords removed as requested
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from social_verification import SocialVerifier
-from decision_and_signal_generator import DecisionAndSignalGenerator
+from decision_maker import IntelligentDecisionMaker
 
 # Configure logging
 logging.basicConfig(
@@ -121,9 +121,9 @@ print("🔧 Created social_verifier instance.")
 print(f"🔧 Verifier type after creation: {type(social_verifier)}")
 logger.info("Initialized Social Verification system")
 
-# Initialize Decision and Signal Generator
-decision_generator = DecisionAndSignalGenerator()
-logger.info("Initialized Decision and Signal Generator")
+# Initialize Intelligent Decision Maker
+decision_maker = IntelligentDecisionMaker()
+logger.info("Initialized Intelligent Decision Maker")
 
 @app.route('/')
 def index():
@@ -415,32 +415,75 @@ async def discover_tokens():
                             if is_socially_viable:
                                 logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
                                 try:
-                                    should_signal, signal_type, decision_details = decision_generator.make_decision(token_data)
+                                    decision, score, analysis = decision_maker.evaluate_token(token_data)
+                                    
+                                    if decision in ["buy", "strong_buy"]:
+                                        # Import reliable telegram sender
+                                        from reliable_telegram_sender import send_message
+                                        
+                                        # Generate Telegram signal
+                                        signal_type = analysis.get("signal_type", "BUY")
+                                        priority = analysis.get("priority", "MEDIUM")
+                                        reasoning = analysis.get("reasoning", "")
+                                        
+                                        # Format Telegram message
+                                        name = token_data.get("name", "Unknown")
+                                        symbol = token_data.get("symbol", "???")
+                                        address = token_data.get("address", "")
+                                        market_cap = token_data.get("market_cap", 0)
+                                        liquidity = token_data.get("liquidity", 0)
+                                        age_hours = token_data.get("age_hours", 0)
+                                        
+                                        # Get security and social scores
+                                        security_data = token_data.get("security", {})
+                                        risk_score = security_data.get("risk_score", 10)
+                                        security_score = max(0, 100 - (risk_score * 10))
+                                        social_score = token_data.get("social", {}).get("social_score", 0)
+                                        
+                                        emoji = "🚀" if decision == "strong_buy" else "📈"
+                                        
+                                        telegram_message = f"""{emoji} {signal_type} - {name} ({symbol})
+
+🏷️ Token Info:
+📍 Address: {address[:8]}...{address[-8:]}
+💰 Market Cap: ${market_cap:,.0f}
+💧 Liquidity: ${liquidity:,.0f}
+⏰ Age: {age_hours:.1f} hours
+
+📊 Scores:
+🔒 Security: {security_score:.0f}/100
+🐦 Social: {social_score:.1f}/100
+🎯 Decision: {score:.1f}/100
+
+⚡ Priority: {priority}
+🕐 Time: {datetime.now().strftime('%H:%M:%S')}
+
+💡 Analysis: {reasoning}"""
+                                        
+                                        # Send to Telegram
+                                        success = send_message(telegram_message)
+                                        
+                                        logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
+                                        logger.info(f"Signal Type: {signal_type} | Score: {score:.1f}/100")
+                                        logger.info(f"Telegram Sent: {'✅' if success else '❌'}")
+                                        
+                                        # Save signal data
+                                        token_data["signal"] = {
+                                            "decision": decision,
+                                            "score": score,
+                                            "type": signal_type,
+                                            "message": telegram_message,
+                                            "analysis": analysis,
+                                            "telegram_sent": success,
+                                            "generated_at": time.time()
+                                        }
+                                        
+                                        system_status["signals_generated"] += 1
+                                    else:
+                                        logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria (Score: {score:.1f}/100)")
                                 except Exception as e:
                                     logger.error(f"Error in decision generation: {e}")
                                     continue
-                                
-                                if should_signal:
-                                    # Generate Telegram signal
-                                    telegram_message = decision_generator.generate_telegram_signal(
-                                        token_data, signal_type, decision_details
-                                    )
-                                    
-                                    logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
-                                    logger.info(f"Signal Type: {signal_type}")
-                                    logger.info(f"Telegram Message Preview: {telegram_message[:100]}...")
-                                    
-                                    # Save signal data
-                                    token_data["signal"] = {
-                                        "type": signal_type,
-                                        "message": telegram_message,
-                                        "details": decision_details,
-                                        "generated_at": time.time()
-                                    }
-                                    
-                                    system_status["signals_generated"] += 1
-                                else:
-                                    logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria")
                             
                             # Store the token (regardless of social/signal outcome for tracking)
                             discovered_tokens.append(token_data)

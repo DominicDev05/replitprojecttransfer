@@ -1,0 +1,520 @@
+#!/usr/bin/env python3
+"""
+Intelligent Decision Making System for CoinCatcher
+
+This module combines weighted scoring with machine learning pattern recognition
+to make smart buy/skip decisions on tokens that have passed security and social verification.
+
+Features:
+- Weighted scoring formula optimized for meme token discovery
+- Machine learning pattern recognition for improved accuracy
+- Self-improving system that learns from signal outcomes
+- Dual validation: scoring + ML must agree for strongest signals
+"""
+
+import os
+import json
+import time
+import math
+import logging
+import pandas as pd
+import numpy as np
+from typing import Dict, List, Any, Tuple, Optional
+from datetime import datetime
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, classification_report
+import joblib
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger("decision_maker")
+
+class IntelligentDecisionMaker:
+    """
+    Intelligent decision making system that combines weighted scoring
+    with machine learning pattern recognition.
+    """
+    
+    def __init__(self):
+        """Initialize the intelligent decision maker"""
+        
+        # Scoring weights (optimized for meme token discovery)
+        self.weights = {
+            "social_score": 0.40,      # Market buzz - highest priority
+            "sentiment_score": 0.15,   # Twitter sentiment analysis
+            "security_score": 0.15,    # Security (inverted risk - safer = better)
+            "age_score": 0.10,         # Token age (newer = more potential)
+            "holders_score": 0.05,     # Number of holders
+            "volume_score": 0.05,      # 24h volume
+            "engagement_score": 0.05,  # Social engagement
+            "liquidity_score": 0.05    # Market liquidity
+        }
+        
+        # Decision thresholds
+        self.buy_threshold = 65.0      # 65+ points = BUY signal
+        self.strong_buy_threshold = 80.0  # 80+ points = STRONG BUY
+        
+        # Machine learning components
+        self.ml_model = None
+        self.scaler = StandardScaler()
+        self.ml_enabled = False
+        self.feature_columns = [
+            'social_score', 'sentiment_score', 'security_score', 'age_score',
+            'holders_score', 'volume_score', 'engagement_score', 'liquidity_score'
+        ]
+        
+        # Data storage
+        self.decisions_log_file = "data/decisions_log.csv"
+        self.model_file = "data/decision_model.pkl"
+        self.scaler_file = "data/decision_scaler.pkl"
+        
+        # Ensure data directory exists
+        os.makedirs("data", exist_ok=True)
+        
+        # Load existing ML model if available
+        self._load_ml_model()
+        
+        logger.info("🧠 Intelligent Decision Maker initialized")
+        logger.info(f"📊 Scoring weights: {self.weights}")
+        logger.info(f"🎯 Buy threshold: {self.buy_threshold}")
+        logger.info(f"🤖 ML enabled: {self.ml_enabled}")
+    
+    def normalize(self, value: float, min_val: float = 0, max_val: float = 100, 
+                  log_scale: bool = False) -> float:
+        """
+        Normalize a value to 0-100 scale.
+        
+        Args:
+            value: Value to normalize
+            min_val: Minimum expected value
+            max_val: Maximum expected value
+            log_scale: Whether to use logarithmic scaling
+            
+        Returns:
+            Normalized value (0-100)
+        """
+        if value is None or value < 0:
+            return 0
+        
+        if log_scale and value > 0:
+            # Logarithmic scaling for skewed data (volume, market cap)
+            value = math.log10(value + 1)
+            max_val = math.log10(max_val + 1)
+            min_val = math.log10(min_val + 1) if min_val > 0 else 0
+        
+        # Min-max normalization
+        if max_val <= min_val:
+            return 50  # Default middle value
+        
+        normalized = ((value - min_val) / (max_val - min_val)) * 100
+        return max(0, min(100, normalized))
+    
+    def _extract_scores(self, token_data: Dict[str, Any]) -> Dict[str, float]:
+        """
+        Extract and normalize all scoring components from token data.
+        
+        Args:
+            token_data: Complete token information
+            
+        Returns:
+            Dictionary of normalized scores (0-100)
+        """
+        scores = {}
+        
+        # Social score (already 0-100 from social verification)
+        social_data = token_data.get("social", {})
+        scores["social_score"] = social_data.get("social_score", 0)
+        
+        # Sentiment score (from social verification sentiment analysis)
+        scores["sentiment_score"] = social_data.get("sentiment_score", 50)  # Default neutral
+        
+        # Security score (convert risk 0-10 to security 0-100, inverted)
+        security_data = token_data.get("security", {})
+        risk_score = security_data.get("risk_score", 10)  # Default highest risk
+        scores["security_score"] = max(0, 100 - (risk_score * 10))
+        
+        # Age score (newer tokens get higher scores)
+        age_hours = token_data.get("age_hours", 999)
+        if age_hours <= 1:
+            scores["age_score"] = 100  # Brand new
+        elif age_hours <= 6:
+            scores["age_score"] = 90   # Very fresh
+        elif age_hours <= 12:
+            scores["age_score"] = 80   # Fresh
+        elif age_hours <= 24:
+            scores["age_score"] = 70   # Recent
+        elif age_hours <= 48:
+            scores["age_score"] = 50   # Acceptable
+        else:
+            scores["age_score"] = 20   # Too old
+        
+        # Holders score (more holders = better distribution)
+        holders = token_data.get("holders_count", 0)
+        scores["holders_score"] = self.normalize(holders, 0, 10000, log_scale=True)
+        
+        # Volume score (24h trading volume)
+        volume_24h = token_data.get("volume_24h", 0)
+        scores["volume_score"] = self.normalize(volume_24h, 0, 1000000, log_scale=True)
+        
+        # Engagement score (social media engagement)
+        engagement = social_data.get("engagement_score", 0)
+        scores["engagement_score"] = engagement
+        
+        # Liquidity score
+        liquidity = token_data.get("liquidity", 0)
+        scores["liquidity_score"] = self.normalize(liquidity, 0, 100000, log_scale=True)
+        
+        return scores
+    
+    def calculate_weighted_score(self, scores: Dict[str, float]) -> float:
+        """
+        Calculate weighted total score using the scoring formula.
+        
+        Args:
+            scores: Dictionary of normalized scores
+            
+        Returns:
+            Total weighted score (0-100)
+        """
+        total_score = 0.0
+        
+        for component, weight in self.weights.items():
+            component_score = scores.get(component, 0)
+            weighted_contribution = component_score * weight
+            total_score += weighted_contribution
+            
+            logger.debug(f"  {component}: {component_score:.1f} × {weight} = {weighted_contribution:.1f}")
+        
+        return min(100, max(0, total_score))
+    
+    def evaluate_token(self, token_data: Dict[str, Any]) -> Tuple[str, float, Dict[str, Any]]:
+        """
+        Make final decision on token using weighted scoring + optional ML.
+        
+        Args:
+            token_data: Complete token information
+            
+        Returns:
+            Tuple of (decision, score, analysis_details)
+        """
+        try:
+            token_name = token_data.get("name", "Unknown")
+            logger.info(f"🧠 Evaluating token: {token_name}")
+            
+            # Extract and normalize all scores
+            scores = self._extract_scores(token_data)
+            
+            # Calculate weighted score
+            weighted_score = self.calculate_weighted_score(scores)
+            
+            # Make score-based decision
+            if weighted_score >= self.strong_buy_threshold:
+                score_decision = "strong_buy"
+                signal_type = "STRONG_BUY"
+                priority = "HIGH"
+            elif weighted_score >= self.buy_threshold:
+                score_decision = "buy"
+                signal_type = "BUY"
+                priority = "MEDIUM"
+            else:
+                score_decision = "skip"
+                signal_type = "SKIP"
+                priority = "LOW"
+            
+            # ML prediction (if available)
+            ml_decision = None
+            ml_confidence = 0.0
+            if self.ml_enabled and self.ml_model:
+                try:
+                    ml_decision, ml_confidence = self._predict_with_ml(scores)
+                except Exception as e:
+                    logger.warning(f"ML prediction failed: {e}")
+                    ml_decision = None
+            
+            # Final decision logic
+            final_decision = score_decision
+            confidence_boost = 0
+            
+            if ml_decision and ml_decision == score_decision:
+                # Both scoring and ML agree - boost confidence
+                confidence_boost = 10
+                logger.info(f"✅ ML and scoring agree: {score_decision}")
+            elif ml_decision and ml_decision != score_decision:
+                # Disagreement - be more conservative
+                if score_decision == "strong_buy":
+                    final_decision = "buy"  # Downgrade
+                elif score_decision == "buy" and ml_decision == "skip":
+                    final_decision = "skip"  # Be conservative
+                logger.info(f"⚠️ ML ({ml_decision}) disagrees with scoring ({score_decision})")
+            
+            # Adjust final score with confidence boost
+            final_score = min(100, weighted_score + confidence_boost)
+            
+            # Create analysis details
+            analysis = {
+                "token_name": token_name,
+                "weighted_score": weighted_score,
+                "final_score": final_score,
+                "score_decision": score_decision,
+                "ml_decision": ml_decision,
+                "ml_confidence": ml_confidence,
+                "final_decision": final_decision,
+                "signal_type": signal_type,
+                "priority": priority,
+                "component_scores": scores,
+                "timestamp": time.time(),
+                "reasoning": self._generate_reasoning(final_decision, final_score, scores)
+            }
+            
+            # Log the decision to CSV for future ML training
+            self._log_decision(token_data, analysis)
+            
+            logger.info(f"📊 {token_name}: {final_decision.upper()} (Score: {final_score:.1f}/100)")
+            
+            return final_decision, final_score, analysis
+            
+        except Exception as e:
+            logger.error(f"Error evaluating token {token_data.get('name', 'Unknown')}: {e}")
+            return "skip", 0.0, {"error": str(e)}
+    
+    def _predict_with_ml(self, scores: Dict[str, float]) -> Tuple[str, float]:
+        """
+        Make prediction using ML model.
+        
+        Args:
+            scores: Normalized component scores
+            
+        Returns:
+            Tuple of (prediction, confidence)
+        """
+        if not self.ml_model or not self.ml_enabled:
+            return None, 0.0
+        
+        # Prepare feature vector
+        features = [scores.get(col, 0) for col in self.feature_columns]
+        features_scaled = self.scaler.transform([features])
+        
+        # Make prediction
+        prediction_proba = self.ml_model.predict_proba(features_scaled)[0]
+        prediction = self.ml_model.predict(features_scaled)[0]
+        
+        # Convert prediction to decision
+        if prediction == 1:
+            decision = "buy"
+            confidence = prediction_proba[1]
+        else:
+            decision = "skip" 
+            confidence = prediction_proba[0]
+        
+        return decision, confidence
+    
+    def _generate_reasoning(self, decision: str, score: float, scores: Dict[str, float]) -> str:
+        """
+        Generate human-readable reasoning for the decision.
+        
+        Args:
+            decision: Final decision
+            score: Final score
+            scores: Component scores
+            
+        Returns:
+            Reasoning string
+        """
+        if decision == "strong_buy":
+            return f"Exceptional token with outstanding fundamentals (Score: {score:.1f}). Strong social momentum and solid security profile."
+        elif decision == "buy":
+            return f"Promising token meeting all criteria (Score: {score:.1f}). Good balance of social activity and security."
+        else:
+            # Identify weak areas
+            weak_areas = []
+            if scores.get("social_score", 0) < 50:
+                weak_areas.append("limited social activity")
+            if scores.get("security_score", 0) < 60:
+                weak_areas.append("security concerns")
+            if scores.get("sentiment_score", 0) < 40:
+                weak_areas.append("negative sentiment")
+            
+            if weak_areas:
+                return f"Token below threshold (Score: {score:.1f}). Issues: {', '.join(weak_areas)}"
+            else:
+                return f"Token below minimum threshold (Score: {score:.1f})"
+    
+    def _log_decision(self, token_data: Dict[str, Any], analysis: Dict[str, Any]):
+        """
+        Log decision to CSV for future ML training.
+        
+        Args:
+            token_data: Original token data
+            analysis: Decision analysis results
+        """
+        try:
+            # Prepare log entry
+            log_entry = {
+                "timestamp": datetime.now().isoformat(),
+                "token_name": token_data.get("name", ""),
+                "token_symbol": token_data.get("symbol", ""),
+                "token_address": token_data.get("address", ""),
+                "decision": analysis["final_decision"],
+                "score": analysis["final_score"],
+                "weighted_score": analysis["weighted_score"],
+                **analysis["component_scores"]  # Add all component scores
+            }
+            
+            # Convert to DataFrame and append to CSV
+            df = pd.DataFrame([log_entry])
+            
+            if os.path.exists(self.decisions_log_file):
+                df.to_csv(self.decisions_log_file, mode='a', header=False, index=False)
+            else:
+                df.to_csv(self.decisions_log_file, mode='w', header=True, index=False)
+                
+        except Exception as e:
+            logger.error(f"Error logging decision: {e}")
+    
+    def train_ml_model(self, min_samples: int = 50) -> bool:
+        """
+        Train ML model on logged decisions.
+        
+        Args:
+            min_samples: Minimum number of samples needed for training
+            
+        Returns:
+            Success status
+        """
+        try:
+            if not os.path.exists(self.decisions_log_file):
+                logger.warning("No decisions log file found for ML training")
+                return False
+            
+            # Load training data
+            df = pd.read_csv(self.decisions_log_file)
+            
+            if len(df) < min_samples:
+                logger.warning(f"Not enough samples for ML training: {len(df)} < {min_samples}")
+                return False
+            
+            # Prepare features and targets
+            X = df[self.feature_columns].fillna(0)
+            y = (df['decision'] == 'buy').astype(int)  # Convert to binary: buy=1, skip=0
+            
+            # Split data
+            X_train, X_test, y_train, y_test = train_test_split(
+                X, y, test_size=0.2, random_state=42, stratify=y
+            )
+            
+            # Scale features
+            X_train_scaled = self.scaler.fit_transform(X_train)
+            X_test_scaled = self.scaler.transform(X_test)
+            
+            # Train model
+            self.ml_model = RandomForestClassifier(
+                n_estimators=100,
+                max_depth=10,
+                random_state=42,
+                class_weight='balanced'
+            )
+            
+            self.ml_model.fit(X_train_scaled, y_train)
+            
+            # Evaluate model
+            y_pred = self.ml_model.predict(X_test_scaled)
+            accuracy = accuracy_score(y_test, y_pred)
+            
+            logger.info(f"🤖 ML model trained successfully!")
+            logger.info(f"📊 Training samples: {len(df)}")
+            logger.info(f"🎯 Test accuracy: {accuracy:.3f}")
+            
+            # Save model and scaler
+            joblib.dump(self.ml_model, self.model_file)
+            joblib.dump(self.scaler, self.scaler_file)
+            
+            self.ml_enabled = True
+            
+            return True
+            
+        except Exception as e:
+            logger.error(f"Error training ML model: {e}")
+            return False
+    
+    def _load_ml_model(self):
+        """Load existing ML model if available"""
+        try:
+            if os.path.exists(self.model_file) and os.path.exists(self.scaler_file):
+                self.ml_model = joblib.load(self.model_file)
+                self.scaler = joblib.load(self.scaler_file)
+                self.ml_enabled = True
+                logger.info("🤖 Pre-trained ML model loaded successfully")
+            else:
+                logger.info("🤖 No pre-trained ML model found")
+        except Exception as e:
+            logger.warning(f"Error loading ML model: {e}")
+            self.ml_enabled = False
+    
+    def get_statistics(self) -> Dict[str, Any]:
+        """
+        Get decision making statistics.
+        
+        Returns:
+            Statistics dictionary
+        """
+        stats = {
+            "ml_enabled": self.ml_enabled,
+            "buy_threshold": self.buy_threshold,
+            "strong_buy_threshold": self.strong_buy_threshold,
+            "weights": self.weights,
+            "total_decisions": 0,
+            "buy_decisions": 0,
+            "skip_decisions": 0
+        }
+        
+        try:
+            if os.path.exists(self.decisions_log_file):
+                df = pd.read_csv(self.decisions_log_file)
+                stats["total_decisions"] = len(df)
+                stats["buy_decisions"] = len(df[df['decision'] == 'buy'])
+                stats["skip_decisions"] = len(df[df['decision'] == 'skip'])
+        except Exception as e:
+            logger.error(f"Error getting statistics: {e}")
+        
+        return stats
+
+
+# Test function
+def test_decision_maker():
+    """Test the intelligent decision maker"""
+    decision_maker = IntelligentDecisionMaker()
+    
+    # Test token data
+    test_token = {
+        "name": "Test Meme Token",
+        "symbol": "TEST",
+        "address": "TestAddress123456789",
+        "market_cap": 500000,
+        "liquidity": 15000,
+        "age_hours": 6,
+        "holders_count": 250,
+        "volume_24h": 50000,
+        "security": {"risk_score": 2.0},  # Good security
+        "social": {
+            "social_score": 75,  # Good social score
+            "sentiment_score": 80,  # Positive sentiment
+            "engagement_score": 70
+        }
+    }
+    
+    # Make decision
+    decision, score, analysis = decision_maker.evaluate_token(test_token)
+    
+    print(f"\n🧠 Decision Maker Test Results:")
+    print(f"📊 Decision: {decision.upper()}")
+    print(f"📈 Score: {score:.1f}/100")
+    print(f"💡 Reasoning: {analysis['reasoning']}")
+    print(f"🔧 Component Scores: {analysis['component_scores']}")
+    
+    return decision_maker
+
+
+if __name__ == "__main__":
+    test_decision_maker()
