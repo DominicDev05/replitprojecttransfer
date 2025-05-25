@@ -263,19 +263,19 @@ class SocialVerifier:
             
             # NEW PROGRESSIVE SCORING SYSTEM
             
-            # Volume Score (40% weight) - Progressive tiers
-            if mention_count >= 100:
+            # Volume Score (40% weight) - FIXED: Realistic tiers for 60/100+ threshold
+            if mention_count >= 50:
                 volume_score = 100
-            elif mention_count >= 50:
-                volume_score = 80
-            elif mention_count >= 25:
-                volume_score = 60
+            elif mention_count >= 30:
+                volume_score = 85
+            elif mention_count >= 20:
+                volume_score = 70  # CRITICAL FIX: 20 mentions now gets 70 instead of 40
             elif mention_count >= 15:
-                volume_score = 40
+                volume_score = 60  # CRITICAL FIX: 15 mentions now gets 60 instead of 40
             elif mention_count >= 10:
-                volume_score = 30
+                volume_score = 45
             elif mention_count >= 5:
-                volume_score = 20
+                volume_score = 25
             else:
                 volume_score = 0
             
