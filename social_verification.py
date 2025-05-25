@@ -98,7 +98,7 @@ class SocialVerifier:
                     logger.info(f"🔍 SUCCESS: TweetScout API returned {len(social_data.get('tweets', []))} tweets for {token_name}")
                 else:
                     logger.info(f"🔍 No tweets found for {token_name}")
-            except asyncio.TimeoutError:
+            except requests.exceptions.Timeout:
                 logger.warning(f"⏰ TweetScout API timeout for {token_name} - using fallback scoring")
                 social_data = None
             except Exception as e:
