@@ -140,16 +140,40 @@ class TokenDataValidator:
             logger.error(f"❌ Validation error for {token_address}: {e}")
             return False, None
     
-    def validate_token(self, token_name: str, token_symbol: str, token_address: str, 
-                      reported_market_cap: float = None) -> Tuple[bool, Optional[Dict[str, Any]], str]:
+    def check_token_age(self, token_created_timestamp: int, min_age_minutes: int = 45) -> Tuple[bool, str]:
         """
-        Complete token validation including spam detection and real market data verification.
+        Check if token meets minimum age requirement.
+        
+        Args:
+            token_created_timestamp: Token creation timestamp
+            min_age_minutes: Minimum age in minutes (default: 45)
+            
+        Returns:
+            Tuple of (meets_age_requirement, age_info)
+        """
+        if not token_created_timestamp:
+            return True, "No creation time available - allowing"
+        
+        current_time = int(time.time())
+        token_age_seconds = current_time - token_created_timestamp
+        token_age_minutes = token_age_seconds / 60
+        
+        if token_age_minutes < min_age_minutes:
+            return False, f"Token too young: {token_age_minutes:.1f} minutes (minimum: {min_age_minutes})"
+        
+        return True, f"Token age: {token_age_minutes:.1f} minutes ✅"
+
+    def validate_token(self, token_name: str, token_symbol: str, token_address: str, 
+                      reported_market_cap: float = None, token_created_at: int = None) -> Tuple[bool, Optional[Dict[str, Any]], str]:
+        """
+        Complete token validation including spam detection, age requirement, and real market data verification.
         
         Args:
             token_name: Token name
             token_symbol: Token symbol  
             token_address: Token contract address
             reported_market_cap: Market cap reported by discovery API
+            token_created_at: Token creation timestamp
             
         Returns:
             Tuple of (is_valid, validated_data, rejection_reason)
@@ -158,7 +182,15 @@ class TokenDataValidator:
         if self.is_spam_token(token_name, token_symbol):
             return False, None, "Spam pattern detected"
         
-        # Step 2: Validate with real market data
+        # Step 2: Check minimum age requirement (45 minutes)
+        meets_age, age_info = self.check_token_age(token_created_at, min_age_minutes=45)
+        if not meets_age:
+            logger.warning(f"❌ {age_info}")
+            return False, None, age_info
+        
+        logger.info(f"✅ {age_info}")
+        
+        # Step 3: Validate with real market data
         is_valid, market_data = self.validate_with_dexscreener(token_address)
         
         if not is_valid:

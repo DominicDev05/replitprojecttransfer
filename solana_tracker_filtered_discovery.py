@@ -42,6 +42,7 @@ class SolanaTrackerFilteredDiscovery:
             "min_market_cap": 40000,
             "max_market_cap": 10000000,
             "min_liquidity": 2000,  # Approximates 5-minute volume
+            "min_age_minutes": 45,  # Minimum age to allow real trading data development
             "max_age_hours": 48
         }
         
@@ -50,6 +51,10 @@ class SolanaTrackerFilteredDiscovery:
     def get_timestamp_48h_ago(self) -> int:
         """Get timestamp in milliseconds for 48 hours ago"""
         return int((time.time() - 48 * 3600) * 1000)
+    
+    def get_timestamp_45min_ago(self) -> int:
+        """Get timestamp in milliseconds for 45 minutes ago"""
+        return int((time.time() - 45 * 60) * 1000)
     
     def search_filtered_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -64,14 +69,16 @@ class SolanaTrackerFilteredDiscovery:
             # Build API request with all filters applied server-side
             url = f"{self.base_url}/search"
             
-            # Calculate timestamp for 48 hours ago
+            # Calculate timestamp range: 45 minutes to 48 hours ago
             timestamp_48h_ago = self.get_timestamp_48h_ago()
+            timestamp_45min_ago = self.get_timestamp_45min_ago()
             
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
-                "minCreatedAt": timestamp_48h_ago
+                "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
+                "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }
             
             logger.info(f"API params: {params}")
@@ -128,6 +135,50 @@ class SolanaTrackerFilteredDiscovery:
             logger.warning(f"Error fetching detailed token data for {token_address}: {e}")
             return None
 
+    def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Apply local age filtering to ensure tokens are between 45 minutes and 48 hours old.
+        
+        Args:
+            tokens: List of tokens to filter
+            
+        Returns:
+            List of tokens that meet age requirements
+        """
+        filtered_tokens = []
+        current_time = int(time.time())
+        min_age_seconds = 45 * 60  # 45 minutes
+        max_age_seconds = 48 * 3600  # 48 hours
+        
+        for token in tokens:
+            # Get token creation time (try different possible field names)
+            created_at = token.get('createdAt') or token.get('created_at') or token.get('pairCreatedAt')
+            
+            if not created_at:
+                logger.warning(f"No creation time for token {token.get('name', 'unknown')} - skipping")
+                continue
+            
+            # Convert to seconds if it's in milliseconds
+            if created_at > 1e12:  # Likely milliseconds
+                created_at = created_at / 1000
+            
+            token_age_seconds = current_time - created_at
+            token_age_minutes = token_age_seconds / 60
+            
+            # Check age requirements
+            if token_age_seconds < min_age_seconds:
+                logger.info(f"⏰ Skipping {token.get('name', 'unknown')} - too young ({token_age_minutes:.1f} min)")
+                continue
+            
+            if token_age_seconds > max_age_seconds:
+                logger.info(f"⏰ Skipping {token.get('name', 'unknown')} - too old ({token_age_minutes/60:.1f} hours)")
+                continue
+            
+            logger.info(f"✅ Age validated: {token.get('name', 'unknown')} ({token_age_minutes:.1f} min old)")
+            filtered_tokens.append(token)
+        
+        return filtered_tokens
+
     def normalize_token_data(self, raw_tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
         Convert Solana Tracker API response to normalized format with real risk data.
@@ -138,9 +189,13 @@ class SolanaTrackerFilteredDiscovery:
         Returns:
             List of normalized token data with authentic risk scores
         """
+        # First apply age filtering
+        age_filtered_tokens = self.apply_age_filter(raw_tokens)
+        logger.info(f"Age filtering: {len(raw_tokens)} → {len(age_filtered_tokens)} tokens")
+        
         normalized_tokens = []
         
-        for token in raw_tokens:
+        for token in age_filtered_tokens:
             try:
                 # Extract basic token information
                 token_address = token.get("mint", "")
