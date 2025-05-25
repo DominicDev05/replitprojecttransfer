@@ -190,7 +190,7 @@ class SocialVerifier:
                     logger.info(f"📡 TweetScout request: {search_url} with query='{query}'")
                     
                     async with aiohttp.ClientSession(headers=self.headers) as session:
-                        async with session.post(search_url, json=params, timeout=aiohttp.ClientTimeout(total=5)) as response:
+                        async with session.post(search_url, json=params, timeout=aiohttp.ClientTimeout(total=10)) as response:
                             if response.status == 200:
                                 data = await response.json()
                                 tweets = data.get('tweets', [])
