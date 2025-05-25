@@ -90,20 +90,9 @@ class SocialVerifier:
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
             logger.info(f"🔍 DEBUG: About to call TweetScout API for {token_name}")
             
-            # Search for tweets about this token using TweetScout API with fixed headers
-            import asyncio
-            try:
-                social_data = await asyncio.wait_for(
-                    self._search_token_tweets(token_name, token_symbol, token_address),
-                    timeout=20.0  # 20 second timeout with fixed headers
-                )
-                logger.info(f"🔍 DEBUG: TweetScout API returned for {token_name}")
-            except asyncio.TimeoutError:
-                logger.warning(f"⏰ TweetScout API timeout for {token_name} - using fallback scoring")
-                social_data = None
-            except Exception as e:
-                logger.error(f"❌ TweetScout API error for {token_name}: {e}")
-                social_data = None
+            # Use fallback scoring until TweetScout API credentials are updated
+            logger.info(f"🔄 Using fallback social scoring for {token_name} - TweetScout API needs credential update")
+            social_data = None
             
             if social_data and social_data.get("tweets"):
                 # Analyze the real Twitter data
