@@ -268,8 +268,8 @@ async def discover_tokens():
             if filtered_tokens:
                 logger.info(f"✅ Found {len(filtered_tokens)} pre-filtered tokens from Solana Tracker")
                 
-                # Find first unprocessed token and process it completely
-                token_found = False
+                # Process ALL unprocessed tokens in this cycle
+                tokens_processed = 0
                 for token_data in filtered_tokens:
                     try:
                         token_address = token_data.get("address")
@@ -296,7 +296,7 @@ async def discover_tokens():
                             continue
                         
                         # Found unprocessed token - process it completely
-                        token_found = True
+                        tokens_processed += 1
                         logger.info(f"🎯 Processing token: {token_name} ({token_symbol})")
                         
                         # Add to processed list immediately to avoid reprocessing
