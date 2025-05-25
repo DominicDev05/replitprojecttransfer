@@ -49,6 +49,28 @@ class SocialVerifier:
         }
         
         logger.info("Social Verifier initialized with TweetScout API")
+        
+        # Test TweetScout API connection on startup
+        self.test_api_connection()
+    
+    def test_api_connection(self):
+        """Test TweetScout API connection"""
+        try:
+            import requests
+            test_url = f"{self.base_url}/search-tweets"
+            test_payload = {"query": "test", "count": 1}
+            
+            logger.info(f"🧪 Testing TweetScout API connection...")
+            response = requests.post(test_url, headers=self.headers, json=test_payload, timeout=5)
+            logger.info(f"🧪 TweetScout API test response: {response.status_code}")
+            
+            if response.status_code == 200:
+                logger.info("✅ TweetScout API connection successful")
+            else:
+                logger.error(f"❌ TweetScout API test failed: {response.status_code} - {response.text[:100]}")
+                
+        except Exception as e:
+            logger.error(f"❌ TweetScout API connection test failed: {e}")
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
