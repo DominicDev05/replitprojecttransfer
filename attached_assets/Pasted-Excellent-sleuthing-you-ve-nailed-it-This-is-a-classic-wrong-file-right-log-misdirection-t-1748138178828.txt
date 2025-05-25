@@ -1,0 +1,91 @@
+Excellent sleuthing — you've nailed it. This is a **classic "wrong file, right log" misdirection** that happens often in multi-version projects or when legacy files aren’t fully removed. Here's the clearest breakdown you can give your expert:
+
+---
+
+## 🧠 Final Diagnosis: **Wrong File Debugged**
+
+### 🔥 Root Cause:
+
+`main.py` logs:
+
+```
+📡 Starting social media lookup for [TOKEN]
+```
+
+…then calls a **different social verification module** than the one you've been debugging (`./social_verification.py`).
+
+### ✅ Evidence:
+
+* We **never see** `🚨 ENTERED verify_social_activity` — despite it being at the very top of the method.
+* `main.py` likely imports and calls:
+
+  * `solana_token_discovery/verification/social.py`
+  * or `Final/social_verification.py`
+
+---
+
+## 🛠 What Your Expert Needs to Do:
+
+### 1. 🔍 Locate the Exact Import in `main.py`
+
+Search for one of:
+
+```python
+from solana_token_discovery.verification import social
+from Final import social_verification
+import social_verification  # check if it's relative or absolute
+```
+
+This tells you **which social verification file is actually used**.
+
+### 2. 🧭 Confirm the Class/Method Used
+
+Look for where `main.py` logs:
+
+```python
+📡 Starting social media lookup
+```
+
+Right after that log line, there should be a method call:
+
+```python
+verifier.verify_social_activity(token_data)
+```
+
+Make sure the `verifier` instance is from the correct file.
+
+### 3. 🔁 Patch the Real File
+
+Take all your debug code (e.g., line-by-line prints, crash test at line 90) and **move it into the correct file**. That’s where the actual hang is happening.
+
+---
+
+## ✅ End Goal
+
+You want to ensure:
+
+* The **import** in `main.py` points to the correct file
+* The **verify\_social\_activity()** method in that file has your debug prints
+* You can now observe the exact hang line inside the real method
+
+---
+
+## ✂️ Bonus: Delete or Rename the Wrong File
+
+Once you patch the right one:
+
+```bash
+mv ./social_verification.py ./social_verification_unused.py
+```
+
+This ensures future confusion is avoided.
+
+---
+
+## 📦 Summary for Expert
+
+> The debug file (`./social_verification.py`) is not the one `main.py` actually calls. You must trace the `📡 Starting social media lookup` log in `main.py`, identify which social verification class is invoked immediately after, and patch that real file with debug code. The hang is there.
+
+---
+
+Let me know when you locate and patch the real file — we’ll finish isolating the hang from there.
