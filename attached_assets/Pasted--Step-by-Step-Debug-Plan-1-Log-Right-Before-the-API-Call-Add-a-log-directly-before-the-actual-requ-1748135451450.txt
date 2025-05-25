@@ -1,0 +1,80 @@
+✅ Step-by-Step Debug Plan
+1. Log Right Before the API Call
+Add a log directly before the actual request, not just "📡 Starting social media lookup", but also:
+
+python
+Kopieren
+Bearbeiten
+print("✅ About to call TweetScout API with base_url:", self.base_url)
+This will confirm if execution even reaches the requests.get/post(...) line.
+
+2. Double Check the base_url
+Print self.base_url explicitly before use. You may be using a placeholder like:
+
+python
+Kopieren
+Bearbeiten
+self.base_url = "https://api.tweetscout.io"
+Make sure you're appending the path like:
+
+python
+Kopieren
+Bearbeiten
+url = f"{self.base_url}/search-tweets"
+Print the full URL to confirm:
+
+python
+Kopieren
+Bearbeiten
+print("🔗 Full URL:", url)
+3. Test API Key Format in Isolation
+Run a minimal test script outside your pipeline:
+
+python
+Kopieren
+Bearbeiten
+import requests
+
+headers = {
+    "X-API-KEY": "your_real_key_here"
+}
+url = "https://api.tweetscout.io/search-tweets"
+payload = {"query": "$XENCAT"}  # adapt if needed
+
+response = requests.post(url, json=payload, headers=headers)
+print("Status:", response.status_code)
+print("Response:", response.text)
+✅ This confirms whether:
+
+Your key is valid
+
+The endpoint exists
+
+You’re hitting the API correctly
+
+4. Increase Logging in Exception Block
+Your try/except is probably catching and silencing the problem. Use:
+
+python
+Kopieren
+Bearbeiten
+try:
+    ...
+except Exception as e:
+    import traceback
+    print("❌ Exception during TweetScout call:", e)
+    traceback.print_exc()
+✅ This will show stack traces for any hidden errors.
+
+5. Check for Silent async Mistakes
+If you’re using async code with requests (which is synchronous), it will never execute unless wrapped properly. If Flask is async (like Quart or FastAPI), use httpx instead.
+
+🛠️ Once You Find the Problem
+If it’s authentication, get a fresh API key from TweetScout and confirm required headers.
+
+If it’s a bad endpoint, request TweetScout’s API docs or contact support.
+
+If it’s a URL mismatch, fix the route construction.
+
+If it’s never reaching the code, trace your pipeline and see if any earlier filter stage fails silently.
+

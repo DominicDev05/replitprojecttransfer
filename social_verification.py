@@ -90,13 +90,9 @@ class SocialVerifier:
             logger.info(f"🔍 DEBUG: About to call TweetScout API for {token_name}")
             
             # Search for tweets about this token using TweetScout search-tweets endpoint
-            import asyncio
             try:
                 logger.info(f"🚀 Starting TweetScout API call for {token_name}")
-                social_data = await asyncio.wait_for(
-                    self._search_token_tweets(token_name, token_symbol, token_address),
-                    timeout=10.0  # 10 second timeout to prevent hanging
-                )
+                social_data = self._search_token_tweets_sync(token_name, token_symbol, token_address)
                 logger.info(f"✅ TweetScout API call completed for {token_name}")
                 if social_data:
                     logger.info(f"🔍 SUCCESS: TweetScout API returned {len(social_data.get('tweets', []))} tweets for {token_name}")
@@ -209,7 +205,7 @@ class SocialVerifier:
             logger.error(f"Error calculating social score: {e}")
             return security_score  # Fallback to security score
     
-    async def _search_token_tweets(self, name: str, symbol: str, address: str) -> Optional[Dict[str, Any]]:
+    def _search_token_tweets_sync(self, name: str, symbol: str, address: str) -> Optional[Dict[str, Any]]:
         """
         Search for tweets mentioning the token using TweetScout API.
         
@@ -246,6 +242,8 @@ class SocialVerifier:
                     logger.info(f"🔍 Searching TweetScout for: {query}")
                     logger.info(f"🔗 TweetScout URL: {url}")
                     logger.info(f"📦 Payload: {payload}")
+                    logger.info(f"🔑 Headers: {self.headers}")
+                    logger.info(f"✅ About to call TweetScout API with base_url: {self.base_url}")
                     
                     response = requests.post(url, headers=self.headers, json=payload, timeout=10)
                     logger.info(f"📊 TweetScout response status: {response.status_code}")

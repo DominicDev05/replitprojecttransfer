@@ -1,0 +1,29 @@
+2025-05-25 01:04:33,478 - main - INFO - ⏭️ Skipping PONY🦄🌈 - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Modl AI - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping DOGE - Tonken Doge - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Pups 🌎☮️ - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Slippi Seal - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping The PEPE Dog  - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Phantom Guy - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping XRP - Tonken Xrp - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Zebec Networkㅤ - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping FckGriffin - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping The Suprised Dog - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Crooky Meme - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping Zebec Networkㅤ - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping SendyHQ - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping FASHAI - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping WIZARDS OF DOGE - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping BUBU ❤️ DUDU - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - ⏭️ Skipping AI in Healthcare - processed within last 24 hours
+2025-05-25 01:04:33,479 - main - INFO - 🎯 Processing token: Tranquility Dog (TRQDOG)
+2025-05-25 01:04:33,483 - main - INFO - 📝 Added Tranquility Dog to 24-hour memory
+2025-05-25 01:04:33,483 - main - INFO - 🔒 Running security verification for Tranquility Dog
+2025-05-25 01:04:33,483 - integrated_security - INFO - Successfully verified 2DXkPP66iAR2DeDPRHPqtCHKVNydHuHQiACxqaZBFMYZ using AlphaMemeAnalyzer
+2025-05-25 01:04:33,483 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 01:04:33,483 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 01:04:38,483 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=1.9999999999999996
+2025-05-25 01:04:38,483 - main - INFO - ✅ Token Tranquility Dog PASSED security verification (Risk: 2.0/10)
+2025-05-25 01:04:38,483 - main - INFO - 🔄 Continuing to social verification for Tranquility Dog
+2025-05-25 01:04:38,483 - main - INFO - 🐦 Running social verification for Tranquility Dog
+2025-05-25 01:04:38,483 - main - INFO - 📡 Starting social media lookup for Tranquility Dog
