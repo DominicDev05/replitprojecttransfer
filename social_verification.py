@@ -41,12 +41,14 @@ class SocialVerifier:
         
         logger.info(f"🔑 TweetScout API Key loaded: {'✅ Found' if self.api_key else '❌ Missing'}")
         
-        # Social verification criteria
+        # Social verification criteria - MUCH STRICTER
         self.criteria = {
-            "min_tweet_count": 5,          # Minimum tweets mentioning token
-            "min_engagement_score": 30,    # Minimum engagement score (0-100)
-            "max_negative_sentiment": 70,  # Maximum negative sentiment %
-            "min_unique_users": 3          # Minimum unique users discussing token
+            "min_tweet_count": 15,         # Minimum tweets mentioning token (was 5)
+            "min_engagement_score": 70,    # Minimum engagement score (was 30)
+            "max_negative_sentiment": 40,  # Maximum negative sentiment % (was 70)
+            "min_unique_users": 8,         # Minimum unique users discussing token (was 3)
+            "min_crypto_relevance": 80,    # Require 80%+ crypto-related tweets
+            "min_avg_engagement": 500      # Minimum average engagement per tweet
         }
         
         logger.info("Social Verifier initialized with TweetScout API")
