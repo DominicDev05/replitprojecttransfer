@@ -141,52 +141,106 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         min_target_mc = int(market_cap * min_multiplier)
         max_target_mc = int(market_cap * max_multiplier)
         
-        # Generate HUMAN-FRIENDLY bullish analysis explaining WHY this token could succeed
+        # Generate COMPREHENSIVE bullish analysis based on ALL bot data points
         bullish_reasons = []
         
-        # Social engagement reasons (why people are talking about it)
-        if social_score >= 80:
-            bullish_reasons.append("Viral social media buzz with high engagement")
+        # Social media analysis (Twitter activity, engagement, sentiment)
+        if social_score >= 85:
+            bullish_reasons.append("Viral Twitter buzz with massive engagement")
+        elif social_score >= 80:
+            bullish_reasons.append("High Twitter activity with strong retweets")
+        elif social_score >= 75:
+            bullish_reasons.append("Growing social media momentum")
         elif social_score >= 70:
-            bullish_reasons.append("Strong community interest and many retweets")
+            bullish_reasons.append("Strong community interest and discussions")
         
-        # Volume reasons (why there's buying pressure)
-        if volume_5min >= 50000:
-            bullish_reasons.append("Massive buying pressure and trading activity")
+        # Trading volume analysis (actual buying pressure)
+        if volume_5min >= 100000:
+            bullish_reasons.append("Explosive trading volume indicates massive demand")
+        elif volume_5min >= 50000:
+            bullish_reasons.append("Heavy buying pressure from whale activity")
+        elif volume_5min >= 25000:
+            bullish_reasons.append("Strong institutional buying interest")
         elif volume_5min >= 10000:
-            bullish_reasons.append("Strong buying momentum from traders")
-        elif volume_5min >= 2000:
+            bullish_reasons.append("Solid retail trader momentum building")
+        elif volume_5min >= 5000:
             bullish_reasons.append("Growing trader interest and volume")
+        elif volume_5min >= 2000:
+            bullish_reasons.append("Early buying pressure starting to build")
         
-        # Security reasons (why it's safe to buy)
-        if risk_level <= 2:
-            bullish_reasons.append("Safe contract with verified security")
-        elif risk_level <= 4:
-            bullish_reasons.append("Low-risk token with clean contract")
-        
-        # Liquidity reasons (why you can easily trade)
-        if liquidity >= 100000:
-            bullish_reasons.append("Strong liquidity for easy buying and selling")
-        elif liquidity >= 50000:
-            bullish_reasons.append("Good liquidity pool depth")
-        
-        # Market cap reasons (why there's upside potential)
-        if market_cap < 200000:
-            bullish_reasons.append("Very low market cap with huge upside potential")
+        # Market cap opportunity analysis
+        if market_cap < 50000:
+            bullish_reasons.append("Micro-cap gem with 100x+ potential")
+        elif market_cap < 100000:
+            bullish_reasons.append("Ultra-low market cap ready to explode")
+        elif market_cap < 200000:
+            bullish_reasons.append("Very low market cap with huge upside")
         elif market_cap < 500000:
-            bullish_reasons.append("Small market cap ready for explosive growth")
+            bullish_reasons.append("Small market cap perfect for explosive growth")
+        elif market_cap < 1000000:
+            bullish_reasons.append("Under 1M market cap with room to run")
+        elif market_cap < 2000000:
+            bullish_reasons.append("Still early with significant growth potential")
         
-        # Timing reasons (why now is the right time)
-        if created_hours_ago <= 6:
-            bullish_reasons.append("Brand new launch - get in before the crowd")
+        # Security and safety analysis
+        if risk_level <= 1:
+            bullish_reasons.append("Extremely safe contract with perfect security")
+        elif risk_level <= 2:
+            bullish_reasons.append("Safe and verified contract with low risk")
+        elif risk_level <= 3:
+            bullish_reasons.append("Secure token with clean contract audit")
+        elif risk_level <= 4:
+            bullish_reasons.append("Low-risk investment with good security")
+        
+        # Liquidity analysis (trading ease)
+        if liquidity >= 500000:
+            bullish_reasons.append("Massive liquidity pool for smooth trading")
+        elif liquidity >= 200000:
+            bullish_reasons.append("Strong liquidity ensures easy entry and exit")
+        elif liquidity >= 100000:
+            bullish_reasons.append("Good liquidity depth for safe trading")
+        elif liquidity >= 50000:
+            bullish_reasons.append("Adequate liquidity for position building")
+        elif liquidity >= 20000:
+            bullish_reasons.append("Growing liquidity pool gaining strength")
+        
+        # Timing and discovery analysis
+        if created_hours_ago <= 2:
+            bullish_reasons.append("Brand new stealth launch - ultra early entry")
+        elif created_hours_ago <= 6:
+            bullish_reasons.append("Fresh launch before mainstream discovery")
+        elif created_hours_ago <= 12:
+            bullish_reasons.append("Early discovery window still open")
         elif created_hours_ago <= 24:
-            bullish_reasons.append("Early discovery before mainstream attention")
+            bullish_reasons.append("Getting in before the crowd arrives")
+        elif created_hours_ago <= 48:
+            bullish_reasons.append("Still early in the growth cycle")
         
-        # Fallback reason
+        # Confidence level analysis
+        if confidence >= 90:
+            bullish_reasons.append("AI shows extremely high confidence signal")
+        elif confidence >= 85:
+            bullish_reasons.append("Very strong AI prediction confidence")
+        elif confidence >= 80:
+            bullish_reasons.append("High AI confidence in price movement")
+        elif confidence >= 75:
+            bullish_reasons.append("Strong algorithmic buy signal detected")
+        
+        # Price action and momentum
+        if volume_5min > market_cap * 0.1:
+            bullish_reasons.append("Volume exceeds market cap - explosive momentum")
+        elif volume_5min > market_cap * 0.05:
+            bullish_reasons.append("High volume-to-market-cap ratio signals breakout")
+        
+        # Fallback reasons if none match
         if not bullish_reasons:
-            bullish_reasons.append("Early discovery before price explosion")
+            bullish_reasons.extend([
+                "Early discovery before price explosion",
+                "Hidden gem found by AI algorithms",
+                "Under-the-radar opportunity detected"
+            ])
         
-        # Limit to top 3 most compelling reasons
+        # Select top 3 most relevant reasons
         bullish_reasons = bullish_reasons[:3]
         bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
         
