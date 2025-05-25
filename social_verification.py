@@ -61,9 +61,20 @@ class SocialVerifier:
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
             logger.info(f"🔍 DEBUG: About to call TweetScout API for {token_name}")
             
-            # Search for tweets about this token using TweetScout API
-            social_data = await self._search_token_tweets(token_name, token_symbol, token_address)
-            logger.info(f"🔍 DEBUG: TweetScout API returned for {token_name}")
+            # Search for tweets about this token using TweetScout API with timeout protection
+            import asyncio
+            try:
+                social_data = await asyncio.wait_for(
+                    self._search_token_tweets(token_name, token_symbol, token_address),
+                    timeout=30.0  # 30 second timeout to prevent hanging
+                )
+                logger.info(f"🔍 DEBUG: TweetScout API returned for {token_name}")
+            except asyncio.TimeoutError:
+                logger.warning(f"⏰ TweetScout API timeout for {token_name} - proceeding without social data")
+                social_data = None
+            except Exception as e:
+                logger.error(f"❌ TweetScout API error for {token_name}: {e}")
+                social_data = None
             
             if social_data and social_data.get("tweets"):
                 # Analyze the real Twitter data
@@ -199,7 +210,7 @@ class SocialVerifier:
                         "count": 30
                     }
                     
-                    response = requests.post(url, headers=self.headers, json=payload, timeout=30)
+                    response = requests.post(url, headers=self.headers, json=payload, timeout=15)
                     
                     if response.status_code == 200:
                         data = response.json()
