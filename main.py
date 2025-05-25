@@ -367,10 +367,15 @@ async def discover_tokens():
                             try:
                                 # Add timeout protection for social verification
                                 print(f"🔧 EXPERT TEST: Entering await block for {token_data['name']}")
+                                print(f"🔧 About to call method on {type(social_verifier)} object...")
+                                
+                                start_time = time.time()
                                 is_socially_viable, social_details = await asyncio.wait_for(
                                     social_verifier.verify_token_social(token_data),
-                                    timeout=15.0  # 15 second timeout
+                                    timeout=8.0  # Reduced to 8 seconds for faster debugging
                                 )
+                                elapsed = time.time() - start_time
+                                print(f"🔧 Method completed in {elapsed:.2f} seconds")
                                 print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")
                                 print(f"🔧 EXPERT TEST: Returned from social verification for {token_data['name']}")
                                 logger.info(f"👀 Social verification completed for {token_data['name']}")
