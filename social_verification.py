@@ -92,8 +92,10 @@ class SocialVerifier:
             # Search for tweets about this token using TweetScout search-tweets endpoint
             try:
                 logger.info(f"🚀 Starting TweetScout API call for {token_name}")
+                logger.info(f"🔧 DEBUG: About to call sync method with name={token_name}, symbol={token_symbol}")
                 social_data = self._search_token_tweets_sync(token_name, token_symbol, token_address)
                 logger.info(f"✅ TweetScout API call completed for {token_name}")
+                logger.info(f"📋 Social data result: {type(social_data)} with {len(social_data.get('tweets', [])) if social_data else 0} tweets")
                 if social_data:
                     logger.info(f"🔍 SUCCESS: TweetScout API returned {len(social_data.get('tweets', []))} tweets for {token_name}")
                 else:
