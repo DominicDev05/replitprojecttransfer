@@ -33,7 +33,7 @@ class SocialVerifier:
             logger.error("❌ TWEETSCOUT_API_KEY not found in environment variables!")
             
         self.headers = {
-            "ApiKey": self.api_key,
+            "X-API-KEY": self.api_key,
             "Accept": "application/json",
             "Content-Type": "application/json"
         }
@@ -90,10 +90,20 @@ class SocialVerifier:
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol}) using TweetScout")
             logger.info(f"🔍 DEBUG: About to call TweetScout API for {token_name}")
             
-            # Skip TweetScout API for now due to hanging issues
-            logger.warning(f"⚠️ TweetScout API temporarily disabled due to connection issues for {token_name}")
-            logger.info(f"🔄 Please verify your TweetScout API credentials and endpoint access")
-            social_data = None
+            # Search for tweets about this token using TweetScout API with fixed headers
+            import asyncio
+            try:
+                social_data = await asyncio.wait_for(
+                    self._search_token_tweets(token_name, token_symbol, token_address),
+                    timeout=20.0  # 20 second timeout with fixed headers
+                )
+                logger.info(f"🔍 DEBUG: TweetScout API returned for {token_name}")
+            except asyncio.TimeoutError:
+                logger.warning(f"⏰ TweetScout API timeout for {token_name} - using fallback scoring")
+                social_data = None
+            except Exception as e:
+                logger.error(f"❌ TweetScout API error for {token_name}: {e}")
+                social_data = None
             
             if social_data and social_data.get("tweets"):
                 # Analyze the real Twitter data
