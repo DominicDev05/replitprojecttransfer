@@ -370,25 +370,25 @@ async def discover_tokens():
                                 print(f"🔧 About to call method on {type(social_verifier)} object...")
                                 
                                 start_time = time.time()
-                                # Expert's fix: Force proper event loop execution in Flask+Gunicorn
-                                try:
-                                    loop = asyncio.get_event_loop()
-                                    if loop.is_closed():
-                                        loop = asyncio.new_event_loop()
-                                        asyncio.set_event_loop(loop)
-                                    print("🔧 Using existing event loop")
-                                    is_socially_viable, social_details = await asyncio.wait_for(
-                                        loop.create_task(social_verifier.verify_token_social(token_data)),
-                                        timeout=8.0
-                                    )
-                                except RuntimeError:
-                                    # Fallback: Create new event loop for Flask+Gunicorn compatibility
-                                    print("🔧 Creating new event loop for Flask+Gunicorn")
+                                # Expert's DEFINITIVE fix: Use ThreadPoolExecutor for Flask+Gunicorn async compatibility
+                                import concurrent.futures
+                                
+                                def verify_token_social_sync_wrapper(token_data_arg):
+                                    """Wrapper to run async method in separate thread with new event loop"""
+                                    print("🔧 ThreadPoolExecutor wrapper starting...")
                                     loop = asyncio.new_event_loop()
                                     asyncio.set_event_loop(loop)
-                                    is_socially_viable, social_details = loop.run_until_complete(
-                                        asyncio.wait_for(social_verifier.verify_token_social(token_data), timeout=8.0)
-                                    )
+                                    try:
+                                        result = loop.run_until_complete(social_verifier.verify_token_social(token_data_arg))
+                                        print("🔧 ThreadPoolExecutor wrapper completed successfully")
+                                        return result
+                                    finally:
+                                        loop.close()
+                                
+                                print("🔧 Using ThreadPoolExecutor for WSGI compatibility")
+                                with concurrent.futures.ThreadPoolExecutor() as executor:
+                                    future = executor.submit(verify_token_social_sync_wrapper, token_data)
+                                    is_socially_viable, social_details = future.result(timeout=8)
                                 elapsed = time.time() - start_time
                                 print(f"🔧 Method completed in {elapsed:.2f} seconds")
                                 print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")

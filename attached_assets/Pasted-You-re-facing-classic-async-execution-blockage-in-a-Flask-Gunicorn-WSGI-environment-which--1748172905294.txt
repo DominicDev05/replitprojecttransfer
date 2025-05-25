@@ -1,0 +1,101 @@
+You're facing **classic async execution blockage in a Flask + Gunicorn (WSGI) environment**, which **cannot natively handle `await` and async coroutines** properly. This is the root cause of:
+
+* `loop.create_task()` creating the task,
+* the task **never being scheduled/executed**, and
+* `verify_token_social()` **never being entered**.
+
+---
+
+### ⚠️ CRUX: WSGI (Flask + Gunicorn) ≠ ASGI
+
+WSGI servers (Gunicorn with sync workers) **do not support true asyncio execution** — even if you create a task, the event loop **won’t schedule it** because the WSGI thread blocks it.
+
+That’s why:
+
+* You see `loop.create_task()`,
+* But the coroutine **never starts** (`print` inside never runs),
+* And the call **hangs**.
+
+---
+
+## ✅ DEFINITIVE FIX OPTIONS
+
+### 🔧 **Option A: Use ThreadPoolExecutor (Most Reliable in WSGI)**
+
+Use `ThreadPoolExecutor` to run your async coroutine in a separate thread, **then execute with `asyncio.run()`** inside that thread:
+
+```python
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+
+def verify_token_social_sync_wrapper(token_data):
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    return loop.run_until_complete(social_verifier.verify_token_social(token_data))
+
+# In Flask route / main
+with ThreadPoolExecutor() as executor:
+    future = executor.submit(verify_token_social_sync_wrapper, token_data)
+    is_socially_viable, social_details = future.result(timeout=8)
+```
+
+### ✅ This will:
+
+* Force actual execution of the coroutine
+* Avoid needing `await` in WSGI
+* Work inside Gunicorn, Flask, or any sync environment
+
+---
+
+### 🔄 Option B: Rewrite as Sync Method (Temporary Diagnostic Only)
+
+If you just want to **prove the method is reachable**, go sync temporarily:
+
+```python
+def verify_token_social_sync(self, token_data: Dict[str, Any]):
+    print("🚨 SYNC METHOD EXECUTED!")
+    return True, {"social_score": 85, "api_source": "Sync_Test"}
+```
+
+---
+
+### 🚀 Option C (Long-Term): Run Social Verification as **ASGI Microservice**
+
+Migrate social verification to **FastAPI**, deploy with **Uvicorn or Hypercorn**, and call via HTTP or internal RPC:
+
+* Flask handles main logic (WSGI)
+* SocialVerifier served separately on ASGI-compatible server
+* Communicate via HTTP (requests/`httpx`)
+
+---
+
+### 🧠 Option D: Migrate Entire Backend to ASGI (FastAPI)
+
+If you're ready for deeper change, this is the cleanest async-native path.
+
+---
+
+## ✅ Recommendation Summary
+
+| Option | Fix Type                               | Reliability     | Time to Implement |
+| ------ | -------------------------------------- | --------------- | ----------------- |
+| **A**  | `ThreadPoolExecutor` + `asyncio.run()` | ✅ ✅ ✅           | ⏱️ Low            |
+| B      | Sync mock method                       | ✅ (for testing) | ⏱️ Very low       |
+| C      | ASGI microservice                      | ✅✅              | ⏱️ Medium         |
+| D      | Full FastAPI                           | ✅✅✅             | ⏱️ High           |
+
+---
+
+## 🔍 Answer to Critical Question:
+
+> Why does `loop.create_task()` in Flask+Gunicorn never execute the coroutine body?
+
+**Because**:
+
+* The main WSGI request thread blocks,
+* The task is scheduled but never run,
+* There's no async event loop actually pumping tasks inside the Flask-Gunicorn WSGI thread.
+
+---
+
+Let me know if you want me to paste a full working version of Option A with `ThreadPoolExecutor`.
