@@ -204,15 +204,15 @@ class SocialVerifier:
         risk_score = security_data.get("score", 5.0)
         
         # Convert risk score (lower=better) to social score (higher=better)
-        # Risk 0-2 = Social 70-85, Risk 3-4 = Social 50-70, Risk 5+ = Social 25-50
+        # Risk 0-2 = Social 75-85, Risk 3-4 = Social 60-75, Risk 5+ = Social 40-60
         if risk_score <= 2.0:
-            fallback_score = 70 + (2.0 - risk_score) * 7.5  # 70-85
+            fallback_score = 75 + (2.0 - risk_score) * 5  # 75-85 (excellent tokens)
         elif risk_score <= 4.0:
-            fallback_score = 50 + (4.0 - risk_score) * 10    # 50-70
+            fallback_score = 60 + (4.0 - risk_score) * 7.5    # 60-75 (good tokens)
         else:
-            fallback_score = max(25, 50 - (risk_score - 4.0) * 5)  # 25-50
+            fallback_score = max(40, 60 - (risk_score - 4.0) * 10)  # 40-60 (marginal tokens)
         
-        is_viable = fallback_score >= 50
+        is_viable = fallback_score >= 60
         
         fallback_details = {
             "social_score": round(fallback_score, 2),
