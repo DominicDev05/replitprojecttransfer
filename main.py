@@ -485,7 +485,7 @@ async def discover_tokens():
                         logger.info("Continuing to next token...")
                         continue  # Continue to next token in the batch
                 
-                if not token_found:
+                if tokens_processed == 0:
                     logger.info("No unprocessed tokens found in this cycle - continuing discovery")
                     # No need to continue here, let it proceed to the 5-minute wait
             else:
