@@ -161,7 +161,7 @@ class SecurityVerification:
     
     async def _get_security_metrics(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
-        Get token security metrics.
+        Get token security metrics with enhanced error handling and validation.
         
         Args:
             token_address: Token address
@@ -170,8 +170,32 @@ class SecurityVerification:
             Security metrics or None if error
         """
         try:
-            # Get token security metrics from SolScan
-            security_metrics = self.solscan_client.calculate_token_security_metrics(token_address)
+            # Implement retry mechanism
+            max_retries = 3
+            retry_delay = 2
+            
+            for attempt in range(max_retries):
+                try:
+                    # Get token security metrics from SolScan
+                    security_metrics = await self.solscan_client.calculate_token_security_metrics(token_address)
+                    
+                    # Validate required fields
+                    required_fields = ['security_score', 'risk_level', 'mint_disabled', 'freeze_disabled']
+                    if not all(field in security_metrics for field in required_fields):
+                        raise ValueError(f"Missing required fields in security metrics")
+                        
+                    # Normalize and validate scores
+                    security_metrics['security_score'] = max(0, min(100, security_metrics.get('security_score', 0)))
+                    security_metrics['risk_level'] = max(0, min(10, security_metrics.get('risk_level', 5)))
+                    
+                    return security_metrics
+                    
+                except Exception as e:
+                    if attempt < max_retries - 1:
+                        logger.warning(f"Retry {attempt + 1} for token {token_address}: {str(e)}")
+                        await asyncio.sleep(retry_delay)
+                    else:
+                        raise
             
             # Extract relevant security metrics
             metrics = {
