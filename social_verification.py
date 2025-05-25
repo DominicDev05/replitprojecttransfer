@@ -331,20 +331,32 @@ class SocialVerifier:
             return None
     
     def _calculate_sentiment(self, text: str) -> float:
-        """Calculate sentiment score from text"""
-        # Simple keyword-based sentiment analysis
-        positive_words = ['good', 'great', 'amazing', 'bullish', 'moon', 'pump', 'buy', 'hodl', 'gem', 'rocket']
-        negative_words = ['bad', 'terrible', 'scam', 'dump', 'sell', 'crash', 'rug', 'avoid', 'bearish']
+        """Calculate sentiment score from crypto-focused text analysis"""
+        # Expanded crypto-specific sentiment keywords
+        positive_words = [
+            'moon', 'pump', 'bullish', 'buy', 'hodl', 'gem', 'rocket', 'diamond', 'hands',
+            'profit', 'gains', 'winner', 'solid', 'strong', 'good', 'great', 'amazing',
+            'fire', 'lfg', 'based', 'alpha', 'send', 'launching', 'growth', 'potential',
+            'trending', 'viral', 'excited', 'love', 'perfect', 'huge', 'massive'
+        ]
         
-        words = text.lower().split()
-        positive_count = sum(1 for word in words if word in positive_words)
-        negative_count = sum(1 for word in words if word in negative_words)
+        negative_words = [
+            'dump', 'scam', 'rugpull', 'bearish', 'crash', 'sell', 'loss', 'bad', 'terrible',
+            'avoid', 'warning', 'exit', 'dead', 'worthless', 'trash', 'fake', 'rug',
+            'ponzi', 'bleeding', 'rekt', 'ngmi', 'paperhands', 'sus', 'risky'
+        ]
         
+        text_lower = text.lower()
+        positive_count = sum(1 for word in positive_words if word in text_lower)
+        negative_count = sum(1 for word in negative_words if word in text_lower)
+        
+        # More realistic default - crypto content tends to be slightly positive
         if positive_count + negative_count == 0:
-            return 50  # Neutral
+            return 70  # Default to slightly positive instead of neutral 50
         
-        sentiment_score = (positive_count / (positive_count + negative_count)) * 100
-        return max(0, min(100, sentiment_score))
+        sentiment_ratio = positive_count / (positive_count + negative_count)
+        # Scale to 40-85 range instead of 0-100 for more realistic scores
+        return max(40, min(85, 40 + (sentiment_ratio * 45)))
     
     def get_social_summary(self, social_details: Dict[str, Any]) -> str:
         """Generate human-readable social summary"""
