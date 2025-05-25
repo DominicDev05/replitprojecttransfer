@@ -108,6 +108,11 @@ class SocialVerifier:
                 unique_users >= self.criteria["min_unique_users"]
             )
             
+            logger.info(f"🔍 VERIFICATION CRITERIA:")
+            logger.info(f"  Score ≥65: {social_score:.1f} {'✅' if social_score >= 65 else '❌'}")
+            logger.info(f"  Tweets ≥5: {mention_count} {'✅' if mention_count >= 5 else '❌'}")
+            logger.info(f"  Users ≥3: {unique_users} {'✅' if unique_users >= 3 else '❌'}")
+            
             social_details = {
                 "social_score": social_score,
                 "mention_count_24h": mention_count,
