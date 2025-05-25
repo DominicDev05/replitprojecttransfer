@@ -1,0 +1,103 @@
+2025-05-25 19:31:21,529 - solana_tracker_discovery - INFO - Token 1: RUBUS (RUBUS) - Age: 2.8h, Market Cap: $8,600,011, Liquidity: $2,000,003
+2025-05-25 19:31:21,529 - solana_tracker_discovery - INFO - Token 2: Decentralized USD (USDD) - Age: 1.7h, Market Cap: $9,898,535, Liquidity: $989,854
+2025-05-25 19:31:21,529 - solana_tracker_discovery - INFO - Token 3: Test (TEST) - Age: 8.1h, Market Cap: $681,385, Liquidity: $679,681
+2025-05-25 19:31:21,530 - main - INFO - ✅ Found 492 pre-filtered tokens from Solana Tracker
+2025-05-25 19:31:21,530 - main - INFO - 🎯 Processing token: RUBUS (RUBUS)
+2025-05-25 19:31:21,531 - main - INFO - 📝 Added RUBUS to 24-hour memory
+2025-05-25 19:31:21,531 - main - INFO - 🔍 Validating market cap for RUBUS
+2025-05-25 19:31:21,684 - market_validator - INFO - ✅ Market validation PASSED for 6FPKoxvNkNLbsx9AuEf6Cuk8Tv8yMfQoPSA2x7jPNu1S
+2025-05-25 19:31:21,684 - market_validator - INFO -    💰 Market Cap: $8,600,012.00
+2025-05-25 19:31:21,684 - market_validator - INFO -    💧 Liquidity: $2,000,003.42
+2025-05-25 19:31:21,684 - main - INFO - ✅ Market validation PASSED for RUBUS
+2025-05-25 19:31:21,684 - main - INFO - 📊 Real market cap: $8,600,012.00
+2025-05-25 19:31:21,684 - main - INFO - 💧 Real liquidity: $2,000,003.42
+2025-05-25 19:31:21,684 - main - INFO - 🔒 Running security verification for RUBUS
+2025-05-25 19:31:21,684 - solana_security - INFO - Using cached safety verification for 6FPKoxvNkNLbsx9AuEf6Cuk8Tv8yMfQoPSA2x7jPNu1S
+2025-05-25 19:31:21,684 - integrated_security - INFO - Successfully verified 6FPKoxvNkNLbsx9AuEf6Cuk8Tv8yMfQoPSA2x7jPNu1S using AlphaMemeAnalyzer
+2025-05-25 19:31:21,684 - main - INFO - 📊 Risk Assessment: 6.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 19:31:21,684 - main - INFO - ❌ Token rejected: Risk score 6.0/10 exceeds threshold of 4.0/10
+2025-05-25 19:31:21,684 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 19:31:26,685 - main - INFO - 🔍 DEBUG: After delay, is_safe=False, risk_score=6.0
+2025-05-25 19:31:26,685 - main - INFO - ❌ Rejected unsafe token: 6FPKoxvNkNLbsx9AuEf6Cuk8Tv8yMfQoPSA2x7jPNu1S
+2025-05-25 19:31:26,685 - main - INFO -    📊 Risk Score: 6.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 19:31:26,685 - main - INFO -    ⚠️  Risk Factors: Contract not verified, Mint authority active
+2025-05-25 19:31:26,685 - main - INFO - 🎯 Processing token: Decentralized USD (USDD)
+2025-05-25 19:31:26,685 - main - INFO - 📝 Added Decentralized USD to 24-hour memory
+2025-05-25 19:31:26,685 - main - INFO - 🔍 Validating market cap for Decentralized USD
+2025-05-25 19:31:26,843 - market_validator - INFO - ✅ Market validation PASSED for EfrWDHrZiUn8n6B68bvkRgk46hChVsPesmbG81LdSgBF
+2025-05-25 19:31:26,843 - market_validator - INFO -    💰 Market Cap: $9,898,535.00
+2025-05-25 19:31:26,843 - market_validator - INFO -    💧 Liquidity: $989,853.89
+2025-05-25 19:31:26,843 - main - INFO - ✅ Market validation PASSED for Decentralized USD
+2025-05-25 19:31:26,843 - main - INFO - 📊 Real market cap: $9,898,535.00
+2025-05-25 19:31:26,843 - main - INFO - 💧 Real liquidity: $989,853.89
+2025-05-25 19:31:26,844 - main - INFO - 🔒 Running security verification for Decentralized USD
+2025-05-25 19:31:26,844 - integrated_security - INFO - Successfully verified EfrWDHrZiUn8n6B68bvkRgk46hChVsPesmbG81LdSgBF using AlphaMemeAnalyzer
+2025-05-25 19:31:26,844 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 19:31:26,844 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-25 19:31:31,844 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=1.9999999999999996
+2025-05-25 19:31:31,844 - main - INFO - ✅ Token Decentralized USD PASSED security verification (Risk: 2.0/10)
+2025-05-25 19:31:31,844 - main - INFO - 🔄 Continuing to social verification for Decentralized USD
+2025-05-25 19:31:31,844 - main - INFO - 🐦 Running social verification for Decentralized USD
+2025-05-25 19:31:31,844 - main - INFO - 📡 Starting social media lookup for Decentralized USD
+🔧 EXPERT TEST: About to await social verification for Decentralized USD
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for Decentralized USD
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-05-25 19:31:31,845 - social_verification - INFO - 🐦 Analyzing social activity for Decentralized USD (USDD)
+2025-05-25 19:31:31,845 - social_verification - INFO - 🔍 TweetScout search strategies for Decentralized USD: ['Decentralized USD', 'USDD', '$USDD']
+2025-05-25 19:31:31,845 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Decentralized USD'
+2025-05-25 19:31:37,911 - social_verification - INFO - ✅ TweetScout success for query 'Decentralized USD': 19 tweets found
+2025-05-25 19:31:37,911 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Sun May 25 19:05:46 +0000 2025', 'id_str': '1926716339772649701', 'full_text': 'Your job pays you USD. Everyday this depreciates in value due to inflation. I choose to switch my USD to $DSU, with a locked supply that cannot be printed. Screw the scumbag system. Fight the power. Join the Inverse Dollar. https://pbs.twimg.com/media/Gr0STMiXAAA2dQW.jpg', 'user': {'id_str': '1361434384113442817', 'name': 'TIMMMMY', 'screen_name': 'timthedegen', 'description': '🐼🐸 MEMES RULE THE WORLD.', 'followers_count': 793, 'friends_count': 353, 'statuses_count': 3663, 'created_at': 'Mon Feb 15 21:57:15 +0000 2021', 'can_dm': True, 'avatar': 'https://pbs.twimg.com/profile_images/1795695469005307904/nGEfXPzH_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 0, 'retweet_count': 5, 'favorite_count': 19, 'bookmark_count': 0, 'quote_count': 0, 'view_count': 312, 'is_quote_status': False, 'conversation_id_str': '1926716339772649701', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'photo', 'link': 'https://pbs.twimg.com/media/Gr0STMiXAAA2dQW.jpg', 'preview': ''}]}
+2025-05-25 19:31:37,911 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-05-25 19:31:37,911 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-05-25 19:31:37,911 - social_verification - INFO -   🔥 Avg Engagement: 813.2 → Engagement Score: 40/100
+2025-05-25 19:31:37,911 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-05-25 19:31:37,911 - social_verification - INFO -   👥 Unique Users: 18 (Multiplier: 1.0)
+2025-05-25 19:31:37,911 - social_verification - INFO -   🧮 Base Score: 54.0
+2025-05-25 19:31:37,911 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-05-25 19:31:37,911 - social_verification - INFO -   🎯 Final Score: 54.0/100
+2025-05-25 19:31:37,912 - social_verification - INFO - 🔍 STRICT VERIFICATION CRITERIA:
+2025-05-25 19:31:37,912 - social_verification - INFO -   Score ≥70: 54.0 ❌
+2025-05-25 19:31:37,912 - social_verification - INFO -   Tweets ≥15: 19 ✅
+2025-05-25 19:31:37,912 - social_verification - INFO -   Users ≥8: 18 ✅
+2025-05-25 19:31:37,912 - social_verification - INFO -   Avg Engagement ≥500: 813.2 ✅
+2025-05-25 19:31:37,912 - social_verification - INFO - Social verification for Decentralized USD: ❌ FAIL (Score: 54.0/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 6.07 seconds
+🔧 EXPERT TEST: await completed for Decentralized USD
+🔧 EXPERT TEST: Returned from social verification for Decentralized USD
+2025-05-25 19:31:37,912 - main - INFO - 👀 Social verification completed for Decentralized USD
+2025-05-25 19:31:37,912 - main - INFO - ❌ Token Decentralized USD failed social verification
+2025-05-25 19:31:37,912 - main - INFO - ✅ Processed token: Decentralized USD (EfrWDHrZiUn8n6B68bvkRgk46hChVsPesmbG81LdSgBF)
+2025-05-25 19:31:37,912 - main - INFO - 🎯 Processing token: Test (TEST)
+2025-05-25 19:31:37,913 - main - INFO - 📝 Added Test to 24-hour memory
+2025-05-25 19:31:37,913 - main - INFO - 🔍 Validating market cap for Test
+2025-05-25 19:31:38,055 - market_validator - WARNING - ❌ No trading pairs found for 5Secjaugxgpt5CkydMHkMx2tyftxRzZyevzAju8c9n87
+2025-05-25 19:31:38,055 - main - WARNING - ❌ Market validation FAILED for Test: No real trading activity found
+2025-05-25 19:31:38,055 - main - INFO - ✅ Processed token: Test (5Secjaugxgpt5CkydMHkMx2tyftxRzZyevzAju8c9n87)
+2025-05-25 19:31:38,055 - main - INFO - 🎯 Processing token: test (test)
+2025-05-25 19:31:38,055 - main - INFO - 📝 Added test to 24-hour memory
+2025-05-25 19:31:38,056 - main - INFO - 🔍 Validating market cap for test
+2025-05-25 19:31:38,198 - market_validator - WARNING - ❌ No Solana pairs found for 53CxW4XkbZBoXvjAmLdvoGyv1BrP3E5kAxY3Kz5bbonk
+2025-05-25 19:31:38,198 - main - WARNING - ❌ Market validation FAILED for test: No Solana trading pairs found
+2025-05-25 19:31:38,198 - main - INFO - ✅ Processed token: test (53CxW4XkbZBoXvjAmLdvoGyv1BrP3E5kAxY3Kz5bbonk)
+2025-05-25 19:31:38,198 - main - INFO - 🎯 Processing token: CHFTP (CHF)
+2025-05-25 19:31:38,198 - main - INFO - 📝 Added CHFTP to 24-hour memory
+2025-05-25 19:31:38,198 - main - INFO - 🔍 Validating market cap for CHFTP
+2025-05-25 19:31:38,328 - market_validator - INFO - ✅ Market validation PASSED for ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum
+2025-05-25 19:31:38,328 - market_validator - INFO -    💰 Market Cap: $1,261,106.00
+2025-05-25 19:31:38,328 - market_validator - INFO -    💧 Liquidity: $343,815.85
+2025-05-25 19:31:38,328 - main - INFO - ✅ Market validation PASSED for CHFTP
+2025-05-25 19:31:38,328 - main - INFO - 📊 Real market cap: $1,261,106.00
+2025-05-25 19:31:38,328 - main - INFO - 💧 Real liquidity: $343,815.85
+2025-05-25 19:31:38,328 - main - INFO - 🔒 Running security verification for CHFTP
+2025-05-25 19:31:38,328 - solana_security - INFO - Using cached safety verification for ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum
+2025-05-25 19:31:38,328 - integrated_security - INFO - Successfully verified ES9EuYkSh8Jk2Z9tkWSAGAjdfJ9xXKNyfrtkYGMCCfum using AlphaMemeAnalyzer
+2025-05-25 19:31:38,328 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-05-25 19:31:38,328 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+[2025-05-25 19:31:39 +0000] [4330] [INFO] Handling signal: term
+[2025-05-25 19:31:39 +0000] [4341] [INFO] Worker exiting (pid: 4341)
+[2025-05-25 19:31:39 +0000] [4330] [INFO] Shutting down: Master
