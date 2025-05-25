@@ -344,12 +344,18 @@ async def discover_tokens():
                             # Stage 3: Social Verification
                             logger.info(f"🐦 Running social verification for {token_data['name']}")
                             logger.info(f"📡 Starting social media lookup for {token_data['name']}")
+                            
+                            # Expert's diagnostic test - confirm the coroutine starts
+                            print(f"🔧 EXPERT TEST: About to await social verification for {token_data['name']}")
+                            
                             try:
                                 # Add timeout protection for social verification
+                                print(f"🔧 EXPERT TEST: Entering await block for {token_data['name']}")
                                 is_socially_viable, social_details = await asyncio.wait_for(
                                     social_verifier.verify_token_social(token_data),
                                     timeout=15.0  # 15 second timeout
                                 )
+                                print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")
                                 logger.info(f"👀 Social verification completed for {token_data['name']}")
                                 
                                 if is_socially_viable:
