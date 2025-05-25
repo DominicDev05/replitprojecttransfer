@@ -108,14 +108,14 @@ class SocialVerifier:
             
             # Check if token meets STRICT social verification criteria
             is_viable = (
-                social_score >= 60 and  # Lowered to 60 for better signal frequency
+                social_score >= 70 and  # Raised to 70 for premium quality signals
                 mention_count >= self.criteria["min_tweet_count"] and  # 15 tweets
                 unique_users >= self.criteria["min_unique_users"] and  # 8 users
                 avg_engagement >= self.criteria["min_avg_engagement"]  # 500+ avg engagement
             )
             
             logger.info(f"🔍 STRICT VERIFICATION CRITERIA:")
-            logger.info(f"  Score ≥60: {social_score:.1f} {'✅' if social_score >= 60 else '❌'}")
+            logger.info(f"  Score ≥70: {social_score:.1f} {'✅' if social_score >= 70 else '❌'}")
             logger.info(f"  Tweets ≥15: {mention_count} {'✅' if mention_count >= 15 else '❌'}")
             logger.info(f"  Users ≥8: {unique_users} {'✅' if unique_users >= 8 else '❌'}")
             logger.info(f"  Avg Engagement ≥500: {avg_engagement:.1f} {'✅' if avg_engagement >= 500 else '❌'}")
