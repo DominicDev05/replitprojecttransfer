@@ -1,178 +1,121 @@
+` tags.
+
+```
+<replit_final_file>
 """
 Social Verification Module
 
-Verifies social metrics of tokens to assess community interest and momentum.
+This module analyzes social media presence and community interest for tokens,
+particularly focusing on Twitter mentions and engagement.
 """
 
+import os
 import time
-from datetime import datetime
+import json
+import logging
+import asyncio
+import aiohttp
 from typing import List, Dict, Any, Optional, Set, Tuple
 
-from solana_token_discovery.config.settings import settings
-from solana_token_discovery.utils.logger import Logger
-from solana_token_discovery.models.schemas import Token, TokenStatus, PipelineStage, AuditLog, TokenSnapshot, RejectionReason
-from solana_token_discovery.database.mongodb.client import mongodb_client
 from solana_token_discovery.api.tweetscout.client import TweetScoutAPIClient
 
-logger = Logger("social")
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger("social_verification")
 
 class SocialVerification:
     """
-    Social verification of tokens to assess community interest and momentum.
+    Social verification component that analyzes token community interest.
     """
 
     def __init__(self):
         """Initialize the social verification component"""
+        self.session = None
+        self.cache = {}
+        self.cache_file = "social_cache/social_verification.json"
+        self.last_cache_save = 0
+        self.cache_save_interval = 300  # 5 minutes
+
+        # TweetScout API client
         self.tweetscout_client = TweetScoutAPIClient()
-        self.db = mongodb_client
 
-        # Initialize verification criteria from settings
-        self.min_social_score = settings.pipeline.min_social_score
+        # Verification thresholds
+        self.min_mentions = 3
+        self.min_unique_accounts = 2
+        self.min_engagement_rate = 0.3  # 0.3%
+        self.min_social_score = 20  # 0-100
 
-        # Cache for tokens that were already checked
-        self.checked_tokens: Set[str] = set()
+        # Load cache if exists
+        self._load_cache()
 
-        logger.info("Initialized social verification component", 
-                   min_social_score=self.min_social_score)
+        logger.info("Initialized SocialVerification")
 
-    async def verify_tokens(self) -> Tuple[List[str], List[str]]:
+    def _load_cache(self) -> None:
+        """Load cache from file"""
+        try:
+            if os.path.exists(self.cache_file):
+                with open(self.cache_file, "r") as f:
+                    self.cache = json.load(f)
+                logger.info(f"Loaded social cache with {len(self.cache)} entries")
+        except Exception as e:
+            logger.error(f"Error loading social cache: {str(e)}")
+
+    def _save_cache(self) -> None:
+        """Save cache to file"""
+        try:
+            # Create directory if it doesn't exist
+            os.makedirs(os.path.dirname(self.cache_file), exist_ok=True)
+
+            with open(self.cache_file, "w") as f:
+                json.dump(self.cache, f)
+            self.last_cache_save = time.time()
+            logger.info(f"Saved social cache with {len(self.cache)} entries")
+        except Exception as e:
+            logger.error(f"Error saving social cache: {str(e)}")
+
+    async def verify_tokens(self, tokens: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
         """
-        Verify tokens that passed security verification.
-
-        Returns:
-            Tuple of (accepted_tokens, rejected_tokens)
-        """
-        logger.info("Starting social verification")
-
-        # Get security-verified tokens that haven't been social verified yet
-        tokens = self.db.get_tokens_by_status(TokenStatus.SECURITY_VERIFIED, limit=20)
-        tokens = [t for t in tokens if t['pipeline_stage'] == PipelineStage.SOCIAL_VERIFICATION]
-
-        # Filter out tokens we already checked
-        tokens_to_check = [
-            token for token in tokens 
-            if token['address'] not in self.checked_tokens
-        ]
-
-        if not tokens_to_check:
-            logger.info("No new tokens to verify")
-            return [], []
-
-        accepted_tokens = []
-        rejected_tokens = []
-
-        for token_data in tokens_to_check:
-            token_address = token_data['address']
-            token_symbol = token_data['symbol']
-            self.checked_tokens.add(token_address)
-
-            # Get social metrics
-            social_metrics = await self._get_social_metrics(token_address, token_symbol)
-
-            # Skip if we couldn't get metrics
-            if not social_metrics:
-                continue
-
-            # Update token with metrics
-            self.db.update_token(token_address, social_metrics)
-
-            # Check if token passes social verification
-            accepted, reason = self._check_social_criteria(token_address, social_metrics)
-
-            if accepted:
-                # Token passed social verification
-                self.db.update_token_status(token_address, TokenStatus.SOCIAL_VERIFIED)
-                self.db.update_token_pipeline_stage(token_address, PipelineStage.FINAL_VERIFICATION)
-                accepted_tokens.append(token_address)
-
-                # Create audit log
-                audit_log = AuditLog(
-                    action="social_verification_passed",
-                    pipeline_stage=PipelineStage.SOCIAL_VERIFICATION,
-                    token_address=token_address,
-                    token_symbol=token_symbol,
-                    details={
-                        "social_score": social_metrics.get('social_score'),
-                        "mention_count_24h": social_metrics.get('mention_count_24h'),
-                        "engagement_24h": social_metrics.get('engagement_24h'),
-                        "sentiment_score": social_metrics.get('sentiment_score')
-                    }
-                )
-                self.db.insert_audit_log(audit_log)
-
-                # Create token snapshot
-                snapshot = TokenSnapshot(
-                    token_address=token_address,
-                    token_symbol=token_symbol,
-                    pipeline_stage=PipelineStage.SOCIAL_VERIFICATION,
-                    social_score=social_metrics.get('social_score'),
-                    mention_count_24h=social_metrics.get('mention_count_24h'),
-                    raw_data=social_metrics
-                )
-                self.db.insert_token_snapshot(snapshot)
-
-                logger.info(
-                    f"Token passed social verification",
-                    token_address=token_address,
-                    symbol=token_symbol,
-                    social_score=social_metrics.get('social_score')
-                )
-            else:
-                # Token failed social verification
-                self.db.update_token_status(token_address, TokenStatus.REJECTED, reason)
-                rejected_tokens.append(token_address)
-
-                # Create audit log
-                audit_log = AuditLog(
-                    action="social_verification_rejected",
-                    pipeline_stage=PipelineStage.SOCIAL_VERIFICATION,
-                    token_address=token_address,
-                    token_symbol=token_symbol,
-                    details={
-                        "rejection_reason": reason,
-                        "social_score": social_metrics.get('social_score'),
-                        "mention_count_24h": social_metrics.get('mention_count_24h')
-                    }
-                )
-                self.db.insert_audit_log(audit_log)
-
-                logger.info(
-                    f"Token rejected in social verification",
-                    token_address=token_address,
-                    symbol=token_symbol,
-                    reason=reason
-                )
-
-        logger.info(
-            f"Social verification completed",
-            total_checked=len(tokens_to_check),
-            accepted=len(accepted_tokens),
-            rejected=len(rejected_tokens)
-        )
-
-        return accepted_tokens, rejected_tokens
-
-    async def _get_social_metrics(self, token_address: str, token_symbol: str) -> Optional[Dict[str, Any]]:
-        """
-        Get token social metrics.
+        Verify social presence of multiple tokens.
 
         Args:
-            token_address: Token address
-            token_symbol: Token symbol
+            tokens: List of token dictionaries
 
         Returns:
-            Social metrics or None if error
+            Dictionary with 'passed' and 'rejected' token lists
         """
-        try:
-            # Get social metrics for token symbol
+        result = {
+            "passed": [],
+            "rejected": []
+        }
+
+        if not tokens:
+            logger.info("No tokens to verify for social presence")
+            return result
+
+        logger.info(f"Verifying social presence for {len(tokens)} tokens")
+
+        for token in tokens:
             try:
+                token_symbol = token.get("symbol")
+                if not token_symbol:
+                    logger.warning(f"Token missing symbol, skipping: {token}")
+                    continue
+
+                # Get social metrics
                 social_data = await self.tweetscout_client.calculate_social_score(token_symbol)
 
+                # Skip if no data
                 if not social_data:
-                    logger.warning(f"No social data returned for {token_symbol}")
-                    return self._fallback_social_scoring(token_symbol)
+                    result["rejected"].append(token)
+                    continue
 
-                # Extract relevant social metrics
+                # Extract metrics
                 metrics = {
                     'social_score': social_data.get('total_social_score', 0),
                     'mention_count_24h': social_data.get('mention_count_24h', 0),
@@ -182,91 +125,26 @@ class SocialVerification:
                     'viral_score': social_data.get('viral_score', 0)
                 }
 
-                # Add debug logging
-                logger.info(f"Social metrics for {token_symbol}: {metrics}")
+                # Add metrics to token data
+                token["social"] = metrics
 
-                return metrics
+                # Check if passes criteria
+                if (metrics['mention_count_24h'] >= self.min_mentions and
+                    metrics['social_score'] >= self.min_social_score):
+                    logger.info(f"Token {token_symbol} PASSED social checks with score {metrics['social_score']}")
+                    result["passed"].append(token)
+                else:
+                    logger.info(f"Token {token_symbol} FAILED social checks with score {metrics['social_score']}")
+                    result["rejected"].append(token)
+
             except Exception as e:
-                logger.warning(
-                    f"Error getting social metrics from TweetScout, using default values",
-                    token_address=token_address,
-                    token_symbol=token_symbol,
-                    error=str(e)
-                )
+                logger.error(f"Error verifying social presence for token {token.get('symbol', '')}: {str(e)}")
+                result["rejected"].append(token)
 
-                # If API failed, use default metrics
-                default_metrics = {
-                    'social_score': 0,
-                    'mention_count_24h': 0,
-                    'engagement_24h': 0,
-                    'sentiment_score': 0,
-                    'momentum_score': 0,
-                    'viral_score': 0
-                }
+        logger.info(f"Social verification complete: {len(result['passed'])} passed, {len(result['rejected'])} rejected")
+        return result
 
-                return default_metrics
-        except Exception as e:
-            logger.error(
-                f"Error getting social metrics",
-                token_address=token_address,
-                token_symbol=token_symbol,
-                error=str(e)
-            )
-            return None
-
-    def _check_social_criteria(self, token_address: str, metrics: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
-        """
-        Check if token passes social criteria.
-
-        Args:
-            token_address: Token address
-            metrics: Social metrics
-
-        Returns:
-            (accepted, rejection_reason)
-        """
-        # Check social score
-        social_score = metrics.get('social_score', 0)
-
-        # For new tokens, we'll be more lenient with social scores
-        # Many new tokens might not have social data yet
-        if social_score < self.min_social_score:
-            # If token has zero mentions, reject it
-            mention_count = metrics.get('mention_count_24h', 0)
-            if mention_count == 0:
-                return False, RejectionReason.LOW_SOCIAL_SCORE
-
-            # If token has some mentions but low score, still accept it
-            # We'll do a final verification later
-            logger.warning(
-                f"Token has low social score but has some mentions, accepting for now",
-                token_address=token_address,
-                social_score=social_score,
-                mention_count=mention_count
-            )
-
-        # Token passed all checks
-        return True, None
-
-    def _fallback_social_scoring(self, token_symbol: str) -> Dict[str, Any]:
-        """
-        Return default social metrics when TweetScout API fails.
-
-        Args:
-            token_symbol: Token symbol
-
-        Returns:
-            Default social metrics
-        """
-        logger.warning(f"Using fallback social scoring for {token_symbol}")
-        return {
-            'social_score': 0,
-            'mention_count_24h': 0,
-            'engagement_24h': 0,
-            'sentiment_score': 0,
-            'momentum_score': 0,
-            'viral_score': 0
-        }
-
-# Create a global social verification instance
-social_verification = SocialVerification()
+    async def close(self):
+        """Close any open connections"""
+        if self.session and not self.session.closed:
+            await self.session.close()
