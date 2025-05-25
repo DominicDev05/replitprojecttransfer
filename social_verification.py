@@ -103,17 +103,22 @@ class SocialVerifier:
             mention_count = social_metrics.get("mention_count_24h", 0)
             unique_users = social_metrics.get("unique_users", 0)
             
-            # Check if token meets social verification criteria (65+ points required)
+            # Get average engagement for stricter filtering
+            avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
+            
+            # Check if token meets STRICT social verification criteria
             is_viable = (
-                social_score >= 65 and
-                mention_count >= self.criteria["min_tweet_count"] and
-                unique_users >= self.criteria["min_unique_users"]
+                social_score >= 75 and  # Raised from 65 to 75
+                mention_count >= self.criteria["min_tweet_count"] and  # 15 tweets
+                unique_users >= self.criteria["min_unique_users"] and  # 8 users
+                avg_engagement >= self.criteria["min_avg_engagement"]  # 500+ avg engagement
             )
             
-            logger.info(f"🔍 VERIFICATION CRITERIA:")
-            logger.info(f"  Score ≥65: {social_score:.1f} {'✅' if social_score >= 65 else '❌'}")
-            logger.info(f"  Tweets ≥5: {mention_count} {'✅' if mention_count >= 5 else '❌'}")
-            logger.info(f"  Users ≥3: {unique_users} {'✅' if unique_users >= 3 else '❌'}")
+            logger.info(f"🔍 STRICT VERIFICATION CRITERIA:")
+            logger.info(f"  Score ≥75: {social_score:.1f} {'✅' if social_score >= 75 else '❌'}")
+            logger.info(f"  Tweets ≥15: {mention_count} {'✅' if mention_count >= 15 else '❌'}")
+            logger.info(f"  Users ≥8: {unique_users} {'✅' if unique_users >= 8 else '❌'}")
+            logger.info(f"  Avg Engagement ≥500: {avg_engagement:.1f} {'✅' if avg_engagement >= 500 else '❌'}")
             
             social_details = {
                 "social_score": social_score,
