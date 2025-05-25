@@ -1,0 +1,98 @@
+Absolutely — I understand you want the Replit agent to build a flexible, intelligent decision module where:
+
+The bot decides if a token is bullish or not bullish.
+
+If bullish, it estimates a realistic min/max target based on data quality (not always 7x/17.5x).
+
+It generates a bullish analysis with more detailed reasoning.
+
+The confidence score represents how likely it is to reach the minimum target.
+
+Machine learning is optionally integrated to learn from past performance and refine predictions.
+
+✅ Replit Agent Prompt
+python
+Kopieren
+Bearbeiten
+"""
+🧠 TASK: Implement the Decision Stage for the CoinCatcher bot.
+
+Your job is to decide whether a token is worth posting as a "Buy Signal".
+If yes (bullish), generate a prediction message with market cap targets, confidence level, and supporting analysis.
+
+🔍 INPUT: You receive a dictionary called `token_data` containing:
+- token_name (str)
+- symbol (str)
+- address (str)
+- market_cap (float)
+- hours_since_launch (float)
+- volume_5min (float)
+- social_score (0–100)
+- sentiment_score (0–100)
+- security_score (0–100)
+- social_mentions (int)
+- confidence_score (0–100) ← your final weighted score
+- all_raw_features (dict) ← full data if ML is used
+
+🔢 1. DECISION LOGIC:
+If:
+- confidence_score ≥ 60
+- social_mentions ≥ 3
+- security_score ≥ 60
+
+→ Then:
+- Mark token as bullish
+- Estimate target market caps based on quality:
+    - If confidence 60–69: min_target = 2x, max_target = 5x
+    - If confidence 70–79: min_target = 4x, max_target = 10x
+    - If confidence 80–89: min_target = 7x, max_target = 17.5x
+    - If confidence 90+:     min_target = 10x, max_target = 25x
+
+🔗 2. MARKET CAP TARGET LOGIC:
+entry_cap = token_data["market_cap"]
+target_min = round(entry_cap * min_multiplier)
+target_max = round(entry_cap * max_multiplier)
+
+📈 3. CONFIDENCE LOGIC:
+The confidence_score should reflect how likely the token is to hit `target_min`.
+This can later be improved with machine learning — for now use a weighted formula like:
+confidence = (
+    social_score * 0.4 +
+    sentiment_score * 0.25 +
+    security_score * 0.15 +
+    volume_factor * 0.2
+)
+
+Optional: If model.predict_proba is available, replace with that.
+
+💬 4. OUTPUT MESSAGE STRUCTURE:
+If bullish, generate this:
+
+🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
+
+🪙 {token_name} (${symbol})
+└{address}
+
+💎 Market Cap: ${market_cap}
+🕙 Created: {hours_since_launch} hours ago
+📈 5min Vol: ${volume_5min}
+
+🎯 Market Cap Target
+Entry —> ${market_cap}
+Min. Target —> ${target_min} (x{multiplier})
+Max. Target —> ${target_max} (x{multiplier})
+
+🎲 Probability Analysis:
+• Bot Confidence: {confidence_score}%
+
+🤖 Bullish Analysis:
+• {Dynamic sentence based on what is strong — e.g. “High sentiment, rising mentions, strong entry cap”}
+
+⚠ Risk Level: Show as 🔴 or 🟠 based on security_score or risk_score
+
+🧪 If not bullish, log a message like:
+"Token {token_name} rejected in decision stage due to low confidence ({score}%) or weak signals."
+
+🚀 GOAL:
+This module should mimic how real analysts justify early meme coin picks.
+"""
