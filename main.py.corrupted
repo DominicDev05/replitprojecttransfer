@@ -1,0 +1,895 @@
+#!/usr/bin/env python3
+"""
+Solana Token Discovery and Signal Generation System
+
+This is the main entry point for the Solana token discovery and signal
+generation system. It coordinates the various components and services.
+"""
+
+import os
+import json
+import time
+import logging
+import asyncio
+import aiohttp
+from datetime import datetime
+from typing import Dict, List, Any, Optional
+from flask import Flask, render_template, jsonify, request, redirect, url_for
+
+# Import our custom components
+from solana_token_security import TokenSecurityVerifier
+from integrated_security_verifier import IntegratedSecurityVerifier
+# Trending keywords removed as requested
+from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
+from social_verification import SocialVerifier
+from decision_maker import IntelligentDecisionMaker
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger("main")
+
+# Create Flask app
+app = Flask(__name__)
+app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key")
+
+# Add custom Jinja filters
+@app.template_filter('timestamp_format')
+def timestamp_format(timestamp):
+    """Format a timestamp as a human-readable date/time"""
+    if not timestamp:
+        return "Never"
+    return datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M:%S')
+
+@app.template_filter('format_number')
+def format_number(value):
+    """Format a number with thousands separators"""
+    try:
+        if isinstance(value, str):
+            value = float(value)
+        if value > 1:
+            return f"{value:,.2f}"
+        else:
+            return f"{value:.6f}"
+    except (ValueError, TypeError):
+        return value
+
+# Initialize key components
+security_verifier = IntegratedSecurityVerifier()
+# Trending keywords removed as requested
+
+# In-memory storage for token data and settings
+discovered_tokens = {}  # Dictionary of token_address -> token_data
+trending_tokens = []
+system_status = {
+    "last_discovery_run": 0,
+    "tokens_discovered": 0,
+    "keywords_generated": 0,
+    "security_checks": 0,
+    "signals_generated": 0,
+    "start_time": time.time()
+}
+
+# Load discovered tokens from file for better integration with our discovery bot
+def load_discovered_tokens_from_file():
+    """Load discovered tokens from file created by our discovery bot"""
+    global discovered_tokens
+    try:
+        with open('data/discovered_tokens.json', 'r') as f:
+            tokens_list = json.load(f)
+            # Ensure discovered_tokens is a dictionary
+            discovered_tokens = {}
+            # Convert list to dictionary indexed by address
+            for token in tokens_list:
+                address = token.get('address')
+                if address:
+                    discovered_tokens[address] = token
+            logger.info(f"Loaded {len(discovered_tokens)} tokens from discovery bot")
+    except (FileNotFoundError, json.JSONDecodeError) as e:
+        logger.warning(f"Could not load discovered tokens from file: {e}")
+        # Initialize empty dictionary if file not found
+        discovered_tokens = {}
+
+# Load tokens initially
+load_discovered_tokens_from_file()
+
+# Discovery Configuration
+config = {
+    "min_market_cap": 50000,  # Minimum market cap: $50K
+    "max_market_cap": 10000000,  # Maximum market cap: $10M
+    "min_5min_volume": 2000,  # Minimum 5-minute volume: $2000
+    "max_token_age_hours": 72,  # Maximum token age: 72 hours
+    "max_risk_score": 75,  # Maximum risk score (0-100, lower is better)
+    "discovery_interval": 30,  # Token discovery interval (seconds)
+    "keyword_refresh_interval": 2400,  # Keyword refresh interval: 40 minutes
+    "require_verified": False  # Require tokens to have verified contracts
+}
+
+# Background tasks
+background_tasks = []
+
+# Initialize Solana Tracker Discovery System
+solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
+logger.info("Initialized Solana Tracker filtered discovery system")
+
+# Initialize Social Verification System
+print("🔧 Creating SocialVerifier now...")
+social_verifier = SocialVerifier()
+print("🔧 Created social_verifier instance.")
+print(f"🔧 Verifier type after creation: {type(social_verifier)}")
+logger.info("Initialized Social Verification system")
+
+# Initialize Intelligent Decision Maker
+decision_maker = IntelligentDecisionMaker()
+logger.info("Initialized Intelligent Decision Maker")
+
+@app.route('/')
+def index():
+    """Render the main dashboard"""
+    # Initialize dummy tokens if needed for testing
+    if not discovered_tokens:
+        # Add a sample token for testing display
+        token_address = f"SAMPLE_TOKEN_ADDRESS"
+        discovered_tokens[token_address] = {
+            "address": token_address,
+            "name": "Sample Token",
+            "symbol": "SAMP",
+            "market_cap": 100000,
+            "volume_5m": 500,
+            "price": 0.001,
+            "discovered_at": time.time(),
+            "discovery_keyword": "test",
+            "is_safe": True,
+            "safety_summary": "✅ LOW RISK: This token passes security verification"
+        }
+    
+    # Convert discovered tokens to list for template
+    if isinstance(discovered_tokens, dict):
+        tokens_list = list(discovered_tokens.values())
+    else:
+        tokens_list = discovered_tokens if isinstance(discovered_tokens, list) else []
+    
+    return render_template(
+        'simple_index.html',
+        discovered_tokens=tokens_list,
+        trending_tokens=trending_tokens,
+        system_status=system_status,
+        config=config
+    )
+
+@app.route('/api/status')
+def api_status():
+    """Return system status as JSON"""
+    return jsonify({
+        "status": "operational",
+        "components": {
+            "security_verifier": "active",
+            "keyword_generator": "active",
+            "token_discovery": "active"
+        },
+        "stats": system_status
+    })
+
+@app.route('/api/tokens')
+def api_tokens():
+    """Return discovered tokens as JSON"""
+    token_list = list(discovered_tokens.values())
+    return jsonify({
+        "discovered_tokens": token_list,
+        "trending_tokens": trending_tokens
+    })
+
+@app.route('/api/verify/<token_address>')
+def api_verify_token(token_address):
+    """Verify a specific token address"""
+    asyncio.create_task(verify_token_safety(token_address))
+    return jsonify({"status": "verification_started"})
+
+@app.route('/settings', methods=['GET', 'POST'])
+def settings():
+    """View and update settings"""
+    if request.method == 'POST':
+        # Update settings
+        config['max_token_age_hours'] = int(request.form.get('max_token_age_hours', 72))
+        config['min_market_cap'] = int(request.form.get('min_market_cap', 40000))
+        config['max_market_cap'] = int(request.form.get('max_market_cap', 15000000))
+        config['min_5min_volume'] = int(request.form.get('min_5min_volume', 300))
+        config['require_verified'] = bool(request.form.get('require_verified'))
+        config['max_risk_score'] = float(request.form.get('max_risk_score', 7.0))
+        
+        return redirect(url_for('settings'))
+    
+    return render_template('settings.html', config=config)
+
+async def update_system_status():
+    """Update system status periodically"""
+    while True:
+        # Update system uptime and stats
+        system_status["uptime_hours"] = (time.time() - system_status.get("start_time", time.time())) / 3600
+        
+        # Save system status to file
+        try:
+            with open('data/system_status.json', 'w') as f:
+                json.dump(system_status, f)
+        except Exception as e:
+            logger.error(f"Failed to save system status: {e}")
+        
+        await asyncio.sleep(60)  # Update every minute
+
+async def discover_tokens():
+    """
+    Main Solana Tracker filtered discovery loop - finds pre-filtered tokens every 60 seconds.
+    Uses server-side filtering to only get tokens meeting your exact criteria.
+    """
+    global social_verifier, decision_generator, integrated_security_verifier
+    logger.info("Starting Solana Tracker filtered discovery loop")
+    
+    # Track processed tokens to avoid duplicate work
+    processed_tokens = set()
+    # Load 24-hour memory from file
+    memory_file = "token_memory_24h.json"
+    
+    def load_token_memory():
+        try:
+            if os.path.exists(memory_file):
+                with open(memory_file, 'r') as f:
+                    memory = json.load(f)
+                logger.info(f"📂 Loaded {len(memory)} tokens from 24-hour memory")
+                return memory
+        except Exception as e:
+            logger.error(f"Error loading token memory: {e}")
+        return {}
+    
+    discovered_token_memory = load_token_memory()
+    
+    while True:
+        try:
+            logger.info("🔍 Running Solana Tracker filtered discovery...")
+            
+            # Update timestamp
+            system_status["last_discovery_run"] = time.time()
+            
+            # Clean up old tokens from memory (remove tokens older than 24 hours)
+            current_time = time.time()
+            tokens_to_remove = []
+            for token_name, timestamp in discovered_token_memory.items():
+                if current_time - timestamp > 86400:  # 24 hours = 86400 seconds
+                    tokens_to_remove.append(token_name)
+            
+            for token_name in tokens_to_remove:
+                del discovered_token_memory[token_name]
+                logger.info(f"🗑️ Removed {token_name} from 24-hour memory")
+            
+            # Get pre-filtered tokens from Solana Tracker
+            filtered_tokens = solana_tracker_discovery.discover_tokens()
+            
+            if filtered_tokens:
+                logger.info(f"✅ Found {len(filtered_tokens)} pre-filtered tokens from Solana Tracker")
+                
+                # Find first unprocessed token and process it completely
+                token_found = False
+                for token_data in filtered_tokens:
+                    try:
+                        token_address = token_data.get("address")
+                        token_name = token_data.get("name", "")
+                        token_symbol = token_data.get("symbol", "")
+                        
+                        # Skip tokens with invalid data
+                        if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
+                            continue
+                        
+                        # Skip if already processed (passed or rejected)
+                        if token_address in processed_tokens:
+                            continue
+                        
+                        # Skip if already discovered in current session
+                        if token_address in discovered_tokens:
+                            processed_tokens.add(token_address)  # Mark as processed
+                            continue
+                        
+                        # Skip if token name was processed in last 24 hours
+                        if token_name in discovered_token_memory:
+                            logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                            processed_tokens.add(token_address)  # Mark as processed to avoid reprocessing
+                            continue
+                        
+                        # Found unprocessed token - process it completely
+                        token_found = True
+                        logger.info(f"🎯 Processing token: {token_name} ({token_symbol})")
+                        
+                        # Add to processed list immediately to avoid reprocessing
+                        processed_tokens.add(token_address)
+                        # Add token name to 24-hour memory and save to file
+                        discovered_token_memory[token_name] = current_time
+                        try:
+                            with open(memory_file, 'w') as f:
+                                json.dump(discovered_token_memory, f)
+                            logger.info(f"📝 Added {token_name} to 24-hour memory")
+                        except Exception as e:
+                            logger.error(f"Error saving token memory: {e}")
+                        
+                        # Stage 2: Security Verification using integrated security system
+                        logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
+                        
+                        # Use the proper integrated security verifier that calls real APIs
+                        is_safe, details = await security_verifier.verify_token_safety(token_address)
+                        
+                        # Always show the risk score regardless of pass/fail
+                        risk_score = details.get('risk_score', 'Unknown')
+                        source = details.get('source', 'Unknown')
+                        # Clean up decimal precision for display
+                        if isinstance(risk_score, (int, float)):
+                            risk_display = f"{risk_score:.1f}"
+                        else:
+                            risk_display = str(risk_score)
+                        logger.info(f"📊 Risk Assessment: {risk_display}/10 | Source: {source}")
+                        
+                        # Override security decision based on risk score threshold (4.0/10)
+                        if isinstance(risk_score, (int, float)) and risk_score > 4.0:
+                            is_safe = False
+                            logger.info(f"❌ Token rejected: Risk score {risk_score}/10 exceeds threshold of 4.0/10")
+                        
+                        # Add 5-second delay after security verification to prevent rate limiting
+                        logger.info("⏱️ Waiting 5 seconds after security scan...")
+                        time.sleep(5)  # Use synchronous sleep instead of async
+                        logger.info(f"🔍 DEBUG: After delay, is_safe={is_safe}, risk_score={risk_score}")
+                        
+                        if is_safe:
+                            # Token passed security verification
+                            logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {risk_display}/10)")
+                            logger.info(f"🔄 Continuing to social verification for {token_data.get('name', 'Unknown')}")
+                            token_data["security"] = details
+                            token_data["is_safe"] = True
+                            token_data["discovery_method"] = "SolanaTracker_Filtered"
+                            token_data["discovered_at"] = time.time()
+                            
+                            # Stage 3: Social Verification
+                            logger.info(f"🐦 Running social verification for {token_data['name']}")
+                            logger.info(f"📡 Starting social media lookup for {token_data['name']}")
+                            
+                            # Expert's diagnostic test - confirm the coroutine starts
+                            print(f"🔧 EXPERT TEST: About to await social verification for {token_data['name']}")
+                            print(f"🔧 social_verifier type = {type(social_verifier)}")
+                            print(f"🔧 social_verifier dir = {dir(social_verifier)}")
+                            
+                            # Safety check to ensure proper initialization
+                            if not social_verifier:
+                                raise Exception("❌ FATAL: social_verifier is None or not initialized")
+                            
+                            # Force proper initialization if needed
+                            if not hasattr(social_verifier, 'api_key') or not social_verifier.api_key:
+                                print("🔧 FORCING SocialVerifier re-initialization...")
+                                social_verifier = SocialVerifier()
+                                print("🔧 SocialVerifier re-initialized successfully")
+                            
+                            try:
+                                # Add timeout protection for social verification
+                                print(f"🔧 EXPERT TEST: Entering await block for {token_data['name']}")
+                                print(f"🔧 About to call method on {type(social_verifier)} object...")
+                                
+                                start_time = time.time()
+                                # Expert's DEFINITIVE fix: Use ThreadPoolExecutor for Flask+Gunicorn async compatibility
+                                import concurrent.futures
+                                
+                                def verify_token_social_sync_wrapper(token_data_arg):
+                                    """Wrapper to run async method in separate thread with new event loop"""
+                                    print("🔧 ThreadPoolExecutor wrapper starting...")
+                                    loop = asyncio.new_event_loop()
+                                    asyncio.set_event_loop(loop)
+                                    try:
+                                        result = loop.run_until_complete(social_verifier.verify_token_social(token_data_arg))
+                                        print("🔧 ThreadPoolExecutor wrapper completed successfully")
+                                        return result
+                                    finally:
+                                        loop.close()
+                                
+                                print("🔧 Using ThreadPoolExecutor for WSGI compatibility")
+                                with concurrent.futures.ThreadPoolExecutor() as executor:
+                                    future = executor.submit(verify_token_social_sync_wrapper, token_data)
+                                    is_socially_viable, social_details = future.result(timeout=8)
+                                elapsed = time.time() - start_time
+                                print(f"🔧 Method completed in {elapsed:.2f} seconds")
+                                print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")
+                                print(f"🔧 EXPERT TEST: Returned from social verification for {token_data['name']}")
+                                logger.info(f"👀 Social verification completed for {token_data['name']}")
+                                
+                                if is_socially_viable:
+                                    token_data["social"] = social_details
+                                    token_data["social_summary"] = social_verifier.get_social_summary(social_details)
+                                else:
+                                    # Store failed social verification details safely
+                                    token_data["social"] = social_details if isinstance(social_details, dict) else {"error": "Social verification failed", "social_score": 0}
+                                    logger.info(f"❌ Token {token_data['name']} failed social verification")
+                            except asyncio.TimeoutError:
+                                logger.error(f"❌ Social verification timeout (15s) for {token_data['name']}")
+                                token_data["social"] = {"error": "timeout", "social_score": 0}
+                                is_socially_viable = False
+                            except Exception as social_error:
+                                logger.exception(f"❌ Social verification failed for {token_data['name']}: {str(social_error)}")
+                                token_data["social"] = {"error": str(social_error), "social_score": 0}
+                                is_socially_viable = False
+                            
+                            # Stage 4: Decision & Signal Generation (only for socially viable tokens)
+                            if is_socially_viable:
+                                logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
+                                try:
+                                    decision, score, analysis = decision_maker.evaluate_token(token_data)
+                                    
+                                    if decision in ["buy", "strong_buy"]:
+                                        # Use the proper reliable telegram sender with new format
+                                        from reliable_telegram_sender import send_buy_signal
+                                        
+                                        # Prepare token data for new signal format
+                                        token_data["confidence_score"] = score
+                                        token_data["volume_5min"] = token_data.get("volume_5min", 0)
+                                        token_data["social_score"] = token_data.get("social", {}).get("social_score", 0)
+                                        token_data["risk_level"] = token_data.get("security", {}).get("risk_score", 5)
+                                        
+                                        # Send using new format
+                                        telegram_success = send_buy_signal(token_data)
+                                        
+                                        if telegram_success:
+                                            logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
+                                            logger.info(f"Signal Type: {analysis.get('signal_type', 'BUY')} | Score: {score:.1f}/100")
+                                            logger.info(f"Telegram Sent: ✅")
+                                        else:
+                                            logger.error(f"❌ Failed to send Telegram signal for {token_data.get('name', 'Unknown')}")
+                                    else:
+                                        logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria (Score: {score:.1f}/100)")
+                                except Exception as e:
+                                    logger.error(f"Error in decision making: {e}")
+🕐 Time: {datetime.now().strftime('%H:%M:%S')}
+
+💡 Analysis: {reasoning}"""
+                                        
+                                        # Send to Telegram
+                                        success = send_message(telegram_message)
+                                        
+                                        logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
+                                        logger.info(f"Signal Type: {signal_type} | Score: {score:.1f}/100")
+                                        logger.info(f"Telegram Sent: {'✅' if success else '❌'}")
+                                        
+                                        # Save signal data
+                                        token_data["signal"] = {
+                                            "decision": decision,
+                                            "score": score,
+                                            "type": signal_type,
+                                            "message": telegram_message,
+                                            "analysis": analysis,
+                                            "telegram_sent": success,
+                                            "generated_at": time.time()
+                                        }
+                                        
+                                        system_status["signals_generated"] += 1
+                                    else:
+                                        logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet signal criteria (Score: {score:.1f}/100)")
+                                except Exception as e:
+                                    logger.error(f"Error in decision generation: {e}")
+                                    continue
+                            
+                            # Store the token (regardless of social/signal outcome for tracking)
+                            discovered_tokens.append(token_data)
+                            system_status["tokens_discovered"] += 1
+                            logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
+                        else:
+                            # Log detailed rejection reason
+                            if 'details' in locals() and details:
+                                risk_score = details.get('risk_score', 'Unknown')
+                                risk_factors = details.get('risk_factors', [])
+                                source = details.get('source', 'Security System')
+                                logger.info(f"❌ Rejected unsafe token: {token_address}")
+                                logger.info(f"   📊 Risk Score: {risk_score}/10 | Source: {source}")
+                                if risk_factors:
+                                    logger.info(f"   ⚠️  Risk Factors: {', '.join(risk_factors[:3])}")  # Show first 3 factors
+                            else:
+                                logger.info(f"❌ Rejected unsafe token: {token_address} (No details available)")
+                        
+                        system_status["security_checks"] += 1
+                        
+                        # Continue to next token in the list (remove break to process all tokens)
+                        continue
+                    
+                    except Exception as e:
+                        import traceback
+                        logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
+                        logger.error(f"Full traceback: {traceback.format_exc()}")
+                        logger.info("Continuing to next token...")
+                        continue  # Continue to next token in the batch
+                
+                if not token_found:
+                    logger.info("No unprocessed tokens found in this cycle - continuing discovery")
+                    # Wait 3 seconds to respect API rate limits, then continue discovery
+                    await asyncio.sleep(3)
+                    continue
+            else:
+                logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
+            
+            # Wait 30 minutes before next discovery cycle
+            logger.info("⏱️ Waiting 30 minutes before next discovery...")
+            await asyncio.sleep(1800)  # 30 minutes = 1800 seconds
+        
+        except Exception as e:
+            logger.error(f"⚠️ Error in Solana Tracker discovery: {e}")
+            logger.info("Continuing with next discovery cycle...")
+            await asyncio.sleep(10)  # Shorter wait, continue processing
+
+async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Search for real tokens on Solana using the given keyword.
+    Primary discovery system is DexScreener.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    logger.info(f"Searching for real tokens with keyword: {keyword}")
+    
+    try:
+        # Primary discovery through DexScreener
+        dexscreener_tokens = await fetch_dexscreener_tokens(keyword)
+        tokens.update(dexscreener_tokens)
+        logger.info(f"Found {len(dexscreener_tokens)} tokens from DexScreener")
+    except Exception as e:
+        logger.error(f"Error fetching tokens from DexScreener: {e}")
+    
+    # Filter tokens based on our criteria
+    filtered_tokens = {}
+    current_time = time.time()
+    
+    for address, token in tokens.items():
+        # Apply our filtering criteria
+        market_cap = token.get("market_cap", 0)
+        volume_5m = token.get("volume_5m", 0)
+        token_age_hours = (current_time - token.get("created_at", current_time)) / 3600
+        
+        # Apply the filters:
+        # 1. Age < 72h
+        # 2. 5min volume > 2000
+        # 3. Market cap between 50k-10M
+        if (token_age_hours < config["max_token_age_hours"] and
+            volume_5m > config["min_5min_volume"] and
+            market_cap >= config["min_market_cap"] and 
+            market_cap <= config["max_market_cap"]):
+            filtered_tokens[address] = token
+    
+    logger.info(f"Filtered from {len(tokens)} to {len(filtered_tokens)} tokens matching criteria")
+    return filtered_tokens
+
+async def fetch_jupiter_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Fetch tokens from Jupiter API matching the keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    
+    try:
+        # Use aiohttp to fetch data
+        async with aiohttp.ClientSession() as session:
+            # Get all tokens from Jupiter
+            async with session.get("https://token.jup.ag/all") as response:
+                if response.status == 200:
+                    all_tokens = await response.json()
+                    
+                    # Filter by keyword
+                    for token in all_tokens:
+                        name = token.get("name", "").lower()
+                        symbol = token.get("symbol", "").lower()
+                        tags = token.get("tags", [])
+                        
+                        # Check if keyword matches
+                        if (keyword.lower() in name or 
+                            keyword.lower() in symbol or 
+                            any(keyword.lower() in tag.lower() for tag in tags)):
+                            
+                            # Get token details
+                            address = token.get("address", "")
+                            
+                            # Get approximate market cap and volume
+                            market_cap = token.get("market_cap", 0) or 0  # Default to 0 if None
+                            price = token.get("price", 0) or 0  # Default to 0 if None
+                            
+                            # Add to tokens
+                            tokens[address] = {
+                                "address": address,
+                                "name": token.get("name", "Unknown"),
+                                "symbol": token.get("symbol", "???"),
+                                "market_cap": market_cap,
+                                "price": price,
+                                "volume_5m": 0,  # Jupiter doesn't provide 5-min volume
+                                "discovered_at": time.time(),
+                                "discovery_keyword": keyword
+                            }
+        
+        return tokens
+    except Exception as e:
+        logger.error(f"Error in Jupiter token fetch: {e}")
+        return {}
+
+async def fetch_dexscreener_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Fetch tokens from DexScreener API matching the keyword.
+    
+    Args:
+        keyword: Search keyword
+        
+    Returns:
+        Dictionary of token_address -> token_data
+    """
+    tokens = {}
+    
+    try:
+        # Use aiohttp to fetch data
+        async with aiohttp.ClientSession() as session:
+            # Search for tokens by keyword
+            url = f"https://api.dexscreener.com/latest/dex/search?q={keyword}&chain=solana"
+            async with session.get(url) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    pairs = data.get("pairs", [])
+                    
+                    for pair in pairs:
+                        # Get token details
+                        address = pair.get("baseToken", {}).get("address", "")
+                        name = pair.get("baseToken", {}).get("name", "")
+                        symbol = pair.get("baseToken", {}).get("symbol", "")
+                        
+                        # Calculate approximate market cap
+                        market_cap = pair.get("fdv", 0)  # Fully diluted valuation
+                        
+                        # Get price and volume
+                        price = float(pair.get("priceUsd", 0) or 0)
+                        volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
+                        
+                        # Use 5m volume if available, otherwise estimate from 24h
+                        volume_5m = float(pair.get("volume", {}).get("m5", 0) or 0)
+                        if volume_5m == 0 and volume_24h > 0:
+                            # Estimate 5-minute volume from 24-hour volume as fallback
+                            volume_5m = volume_24h / 288  # 24 hours = 288 5-minute periods
+                        
+                        # Get creation timestamp if available, otherwise use pair creation time
+                        created_at = pair.get("pairCreatedAt", 0) / 1000
+                        if created_at == 0:
+                            # Fallback: if time not available, assume it's recent but apply age check
+                            created_at = time.time() - 24 * 3600  # Assume 24 hours old
+                        
+                        # Add to tokens
+                        tokens[address] = {
+                            "address": address,
+                            "name": name,
+                            "symbol": symbol,
+                            "market_cap": market_cap,
+                            "price": price,
+                            "volume_5m": volume_5m,
+                            "discovered_at": time.time(),
+                            "created_at": created_at,
+                            "discovery_keyword": keyword,
+                            "liquidity_usd": pair.get("liquidity", {}).get("usd", 0) or 0,
+                            "dex": pair.get("dexId", "Unknown")
+                        }
+            
+            # Get newly listed pairs from DEX
+            try:
+                url = "https://api.dexscreener.com/latest/dex/pairs/solana?sort=createdAt&order=desc&limit=20"
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get("pairs", [])
+                        
+                        for pair in pairs:
+                            address = pair.get("baseToken", {}).get("address", "")
+                            
+                            # Skip if we already have this token
+                            if address in tokens:
+                                continue
+                            
+                            # Check if token name or symbol matches keywords
+                            name = pair.get("baseToken", {}).get("name", "").lower()
+                            symbol = pair.get("baseToken", {}).get("symbol", "").lower()
+                            
+                            if (keyword.lower() in name or 
+                                keyword.lower() in symbol):
+                                
+                                # Calculate approximate market cap
+                                market_cap = pair.get("fdv", 0)  # Fully diluted valuation
+                                
+                                # Get price and volume
+                                price = float(pair.get("priceUsd", 0) or 0)
+                                volume_24h = float(pair.get("volume", {}).get("h24", 0) or 0)
+                                
+                                # Use 5m volume if available, otherwise estimate from 24h
+                                volume_5m = float(pair.get("volume", {}).get("m5", 0) or 0)
+                                if volume_5m == 0 and volume_24h > 0:
+                                    # Estimate 5-minute volume from 24-hour volume as fallback
+                                    volume_5m = volume_24h / 288
+                                
+                                # Get creation timestamp
+                                created_at = pair.get("pairCreatedAt", 0) / 1000
+                                if created_at == 0:
+                                    created_at = time.time() - 24 * 3600  # Assume 24 hours old
+                                
+                                # Add to tokens
+                                tokens[address] = {
+                                    "address": address,
+                                    "name": pair.get("baseToken", {}).get("name", ""),
+                                    "symbol": pair.get("baseToken", {}).get("symbol", ""),
+                                    "market_cap": market_cap,
+                                    "price": price,
+                                    "volume_5m": volume_5m,
+                                    "discovered_at": time.time(),
+                                    "created_at": created_at,
+                                    "discovery_keyword": keyword,
+                                    "liquidity_usd": pair.get("liquidity", {}).get("usd", 0) or 0,
+                                    "dex": pair.get("dexId", "Unknown")
+                                }
+            except Exception as e:
+                logger.error(f"Error fetching newest tokens from DexScreener: {e}")
+        
+        return tokens
+    except Exception as e:
+        logger.error(f"Error in DexScreener token fetch: {e}")
+        return {}
+
+async def update_trending_tokens():
+    """Update trending tokens and generate keywords"""
+    global trending_tokens
+    
+    # Keywords completely removed as requested
+    
+    try:
+        # Get trending tokens from DexScreener
+        fetched_tokens = []
+        
+        try:
+            async with aiohttp.ClientSession() as session:
+                # Get top volume tokens from DexScreener (main source)
+                url = "https://api.dexscreener.com/latest/dex/tokens/solana?sort=volume&limit=25"
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        tokens_data = data.get("tokens", [])
+                        for token in tokens_data:
+                            name = token.get("name", "Unknown")
+                            symbol = token.get("symbol", "???")
+                            
+                            # Skip if name or symbol is missing
+                            if not name or not symbol:
+                                continue
+                                
+                            # Get market cap from pairs
+                            pairs = token.get("pairs", [])
+                            market_cap = 0
+                            
+                            if pairs:
+                                # Use the first pair for market cap
+                                market_cap = pairs[0].get("fdv", 0) or 0
+                            
+                            # Add to trending tokens
+                            fetched_tokens.append({
+                                "name": name,
+                                "symbol": symbol,
+                                "market_cap": market_cap
+                            })
+        except Exception as e:
+            logger.error(f"Error fetching trending tokens from DexScreener: {e}")
+            
+        # If we couldn't fetch any tokens, use the default list
+        if not fetched_tokens:
+            fetched_tokens = [
+                {"name": "Solana Floor", "symbol": "FLOOR", "market_cap": 5000000},
+                {"name": "Bonk", "symbol": "BONK", "market_cap": 12000000},
+                {"name": "Dogwifhat", "symbol": "WIF", "market_cap": 8000000},
+                {"name": "Wen Token", "symbol": "WEN", "market_cap": 3000000},
+                {"name": "Silly Dragon", "symbol": "SILLY", "market_cap": 1500000},
+                {"name": "Meme Kombat", "symbol": "MK", "market_cap": 6000000},
+                {"name": "Toshi", "symbol": "TOSHI", "market_cap": 2500000}
+            ]
+        
+        # Update trending tokens
+        trending_tokens = fetched_tokens
+        
+        # Keyword generation removed as requested
+        
+        logger.info("Updated trending tokens")
+        
+    except Exception as e:
+        logger.error(f"Error updating trending tokens: {e}")
+
+async def verify_token_safety(token_address: str):
+    """Verify token safety and update token data"""
+    try:
+        if token_address in discovered_tokens:
+            # Fetch token safety data
+            is_safe, security_details = await security_verifier.verify_token_safety(
+                token_address,
+                max_risk_score=config["max_risk_score"],
+                require_verification=config["require_verified"]
+            )
+            
+            # Update token data
+            discovered_tokens[token_address]["security"] = security_details
+            discovered_tokens[token_address]["is_safe"] = is_safe
+            discovered_tokens[token_address]["safety_summary"] = security_verifier.get_safety_summary(
+                token_address, security_details
+            )
+            
+            # Process safety implications
+            if not is_safe:
+                logger.warning(f"Token {token_address} marked as unsafe")
+                # In a real implementation, this might trigger alerts or remove the token
+            
+            system_status["security_checks"] += 1
+            
+            logger.info(f"Verified token safety for {token_address}")
+    
+    except Exception as e:
+        logger.error(f"Error verifying token safety: {e}")
+
+async def startup():
+    """Startup function that runs when the application starts"""
+    # Set start time
+    system_status["start_time"] = time.time()
+    
+    # Create data directory
+    os.makedirs('data', exist_ok=True)
+    
+    # Load existing tokens if available
+    try:
+        if os.path.exists('data/discovered_tokens.json'):
+            with open('data/discovered_tokens.json', 'r') as f:
+                global discovered_tokens
+                discovered_tokens = json.load(f)
+                system_status["tokens_discovered"] = len(discovered_tokens)
+        
+        if os.path.exists('data/system_status.json'):
+            with open('data/system_status.json', 'r') as f:
+                status_data = json.load(f)
+                # Don't overwrite start_time
+                status_data["start_time"] = system_status["start_time"]
+                system_status.update(status_data)
+    
+    except Exception as e:
+        logger.error(f"Error loading saved data: {e}")
+    
+    # Start background tasks
+    global background_tasks
+    background_tasks = [
+        asyncio.create_task(update_system_status()),
+        asyncio.create_task(discover_tokens()),
+        asyncio.create_task(update_trending_tokens())
+    ]
+    
+    logger.info("Application started successfully")
+
+@app.route('/restart')
+def restart_app():
+    """Restart the application and reinitialize components"""
+    asyncio.create_task(startup())
+    return jsonify({"status": "restarting"})
+
+# Set up a proper way to run background tasks with Flask
+import threading
+
+# Initialize on startup
+def run_async_tasks():
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.run_until_complete(startup())
+    
+# Start background tasks in a separate thread
+startup_thread = threading.Thread(target=run_async_tasks)
+startup_thread.daemon = True
+startup_thread.start()
+
+if __name__ == "__main__":
+    # Run the Flask app
+    app.run(host="0.0.0.0", port=5000, debug=True)
