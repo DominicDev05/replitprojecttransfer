@@ -353,12 +353,12 @@ class SocialVerifier:
         
         diversity_score = min(100, diversity_score)
         
-        # New balanced social score (0-100)
+        # Optimized social score weighting for early-stage tokens (0-100)
         social_score = (
-            volume_score * 0.25 +        # Tweet volume (25%)
-            engagement_score * 0.35 +    # Engagement (35%)
-            avg_sentiment * 0.25 +       # Sentiment (25%)
-            diversity_score * 0.15       # User diversity (15%)
+            engagement_score * 0.40 +    # Engagement (40%) - Most reliable
+            diversity_score * 0.25 +     # User diversity (25%) - Anti-spam protection  
+            volume_score * 0.20 +        # Tweet volume (20%) - Can be inflated
+            avg_sentiment * 0.15         # Sentiment (15%) - Least reliable for new tokens
         )
         
         return {
