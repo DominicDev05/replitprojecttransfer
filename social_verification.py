@@ -25,13 +25,20 @@ class SocialVerifier:
     
     def __init__(self):
         """Initialize the social verifier"""
-        self.api_key = "4d96907e-5221-474a-ad3a-4fd8053e1c0e"
+        import os
+        self.api_key = os.environ.get("TWEETSCOUT_API_KEY")
         self.base_url = "https://api.tweetscout.io/v2"
+        
+        if not self.api_key:
+            logger.error("❌ TWEETSCOUT_API_KEY not found in environment variables!")
+            
         self.headers = {
             "ApiKey": self.api_key,
             "Accept": "application/json",
             "Content-Type": "application/json"
         }
+        
+        logger.info(f"🔑 TweetScout API Key loaded: {'✅ Found' if self.api_key else '❌ Missing'}")
         
         # Social verification criteria
         self.criteria = {
@@ -218,29 +225,49 @@ class SocialVerifier:
                     logger.info(f"📊 TweetScout response status: {response.status_code}")
                     
                     if response.status_code == 200:
-                        data = response.json()
-                        
-                        # Handle different response formats from TweetScout API
-                        if isinstance(data, list):
-                            # If response is directly a list of tweets
-                            tweets = data
-                        elif isinstance(data, dict):
-                            # If response is a dict containing tweets
-                            tweets = data.get("tweets", data.get("data", []))
-                        else:
-                            tweets = []
-                        
-                        # Ensure tweets is always a list
-                        if not isinstance(tweets, list):
-                            tweets = []
+                        try:
+                            data = response.json()
+                            logger.info(f"📥 TweetScout response data type: {type(data)}")
                             
-                        all_tweets.extend(tweets)
-                        logger.info(f"TweetScout found {len(tweets)} tweets for query: {query}")
+                            # Handle different response formats from TweetScout API
+                            if isinstance(data, list):
+                                # If response is directly a list of tweets
+                                tweets = data
+                            elif isinstance(data, dict):
+                                # If response is a dict containing tweets
+                                tweets = data.get("tweets", data.get("data", []))
+                                logger.info(f"📦 Found data keys: {list(data.keys()) if isinstance(data, dict) else 'Not a dict'}")
+                            else:
+                                tweets = []
+                            
+                            # Ensure tweets is always a list
+                            if not isinstance(tweets, list):
+                                tweets = []
+                                
+                            all_tweets.extend(tweets)
+                            logger.info(f"✅ TweetScout found {len(tweets)} tweets for query: {query}")
+                            
+                        except ValueError as e:
+                            logger.error(f"❌ Failed to parse TweetScout JSON response for {query}: {e}")
+                            logger.error(f"📄 Raw response: {response.text[:200]}...")
                     else:
-                        logger.warning(f"TweetScout API error {response.status_code} for query: {query}")
+                        logger.error(f"❌ TweetScout API error {response.status_code} for query: {query}")
+                        logger.error(f"📄 Error response: {response.text[:200]}...")
                         
+                except requests.exceptions.Timeout:
+                    logger.error(f"⏰ TweetScout API timeout for query: {query}")
+                    continue
+                except requests.exceptions.ConnectionError:
+                    logger.error(f"🔌 TweetScout API connection error for query: {query}")
+                    continue
+                except requests.exceptions.HTTPError as e:
+                    logger.error(f"🌐 TweetScout API HTTP error for query {query}: {e}")
+                    continue
+                except requests.exceptions.RequestException as e:
+                    logger.error(f"📡 TweetScout API request error for query {query}: {e}")
+                    continue
                 except Exception as e:
-                    logger.warning(f"TweetScout API request failed for {query}: {e}")
+                    logger.error(f"❌ Unexpected error in TweetScout API for query {query}: {e}")
                     continue
             
             # Remove duplicate tweets by ID
