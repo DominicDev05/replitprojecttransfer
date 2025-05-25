@@ -223,6 +223,7 @@ async def discover_tokens():
     Main Solana Tracker filtered discovery loop - finds pre-filtered tokens every 60 seconds.
     Uses server-side filtering to only get tokens meeting your exact criteria.
     """
+    global social_verifier, decision_generator, integrated_security_verifier
     logger.info("Starting Solana Tracker filtered discovery loop")
     
     # Track processed tokens to avoid duplicate work
