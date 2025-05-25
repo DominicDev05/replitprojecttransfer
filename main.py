@@ -370,10 +370,25 @@ async def discover_tokens():
                                 print(f"🔧 About to call method on {type(social_verifier)} object...")
                                 
                                 start_time = time.time()
-                                is_socially_viable, social_details = await asyncio.wait_for(
-                                    social_verifier.verify_token_social(token_data),
-                                    timeout=8.0  # Reduced to 8 seconds for faster debugging
-                                )
+                                # Expert's fix: Force proper event loop execution in Flask+Gunicorn
+                                try:
+                                    loop = asyncio.get_event_loop()
+                                    if loop.is_closed():
+                                        loop = asyncio.new_event_loop()
+                                        asyncio.set_event_loop(loop)
+                                    print("🔧 Using existing event loop")
+                                    is_socially_viable, social_details = await asyncio.wait_for(
+                                        loop.create_task(social_verifier.verify_token_social(token_data)),
+                                        timeout=8.0
+                                    )
+                                except RuntimeError:
+                                    # Fallback: Create new event loop for Flask+Gunicorn compatibility
+                                    print("🔧 Creating new event loop for Flask+Gunicorn")
+                                    loop = asyncio.new_event_loop()
+                                    asyncio.set_event_loop(loop)
+                                    is_socially_viable, social_details = loop.run_until_complete(
+                                        asyncio.wait_for(social_verifier.verify_token_social(token_data), timeout=8.0)
+                                    )
                                 elapsed = time.time() - start_time
                                 print(f"🔧 Method completed in {elapsed:.2f} seconds")
                                 print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")

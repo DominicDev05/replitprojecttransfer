@@ -1,0 +1,88 @@
+You're dealing with a known class of issues where **`async def` methods hang when awaited inside certain execution environments**. Based on your complete diagnostic package, the problem is almost certainly this:
+
+---
+
+### ✅ ROOT CAUSE: **Mixed sync/async context under `Gunicorn` with Flask** + Missing `asyncio` event loop handling
+
+---
+
+### 🔥 The Core Symptom:
+
+You're calling:
+
+```python
+await social_verifier.verify_token_social(token_data)
+```
+
+…but the **function body is never entered**, even though:
+
+* The method is definitely a coroutine ✅
+* The object is correctly initialized ✅
+* You’re using `await` properly ✅
+* It’s wrapped in `asyncio.wait_for()` ✅
+
+---
+
+### 🧠 WHY THIS HAPPENS
+
+When using **Flask with Gunicorn** (or any WSGI-based app server), you’re in a **sync runtime**.
+
+If you call `await` inside a handler or job that’s not running in a real async event loop, **Python will “pause” indefinitely** — it thinks it’s awaiting, but it’s not in a live event loop context. Result: the coroutine is never scheduled/executed.
+
+---
+
+### ✅ FAST FIX (DIAGNOSTIC TEST)
+
+Replace this block temporarily:
+
+```python
+is_socially_viable, social_details = await asyncio.wait_for(
+    social_verifier.verify_token_social(token_data),
+    timeout=8.0
+)
+```
+
+With this test variant that ensures it runs in a real event loop:
+
+```python
+loop = asyncio.get_event_loop()
+is_socially_viable, social_details = await asyncio.wait_for(
+    loop.create_task(social_verifier.verify_token_social(token_data)),
+    timeout=8.0
+)
+```
+
+If that still hangs (Gunicorn has edge cases), try:
+
+```python
+loop = asyncio.new_event_loop()
+asyncio.set_event_loop(loop)
+is_socially_viable, social_details = loop.run_until_complete(
+    asyncio.wait_for(social_verifier.verify_token_social(token_data), timeout=8.0)
+)
+```
+
+Or — in true async contexts (like FastAPI, or if you isolate this in a `uvicorn`-spawned service), it works without any workaround.
+
+---
+
+### ✅ PRODUCTION-LEVEL FIX OPTIONS
+
+1. **Move async logic to a FastAPI microservice**, which natively supports async, and call it from Flask or background thread.
+2. **Use a background async task manager** like `aiojobs`, `trio`, or even `asyncio.run_in_executor`.
+3. **Replace Flask with FastAPI** for full async support across the stack.
+4. **Don’t mix sync Flask routes with direct async `await`** — instead queue social verification in a task queue (e.g., Celery + `asyncio` backend).
+
+---
+
+### 💡 Tip
+
+Also confirm no blocking call before your `await` line — if something is **blocking the event loop**, your `await` may be "registered" but never executed.
+
+---
+
+### TL;DR: 🔍 Your `await` is not attached to a live event loop under Flask + Gunicorn. That’s why `verify_token_social()` never executes. Wrap the coroutine with `loop.create_task()` or `run_until_complete()` to force execution.
+
+---
+
+Let me know if you want me to restructure your system for async-safe execution (e.g., offloading verification to a real async worker).
