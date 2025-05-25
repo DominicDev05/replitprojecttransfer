@@ -1,3 +1,4 @@
+"""Fixes the API key header format in the TweetScout client."""
 """
 The code is modified by adding error handling, logging, and proper API methods to the TweetScout client.
 """
@@ -254,15 +255,20 @@ class TweetScoutAPIClient(BaseAPIClient):
             "query": f"${token_symbol}",
             "count": 100
         }
+        headers = {
+            'X-API-KEY': self.api_key,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
 
-        async with self.session.post(url, headers=self.get_headers(), json=payload, timeout=30) as response:
+        async with self.session.post(url, headers=headers, json=payload, timeout=30) as response:
             if response.status == 200:
                 data = await response.json()
                 tweets = data.get('tweets', [])
-                
+
                 if not tweets:
                     return None
-                    
+
                 engagement = sum(t.get('engagement', 0) for t in tweets)
                 sentiment = sum(t.get('sentiment_score', 0) for t in tweets) / len(tweets) if tweets else 0
 
@@ -454,3 +460,4 @@ class TweetScoutAPIClient(BaseAPIClient):
         """
         # TweetScout virality score is already normalized to 0-100
         return virality_score
+`
