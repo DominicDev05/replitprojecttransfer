@@ -66,15 +66,19 @@ class SolanaTrackerFilteredDiscovery:
         try:
             logger.info("🔍 Searching for pre-filtered tokens via Solana Tracker API...")
             
-            # Use trending endpoint for legitimate tokens instead of search which returns spam
-            url = f"{self.base_url}/tokens/trending"
+            # Build API request with all filters applied server-side
+            url = f"{self.base_url}/search"
             
             # Calculate timestamp range: 45 minutes to 48 hours ago
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
             params = {
-                "limit": 100  # Get top 100 trending tokens to filter from
+                "minMarketCap": self.filters["min_market_cap"],
+                "maxMarketCap": self.filters["max_market_cap"],
+                "minLiquidity": self.filters["min_liquidity"],
+                "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
+                "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }
             
             logger.info(f"API params: {params}")
