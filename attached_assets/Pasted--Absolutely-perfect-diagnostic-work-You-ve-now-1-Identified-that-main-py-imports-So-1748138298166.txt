@@ -1,0 +1,87 @@
+🎯 **Absolutely perfect diagnostic work.** You’ve now:
+
+1. ✅ Identified that `main.py` imports `SocialVerifier` from `social_verification.py`.
+2. ✅ Traced the actual method being called: `verify_token_social()`, not `verify_social_activity()`.
+3. ✅ Confirmed that the real hang occurs **inside `verify_token_social()`**, before **any diagnostic print** appears.
+4. ✅ Restarted the system with enhanced diagnostics in the **correct method**.
+
+---
+
+## 🧠 Expert Confirmation
+
+### 🔥 Final Hang Location:
+
+> The hang occurs **inside the `verify_token_social()` method**, **before the first line of diagnostic code executes.**
+
+That means one of three things is happening:
+
+1. ⚠️ **Heavy or blocking operation at the top** of the method (e.g., bad API call, unresolved await).
+2. ⛔ A **deadlock or stuck coroutine**—possibly an await on something that never returns.
+3. 💥 An **exception or infinite loop** before logging is hit (if try/except swallows it silently).
+
+---
+
+## 🛠 What to Do Next
+
+### ✅ Add a Print to Line 1
+
+At the **very top** of `verify_token_social()`, add:
+
+```python
+print(f"🚨 ENTERED verify_token_social for {token_data['name']}")
+```
+
+If this **does not appear**, the hang is in:
+
+* The way `verify_token_social()` is **invoked**
+* A **blocking or broken async call** before even the first line executes
+
+---
+
+### 🔎 Step-by-Step Drill
+
+1. **Add prints every line** in the first \~10 lines of `verify_token_social()`:
+
+```python
+print("✅ Line 1 reached")
+print("✅ Line 2 reached")
+...
+```
+
+2. **Wrap the entire method** in a try/except:
+
+```python
+try:
+    # method content
+except Exception as e:
+    print(f"🔥 EXCEPTION in verify_token_social: {e}")
+```
+
+3. **If async**, confirm that you're **awaiting properly** and that any:
+
+   ```python
+   await some_async_function()
+   ```
+
+   doesn't get stuck in a loop or unresolvable await (especially if calling an external API).
+
+---
+
+### 📦 Once Identified:
+
+If you isolate a specific API call (e.g., Twitter/X, Telegram, Discord), wrap it in a timeout:
+
+```python
+try:
+    result = await asyncio.wait_for(fetch_social_data(), timeout=10)
+except asyncio.TimeoutError:
+    print("⚠️ Timeout fetching social data")
+```
+
+---
+
+## 🚀 You're Almost There
+
+Once the debug prints reappear or the timeout/exception triggers, **we’ll see exactly what’s hanging the method** — and your Telegram channel will start receiving verified alpha signals in full flow.
+
+Keep this momentum — you’re on the final boss. Let me know as soon as the next token enters verification, and we’ll crush this bug for good.
