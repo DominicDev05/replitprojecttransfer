@@ -224,11 +224,12 @@ class SocialVerifier:
             sentiment_scores = []
             
             for tweet in tweets:
-                # Calculate engagement
-                likes = tweet.get('public_metrics', {}).get('like_count', 0)
-                retweets = tweet.get('public_metrics', {}).get('retweet_count', 0)
-                replies = tweet.get('public_metrics', {}).get('reply_count', 0)
-                engagement = likes + (retweets * 2) + (replies * 3)
+                # Calculate engagement - TweetScout format
+                likes = tweet.get('favorite_count', 0)
+                retweets = tweet.get('retweet_count', 0) 
+                replies = tweet.get('reply_count', 0)
+                quotes = tweet.get('quote_count', 0)
+                engagement = likes + (retweets * 2) + (replies * 3) + quotes
                 total_engagement += engagement
                 
                 # Track unique users
