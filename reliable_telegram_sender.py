@@ -141,18 +141,52 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         min_target_mc = int(market_cap * min_multiplier)
         max_target_mc = int(market_cap * max_multiplier)
         
-        # Generate bullish analysis based on strong points
+        # Generate HUMAN-FRIENDLY bullish analysis explaining WHY this token could succeed
         bullish_reasons = []
-        if social_score >= 70:
-            bullish_reasons.append("Strong social momentum")
-        if volume_5min >= 5000:
-            bullish_reasons.append("High trading volume")
-        if risk_level <= 3:
-            bullish_reasons.append("Low security risk")
-        if created_hours_ago <= 12:
-            bullish_reasons.append("Early discovery opportunity")
         
-        # Limit to top 3 reasons
+        # Social engagement reasons (why people are talking about it)
+        if social_score >= 80:
+            bullish_reasons.append("Viral social media buzz with high engagement")
+        elif social_score >= 70:
+            bullish_reasons.append("Strong community interest and many retweets")
+        
+        # Volume reasons (why there's buying pressure)
+        if volume_5min >= 50000:
+            bullish_reasons.append("Massive buying pressure and trading activity")
+        elif volume_5min >= 10000:
+            bullish_reasons.append("Strong buying momentum from traders")
+        elif volume_5min >= 2000:
+            bullish_reasons.append("Growing trader interest and volume")
+        
+        # Security reasons (why it's safe to buy)
+        if risk_level <= 2:
+            bullish_reasons.append("Safe contract with verified security")
+        elif risk_level <= 4:
+            bullish_reasons.append("Low-risk token with clean contract")
+        
+        # Liquidity reasons (why you can easily trade)
+        if liquidity >= 100000:
+            bullish_reasons.append("Strong liquidity for easy buying and selling")
+        elif liquidity >= 50000:
+            bullish_reasons.append("Good liquidity pool depth")
+        
+        # Market cap reasons (why there's upside potential)
+        if market_cap < 200000:
+            bullish_reasons.append("Very low market cap with huge upside potential")
+        elif market_cap < 500000:
+            bullish_reasons.append("Small market cap ready for explosive growth")
+        
+        # Timing reasons (why now is the right time)
+        if created_hours_ago <= 6:
+            bullish_reasons.append("Brand new launch - get in before the crowd")
+        elif created_hours_ago <= 24:
+            bullish_reasons.append("Early discovery before mainstream attention")
+        
+        # Fallback reason
+        if not bullish_reasons:
+            bullish_reasons.append("Early discovery before price explosion")
+        
+        # Limit to top 3 most compelling reasons
         bullish_reasons = bullish_reasons[:3]
         bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
         

@@ -86,5 +86,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-25T20:26:52.684267",
+    "name": "Molly",
+    "symbol": "MOLLY",
+    "address": "DjfNgq972J3BxmZT5Vm7u4WGEqjHPuGa9YcBzz3bpump",
+    "initial_market_cap": 121232.0104814107,
+    "age_hours": 0.8156398838888889,
+    "volume_5min": 39223.14193873164,
+    "liquidity": 39223.14193873164,
+    "social_score": 78.0,
+    "mention_count": 19,
+    "engagement_24h": 668337,
+    "unique_users": 16,
+    "sentiment_score": 70.0,
+    "risk_score": 4.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
