@@ -105,7 +105,7 @@ class SocialVerifier:
             # Calculate social score using weighted formula
             # Volume (40%) + Engagement (40%) + Sentiment (20%)
             volume_score = min(100, mention_count * 10)  # Scale mentions
-            engagement_score = min(100, engagement / 100)  # Scale engagement
+            engagement_score = min(100, engagement * 2) if engagement > 0 else 0  # Scale engagement properly
             sentiment_score = sentiment
             
             social_score = (volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2)
