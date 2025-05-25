@@ -1,0 +1,111 @@
+### ✅ EXPERT TECHNICAL REVIEW – Report #3: 5-Minute Discovery Loop Failure
+
+---
+
+### 🔍 Summary of Confirmed Issue
+
+**Problem**: The discovery loop fails to resume after the 5-minute `await asyncio.sleep(300)` delay.
+**Environment**: Gunicorn WSGI server + Flask + `asyncio` loop.
+**Impact**: The system halts silently after one discovery cycle — no subsequent executions.
+
+---
+
+### 📌 Root Cause Analysis
+
+#### ❗ Issue 1: `asyncio.sleep()` hangs indefinitely
+
+* **Symptom**: `logger.info("⏰ 5-minute wait completed...")` is never reached.
+* **Cause**: `await asyncio.sleep()` **does not complete** inside a Gunicorn WSGI worker.
+* **Why**: WSGI workers are not built for long-lived asyncio tasks; they expect short request/response handling.
+
+#### ⚠️ Issue 2: Infinite loop becomes zombie
+
+* The `while True:` loop becomes "orphaned" after the first iteration.
+* **Gunicorn’s lifecycle (timeout/reload/etc.) may silently kill idle workers.**
+* No exceptions are raised — the task just stops.
+
+#### ⚔️ Issue 3: Misfit of architecture
+
+* **Gunicorn + Flask (WSGI)** = sync by nature.
+* **Async infinite loops** = fundamentally incompatible with WSGI lifecycles unless run in a separate async-compatible environment (e.g., ASGI).
+
+---
+
+### 🧠 Technical Evidence Recap
+
+| Time      | Event                                          |
+| --------- | ---------------------------------------------- |
+| 17:10:17  | Discovery finished, "waiting 5 minutes" logged |
+| 17:15:17  | **Expected**: new discovery cycle              |
+| 17:17:00+ | **Actual**: silence — no logs, no progress     |
+
+---
+
+### ✅ Recommended Fixes
+
+#### 🔧 **Solution 1: Replace AsyncIO with Threading** (✅ Quickest fix)
+
+```python
+# main.py
+import threading
+import time
+
+def discovery_loop_thread():
+    while True:
+        try:
+            logger.info("🔄 STARTING NEW DISCOVERY CYCLE")
+            run_discovery_sync()  # Replace with your actual sync logic
+            logger.info("⏱️ Waiting 5 minutes before next discovery...")
+            time.sleep(300)
+            logger.info("⏰ 5-minute wait completed, continuing loop...")
+        except Exception as e:
+            logger.error(f"Discovery loop error: {e}")
+            time.sleep(30)
+
+# Start on app startup
+threading.Thread(target=discovery_loop_thread, daemon=True).start()
+```
+
+✅ Compatible with Flask
+✅ Works reliably under Gunicorn
+✅ Minimal changes required
+
+---
+
+#### 🔁 **Solution 2: External Process** (✅ Clean separation)
+
+Run discovery as a **standalone Python script**:
+
+```bash
+# shell
+nohup python discovery_runner.py &
+```
+
+* No WSGI involvement
+* Can be managed with `supervisor`, `systemd`, or `pm2`
+
+---
+
+#### 🕒 **Solution 3: Cron-Based Trigger**
+
+Run every 5 minutes via crontab:
+
+```bash
+*/5 * * * * cd /path/to/app && python cron_discovery.py
+```
+
+* Works if discovery is stateless or fast
+* Not ideal for persistent memory/pipeline operations
+
+---
+
+### 🔥 Immediate Action Required
+
+> **REPLACE `asyncio.sleep()` with `time.sleep()` in a background thread**
+> Do NOT use `await asyncio.sleep()` in WSGI/Gunicorn — it’s unreliable for persistent background loops.
+
+---
+
+### 📌 Final Note
+
+Your core discovery logic is stable. The **only** broken part is the scheduling method. Once you migrate to threading or an external process, your system will run indefinitely and reliably.

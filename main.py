@@ -12,6 +12,7 @@ import time
 import logging
 import asyncio
 import aiohttp
+import threading
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 from flask import Flask, render_template, jsonify, request, redirect, url_for
@@ -494,7 +495,7 @@ async def discover_tokens():
             
             # Wait 5 minutes before next discovery cycle
             logger.info("⏱️ Waiting 5 minutes before next discovery...")
-            await asyncio.sleep(300)  # 5 minutes = 300 seconds
+            time.sleep(300)  # 5 minutes = 300 seconds - FIXED: Using time.sleep instead of asyncio.sleep
             logger.info("⏰ 5-minute wait completed, continuing loop...")
         
         except Exception as e:
