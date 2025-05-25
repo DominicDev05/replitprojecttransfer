@@ -422,7 +422,7 @@ async def discover_tokens():
                                     token_data["social"] = social_details if isinstance(social_details, dict) else {"error": "Social verification failed", "social_score": 0}
                                     logger.info(f"❌ Token {token_data['name']} failed social verification")
                             except asyncio.TimeoutError:
-                                logger.error(f"❌ Social verification timeout (15s) for {token_data['name']}")
+                                logger.error(f"❌ Social verification timeout (20s) for {token_data['name']}")
                                 token_data["social"] = {"error": "timeout", "social_score": 0}
                                 is_socially_viable = False
                             except Exception as social_error:
