@@ -424,6 +424,8 @@ async def discover_tokens():
                                         # Send using the beautiful new format
                                         success = send_buy_signal(token_data)
                                         
+                                        signal_type = analysis.get("signal_type", "BUY")
+                                        
                                         logger.info(f"🚀 SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
                                         logger.info(f"Signal Type: {signal_type} | Score: {score:.1f}/100")
                                         logger.info(f"Telegram Sent: {'✅' if success else '❌'}")
@@ -433,7 +435,6 @@ async def discover_tokens():
                                             "decision": decision,
                                             "score": score,
                                             "type": signal_type,
-                                            "message": telegram_message,
                                             "analysis": analysis,
                                             "telegram_sent": success,
                                             "generated_at": time.time()

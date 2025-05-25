@@ -261,22 +261,60 @@ class SocialVerifier:
             avg_sentiment = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 50
             avg_engagement = total_engagement / mention_count if mention_count > 0 else 0
             
-            # Calculate social score components
-            volume_score = min(100, mention_count * 10)  # Scale mentions
-            engagement_score = min(100, avg_engagement * 2)  # Scale engagement
+            # NEW PROGRESSIVE SCORING SYSTEM
+            
+            # Volume Score (40% weight) - Progressive tiers
+            if mention_count >= 100:
+                volume_score = 100
+            elif mention_count >= 50:
+                volume_score = 80
+            elif mention_count >= 25:
+                volume_score = 60
+            elif mention_count >= 15:
+                volume_score = 40
+            elif mention_count >= 10:
+                volume_score = 30
+            elif mention_count >= 5:
+                volume_score = 20
+            else:
+                volume_score = 0
+            
+            # Engagement Score (40% weight) - Progressive tiers
+            if avg_engagement >= 10000:
+                engagement_score = 100
+            elif avg_engagement >= 5000:
+                engagement_score = 80
+            elif avg_engagement >= 1000:
+                engagement_score = 60
+            elif avg_engagement >= 500:
+                engagement_score = 40
+            elif avg_engagement >= 100:
+                engagement_score = 20
+            else:
+                engagement_score = 0
+            
+            # Base score calculation
             sentiment_score = avg_sentiment
+            base_score = (volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2)
             
-            # Calculate final social score
-            final_social_score = round((volume_score * 0.4 + engagement_score * 0.4 + sentiment_score * 0.2), 2)
+            # Quality multipliers
+            crypto_relevance_multiplier = 1.0  # TODO: Implement crypto relevance check
+            user_diversity_multiplier = 0.7 if len(unique_users) < 8 else 1.0
+            recency_multiplier = 1.0  # TODO: Implement recency check
             
-            # Debug logging
-            logger.info(f"🔍 SOCIAL SCORE BREAKDOWN:")
-            logger.info(f"  Mentions: {mention_count}")
-            logger.info(f"  Avg Engagement: {avg_engagement}")
-            logger.info(f"  Avg Sentiment: {avg_sentiment}")
-            logger.info(f"  Volume Score: {volume_score}")
-            logger.info(f"  Engagement Score: {engagement_score}")
-            logger.info(f"  Final Score: {final_social_score}")
+            # Apply quality multipliers
+            quality_multiplier = crypto_relevance_multiplier * user_diversity_multiplier * recency_multiplier
+            final_social_score = round(base_score * quality_multiplier, 2)
+            
+            # Debug logging with new progressive system
+            logger.info(f"🔍 NEW PROGRESSIVE SOCIAL SCORE:")
+            logger.info(f"  📊 Mentions: {mention_count} → Volume Score: {volume_score}/100")
+            logger.info(f"  🔥 Avg Engagement: {avg_engagement:.1f} → Engagement Score: {engagement_score}/100")
+            logger.info(f"  💭 Sentiment: {avg_sentiment:.1f}/100")
+            logger.info(f"  👥 Unique Users: {len(unique_users)} (Multiplier: {user_diversity_multiplier})")
+            logger.info(f"  🧮 Base Score: {base_score:.1f}")
+            logger.info(f"  ⚡ Quality Multiplier: {quality_multiplier}")
+            logger.info(f"  🎯 Final Score: {final_social_score}/100")
             
             return {
                 "mention_count_24h": mention_count,
