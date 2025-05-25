@@ -93,7 +93,19 @@ class SocialVerifier:
             try:
                 logger.info(f"🚀 Starting TweetScout API call for {token_name}")
                 logger.info(f"🔧 DEBUG: About to call sync method with name={token_name}, symbol={token_symbol}")
-                social_data = self._search_token_tweets_sync(token_name, token_symbol, token_address)
+                
+                # Expert diagnostic code - test exactly where it fails
+                print("📍 Reached BEFORE method call")
+                try:
+                    print("📤 Calling sync method now...")
+                    social_data = self._search_token_tweets_sync(token_name, token_symbol, token_address)
+                    print("✅ Sync method returned data:", type(social_data))
+                except Exception as e:
+                    import traceback
+                    print("❌ ERROR: Sync method failed to run")
+                    traceback.print_exc()
+                    social_data = None
+                
                 logger.info(f"✅ TweetScout API call completed for {token_name}")
                 logger.info(f"📋 Social data result: {type(social_data)} with {len(social_data.get('tweets', [])) if social_data else 0} tweets")
                 if social_data:

@@ -1,0 +1,143 @@
+Based on your excellent diagnostic breakdown and the detailed context, here's the **expert-level analysis** of what could cause `self._search_token_tweets_sync(...)` to **never execute**, even though:
+
+* The method exists
+* Debug logging is at the very top
+* The call site shows `📡 Starting social media lookup`
+* The method *never logs* `🎯 SYNC METHOD CALLED`
+
+---
+
+## 🧠 Root Cause Possibilities
+
+### ✅ 1. **Silent Exception or Blocking Before Method Call**
+
+The most likely reason is that an **exception occurs before the method is called**, but it is either:
+
+* Silently swallowed in a `try/except` block,
+* Or the function call is never reached due to a control flow issue (e.g., early `return`).
+
+🧪 **Solution**:
+Right after `📡 Starting social media lookup`, insert:
+
+```python
+print("🔍 About to call sync method:", token_name, token_symbol, token_address)
+```
+
+If this **does not print**, the method is never being reached.
+
+Then inspect **everything** before that call — especially return statements or conditions.
+
+---
+
+### ✅ 2. **Method Call Syntax Mistake**
+
+The method may be defined like:
+
+```python
+def _search_token_tweets_sync(self, name, symbol, address):
+```
+
+But you're calling:
+
+```python
+self._search_token_tweets_sync(token_name=..., token_symbol=..., token_address=...)
+```
+
+❌ This **will fail silently** in some configurations if it's wrapped in a generic `try/except` (e.g., `except Exception:` with no print).
+
+🧪 **Fix**: Match the call to the method signature **exactly**. Try:
+
+```python
+print("🎯 SYNC METHOD CALLED")
+tweets = self._search_token_tweets_sync(token_name, token_symbol, token_address)
+```
+
+Or **add explicit `*args`/`**kwargs` to debug**:
+
+```python
+def _search_token_tweets_sync(self, *args, **kwargs):
+    print("🎯 SYNC METHOD CALLED - args:", args, "kwargs:", kwargs)
+```
+
+---
+
+### ✅ 3. **Threading or Async Execution Issue**
+
+If you're dispatching the sync method via:
+
+```python
+threading.Thread(target=self._search_token_tweets_sync, args=(...)).start()
+```
+
+Then:
+
+* Any exceptions inside the thread are not caught unless explicitly logged
+* The thread might be silently crashing or never starting due to env limits
+
+🧪 **Fix**:
+Temporarily call the function directly (no thread):
+
+```python
+result = self._search_token_tweets_sync(token_name, token_symbol, token_address)
+```
+
+✅ If this works, it's a **threading issue** (e.g. Flask’s dev server not managing threads well).
+
+---
+
+### ✅ 4. **Logic Path Is Skipped**
+
+In some security pipelines, if previous steps mutate state, it’s possible `social_verification()` is called but **returns early** due to an overlooked condition like:
+
+```python
+if not self.should_verify_social:
+    return
+```
+
+🧪 **Fix**:
+Add `print("📍 Reached BEFORE method call")` immediately above the call and look for missing conditions or config flags.
+
+---
+
+## 🧪 Final Test Script (Insert This Immediately After "Starting Lookup")
+
+```python
+print("📍 Reached BEFORE method call")
+try:
+    print("📤 Calling sync method now...")
+    tweets = self._search_token_tweets_sync(token_name, token_symbol, token_address)
+    print("✅ Sync method returned data:", tweets)
+except Exception as e:
+    import traceback
+    print("❌ ERROR: Sync method failed to run")
+    traceback.print_exc()
+```
+
+---
+
+## ✅ Checklist to Resolve:
+
+| Step | Action                                                               |
+| ---- | -------------------------------------------------------------------- |
+| ✅    | Confirm method signature matches the call                            |
+| ✅    | Check for early returns or gating conditions                         |
+| ✅    | Add logging before and inside the method                             |
+| ✅    | Disable threading for debugging                                      |
+| ✅    | Print tracebacks for all exceptions                                  |
+| ✅    | Confirm that `social_verification()` isn’t skipped via feature flags |
+
+---
+
+## 💡 Pro Tip:
+
+If you're using Flask + threads, wrap everything inside the thread with:
+
+```python
+import logging
+try:
+    ...
+except Exception as e:
+    logging.exception("Thread crashed")
+```
+
+Let me know your findings after applying this. I can help you optimize or refactor the pipeline for async/thread-safe stability after this is fixed.
