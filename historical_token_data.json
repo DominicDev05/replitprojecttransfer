@@ -284,5 +284,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-26T20:52:14.400679",
+    "name": "Save Sam and Colby",
+    "symbol": "Sam&Colby",
+    "address": "GNqJeGZcunudtSQSwxmuFJd99KZ8W6scPJ3r5zN3pump",
+    "initial_market_cap": 76843.1541169916,
+    "age_hours": 0.8903757908333334,
+    "volume_5min": 32308.328351722426,
+    "liquidity": 32308.328351722426,
+    "social_score": 70.0,
+    "mention_count": 19,
+    "engagement_24h": 168589,
+    "unique_users": 8,
+    "sentiment_score": 70.0,
+    "risk_score": 0.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
