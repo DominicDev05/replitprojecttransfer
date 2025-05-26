@@ -59,15 +59,15 @@ async def scan_token_complete(token_address: str, token_name: str = "Direct Scan
             return False, {"error": "market_validation_failed"}
         
         logger.info(f"✅ Market validation PASSED")
-        logger.info(f"💰 Market Cap: ${market_cap:,.2f}")
-        logger.info(f"💧 Liquidity: ${liquidity:,.2f}")
+        logger.info(f"💰 Market Cap: ${market_cap}")
+        logger.info(f"💧 Liquidity: ${liquidity}")
         
         token_data["market_cap"] = market_cap
         token_data["liquidity"] = liquidity
         
         # Stage 2: Security Verification
         logger.info(f"🔒 Stage 2: Security Verification")
-        is_safe, security_details = await security_verifier.verify_token_security(token_address)
+        is_safe, security_details = await security_verifier.verify_token(token_address)
         
         risk_score = security_details.get('risk_score', 10)
         source = security_details.get('source', 'Unknown')
