@@ -34,7 +34,7 @@ class LiquidityLockVerifier:
         
         # Lock verification criteria
         self.criteria = {
-            "min_lock_percentage": 80,      # At least 80% of liquidity must be locked
+            "min_lock_percentage": 60,      # At least 60% of liquidity must be locked
             "min_lock_duration_days": 30,   # Minimum 30-day lock duration
             "max_dev_tokens": 10,           # Developer can hold max 10% of supply
             "min_burn_percentage": 50,      # At least 50% of LP tokens burned
