@@ -36,13 +36,10 @@ class EnhancedTradingValidator:
         # Trading activity criteria
         self.criteria = {
             "min_transactions_1h": 50,      # Minimum 50 transactions in past hour
-            "min_buy_percentage": 20,       # At least 20% of transactions must be buys
-            "max_sell_streak": 10,          # No more than 10 consecutive sells
-            "min_unique_wallets": 10,       # At least 10 different wallets trading
         }
         
         logger.info("🔍 Enhanced Trading Validator initialized")
-        logger.info(f"📊 Criteria: {self.criteria['min_transactions_1h']} txns/hour, {self.criteria['min_buy_percentage']}% buys minimum")
+        logger.info(f"📊 Criteria: {self.criteria['min_transactions_1h']} txns/hour minimum")
     
     async def validate_trading_activity(self, token_address: str, token_name: str = None) -> Tuple[bool, Dict[str, Any]]:
         """
@@ -82,16 +79,9 @@ class EnhancedTradingValidator:
             # Log detailed analysis
             logger.info(f"📊 Trading Analysis for {token_display}:")
             logger.info(f"   💱 Transactions (1h): {analysis['transactions_1h']}")
-            logger.info(f"   📈 Buy %: {analysis['buy_percentage']:.1f}%")
-            logger.info(f"   📉 Sell %: {analysis['sell_percentage']:.1f}%")
-            logger.info(f"   👥 Unique Wallets: {analysis['unique_wallets']}")
-            logger.info(f"   🔄 Consecutive Sells: {analysis['consecutive_sells']}")
             
             logger.info(f"🔍 TRADING VALIDATION CRITERIA:")
             logger.info(f"   Txns ≥50/hour: {analysis['transactions_1h']} {'✅' if analysis['transactions_1h'] >= 50 else '❌'}")
-            logger.info(f"   Buys ≥20%: {analysis['buy_percentage']:.1f}% {'✅' if analysis['buy_percentage'] >= 20 else '❌'}")
-            logger.info(f"   Sell streak ≤10: {analysis['consecutive_sells']} {'✅' if analysis['consecutive_sells'] <= 10 else '❌'}")
-            logger.info(f"   Wallets ≥10: {analysis['unique_wallets']} {'✅' if analysis['unique_wallets'] >= 10 else '❌'}")
             
             result_status = "healthy" if is_healthy else "unhealthy"
             logger.info(f"Trading validation for {token_display}: {'✅ PASS' if is_healthy else '❌ FAIL'} ({result_status})")
@@ -205,14 +195,8 @@ class EnhancedTradingValidator:
     def _meets_trading_criteria(self, analysis: Dict[str, Any]) -> bool:
         """Check if trading analysis meets all criteria"""
         try:
-            criteria_met = [
-                analysis['transactions_1h'] >= self.criteria['min_transactions_1h'],      # ≥50 transactions/hour
-                analysis['buy_percentage'] >= self.criteria['min_buy_percentage'],        # ≥20% buys
-                analysis['consecutive_sells'] <= self.criteria['max_sell_streak'],        # ≤10 consecutive sells
-                analysis['unique_wallets'] >= self.criteria['min_unique_wallets']         # ≥10 unique wallets
-            ]
-            
-            return all(criteria_met)
+            # Only check transactions per hour
+            return analysis['transactions_1h'] >= self.criteria['min_transactions_1h']
             
         except Exception as e:
             logger.error(f"Error checking criteria: {e}")
