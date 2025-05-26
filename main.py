@@ -550,9 +550,9 @@ async def discover_tokens():
             else:
                 logger.info("❌ No tokens found in this Solana Tracker discovery cycle")
             
-            # Wait 5 minutes before next discovery cycle
-            logger.info("⏱️ Waiting 5 minutes before next discovery...")
-            time.sleep(300)  # 5 minutes = 300 seconds - FIXED: Using time.sleep instead of asyncio.sleep
+            # Wait 30 minutes before next discovery cycle
+            logger.info("⏱️ Waiting 30 minutes before next discovery...")
+            time.sleep(1800)  # 30 minutes = 1800 seconds - FIXED: Using time.sleep instead of asyncio.sleep
             logger.info("⏰ 5-minute wait completed, continuing loop...")
         
         except Exception as e:
