@@ -218,5 +218,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-26T10:46:06.754312",
+    "name": "LABUBU",
+    "symbol": "LABUBU",
+    "address": "G1zQ778yWNS8nce9TAP2gmftZP3ohT9WoupsBz2qSXY1",
+    "initial_market_cap": 2016559.4996503436,
+    "age_hours": 0.7514624966666666,
+    "volume_5min": 66828.02673386617,
+    "liquidity": 66828.02673386617,
+    "social_score": 78.0,
+    "mention_count": 19,
+    "engagement_24h": 504866,
+    "unique_users": 18,
+    "sentiment_score": 70.0,
+    "risk_score": 3.0000000000000004,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]

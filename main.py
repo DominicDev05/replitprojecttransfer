@@ -26,6 +26,7 @@ from social_verification import SocialVerifier
 from decision_maker import IntelligentDecisionMaker
 from simple_market_validator import validate_token_market_cap
 from enhanced_trading_validator import EnhancedTradingValidator
+from liquidity_lock_verifier import LiquidityLockVerifier
 
 # Configure logging
 logging.basicConfig(
@@ -62,6 +63,7 @@ def format_number(value):
 # Initialize key components
 security_verifier = IntegratedSecurityVerifier()
 trading_validator = EnhancedTradingValidator()
+liquidity_verifier = LiquidityLockVerifier()
 # Trending keywords removed as requested
 
 # In-memory storage for token data and settings
