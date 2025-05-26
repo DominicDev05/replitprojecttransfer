@@ -362,13 +362,39 @@ async def discover_tokens():
                         if is_safe:
                             # Token passed security verification
                             logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {risk_display}/10)")
-                            logger.info(f"🔄 Continuing to social verification for {token_data.get('name', 'Unknown')}")
+                            logger.info(f"🔄 Continuing to liquidity lock verification for {token_data.get('name', 'Unknown')}")
                             token_data["security"] = details
                             token_data["is_safe"] = True
                             token_data["discovery_method"] = "SolanaTracker_Filtered"
                             token_data["discovered_at"] = time.time()
                             
-                            # Stage 3: Social Verification
+                            # Stage 3: Liquidity Lock Verification
+                            logger.info(f"🔒 Running liquidity lock verification for {token_data['name']}")
+                            try:
+                                # Run liquidity lock verification
+                                is_locked, lock_details = await liquidity_verifier.verify_liquidity_lock(
+                                    token_address, 
+                                    token_data.get('name', 'Unknown')
+                                )
+                                
+                                token_data["liquidity_lock"] = lock_details
+                                token_data["is_liquidity_safe"] = is_locked
+                                
+                                if is_locked:
+                                    logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED liquidity lock verification")
+                                    logger.info(f"🔄 Continuing to social verification for {token_data.get('name', 'Unknown')}")
+                                else:
+                                    logger.info(f"❌ Token {token_data.get('name', 'Unknown')} FAILED liquidity lock verification")
+                                    logger.info(f"🚨 Liquidity risk detected - skipping token")
+                                    continue  # Skip this token
+                                    
+                            except Exception as lock_error:
+                                logger.error(f"❌ Liquidity lock verification error for {token_data['name']}: {str(lock_error)}")
+                                token_data["liquidity_lock"] = {"error": str(lock_error), "verification_status": "failed_error"}
+                                token_data["is_liquidity_safe"] = False
+                                continue  # Skip on error
+                            
+                            # Stage 4: Social Verification
                             logger.info(f"🐦 Running social verification for {token_data['name']}")
                             logger.info(f"📡 Starting social media lookup for {token_data['name']}")
                             
@@ -434,7 +460,7 @@ async def discover_tokens():
                                 token_data["social"] = {"error": str(social_error), "social_score": 0}
                                 is_socially_viable = False
                             
-                            # Stage 4: Decision & Signal Generation (only for socially viable tokens)
+                            # Stage 5: Decision & Signal Generation (only for socially viable tokens)
                             if is_socially_viable:
                                 logger.info(f"🎯 Making final decision for {token_data.get('name', 'Unknown')}")
                                 try:
