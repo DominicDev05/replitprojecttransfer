@@ -284,27 +284,5 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
-  },
-  {
-    "timestamp": "2025-05-26T14:44:25.640591",
-    "name": "INU",
-    "symbol": "INU",
-    "address": "AMjtRprj7oVa6jdckqvqCrPrgMPJLcKM88LwjSY5pump",
-    "initial_market_cap": 78046.67787164575,
-    "age_hours": 0.8077130063888889,
-    "volume_5min": 31444.114299896966,
-    "liquidity": 31444.114299896966,
-    "social_score": 78.0,
-    "mention_count": 19,
-    "engagement_24h": 434298,
-    "unique_users": 13,
-    "sentiment_score": 70.0,
-    "risk_score": 1.9999999999999996,
-    "confidence_score": 0,
-    "decision_score": 0,
-    "max_market_cap": null,
-    "max_multiplier": null,
-    "time_to_peak": null,
-    "final_multiplier": null
   }
 ]
