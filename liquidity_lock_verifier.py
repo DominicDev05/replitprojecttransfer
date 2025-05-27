@@ -79,8 +79,9 @@ class LiquidityLockVerifier:
             # Analyze liquidity lock status
             lock_analysis = await self._analyze_liquidity_lock(pair_data, token_address)
             
-            # Check if meets lock criteria
-            is_locked = self._meets_lock_criteria(lock_analysis)
+            # NEW FLEXIBLE SCORING SYSTEM - Pass risk score from previous security check
+            # Note: We'll need to get risk_score from main.py integration later
+            is_locked, reason = self._meets_lock_criteria(lock_analysis, token_display, risk_score=None)
             
             # Log detailed analysis
             logger.info(f"🔒 Lock Analysis for {token_display}:")
@@ -89,11 +90,19 @@ class LiquidityLockVerifier:
             logger.info(f"   ⏰ Lock Duration: {lock_analysis['lock_duration_days']} days")
             logger.info(f"   👤 Dev Holdings: {lock_analysis['dev_token_percentage']:.1f}%")
             
-            logger.info(f"🔍 LIQUIDITY LOCK CRITERIA:")
-            logger.info(f"   Locked ≥80%: {lock_analysis['locked_percentage']:.1f}% {'✅' if lock_analysis['locked_percentage'] >= 80 else '❌'}")
-            logger.info(f"   Burned ≥50%: {lock_analysis['burn_percentage']:.1f}% {'✅' if lock_analysis['burn_percentage'] >= 50 else '❌'}")
-            logger.info(f"   Lock ≥30d: {lock_analysis['lock_duration_days']}d {'✅' if lock_analysis['lock_duration_days'] >= 30 else '❌'}")
-            logger.info(f"   Dev ≤10%: {lock_analysis['dev_token_percentage']:.1f}% {'✅' if lock_analysis['dev_token_percentage'] <= 10 else '❌'}")
+            # Calculate and display scoring
+            score = 0
+            score += 1 if lock_analysis['locked_percentage'] >= self.criteria['target_lock_percentage'] else 0
+            score += 1 if lock_analysis['burn_percentage'] >= self.criteria['target_burn_percentage'] else 0  
+            score += 1 if lock_analysis['lock_duration_days'] >= self.criteria['target_lock_duration_days'] else 0
+            score += 1 if lock_analysis['dev_token_percentage'] <= self.criteria['max_dev_tokens'] else 0
+            
+            logger.info(f"🔍 FLEXIBLE SCORING CRITERIA (need 2/4):")
+            logger.info(f"   Locked ≥60%: {lock_analysis['locked_percentage']:.1f}% {'✅' if lock_analysis['locked_percentage'] >= 60 else '❌'}")
+            logger.info(f"   Burned ≥30%: {lock_analysis['burn_percentage']:.1f}% {'✅' if lock_analysis['burn_percentage'] >= 30 else '❌'}")
+            logger.info(f"   Lock ≥7d: {lock_analysis['lock_duration_days']}d {'✅' if lock_analysis['lock_duration_days'] >= 7 else '❌'}")
+            logger.info(f"   Dev ≤15%: {lock_analysis['dev_token_percentage']:.1f}% {'✅' if lock_analysis['dev_token_percentage'] <= 15 else '❌'}")
+            logger.info(f"📊 Score: {score}/4 | Reason: {reason}")
             
             result_status = "secure" if is_locked else "risky"
             logger.info(f"Liquidity lock verification for {token_display}: {'✅ PASS' if is_locked else '❌ FAIL'} ({result_status})")
@@ -224,21 +233,71 @@ class LiquidityLockVerifier:
         except Exception:
             return 24
     
-    def _meets_lock_criteria(self, analysis: Dict[str, Any]) -> bool:
-        """Check if liquidity lock analysis meets security criteria"""
+    def _meets_lock_criteria(self, analysis: Dict[str, Any], token_display: str = "Token", risk_score: float = None) -> Tuple[bool, str]:
+        """NEW FLEXIBLE SCORING: Check if liquidity lock analysis meets security criteria"""
         try:
-            criteria_met = [
-                analysis['locked_percentage'] >= self.criteria['min_lock_percentage'],      # ≥80% locked
-                analysis['burn_percentage'] >= self.criteria['min_burn_percentage'],        # ≥50% burned
-                analysis['lock_duration_days'] >= self.criteria['min_lock_duration_days'],  # ≥30 days
-                analysis['dev_token_percentage'] <= self.criteria['max_dev_tokens']         # ≤10% dev tokens
-            ]
+            # Calculate individual scoring components
+            score = 0
+            reasons = []
             
-            return all(criteria_met)
+            # Score +1 for each criteria met
+            if analysis['locked_percentage'] >= self.criteria['target_lock_percentage']:
+                score += 1
+                reasons.append(f"locked {analysis['locked_percentage']:.1f}%")
+            
+            if analysis['burn_percentage'] >= self.criteria['target_burn_percentage']:
+                score += 1
+                reasons.append(f"burned {analysis['burn_percentage']:.1f}%")
+                
+            if analysis['lock_duration_days'] >= self.criteria['target_lock_duration_days']:
+                score += 1
+                reasons.append(f"lock {analysis['lock_duration_days']}d")
+                
+            if analysis['dev_token_percentage'] <= self.criteria['max_dev_tokens']:
+                score += 1
+                reasons.append(f"dev {analysis['dev_token_percentage']:.1f}%")
+            
+            # Check if meets 2/4 threshold
+            if score >= self.criteria['min_score_to_pass']:
+                reason = f"Score {score}/4 ({', '.join(reasons)})"
+                return True, reason
+            
+            # EARLY TOKEN EXCEPTION: Special rules for very new tokens
+            token_age_hours = self._estimate_token_age_from_analysis(analysis)
+            if token_age_hours < self.criteria['early_token_hours']:
+                # Allow tokens with 0% lock if risk is very low and dev holdings reasonable
+                if (risk_score is not None and 
+                    risk_score <= self.criteria['early_max_risk_score'] and 
+                    analysis['dev_token_percentage'] <= self.criteria['max_dev_tokens']):
+                    reason = f"Early token exception (<{token_age_hours:.1f}h, risk {risk_score:.1f}, dev {analysis['dev_token_percentage']:.1f}%)"
+                    return True, reason
+            
+            # Failed all criteria
+            fail_reasons = []
+            if analysis['locked_percentage'] < self.criteria['target_lock_percentage']:
+                fail_reasons.append(f"low lock {analysis['locked_percentage']:.1f}%")
+            if analysis['burn_percentage'] < self.criteria['target_burn_percentage']:
+                fail_reasons.append(f"low burn {analysis['burn_percentage']:.1f}%")
+            if analysis['lock_duration_days'] < self.criteria['target_lock_duration_days']:
+                fail_reasons.append(f"short lock {analysis['lock_duration_days']}d")
+            if analysis['dev_token_percentage'] > self.criteria['max_dev_tokens']:
+                fail_reasons.append(f"high dev {analysis['dev_token_percentage']:.1f}%")
+                
+            reason = f"Score {score}/4 - {', '.join(fail_reasons)}"
+            return False, reason
             
         except Exception as e:
             logger.error(f"Error checking lock criteria: {e}")
-            return False
+            return False, f"Error: {str(e)}"
+    
+    def _estimate_token_age_from_analysis(self, analysis: Dict[str, Any]) -> float:
+        """Estimate token age from analysis data (fallback method)"""
+        try:
+            # If we have pair data with creation time, use that
+            # Otherwise use heuristics based on liquidity patterns
+            return 12.0  # Default to 12 hours if unknown
+        except Exception:
+            return 12.0
 
 async def test_verifier():
     """Test the liquidity lock verifier"""
