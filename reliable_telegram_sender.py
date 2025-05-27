@@ -340,6 +340,27 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
         )
         
+        # Save signal to tracking database before sending
+        try:
+            from signal_tracker import signal_tracker
+            
+            # Prepare strategy data
+            strategy_data = {
+                'strategy_type': strategy_type,
+                'take_profit_targets': [take_profit_1, take_profit_2, take_profit_3],
+                'stop_loss_pct': float(stop_loss.replace('%', '')) if stop_loss else 10.0
+            }
+            
+            # Save signal to database
+            signal_record = signal_tracker.save_signal(token_data, strategy_data)
+            if signal_record:
+                logger.info(f"📊 Signal saved to tracking database: ID {signal_record.id}")
+            else:
+                logger.warning(f"⚠️ Failed to save signal to tracking database")
+                
+        except Exception as e:
+            logger.error(f"❌ Error saving signal to database: {e}")
+        
         # Send the message
         return send_message(message)
         
