@@ -374,12 +374,12 @@ async def discover_tokens():
                                 # Run liquidity lock verification using ThreadPoolExecutor for async compatibility
                                 import concurrent.futures
                                 
-                                def verify_liquidity_lock_sync_wrapper(token_addr, token_name):
+                                def verify_liquidity_lock_sync_wrapper(token_addr, token_name, risk_score=None):
                                     """Wrapper to run async liquidity verification in separate thread"""
                                     loop = asyncio.new_event_loop()
                                     asyncio.set_event_loop(loop)
                                     try:
-                                        return loop.run_until_complete(liquidity_verifier.verify_liquidity_lock(token_addr, token_name))
+                                        return loop.run_until_complete(liquidity_verifier.verify_liquidity_lock(token_addr, token_name, risk_score))
                                     finally:
                                         loop.close()
                                 

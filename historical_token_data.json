@@ -306,5 +306,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-27T16:01:46.818468",
+    "name": "Koky Dog",
+    "symbol": "Koky",
+    "address": "J9pkK3X7CKQ4rcxpNfNuN9rpjtEgNPt2iKagLuBapump",
+    "initial_market_cap": 41448.314055694886,
+    "age_hours": 2.577832309722222,
+    "volume_5min": 22915.660855814094,
+    "liquidity": 22915.660855814094,
+    "social_score": 78.0,
+    "mention_count": 19,
+    "engagement_24h": 193031,
+    "unique_users": 12,
+    "sentiment_score": 70.0,
+    "risk_score": 3.0000000000000004,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
