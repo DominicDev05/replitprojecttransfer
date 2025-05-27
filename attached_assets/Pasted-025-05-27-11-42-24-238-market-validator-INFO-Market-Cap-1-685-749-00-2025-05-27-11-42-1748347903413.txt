@@ -1,0 +1,31 @@
+025-05-27 11:42:24,238 - market_validator - INFO -    💰 Market Cap: $1,685,749.00
+2025-05-27 11:42:24,238 - market_validator - INFO -    💧 Liquidity: $60,992.93
+2025-05-27 11:42:24,238 - main - INFO - ✅ Market validation PASSED for DeepCore AI
+2025-05-27 11:42:24,238 - main - INFO - 📊 Real market cap: $1,685,749.00
+2025-05-27 11:42:24,238 - main - INFO - 💧 Real liquidity: $60,992.93
+2025-05-27 11:42:24,238 - main - INFO - 🔒 Running security verification for DeepCore AI
+2025-05-27 11:42:24,239 - integrated_security - INFO - Successfully verified H3RScjEf5AyFHXTmAaRzu1bhU4XJ6TDDB5zutNFHR7Z6 using AlphaMemeAnalyzer
+2025-05-27 11:42:24,239 - main - INFO - 📊 Risk Assessment: 8.0/10 | Source: AlphaMemeAnalyzer
+2025-05-27 11:42:24,239 - main - INFO - ❌ Token rejected: Risk score 8.0/10 exceeds threshold of 5.0/10
+2025-05-27 11:42:24,239 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-27 11:42:29,240 - main - INFO - 🔍 DEBUG: After delay, is_safe=False, risk_score=8.0
+2025-05-27 11:42:29,240 - main - INFO - ❌ Rejected unsafe token: H3RScjEf5AyFHXTmAaRzu1bhU4XJ6TDDB5zutNFHR7Z6
+2025-05-27 11:42:29,240 - main - INFO -    📊 Risk Score: 8.0/10 | Source: AlphaMemeAnalyzer
+2025-05-27 11:42:29,240 - main - INFO -    ⚠️  Risk Factors: Contract not verified, Mint authority active, Update authority not renounced
+2025-05-27 11:42:29,241 - main - INFO - ⏭️ Skipping 10,000 Tariff Grandpa - processed within last 24 hours
+2025-05-27 11:42:29,241 - main - INFO - 🎯 Processing token: Trumpman: Season 1 (TRUMPMAN)
+2025-05-27 11:42:29,243 - main - INFO - 📝 Added Trumpman: Season 1 to 24-hour memory
+2025-05-27 11:42:29,243 - main - INFO - 🔍 Validating market cap for Trumpman: Season 1
+2025-05-27 11:42:29,263 - market_validator - WARNING - ❌ No Solana pairs found for Ed7o6E5rZuUtakd9DJ7CZZM28CQdGeqgiECyDzUetVka
+2025-05-27 11:42:29,263 - main - WARNING - ❌ Market validation FAILED for Trumpman: Season 1: No Solana trading pairs found
+2025-05-27 11:42:29,263 - main - INFO - ✅ Processed token: Trumpman: Season 1 (Ed7o6E5rZuUtakd9DJ7CZZM28CQdGeqgiECyDzUetVka)
+2025-05-27 11:42:29,263 - main - INFO - ⏭️ Skipping iloveyousomatcha - processed within last 24 hours
+2025-05-27 11:42:29,263 - main - INFO - 🎯 Processing token: BIG CHAD TOKEN (YDD)
+2025-05-27 11:42:29,299 - main - INFO - 📝 Added BIG CHAD TOKEN to 24-hour memory
+2025-05-27 11:42:29,300 - main - INFO - 🔍 Validating market cap for BIG CHAD TOKEN
+2025-05-27 11:42:29,410 - market_validator - WARNING - ❌ No Solana pairs found for B1PDARNctgbr3NHWCSpBYKn8Xz64Ei1ye7qnDCPo7in7
+2025-05-27 11:42:29,410 - main - WARNING - ❌ Market validation FAILED for BIG CHAD TOKEN: No Solana trading pairs found
+2025-05-27 11:42:29,410 - main - INFO - ✅ Processed token: BIG CHAD TOKEN (B1PDARNctgbr3NHWCSpBYKn8Xz64Ei1ye7qnDCPo7in7)
+2025-05-27 11:42:29,410 - main - INFO - ⏱️ Waiting 30 minutes before next discovery...
+[2025-05-27 12:11:06 +0000] [1287] [INFO] Handling signal: winch
+[2025-05-27 12:11:06 +0000] [1287] [INFO] Handling signal: winch

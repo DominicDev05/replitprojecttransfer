@@ -32,16 +32,20 @@ class LiquidityLockVerifier:
         """Initialize the liquidity lock verifier"""
         self.dexscreener_url = "https://api.dexscreener.com/latest"
         
-        # Lock verification criteria
+        # NEW FLEXIBLE SCORING CRITERIA (2 out of 4 passes)
         self.criteria = {
-            "min_lock_percentage": 60,      # At least 60% of liquidity must be locked
-            "min_lock_duration_days": 30,   # Minimum 30-day lock duration
-            "max_dev_tokens": 10,           # Developer can hold max 10% of supply
-            "min_burn_percentage": 50,      # At least 50% of LP tokens burned
+            "target_lock_percentage": 60,   # Score +1 if ≥ 60% locked
+            "target_burn_percentage": 30,   # Score +1 if ≥ 30% burned  
+            "target_lock_duration_days": 7, # Score +1 if ≥ 7 days locked
+            "max_dev_tokens": 15,           # Score +1 if ≤ 15% dev holdings
+            "min_score_to_pass": 2,         # Need 2/4 points to pass
+            "early_token_hours": 2,         # Special rules for tokens < 2 hours
+            "early_max_risk_score": 2.5,    # Max risk for early token exception
         }
         
-        logger.info("🔒 Liquidity Lock Verifier initialized")
-        logger.info(f"📊 Criteria: {self.criteria['min_lock_percentage']}% locked, {self.criteria['min_lock_duration_days']} days minimum")
+        logger.info("🔒 Liquidity Lock Verifier initialized with FLEXIBLE SCORING")
+        logger.info(f"📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)")
+        logger.info(f"🚀 Early token exception: <2h old + low risk + low dev = auto-pass")
     
     async def verify_liquidity_lock(self, token_address: str, token_name: str = None) -> Tuple[bool, Dict[str, Any]]:
         """

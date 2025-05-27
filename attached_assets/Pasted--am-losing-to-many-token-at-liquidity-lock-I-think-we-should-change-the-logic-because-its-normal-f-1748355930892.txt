@@ -1,0 +1,127 @@
+ am losing to many token at liquidity lock. I think we should change the logic, because its normal for token not to directly have all liquidity locked right?
+
+
+2025-05-27 14:19:17,000 - main - INFO - 🎯 Processing token: Shoggoth (Shoggoth)
+2025-05-27 14:19:17,002 - main - INFO - 📝 Added Shoggoth to 24-hour memory
+2025-05-27 14:19:17,002 - main - INFO - 🔍 Validating market cap for Shoggoth
+2025-05-27 14:19:17,145 - market_validator - INFO - ✅ Market validation PASSED for HXN6eUe9CP8pcZnzM6BENPEYj5wjUieEgg9nRaXdRJSt
+2025-05-27 14:19:17,145 - market_validator - INFO -    💰 Market Cap: $4,815,965.00
+2025-05-27 14:19:17,145 - market_validator - INFO -    💧 Liquidity: $4,228.98
+2025-05-27 14:19:17,145 - main - INFO - ✅ Market validation PASSED for Shoggoth
+2025-05-27 14:19:17,145 - main - INFO - 📊 Real market cap: $4,815,965.00
+2025-05-27 14:19:17,145 - main - INFO - 💧 Real liquidity: $4,228.98
+2025-05-27 14:19:17,145 - main - INFO - 🔒 Running security verification for Shoggoth
+2025-05-27 14:19:17,145 - integrated_security - INFO - Successfully verified HXN6eUe9CP8pcZnzM6BENPEYj5wjUieEgg9nRaXdRJSt using AlphaMemeAnalyzer
+2025-05-27 14:19:17,145 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-05-27 14:19:17,145 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-27 14:19:22,145 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=1.9999999999999996
+2025-05-27 14:19:22,145 - main - INFO - ✅ Token Shoggoth PASSED security verification (Risk: 2.0/10)
+2025-05-27 14:19:22,146 - main - INFO - 🔄 Continuing to liquidity lock verification for Shoggoth
+2025-05-27 14:19:22,146 - main - INFO - 🔒 Running liquidity lock verification for Shoggoth
+2025-05-27 14:19:22,146 - liquidity_lock - INFO - 🔒 Verifying liquidity lock for Shoggoth
+2025-05-27 14:19:22,198 - liquidity_lock - INFO - 🔒 Lock Analysis for Shoggoth:
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    🔐 Locked %: 0.2%
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    🔥 Burned %: 0.0%
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    ⏰ Lock Duration: 0 days
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    👤 Dev Holdings: 15.0%
+2025-05-27 14:19:22,198 - liquidity_lock - INFO - 🔍 LIQUIDITY LOCK CRITERIA:
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    Locked ≥80%: 0.2% ❌
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    Burned ≥50%: 0.0% ❌
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    Lock ≥30d: 0d ❌
+2025-05-27 14:19:22,198 - liquidity_lock - INFO -    Dev ≤10%: 15.0% ❌
+2025-05-27 14:19:22,198 - liquidity_lock - INFO - Liquidity lock verification for Shoggoth: ❌ FAIL (risky)
+2025-05-27 14:19:22,198 - main - INFO - ❌ Token Shoggoth FAILED liquidity lock verification
+2025-05-27 14:19:22,198 - main - INFO - 🚨 Liquidity risk detected - skipping token
+
+
+ChatGPT:
+Yes — you're absolutely right.
+
+🔴 Problem: Your current liquidity lock logic is too strict and filters out normal but early-stage tokens that may still be very profitable.
+
+It's common for tokens to:
+
+Launch without immediate full locks or burns
+
+Lock liquidity within the first hours after launch
+
+Use delayed strategies (burning LP tokens later, etc.)
+
+✅ Suggested Fix: Smarter Liquidity Lock Logic
+1. New Threshold Logic
+Instead of requiring all 4 criteria at once, use a flexible scoring system:
+
+python
+Kopieren
+Bearbeiten
+score = 0
+
+if locked_percentage >= 60:
+    score += 1
+if burned_percentage >= 30:
+    score += 1
+if lock_duration_days >= 7:
+    score += 1
+if dev_holdings <= 15:
+    score += 1
+
+# Accept if score >= 2/4 (relaxed), warn if 1/4, reject if 0
+if score >= 2:
+    pass_verification = True
+elif score == 1:
+    pass_verification = False  # optional: mark as “risky but track”
+else:
+    pass_verification = False
+2. Add Exception for Very New Tokens
+python
+Kopieren
+Bearbeiten
+if token_age_hours < 2:
+    # Allow tokens with zero lock/burn but low dev and good risk score
+    if risk_score < 2.5 and dev_holdings <= 15:
+        pass_verification = True
+3. Log Reasoning Clearly
+Make sure the bot logs why it passed despite low lock:
+
+arduino
+Kopieren
+Bearbeiten
+"✅ Liquidity lock passed (early token, low risk, dev 10%)"
+📦 Full Prompt for REPLI Agent
+✅ TASK:
+Update the liquidity_lock_verifier.py logic to make the liquidity lock check more realistic and less strict, especially for newly launched tokens.
+
+⚙️ Change the logic as follows:
+
+Implement a scoring system (0–4) based on:
+
+Locked liquidity ≥ 60%
+
+Burned LP tokens ≥ 30%
+
+Lock duration ≥ 7 days
+
+Dev holdings ≤ 15%
+
+If the token scores 2 or more, allow it to pass liquidity check.
+
+For very new tokens (< 2 hours old):
+
+Allow pass even with 0% lock/burn IF:
+
+Risk score ≤ 2.5
+
+Dev holdings ≤ 15%
+
+Log clear reasoning messages, including:
+
+“Passed due to age + low risk”
+
+“Partial score (2/4) passed”
+
+“Rejected (1/4), high dev %”
+
+Bonus (optional): Add a "liquidity_warning" tag to the token’s metadata if it passed but didn’t meet 4/4.
+
+💡 This will allow the bot to stop over-filtering promising early tokens and make smarter early-stage bets.
+
