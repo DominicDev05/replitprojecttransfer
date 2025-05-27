@@ -1,0 +1,141 @@
+🧠 REPLI AGENT PROMPT: IMPLEMENT TRACKING DATABASE + SELF-LEARNING SETUP FOR SIGNAL BOT
+🟢 OBJECTIVE
+Implement a Signal Tracking Database for the Coin Catcher Bot that:
+
+Stores all tokens the bot recommends
+
+Tracks token performance over time (price, ROI, drawdown)
+
+Sets the foundation for a self-evaluation machine learning loop to improve prediction accuracy
+
+⚙️ WHAT TO BUILD NOW
+📁 1. Create a New Database Table: SignalHistory
+python
+Kopieren
+Bearbeiten
+class SignalHistory(db.Model):
+    __tablename__ = 'signal_history'
+
+    id = db.Column(db.Integer, primary_key=True)
+    token_address = db.Column(db.String(64), unique=True)
+    name = db.Column(db.String(128))
+    symbol = db.Column(db.String(32))
+    signal_time = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # Signal data at time of recommendation
+    entry_price = db.Column(db.Float)
+    confidence_score = db.Column(db.Float)  # ML prediction score
+    risk_score = db.Column(db.Float)
+    social_score = db.Column(db.Float)
+    liquidity = db.Column(db.Float)
+
+    # Real-time updates
+    current_price = db.Column(db.Float)
+    max_price = db.Column(db.Float)
+    min_price = db.Column(db.Float)
+    pnl_percentage = db.Column(db.Float)
+    max_drawdown = db.Column(db.Float)
+    duration_hours = db.Column(db.Float)
+
+    # Outcome
+    is_profitable = db.Column(db.Boolean, default=None)
+    notes = db.Column(db.Text)
+
+    last_updated = db.Column(db.DateTime, onupdate=datetime.utcnow)
+Store all data available at signal time (entry price, risk, social score, liquidity)
+Then update it regularly with price data to measure outcomes.
+
+🔁 2. Add a Background Tracker Script
+Create a background process that runs every 30–60 minutes:
+
+python
+Kopieren
+Bearbeiten
+async def update_signal_history():
+    active_signals = SignalHistory.query.all()
+
+    for signal in active_signals:
+        try:
+            new_price = await get_token_price(signal.token_address)
+            signal.current_price = new_price
+
+            # Update PnL %
+            signal.pnl_percentage = ((new_price - signal.entry_price) / signal.entry_price) * 100
+
+            # Update min/max prices
+            signal.max_price = max(signal.max_price or new_price, new_price)
+            signal.min_price = min(signal.min_price or new_price, new_price)
+
+            # Calculate max drawdown
+            peak = signal.max_price
+            signal.max_drawdown = ((signal.min_price - peak) / peak) * 100
+
+            # Set profit flag if available
+            if signal.pnl_percentage > 30:
+                signal.is_profitable = True
+            elif signal.pnl_percentage < -20:
+                signal.is_profitable = False
+
+            db.session.commit()
+
+        except Exception as e:
+            logger.error(f"Error updating signal {signal.symbol}: {str(e)}")
+This will build a growing performance database of all real signals, so we can learn from past predictions.
+
+🧠 3. Self-Evaluation Engine (Initial Setup)
+Add a new module called performance_evaluator.py with the following structure:
+
+python
+Kopieren
+Bearbeiten
+def evaluate_prediction_accuracy():
+    signals = SignalHistory.query.all()
+
+    true_positives = [s for s in signals if s.confidence_score >= 0.75 and s.is_profitable]
+    false_positives = [s for s in signals if s.confidence_score >= 0.75 and not s.is_profitable]
+    false_negatives = [s for s in signals if s.confidence_score < 0.75 and s.is_profitable]
+
+    precision = len(true_positives) / (len(true_positives) + len(false_positives))
+    recall = len(true_positives) / (len(true_positives) + len(false_negatives))
+
+    return {
+        "precision": round(precision, 3),
+        "recall": round(recall, 3),
+        "total_signals": len(signals),
+        "true_positives": len(true_positives),
+        "false_positives": len(false_positives),
+        "false_negatives": len(false_negatives)
+    }
+🔮 FUTURE GOAL: LEARNING-BASED IMPROVEMENT
+Once we have ~300+ signal outcomes logged, begin the Machine Learning Loop:
+
+📊 1. Create a training dataset:
+python
+Kopieren
+Bearbeiten
+features = [
+    "confidence_score", "risk_score", "social_score", "liquidity", "entry_price"
+]
+
+label = "is_profitable"
+🤖 2. Train a classifier (e.g. RandomForest, XGBoost, etc.) to predict profitability based on past results.
+🔄 3. Replace or augment current ML model with this "learned from history" model.
+🧠 4. Bonus: Add outcome-based reweighting
+python
+Kopieren
+Bearbeiten
+# Example: if past 20 signals of a certain pattern failed
+# reduce weight or confidence for similar ones in future
+🛑 SAFETY CONSIDERATIONS
+Don’t delete any old signal data — always keep historical data
+
+Add is_archived flag later to remove old tokens from active tracking
+
+Log model accuracy improvements with version numbers
+
+📝 Final Notes for REPLI Agent
+Modularize everything: signal_history.py, performance_tracker.py, ml_retrainer.py
+
+Use SQLAlchemy ORM
+
+Add a UI dashboard page if possible to visualize signal success (optional but nice)
