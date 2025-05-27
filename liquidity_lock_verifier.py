@@ -47,7 +47,7 @@ class LiquidityLockVerifier:
         logger.info(f"📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)")
         logger.info(f"🚀 Early token exception: <2h old + low risk + low dev = auto-pass")
     
-    async def verify_liquidity_lock(self, token_address: str, token_name: str = None) -> Tuple[bool, Dict[str, Any]]:
+    async def verify_liquidity_lock(self, token_address: str, token_name: str = None, risk_score: float = None) -> Tuple[bool, Dict[str, Any]]:
         """
         Verify token liquidity lock status.
         

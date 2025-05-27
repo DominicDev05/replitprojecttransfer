@@ -384,7 +384,7 @@ async def discover_tokens():
                                         loop.close()
                                 
                                 with concurrent.futures.ThreadPoolExecutor() as executor:
-                                    future = executor.submit(verify_liquidity_lock_sync_wrapper, token_address, token_data.get('name', 'Unknown'))
+                                    future = executor.submit(verify_liquidity_lock_sync_wrapper, token_address, token_data.get('name', 'Unknown'), risk_score)
                                     is_locked, lock_details = future.result(timeout=15)  # 15 second timeout
                                 
                                 token_data["liquidity_lock"] = lock_details
