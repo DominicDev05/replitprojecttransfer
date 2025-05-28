@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Scanner - CoinCatcher</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        .scanner-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .scan-input {
+            border: 2px solid #e0e6ed;
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .scan-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .scan-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 30px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .scan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        .stage-card {
+            background: white;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .stage-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .stage-status {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        .status-pending { background: #6c757d; }
+        .status-running { background: #ffc107; animation: pulse 2s infinite; }
+        .status-success { background: #28a745; }
+        .status-failed { background: #dc3545; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .metric-card {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="scanner-container p-5">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold text-primary mb-3">
+                            <i class="fas fa-search me-3"></i>Token Scanner
+                        </h1>
+                        <p class="lead text-muted">Enter any token name or contract address to scan through the complete verification pipeline</p>
+                    </div>
+
+                    <!-- Scanner Input -->
+                    <div class="row mb-5">
+                        <div class="col-12">
+                            <form id="scanForm" class="d-flex gap-3">
+                                <input type="text" 
+                                       id="tokenInput" 
+                                       class="form-control scan-input flex-grow-1" 
+                                       placeholder="Enter token name (e.g., 'Pepe Coin') or contract address (e.g., 'ABC123...xyz789')"
+                                       required>
+                                <button type="submit" class="btn scan-btn">
+                                    <i class="fas fa-rocket me-2"></i>Scan Token
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Stages -->
+                    <div id="pipelineStages" class="mb-5" style="display: none;">
+                        <h3 class="text-center mb-4">Verification Pipeline</h3>
+                        <div class="row">
+                            <div class="col-12">
+                                <!-- Market Validation Stage -->
+                                <div class="stage-card p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div id="stage1Status" class="stage-status status-pending me-3">1</div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-1">Market Validation</h5>
+                                            <p class="text-muted mb-0" id="stage1Details">Checking market cap, liquidity, and trading activity...</p>
+                                        </div>
+                                        <div id="stage1Icon" class="text-muted">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Security Verification Stage -->
+                                <div class="stage-card p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div id="stage2Status" class="stage-status status-pending me-3">2</div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-1">Security Verification</h5>
+                                            <p class="text-muted mb-0" id="stage2Details">Analyzing contract security and risk assessment...</p>
+                                        </div>
+                                        <div id="stage2Icon" class="text-muted">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Liquidity Lock Verification Stage -->
+                                <div class="stage-card p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div id="stage3Status" class="stage-status status-pending me-3">3</div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-1">Liquidity Lock Verification</h5>
+                                            <p class="text-muted mb-0" id="stage3Details">Checking liquidity locks and token distribution...</p>
+                                        </div>
+                                        <div id="stage3Icon" class="text-muted">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Social Verification Stage -->
+                                <div class="stage-card p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div id="stage4Status" class="stage-status status-pending me-3">4</div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-1">Social Verification</h5>
+                                            <p class="text-muted mb-0" id="stage4Details">Analyzing social media presence and engagement...</p>
+                                        </div>
+                                        <div id="stage4Icon" class="text-muted">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Intelligence Decision Stage -->
+                                <div class="stage-card p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div id="stage5Status" class="stage-status status-pending me-3">5</div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-1">Intelligence Decision</h5>
+                                            <p class="text-muted mb-0" id="stage5Details">Making final decision and signal generation...</p>
+                                        </div>
+                                        <div id="stage5Icon" class="text-muted">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="resultsSection" class="results-section p-4" style="display: none;">
+                        <h3 class="text-center mb-4">Scan Results</h3>
+                        <div id="resultsContent">
+                            <!-- Results will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div id="loadingIndicator" class="text-center" style="display: none;">
+                        <div class="spinner-border text-primary mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="text-muted">Scanning token through verification pipeline...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('scanForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const tokenInput = document.getElementById('tokenInput').value.trim();
+            if (!tokenInput) {
+                alert('Please enter a token name or contract address');
+                return;
+            }
+
+            // Show pipeline stages and loading
+            document.getElementById('pipelineStages').style.display = 'block';
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+            
+            // Reset all stages
+            resetStages();
+            
+            try {
+                // Start the scan
+                const response = await fetch('/scan_token', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ token: tokenInput })
+                });
+                
+                const result = await response.json();
+                
+                // Hide loading
+                document.getElementById('loadingIndicator').style.display = 'none';
+                
+                // Update stages based on results
+                updateStages(result);
+                
+                // Show results
+                showResults(result);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loadingIndicator').style.display = 'none';
+                alert('Error scanning token. Please try again.');
+            }
+        });
+
+        function resetStages() {
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`stage${i}Status`).className = 'stage-status status-pending';
+                document.getElementById(`stage${i}Status`).textContent = i;
+                document.getElementById(`stage${i}Icon`).innerHTML = '<i class="fas fa-clock"></i>';
+            }
+        }
+
+        function updateStages(result) {
+            const stages = [
+                { key: 'market_validation', details: 'market_details' },
+                { key: 'security_verification', details: 'security_details' },
+                { key: 'liquidity_verification', details: 'liquidity_details' },
+                { key: 'social_verification', details: 'social_details' },
+                { key: 'intelligence_decision', details: 'decision_details' }
+            ];
+
+            stages.forEach((stage, index) => {
+                const stageNum = index + 1;
+                const passed = result[stage.key];
+                const details = result[stage.details] || {};
+                
+                if (passed) {
+                    document.getElementById(`stage${stageNum}Status`).className = 'stage-status status-success';
+                    document.getElementById(`stage${stageNum}Status`).innerHTML = '<i class="fas fa-check"></i>';
+                    document.getElementById(`stage${stageNum}Icon`).innerHTML = '<i class="fas fa-check-circle text-success"></i>';
+                } else {
+                    document.getElementById(`stage${stageNum}Status`).className = 'stage-status status-failed';
+                    document.getElementById(`stage${stageNum}Status`).innerHTML = '<i class="fas fa-times"></i>';
+                    document.getElementById(`stage${stageNum}Icon`).innerHTML = '<i class="fas fa-times-circle text-danger"></i>';
+                }
+                
+                // Update details
+                updateStageDetails(stageNum, details, passed);
+            });
+        }
+
+        function updateStageDetails(stageNum, details, passed) {
+            const detailsElement = document.getElementById(`stage${stageNum}Details`);
+            
+            switch(stageNum) {
+                case 1: // Market Validation
+                    if (details.market_cap) {
+                        detailsElement.textContent = `Market Cap: $${details.market_cap.toLocaleString()} | Liquidity: $${details.liquidity?.toLocaleString() || 'N/A'}`;
+                    }
+                    break;
+                case 2: // Security
+                    if (details.risk_score !== undefined) {
+                        detailsElement.textContent = `Risk Score: ${details.risk_score}/10 | ${passed ? 'Safe' : 'High Risk'}`;
+                    }
+                    break;
+                case 3: // Liquidity
+                    if (details.score !== undefined) {
+                        detailsElement.textContent = `Liquidity Score: ${details.score}/4 | ${passed ? 'Verified' : 'Failed'}`;
+                    }
+                    break;
+                case 4: // Social
+                    if (details.social_score !== undefined) {
+                        detailsElement.textContent = `Social Score: ${details.social_score}/100 | ${passed ? 'Active Community' : 'Low Engagement'}`;
+                    }
+                    break;
+                case 5: // Decision
+                    if (details.final_score !== undefined) {
+                        detailsElement.textContent = `Final Score: ${details.final_score}/100 | ${passed ? 'Signal Generated' : 'Rejected'}`;
+                    }
+                    break;
+            }
+        }
+
+        function showResults(result) {
+            const resultsContent = document.getElementById('resultsContent');
+            const finalDecision = result.intelligence_decision ? 'SIGNAL GENERATED' : 'TOKEN REJECTED';
+            const decisionClass = result.intelligence_decision ? 'success' : 'danger';
+            
+            resultsContent.innerHTML = `
+                <div class="alert alert-${decisionClass} text-center mb-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-${result.intelligence_decision ? 'rocket' : 'times-circle'} me-2"></i>
+                        ${finalDecision}
+                    </h4>
+                </div>
+                
+                ${result.intelligence_decision ? `
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="metric-card p-3">
+                            <h5 class="text-primary">${result.decision_details?.final_score || 0}/100</h5>
+                            <small class="text-muted">Final Score</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card p-3">
+                            <h5 class="text-success">$${(result.market_details?.market_cap || 0).toLocaleString()}</h5>
+                            <small class="text-muted">Market Cap</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card p-3">
+                            <h5 class="text-info">${result.security_details?.risk_score || 0}/10</h5>
+                            <small class="text-muted">Risk Score</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card p-3">
+                            <h5 class="text-warning">${result.social_details?.social_score || 0}/100</h5>
+                            <small class="text-muted">Social Score</small>
+                        </div>
+                    </div>
+                </div>
+                ` : `
+                <div class="text-center text-muted">
+                    <p>This token did not meet the criteria for signal generation. Check the pipeline stages above for details on where it failed.</p>
+                </div>
+                `}
+            `;
+            
+            document.getElementById('resultsSection').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
