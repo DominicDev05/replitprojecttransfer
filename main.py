@@ -131,6 +131,10 @@ logger.info("Initialized Social Verification system")
 decision_maker = IntelligentDecisionMaker()
 logger.info("Initialized Intelligent Decision Maker")
 
+# Initialize Liquidity Lock Verifier
+liquidity_verifier = LiquidityLockVerifier()
+logger.info("Initialized Liquidity Lock Verifier with smart scoring system")
+
 @app.route('/')
 def index():
     """Render the main dashboard"""
