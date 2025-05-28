@@ -48,7 +48,7 @@ class SocialVerifier:
             "max_negative_sentiment": 40,  # Maximum negative sentiment % (was 70)
             "min_unique_users": 8,         # Minimum unique users discussing token (was 3)
             "min_crypto_relevance": 80,    # Require 80%+ crypto-related tweets
-            "min_avg_engagement": 500      # Minimum average engagement per tweet
+            "min_avg_engagement": 300      # Minimum average engagement per tweet
         }
         
         logger.info("Social Verifier initialized with TweetScout API")
@@ -139,7 +139,7 @@ class SocialVerifier:
             logger.info(f"  Score ≥{required_score}: {social_score:.1f} {'✅' if social_score >= required_score else '❌'}")
             logger.info(f"  Tweets ≥15: {mention_count} {'✅' if mention_count >= 15 else '❌'}")
             logger.info(f"  Users ≥8: {unique_users} {'✅' if unique_users >= 8 else '❌'}")
-            logger.info(f"  Avg Engagement ≥500: {avg_engagement:.1f} {'✅' if avg_engagement >= 500 else '❌'}")
+            logger.info(f"  Avg Engagement ≥300: {avg_engagement:.1f} {'✅' if avg_engagement >= 300 else '❌'}")
             
             social_details = {
                 "social_score": social_score,
