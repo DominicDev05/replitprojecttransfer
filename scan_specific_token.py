@@ -74,7 +74,7 @@ async def scan_token_complete(token_address: str, token_name: str = "Direct Scan
         
         logger.info(f"📊 Risk Assessment: {risk_score}/10 | Source: {source}")
         
-        if not is_safe or risk_score > 4.0:
+        if not is_safe or risk_score > 5.5:
             logger.error(f"❌ Security verification FAILED (Risk: {risk_score}/10)")
             return False, {"error": "security_failed", "risk_score": risk_score}
         

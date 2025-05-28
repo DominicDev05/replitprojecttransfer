@@ -79,6 +79,11 @@ class SocialVerifier:
             token_name = token_data.get("name", "Unknown")
             token_symbol = token_data.get("symbol", "")
             market_cap = token_data.get("market_cap", 0)
+            # Handle case where market_cap might be a dict or other format
+            if isinstance(market_cap, dict):
+                market_cap = market_cap.get("market_cap", 0) or market_cap.get("value", 0) or 0
+            if not isinstance(market_cap, (int, float)):
+                market_cap = 0
             
             # DYNAMIC SOCIAL THRESHOLDS BASED ON MARKET CAP
             if market_cap < 300000:  # Under $300K
