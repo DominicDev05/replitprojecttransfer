@@ -47,7 +47,7 @@ class LiquidityLockVerifier:
         logger.info(f"📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)")
         logger.info(f"🚀 Early token exception: <2h old + low risk + low dev = auto-pass")
     
-    async def verify_liquidity_lock(self, token_address: str, token_name: str = None, risk_score: float = None) -> Tuple[bool, Dict[str, Any]]:
+    async def verify_liquidity_lock(self, token_address: str, token_name: Optional[str] = None, risk_score: Optional[float] = None) -> Tuple[bool, Dict[str, Any]]:
         """
         Verify token liquidity lock status.
         
@@ -80,8 +80,7 @@ class LiquidityLockVerifier:
             lock_analysis = await self._analyze_liquidity_lock(pair_data, token_address)
             
             # NEW FLEXIBLE SCORING SYSTEM - Pass risk score from previous security check
-            # Note: We'll need to get risk_score from main.py integration later
-            is_locked, reason = self._meets_lock_criteria(lock_analysis, token_display, risk_score=None)
+            is_locked, reason = self._meets_lock_criteria(lock_analysis, token_display, risk_score=risk_score)
             
             # Log detailed analysis
             logger.info(f"🔒 Lock Analysis for {token_display}:")
@@ -233,7 +232,7 @@ class LiquidityLockVerifier:
         except Exception:
             return 24
     
-    def _meets_lock_criteria(self, analysis: Dict[str, Any], token_display: str = "Token", risk_score: float = None) -> Tuple[bool, str]:
+    def _meets_lock_criteria(self, analysis: Dict[str, Any], token_display: str = "Token", risk_score: Optional[float] = None) -> Tuple[bool, str]:
         """NEW FLEXIBLE SCORING: Check if liquidity lock analysis meets security criteria"""
         try:
             # Calculate individual scoring components
@@ -264,13 +263,21 @@ class LiquidityLockVerifier:
             
             # EARLY TOKEN EXCEPTION: Special rules for very new tokens
             token_age_hours = self._estimate_token_age_from_analysis(analysis)
+            logger.info(f"🚀 Early token check: age {token_age_hours:.1f}h, risk_score {risk_score}, dev {analysis['dev_token_percentage']:.1f}%")
+            
             if token_age_hours < self.criteria['early_token_hours']:
+                logger.info(f"🔍 Token is young (<{self.criteria['early_token_hours']}h), checking early exception...")
                 # Allow tokens with 0% lock if risk is very low and dev holdings reasonable
                 if (risk_score is not None and 
                     risk_score <= self.criteria['early_max_risk_score'] and 
                     analysis['dev_token_percentage'] <= self.criteria['max_dev_tokens']):
                     reason = f"Early token exception (<{token_age_hours:.1f}h, risk {risk_score:.1f}, dev {analysis['dev_token_percentage']:.1f}%)"
+                    logger.info(f"✅ EARLY TOKEN EXCEPTION TRIGGERED: {reason}")
                     return True, reason
+                else:
+                    logger.info(f"❌ Early exception not met: risk {risk_score} > {self.criteria['early_max_risk_score']} or dev {analysis['dev_token_percentage']:.1f}% > {self.criteria['max_dev_tokens']}%")
+            else:
+                logger.info(f"⏰ Token too old for early exception ({token_age_hours:.1f}h >= {self.criteria['early_token_hours']}h)")
             
             # Failed all criteria
             fail_reasons = []

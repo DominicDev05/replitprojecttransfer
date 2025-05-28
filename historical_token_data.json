@@ -328,5 +328,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-28T11:38:12.799582",
+    "name": "cat on top of dog",
+    "symbol": "d\u0368o\u0363g\u036d",
+    "address": "3sH9cbCyNgca1Ygu9DHRZzCDWLNk4imY7GarNFbYbL31",
+    "initial_market_cap": 152540.07821226507,
+    "age_hours": 4.992801045833333,
+    "volume_5min": 46543.596677896145,
+    "liquidity": 46543.596677896145,
+    "social_score": 82.0,
+    "mention_count": 20,
+    "engagement_24h": 253006,
+    "unique_users": 17,
+    "sentiment_score": 70.0,
+    "risk_score": 4.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
