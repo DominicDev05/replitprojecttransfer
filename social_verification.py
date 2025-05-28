@@ -73,13 +73,29 @@ class SocialVerifier:
     
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify token social viability using TweetScout API
+        Verify token social viability using TweetScout API with DYNAMIC MARKET CAP THRESHOLDS
         """
         try:
             token_name = token_data.get("name", "Unknown")
             token_symbol = token_data.get("symbol", "")
+            market_cap = token_data.get("market_cap", 0)
+            
+            # DYNAMIC SOCIAL THRESHOLDS BASED ON MARKET CAP
+            if market_cap < 300000:  # Under $300K
+                required_score = 40
+                threshold_type = "Small Cap (<$300K)"
+            elif market_cap < 1000000:  # $300K - $1M
+                required_score = 50
+                threshold_type = "Mid Cap ($300K-$1M)"
+            elif market_cap < 5000000:  # $1M - $5M
+                required_score = 60
+                threshold_type = "Large Cap ($1M-$5M)"
+            else:  # $5M+
+                required_score = 65
+                threshold_type = "Mega Cap (>$5M)"
             
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol})")
+            logger.info(f"💰 Market Cap: ${market_cap:,.2f} → {threshold_type} → Score needed: {required_score}")
             
             # Get social metrics with improved error handling
             social_metrics = await self._get_social_metrics(token_symbol, token_name)
@@ -106,16 +122,16 @@ class SocialVerifier:
             # Get average engagement for stricter filtering
             avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
             
-            # Check if token meets STRICT social verification criteria
+            # DYNAMIC VERIFICATION CRITERIA BASED ON MARKET CAP
             is_viable = (
-                social_score >= 60 and  # Lowered to 60 to allow more quality tokens through
+                social_score >= required_score and  # Dynamic threshold!
                 mention_count >= self.criteria["min_tweet_count"] and  # 15 tweets
                 unique_users >= self.criteria["min_unique_users"] and  # 8 users
                 avg_engagement >= self.criteria["min_avg_engagement"]  # 500+ avg engagement
             )
             
-            logger.info(f"🔍 STRICT VERIFICATION CRITERIA:")
-            logger.info(f"  Score ≥60: {social_score:.1f} {'✅' if social_score >= 60 else '❌'}")
+            logger.info(f"🔍 DYNAMIC VERIFICATION CRITERIA ({threshold_type}):")
+            logger.info(f"  Score ≥{required_score}: {social_score:.1f} {'✅' if social_score >= required_score else '❌'}")
             logger.info(f"  Tweets ≥15: {mention_count} {'✅' if mention_count >= 15 else '❌'}")
             logger.info(f"  Users ≥8: {unique_users} {'✅' if unique_users >= 8 else '❌'}")
             logger.info(f"  Avg Engagement ≥500: {avg_engagement:.1f} {'✅' if avg_engagement >= 500 else '❌'}")
