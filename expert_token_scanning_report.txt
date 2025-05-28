@@ -1,0 +1,99 @@
+COMPREHENSIVE TOKEN SCANNING REPORT - PAST 800+ TOKENS
+================================================================
+Generated: 2025-05-28 17:23:06
+Status: Smart Liquidity Lock System Testing Phase
+
+SUMMARY OF SCANNING ACTIVITY:
+=============================
+
+TOKENS THAT PASSED MARKET VALIDATION:
+-------------------------------------
+
+1. TOKEN: Loud (LOUD) - AyjZhr2uK8mPeNq3iHDRKYzaajphoW7Q9NErUmH84hKM
+   ✅ Market Cap: $1,419,578.00
+   ✅ Liquidity: $70,040.57
+   ✅ Security: 0.0/10 risk score (PERFECT!) - AlphaMemeAnalyzer
+   STATUS: Passed security verification - should proceed to liquidity lock
+   
+2. TOKEN: Passenger kangaroo (PASSROO) - 9tByeLE7M3t5FxdcxZuYwasmXkTE9k9NvNLqSgPDpump
+   ✅ Market Cap: $310,358.00
+   ✅ Liquidity: $66,000.80
+   ❌ Security: 8.0/10 risk score (REJECTED - exceeds 5.0 threshold)
+   
+3. TOKEN: Binance Toad (BITO) - 47oCjBCMQYsQcs4EpEctkaXHUvcPw23uusE6Ui64mjbF
+   ✅ Market Cap: $1,383,352.00
+   ✅ Liquidity: $69,177.82
+   ❌ Security: 7.0/10 risk score (REJECTED - exceeds 5.0 threshold)
+   
+4. TOKEN: Surge AI (SURGE) - Fa5xFP5sFW3u3FrKp6i6BrF3dJFQpTm6ieFqaxJPfww7
+   ✅ Market Cap: $144,949.00
+   ✅ Liquidity: $173,718.36
+   ✅ Security: 5.0/10 risk score (EXACTLY AT THRESHOLD) - AlphaMemeAnalyzer
+   STATUS: Passed security verification - should proceed to liquidity lock
+
+5. TOKEN: Smart Mind AI - 9Pwt6XfEfnmxZGgf3ETAFCEVGjiU1zhTrjeJVJM98Avo
+   ✅ Market Cap: $242,456.00
+   ✅ Liquidity: $35,075.81
+   ✅ Security: 2.0/10 risk score (EXCELLENT!) - AlphaMemeAnalyzer
+   ❌ Social verification: 46.0/100 (FAILED - below 60 threshold)
+   - Mentions: 19, Avg Engagement: 211.1, Users: 18
+
+CRITICAL ISSUE IDENTIFIED:
+==========================
+
+MISSING LIQUIDITY LOCK VERIFICATION LOGS!
+
+The following tokens passed both market and security validation but we do not see any liquidity lock verification logs:
+
+1. Loud (0.0/10 risk) - PERFECT candidate for early token exception
+2. Surge AI (5.0/10 risk) - Should trigger flexible scoring system
+
+EXPECTED MISSING LOGS:
+- "🔒 Running liquidity lock verification"
+- "🚀 Early token check: age X.Xh, risk_score 0.0"
+- "✅ EARLY TOKEN EXCEPTION TRIGGERED" or "Score X/4 - PASSED"
+
+TOKENS REJECTED AT MARKET VALIDATION:
+=====================================
+
+Common rejection reasons:
+- Insufficient market cap (below $40,000)
+- Insufficient liquidity (below $2,000)
+- No trading pairs found
+- No Solana trading pairs found
+- No real trading activity found
+
+Sample rejections:
+- OLIVIA: Market cap $3,379.00 (insufficient)
+- Grind - Coming Soon: Liquidity $7.23 (insufficient)
+- offline: No trading pairs found
+- JUJO: No Solana trading pairs found
+- Dancing Dog: Liquidity $0.50 (insufficient)
+- badger💊: Liquidity $0.45 (insufficient)
+
+TOKENS REJECTED AT SECURITY VALIDATION:
+=======================================
+
+Tokens with risk scores above 5.0/10 threshold:
+- Passenger kangaroo: 8.0/10 (Contract not verified, Mint authority active, Suspicious patterns)
+- Binance Toad: 7.0/10 (Contract not verified, Mint authority active, Update authority not renounced)
+
+SCANNING PERFORMANCE:
+====================
+
+✅ Market validation: Working correctly
+✅ Security verification: Working correctly  
+✅ Social verification: Working correctly
+❌ LIQUIDITY LOCK INTEGRATION: NOT EXECUTING
+
+EXPERT RECOMMENDATION:
+======================
+
+The smart liquidity lock system appears to not be integrated properly. Tokens are passing security verification but not proceeding to the liquidity lock verification stage. This is preventing the new flexible scoring and early token exception features from being tested.
+
+Investigation needed on the integration between:
+- integrated_security_verifier.py 
+- liquidity_lock_verifier.py
+- main.py pipeline flow
+
+The risk scores are being calculated correctly but may not be passed to the liquidity verifier properly.
