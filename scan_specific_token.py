@@ -190,18 +190,25 @@ class TokenScanner:
         
         # Stage 1: Market Validation
         logger.info(f"📊 Stage 1: Market Validation")
-        market_result = await validate_token_market_cap(token_address)
+        is_valid, market_data, reason = validate_token_market_cap(token_address)
         
-        if not market_result.get("passed", False):
+        if not is_valid:
             return {
                 "market_validation": False,
                 "security_verification": False,
                 "liquidity_verification": False,
                 "social_verification": False,
                 "intelligence_decision": False,
-                "market_details": market_result,
+                "market_details": {"error": reason},
                 "error": "Market validation failed"
             }
+        
+        market_result = {
+            "passed": True,
+            "market_cap": market_data.get("market_cap", 0) if market_data else 0,
+            "liquidity": market_data.get("liquidity_usd", 0) if market_data else 0,
+            "price": market_data.get("price_usd", 0) if market_data else 0
+        }
         
         logger.info(f"✅ Market validation PASSED")
         logger.info(f"💰 Market Cap: ${market_result}")
@@ -209,7 +216,7 @@ class TokenScanner:
         
         # Stage 2: Security Verification
         logger.info(f"🔒 Stage 2: Security Verification")
-        security_result = await self.security_verifier.verify_token(token_address)
+        security_result = await self.security_verifier.verify_token_security(token_address)
         
         if not security_result.get("is_safe", False):
             return {
@@ -227,11 +234,11 @@ class TokenScanner:
         
         # Stage 3: Liquidity Lock Verification
         logger.info(f"🔒 Stage 3: Liquidity Lock Verification")
-        liquidity_result = await self.liquidity_verifier.verify_liquidity_lock(
+        liquidity_passed, liquidity_result = await self.liquidity_verifier.verify_liquidity_lock(
             token_address, "Manual Scan Token", market_result.get("market_cap", 0)
         )
         
-        if not liquidity_result.get("passed", False):
+        if not liquidity_passed:
             return {
                 "market_validation": True,
                 "security_verification": True,

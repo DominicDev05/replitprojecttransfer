@@ -941,11 +941,11 @@ def scan_token():
         if not token_input:
             return jsonify({"error": "Token name or address required"}), 400
         
-        # Import the token scanner
-        from scan_specific_token import TokenScanner
+        # Import the simple token scanner
+        from simple_token_scanner import SimpleTokenScanner
         
         # Initialize scanner
-        scanner = TokenScanner()
+        scanner = SimpleTokenScanner()
         
         # Run the scan synchronously
         import asyncio
