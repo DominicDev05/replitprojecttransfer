@@ -91,8 +91,14 @@ class SimpleTokenScanner:
                 }
             
             # Stage 4: Social Verification
-            social_result = await self.social_verifier.verify_token_social(token_name, "TEST", market_cap)
-            if not social_result.get("passed", False):
+            token_data_for_social = {
+                "name": token_name or "Unknown",
+                "symbol": token_name or "UNKNOWN", 
+                "address": token_address,
+                "market_cap": market_cap
+            }
+            social_passed, social_result = await self.social_verifier.verify_token_social(token_data_for_social)
+            if not social_passed:
                 return {
                     "market_validation": True,
                     "security_verification": True,
@@ -107,18 +113,22 @@ class SimpleTokenScanner:
                 }
             
             # Stage 5: Intelligence Decision
-            token_data = {
+            complete_token_data = {
                 "name": token_name,
-                "symbol": "TEST", 
+                "symbol": token_name or "UNKNOWN", 
                 "address": token_address,
-                "market_cap": market_cap
+                "market_cap": market_cap,
+                "liquidity": market_data.get("liquidity", 0) if market_data else 0,
+                "age_hours": 24,  # Default for manual scans
+                "holders_count": 100,  # Default
+                "volume_24h": market_data.get("volume_24h", 0) if market_data else 0,
+                "security": security_result,
+                "social": social_result
             }
             
-            decision_result = await self.decision_maker.evaluate_token(
-                token_data, market_data, security_result, liquidity_details, social_result
-            )
+            decision, score, decision_result = self.decision_maker.evaluate_token(complete_token_data)
             
-            decision_passed = decision_result.get("should_buy", False)
+            decision_passed = decision in ["buy", "strong_buy"]
             
             return {
                 "market_validation": True,
