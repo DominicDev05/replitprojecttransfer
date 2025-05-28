@@ -955,7 +955,7 @@ def scan_token():
             loop = asyncio.new_event_loop()
             asyncio.set_event_loop(loop)
             try:
-                result = loop.run_until_complete(scanner.scan_token_by_name(token_input))
+                result = loop.run_until_complete(scanner.scan_token(token_input))
                 return result
             finally:
                 loop.close()
