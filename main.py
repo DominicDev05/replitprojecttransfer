@@ -926,6 +926,66 @@ def restart_app():
     asyncio.create_task(startup())
     return jsonify({"status": "restarting"})
 
+@app.route('/scanner')
+def token_scanner():
+    """Display the token scanner interface"""
+    return render_template('token_scanner.html')
+
+@app.route('/scan_token', methods=['POST'])
+def scan_token():
+    """Scan a specific token through the complete verification pipeline"""
+    try:
+        data = request.json
+        token_input = data.get('token', '').strip()
+        
+        if not token_input:
+            return jsonify({"error": "Token name or address required"}), 400
+        
+        # Import the token scanner
+        from scan_specific_token import TokenScanner
+        
+        # Initialize scanner
+        scanner = TokenScanner()
+        
+        # Run the scan synchronously
+        import asyncio
+        import concurrent.futures
+        
+        def run_scan():
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                result = loop.run_until_complete(scanner.scan_token_by_name(token_input))
+                return result
+            finally:
+                loop.close()
+        
+        # Execute scan in thread pool to avoid blocking Flask
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            future = executor.submit(run_scan)
+            result = future.result(timeout=60)  # 60 second timeout
+        
+        if result:
+            return jsonify({
+                "market_validation": result.get("market_validation", False),
+                "security_verification": result.get("security_verification", False),
+                "liquidity_verification": result.get("liquidity_verification", False),
+                "social_verification": result.get("social_verification", False),
+                "intelligence_decision": result.get("intelligence_decision", False),
+                "market_details": result.get("market_details", {}),
+                "security_details": result.get("security_details", {}),
+                "liquidity_details": result.get("liquidity_details", {}),
+                "social_details": result.get("social_details", {}),
+                "decision_details": result.get("decision_details", {}),
+                "token_info": result.get("token_info", {})
+            })
+        else:
+            return jsonify({"error": "Token not found or scan failed"}), 404
+            
+    except Exception as e:
+        logger.error(f"Error scanning token: {e}")
+        return jsonify({"error": str(e)}), 500
+
 # Set up a proper way to run background tasks with Flask
 import threading
 
