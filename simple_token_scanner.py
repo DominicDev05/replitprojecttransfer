@@ -59,8 +59,8 @@ class SimpleTokenScanner:
             market_cap = market_data.get("market_cap", 0) if market_data else 0
             
             # Stage 2: Security Verification  
-            security_result = await self.security_verifier.verify_token_security(token_address)
-            if not security_result.get("is_safe", False):
+            is_safe, security_result = await self.security_verifier.verify_token_safety(token_address)
+            if not is_safe:
                 return {
                     "market_validation": True,
                     "security_verification": False,
@@ -73,8 +73,9 @@ class SimpleTokenScanner:
                 }
             
             # Stage 3: Liquidity Lock Verification
+            risk_score = security_result.get('risk_score', 5.0)
             liquidity_passed, liquidity_details = await self.liquidity_verifier.verify_liquidity_lock(
-                token_address, token_name, market_cap
+                token_address, token_name=token_name, risk_score=risk_score
             )
             if not liquidity_passed:
                 return {
