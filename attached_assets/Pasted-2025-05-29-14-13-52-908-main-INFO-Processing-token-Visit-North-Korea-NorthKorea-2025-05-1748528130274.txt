@@ -1,0 +1,70 @@
+2025-05-29 14:13:52,908 - main - INFO - 🎯 Processing token: Visit North-Korea (NorthKorea)
+2025-05-29 14:13:52,910 - main - INFO - 📝 Added Visit North-Korea to 24-hour memory
+2025-05-29 14:13:52,910 - main - INFO - 🔍 Validating market cap for Visit North-Korea
+2025-05-29 14:13:53,076 - market_validator - INFO - ✅ Market validation PASSED for 3sqkfziCNgT1D2o4rGgv95ZDCNkKNByBsJsJLok4DVKK
+2025-05-29 14:13:53,076 - market_validator - INFO -    💰 Market Cap: $48,547.00
+2025-05-29 14:13:53,076 - market_validator - INFO -    💧 Liquidity: $46,004.17
+2025-05-29 14:13:53,076 - main - INFO - ✅ Market validation PASSED for Visit North-Korea
+2025-05-29 14:13:53,076 - main - INFO - 📊 Real market cap: $48,547.00
+2025-05-29 14:13:53,076 - main - INFO - 💧 Real liquidity: $46,004.17
+2025-05-29 14:13:53,076 - main - INFO - 🔒 Running security verification for Visit North-Korea
+2025-05-29 14:13:53,076 - integrated_security - INFO - Successfully verified 3sqkfziCNgT1D2o4rGgv95ZDCNkKNByBsJsJLok4DVKK using AlphaMemeAnalyzer
+2025-05-29 14:13:53,076 - main - INFO - 📊 Risk Assessment: 5.0/10 | Source: AlphaMemeAnalyzer
+2025-05-29 14:13:53,076 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-05-29 14:13:58,076 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=5.0
+2025-05-29 14:13:58,076 - main - INFO - ✅ Token Visit North-Korea PASSED security verification (Risk: 5.0/10)
+2025-05-29 14:13:58,077 - main - INFO - 🔄 Continuing to liquidity lock verification for Visit North-Korea
+2025-05-29 14:13:58,077 - main - INFO - 🔒 Running liquidity lock verification for Visit North-Korea
+2025-05-29 14:13:58,077 - liquidity_lock - INFO - 🔒 Verifying liquidity lock for Visit North-Korea
+2025-05-29 14:13:58,126 - liquidity_lock - INFO - 🔒 Lock Analysis for Visit North-Korea:
+2025-05-29 14:13:58,126 - liquidity_lock - INFO -    🔐 Locked %: 90.0%
+2025-05-29 14:13:58,126 - liquidity_lock - INFO -    🔥 Burned %: 60.0%
+2025-05-29 14:13:58,126 - liquidity_lock - INFO -    ⏰ Lock Duration: 80 days
+2025-05-29 14:13:58,127 - liquidity_lock - INFO -    👤 Dev Holdings: 6.0%
+2025-05-29 14:13:58,127 - liquidity_lock - INFO - 🔍 FLEXIBLE SCORING CRITERIA (need 2/4):
+2025-05-29 14:13:58,127 - liquidity_lock - INFO -    Locked ≥60%: 90.0% ✅
+2025-05-29 14:13:58,127 - liquidity_lock - INFO -    Burned ≥30%: 60.0% ✅
+2025-05-29 14:13:58,127 - liquidity_lock - INFO -    Lock ≥7d: 80d ✅
+2025-05-29 14:13:58,127 - liquidity_lock - INFO -    Dev ≤15%: 6.0% ✅
+2025-05-29 14:13:58,127 - liquidity_lock - INFO - 📊 Score: 4/4 | Reason: Score 4/4 (locked 90.0%, burned 60.0%, lock 80d, dev 6.0%)
+2025-05-29 14:13:58,127 - liquidity_lock - INFO - Liquidity lock verification for Visit North-Korea: ✅ PASS (secure)
+2025-05-29 14:13:58,127 - main - INFO - ✅ Token Visit North-Korea PASSED liquidity lock verification
+2025-05-29 14:13:58,127 - main - INFO - 🔄 Continuing to social verification for Visit North-Korea
+2025-05-29 14:13:58,127 - main - INFO - 🐦 Running social verification for Visit North-Korea
+2025-05-29 14:13:58,127 - main - INFO - 📡 Starting social media lookup for Visit North-Korea
+🔧 EXPERT TEST: About to await social verification for Visit North-Korea
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for Visit North-Korea
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-05-29 14:13:58,128 - social_verification - INFO - 🐦 Analyzing social activity for Visit North-Korea (NorthKorea)
+2025-05-29 14:13:58,128 - social_verification - INFO - 💰 Market Cap: $46,715.88 → Small Cap (<$300K) → Score needed: 40
+2025-05-29 14:13:58,128 - social_verification - INFO - 🔍 TweetScout search strategies for Visit North-Korea: ['Visit NorthKorea', 'NorthKorea', '$NorthKorea']
+2025-05-29 14:13:58,128 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Visit NorthKorea'
+2025-05-29 14:14:02,135 - social_verification - INFO - ✅ TweetScout success for query 'Visit NorthKorea': 19 tweets found
+2025-05-29 14:14:02,135 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Tue Feb 04 10:15:57 +0000 2025', 'id_str': '1886720340526817341', 'full_text': 'A Russian tourist filmed inside North Korea at night with a hidden iPhone. It’s not the horrible nation in Western propaganda. https://video.twimg.com/amplify_video/1886720261057376256/vid/avc1/320x692/tHGhFcJmYM6l8nyg.mp4?tag=16', 'user': {'id_str': '1415132116761804801', 'name': 'Li Zexin', 'screen_name': 'XH_Lee23', 'description': 'Chinese Journalist @XHNews. Love Travel & Photography. Views PERSONAL', 'followers_count': 95963, 'friends_count': 4344, 'statuses_count': 4716, 'created_at': 'Wed Jul 14 02:12:55 +0000 2021', 'can_dm': False, 'avatar': 'https://pbs.twimg.com/profile_images/1774124231770718208/sDeIklNo_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 666, 'retweet_count': 1063, 'favorite_count': 5649, 'bookmark_count': 1162, 'quote_count': 189, 'view_count': 532700, 'is_quote_status': False, 'conversation_id_str': '1886720340526817341', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'video', 'link': 'https://video.twimg.com/amplify_video/1886720261057376256/vid/avc1/320x692/tHGhFcJmYM6l8nyg.mp4?tag=16', 'preview': 'https://pbs.twimg.com/amplify_video_thumb/1886720261057376256/img/RKlKDUdjlYdpl7vp.jpg'}]}
+2025-05-29 14:14:02,135 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-05-29 14:14:02,135 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-05-29 14:14:02,135 - social_verification - INFO -   🔥 Avg Engagement: 2798.7 → Engagement Score: 60/100
+2025-05-29 14:14:02,135 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-05-29 14:14:02,135 - social_verification - INFO -   👥 Unique Users: 16 (Multiplier: 1.0)
+2025-05-29 14:14:02,135 - social_verification - INFO -   🧮 Base Score: 62.0
+2025-05-29 14:14:02,135 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-05-29 14:14:02,135 - social_verification - INFO -   🎯 Final Score: 62.0/100
+2025-05-29 14:14:02,136 - social_verification - INFO - 🔍 DYNAMIC VERIFICATION CRITERIA (Small Cap (<$300K)):
+2025-05-29 14:14:02,136 - social_verification - INFO -   Score ≥40: 62.0 ✅
+2025-05-29 14:14:02,136 - social_verification - INFO -   Tweets ≥15: 19 ✅
+2025-05-29 14:14:02,136 - social_verification - INFO -   Users ≥8: 16 ✅
+2025-05-29 14:14:02,136 - social_verification - INFO -   Avg Engagement ≥300: 2798.7 ✅
+2025-05-29 14:14:02,136 - social_verification - INFO - Social verification for Visit North-Korea: ✅ PASS (Score: 62.0/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 4.01 seconds
+🔧 EXPERT TEST: await completed for Visit North-Korea
+🔧 EXPERT TEST: Returned from social verification for Visit North-Korea
+2025-05-29 14:14:02,136 - main - INFO - 👀 Social verification completed for Visit North-Korea
+2025-05-29 14:14:02,136 - main - INFO - 🎯 Making final decision for Visit North-Korea
+2025-05-29 14:14:02,136 - decision_maker - INFO - 🧠 Evaluating token: Visit North-Korea
+2025-05-29 14:14:02,143 - decision_maker - INFO - 📊 Visit North-Korea: SKIP (Score: 56.5/100)
+2025-05-29 14:14:02,143 - main - INFO - 📊 Token Visit North-Korea did not meet signal criteria (Score: 56.5/100)

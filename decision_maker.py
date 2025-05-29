@@ -52,9 +52,9 @@ class IntelligentDecisionMaker:
             "liquidity_score": 0.05    # Market liquidity
         }
         
-        # Decision thresholds
-        self.buy_threshold = 65.0      # 65+ points = BUY signal
-        self.strong_buy_threshold = 80.0  # 80+ points = STRONG BUY
+        # Decision thresholds - LOWERED for more opportunities
+        self.buy_threshold = 55.0      # 55+ points = BUY signal (lowered from 65)
+        self.strong_buy_threshold = 75.0  # 75+ points = STRONG BUY (lowered from 80)
         
         # Machine learning components
         self.ml_model = None
