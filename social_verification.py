@@ -93,10 +93,10 @@ class SocialVerifier:
                 required_score = 50
                 threshold_type = "Mid Cap ($300K-$1M)"
             elif market_cap < 5000000:  # $1M - $5M
-                required_score = 60
+                required_score = 50
                 threshold_type = "Large Cap ($1M-$5M)"
             else:  # $5M+
-                required_score = 65
+                required_score = 50
                 threshold_type = "Mega Cap (>$5M)"
             
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol})")

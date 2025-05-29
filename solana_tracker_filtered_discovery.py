@@ -39,11 +39,11 @@ class SolanaTrackerFilteredDiscovery:
         
         # Filter criteria - applied at API level (server-side)
         self.filters = {
-            "min_market_cap": 40000,
-            "max_market_cap": 10000000,
-            "min_liquidity": 2000,  # Approximates 5-minute volume
-            "min_age_minutes": 45,  # Minimum age to allow real trading data development
-            "max_age_hours": 48
+            "min_market_cap": 10000,    # LOWERED from 40k to 10k for more opportunities
+            "max_market_cap": 5000000,  # LOWERED from 10M to 5M as requested
+            "min_liquidity": 2000,      # Approximates 5-minute volume
+            "min_age_minutes": 45,      # Minimum age to allow real trading data development
+            "max_age_hours": 60         # INCREASED from 48h to 60h as requested
         }
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")

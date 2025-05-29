@@ -482,5 +482,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-05-28T22:10:35.465338",
+    "name": "The Eye",
+    "symbol": "EYE",
+    "address": "eND2jd1sBQ4haDgo3hUA4nPudyaYbZUUjBDWzB3uPTe",
+    "initial_market_cap": 48039.86117601044,
+    "age_hours": 1.750791201111111,
+    "volume_5min": 10546.10740587601,
+    "liquidity": 10546.10740587601,
+    "social_score": 70.0,
+    "mention_count": 19,
+    "engagement_24h": 137362,
+    "unique_users": 19,
+    "sentiment_score": 70.0,
+    "risk_score": 0.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
