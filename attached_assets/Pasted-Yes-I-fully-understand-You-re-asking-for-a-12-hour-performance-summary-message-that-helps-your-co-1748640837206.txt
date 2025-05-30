@@ -1,0 +1,102 @@
+Yes — I fully understand. You're asking for a 12-hour performance summary message that helps your community:
+
+✅ Trust the bot
+
+📊 See real-time stats
+
+🧠 Evaluate the bot’s success rate
+
+This gives transparency, builds hype, and proves you’re not just throwing random tokens.
+
+✅ REPLI AGENT COMMAND — 12h Bot Performance Summary Report
+🛠️ TASK:
+Every 12 hours, automatically send a performance summary of the last 72 hours of buy signals. Include key stats like win rate, average gain, target hits, and losers.
+
+🧩 1. WHAT TO TRACK PER TOKEN (already in tracked_signals.json or DB)
+Each token should store:
+
+json
+Kopieren
+Bearbeiten
+{
+  "name": "INU",
+  "symbol": "INU",
+  "timestamp": 1717000000,
+  "entry_market_cap": 75000,
+  "current_market_cap": 195000,
+  "target_min_x": 2.5,
+  "target_max_x": 5.0,
+  "target_hit": true,
+  "status": "closed",  // or "tracking"
+  "profit_percent": 160,
+  "duration_hours": 22,
+  "roi": 2.6
+}
+📊 2. STATISTICS TO CALCULATE EVERY 12 HOURS
+python
+Kopieren
+Bearbeiten
+def generate_bot_report(tracked_tokens):
+    last_72h = [t for t in tracked_tokens if t['timestamp'] > now - 72h]
+
+    total_calls = len(last_72h)
+    profitable = [t for t in last_72h if t['roi'] > 1.0]
+    unprofitable = [t for t in last_72h if t['roi'] <= 1.0]
+    targets_hit = [t for t in last_72h if t.get('target_hit')]
+
+    avg_roi = round(sum(t['roi'] for t in last_72h) / total_calls, 2)
+    avg_gain = round(sum(t['profit_percent'] for t in last_72h) / total_calls, 2)
+    win_rate = round(len(profitable) / total_calls * 100, 1)
+
+    return {
+        "total": total_calls,
+        "profitable": len(profitable),
+        "unprofitable": len(unprofitable),
+        "targets_hit": len(targets_hit),
+        "avg_gain": avg_gain,
+        "avg_roi": avg_roi,
+        "win_rate": win_rate
+    }
+📢 3. FORMATTED TELEGRAM MESSAGE
+python
+Kopieren
+Bearbeiten
+def format_12h_report(stats):
+    return f"""
+📊 <b>12-Hour Bot Performance Report</b>
+
+🪙 Total Calls (72h): <b>{stats['total']}</b>
+💹 Profitable Calls: <b>{stats['profitable']}</b>
+💔 Unprofitable: <b>{stats['unprofitable']}</b>
+🎯 Targets Reached: <b>{stats['targets_hit']}</b>
+
+📈 Avg ROI: <b>{stats['avg_roi']}x</b>
+📊 Avg Gain: <b>{stats['avg_gain']}%</b>
+🏆 Win Rate: <b>{stats['win_rate']}%</b>
+
+🤖 Updated every 12 hours. Stats based on tracked signal data.
+"""
+🧠 4. OPTIONAL EXTRAS TO ADD
+You could also show:
+
+Best performer token name & ROI
+
+Worst performer
+
+Average time to hit target
+
+New top categories (like if AI tokens are dominating)
+
+Daily leaderboard (with emojis)
+
+⏱ 5. AUTOMATION
+Use a cron job or schedule.every(12).hours.do() to:
+
+Pull tokens from tracked_signals.json
+
+Filter last 72h
+
+Run generate_bot_report()
+
+Send via send_telegram_message()
+

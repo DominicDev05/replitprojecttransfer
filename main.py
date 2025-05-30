@@ -42,6 +42,7 @@ app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key")
 # Initialize the 72-hour tracking system
 tracking_system = None
 tracking_thread = None
+performance_reporter = None
 
 def initialize_tracking_system():
     """Initialize and start the 72-hour tracking system"""
@@ -73,8 +74,23 @@ def initialize_tracking_system():
     except Exception as e:
         logger.error(f"Failed to initialize tracking system: {e}")
 
-# Start tracking system when module loads
+def initialize_performance_reporter():
+    """Initialize and start the 12-hour performance reporting system"""
+    global performance_reporter
+    
+    try:
+        from performance_reporter import PerformanceReporter
+        
+        performance_reporter = PerformanceReporter()
+        performance_reporter.run_continuous_reporting(3600)  # Check every hour
+        logger.info("📊 Started 12-hour performance reporting system")
+        
+    except Exception as e:
+        logger.error(f"Failed to initialize performance reporter: {e}")
+
+# Start systems when module loads
 initialize_tracking_system()
+initialize_performance_reporter()
 
 # Add custom Jinja filters
 @app.template_filter('timestamp_format')
