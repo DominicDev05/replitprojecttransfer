@@ -119,9 +119,19 @@ class PerformanceReporter:
         avg_gain = sum(s['profit_percent'] for s in enhanced_signals) / total_calls
         win_rate = (len(profitable) / total_calls) * 100
         
-        # Find best and worst performers
-        best_performer = max(enhanced_signals, key=lambda x: x['roi'])
-        worst_performer = min(enhanced_signals, key=lambda x: x['roi'])
+        # Find top 3 best and worst performers
+        sorted_by_roi = sorted(enhanced_signals, key=lambda x: x['roi'], reverse=True)
+        best_performers = sorted_by_roi[:3]
+        worst_performers = sorted_by_roi[-3:]
+        
+        # Calculate additional statistics
+        closed_signals = [s for s in enhanced_signals if s.get('status') == 'closed']
+        avg_duration = sum(s.get('duration_hours', 0) for s in closed_signals) / max(1, len(closed_signals))
+        
+        # Count signals by profit range
+        big_winners = len([s for s in enhanced_signals if s['roi'] >= 3.0])
+        moderate_winners = len([s for s in enhanced_signals if 1.5 <= s['roi'] < 3.0])
+        small_winners = len([s for s in enhanced_signals if 1.0 < s['roi'] < 1.5])
         
         return {
             'total_calls': total_calls,
@@ -131,29 +141,35 @@ class PerformanceReporter:
             'avg_roi': round(avg_roi, 2),
             'avg_gain': round(avg_gain, 1),
             'win_rate': round(win_rate, 1),
-            'best_performer': {
-                'name': best_performer.get('name', 'Unknown'),
-                'roi': best_performer['roi'],
-                'profit_percent': best_performer['profit_percent']
-            },
-            'worst_performer': {
-                'name': worst_performer.get('name', 'Unknown'),
-                'roi': worst_performer['roi'],
-                'profit_percent': worst_performer['profit_percent']
-            }
+            'avg_duration': round(avg_duration, 1),
+            'big_winners': big_winners,
+            'moderate_winners': moderate_winners,
+            'small_winners': small_winners,
+            'best_performers': [
+                {
+                    'name': p.get('name', 'Unknown'),
+                    'roi': p['roi'],
+                    'profit_percent': p['profit_percent']
+                } for p in best_performers
+            ],
+            'worst_performers': [
+                {
+                    'name': p.get('name', 'Unknown'),
+                    'roi': p['roi'],
+                    'profit_percent': p['profit_percent']
+                } for p in worst_performers
+            ]
         }
     
     def format_performance_message(self, stats: Dict[str, Any]) -> str:
         """Format performance statistics as Telegram message"""
         if stats['total_calls'] == 0:
-            return """
-📊 <b>12-Hour Bot Performance Report</b>
+            return """📊 <b>Performance Report</b>
 
 🔍 No signals tracked in the last 72 hours.
 The bot is actively discovering new opportunities.
 
-🤖 Next report in 12 hours.
-"""
+🤖 Next report in 12 hours."""
         
         # Performance emoji based on win rate
         if stats['win_rate'] >= 70:
@@ -163,23 +179,44 @@ The bot is actively discovering new opportunities.
         else:
             performance_emoji = "⚡"
         
-        message = f"""
-📊 <b>12-Hour Bot Performance Report</b> {performance_emoji}
+        # Format top 3 best performers
+        best_list = ""
+        for i, performer in enumerate(stats['best_performers'], 1):
+            emoji = "🥇" if i == 1 else "🥈" if i == 2 else "🥉"
+            best_list += f"{emoji} {performer['name']}: {performer['roi']}x ({performer['profit_percent']:+.1f}%)\n"
+        
+        # Format top 3 worst performers  
+        worst_list = ""
+        for i, performer in enumerate(stats['worst_performers'], 1):
+            emoji = "🔴" if i == 1 else "🟠" if i == 2 else "🟡"
+            worst_list += f"{emoji} {performer['name']}: {performer['roi']}x ({performer['profit_percent']:+.1f}%)\n"
+        
+        message = f"""📊 <b>Performance Report</b> {performance_emoji}
 
-🪙 <b>Total Calls (72h):</b> {stats['total_calls']}
-💹 <b>Profitable:</b> {stats['profitable']} 
-💔 <b>Unprofitable:</b> {stats['unprofitable']}
-🎯 <b>Targets Hit:</b> {stats['targets_hit']}
+<b>📈 OVERVIEW (72h)</b>
+🪙 Total Calls: <b>{stats['total_calls']}</b>
+✅ Profitable: <b>{stats['profitable']}</b> | ❌ Unprofitable: <b>{stats['unprofitable']}</b>
+🎯 Targets Hit: <b>{stats['targets_hit']}</b>
+⏱️ Avg Duration: <b>{stats['avg_duration']}h</b>
 
-📈 <b>Average ROI:</b> {stats['avg_roi']}x
-📊 <b>Average Gain:</b> {stats['avg_gain']:+.1f}%
-🏆 <b>Win Rate:</b> {stats['win_rate']}%
+<b>📊 PERFORMANCE</b>
+📈 Average ROI: <b>{stats['avg_roi']}x</b>
+💰 Average Gain: <b>{stats['avg_gain']:+.1f}%</b>
+🏆 Win Rate: <b>{stats['win_rate']}%</b>
 
-🥇 <b>Best Performer:</b> {stats['best_performer']['name']} ({stats['best_performer']['roi']}x)
-🥉 <b>Worst Performer:</b> {stats['worst_performer']['name']} ({stats['worst_performer']['roi']}x)
+<b>🎯 WIN BREAKDOWN</b>
+🚀 Big Winners (3x+): <b>{stats['big_winners']}</b>
+📈 Moderate (1.5-3x): <b>{stats['moderate_winners']}</b>
+💚 Small Wins (1-1.5x): <b>{stats['small_winners']}</b>
 
-🤖 <i>Updated every 12 hours. Stats based on real tracking data.</i>
-"""
+<b>🏆 TOP PERFORMERS</b>
+{best_list.rstrip()}
+
+<b>📉 WORST PERFORMERS</b>
+{worst_list.rstrip()}
+
+🤖 <i>Stats based on real tracking data</i>"""
+        
         return message
     
     def send_telegram_message(self, message: str) -> bool:
