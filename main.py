@@ -269,9 +269,17 @@ async def discover_tokens():
                 if current_time - timestamp > 86400:  # 24 hours = 86400 seconds
                     tokens_to_remove.append(token_name)
             
+            # Limit memory cleanup to prevent performance issues
+            if len(tokens_to_remove) > 100:
+                tokens_to_remove = tokens_to_remove[:100]
+                logger.warning(f"⚠️ Limited memory cleanup to 100 tokens to prevent performance impact")
+            
             for token_name in tokens_to_remove:
-                del discovered_token_memory[token_name]
-                logger.info(f"🗑️ Removed {token_name} from 24-hour memory")
+                try:
+                    del discovered_token_memory[token_name]
+                    logger.info(f"🗑️ Removed {token_name} from 24-hour memory")
+                except KeyError:
+                    pass  # Token already removed, ignore
             
             # Get pre-filtered tokens from Solana Tracker
             filtered_tokens = solana_tracker_discovery.discover_tokens()
@@ -296,7 +304,7 @@ async def discover_tokens():
                             continue
                         
                         # Skip if already discovered in current session
-                        if token_address in discovered_tokens:
+                        if any(token.get('address') == token_address for token in discovered_tokens):
                             processed_tokens.add(token_address)  # Mark as processed
                             continue
                         
@@ -451,7 +459,7 @@ async def discover_tokens():
                                 print("🔧 Using ThreadPoolExecutor for WSGI compatibility")
                                 with concurrent.futures.ThreadPoolExecutor() as executor:
                                     future = executor.submit(verify_token_social_sync_wrapper, token_data)
-                                    is_socially_viable, social_details = future.result(timeout=8)
+                                    is_socially_viable, social_details = future.result(timeout=25)
                                 elapsed = time.time() - start_time
                                 print(f"🔧 Method completed in {elapsed:.2f} seconds")
                                 print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")
