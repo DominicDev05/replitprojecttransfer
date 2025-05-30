@@ -67,7 +67,7 @@ liquidity_verifier = LiquidityLockVerifier()
 # Trending keywords removed as requested
 
 # In-memory storage for token data and settings
-discovered_tokens = []  # List of processed token data
+discovered_tokens = {}  # Dictionary of token_address -> token_data
 trending_tokens = []
 system_status = {
     "last_discovery_run": 0,
@@ -85,13 +85,17 @@ def load_discovered_tokens_from_file():
     try:
         with open('data/discovered_tokens.json', 'r') as f:
             tokens_list = json.load(f)
-            # Load as list of token data
-            discovered_tokens = tokens_list if isinstance(tokens_list, list) else []
+            # Convert list to dictionary indexed by address
+            discovered_tokens = {}
+            for token in tokens_list:
+                address = token.get('address')
+                if address:
+                    discovered_tokens[address] = token
             logger.info(f"Loaded {len(discovered_tokens)} tokens from discovery bot")
     except (FileNotFoundError, json.JSONDecodeError) as e:
         logger.warning(f"Could not load discovered tokens from file: {e}")
-        # Initialize empty list if file not found
-        discovered_tokens = []
+        # Initialize empty dictionary if file not found
+        discovered_tokens = {}
 
 # Load tokens initially
 load_discovered_tokens_from_file()
@@ -149,10 +153,13 @@ def index():
             "is_safe": True,
             "safety_summary": "✅ LOW RISK: This token passes security verification"
         }
-        discovered_tokens.append(sample_token)
+        discovered_tokens[token_address] = sample_token
     
-    # Use discovered tokens list for template
-    tokens_list = discovered_tokens if isinstance(discovered_tokens, list) else []
+    # Convert discovered tokens to list for template
+    if isinstance(discovered_tokens, dict):
+        tokens_list = list(discovered_tokens.values())
+    else:
+        tokens_list = discovered_tokens
     
     return render_template(
         'simple_index.html',
@@ -178,7 +185,7 @@ def api_status():
 @app.route('/api/tokens')
 def api_tokens():
     """Return discovered tokens as JSON"""
-    token_list = discovered_tokens if isinstance(discovered_tokens, list) else []
+    token_list = list(discovered_tokens.values())
     return jsonify({
         "discovered_tokens": token_list,
         "trending_tokens": trending_tokens
@@ -539,7 +546,7 @@ async def discover_tokens():
                                     continue
                             
                             # Store the token (regardless of social/signal outcome for tracking)
-                            discovered_tokens.append(token_data)
+                            discovered_tokens[token_address] = token_data
                             system_status["tokens_discovered"] += 1
                             logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
                         else:
@@ -957,7 +964,7 @@ def token_scanner():
 def scan_token():
     """Scan a specific token through the complete verification pipeline"""
     try:
-        data = request.json
+        data = request.json or {}
         token_input = data.get('token', '').strip()
         
         if not token_input:
