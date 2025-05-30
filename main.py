@@ -85,18 +85,13 @@ def load_discovered_tokens_from_file():
     try:
         with open('data/discovered_tokens.json', 'r') as f:
             tokens_list = json.load(f)
-            # Ensure discovered_tokens is a dictionary
-            discovered_tokens = []
-            # Convert list to dictionary indexed by address
-            for token in tokens_list:
-                address = token.get('address')
-                if address:
-                    discovered_tokens[address] = token
+            # Load as list of token data
+            discovered_tokens = tokens_list if isinstance(tokens_list, list) else []
             logger.info(f"Loaded {len(discovered_tokens)} tokens from discovery bot")
     except (FileNotFoundError, json.JSONDecodeError) as e:
         logger.warning(f"Could not load discovered tokens from file: {e}")
-        # Initialize empty dictionary if file not found
-        discovered_tokens = {}
+        # Initialize empty list if file not found
+        discovered_tokens = []
 
 # Load tokens initially
 load_discovered_tokens_from_file()
@@ -142,7 +137,7 @@ def index():
     if not discovered_tokens:
         # Add a sample token for testing display
         token_address = f"SAMPLE_TOKEN_ADDRESS"
-        discovered_tokens[token_address] = {
+        sample_token = {
             "address": token_address,
             "name": "Sample Token",
             "symbol": "SAMP",
@@ -154,12 +149,10 @@ def index():
             "is_safe": True,
             "safety_summary": "✅ LOW RISK: This token passes security verification"
         }
+        discovered_tokens.append(sample_token)
     
-    # Convert discovered tokens to list for template
-    if isinstance(discovered_tokens, dict):
-        tokens_list = list(discovered_tokens.values())
-    else:
-        tokens_list = discovered_tokens if isinstance(discovered_tokens, list) else []
+    # Use discovered tokens list for template
+    tokens_list = discovered_tokens if isinstance(discovered_tokens, list) else []
     
     return render_template(
         'simple_index.html',
@@ -185,7 +178,7 @@ def api_status():
 @app.route('/api/tokens')
 def api_tokens():
     """Return discovered tokens as JSON"""
-    token_list = list(discovered_tokens.values())
+    token_list = discovered_tokens if isinstance(discovered_tokens, list) else []
     return jsonify({
         "discovered_tokens": token_list,
         "trending_tokens": trending_tokens
@@ -891,12 +884,15 @@ async def verify_token_safety(token_address: str):
                 require_verification=config["require_verified"]
             )
             
-            # Update token data
-            discovered_tokens[token_address]["security"] = security_details
-            discovered_tokens[token_address]["is_safe"] = is_safe
-            discovered_tokens[token_address]["safety_summary"] = security_verifier.get_safety_summary(
-                token_address, security_details
-            )
+            # Find and update token data in list
+            for token in discovered_tokens:
+                if token.get("address") == token_address:
+                    token["security"] = security_details
+                    token["is_safe"] = is_safe
+                    token["safety_summary"] = security_verifier.get_safety_summary(
+                        token_address, security_details
+                    )
+                    break
             
             # Process safety implications
             if not is_safe:
