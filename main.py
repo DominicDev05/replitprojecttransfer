@@ -465,14 +465,20 @@ async def discover_tokens():
                                 def verify_token_social_sync_wrapper(token_data_arg):
                                     """Wrapper to run async method in separate thread with new event loop"""
                                     print("🔧 ThreadPoolExecutor wrapper starting...")
-                                    loop = asyncio.new_event_loop()
-                                    asyncio.set_event_loop(loop)
                                     try:
+                                        loop = asyncio.new_event_loop()
+                                        asyncio.set_event_loop(loop)
                                         result = loop.run_until_complete(social_verifier.verify_token_social(token_data_arg))
                                         print("🔧 ThreadPoolExecutor wrapper completed successfully")
                                         return result
+                                    except Exception as e:
+                                        print(f"🔧 ThreadPoolExecutor wrapper error: {e}")
+                                        return False, {"error": str(e), "social_score": 0}
                                     finally:
-                                        loop.close()
+                                        try:
+                                            loop.close()
+                                        except:
+                                            pass
                                 
                                 print("🔧 Using ThreadPoolExecutor for WSGI compatibility")
                                 with concurrent.futures.ThreadPoolExecutor() as executor:
@@ -589,7 +595,8 @@ async def discover_tokens():
             import traceback
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
             logger.error(f"Full traceback: {traceback.format_exc()}")
-            await asyncio.sleep(10)  # Shorter wait, continue processing
+            # Use time.sleep instead of asyncio.sleep in synchronous context
+            time.sleep(10)  # Shorter wait, continue processing
 
 async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     """
