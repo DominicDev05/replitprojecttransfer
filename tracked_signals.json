@@ -1,0 +1,23 @@
+[
+  {
+    "token": "TTT",
+    "name": "Tracking Test Token",
+    "address": "TTT789abc012def345ghi678jkl901mno234pqr567stu890vwx123",
+    "entry_price": 0,
+    "entry_market_cap": 156000,
+    "target_min_x": 2.2,
+    "target_max_x": 3.9,
+    "timestamp": 1748639265.185605,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639265.185608,
+    "last_price": 0,
+    "last_market_cap": 156000,
+    "peak_roi": 1.0
+  }
+]

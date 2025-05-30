@@ -529,6 +529,15 @@ async def discover_tokens():
                                         # Send using the working format
                                         success = send_telegram_message(message)
                                         
+                                        # Add token to 72h tracking system
+                                        if success:
+                                            try:
+                                                from token_tracker_72h import track_new_signal
+                                                track_new_signal(token_data)
+                                                logger.info(f"📊 Added {token_data.get('name', 'Unknown')} to 72h tracking")
+                                            except Exception as e:
+                                                logger.warning(f"Failed to add token to tracking: {e}")
+                                        
                                         signal_type = analysis.get("signal_type", "BUY")
                                         
                                         # Collect data for ML training

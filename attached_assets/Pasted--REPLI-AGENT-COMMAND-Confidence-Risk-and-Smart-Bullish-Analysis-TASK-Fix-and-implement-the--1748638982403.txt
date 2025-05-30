@@ -1,0 +1,98 @@
+🧠 REPLI AGENT COMMAND — Confidence, Risk, and Smart Bullish Analysis
+✅ TASK:
+Fix and implement the logic to dynamically calculate:
+
+Bot Confidence %
+
+Risk Level visualization (white/red dots)
+
+Bullish Analysis points (unique per token, no duplicates)
+
+🔢 1. BOT CONFIDENCE CALCULATION
+Confidence = How strong the token looks across safety + hype factors.
+
+python
+Kopieren
+Bearbeiten
+def calculate_confidence(token):
+    score = 0
+
+    # Additive scoring
+    if token['risk_score'] <= 2.0:
+        score += 0.3
+    if token['social_score'] >= 60:
+        score += 0.2
+    if token['volume_5m'] >= 50000:
+        score += 0.2
+    if token['dev_holding'] <= 10:
+        score += 0.1
+    if token['liquidity_locked'] >= 50:
+        score += 0.1
+    if token['price_change_10m'] > 10:
+        score += 0.1
+
+    # Convert to % and clamp
+    return int(min(score * 100, 100))
+⚠️ 2. RISK LEVEL LOGIC
+Show 5 dots based on risk_score from 0 to 10.
+
+python
+Kopieren
+Bearbeiten
+def format_risk_dots(risk_score):
+    filled = round(risk_score / 2)
+    empty = 5 - filled
+    return "🔴" * filled + "⚪" * empty
+🤖 3. SMART, NON-REPEATING BULLISH ANALYSIS
+python
+Kopieren
+Bearbeiten
+def generate_bullish_analysis(token):
+    points = []
+
+    if token['volume_5m'] > 50000:
+        points.append(f"Notable buying pressure: ${token['volume_5m']:,.0f} volume")
+
+    if token['price_change_15m'] >= 20:
+        points.append("Sharp upward momentum in last 15 minutes")
+
+    if token['dev_holding'] <= 10:
+        points.append("Healthy tokenomics: low dev allocation")
+
+    if token['liquidity_locked'] >= 70:
+        points.append("Strong liquidity lock (>70%)")
+
+    if token['social_score'] >= 65:
+        points.append("Social activity trending up")
+
+    if token['market_cap'] <= 150_000:
+        points.append("Undervalued entry point (low MC)")
+
+    # Remove duplicates & return max 4
+    return list(dict.fromkeys(points))[:4]
+🧾 EXAMPLE INTEGRATED MESSAGE SNIPPET
+python
+Kopieren
+Bearbeiten
+confidence = calculate_confidence(token)
+risk_dots = format_risk_dots(token['risk_score'])
+bullish_points = generate_bullish_analysis(token)
+
+message = f"""
+⚠️ <b>Risk Level:</b> {risk_dots}
+
+🎲 <b>Probability Analysis:</b>
+• Bot Confidence: {confidence}%
+
+🤖 <b>Bullish Analysis:</b>
+• {bullish_points[0]}
+• {bullish_points[1]}
+• {bullish_points[2]}
+• {bullish_points[3]}
+"""
+✅ FINAL RESULTS:
+Confidence is dynamic and accurate (0–100%)
+
+Risk is visualized in 🟤🔴/⚪️ dots
+
+Bullish Analysis is unique, token-specific, clean, and avoids repeats

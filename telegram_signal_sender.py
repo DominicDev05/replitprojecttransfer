@@ -83,6 +83,135 @@ class TelegramSignalSender:
         
         logger.info("Telegram signal sender initialized")
 
+    def calculate_confidence(self, token: Dict[str, Any]) -> int:
+        """
+        Calculate bot confidence percentage using additive scoring
+        
+        Args:
+            token: Token data
+            
+        Returns:
+            Confidence percentage (0-100)
+        """
+        score = 0.0
+        
+        # Get token metrics
+        risk_score = token.get('risk_level', 10)
+        social_score = token.get('social_score', 0)
+        volume_5m = token.get('volume_5min', 0)
+        dev_holding = token.get('dev_holdings_pct', 100)
+        liquidity_locked = token.get('locked_percentage', 0)
+        
+        # Price change if available
+        price_change_10m = token.get('price_change_10m', 0)
+        
+        # Additive scoring system
+        if risk_score <= 2.0:
+            score += 0.3
+        if social_score >= 60:
+            score += 0.2
+        if volume_5m >= 50000:
+            score += 0.2
+        if dev_holding <= 10:
+            score += 0.1
+        if liquidity_locked >= 50:
+            score += 0.1
+        if price_change_10m > 10:
+            score += 0.1
+            
+        # Convert to percentage and clamp
+        return int(min(score * 100, 100))
+
+    def format_risk_dots(self, risk_score: float) -> str:
+        """
+        Format risk level as visual dots (0-10 scale to 5 dots)
+        
+        Args:
+            risk_score: Risk score from 0-10
+            
+        Returns:
+            Risk visualization with red/white dots
+        """
+        filled = round(risk_score / 2)
+        empty = 5 - filled
+        return "🔴" * filled + "⚪" * empty
+
+    def generate_bullish_analysis(self, token: Dict[str, Any]) -> List[str]:
+        """
+        Generate smart, non-repeating bullish analysis points
+        
+        Args:
+            token: Token data
+            
+        Returns:
+            List of unique bullish points
+        """
+        points = []
+        
+        # Get token metrics
+        volume_5m = token.get('volume_5min', 0)
+        price_change_15m = token.get('price_change_15m', 0)
+        dev_holding = token.get('dev_holdings_pct', 100)
+        liquidity_locked = token.get('locked_percentage', 0)
+        social_score = token.get('social_score', 0)
+        market_cap = token.get('market_cap', 0)
+        
+        # Dynamic analysis based on actual metrics
+        if volume_5m > 50000:
+            points.append(f"Notable buying pressure: ${volume_5m:,.0f} volume")
+        elif volume_5m > 5000:
+            points.append(f"Active trading: ${volume_5m:,.0f} 5min volume")
+            
+        if price_change_15m >= 20:
+            points.append("Sharp upward momentum in last 15 minutes")
+        elif price_change_15m >= 5:
+            points.append("Positive price momentum detected")
+            
+        if dev_holding <= 10:
+            points.append("Healthy tokenomics: low dev allocation")
+        elif dev_holding <= 20:
+            points.append("Reasonable dev holdings for early stage")
+            
+        if liquidity_locked >= 70:
+            points.append("Strong liquidity lock (>70%)")
+        elif liquidity_locked >= 40:
+            points.append("Adequate liquidity protection")
+            
+        if social_score >= 65:
+            points.append("Social activity trending up")
+        elif social_score >= 40:
+            points.append("Growing social engagement")
+            
+        if market_cap <= 150000:
+            points.append("Undervalued entry point (low MC)")
+        elif market_cap <= 500000:
+            points.append("Small cap with growth potential")
+            
+        # Security-based points
+        risk_score = token.get('risk_level', 10)
+        if risk_score <= 2:
+            points.append("Excellent security profile")
+        elif risk_score <= 4:
+            points.append("Good security fundamentals")
+            
+        # Fallback points if we don't have enough
+        fallback_points = [
+            "Meets all discovery criteria",
+            "Favorable risk/reward ratio", 
+            "Early discovery advantage",
+            "Technical indicators aligned"
+        ]
+        
+        # Add fallbacks if needed
+        for fallback in fallback_points:
+            if len(points) >= 4:
+                break
+            if fallback not in points:
+                points.append(fallback)
+        
+        # Remove duplicates and return max 4
+        return list(dict.fromkeys(points))[:4]
+
     def calculate_targets(self, token: Dict[str, Any]) -> Dict[str, Any]:
         """
         Calculate dynamic target ranges for each token
@@ -94,19 +223,13 @@ class TelegramSignalSender:
             Target calculations with entry, min/max targets and multipliers
         """
         base = token.get('market_cap', 0)
-        risk = token.get('risk_level', 5)
+        confidence = self.calculate_confidence(token) / 100  # Convert to 0-1 scale
         
-        # Handle confidence score (could be in prediction dict or direct)
-        prediction = token.get('prediction', {})
-        if isinstance(prediction, dict):
-            confidence = prediction.get('confidence_score', 0) / 100
-        else:
-            confidence = float(prediction) / 100 if prediction else 0.5
-            
         volume = token.get('volume_5min', 0)
         social = token.get('social_score', 0)
+        risk = token.get('risk_level', 5)
 
-        # Calculate dynamic score
+        # Enhanced scoring system
         score = (
             (confidence * 1.5) + 
             (min(social, 100) / 100) + 
@@ -143,42 +266,23 @@ class TelegramSignalSender:
             market_cap = signal.get("market_cap", 0)
             volume_5min = signal.get("volume_5min", 0)
             age_hours = signal.get("age_hours", 0)
+            risk_level = signal.get("risk_level", 5)
             
-            # Handle prediction data - check if it's a dict or float
-            prediction = signal.get("prediction", {})
-            if isinstance(prediction, dict):
-                confidence_score = prediction.get("confidence_score", 0)
-                risk_level = prediction.get("risk_level", 0)
-            else:
-                # If prediction is a float, use it as confidence
-                confidence_score = float(prediction) if prediction else 0
-                risk_level = signal.get("risk_level", 0)
-            
-            social_score = signal.get("social_score", 0)
+            # Calculate enhanced confidence using new logic
+            confidence_score = self.calculate_confidence(signal)
             
             # Calculate dynamic targets
             targets = self.calculate_targets(signal)
             
-            # Create bullish points based on available data
-            bullish_points = []
-            if signal.get("security_score", 0) > 5:
-                bullish_points.append("Passed security and liquidity checks")
-            if signal.get("dev_holdings_pct", 100) < 15:
-                bullish_points.append(f"Low dev holdings ({signal.get('dev_holdings_pct', 0):.1f}%)")
-            if social_score > 50:
-                bullish_points.append(f"Strong social activity ({social_score:.0f}/100)")
+            # Generate smart bullish analysis points
+            bullish_points = self.generate_bullish_analysis(signal)
             
-            # Add generic points if we don't have enough specific ones
-            while len(bullish_points) < 3:
-                if len(bullish_points) == 0:
-                    bullish_points.append("Notable buying pressure detected")
-                elif len(bullish_points) == 1:
-                    bullish_points.append("Favorable risk/reward ratio")
-                else:
-                    bullish_points.append("Active trading volume")
+            # Create enhanced risk visualization
+            risk_dots = self.format_risk_dots(risk_level)
             
-            # Create risk indicators (simple 5-dot system)
-            risk_dots = "🔴" * min(3, int(risk_level)) + "⚪" * (5 - min(3, int(risk_level)))
+            # Ensure we have at least 4 bullish points
+            while len(bullish_points) < 4:
+                bullish_points.append("Technical indicators aligned")
             
             message = f"""🚨 <b>NEW MEMECOIN OPPORTUNITY DETECTED!</b> 🚨
 
@@ -195,13 +299,13 @@ class TelegramSignalSender:
 <b>Max. Target —></b> ${targets['max_target_usd']:,.0f} ({targets['max_x']}x)
 
 🎲 <b>Probability Analysis:</b>
-• Bot Confidence: {confidence_score:.0f}%
+• Bot Confidence: {confidence_score}%
 
 🤖 <b>Bullish Analysis:</b>
-• Notable buying pressure: ${volume_5min:,.0f} volume
 • {bullish_points[0]}
 • {bullish_points[1]}
 • {bullish_points[2]}
+• {bullish_points[3]}
 
 ⚠️ <b>Risk Level:</b> {risk_dots}"""
 

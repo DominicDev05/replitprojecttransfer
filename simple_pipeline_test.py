@@ -17,23 +17,26 @@ logger = logging.getLogger("pipeline_test")
 def create_realistic_token_data():
     """Create realistic token data that matches the pipeline structure"""
     return {
-        "name": "Dynamic Target Test",
-        "symbol": "DTT",
-        "address": "DTT123def456GHI789jkl012MNO345pqr678STU901vwx234YZ567",
-        "market_cap": 125000,
-        "volume_5min": 8500,
+        "name": "Enhanced Confidence Test",
+        "symbol": "ECT",
+        "address": "ECT456def789GHI012jkl345MNO678pqr901STU234vwx567YZ890",
+        "market_cap": 89000,
+        "volume_5min": 75000,  # High volume for confidence boost
         "liquidity": 45000,
-        "age_hours": 2.8,
+        "age_hours": 1.5,
         "signal_type": "BUY",
-        "decision_score": 78.2,
-        "social_score": 85,
-        "security_score": 7.2,
-        "dev_holdings_pct": 12.3,
-        "risk_level": 1.8,
+        "decision_score": 85.0,
+        "social_score": 72,  # Above 60 threshold
+        "security_score": 8.5,
+        "dev_holdings_pct": 8.2,  # Low dev holdings
+        "risk_level": 1.5,  # Very low risk
+        "locked_percentage": 85.0,  # High liquidity lock
+        "price_change_10m": 15.2,  # Recent price pump
+        "price_change_15m": 25.8,  # Strong momentum
         "prediction": {
-            "confidence_score": 78.2,
-            "risk_level": 1.8,
-            "target_multiplier": 5.1
+            "confidence_score": 85.0,
+            "risk_level": 1.5,
+            "target_multiplier": 6.2
         },
         "timestamp": datetime.now().timestamp()
     }
