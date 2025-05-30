@@ -67,7 +67,7 @@ liquidity_verifier = LiquidityLockVerifier()
 # Trending keywords removed as requested
 
 # In-memory storage for token data and settings
-discovered_tokens = {}  # Dictionary of token_address -> token_data
+discovered_tokens = []  # List of processed token data
 trending_tokens = []
 system_status = {
     "last_discovery_run": 0,
@@ -86,7 +86,7 @@ def load_discovered_tokens_from_file():
         with open('data/discovered_tokens.json', 'r') as f:
             tokens_list = json.load(f)
             # Ensure discovered_tokens is a dictionary
-            discovered_tokens = {}
+            discovered_tokens = []
             # Convert list to dictionary indexed by address
             for token in tokens_list:
                 address = token.get('address')
@@ -263,23 +263,41 @@ async def discover_tokens():
             system_status["last_discovery_run"] = time.time()
             
             # Clean up old tokens from memory (remove tokens older than 24 hours)
+            # Limit memory size to prevent crashes
             current_time = time.time()
+            
+            # If memory is getting too large (>1000 entries), clean it more aggressively
+            if len(discovered_token_memory) > 1000:
+                logger.warning(f"⚠️ Token memory has {len(discovered_token_memory)} entries, cleaning aggressively")
+                # Keep only tokens from last 12 hours instead of 24
+                cutoff_time = current_time - 43200  # 12 hours
+            else:
+                cutoff_time = current_time - 86400  # 24 hours
+            
             tokens_to_remove = []
             for token_name, timestamp in discovered_token_memory.items():
-                if current_time - timestamp > 86400:  # 24 hours = 86400 seconds
+                if timestamp < cutoff_time:
                     tokens_to_remove.append(token_name)
             
-            # Limit memory cleanup to prevent performance issues
-            if len(tokens_to_remove) > 100:
-                tokens_to_remove = tokens_to_remove[:100]
-                logger.warning(f"⚠️ Limited memory cleanup to 100 tokens to prevent performance impact")
-            
-            for token_name in tokens_to_remove:
+            # Process cleanup in batches to prevent performance issues
+            batch_size = 50
+            for i in range(0, len(tokens_to_remove), batch_size):
+                batch = tokens_to_remove[i:i+batch_size]
+                for token_name in batch:
+                    try:
+                        del discovered_token_memory[token_name]
+                    except KeyError:
+                        pass
+                
+                # Save memory after each batch
                 try:
-                    del discovered_token_memory[token_name]
-                    logger.info(f"🗑️ Removed {token_name} from 24-hour memory")
-                except KeyError:
-                    pass  # Token already removed, ignore
+                    with open(memory_file, 'w') as f:
+                        json.dump(discovered_token_memory, f)
+                except Exception as e:
+                    logger.error(f"Error saving token memory: {e}")
+            
+            if tokens_to_remove:
+                logger.info(f"🗑️ Cleaned {len(tokens_to_remove)} old tokens from memory")
             
             # Get pre-filtered tokens from Solana Tracker
             filtered_tokens = solana_tracker_discovery.discover_tokens()
