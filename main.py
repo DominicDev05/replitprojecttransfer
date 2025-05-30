@@ -39,6 +39,43 @@ logger = logging.getLogger("main")
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key")
 
+# Initialize the 72-hour tracking system
+tracking_system = None
+tracking_thread = None
+
+def initialize_tracking_system():
+    """Initialize and start the 72-hour tracking system"""
+    global tracking_system, tracking_thread
+    
+    if tracking_thread and tracking_thread.is_alive():
+        return  # Already running
+    
+    try:
+        from token_tracker_72h import TokenTracker72H
+        
+        def run_tracking():
+            """Run tracking in separate thread with its own event loop"""
+            import asyncio
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                tracking_system = TokenTracker72H()
+                loop.run_until_complete(tracking_system.run_continuous_tracking(300))
+            except Exception as e:
+                logger.error(f"Tracking system error: {e}")
+            finally:
+                loop.close()
+        
+        tracking_thread = threading.Thread(target=run_tracking, daemon=True, name="TokenTracker")
+        tracking_thread.start()
+        logger.info("📊 Started 72-hour token tracking system")
+        
+    except Exception as e:
+        logger.error(f"Failed to initialize tracking system: {e}")
+
+# Start tracking system when module loads
+initialize_tracking_system()
+
 # Add custom Jinja filters
 @app.template_filter('timestamp_format')
 def timestamp_format(timestamp):

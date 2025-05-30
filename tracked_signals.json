@@ -19,5 +19,173 @@
     "last_price": 0,
     "last_market_cap": 156000,
     "peak_roi": 1.0
+  },
+  {
+    "token": "CHIPOTLE",
+    "name": "Chipotle on Solana",
+    "address": "8vLJJ7hwUpaxQLGus2UJdPtS9Qza4Hrdn9L5179JEMi",
+    "entry_price": 0,
+    "entry_market_cap": 36132.50410989854,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639301.607553,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.151549,
+    "last_price": 5.439e-05,
+    "last_market_cap": 36444.0,
+    "peak_roi": 1.0086209328075915
+  },
+  {
+    "token": "SANRIO",
+    "name": "Sanrio",
+    "address": "8EcpvTiheuZjsHpeuJPi9B7iQDY83we61RLAwhwLagyY",
+    "entry_price": 0,
+    "entry_market_cap": 177630.35628684316,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639309.290812,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.205051,
+    "last_price": 0.0001787,
+    "last_market_cap": 176977.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "RF",
+    "name": "Ray Frog",
+    "address": "DRY1erHraxt9WM9esdY44DSFjPeZe4U95JEvHhfZhkLh",
+    "entry_price": 0,
+    "entry_market_cap": 47970.41434893442,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639333.399472,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.260997,
+    "last_price": 2.794e-05,
+    "last_market_cap": 48583.0,
+    "peak_roi": 1.0127700721242403
+  },
+  {
+    "token": "ish",
+    "name": "bull",
+    "address": "FzytSxQv6nBgH3dByVJtgMVg6rANTZaZPzU6dcRbpump",
+    "entry_price": 0,
+    "entry_market_cap": 104811.13120796486,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639367.929196,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.303764,
+    "last_price": 9.772e-05,
+    "last_market_cap": 97723.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "glock",
+    "name": "american toy",
+    "address": "ENxbJ4cK3gtBLNMEBNuo2M5i3mZxcA9Fq1V7ydQFpump",
+    "entry_price": 0,
+    "entry_market_cap": 64532.22523654907,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639408.470632,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.353231,
+    "last_price": 3.982e-05,
+    "last_market_cap": 39824.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "SUIT",
+    "name": "dog wif suit",
+    "address": "38zoefwuUBbYCeLoWgD3SzGtLN1mffTDtc71KTncpump",
+    "entry_price": 0,
+    "entry_market_cap": 98271.80429204991,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639422.48776,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.406157,
+    "last_price": 0.0001178,
+    "last_market_cap": 117853.0,
+    "peak_roi": 1.1992554817631875
+  },
+  {
+    "token": "pochacco",
+    "name": "pochacco",
+    "address": "8LiGeycqmcLpbuA6FMwarcdmn6bE5oxZoAUQyMZRpump",
+    "entry_price": 0,
+    "entry_market_cap": 58397.27201449767,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639430.903648,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639461.533771,
+    "last_price": 1.165e-05,
+    "last_market_cap": 11658.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "Tusk",
+    "name": "Lil Tusk",
+    "address": "zpgAaLWDneyagptscCuYE2xAqqe8eGQ59aoHMnZpump",
+    "entry_price": 0,
+    "entry_market_cap": 92637.32219867801,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748639470.639191,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639470.639257,
+    "last_price": 0,
+    "last_market_cap": 92637.32219867801,
+    "peak_roi": 1.0
   }
 ]
