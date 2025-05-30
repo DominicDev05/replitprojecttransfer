@@ -95,17 +95,36 @@ class TelegramSignalSender:
         """
         score = 0.0
         
-        # Get token metrics with proper fallbacks
-        risk_score = token.get('risk_level', token.get('risk_score', 10))
-        social_score = token.get('social_score', 0)
-        volume_5m = token.get('volume_5min', 0)
-        dev_holding = token.get('dev_holdings_pct', token.get('dev_holdings', 100))
-        liquidity_locked = token.get('locked_percentage', token.get('liquidity_locked', 0))
-        decision_score = token.get('decision_score', 0)
+        # Get token metrics with proper field mapping for signal data
+        # Extract from nested structures if needed
+        security_data = token.get('security', {})
+        social_data = token.get('social', {})
+        liquidity_data = token.get('liquidity_lock', {})
         
-        # Base confidence from decision score
-        if decision_score > 0:
-            score += min(decision_score / 100, 0.4)  # Up to 40% from decision score
+        risk_score = security_data.get('risk_level', token.get('risk_level', 10))
+        social_score = social_data.get('social_score', token.get('social_score', 0))
+        volume_5m = token.get('volume_5min', 0)
+        dev_holding = security_data.get('dev_holdings_pct', liquidity_data.get('dev_holdings', 100))
+        liquidity_locked = liquidity_data.get('locked_percentage', liquidity_data.get('liquidity_locked', 0))
+        
+        # Use a base score derived from token quality metrics
+        market_cap = token.get('market_cap', 0)
+        liquidity = token.get('liquidity', 0)
+        age_hours = token.get('age_hours', 0)
+        
+        # Calculate base confidence from available data
+        base_score = 0.0
+        
+        # Market stability indicators
+        if market_cap > 10000 and market_cap < 1000000:  # Sweet spot range
+            base_score += 0.2
+        if liquidity > 5000:
+            base_score += 0.1
+        if age_hours > 1 and age_hours < 48:  # Not too new, not too old
+            base_score += 0.1
+        
+        # Start with base score from market quality
+        score = base_score
         
         # Additive scoring system
         if risk_score <= 2.0:
@@ -134,9 +153,15 @@ class TelegramSignalSender:
             score += 0.1
         elif liquidity_locked >= 20:
             score += 0.05
-            
-        # Convert to percentage and clamp
-        confidence = int(min(max(score * 100, 25), 100))  # Minimum 25%, maximum 100%
+        
+        # Additional confidence from volume-to-liquidity ratio
+        if liquidity > 0 and volume_5m > 0:
+            ratio = volume_5m / liquidity
+            if ratio > 0.1:  # Good volume relative to liquidity
+                score += 0.1
+        
+        # Convert to percentage and ensure reasonable range
+        confidence = int(min(max(score * 100, 40), 95))  # Minimum 40%, maximum 95%
         return confidence
 
     def format_risk_dots(self, risk_score: float) -> str:
@@ -294,10 +319,6 @@ class TelegramSignalSender:
             risk_level = signal.get("risk_level", 5)
             
             # Calculate enhanced confidence using new logic
-            # Debug: Print signal data to understand field names
-            print(f"🔧 DEBUG Signal data keys: {list(signal.keys())}")
-            print(f"🔧 DEBUG Signal sample data: {dict(list(signal.items())[:10])}")
-            
             confidence_score = self.calculate_confidence(signal)
             
             # Calculate dynamic targets
