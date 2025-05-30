@@ -121,13 +121,20 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         
         try:
             predictor = MLTargetPredictor()
-            min_multiplier, max_multiplier, ml_confidence = predictor.predict_targets(token_data)
+            prediction_result = predictor.predict_targets(token_data)
             
-            # Update confidence with ML prediction confidence if available
-            if ml_confidence > confidence:
-                confidence = ml_confidence
+            # Handle different return types from ML predictor
+            if isinstance(prediction_result, tuple) and len(prediction_result) == 3:
+                min_multiplier, max_multiplier, ml_confidence = prediction_result
                 
-            logger.info(f"🤖 ML Target Prediction: {min_multiplier:.1f}x - {max_multiplier:.1f}x (Confidence: {ml_confidence:.1f}%)")
+                # Ensure all values are numbers, not dictionaries
+                if isinstance(ml_confidence, (int, float)) and ml_confidence > confidence:
+                    confidence = ml_confidence
+                    
+                logger.info(f"🤖 ML Target Prediction: {min_multiplier:.1f}x - {max_multiplier:.1f}x (Confidence: {ml_confidence:.1f}%)")
+            else:
+                raise ValueError("Invalid ML prediction format")
+                
         except Exception as e:
             logger.warning(f"ML prediction failed, using fallback: {e}")
             # Fallback to enhanced logic
