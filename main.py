@@ -558,7 +558,10 @@ async def discover_tokens():
                                     continue
                             
                             # Store the token (regardless of social/signal outcome for tracking)
-                            discovered_tokens[token_address] = token_data
+                            if isinstance(discovered_tokens, dict):
+                                discovered_tokens[token_address] = token_data
+                            else:
+                                discovered_tokens.append(token_data)
                             system_status["tokens_discovered"] += 1
                             logger.info(f"✅ Processed token: {token_data.get('name', 'Unknown')} ({token_address})")
                         else:
