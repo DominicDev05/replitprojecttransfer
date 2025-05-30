@@ -439,5 +439,47 @@
     "last_price": 2.304e-05,
     "last_market_cap": 23050.0,
     "peak_roi": 1.0
+  },
+  {
+    "token": "LAZARUS",
+    "name": "Lazarus Group",
+    "address": "HLA5cw3ZH14iCRUdiXyHSrF28UZzXGaM1bnvB6UGNuS9",
+    "entry_price": 0,
+    "entry_market_cap": 892216.2667345563,
+    "target_min_x": 4.1,
+    "target_max_x": 5.3,
+    "timestamp": 1748639848.84815,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639848.848154,
+    "last_price": 0,
+    "last_market_cap": 892216.2667345563,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "KITTY",
+    "name": "Hello Kitty",
+    "address": "6rj5qYJmyryg1HnAEtcyCZKxErZsTqmGNbf5wZuBPump",
+    "entry_price": 0,
+    "entry_market_cap": 134529.75752782344,
+    "target_min_x": 2.9,
+    "target_max_x": 4.2,
+    "timestamp": 1748639864.543169,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748639864.543174,
+    "last_price": 0,
+    "last_market_cap": 134529.75752782344,
+    "peak_roi": 1.0
   }
 ]
