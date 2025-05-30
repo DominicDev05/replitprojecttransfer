@@ -266,11 +266,11 @@ async def discover_tokens():
             # Limit memory size to prevent crashes
             current_time = time.time()
             
-            # If memory is getting too large (>1000 entries), clean it more aggressively
-            if len(discovered_token_memory) > 1000:
+            # If memory is getting too large (>500 entries), clean it more aggressively
+            if len(discovered_token_memory) > 500:
                 logger.warning(f"⚠️ Token memory has {len(discovered_token_memory)} entries, cleaning aggressively")
-                # Keep only tokens from last 12 hours instead of 24
-                cutoff_time = current_time - 43200  # 12 hours
+                # Keep only tokens from last 6 hours instead of 24
+                cutoff_time = current_time - 21600  # 6 hours
             else:
                 cutoff_time = current_time - 86400  # 24 hours
             
@@ -465,6 +465,7 @@ async def discover_tokens():
                                 def verify_token_social_sync_wrapper(token_data_arg):
                                     """Wrapper to run async method in separate thread with new event loop"""
                                     print("🔧 ThreadPoolExecutor wrapper starting...")
+                                    loop = None
                                     try:
                                         loop = asyncio.new_event_loop()
                                         asyncio.set_event_loop(loop)
@@ -475,15 +476,20 @@ async def discover_tokens():
                                         print(f"🔧 ThreadPoolExecutor wrapper error: {e}")
                                         return False, {"error": str(e), "social_score": 0}
                                     finally:
-                                        try:
-                                            loop.close()
-                                        except:
-                                            pass
+                                        if loop:
+                                            try:
+                                                loop.close()
+                                            except:
+                                                pass
                                 
                                 print("🔧 Using ThreadPoolExecutor for WSGI compatibility")
-                                with concurrent.futures.ThreadPoolExecutor() as executor:
+                                with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
                                     future = executor.submit(verify_token_social_sync_wrapper, token_data)
-                                    is_socially_viable, social_details = future.result(timeout=25)
+                                    try:
+                                        is_socially_viable, social_details = future.result(timeout=20)
+                                    except concurrent.futures.TimeoutError:
+                                        logger.error(f"❌ Social verification timeout for {token_data['name']}")
+                                        is_socially_viable, social_details = False, {"error": "timeout", "social_score": 0}
                                 elapsed = time.time() - start_time
                                 print(f"🔧 Method completed in {elapsed:.2f} seconds")
                                 print(f"🔧 EXPERT TEST: await completed for {token_data['name']}")
@@ -497,8 +503,8 @@ async def discover_tokens():
                                     # Store failed social verification details safely
                                     token_data["social"] = social_details if isinstance(social_details, dict) else {"error": "Social verification failed", "social_score": 0}
                                     logger.info(f"❌ Token {token_data['name']} failed social verification")
-                            except asyncio.TimeoutError:
-                                logger.error(f"❌ Social verification timeout (20s) for {token_data['name']}")
+                            except (asyncio.TimeoutError, concurrent.futures.TimeoutError):
+                                logger.error(f"❌ Social verification timeout (25s) for {token_data['name']}")
                                 token_data["social"] = {"error": "timeout", "social_score": 0}
                                 is_socially_viable = False
                             except Exception as social_error:
