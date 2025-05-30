@@ -964,7 +964,7 @@ def token_scanner():
 def scan_token():
     """Scan a specific token through the complete verification pipeline"""
     try:
-        data = request.json or {}
+        data = request.get_json() or {}
         token_input = data.get('token', '').strip()
         
         if not token_input:
