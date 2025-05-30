@@ -88,9 +88,21 @@ def initialize_performance_reporter():
     except Exception as e:
         logger.error(f"Failed to initialize performance reporter: {e}")
 
+def initialize_bot_commands():
+    """Initialize and start the Telegram bot command handler"""
+    try:
+        from telegram_bot_commands import initialize_bot_commands
+        
+        initialize_bot_commands()
+        logger.info("🤖 Started Telegram bot command handler")
+        
+    except Exception as e:
+        logger.error(f"Failed to initialize bot commands: {e}")
+
 # Start systems when module loads
 initialize_tracking_system()
 initialize_performance_reporter()
+initialize_bot_commands()
 
 # Add custom Jinja filters
 @app.template_filter('timestamp_format')
