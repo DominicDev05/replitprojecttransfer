@@ -36,10 +36,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640894.635039,
-    "last_price": 5.72e-05,
-    "last_market_cap": 38327.0,
-    "peak_roi": 1.060734674890697
+    "last_check": 1748641120.980791,
+    "last_price": 5.742e-05,
+    "last_market_cap": 38473.0,
+    "peak_roi": 1.06477535802619
   },
   {
     "token": "SANRIO",
@@ -57,9 +57,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640894.882091,
-    "last_price": 0.0002009,
-    "last_market_cap": 198929.0,
+    "last_check": 1748641121.02814,
+    "last_price": 0.0001998,
+    "last_market_cap": 197812.0,
     "peak_roi": 1.1397094743934542
   },
   {
@@ -78,7 +78,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.064242,
+    "last_check": 1748641121.072064,
     "last_price": 2.904e-05,
     "last_market_cap": 50498.0,
     "peak_roi": 1.052690511127964
@@ -99,10 +99,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.112441,
-    "last_price": 0.0001249,
-    "last_market_cap": 124932.0,
-    "peak_roi": 1.1919726326787903
+    "last_check": 1748641121.181747,
+    "last_price": 0.0001246,
+    "last_market_cap": 124643.0,
+    "peak_roi": 1.241862371867128
   },
   {
     "token": "glock",
@@ -120,9 +120,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.25704,
-    "last_price": 1.691e-05,
-    "last_market_cap": 16914.0,
+    "last_check": 1748641121.228323,
+    "last_price": 1.293e-05,
+    "last_market_cap": 12930.0,
     "peak_roi": 1.0
   },
   {
@@ -135,16 +135,16 @@
     "target_max_x": 2.8,
     "timestamp": 1748639422.48776,
     "alerts_sent": {
-      "min_target_reached": false,
+      "min_target_reached": true,
       "max_target_reached": false,
       "take_profit_pump": false,
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.350668,
-    "last_price": 0.000137,
-    "last_market_cap": 137061.0,
-    "peak_roi": 1.3947133767145872
+    "last_check": 1748641121.326988,
+    "last_price": 0.0001506,
+    "last_market_cap": 150629.0,
+    "peak_roi": 1.5327794282920857
   },
   {
     "token": "pochacco",
@@ -162,7 +162,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.394143,
+    "last_check": 1748641121.860431,
     "last_price": 1.145e-05,
     "last_market_cap": 11455.0,
     "peak_roi": 1.0
@@ -183,9 +183,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.446623,
-    "last_price": 8.939e-05,
-    "last_market_cap": 89392.0,
+    "last_check": 1748641121.904694,
+    "last_price": 8.936e-05,
+    "last_market_cap": 89367.0,
     "peak_roi": 1.0071858489162102
   },
   {
@@ -204,7 +204,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.590166,
+    "last_check": 1748641121.950941,
     "last_price": 0.004224,
     "last_market_cap": 33325.0,
     "peak_roi": 1.010800594650306
@@ -225,7 +225,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.753142,
+    "last_check": 1748641122.002801,
     "last_price": 0.0001588,
     "last_market_cap": 158825.0,
     "peak_roi": 1.0103471893798388
@@ -246,7 +246,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640895.971711,
+    "last_check": 1748641122.051927,
     "last_price": 0.01081,
     "last_market_cap": 76323.0,
     "peak_roi": 3.3801695510873957
@@ -267,10 +267,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.114209,
-    "last_price": 3.593e-05,
-    "last_market_cap": 35931.0,
-    "peak_roi": 1.0265974445287303
+    "last_check": 1748641122.096417,
+    "last_price": 7.138e-05,
+    "last_market_cap": 71381.0,
+    "peak_roi": 1.0887521497029284
   },
   {
     "token": "fearcoin",
@@ -288,9 +288,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.257789,
-    "last_price": 2.516e-05,
-    "last_market_cap": 25166.0,
+    "last_check": 1748641122.142545,
+    "last_price": 2.458e-05,
+    "last_market_cap": 24583.0,
     "peak_roi": 1.0301237822710743
   },
   {
@@ -309,9 +309,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.358342,
-    "last_price": 3.595e-05,
-    "last_market_cap": 35952.0,
+    "last_check": 1748641122.186576,
+    "last_price": 3.489e-05,
+    "last_market_cap": 34893.0,
     "peak_roi": 1.097205608065654
   },
   {
@@ -330,9 +330,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.510686,
-    "last_price": 3.494e-05,
-    "last_market_cap": 34942.0,
+    "last_check": 1748641122.227289,
+    "last_price": 3.511e-05,
+    "last_market_cap": 35109.0,
     "peak_roi": 1.013176989363386
   },
   {
@@ -351,9 +351,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.610741,
-    "last_price": 4.293e-05,
-    "last_market_cap": 42938.0,
+    "last_check": 1748641122.273832,
+    "last_price": 4.254e-05,
+    "last_market_cap": 42541.0,
     "peak_roi": 1.2079666324769656
   },
   {
@@ -372,7 +372,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.771896,
+    "last_check": 1748641122.312876,
     "last_price": 0.0001962,
     "last_market_cap": 15144.0,
     "peak_roi": 1.0
@@ -393,9 +393,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640896.904061,
-    "last_price": 2.097e-05,
-    "last_market_cap": 20979.0,
+    "last_check": 1748641122.359357,
+    "last_price": 2.035e-05,
+    "last_market_cap": 20351.0,
     "peak_roi": 1.078243291887993
   },
   {
@@ -414,9 +414,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.042967,
-    "last_price": 1.449e-05,
-    "last_market_cap": 14498.0,
+    "last_check": 1748641122.414779,
+    "last_price": 1.678e-05,
+    "last_market_cap": 16785.0,
     "peak_roi": 1.0567907481712295
   },
   {
@@ -435,7 +435,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.215635,
+    "last_check": 1748641122.468163,
     "last_price": 2.304e-05,
     "last_market_cap": 23050.0,
     "peak_roi": 1.0
@@ -456,9 +456,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.311831,
-    "last_price": 0.0009338,
-    "last_market_cap": 933805.0,
+    "last_check": 1748641122.515625,
+    "last_price": 0.0009313,
+    "last_market_cap": 931378.0,
     "peak_roi": 1.0492680249221702
   },
   {
@@ -477,7 +477,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.422955,
+    "last_check": 1748641122.570534,
     "last_price": 0.0001148,
     "last_market_cap": 114856.0,
     "peak_roi": 1.0807125700046762
@@ -498,7 +498,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.619372,
+    "last_check": 1748641122.627324,
     "last_price": 0.0007607,
     "last_market_cap": 760753.0,
     "peak_roi": 1.0036280822334889
@@ -519,7 +519,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.777554,
+    "last_check": 1748641122.674601,
     "last_price": 0.0002742,
     "last_market_cap": 274221.0,
     "peak_roi": 1.0
@@ -540,9 +540,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.819061,
-    "last_price": 0.000201,
-    "last_market_cap": 200755.0,
+    "last_check": 1748641122.785677,
+    "last_price": 0.0002012,
+    "last_market_cap": 201005.0,
     "peak_roi": 1.029579505997289
   },
   {
@@ -561,10 +561,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.865326,
-    "last_price": 5.72e-05,
-    "last_market_cap": 38327.0,
-    "peak_roi": 1.0053251755826953
+    "last_check": 1748641122.829141,
+    "last_price": 5.742e-05,
+    "last_market_cap": 38473.0,
+    "peak_roi": 1.0091547859261887
   },
   {
     "token": "ish",
@@ -582,10 +582,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640897.911956,
-    "last_price": 0.0001249,
-    "last_market_cap": 124932.0,
-    "peak_roi": 1.0508863847433207
+    "last_check": 1748641122.867526,
+    "last_price": 0.0001246,
+    "last_market_cap": 124643.0,
+    "peak_roi": 1.094870991616042
   },
   {
     "token": "RAGE",
@@ -603,10 +603,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640898.093781,
-    "last_price": 6.317e-05,
-    "last_market_cap": 37789.0,
-    "peak_roi": 1.0473426175827312
+    "last_check": 1748641122.908339,
+    "last_price": 6.451e-05,
+    "last_market_cap": 38592.0,
+    "peak_roi": 1.0695981978288063
   },
   {
     "token": "glock",
@@ -624,9 +624,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640898.140259,
-    "last_price": 1.691e-05,
-    "last_market_cap": 16914.0,
+    "last_check": 1748641122.949936,
+    "last_price": 1.293e-05,
+    "last_market_cap": 12930.0,
     "peak_roi": 1.0
   },
   {
@@ -645,7 +645,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640898.184919,
+    "last_check": 1748641122.999908,
     "last_price": 1.145e-05,
     "last_market_cap": 11455.0,
     "peak_roi": 1.0
@@ -666,9 +666,156 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748640904.498758,
+    "last_check": 1748641123.049799,
+    "last_price": 0.004224,
+    "last_market_cap": 33325.0,
+    "peak_roi": 1.0020209706404035
+  },
+  {
+    "token": "TERRIFIC",
+    "name": "Terrific Elon",
+    "address": "6bUVWh79csEZojkcdKXa64eWcp4K2w9Wt9aLUbZTVaxe",
+    "entry_price": 0,
+    "entry_market_cap": 157198.43799188314,
+    "target_min_x": 2.1,
+    "target_max_x": 3.4,
+    "timestamp": 1748640912.208624,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641123.094437,
+    "last_price": 0.0001588,
+    "last_market_cap": 158825.0,
+    "peak_roi": 1.0103471893798388
+  },
+  {
+    "token": "wifubu",
+    "name": "labubu wif hat",
+    "address": "Eaz2dvX2htXX8f1ypJDmZ25zFmZfcawbJeskWgpZpump",
+    "entry_price": 0,
+    "entry_market_cap": 80514.93922710934,
+    "target_min_x": 1.7,
+    "target_max_x": 3.0,
+    "timestamp": 1748640921.256884,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641123.141765,
+    "last_price": 7.125e-05,
+    "last_market_cap": 71257.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "MOONHOUSE",
+    "name": "First House On The Moon",
+    "address": "9HQURAhbVTbrsm2LMJnAY6bqybhdFVxdFq6CtDTXpump",
+    "entry_price": 0,
+    "entry_market_cap": 34918.146464288395,
+    "target_min_x": 1.9,
+    "target_max_x": 3.1,
+    "timestamp": 1748640987.683507,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641123.184715,
+    "last_price": 3.511e-05,
+    "last_market_cap": 35109.0,
+    "peak_roi": 1.0054657407404712
+  },
+  {
+    "token": "trumpmask",
+    "name": "trump mask",
+    "address": "BG4ZkpuggPuJTrMEtrqPqZZPNSDP5D41Y1bpmivapump",
+    "entry_price": 0,
+    "entry_market_cap": 35184.826782252916,
+    "target_min_x": 1.9,
+    "target_max_x": 3.1,
+    "timestamp": 1748641019.922236,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641123.228495,
+    "last_price": 3.489e-05,
+    "last_market_cap": 34893.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "BEANIE",
+    "name": "Beanie Babies",
+    "address": "GpVbmPmH761LdU2DATUWoTzyuDBW3qn1BhiphRjrbUnp",
+    "entry_price": 0,
+    "entry_market_cap": 35765.67208114958,
+    "target_min_x": 2.7,
+    "target_max_x": 4.0,
+    "timestamp": 1748641028.479361,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641123.302438,
+    "last_price": 7.138e-05,
+    "last_market_cap": 71381.0,
+    "peak_roi": 1.9957964116553424
+  },
+  {
+    "token": "Barbie",
+    "name": "Barbie",
+    "address": "331qvf1nqVGsfjaM6k7iS4AzaYk1xFv9eAjRbgkNpump",
+    "entry_price": 0,
+    "entry_market_cap": 18904.239251741325,
+    "target_min_x": 1.8,
+    "target_max_x": 3.0,
+    "timestamp": 1748641139.4749,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641139.474903,
     "last_price": 0,
-    "last_market_cap": 33257.78698893058,
+    "last_market_cap": 18904.239251741325,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "TFC",
+    "name": "TFC",
+    "address": "FoBg5UbaM3cWvP2fPkUuuwzub5jZ1qcoq3DBvDeRV8MN",
+    "entry_price": 0,
+    "entry_market_cap": 997303.9783633664,
+    "target_min_x": 2.6,
+    "target_max_x": 3.9,
+    "timestamp": 1748641147.773192,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748641147.773196,
+    "last_price": 0,
+    "last_market_cap": 997303.9783633664,
     "peak_roi": 1.0
   }
 ]

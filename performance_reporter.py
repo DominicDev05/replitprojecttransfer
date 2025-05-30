@@ -30,7 +30,13 @@ class PerformanceReporter:
         try:
             with open(self.signals_file, 'r') as f:
                 data = json.load(f)
-                return data.get('tracked_tokens', [])
+                # Handle both list and dict formats
+                if isinstance(data, list):
+                    return data
+                elif isinstance(data, dict):
+                    return data.get('tracked_tokens', [])
+                else:
+                    return []
         except (FileNotFoundError, json.JSONDecodeError):
             logger.warning("No tracked signals file found or invalid format")
             return []
@@ -47,7 +53,7 @@ class PerformanceReporter:
     def calculate_token_roi(self, signal: Dict[str, Any]) -> Dict[str, Any]:
         """Calculate ROI and profit metrics for a token"""
         entry_cap = signal.get('entry_market_cap', 0)
-        current_cap = signal.get('current_market_cap', entry_cap)
+        current_cap = signal.get('last_market_cap', signal.get('current_market_cap', entry_cap))
         
         if entry_cap <= 0:
             return {
@@ -63,7 +69,8 @@ class PerformanceReporter:
         # Check if targets were hit
         min_target = signal.get('target_min_x', 2.0)
         max_target = signal.get('target_max_x', 4.0)
-        target_hit = roi >= min_target
+        alerts = signal.get('alerts_sent', {})
+        target_hit = alerts.get('min_target_reached', False) or roi >= min_target
         
         # Determine status
         hours_tracked = (time.time() - signal.get('timestamp', 0)) / 3600
