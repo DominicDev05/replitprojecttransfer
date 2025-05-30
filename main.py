@@ -519,14 +519,15 @@ async def discover_tokens():
                                     decision, score, analysis = decision_maker.evaluate_token(token_data)
                                     
                                     if decision in ["buy", "strong_buy"]:
-                                        # Import enhanced telegram sender
-                                        from enhanced_telegram_sender import EnhancedTelegramSender
+                                        # Import working telegram sender
+                                        from telegram_signal_sender import send_telegram_message, TelegramSignalSender
                                         
-                                        # Create sender instance
-                                        telegram_sender = EnhancedTelegramSender()
+                                        # Create sender instance and format signal
+                                        sender = TelegramSignalSender()
+                                        message = sender.format_signal_message(token_data)
                                         
-                                        # Send using the enhanced format
-                                        success = telegram_sender.send_signal(token_data)
+                                        # Send using the working format
+                                        success = send_telegram_message(message)
                                         
                                         signal_type = analysis.get("signal_type", "BUY")
                                         
