@@ -294,6 +294,10 @@ class TelegramSignalSender:
             risk_level = signal.get("risk_level", 5)
             
             # Calculate enhanced confidence using new logic
+            # Debug: Print signal data to understand field names
+            print(f"🔧 DEBUG Signal data keys: {list(signal.keys())}")
+            print(f"🔧 DEBUG Signal sample data: {dict(list(signal.items())[:10])}")
+            
             confidence_score = self.calculate_confidence(signal)
             
             # Calculate dynamic targets
