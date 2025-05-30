@@ -95,73 +95,62 @@ class TelegramSignalSender:
         """
         score = 0.0
         
-        # Get token metrics with proper field mapping for signal data
-        # Extract from nested structures if needed
+        # Extract verification data with safe defaults (worst case)
         security_data = token.get('security', {})
         social_data = token.get('social', {})
         liquidity_data = token.get('liquidity_lock', {})
         
-        risk_score = security_data.get('risk_level', token.get('risk_level', 10))
-        social_score = social_data.get('social_score', token.get('social_score', 0))
+        # Get actual verification results with safe fallbacks
+        risk_score = security_data.get('risk_score', token.get('risk_level', 10))  # Default worst case
+        social_score = social_data.get('social_score', 0)  # Default worst case
         volume_5m = token.get('volume_5min', 0)
-        dev_holding = security_data.get('dev_holdings_pct', liquidity_data.get('dev_holdings', 100))
-        liquidity_locked = liquidity_data.get('locked_percentage', liquidity_data.get('liquidity_locked', 0))
+        dev_holding = liquidity_data.get('dev_holdings', 100)  # Default worst case
+        liquidity_locked = liquidity_data.get('locked_percentage', 0)  # Default worst case
         
-        # Use a base score derived from token quality metrics
+        # Market data
         market_cap = token.get('market_cap', 0)
         liquidity = token.get('liquidity', 0)
-        age_hours = token.get('age_hours', 0)
         
-        # Calculate base confidence from available data
-        base_score = 0.0
+        # Calculate volume to market cap ratio for confidence
+        vol_mc_ratio = volume_5m / market_cap if market_cap > 0 else 0
         
-        # Market stability indicators
-        if market_cap > 10000 and market_cap < 1000000:  # Sweet spot range
-            base_score += 0.2
-        if liquidity > 5000:
-            base_score += 0.1
-        if age_hours > 1 and age_hours < 48:  # Not too new, not too old
-            base_score += 0.1
-        
-        # Start with base score from market quality
-        score = base_score
-        
-        # Additive scoring system
-        if risk_score <= 2.0:
-            score += 0.3
-        elif risk_score <= 4.0:
-            score += 0.2
-        elif risk_score <= 5.5:
-            score += 0.1
-            
-        if social_score >= 60:
-            score += 0.2
-        elif social_score >= 40:
-            score += 0.1
-            
-        if volume_5m >= 50000:
+        # Base score from volume and market cap thresholds
+        if volume_5m >= 30000:
             score += 0.2
         elif volume_5m >= 5000:
             score += 0.1
             
-        if dev_holding <= 10:
+        if vol_mc_ratio >= 0.25:
+            score += 0.2
+        elif vol_mc_ratio >= 0.1:
             score += 0.1
-        elif dev_holding <= 20:
-            score += 0.05
+        
+        # Risk-based scoring (most important factor)
+        if risk_score <= 2.0:
+            score += 0.3
+        elif risk_score <= 3.5:
+            score += 0.2
+        elif risk_score <= 5.0:
+            score += 0.1
+        # No bonus for risk > 5.0
             
-        if liquidity_locked >= 50:
+        # Social scoring
+        if social_score >= 60:
+            score += 0.2
+        elif social_score >= 40:
             score += 0.1
-        elif liquidity_locked >= 20:
-            score += 0.05
+        # No bonus for social < 40
+            
+        # Liquidity lock scoring (combined criteria)
+        if liquidity_locked >= 50 and dev_holding <= 15:
+            score += 0.2  # Strong lock + low dev
+        elif liquidity_locked >= 30 or dev_holding <= 20:
+            score += 0.1  # Moderate lock OR low dev
+        # No bonus for poor liquidity security
         
-        # Additional confidence from volume-to-liquidity ratio
-        if liquidity > 0 and volume_5m > 0:
-            ratio = volume_5m / liquidity
-            if ratio > 0.1:  # Good volume relative to liquidity
-                score += 0.1
+        # Convert to percentage with realistic bounds
+        confidence = int(min(max(score * 100, 35), 85))  # Range: 35-85%
         
-        # Convert to percentage and ensure reasonable range
-        confidence = int(min(max(score * 100, 40), 95))  # Minimum 40%, maximum 95%
         return confidence
 
     def format_risk_dots(self, risk_score: float) -> str:

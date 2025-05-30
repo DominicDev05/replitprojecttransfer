@@ -430,8 +430,16 @@ async def discover_tokens():
                             # Token passed security verification
                             logger.info(f"✅ Token {token_data.get('name', 'Unknown')} PASSED security verification (Risk: {risk_display}/10)")
                             logger.info(f"🔄 Continuing to liquidity lock verification for {token_data.get('name', 'Unknown')}")
-                            token_data["security"] = details
+                            
+                            # Store security data in standardized structure for confidence calculation
+                            token_data["security"] = {
+                                "risk_score": risk_score if isinstance(risk_score, (int, float)) else 5,
+                                "is_safe": True,
+                                "source": source,
+                                "details": details
+                            }
                             token_data["is_safe"] = True
+                            token_data["risk_level"] = risk_score if isinstance(risk_score, (int, float)) else 5
                             token_data["discovery_method"] = "SolanaTracker_Filtered"
                             token_data["discovered_at"] = time.time()
                             
@@ -454,7 +462,15 @@ async def discover_tokens():
                                     future = executor.submit(verify_liquidity_lock_sync_wrapper, token_address, token_data.get('name', 'Unknown'), risk_score)
                                     is_locked, lock_details = future.result(timeout=15)  # 15 second timeout
                                 
-                                token_data["liquidity_lock"] = lock_details
+                                # Store liquidity lock data in standardized structure for confidence calculation
+                                token_data["liquidity_lock"] = {
+                                    "locked_percentage": lock_details.get("locked_percentage", 0),
+                                    "burned_percentage": lock_details.get("burned_percentage", 0),
+                                    "dev_holdings": lock_details.get("dev_holdings_pct", 100),
+                                    "lock_duration_days": lock_details.get("lock_duration_days", 0),
+                                    "is_safe": is_locked,
+                                    "details": lock_details
+                                }
                                 token_data["is_liquidity_safe"] = is_locked
                                 
                                 if is_locked:
@@ -533,12 +549,27 @@ async def discover_tokens():
                                 print(f"🔧 EXPERT TEST: Returned from social verification for {token_data['name']}")
                                 logger.info(f"👀 Social verification completed for {token_data['name']}")
                                 
+                                # Store social data in standardized structure for confidence calculation
                                 if is_socially_viable:
-                                    token_data["social"] = social_details
+                                    token_data["social"] = {
+                                        "social_score": social_details.get("social_score", 0),
+                                        "is_viable": True,
+                                        "tweet_count": social_details.get("tweet_count", 0),
+                                        "unique_users": social_details.get("unique_users", 0),
+                                        "avg_engagement": social_details.get("avg_engagement", 0),
+                                        "details": social_details
+                                    }
                                     token_data["social_summary"] = social_verifier.get_social_summary(social_details)
                                 else:
                                     # Store failed social verification details safely
-                                    token_data["social"] = social_details if isinstance(social_details, dict) else {"error": "Social verification failed", "social_score": 0}
+                                    token_data["social"] = {
+                                        "social_score": social_details.get("social_score", 0) if isinstance(social_details, dict) else 0,
+                                        "is_viable": False,
+                                        "tweet_count": 0,
+                                        "unique_users": 0,
+                                        "avg_engagement": 0,
+                                        "details": social_details if isinstance(social_details, dict) else {"error": "Social verification failed"}
+                                    }
                                     logger.info(f"❌ Token {token_data['name']} failed social verification")
                             except (asyncio.TimeoutError, concurrent.futures.TimeoutError):
                                 logger.error(f"❌ Social verification timeout (25s) for {token_data['name']}")
