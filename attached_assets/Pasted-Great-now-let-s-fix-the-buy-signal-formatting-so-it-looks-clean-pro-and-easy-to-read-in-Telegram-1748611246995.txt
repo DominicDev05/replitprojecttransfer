@@ -1,0 +1,95 @@
+Great — now let’s fix the buy signal formatting so it looks clean, pro, and easy to read in Telegram.
+
+⸻
+
+✅ GOAL: Clean, rich Telegram message format
+
+The current message is either:
+	•	Too plain
+	•	Messy (values not aligned, no spacing)
+	•	Not using proper <b>, <code>, emojis, etc.
+
+⸻
+
+✨ Ideal Example Format
+
+🚀 <b>BUY SIGNAL</b> — Sam and Colby (SAMCOLBY)
+
+🧠 <b>Bot Confidence:</b> 75.0%
+📈 <b>Market Cap:</b> $76,843
+💧 <b>Liquidity:</b> $22,130
+📊 <b>5m Volume:</b> $32,308
+⏱️ <b>Age:</b> 0.9 hours
+🧪 <b>Risk Score:</b> 0.0 / 10
+
+🎯 <b>Predicted Target:</b> 3.5x → 8.0x
+
+🟢 <b>Why Bullish?</b>
+• Passed security and liquidity checks
+• Low dev holdings (6.3%)
+• Social mentions +580% in last hour
+
+🔗 <b>Token:</b> <code>7YUG...sfN4</code>
+
+
+⸻
+
+🧠 REPLI AGENT PROMPT: Fix Buy Signal Telegram Formatting
+
+⸻
+
+✅ TASK:
+Update the Telegram message formatting logic in telegram_signal_sender.py so the buy signals are clean, well-aligned, and use Telegram HTML formatting properly. Use emojis, bold labels, and code blocks for clarity.
+
+⸻
+
+🛠️ WHAT TO DO:
+
+1. Replace the message construction with this format:
+
+def format_buy_signal(token_data):
+    return f"""🚀 <b>BUY SIGNAL</b> — {token_data['name']} ({token_data['symbol']})
+
+🧠 <b>Bot Confidence:</b> {token_data['confidence']}%
+📈 <b>Market Cap:</b> ${token_data['market_cap']:,.0f}
+💧 <b>Liquidity:</b> ${token_data['liquidity']:,.0f}
+📊 <b>5m Volume:</b> ${token_data['volume_5m']:,.0f}
+⏱️ <b>Age:</b> {token_data['age_hours']:.1f} hours
+🧪 <b>Risk Score:</b> {token_data['risk_score']} / 10
+
+🎯 <b>Predicted Target:</b> {token_data['target_low']}x → {token_data['target_high']}x
+
+🟢 <b>Why Bullish?</b>
+• {token_data['bullish_point_1']}
+• {token_data['bullish_point_2']}
+• {token_data['bullish_point_3']}
+
+🔗 <b>Token:</b> <code>{token_data['address']}</code>
+"""
+
+
+⸻
+
+🔒 Use HTML parse mode in the Telegram call:
+
+payload = {
+    "chat_id": TELEGRAM_CHANNEL_ID,
+    "text": format_buy_signal(token_data),
+    "parse_mode": "HTML",
+    "disable_web_page_preview": True
+}
+
+
+⸻
+
+✅ Expected Result in Telegram:
+
+A clear, well-spaced message with:
+	•	Emojis for quick scanning
+	•	<b> for section headers
+	•	<code> for token address
+	•	Proper line spacing
+
+⸻
+
+Let me know if you want this added to a testable script.

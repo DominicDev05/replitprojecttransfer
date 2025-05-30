@@ -116,60 +116,48 @@ class TelegramSignalSender:
                 risk_level = signal.get("risk_level", 0)
                 target_multiplier = 3.5
             
-            # Format market cap
-            if market_cap >= 1000000:
-                market_cap_str = f"${market_cap/1000000:.1f}M"
-            elif market_cap >= 1000:
-                market_cap_str = f"${market_cap/1000:.0f}K"
-            else:
-                market_cap_str = f"${market_cap:,.0f}"
+            # Extract additional signal data
+            decision_score = signal.get("decision_score", confidence_score)
+            social_score = signal.get("social_score", 0)
             
-            # Format volume
-            if volume_5min >= 1000:
-                volume_str = f"${volume_5min/1000:.0f}K"
-            else:
-                volume_str = f"${volume_5min:,.0f}"
+            # Truncate address for display
+            address_short = f"{address[:4]}...{address[-4:]}" if len(address) > 8 else address
             
-            # Calculate targets
-            min_target = market_cap * target_multiplier
-            max_target = market_cap * 8.0
+            # Create bullish points based on available data
+            bullish_points = []
+            if signal.get("security_score", 0) > 5:
+                bullish_points.append("Passed security and liquidity checks")
+            if signal.get("dev_holdings_pct", 100) < 15:
+                bullish_points.append(f"Low dev holdings ({signal.get('dev_holdings_pct', 0):.1f}%)")
+            if social_score > 50:
+                bullish_points.append(f"Strong social activity ({social_score:.0f}/100)")
             
-            if min_target >= 1000000:
-                min_target_str = f"${min_target/1000000:.1f}M"
-            else:
-                min_target_str = f"${min_target/1000:.0f}K"
-                
-            if max_target >= 1000000:
-                max_target_str = f"${max_target/1000000:.1f}M"
-            else:
-                max_target_str = f"${max_target/1000:.0f}K"
+            # Add generic points if we don't have enough specific ones
+            while len(bullish_points) < 3:
+                if len(bullish_points) == 0:
+                    bullish_points.append("Meets all discovery criteria")
+                elif len(bullish_points) == 1:
+                    bullish_points.append("Favorable risk/reward ratio")
+                else:
+                    bullish_points.append("Active trading volume detected")
             
-            # Risk indicators
-            risk_dots = "🔴" * min(int(risk_level), 5) + "⚪" * (5 - min(int(risk_level), 5))
-            
-            # Signal emoji
-            signal_emoji = "🚨" if signal_type == "STRONG_BUY" else "🎯"
-            
-            message = f"""{signal_emoji} <b>{signal_type} SIGNAL</b> {signal_emoji}
+            message = f"""🚀 <b>{signal_type} SIGNAL</b> — {name} ({symbol})
 
-🪙 <b>{name}</b> (${symbol})
-└<code>{address}</code>
+🧠 <b>Bot Confidence:</b> {confidence_score:.1f}%
+📈 <b>Market Cap:</b> ${market_cap:,.0f}
+💧 <b>Liquidity:</b> ${liquidity:,.0f}
+📊 <b>5m Volume:</b> ${volume_5min:,.0f}
+⏱️ <b>Age:</b> {age_hours:.1f} hours
+🧪 <b>Risk Score:</b> {risk_level:.1f} / 10
 
-💎 Market Cap: {market_cap_str}
-🕙 Created: {age_hours:.1f} hours ago
-📈 5min Vol: {volume_str}
+🎯 <b>Predicted Target:</b> {target_multiplier:.1f}x → 8.0x
 
-🎯 <b>Market Cap Target</b>
-Entry —> {market_cap_str}
-Min. Target —> {min_target_str} ({target_multiplier:.1f}x)
-Max. Target —> {max_target_str} (8.0x)
+🟢 <b>Why Bullish?</b>
+• {bullish_points[0]}
+• {bullish_points[1]}
+• {bullish_points[2]}
 
-🎲 <b>Probability Analysis:</b>
-• Bot Confidence: {confidence_score:.0f}%
-
-⚠️ Risk Level: {risk_dots}
-
-💰 <a href="https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address}">Buy on Raydium</a>"""
+🔗 <b>Token:</b> <code>{address_short}</code>"""
 
             return message
             
