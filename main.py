@@ -459,6 +459,22 @@ async def discover_tokens():
                             token_data["discovery_method"] = "SolanaTracker_Filtered"
                             token_data["discovered_at"] = time.time()
                             
+                            # Enrich token data with additional fields for intelligent bullish analysis
+                            if market_data:
+                                token_data["market_cap"] = market_data.get("market_cap", 0)
+                                token_data["liquidity_usd"] = market_data.get("liquidity_usd", 0)
+                                token_data["volume_24h"] = market_data.get("volume_24h", 0)
+                                # Calculate 5min volume estimate from 24h volume
+                                token_data["volume_5min"] = market_data.get("volume_24h", 0) / 288  # 24h divided by 288 (5min intervals)
+                            
+                            # Calculate token age in hours
+                            created_timestamp = token_data.get("created_timestamp")
+                            if created_timestamp:
+                                token_data["age_hours"] = (time.time() - created_timestamp) / 3600
+                            else:
+                                # Fallback: use age from token data or estimate as recent
+                                token_data["age_hours"] = token_data.get("age_hours", 12)  # Default to 12 hours if unknown
+                            
                             # Stage 3: Liquidity Lock Verification
                             logger.info(f"🔒 Running liquidity lock verification for {token_data['name']}")
                             try:

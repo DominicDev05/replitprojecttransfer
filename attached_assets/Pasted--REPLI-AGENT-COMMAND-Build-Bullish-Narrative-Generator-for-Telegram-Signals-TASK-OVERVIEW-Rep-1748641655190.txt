@@ -1,0 +1,79 @@
+🧠 REPLI AGENT COMMAND — Build Bullish Narrative Generator for Telegram Signals
+✅ TASK OVERVIEW:
+Replace the current generic “Bullish Analysis” with a smart system that generates token-specific insights. These points must explain why the bot picked the token, not just that it passed filters.
+
+✅ WHAT TO DO:
+Replace the generate_bullish_analysis() function in telegram_signal_sender.py
+
+Use actual token data from volume, price, social activity, buys, trends, etc.
+
+Output 3–4 diverse, human-readable points
+
+Avoid duplicates or generic messages like “meets discovery criteria”
+
+🧠 INTELLIGENT BULLISH ANALYSIS FUNCTION:
+python
+Kopieren
+Bearbeiten
+def generate_bullish_analysis(token):
+    analysis = []
+
+    # Input values
+    name = token.get('name', '').lower()
+    market_cap = token.get('market_cap', 0)
+    volume_1h = token.get('volume_1h', 0)
+    tweets = token.get("social", {}).get("tweet_count", 0)
+    price_change_1h = token.get("price_change_1h", 0)
+    buys_over_500 = token.get("buys_over_500", 0)
+    tx_count_30m = token.get("tx_count_30m", 0)
+
+    # 1. Volume spike
+    if volume_1h >= 10000:
+        analysis.append(f"💰 ${volume_1h:,.0f} traded in first hour")
+
+    # 2. Social momentum
+    if tweets >= 50:
+        analysis.append(f"📡 Trending on Twitter with {tweets}+ mentions")
+
+    # 3. Matching current meme trends
+    if any(meta in name for meta in ["trump", "elon", "ai", "biden", "pepe", "doge", "zombie", "pink", "maga"]):
+        analysis.append("🔥 Matches current meme trend")
+
+    # 4. Smart money detection
+    if buys_over_500 >= 3:
+        analysis.append("🎯 Snipers detected — $500+ buys early")
+
+    # 5. Price breakout
+    if price_change_1h >= 40:
+        analysis.append(f"📈 Up {int(price_change_1h)}% in last hour")
+
+    # 6. On-chain activity
+    if tx_count_30m >= 150:
+        analysis.append("🧠 High activity: 150+ txns in 30 minutes")
+
+    # 7. Hype-to-valuation mismatch
+    if volume_1h >= 20000 and market_cap < 30000:
+        analysis.append("🧨 Undervalued entry despite strong hype")
+
+    # Unique + max 4 insights
+    return list(dict.fromkeys(analysis))[:4]
+✅ EXAMPLE OUTPUT FOR TELEGRAM MESSAGE:
+sql
+Kopieren
+Bearbeiten
+🤖 Bullish Analysis:
+• 💰 $13,400 traded in first hour
+• 📡 Trending on Twitter with 62+ mentions
+• 🔥 Matches current meme trend
+• 🎯 Snipers detected — $500+ buys early
+📌 NOTE TO IMPLEMENTER:
+Add new fields in the token data pipeline:
+
+volume_1h, price_change_1h, buys_over_500, tx_count_30m, social.tweet_count
+
+Ensure these fields are populated before calling this function
+
+Replace all previous Bullish Analysis logic with this version
+
+Ensure output is included in final format_telegram_signal() message body
+

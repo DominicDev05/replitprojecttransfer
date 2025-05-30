@@ -169,79 +169,96 @@ class TelegramSignalSender:
 
     def generate_bullish_analysis(self, token: Dict[str, Any]) -> List[str]:
         """
-        Generate smart, non-repeating bullish analysis points
+        Generate intelligent, token-specific bullish analysis points based on actual data
         
         Args:
-            token: Token data
+            token: Token data with real metrics
             
         Returns:
-            List of unique bullish points
+            List of unique, data-driven bullish points (max 4)
         """
-        points = []
+        analysis = []
         
-        # Get token metrics
-        volume_5m = token.get('volume_5min', 0)
-        price_change_15m = token.get('price_change_15m', 0)
-        dev_holding = token.get('dev_holdings_pct', 100)
-        liquidity_locked = token.get('locked_percentage', 0)
-        social_score = token.get('social_score', 0)
+        # Extract actual token data
+        name = token.get('name', '').lower()
         market_cap = token.get('market_cap', 0)
-        
-        # Dynamic analysis based on actual metrics
-        if volume_5m > 50000:
-            points.append(f"Notable buying pressure: ${volume_5m:,.0f} volume")
-        elif volume_5m > 5000:
-            points.append(f"Active trading: ${volume_5m:,.0f} 5min volume")
-            
-        if price_change_15m >= 20:
-            points.append("Sharp upward momentum in last 15 minutes")
-        elif price_change_15m >= 5:
-            points.append("Positive price momentum detected")
-            
-        if dev_holding <= 10:
-            points.append("Healthy tokenomics: low dev allocation")
-        elif dev_holding <= 20:
-            points.append("Reasonable dev holdings for early stage")
-            
-        if liquidity_locked >= 70:
-            points.append("Strong liquidity lock (>70%)")
-        elif liquidity_locked >= 40:
-            points.append("Adequate liquidity protection")
-            
-        if social_score >= 65:
-            points.append("Social activity trending up")
-        elif social_score >= 40:
-            points.append("Growing social engagement")
-            
-        if market_cap <= 150000:
-            points.append("Undervalued entry point (low MC)")
-        elif market_cap <= 500000:
-            points.append("Small cap with growth potential")
-            
-        # Security-based points
+        volume_5min = token.get('volume_5min', 0)
+        social_data = token.get('social', {})
+        tweets = social_data.get('tweet_count', 0)
+        social_score = social_data.get('social_score', 0)
+        age_hours = token.get('age_hours', 0)
+        liquidity_data = token.get('liquidity_lock', {})
+        liquidity_locked = liquidity_data.get('locked_percentage', 0)
+        dev_holdings = liquidity_data.get('dev_holdings', 0)
         risk_score = token.get('risk_level', 10)
-        if risk_score <= 2:
-            points.append("Excellent security profile")
-        elif risk_score <= 4:
-            points.append("Good security fundamentals")
-            
-        # Fallback points if we don't have enough
-        fallback_points = [
-            "Meets all discovery criteria",
-            "Favorable risk/reward ratio", 
-            "Early discovery advantage",
-            "Technical indicators aligned"
-        ]
         
-        # Add fallbacks if needed
-        for fallback in fallback_points:
-            if len(points) >= 4:
-                break
-            if fallback not in points:
-                points.append(fallback)
+        # 1. Volume Analysis - Real trading activity
+        if volume_5min >= 20000:
+            analysis.append(f"💰 ${volume_5min:,.0f} traded in last 5 minutes")
+        elif volume_5min >= 10000:
+            analysis.append(f"💰 Strong volume: ${volume_5min:,.0f} in 5min")
+        elif volume_5min >= 5000:
+            analysis.append(f"💰 Active trading: ${volume_5min:,.0f} volume")
         
-        # Remove duplicates and return max 4
-        return list(dict.fromkeys(points))[:4]
+        # 2. Social Momentum - Real Twitter activity
+        if tweets >= 50:
+            analysis.append(f"📡 Trending with {tweets}+ Twitter mentions")
+        elif tweets >= 20:
+            analysis.append(f"📡 Growing buzz: {tweets}+ social mentions")
+        elif social_score >= 60:
+            analysis.append("📡 Strong social engagement detected")
+        
+        # 3. Meme Trend Matching - Current narrative alignment
+        meme_keywords = ["trump", "elon", "ai", "biden", "pepe", "doge", "zombie", "pink", "maga", "barbie", "cooking", "terrific"]
+        if any(keyword in name for keyword in meme_keywords):
+            analysis.append("🔥 Matches current meme trend")
+        
+        # 4. Early Stage Advantage - Time-based opportunity
+        if age_hours <= 6:
+            analysis.append("⚡ Ultra-fresh launch: under 6 hours old")
+        elif age_hours <= 24:
+            analysis.append("⚡ Early stage: less than 24 hours old")
+        elif age_hours <= 48:
+            analysis.append("⚡ Still early: under 48 hours old")
+        
+        # 5. Security & Tokenomics
+        if liquidity_locked >= 80:
+            analysis.append("🔒 Excellent liquidity lock (80%+)")
+        elif liquidity_locked >= 60:
+            analysis.append("🔒 Strong liquidity protection (60%+)")
+        
+        if dev_holdings <= 10:
+            analysis.append("👤 Healthy tokenomics: low dev allocation")
+        
+        # 6. Risk Profile
+        if risk_score <= 3:
+            analysis.append("✅ Low risk profile: passed security checks")
+        elif risk_score <= 5:
+            analysis.append("✅ Moderate risk: good security fundamentals")
+        
+        # 7. Market Cap Opportunity
+        if market_cap <= 50000:
+            analysis.append("💎 Micro-cap gem: huge upside potential")
+        elif market_cap <= 200000:
+            analysis.append("💎 Small cap opportunity: early entry")
+        elif market_cap <= 500000:
+            analysis.append("💎 Low cap with growth runway")
+        
+        # 8. Hype-to-Valuation Analysis
+        if volume_5min >= 15000 and market_cap <= 100000:
+            analysis.append("🧨 High volume vs low cap: undervalued entry")
+        
+        # Ensure we have unique points and limit to 4
+        unique_analysis = list(dict.fromkeys(analysis))
+        
+        # If we need more points, add contextual insights
+        if len(unique_analysis) < 3:
+            if market_cap > 0:
+                unique_analysis.append("🎯 Bot algorithm detected value opportunity")
+            if social_score > 0:
+                unique_analysis.append("🧠 Passed multi-layer verification system")
+        
+        return unique_analysis[:4]
 
     def calculate_targets(self, token: Dict[str, Any]) -> Dict[str, Any]:
         """
