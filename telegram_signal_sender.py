@@ -95,32 +95,49 @@ class TelegramSignalSender:
         """
         score = 0.0
         
-        # Get token metrics
-        risk_score = token.get('risk_level', 10)
+        # Get token metrics with proper fallbacks
+        risk_score = token.get('risk_level', token.get('risk_score', 10))
         social_score = token.get('social_score', 0)
         volume_5m = token.get('volume_5min', 0)
-        dev_holding = token.get('dev_holdings_pct', 100)
-        liquidity_locked = token.get('locked_percentage', 0)
+        dev_holding = token.get('dev_holdings_pct', token.get('dev_holdings', 100))
+        liquidity_locked = token.get('locked_percentage', token.get('liquidity_locked', 0))
+        decision_score = token.get('decision_score', 0)
         
-        # Price change if available
-        price_change_10m = token.get('price_change_10m', 0)
+        # Base confidence from decision score
+        if decision_score > 0:
+            score += min(decision_score / 100, 0.4)  # Up to 40% from decision score
         
         # Additive scoring system
         if risk_score <= 2.0:
             score += 0.3
-        if social_score >= 60:
+        elif risk_score <= 4.0:
             score += 0.2
-        if volume_5m >= 50000:
-            score += 0.2
-        if dev_holding <= 10:
-            score += 0.1
-        if liquidity_locked >= 50:
-            score += 0.1
-        if price_change_10m > 10:
+        elif risk_score <= 5.5:
             score += 0.1
             
+        if social_score >= 60:
+            score += 0.2
+        elif social_score >= 40:
+            score += 0.1
+            
+        if volume_5m >= 50000:
+            score += 0.2
+        elif volume_5m >= 5000:
+            score += 0.1
+            
+        if dev_holding <= 10:
+            score += 0.1
+        elif dev_holding <= 20:
+            score += 0.05
+            
+        if liquidity_locked >= 50:
+            score += 0.1
+        elif liquidity_locked >= 20:
+            score += 0.05
+            
         # Convert to percentage and clamp
-        return int(min(score * 100, 100))
+        confidence = int(min(max(score * 100, 25), 100))  # Minimum 25%, maximum 100%
+        return confidence
 
     def format_risk_dots(self, risk_score: float) -> str:
         """
@@ -229,16 +246,24 @@ class TelegramSignalSender:
         social = token.get('social_score', 0)
         risk = token.get('risk_level', 5)
 
-        # Enhanced scoring system
+        # Enhanced scoring system with better target spread
         score = (
-            (confidence * 1.5) + 
-            (min(social, 100) / 100) + 
-            (volume / 50000) - 
-            (risk * 0.4)
+            (confidence * 2.0) + 
+            (min(social, 100) / 100 * 1.5) + 
+            (min(volume, 100000) / 50000) - 
+            (risk * 0.3)
         )
 
-        min_mult = max(1.5, round(1.5 + score, 1))
-        max_mult = round(min_mult + (confidence * 2.5), 1)
+        # Ensure meaningful target spread
+        base_multiplier = max(1.8, 1.5 + (score * 0.5))
+        spread = max(0.8, confidence * 1.2 + (social / 100 * 0.8))
+        
+        min_mult = round(base_multiplier, 1)
+        max_mult = round(base_multiplier + spread, 1)
+        
+        # Ensure minimum spread between targets
+        if max_mult - min_mult < 0.5:
+            max_mult = min_mult + 0.8
 
         return {
             "entry": base,
