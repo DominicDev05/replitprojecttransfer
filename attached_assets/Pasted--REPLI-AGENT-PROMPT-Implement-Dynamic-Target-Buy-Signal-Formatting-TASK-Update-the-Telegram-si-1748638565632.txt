@@ -1,0 +1,96 @@
+🧠 REPLI AGENT PROMPT: Implement Dynamic Target + Buy Signal Formatting
+TASK:
+Update the Telegram signal system in telegram_signal_sender.py to:
+
+Dynamically calculate target ranges for each token (no hardcoded multipliers)
+
+Format the Telegram buy signal message exactly as in the “INU ($INU)” example
+
+Use HTML formatting and emojis with line breaks
+
+1. Add this function to calculate dynamic target predictions:
+
+python
+Kopieren
+Bearbeiten
+def calculate_targets(token):
+    base = token['market_cap']
+    risk = token['risk_score']
+    confidence = token['confidence'] / 100  # if % stored as 75, convert to 0.75
+    volume = token['volume_5m']
+    social = token['social_score']
+
+    score = (
+        (confidence * 1.5) + 
+        (min(social, 100) / 100) + 
+        (volume / 50000) - 
+        (risk * 0.4)
+    )
+
+    min_mult = max(1.5, round(1.5 + score, 1))
+    max_mult = round(min_mult + (confidence * 2.5), 1)
+
+    return {
+        "entry": base,
+        "min_target_usd": base * min_mult,
+        "max_target_usd": base * max_mult,
+        "min_x": min_mult,
+        "max_x": max_mult
+    }
+2. Update or add this function to format the buy signal message:
+
+python
+Kopieren
+Bearbeiten
+def format_telegram_signal(token):
+    targets = calculate_targets(token)
+
+    return f"""
+🚨 <b>NEW MEMECOIN OPPORTUNITY DETECTED!</b> 🚨
+
+🪙 <b>{token['name']} (${token['symbol']})</b>
+└ <code>{token['address']}</code>
+
+💎 <b>Market Cap:</b> ${token['market_cap']:,.0f}
+⏱ <b>Created:</b> {token['age_hours']:.1f} hours ago
+📉 <b>5min Vol:</b> ${token['volume_5m']:,.0f}
+
+🎯 <b>Market Cap Target</b>
+<b>Entry —></b> ${targets['entry']:,.0f}
+<b>Min. Target —></b> ${targets['min_target_usd']:,.0f} ({targets['min_x']}x)
+<b>Max. Target —></b> ${targets['max_target_usd']:,.0f} ({targets['max_x']}x)
+
+🎲 <b>Probability Analysis:</b>
+• Bot Confidence: {token['confidence']}%
+
+🤖 <b>Bullish Analysis:</b>
+• Notable buying pressure: ${token['volume_5m']:,.10f} volume
+• {token['bullish_point_1']}
+• {token['bullish_point_2']}
+• {token['bullish_point_3']}
+
+⚠️ <b>Risk Level:</b> 🔴🔴🔴⚪⚪
+"""
+3. Send this message via Telegram like this:
+
+python
+Kopieren
+Bearbeiten
+import requests
+import os
+
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID")
+
+def send_telegram_message(token_data):
+    message = format_telegram_signal(token_data)
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": TELEGRAM_CHANNEL_ID,
+        "text": message,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True
+    }
+    response = requests.post(url, json=payload)
+    if response.status_code != 200:
+        raise Exception(f"Telegram send failed: {response.status_code} — {response.text}")

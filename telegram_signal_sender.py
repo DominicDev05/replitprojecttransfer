@@ -83,6 +83,48 @@ class TelegramSignalSender:
         
         logger.info("Telegram signal sender initialized")
 
+    def calculate_targets(self, token: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Calculate dynamic target ranges for each token
+        
+        Args:
+            token: Token data
+            
+        Returns:
+            Target calculations with entry, min/max targets and multipliers
+        """
+        base = token.get('market_cap', 0)
+        risk = token.get('risk_level', 5)
+        
+        # Handle confidence score (could be in prediction dict or direct)
+        prediction = token.get('prediction', {})
+        if isinstance(prediction, dict):
+            confidence = prediction.get('confidence_score', 0) / 100
+        else:
+            confidence = float(prediction) / 100 if prediction else 0.5
+            
+        volume = token.get('volume_5min', 0)
+        social = token.get('social_score', 0)
+
+        # Calculate dynamic score
+        score = (
+            (confidence * 1.5) + 
+            (min(social, 100) / 100) + 
+            (volume / 50000) - 
+            (risk * 0.4)
+        )
+
+        min_mult = max(1.5, round(1.5 + score, 1))
+        max_mult = round(min_mult + (confidence * 2.5), 1)
+
+        return {
+            "entry": base,
+            "min_target_usd": base * min_mult,
+            "max_target_usd": base * max_mult,
+            "min_x": min_mult,
+            "max_x": max_mult
+        }
+
     def format_signal_message(self, signal: Dict[str, Any]) -> str:
         """
         Format a signal as a Telegram message
@@ -94,34 +136,28 @@ class TelegramSignalSender:
             Formatted Telegram message
         """
         try:
-            # Extract signal data with safe access
+            # Extract signal data
             name = signal.get("name", "Unknown Token")
             symbol = signal.get("symbol", "???")
             address = signal.get("address", "N/A")
             market_cap = signal.get("market_cap", 0)
             volume_5min = signal.get("volume_5min", 0)
-            liquidity = signal.get("liquidity", 0)
             age_hours = signal.get("age_hours", 0)
-            signal_type = signal.get("signal_type", "BUY")
             
             # Handle prediction data - check if it's a dict or float
             prediction = signal.get("prediction", {})
             if isinstance(prediction, dict):
                 confidence_score = prediction.get("confidence_score", 0)
                 risk_level = prediction.get("risk_level", 0)
-                target_multiplier = prediction.get("target_multiplier", 3.5)
             else:
                 # If prediction is a float, use it as confidence
                 confidence_score = float(prediction) if prediction else 0
                 risk_level = signal.get("risk_level", 0)
-                target_multiplier = 3.5
             
-            # Extract additional signal data
-            decision_score = signal.get("decision_score", confidence_score)
             social_score = signal.get("social_score", 0)
             
-            # Truncate address for display
-            address_short = f"{address[:4]}...{address[-4:]}" if len(address) > 8 else address
+            # Calculate dynamic targets
+            targets = self.calculate_targets(signal)
             
             # Create bullish points based on available data
             bullish_points = []
@@ -135,29 +171,39 @@ class TelegramSignalSender:
             # Add generic points if we don't have enough specific ones
             while len(bullish_points) < 3:
                 if len(bullish_points) == 0:
-                    bullish_points.append("Meets all discovery criteria")
+                    bullish_points.append("Notable buying pressure detected")
                 elif len(bullish_points) == 1:
                     bullish_points.append("Favorable risk/reward ratio")
                 else:
-                    bullish_points.append("Active trading volume detected")
+                    bullish_points.append("Active trading volume")
             
-            message = f"""🚀 <b>{signal_type} SIGNAL</b> — {name} ({symbol})
+            # Create risk indicators (simple 5-dot system)
+            risk_dots = "🔴" * min(3, int(risk_level)) + "⚪" * (5 - min(3, int(risk_level)))
+            
+            message = f"""🚨 <b>NEW MEMECOIN OPPORTUNITY DETECTED!</b> 🚨
 
-🧠 <b>Bot Confidence:</b> {confidence_score:.1f}%
-📈 <b>Market Cap:</b> ${market_cap:,.0f}
-💧 <b>Liquidity:</b> ${liquidity:,.0f}
-📊 <b>5m Volume:</b> ${volume_5min:,.0f}
-⏱️ <b>Age:</b> {age_hours:.1f} hours
-🧪 <b>Risk Score:</b> {risk_level:.1f} / 10
+🪙 <b>{name} (${symbol})</b>
+└ <code>{address}</code>
 
-🎯 <b>Predicted Target:</b> {target_multiplier:.1f}x → 8.0x
+💎 <b>Market Cap:</b> ${market_cap:,.0f}
+⏱ <b>Created:</b> {age_hours:.1f} hours ago
+📉 <b>5min Vol:</b> ${volume_5min:,.0f}
 
-🟢 <b>Why Bullish?</b>
+🎯 <b>Market Cap Target</b>
+<b>Entry —></b> ${targets['entry']:,.0f}
+<b>Min. Target —></b> ${targets['min_target_usd']:,.0f} ({targets['min_x']}x)
+<b>Max. Target —></b> ${targets['max_target_usd']:,.0f} ({targets['max_x']}x)
+
+🎲 <b>Probability Analysis:</b>
+• Bot Confidence: {confidence_score:.0f}%
+
+🤖 <b>Bullish Analysis:</b>
+• Notable buying pressure: ${volume_5min:,.0f} volume
 • {bullish_points[0]}
 • {bullish_points[1]}
 • {bullish_points[2]}
 
-🔗 <b>Token:</b> <code>{address_short}</code>"""
+⚠️ <b>Risk Level:</b> {risk_dots}"""
 
             return message
             

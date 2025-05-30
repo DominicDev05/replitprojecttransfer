@@ -17,23 +17,23 @@ logger = logging.getLogger("pipeline_test")
 def create_realistic_token_data():
     """Create realistic token data that matches the pipeline structure"""
     return {
-        "name": "Test Memecoin",
-        "symbol": "TESTMEME",
-        "address": "ABC123def456GHI789jkl012MNO345pqr678STU901vwx234YZ567",
-        "market_cap": 245000,
-        "volume_5min": 3500,
-        "liquidity": 85000,
-        "age_hours": 4.2,
+        "name": "Dynamic Target Test",
+        "symbol": "DTT",
+        "address": "DTT123def456GHI789jkl012MNO345pqr678STU901vwx234YZ567",
+        "market_cap": 125000,
+        "volume_5min": 8500,
+        "liquidity": 45000,
+        "age_hours": 2.8,
         "signal_type": "BUY",
-        "decision_score": 72.5,
-        "social_score": 68,
-        "security_score": 6.8,
-        "dev_holdings_pct": 8.5,
-        "risk_level": 2.3,
+        "decision_score": 78.2,
+        "social_score": 85,
+        "security_score": 7.2,
+        "dev_holdings_pct": 12.3,
+        "risk_level": 1.8,
         "prediction": {
-            "confidence_score": 72.5,
-            "risk_level": 2.3,
-            "target_multiplier": 4.2
+            "confidence_score": 78.2,
+            "risk_level": 1.8,
+            "target_multiplier": 5.1
         },
         "timestamp": datetime.now().timestamp()
     }
