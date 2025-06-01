@@ -922,5 +922,26 @@
     "last_price": 0.004605,
     "last_market_cap": 4605707.0,
     "peak_roi": 1.0
+  },
+  {
+    "token": "MIR",
+    "name": "money isnt real",
+    "address": "Az28hWJFeFVMtpGEWL11n3dHp4ZeBwgugMFaHuw6G6eF",
+    "entry_price": 0,
+    "entry_market_cap": 84150.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748803348.497487,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748803348.497493,
+    "last_price": 0,
+    "last_market_cap": 84150.0,
+    "peak_roi": 1.0
   }
 ]

@@ -3298,5 +3298,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-01T18:42:28.500577",
+    "name": "money isnt real",
+    "symbol": "MIR",
+    "address": "Az28hWJFeFVMtpGEWL11n3dHp4ZeBwgugMFaHuw6G6eF",
+    "initial_market_cap": 84150.0,
+    "age_hours": 1.0546372080555555,
+    "volume_5min": 33868.66111111111,
+    "liquidity": 111089.32931200942,
+    "social_score": 62.0,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 17,
+    "sentiment_score": 50,
+    "risk_score": 5.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
