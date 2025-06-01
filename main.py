@@ -91,9 +91,11 @@ def initialize_performance_reporter():
 def initialize_bot_commands():
     """Initialize and start the Telegram bot command handler"""
     try:
-        from telegram_bot_commands import initialize_bot_commands
+        from telegram_bot_commands import TelegramBotCommandHandler
         
-        initialize_bot_commands()
+        # Create and start the command handler
+        bot_handler = TelegramBotCommandHandler()
+        bot_handler.start_background_listener()
         logger.info("🤖 Started Telegram bot command handler")
         
     except Exception as e:
