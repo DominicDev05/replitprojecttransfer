@@ -242,14 +242,52 @@ class IntelligentDecisionMaker:
         )
         
         return min(10.0, max(0.0, composite_risk))
-        engagement = social_data.get("engagement_score", 0)
-        scores["engagement_score"] = engagement
+    
+    def calculate_enhanced_confidence_score(self, token_data: Dict[str, Any]) -> float:
+        """
+        Calculate enhanced confidence score using actual verification data
         
-        # Liquidity score
-        liquidity = token_data.get("liquidity", 0)
-        scores["liquidity_score"] = self.normalize(liquidity, 0, 100000, log_scale=True)
+        Returns:
+            Confidence score (0-100), rounded to nearest 5%
+        """
+        confidence_factors = []
         
-        return scores
+        # Social score contribution (40% weight)
+        social_data = token_data.get("social", {})
+        social_score = social_data.get("social_score", 0)
+        confidence_factors.append(social_score * 0.40)
+        
+        # Volume/Market cap ratio (20% weight)
+        volume_5min = token_data.get("volume_5min", 0)
+        market_cap = token_data.get("market_cap", 1)
+        volume_ratio = (volume_5min / market_cap * 100) if market_cap > 0 else 0
+        volume_confidence = min(100, volume_ratio * 10)  # Scale appropriately
+        confidence_factors.append(volume_confidence * 0.20)
+        
+        # Liquidity locked percentage (20% weight)
+        liquidity_lock_data = token_data.get("liquidity_lock", {})
+        locked_percentage = liquidity_lock_data.get("locked_percentage", 0)
+        confidence_factors.append(locked_percentage * 0.20)
+        
+        # Developer holdings (10% weight) - inverted (lower dev holdings = higher confidence)
+        dev_holdings = liquidity_lock_data.get("dev_holdings", 100)
+        dev_confidence = max(0, 100 - dev_holdings)
+        confidence_factors.append(dev_confidence * 0.10)
+        
+        # Security score (10% weight) - inverted risk score
+        security_data = token_data.get("security", {})
+        risk_score = security_data.get("risk_score", 10)
+        security_confidence = max(0, 100 - (risk_score * 10))
+        confidence_factors.append(security_confidence * 0.10)
+        
+        # Calculate total confidence
+        total_confidence = sum(confidence_factors)
+        
+        # Cap at 100% and round to nearest 5%
+        capped_confidence = min(100, max(0, total_confidence))
+        rounded_confidence = round(capped_confidence / 5) * 5
+        
+        return float(rounded_confidence)
     
     def calculate_weighted_score(self, scores: Dict[str, float]) -> float:
         """

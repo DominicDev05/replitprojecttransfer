@@ -82,6 +82,101 @@ class TelegramSignalSender:
         os.makedirs(self.signal_directory, exist_ok=True)
         
         logger.info("Telegram signal sender initialized")
+    
+    def send_profit_alert(self, token_name: str, token_symbol: str, alert_type: str, 
+                         current_roi: float, target_reached: str = "") -> bool:
+        """
+        Send dynamic profit alerts based on performance thresholds
+        
+        Args:
+            token_name: Name of the token
+            token_symbol: Token symbol
+            alert_type: Type of alert (target_reached, profit_warning, exit_signal)
+            current_roi: Current ROI multiplier
+            target_reached: Specific target that was reached
+            
+        Returns:
+            True if alert sent successfully
+        """
+        
+        if alert_type == "target_reached":
+            message = f"🎯 <b>TARGET REACHED</b>\n\n"
+            message += f"💎 <b>{token_name} ({token_symbol})</b>\n"
+            message += f"🚀 <b>{target_reached}</b>\n"
+            message += f"📈 Current: <b>{current_roi:.2f}x</b>\n\n"
+            message += f"💡 <i>Consider taking profit on 70-95% of position</i>"
+            
+        elif alert_type == "big_profit":
+            message = f"💰 <b>BIG GAINS ALERT</b>\n\n"
+            message += f"💎 <b>{token_name} ({token_symbol})</b>\n"
+            message += f"🚀 ROI: <b>{current_roi:.2f}x ({(current_roi-1)*100:.0f}% gain)</b>\n\n"
+            message += f"💡 <i>Consider selling 70-95% to protect profit</i>"
+            
+        elif alert_type == "reversal_warning":
+            message = f"🔻 <b>REVERSAL WARNING</b>\n\n"
+            message += f"💎 <b>{token_name} ({token_symbol})</b>\n"
+            message += f"📉 Down <b>25%+ from ATH</b>\n"
+            message += f"📈 Current: <b>{current_roi:.2f}x</b>\n\n"
+            message += f"⚠️ <i>Consider exit to protect remaining profit</i>"
+            
+        elif alert_type == "social_fade":
+            message = f"🚨 <b>SOCIAL FADE ALERT</b>\n\n"
+            message += f"💎 <b>{token_name} ({token_symbol})</b>\n"
+            message += f"📱 Social volume dropped >40% in 2h\n"
+            message += f"📈 Current: <b>{current_roi:.2f}x</b>\n\n"
+            message += f"⚠️ <i>Hype fading - consider exit strategy</i>"
+            
+        else:
+            return False
+            
+        return send_telegram_message(message)
+    
+    def send_enhanced_performance_report(self, stats: Dict[str, Any]) -> bool:
+        """
+        Send enhanced 12-hour performance report with improved formatting
+        
+        Args:
+            stats: Performance statistics dictionary
+            
+        Returns:
+            True if report sent successfully
+        """
+        
+        total_signals = stats.get('total_signals', 0)
+        profitable = stats.get('profitable', 0)
+        avg_roi = stats.get('avg_roi', 0)
+        targets_hit = stats.get('targets_hit', 0)
+        win_rate = stats.get('win_rate', 0)
+        best_performer = stats.get('best_performer', {})
+        worst_performer = stats.get('worst_performer', {})
+        avg_time_to_profit = stats.get('avg_time_to_profit', 0)
+        
+        message = f"📊 <b>BOT PERFORMANCE REPORT</b>\n"
+        message += f"⏰ <i>Last 72 Hours</i>\n\n"
+        
+        message += f"📈 <b>OVERVIEW</b>\n"
+        message += f"• Total Signals: <b>{total_signals}</b>\n"
+        message += f"• Profitable: <b>{profitable}</b>\n"
+        message += f"• Win Rate: <b>{win_rate:.1f}%</b>\n"
+        message += f"• Avg ROI: <b>{avg_roi:.2f}x</b>\n"
+        message += f"• Targets Hit: <b>{targets_hit}</b>\n\n"
+        
+        if best_performer:
+            message += f"🥇 <b>BEST PERFORMER</b>\n"
+            message += f"• {best_performer.get('name', 'Unknown')}\n"
+            message += f"• ROI: <b>{best_performer.get('roi', 0):.2f}x</b>\n\n"
+            
+        if worst_performer:
+            message += f"🔴 <b>WORST PERFORMER</b>\n"
+            message += f"• {worst_performer.get('name', 'Unknown')}\n"
+            message += f"• Loss: <b>{worst_performer.get('roi', 0):.2f}x</b>\n\n"
+            
+        if avg_time_to_profit > 0:
+            message += f"⏱️ <b>Avg Time to Profit:</b> {avg_time_to_profit:.1f}h\n\n"
+            
+        message += f"🤖 <i>CoinCatcher AI • Continuous Improvement</i>"
+        
+        return send_telegram_message(message)
 
     def calculate_confidence(self, token: Dict[str, Any]) -> int:
         """
