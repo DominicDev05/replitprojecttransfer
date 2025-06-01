@@ -41,14 +41,15 @@ class SocialVerifier:
         
         logger.info(f"🔑 TweetScout API Key loaded: {'✅ Found' if self.api_key else '❌ Missing'}")
         
-        # Social verification criteria - MUCH STRICTER
+        # Quality-based social verification criteria (updated from performance analysis)
         self.criteria = {
-            "min_tweet_count": 15,         # Minimum tweets mentioning token (was 5)
-            "min_engagement_score": 70,    # Minimum engagement score (was 30)
-            "max_negative_sentiment": 40,  # Maximum negative sentiment % (was 70)
-            "min_unique_users": 8,         # Minimum unique users discussing token (was 3)
+            "quality_filter_enabled": True,
+            "min_tweet_count": 50,         # Increased significantly for quality
+            "min_engagement_score": 70,    # Keep high engagement requirement
+            "max_negative_sentiment": 40,  # Maximum negative sentiment %
+            "min_unique_users": 15,        # Increased for genuine community
             "min_crypto_relevance": 80,    # Require 80%+ crypto-related tweets
-            "min_avg_engagement": 300      # Minimum average engagement per tweet
+            "min_avg_engagement": 600      # Doubled minimum average engagement
         }
         
         logger.info("Social Verifier initialized with TweetScout API")
@@ -127,19 +128,48 @@ class SocialVerifier:
             # Get average engagement for stricter filtering
             avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
             
-            # DYNAMIC VERIFICATION CRITERIA BASED ON MARKET CAP
-            is_viable = (
-                social_score >= required_score and  # Dynamic threshold!
-                mention_count >= self.criteria["min_tweet_count"] and  # 15 tweets
-                unique_users >= self.criteria["min_unique_users"] and  # 8 users
-                avg_engagement >= self.criteria["min_avg_engagement"]  # 500+ avg engagement
-            )
+            # QUALITY-BASED VERIFICATION (Updated from performance analysis)
+            if self.criteria["quality_filter_enabled"]:
+                # Use strict quality filter instead of volume-based scoring
+                is_viable = (
+                    mention_count >= self.criteria["min_tweet_count"] and  # 50 tweets
+                    avg_engagement >= self.criteria["min_avg_engagement"] and  # 600+ avg engagement
+                    unique_users >= self.criteria["min_unique_users"]  # 15 users
+                )
+                
+                # Reject immediately if quality filter fails
+                if not is_viable:
+                    logger.info(f"❌ QUALITY FILTER FAILED for {token_name}")
+                    logger.info(f"  Tweets: {mention_count} (need ≥{self.criteria['min_tweet_count']})")
+                    logger.info(f"  Users: {unique_users} (need ≥{self.criteria['min_unique_users']})")
+                    logger.info(f"  Avg Engagement: {avg_engagement:.1f} (need ≥{self.criteria['min_avg_engagement']})")
+                    return False, {
+                        "social_score": 0,
+                        "mention_count_24h": mention_count,
+                        "engagement_24h": social_metrics.get('engagement_24h', 0),
+                        "sentiment_score": 0,
+                        "momentum_score": 0,
+                        "viral_score": 0,
+                        "unique_users": unique_users,
+                        "api_source": "TweetScout",
+                        "social_verification_status": "quality_filter_failed"
+                    }
+                else:
+                    # Quality filter passed - assign high score
+                    social_score = 80
+            else:
+                # Fallback to old dynamic scoring
+                is_viable = (
+                    social_score >= required_score and
+                    mention_count >= 15 and
+                    unique_users >= 8 and
+                    avg_engagement >= 300
+                )
             
-            logger.info(f"🔍 DYNAMIC VERIFICATION CRITERIA ({threshold_type}):")
-            logger.info(f"  Score ≥{required_score}: {social_score:.1f} {'✅' if social_score >= required_score else '❌'}")
-            logger.info(f"  Tweets ≥15: {mention_count} {'✅' if mention_count >= 15 else '❌'}")
-            logger.info(f"  Users ≥8: {unique_users} {'✅' if unique_users >= 8 else '❌'}")
-            logger.info(f"  Avg Engagement ≥300: {avg_engagement:.1f} {'✅' if avg_engagement >= 300 else '❌'}")
+            logger.info(f"🔍 QUALITY-BASED VERIFICATION CRITERIA:")
+            logger.info(f"  Tweets ≥{self.criteria['min_tweet_count']}: {mention_count} {'✅' if mention_count >= self.criteria['min_tweet_count'] else '❌'}")
+            logger.info(f"  Users ≥{self.criteria['min_unique_users']}: {unique_users} {'✅' if unique_users >= self.criteria['min_unique_users'] else '❌'}")
+            logger.info(f"  Avg Engagement ≥{self.criteria['min_avg_engagement']}: {avg_engagement:.1f} {'✅' if avg_engagement >= self.criteria['min_avg_engagement'] else '❌'}")
             
             social_details = {
                 "social_score": social_score,

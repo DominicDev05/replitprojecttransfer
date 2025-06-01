@@ -1,0 +1,121 @@
+🧠 REPLI AGENT COMMAND — Improve Buy Signal Profitability (No Narrative Penalty)
+✅ OBJECTIVE:
+Use the CoinCatcher 72h performance analysis to overhaul filters and logic so the bot generates fewer, smarter, more profitable BUY signals. Focus on:
+
+Market cap targeting
+
+Liquidity safety
+
+Social signal quality
+
+Dynamic scoring
+
+Trend relevance without punishing meme patterns
+
+🔧 1. MARKET CAP FILTER TWEAKS
+python
+Kopieren
+Bearbeiten
+# Discovery filter
+min_market_cap = 8_000
+max_market_cap = 75_000  # target early, small caps
+Rationale: 5 out of 6 profitable calls were under $50K market cap. Focus on early entries.
+
+💧 2. LIQUIDITY REQUIREMENTS
+python
+Kopieren
+Bearbeiten
+# Discovery filter
+min_liquidity = 15_000
+preferred_liquidity = 50_000
+Why: Most failed tokens had liquidity under $10K. Raise the bar for minimum viability.
+
+📈 3. SOCIAL VERIFICATION IMPROVEMENT
+Replace volume-based social scoring with quality filter:
+
+python
+Kopieren
+Bearbeiten
+if (
+    token['social']['tweet_count'] >= 50 and
+    token['social']['engagement'] >= 600 and
+    token['social']['unique_users'] >= 15
+):
+    token['social_score'] = 80  # Strong
+else:
+    reject_token_due_to_social = True
+Enhancement: Add influencer detection → Check if any high-follower accounts or verified users mentioned token.
+
+🔒 4. RISK MODEL UPGRADE (COMPOSITE)
+Implement a 4-pillar risk model (0–10 scale):
+
+Pillar	Weight	Example Inputs
+Technical Risk	25%	Contract safety, honeypot scan
+Market Risk	30%	Liquidity, volatility
+Narrative Risk	25%	Uniqueness, name quality, timing
+Operational Risk	20%	Dev wallet %, burn %, roadmap
+
+→ Compute a composite risk score. Reject if >6.5/10.
+
+🧠 5. CONFIDENCE SCORE FIX
+Make sure the confidence score uses actual verification data (not defaults):
+
+python
+Kopieren
+Bearbeiten
+# Calculate confidence using:
+- social_score
+- volume_5m / market_cap ratio
+- liquidity locked %
+- dev wallet %
+- real risk score from security check
+Cap at 100%, round to nearest 5%.
+
+🎯 6. BUY SIGNAL THRESHOLD
+python
+Kopieren
+Bearbeiten
+min_decision_score = 70
+Also implement:
+
++5 threshold during high market activity (prevent noise)
+
+-5 threshold during quiet periods (capture early entries)
+
+📊 7. PERFORMANCE TRACKING & PROFIT ALERTS
+Track all signals for 72h. Send alerts if:
+
+✅ Min or Max target reached → "🎯 Take Profit"
+
+📈 100%+ gain → "💡 Consider selling 70–95%"
+
+📉 25%+ drop from ATH → "🔻 Sell to protect profit"
+
+📡 Social volume drops >40% in 2h → "🚨 Hype fading, exit"
+
+📤 8. 12-HOUR PERFORMANCE REPORT
+Every 12h send:
+
+yaml
+Kopieren
+Bearbeiten
+📊 Bot Stats (Last 72h)
+• Total Signals: 43
+• Profitable: 8
+• Avg ROI: 1.82x
+• Targets Hit: 6
+• Win Rate: 18.6%
+Track best performer, worst performer, and average time-to-profit.
+
+✅ IMPLEMENTATION INSTRUCTIONS:
+Update the following modules:
+
+discovery.py: market cap & liquidity filters
+
+social_verification.py: switch to quality-based model
+
+security.py: return normalized risk score
+
+decision_maker.py: use new confidence + risk logic
+
+telegram_signal_sender.py: support dynamic profit alerts & formatted stats

@@ -40,21 +40,20 @@ class IntelligentDecisionMaker:
     def __init__(self):
         """Initialize the intelligent decision maker"""
         
-        # Scoring weights (optimized for meme token discovery)
+        # Updated scoring weights based on 72h performance analysis
         self.weights = {
-            "social_score": 0.40,      # Market buzz - highest priority
-            "sentiment_score": 0.15,   # Twitter sentiment analysis
-            "security_score": 0.15,    # Security (inverted risk - safer = better)
-            "age_score": 0.10,         # Token age (newer = more potential)
-            "holders_score": 0.05,     # Number of holders
-            "volume_score": 0.05,      # 24h volume
-            "engagement_score": 0.05,  # Social engagement
-            "liquidity_score": 0.05    # Market liquidity
+            "social_score": 0.30,      # Reduced from 0.40 - was overweighted and gameable
+            "security_score": 0.25,    # Increased from 0.15 - critical for avoiding failures
+            "sentiment_score": 0.15,   # Keep same - important for narrative strength
+            "liquidity_score": 0.10,   # NEW - essential for tradeable positions
+            "age_score": 0.10,         # Keep same - newer tokens have more potential
+            "market_score": 0.05,      # NEW - market cap appropriateness
+            "volume_score": 0.05       # Keep minimal - less reliable indicator
         }
         
-        # Decision thresholds - LOWERED for more opportunities
-        self.buy_threshold = 55.0      # 55+ points = BUY signal (lowered from 65)
-        self.strong_buy_threshold = 75.0  # 75+ points = STRONG BUY (lowered from 80)
+        # Decision thresholds - RAISED based on performance analysis
+        self.buy_threshold = 70.0      # 70+ points = BUY signal (raised from 55 - old threshold too low)
+        self.strong_buy_threshold = 85.0  # 85+ points = STRONG BUY (raised for quality)
         
         # Machine learning components
         self.ml_model = None
@@ -158,7 +157,91 @@ class IntelligentDecisionMaker:
         volume_24h = token_data.get("volume_24h", 0)
         scores["volume_score"] = self.normalize(volume_24h, 0, 1000000, log_scale=True)
         
-        # Engagement score (social media engagement)
+        # Liquidity score (market liquidity)
+        liquidity = token_data.get("liquidity_usd", 0)
+        scores["liquidity_score"] = self.normalize(liquidity, 15000, 500000, log_scale=True)
+        
+        # Market score (market cap appropriateness - favor smaller caps)
+        market_cap = token_data.get("market_cap", 0)
+        if market_cap <= 25000:
+            scores["market_score"] = 100  # Ultra small cap - highest potential
+        elif market_cap <= 50000:
+            scores["market_score"] = 80   # Small cap - good potential
+        elif market_cap <= 75000:
+            scores["market_score"] = 60   # Still acceptable
+        else:
+            scores["market_score"] = 20   # Too large for our strategy
+        
+        return scores
+    
+    def calculate_composite_risk_score(self, token_data: Dict[str, Any]) -> float:
+        """
+        Calculate composite risk score using 4-pillar model
+        
+        Returns:
+            Composite risk score (0-10, lower is safer)
+        """
+        # Technical Risk (25% weight)
+        security_data = token_data.get("security", {})
+        technical_risk = security_data.get("risk_score", 8.0)  # Default high risk
+        
+        # Market Risk (30% weight) 
+        market_cap = token_data.get("market_cap", 0)
+        liquidity = token_data.get("liquidity_usd", 0)
+        
+        # Market risk based on liquidity sustainability
+        if liquidity >= 50000:
+            market_risk = 2.0  # Low risk
+        elif liquidity >= 25000:
+            market_risk = 4.0  # Medium risk
+        elif liquidity >= 15000:
+            market_risk = 6.0  # Higher risk
+        else:
+            market_risk = 9.0  # Very high risk
+        
+        # Narrative Risk (25% weight)
+        token_name = token_data.get("name", "").lower()
+        token_symbol = token_data.get("symbol", "").lower()
+        
+        # Check for high-risk patterns
+        risky_patterns = ["gun", "weapon", "kill", "death", "rape", "hate", "nazi", "hacker"]
+        controversial_patterns = ["trump", "biden", "politics", "war"]
+        generic_patterns = ["coin", "token", "meme", "money", "crypto"]
+        
+        if any(pattern in token_name or pattern in token_symbol for pattern in risky_patterns):
+            narrative_risk = 9.0  # Very high risk - controversial content
+        elif any(pattern in token_name or pattern in token_symbol for pattern in controversial_patterns):
+            narrative_risk = 6.0  # Medium-high risk - political content
+        elif any(pattern in token_name or pattern in token_symbol for pattern in generic_patterns):
+            narrative_risk = 5.0  # Medium risk - too generic
+        else:
+            narrative_risk = 2.0  # Low risk - unique narrative
+        
+        # Operational Risk (20% weight)
+        liquidity_lock_data = token_data.get("liquidity_lock", {})
+        dev_holdings = liquidity_lock_data.get("dev_holdings", 100)
+        locked_percentage = liquidity_lock_data.get("locked_percentage", 0)
+        
+        if dev_holdings <= 5 and locked_percentage >= 80:
+            operational_risk = 1.0  # Very low risk
+        elif dev_holdings <= 15 and locked_percentage >= 60:
+            operational_risk = 3.0  # Low risk
+        elif dev_holdings <= 25 and locked_percentage >= 40:
+            operational_risk = 5.0  # Medium risk
+        elif dev_holdings <= 40:
+            operational_risk = 7.0  # High risk
+        else:
+            operational_risk = 9.0  # Very high risk
+        
+        # Calculate weighted composite risk
+        composite_risk = (
+            technical_risk * 0.25 +
+            market_risk * 0.30 +
+            narrative_risk * 0.25 +
+            operational_risk * 0.20
+        )
+        
+        return min(10.0, max(0.0, composite_risk))
         engagement = social_data.get("engagement_score", 0)
         scores["engagement_score"] = engagement
         
