@@ -325,9 +325,9 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         
         # Format the message with no decimals and smoother language
         message = (
-            f"🚨 *NEW OPPORTUNITY DETECTED* 🚨\n\n"
+            f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
             f"🪙 {name} (${symbol})\n"
-            f"└`{address}`\n\n"
+            f"📐 `{address}`\n\n"
             f"💎 Market Cap: ${market_cap//1000}K\n"
             f"🕙 Created: {created_time}\n"
             f"📈 5min Vol: ${volume_5min//1000}K\n\n"

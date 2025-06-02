@@ -22,10 +22,10 @@ def send_direct_telegram_signal():
     channel_id = "@coincatcheraibot"
     
     # Create a realistic buy signal message
-    message = """🚨 <b>NEW OPPORTUNITY DETECTED</b> 🚨
+    message = """🚨 <b>NEW MEMECOIN OPPORTUNITY DETECTED!</b> 🚨
 
 🪙 <b>AI Trump ($AITRUMP)</b>
-└ <code>2RBP6T5vs42bNraMhZZJRrfCy8kjUJ3aYF7aGJGXpump</code>
+📐 <code>2RBP6T5vs42bNraMhZZJRrfCy8kjUJ3aYF7aGJGXpump</code>
 
 💎 <b>Market Cap:</b> $45,000
 ⏱ <b>Created:</b> 8 hours ago

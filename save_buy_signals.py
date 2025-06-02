@@ -123,7 +123,7 @@ def format_buy_signal(token_data: Dict[str, Any]) -> str:
         message = (
             f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
             f"🪙 {name} (${symbol})\n"
-            f"└`{address}`\n\n"
+            f"📐 `{address}`\n\n"
             f"💎 Market Cap: ${market_cap:,.0f}\n"
             f"🕙 Created: {created_time}\n"
             f"📈 5min Vol: ${volume_5min:,.0f}\n\n"
