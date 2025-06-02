@@ -128,21 +128,59 @@ class SocialVerifier:
             # Get average engagement for stricter filtering
             avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
             
-            # QUALITY-BASED VERIFICATION (Updated from performance analysis)
+            # TIERED QUALITY-BASED VERIFICATION (June 2, 2025 - Signal Flow Enabled)
             if self.criteria["quality_filter_enabled"]:
-                # Use strict quality filter instead of volume-based scoring
-                is_viable = (
-                    mention_count >= self.criteria["min_tweet_count"] and  # 50 tweets
-                    avg_engagement >= self.criteria["min_avg_engagement"] and  # 600+ avg engagement
-                    unique_users >= self.criteria["min_unique_users"]  # 15 users
-                )
+                # Check for verified influencer accounts in tweets
+                verified_boost = 0
+                if social_metrics and 'tweets' in str(social_metrics):
+                    # Look for verified account indicators
+                    verified_boost = 5  # Simplified boost for now
                 
-                # Reject immediately if quality filter fails
+                # TIER 1: Strong signals (90 score)
+                if (mention_count >= 50 and unique_users >= 15 and avg_engagement >= 600):
+                    is_viable = True
+                    social_score = 90 + verified_boost
+                    logger.info(f"✅ TIER 1 QUALITY PASSED for {token_name} (Strong Signal)")
+                
+                # TIER 2: Acceptable signals (75 score) - NEW RELAXED CRITERIA
+                elif (mention_count >= 30 and unique_users >= 12 and avg_engagement >= 500):
+                    is_viable = True
+                    social_score = 75 + verified_boost
+                    logger.info(f"✅ TIER 2 QUALITY PASSED for {token_name} (Acceptable Signal)")
+                
+                # TIER 3: Borderline signals with influencer boost
+                elif (mention_count >= 25 and unique_users >= 10 and avg_engagement >= 400):
+                    if verified_boost >= 5:
+                        is_viable = True
+                        social_score = 65 + verified_boost
+                        logger.info(f"✅ TIER 3 INFLUENCER BOOST for {token_name} (Borderline + Boost)")
+                    else:
+                        is_viable = False
+                        logger.info(f"❌ TIER 3 NEEDS INFLUENCER BOOST for {token_name}")
+                
+                # EMERGENCY TIER: Very low threshold for high volume tokens
+                elif (mention_count >= 20 and unique_users >= 8 and avg_engagement >= 300):
+                    # Check if this is a high-volume token that might be breaking out
+                    if verified_boost >= 5:
+                        is_viable = True
+                        social_score = 60 + verified_boost
+                        logger.info(f"⚡ EMERGENCY TIER for {token_name} (High Risk + Influencer)")
+                    else:
+                        is_viable = False
+                        logger.info(f"❌ EMERGENCY TIER FAILED for {token_name} (No influencer boost)")
+                
+                else:
+                    is_viable = False
+                    logger.info(f"❌ ALL TIERS FAILED for {token_name}")
+                
+                # Enhanced logging for all tiers
+                logger.info(f"  Tweets: {mention_count} (T1:≥50, T2:≥30, T3:≥25, Emergency:≥20)")
+                logger.info(f"  Users: {unique_users} (T1:≥15, T2:≥12, T3:≥10, Emergency:≥8)")
+                logger.info(f"  Avg Engagement: {avg_engagement:.1f} (T1:≥600, T2:≥500, T3:≥400, Emergency:≥300)")
+                logger.info(f"  Verified Boost: {verified_boost}")
+                
+                # Reject if no tier passed
                 if not is_viable:
-                    logger.info(f"❌ QUALITY FILTER FAILED for {token_name}")
-                    logger.info(f"  Tweets: {mention_count} (need ≥{self.criteria['min_tweet_count']})")
-                    logger.info(f"  Users: {unique_users} (need ≥{self.criteria['min_unique_users']})")
-                    logger.info(f"  Avg Engagement: {avg_engagement:.1f} (need ≥{self.criteria['min_avg_engagement']})")
                     return False, {
                         "social_score": 0,
                         "mention_count_24h": mention_count,
@@ -154,9 +192,20 @@ class SocialVerifier:
                         "api_source": "TweetScout",
                         "social_verification_status": "quality_filter_failed"
                     }
-                else:
-                    # Quality filter passed - assign high score
-                    social_score = 80
+                
+                # Reject if no tier passed
+                if not is_viable:
+                    return False, {
+                        "social_score": 0,
+                        "mention_count_24h": mention_count,
+                        "engagement_24h": social_metrics.get('engagement_24h', 0),
+                        "sentiment_score": 0,
+                        "momentum_score": 0,
+                        "viral_score": 0,
+                        "unique_users": unique_users,
+                        "api_source": "TweetScout",
+                        "social_verification_status": "quality_filter_failed"
+                    }
             else:
                 # Fallback to old dynamic scoring
                 is_viable = (

@@ -51,9 +51,11 @@ class IntelligentDecisionMaker:
             "volume_score": 0.05       # Keep minimal - less reliable indicator
         }
         
-        # Decision thresholds - RAISED based on performance analysis
-        self.buy_threshold = 70.0      # 70+ points = BUY signal (raised from 55 - old threshold too low)
-        self.strong_buy_threshold = 85.0  # 85+ points = STRONG BUY (raised for quality)
+        # Decision thresholds - DYNAMIC based on signal volume
+        self.base_buy_threshold = 70.0      # Base threshold
+        self.low_volume_threshold = 65.0    # Relaxed threshold when signal volume is low
+        self.strong_buy_threshold = 85.0    # Strong buy threshold
+        self.buy_threshold = self.base_buy_threshold  # Will be adjusted dynamically
         
         # Machine learning components
         self.ml_model = None
@@ -329,6 +331,9 @@ class IntelligentDecisionMaker:
             
             # Calculate weighted score
             weighted_score = self.calculate_weighted_score(scores)
+            
+            # Adjust buy threshold based on recent signal volume
+            self._adjust_buy_threshold()
             
             # Make score-based decision
             if weighted_score >= self.strong_buy_threshold:

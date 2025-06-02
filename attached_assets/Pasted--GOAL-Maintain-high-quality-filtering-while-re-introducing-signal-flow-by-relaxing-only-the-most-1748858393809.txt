@@ -1,0 +1,111 @@
+🛠️ GOAL:
+Maintain high-quality filtering while re-introducing signal flow by relaxing only the most restrictive conditions that are blocking 100% of tokens. Improve signal profitability without letting low-quality tokens through.
+
+🔧 1. SOCIAL VERIFICATION TWEAKS (Main Blocker!)
+📉 Current rule:
+
+50+ tweets
+
+15+ users
+
+600+ avg engagement
+
+📈 New rule: Tiered logic
+
+python
+Kopieren
+Bearbeiten
+# New Tiered Pass Logic
+if tweets >= 30 and users >= 12 and engagement >= 500:
+    social_score = 75  # acceptable
+elif tweets >= 50 and users >= 15 and engagement >= 600:
+    social_score = 90  # strong
+else:
+    reject_token_due_to_social = True
+🧠 Also add:
+
+python
+Kopieren
+Bearbeiten
+# Boost score if verified/high-follower accounts detected
+if verified_influencer_count >= 1:
+    social_score += 5
+🔧 2. RAISE LIQUIDITY FLEXIBILITY — Catch High-Volume Low-Liq Plays
+📉 Current:
+
+Minimum liquidity = $15,000
+
+📈 New logic:
+
+python
+Kopieren
+Bearbeiten
+# If 5min volume > $25,000, allow lower liquidity floor
+if token['volume_5m'] >= 25000 and token['liquidity'] >= 8000:
+    liquidity_score = 70  # allow early plays
+else:
+    min_liquidity = 15000
+📌 Reason: Some early mooners like TREET start with low liq but massive buys.
+
+🔧 3. BUY THRESHOLD — FLEXIBLE
+📉 Current fixed threshold:
+
+Min decision score: 70
+
+📈 New rule:
+
+python
+Kopieren
+Bearbeiten
+# Adjust based on signal volume
+if new_buy_signals_last_12h < 2:
+    min_decision_score = 65
+else:
+    min_decision_score = 70
+🔧 4. PRE-SIGNAL WARNING SYSTEM
+Add a "⚠️ Signal Candidate Watch" message for tokens that:
+
+Pass all but one stage (e.g. social or liq borderline)
+
+Have 5min volume > $20K or 1h volume > $40K
+
+Are trending with 25+ tweets
+
+This creates buzz & tracking without full commitment.
+
+🔧 5. INTERNAL METRICS MONITORING
+In daily_report_generator.py, add:
+
+python
+Kopieren
+Bearbeiten
+report_data = {
+    "tokens_seen": 250,
+    "passed_market": 72,
+    "passed_security": 56,
+    "passed_liquidity": 40,
+    "passed_social": 3,
+    "final_signals": 0
+}
+→ Log daily pipeline bottlenecks and alert if social stage blocks 95%+ of candidates.
+
+✅ SUMMARY OF IMPLEMENTATION STEPS
+Edit social_verification.py → apply tiered social filter
+
+Update liquidity_verifier.py → add high-volume flexibility
+
+Modify decision_maker.py → add dynamic threshold logic
+
+Create optional pre_signal_watch.py module
+
+Improve daily report logging and pipeline stats tracking
+
+📈 RESULT YOU WANT
+Signal flow returns: 1–3 new calls per 24h
+
+Maintain high win rate (25–40%)
+
+More real-time alpha alerts
+
+No spam — just slightly more breathable filter logic
+
