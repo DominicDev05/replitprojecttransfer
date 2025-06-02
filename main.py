@@ -313,6 +313,7 @@ async def discover_tokens():
         health_checker = None
     
     logger.info("Starting Solana Tracker filtered discovery loop with enhanced stability")
+    logger.info("🔄 Discovery loop task has started successfully")
     
     # Track processed tokens to avoid duplicate work
     processed_tokens = set()
@@ -753,7 +754,7 @@ async def discover_tokens():
             
             # Wait 5 minutes before next discovery cycle
             logger.info("⏱️ Waiting 5 minutes before next discovery...")
-            time.sleep(300)  # 5 minutes = 300 seconds - OPTIMIZED: Reduced from 30 minutes for faster discovery
+            await asyncio.sleep(300)  # 5 minutes = 300 seconds - OPTIMIZED: Reduced from 30 minutes for faster discovery
             logger.info("⏰ 5-minute wait completed, continuing loop...")
         
         except Exception as e:

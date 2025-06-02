@@ -1,0 +1,33 @@
+2025-06-02 21:42:44,399 - adaptive_goplus - INFO - Adaptive GoPlus client initialized
+2025-06-02 21:42:44,400 - integrated_security - INFO - Initialized GoPlus client as fallback
+2025-06-02 21:42:44,400 - trading_validator - INFO - 🔍 Enhanced Trading Validator initialized
+2025-06-02 21:42:44,400 - trading_validator - INFO - 📊 Criteria: 50 txns/hour minimum
+2025-06-02 21:42:44,400 - liquidity_lock - INFO - 🔒 Liquidity Lock Verifier initialized with FLEXIBLE SCORING + SMART OVERRIDES
+2025-06-02 21:42:44,400 - liquidity_lock - INFO - 📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)
+2025-06-02 21:42:44,400 - liquidity_lock - INFO - 🚀 Early token exception: <24h old + low risk + low dev = auto-pass
+2025-06-02 21:42:44,400 - liquidity_lock - INFO - ⚡ Smart override: $50K+ liquidity + risk ≤2.5 + dev ≤15% = auto-pass
+2025-06-02 21:42:44,402 - main - INFO - Loaded 76 tokens from discovery bot
+2025-06-02 21:42:44,402 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 8000, 'max_market_cap': 75000, 'min_liquidity': 15000, 'min_age_minutes': 45, 'max_age_hours': 60}
+2025-06-02 21:42:44,402 - main - INFO - Initialized Solana Tracker filtered discovery system
+🔧 Creating SocialVerifier now...
+✅ SocialVerifier INIT complete
+2025-06-02 21:42:44,402 - social_verification - INFO - 🔑 TweetScout API Key loaded: ✅ Found
+2025-06-02 21:42:44,402 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-06-02 21:42:44,402 - social_verification - INFO - ⚠️ Skipping TweetScout API test to prevent hanging - using fallback scoring
+🔧 Created social_verifier instance.
+🔧 Verifier type after creation: <class 'social_verification.SocialVerifier'>
+2025-06-02 21:42:44,402 - main - INFO - Initialized Social Verification system
+2025-06-02 21:42:44,403 - meta_matcher - INFO - Meta Trend Matcher initialized with trending keywords
+2025-06-02 21:42:44,403 - main - INFO - Initialized Intelligent Decision Maker
+2025-06-02 21:42:44,403 - liquidity_lock - INFO - 🔒 Liquidity Lock Verifier initialized with FLEXIBLE SCORING + SMART OVERRIDES
+2025-06-02 21:42:44,403 - liquidity_lock - INFO - 📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)
+2025-06-02 21:42:44,403 - liquidity_lock - INFO - 🚀 Early token exception: <24h old + low risk + low dev = auto-pass
+2025-06-02 21:42:44,403 - liquidity_lock - INFO - ⚡ Smart override: $50K+ liquidity + risk ≤2.5 + dev ≤15% = auto-pass
+2025-06-02 21:42:44,403 - main - INFO - Initialized Liquidity Lock Verifier with smart scoring system
+2025-06-02 21:42:44,414 - main - INFO - Application started successfully
+[2025-06-02 21:42:44 +0000] [2845] [INFO] Handling signal: winch
+[2025-06-02 21:42:44 +0000] [2845] [INFO] Handling signal: winch
+2025-06-02 21:42:44,711 - token_tracker - INFO - Tracking cycle complete. 2 tokens remaining
+[2025-06-02 21:42:44 +0000] [2845] [INFO] Handling signal: winch
+[2025-06-02 21:42:44 +0000] [2845] [INFO] Handling signal: winch
+[2025-06-02 21:42:44 +0000] [2845] [INFO] Handling signal: winch
