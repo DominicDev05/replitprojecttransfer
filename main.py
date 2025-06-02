@@ -301,7 +301,18 @@ async def discover_tokens():
     Uses server-side filtering to only get tokens meeting your exact criteria.
     """
     global social_verifier, decision_generator, integrated_security_verifier
-    logger.info("Starting Solana Tracker filtered discovery loop")
+    
+    # Import stability components
+    try:
+        from stability_manager import stability_manager, health_checker, safe_async_wrapper, handle_telegram_errors
+        logger.info("Stability manager loaded successfully")
+    except ImportError as e:
+        logger.error(f"Could not load stability manager: {e}")
+        # Continue without stability manager but with basic error handling
+        stability_manager = None
+        health_checker = None
+    
+    logger.info("Starting Solana Tracker filtered discovery loop with enhanced stability")
     
     # Track processed tokens to avoid duplicate work
     processed_tokens = set()
@@ -321,13 +332,23 @@ async def discover_tokens():
     
     discovered_token_memory = load_token_memory()
     
+    discovery_cycle_count = 0
+    consecutive_failures = 0
+    max_consecutive_failures = 10
+    
     while True:
         try:
-            logger.info("🔄 STARTING NEW DISCOVERY CYCLE")
+            discovery_cycle_count += 1
+            logger.info(f"🔄 STARTING DISCOVERY CYCLE #{discovery_cycle_count}")
             logger.info("🔍 Running Solana Tracker filtered discovery...")
             
             # Update timestamp
             system_status["last_discovery_run"] = time.time()
+            
+            # Check if we should continue (graceful shutdown support)
+            if stability_manager and stability_manager.graceful_shutdown:
+                logger.info("Graceful shutdown requested, exiting discovery loop")
+                break
             
             # Clean up old tokens from memory (remove tokens older than 24 hours)
             # Limit memory size to prevent crashes
