@@ -126,17 +126,21 @@ class IntelligentDecisionMaker:
         # 3. Social Buzz Quality Score (40%) - Enhanced social traction focus
         social_data = token_data.get('social', {})
         
-        # Handle case where social_data might be a float (score) instead of dict
-        if isinstance(social_data, (int, float)):
-            # If social_data is just a score, create basic structure
-            social_score = float(social_data)
-            tweets = 20 if social_score >= 70 else 10  # Estimate based on score
-            users = 15 if social_score >= 70 else 8   # Estimate based on score
-            engagement = 500 if social_score >= 70 else 200  # Estimate based on score
-        else:
-            tweets = social_data.get('mention_count_24h', 0)
-            users = social_data.get('unique_users_24h', social_data.get('unique_users', 0))
-            engagement = social_data.get('avg_engagement_per_post', 0)
+        # Ensure we have a dictionary structure
+        if not isinstance(social_data, dict):
+            social_data = {}
+        
+        # Extract social metrics from the standardized structure
+        tweets = social_data.get('tweet_count', social_data.get('mention_count_24h', 0))
+        users = social_data.get('unique_users', social_data.get('unique_users_24h', 0))
+        engagement = social_data.get('avg_engagement', social_data.get('avg_engagement_per_post', 0))
+        
+        # If details are nested, try to extract from there
+        details = social_data.get('details', {})
+        if isinstance(details, dict) and not tweets:
+            tweets = details.get('mention_count_24h', details.get('tweet_count', 0))
+            users = details.get('unique_users_24h', details.get('unique_users', 0))
+            engagement = details.get('avg_engagement_per_post', details.get('avg_engagement', 0))
         
         # Enhanced social scoring breakdown (40 max points)
         social_score = 0
