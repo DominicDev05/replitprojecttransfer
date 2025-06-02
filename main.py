@@ -761,8 +761,7 @@ async def discover_tokens():
             import traceback
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
             logger.error(f"Full traceback: {traceback.format_exc()}")
-            # Use time.sleep instead of asyncio.sleep in synchronous context
-            time.sleep(10)  # Shorter wait, continue processing
+            await asyncio.sleep(10)  # Shorter wait, continue processing
 
 async def search_real_tokens(keyword: str) -> Dict[str, Dict[str, Any]]:
     """
@@ -1114,11 +1113,18 @@ async def startup():
     
     # Start background tasks
     global background_tasks
-    background_tasks = [
-        asyncio.create_task(update_system_status()),
-        asyncio.create_task(discover_tokens()),
-        asyncio.create_task(update_trending_tokens())
-    ]
+    try:
+        logger.info("Creating background tasks...")
+        background_tasks = [
+            asyncio.create_task(update_system_status()),
+            asyncio.create_task(discover_tokens()),
+            asyncio.create_task(update_trending_tokens())
+        ]
+        logger.info(f"Created {len(background_tasks)} background tasks successfully")
+    except Exception as e:
+        logger.error(f"Error creating background tasks: {e}")
+        import traceback
+        logger.error(traceback.format_exc())
     
     logger.info("Application started successfully")
 
@@ -1195,7 +1201,17 @@ import threading
 def run_async_tasks():
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
-    loop.run_until_complete(startup())
+    
+    try:
+        logger.info("🚀 Starting background task runner")
+        loop.run_until_complete(startup())
+        
+        # Keep the loop running
+        loop.run_forever()
+    except Exception as e:
+        logger.error(f"Error in background task runner: {e}")
+        import traceback
+        logger.error(traceback.format_exc())
     
 # Start background tasks in a separate thread
 startup_thread = threading.Thread(target=run_async_tasks)
