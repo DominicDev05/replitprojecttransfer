@@ -258,9 +258,16 @@ class IntelligentDecisionMaker:
             return True, "Social verification passed"
         
         # Fallback: Check basic social momentum
+        # Try multiple data locations for tweet count
         tweets = social_data.get('mention_count_24h', 0)
+        if tweets == 0:
+            tweets = social_data.get('tweet_count', 0)
+        if tweets == 0:
+            details = social_data.get('details', {})
+            tweets = details.get('mention_count_24h', 0)
+            
         if tweets < 15:  # Relaxed from 20
-            return False, "Insufficient social momentum for sniper mode"
+            return False, f"Insufficient social momentum for sniper mode (tweets: {tweets})"
             
         return True, "Sniper mode requirements met"
         
