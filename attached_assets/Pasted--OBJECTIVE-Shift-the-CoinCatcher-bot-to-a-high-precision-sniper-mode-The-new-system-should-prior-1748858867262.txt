@@ -1,0 +1,81 @@
+🧠 OBJECTIVE:
+Shift the CoinCatcher bot to a high-precision sniper mode. The new system should prioritize accuracy over volume, output only 1–2 elite signals per day, and rely on deep cross-verification.
+
+🔧 1. ADD “COMPOSITE CONVICTION SCORE” (0–100)
+Add new weighted scoring system that combines:
+
+Factor	Weight	Threshold
+🔍 Market Fit (MC/Vol)	25%	Vol/MC ≥ 0.3
+🛡 Security Trust	20%	Risk ≤ 2.0
+📡 Social Buzz Quality	20%	Tweets ≥ 40, Users ≥ 15, High Followers
+🧠 Narrative Meta Fit	15%	Matches hot meta (AI, Trump, Pepe)
+🔒 Liquidity/Dev Locks	20%	≥60% locked, ≤12% dev wallet
+
+Each category gives 0–20 points → Final score out of 100.
+
+Only buy tokens with conviction ≥ 85.
+
+🔧 2. BULLISH CONFIDENCE SCORING (Dynamic Explanation Generator)
+Use the conviction score to also generate bullish analysis copy:
+
+python
+Kopieren
+Bearbeiten
+if score >= 90:
+    text = "🔒 Extremely tight liquidity, trending on Twitter, and fits current narrative perfectly."
+elif score >= 85:
+    text = "📈 Great early volume and security. Looks like a high-confidence play."
+🔧 3. IMPLEMENT SIGNAL DELAY FILTER
+Only buy tokens after minimum 20 mins of runtime + consistent volume.
+
+python
+Kopieren
+Bearbeiten
+if age < 0.33 hours:
+    skip unless 5min volume > $30K
+Why? Most rugs and failed coins launch hard then fade in 15m. Delay = higher signal quality.
+
+🔧 4. ONLY SEND BUY IF “DOUBLE PASS”:
+Add this rule:
+
+A token must pass both:
+
+🔍 Main pipeline filters and
+
+🧠 Custom “Top Pick” heuristics:
+
+2+ sniper buys
+
+trending >50 tweets
+
+<2hr old
+
++50% price in 15m
+
+→ If it doesn't pass both, do not alert — even if technically valid.
+
+🔧 5. DAILY BOT “MODE SWITCHING” (Based on Win Rate)
+Add internal logic:
+
+python
+Kopieren
+Bearbeiten
+# If win rate over past 10 signals < 30%
+    switch to sniper mode (only signals with 90+ conviction)
+# If win rate > 75%
+    enable “opportunistic mode” (allow 80–85% conviction signals)
+This allows adaptive precision, not just fixed thresholds.
+
+🔧 6. REMOVE ALL HARD RULES THAT BLOCK FOR “NO REASON”
+No more hard bans like “dev wallet >15% = fail”
+
+Use these as risk penalties, not walls
+
+✅ RESULTING BEHAVIOR
+1–3 ultra-high-quality calls/day
+
+80% hit target zone
+
+Detailed Telegram messages explaining why
+
+Build trust with users: every signal = sniper shot, not noise

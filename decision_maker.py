@@ -40,15 +40,38 @@ class IntelligentDecisionMaker:
     def __init__(self):
         """Initialize the intelligent decision maker"""
         
-        # Updated scoring weights based on 72h performance analysis
+        # NEW COMPOSITE CONVICTION SCORING (June 2, 2025 - Sniper Mode)
+        self.conviction_weights = {
+            "market_fit": 0.25,        # Volume/Market Cap ratio
+            "security_trust": 0.20,    # Risk score and safety
+            "social_buzz": 0.20,       # Quality social engagement
+            "narrative_meta": 0.15,    # Trending narrative alignment
+            "liquidity_locks": 0.20    # Liquidity and dev lock security
+        }
+        
+        # Sniper mode thresholds
+        self.min_conviction_score = 85  # Only buy signals with ≥85% conviction
+        self.elite_conviction_score = 90  # Premium signals with detailed analysis
+        self.min_token_age_hours = 0.33  # 20 minutes minimum runtime
+        self.min_high_volume_threshold = 30000  # $30K for early tokens
+        
+        # Trending narratives for meta scoring
+        self.hot_narratives = ['ai', 'trump', 'pepe', 'maga', 'elon', 'biden', 'cat', 'dog']
+        
+        # Daily signal limits for precision mode
+        self.max_daily_signals = 2
+        self.signals_sent_today = 0
+        self.last_reset_day = datetime.now().strftime('%Y-%m-%d')
+        
+        # Legacy weights for backward compatibility
         self.weights = {
-            "social_score": 0.30,      # Reduced from 0.40 - was overweighted and gameable
-            "security_score": 0.25,    # Increased from 0.15 - critical for avoiding failures
-            "sentiment_score": 0.15,   # Keep same - important for narrative strength
-            "liquidity_score": 0.10,   # NEW - essential for tradeable positions
-            "age_score": 0.10,         # Keep same - newer tokens have more potential
-            "market_score": 0.05,      # NEW - market cap appropriateness
-            "volume_score": 0.05       # Keep minimal - less reliable indicator
+            "social_score": 0.30,
+            "security_score": 0.25,
+            "sentiment_score": 0.15,
+            "liquidity_score": 0.10,
+            "age_score": 0.10,
+            "market_score": 0.05,
+            "volume_score": 0.05
         }
         
         # Decision thresholds - DYNAMIC based on signal volume
