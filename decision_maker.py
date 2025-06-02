@@ -131,16 +131,23 @@ class IntelligentDecisionMaker:
             social_data = {}
         
         # Extract social metrics from the standardized structure
-        tweets = social_data.get('tweet_count', social_data.get('mention_count_24h', 0))
-        users = social_data.get('unique_users', social_data.get('unique_users_24h', 0))
-        engagement = social_data.get('avg_engagement', social_data.get('avg_engagement_per_post', 0))
-        
-        # If details are nested, try to extract from there
+        # First try the main level, then try details
         details = social_data.get('details', {})
-        if isinstance(details, dict) and not tweets:
-            tweets = details.get('mention_count_24h', details.get('tweet_count', 0))
-            users = details.get('unique_users_24h', details.get('unique_users', 0))
-            engagement = details.get('avg_engagement_per_post', details.get('avg_engagement', 0))
+        
+        tweets = social_data.get('tweet_count', 0)
+        if tweets == 0:
+            tweets = details.get('mention_count_24h', 0)
+            
+        users = social_data.get('unique_users', 0)
+        if users == 0:
+            users = details.get('unique_users', 0)
+            
+        # For engagement, calculate from total engagement and tweets
+        engagement = social_data.get('avg_engagement', 0)
+        if engagement == 0 and isinstance(details, dict):
+            total_engagement = details.get('engagement_24h', 0)
+            if total_engagement > 0 and tweets > 0:
+                engagement = total_engagement / tweets
         
         # Enhanced social scoring breakdown (40 max points)
         social_score = 0
@@ -191,9 +198,11 @@ class IntelligentDecisionMaker:
         scores['narrative_meta'] = meta_score
         
         # 5. Liquidity/Dev Locks Score (20%)
-        liquidity_data = token_data.get('liquidity', {})
-        locked_percent = liquidity_data.get('locked_percent', 0)
-        dev_holdings = liquidity_data.get('dev_holdings_percent', 100)
+        liquidity_data = token_data.get('liquidity_lock', {})
+        if not isinstance(liquidity_data, dict):
+            liquidity_data = {}
+        locked_percent = liquidity_data.get('locked_percentage', 0)
+        dev_holdings = liquidity_data.get('dev_holdings', 100)
         
         if locked_percent >= 60 and dev_holdings <= 12:
             scores['liquidity_locks'] = 20
