@@ -1,0 +1,82 @@
+✅ REPLI AGENT SYSTEM COMMAND
+Title: Dual-Mode Signal Engine – Sniper Mode & Early Entry Mode
+Objective: Implement two parallel signal lanes: one for ultra-high-conviction sniper signals, and another for early high-potential opportunities that meet strict safety filters. Both modes must operate simultaneously without performance conflicts or duplicate processing.
+
+🧠 Overview
+You will update the signal generation engine to support two modes:
+
+🟢 Sniper Mode: Ultra-high conviction, elite signals
+
+🟠 Early Entry Mode: Promising early-stage plays that meet strong safety conditions
+
+Every token will be processed through a shared verification and scoring pipeline. At the decision stage, tokens will be routed into one of the two lanes based on conviction score and filters. Only one signal is sent per token. No overlap.
+
+🔄 Pipeline Structure (Shared for Both Modes)
+Discovery: Solana Tracker
+
+Market Validation: DexScreener
+
+Security Verification: AlphaMemeAnalyzer
+
+Liquidity Lock Check
+
+Social Verification: TweetScout
+
+Conviction Scoring (0–100 system)
+
+⚙️ Conviction Score Breakdown (Shared Logic)
+Use this scoring model for both modes:
+
+python
+Kopieren
+Bearbeiten
+max_scores = {
+  "market_fit": 25,
+  "security": 10,
+  "social": 50,   # Increased from 40 to absorb narrative points
+  "narrative": 5,
+  "liquidity": 20
+}
+Conviction score = sum of component scores (max 100).
+
+🟢 SNIPER MODE (Ultra-High Conviction)
+Trigger:
+
+python
+Kopieren
+Bearbeiten
+if conviction_score >= 85:
+    signal_type = "sniper"
+Behavior:
+
+Sends BUY SIGNAL
+
+Reserved for tokens with strong metrics across all categories
+
+No daily limit (rare by design)
+
+Telegram label: ✅ BUY SIGNAL – Precision
+
+🟠 EARLY ENTRY MODE (Strategic Risk Exposure)
+Trigger:
+
+python
+Kopieren
+Bearbeiten
+if (
+    70 <= conviction_score < 85 and
+    lock_percent >= 50 and
+    risk_score <= 3.5 and
+    market_cap <= 75000 and
+    (volume_5m >= 30000 or engagement >= 2000)
+):
+    signal_type = "early_entry"
+Behavior:
+
+Sends EARLY ENTRY alert
+
+Aimed at catching breakout plays early
+
+Must meet safety conditions (not a “loosened” sniper)
+
+Telegram label: ⚠️ Early Entry – High Potential

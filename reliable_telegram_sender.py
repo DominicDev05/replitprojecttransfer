@@ -323,9 +323,18 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         bullish_reasons = bullish_reasons[:3]
         bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
         
+        # Get signal type for appropriate header
+        signal_type = token_data.get('signal_type', 'early_entry')
+        
+        # Format header based on signal type
+        if signal_type == 'sniper':
+            header = "🚨 *NEW SNIPER OPPORTUNITY!* 🚨"
+        else:
+            header = "🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨"
+        
         # Format the message with no decimals and smoother language
         message = (
-            f"🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨\n\n"
+            f"{header}\n\n"
             f"🪙 {name} (${symbol})\n"
             f"📐 `{address}`\n\n"
             f"💎 Market Cap: ${market_cap//1000}K\n"

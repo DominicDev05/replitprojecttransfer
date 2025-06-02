@@ -271,30 +271,119 @@ class IntelligentDecisionMaker:
             
         return True, "Sniper mode requirements met"
         
-    def make_sniper_decision(self, token_data: Dict[str, Any]) -> Tuple[str, float, str]:
+    def make_dual_mode_decision(self, token_data: Dict[str, Any]) -> Tuple[str, str, float, str]:
         """
-        Make decision using sniper mode with composite conviction scoring.
+        Make dual-mode decision: sniper or early entry based on conviction and filters
         
         Returns:
-            Tuple of (decision, conviction_score, detailed_analysis)
+            Tuple of (decision, signal_type, conviction_score, detailed_analysis)
         """
         # Calculate composite conviction score
         conviction_score, bullish_analysis = self.calculate_composite_conviction(token_data)
         
-        # Check sniper mode requirements with early breakout exception
+        # Check basic sniper mode requirements first
         passes_sniper, sniper_reason = self.check_sniper_mode_requirements(token_data)
         
         if not passes_sniper:
-            return "SKIP", conviction_score, f"Sniper filter: {sniper_reason}"
-            
-        # CONVICTION-BASED DECISION (NO DAILY CAP)
-        if conviction_score >= self.min_conviction_score:
+            return "SKIP", "none", conviction_score, f"Failed basic requirements: {sniper_reason}"
+        
+        # Route to appropriate signal type based on conviction and filters
+        if conviction_score >= 85:
+            # SNIPER MODE: Ultra-high conviction
             detailed_analysis = f"🎯 SNIPER MODE SIGNAL\n"
             detailed_analysis += f"Conviction: {conviction_score}/100\n"
             detailed_analysis += f"{bullish_analysis}"
-            return "BUY", conviction_score, detailed_analysis
+            return "BUY", "sniper", conviction_score, detailed_analysis
+            
+        elif conviction_score >= 70:
+            # Check EARLY ENTRY MODE filters
+            passes_early_entry, early_reason = self.check_early_entry_requirements(token_data)
+            
+            if passes_early_entry:
+                detailed_analysis = f"⚡ EARLY ENTRY SIGNAL\n"
+                detailed_analysis += f"Conviction: {conviction_score}/100\n"
+                detailed_analysis += f"Safety: {early_reason}\n"
+                detailed_analysis += f"{bullish_analysis}"
+                return "BUY", "early_entry", conviction_score, detailed_analysis
+            else:
+                return "SKIP", "none", conviction_score, f"Early entry filters failed: {early_reason}"
         else:
-            return "SKIP", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥85)"
+            # Below both thresholds
+            return "SKIP", "none", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥70 for early entry, ≥85 for sniper)"
+
+    def check_early_entry_requirements(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Check if token meets early entry mode requirements
+        
+        Args:
+            token_data: Token data dictionary
+            
+        Returns:
+            Tuple of (passes, reason)
+        """
+        try:
+            # Extract data
+            market_cap = token_data.get('market_cap', 0)
+            risk_score = token_data.get('risk_score', 10)
+            volume_5min = token_data.get('volume_5min', 0)
+            
+            # Liquidity lock data
+            liquidity_data = token_data.get('liquidity_lock', {})
+            lock_percent = liquidity_data.get('locked_percentage', 0)
+            
+            # Social data
+            social_data = token_data.get('social', {})
+            engagement = social_data.get('details', {}).get('engagement_24h', 0)
+            
+            # Early entry safety filters
+            checks = []
+            
+            # 1. Liquidity lock requirement (≥50%)
+            if lock_percent >= 50:
+                checks.append("✅ Lock ≥50%")
+            else:
+                return False, f"Insufficient lock: {lock_percent}% (need ≥50%)"
+            
+            # 2. Risk score requirement (≤3.5)
+            if risk_score <= 3.5:
+                checks.append("✅ Low risk")
+            else:
+                return False, f"Risk too high: {risk_score}/10 (need ≤3.5)"
+            
+            # 3. Market cap requirement (≤75K)
+            if market_cap <= 75000:
+                checks.append("✅ Small cap")
+            else:
+                return False, f"Market cap too high: ${market_cap:,} (need ≤$75K)"
+            
+            # 4. Volume OR engagement requirement
+            volume_ok = volume_5min >= 30000
+            engagement_ok = engagement >= 2000
+            
+            if volume_ok or engagement_ok:
+                if volume_ok:
+                    checks.append("✅ Strong volume")
+                if engagement_ok:
+                    checks.append("✅ Strong engagement")
+            else:
+                return False, f"Insufficient activity: vol ${volume_5min:,}, eng {engagement:,}"
+            
+            reason = " | ".join(checks)
+            return True, reason
+            
+        except Exception as e:
+            logger.error(f"Error checking early entry requirements: {e}")
+            return False, f"Error in early entry check: {e}"
+
+    def make_sniper_decision(self, token_data: Dict[str, Any]) -> Tuple[str, float, str]:
+        """
+        Legacy method for backward compatibility - routes to dual mode
+        
+        Returns:
+            Tuple of (decision, conviction_score, detailed_analysis)
+        """
+        decision, signal_type, conviction_score, analysis = self.make_dual_mode_decision(token_data)
+        return decision, conviction_score, analysis
         self.model_file = "data/decision_model.pkl"
         self.scaler_file = "data/decision_scaler.pkl"
         

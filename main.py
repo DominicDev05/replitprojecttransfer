@@ -628,29 +628,28 @@ async def discover_tokens():
                             
                             # Stage 5: Decision & Signal Generation (only for socially viable tokens)
                             if is_socially_viable:
-                                logger.info(f"🎯 SNIPER MODE: Making conviction-based decision for {token_data.get('name', 'Unknown')}")
+                                logger.info(f"🎯 DUAL MODE: Making conviction-based decision for {token_data.get('name', 'Unknown')}")
                                 try:
-                                    # Use new sniper mode with composite conviction scoring
-                                    decision, conviction_score, detailed_analysis = decision_maker.make_sniper_decision(token_data)
+                                    # Use dual-mode decision system
+                                    decision, signal_type, conviction_score, detailed_analysis = decision_maker.make_dual_mode_decision(token_data)
                                     
-                                    # Store sniper mode results in token data
+                                    # Store decision results in token data
                                     token_data['conviction_score'] = conviction_score
-                                    token_data['sniper_analysis'] = detailed_analysis
-                                    token_data['decision_method'] = 'sniper_mode'
+                                    token_data['signal_type'] = signal_type
+                                    token_data['decision_analysis'] = detailed_analysis
+                                    token_data['decision_method'] = 'dual_mode'
                                     
-                                    logger.info(f"🎯 SNIPER RESULT: {decision} | Conviction: {conviction_score}/100")
+                                    logger.info(f"🎯 DUAL MODE RESULT: {decision} ({signal_type}) | Conviction: {conviction_score}/100")
                                     logger.info(f"📊 Analysis: {detailed_analysis}")
                                     
                                     if decision == "BUY":
-                                        # Import working telegram sender
-                                        from telegram_signal_sender import send_telegram_message, TelegramSignalSender
+                                        # Import the reliable signal sender
+                                        from reliable_telegram_sender import send_buy_signal
                                         
-                                        # Create sender instance and format signal
-                                        sender = TelegramSignalSender()
-                                        message = sender.format_signal_message(token_data)
+                                        # Signal type is already stored in token_data
                                         
-                                        # Send using the working format
-                                        success = send_telegram_message(message)
+                                        # Send using the reliable sender with dual-mode support
+                                        success = send_buy_signal(token_data)
                                         
                                         # Add token to 72h tracking system
                                         if success:
