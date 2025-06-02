@@ -1,0 +1,134 @@
+✅ REPLI AGENT COMMAND — Fix Internal Friction & Unlock 80%+ Win Potential
+🔧 OBJECTIVE:
+Resolve system collisions and tighten filter alignment across discovery, sniper scoring, runtime gating, and narrative logic. Implement smart overrides and ML-lite feedback to increase precision and signal flow without sacrificing quality.
+
+🔁 1. ALIGN DISCOVERY WITH SNIPER LOGIC
+Task: Update discovery_engine.py
+
+python
+Kopieren
+Bearbeiten
+# Adjust discovery liquidity filter:
+if liquidity >= 5_000:
+    allow_token = True
+elif volume_5m >= 30_000:
+    allow_token = True  # early spike exception
+else:
+    reject_token = True
+⏱ 2. ADD EARLY BREAKOUT EXCEPTION TO RUNTIME FILTER
+Task: Update decision_maker.py
+
+python
+Kopieren
+Bearbeiten
+# Adjust sniper delay condition:
+if token_age_minutes < 20:
+    if volume_5m >= 30000 and risk_score <= 3.0:
+        allow_early_entry = True
+    else:
+        skip_token = True
+📊 3. REPLACE DAILY SIGNAL CAP WITH SCORING THRESHOLD
+Task: In sniper_decision_logic.py
+
+python
+Kopieren
+Bearbeiten
+# Remove hard daily cap
+# Use conviction score as only limit
+if conviction_score >= 85:
+    send_signal = True
+🧠 4. BUILD META TREND MATCHER
+Task: Create meta_matcher.py
+
+python
+Kopieren
+Bearbeiten
+trending_keywords = ["trump", "ai", "pepe", "memegpt", "zombie", "solana", "anime", "president"]
+
+def matches_meta(token_name, tweets):
+    for keyword in trending_keywords:
+        if keyword.lower() in token_name.lower():
+            return True
+        if any(keyword.lower() in t.lower() for t in tweets):
+            return True
+    return False
+→ Use this to boost narrative_meta score by +10–15
+
+📡 5. UNIFY SOCIAL DATA FOR SCORING + BULLISH REASONING
+Task: In social_verification.py
+
+Create unified object:
+
+python
+Kopieren
+Bearbeiten
+token['social_profile'] = {
+  'mentions': 53,
+  'users': 18,
+  'engagement': 780,
+  'verified_accounts': 2,
+  'top_tweet': "🔥 Trump AI memecoin mooning..."
+}
+Use this in:
+
+social_score
+
+bullish_analysis_generator
+
+take-profit decisions
+
+📈 6. ADD MARKET PRESSURE INDEX
+Task: In market_validator.py
+
+python
+Kopieren
+Bearbeiten
+pressure = buys_last_5m / max(sells_last_5m, 1)
+
+if pressure >= 2.5:
+    market_score += 5
+    bullish_reasons.append("Buy pressure >2.5x in last 5m")
+elif pressure < 0.6:
+    market_score -= 5
+📘 7. IMPLEMENT SELF-EVALUATION TRACKING (ML-lite)
+Task: In signal_tracker.py
+
+After 72h, log:
+
+json
+Kopieren
+Bearbeiten
+{
+  "token": "Baby Trump AI",
+  "result": "WIN",
+  "roi": 3.8,
+  "reached_target": true,
+  "time_to_target": "13h"
+}
+Optional: Use average ROI over last 20 tokens to adjust thresholds automatically.
+
+🧹 8. CLEAN DISCOVERY OF STALE TOKENS
+Task: In discovery_engine.py
+
+python
+Kopieren
+Bearbeiten
+if token_age_hours >= 36:
+    reject_token = True
+✅ IMPLEMENTATION SUMMARY
+Module	Update
+discovery_engine.py	Liquidity filter, age cap
+decision_maker.py	Early entry override, pressure score
+sniper_decision.py	Remove hard cap, threshold-based logic
+social_verification.py	Unify scoring + reasoning data
+meta_matcher.py	Match trending narratives
+signal_tracker.py	Track ROI, win rate, result
+
+🧪 TEST MODE (Optional)
+Add config flag:
+
+json
+Kopieren
+Bearbeiten
+"mode": "sniper_test"
+→ In this mode, allow conviction_score >= 60 for experimentation and learning.

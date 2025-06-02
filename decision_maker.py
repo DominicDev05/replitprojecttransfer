@@ -40,6 +40,14 @@ class IntelligentDecisionMaker:
     def __init__(self):
         """Initialize the intelligent decision maker"""
         
+        # Import meta trend matcher for narrative analysis
+        try:
+            from meta_matcher import meta_matcher
+            self.meta_matcher = meta_matcher
+        except ImportError:
+            self.meta_matcher = None
+            logger.warning("Meta trend matcher not available")
+        
         # NEW COMPOSITE CONVICTION SCORING (June 2, 2025 - Sniper Mode)
         self.conviction_weights = {
             "market_fit": 0.25,        # Volume/Market Cap ratio
@@ -49,19 +57,14 @@ class IntelligentDecisionMaker:
             "liquidity_locks": 0.20    # Liquidity and dev lock security
         }
         
-        # Sniper mode thresholds
+        # Sniper mode thresholds - REMOVED DAILY CAP, USING CONVICTION ONLY
         self.min_conviction_score = 85  # Only buy signals with ≥85% conviction
         self.elite_conviction_score = 90  # Premium signals with detailed analysis
-        self.min_token_age_hours = 0.33  # 20 minutes minimum runtime
-        self.min_high_volume_threshold = 30000  # $30K for early tokens
+        self.min_token_age_minutes = 20  # 20 minutes minimum runtime
+        self.early_entry_volume_threshold = 30000  # $30K 5min volume for early entry exception
+        self.early_entry_risk_threshold = 3.0  # Max risk score for early entry
         
-        # Trending narratives for meta scoring
-        self.hot_narratives = ['ai', 'trump', 'pepe', 'maga', 'elon', 'biden', 'cat', 'dog']
-        
-        # Daily signal limits for precision mode
-        self.max_daily_signals = 2
-        self.signals_sent_today = 0
-        self.last_reset_day = datetime.now().strftime('%Y-%m-%d')
+        # REMOVED: Daily signal limits - now purely conviction-based
         
         # Legacy weights for backward compatibility
         self.weights = {
@@ -174,33 +177,36 @@ class IntelligentDecisionMaker:
         
     def check_sniper_mode_requirements(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
-        Check if token meets sniper mode double-pass requirements.
+        Check if token meets sniper mode requirements with early breakout exception.
         
         Returns:
             Tuple of (passes_requirements, reason)
         """
-        # Check token age requirement
+        # Get token metrics
         token_age_hours = token_data.get('age_hours', 0)
+        token_age_minutes = token_age_hours * 60
         volume_5m = token_data.get('volume_5m', 0)
+        risk_score = token_data.get('risk_score', 10)
         
-        if token_age_hours < self.min_token_age_hours:
-            if volume_5m < self.min_high_volume_threshold:
-                return False, f"Token too young ({token_age_hours:.1f}h) without high volume"
-                
-        # Check daily signal limit
-        today = datetime.now().strftime('%Y-%m-%d')
-        if today != self.last_reset_day:
-            self.signals_sent_today = 0
-            self.last_reset_day = today
-            
-        if self.signals_sent_today >= self.max_daily_signals:
-            return False, "Daily signal limit reached (sniper mode)"
-            
-        # Check for trending indicators
+        # EARLY BREAKOUT EXCEPTION: Allow early entry for high-volume, low-risk tokens
+        if token_age_minutes < self.min_token_age_minutes:
+            if volume_5m >= self.early_entry_volume_threshold and risk_score <= self.early_entry_risk_threshold:
+                return True, f"Early breakout exception: ${volume_5m:,.0f} 5min volume, {risk_score:.1f} risk"
+            else:
+                return False, f"Token too young ({token_age_minutes:.0f}min) without breakout conditions"
+        
+        # REMOVED: Daily signal limits - now purely conviction-based
+        
+        # Basic social momentum check (flexible with 2-out-of-3 system)
         social_data = token_data.get('social', {})
-        tweets = social_data.get('mention_count_24h', 0)
         
-        if tweets < 20:
+        # Allow tokens that passed social verification
+        if social_data.get('verification_status') == 'PASS':
+            return True, "Social verification passed"
+        
+        # Fallback: Check basic social momentum
+        tweets = social_data.get('mention_count_24h', 0)
+        if tweets < 15:  # Relaxed from 20
             return False, "Insufficient social momentum for sniper mode"
             
         return True, "Sniper mode requirements met"
@@ -215,19 +221,17 @@ class IntelligentDecisionMaker:
         # Calculate composite conviction score
         conviction_score, bullish_analysis = self.calculate_composite_conviction(token_data)
         
-        # Check sniper mode requirements
+        # Check sniper mode requirements with early breakout exception
         passes_sniper, sniper_reason = self.check_sniper_mode_requirements(token_data)
         
         if not passes_sniper:
             return "SKIP", conviction_score, f"Sniper filter: {sniper_reason}"
             
-        # Only buy if conviction >= 85
+        # CONVICTION-BASED DECISION (NO DAILY CAP)
         if conviction_score >= self.min_conviction_score:
-            self.signals_sent_today += 1
             detailed_analysis = f"🎯 SNIPER MODE SIGNAL\n"
             detailed_analysis += f"Conviction: {conviction_score}/100\n"
-            detailed_analysis += f"{bullish_analysis}\n"
-            detailed_analysis += f"Signal #{self.signals_sent_today}/2 today"
+            detailed_analysis += f"{bullish_analysis}"
             return "BUY", conviction_score, detailed_analysis
         else:
             return "SKIP", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥85)"

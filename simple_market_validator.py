@@ -83,22 +83,21 @@ class SimpleMarketValidator:
                 'dex': best_pair.get('dexId', 'unknown')
             }
             
-            # VERY FLEXIBLE VALIDATION (June 2, 2025 - Testing Mode)
-            min_liquidity = 1000   # Reduced from $15K to $1K for more token flow
-            min_market_cap = 1000  # Reduced from $8K to $1K for more token flow
+            # STRATEGIC LIQUIDITY VALIDATION (June 2, 2025 - Aligned with Sniper Logic)
+            min_liquidity = 5000   # Base $5K minimum liquidity
+            min_market_cap = 1000  # Low market cap for growth potential
             max_market_cap = 75000  # Keep upper limit
             
-            # Extract 5-minute volume for flexibility check
+            # Extract 5-minute volume for early breakout detection
             volume_5m = market_data.get('volume_5m', 0)
             if volume_5m == 0:
                 # Estimate 5-min volume from 24h volume
                 volume_5m = market_data['volume_24h'] / 288  # 24h divided by 5-minute intervals
             
-            # ULTRA FLEXIBLE RULE: Allow very low liquidity for any trading activity
-            if market_data['volume_24h'] > 0:  # Any volume at all
-                logger.info(f"🚀 TRADING ACTIVITY DETECTED: Volume ${market_data['volume_24h']:,.0f} allows ultra-low requirements")
-                min_liquidity = 100   # Ultra-low requirement for any trading activity
-                min_market_cap = 100  # Ultra-low requirement
+            # EARLY BREAKOUT EXCEPTION: Allow lower liquidity for high volume spikes
+            if volume_5m >= 30000:  # Early spike exception aligned with sniper logic
+                logger.info(f"🚀 EARLY BREAKOUT DETECTED: 5min volume ${volume_5m:,.0f} allows reduced liquidity requirement")
+                min_liquidity = 2000  # Reduced requirement for high-volume spikes
             
             if market_data['liquidity_usd'] < min_liquidity:
                 logger.warning(f"❌ Insufficient liquidity: ${market_data['liquidity_usd']:,.2f}")
