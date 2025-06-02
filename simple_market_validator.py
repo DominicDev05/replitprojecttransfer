@@ -83,10 +83,10 @@ class SimpleMarketValidator:
                 'dex': best_pair.get('dexId', 'unknown')
             }
             
-            # FLEXIBLE LIQUIDITY VALIDATION (June 2, 2025 - Signal Flow Enhancement)
-            min_liquidity = 15000  # Default $15K minimum liquidity
-            min_market_cap = 8000   # $8K minimum market cap
-            max_market_cap = 75000  # $75K maximum market cap
+            # VERY FLEXIBLE VALIDATION (June 2, 2025 - Testing Mode)
+            min_liquidity = 1000   # Reduced from $15K to $1K for more token flow
+            min_market_cap = 1000  # Reduced from $8K to $1K for more token flow
+            max_market_cap = 75000  # Keep upper limit
             
             # Extract 5-minute volume for flexibility check
             volume_5m = market_data.get('volume_5m', 0)
@@ -94,10 +94,11 @@ class SimpleMarketValidator:
                 # Estimate 5-min volume from 24h volume
                 volume_5m = market_data['volume_24h'] / 288  # 24h divided by 5-minute intervals
             
-            # FLEXIBLE LIQUIDITY RULE: Allow lower liquidity for high-volume tokens
-            if volume_5m >= 25000 and market_data['liquidity_usd'] >= 8000:
-                logger.info(f"🚀 HIGH VOLUME FLEXIBILITY: 5min volume ${volume_5m:,.0f} allows reduced liquidity requirement")
-                min_liquidity = 8000  # Reduced requirement for high-volume tokens
+            # ULTRA FLEXIBLE RULE: Allow very low liquidity for any trading activity
+            if market_data['volume_24h'] > 0:  # Any volume at all
+                logger.info(f"🚀 TRADING ACTIVITY DETECTED: Volume ${market_data['volume_24h']:,.0f} allows ultra-low requirements")
+                min_liquidity = 100   # Ultra-low requirement for any trading activity
+                min_market_cap = 100  # Ultra-low requirement
             
             if market_data['liquidity_usd'] < min_liquidity:
                 logger.warning(f"❌ Insufficient liquidity: ${market_data['liquidity_usd']:,.2f}")
