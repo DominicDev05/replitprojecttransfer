@@ -1,0 +1,67 @@
+2025-06-02 10:43:18,091 - main - INFO - 🎯 Processing token: Krash (KRASH)
+2025-06-02 10:43:18,093 - main - INFO - 📝 Added Krash to 24-hour memory
+2025-06-02 10:43:18,093 - main - INFO - 🔍 Validating market cap for Krash
+2025-06-02 10:43:18,215 - market_validator - INFO - ✅ Market validation PASSED for 4wMM1b1g3HiZuuxnxLKMHAPZHUWBcBiq1w6cEe7aiVji
+2025-06-02 10:43:18,215 - market_validator - INFO -    💰 Market Cap: $35,125.00
+2025-06-02 10:43:18,215 - market_validator - INFO -    💧 Liquidity: $41,029.36
+2025-06-02 10:43:18,215 - main - INFO - ✅ Market validation PASSED for Krash
+2025-06-02 10:43:18,215 - main - INFO - 📊 Real market cap: $35,125.00
+2025-06-02 10:43:18,215 - main - INFO - 💧 Real liquidity: $41,029.36
+2025-06-02 10:43:18,215 - main - INFO - 🔒 Running security verification for Krash
+2025-06-02 10:43:18,215 - integrated_security - INFO - Successfully verified 4wMM1b1g3HiZuuxnxLKMHAPZHUWBcBiq1w6cEe7aiVji using AlphaMemeAnalyzer
+2025-06-02 10:43:18,215 - main - INFO - 📊 Risk Assessment: 3.0/10 | Source: AlphaMemeAnalyzer
+2025-06-02 10:43:18,215 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-06-02 10:43:23,215 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=3.0000000000000004
+2025-06-02 10:43:23,215 - main - INFO - ✅ Token Krash PASSED security verification (Risk: 3.0/10)
+2025-06-02 10:43:23,215 - main - INFO - 🔄 Continuing to liquidity lock verification for Krash
+2025-06-02 10:43:23,215 - main - INFO - 🔒 Running liquidity lock verification for Krash
+2025-06-02 10:43:23,216 - liquidity_lock - INFO - 🔒 Verifying liquidity lock for Krash
+2025-06-02 10:43:23,257 - liquidity_lock - INFO - 🔒 Lock Analysis for Krash:
+2025-06-02 10:43:23,257 - liquidity_lock - INFO -    🔐 Locked %: 90.0%
+2025-06-02 10:43:23,257 - liquidity_lock - INFO -    🔥 Burned %: 60.0%
+2025-06-02 10:43:23,257 - liquidity_lock - INFO -    ⏰ Lock Duration: 80 days
+2025-06-02 10:43:23,257 - liquidity_lock - INFO -    👤 Dev Holdings: 6.0%
+2025-06-02 10:43:23,257 - liquidity_lock - INFO - 🔍 FLEXIBLE SCORING CRITERIA (need 2/4):
+2025-06-02 10:43:23,257 - liquidity_lock - INFO -    Locked ≥60%: 90.0% ✅
+2025-06-02 10:43:23,258 - liquidity_lock - INFO -    Burned ≥30%: 60.0% ✅
+2025-06-02 10:43:23,258 - liquidity_lock - INFO -    Lock ≥7d: 80d ✅
+2025-06-02 10:43:23,258 - liquidity_lock - INFO -    Dev ≤15%: 6.0% ✅
+2025-06-02 10:43:23,258 - liquidity_lock - INFO - 📊 Score: 4/4 | Reason: Score 4/4 (locked 90.0%, burned 60.0%, lock 80d, dev 6.0%)
+2025-06-02 10:43:23,258 - liquidity_lock - INFO - Liquidity lock verification for Krash: ✅ PASS (secure)
+2025-06-02 10:43:23,258 - main - INFO - ✅ Token Krash PASSED liquidity lock verification
+2025-06-02 10:43:23,258 - main - INFO - 🔄 Continuing to social verification for Krash
+2025-06-02 10:43:23,258 - main - INFO - 🐦 Running social verification for Krash
+2025-06-02 10:43:23,258 - main - INFO - 📡 Starting social media lookup for Krash
+🔧 EXPERT TEST: About to await social verification for Krash
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for Krash
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-06-02 10:43:23,259 - social_verification - INFO - 🐦 Analyzing social activity for Krash (KRASH)
+2025-06-02 10:43:23,259 - social_verification - INFO - 💰 Market Cap: $35,125.00 → Small Cap (<$300K) → Score needed: 40
+2025-06-02 10:43:23,259 - social_verification - INFO - 🔍 TweetScout search strategies for Krash: ['Krash', 'KRASH', '$KRASH']
+2025-06-02 10:43:23,259 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Krash'
+2025-06-02 10:43:25,340 - social_verification - INFO - ✅ TweetScout success for query 'Krash': 19 tweets found
+2025-06-02 10:43:25,340 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Tue May 27 10:56:59 +0000 2025', 'id_str': '1927318108563247192', 'full_text': 'They r at a club, throwing it back to lipgloss by Charlie xcx\n#vikjayce #vikjay https://pbs.twimg.com/media/Gr81miHW8AAGf9z.jpg', 'user': {'id_str': '1879870791673884672', 'name': 'eಠ_ಠ', 'screen_name': 'krash888_', 'description': 'she/her | wasian | failed single father of four | ENTP | “Because I promised you.”', 'followers_count': 76, 'friends_count': 188, 'statuses_count': 8567, 'created_at': 'Thu Jan 16 12:40:08 +0000 2025', 'can_dm': True, 'avatar': 'https://pbs.twimg.com/profile_images/1926465115026591744/YjOSPHl3_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 5, 'retweet_count': 157, 'favorite_count': 1634, 'bookmark_count': 140, 'quote_count': 8, 'view_count': 17534, 'is_quote_status': False, 'conversation_id_str': '1927318108563247192', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'photo', 'link': 'https://pbs.twimg.com/media/Gr81miHW8AAGf9z.jpg', 'preview': ''}]}
+2025-06-02 10:43:25,340 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-06-02 10:43:25,341 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-06-02 10:43:25,341 - social_verification - INFO -   🔥 Avg Engagement: 213.9 → Engagement Score: 20/100
+2025-06-02 10:43:25,341 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-06-02 10:43:25,341 - social_verification - INFO -   👥 Unique Users: 14 (Multiplier: 1.0)
+2025-06-02 10:43:25,341 - social_verification - INFO -   🧮 Base Score: 46.0
+2025-06-02 10:43:25,341 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-06-02 10:43:25,341 - social_verification - INFO -   🎯 Final Score: 46.0/100
+2025-06-02 10:43:25,341 - social_verification - INFO - ❌ ALL TIERS FAILED for Krash
+2025-06-02 10:43:25,341 - social_verification - INFO -   Tweets: 19 (T1:≥50, T2:≥30, T3:≥25, Emergency:≥20)
+2025-06-02 10:43:25,341 - social_verification - INFO -   Users: 14 (T1:≥15, T2:≥12, T3:≥10, Emergency:≥8)
+2025-06-02 10:43:25,341 - social_verification - INFO -   Avg Engagement: 213.9 (T1:≥600, T2:≥500, T3:≥400, Emergency:≥300)
+2025-06-02 10:43:25,341 - social_verification - INFO -   Verified Boost: 0
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 2.08 seconds
+🔧 EXPERT TEST: await completed for Krash
+🔧 EXPERT TEST: Returned from social verification for Krash
+2025-06-02 10:43:25,342 - main - INFO - 👀 Social verification completed for Krash
+2025-06-02 10:43:25,342 - main - INFO - ❌ Token Krash failed social verification
+2025-06-02 10:43:25,342 - main - INFO - ✅ Processed token: Krash (4wMM1b1g3HiZuu
