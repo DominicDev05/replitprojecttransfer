@@ -136,14 +136,21 @@ class IntelligentDecisionMaker:
         else:
             scores['social_buzz'] = 5
             
-        # 4. Narrative Meta Fit Score (15%)
-        token_name = token_data.get('name', '').lower()
-        token_symbol = token_data.get('symbol', '').lower()
+        # 4. Narrative Meta Fit Score (15%) - Using Meta Trend Matcher
         meta_score = 0
-        for narrative in self.hot_narratives:
-            if narrative in token_name or narrative in token_symbol:
-                meta_score = 15
-                break
+        if self.meta_matcher:
+            # Use meta trend matcher for narrative analysis
+            narrative_analysis = self.meta_matcher.analyze_narrative_fit(token_data)
+            meta_score = narrative_analysis.get('narrative_boost', 0)
+        else:
+            # Fallback: Basic keyword matching
+            token_name = token_data.get('name', '').lower()
+            token_symbol = token_data.get('symbol', '').lower()
+            trending_keywords = ['trump', 'ai', 'pepe', 'maga', 'elon', 'biden', 'cat', 'dog']
+            for keyword in trending_keywords:
+                if keyword in token_name or keyword in token_symbol:
+                    meta_score = 15
+                    break
         scores['narrative_meta'] = meta_score
         
         # 5. Liquidity/Dev Locks Score (20%)
