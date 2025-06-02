@@ -300,20 +300,28 @@ async def discover_tokens():
     Main Solana Tracker filtered discovery loop - finds pre-filtered tokens every 60 seconds.
     Uses server-side filtering to only get tokens meeting your exact criteria.
     """
-    global social_verifier, decision_generator, integrated_security_verifier
-    
-    # Import stability components
     try:
-        from stability_manager import stability_manager, health_checker, safe_async_wrapper, handle_telegram_errors
-        logger.info("Stability manager loaded successfully")
-    except ImportError as e:
-        logger.error(f"Could not load stability manager: {e}")
-        # Continue without stability manager but with basic error handling
-        stability_manager = None
-        health_checker = None
-    
-    logger.info("Starting Solana Tracker filtered discovery loop with enhanced stability")
-    logger.info("🔄 Discovery loop task has started successfully")
+        logger.info("🔄 DISCOVERY FUNCTION ENTRY - Starting discovery task")
+        
+        global social_verifier, decision_generator, integrated_security_verifier
+        
+        # Import stability components
+        try:
+            from stability_manager import stability_manager, health_checker, safe_async_wrapper, handle_telegram_errors
+            logger.info("Stability manager loaded successfully")
+        except ImportError as e:
+            logger.error(f"Could not load stability manager: {e}")
+            # Continue without stability manager but with basic error handling
+            stability_manager = None
+            health_checker = None
+        
+        logger.info("Starting Solana Tracker filtered discovery loop with enhanced stability")
+        logger.info("🔄 Discovery loop task has started successfully")
+    except Exception as e:
+        logger.error(f"CRITICAL ERROR in discovery function entry: {e}")
+        import traceback
+        logger.error(f"Discovery function traceback: {traceback.format_exc()}")
+        return
     
     # Track processed tokens to avoid duplicate work
     processed_tokens = set()
