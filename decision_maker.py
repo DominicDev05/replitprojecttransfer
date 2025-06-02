@@ -48,12 +48,12 @@ class IntelligentDecisionMaker:
             self.meta_matcher = None
             logger.warning("Meta trend matcher not available")
         
-        # NEW COMPOSITE CONVICTION SCORING (June 2, 2025 - Sniper Mode)
+        # SOCIAL-FOCUSED CONVICTION SCORING (June 2, 2025 - Social Traction Priority)
         self.conviction_weights = {
             "market_fit": 0.25,        # Volume/Market Cap ratio
-            "security_trust": 0.20,    # Risk score and safety
-            "social_buzz": 0.20,       # Quality social engagement
-            "narrative_meta": 0.15,    # Trending narrative alignment
+            "security_trust": 0.10,    # Risk score and safety (reduced)
+            "social_buzz": 0.40,       # Quality social engagement (increased)
+            "narrative_meta": 0.05,    # Trending narrative alignment (reduced)
             "liquidity_locks": 0.20    # Liquidity and dev lock security
         }
         
@@ -112,44 +112,77 @@ class IntelligentDecisionMaker:
         else:
             scores['market_fit'] = 0
             
-        # 2. Security Trust Score (20%) - Risk assessment
+        # 2. Security Trust Score (10%) - Risk assessment (reduced weight)
         risk_score = token_data.get('risk_score', 10)
         if risk_score <= 2.0:
-            scores['security_trust'] = 20
-        elif risk_score <= 3.0:
-            scores['security_trust'] = 15
-        elif risk_score <= 4.0:
             scores['security_trust'] = 10
-        else:
+        elif risk_score <= 3.0:
+            scores['security_trust'] = 8
+        elif risk_score <= 4.0:
             scores['security_trust'] = 5
-            
-        # 3. Social Buzz Quality Score (20%)
-        social_data = token_data.get('social', {})
-        tweets = social_data.get('mention_count_24h', 0)
-        users = social_data.get('unique_users', 0)
-        if tweets >= 40 and users >= 15:
-            scores['social_buzz'] = 20
-        elif tweets >= 30 and users >= 12:
-            scores['social_buzz'] = 15
-        elif tweets >= 20 and users >= 8:
-            scores['social_buzz'] = 10
         else:
-            scores['social_buzz'] = 5
+            scores['security_trust'] = 2
             
-        # 4. Narrative Meta Fit Score (15%) - Using Meta Trend Matcher
+        # 3. Social Buzz Quality Score (40%) - Enhanced social traction focus
+        social_data = token_data.get('social', {})
+        
+        # Handle case where social_data might be a float (score) instead of dict
+        if isinstance(social_data, (int, float)):
+            # If social_data is just a score, create basic structure
+            social_score = float(social_data)
+            tweets = 20 if social_score >= 70 else 10  # Estimate based on score
+            users = 15 if social_score >= 70 else 8   # Estimate based on score
+            engagement = 500 if social_score >= 70 else 200  # Estimate based on score
+        else:
+            tweets = social_data.get('mention_count_24h', 0)
+            users = social_data.get('unique_users_24h', social_data.get('unique_users', 0))
+            engagement = social_data.get('avg_engagement_per_post', 0)
+        
+        # Enhanced social scoring breakdown (40 max points)
+        social_score = 0
+        
+        # Tweet Count (15 pts max)
+        if tweets >= 50:
+            social_score += 15
+        elif tweets >= 25:
+            social_score += 10
+        elif tweets >= 10:
+            social_score += 5
+        
+        # Unique Users (10 pts max)
+        if users >= 20:
+            social_score += 10
+        elif users >= 10:
+            social_score += 7
+        elif users >= 5:
+            social_score += 4
+        
+        # Avg Engagement (15 pts max)
+        if engagement >= 2000:
+            social_score += 15
+        elif engagement >= 800:
+            social_score += 10
+        elif engagement >= 300:
+            social_score += 5
+        
+        scores['social_buzz'] = social_score
+            
+        # 4. Narrative Meta Fit Score (5%) - Reduced weight, using Meta Trend Matcher
         meta_score = 0
         if self.meta_matcher:
             # Use meta trend matcher for narrative analysis
             narrative_analysis = self.meta_matcher.analyze_narrative_fit(token_data)
-            meta_score = narrative_analysis.get('narrative_boost', 0)
+            # Scale down the boost to match new 5-point max
+            raw_boost = narrative_analysis.get('narrative_boost', 0)
+            meta_score = min(5, raw_boost // 4)  # Scale 20 -> 5 max
         else:
-            # Fallback: Basic keyword matching
+            # Fallback: Basic keyword matching (reduced to 5 max)
             token_name = token_data.get('name', '').lower()
             token_symbol = token_data.get('symbol', '').lower()
             trending_keywords = ['trump', 'ai', 'pepe', 'maga', 'elon', 'biden', 'cat', 'dog']
             for keyword in trending_keywords:
                 if keyword in token_name or keyword in token_symbol:
-                    meta_score = 15
+                    meta_score = 5  # Reduced from 15 to 5
                     break
         scores['narrative_meta'] = meta_score
         
