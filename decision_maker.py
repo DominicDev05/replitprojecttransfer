@@ -83,14 +83,154 @@ class IntelligentDecisionMaker:
         # Machine learning components
         self.ml_model = None
         self.scaler = StandardScaler()
-        self.ml_enabled = False
-        self.feature_columns = [
-            'social_score', 'sentiment_score', 'security_score', 'age_score',
-            'holders_score', 'volume_score', 'engagement_score', 'liquidity_score'
-        ]
         
-        # Data storage
-        self.decisions_log_file = "data/decisions_log.csv"
+    def calculate_composite_conviction(self, token_data: Dict[str, Any]) -> Tuple[int, str]:
+        """
+        Calculate composite conviction score (0-100) for sniper mode.
+        
+        Returns:
+            Tuple of (conviction_score, bullish_analysis)
+        """
+        scores = {}
+        
+        # 1. Market Fit Score (25%) - Volume/Market Cap ratio
+        market_cap = token_data.get('market_cap', 0)
+        volume_24h = token_data.get('volume_24h', 0)
+        if market_cap > 0:
+            vol_mc_ratio = volume_24h / market_cap
+            if vol_mc_ratio >= 0.3:
+                scores['market_fit'] = 20
+            elif vol_mc_ratio >= 0.2:
+                scores['market_fit'] = 15
+            elif vol_mc_ratio >= 0.1:
+                scores['market_fit'] = 10
+            else:
+                scores['market_fit'] = 5
+        else:
+            scores['market_fit'] = 0
+            
+        # 2. Security Trust Score (20%) - Risk assessment
+        risk_score = token_data.get('risk_score', 10)
+        if risk_score <= 2.0:
+            scores['security_trust'] = 20
+        elif risk_score <= 3.0:
+            scores['security_trust'] = 15
+        elif risk_score <= 4.0:
+            scores['security_trust'] = 10
+        else:
+            scores['security_trust'] = 5
+            
+        # 3. Social Buzz Quality Score (20%)
+        social_data = token_data.get('social', {})
+        tweets = social_data.get('mention_count_24h', 0)
+        users = social_data.get('unique_users', 0)
+        if tweets >= 40 and users >= 15:
+            scores['social_buzz'] = 20
+        elif tweets >= 30 and users >= 12:
+            scores['social_buzz'] = 15
+        elif tweets >= 20 and users >= 8:
+            scores['social_buzz'] = 10
+        else:
+            scores['social_buzz'] = 5
+            
+        # 4. Narrative Meta Fit Score (15%)
+        token_name = token_data.get('name', '').lower()
+        token_symbol = token_data.get('symbol', '').lower()
+        meta_score = 0
+        for narrative in self.hot_narratives:
+            if narrative in token_name or narrative in token_symbol:
+                meta_score = 15
+                break
+        scores['narrative_meta'] = meta_score
+        
+        # 5. Liquidity/Dev Locks Score (20%)
+        liquidity_data = token_data.get('liquidity', {})
+        locked_percent = liquidity_data.get('locked_percent', 0)
+        dev_holdings = liquidity_data.get('dev_holdings_percent', 100)
+        
+        if locked_percent >= 60 and dev_holdings <= 12:
+            scores['liquidity_locks'] = 20
+        elif locked_percent >= 40 and dev_holdings <= 15:
+            scores['liquidity_locks'] = 15
+        elif locked_percent >= 20:
+            scores['liquidity_locks'] = 10
+        else:
+            scores['liquidity_locks'] = 5
+            
+        # Calculate final conviction score
+        conviction_score = sum(scores.values())
+        
+        # Generate bullish analysis based on conviction
+        if conviction_score >= 90:
+            analysis = "🔒 Extremely tight liquidity, trending on Twitter, and fits current narrative perfectly."
+        elif conviction_score >= 85:
+            analysis = "📈 Great early volume and security. Looks like a high-confidence play."
+        elif conviction_score >= 80:
+            analysis = "⚡ Solid fundamentals with good social momentum building."
+        else:
+            analysis = "❌ Below conviction threshold for sniper mode."
+            
+        return conviction_score, analysis
+        
+    def check_sniper_mode_requirements(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Check if token meets sniper mode double-pass requirements.
+        
+        Returns:
+            Tuple of (passes_requirements, reason)
+        """
+        # Check token age requirement
+        token_age_hours = token_data.get('age_hours', 0)
+        volume_5m = token_data.get('volume_5m', 0)
+        
+        if token_age_hours < self.min_token_age_hours:
+            if volume_5m < self.min_high_volume_threshold:
+                return False, f"Token too young ({token_age_hours:.1f}h) without high volume"
+                
+        # Check daily signal limit
+        today = datetime.now().strftime('%Y-%m-%d')
+        if today != self.last_reset_day:
+            self.signals_sent_today = 0
+            self.last_reset_day = today
+            
+        if self.signals_sent_today >= self.max_daily_signals:
+            return False, "Daily signal limit reached (sniper mode)"
+            
+        # Check for trending indicators
+        social_data = token_data.get('social', {})
+        tweets = social_data.get('mention_count_24h', 0)
+        
+        if tweets < 20:
+            return False, "Insufficient social momentum for sniper mode"
+            
+        return True, "Sniper mode requirements met"
+        
+    def make_sniper_decision(self, token_data: Dict[str, Any]) -> Tuple[str, float, str]:
+        """
+        Make decision using sniper mode with composite conviction scoring.
+        
+        Returns:
+            Tuple of (decision, conviction_score, detailed_analysis)
+        """
+        # Calculate composite conviction score
+        conviction_score, bullish_analysis = self.calculate_composite_conviction(token_data)
+        
+        # Check sniper mode requirements
+        passes_sniper, sniper_reason = self.check_sniper_mode_requirements(token_data)
+        
+        if not passes_sniper:
+            return "SKIP", conviction_score, f"Sniper filter: {sniper_reason}"
+            
+        # Only buy if conviction >= 85
+        if conviction_score >= self.min_conviction_score:
+            self.signals_sent_today += 1
+            detailed_analysis = f"🎯 SNIPER MODE SIGNAL\n"
+            detailed_analysis += f"Conviction: {conviction_score}/100\n"
+            detailed_analysis += f"{bullish_analysis}\n"
+            detailed_analysis += f"Signal #{self.signals_sent_today}/2 today"
+            return "BUY", conviction_score, detailed_analysis
+        else:
+            return "SKIP", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥85)"
         self.model_file = "data/decision_model.pkl"
         self.scaler_file = "data/decision_scaler.pkl"
         
