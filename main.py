@@ -305,15 +305,10 @@ async def discover_tokens():
         
         global social_verifier, decision_generator, integrated_security_verifier
         
-        # Import stability components
-        try:
-            from stability_manager import stability_manager, health_checker, safe_async_wrapper, handle_telegram_errors
-            logger.info("Stability manager loaded successfully")
-        except ImportError as e:
-            logger.error(f"Could not load stability manager: {e}")
-            # Continue without stability manager but with basic error handling
-            stability_manager = None
-            health_checker = None
+        # Skip stability manager in background thread (signal handlers don't work here)
+        stability_manager = None
+        health_checker = None
+        logger.info("Running discovery loop without stability manager (background thread limitation)")
         
         logger.info("Starting Solana Tracker filtered discovery loop with enhanced stability")
         logger.info("🔄 Discovery loop task has started successfully")
