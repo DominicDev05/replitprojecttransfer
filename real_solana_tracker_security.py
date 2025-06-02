@@ -117,13 +117,12 @@ class RealSolanaTrackerSecurity:
             
             logger.info(f"Fetching real risk score for {token_address}")
             
-            try:
-                if not self.session:
-                    logger.error("No active session for API request")
-                    return None
-                    
-                timeout = aiohttp.ClientTimeout(total=10)
-                async with self.session.get(url, headers=headers, params=params, timeout=timeout) as response:
+            if not self.session:
+                logger.error("No active session for API request")
+                return None
+                
+            timeout = aiohttp.ClientTimeout(total=10)
+            async with self.session.get(url, headers=headers, params=params, timeout=timeout) as response:
                     if response.status == 200:
                         data = await response.json()
                         
@@ -184,9 +183,9 @@ class RealSolanaTrackerSecurity:
                         logger.error(f"API error {response.status}: {await response.text()}")
                         return None
                     
-            except Exception as e:
-                logger.error(f"Error fetching risk score for {token_address}: {e}")
-                return None
+        except Exception as e:
+            logger.error(f"Error fetching risk score for {token_address}: {e}")
+            return None
     
     async def verify_token_safety(self, token_address: str, 
                                  max_risk_score: float = 7.0) -> Tuple[bool, Dict[str, Any]]:

@@ -1,131 +1,5 @@
 [
   {
-    "token": "Barbie",
-    "name": "Barbie",
-    "address": "331qvf1nqVGsfjaM6k7iS4AzaYk1xFv9eAjRbgkNpump",
-    "entry_price": 0,
-    "entry_market_cap": 18904.239251741325,
-    "target_min_x": 1.8,
-    "target_max_x": 3.0,
-    "timestamp": 1748641139.4749,
-    "alerts_sent": {
-      "min_target_reached": true,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": true
-    },
-    "last_check": 1748900232.695523,
-    "last_price": 2.089e-05,
-    "last_market_cap": 20895.0,
-    "peak_roi": 2.6416297072308828
-  },
-  {
-    "token": "TFC",
-    "name": "TFC",
-    "address": "FoBg5UbaM3cWvP2fPkUuuwzub5jZ1qcoq3DBvDeRV8MN",
-    "entry_price": 0,
-    "entry_market_cap": 997303.9783633664,
-    "target_min_x": 2.6,
-    "target_max_x": 3.9,
-    "timestamp": 1748641147.773192,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748816467.596804,
-    "last_price": 0.997,
-    "last_market_cap": 997005.0,
-    "peak_roi": 1.0001684758511735
-  },
-  {
-    "token": "RASMR",
-    "name": "Rasmr | Ego",
-    "address": "egosvhB3PrDA9QP5p2qCNciizfJ7pj8TJmCofGygoF2",
-    "entry_price": 0,
-    "entry_market_cap": 30158.289932185988,
-    "target_min_x": 2.5,
-    "target_max_x": 3.8,
-    "timestamp": 1748641170.9331,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748900232.998379,
-    "last_price": 9.096e-06,
-    "last_market_cap": 9096.0,
-    "peak_roi": 1.0498605879575817
-  },
-  {
-    "token": "memecoin",
-    "name": "memecoin",
-    "address": "98Jd15uFyiczKB9Jsxz13qXEUrGKwXw13J94XxoWpump",
-    "entry_price": 0,
-    "entry_market_cap": 14704.874381173386,
-    "target_min_x": 1.7,
-    "target_max_x": 3.0,
-    "timestamp": 1748641199.886727,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748900233.163693,
-    "last_price": 3.883e-06,
-    "last_market_cap": 3880.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "TMT",
-    "name": "trump meme template",
-    "address": "7getpJt4g2oWsixA1ugtYpJtdQHfxbN1RH3ARCkVzJqc",
-    "entry_price": 0,
-    "entry_market_cap": 10465.971884492763,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748641208.922427,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748900233.296785,
-    "last_price": 3.975e-06,
-    "last_market_cap": 3975.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "Cheated",
-    "name": "The Wizard Liz",
-    "address": "66QbzWa6GVpuQBk6oQzztKK8zP3yPvGwPs1LqruvyV7v",
-    "entry_price": 0,
-    "entry_market_cap": 10692.522895134627,
-    "target_min_x": 1.7,
-    "target_max_x": 3.0,
-    "timestamp": 1748641231.823694,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748900233.421485,
-    "last_price": 5.409e-06,
-    "last_market_cap": 5410.0,
-    "peak_roi": 1.1525811186813297
-  },
-  {
     "token": "PRAYGE",
     "name": "Prayge",
     "address": "qJ954Fv3T1rvbwfK11qMbqx1HrFzbthH9GyFdMHPdeP",
@@ -141,9 +15,9 @@
       "social_spike": false,
       "reversal_warning": true
     },
-    "last_check": 1748900233.539862,
-    "last_price": 0.00274,
-    "last_market_cap": 2740274.0,
+    "last_check": 1748900564.568933,
+    "last_price": 0.002757,
+    "last_market_cap": 2757829.0,
     "peak_roi": 2.0495708910705783
   },
   {
@@ -162,7 +36,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748900233.685925,
+    "last_check": 1748900564.711195,
     "last_price": 0.0004564,
     "last_market_cap": 456488.0,
     "peak_roi": 5.424693998811646
