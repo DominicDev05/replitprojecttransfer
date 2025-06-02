@@ -1,0 +1,169 @@
+[2025-06-02 21:04:21 +0000] [1301] [INFO] Starting gunicorn 23.0.0
+[2025-06-02 21:04:21 +0000] [1301] [INFO] Listening at: http://0.0.0.0:5000 (1301)
+[2025-06-02 21:04:21 +0000] [1301] [INFO] Using worker: sync
+[2025-06-02 21:04:21 +0000] [1312] [INFO] Booting worker with pid: 1312
+2025-06-02 21:04:21,644 - adaptive_goplus - WARNING - GOPLUS_API_KEY not found in environment variables. Some security checks may fail.
+2025-06-02 21:04:21,645 - adaptive_goplus - INFO - Adaptive GoPlus client initialized
+2025-06-02 21:04:22,511 - market_validator - INFO - Simple Market Validator initialized
+2025-06-02 21:04:22,514 - main - INFO - 📊 Started 72-hour token tracking system
+2025-06-02 21:04:22,515 - performance_reporter - INFO - Performance Reporter initialized
+2025-06-02 21:04:22,515 - token_tracker - INFO - Loaded 45 tracked tokens
+2025-06-02 21:04:22,516 - performance_reporter - INFO - 📊 Performance reporting system started
+2025-06-02 21:04:22,516 - token_tracker - INFO - Starting continuous 72h tracking (checking every 300s)
+2025-06-02 21:04:22,516 - main - INFO - 📊 Started 12-hour performance reporting system
+2025-06-02 21:04:22,516 - token_tracker - INFO - Checking 45 tracked tokens...
+2025-06-02 21:04:22,517 - performance_reporter - INFO - Performance Reporter initialized
+2025-06-02 21:04:22,517 - telegram_bot_commands - INFO - Telegram bot command handler initialized
+2025-06-02 21:04:22,517 - telegram_bot_commands - INFO - 🤖 Telegram bot command listener started
+2025-06-02 21:04:22,517 - telegram_bot_commands - INFO - 🤖 Background command listener started
+2025-06-02 21:04:22,520 - main - INFO - 🤖 Started Telegram bot command handler
+2025-06-02 21:04:22,522 - integrated_security - ERROR - Failed to initialize Real Solana Tracker Security: expected an indented block after 'with' statement on line 122 (real_solana_tracker_security.py, line 123)
+2025-06-02 21:04:22,528 - solana_security - INFO - Loaded 1290 items from token security cache
+2025-06-02 21:04:22,528 - integrated_security - INFO - Fallback to AlphaMemeAnalyzer security verifier
+2025-06-02 21:04:22,529 - resilient_solana_tracker - INFO - Loaded 0 items from cache
+2025-06-02 21:04:22,529 - integrated_security - INFO - Initialized Solana Tracker client as fallback
+2025-06-02 21:04:22,529 - adaptive_goplus - WARNING - GOPLUS_API_KEY not found in environment variables. Some security checks may fail.
+2025-06-02 21:04:22,529 - adaptive_goplus - INFO - Adaptive GoPlus client initialized
+2025-06-02 21:04:22,529 - integrated_security - INFO - Initialized GoPlus client as fallback
+2025-06-02 21:04:22,529 - trading_validator - INFO - 🔍 Enhanced Trading Validator initialized
+2025-06-02 21:04:22,529 - trading_validator - INFO - 📊 Criteria: 50 txns/hour minimum
+2025-06-02 21:04:22,530 - liquidity_lock - INFO - 🔒 Liquidity Lock Verifier initialized with FLEXIBLE SCORING + SMART OVERRIDES
+2025-06-02 21:04:22,530 - liquidity_lock - INFO - 📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)
+2025-06-02 21:04:22,530 - liquidity_lock - INFO - 🚀 Early token exception: <24h old + low risk + low dev = auto-pass
+2025-06-02 21:04:22,530 - liquidity_lock - INFO - ⚡ Smart override: $50K+ liquidity + risk ≤2.5 + dev ≤15% = auto-pass
+2025-06-02 21:04:22,531 - main - INFO - Loaded 76 tokens from discovery bot
+2025-06-02 21:04:22,531 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 8000, 'max_market_cap': 75000, 'min_liquidity': 15000, 'min_age_minutes': 45, 'max_age_hours': 60}
+2025-06-02 21:04:22,531 - main - INFO - Initialized Solana Tracker filtered discovery system
+🔧 Creating SocialVerifier now...
+✅ SocialVerifier INIT complete
+2025-06-02 21:04:22,532 - social_verification - INFO - 🔑 TweetScout API Key loaded: ✅ Found
+2025-06-02 21:04:22,532 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-06-02 21:04:22,532 - social_verification - INFO - ⚠️ Skipping TweetScout API test to prevent hanging - using fallback scoring
+🔧 Created social_verifier instance.
+🔧 Verifier type after creation: <class 'social_verification.SocialVerifier'>
+2025-06-02 21:04:22,532 - main - INFO - Initialized Social Verification system
+2025-06-02 21:04:22,532 - meta_matcher - INFO - Meta Trend Matcher initialized with trending keywords
+2025-06-02 21:04:22,532 - main - INFO - Initialized Intelligent Decision Maker
+2025-06-02 21:04:22,532 - liquidity_lock - INFO - 🔒 Liquidity Lock Verifier initialized with FLEXIBLE SCORING + SMART OVERRIDES
+2025-06-02 21:04:22,532 - liquidity_lock - INFO - 📊 New Criteria: Score 2/4 to pass (60% lock, 30% burn, 7d duration, 15% dev max)
+2025-06-02 21:04:22,532 - liquidity_lock - INFO - 🚀 Early token exception: <24h old + low risk + low dev = auto-pass
+2025-06-02 21:04:22,532 - liquidity_lock - INFO - ⚡ Smart override: $50K+ liquidity + risk ≤2.5 + dev ≤15% = auto-pass
+2025-06-02 21:04:22,532 - main - INFO - Initialized Liquidity Lock Verifier with smart scoring system
+2025-06-02 21:04:22,540 - main - INFO - Application started successfully
+2025-06-02 21:04:22,676 - token_tracker - WARNING - Could not fetch data for Tracking Test Token
+2025-06-02 21:04:22,838 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:04:23,114 - token_tracker - WARNING - Could not fetch data for Ray Frog
+2025-06-02 21:04:23,924 - token_tracker - WARNING - Could not fetch data for TREET
+[2025-06-02 21:04:24 +0000] [1301] [INFO] Handling signal: winch
+2025-06-02 21:04:24,336 - token_tracker - WARNING - Could not fetch data for Stop Crypto Corruption
+[2025-06-02 21:04:24 +0000] [1301] [INFO] Handling signal: winch
+2025-06-02 21:04:25,094 - token_tracker - WARNING - Could not fetch data for Justice for Valeria
+2025-06-02 21:04:25,764 - token_tracker - WARNING - Could not fetch data for Lazarus Group
+2025-06-02 21:04:25,937 - token_tracker - WARNING - Could not fetch data for Hello Kitty
+2025-06-02 21:04:26,248 - token_tracker - WARNING - Could not fetch data for LABUBU
+2025-06-02 21:04:26,412 - token_tracker - WARNING - Could not fetch data for NEW WERATE MASCOT
+2025-06-02 21:04:26,546 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:04:26,754 - token_tracker - WARNING - Could not fetch data for NIGGER RAGE SATAN ENERGY RAPIST
+2025-06-02 21:04:26,897 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:04:27,467 - token_tracker - WARNING - Could not fetch data for TFC
+2025-06-02 21:04:28,174 - token_tracker - INFO - Tracking cycle complete. 45 tokens remaining
+2025-06-02 21:09:28,274 - token_tracker - INFO - Checking 45 tracked tokens...
+2025-06-02 21:09:28,274 - token_tracker - INFO - Token Tracking Test Token aged out (72h+ old)
+2025-06-02 21:09:28,274 - token_tracker - INFO - Stopped tracking Tracking Test Token
+2025-06-02 21:09:28,274 - token_tracker - INFO - Token Chipotle on Solana aged out (72h+ old)
+2025-06-02 21:09:28,274 - token_tracker - INFO - Stopped tracking Chipotle on Solana
+2025-06-02 21:09:28,274 - token_tracker - INFO - Token Sanrio aged out (72h+ old)
+2025-06-02 21:09:28,274 - token_tracker - INFO - Stopped tracking Sanrio
+2025-06-02 21:09:28,274 - token_tracker - INFO - Token Ray Frog aged out (72h+ old)
+2025-06-02 21:09:28,274 - token_tracker - INFO - Stopped tracking Ray Frog
+2025-06-02 21:09:28,274 - token_tracker - INFO - Token bull aged out (72h+ old)
+2025-06-02 21:09:28,274 - token_tracker - INFO - Stopped tracking bull
+2025-06-02 21:09:28,923 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:09:29,214 - token_tracker - WARNING - Could not fetch data for Stop Crypto Corruption
+2025-06-02 21:09:29,985 - token_tracker - WARNING - Could not fetch data for Justice for Valeria
+2025-06-02 21:09:30,560 - token_tracker - WARNING - Could not fetch data for Lazarus Group
+2025-06-02 21:09:30,720 - token_tracker - WARNING - Could not fetch data for Hello Kitty
+2025-06-02 21:09:30,902 - token_tracker - WARNING - Could not fetch data for LABUBU
+2025-06-02 21:09:31,053 - token_tracker - WARNING - Could not fetch data for NEW WERATE MASCOT
+2025-06-02 21:09:31,222 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:09:31,473 - token_tracker - WARNING - Could not fetch data for NIGGER RAGE SATAN ENERGY RAPIST
+2025-06-02 21:09:31,616 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:09:32,146 - token_tracker - WARNING - Could not fetch data for TFC
+2025-06-02 21:09:32,786 - token_tracker - INFO - Tracking cycle complete. 40 tokens remaining
+[2025-06-02 21:11:32 +0000] [1301] [INFO] Handling signal: winch
+[2025-06-02 21:11:32 +0000] [1301] [INFO] Handling signal: winch
+[2025-06-02 21:11:59 +0000] [1301] [INFO] Handling signal: winch
+2025-06-02 21:14:32,887 - token_tracker - INFO - Checking 40 tracked tokens...
+2025-06-02 21:14:32,887 - token_tracker - INFO - Token american toy aged out (72h+ old)
+2025-06-02 21:14:32,887 - token_tracker - INFO - Stopped tracking american toy
+2025-06-02 21:14:32,887 - token_tracker - INFO - Token dog wif suit aged out (72h+ old)
+2025-06-02 21:14:32,887 - token_tracker - INFO - Stopped tracking dog wif suit
+2025-06-02 21:14:32,887 - token_tracker - INFO - Token pochacco aged out (72h+ old)
+2025-06-02 21:14:32,887 - token_tracker - INFO - Stopped tracking pochacco
+2025-06-02 21:14:32,887 - token_tracker - INFO - Token Lil Tusk aged out (72h+ old)
+2025-06-02 21:14:32,887 - token_tracker - INFO - Stopped tracking Lil Tusk
+2025-06-02 21:14:32,887 - token_tracker - INFO - Token TREET aged out (72h+ old)
+2025-06-02 21:14:32,887 - token_tracker - INFO - Stopped tracking TREET
+2025-06-02 21:14:32,887 - token_tracker - INFO - Token Terrific Elon aged out (72h+ old)
+2025-06-02 21:14:32,887 - token_tracker - INFO - Stopped tracking Terrific Elon
+2025-06-02 21:14:32,888 - token_tracker - INFO - Token Stop Crypto Corruption aged out (72h+ old)
+2025-06-02 21:14:32,888 - token_tracker - INFO - Stopped tracking Stop Crypto Corruption
+2025-06-02 21:14:32,888 - token_tracker - INFO - Token Beanie Babies aged out (72h+ old)
+2025-06-02 21:14:32,888 - token_tracker - INFO - Stopped tracking Beanie Babies
+2025-06-02 21:14:32,888 - token_tracker - INFO - Token buy the fear aged out (72h+ old)
+2025-06-02 21:14:32,888 - token_tracker - INFO - Stopped tracking buy the fear
+2025-06-02 21:14:32,888 - token_tracker - INFO - Token trump mask aged out (72h+ old)
+2025-06-02 21:14:32,888 - token_tracker - INFO - Stopped tracking trump mask
+2025-06-02 21:14:32,888 - token_tracker - INFO - Token First House On The Moon aged out (72h+ old)
+2025-06-02 21:14:32,888 - token_tracker - INFO - Stopped tracking First House On The Moon
+2025-06-02 21:14:32,888 - token_tracker - INFO - Token Nuns Beatboxing aged out (72h+ old)
+2025-06-02 21:14:32,888 - token_tracker - INFO - Stopped tracking Nuns Beatboxing
+2025-06-02 21:14:33,067 - token_tracker - WARNING - Could not fetch data for Justice for Valeria
+2025-06-02 21:14:33,639 - token_tracker - WARNING - Could not fetch data for Lazarus Group
+2025-06-02 21:14:33,812 - token_tracker - WARNING - Could not fetch data for Hello Kitty
+2025-06-02 21:14:34,044 - token_tracker - WARNING - Could not fetch data for LABUBU
+2025-06-02 21:14:34,214 - token_tracker - WARNING - Could not fetch data for NEW WERATE MASCOT
+2025-06-02 21:14:34,398 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:14:34,673 - token_tracker - WARNING - Could not fetch data for NIGGER RAGE SATAN ENERGY RAPIST
+2025-06-02 21:14:35,056 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:14:35,846 - token_tracker - WARNING - Could not fetch data for TFC
+2025-06-02 21:14:36,512 - token_tracker - INFO - Tracking cycle complete. 28 tokens remaining
+2025-06-02 21:19:36,613 - token_tracker - INFO - Checking 28 tracked tokens...
+2025-06-02 21:19:36,613 - token_tracker - INFO - Token Justice for Valeria aged out (72h+ old)
+2025-06-02 21:19:36,613 - token_tracker - INFO - Stopped tracking Justice for Valeria
+2025-06-02 21:19:36,613 - token_tracker - INFO - Token Barbie aged out (72h+ old)
+2025-06-02 21:19:36,613 - token_tracker - INFO - Stopped tracking Barbie
+2025-06-02 21:19:36,613 - token_tracker - INFO - Token memecoin aged out (72h+ old)
+2025-06-02 21:19:36,613 - token_tracker - INFO - Stopped tracking memecoin
+2025-06-02 21:19:36,613 - token_tracker - INFO - Token cooking aged out (72h+ old)
+2025-06-02 21:19:36,613 - token_tracker - INFO - Stopped tracking cooking
+2025-06-02 21:19:36,613 - token_tracker - INFO - Token Lazarus Group aged out (72h+ old)
+2025-06-02 21:19:36,613 - token_tracker - INFO - Stopped tracking Lazarus Group
+2025-06-02 21:19:36,613 - token_tracker - INFO - Token Hello Kitty aged out (72h+ old)
+2025-06-02 21:19:36,613 - token_tracker - INFO - Stopped tracking Hello Kitty
+2025-06-02 21:19:36,822 - token_tracker - WARNING - Could not fetch data for LABUBU
+2025-06-02 21:19:36,994 - token_tracker - WARNING - Could not fetch data for NEW WERATE MASCOT
+2025-06-02 21:19:37,266 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:19:38,401 - token_tracker - WARNING - Could not fetch data for NIGGER RAGE SATAN ENERGY RAPIST
+2025-06-02 21:19:38,857 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:19:39,671 - token_tracker - WARNING - Could not fetch data for TFC
+2025-06-02 21:19:40,635 - token_tracker - INFO - Tracking cycle complete. 22 tokens remaining
+2025-06-02 21:24:40,736 - token_tracker - INFO - Checking 22 tracked tokens...
+2025-06-02 21:24:40,736 - token_tracker - INFO - Token LABUBU aged out (72h+ old)
+2025-06-02 21:24:40,736 - token_tracker - INFO - Stopped tracking LABUBU
+2025-06-02 21:24:40,906 - token_tracker - WARNING - Could not fetch data for NEW WERATE MASCOT
+2025-06-02 21:24:41,093 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:24:41,387 - token_tracker - WARNING - Could not fetch data for NIGGER RAGE SATAN ENERGY RAPIST
+2025-06-02 21:24:41,820 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:24:42,833 - token_tracker - WARNING - Could not fetch data for TFC
+2025-06-02 21:24:43,696 - token_tracker - INFO - Tracking cycle complete. 21 tokens remaining
+2025-06-02 21:29:43,796 - token_tracker - INFO - Checking 21 tracked tokens...
+2025-06-02 21:29:43,796 - token_tracker - INFO - Token NEW WERATE MASCOT aged out (72h+ old)
+2025-06-02 21:29:43,796 - token_tracker - INFO - Stopped tracking NEW WERATE MASCOT
+2025-06-02 21:29:43,796 - token_tracker - INFO - Token coin aged out (72h+ old)
+2025-06-02 21:29:43,796 - token_tracker - INFO - Stopped tracking coin
+2025-06-02 21:29:43,926 - token_tracker - WARNING - Could not fetch data for Chipotle on Solana
+2025-06-02 21:29:44,163 - token_tracker - WARNING - Could not fetch data for NIGGER RAGE SATAN ENERGY RAPIST
+2025-06-02 21:29:44,586 - token_tracker - WARNING - Could not fetch data for TREET
+2025-06-02 21:29:45,619 - token_tracker - WARNING - Could not fetch data for TFC
+2025-06-02 21:29:46,651 - token_tracker - INFO - Tracking cycle complete. 19 tokens remaining

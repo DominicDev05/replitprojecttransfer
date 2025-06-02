@@ -118,71 +118,75 @@ class RealSolanaTrackerSecurity:
             logger.info(f"Fetching real risk score for {token_address}")
             
             try:
+                if not self.session:
+                    logger.error("No active session for API request")
+                    return None
+                    
                 timeout = aiohttp.ClientTimeout(total=10)
                 async with self.session.get(url, headers=headers, params=params, timeout=timeout) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    
-                    # Extract risk information from the API response format
-                    risk_info = data.get("risk", {})
-                    risks_list = risk_info.get("risks", [])
-                    risk_score = risk_info.get("score", 5.0)
-                    is_rugged = risk_info.get("rugged", False)
-                    
-                    # Extract risk factor details
-                    risk_factors = []
-                    danger_factors = []
-                    warning_factors = []
-                    
-                    for risk in risks_list:
-                        risk_name = risk.get("name", "Unknown risk")
-                        risk_level = risk.get("level", "warning")
-                        risk_factors.append(risk_name)
+                    if response.status == 200:
+                        data = await response.json()
                         
-                        if risk_level == "danger":
-                            danger_factors.append(risk_name)
+                        # Extract risk information from the API response format
+                        risk_info = data.get("risk", {})
+                        risks_list = risk_info.get("risks", [])
+                        risk_score = risk_info.get("score", 5.0)
+                        is_rugged = risk_info.get("rugged", False)
+                        
+                        # Extract risk factor details
+                        risk_factors = []
+                        danger_factors = []
+                        warning_factors = []
+                        
+                        for risk in risks_list:
+                            risk_name = risk.get("name", "Unknown risk")
+                            risk_level = risk.get("level", "warning")
+                            risk_factors.append(risk_name)
+                            
+                            if risk_level == "danger":
+                                danger_factors.append(risk_name)
+                            else:
+                                warning_factors.append(risk_name)
+                        
+                        # Determine risk level based on score
+                        if risk_score <= 2:
+                            risk_level = "low"
+                        elif risk_score <= 5:
+                            risk_level = "medium"
+                        elif risk_score <= 8:
+                            risk_level = "high"
                         else:
-                            warning_factors.append(risk_name)
-                    
-                    # Determine risk level based on score
-                    if risk_score <= 2:
-                        risk_level = "low"
-                    elif risk_score <= 5:
-                        risk_level = "medium"
-                    elif risk_score <= 8:
-                        risk_level = "high"
+                            risk_level = "very_high"
+                        
+                        risk_data = {
+                            "risk_score": float(risk_score),
+                            "risk_level": risk_level,
+                            "risk_factors": risk_factors,
+                            "danger_factors": danger_factors,
+                            "warning_factors": warning_factors,
+                            "is_rugged": is_rugged,
+                            "total_risks": len(risks_list),
+                            "source": "Solana Tracker Risk API",
+                            "timestamp": time.time()
+                        }
+                        
+                        # Cache the result
+                        self._add_to_cache(cache_key, risk_data)
+                        
+                        logger.info(f"Got real risk score for {token_address}: {risk_data['risk_score']}/10")
+                        return risk_data
+                        
+                    elif response.status == 404:
+                        logger.warning(f"Token {token_address} not found in Solana Tracker")
+                        return None
+                        
                     else:
-                        risk_level = "very_high"
+                        logger.error(f"API error {response.status}: {await response.text()}")
+                        return None
                     
-                    risk_data = {
-                        "risk_score": float(risk_score),
-                        "risk_level": risk_level,
-                        "risk_factors": risk_factors,
-                        "danger_factors": danger_factors,
-                        "warning_factors": warning_factors,
-                        "is_rugged": is_rugged,
-                        "total_risks": len(risks_list),
-                        "source": "Solana Tracker Risk API",
-                        "timestamp": time.time()
-                    }
-                    
-                    # Cache the result
-                    self._add_to_cache(cache_key, risk_data)
-                    
-                    logger.info(f"Got real risk score for {token_address}: {risk_data['risk_score']}/10")
-                    return risk_data
-                    
-                elif response.status == 404:
-                    logger.warning(f"Token {token_address} not found in Solana Tracker")
-                    return None
-                    
-                else:
-                    logger.error(f"API error {response.status}: {await response.text()}")
-                    return None
-                    
-        except Exception as e:
-            logger.error(f"Error fetching risk score for {token_address}: {e}")
-            return None
+            except Exception as e:
+                logger.error(f"Error fetching risk score for {token_address}: {e}")
+                return None
     
     async def verify_token_safety(self, token_address: str, 
                                  max_risk_score: float = 7.0) -> Tuple[bool, Dict[str, Any]]:

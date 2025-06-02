@@ -123,7 +123,7 @@ class StabilityManager:
                         logger.warning(f"Attempt {attempt + 1} failed for {func.__name__}, retrying in {delay}s: {e}")
                         await asyncio.sleep(delay)
                 
-                raise last_exception
+                raise last_exception or Exception("All retry attempts failed")
             
             return wrapper
         return decorator
