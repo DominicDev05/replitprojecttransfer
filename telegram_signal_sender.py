@@ -401,10 +401,10 @@ class TelegramSignalSender:
 
     def format_signal_message(self, signal: Dict[str, Any]) -> str:
         """
-        Format a signal as a Telegram message
+        Format a signal as a Telegram message with SNIPER MODE conviction scoring
         
         Args:
-            signal: Signal data
+            signal: Signal data including conviction_score and sniper_analysis
             
         Returns:
             Formatted Telegram message
@@ -419,23 +419,41 @@ class TelegramSignalSender:
             age_hours = signal.get("age_hours", 0)
             risk_level = signal.get("risk_level", 5)
             
-            # Calculate enhanced confidence using new logic
-            confidence_score = self.calculate_confidence(signal)
+            # NEW: Extract sniper mode conviction data
+            conviction_score = signal.get("conviction_score", 0)
+            sniper_analysis = signal.get("sniper_analysis", "High-conviction opportunity")
+            decision_method = signal.get("decision_method", "legacy")
+            
+            # Use conviction score if available, otherwise fall back to legacy confidence
+            if conviction_score > 0:
+                confidence_display = f"{conviction_score}/100 (Sniper Mode)"
+                header = "🎯 <b>SNIPER MODE SIGNAL</b> 🎯"
+            else:
+                confidence_display = f"{self.calculate_confidence(signal)}%"
+                header = "🚨 <b>NEW MEMECOIN OPPORTUNITY DETECTED!</b> 🚨"
             
             # Calculate dynamic targets
             targets = self.calculate_targets(signal)
             
-            # Generate smart bullish analysis points
-            bullish_points = self.generate_bullish_analysis(signal)
+            # Use sniper analysis if available, otherwise generate bullish points
+            if conviction_score >= 85:
+                # For sniper mode signals, use the detailed analysis
+                bullish_analysis_text = sniper_analysis.replace("🎯 SNIPER MODE SIGNAL\n", "").replace(f"Conviction: {conviction_score}/100\n", "")
+            else:
+                # Generate legacy bullish analysis points
+                bullish_points = self.generate_bullish_analysis(signal)
+                while len(bullish_points) < 4:
+                    bullish_points.append("Technical indicators aligned")
+                bullish_analysis_text = f"""• {bullish_points[0]}
+• {bullish_points[1]}
+• {bullish_points[2]}
+• {bullish_points[3]}"""
             
             # Create enhanced risk visualization
             risk_dots = self.format_risk_dots(risk_level)
             
-            # Ensure we have at least 4 bullish points
-            while len(bullish_points) < 4:
-                bullish_points.append("Technical indicators aligned")
-            
-            message = f"""🚨 <b>NEW MEMECOIN OPPORTUNITY DETECTED!</b> 🚨
+            # Format message with sniper mode enhancements
+            message = f"""{header}
 
 🪙 <b>{name} (${symbol})</b>
 └ <code>{address}</code>
@@ -449,14 +467,10 @@ class TelegramSignalSender:
 <b>Min. Target —></b> ${targets['min_target_usd']:,.0f} ({targets['min_x']}x)
 <b>Max. Target —></b> ${targets['max_target_usd']:,.0f} ({targets['max_x']}x)
 
-🎲 <b>Probability Analysis:</b>
-• Bot Confidence: {confidence_score}%
+🧠 <b>Conviction Score:</b> {confidence_display}
 
 🤖 <b>Bullish Analysis:</b>
-• {bullish_points[0]}
-• {bullish_points[1]}
-• {bullish_points[2]}
-• {bullish_points[3]}
+{bullish_analysis_text}
 
 ⚠️ <b>Risk Level:</b> {risk_dots}"""
 
@@ -465,7 +479,7 @@ class TelegramSignalSender:
         except Exception as e:
             logger.error(f"Error formatting signal message: {e}")
             # Return a simple fallback message
-            return f"🚨 <b>NEW SIGNAL</b>\n\nToken: {signal.get('name', 'Unknown')}\nCheck the logs for details."
+            return f"🎯 <b>SNIPER MODE SIGNAL</b>\n\nToken: {signal.get('name', 'Unknown')}\nCheck the logs for details."
 
     def process_signals(self, signal_file: str):
         """
