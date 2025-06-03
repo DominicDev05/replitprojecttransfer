@@ -92,17 +92,17 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         Success status
     """
     try:
-        # Extract token data
+        # Extract token data with explicit type conversions
         symbol = token_data.get('symbol', 'UNKNOWN')
         name = token_data.get('name', 'Unknown Token')
         address = token_data.get('address', '')
-        confidence = token_data.get('confidence_score', 75)
-        market_cap = token_data.get('market_cap', 0)
-        volume_5min = token_data.get('volume_5min', 0)
-        liquidity = token_data.get('liquidity', 0)
-        created_hours_ago = token_data.get('age_hours', 24)
-        social_score = token_data.get('social_score', 0)
-        risk_level = token_data.get('risk_level', 3)
+        confidence = int(float(token_data.get('confidence_score', 75)))
+        market_cap = float(token_data.get('market_cap', 0))
+        volume_5min = float(token_data.get('volume_5min', 0))
+        liquidity = float(token_data.get('liquidity', 0))
+        created_hours_ago = float(token_data.get('age_hours', 24))
+        social_score = float(token_data.get('social_score', 0))
+        risk_level = int(float(token_data.get('risk_level', 3)))
         
         # Format created time
         if created_hours_ago <= 1:
@@ -113,8 +113,8 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             days = created_hours_ago // 24
             created_time = f"{days} day{'s' if days > 1 else ''} ago"
         
-        # Format risk level display
-        risk_display = "🔴" * min(risk_level, 5) + "⚪" * (5 - min(risk_level, 5))
+        # Format risk level display with safe type conversion
+        risk_display = "🔴" * int(min(risk_level, 5)) + "⚪" * int(5 - min(risk_level, 5))
         
         # Use ML-powered target prediction
         from ml_target_predictor import MLTargetPredictor
@@ -156,15 +156,15 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         social_data = token_data.get('social', {})
         liquidity_data = token_data.get('liquidity', {})
         
-        # Extract specific metrics
-        risk_score = security_data.get('risk_score', risk_level * 2)
-        owner_concentration = security_data.get('owner_concentration', 0)
+        # Extract specific metrics with type conversions
+        risk_score = float(security_data.get('risk_score', risk_level * 2))
+        owner_concentration = float(security_data.get('owner_concentration', 0))
         mint_authority = security_data.get('mint_authority_renounced', False)
-        liquidity_locked_pct = liquidity_data.get('locked_percentage', 0)
-        lock_duration_days = liquidity_data.get('lock_duration_days', 0)
-        total_mentions = social_data.get('total_mentions', 0)
-        mention_growth = social_data.get('mention_growth_1h', 0)
-        influencer_count = social_data.get('influencer_count', 0)
+        liquidity_locked_pct = float(liquidity_data.get('locked_percentage', 0))
+        lock_duration_days = float(liquidity_data.get('lock_duration_days', 0))
+        total_mentions = int(float(social_data.get('total_mentions', 0)))
+        mention_growth = float(social_data.get('mention_growth_1h', 0))
+        influencer_count = int(float(social_data.get('influencer_count', 0)))
         
         # 1. AGE & TIMING ANALYSIS - Specific to token's launch window
         age_analysis = ""
@@ -332,14 +332,9 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         else:
             header = "🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨"
         
-        # Ensure all values are numeric and handle float division properly
-        market_cap = float(market_cap) if market_cap else 0
-        volume_5min = float(volume_5min) if volume_5min else 0
-        min_target_mc = float(min_target_mc) if min_target_mc else 0
-        max_target_mc = float(max_target_mc) if max_target_mc else 0
-        min_multiplier = float(min_multiplier) if min_multiplier else 0
-        max_multiplier = float(max_multiplier) if max_multiplier else 0
-        confidence = float(confidence) if confidence else 0
+        # Debug type information
+        logger.info(f"DEBUG TYPES: MC={type(market_cap)}, Vol={type(volume_5min)}, MinMult={type(min_multiplier)}, MaxMult={type(max_multiplier)}")
+        logger.info(f"DEBUG VALUES: MC={market_cap}, Vol={volume_5min}, MinMult={min_multiplier}, MaxMult={max_multiplier}")
         
         # Format the message with no decimals and smoother language
         message = (
