@@ -228,15 +228,21 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["age_hours"] = 0
                 
-                # Get actual volume data - use 1h volume as best available proxy for 5min volume
+                # Get actual volume data - provide 1h volume for buy signal calculations
                 volume_1h = token.get("volume1h", token.get("volumeUsd1h", 0))
                 volume_24h = token.get("volume24h", token.get("volumeUsd24h", 0))
                 
-                # Use 1h volume divided by 12 as approximation for 5min volume
+                # Provide 1-hour volume for new buy signal logic
+                normalized["volume_1h"] = float(volume_1h) if volume_1h else 0
+                
+                # Calculate average volume for comparison (use 24h/24 as hourly average)
+                normalized["volume_avg"] = float(volume_24h) / 24 if volume_24h else 0
+                
+                # Keep legacy 5min for backward compatibility during transition
                 if volume_1h > 0:
                     normalized["volume_5min"] = float(volume_1h) / 12
                 elif volume_24h > 0:
-                    normalized["volume_5min"] = float(volume_24h) / 288  # 24h / 288 = 5min
+                    normalized["volume_5min"] = float(volume_24h) / 288
                 else:
                     normalized["volume_5min"] = 0
                 

@@ -11,7 +11,7 @@ SCORING BREAKDOWN:
 - Factor 2: Unique Users ≥12 → +2 points  
 - Factor 3: Avg Engagement ≥400 → +2 points
 - Factor 4: High Engagement Ratio ≥0.10 OR "army" in name → +1 point
-- Factor 5: Volume Spike (≥$30K OR ≥2x 30min avg) → +2 points
+- Factor 5: Volume Spike (≥$30K 1h OR ≥2x avg) → +2 points
 - Factor 6: Chart Momentum (price_slope > 0) → +2 points
 - Factor 7: Narrative Match → +1 point
 
@@ -74,19 +74,19 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
             f"✓ High Engagement Ratio: {engagement_ratio:.3f} ≥ 0.10 or Army tag (+1 point)"
         )
 
-    # Factor 5: Volume Spike (2 points) - FIXED VERSION
-    volume_5min = float(token_data.get("volume_5min", 0))
-    volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
-    threshold_2x = 2 * volume_30min_avg
+    # Factor 5: Volume Spike (2 points) - Updated to use 1-hour volume
+    volume_1h = float(token_data.get("volume_1h", 0))
+    volume_avg = float(token_data.get("volume_avg", 1))
+    threshold_2x = 2 * volume_avg
     logger.info(
-        f"🔍 Volume check: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}"
+        f"🔍 Volume check: 1h=${volume_1h:,.2f}, avg=${volume_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}"
     )
 
-    # Fixed: Added 1% tolerance for floating point precision issues
-    if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):
+    # Added 1% tolerance for floating point precision issues
+    if volume_1h >= 30000 or (volume_1h >= threshold_2x * 0.99):
         score += 2
         logger.info(
-            f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or ≥ 2x avg ${volume_30min_avg:,.2f} (+2 points)"
+            f"✓ Volume Spike: ${volume_1h:,.2f} 1h ≥ $30K or ≥ 2x avg ${volume_avg:,.2f} (+2 points)"
         )
 
     # Factor 6: Chart Momentum (2 points)
@@ -144,8 +144,8 @@ def test_examples():
         "unique_users": 25,  # +2 points (≥12)
         "avg_engagement": 850,  # +2 points (≥400)
         "engagement_ratio": 0.15,  # +1 point (≥0.10)
-        "volume_5min": 45000,  # +2 points (≥30K)
-        "volume_30min_avg": 15000,
+        "volume_1h": 45000,  # +2 points (≥30K)
+        "volume_avg": 15000,
         "price_slope": 0.05,  # +2 points (>0)
         "narrative_match": False,  # No points
         "token_name": "SALUTE"
@@ -160,8 +160,8 @@ def test_examples():
         "unique_users": 17,  # +2 points (≥12)
         "avg_engagement": 29.84,  # No points (need 400)
         "engagement_ratio": 0.029,  # No points (need 0.10)
-        "volume_5min": 3.587,  # +2 points (≥2x avg 1.7935)
-        "volume_30min_avg": 1.7935,
+        "volume_1h": 3.587,  # +2 points (≥2x avg 1.7935)
+        "volume_avg": 1.7935,
         "price_slope": 0,  # No points (need >0)
         "narrative_match": False,  # No points
         "token_name": "catsweater"

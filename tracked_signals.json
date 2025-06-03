@@ -15,9 +15,9 @@
       "social_spike": false,
       "reversal_warning": true
     },
-    "last_check": 1748990178.668205,
-    "last_price": 0.002782,
-    "last_market_cap": 2782798.0,
+    "last_check": 1748990411.505473,
+    "last_price": 0.00282,
+    "last_market_cap": 2820382.0,
     "peak_roi": 2.0495708910705783
   },
   {
@@ -57,10 +57,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748990179.300759,
-    "last_price": 6.582e-05,
-    "last_market_cap": 65829.0,
-    "peak_roi": 1.0123022036322256
+    "last_check": 1748990411.76824,
+    "last_price": 6.647e-05,
+    "last_market_cap": 66473.0,
+    "peak_roi": 1.0222054775561673
   },
   {
     "token": "Jew.Fun",
@@ -78,9 +78,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748990179.430983,
-    "last_price": 4.114e-05,
-    "last_market_cap": 41140.0,
+    "last_check": 1748990411.916152,
+    "last_price": 6.691e-05,
+    "last_market_cap": 66919.0,
     "peak_roi": 1.0
   },
   {
@@ -99,7 +99,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748990179.571258,
+    "last_check": 1748990412.005325,
     "last_price": 3.466e-06,
     "last_market_cap": 3466.0,
     "peak_roi": 1.0
