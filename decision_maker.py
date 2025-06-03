@@ -153,6 +153,10 @@ class IntelligentDecisionMaker:
         # Use the actual social verification score as primary input
         verification_score = token_data.get('social_verification_score', 0)
         
+        # Debug logging for social score calculation
+        logger.info(f"DEBUG: Social verification score from token_data: {verification_score}")
+        logger.info(f"DEBUG: Available keys in token_data: {list(token_data.keys())}")
+        
         if verification_score >= 85:
             social_score = 40  # Maximum points for excellent social
         elif verification_score >= 75:
@@ -303,14 +307,14 @@ class IntelligentDecisionMaker:
             return "SKIP", "none", conviction_score, f"Failed basic requirements: {sniper_reason}"
         
         # Route to appropriate signal type based on conviction and filters
-        if conviction_score >= 85:
+        if conviction_score >= self.sniper_conviction_score:
             # SNIPER MODE: Ultra-high conviction
             detailed_analysis = f"🎯 SNIPER MODE SIGNAL\n"
             detailed_analysis += f"Conviction: {conviction_score}/100\n"
             detailed_analysis += f"{bullish_analysis}"
             return "BUY", "sniper", conviction_score, detailed_analysis
             
-        elif conviction_score >= 70:
+        elif conviction_score >= self.early_entry_conviction_score:
             # Check EARLY ENTRY MODE filters
             passes_early_entry, early_reason = self.check_early_entry_requirements(token_data)
             
