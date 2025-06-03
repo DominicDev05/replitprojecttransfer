@@ -76,69 +76,62 @@ class IntelligentDecisionMaker:
             
             # Factor 1: Tweet Count (2 points)
             tweet_count = token_data.get("tweet_count", 0)
-            logger.info(f"📊 Factor 1 - Tweet Count: {tweet_count} (need ≥20)")
             if tweet_count >= 20:
                 score += 2
-                logger.info(f"✓ Tweet Count: {tweet_count} ≥ 20 (+2 points)")
+                logger.info(f"Factor 1: Tweet Count {tweet_count} ≥ 20 (✅ +2 points)")
             else:
-                logger.info(f"❌ Tweet Count: {tweet_count} < 20 (0 points)")
+                logger.info(f"Factor 1: Tweet Count {tweet_count} < 20 (❌ 0 points)")
             
             # Factor 2: Unique Users (2 points)
             unique_users = token_data.get("unique_users", 0)
-            logger.info(f"📊 Factor 2 - Unique Users: {unique_users} (need ≥12)")
             if unique_users >= 12:
                 score += 2
-                logger.info(f"✓ Unique Users: {unique_users} ≥ 12 (+2 points)")
+                logger.info(f"Factor 2: Unique Users {unique_users} ≥ 12 (✅ +2 points)")
             else:
-                logger.info(f"❌ Unique Users: {unique_users} < 12 (0 points)")
+                logger.info(f"Factor 2: Unique Users {unique_users} < 12 (❌ 0 points)")
             
             # Factor 3: Average Engagement (2 points)
             avg_engagement = token_data.get("avg_engagement", 0)
-            logger.info(f"📊 Factor 3 - Avg Engagement: {avg_engagement} (need ≥400)")
             if avg_engagement >= 400:
                 score += 2
-                logger.info(f"✓ Avg Engagement: {avg_engagement} ≥ 400 (+2 points)")
+                logger.info(f"Factor 3: Avg Engagement {avg_engagement:.2f} ≥ 400 (✅ +2 points)")
             else:
-                logger.info(f"❌ Avg Engagement: {avg_engagement} < 400 (0 points)")
+                logger.info(f"Factor 3: Avg Engagement {avg_engagement:.2f} < 400 (❌ 0 points)")
             
             # Factor 4: Active Community Tag or High Engagement Ratio (1 point)
             engagement_ratio = token_data.get("engagement_ratio", 0)
             token_name = token_data.get("token_name", "").lower()
-            logger.info(f"📊 Factor 4 - Engagement Ratio: {engagement_ratio:.3f} (need ≥0.10) or Army tag")
             if engagement_ratio >= 0.10 or "army" in token_name:
                 score += 1
-                logger.info(f"✓ High Engagement Ratio: {engagement_ratio:.3f} ≥ 0.10 or Army tag (+1 point)")
+                logger.info(f"Factor 4: Engagement Ratio {engagement_ratio:.3f} ≥ 0.10 (✅ +1 point)")
             else:
-                logger.info(f"❌ Engagement Ratio: {engagement_ratio:.3f} < 0.10 and no Army tag (0 points)")
+                logger.info(f"Factor 4: Engagement Ratio {engagement_ratio:.3f} < 0.10 (❌ 0 points)")
             
             # Factor 5: Volume Spike (2 points)
             volume_5min = float(token_data.get("volume_5min", 0))
             volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
             threshold_2x = 2 * volume_30min_avg
-            logger.info(f"📊 Factor 5 - Volume Spike: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_threshold=${threshold_2x:,.2f}")
             if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):  # Allow 1% tolerance for floating point precision
                 score += 2
-                logger.info(f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or ≥ 2x avg ${volume_30min_avg:,.2f} (+2 points)")
+                logger.info(f"Factor 5: Volume Spike ${volume_5min:,.2f} ≥ 2x avg (✅ +2 points)")
             else:
-                logger.info(f"❌ Volume Spike: ${volume_5min:,.2f} < $30K and < 2x avg (0 points)")
+                logger.info(f"Factor 5: Volume Spike ${volume_5min:,.2f} < 2x avg (❌ 0 points)")
             
             # Factor 6: Chart Momentum (2 points)
             price_slope = token_data.get("price_slope", 0)
-            logger.info(f"📊 Factor 6 - Chart Momentum: {price_slope:.4f} (need >0)")
             if price_slope > 0:
                 score += 2
-                logger.info(f"✓ Chart Momentum: {price_slope:.4f} > 0 (+2 points)")
+                logger.info(f"Factor 6: Chart Momentum {price_slope:.4f} > 0 (✅ +2 points)")
             else:
-                logger.info(f"❌ Chart Momentum: {price_slope:.4f} ≤ 0 (0 points)")
+                logger.info(f"Factor 6: Chart Momentum {price_slope:.4f} ≤ 0 (❌ 0 points)")
             
             # Factor 7: Narrative Matching (1 point)
             narrative_match = token_data.get("narrative_match", False)
-            logger.info(f"📊 Factor 7 - Narrative Match: {narrative_match}")
             if narrative_match:
                 score += 1
-                logger.info(f"✓ Narrative Match: True (+1 point)")
+                logger.info(f"Factor 7: Narrative Match True (✅ +1 point)")
             else:
-                logger.info(f"❌ Narrative Match: False (0 points)")
+                logger.info(f"Factor 7: Narrative Match False (❌ 0 points)")
             
             logger.info(f"🎯 Final V2 conviction score for {token_name_display}: {score}/12 points")
             return score

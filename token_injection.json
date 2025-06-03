@@ -1,0 +1,22 @@
+{
+  "inject_token": {
+    "name": "SALUTE",
+    "symbol": "Sal",
+    "address": "SALUTEtokenAddress123456789",
+    "market_cap": 21960,
+    "price": 2.196e-05,
+    "price_change_1h": 5.2,
+    "price_change_24h": 12.8,
+    "volume_24h": 45000,
+    "volume_5m": 2500,
+    "age_hours": 6,
+    "liquidity": 15000,
+    "created_at": 1748964830.737972,
+    "platform": "pump.fun",
+    "pair_address": "pair_address_123",
+    "reserve0": 1000000,
+    "reserve1": 500000
+  },
+  "timestamp": 1748986430.7474823,
+  "reason": "Manual SALUTE pipeline verification"
+}

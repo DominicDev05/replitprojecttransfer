@@ -3386,5 +3386,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-03T21:32:17.484201",
+    "name": "ROOKIE CARD",
+    "symbol": "ROOKIE",
+    "address": "Ha4oiA7TJtoE1jPk8m6r5GPYm1ERmT9oKU5CZAGTpump",
+    "initial_market_cap": 50859.0,
+    "age_hours": 0.8050330497222222,
+    "volume_5min": 50.859,
+    "liquidity": 23658.238012693022,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 16,
+    "sentiment_score": 50,
+    "risk_score": 5.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
