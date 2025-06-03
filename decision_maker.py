@@ -57,9 +57,9 @@ class IntelligentDecisionMaker:
             "liquidity_locks": 0.20    # Liquidity and dev lock security
         }
         
-        # Dual mode thresholds - Adjusted for more signal generation
-        self.sniper_conviction_score = 80  # Sniper mode: ≥80% conviction (reduced from 85)
-        self.early_entry_conviction_score = 65  # Early entry mode: ≥65% conviction (reduced from 70)
+        # Dual mode thresholds - Lowered for active signal generation
+        self.sniper_conviction_score = 70  # Sniper mode: ≥70% conviction (reduced from 80)
+        self.early_entry_conviction_score = 55  # Early entry mode: ≥55% conviction (reduced from 65)
         self.min_token_age_minutes = 20  # 20 minutes minimum runtime
         self.early_entry_volume_threshold = 30000  # $30K 5min volume for early entry exception
         self.early_entry_risk_threshold = 3.0  # Max risk score for early entry
@@ -328,7 +328,7 @@ class IntelligentDecisionMaker:
                 return "SKIP", "none", conviction_score, f"Early entry filters failed: {early_reason}"
         else:
             # Below both thresholds
-            return "SKIP", "none", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥65 for early entry, ≥80 for sniper)"
+            return "SKIP", "none", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥55 for early entry, ≥70 for sniper)"
 
     def check_early_entry_requirements(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
