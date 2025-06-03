@@ -332,18 +332,27 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         else:
             header = "🚨 *NEW MEMECOIN OPPORTUNITY DETECTED!* 🚨"
         
+        # Ensure all values are numeric and handle float division properly
+        market_cap = float(market_cap) if market_cap else 0
+        volume_5min = float(volume_5min) if volume_5min else 0
+        min_target_mc = float(min_target_mc) if min_target_mc else 0
+        max_target_mc = float(max_target_mc) if max_target_mc else 0
+        min_multiplier = float(min_multiplier) if min_multiplier else 0
+        max_multiplier = float(max_multiplier) if max_multiplier else 0
+        confidence = float(confidence) if confidence else 0
+        
         # Format the message with no decimals and smoother language
         message = (
             f"{header}\n\n"
             f"🪙 {name} (${symbol})\n"
             f"📐 `{address}`\n\n"
-            f"💎 Market Cap: ${market_cap//1000}K\n"
+            f"💎 Market Cap: ${int(market_cap//1000)}K\n"
             f"🕙 Created: {created_time}\n"
-            f"📈 5min Vol: ${volume_5min//1000}K\n\n"
+            f"📈 5min Vol: ${int(volume_5min//1000)}K\n\n"
             f"🎯 *Market Cap Targets*\n"
-            f"Entry —> ${market_cap//1000}K\n"
-            f"Min Target —> ${min_target_mc//1000}K ({int(min_multiplier)}x)\n"
-            f"Max Target —> ${max_target_mc//1000}K ({int(max_multiplier)}x)\n\n"
+            f"Entry —> ${int(market_cap//1000)}K\n"
+            f"Min Target —> ${int(min_target_mc//1000)}K ({int(min_multiplier)}x)\n"
+            f"Max Target —> ${int(max_target_mc//1000)}K ({int(max_multiplier)}x)\n\n"
             f"🤖 *Signal Analysis:*\n"
             f"{bullish_analysis}\n\n"
             f"🎲 *Strategy Profile: {strategy_type}*\n"

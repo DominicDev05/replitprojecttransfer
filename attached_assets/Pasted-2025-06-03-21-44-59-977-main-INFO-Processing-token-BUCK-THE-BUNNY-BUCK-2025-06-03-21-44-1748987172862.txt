@@ -1,0 +1,107 @@
+2025-06-03 21:44:59,977 - main - INFO - 🎯 Processing token: BUCK THE BUNNY (BUCK)
+2025-06-03 21:44:59,982 - main - INFO - 📝 Added BUCK THE BUNNY to 24-hour memory
+2025-06-03 21:44:59,982 - main - INFO - 🔍 Validating market cap for BUCK THE BUNNY
+2025-06-03 21:45:00,097 - market_validator - INFO - ✅ Market validation PASSED for 2T5ZiLkV5hAEzAbGejEGn5vVnvGSUveMCRYttgiR2Wbn
+2025-06-03 21:45:00,097 - market_validator - INFO -    💰 Market Cap: $3,147.00
+2025-06-03 21:45:00,097 - market_validator - INFO -    💧 Liquidity: $5,895.35
+2025-06-03 21:45:00,097 - main - INFO - ✅ Market validation PASSED for BUCK THE BUNNY
+2025-06-03 21:45:00,097 - main - INFO - 📊 Real market cap: $3,147.00
+2025-06-03 21:45:00,097 - main - INFO - 💧 Real liquidity: $5,895.35
+2025-06-03 21:45:00,097 - main - INFO - 🔒 Running security verification for BUCK THE BUNNY
+2025-06-03 21:45:00,097 - integrated_security - INFO - Successfully verified 2T5ZiLkV5hAEzAbGejEGn5vVnvGSUveMCRYttgiR2Wbn using AlphaMemeAnalyzer
+2025-06-03 21:45:00,098 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-06-03 21:45:00,098 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-06-03 21:45:05,098 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=1.9999999999999996
+2025-06-03 21:45:05,099 - main - INFO - ✅ Token BUCK THE BUNNY PASSED security verification (Risk: 2.0/10)
+2025-06-03 21:45:05,099 - main - INFO - 🔄 Continuing to liquidity lock verification for BUCK THE BUNNY
+2025-06-03 21:45:05,099 - main - INFO - 🔒 Running liquidity lock verification for BUCK THE BUNNY
+2025-06-03 21:45:05,100 - liquidity_lock - INFO - 🔒 Verifying liquidity lock for BUCK THE BUNNY
+2025-06-03 21:45:05,161 - liquidity_lock - INFO - 🔒 Lock Analysis for BUCK THE BUNNY:
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    🔐 Locked %: 90.0%
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    🔥 Burned %: 60.0%
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    ⏰ Lock Duration: 80 days
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    👤 Dev Holdings: 6.0%
+2025-06-03 21:45:05,161 - liquidity_lock - INFO - 🔍 FLEXIBLE SCORING CRITERIA (need 2/4):
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    Locked ≥60%: 90.0% ✅
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    Burned ≥30%: 60.0% ✅
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    Lock ≥7d: 80d ✅
+2025-06-03 21:45:05,161 - liquidity_lock - INFO -    Dev ≤15%: 6.0% ✅
+2025-06-03 21:45:05,162 - liquidity_lock - INFO - 📊 Score: 4/4 | Reason: Score 4/4 (locked 90.0%, burned 60.0%, lock 80d, dev 6.0%)
+2025-06-03 21:45:05,162 - liquidity_lock - INFO - Liquidity lock verification for BUCK THE BUNNY: ✅ PASS (secure)
+2025-06-03 21:45:05,162 - main - INFO - ✅ Token BUCK THE BUNNY PASSED liquidity lock verification
+2025-06-03 21:45:05,162 - main - INFO - 🔄 Continuing to social verification for BUCK THE BUNNY
+2025-06-03 21:45:05,162 - main - INFO - 🐦 Running social verification for BUCK THE BUNNY
+2025-06-03 21:45:05,162 - main - INFO - 📡 Starting social media lookup for BUCK THE BUNNY
+🔧 EXPERT TEST: About to await social verification for BUCK THE BUNNY
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for BUCK THE BUNNY
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-06-03 21:45:05,163 - social_verification - INFO - 🐦 Analyzing social activity for BUCK THE BUNNY (BUCK)
+2025-06-03 21:45:05,163 - social_verification - INFO - 💰 Market Cap: $3,147.00 → Small Cap (<$300K) → Score needed: 40
+2025-06-03 21:45:05,163 - social_verification - INFO - 🔍 TweetScout search strategies for BUCK THE BUNNY: ['BUCK THE BUNNY', 'BUCK', '$BUCK']
+2025-06-03 21:45:05,163 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='BUCK THE BUNNY'
+2025-06-03 21:45:08,008 - social_verification - INFO - ✅ TweetScout success for query 'BUCK THE BUNNY': 19 tweets found
+2025-06-03 21:45:08,008 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Tue Jun 03 02:24:53 +0000 2025', 'id_str': '1929725950088073541', 'full_text': 'The @buckthebunny pfp is visible when you set the Noise Reduction to any number between 9 and 35 (inclusive) 🐰🔍 $GME https://pbs.twimg.com/media/GsfDYaMb0AIxdYB.jpg', 'user': {'id_str': '1268225875171930113', 'name': 'Jim Zimmer', 'screen_name': 'OldJimZimmer', 'description': 'ad Astra 🌟', 'followers_count': 707, 'friends_count': 333, 'statuses_count': 11220, 'created_at': 'Wed Jun 03 17:00:04 +0000 2020', 'can_dm': True, 'avatar': 'https://pbs.twimg.com/profile_images/1885037136132378624/PE589Mfb_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 8, 'retweet_count': 16, 'favorite_count': 196, 'bookmark_count': 8, 'quote_count': 2, 'view_count': 15458, 'is_quote_status': False, 'conversation_id_str': '1929725950088073541', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'photo', 'link': 'https://pbs.twimg.com/media/GsfDYaMb0AIxdYB.jpg', 'preview': ''}, {'type': 'video', 'link': 'https://video.twimg.com/amplify_video/1929725789475688451/vid/avc1/320x612/XrNBauqna9IgcNLN.mp4?tag=21', 'preview': 'https://pbs.twimg.com/amplify_video_thumb/1929725789475688451/img/WCw6ZVNiBMUDZEPD.jpg'}]}
+2025-06-03 21:45:08,008 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-06-03 21:45:08,008 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-06-03 21:45:08,008 - social_verification - INFO -   🔥 Avg Engagement: 684.0 → Engagement Score: 40/100
+2025-06-03 21:45:08,008 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-06-03 21:45:08,008 - social_verification - INFO -   👥 Unique Users: 18 (Multiplier: 1.0)
+2025-06-03 21:45:08,008 - social_verification - INFO -   🧮 Base Score: 54.0
+2025-06-03 21:45:08,008 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-06-03 21:45:08,008 - social_verification - INFO -   🎯 Final Score: 54.0/100
+2025-06-03 21:45:08,008 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for BUCK THE BUNNY
+2025-06-03 21:45:08,009 - social_verification - INFO - 📊 METRIC ANALYSIS for BUCK THE BUNNY:
+2025-06-03 21:45:08,009 - social_verification - INFO -   Tweets ≥15: 19 ✅
+2025-06-03 21:45:08,009 - social_verification - INFO -   Users ≥8: 18 ✅
+2025-06-03 21:45:08,009 - social_verification - INFO -   Avg Engagement ≥300: 684.0 ✅
+2025-06-03 21:45:08,009 - social_verification - INFO -   Metrics Passed: 3/3
+2025-06-03 21:45:08,009 - social_verification - INFO -   Social Score: 85/100
+2025-06-03 21:45:08,009 - social_verification - INFO -   Verified Boost: 0
+2025-06-03 21:45:08,009 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-06-03 21:45:08,009 - social_verification - INFO -   Tweets ≥50: 19 ❌
+2025-06-03 21:45:08,009 - social_verification - INFO -   Users ≥15: 18 ✅
+2025-06-03 21:45:08,009 - social_verification - INFO -   Avg Engagement ≥600: 684.0 ✅
+2025-06-03 21:45:08,009 - social_verification - INFO - Social verification for BUCK THE BUNNY: ✅ PASS (Score: 85/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 2.85 seconds
+🔧 EXPERT TEST: await completed for BUCK THE BUNNY
+🔧 EXPERT TEST: Returned from social verification for BUCK THE BUNNY
+2025-06-03 21:45:08,009 - main - INFO - 👀 Social verification completed for BUCK THE BUNNY
+2025-06-03 21:45:08,009 - main - INFO - 🔧 V2 Conviction Scoring Data Mapping:
+2025-06-03 21:45:08,010 - main - INFO -   📝 social_details keys: ['social_score', 'mention_count_24h', 'engagement_24h', 'sentiment_score', 'momentum_score', 'viral_score', 'unique_users', 'api_source', 'social_verification_status', 'tweet_count', 'avg_engagement', 'engagement_ratio', 'volume_5min', 'volume_30min_avg']
+2025-06-03 21:45:08,010 - main - INFO -   📊 tweet_count: 19
+2025-06-03 21:45:08,010 - main - INFO -   👥 unique_users: 18
+2025-06-03 21:45:08,010 - main - INFO -   🔥 avg_engagement: 684.0
+2025-06-03 21:45:08,010 - main - INFO -   📈 engagement_ratio: 0.684
+2025-06-03 21:45:08,010 - main - INFO -   💰 volume_5min: 3.1470000000000002
+2025-06-03 21:45:08,010 - main - INFO -   📊 volume_30min_avg: 1.5735000000000001
+2025-06-03 21:45:08,010 - main - INFO -   📈 price_slope: 0
+2025-06-03 21:45:08,010 - main - INFO -   🏷️ narrative_match: False
+2025-06-03 21:45:08,010 - main - INFO -   📝 token_name: BUCK THE BUNNY
+2025-06-03 21:45:08,010 - main - INFO - 🎯 DUAL MODE: Making conviction-based decision for BUCK THE BUNNY
+2025-06-03 21:45:08,010 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for BUCK THE BUNNY
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 1: Tweet Count 19 < 20 (❌ 0 points)
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 2: Unique Users 18 ≥ 12 (✅ +2 points)
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 3: Avg Engagement 684.00 ≥ 400 (✅ +2 points)
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 4: Engagement Ratio 0.684 ≥ 0.10 (✅ +1 point)
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 5: Volume Spike $3.15 ≥ 2x avg (✅ +2 points)
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 6: Chart Momentum 0.0000 ≤ 0 (❌ 0 points)
+2025-06-03 21:45:08,010 - decision_maker - INFO - Factor 7: Narrative Match False (❌ 0 points)
+2025-06-03 21:45:08,010 - decision_maker - INFO - 🎯 Final V2 conviction score for BUCK THE BUNNY: 7/12 points
+2025-06-03 21:45:08,010 - main - INFO - 🎯 DUAL MODE RESULT: BUY (early_entry) | Conviction: 7/12
+2025-06-03 21:45:08,010 - main - INFO - 📊 Analysis: 🚨 NEW MEMECOIN OPPORTUNITY DETECTED 🚨
+Conviction: 7/12 points
+Promising early indicators found
+2025-06-03 21:45:08,014 - telegram_sender - ERROR - Error formatting buy signal: can't multiply sequence by non-int of type 'float'
+2025-06-03 21:45:08,024 - ml_target_predictor - INFO - 🤖 No pre-trained models found, will train when data is available
+2025-06-03 21:45:08,024 - ml_target_predictor - INFO - ML Target Predictor initialized
+2025-06-03 21:45:08,037 - ml_target_predictor - INFO - 📊 Collected data for token: BUCK THE BUNNY
+2025-06-03 21:45:08,037 - main - INFO - 📊 Token data collected for ML training
+2025-06-03 21:45:08,037 - main - INFO - 🚀 SNIPER SIGNAL GENERATED for BUCK THE BUNNY
+2025-06-03 21:45:08,037 - main - INFO - Signal Type: BUY | Conviction: 7/12
+2025-06-03 21:45:08,037 - main - INFO - Telegram Sent: ❌
+2025-06-03 21:45:08,038 - main - INFO - ✅ Processed token: BUCK THE BUNNY (2T5ZiLkV5hAEzAbGejEGn5vVnvGSUveMCRYttgiR2Wbn)
