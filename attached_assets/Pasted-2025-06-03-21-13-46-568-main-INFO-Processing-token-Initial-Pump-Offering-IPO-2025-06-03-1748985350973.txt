@@ -1,0 +1,95 @@
+2025-06-03 21:13:46,568 - main - INFO - 🎯 Processing token: Initial Pump Offering (IPO)
+2025-06-03 21:13:46,569 - main - INFO - 📝 Added Initial Pump Offering to 24-hour memory
+2025-06-03 21:13:46,569 - main - INFO - 🔍 Validating market cap for Initial Pump Offering
+2025-06-03 21:13:46,664 - market_validator - INFO - ✅ Market validation PASSED for J8LP1PnbsSsozHCX7eYqmjhmsFAzMgu9WSvLFbDApump
+2025-06-03 21:13:46,664 - market_validator - INFO -    💰 Market Cap: $6,116.00
+2025-06-03 21:13:46,664 - market_validator - INFO -    💧 Liquidity: $8,589.42
+2025-06-03 21:13:46,664 - main - INFO - ✅ Market validation PASSED for Initial Pump Offering
+2025-06-03 21:13:46,664 - main - INFO - 📊 Real market cap: $6,116.00
+2025-06-03 21:13:46,664 - main - INFO - 💧 Real liquidity: $8,589.42
+2025-06-03 21:13:46,664 - main - INFO - 🔒 Running security verification for Initial Pump Offering
+2025-06-03 21:13:46,664 - integrated_security - INFO - Successfully verified J8LP1PnbsSsozHCX7eYqmjhmsFAzMgu9WSvLFbDApump using AlphaMemeAnalyzer
+2025-06-03 21:13:46,664 - main - INFO - 📊 Risk Assessment: 2.0/10 | Source: AlphaMemeAnalyzer
+2025-06-03 21:13:46,664 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-06-03 21:13:51,665 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=1.9999999999999996
+2025-06-03 21:13:51,665 - main - INFO - ✅ Token Initial Pump Offering PASSED security verification (Risk: 2.0/10)
+2025-06-03 21:13:51,665 - main - INFO - 🔄 Continuing to liquidity lock verification for Initial Pump Offering
+2025-06-03 21:13:51,665 - main - INFO - 🔒 Running liquidity lock verification for Initial Pump Offering
+2025-06-03 21:13:51,666 - liquidity_lock - INFO - 🔒 Verifying liquidity lock for Initial Pump Offering
+2025-06-03 21:13:51,723 - liquidity_lock - INFO - 🔒 Lock Analysis for Initial Pump Offering:
+2025-06-03 21:13:51,723 - liquidity_lock - INFO -    🔐 Locked %: 90.0%
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    🔥 Burned %: 60.0%
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    ⏰ Lock Duration: 80 days
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    👤 Dev Holdings: 6.0%
+2025-06-03 21:13:51,724 - liquidity_lock - INFO - 🔍 FLEXIBLE SCORING CRITERIA (need 2/4):
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    Locked ≥60%: 90.0% ✅
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    Burned ≥30%: 60.0% ✅
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    Lock ≥7d: 80d ✅
+2025-06-03 21:13:51,724 - liquidity_lock - INFO -    Dev ≤15%: 6.0% ✅
+2025-06-03 21:13:51,724 - liquidity_lock - INFO - 📊 Score: 4/4 | Reason: Score 4/4 (locked 90.0%, burned 60.0%, lock 80d, dev 6.0%)
+2025-06-03 21:13:51,724 - liquidity_lock - INFO - Liquidity lock verification for Initial Pump Offering: ✅ PASS (secure)
+2025-06-03 21:13:51,724 - main - INFO - ✅ Token Initial Pump Offering PASSED liquidity lock verification
+2025-06-03 21:13:51,724 - main - INFO - 🔄 Continuing to social verification for Initial Pump Offering
+2025-06-03 21:13:51,724 - main - INFO - 🐦 Running social verification for Initial Pump Offering
+2025-06-03 21:13:51,725 - main - INFO - 📡 Starting social media lookup for Initial Pump Offering
+🔧 EXPERT TEST: About to await social verification for Initial Pump Offering
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for Initial Pump Offering
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-06-03 21:13:51,725 - social_verification - INFO - 🐦 Analyzing social activity for Initial Pump Offering (IPO)
+2025-06-03 21:13:51,725 - social_verification - INFO - 💰 Market Cap: $6,116.00 → Small Cap (<$300K) → Score needed: 40
+2025-06-03 21:13:51,725 - social_verification - INFO - 🔍 TweetScout search strategies for Initial Pump Offering: ['Initial Pump Offering', 'IPO', '$IPO']
+2025-06-03 21:13:51,725 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Initial Pump Offering'
+2025-06-03 21:13:54,354 - social_verification - INFO - ✅ TweetScout success for query 'Initial Pump Offering': 19 tweets found
+2025-06-03 21:13:54,354 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Tue Jun 03 20:23:26 +0000 2025', 'id_str': '1929997373113283051', 'full_text': 'BREAKING: pump (dot) fun pre-sale sooner  than you think.\n\n$1B ICO\n\nWill the trenchers get the chance to buy? https://pbs.twimg.com/media/Gsi6YUuW8AA9bPr.jpg', 'user': {'id_str': '1372645103110610945', 'name': 'FRAG', 'screen_name': 'saulrugman', 'description': 'trust no one. you’re alone. e/acc', 'followers_count': 2054, 'friends_count': 1207, 'statuses_count': 27231, 'created_at': 'Thu Mar 18 20:24:53 +0000 2021', 'can_dm': True, 'avatar': 'https://pbs.twimg.com/profile_images/1925522777202712576/1FHZLKLP_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 1, 'retweet_count': 1, 'favorite_count': 3, 'bookmark_count': 0, 'quote_count': 0, 'view_count': 152, 'is_quote_status': False, 'conversation_id_str': '1929997373113283051', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'photo', 'link': 'https://pbs.twimg.com/media/Gsi6YUuW8AA9bPr.jpg', 'preview': ''}]}
+2025-06-03 21:13:54,354 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-06-03 21:13:54,354 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-06-03 21:13:54,354 - social_verification - INFO -   🔥 Avg Engagement: 117.2 → Engagement Score: 20/100
+2025-06-03 21:13:54,354 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-06-03 21:13:54,354 - social_verification - INFO -   👥 Unique Users: 15 (Multiplier: 1.0)
+2025-06-03 21:13:54,355 - social_verification - INFO -   🧮 Base Score: 46.0
+2025-06-03 21:13:54,355 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-06-03 21:13:54,355 - social_verification - INFO -   🎯 Final Score: 46.0/100
+2025-06-03 21:13:54,355 - social_verification - INFO - ✅ TIER 2 (2/3 metrics) PASSED for Initial Pump Offering
+2025-06-03 21:13:54,355 - social_verification - INFO - 📊 METRIC ANALYSIS for Initial Pump Offering:
+2025-06-03 21:13:54,355 - social_verification - INFO -   Tweets ≥15: 19 ✅
+2025-06-03 21:13:54,355 - social_verification - INFO -   Users ≥8: 15 ✅
+2025-06-03 21:13:54,355 - social_verification - INFO -   Avg Engagement ≥300: 117.2 ❌
+2025-06-03 21:13:54,355 - social_verification - INFO -   Metrics Passed: 2/3
+2025-06-03 21:13:54,355 - social_verification - INFO -   Social Score: 70/100
+2025-06-03 21:13:54,355 - social_verification - INFO -   Verified Boost: 0
+2025-06-03 21:13:54,355 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-06-03 21:13:54,355 - social_verification - INFO -   Tweets ≥50: 19 ❌
+2025-06-03 21:13:54,355 - social_verification - INFO -   Users ≥15: 15 ✅
+2025-06-03 21:13:54,355 - social_verification - INFO -   Avg Engagement ≥600: 117.2 ❌
+2025-06-03 21:13:54,355 - social_verification - INFO - Social verification for Initial Pump Offering: ✅ PASS (Score: 70/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 2.63 seconds
+🔧 EXPERT TEST: await completed for Initial Pump Offering
+🔧 EXPERT TEST: Returned from social verification for Initial Pump Offering
+2025-06-03 21:13:54,356 - main - INFO - 👀 Social verification completed for Initial Pump Offering
+2025-06-03 21:13:54,356 - main - INFO - 🔧 V2 Conviction Scoring Data Mapping:
+2025-06-03 21:13:54,356 - main - INFO -   📝 social_details keys: ['social_score', 'mention_count_24h', 'engagement_24h', 'sentiment_score', 'momentum_score', 'viral_score', 'unique_users', 'api_source', 'social_verification_status', 'tweet_count', 'avg_engagement', 'engagement_ratio', 'volume_5min', 'volume_30min_avg']
+2025-06-03 21:13:54,356 - main - INFO -   📊 tweet_count: 19
+2025-06-03 21:13:54,356 - main - INFO -   👥 unique_users: 15
+2025-06-03 21:13:54,356 - main - INFO -   🔥 avg_engagement: 117.21052631578948
+2025-06-03 21:13:54,356 - main - INFO -   📈 engagement_ratio: 0.11721052631578947
+2025-06-03 21:13:54,356 - main - INFO -   💰 volume_5min: 6.1160000000000005
+2025-06-03 21:13:54,356 - main - INFO -   📊 volume_30min_avg: 3.0580000000000003
+2025-06-03 21:13:54,356 - main - INFO -   📈 price_slope: 0
+2025-06-03 21:13:54,356 - main - INFO -   🏷️ narrative_match: True
+2025-06-03 21:13:54,356 - main - INFO -   📝 token_name: Initial Pump Offering
+2025-06-03 21:13:54,356 - main - INFO - 🎯 DUAL MODE: Making conviction-based decision for Initial Pump Offering
+2025-06-03 21:13:54,356 - decision_maker - INFO - ✓ Unique Users: 15 ≥ 12 (+2 points)
+2025-06-03 21:13:54,356 - decision_maker - INFO - ✓ High Engagement Ratio: 0.117 ≥ 0.10 or Army tag (+1 point)
+2025-06-03 21:13:54,356 - decision_maker - INFO - ✓ Narrative Match: True (+1 point)
+2025-06-03 21:13:54,356 - decision_maker - INFO - 🎯 Total Conviction Score: 4/12 points
+2025-06-03 21:13:54,356 - main - INFO - 🎯 DUAL MODE RESULT: SKIP (none) | Conviction: 4/100
+2025-06-03 21:13:54,356 - main - INFO - 📊 Analysis: ❌ Insufficient Conviction
+Score: 4/12 points
+Need ≥6 for early entry, ≥10 for sniper
+2025-06-03 21:13:54,356 - main - INFO - 📊 Token Initial Pump Offering did not meet sniper criteria (Conviction: 4/100)
+2025-06-03 21:13:54,357 - main - INFO - ✅ Processed token: Initial Pump Offering (J8LP1PnbsSsozHCX7eYqmjhmsFAzMgu9WSvLFbDApump)

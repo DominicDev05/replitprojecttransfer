@@ -391,15 +391,33 @@ async def discover_tokens():
             if tokens_to_remove:
                 logger.info(f"🗑️ Cleaned {len(tokens_to_remove)} old tokens from memory")
             
+            # Check for SALUTE injection file first
+            injected_tokens = []
+            if os.path.exists('token_injection.json'):
+                try:
+                    with open('token_injection.json', 'r') as f:
+                        injection_data = json.load(f)
+                    injected_token = injection_data.get('inject_token')
+                    if injected_token:
+                        injected_tokens = [injected_token]
+                        logger.info(f"🧪 Found injected token: {injected_token['name']}")
+                        # Remove injection file after reading
+                        os.remove('token_injection.json')
+                except Exception as e:
+                    logger.error(f"Error reading injection file: {e}")
+            
             # Get pre-filtered tokens from Solana Tracker
             filtered_tokens = solana_tracker_discovery.discover_tokens()
             
-            if filtered_tokens:
-                logger.info(f"✅ Found {len(filtered_tokens)} pre-filtered tokens from Solana Tracker")
+            # Combine injected tokens with discovered tokens
+            all_tokens = injected_tokens + (filtered_tokens if filtered_tokens else [])
+            
+            if all_tokens:
+                logger.info(f"✅ Found {len(all_tokens)} tokens ({len(injected_tokens)} injected + {len(filtered_tokens) if filtered_tokens else 0} discovered)")
                 
                 # Process ALL unprocessed tokens in this cycle
                 tokens_processed = 0
-                for token_data in filtered_tokens:
+                for token_data in all_tokens:
                     try:
                         token_address = token_data.get("address")
                         token_name = token_data.get("name", "")
@@ -710,7 +728,7 @@ async def discover_tokens():
                                     token_data['decision_analysis'] = detailed_analysis
                                     token_data['decision_method'] = 'dual_mode'
                                     
-                                    logger.info(f"🎯 DUAL MODE RESULT: {decision} ({signal_type}) | Conviction: {conviction_score}/100")
+                                    logger.info(f"🎯 DUAL MODE RESULT: {decision} ({signal_type}) | Conviction: {conviction_score}/12")
                                     logger.info(f"📊 Analysis: {detailed_analysis}")
                                     
                                     if decision == "BUY":
