@@ -38,13 +38,13 @@ class SolanaTrackerFilteredDiscovery:
         }
         
         # Filter criteria - applied at API level (server-side)
-        # Updated based on 72h performance analysis recommendations
+        # Updated based on performance analysis and volume requirements
         self.filters = {
             "min_market_cap": 8000,     # Lowered to 8K to catch ultra-early entries
             "max_market_cap": 75000,    # Dramatically reduced to 75K - 83% of winners entered below 50K
             "min_liquidity": 15000,     # Increased from 2K to 15K for tradeable positions
-            "min_volume_5m": 1000,      # Minimum $1K 5-minute volume for real trading activity
-            "min_age_minutes": 45,      # Minimum age to allow real trading data development
+            "min_volume_1h": 15000,     # Minimum $15K 1-hour volume for real trading activity
+            "min_age_minutes": 60,      # Minimum 60 minutes age for trading data development
             "max_age_hours": 60         # Keep at 60h for sufficient discovery window
         }
         
@@ -54,9 +54,9 @@ class SolanaTrackerFilteredDiscovery:
         """Get timestamp in milliseconds for 48 hours ago"""
         return int((time.time() - 48 * 3600) * 1000)
     
-    def get_timestamp_45min_ago(self) -> int:
-        """Get timestamp in milliseconds for 45 minutes ago"""
-        return int((time.time() - 45 * 60) * 1000)
+    def get_timestamp_60min_ago(self) -> int:
+        """Get timestamp in milliseconds for 60 minutes ago"""
+        return int((time.time() - 60 * 60) * 1000)
     
     def search_filtered_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -71,17 +71,17 @@ class SolanaTrackerFilteredDiscovery:
             # Build API request with all filters applied server-side
             url = f"{self.base_url}/search"
             
-            # Calculate timestamp range: 45 minutes to 48 hours ago
+            # Calculate timestamp range: 60 minutes to 48 hours ago
             timestamp_48h_ago = self.get_timestamp_48h_ago()
-            timestamp_45min_ago = self.get_timestamp_45min_ago()
+            timestamp_60min_ago = self.get_timestamp_60min_ago()
             
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
-                "minVolume1h": self.filters["min_volume_5m"],  # Use 1h volume as closest to 5min
+                "minVolume1h": self.filters["min_volume_1h"],  # Minimum $15K 1-hour volume
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
-                "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
+                "maxCreatedAt": timestamp_60min_ago  # Newest allowed (60min ago)
             }
             
             logger.info(f"API params: {params}")
@@ -140,7 +140,7 @@ class SolanaTrackerFilteredDiscovery:
 
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Apply local age filtering to ensure tokens are between 45 minutes and 48 hours old.
+        Apply local age filtering to ensure tokens are between 60 minutes and 48 hours old.
         
         Args:
             tokens: List of tokens to filter
@@ -150,7 +150,7 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 45 * 60  # 45 minutes
+        min_age_seconds = 60 * 60  # 60 minutes
         max_age_seconds = 48 * 3600  # 48 hours
         
         for token in tokens:
@@ -240,15 +240,10 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["volume_5min"] = 0
                 
-                # Apply volume filter locally since API may not support it
-                if normalized["volume_5min"] < self.filters["min_volume_5m"]:
-                    logger.info(f"❌ Volume filter: {normalized['name']} - ${normalized['volume_5min']:.2f} < ${self.filters['min_volume_5m']} required")
-                    continue
-                
                 # Add basic token data without security filtering - let pipeline handle security
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
-                    logger.info(f"✅ Added token to batch: {normalized['name']} - Volume: ${normalized['volume_5min']:.2f}")
+                    logger.info(f"✅ Added token to batch: {normalized['name']} - 1h Volume: ${volume_1h:.2f}")
                 
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
