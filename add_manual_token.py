@@ -88,9 +88,9 @@ def create_manual_token_signal(token_address: str) -> Dict[str, Any]:
     }
 
 if __name__ == "__main__":
-    # Add the specific token
-    token_address = "LZboYF8CPRYiswZFLSQusXEaMMwMxuSA5VtjGPtpump"
-    token_name = "Manual Test Token"
+    # Add Kiri token for reprocessing
+    token_address = "MrTwBDuwMHbevZYceWhqEWJbCeLj6FkFiqfATWMpump"
+    token_name = "Kiri"
     
     logger.info(f"🎯 Adding token {token_address} for immediate processing")
     
