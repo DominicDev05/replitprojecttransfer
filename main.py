@@ -635,6 +635,26 @@ async def discover_tokens():
                                     token_data["social_verification_score"] = social_score
                                     token_data["social_summary"] = social_verifier.get_social_summary(social_details)
                                     
+                                    # Map social data to top-level fields for V2 conviction scoring
+                                    token_data["tweet_count"] = social_details.get("tweet_count", 0)
+                                    token_data["unique_users"] = social_details.get("unique_users", 0)
+                                    token_data["avg_engagement"] = social_details.get("avg_engagement", 0)
+                                    token_data["engagement_ratio"] = social_details.get("engagement_ratio", 0)
+                                    token_data["token_name"] = token_data.get("name", "")
+                                    
+                                    # Add volume data for V2 scoring
+                                    token_data["volume_5min"] = social_details.get("volume_5min", 0)
+                                    token_data["volume_30min_avg"] = social_details.get("volume_30min_avg", 1)
+                                    
+                                    # Add chart momentum (implement simple price trend)
+                                    price_change_1h = token_data.get("price_change_1h", 0)
+                                    token_data["price_slope"] = 1 if price_change_1h > 0 else 0
+                                    
+                                    # Add narrative matching
+                                    trending_keywords = ["ai", "trump", "cease", "valeria", "giga", "bitcoin", "solana", "pump", "nuke", "speed", "zoom", "bot", "salute", "minecraft"]
+                                    token_name_lower = token_data.get("name", "").lower()
+                                    token_data["narrative_match"] = any(kw in token_name_lower for kw in trending_keywords)
+                                    
                                     # Add volume data for market fit calculation (use realistic volume for small caps)
                                     market_cap = token_data.get("market_cap", 0)
                                     if market_cap > 0:

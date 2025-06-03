@@ -1,0 +1,100 @@
+✅ REPLIT COMMAND: Conviction V2 Final Fix & Completion
+🛠️ SUMMARY
+Please fix and complete the Conviction V2 additive scoring system. Right now, the decision stage is only awarding 1 out of the 7 conviction factors. Tokens like SALUTE passed all social verification and would qualify for Early Entry — but got only 2/12 points due to missing logic.
+
+🧠 PHILOSOPHY
+This scoring system is additive:
+→ We don't penalize; we reward strong performance signals only.
+→ Pre-check filters handle security, locks, and market cap.
+
+Each token should go through this logic only once, and if it passes the entry filters, we calculate conviction.
+
+✅ PERFORMANCE FACTORS (ALL 7 MUST BE SCORED!)
+Factor	Points	Trigger Condition
+Tweet Count	+2	20+ tweets in 24h
+Unique Users	+2	12+ unique tweet users
+Avg. Engagement	+2	400+ likes + retweets + replies average
+X Active Community	+1	Follower-to-engagement ratio ≥ 10% or name includes “army”
+Volume Spike	+2	5-min volume ≥ $30K or ≥ 2× 30-min average
+Chart Momentum	+2	Positive slope in price chart over first 6h (check candle closes)
+Narrative Match	+1	Name/symbol matches trending meta themes ("AI", "Trump", "Wen", "Cease", etc.)
+
+🧱 SYSTEM ARCHITECTURE UPDATES
+1. ✅ Extend token_data structure before decision stage
+Make sure the following fields are passed into token_data before calling the decision maker:
+
+python
+Kopieren
+Bearbeiten
+token_data.update({
+    "tweet_count": social_data.get("tweet_count", 0),
+    "unique_users": social_data.get("unique_users", 0),
+    "avg_engagement": social_data.get("avg_engagement", 0),
+    "engagement_ratio": social_data.get("engagement_ratio", 0),
+    "volume_5min": market_data.get("volume_5min", 0),
+    "volume_30min_avg": market_data.get("volume_30min_avg", 1),  # prevent zero division
+    "price_slope": chart_data.get("price_slope", 0),  # implement below
+    "narrative_match": match_narrative(token_data["token_name"]),  # implement below
+})
+2. ✅ Build match_narrative() Function
+Located in narrative_matcher.py (or add inline if needed):
+
+python
+Kopieren
+Bearbeiten
+def match_narrative(name):
+    trending_keywords = ["ai", "trump", "cease", "valeria", "giga", "bitcoin", "solana", "pump", "nuke", "speed", "zoom", "bot"]
+    return any(kw in name.lower() for kw in trending_keywords)
+Add result to token_data like:
+
+python
+Kopieren
+Bearbeiten
+token_data["narrative_match"] = match_narrative(token_data["token_name"])
+3. ✅ Build price_slope calculator (chart momentum)
+In chart_analyzer.py:
+
+python
+Kopieren
+Bearbeiten
+def get_price_slope(candles):
+    if len(candles) < 2:
+        return 0
+    start = candles[0]["close"]
+    end = candles[-1]["close"]
+    return (end - start) / start  # e.g., 0.2 = 20% up
+Positive slope (> 0) counts as +2 points. Pass this into token_data.
+
+4. ✅ Update calculate_additive_conviction() in decision_maker.py
+Here’s the logic to include:
+
+python
+Kopieren
+Bearbeiten
+score = 0
+
+# Social Performance
+if token_data.get("tweet_count", 0) >= 20:
+    score += 2
+if token_data.get("unique_users", 0) >= 12:
+    score += 2
+if token_data.get("avg_engagement", 0) >= 400:
+    score += 2
+if token_data.get("engagement_ratio", 0) >= 0.10 or "army" in token_data.get("token_name", "").lower():
+    score += 1
+
+# Volume & Price
+if token_data.get("volume_5min", 0) >= 30000 or token_data["volume_5min"] >= 2 * token_data["volume_30min_avg"]:
+    score += 2
+if token_data.get("price_slope", 0) > 0:
+    score += 2
+
+# Narrative Matching
+if token_data.get("narrative_match", False):
+    score += 1
+
+return score
+🎯 SIGNAL THRESHOLDS
+Type	Conviction Score	Cap	Expected
+Sniper Signal	≥10	Soft	0.5–1/day
+Early Entry	≥6	Soft	2–3/day

@@ -1,0 +1,104 @@
+✅ What Works Correctly (From Logs)
+Factor	Status	Evidence
+✅ Tweet Count	✅ Implemented	"Tweets ≥15: 19 ✅" — included in social verification log
+✅ Unique Users	✅ Implemented	"Users ≥8: 19 ✅" — included and counted
+✅ Avg. Engagement	✅ Implemented	"Avg Engagement: 10134.4 ✅" — recognized and passed
+✅ Volume Spike	✅ Implemented	"✓ Volume Spike: $409 ≥ $30K or 2x avg (+2 points)" — included
+
+❌ What Is Missing or Not Logged (And Therefore Not Scored)
+Factor	Problem Type	What’s Missing
+❌ X Active Community	Not calculated	No log line shows engagement ratio check (followers/engagement ≥ 10%) or “army” keyword check
+❌ Chart Momentum	Missing logic	No slope analysis or positive price movement log — 100% missing
+❌ Narrative Match	Not evaluated	No mention of keyword match ("Trump", "AI", etc.) — this logic is absent
+
+⚠️ Other Issues / Inconsistencies
+1. Conviction Final Score Reporting
+Logs say: 🎯 Total Conviction Score: 2/12 points
+But it only scored Volume Spike, which is worth +2, while tweet count, users, and engagement were all valid and should have added +6 more points.
+
+Therefore, the scoring function failed to use verified social data correctly.
+
+2. Social Verifier and Decision Maker Not Fully Synced
+The social_verifier knows all the good info (19 tweets, 19 users, 10k engagement), but the decision_maker is not reading from it.
+
+This likely means the token_data passed to the conviction function is missing keys like:
+
+tweet_count
+
+unique_users
+
+avg_engagement
+
+engagement_ratio
+
+narrative_match
+
+price_slope
+
+✅ What To Fix Now
+Here’s what needs to be done to make Conviction V2 work as designed:
+
+🛠️ 1. Update token_data Dictionary Before Decision Step
+Ensure that all social data collected is passed into the token structure:
+
+python
+Kopieren
+Bearbeiten
+token_data.update({
+    "tweet_count": social_data.get("tweet_count", 0),
+    "unique_users": social_data.get("unique_users", 0),
+    "avg_engagement": social_data.get("avg_engagement", 0),
+    "engagement_ratio": social_data.get("engagement_ratio", 0),
+    "volume_5min": market_data.get("volume_5min", 0),
+    "volume_30min_avg": market_data.get("volume_30min_avg", 0),
+    "price_slope": chart_data.get("price_slope", 0),
+    "narrative_match": narrative_matcher(token_data["token_name"]),
+})
+🛠️ 2. Implement Missing Logic in Conviction Calculator
+Add these to calculate_additive_conviction():
+
+python
+Kopieren
+Bearbeiten
+# X Active Community
+if token_data.get("engagement_ratio", 0) >= 0.10 or "army" in token_data.get("token_name", "").lower():
+    score += 1
+
+# Chart Momentum
+if token_data.get("price_slope", 0) > 0:
+    score += 2
+
+# Narrative Matching
+if token_data.get("narrative_match", False):
+    score += 1
+🛠️ 3. Fix Conviction Logging
+Ensure the final log prints all contributing factors, e.g.:
+
+diff
+Kopieren
+Bearbeiten
+Conviction Breakdown:
++2 Tweet Count (19)
++2 Unique Users (19)
++2 Engagement (10,134)
++1 X Community (11% engagement ratio)
++2 Volume Spike ($30K+)
++2 Chart Momentum (↑ pattern)
++1 Narrative Match (“Trump” keyword)
+Total: 12/12 → 🚨 SNIPER SIGNAL 🚨
+✅ Final Thoughts
+Right now, only 1 of 7 performance factors is being scored, even though the logs clearly show SALUTE met at least 4 or 5.
+
+If all data is connected correctly, SALUTE should have scored:
+
+Tweet Count ✅ +2
+
+Unique Users ✅ +2
+
+Avg. Engagement ✅ +2
+
+(Assumed) X Community ✅ +1
+
+Volume Spike ✅ +2
+→ 9/12 points → Early Entry Signal!
+
