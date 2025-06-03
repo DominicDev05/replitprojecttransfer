@@ -204,13 +204,13 @@ class RealSolanaTrackerSecurity:
             risk_data = await self.get_token_risk_score(token_address)
             
             if risk_data is None:
-                # If we can't get data, use conservative approach
-                logger.warning(f"No risk data available for {token_address}, marking as medium risk")
-                return (True, {
-                    "risk_score": 5.0,
-                    "security_score": 50,  # Convert to 0-100 scale
-                    "risk_level": "medium",
-                    "risk_factors": ["No risk data available"],
+                # If we can't get data, reject the token for safety
+                logger.warning(f"No risk data available for {token_address}, rejecting token")
+                return (False, {
+                    "risk_score": 10.0,  # Maximum risk for no data
+                    "security_score": 0,   # Fail security check
+                    "risk_level": "very_high",
+                    "risk_factors": ["No risk data available - rejected"],
                     "source": "Solana Tracker (no data)",
                     "verified": False
                 })

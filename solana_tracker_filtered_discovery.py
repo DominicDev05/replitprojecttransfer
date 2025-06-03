@@ -43,7 +43,7 @@ class SolanaTrackerFilteredDiscovery:
             "min_market_cap": 8000,     # Lowered to 8K to catch ultra-early entries
             "max_market_cap": 75000,    # Dramatically reduced to 75K - 83% of winners entered below 50K
             "min_liquidity": 15000,     # Increased from 2K to 15K for tradeable positions
-            "min_volume_24h": 5000,     # Minimum $5K 24h volume for real trading activity
+            "min_volume_5m": 1000,      # Minimum $1K 5-minute volume for real trading activity
             "min_age_minutes": 45,      # Minimum age to allow real trading data development
             "max_age_hours": 60         # Keep at 60h for sufficient discovery window
         }
