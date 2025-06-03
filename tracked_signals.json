@@ -15,9 +15,9 @@
       "social_spike": false,
       "reversal_warning": true
     },
-    "last_check": 1748988840.351887,
-    "last_price": 0.002631,
-    "last_market_cap": 2631838.0,
+    "last_check": 1748989039.600075,
+    "last_price": 0.002622,
+    "last_market_cap": 2622805.0,
     "peak_roi": 2.0495708910705783
   },
   {
@@ -57,9 +57,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748988851.31138,
-    "last_price": 0,
-    "last_market_cap": 65029.0,
+    "last_check": 1748989039.908611,
+    "last_price": 6.107e-05,
+    "last_market_cap": 61079.0,
     "peak_roi": 1.0
   },
   {
@@ -78,9 +78,156 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748988858.717592,
-    "last_price": 0,
-    "last_market_cap": 138058.0,
+    "last_check": 1748989039.954161,
+    "last_price": 0.000121,
+    "last_market_cap": 121040.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "PUMPFUN",
+    "name": "4 Billion Dollar Runner",
+    "address": "5tFGJqfggpeTJxpfe51woKgiP7GdE1c3xLBn9ot1pump",
+    "entry_price": 0,
+    "entry_market_cap": 3477.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988879.796663,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989040.033172,
+    "last_price": 3.477e-06,
+    "last_market_cap": 3477.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "BUCK",
+    "name": "BUCK THE BUNNY",
+    "address": "2T5ZiLkV5hAEzAbGejEGn5vVnvGSUveMCRYttgiR2Wbn",
+    "entry_price": 0,
+    "entry_market_cap": 3147.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988889.137028,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989040.181469,
+    "last_price": 3.201e-06,
+    "last_market_cap": 3202.0,
+    "peak_roi": 1.017476962186209
+  },
+  {
+    "token": "IPO",
+    "name": "Initial Pump Offering",
+    "address": "J8LP1PnbsSsozHCX7eYqmjhmsFAzMgu9WSvLFbDApump",
+    "entry_price": 0,
+    "entry_market_cap": 4230.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988897.154296,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989040.28946,
+    "last_price": 4.23e-06,
+    "last_market_cap": 4230.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "ROOKIE",
+    "name": "ROOKIE CARD",
+    "address": "Ha4oiA7TJtoE1jPk8m6r5GPYm1ERmT9oKU5CZAGTpump",
+    "entry_price": 0,
+    "entry_market_cap": 52249.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988958.462077,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989040.747229,
+    "last_price": 5.183e-05,
+    "last_market_cap": 51839.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "BADPERS",
+    "name": "BAD Personality",
+    "address": "7sK8MNUtX328jrqLTZiZAx1rdrdkgAmZyzp48j9VeWjt",
+    "entry_price": 0,
+    "entry_market_cap": 16915.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988991.915648,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989040.906654,
+    "last_price": 4.464e-06,
+    "last_market_cap": 17020.0,
+    "peak_roi": 1.0062075081288797
+  },
+  {
+    "token": "goth girl",
+    "name": "sora goth girl",
+    "address": "6PiLh4n8EPKLtDMLF6ib4SeHHjL5tyiNyZssr4wzWb2H",
+    "entry_price": 0,
+    "entry_market_cap": 15057.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748989016.404042,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989041.096193,
+    "last_price": 0.0002299,
+    "last_market_cap": 15057.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "Regards",
+    "name": "Pioneer Sends Their Regards",
+    "address": "DigZWfc1DRGUSreE4Wjyn8SZqkewPR7p4HDN7mVvtCJt",
+    "entry_price": 0,
+    "entry_market_cap": 14049.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748989024.642598,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989041.139894,
+    "last_price": 4.337e-06,
+    "last_market_cap": 14049.0,
     "peak_roi": 1.0
   }
 ]

@@ -70,15 +70,21 @@ def safe_send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Create simplified bullish analysis
         bullish_analysis = f"• Conviction Score: {conviction_score}/12 points\n• Volume spike detected\n• Strong social metrics"
         
+        # Format volume properly to avoid 0K display
+        if volume_5min >= 1000:
+            volume_display = f"${int(volume_5min//1000)}K"
+        else:
+            volume_display = f"${volume_5min:.0f}"
+        
         # Format the message
         message = f"""{header}
 
 🪙 {name} (${symbol})
-📐 `{address}`
+└ `{address}`
 
 💎 Market Cap: ${int(market_cap//1000)}K
 🕙 Created: {created_time}
-📈 5min Vol: ${int(volume_5min//1000)}K
+📈 5min Vol: {volume_display}
 
 🎯 *Market Cap Targets*
 Entry —> ${int(market_cap//1000)}K
