@@ -79,7 +79,7 @@ class SolanaTrackerFilteredDiscovery:
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
-                "minVolume5m": self.filters["min_volume_5m"],  # Add volume filtering
+                "minVolume1h": self.filters["min_volume_5m"],  # Use 1h volume as closest to 5min
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }
@@ -228,9 +228,17 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["age_hours"] = 0
                 
-                # Get actual volume data if available, otherwise use liquidity as proxy
-                volume_5min = token.get("volume5m", token.get("volume_5min", normalized["liquidity"]))
-                normalized["volume_5min"] = float(volume_5min)
+                # Get actual volume data - use 1h volume as best available proxy for 5min volume
+                volume_1h = token.get("volume1h", token.get("volumeUsd1h", 0))
+                volume_24h = token.get("volume24h", token.get("volumeUsd24h", 0))
+                
+                # Use 1h volume divided by 12 as approximation for 5min volume
+                if volume_1h > 0:
+                    normalized["volume_5min"] = float(volume_1h) / 12
+                elif volume_24h > 0:
+                    normalized["volume_5min"] = float(volume_24h) / 288  # 24h / 288 = 5min
+                else:
+                    normalized["volume_5min"] = 0
                 
                 # Apply volume filter locally since API may not support it
                 if normalized["volume_5min"] < self.filters["min_volume_5m"]:
