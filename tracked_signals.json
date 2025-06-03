@@ -15,9 +15,9 @@
       "social_spike": false,
       "reversal_warning": true
     },
-    "last_check": 1748988763.819374,
-    "last_price": 0.002585,
-    "last_market_cap": 2585920.0,
+    "last_check": 1748988840.351887,
+    "last_price": 0.002631,
+    "last_market_cap": 2631838.0,
     "peak_roi": 2.0495708910705783
   },
   {
@@ -40,5 +40,47 @@
     "last_price": 0.0004564,
     "last_market_cap": 456488.0,
     "peak_roi": 5.424693998811646
+  },
+  {
+    "token": "LV",
+    "name": "LOUIS VUITTON",
+    "address": "CfzBi2WpdPCR1G8Qjrhb1vAspgfcTAAQh2HTyNahoWqx",
+    "entry_price": 0,
+    "entry_market_cap": 65029.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988851.311377,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748988851.31138,
+    "last_price": 0,
+    "last_market_cap": 65029.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "Jew.Fun",
+    "name": "Jew.fun",
+    "address": "EWJLM2qnwgiRaxNcyXW7Ux3ityeNbYbsfnJwiK8Qbonk",
+    "entry_price": 0,
+    "entry_market_cap": 138058.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748988858.717588,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748988858.717592,
+    "last_price": 0,
+    "last_market_cap": 138058.0,
+    "peak_roi": 1.0
   }
 ]

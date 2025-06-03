@@ -732,13 +732,13 @@ async def discover_tokens():
                                     logger.info(f"📊 Analysis: {detailed_analysis}")
                                     
                                     if decision == "BUY":
-                                        # Import the reliable signal sender
-                                        from reliable_telegram_sender import send_buy_signal
+                                        # Import the safe signal sender to fix float .get() errors
+                                        from safe_telegram_sender import safe_send_buy_signal
                                         
                                         # Signal type is already stored in token_data
                                         
-                                        # Send using the reliable sender with dual-mode support
-                                        success = send_buy_signal(token_data)
+                                        # Send using the safe sender with dual-mode support
+                                        success = safe_send_buy_signal(token_data)
                                         
                                         # Add token to 72h tracking system
                                         if success:
