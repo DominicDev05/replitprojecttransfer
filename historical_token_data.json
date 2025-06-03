@@ -3870,5 +3870,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-03T22:17:28.340556",
+    "name": "jew.fun",
+    "symbol": "JEW",
+    "address": "juH2ULFfPMiEU9wsNyYTS8wQxeeQGXyEtr3bj9abonk",
+    "initial_market_cap": 2903.0,
+    "age_hours": 0.7860507305555556,
+    "volume_5min": 2.903,
+    "liquidity": 66722.6879682182,
+    "social_score": 70,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 14,
+    "sentiment_score": 50,
+    "risk_score": 1.9999999999999996,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]

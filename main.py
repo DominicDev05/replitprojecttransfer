@@ -473,6 +473,17 @@ async def discover_tokens():
                             logger.info(f"📊 Real market cap: ${market_data['market_cap']:,.2f}")
                             logger.info(f"💧 Real liquidity: ${market_data['liquidity_usd']:,.2f}")
                         
+                        # Stage 1.5: Volume Validation (minimum $1000 5-minute volume required)
+                        volume_5min = market_data.get('volume_5min', 0) if market_data else token_data.get('volume_5min', 0)
+                        min_volume_required = 1000.0
+                        
+                        if volume_5min < min_volume_required:
+                            logger.warning(f"❌ Volume validation FAILED for {token_name}: ${volume_5min:.2f} < ${min_volume_required} required")
+                            logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                            continue
+                        
+                        logger.info(f"✅ Volume validation PASSED for {token_name}: ${volume_5min:.2f} 5-min volume")
+                        
                         # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
                         

@@ -15,9 +15,9 @@
       "social_spike": false,
       "reversal_warning": true
     },
-    "last_check": 1748989039.600075,
-    "last_price": 0.002622,
-    "last_market_cap": 2622805.0,
+    "last_check": 1748989236.4809,
+    "last_price": 0.002638,
+    "last_market_cap": 2638017.0,
     "peak_roi": 2.0495708910705783
   },
   {
@@ -57,9 +57,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989039.908611,
-    "last_price": 6.107e-05,
-    "last_market_cap": 61079.0,
+    "last_check": 1748989236.80846,
+    "last_price": 6.221e-05,
+    "last_market_cap": 62216.0,
     "peak_roi": 1.0
   },
   {
@@ -78,9 +78,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989039.954161,
-    "last_price": 0.000121,
-    "last_market_cap": 121040.0,
+    "last_check": 1748989236.859737,
+    "last_price": 7.721e-05,
+    "last_market_cap": 77214.0,
     "peak_roi": 1.0
   },
   {
@@ -99,7 +99,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989040.033172,
+    "last_check": 1748989236.994964,
     "last_price": 3.477e-06,
     "last_market_cap": 3477.0,
     "peak_roi": 1.0
@@ -120,7 +120,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989040.181469,
+    "last_check": 1748989237.14939,
     "last_price": 3.201e-06,
     "last_market_cap": 3202.0,
     "peak_roi": 1.017476962186209
@@ -141,7 +141,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989040.28946,
+    "last_check": 1748989237.329023,
     "last_price": 4.23e-06,
     "last_market_cap": 4230.0,
     "peak_roi": 1.0
@@ -162,7 +162,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989040.747229,
+    "last_check": 1748989237.434165,
     "last_price": 5.183e-05,
     "last_market_cap": 51839.0,
     "peak_roi": 1.0
@@ -183,10 +183,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989040.906654,
-    "last_price": 4.464e-06,
-    "last_market_cap": 17020.0,
-    "peak_roi": 1.0062075081288797
+    "last_check": 1748989237.579762,
+    "last_price": 4.541e-06,
+    "last_market_cap": 17313.0,
+    "peak_roi": 1.0235294117647058
   },
   {
     "token": "goth girl",
@@ -204,10 +204,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989041.096193,
-    "last_price": 0.0002299,
-    "last_market_cap": 15057.0,
-    "peak_roi": 1.0
+    "last_check": 1748989237.786155,
+    "last_price": 0.0002335,
+    "last_market_cap": 15297.0,
+    "peak_roi": 1.0159394301653717
   },
   {
     "token": "Regards",
@@ -225,9 +225,30 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989041.139894,
-    "last_price": 4.337e-06,
-    "last_market_cap": 14049.0,
+    "last_check": 1748989237.951314,
+    "last_price": 4.376e-06,
+    "last_market_cap": 14175.0,
+    "peak_roi": 1.0089686098654709
+  },
+  {
+    "token": "JEW",
+    "name": "jew.fun",
+    "address": "juH2ULFfPMiEU9wsNyYTS8wQxeeQGXyEtr3bj9abonk",
+    "entry_price": 0,
+    "entry_market_cap": 2903.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1748989048.339021,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1748989237.995385,
+    "last_price": 2.903e-06,
+    "last_market_cap": 2903.0,
     "peak_roi": 1.0
   }
 ]
