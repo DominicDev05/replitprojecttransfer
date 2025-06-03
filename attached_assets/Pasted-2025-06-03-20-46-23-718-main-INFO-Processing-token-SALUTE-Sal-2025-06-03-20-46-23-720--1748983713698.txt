@@ -1,0 +1,21 @@
+2025-06-03 20:46:23,718 - main - INFO - 🎯 Processing token: SALUTE (Sal)
+2025-06-03 20:46:23,720 - main - INFO - 📝 Added SALUTE to 24-hour memory
+2025-06-03 20:46:23,720 - main - INFO - 🔍 Validating market cap for SALUTE
+2025-06-03 20:46:23,792 - market_validator - INFO - ✅ Market validation PASSED for 38n4nUHc5HrAgfhxGoHzk5Vt1WCiHpGEa66yLW8Qpump
+2025-06-03 20:46:23,792 - market_validator - INFO -    💰 Market Cap: $20,993.00
+2025-06-03 20:46:23,792 - market_validator - INFO -    💧 Liquidity: $15,547.99
+2025-06-03 20:46:23,792 - main - INFO - ✅ Market validation PASSED for SALUTE
+2025-06-03 20:46:23,792 - main - INFO - 📊 Real market cap: $20,993.00
+2025-06-03 20:46:23,792 - main - INFO - 💧 Real liquidity: $15,547.99
+2025-06-03 20:46:23,792 - main - INFO - 🔒 Running security verification for SALUTE
+2025-06-03 20:46:23,792 - real_solana_security - INFO - Fetching real risk score for 38n4nUHc5HrAgfhxGoHzk5Vt1WCiHpGEa66yLW8Qpump
+2025-06-03 20:46:24,376 - real_solana_security - WARNING - Token 38n4nUHc5HrAgfhxGoHzk5Vt1WCiHpGEa66yLW8Qpump not found in Solana Tracker
+2025-06-03 20:46:24,377 - real_solana_security - WARNING - No risk data available for 38n4nUHc5HrAgfhxGoHzk5Vt1WCiHpGEa66yLW8Qpump, rejecting token
+2025-06-03 20:46:24,377 - integrated_security - INFO - Successfully verified 38n4nUHc5HrAgfhxGoHzk5Vt1WCiHpGEa66yLW8Qpump using AlphaMemeAnalyzer
+2025-06-03 20:46:24,377 - main - INFO - 📊 Risk Assessment: 10.0/10 | Source: Solana Tracker (no data)
+2025-06-03 20:46:24,377 - main - INFO - ❌ Token rejected: Risk score 10.0/10 exceeds threshold of 5.0/10
+2025-06-03 20:46:24,378 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-06-03 20:46:29,378 - main - INFO - 🔍 DEBUG: After delay, is_safe=False, risk_score=10.0
+2025-06-03 20:46:29,378 - main - INFO - ❌ Rejected unsafe token: 38n4nUHc5HrAgfhxGoHzk5Vt1WCiHpGEa66yLW8Qpump
+2025-06-03 20:46:29,378 - main - INFO -    📊 Risk Score: 10.0/10 | Source: Solana Tracker (no data)
+2025-06-03 20:46:29,378 - main - INFO -    ⚠️  Risk Factors: No risk data available - rejected
