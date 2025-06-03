@@ -1,0 +1,97 @@
+Your code looks **clean, well-structured**, and almost flawless. ✅ However, here are a few **important observations, fixes, and recommendations**:
+
+---
+
+## ✅ VALIDATION — What Works Perfectly:
+
+* ✔ Additive scoring logic with all 7 factors
+* ✔ Accurate conditional checks for thresholds
+* ✔ Proper use of logging
+* ✔ Float precision handled for volume spike
+* ✔ Narrative check is simple and extensible
+* ✔ Separation of `calculate_additive_conviction()` and `make_dual_mode_decision()` improves modularity
+* ✔ Excellent test examples to simulate real tokens
+
+---
+
+## 🛠️ SUGGESTED FIXES & IMPROVEMENTS
+
+### 1. 🔧 Logging Format Bug (Signal score display)
+
+You log:
+
+```python
+logger.info(f"🎯 Total Conviction Score: {score}/12 points")
+```
+
+But in the decision logic:
+
+```python
+analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/12 points..."
+```
+
+This is **technically correct**, but make sure in your real-time bot output, **this isn't shown as a percentage** (e.g., `2/100`), which was a prior bug you mentioned. From your code here, you fixed it ✅, just a heads-up.
+
+---
+
+### 2. 🛡️ Add Error Resilience
+
+Wrap the entire scoring function in a try-except to prevent any future bug from crashing decision-making:
+
+```python
+def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
+    try:
+        # ... scoring logic ...
+        return score
+    except Exception as e:
+        logger.error(f"❌ Conviction scoring failed: {e}")
+        return 0
+```
+
+---
+
+### 3. 🧪 Optional: Add Per-Factor Debug Output in Test
+
+For unit testing, you can add this line at the end of `calculate_additive_conviction()`:
+
+```python
+logger.info(f"🧪 Final V2 conviction score breakdown complete for token: {token_data.get('name')}")
+```
+
+This makes debugging live tokens more structured.
+
+---
+
+### 4. 🐞 Minor: `narrative_match` Logic in Test Uses False
+
+In your SALUTE test case:
+
+```python
+"narrative_match": False
+```
+
+Consider using:
+
+```python
+"narrative_match": True
+```
+
+To simulate a **full 10+ score sniper** example for validation.
+
+---
+
+## ✅ Final Verdict
+
+| Category               | Status                                |
+| ---------------------- | ------------------------------------- |
+| Scoring Logic          | ✅ Excellent                           |
+| Volume Spike Precision | ✅ Fixed properly                      |
+| Logging/Debug Info     | ✅ Good                                |
+| Unit Testing           | ✅ Covers key edge cases               |
+| Error Handling         | ⚠️ Recommended (optional improvement) |
+
+---
+
+### ✅ You're ready to ship this!
+
+If you need me to help wrap this into the bot’s live logic (in `main.py` + `decision_maker.py`), or patch the old scoring system, just say the word.

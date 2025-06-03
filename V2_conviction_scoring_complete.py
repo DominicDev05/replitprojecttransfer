@@ -30,6 +30,7 @@ from typing import Dict, Any
 
 logger = logging.getLogger(__name__)
 
+
 def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     """
     V2 Additive Conviction Scoring (0-12 points)
@@ -45,57 +46,64 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         Conviction score (0-12 points)
     """
     score = 0
-    
+
     # Factor 1: Tweet Count (2 points)
     tweet_count = token_data.get("tweet_count", 0)
     if tweet_count >= 20:
         score += 2
         logger.info(f"✓ Tweet Count: {tweet_count} ≥ 20 (+2 points)")
-    
+
     # Factor 2: Unique Users (2 points)
     unique_users = token_data.get("unique_users", 0)
     if unique_users >= 12:
         score += 2
         logger.info(f"✓ Unique Users: {unique_users} ≥ 12 (+2 points)")
-    
+
     # Factor 3: Average Engagement (2 points)
     avg_engagement = token_data.get("avg_engagement", 0)
     if avg_engagement >= 400:
         score += 2
         logger.info(f"✓ Avg Engagement: {avg_engagement} ≥ 400 (+2 points)")
-    
+
     # Factor 4: Active Community Tag or High Engagement Ratio (1 point)
     engagement_ratio = token_data.get("engagement_ratio", 0)
     token_name = token_data.get("token_name", "").lower()
     if engagement_ratio >= 0.10 or "army" in token_name:
         score += 1
-        logger.info(f"✓ High Engagement Ratio: {engagement_ratio:.3f} ≥ 0.10 or Army tag (+1 point)")
-    
+        logger.info(
+            f"✓ High Engagement Ratio: {engagement_ratio:.3f} ≥ 0.10 or Army tag (+1 point)"
+        )
+
     # Factor 5: Volume Spike (2 points) - FIXED VERSION
     volume_5min = float(token_data.get("volume_5min", 0))
     volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
     threshold_2x = 2 * volume_30min_avg
-    logger.info(f"🔍 Volume check: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}")
-    
+    logger.info(
+        f"🔍 Volume check: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}"
+    )
+
     # Fixed: Added 1% tolerance for floating point precision issues
     if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):
         score += 2
-        logger.info(f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or ≥ 2x avg ${volume_30min_avg:,.2f} (+2 points)")
-    
+        logger.info(
+            f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or ≥ 2x avg ${volume_30min_avg:,.2f} (+2 points)"
+        )
+
     # Factor 6: Chart Momentum (2 points)
     price_slope = token_data.get("price_slope", 0)
     if price_slope > 0:
         score += 2
         logger.info(f"✓ Chart Momentum: {price_slope:.4f} > 0 (+2 points)")
-    
+
     # Factor 7: Narrative Matching (1 point)
     narrative_match = token_data.get("narrative_match", False)
     if narrative_match:
         score += 1
         logger.info(f"✓ Narrative Match: True (+1 point)")
-    
+
     logger.info(f"🎯 Total Conviction Score: {score}/12 points")
     return score
+
 
 def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     """
@@ -106,7 +114,7 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     """
     # Calculate V2 additive conviction score (0-12 points)
     conviction_score = calculate_additive_conviction(token_data)
-    
+
     # Dual-mode decision logic
     if conviction_score >= 10:
         decision = "BUY"
@@ -120,13 +128,14 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
         decision = "SKIP"
         signal_type = "none"
         analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/12 points\nNeed ≥6 for early entry, ≥10 for sniper"
-    
+
     return decision, signal_type, conviction_score, analysis
+
 
 # TEST DATA EXAMPLES
 def test_examples():
     """Examples showing the scoring system with real token data"""
-    
+
     # Example 1: SALUTE (should score 8/12 - Early Entry)
     salute_data = {
         "name": "SALUTE",
@@ -142,7 +151,7 @@ def test_examples():
         "token_name": "SALUTE"
     }
     # Expected: 2+2+1+2+2 = 9/12 points → Early Entry
-    
+
     # Example 2: catsweater (should score 4/12 - Skip)
     catsweater_data = {
         "name": "catsweater",
@@ -158,21 +167,24 @@ def test_examples():
         "token_name": "catsweater"
     }
     # Expected: 2+2 = 4/12 points → Skip
-    
+
     print("V2 Conviction Scoring Examples:")
     print("=" * 40)
-    
+
     print("\n1. SALUTE Test:")
-    decision, signal_type, score, analysis = make_dual_mode_decision(salute_data)
+    decision, signal_type, score, analysis = make_dual_mode_decision(
+        salute_data)
     print(f"   Score: {score}/12")
     print(f"   Signal: {signal_type}")
     print(f"   Decision: {decision}")
-    
+
     print("\n2. catsweater Test:")
-    decision, signal_type, score, analysis = make_dual_mode_decision(catsweater_data)
-    print(f"   Score: {score}/12") 
+    decision, signal_type, score, analysis = make_dual_mode_decision(
+        catsweater_data)
+    print(f"   Score: {score}/12")
     print(f"   Signal: {signal_type}")
     print(f"   Decision: {decision}")
+
 
 if __name__ == "__main__":
     test_examples()
