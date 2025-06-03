@@ -7,7 +7,6 @@ Inject SALUTE directly into the main processing pipeline with real data
 import asyncio
 import json
 import logging
-from main import process_token_through_pipeline
 from decision_maker import IntelligentDecisionMaker
 from social_verification import SocialVerifier
 import time
