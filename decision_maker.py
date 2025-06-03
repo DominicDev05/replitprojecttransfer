@@ -62,7 +62,7 @@ class IntelligentDecisionMaker:
         self.early_entry_conviction_score = 55  # Early entry mode: ≥55% conviction (reduced from 65)
         self.min_token_age_minutes = 20  # 20 minutes minimum runtime
         self.early_entry_volume_threshold = 30000  # $30K 5min volume for early entry exception
-        self.early_entry_risk_threshold = 8.0  # Max risk score for early entry
+        self.early_entry_risk_threshold = 5.0  # Max risk score for early entry
         
         # REMOVED: Daily signal limits - now purely conviction-based
         
