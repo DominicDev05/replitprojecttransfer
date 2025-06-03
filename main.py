@@ -761,7 +761,7 @@ async def discover_tokens():
                                             logger.warning(f"Failed to collect ML data: {e}")
                                         
                                         logger.info(f"🚀 SNIPER SIGNAL GENERATED for {token_data.get('name', 'Unknown')}")
-                                        logger.info(f"Signal Type: {signal_type} | Conviction: {conviction_score}/100")
+                                        logger.info(f"Signal Type: {signal_type} | Conviction: {conviction_score}/12")
                                         logger.info(f"Telegram Sent: {'✅' if success else '❌'}")
                                         
                                         # Save signal data
@@ -776,7 +776,7 @@ async def discover_tokens():
                                         
                                         system_status["signals_generated"] += 1
                                     else:
-                                        logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet sniper criteria (Conviction: {conviction_score}/100)")
+                                        logger.info(f"📊 Token {token_data.get('name', 'Unknown')} did not meet sniper criteria (Conviction: {conviction_score}/12)")
                                 except Exception as e:
                                     logger.error(f"Error in decision generation: {e}")
                                     continue
