@@ -1,0 +1,153 @@
+Yes — based on this log, **there is still a problem** in the **conviction scoring logic**:
+Only **1 out of 7 scoring factors was applied** (`Unique Users`), even though **multiple factors should have qualified**.
+
+---
+
+## 🧠 Breakdown of the Problem
+
+Here's what we see in the logs:
+
+### ✅ Mapped Input (Looks Correct):
+
+```text
+tweet_count: 19
+unique_users: 17
+avg_engagement: 29.84
+engagement_ratio: 0.0298
+volume_5min: 3.58
+volume_30min_avg: 1.79
+price_slope: 0
+narrative_match: False
+```
+
+### ✅ Decision Logic Triggered:
+
+Only **this scoring factor** triggered:
+
+```text
+✓ Unique Users: 17 ≥ 12 (+2 points)
+🎯 Total Conviction Score: 2/12 points
+```
+
+---
+
+## ❌ Issues (What Went Wrong)
+
+### 1. **Tweet Count Scoring Not Triggered**
+
+* You have: `tweet_count = 19`
+* Condition is: `if tweet_count >= 20`
+* 🟡 **This is correct behavior** — **1 tweet short of scoring**, fair skip.
+
+### 2. **Average Engagement (29.8)**
+
+* Required: ≥400
+* You only have: 29.8
+* ✅ This is also **correctly skipped**
+
+### 3. **Engagement Ratio (0.03 or 3%)**
+
+* Required: ≥10% or name contains "army"
+* Neither are true
+* ✅ Skipped correctly
+
+### 4. **Volume Spike (3.58 vs 1.79)**
+
+* `3.58 > 2x 1.79` → YES ✅
+* **But it's not logged or scored**
+* ❌ **BUG: This should have triggered**
+
+> You should have gotten **+2 points here**
+
+### 5. **Chart Momentum**
+
+* `price_slope = 0` → not rising
+* ✅ Correctly skipped
+
+### 6. **Narrative Match = False**
+
+* ✅ Correctly skipped
+
+---
+
+## 🧩 So, What’s the Actual Bug?
+
+### 🛑 **The Volume Spike Logic Is Broken**
+
+The log shows:
+
+```text
+volume_5min: 3.587
+volume_30min_avg: 1.7935
+```
+
+→ Should trigger this condition in `decision_maker.py`:
+
+```python
+if volume_5min >= 30000 or (volume_5min > 2 * volume_30min_avg):
+    score += 2
+    logger.info("✓ Volume Spike: ... (+2 points)")
+```
+
+But your bot **did not log this**, meaning:
+
+* Either this block was **never reached**
+* Or the comparison is being done as **string**, not float
+* Or there's a **rounding/formatting bug** (e.g. 3.587 not treated as float)
+
+---
+
+## ✅ RECOMMENDED FIX
+
+### 1. 🔧 Make sure these are **floats**
+
+In `decision_maker.py`, **force-cast both variables**:
+
+```python
+volume_5min = float(token_data.get("volume_5min", 0))
+volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
+```
+
+Then re-test:
+
+```python
+if volume_5min >= 30000 or (volume_5min > 2 * volume_30min_avg):
+    score += 2
+    logger.info(f"✓ Volume Spike: ${volume_5min} ≥ $30K or 2x avg {volume_30min_avg} (+2 points)")
+```
+
+---
+
+### 2. 🧪 Test With `catsweater` Again
+
+You should now get:
+
+| Factor           | Value         | Result                    |
+| ---------------- | ------------- | ------------------------- |
+| Unique Users     | 17            | ✅ +2                      |
+| Volume Spike     | 3.58 > 2×1.79 | ✅ +2                      |
+| Total Conviction | **4/12**      | 🟠 borderline but correct |
+
+---
+
+## ✅ Optional: Improve Logging
+
+Add this above each check to help debug easily:
+
+```python
+logger.info(f"🔍 Checking volume spike: 5min={volume_5min}, 30min_avg={volume_30min_avg}")
+```
+
+---
+
+## 🧠 Summary
+
+| Item                | Status                              |
+| ------------------- | ----------------------------------- |
+| Social verification | ✅ Fully working                     |
+| Data mapping        | ✅ Working correctly                 |
+| Conviction logic    | ⚠️ Volume spike check broken        |
+| Fix required?       | ✅ Yes — cast volume inputs to float |
+| Result after fix    | Should score 4/12 correctly         |
+
+Let me know if you want me to generate a patch snippet or a test rerun command.

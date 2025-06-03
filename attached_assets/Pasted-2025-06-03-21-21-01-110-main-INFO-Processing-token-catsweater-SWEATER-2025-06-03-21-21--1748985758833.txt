@@ -1,0 +1,92 @@
+2025-06-03 21:21:01,110 - main - INFO - 🎯 Processing token: catsweater (SWEATER)
+2025-06-03 21:21:01,111 - main - INFO - 📝 Added catsweater to 24-hour memory
+2025-06-03 21:21:01,111 - main - INFO - 🔍 Validating market cap for catsweater
+2025-06-03 21:21:01,230 - market_validator - INFO - ✅ Market validation PASSED for BV9MAwEXi9oDBidVDoE2NjJGfaSKJCGAbop3NM2dpump
+2025-06-03 21:21:01,230 - market_validator - INFO -    💰 Market Cap: $3,587.00
+2025-06-03 21:21:01,230 - market_validator - INFO -    💧 Liquidity: $6,351.26
+2025-06-03 21:21:01,230 - main - INFO - ✅ Market validation PASSED for catsweater
+2025-06-03 21:21:01,230 - main - INFO - 📊 Real market cap: $3,587.00
+2025-06-03 21:21:01,230 - main - INFO - 💧 Real liquidity: $6,351.26
+2025-06-03 21:21:01,230 - main - INFO - 🔒 Running security verification for catsweater
+2025-06-03 21:21:01,230 - integrated_security - INFO - Successfully verified BV9MAwEXi9oDBidVDoE2NjJGfaSKJCGAbop3NM2dpump using AlphaMemeAnalyzer
+2025-06-03 21:21:01,230 - main - INFO - 📊 Risk Assessment: 0.0/10 | Source: AlphaMemeAnalyzer
+2025-06-03 21:21:01,230 - main - INFO - ⏱️ Waiting 5 seconds after security scan...
+2025-06-03 21:21:06,230 - main - INFO - 🔍 DEBUG: After delay, is_safe=True, risk_score=0.0
+2025-06-03 21:21:06,230 - main - INFO - ✅ Token catsweater PASSED security verification (Risk: 0.0/10)
+2025-06-03 21:21:06,230 - main - INFO - 🔄 Continuing to liquidity lock verification for catsweater
+2025-06-03 21:21:06,230 - main - INFO - 🔒 Running liquidity lock verification for catsweater
+2025-06-03 21:21:06,231 - liquidity_lock - INFO - 🔒 Verifying liquidity lock for catsweater
+2025-06-03 21:21:06,275 - liquidity_lock - INFO - 🔒 Lock Analysis for catsweater:
+2025-06-03 21:21:06,275 - liquidity_lock - INFO -    🔐 Locked %: 90.0%
+2025-06-03 21:21:06,275 - liquidity_lock - INFO -    🔥 Burned %: 60.0%
+2025-06-03 21:21:06,276 - liquidity_lock - INFO -    ⏰ Lock Duration: 80 days
+2025-06-03 21:21:06,276 - liquidity_lock - INFO -    👤 Dev Holdings: 6.0%
+2025-06-03 21:21:06,276 - liquidity_lock - INFO - 🔍 FLEXIBLE SCORING CRITERIA (need 2/4):
+2025-06-03 21:21:06,276 - liquidity_lock - INFO -    Locked ≥60%: 90.0% ✅
+2025-06-03 21:21:06,276 - liquidity_lock - INFO -    Burned ≥30%: 60.0% ✅
+2025-06-03 21:21:06,276 - liquidity_lock - INFO -    Lock ≥7d: 80d ✅
+2025-06-03 21:21:06,276 - liquidity_lock - INFO -    Dev ≤15%: 6.0% ✅
+2025-06-03 21:21:06,276 - liquidity_lock - INFO - 📊 Score: 4/4 | Reason: Score 4/4 (locked 90.0%, burned 60.0%, lock 80d, dev 6.0%)
+2025-06-03 21:21:06,276 - liquidity_lock - INFO - Liquidity lock verification for catsweater: ✅ PASS (secure)
+2025-06-03 21:21:06,276 - main - INFO - ✅ Token catsweater PASSED liquidity lock verification
+2025-06-03 21:21:06,276 - main - INFO - 🔄 Continuing to social verification for catsweater
+2025-06-03 21:21:06,276 - main - INFO - 🐦 Running social verification for catsweater
+2025-06-03 21:21:06,276 - main - INFO - 📡 Starting social media lookup for catsweater
+🔧 EXPERT TEST: About to await social verification for catsweater
+🔧 social_verifier type = <class 'social_verification.SocialVerifier'>
+🔧 social_verifier dir = ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_analyze_tweets', '_calculate_sentiment', '_clean_search_term', '_get_social_metrics', 'api_key', 'base_url', 'criteria', 'get_social_summary', 'headers', 'verify_token_social']
+🔧 EXPERT TEST: Entering await block for catsweater
+🔧 About to call method on <class 'social_verification.SocialVerifier'> object...
+🔧 Using ThreadPoolExecutor for WSGI compatibility
+🔧 ThreadPoolExecutor wrapper starting...
+2025-06-03 21:21:06,277 - social_verification - INFO - 🐦 Analyzing social activity for catsweater (SWEATER)
+2025-06-03 21:21:06,277 - social_verification - INFO - 💰 Market Cap: $3,587.00 → Small Cap (<$300K) → Score needed: 40
+2025-06-03 21:21:06,277 - social_verification - INFO - 🔍 TweetScout search strategies for catsweater: ['catsweater', 'SWEATER', '$SWEATER']
+2025-06-03 21:21:06,277 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='catsweater'
+2025-06-03 21:21:10,915 - social_verification - INFO - ✅ TweetScout success for query 'catsweater': 19 tweets found
+2025-06-03 21:21:10,915 - social_verification - INFO - 🔍 DEBUG: First tweet structure: {'created_at': 'Tue Jun 03 20:26:04 +0000 2025', 'id_str': '1929998039776932237', 'full_text': '🎯 Market Focus 🎯\n✨ $catsweater\n\n🧫 - 4MEK6yF1suENwvJnmxsrnVDDc9rJR7aCv5p1oAtpbJGw \n🎯 Time - 1min ago\n📣 Alert 👉 http://OKAI.HK ♾\n🤖 Quick buy 👉 https://Gmgn.ai/sol/token/B5A6Y4P5_4MEK6yF1suENwvJnmxsrnVDDc9rJR7aCv5p1oAtpbJGw 💎\n🔃- Great TX speed &amp; chart speed -🔃 https://video.twimg.com/ext_tw_video/1929997995405352960/pu/vid/avc1/474x270/nId8UenYA-pVTPr3.mp4?tag=12', 'user': {'id_str': '3721816512', 'name': 'Derek💨', 'screen_name': 'Feibenj', 'description': 'Man of Steel (2013)\n• l88_privat •', 'followers_count': 285, 'friends_count': 1334, 'statuses_count': 2583, 'created_at': 'Tue Sep 29 04:12:50 +0000 2015', 'can_dm': False, 'avatar': 'https://pbs.twimg.com/profile_images/1587537114060967936/k28v5tS0_normal.jpg'}, 'retweeted_status': None, 'quoted_status': None, 'reply_count': 0, 'retweet_count': 1, 'favorite_count': 0, 'bookmark_count': 0, 'quote_count': 0, 'view_count': 10, 'is_quote_status': False, 'conversation_id_str': '1929998039776932237', 'in_reply_to_status_id_str': None, 'entities': [{'type': 'video', 'link': 'https://video.twimg.com/ext_tw_video/1929997995405352960/pu/vid/avc1/474x270/nId8UenYA-pVTPr3.mp4?tag=12', 'preview': 'https://pbs.twimg.com/ext_tw_video_thumb/1929997995405352960/pu/img/E9-dYZenlk3zWe98.jpg'}, {'type': 'video', 'link': 'https://video.twimg.com/ext_tw_video/1929998003076808704/pu/vid/avc1/442x270/8_Kqx-lV9GYRFRP5.mp4?tag=12', 'preview': 'https://pbs.twimg.com/ext_tw_video_thumb/1929998003076808704/pu/img/r3uN1DG1DN8x04MK.jpg'}, {'type': 'photo', 'link': 'https://pbs.twimg.com/media/Gsi69wzaIAADxAd.png', 'preview': ''}]}
+2025-06-03 21:21:10,915 - social_verification - INFO - 🔍 NEW PROGRESSIVE SOCIAL SCORE:
+2025-06-03 21:21:10,915 - social_verification - INFO -   📊 Mentions: 19 → Volume Score: 60/100
+2025-06-03 21:21:10,915 - social_verification - INFO -   🔥 Avg Engagement: 29.8 → Engagement Score: 0/100
+2025-06-03 21:21:10,916 - social_verification - INFO -   💭 Sentiment: 70.0/100
+2025-06-03 21:21:10,916 - social_verification - INFO -   👥 Unique Users: 17 (Multiplier: 1.0)
+2025-06-03 21:21:10,916 - social_verification - INFO -   🧮 Base Score: 38.0
+2025-06-03 21:21:10,916 - social_verification - INFO -   ⚡ Quality Multiplier: 1.0
+2025-06-03 21:21:10,916 - social_verification - INFO -   🎯 Final Score: 38.0/100
+2025-06-03 21:21:10,916 - social_verification - INFO - ✅ TIER 2 (2/3 metrics) PASSED for catsweater
+2025-06-03 21:21:10,916 - social_verification - INFO - 📊 METRIC ANALYSIS for catsweater:
+2025-06-03 21:21:10,916 - social_verification - INFO -   Tweets ≥15: 19 ✅
+2025-06-03 21:21:10,916 - social_verification - INFO -   Users ≥8: 17 ✅
+2025-06-03 21:21:10,916 - social_verification - INFO -   Avg Engagement ≥300: 29.8 ❌
+2025-06-03 21:21:10,916 - social_verification - INFO -   Metrics Passed: 2/3
+2025-06-03 21:21:10,916 - social_verification - INFO -   Social Score: 70/100
+2025-06-03 21:21:10,916 - social_verification - INFO -   Verified Boost: 0
+2025-06-03 21:21:10,916 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-06-03 21:21:10,916 - social_verification - INFO -   Tweets ≥50: 19 ❌
+2025-06-03 21:21:10,916 - social_verification - INFO -   Users ≥15: 17 ✅
+2025-06-03 21:21:10,916 - social_verification - INFO -   Avg Engagement ≥600: 29.8 ❌
+2025-06-03 21:21:10,916 - social_verification - INFO - Social verification for catsweater: ✅ PASS (Score: 70/100)
+🔧 ThreadPoolExecutor wrapper completed successfully
+🔧 Method completed in 4.64 seconds
+🔧 EXPERT TEST: await completed for catsweater
+🔧 EXPERT TEST: Returned from social verification for catsweater
+2025-06-03 21:21:10,917 - main - INFO - 👀 Social verification completed for catsweater
+2025-06-03 21:21:10,917 - main - INFO - 🔧 V2 Conviction Scoring Data Mapping:
+2025-06-03 21:21:10,917 - main - INFO -   📝 social_details keys: ['social_score', 'mention_count_24h', 'engagement_24h', 'sentiment_score', 'momentum_score', 'viral_score', 'unique_users', 'api_source', 'social_verification_status', 'tweet_count', 'avg_engagement', 'engagement_ratio', 'volume_5min', 'volume_30min_avg']
+2025-06-03 21:21:10,917 - main - INFO -   📊 tweet_count: 19
+2025-06-03 21:21:10,917 - main - INFO -   👥 unique_users: 17
+2025-06-03 21:21:10,917 - main - INFO -   🔥 avg_engagement: 29.842105263157894
+2025-06-03 21:21:10,917 - main - INFO -   📈 engagement_ratio: 0.029842105263157895
+2025-06-03 21:21:10,917 - main - INFO -   💰 volume_5min: 3.587
+2025-06-03 21:21:10,917 - main - INFO -   📊 volume_30min_avg: 1.7935
+2025-06-03 21:21:10,918 - main - INFO -   📈 price_slope: 0
+2025-06-03 21:21:10,918 - main - INFO -   🏷️ narrative_match: False
+2025-06-03 21:21:10,918 - main - INFO -   📝 token_name: catsweater
+2025-06-03 21:21:10,918 - main - INFO - 🎯 DUAL MODE: Making conviction-based decision for catsweater
+2025-06-03 21:21:10,918 - decision_maker - INFO - ✓ Unique Users: 17 ≥ 12 (+2 points)
+2025-06-03 21:21:10,918 - decision_maker - INFO - 🎯 Total Conviction Score: 2/12 points
+2025-06-03 21:21:10,918 - main - INFO - 🎯 DUAL MODE RESULT: SKIP (none) | Conviction: 2/12
+2025-06-03 21:21:10,918 - main - INFO - 📊 Analysis: ❌ Insufficient Conviction
+Score: 2/12 points
+Need ≥6 for early entry, ≥10 for sniper
+2025-06-03 21:21:10,918 - main - INFO - 📊 Token catsweater did not meet sniper criteria (Conviction: 2/12)
