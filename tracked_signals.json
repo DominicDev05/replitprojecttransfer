@@ -15,9 +15,9 @@
       "social_spike": false,
       "reversal_warning": true
     },
-    "last_check": 1748989236.4809,
-    "last_price": 0.002638,
-    "last_market_cap": 2638017.0,
+    "last_check": 1748989538.267475,
+    "last_price": 0.002735,
+    "last_market_cap": 2735273.0,
     "peak_roi": 2.0495708910705783
   },
   {
@@ -57,9 +57,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989236.80846,
-    "last_price": 6.221e-05,
-    "last_market_cap": 62216.0,
+    "last_check": 1748989538.4956,
+    "last_price": 6.406e-05,
+    "last_market_cap": 64065.0,
     "peak_roi": 1.0
   },
   {
@@ -78,9 +78,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989236.859737,
-    "last_price": 7.721e-05,
-    "last_market_cap": 77214.0,
+    "last_check": 1748989538.538326,
+    "last_price": 6.101e-05,
+    "last_market_cap": 61019.0,
     "peak_roi": 1.0
   },
   {
@@ -99,156 +99,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1748989236.994964,
+    "last_check": 1748989538.615371,
     "last_price": 3.477e-06,
     "last_market_cap": 3477.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "BUCK",
-    "name": "BUCK THE BUNNY",
-    "address": "2T5ZiLkV5hAEzAbGejEGn5vVnvGSUveMCRYttgiR2Wbn",
-    "entry_price": 0,
-    "entry_market_cap": 3147.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748988889.137028,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.14939,
-    "last_price": 3.201e-06,
-    "last_market_cap": 3202.0,
-    "peak_roi": 1.017476962186209
-  },
-  {
-    "token": "IPO",
-    "name": "Initial Pump Offering",
-    "address": "J8LP1PnbsSsozHCX7eYqmjhmsFAzMgu9WSvLFbDApump",
-    "entry_price": 0,
-    "entry_market_cap": 4230.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748988897.154296,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.329023,
-    "last_price": 4.23e-06,
-    "last_market_cap": 4230.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "ROOKIE",
-    "name": "ROOKIE CARD",
-    "address": "Ha4oiA7TJtoE1jPk8m6r5GPYm1ERmT9oKU5CZAGTpump",
-    "entry_price": 0,
-    "entry_market_cap": 52249.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748988958.462077,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.434165,
-    "last_price": 5.183e-05,
-    "last_market_cap": 51839.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "BADPERS",
-    "name": "BAD Personality",
-    "address": "7sK8MNUtX328jrqLTZiZAx1rdrdkgAmZyzp48j9VeWjt",
-    "entry_price": 0,
-    "entry_market_cap": 16915.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748988991.915648,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.579762,
-    "last_price": 4.541e-06,
-    "last_market_cap": 17313.0,
-    "peak_roi": 1.0235294117647058
-  },
-  {
-    "token": "goth girl",
-    "name": "sora goth girl",
-    "address": "6PiLh4n8EPKLtDMLF6ib4SeHHjL5tyiNyZssr4wzWb2H",
-    "entry_price": 0,
-    "entry_market_cap": 15057.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748989016.404042,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.786155,
-    "last_price": 0.0002335,
-    "last_market_cap": 15297.0,
-    "peak_roi": 1.0159394301653717
-  },
-  {
-    "token": "Regards",
-    "name": "Pioneer Sends Their Regards",
-    "address": "DigZWfc1DRGUSreE4Wjyn8SZqkewPR7p4HDN7mVvtCJt",
-    "entry_price": 0,
-    "entry_market_cap": 14049.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748989024.642598,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.951314,
-    "last_price": 4.376e-06,
-    "last_market_cap": 14175.0,
-    "peak_roi": 1.0089686098654709
-  },
-  {
-    "token": "JEW",
-    "name": "jew.fun",
-    "address": "juH2ULFfPMiEU9wsNyYTS8wQxeeQGXyEtr3bj9abonk",
-    "entry_price": 0,
-    "entry_market_cap": 2903.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748989048.339021,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748989237.995385,
-    "last_price": 2.903e-06,
-    "last_market_cap": 2903.0,
     "peak_roi": 1.0
   }
 ]
