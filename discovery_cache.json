@@ -1,0 +1,20 @@
+{
+  "PipelineTestAddress123456789": {
+    "name": "PipelineTest",
+    "symbol": "TEST",
+    "address": "PipelineTestAddress123456789",
+    "market_cap": 45000,
+    "price": 4.5e-05,
+    "price_change_1h": 8.5,
+    "price_change_24h": 15.2,
+    "volume_24h": 35000,
+    "volume_5m": 3000,
+    "age_hours": 12,
+    "liquidity": 25000,
+    "created_at": 1748986631.4915566,
+    "platform": "pump.fun",
+    "pair_address": "test_pair_123",
+    "reserve0": 800000,
+    "reserve1": 400000
+  }
+}
