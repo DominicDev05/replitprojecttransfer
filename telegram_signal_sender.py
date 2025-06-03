@@ -458,14 +458,14 @@ class TelegramSignalSender:
 🪙 <b>{name} (${symbol})</b>
 └ <code>{address}</code>
 
-💎 <b>Market Cap:</b> ${market_cap:,.0f}
-⏱ <b>Created:</b> {age_hours:.1f} hours ago
-📉 <b>5min Vol:</b> ${volume_5min:,.0f}
+💎 <b>Market Cap:</b> ${float(market_cap):,.0f}
+⏱ <b>Created:</b> {float(age_hours):.1f} hours ago
+📉 <b>5min Vol:</b> ${float(volume_5min):,.0f}
 
 🎯 <b>Market Cap Target</b>
-<b>Entry —></b> ${targets['entry']:,.0f}
-<b>Min. Target —></b> ${targets['min_target_usd']:,.0f} ({targets['min_x']}x)
-<b>Max. Target —></b> ${targets['max_target_usd']:,.0f} ({targets['max_x']}x)
+<b>Entry —></b> ${float(targets['entry']):,.0f}
+<b>Min. Target —></b> ${float(targets['min_target_usd']):,.0f} ({float(targets['min_x']):.1f}x)
+<b>Max. Target —></b> ${float(targets['max_target_usd']):,.0f} ({float(targets['max_x']):.1f}x)
 
 🧠 <b>Conviction Score:</b> {confidence_display}
 
