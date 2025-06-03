@@ -80,7 +80,7 @@ def safe_send_buy_signal(token_data: Dict[str, Any]) -> bool:
         message = f"""{header}
 
 🪙 {name} (${symbol})
-└ `{address}`
+└`{address}`
 
 💎 Market Cap: ${int(market_cap//1000)}K
 🕙 Created: {created_time}
