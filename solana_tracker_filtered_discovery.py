@@ -79,6 +79,7 @@ class SolanaTrackerFilteredDiscovery:
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
+                "minVolume5m": self.filters["min_volume_5m"],  # Add volume filtering
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }
@@ -227,13 +228,19 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["age_hours"] = 0
                 
-                # Add volume estimation (liquidity as proxy)
-                normalized["volume_5min"] = normalized["liquidity"]  # Approximate
+                # Get actual volume data if available, otherwise use liquidity as proxy
+                volume_5min = token.get("volume5m", token.get("volume_5min", normalized["liquidity"]))
+                normalized["volume_5min"] = float(volume_5min)
+                
+                # Apply volume filter locally since API may not support it
+                if normalized["volume_5min"] < self.filters["min_volume_5m"]:
+                    logger.info(f"❌ Volume filter: {normalized['name']} - ${normalized['volume_5min']:.2f} < ${self.filters['min_volume_5m']} required")
+                    continue
                 
                 # Add basic token data without security filtering - let pipeline handle security
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
-                    logger.info(f"✅ Added token to batch: {normalized['name']} - Pipeline will handle security verification")
+                    logger.info(f"✅ Added token to batch: {normalized['name']} - Volume: ${normalized['volume_5min']:.2f}")
                 
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
