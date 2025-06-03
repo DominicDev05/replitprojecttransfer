@@ -343,7 +343,9 @@ class IntelligentDecisionMaker:
         try:
             # Extract data
             market_cap = token_data.get('market_cap', 0)
-            risk_score = token_data.get('risk_score', 10)
+            # Use security verification risk score, not composite
+            security_data = token_data.get('security', {})
+            risk_score = security_data.get('risk_score', 10)
             volume_5min = token_data.get('volume_5min', 0)
             
             # Liquidity lock data
@@ -363,11 +365,11 @@ class IntelligentDecisionMaker:
             else:
                 return False, f"Insufficient lock: {lock_percent}% (need ≥50%)"
             
-            # 2. Risk score requirement (≤8.0)
-            if risk_score <= 8.0:
+            # 2. Risk score requirement (≤5.0)
+            if risk_score <= 5.0:
                 checks.append("✅ Low risk")
             else:
-                return False, f"Risk too high: {risk_score}/10 (need ≤8.0)"
+                return False, f"Risk too high: {risk_score}/10 (need ≤5.0)"
             
             # 3. Market cap requirement (≤75K)
             if market_cap <= 75000:
