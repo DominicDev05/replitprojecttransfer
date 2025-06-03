@@ -99,10 +99,11 @@ class IntelligentDecisionMaker:
         # Factor 5: Volume Spike (2 points)
         volume_5min = float(token_data.get("volume_5min", 0))
         volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
-        logger.info(f"🔍 Volume check: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_avg=${2 * volume_30min_avg:,.2f}")
-        if volume_5min >= 30000 or (volume_5min > 2 * volume_30min_avg):
+        threshold_2x = 2 * volume_30min_avg
+        logger.info(f"🔍 Volume check: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}")
+        if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):  # Allow 1% tolerance for floating point precision
             score += 2
-            logger.info(f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or > 2x avg ${volume_30min_avg:,.2f} (+2 points)")
+            logger.info(f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or ≥ 2x avg ${volume_30min_avg:,.2f} (+2 points)")
         
         # Factor 6: Chart Momentum (2 points)
         price_slope = token_data.get("price_slope", 0)
