@@ -1,0 +1,81 @@
+🧠 REPLIT COMMAND: Replace Legacy Decision Logic with Conviction V2 Scoring System
+✅ Summary of Task
+We are deleting the old weighted scoring system (Conviction V1) used in the decision-making stage and replacing it with a simple additive scoring system that awards points for clear, measurable performance indicators.
+
+This makes the system easier to debug, better aligned with real token success metrics, and allows for clean separation between safety filters and performance analysis.
+
+✅ Step-by-Step Instructions
+🧹 1. DELETE OLD LOGIC
+Delete or disable the previous calculate_conviction_score() logic which used weights like:
+
+python
+Kopieren
+Bearbeiten
+{
+ "market_fit": 0.25,
+ "security_trust": 0.10,
+ "social_buzz": 0.40,
+ "narrative_meta": 0.05,
+ "liquidity_locks": 0.20
+}
+Also remove any thresholds like .sniper_conviction_score = 85 or .early_entry_conviction_score = 70. These no longer apply.
+
+✅ 2. BUILD CONVICTION V2 SCORING
+Create a new function:
+
+python
+Kopieren
+Bearbeiten
+def calculate_additive_conviction(token_data: dict) -> int:
+    score = 0
+
+    # Factor 1: Tweet Count
+    if token_data.get("tweet_count", 0) >= 20:
+        score += 2
+
+    # Factor 2: Unique Users
+    if token_data.get("unique_users", 0) >= 12:
+        score += 2
+
+    # Factor 3: Avg. Engagement (likes + RTs + comments)
+    if token_data.get("avg_engagement", 0) >= 400:
+        score += 2
+
+    # Factor 4: Active Community Tag or High Engagement Ratio
+    if token_data.get("engagement_ratio", 0) >= 0.10 or "army" in token_data.get("token_name", "").lower():
+        score += 1
+
+    # Factor 5: Volume Spike
+    if token_data.get("volume_5min", 0) >= 30000 or (
+       token_data.get("volume_5min", 0) > 2 * token_data.get("volume_30min_avg", 1)):
+        score += 2
+
+    # Factor 6: Chart Momentum
+    if token_data.get("price_slope", 0) > 0:
+        score += 2
+
+    # Factor 7: Narrative Matching
+    if token_data.get("narrative_match", False):
+        score += 1
+
+    return score
+✅ 3. SCORING THRESHOLDS → SIGNAL TYPE
+After calculating the score (0–12):
+
+python
+Kopieren
+Bearbeiten
+points = calculate_additive_conviction(token_data)
+
+if points >= 10:
+    signal_type = "sniper"
+elif points >= 6:
+    signal_type = "early_entry"
+else:
+    signal_type = None  # No signal generated
+Update your send_telegram_signal() or generate_signal() function to include:
+
+Conviction points
+
+Signal type (use header: 🚨 NEW SNIPER OPPORTUNITY 🚨 or 🚨 NEW MEMECOIN OPPORTUNITY DETECTED 🚨)
+

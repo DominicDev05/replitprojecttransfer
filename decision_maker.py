@@ -33,12 +33,14 @@ logger = logging.getLogger("decision_maker")
 
 class IntelligentDecisionMaker:
     """
-    Intelligent decision making system that combines weighted scoring
-    with machine learning pattern recognition.
+    V2 Decision Making System using 12-point additive conviction scoring.
+    
+    This system awards clear points for measurable performance indicators
+    instead of complex weighted formulas, making it transparent and debuggable.
     """
     
     def __init__(self):
-        """Initialize the intelligent decision maker"""
+        """Initialize the V2 decision maker"""
         
         # Import meta trend matcher for narrative analysis
         try:
@@ -48,80 +50,73 @@ class IntelligentDecisionMaker:
             self.meta_matcher = None
             logger.warning("Meta trend matcher not available")
         
-        # SOCIAL-FOCUSED CONVICTION SCORING (June 2, 2025 - Social Traction Priority)
-        self.conviction_weights = {
-            "market_fit": 0.25,        # Volume/Market Cap ratio
-            "security_trust": 0.10,    # Risk score and safety (reduced)
-            "social_buzz": 0.40,       # Quality social engagement (increased)
-            "narrative_meta": 0.05,    # Trending narrative alignment (reduced)
-            "liquidity_locks": 0.20    # Liquidity and dev lock security
-        }
+        # V2 CONVICTION SCORING - Simple additive points system (0-12 points)
+        # Sniper Mode: 10+ points, Early Entry: 6+ points
+        self.sniper_threshold = 10      # ≥10 points for sniper signals
+        self.early_entry_threshold = 6  # ≥6 points for early entry signals
         
-        # Dual mode thresholds - Optimized for actual token performance
-        self.sniper_conviction_score = 60  # Sniper mode: ≥60% conviction (reduced from 70)
-        self.early_entry_conviction_score = 45  # Early entry mode: ≥45% conviction (reduced from 55)
-        self.min_token_age_minutes = 20  # 20 minutes minimum runtime
-        self.early_entry_volume_threshold = 30000  # $30K 5min volume for early entry exception
-        self.early_entry_risk_threshold = 5.0  # Max risk score for early entry
-        
-        # REMOVED: Daily signal limits - now purely conviction-based
-        
-        # Legacy weights for backward compatibility
-        self.weights = {
-            "social_score": 0.30,
-            "security_score": 0.25,
-            "sentiment_score": 0.15,
-            "liquidity_score": 0.10,
-            "age_score": 0.10,
-            "market_score": 0.05,
-            "volume_score": 0.05
-        }
-        
-        # Decision thresholds - DYNAMIC based on signal volume
-        self.base_buy_threshold = 70.0      # Base threshold
-        self.low_volume_threshold = 65.0    # Relaxed threshold when signal volume is low
-        self.strong_buy_threshold = 85.0    # Strong buy threshold
-        self.buy_threshold = self.base_buy_threshold  # Will be adjusted dynamically
-        
-        # Machine learning components
-        self.ml_model = None
-        self.scaler = StandardScaler()
-        
-    def calculate_composite_conviction(self, token_data: Dict[str, Any]) -> Tuple[int, str]:
+    def calculate_additive_conviction(self, token_data: Dict[str, Any]) -> int:
         """
-        Calculate composite conviction score (0-100) for sniper mode.
+        V2 Additive Conviction Scoring (0-12 points)
         
-        Returns:
-            Tuple of (conviction_score, bullish_analysis)
-        """
-        scores = {}
+        Awards clear points for measurable performance indicators:
+        - 2 points each: Tweet Count (20+), Unique Users (12+), Avg Engagement (400+), Volume Spike, Chart Momentum
+        - 1 point each: High Engagement Ratio/Army tag, Narrative Match
         
-        # 1. Market Fit Score (25%) - Volume/Market Cap ratio
-        market_cap = token_data.get('market_cap', 0)
-        volume_24h = token_data.get('volume_24h', 0)
-        if market_cap > 0:
-            vol_mc_ratio = volume_24h / market_cap
-            if vol_mc_ratio >= 0.3:
-                scores['market_fit'] = 20
-            elif vol_mc_ratio >= 0.2:
-                scores['market_fit'] = 15
-            elif vol_mc_ratio >= 0.1:
-                scores['market_fit'] = 10
-            else:
-                scores['market_fit'] = 5
-        else:
-            scores['market_fit'] = 0
+        Args:
+            token_data: Token data dictionary
             
-        # 2. Security Trust Score (10%) - Risk assessment (reduced weight)
-        risk_score = token_data.get('risk_score', 10)
-        if risk_score <= 2.0:
-            scores['security_trust'] = 10
-        elif risk_score <= 3.0:
-            scores['security_trust'] = 8
-        elif risk_score <= 4.0:
-            scores['security_trust'] = 5
-        else:
-            scores['security_trust'] = 2
+        Returns:
+            Conviction score (0-12 points)
+        """
+        score = 0
+        
+        # Factor 1: Tweet Count (2 points)
+        tweet_count = token_data.get("tweet_count", 0)
+        if tweet_count >= 20:
+            score += 2
+            logger.info(f"✓ Tweet Count: {tweet_count} ≥ 20 (+2 points)")
+        
+        # Factor 2: Unique Users (2 points)
+        unique_users = token_data.get("unique_users", 0)
+        if unique_users >= 12:
+            score += 2
+            logger.info(f"✓ Unique Users: {unique_users} ≥ 12 (+2 points)")
+        
+        # Factor 3: Average Engagement (2 points)
+        avg_engagement = token_data.get("avg_engagement", 0)
+        if avg_engagement >= 400:
+            score += 2
+            logger.info(f"✓ Avg Engagement: {avg_engagement} ≥ 400 (+2 points)")
+        
+        # Factor 4: Active Community Tag or High Engagement Ratio (1 point)
+        engagement_ratio = token_data.get("engagement_ratio", 0)
+        token_name = token_data.get("token_name", "").lower()
+        if engagement_ratio >= 0.10 or "army" in token_name:
+            score += 1
+            logger.info(f"✓ High Engagement Ratio: {engagement_ratio:.3f} ≥ 0.10 or Army tag (+1 point)")
+        
+        # Factor 5: Volume Spike (2 points)
+        volume_5min = token_data.get("volume_5min", 0)
+        volume_30min_avg = token_data.get("volume_30min_avg", 1)
+        if volume_5min >= 30000 or (volume_5min > 2 * volume_30min_avg):
+            score += 2
+            logger.info(f"✓ Volume Spike: ${volume_5min:,.0f} ≥ $30K or 2x avg (+2 points)")
+        
+        # Factor 6: Chart Momentum (2 points)
+        price_slope = token_data.get("price_slope", 0)
+        if price_slope > 0:
+            score += 2
+            logger.info(f"✓ Chart Momentum: {price_slope:.4f} > 0 (+2 points)")
+        
+        # Factor 7: Narrative Matching (1 point)
+        narrative_match = token_data.get("narrative_match", False)
+        if narrative_match:
+            score += 1
+            logger.info(f"✓ Narrative Match: True (+1 point)")
+        
+        logger.info(f"🎯 Total Conviction Score: {score}/12 points")
+        return score
             
         # 3. Social Buzz Quality Score (40%) - Enhanced social traction focus
         social_data = token_data.get('social', {})
@@ -292,43 +287,34 @@ class IntelligentDecisionMaker:
         
     def make_dual_mode_decision(self, token_data: Dict[str, Any]) -> Tuple[str, str, float, str]:
         """
-        Make dual-mode decision: sniper or early entry based on conviction and filters
+        V2 Dual-mode decision using additive conviction scoring (0-12 points)
         
         Returns:
-            Tuple of (decision, signal_type, conviction_score, detailed_analysis)
+            Tuple of (decision, signal_type, conviction_points, detailed_analysis)
         """
-        # Calculate composite conviction score
-        conviction_score, bullish_analysis = self.calculate_composite_conviction(token_data)
+        # Calculate V2 additive conviction score (0-12 points)
+        conviction_points = self.calculate_additive_conviction(token_data)
         
-        # Check basic sniper mode requirements first
-        passes_sniper, sniper_reason = self.check_sniper_mode_requirements(token_data)
-        
-        if not passes_sniper:
-            return "SKIP", "none", conviction_score, f"Failed basic requirements: {sniper_reason}"
-        
-        # Route to appropriate signal type based on conviction and filters
-        if conviction_score >= self.sniper_conviction_score:
-            # SNIPER MODE: Ultra-high conviction
-            detailed_analysis = f"🎯 SNIPER MODE SIGNAL\n"
-            detailed_analysis += f"Conviction: {conviction_score}/100\n"
-            detailed_analysis += f"{bullish_analysis}"
-            return "BUY", "sniper", conviction_score, detailed_analysis
+        # Determine signal type based on points
+        if conviction_points >= self.sniper_threshold:
+            # SNIPER MODE: 10+ points
+            detailed_analysis = f"🚨 NEW SNIPER OPPORTUNITY 🚨\n"
+            detailed_analysis += f"Conviction: {conviction_points}/12 points\n"
+            detailed_analysis += f"High-performance indicators detected"
+            return "BUY", "sniper", conviction_points, detailed_analysis
             
-        elif conviction_score >= self.early_entry_conviction_score:
-            # Check EARLY ENTRY MODE filters
-            passes_early_entry, early_reason = self.check_early_entry_requirements(token_data)
-            
-            if passes_early_entry:
-                detailed_analysis = f"⚡ EARLY ENTRY SIGNAL\n"
-                detailed_analysis += f"Conviction: {conviction_score}/100\n"
-                detailed_analysis += f"Safety: {early_reason}\n"
-                detailed_analysis += f"{bullish_analysis}"
-                return "BUY", "early_entry", conviction_score, detailed_analysis
-            else:
-                return "SKIP", "none", conviction_score, f"Early entry filters failed: {early_reason}"
+        elif conviction_points >= self.early_entry_threshold:
+            # EARLY ENTRY MODE: 6+ points
+            detailed_analysis = f"🚨 NEW MEMECOIN OPPORTUNITY DETECTED 🚨\n"
+            detailed_analysis += f"Conviction: {conviction_points}/12 points\n"
+            detailed_analysis += f"Promising early indicators found"
+            return "BUY", "early_entry", conviction_points, detailed_analysis
         else:
             # Below both thresholds
-            return "SKIP", "none", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥55 for early entry, ≥70 for sniper)"
+            detailed_analysis = f"❌ Insufficient Conviction\n"
+            detailed_analysis += f"Score: {conviction_points}/12 points\n"
+            detailed_analysis += f"Need ≥6 for early entry, ≥10 for sniper"
+            return "SKIP", "none", conviction_points, detailed_analysis
 
     def check_early_entry_requirements(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
