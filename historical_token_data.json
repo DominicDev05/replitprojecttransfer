@@ -3364,5 +3364,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-03T21:10:08.984590",
+    "name": "Pioneer Sends Their Regards",
+    "symbol": "Regards",
+    "address": "DigZWfc1DRGUSreE4Wjyn8SZqkewPR7p4HDN7mVvtCJt",
+    "initial_market_cap": 13651.0,
+    "age_hours": 4.049085719444444,
+    "volume_5min": 13.651,
+    "liquidity": 15000.551150005078,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 18,
+    "sentiment_score": 50,
+    "risk_score": 5.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]

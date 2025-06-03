@@ -1,0 +1,115 @@
+🚨 GOAL
+Fix the V2 Conviction Scoring System, which is currently broken due to a data mapping failure between social_verification.py and the decision engine (decision_maker.py).
+
+The issue is not in the scoring logic itself — it’s in the fact that 5 out of 7 conviction signals never receive input, even though the data exists in social verification.
+
+🧠 BACKGROUND (Summary for Reference)
+Token: SALUTE
+
+Social metrics were properly collected: 19 tweets, 19 users, 10k+ avg engagement
+
+But conviction score only = 2/12 → due to only volume spike working
+
+The data fields never reached token_data, and thus never reached scoring logic
+
+🔍 DIAGNOSIS SUMMARY
+Component	Status	Problem
+social_verification.py	✅ OK	Collects all data correctly
+Social return structure	❌ Broken	Returns social_score, but not individual metrics (tweet_count, etc.)
+Data mapping (main.py)	❌ Broken	Mapping expects keys not returned by social verifier
+Conviction logic	✅ OK	Fully implemented and correct
+
+✅ STEP-BY-STEP FIX INSTRUCTIONS
+1. 🔧 Fix social_verification.py Return Object
+Inside the verify_token_social() function, update the return dictionary to include all individual metrics, like this:
+
+python
+Kopieren
+Bearbeiten
+return {
+    "social_score": final_score,
+    "tweet_count": tweet_count,
+    "unique_users": unique_users,
+    "avg_engagement": avg_engagement,
+    "engagement_ratio": engagement_ratio,  # engagement / avg follower count
+    "volume_5min": volume_5min,
+    "volume_30min_avg": volume_30min_avg,
+}
+✅ Make sure these are real values — add logs to verify each one is calculated.
+
+2. 🔧 Fix main.py → Data Mapping to token_data
+After social verification, map the return values from social_details into the token_data like this:
+
+python
+Kopieren
+Bearbeiten
+token_data["tweet_count"] = social_details.get("tweet_count", 0)
+token_data["unique_users"] = social_details.get("unique_users", 0)
+token_data["avg_engagement"] = social_details.get("avg_engagement", 0)
+token_data["engagement_ratio"] = social_details.get("engagement_ratio", 0.0)
+token_data["volume_5min"] = social_details.get("volume_5min", 0)
+token_data["volume_30min_avg"] = social_details.get("volume_30min_avg", 1)
+3. 🔧 Add Narrative Matching to main.py
+python
+Kopieren
+Bearbeiten
+trending_keywords = ["ai", "trump", "cease", "valeria", "giga", "bitcoin", "solana", "pump", "nuke", "speed", "zoom", "bot", "salute", "minecraft"]
+token_name_lower = token_data.get("name", "").lower()
+token_data["narrative_match"] = any(kw in token_name_lower for kw in trending_keywords)
+4. 🔧 Fix Chart Momentum (Price Slope) in main.py or chart_analyzer.py
+If not available via candle analysis, use fallback:
+
+python
+Kopieren
+Bearbeiten
+price_change_1h = token_data.get("price_change_1h", 0)
+token_data["price_slope"] = 1 if price_change_1h > 0 else 0
+Later, improve by pulling actual price trend over 6 hours from DexScreener candles.
+
+5. ✅ Logging (Required for Debug)
+Right before the decision scoring call, add:
+
+python
+Kopieren
+Bearbeiten
+logger.info("🔧 Conviction Input Debug:")
+logger.info(f"  Tweet Count: {token_data.get('tweet_count')}")
+logger.info(f"  Unique Users: {token_data.get('unique_users')}")
+logger.info(f"  Avg Engagement: {token_data.get('avg_engagement')}")
+logger.info(f"  Engagement Ratio: {token_data.get('engagement_ratio')}")
+logger.info(f"  Volume 5min: {token_data.get('volume_5min')}")
+logger.info(f"  Volume 30min Avg: {token_data.get('volume_30min_avg')}")
+logger.info(f"  Price Slope: {token_data.get('price_slope')}")
+logger.info(f"  Narrative Match: {token_data.get('narrative_match')}")
+🎯 FINAL SCORING LOGIC (Already Exists in decision_maker.py)
+Just confirm this function is called: calculate_conviction_score_v2(token_data)
+
+If conviction score is:
+
+≥10 points → sniper signal
+
+≥6 points → early entry
+
+Else → skip
+
+✅ Do not change this — it’s correct.
+
+✅ TESTING PLAN
+Rerun the SALUTE token manually using the rerun_token.py script.
+
+Add print(json.dumps(social_details, indent=2)) after social verifier to inspect return structure.
+
+Confirm you now get conviction scores like 7/12 or 9/12.
+
+Confirm Telegram signal is generated and includes correct conviction breakdown.
+
+🧠 WHY THIS SYSTEM IS BETTER
+We focus only on performance indicators at the decision stage
+
+We don’t penalize — tokens get rewarded for real traction
+
+We maintain safety via strict pre-filters (risk, lock %, age, etc.)
+
+This system prevents false negatives (like missing 1000x tokens)
+
+Let me know if you'd like a full code patch or test script. This fix will make the bot finally reward breakout tokens with high social and early demand.

@@ -648,12 +648,28 @@ async def discover_tokens():
                                     
                                     # Add chart momentum (implement simple price trend)
                                     price_change_1h = token_data.get("price_change_1h", 0)
-                                    token_data["price_slope"] = 1 if price_change_1h > 0 else 0
+                                    price_change_24h = token_data.get("price_change_24h", 0)
+                                    # Use both 1h and 24h changes for momentum
+                                    positive_momentum = (price_change_1h > 0) or (price_change_24h > 0)
+                                    token_data["price_slope"] = 1 if positive_momentum else 0
                                     
                                     # Add narrative matching
                                     trending_keywords = ["ai", "trump", "cease", "valeria", "giga", "bitcoin", "solana", "pump", "nuke", "speed", "zoom", "bot", "salute", "minecraft"]
                                     token_name_lower = token_data.get("name", "").lower()
                                     token_data["narrative_match"] = any(kw in token_name_lower for kw in trending_keywords)
+                                    
+                                    # Debug logging for V2 conviction scoring data flow
+                                    logger.info("🔧 V2 Conviction Scoring Data Mapping:")
+                                    logger.info(f"  📝 social_details keys: {list(social_details.keys())}")
+                                    logger.info(f"  📊 tweet_count: {token_data.get('tweet_count')}")
+                                    logger.info(f"  👥 unique_users: {token_data.get('unique_users')}")
+                                    logger.info(f"  🔥 avg_engagement: {token_data.get('avg_engagement')}")
+                                    logger.info(f"  📈 engagement_ratio: {token_data.get('engagement_ratio')}")
+                                    logger.info(f"  💰 volume_5min: {token_data.get('volume_5min')}")
+                                    logger.info(f"  📊 volume_30min_avg: {token_data.get('volume_30min_avg')}")
+                                    logger.info(f"  📈 price_slope: {token_data.get('price_slope')}")
+                                    logger.info(f"  🏷️ narrative_match: {token_data.get('narrative_match')}")
+                                    logger.info(f"  📝 token_name: {token_data.get('token_name')}")
                                     
                                     # Add volume data for market fit calculation (use realistic volume for small caps)
                                     market_cap = token_data.get("market_cap", 0)

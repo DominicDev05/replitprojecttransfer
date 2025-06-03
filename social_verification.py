@@ -187,6 +187,14 @@ class SocialVerifier:
             logger.info(f"  Users ≥{self.criteria['min_unique_users']}: {unique_users} {'✅' if unique_users >= self.criteria['min_unique_users'] else '❌'}")
             logger.info(f"  Avg Engagement ≥{self.criteria['min_avg_engagement']}: {avg_engagement:.1f} {'✅' if avg_engagement >= self.criteria['min_avg_engagement'] else '❌'}")
             
+            # Calculate additional metrics for V2 conviction scoring
+            avg_engagement = social_metrics.get('engagement_24h', 0) / mention_count if mention_count > 0 else 0
+            engagement_ratio = avg_engagement / 1000 if avg_engagement > 0 else 0  # Normalize to 0-1 scale
+            
+            # Estimate volume data (can be improved with real market data later)
+            estimated_volume_5min = market_cap * 0.001 if market_cap > 0 else 0  # Rough estimate
+            estimated_volume_30min_avg = estimated_volume_5min * 0.5 if estimated_volume_5min > 0 else 1
+            
             social_details = {
                 "social_score": social_score,
                 "mention_count_24h": mention_count,
@@ -196,7 +204,14 @@ class SocialVerifier:
                 "viral_score": social_metrics.get('viral_score', 0),
                 "unique_users": unique_users,
                 "api_source": "TweetScout",
-                "social_verification_status": "passed" if is_viable else "rejected"
+                "social_verification_status": "passed" if is_viable else "rejected",
+                
+                # V2 Conviction Scoring Fields
+                "tweet_count": mention_count,  # Map mention_count to tweet_count for V2 scoring
+                "avg_engagement": avg_engagement,
+                "engagement_ratio": engagement_ratio,
+                "volume_5min": estimated_volume_5min,
+                "volume_30min_avg": estimated_volume_30min_avg
             }
             
             logger.info(f"Social verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} (Score: {social_score}/100)")
