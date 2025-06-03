@@ -91,7 +91,11 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
     Returns:
         Success status
     """
+    import traceback
     try:
+        logger.info(f"🔧 DEBUG: Starting send_buy_signal for {token_data.get('name', 'Unknown')}")
+        logger.info(f"🔧 DEBUG: token_data type = {type(token_data)}")
+        
         # Extract token data with explicit type conversions
         symbol = token_data.get('symbol', 'UNKNOWN')
         name = token_data.get('name', 'Unknown Token')
@@ -151,20 +155,33 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Generate individualized, data-driven bullish analysis
         bullish_reasons = []
         
-        # Get additional token data for advanced analysis
+        # Get additional token data for advanced analysis with type checking
         security_data = token_data.get('security', {})
         social_data = token_data.get('social', {})
         liquidity_data = token_data.get('liquidity', {})
         
-        # Extract specific metrics with type conversions
-        risk_score = float(security_data.get('risk_score', risk_level * 2))
-        owner_concentration = float(security_data.get('owner_concentration', 0))
-        mint_authority = security_data.get('mint_authority_renounced', False)
-        liquidity_locked_pct = float(liquidity_data.get('locked_percentage', 0))
-        lock_duration_days = float(liquidity_data.get('lock_duration_days', 0))
-        total_mentions = int(float(social_data.get('total_mentions', 0)))
-        mention_growth = float(social_data.get('mention_growth_1h', 0))
-        influencer_count = int(float(social_data.get('influencer_count', 0)))
+        # Ensure all data structures are dictionaries
+        if not isinstance(security_data, dict):
+            security_data = {}
+        if not isinstance(social_data, dict):
+            social_data = {}
+        if not isinstance(liquidity_data, dict):
+            liquidity_data = {}
+        
+        # Extract specific metrics with safe type conversions
+        try:
+            risk_score = float(security_data.get('risk_score', risk_level * 2))
+            owner_concentration = float(security_data.get('owner_concentration', 0))
+            mint_authority = security_data.get('mint_authority_renounced', False)
+            liquidity_locked_pct = float(liquidity_data.get('locked_percentage', 0))
+            lock_duration_days = float(liquidity_data.get('lock_duration_days', 0))
+            total_mentions = int(float(social_data.get('total_mentions', 0)))
+            mention_growth = float(social_data.get('mention_growth_1h', 0))
+            influencer_count = int(float(social_data.get('influencer_count', 0)))
+            logger.info("🔧 DEBUG: Successfully extracted all metrics")
+        except Exception as metrics_error:
+            logger.error(f"🔧 DEBUG: Error extracting metrics: {metrics_error}")
+            raise
         
         # 1. AGE & TIMING ANALYSIS - Specific to token's launch window
         age_analysis = ""
@@ -380,6 +397,9 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         return send_message(message)
         
     except Exception as e:
+        logger.error(f"🔧 FULL ERROR TRACEBACK: {traceback.format_exc()}")
+        logger.error(f"🔧 Error type: {type(e)}")
+        logger.error(f"🔧 Error message: {str(e)}")
         logger.error(f"Error formatting buy signal: {e}")
         return False
 
