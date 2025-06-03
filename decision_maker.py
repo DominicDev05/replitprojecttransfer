@@ -57,9 +57,9 @@ class IntelligentDecisionMaker:
             "liquidity_locks": 0.20    # Liquidity and dev lock security
         }
         
-        # Sniper mode thresholds - REMOVED DAILY CAP, USING CONVICTION ONLY
-        self.min_conviction_score = 85  # Only buy signals with ≥85% conviction
-        self.elite_conviction_score = 90  # Premium signals with detailed analysis
+        # Dual mode thresholds - Adjusted for more signal generation
+        self.sniper_conviction_score = 80  # Sniper mode: ≥80% conviction (reduced from 85)
+        self.early_entry_conviction_score = 65  # Early entry mode: ≥65% conviction (reduced from 70)
         self.min_token_age_minutes = 20  # 20 minutes minimum runtime
         self.early_entry_volume_threshold = 30000  # $30K 5min volume for early entry exception
         self.early_entry_risk_threshold = 3.0  # Max risk score for early entry
@@ -150,31 +150,46 @@ class IntelligentDecisionMaker:
                 engagement = total_engagement / tweets
         
         # Enhanced social scoring breakdown (40 max points)
-        social_score = 0
+        # Use the actual social verification score as primary input
+        verification_score = token_data.get('social_verification_score', 0)
         
-        # Tweet Count (15 pts max)
-        if tweets >= 50:
-            social_score += 15
-        elif tweets >= 25:
-            social_score += 10
-        elif tweets >= 10:
-            social_score += 5
-        
-        # Unique Users (10 pts max)
-        if users >= 20:
-            social_score += 10
-        elif users >= 10:
-            social_score += 7
-        elif users >= 5:
-            social_score += 4
-        
-        # Avg Engagement (15 pts max)
-        if engagement >= 2000:
-            social_score += 15
-        elif engagement >= 800:
-            social_score += 10
-        elif engagement >= 300:
-            social_score += 5
+        if verification_score >= 85:
+            social_score = 40  # Maximum points for excellent social
+        elif verification_score >= 75:
+            social_score = 35
+        elif verification_score >= 65:
+            social_score = 30
+        elif verification_score >= 55:
+            social_score = 25
+        elif verification_score >= 45:
+            social_score = 20
+        else:
+            # Fallback to manual calculation if no verification score
+            social_score = 0
+            
+            # Tweet Count (15 pts max)
+            if tweets >= 50:
+                social_score += 15
+            elif tweets >= 25:
+                social_score += 10
+            elif tweets >= 10:
+                social_score += 5
+            
+            # Unique Users (10 pts max)
+            if users >= 20:
+                social_score += 10
+            elif users >= 10:
+                social_score += 7
+            elif users >= 5:
+                social_score += 4
+            
+            # Avg Engagement (15 pts max)
+            if engagement >= 2000:
+                social_score += 15
+            elif engagement >= 800:
+                social_score += 10
+            elif engagement >= 300:
+                social_score += 5
         
         scores['social_buzz'] = social_score
             
@@ -309,7 +324,7 @@ class IntelligentDecisionMaker:
                 return "SKIP", "none", conviction_score, f"Early entry filters failed: {early_reason}"
         else:
             # Below both thresholds
-            return "SKIP", "none", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥70 for early entry, ≥85 for sniper)"
+            return "SKIP", "none", conviction_score, f"Conviction too low: {conviction_score}/100 (need ≥65 for early entry, ≥80 for sniper)"
 
     def check_early_entry_requirements(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
