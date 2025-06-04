@@ -75,13 +75,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
+            # Note: API accepts minVolume1h but doesn't enforce it properly
+            # Using other reliable filters and will validate volume locally
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
-                "minVolume1h": self.filters["min_volume_1h"],  # Minimum $15K 1-hour volume
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
-                "maxCreatedAt": timestamp_60min_ago  # Newest allowed (60min ago)
+                "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
+                "limit": 50  # Reduce load since we need to filter locally
             }
             
             logger.info(f"API params: {params}")
