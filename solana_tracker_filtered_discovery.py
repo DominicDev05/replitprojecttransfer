@@ -246,10 +246,15 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["volume_5min"] = 0
                 
-                # Add basic token data without security filtering - let pipeline handle security
+                # Apply volume validation since API filtering isn't working
+                if normalized["volume_1h"] < self.filters["min_volume_1h"]:
+                    logger.debug(f"❌ Volume filter: {normalized['name']} - ${normalized['volume_1h']:.2f} < ${self.filters['min_volume_1h']} required")
+                    continue
+                
+                # Add token data that passes all filters
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
-                    logger.info(f"✅ Added token to batch: {normalized['name']} - 1h Volume: ${volume_1h:.2f}")
+                    logger.info(f"✅ Added token to batch: {normalized['name']} - 1h Volume: ${normalized['volume_1h']:.2f}")
                 
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
