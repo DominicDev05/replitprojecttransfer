@@ -76,14 +76,16 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
             # Note: API accepts minVolume1h but doesn't enforce it properly
-            # Using other reliable filters and will validate volume locally
+            # Using efficient batching while waiting for API fix
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 50  # Reduce load since we need to filter locally
+                "limit": 25,  # Small batches for efficiency
+                "sort": "volume24h",  # Try to get higher volume tokens first
+                "order": "desc"
             }
             
             logger.info(f"API params: {params}")
@@ -250,13 +252,17 @@ class SolanaTrackerFilteredDiscovery:
                 
                 # Apply volume validation since API filtering isn't working
                 if normalized["volume_1h"] < self.filters["min_volume_1h"]:
-                    logger.debug(f"❌ Volume filter: {normalized['name']} - ${normalized['volume_1h']:.2f} < ${self.filters['min_volume_1h']} required")
                     continue
                 
                 # Add token data that passes all filters
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
                     logger.info(f"✅ Added token to batch: {normalized['name']} - 1h Volume: ${normalized['volume_1h']:.2f}")
+                    
+                    # Early termination optimization: if we found 5+ valid tokens, that's sufficient
+                    if len(normalized_tokens) >= 5:
+                        logger.info(f"🎯 Found {len(normalized_tokens)} valid tokens, early termination")
+                        break
                 
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
