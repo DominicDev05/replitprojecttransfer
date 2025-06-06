@@ -1,0 +1,86 @@
+Sure. Here’s a fully detailed Replit command you can use to instruct your discovery system update clearly and professionally:
+
+⸻
+
+✅ REPLIT INSTRUCTION — Update Discovery Filtering (Pre-Volume)
+
+🧠 What We’re Doing:
+We are modifying the solana_tracker_filtered_discovery.py system to prevent unnecessary local filtering by rejecting low-activity tokens earlier — directly at the Solana Tracker API level.
+
+⸻
+
+🚀 GOAL
+
+Right now, tokens with $0–$1 volume are getting through the /search API filters — even with minVolume_1h specified — and are later filtered out locally.
+This wastes resources, memory, and processing time.
+
+⸻
+
+✅ NEW STRATEGY: Filter by 5-Minute Transactions
+
+Instead of trying to filter by broken minVolume_1h, we’ll use minTxCount_5m or similar — a proxy for real token activity.
+
+📌 Benefits:
+	•	Reduces useless tokens before local volume scoring
+	•	Keeps discovery ultra-efficient
+	•	Helps the system find active new tokens faster
+	•	Avoids falsely triggering on dead tokens with no buyers/sellers
+
+⸻
+
+🔧 IMPLEMENTATION
+
+Please do the following in solana_tracker_filtered_discovery.py:
+
+# ✅ Replace current `params` dictionary with this:
+params = {
+    "minMarketCap": 8000,
+    "maxMarketCap": 75000,
+    "minLiquidity": 15000,
+    "minTxCount_5m": 100,           # NEW FILTER → real transaction activity!
+    "minCreatedAt": timestamp_48h_ago,
+    "maxCreatedAt": timestamp_60min_ago,
+    "limit": 20
+}
+
+⚠️ If minTxCount_5m is not supported, try:
+	•	minTxs_5m
+	•	minTransactions_5m
+
+You can test all 3 like this:
+
+# Quick check
+for tx_param in ["minTxCount_5m", "minTxs_5m", "minTransactions_5m"]:
+    response = requests.get(
+        "https://data.solanatracker.io/search",
+        headers=headers,
+        params={tx_param: 100, "limit": 3}
+    )
+    print(tx_param, response.status_code, response.json())
+
+
+⸻
+
+📉 Local Filtering (Still Applies After)
+
+Even after this server-side filtering, keep this local check:
+
+if token["volume_1h"] >= 15000:
+    # Process further (conviction scoring, signal, etc.)
+else:
+    # Skip low-volume token
+
+
+⸻
+
+📍 Recap
+
+Step	Method	Purpose
+Pre-filtering	minTxCount_5m=100	Remove dead tokens before scoring
+Post-filtering (local)	volume_1h >= 15000	Ensure real volume
+Final Scoring	Conviction V2 system	Rank token opportunity quality
+
+
+⸻
+
+Let me know once implemented — I can generate a full log/metrics test to confirm it works.

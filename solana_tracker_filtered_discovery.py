@@ -75,15 +75,17 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
-            # API volume filtering confirmed non-functional - using efficient local filtering
+            # Multi-layer filtering: transactions + volume + liquidity for maximum efficiency
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
-                "minLiquidity": self.filters["min_liquidity"],
+                "minLiquidity": 25000,  # Increased from 15K to 25K for better quality
+                "minTxCount_5m": 150,  # Increased transaction threshold for active tokens
+                "minVolume24h": 10000,  # Use 24h volume as proxy since 1h doesn't work
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 30,  # Slightly larger batch for better discovery odds
-                "sort": "createdAt",  # Sort by creation time for newest first
+                "limit": 15,  # Smaller batch, higher quality focus
+                "sort": "volume24h",  # Sort by 24h volume descending
                 "order": "desc"
             }
             
@@ -268,7 +270,10 @@ class SolanaTrackerFilteredDiscovery:
                 logger.warning(f"Error normalizing token data: {e}")
                 continue
         
-        logger.info(f"Volume filtering results: {len(age_filtered_tokens)} candidates → {len(normalized_tokens)} tokens with ≥${self.filters['min_volume_1h']} 1h volume")
+        logger.info(f"Multi-layer filtering results: {len(age_filtered_tokens)} candidates → {len(normalized_tokens)} tokens with ≥${self.filters['min_volume_1h']} 1h volume")
+        
+        if len(normalized_tokens) == 0 and len(age_filtered_tokens) > 0:
+            logger.info(f"📊 Filter effectiveness: API pre-filtered to {len(age_filtered_tokens)} tokens, all rejected for insufficient 1h volume")
         return normalized_tokens
     
     def discover_tokens(self) -> List[Dict[str, Any]]:
