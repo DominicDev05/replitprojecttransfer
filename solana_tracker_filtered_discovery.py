@@ -75,16 +75,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
-            # Note: API accepts minVolume1h but doesn't enforce it properly
-            # Using efficient batching while waiting for API fix
+            # API volume filtering confirmed non-functional - using efficient local filtering
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 25,  # Small batches for efficiency
-                "sort": "volume24h",  # Try to get higher volume tokens first
+                "limit": 30,  # Slightly larger batch for better discovery odds
+                "sort": "createdAt",  # Sort by creation time for newest first
                 "order": "desc"
             }
             
@@ -252,6 +251,7 @@ class SolanaTrackerFilteredDiscovery:
                 
                 # Apply volume validation since API filtering isn't working
                 if normalized["volume_1h"] < self.filters["min_volume_1h"]:
+                    logger.info(f"❌ Volume filter: {normalized['name']} - ${normalized['volume_1h']:.0f} < ${self.filters['min_volume_1h']} required")
                     continue
                 
                 # Add token data that passes all filters
@@ -268,7 +268,7 @@ class SolanaTrackerFilteredDiscovery:
                 logger.warning(f"Error normalizing token data: {e}")
                 continue
         
-        logger.info(f"Normalized {len(normalized_tokens)} tokens with valid data")
+        logger.info(f"Volume filtering results: {len(age_filtered_tokens)} candidates → {len(normalized_tokens)} tokens with ≥${self.filters['min_volume_1h']} 1h volume")
         return normalized_tokens
     
     def discover_tokens(self) -> List[Dict[str, Any]]:

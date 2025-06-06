@@ -1,47 +1,5 @@
 [
   {
-    "token": "PRAYGE",
-    "name": "Prayge",
-    "address": "qJ954Fv3T1rvbwfK11qMbqx1HrFzbthH9GyFdMHPdeP",
-    "entry_price": 0,
-    "entry_market_cap": 4605707.0,
-    "target_min_x": 3.4,
-    "target_max_x": 4.7,
-    "timestamp": 1748803301.743969,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": true
-    },
-    "last_check": 1749035183.386871,
-    "last_price": 0.000342,
-    "last_market_cap": 342072.0,
-    "peak_roi": 2.0495708910705783
-  },
-  {
-    "token": "MIR",
-    "name": "money isnt real",
-    "address": "Az28hWJFeFVMtpGEWL11n3dHp4ZeBwgugMFaHuw6G6eF",
-    "entry_price": 0,
-    "entry_market_cap": 84150.0,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1748803348.497487,
-    "alerts_sent": {
-      "min_target_reached": true,
-      "max_target_reached": true,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1748901555.783345,
-    "last_price": 0.0004564,
-    "last_market_cap": 456488.0,
-    "peak_roi": 5.424693998811646
-  },
-  {
     "token": "LV",
     "name": "LOUIS VUITTON",
     "address": "CfzBi2WpdPCR1G8Qjrhb1vAspgfcTAAQh2HTyNahoWqx",
@@ -57,7 +15,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749035183.781704,
+    "last_check": 1749035785.387698,
     "last_price": 8.439e-05,
     "last_market_cap": 84394.0,
     "peak_roi": 1.2977902166725614
@@ -78,9 +36,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749035183.850505,
-    "last_price": 1.287e-05,
-    "last_market_cap": 12879.0,
+    "last_check": 1749187148.605881,
+    "last_price": 1.251e-05,
+    "last_market_cap": 12516.0,
     "peak_roi": 1.0
   },
   {
@@ -99,9 +57,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749035183.916788,
-    "last_price": 3.39e-06,
-    "last_market_cap": 3390.0,
+    "last_check": 1749187148.640726,
+    "last_price": 2.987e-06,
+    "last_market_cap": 2987.0,
     "peak_roi": 1.0
   }
 ]
