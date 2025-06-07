@@ -75,16 +75,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
-            # Multi-layer filtering: transactions + volume + liquidity for maximum efficiency
+            # Working volume filter using correct API parameter name
             params = {
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
-                "minLiquidity": 25000,  # Increased from 15K to 25K for better quality
-                "minTxCount_5m": 150,  # Increased transaction threshold for active tokens
-                "minVolume24h": 10000,  # Use 24h volume as proxy since 1h doesn't work
+                "minLiquidity": self.filters["min_liquidity"],
+                "minVolume_1h": 15000,  # 1-hour volume filter using correct parameter
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 15,  # Smaller batch, higher quality focus
+                "limit": 20,  # Standard batch size
                 "sort": "volume24h",  # Sort by 24h volume descending
                 "order": "desc"
             }
@@ -233,9 +232,9 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["age_hours"] = 0
                 
-                # Get actual volume data - provide 1h volume for buy signal calculations
-                volume_1h = token.get("volume1h", token.get("volumeUsd1h", 0))
-                volume_24h = token.get("volume24h", token.get("volumeUsd24h", 0))
+                # Get actual volume data - use correct API field names
+                volume_1h = token.get("volume_1h", token.get("volume1h", 0))
+                volume_24h = token.get("volume_24h", token.get("volume24h", 0))
                 
                 # Provide 1-hour volume for new buy signal logic
                 normalized["volume_1h"] = float(volume_1h) if volume_1h else 0
