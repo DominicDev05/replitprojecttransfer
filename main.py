@@ -460,23 +460,21 @@ async def discover_tokens():
                         # Stage 1: Optimized Market Validation - skip if API data looks reliable
                         logger.info(f"🔍 Validating market cap for {token_name}")
                         
-                        # Trust API data if liquidity and volume look reasonable
-                        api_liquidity = token_data.get('liquidity', 0)
-                        api_volume_1h = token_data.get('volume_1h', 0)
+                        # MANDATORY DexScreener validation - never trust API data alone after rug pull incident
+                        is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
                         
-                        if api_liquidity >= 15000 and api_volume_1h > 0:
-                            # Skip expensive DexScreener call - API data appears reliable
-                            is_valid = True
-                            market_data = {
-                                'market_cap': token_data.get('market_cap', 0),
-                                'liquidity_usd': api_liquidity,
-                                'volume_5min': token_data.get('volume_5min', 0)
-                            }
-                            rejection_reason = None
-                            logger.debug(f"Trusted API data for {token_name} - liquidity ${api_liquidity}")
-                        else:
-                            # Only call DexScreener if API data seems suspicious
-                            is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
+                        # Cross-validate API data against DexScreener reality
+                        if is_valid and market_data:
+                            api_liquidity = token_data.get('liquidity', 0)
+                            real_liquidity = market_data.get('liquidity_usd', 0)
+                            
+                            # Detect major discrepancies that indicate data manipulation
+                            if api_liquidity > 0 and real_liquidity > 0:
+                                liquidity_ratio = abs(api_liquidity - real_liquidity) / max(api_liquidity, real_liquidity)
+                                if liquidity_ratio > 0.5:  # More than 50% discrepancy
+                                    logger.warning(f"❌ Data manipulation detected for {token_name}: API claims ${api_liquidity} vs real ${real_liquidity}")
+                                    is_valid = False
+                                    rejection_reason = f"Data manipulation: API/Real liquidity mismatch ({liquidity_ratio:.1%})"
                         
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")

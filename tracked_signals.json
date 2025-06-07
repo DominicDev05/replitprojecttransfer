@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "token": "FOLDER",
+    "name": "Memes In My Folder",
+    "address": "2ncDNfXXEaZPW17jnYNtgq7NiVwPSgymkgbRn4xckGmp",
+    "entry_price": 0,
+    "entry_market_cap": 62195.255288063876,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749331207.987298,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749331475.348803,
+    "last_price": 6.664e-05,
+    "last_market_cap": 66642.0,
+    "peak_roi": 1.0714965264044751
+  }
+]

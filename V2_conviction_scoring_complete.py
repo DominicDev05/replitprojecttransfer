@@ -39,12 +39,31 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     - 2 points each: Tweet Count (20+), Unique Users (12+), Avg Engagement (400+), Volume Spike, Chart Momentum
     - 1 point each: High Engagement Ratio/Army tag, Narrative Match
     
+    CRITICAL SAFETY: Requires minimum $5,000 liquidity to prevent rug pulls
+    
     Args:
         token_data: Token data dictionary
         
     Returns:
-        Conviction score (0-12 points)
+        Conviction score (0-12 points) or 0 if safety checks fail
     """
+    
+    # EMERGENCY SAFETY CHECK: Minimum liquidity requirement
+    liquidity = token_data.get('liquidity', 0)
+    if liquidity < 5000:
+        print(f"❌ SAFETY CHECK FAILED: {token_data.get('name', 'Unknown')} has insufficient liquidity ${liquidity} (minimum $5,000 required)")
+        return 0
+    
+    # Additional safety: Check for data manipulation indicators
+    market_cap = token_data.get('market_cap', 0)
+    volume_1h = token_data.get('volume_1h', 0)
+    
+    # Detect impossible volume/liquidity ratios (wash trading indicator)
+    if liquidity > 0 and volume_1h > 0:
+        volume_liquidity_ratio = volume_1h / liquidity
+        if volume_liquidity_ratio > 10:  # Volume more than 10x liquidity in 1 hour
+            print(f"❌ WASH TRADING DETECTED: {token_data.get('name', 'Unknown')} volume/liquidity ratio {volume_liquidity_ratio:.1f}x")
+            return 0
     score = 0
 
     # Factor 1: Tweet Count (2 points)
