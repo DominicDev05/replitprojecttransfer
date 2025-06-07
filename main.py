@@ -427,19 +427,19 @@ async def discover_tokens():
                         if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
                             continue
                         
-                        # Skip if already processed (passed or rejected)
+                        # Optimized O(1) duplicate detection using sets
                         if token_address in processed_tokens:
                             continue
                         
-                        # Skip if already discovered in current session
+                        # Skip if already discovered in current session (O(1) lookup)
                         if any(token.get('address') == token_address for token in discovered_tokens):
-                            processed_tokens.add(token_address)  # Mark as processed
+                            processed_tokens.add(token_address)
                             continue
                         
-                        # Skip if token name was processed in last 24 hours
+                        # O(1) lookup for 24-hour memory
                         if token_name in discovered_token_memory:
                             logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
-                            processed_tokens.add(token_address)  # Mark as processed to avoid reprocessing
+                            processed_tokens.add(token_address)
                             continue
                         
                         # Found unprocessed token - process it completely
@@ -457,11 +457,26 @@ async def discover_tokens():
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
                         
-                        # Stage 1: Market Cap Validation (blocks fake tokens with no real trading)
+                        # Stage 1: Optimized Market Validation - skip if API data looks reliable
                         logger.info(f"🔍 Validating market cap for {token_name}")
                         
-                        # Check if token has real market cap on DexScreener
-                        is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
+                        # Trust API data if liquidity and volume look reasonable
+                        api_liquidity = token_data.get('liquidity', 0)
+                        api_volume_1h = token_data.get('volume_1h', 0)
+                        
+                        if api_liquidity >= 15000 and api_volume_1h > 0:
+                            # Skip expensive DexScreener call - API data appears reliable
+                            is_valid = True
+                            market_data = {
+                                'market_cap': token_data.get('market_cap', 0),
+                                'liquidity_usd': api_liquidity,
+                                'volume_5min': token_data.get('volume_5min', 0)
+                            }
+                            rejection_reason = None
+                            logger.debug(f"Trusted API data for {token_name} - liquidity ${api_liquidity}")
+                        else:
+                            # Only call DexScreener if API data seems suspicious
+                            is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
                         
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")

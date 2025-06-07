@@ -201,73 +201,95 @@ class SolanaTrackerFilteredDiscovery:
         logger.info(f"Age filtering: {len(raw_tokens)} → {len(age_filtered_tokens)} tokens")
         
         normalized_tokens = []
+        filter_stats = {"zero_volume": 0, "api_inconsistency": 0, "processed": 0}
         
         for token in age_filtered_tokens:
             try:
-                # Extract basic token information
+                # Extract basic identifiers first
                 token_address = token.get("mint", "")
                 if not token_address:
                     continue
                 
-                # Extract token information from Solana Tracker format
+                token_name = token.get("name", "Unknown")
+                
+                # Optimized volume filtering - check volume first to save compute
+                volume_1h = token.get("volume_1h", token.get("volume1h", 0))
+                volume_1h = float(volume_1h) if volume_1h else 0
+                
+                # Trust API pre-filtering when possible
+                if volume_1h == 0:
+                    filter_stats["zero_volume"] += 1
+                    continue
+                elif volume_1h < 15000:
+                    # API inconsistency - log for audit but skip processing
+                    filter_stats["api_inconsistency"] += 1
+                    logger.debug(f"API sent {token_name} with ${volume_1h} despite minVolume_1h=15000")
+                    continue
+                
+                # Skip expensive operations for tokens that won't pass basic checks
+                market_cap = float(token.get("marketCapUsd", 0))
+                liquidity = float(token.get("liquidityUsd", 0))
+                
+                if market_cap == 0:
+                    continue
+                
+                # Now build the normalized token object
                 normalized = {
-                    "name": token.get("name", "Unknown"),
+                    "name": token_name,
                     "symbol": token.get("symbol", "Unknown"),
                     "address": token_address,
-                    "market_cap": float(token.get("marketCapUsd", 0)),
-                    "liquidity": float(token.get("liquidityUsd", 0)),
+                    "market_cap": market_cap,
+                    "liquidity": liquidity,
                     "price": float(token.get("price", 0)),
                     "created_at": token.get("createdAt", 0),
-                    "source": "SolanaTracker_Filtered"
+                    "source": "SolanaTracker_Filtered",
+                    "volume_1h": volume_1h
                 }
                 
-                # Calculate age in hours if timestamp available
-                if normalized["created_at"]:
+                # Optimized age calculation - only validate if API seems inconsistent
+                created_at = normalized["created_at"]
+                if created_at:
                     try:
-                        created_time = datetime.fromtimestamp(normalized["created_at"] / 1000)
+                        created_time = datetime.fromtimestamp(created_at / 1000)
                         age_hours = (datetime.utcnow() - created_time).total_seconds() / 3600
                         normalized["age_hours"] = age_hours
+                        
+                        # Audit API filtering consistency but don't re-filter
+                        if age_hours < 1 or age_hours > 48:
+                            logger.debug(f"Age inconsistency: {token_name} {age_hours:.1f}h outside API range")
                     except:
                         normalized["age_hours"] = 0
                 else:
                     normalized["age_hours"] = 0
                 
-                # Get actual volume data - use correct API field names
-                volume_1h = token.get("volume_1h", token.get("volume1h", 0))
+                # Volume calculations
                 volume_24h = token.get("volume_24h", token.get("volume24h", 0))
-                
-                # Provide 1-hour volume for new buy signal logic
-                normalized["volume_1h"] = float(volume_1h) if volume_1h else 0
-                
-                # Calculate average volume for comparison (use 24h/24 as hourly average)
                 normalized["volume_avg"] = float(volume_24h) / 24 if volume_24h else 0
+                normalized["volume_5min"] = volume_1h / 12 if volume_1h > 0 else 0
                 
-                # Keep legacy 5min for backward compatibility during transition
-                if volume_1h > 0:
-                    normalized["volume_5min"] = float(volume_1h) / 12
-                elif volume_24h > 0:
-                    normalized["volume_5min"] = float(volume_24h) / 288
-                else:
-                    normalized["volume_5min"] = 0
+                # Add social scoring placeholders for compatibility
+                normalized["tweet_count"] = 0
+                normalized["unique_users"] = 0
+                normalized["avg_engagement"] = 0
+                normalized["engagement_ratio"] = 0
                 
-                # Apply volume validation since API filtering isn't working
-                if normalized["volume_1h"] < self.filters["min_volume_1h"]:
-                    logger.info(f"❌ Volume filter: {normalized['name']} - ${normalized['volume_1h']:.0f} < ${self.filters['min_volume_1h']} required")
-                    continue
+                normalized_tokens.append(normalized)
+                filter_stats["processed"] += 1
+                logger.info(f"✅ Added token to batch: {token_name} - 1h Volume: ${volume_1h:.2f}")
                 
-                # Add token data that passes all filters
-                if normalized["address"] and normalized["market_cap"] > 0:
-                    normalized_tokens.append(normalized)
-                    logger.info(f"✅ Added token to batch: {normalized['name']} - 1h Volume: ${normalized['volume_1h']:.2f}")
+                # Early termination when we have enough valid tokens
+                if len(normalized_tokens) >= 5:
+                    logger.info(f"🎯 Found {len(normalized_tokens)} valid tokens, early termination")
+                    break
                     
-                    # Early termination optimization: if we found 5+ valid tokens, that's sufficient
-                    if len(normalized_tokens) >= 5:
-                        logger.info(f"🎯 Found {len(normalized_tokens)} valid tokens, early termination")
-                        break
-                
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
                 continue
+        
+        # Log filtering efficiency
+        total_filtered = filter_stats["zero_volume"] + filter_stats["api_inconsistency"]
+        if total_filtered > 0:
+            logger.info(f"📊 Filtered {total_filtered} tokens BEFORE processing: {filter_stats}")
         
         logger.info(f"Multi-layer filtering results: {len(age_filtered_tokens)} candidates → {len(normalized_tokens)} tokens with ≥${self.filters['min_volume_1h']} 1h volume")
         
