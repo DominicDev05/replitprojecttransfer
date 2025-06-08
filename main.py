@@ -457,19 +457,28 @@ async def discover_tokens():
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
                         
-                        # Stage 1: Direct Liquidity Lock Verification (bypassing unreliable market validation)
-                        logger.info(f"🔒 Checking liquidity lock for {token_name}")
+                        # Stage 1: Get Real Volume Data from DexScreener
+                        logger.info(f"📊 Getting real volume data for {token_name}")
                         
-                        # Use token data from API for basic checks
-                        market_data = {
-                            'market_cap': token_data.get('market_cap', 0),
-                            'liquidity_usd': token_data.get('liquidity', 0),
-                            'volume_24h': token_data.get('volume_24h', 0),
-                            'price_usd': token_data.get('price', 0)
-                        }
+                        # Get real market data from DexScreener for accurate volume
+                        is_valid, dex_data, rejection_reason = validate_token_market_cap(token_address)
                         
-                        logger.info(f"📊 API market cap: ${market_data['market_cap']:,.2f}")
-                        logger.info(f"💧 API liquidity: ${market_data['liquidity_usd']:,.2f}")
+                        if is_valid and dex_data:
+                            # Use real DexScreener data
+                            market_data = dex_data
+                            logger.info(f"📊 Real market cap: ${market_data.get('market_cap', 0):,.2f}")
+                            logger.info(f"💧 Real liquidity: ${market_data.get('liquidity_usd', 0):,.2f}")
+                            logger.info(f"📈 Real 5min volume: ${market_data.get('volume_5min', 0):,.2f}")
+                        else:
+                            # Fallback to API data only if DexScreener fails
+                            market_data = {
+                                'market_cap': token_data.get('market_cap', 0),
+                                'liquidity_usd': token_data.get('liquidity', 0),
+                                'volume_24h': token_data.get('volume_24h', 0),
+                                'volume_5min': token_data.get('volume_5m', 0),
+                                'price_usd': token_data.get('price', 0)
+                            }
+                            logger.warning(f"⚠️ Using API data fallback for {token_name}: {rejection_reason}")
                         
                         # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
@@ -519,8 +528,11 @@ async def discover_tokens():
                                 token_data["market_cap"] = market_data.get("market_cap", 0)
                                 token_data["liquidity_usd"] = market_data.get("liquidity_usd", 0)
                                 token_data["volume_24h"] = market_data.get("volume_24h", 0)
-                                # Calculate 5min volume estimate from 24h volume
-                                token_data["volume_5min"] = market_data.get("volume_24h", 0) / 288  # 24h divided by 288 (5min intervals)
+                                # Use actual 5-minute volume from API data, not estimation
+                                token_data["volume_5min"] = token_data.get("volume_5m", 0)
+                                # Fallback to estimation only if no real data available
+                                if token_data["volume_5min"] == 0:
+                                    token_data["volume_5min"] = market_data.get("volume_24h", 0) / 288
                             
                             # Calculate token age in hours
                             created_timestamp = token_data.get("created_timestamp")

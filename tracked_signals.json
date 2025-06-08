@@ -15,7 +15,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371289.619747,
+    "last_check": 1749371670.09263,
     "last_price": 6.664e-05,
     "last_market_cap": 66642.0,
     "peak_roi": 1.0714965264044751
@@ -36,9 +36,114 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371289.683878,
+    "last_check": 1749371670.130034,
     "last_price": 4.223e-06,
     "last_market_cap": 4223.03,
     "peak_roi": 1.0002259644954663
+  },
+  {
+    "token": "Post",
+    "name": "Post to Coin Solana",
+    "address": "2xErPZVbK1yZ3uQFycmxCPRWBydcqpe9NthjD5SVxp5P",
+    "entry_price": 0,
+    "entry_market_cap": 66652.32856956556,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749371298.776861,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749371670.172371,
+    "last_price": 3.982e-05,
+    "last_market_cap": 39826.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "PRINCESS",
+    "name": "CUTE GIRL",
+    "address": "Av2HHJQaVEuBZDjjZrawvapWNVPKKUG98YXBK3k3khGF",
+    "entry_price": 0,
+    "entry_market_cap": 33624.28069005861,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749371561.015139,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749371670.22045,
+    "last_price": 1.944e-05,
+    "last_market_cap": 19443.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "POTUS",
+    "name": "Make America Champs Again",
+    "address": "8hfBrWUijSgpY7FigzEAg6C95nsoY3aMCqQnuyFjMuhS",
+    "entry_price": 0,
+    "entry_market_cap": 7460.638872905842,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749371578.998138,
+    "alerts_sent": {
+      "min_target_reached": true,
+      "max_target_reached": true,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749371670.265546,
+    "last_price": 2.981e-05,
+    "last_market_cap": 29817.0,
+    "peak_roi": 3.9965746242300813
+  },
+  {
+    "token": "POTUS",
+    "name": "PEDO OF THE UNITED STATES",
+    "address": "7DeNr65QrXqRtKdYGJSeYZg3chKz41o9CDiDQpv1cWhV",
+    "entry_price": 0,
+    "entry_market_cap": 54724.4186804561,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749371592.320953,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749371670.306808,
+    "last_price": 5.236e-05,
+    "last_market_cap": 52362.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "JAILFURIE",
+    "name": "Jail Matt Furie",
+    "address": "4Z8UQ653pDE35nk8TU9dnyYFGvXKHfnFXb86WRjvgAv8",
+    "entry_price": 0,
+    "entry_market_cap": 44285.74066225385,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749371628.987219,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749371670.349586,
+    "last_price": 3.295e-05,
+    "last_market_cap": 32955.0,
+    "peak_roi": 1.0
   }
 ]
