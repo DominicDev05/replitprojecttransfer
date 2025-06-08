@@ -409,6 +409,19 @@ async def discover_tokens():
             # Get pre-filtered tokens from Solana Tracker
             filtered_tokens = solana_tracker_discovery.discover_tokens()
             
+            # Apply strict market cap filter to ensure only 30K-200K tokens are processed
+            if filtered_tokens:
+                market_cap_filtered = []
+                for token in filtered_tokens:
+                    mcap = token.get('market_cap', 0)
+                    if 30000 <= mcap <= 200000:
+                        market_cap_filtered.append(token)
+                    else:
+                        logger.warning(f"❌ Filtered out {token.get('name', 'Unknown')}: Market cap ${mcap:,.0f} outside 30K-200K range")
+                
+                logger.info(f"📊 Market cap filter: {len(filtered_tokens)} → {len(market_cap_filtered)} tokens")
+                filtered_tokens = market_cap_filtered
+            
             # Combine injected tokens with discovered tokens
             all_tokens = injected_tokens + (filtered_tokens if filtered_tokens else [])
             
