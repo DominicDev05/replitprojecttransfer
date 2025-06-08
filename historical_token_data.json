@@ -4068,5 +4068,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-08T09:13:35.610224",
+    "name": "Just A Party Guy",
+    "symbol": "PartyGuy",
+    "address": "7etG7RTky4zwerdPgLRJHYY1khN5g26tE29DoAb6pump",
+    "initial_market_cap": 4732.0,
+    "age_hours": 33.90113805361111,
+    "volume_5min": 4.732,
+    "liquidity": 34057.65007856493,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 17,
+    "sentiment_score": 50,
+    "risk_score": 5.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]

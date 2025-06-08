@@ -1,0 +1,54 @@
+{
+  "test_2": {
+    "error": "{\"message\": \"This is not the Data API endpoint. Please use https://data.solanatracker.io for the Data API.\"} "
+  },
+  "volume_param_minVolume": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minVolumeUsd": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minVolume5m": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minVolume5min": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minVolumeDaily": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_volume_5min": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_vol_5min": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minimum_volume": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minTradeVolume": {
+    "status": 404,
+    "working": false
+  },
+  "volume_param_minTradingVolume": {
+    "status": 404,
+    "working": false
+  },
+  "test_4": {
+    "tokens_discovered": 302,
+    "vol_5min": 31000016.326127,
+    "volume_5min": 31000016.326127,
+    "volume_fields": {
+      "vol_5min": 31000016.326127,
+      "volume_5min": 31000016.326127
+    }
+  }
+}
