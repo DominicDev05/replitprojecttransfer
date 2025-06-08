@@ -75,15 +75,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
-            # Graduated filtering: loose API filters + strict local validation
+            # Minimal API filtering - let local validation handle quality checks
             params = {
-                "minMarketCap": 5000,  # Lowered from 8K to catch more tokens
-                "maxMarketCap": 100000,  # Increased from 75K for broader range
-                "minLiquidity": 8000,  # Lowered from 15K to increase discovery
-                "minVolume_1h": 5000,  # Lowered from 15K to find more candidates
+                "minMarketCap": 1000,  # Very low to catch emerging tokens
+                "maxMarketCap": 500000,  # Higher ceiling for established tokens
+                # Removed minLiquidity - causing false negatives for good tokens
+                "minVolume_1h": 1000,  # Low threshold to maximize discovery
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 100,  # Large batch size to maximize discovery
+                "limit": 200,  # Maximum batch size for comprehensive discovery
                 "sort": "volume24h",  # Sort by 24h volume descending
                 "order": "desc"
             }

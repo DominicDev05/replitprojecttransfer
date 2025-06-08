@@ -15,9 +15,30 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749370868.49537,
+    "last_check": 1749371289.619747,
     "last_price": 6.664e-05,
     "last_market_cap": 66642.0,
     "peak_roi": 1.0714965264044751
+  },
+  {
+    "token": "Anything",
+    "name": "Anything",
+    "address": "ErhdUWHQcrpK8iAJiA6pd6fxkjAJXxqJL2pHhwxXpump",
+    "entry_price": 0,
+    "entry_market_cap": 4222.075960735711,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749371283.317264,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749371289.683878,
+    "last_price": 4.223e-06,
+    "last_market_cap": 4223.03,
+    "peak_roi": 1.0002259644954663
   }
 ]
