@@ -476,6 +476,14 @@ async def discover_tokens():
                         # Check if token has real market cap on DexScreener
                         is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
                         
+                        # Apply strict market cap filter AFTER getting real market data
+                        if is_valid and market_data:
+                            real_mcap = market_data.get('market_cap', 0)
+                            if real_mcap < 30000 or real_mcap > 200000:
+                                logger.warning(f"❌ Market cap filter: {token_name} has ${real_mcap:,.0f} - outside 30K-200K range")
+                                logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                                continue
+                        
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
                             logger.info(f"✅ Processed token: {token_name} ({token_address})")
