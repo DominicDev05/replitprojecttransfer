@@ -227,8 +227,9 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["age_hours"] = 0
                 
-                # Add volume estimation (liquidity as proxy)
-                normalized["volume_5min"] = normalized["liquidity"]  # Approximate
+                # Add volume data with consistent field naming
+                normalized["vol_5min"] = normalized["liquidity"]  # Use liquidity as proxy for volume
+                normalized["volume_5min"] = normalized["liquidity"]  # Backward compatibility
                 
                 # Add basic token data without security filtering - let pipeline handle security
                 if normalized["address"] and normalized["market_cap"] > 0:

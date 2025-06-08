@@ -15,7 +15,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373924.288202,
+    "last_check": 1749373997.238242,
     "last_price": 3.093e-06,
     "last_market_cap": 3094.0,
     "peak_roi": 1.0
@@ -36,10 +36,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373924.489614,
-    "last_price": 0.0001304,
-    "last_market_cap": 69917.0,
-    "peak_roi": 1.018633992831959
+    "last_check": 1749373997.429304,
+    "last_price": 0.0001305,
+    "last_market_cap": 69985.0,
+    "peak_roi": 1.0196246976893266
   },
   {
     "token": "IP47",
@@ -57,7 +57,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373924.580756,
+    "last_check": 1749373997.556248,
     "last_price": 3.413e-06,
     "last_market_cap": 3413.0,
     "peak_roi": 1.0
@@ -78,9 +78,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373924.679834,
-    "last_price": 3.623e-05,
-    "last_market_cap": 36235.0,
+    "last_check": 1749373997.669526,
+    "last_price": 3.487e-05,
+    "last_market_cap": 34873.0,
     "peak_roi": 1.0724856449416917
   },
   {
@@ -99,7 +99,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373924.864278,
+    "last_check": 1749373997.712707,
     "last_price": 3.92e-06,
     "last_market_cap": 3917.0,
     "peak_roi": 1.0
@@ -120,10 +120,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373924.957588,
-    "last_price": 2.52e-05,
-    "last_market_cap": 25202.0,
-    "peak_roi": 1.0
+    "last_check": 1749373997.817808,
+    "last_price": 2.758e-05,
+    "last_market_cap": 27585.0,
+    "peak_roi": 1.0812134990005096
   },
   {
     "token": "Tenga",
@@ -141,9 +141,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.059383,
-    "last_price": 7.878e-05,
-    "last_market_cap": 78786.0,
+    "last_check": 1749373997.856211,
+    "last_price": 7.5e-05,
+    "last_market_cap": 75003.0,
     "peak_roi": 1.1526678468493512
   },
   {
@@ -162,7 +162,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.138101,
+    "last_check": 1749373997.902674,
     "last_price": 5.263e-06,
     "last_market_cap": 5262.0,
     "peak_roi": 1.0
@@ -183,7 +183,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.232454,
+    "last_check": 1749373997.991349,
     "last_price": 5.773e-06,
     "last_market_cap": 5773.0,
     "peak_roi": 1.0
@@ -204,7 +204,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.357978,
+    "last_check": 1749373998.166921,
     "last_price": 3.211e-06,
     "last_market_cap": 3210.0,
     "peak_roi": 1.0
@@ -225,10 +225,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.502917,
-    "last_price": 1.391e-05,
-    "last_market_cap": 13918.0,
-    "peak_roi": 1.2788753101166959
+    "last_check": 1749373998.318502,
+    "last_price": 1.396e-05,
+    "last_market_cap": 13963.0,
+    "peak_roi": 1.2830101993935497
   },
   {
     "token": "cheddar",
@@ -246,7 +246,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.690079,
+    "last_check": 1749373998.491397,
     "last_price": 3.223e-06,
     "last_market_cap": 3224.0,
     "peak_roi": 1.0
@@ -267,9 +267,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373925.855414,
-    "last_price": 3.839e-05,
-    "last_market_cap": 38392.0,
+    "last_check": 1749373998.592038,
+    "last_price": 3.643e-05,
+    "last_market_cap": 36433.0,
     "peak_roi": 1.062078123270997
   },
   {
@@ -288,7 +288,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373926.008014,
+    "last_check": 1749373998.774762,
     "last_price": 3.35e-06,
     "last_market_cap": 3351.0,
     "peak_roi": 1.0
@@ -309,9 +309,114 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373926.169547,
-    "last_price": 0.0002292,
-    "last_market_cap": 229299.0,
-    "peak_roi": 1.0865809276494114
+    "last_check": 1749373998.860987,
+    "last_price": 0.0002372,
+    "last_market_cap": 237221.0,
+    "peak_roi": 1.1241209697291354
+  },
+  {
+    "token": "BINSOL",
+    "name": "BUILD IN SOLANA",
+    "address": "3fqAybeJWyBv6rUHGv6bYeNKWpsChNX48Bk4ajMPpump",
+    "entry_price": 0,
+    "entry_market_cap": 3930.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373934.468104,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373999.014403,
+    "last_price": 3.931e-06,
+    "last_market_cap": 3930.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "AO ",
+    "name": "Animal Opinions ",
+    "address": "75LLMXc5m1vf9APM4TmvmDiLSLdWpaX9Bbx7adjKpump",
+    "entry_price": 0,
+    "entry_market_cap": 3651.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749373942.858063,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373999.1652,
+    "last_price": 3.651e-06,
+    "last_market_cap": 3651.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "different ",
+    "name": "built different ",
+    "address": "A1yJ2bajFLhPaCqqYVRdphjDjBotTf5bFNtjsvh6pump",
+    "entry_price": 0,
+    "entry_market_cap": 3776.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373965.990935,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373999.271961,
+    "last_price": 3.777e-06,
+    "last_market_cap": 3776.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "AP",
+    "name": "AMERICA PARTY",
+    "address": "12FKAhAt7XGJCNYkrKRqYCecWuXScKB3YrCTKqk57ehW",
+    "entry_price": 0,
+    "entry_market_cap": 3108.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373975.295996,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373999.555184,
+    "last_price": 3.108e-06,
+    "last_market_cap": 3108.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "AP",
+    "name": "America Party",
+    "address": "8X2ZugMzKFfHrQXtNnhSGLUKVC77tkxGiDzJf5PDhNuN",
+    "entry_price": 0,
+    "entry_market_cap": 3235.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373984.946159,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373999.600551,
+    "last_price": 3.234e-06,
+    "last_market_cap": 3235.0,
+    "peak_roi": 1.0
   }
 ]
