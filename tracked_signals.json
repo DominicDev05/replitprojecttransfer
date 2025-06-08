@@ -439,5 +439,26 @@
     "last_price": 4.734e-06,
     "last_market_cap": 4732.0,
     "peak_roi": 1.0
+  },
+  {
+    "token": "KNOW",
+    "name": "when you know",
+    "address": "2fQ3b68QnFgHyJMD1nXhgnwmwBndr1MaZJpGC5zqpump",
+    "entry_price": 0,
+    "entry_market_cap": 29449.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749374366.338757,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749374366.338761,
+    "last_price": 0,
+    "last_market_cap": 29449.0,
+    "peak_roi": 1.0
   }
 ]

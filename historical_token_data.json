@@ -4090,5 +4090,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-08T09:19:26.339891",
+    "name": "when you know",
+    "symbol": "KNOW",
+    "address": "2fQ3b68QnFgHyJMD1nXhgnwmwBndr1MaZJpGC5zqpump",
+    "initial_market_cap": 29449.0,
+    "age_hours": 31.836619804444446,
+    "volume_5min": 29.449,
+    "liquidity": 33923.62768149457,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 18,
+    "sentiment_score": 50,
+    "risk_score": 5.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
