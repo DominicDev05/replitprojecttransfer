@@ -79,10 +79,10 @@ class SolanaTrackerFilteredDiscovery:
                 "minMarketCap": 30000,
                 "maxMarketCap": 200000,
                 "minLiquidity": 15000,
-                "minVolume_5m": 1000,
+                "minVolume_5m": 1000,  # Correct parameter name from API docs
                 "minCreatedAt": timestamp_72h_ago,   # Epoch ms
                 "maxCreatedAt": timestamp_45min_ago, # Epoch ms
-                "sort": "volume_24h:desc",
+                "sort": "volume_5m:desc",  # Sort by 5-minute volume instead
                 "limit": 20
             }
             
@@ -134,7 +134,7 @@ class SolanaTrackerFilteredDiscovery:
                     failed_filters.append(f"MarketCap ${market_cap:,.0f} outside 30K-200K")
                 
                 if volume_5m < 1000:
-                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 1K")
+                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 1K minimum")
                 
                 if liquidity < 15000:
                     failed_filters.append(f"Liquidity ${liquidity:,.0f} below 15K")
