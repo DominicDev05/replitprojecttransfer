@@ -38,21 +38,21 @@ class SolanaTrackerFilteredDiscovery:
         }
         
         # Filter criteria - applied at API level (server-side)
-        # Updated based on 72h performance analysis recommendations
+        # Updated to user specifications: 30K-200K market cap, 1000+ volume, <72h age
         self.filters = {
-            "min_market_cap": 8000,     # Lowered to 8K to catch ultra-early entries
-            "max_market_cap": 75000,    # Dramatically reduced to 75K - 83% of winners entered below 50K
-            "min_liquidity": 15000,     # Increased from 2K to 15K for tradeable positions
+            "min_market_cap": 30000,    # Minimum $30K market cap as requested
+            "max_market_cap": 200000,   # Maximum $200K market cap as requested
+            "min_liquidity": 15000,     # Keep minimum liquidity for tradeable positions
             "min_volume_5m": 1000,      # Minimum $1K 5-minute volume for real trading activity
             "min_age_minutes": 45,      # Minimum age to allow real trading data development
-            "max_age_hours": 60         # Keep at 60h for sufficient discovery window
+            "max_age_hours": 72         # Maximum 72 hours age as requested
         }
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
     
-    def get_timestamp_48h_ago(self) -> int:
-        """Get timestamp in milliseconds for 48 hours ago"""
-        return int((time.time() - 48 * 3600) * 1000)
+    def get_timestamp_72h_ago(self) -> int:
+        """Get timestamp in milliseconds for 72 hours ago"""
+        return int((time.time() - 72 * 3600) * 1000)
     
     def get_timestamp_45min_ago(self) -> int:
         """Get timestamp in milliseconds for 45 minutes ago"""
@@ -71,8 +71,8 @@ class SolanaTrackerFilteredDiscovery:
             # Build API request with all filters applied server-side
             url = f"{self.base_url}/search"
             
-            # Calculate timestamp range: 45 minutes to 48 hours ago
-            timestamp_48h_ago = self.get_timestamp_48h_ago()
+            # Calculate timestamp range: 45 minutes to 72 hours ago
+            timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
             params = {
@@ -80,7 +80,7 @@ class SolanaTrackerFilteredDiscovery:
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
                 "minVolume_5m": self.filters["min_volume_5m"],  # Correct 5-minute volume parameter
-                "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
+                "minCreatedAt": timestamp_72h_ago,  # Oldest allowed (72h ago)
                 "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }
             
@@ -140,7 +140,7 @@ class SolanaTrackerFilteredDiscovery:
 
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Apply local age filtering to ensure tokens are between 45 minutes and 48 hours old.
+        Apply local age filtering to ensure tokens are between 45 minutes and 72 hours old.
         
         Args:
             tokens: List of tokens to filter
@@ -151,7 +151,7 @@ class SolanaTrackerFilteredDiscovery:
         filtered_tokens = []
         current_time = int(time.time())
         min_age_seconds = 45 * 60  # 45 minutes
-        max_age_seconds = 48 * 3600  # 48 hours
+        max_age_seconds = 72 * 3600  # 72 hours
         
         for token in tokens:
             # Get token creation time (try different possible field names)
