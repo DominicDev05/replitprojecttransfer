@@ -445,9 +445,14 @@ async def discover_tokens():
                             continue
                         
                         # Skip if already discovered in current session
-                        if any(token.get('address') == token_address for token in discovered_tokens):
-                            processed_tokens.add(token_address)  # Mark as processed
-                            continue
+                        if isinstance(discovered_tokens, dict):
+                            if token_address in discovered_tokens:
+                                processed_tokens.add(token_address)  # Mark as processed
+                                continue
+                        else:
+                            if any(token.get('address') == token_address for token in discovered_tokens):
+                                processed_tokens.add(token_address)  # Mark as processed
+                                continue
                         
                         # Skip if token name was processed in last 24 hours
                         if token_name in discovered_token_memory:
