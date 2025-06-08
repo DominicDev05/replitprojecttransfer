@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "token": "BONKIN",
+    "name": "Bonkin It",
+    "address": "HyLcyZQqz4Ar8w4mprgyQfdFBWgdP1LZbsr9XfRWbonk",
+    "entry_price": 0,
+    "entry_market_cap": 3094.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749372607.556544,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749372607.556548,
+    "last_price": 0,
+    "last_market_cap": 3094.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "DroneCoin",
+    "name": "Live From A Drone",
+    "address": "HwWfV4hMNZkryze5nV4oP6hdjJWJQeLpLF9erFRbgy3B",
+    "entry_price": 0,
+    "entry_market_cap": 68638.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749372632.377693,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749372632.377697,
+    "last_price": 0,
+    "last_market_cap": 68638.0,
+    "peak_roi": 1.0
+  }
+]
