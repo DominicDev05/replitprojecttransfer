@@ -135,6 +135,7 @@ class SolanaTrackerFilteredDiscovery:
                 
                 if volume_5m < 1000:
                     failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 1K minimum")
+                    logger.warning(f"🚫 REJECTING {token_name}: Volume5m {volume_5m} < 1000")
                 
                 if liquidity < 15000:
                     failed_filters.append(f"Liquidity ${liquidity:,.0f} below 15K")
@@ -281,9 +282,10 @@ class SolanaTrackerFilteredDiscovery:
                 else:
                     normalized["age_hours"] = 0
                 
-                # Add volume data with consistent field naming
-                normalized["vol_5min"] = normalized["liquidity"]  # Use liquidity as proxy for volume
-                normalized["volume_5min"] = normalized["liquidity"]  # Backward compatibility
+                # Add real volume data from API response
+                normalized["vol_5min"] = float(token.get("volume_5m", 0))  # Use actual 5-minute volume
+                normalized["volume_5min"] = float(token.get("volume_5m", 0))  # Backward compatibility
+                normalized["volume_30min_avg"] = float(token.get("volume_30m", 0))  # 30-minute volume for ratio calc
                 
                 # Add basic token data without security filtering - let pipeline handle security
                 if normalized["address"] and normalized["market_cap"] > 0:
