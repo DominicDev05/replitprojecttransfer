@@ -15,7 +15,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.09263,
+    "last_check": 1749371970.595745,
     "last_price": 6.664e-05,
     "last_market_cap": 66642.0,
     "peak_roi": 1.0714965264044751
@@ -36,7 +36,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.130034,
+    "last_check": 1749371970.747324,
     "last_price": 4.223e-06,
     "last_market_cap": 4223.03,
     "peak_roi": 1.0002259644954663
@@ -57,9 +57,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.172371,
-    "last_price": 3.982e-05,
-    "last_market_cap": 39826.0,
+    "last_check": 1749371970.942012,
+    "last_price": 5.129e-05,
+    "last_market_cap": 51298.0,
     "peak_roi": 1.0
   },
   {
@@ -78,7 +78,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.22045,
+    "last_check": 1749371971.07573,
     "last_price": 1.944e-05,
     "last_market_cap": 19443.0,
     "peak_roi": 1.0
@@ -99,7 +99,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.265546,
+    "last_check": 1749371971.21013,
     "last_price": 2.981e-05,
     "last_market_cap": 29817.0,
     "peak_roi": 3.9965746242300813
@@ -120,7 +120,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.306808,
+    "last_check": 1749371971.329667,
     "last_price": 5.236e-05,
     "last_market_cap": 52362.0,
     "peak_roi": 1.0
@@ -141,9 +141,30 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371670.349586,
+    "last_check": 1749371971.47295,
     "last_price": 3.295e-05,
     "last_market_cap": 32955.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "Post",
+    "name": "Post",
+    "address": "GBZ5iwk1HDjBaU8uqo5doANjobQpfE6dpERZwod3mB4R",
+    "entry_price": 0,
+    "entry_market_cap": 32252.023591617446,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749372017.76565,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749372017.765653,
+    "last_price": 0,
+    "last_market_cap": 32252.023591617446,
     "peak_roi": 1.0
   }
 ]

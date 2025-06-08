@@ -4046,5 +4046,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-08T08:40:17.766753",
+    "name": "Post",
+    "symbol": "Post",
+    "address": "GBZ5iwk1HDjBaU8uqo5doANjobQpfE6dpERZwod3mB4R",
+    "initial_market_cap": 32252.023591617446,
+    "age_hours": 1.0733719222222222,
+    "volume_5min": 32.252023591617444,
+    "liquidity": 0.0,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 17,
+    "sentiment_score": 50,
+    "risk_score": 1.9999999999999996,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
