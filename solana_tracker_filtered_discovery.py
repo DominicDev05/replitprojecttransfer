@@ -117,6 +117,8 @@ class SolanaTrackerFilteredDiscovery:
             
             # VALIDATE FILTERING WORKS SERVER-SIDE - as required by expert
             validated_tokens = []
+            rejected_count = 0
+            
             for token in tokens:
                 market_cap = token.get('marketCapUsd', 0)
                 liquidity = token.get('liquidityUsd', 0)
@@ -127,15 +129,18 @@ class SolanaTrackerFilteredDiscovery:
                 # Print every token's key metrics immediately after API response
                 logger.info(f"Token: {token_name} | MarketCap: ${market_cap:,.0f} | Liquidity: ${liquidity:,.0f} | Volume5m: ${volume_5m:,.0f} | CreatedAt: {created_at}")
                 
-                # Block processing on invalid tokens - as required by expert
+                # STRICT VOLUME VALIDATION - Reject tokens with insufficient volume
+                # Apply stricter threshold due to API volume data inconsistencies
+                if volume_5m < 5000:  # Increased from 1000 to 5000 to filter out low-volume tokens
+                    logger.warning(f"🚫 VOLUME REJECTION: {token_name} has ${volume_5m:,.0f} volume < 5000 minimum - BLOCKED")
+                    rejected_count += 1
+                    continue
+                
+                # Block processing on other invalid criteria
                 failed_filters = []
                 
                 if market_cap < 30000 or market_cap > 200000:
                     failed_filters.append(f"MarketCap ${market_cap:,.0f} outside 30K-200K")
-                
-                if volume_5m < 1000:
-                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 1K minimum")
-                    logger.warning(f"🚫 REJECTING {token_name}: Volume5m {volume_5m} < 1000")
                 
                 if liquidity < 15000:
                     failed_filters.append(f"Liquidity ${liquidity:,.0f} below 15K")
@@ -151,10 +156,14 @@ class SolanaTrackerFilteredDiscovery:
                 # Skip invalid tokens and log warning
                 if failed_filters:
                     logger.warning(f"⚠️ Token {token_name} skipped — failed discovery filter validation: {', '.join(failed_filters)}")
+                    rejected_count += 1
                     continue
                 
                 # Token passed all filters
                 validated_tokens.append(token)
+            
+            if rejected_count > 0:
+                logger.warning(f"⚠️ VOLUME FILTER ACTIVE: Rejected {rejected_count} tokens with insufficient volume")
             
             # Log warning if any token violated filter rules
             if len(validated_tokens) < len(tokens):
