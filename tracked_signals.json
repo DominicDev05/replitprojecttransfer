@@ -523,5 +523,110 @@
     "last_price": 3.03e-05,
     "last_market_cap": 30304.0,
     "peak_roi": 1.0
+  },
+  {
+    "token": "drugguy",
+    "name": "just a drug guy",
+    "address": "CdzEP5UmoLa9MnCzLGDVK3DfnrqBTXZuMP3osiirpump",
+    "entry_price": 0,
+    "entry_market_cap": 3494.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749374957.592564,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749374957.592569,
+    "last_price": 0,
+    "last_market_cap": 3494.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "sonic",
+    "name": "sonic hallucinations",
+    "address": "BAQ21PkqNEofv4g3nHuYqFcm69shTm4Q55ZGSug3pump",
+    "entry_price": 0,
+    "entry_market_cap": 5609.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749374965.830343,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749374965.830348,
+    "last_price": 0,
+    "last_market_cap": 5609.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "BTO",
+    "name": "Barron Trump Offical",
+    "address": "8kb3Ymr9W7tetKtHNSdF53xhU5MrJduh7N98KdwPpump",
+    "entry_price": 0,
+    "entry_market_cap": 24404.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749374985.506523,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749374985.506527,
+    "last_price": 0,
+    "last_market_cap": 24404.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "USEDTESLA",
+    "name": "A Gently Used Tesla",
+    "address": "4d7GufyvptUHfYwf42prCXTcEgwh95ndw5QaYCTRpump",
+    "entry_price": 0,
+    "entry_market_cap": 18370.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749375021.602047,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749375021.602051,
+    "last_price": 0,
+    "last_market_cap": 18370.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "0.23%",
+    "name": "The 0.23% Party",
+    "address": "E2hj1ibYxBB6A5tYQP5hgRMHqhG5Hen2kSqLBbnDpump",
+    "entry_price": 0,
+    "entry_market_cap": 3405.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749375029.835102,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749375029.835106,
+    "last_price": 0,
+    "last_market_cap": 3405.0,
+    "peak_roi": 1.0
   }
 ]
