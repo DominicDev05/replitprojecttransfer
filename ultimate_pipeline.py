@@ -29,7 +29,7 @@ from integrate_early_signals_pipeline import EarlySignalsIntegration
 
 
 # Import pipeline components
-from fixed_volume_filtering_discovery import FixedVolumeFilteringDiscovery
+from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from birdeye_api_v2 import BirdEyeClientV2
 from enhanced_solscan import EnhancedSolscanClient
 from streaming_jupiter_processor import StreamingJupiterProcessor
@@ -198,7 +198,7 @@ class UltimatePipeline:
                 self.self_healing_enabled = False
         
         # Initialize discovery components with REAL volume filtering
-        self.dex_discovery = FixedVolumeFilteringDiscovery()
+        self.dex_discovery = SolanaTrackerFilteredDiscovery()
         self.birdeye_client = BirdEyeClientV2()
         self.solscan_client = EnhancedSolscanClient()
         
