@@ -75,15 +75,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_48h_ago = self.get_timestamp_48h_ago()
             timestamp_60min_ago = self.get_timestamp_60min_ago()
             
-            # Working volume filter using correct API parameter name
+            # Graduated filtering: loose API filters + strict local validation
             params = {
-                "minMarketCap": self.filters["min_market_cap"],
-                "maxMarketCap": self.filters["max_market_cap"],
-                "minLiquidity": self.filters["min_liquidity"],
-                "minVolume_1h": 15000,  # 1-hour volume filter using correct parameter
+                "minMarketCap": 5000,  # Lowered from 8K to catch more tokens
+                "maxMarketCap": 100000,  # Increased from 75K for broader range
+                "minLiquidity": 8000,  # Lowered from 15K to increase discovery
+                "minVolume_1h": 5000,  # Lowered from 15K to find more candidates
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 20,  # Standard batch size
+                "limit": 30,  # Increased batch size for better discovery
                 "sort": "volume24h",  # Sort by 24h volume descending
                 "order": "desc"
             }
@@ -216,14 +216,13 @@ class SolanaTrackerFilteredDiscovery:
                 volume_1h = token.get("volume_1h", token.get("volume1h", 0))
                 volume_1h = float(volume_1h) if volume_1h else 0
                 
-                # Trust API pre-filtering when possible
+                # Apply final volume validation locally with original strict criteria
                 if volume_1h == 0:
                     filter_stats["zero_volume"] += 1
                     continue
                 elif volume_1h < 15000:
-                    # API inconsistency - log for audit but skip processing
-                    filter_stats["api_inconsistency"] += 1
-                    logger.debug(f"API sent {token_name} with ${volume_1h} despite minVolume_1h=15000")
+                    # Token doesn't meet final volume criteria
+                    filter_stats["low_volume"] = filter_stats.get("low_volume", 0) + 1
                     continue
                 
                 # Skip expensive operations for tokens that won't pass basic checks
