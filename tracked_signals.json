@@ -1,97 +1,34 @@
 [
   {
-    "token": "FOLDER",
-    "name": "Memes In My Folder",
-    "address": "2ncDNfXXEaZPW17jnYNtgq7NiVwPSgymkgbRn4xckGmp",
+    "token": "PRAYGE",
+    "name": "Prayge",
+    "address": "qJ954Fv3T1rvbwfK11qMbqx1HrFzbthH9GyFdMHPdeP",
     "entry_price": 0,
-    "entry_market_cap": 62195.255288063876,
+    "entry_market_cap": 4605707.0,
+    "target_min_x": 3.4,
+    "target_max_x": 4.7,
+    "timestamp": 1748803301.743969,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": true
+    },
+    "last_check": 1748988426.856467,
+    "last_price": 0.002605,
+    "last_market_cap": 2605796.0,
+    "peak_roi": 2.0495708910705783
+  },
+  {
+    "token": "MIR",
+    "name": "money isnt real",
+    "address": "Az28hWJFeFVMtpGEWL11n3dHp4ZeBwgugMFaHuw6G6eF",
+    "entry_price": 0,
+    "entry_market_cap": 84150.0,
     "target_min_x": 1.5,
     "target_max_x": 2.8,
-    "timestamp": 1749331207.987298,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749371970.595745,
-    "last_price": 6.664e-05,
-    "last_market_cap": 66642.0,
-    "peak_roi": 1.0714965264044751
-  },
-  {
-    "token": "Anything",
-    "name": "Anything",
-    "address": "ErhdUWHQcrpK8iAJiA6pd6fxkjAJXxqJL2pHhwxXpump",
-    "entry_price": 0,
-    "entry_market_cap": 4222.075960735711,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1749371283.317264,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749371970.747324,
-    "last_price": 4.223e-06,
-    "last_market_cap": 4223.03,
-    "peak_roi": 1.0002259644954663
-  },
-  {
-    "token": "Post",
-    "name": "Post to Coin Solana",
-    "address": "2xErPZVbK1yZ3uQFycmxCPRWBydcqpe9NthjD5SVxp5P",
-    "entry_price": 0,
-    "entry_market_cap": 66652.32856956556,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1749371298.776861,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749371970.942012,
-    "last_price": 5.129e-05,
-    "last_market_cap": 51298.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "PRINCESS",
-    "name": "CUTE GIRL",
-    "address": "Av2HHJQaVEuBZDjjZrawvapWNVPKKUG98YXBK3k3khGF",
-    "entry_price": 0,
-    "entry_market_cap": 33624.28069005861,
-    "target_min_x": 2.3,
-    "target_max_x": 3.5,
-    "timestamp": 1749371561.015139,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749371971.07573,
-    "last_price": 1.944e-05,
-    "last_market_cap": 19443.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "POTUS",
-    "name": "Make America Champs Again",
-    "address": "8hfBrWUijSgpY7FigzEAg6C95nsoY3aMCqQnuyFjMuhS",
-    "entry_price": 0,
-    "entry_market_cap": 7460.638872905842,
-    "target_min_x": 2.3,
-    "target_max_x": 3.5,
-    "timestamp": 1749371578.998138,
+    "timestamp": 1748803348.497487,
     "alerts_sent": {
       "min_target_reached": true,
       "max_target_reached": true,
@@ -99,72 +36,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749371971.21013,
-    "last_price": 2.981e-05,
-    "last_market_cap": 29817.0,
-    "peak_roi": 3.9965746242300813
-  },
-  {
-    "token": "POTUS",
-    "name": "PEDO OF THE UNITED STATES",
-    "address": "7DeNr65QrXqRtKdYGJSeYZg3chKz41o9CDiDQpv1cWhV",
-    "entry_price": 0,
-    "entry_market_cap": 54724.4186804561,
-    "target_min_x": 2.3,
-    "target_max_x": 3.5,
-    "timestamp": 1749371592.320953,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749371971.329667,
-    "last_price": 5.236e-05,
-    "last_market_cap": 52362.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "JAILFURIE",
-    "name": "Jail Matt Furie",
-    "address": "4Z8UQ653pDE35nk8TU9dnyYFGvXKHfnFXb86WRjvgAv8",
-    "entry_price": 0,
-    "entry_market_cap": 44285.74066225385,
-    "target_min_x": 2.3,
-    "target_max_x": 3.5,
-    "timestamp": 1749371628.987219,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749371971.47295,
-    "last_price": 3.295e-05,
-    "last_market_cap": 32955.0,
-    "peak_roi": 1.0
-  },
-  {
-    "token": "Post",
-    "name": "Post",
-    "address": "GBZ5iwk1HDjBaU8uqo5doANjobQpfE6dpERZwod3mB4R",
-    "entry_price": 0,
-    "entry_market_cap": 32252.023591617446,
-    "target_min_x": 1.5,
-    "target_max_x": 2.8,
-    "timestamp": 1749372017.76565,
-    "alerts_sent": {
-      "min_target_reached": false,
-      "max_target_reached": false,
-      "take_profit_pump": false,
-      "social_spike": false,
-      "reversal_warning": false
-    },
-    "last_check": 1749372017.765653,
-    "last_price": 0,
-    "last_market_cap": 32252.023591617446,
-    "peak_roi": 1.0
+    "last_check": 1748901555.783345,
+    "last_price": 0.0004564,
+    "last_market_cap": 456488.0,
+    "peak_roi": 5.424693998811646
   }
 ]

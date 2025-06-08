@@ -11,7 +11,7 @@ SCORING BREAKDOWN:
 - Factor 2: Unique Users ≥12 → +2 points  
 - Factor 3: Avg Engagement ≥400 → +2 points
 - Factor 4: High Engagement Ratio ≥0.10 OR "army" in name → +1 point
-- Factor 5: Volume Spike (≥$30K 1h OR ≥2x avg) → +2 points
+- Factor 5: Volume Spike (≥$30K OR ≥2x 30min avg) → +2 points
 - Factor 6: Chart Momentum (price_slope > 0) → +2 points
 - Factor 7: Narrative Match → +1 point
 
@@ -39,31 +39,12 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     - 2 points each: Tweet Count (20+), Unique Users (12+), Avg Engagement (400+), Volume Spike, Chart Momentum
     - 1 point each: High Engagement Ratio/Army tag, Narrative Match
     
-    CRITICAL SAFETY: Requires minimum $5,000 liquidity to prevent rug pulls
-    
     Args:
         token_data: Token data dictionary
         
     Returns:
-        Conviction score (0-12 points) or 0 if safety checks fail
+        Conviction score (0-12 points)
     """
-    
-    # EMERGENCY SAFETY CHECK: Minimum liquidity requirement
-    liquidity = token_data.get('liquidity', 0)
-    if liquidity < 5000:
-        print(f"❌ SAFETY CHECK FAILED: {token_data.get('name', 'Unknown')} has insufficient liquidity ${liquidity} (minimum $5,000 required)")
-        return 0
-    
-    # Additional safety: Check for data manipulation indicators
-    market_cap = token_data.get('market_cap', 0)
-    volume_1h = token_data.get('volume_1h', 0)
-    
-    # Detect impossible volume/liquidity ratios (wash trading indicator)
-    if liquidity > 0 and volume_1h > 0:
-        volume_liquidity_ratio = volume_1h / liquidity
-        if volume_liquidity_ratio > 10:  # Volume more than 10x liquidity in 1 hour
-            print(f"❌ WASH TRADING DETECTED: {token_data.get('name', 'Unknown')} volume/liquidity ratio {volume_liquidity_ratio:.1f}x")
-            return 0
     score = 0
 
     # Factor 1: Tweet Count (2 points)
@@ -93,19 +74,19 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
             f"✓ High Engagement Ratio: {engagement_ratio:.3f} ≥ 0.10 or Army tag (+1 point)"
         )
 
-    # Factor 5: Volume Spike (2 points) - Updated to use 1-hour volume
-    volume_1h = float(token_data.get("volume_1h", 0))
-    volume_avg = float(token_data.get("volume_avg", 1))
-    threshold_2x = 2 * volume_avg
+    # Factor 5: Volume Spike (2 points) - FIXED VERSION
+    volume_5min = float(token_data.get("volume_5min", 0))
+    volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
+    threshold_2x = 2 * volume_30min_avg
     logger.info(
-        f"🔍 Volume check: 1h=${volume_1h:,.2f}, avg=${volume_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}"
+        f"🔍 Volume check: 5min=${volume_5min:,.2f}, 30min_avg=${volume_30min_avg:,.2f}, 2x_avg=${threshold_2x:,.2f}"
     )
 
-    # Added 1% tolerance for floating point precision issues
-    if volume_1h >= 30000 or (volume_1h >= threshold_2x * 0.99):
+    # Fixed: Added 1% tolerance for floating point precision issues
+    if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):
         score += 2
         logger.info(
-            f"✓ Volume Spike: ${volume_1h:,.2f} 1h ≥ $30K or ≥ 2x avg ${volume_avg:,.2f} (+2 points)"
+            f"✓ Volume Spike: ${volume_5min:,.2f} ≥ $30K or ≥ 2x avg ${volume_30min_avg:,.2f} (+2 points)"
         )
 
     # Factor 6: Chart Momentum (2 points)
@@ -163,8 +144,8 @@ def test_examples():
         "unique_users": 25,  # +2 points (≥12)
         "avg_engagement": 850,  # +2 points (≥400)
         "engagement_ratio": 0.15,  # +1 point (≥0.10)
-        "volume_1h": 45000,  # +2 points (≥30K)
-        "volume_avg": 15000,
+        "volume_5min": 45000,  # +2 points (≥30K)
+        "volume_30min_avg": 15000,
         "price_slope": 0.05,  # +2 points (>0)
         "narrative_match": False,  # No points
         "token_name": "SALUTE"
@@ -179,8 +160,8 @@ def test_examples():
         "unique_users": 17,  # +2 points (≥12)
         "avg_engagement": 29.84,  # No points (need 400)
         "engagement_ratio": 0.029,  # No points (need 0.10)
-        "volume_1h": 3.587,  # +2 points (≥2x avg 1.7935)
-        "volume_avg": 1.7935,
+        "volume_5min": 3.587,  # +2 points (≥2x avg 1.7935)
+        "volume_30min_avg": 1.7935,
         "price_slope": 0,  # No points (need >0)
         "narrative_match": False,  # No points
         "token_name": "catsweater"

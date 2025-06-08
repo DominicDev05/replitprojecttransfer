@@ -74,14 +74,12 @@ class SimpleMarketValidator:
                 logger.warning(f"❌ No Solana pairs found for {token_address}")
                 return False, None, "No Solana trading pairs found"
             
-            # Extract real market data including 5-minute volume
-            volume_data = best_pair.get('volume', {})
+            # Extract real market data
             market_data = {
                 'price_usd': float(best_pair.get('priceUsd', 0)),
                 'market_cap': float(best_pair.get('marketCap', 0)),
                 'liquidity_usd': float(best_pair.get('liquidity', {}).get('usd', 0)),
-                'volume_24h': float(volume_data.get('h24', 0)),
-                'volume_5min': float(volume_data.get('m5', 0)),  # Real 5-minute volume from DexScreener
+                'volume_24h': float(best_pair.get('volume', {}).get('h24', 0)),
                 'dex': best_pair.get('dexId', 'unknown')
             }
             

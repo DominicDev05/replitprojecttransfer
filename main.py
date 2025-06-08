@@ -427,19 +427,19 @@ async def discover_tokens():
                         if not token_address or token_name.lower() in ["undefined", "null", ""] or token_symbol in ["null", ""]:
                             continue
                         
-                        # Optimized O(1) duplicate detection using sets
+                        # Skip if already processed (passed or rejected)
                         if token_address in processed_tokens:
                             continue
                         
-                        # Skip if already discovered in current session (O(1) lookup)
+                        # Skip if already discovered in current session
                         if any(token.get('address') == token_address for token in discovered_tokens):
-                            processed_tokens.add(token_address)
+                            processed_tokens.add(token_address)  # Mark as processed
                             continue
                         
-                        # O(1) lookup for 24-hour memory
+                        # Skip if token name was processed in last 24 hours
                         if token_name in discovered_token_memory:
                             logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
-                            processed_tokens.add(token_address)
+                            processed_tokens.add(token_address)  # Mark as processed to avoid reprocessing
                             continue
                         
                         # Found unprocessed token - process it completely
@@ -457,28 +457,21 @@ async def discover_tokens():
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
                         
-                        # Stage 1: Get Real Volume Data from DexScreener
-                        logger.info(f"📊 Getting real volume data for {token_name}")
+                        # Stage 1: Market Cap Validation (blocks fake tokens with no real trading)
+                        logger.info(f"🔍 Validating market cap for {token_name}")
                         
-                        # Get real market data from DexScreener for accurate volume
-                        is_valid, dex_data, rejection_reason = validate_token_market_cap(token_address)
+                        # Check if token has real market cap on DexScreener
+                        is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
                         
-                        if is_valid and dex_data:
-                            # Use real DexScreener data
-                            market_data = dex_data
-                            logger.info(f"📊 Real market cap: ${market_data.get('market_cap', 0):,.2f}")
-                            logger.info(f"💧 Real liquidity: ${market_data.get('liquidity_usd', 0):,.2f}")
-                            logger.info(f"📈 Real 5min volume: ${market_data.get('volume_5min', 0):,.2f}")
-                        else:
-                            # Fallback to API data only if DexScreener fails
-                            market_data = {
-                                'market_cap': token_data.get('market_cap', 0),
-                                'liquidity_usd': token_data.get('liquidity', 0),
-                                'volume_24h': token_data.get('volume_24h', 0),
-                                'volume_5min': token_data.get('volume_5m', 0),
-                                'price_usd': token_data.get('price', 0)
-                            }
-                            logger.warning(f"⚠️ Using API data fallback for {token_name}: {rejection_reason}")
+                        if not is_valid:
+                            logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
+                            logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                            continue
+                        
+                        logger.info(f"✅ Market validation PASSED for {token_name}")
+                        if market_data:
+                            logger.info(f"📊 Real market cap: ${market_data['market_cap']:,.2f}")
+                            logger.info(f"💧 Real liquidity: ${market_data['liquidity_usd']:,.2f}")
                         
                         # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
@@ -528,11 +521,8 @@ async def discover_tokens():
                                 token_data["market_cap"] = market_data.get("market_cap", 0)
                                 token_data["liquidity_usd"] = market_data.get("liquidity_usd", 0)
                                 token_data["volume_24h"] = market_data.get("volume_24h", 0)
-                                # Use actual 5-minute volume from API data, not estimation
-                                token_data["volume_5min"] = token_data.get("volume_5m", 0)
-                                # Fallback to estimation only if no real data available
-                                if token_data["volume_5min"] == 0:
-                                    token_data["volume_5min"] = market_data.get("volume_24h", 0) / 288
+                                # Calculate 5min volume estimate from 24h volume
+                                token_data["volume_5min"] = market_data.get("volume_24h", 0) / 288  # 24h divided by 288 (5min intervals)
                             
                             # Calculate token age in hours
                             created_timestamp = token_data.get("created_timestamp")
@@ -742,13 +732,13 @@ async def discover_tokens():
                                     logger.info(f"📊 Analysis: {detailed_analysis}")
                                     
                                     if decision == "BUY":
-                                        # Import the safe signal sender to fix float .get() errors
-                                        from safe_telegram_sender import safe_send_buy_signal
+                                        # Import the reliable signal sender
+                                        from reliable_telegram_sender import send_buy_signal
                                         
                                         # Signal type is already stored in token_data
                                         
-                                        # Send using the safe sender with dual-mode support
-                                        success = safe_send_buy_signal(token_data)
+                                        # Send using the reliable sender with dual-mode support
+                                        success = send_buy_signal(token_data)
                                         
                                         # Add token to 72h tracking system
                                         if success:

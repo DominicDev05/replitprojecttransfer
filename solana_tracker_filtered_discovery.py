@@ -38,13 +38,13 @@ class SolanaTrackerFilteredDiscovery:
         }
         
         # Filter criteria - applied at API level (server-side)
-        # Updated based on performance analysis and volume requirements
+        # Updated based on 72h performance analysis recommendations
         self.filters = {
             "min_market_cap": 8000,     # Lowered to 8K to catch ultra-early entries
             "max_market_cap": 75000,    # Dramatically reduced to 75K - 83% of winners entered below 50K
             "min_liquidity": 15000,     # Increased from 2K to 15K for tradeable positions
-            "min_volume_1h": 15000,     # Minimum $15K 1-hour volume for real trading activity
-            "min_age_minutes": 60,      # Minimum 60 minutes age for trading data development
+            "min_volume_5m": 1000,      # Minimum $1K 5-minute volume for real trading activity
+            "min_age_minutes": 45,      # Minimum age to allow real trading data development
             "max_age_hours": 60         # Keep at 60h for sufficient discovery window
         }
         
@@ -54,9 +54,9 @@ class SolanaTrackerFilteredDiscovery:
         """Get timestamp in milliseconds for 48 hours ago"""
         return int((time.time() - 48 * 3600) * 1000)
     
-    def get_timestamp_60min_ago(self) -> int:
-        """Get timestamp in milliseconds for 60 minutes ago"""
-        return int((time.time() - 60 * 60) * 1000)
+    def get_timestamp_45min_ago(self) -> int:
+        """Get timestamp in milliseconds for 45 minutes ago"""
+        return int((time.time() - 45 * 60) * 1000)
     
     def search_filtered_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -71,21 +71,16 @@ class SolanaTrackerFilteredDiscovery:
             # Build API request with all filters applied server-side
             url = f"{self.base_url}/search"
             
-            # Calculate timestamp range: 60 minutes to 48 hours ago
+            # Calculate timestamp range: 45 minutes to 48 hours ago
             timestamp_48h_ago = self.get_timestamp_48h_ago()
-            timestamp_60min_ago = self.get_timestamp_60min_ago()
+            timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # Minimal API filtering - let local validation handle quality checks
             params = {
-                "minMarketCap": 1000,  # Very low to catch emerging tokens
-                "maxMarketCap": 500000,  # Higher ceiling for established tokens
-                # Removed minLiquidity - causing false negatives for good tokens
-                "minVolume_1h": 1000,  # Low threshold to maximize discovery
+                "minMarketCap": self.filters["min_market_cap"],
+                "maxMarketCap": self.filters["max_market_cap"],
+                "minLiquidity": self.filters["min_liquidity"],
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
-                "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 200,  # Maximum batch size for comprehensive discovery
-                "sort": "volume24h",  # Sort by 24h volume descending
-                "order": "desc"
+                "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }
             
             logger.info(f"API params: {params}")
@@ -144,7 +139,7 @@ class SolanaTrackerFilteredDiscovery:
 
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Apply local age filtering to ensure tokens are between 60 minutes and 48 hours old.
+        Apply local age filtering to ensure tokens are between 45 minutes and 48 hours old.
         
         Args:
             tokens: List of tokens to filter
@@ -154,7 +149,7 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 60 * 60  # 60 minutes
+        min_age_seconds = 45 * 60  # 45 minutes
         max_age_seconds = 48 * 3600  # 48 hours
         
         for token in tokens:
@@ -201,97 +196,50 @@ class SolanaTrackerFilteredDiscovery:
         logger.info(f"Age filtering: {len(raw_tokens)} → {len(age_filtered_tokens)} tokens")
         
         normalized_tokens = []
-        filter_stats = {"zero_volume": 0, "api_inconsistency": 0, "processed": 0}
         
         for token in age_filtered_tokens:
             try:
-                # Extract basic identifiers first
+                # Extract basic token information
                 token_address = token.get("mint", "")
                 if not token_address:
                     continue
                 
-                token_name = token.get("name", "Unknown")
-                
-                # Optimized volume filtering - check volume first to save compute
-                volume_1h = token.get("volume_1h", token.get("volume1h", 0))
-                volume_1h = float(volume_1h) if volume_1h else 0
-                
-                # Apply final volume validation locally with original strict criteria
-                if volume_1h == 0:
-                    filter_stats["zero_volume"] += 1
-                    continue
-                elif volume_1h < 15000:
-                    # Token doesn't meet final volume criteria
-                    filter_stats["low_volume"] = filter_stats.get("low_volume", 0) + 1
-                    continue
-                
-                # Skip expensive operations for tokens that won't pass basic checks
-                market_cap = float(token.get("marketCapUsd", 0))
-                liquidity = float(token.get("liquidityUsd", 0))
-                
-                if market_cap == 0:
-                    continue
-                
-                # Now build the normalized token object
+                # Extract token information from Solana Tracker format
                 normalized = {
-                    "name": token_name,
+                    "name": token.get("name", "Unknown"),
                     "symbol": token.get("symbol", "Unknown"),
                     "address": token_address,
-                    "market_cap": market_cap,
-                    "liquidity": liquidity,
+                    "market_cap": float(token.get("marketCapUsd", 0)),
+                    "liquidity": float(token.get("liquidityUsd", 0)),
                     "price": float(token.get("price", 0)),
                     "created_at": token.get("createdAt", 0),
-                    "source": "SolanaTracker_Filtered",
-                    "volume_1h": volume_1h
+                    "source": "SolanaTracker_Filtered"
                 }
                 
-                # Optimized age calculation - only validate if API seems inconsistent
-                created_at = normalized["created_at"]
-                if created_at:
+                # Calculate age in hours if timestamp available
+                if normalized["created_at"]:
                     try:
-                        created_time = datetime.fromtimestamp(created_at / 1000)
+                        created_time = datetime.fromtimestamp(normalized["created_at"] / 1000)
                         age_hours = (datetime.utcnow() - created_time).total_seconds() / 3600
                         normalized["age_hours"] = age_hours
-                        
-                        # Audit API filtering consistency but don't re-filter
-                        if age_hours < 1 or age_hours > 48:
-                            logger.debug(f"Age inconsistency: {token_name} {age_hours:.1f}h outside API range")
                     except:
                         normalized["age_hours"] = 0
                 else:
                     normalized["age_hours"] = 0
                 
-                # Volume calculations
-                volume_24h = token.get("volume_24h", token.get("volume24h", 0))
-                normalized["volume_avg"] = float(volume_24h) / 24 if volume_24h else 0
-                normalized["volume_5min"] = volume_1h / 12 if volume_1h > 0 else 0
+                # Add volume estimation (liquidity as proxy)
+                normalized["volume_5min"] = normalized["liquidity"]  # Approximate
                 
-                # Add social scoring placeholders for compatibility
-                normalized["tweet_count"] = 0
-                normalized["unique_users"] = 0
-                normalized["avg_engagement"] = 0
-                normalized["engagement_ratio"] = 0
+                # Add basic token data without security filtering - let pipeline handle security
+                if normalized["address"] and normalized["market_cap"] > 0:
+                    normalized_tokens.append(normalized)
+                    logger.info(f"✅ Added token to batch: {normalized['name']} - Pipeline will handle security verification")
                 
-                normalized_tokens.append(normalized)
-                filter_stats["processed"] += 1
-                logger.info(f"✅ Added token to batch: {token_name} - 1h Volume: ${volume_1h:.2f}")
-                
-                # Continue processing all tokens to maximize discovery
-                # Removed early termination to process full batch
-                    
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
                 continue
         
-        # Log filtering efficiency
-        total_filtered = filter_stats["zero_volume"] + filter_stats["api_inconsistency"]
-        if total_filtered > 0:
-            logger.info(f"📊 Filtered {total_filtered} tokens BEFORE processing: {filter_stats}")
-        
-        logger.info(f"Multi-layer filtering results: {len(age_filtered_tokens)} candidates → {len(normalized_tokens)} tokens with ≥${self.filters['min_volume_1h']} 1h volume")
-        
-        if len(normalized_tokens) == 0 and len(age_filtered_tokens) > 0:
-            logger.info(f"📊 Filter effectiveness: API pre-filtered to {len(age_filtered_tokens)} tokens, all rejected for insufficient 1h volume")
+        logger.info(f"Normalized {len(normalized_tokens)} tokens with valid data")
         return normalized_tokens
     
     def discover_tokens(self) -> List[Dict[str, Any]]:
