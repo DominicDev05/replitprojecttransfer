@@ -15,7 +15,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373291.984111,
+    "last_check": 1749373924.288202,
     "last_price": 3.093e-06,
     "last_market_cap": 3094.0,
     "peak_roi": 1.0
@@ -36,10 +36,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373292.205713,
-    "last_price": 0.0001294,
-    "last_market_cap": 69351.0,
-    "peak_roi": 1.0103878318132813
+    "last_check": 1749373924.489614,
+    "last_price": 0.0001304,
+    "last_market_cap": 69917.0,
+    "peak_roi": 1.018633992831959
   },
   {
     "token": "IP47",
@@ -57,8 +57,8 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373306.894952,
-    "last_price": 0,
+    "last_check": 1749373924.580756,
+    "last_price": 3.413e-06,
     "last_market_cap": 3413.0,
     "peak_roi": 1.0
   },
@@ -78,10 +78,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373340.658188,
-    "last_price": 0,
-    "last_market_cap": 33786.0,
-    "peak_roi": 1.0
+    "last_check": 1749373924.679834,
+    "last_price": 3.623e-05,
+    "last_market_cap": 36235.0,
+    "peak_roi": 1.0724856449416917
   },
   {
     "token": "CAMPAIGN",
@@ -99,8 +99,8 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373350.264952,
-    "last_price": 0,
+    "last_check": 1749373924.864278,
+    "last_price": 3.92e-06,
     "last_market_cap": 3917.0,
     "peak_roi": 1.0
   },
@@ -120,9 +120,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373358.307362,
-    "last_price": 0,
-    "last_market_cap": 25513.0,
+    "last_check": 1749373924.957588,
+    "last_price": 2.52e-05,
+    "last_market_cap": 25202.0,
     "peak_roi": 1.0
   },
   {
@@ -141,10 +141,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373377.27987,
-    "last_price": 0,
-    "last_market_cap": 68351.0,
-    "peak_roi": 1.0
+    "last_check": 1749373925.059383,
+    "last_price": 7.878e-05,
+    "last_market_cap": 78786.0,
+    "peak_roi": 1.1526678468493512
   },
   {
     "token": "FOMO",
@@ -162,8 +162,8 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373390.304858,
-    "last_price": 0,
+    "last_check": 1749373925.138101,
+    "last_price": 5.263e-06,
     "last_market_cap": 5262.0,
     "peak_roi": 1.0
   },
@@ -183,9 +183,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373400.966887,
-    "last_price": 0,
-    "last_market_cap": 6052.0,
+    "last_check": 1749373925.232454,
+    "last_price": 5.773e-06,
+    "last_market_cap": 5773.0,
     "peak_roi": 1.0
   },
   {
@@ -204,8 +204,8 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373409.598829,
-    "last_price": 0,
+    "last_check": 1749373925.357978,
+    "last_price": 3.211e-06,
     "last_market_cap": 3210.0,
     "peak_roi": 1.0
   },
@@ -225,10 +225,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373419.484373,
-    "last_price": 0,
-    "last_market_cap": 10883.0,
-    "peak_roi": 1.0
+    "last_check": 1749373925.502917,
+    "last_price": 1.391e-05,
+    "last_market_cap": 13918.0,
+    "peak_roi": 1.2788753101166959
   },
   {
     "token": "cheddar",
@@ -246,9 +246,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373440.01296,
-    "last_price": 0,
-    "last_market_cap": 3239.0,
+    "last_check": 1749373925.690079,
+    "last_price": 3.223e-06,
+    "last_market_cap": 3224.0,
     "peak_roi": 1.0
   },
   {
@@ -267,9 +267,51 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749373449.476844,
-    "last_price": 0,
-    "last_market_cap": 36148.0,
+    "last_check": 1749373925.855414,
+    "last_price": 3.839e-05,
+    "last_market_cap": 38392.0,
+    "peak_roi": 1.062078123270997
+  },
+  {
+    "token": "Quotes",
+    "name": "fortnite hard quotes",
+    "address": "3D5RM6djsLTq1Yq9kP1LDzhKwXDUQqn8QmsEt6tRpump",
+    "entry_price": 0,
+    "entry_market_cap": 3351.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373466.266708,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373926.008014,
+    "last_price": 3.35e-06,
+    "last_market_cap": 3351.0,
     "peak_roi": 1.0
+  },
+  {
+    "token": "LARD",
+    "name": "LA Riots Dinosaur",
+    "address": "G1piTdEf6xQFyW27vRBaRG2Gn1ARYyXbKDbYQZhkpump",
+    "entry_price": 0,
+    "entry_market_cap": 211028.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373512.767161,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373926.169547,
+    "last_price": 0.0002292,
+    "last_market_cap": 229299.0,
+    "peak_roi": 1.0865809276494114
   }
 ]

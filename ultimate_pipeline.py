@@ -29,7 +29,7 @@ from integrate_early_signals_pipeline import EarlySignalsIntegration
 
 
 # Import pipeline components
-from optimized_dex_discovery import OptimizedDexDiscovery
+from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from birdeye_api_v2 import BirdEyeClientV2
 from enhanced_solscan import EnhancedSolscanClient
 from streaming_jupiter_processor import StreamingJupiterProcessor
@@ -198,7 +198,7 @@ class UltimatePipeline:
                 self.self_healing_enabled = False
         
         # Initialize discovery components
-        self.dex_discovery = OptimizedDexDiscovery()
+        self.dex_discovery = SolanaTrackerFilteredDiscovery()
         self.birdeye_client = BirdEyeClientV2()
         self.solscan_client = EnhancedSolscanClient()
         
@@ -225,8 +225,7 @@ class UltimatePipeline:
         self.signal_generator = SignalGenerator()
         self.signal_dispatcher = SignalDispatcher()
         
-        # Initialize sessions
-        await self.dex_discovery.ensure_session()
+        # Initialize sessions (skip for Solana Tracker as it uses requests, not aiohttp)
         await self.birdeye_client.ensure_session()
         await self.solscan_client.ensure_session()
         await self.jupiter_processor.ensure_session()
@@ -258,9 +257,8 @@ class UltimatePipeline:
         if self.api_health_monitor:
             self.api_health_monitor.stop_monitoring()
         
-        # Close sessions
-        if self.dex_discovery:
-            await self.dex_discovery.close()
+        # Close sessions (skip for Solana Tracker as it uses requests)
+        # Solana Tracker doesn't need session cleanup
         
         if self.birdeye_client:
             await self.birdeye_client.close()
@@ -1167,15 +1165,8 @@ class UltimatePipeline:
                     logger.info("Discovering tokens from DexScreener with filter criteria")
                     
                     # First try using the API-based method
-                    dex_tokens = await self.dex_discovery.find_new_tokens_with_criteria(
-                        max_age_hours=discovery_criteria["max_age_hours"],
-                        min_market_cap=discovery_criteria["min_market_cap"],
-                        max_market_cap=discovery_criteria["max_market_cap"],
-                        min_liquidity=discovery_criteria["min_liquidity"],
-                        max_liquidity=discovery_criteria["max_liquidity"],
-                        min_volume_5m=discovery_criteria["min_volume_5m"],
-                        keywords=discovery_criteria["keywords"]
-                    )
+                    # Use Solana Tracker's discover_tokens method (already filtered server-side)
+                    dex_tokens = self.dex_discovery.discover_tokens()
                     
                     # If API-based method doesn't find tokens, try the web scraper
                     if not dex_tokens or len(dex_tokens) == 0:
@@ -1223,10 +1214,8 @@ class UltimatePipeline:
                     # If the enhanced method isn't available, try the legacy method
                     logger.warning("Enhanced DexScreener method not available, using legacy method")
                     try:
-                        dex_tokens = await self.dex_discovery.find_new_tokens(
-                            self.max_token_age_hours, 
-                            keywords=keywords
-                        )
+                        # Solana Tracker fallback - already filtered
+                        dex_tokens = self.dex_discovery.discover_tokens()
                         logger.info(f"Found {len(dex_tokens)} tokens from DexScreener")
                         discovered_tokens.extend(dex_tokens)
                     except Exception as e:
