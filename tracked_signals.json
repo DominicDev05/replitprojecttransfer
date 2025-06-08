@@ -838,5 +838,257 @@
     "last_price": 0,
     "last_market_cap": 3425.0,
     "peak_roi": 1.0
+  },
+  {
+    "token": "GIF",
+    "name": "GIF",
+    "address": "CzS8LnxnrXu9dE8AijoetU3evyPiy8d82G3tAhnXpump",
+    "entry_price": 0,
+    "entry_market_cap": 157962.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376239.61628,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376239.616285,
+    "last_price": 0,
+    "last_market_cap": 157962.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "WIFify",
+    "name": "WIFification",
+    "address": "AQpRQfFoArCAe77oKEFUZGJNBjw3n25na4466z5zpump",
+    "entry_price": 0,
+    "entry_market_cap": 3089.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376257.854965,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376257.854969,
+    "last_price": 0,
+    "last_market_cap": 3089.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "Pwison",
+    "name": "Wif Prison",
+    "address": "Bxo3ExqxqtJEqf1K7WPk25NQ8n7F6zTqwiNKmgLtpump",
+    "entry_price": 0,
+    "entry_market_cap": 4360.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376267.058068,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376267.058072,
+    "last_price": 0,
+    "last_market_cap": 4360.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "SEAZ",
+    "name": "Sea Z",
+    "address": "36JGTRLTo2B71XJtUXyfNEHVhrbjNp9dUJS1ZcPapump",
+    "entry_price": 0,
+    "entry_market_cap": 3726.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376275.472632,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376275.472636,
+    "last_price": 0,
+    "last_market_cap": 3726.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "POTUS",
+    "name": "PEDO OF THE UNITED STATES",
+    "address": "6WBtEtF3QhGukQZHD79K91ViXdoxdqf1SCHQCptwFW9q",
+    "entry_price": 0,
+    "entry_market_cap": 32730.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376316.531582,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376316.531586,
+    "last_price": 0,
+    "last_market_cap": 32730.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "#BREAKUP",
+    "name": "#BREAKUP",
+    "address": "CYm2dA1aSBUjKbxKKV5ZaBxdH4umJEB8Fk4327Dupump",
+    "entry_price": 0,
+    "entry_market_cap": 8082.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376334.493474,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376334.493479,
+    "last_price": 0,
+    "last_market_cap": 8082.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "E=MC^2",
+    "name": "Earning = Money x Conviction^2",
+    "address": "F8wfUefgH1KJdStGL9mNMfzL8x6ibKEk9NNFW4WPpump",
+    "entry_price": 0,
+    "entry_market_cap": 4400.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376342.566219,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376342.566222,
+    "last_price": 0,
+    "last_market_cap": 4400.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "WAR",
+    "name": "Civil War",
+    "address": "AxntQVYfQaaXABc2cT1w21111U4imKC5xqx5q4ampump",
+    "entry_price": 0,
+    "entry_market_cap": 7895.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749376359.137814,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376359.137818,
+    "last_price": 0,
+    "last_market_cap": 7895.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "vibe",
+    "name": "vibe",
+    "address": "FYcNCtVmm2B9CuVZi61b9G5wQKyCkeNkdr3ezq7cpump",
+    "entry_price": 0,
+    "entry_market_cap": 3922.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376373.525099,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376373.525103,
+    "last_price": 0,
+    "last_market_cap": 3922.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "EPSTEIN",
+    "name": "Best Friends",
+    "address": "AjGWin2qvsyYq9kncCv1hEJmG7PBMuF6RfZn8rpFpump",
+    "entry_price": 0,
+    "entry_market_cap": 5250.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376405.396455,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376405.396459,
+    "last_price": 0,
+    "last_market_cap": 5250.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "FIGHTING",
+    "name": "The Girls Are Fighting",
+    "address": "DE2bXrG29p9UP982SbZBUNM8HrudCeA3RTwb177apump",
+    "entry_price": 0,
+    "entry_market_cap": 4632.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749376413.79567,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376413.795674,
+    "last_price": 0,
+    "last_market_cap": 4632.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "SORA",
+    "name": "SORA AOI",
+    "address": "BKRD1fUMVqPuKqm1Gg6tkxSnHmQgxCYkpNizAT6Qpump",
+    "entry_price": 0,
+    "entry_market_cap": 3199.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376421.922605,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376421.922608,
+    "last_price": 0,
+    "last_market_cap": 3199.0,
+    "peak_roi": 1.0
   }
 ]

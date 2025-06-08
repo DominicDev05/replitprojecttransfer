@@ -85,8 +85,12 @@ class SolanaTrackerFilteredDiscovery:
             }
             
             logger.info(f"API params: {params}")
+            logger.info(f"Making request to: {url}")
+            logger.info(f"Headers: {self.headers}")
             
             response = requests.get(url, headers=self.headers, params=params, timeout=30)
+            logger.info(f"Response status: {response.status_code}")
+            logger.info(f"Response content preview: {response.text[:500]}")
             
             if response.status_code != 200:
                 logger.error(f"Solana Tracker API error {response.status_code}: {response.text}")
