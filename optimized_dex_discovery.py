@@ -75,7 +75,7 @@ class OptimizedDexDiscovery:
     async def find_new_tokens_with_criteria(self, max_age_hours: int = 48,
                               min_market_cap: float = 50000, max_market_cap: float = 10000000,
                               min_liquidity: float = 0, max_liquidity: float = float('inf'),
-                              min_volume_5m: float = 10000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+                              min_volume_5m: float = 1000, keywords: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
         Find new tokens based on comprehensive criteria.
         First apply all filters, then search for tokens matching the criteria.

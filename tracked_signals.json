@@ -15,8 +15,8 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749372607.556548,
-    "last_price": 0,
+    "last_check": 1749373291.984111,
+    "last_price": 3.093e-06,
     "last_market_cap": 3094.0,
     "peak_roi": 1.0
   },
@@ -36,9 +36,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749372632.377697,
-    "last_price": 0,
-    "last_market_cap": 68638.0,
-    "peak_roi": 1.0
+    "last_check": 1749373292.205713,
+    "last_price": 0.0001294,
+    "last_market_cap": 69351.0,
+    "peak_roi": 1.0103878318132813
   }
 ]
