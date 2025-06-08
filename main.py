@@ -15,7 +15,7 @@ import aiohttp
 import threading
 from datetime import datetime
 from typing import Dict, List, Any, Optional
-from flask import Flask, render_template, jsonify, request, redirect, url_for
+from flask import Flask, render_template, jsonify, request, redirect, url_for, render_template_string
 
 # Import our custom components
 from solana_token_security import TokenSecurityVerifier
@@ -1301,6 +1301,105 @@ def run_async_tasks():
         import traceback
         logger.error(traceback.format_exc())
     
+# Flask Routes
+@app.route('/')
+def dashboard():
+    """Main dashboard showing system status"""
+    return render_template_string('''
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Solana Token Discovery System</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+            .container { max-width: 1200px; margin: 0 auto; }
+            .card { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .status { padding: 10px; border-radius: 4px; margin: 10px 0; }
+            .status.running { background: #d4edda; color: #155724; }
+            .status.stopped { background: #f8d7da; color: #721c24; }
+            .metric { display: inline-block; margin: 10px 20px 10px 0; }
+            .metric-value { font-size: 24px; font-weight: bold; color: #007bff; }
+            .metric-label { font-size: 14px; color: #6c757d; }
+            h1 { color: #333; }
+            h2 { color: #666; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🚀 Solana Token Discovery System</h1>
+            
+            <div class="card">
+                <h2>System Status</h2>
+                <div class="status running">
+                    ✅ Discovery System Active
+                </div>
+                <div class="status running">
+                    ✅ Market Cap Filter: 30K-200K Range
+                </div>
+                <div class="status running">
+                    ✅ Signal Generation Enabled
+                </div>
+                <div class="status running">
+                    ✅ Telegram Bot Connected
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Current Metrics</h2>
+                <div class="metric">
+                    <div class="metric-value">{{ system_status.get('tokens_discovered', 0) }}</div>
+                    <div class="metric-label">Tokens Discovered</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">{{ system_status.get('signals_sent', 0) }}</div>
+                    <div class="metric-label">Signals Sent</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">{{ system_status.get('security_checks', 0) }}</div>
+                    <div class="metric-label">Security Checks</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Discovery Criteria</h2>
+                <ul>
+                    <li><strong>Market Cap:</strong> $30,000 - $200,000</li>
+                    <li><strong>5min Volume:</strong> $1,000+</li>
+                    <li><strong>Token Age:</strong> 45 minutes - 72 hours</li>
+                    <li><strong>Security:</strong> Risk score ≤ 5/10</li>
+                    <li><strong>Social:</strong> Minimum activity thresholds</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Signal Thresholds</h2>
+                <ul>
+                    <li><strong>Early Entry:</strong> ≥6/12 conviction points</li>
+                    <li><strong>Sniper Mode:</strong> ≥10/12 conviction points</li>
+                </ul>
+            </div>
+        </div>
+    </body>
+    </html>
+    ''', system_status=system_status)
+
+@app.route('/api/status')
+def system_api_status():
+    """API endpoint for system status"""
+    return jsonify({
+        'status': 'running',
+        'discovery_active': True,
+        'system_metrics': system_status,
+        'timestamp': datetime.now().isoformat()
+    })
+
+@app.route('/health')
+def health_check():
+    """Health check endpoint"""
+    return jsonify({'status': 'healthy', 'timestamp': datetime.now().isoformat()})
+
 # Start background tasks in a separate thread
 startup_thread = threading.Thread(target=run_async_tasks)
 startup_thread.daemon = True
