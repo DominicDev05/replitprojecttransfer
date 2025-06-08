@@ -79,7 +79,7 @@ class SolanaTrackerFilteredDiscovery:
                 "minMarketCap": self.filters["min_market_cap"],
                 "maxMarketCap": self.filters["max_market_cap"],
                 "minLiquidity": self.filters["min_liquidity"],
-                "minVolume": self.filters["min_volume_5m"],  # Add volume filtering
+                "minVolume_5m": self.filters["min_volume_5m"],  # Correct 5-minute volume parameter
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
             }

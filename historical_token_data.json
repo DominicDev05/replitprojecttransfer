@@ -4288,5 +4288,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-08T09:44:04.590052",
+    "name": "bweakup",
+    "symbol": "bweakup",
+    "address": "8taSDwXMtVRaKL6h1d1oXai4TngNkFM9rfKZynPnpump",
+    "initial_market_cap": 4931.0,
+    "age_hours": 16.798154283888888,
+    "volume_5min": 4.931,
+    "liquidity": 31247.190032070448,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 19,
+    "sentiment_score": 50,
+    "risk_score": 5.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]
