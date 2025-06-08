@@ -1,0 +1,93 @@
+Great. Here's your **Replit prompt** to fix the Solana token discovery system using pre-search filters correctly:
+
+---
+
+## 🧠 REPLIT COMMAND: Rebuild Token Discovery with Strict Pre-Search Filters (Solana Tracker)
+
+### 🎯 GOAL:
+
+Fix the **discovery system** by enforcing true server-side filtering. We want to prevent any low-quality or non-tradeable tokens from ever entering the pipeline. This rebuild must **strictly reject** tokens that fall outside of our defined criteria **before** any further processing or memory insertion.
+
+---
+
+### 🔍 CONTEXT:
+
+We are seeing **broken filtering behavior** in `solana_tracker_filtered_discovery.py` where tokens with:
+
+* **market caps below \$30K**
+* **liquidity below \$15K**
+* or **0 volume**
+
+...are still being returned by the API, even though we are supposedly passing filter parameters.
+
+---
+
+### ✅ CORRECT FILTERS TO USE:
+
+Update your `params` dictionary inside the `search_filtered_tokens()` method to the **exact format required by Solana Tracker’s API**:
+
+```python
+params = {
+    "minMarketCap": 30000,
+    "maxMarketCap": 200000,
+    "minLiquidity": 15000,
+    "minVolume_5m": 1000,
+    "minCreatedAt": timestamp_72h_ago,   # Epoch ms
+    "maxCreatedAt": timestamp_45min_ago, # Epoch ms
+    "sort": "volume_24h:desc",
+    "limit": 20
+}
+```
+
+---
+
+### ✅ REQUIRED FIXES:
+
+#### 1. **Validate Filtering Works Server-Side**
+
+* Print every token’s `marketCapUsd`, `liquidityUsd`, `volume_5m`, and `createdAt` immediately after API response.
+* Log a **warning** if any token violates filter rules.
+* If filtering fails, print the `params` used and exit discovery early for debugging.
+
+#### 2. **Remove Broken Local Filters**
+
+* Delete redundant volume or market cap filtering if the API is filtering correctly.
+* Keep only fallback checks for extreme edge cases (`volume_5m == 0`, `marketCapUsd == 0`, etc.).
+
+#### 3. **Ensure Filter Values Are Passed Properly**
+
+* Double-check that values like `timestamp_45min_ago` and `timestamp_72h_ago` are actually epoch (ms).
+* Confirm that numeric values (e.g., `15000`) are passed as native `int`s, not strings or floats.
+
+#### 4. **Block Processing on Invalid Tokens**
+
+If a token fails **any** of these:
+
+* marketCapUsd < 30,000 or > 200,000
+* volume\_5m < 1,000
+* liquidityUsd < 15,000
+* createdAt outside 45m–72h
+
+👉 Skip it and log: `⚠️ Token <name> skipped — failed discovery filter validation`
+
+---
+
+### 📁 FILES TO MODIFY:
+
+* `solana_tracker_filtered_discovery.py` — update `search_filtered_tokens()`
+* `main.py` — remove redundant checks if API filtering is proven to work
+* `simple_market_validator.py` — log market cap check only for debugging now
+
+---
+
+### 🔒 SUCCESS = SYSTEM ONLY DISCOVERS:
+
+* Tokens with **\$30K–\$200K market cap**
+* **\$15K+ liquidity**
+* **\$1K+ 5m volume**
+* **Age between 45min and 72h**
+* Max **20 per request**, sorted by `volume_24h:desc`
+
+---
+
+Let me know once the above is implemented or if you want me to write a refactored version of the discovery function for you.

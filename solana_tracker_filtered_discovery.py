@@ -76,12 +76,14 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
             params = {
-                "minMarketCap": self.filters["min_market_cap"],
-                "maxMarketCap": self.filters["max_market_cap"],
-                "minLiquidity": self.filters["min_liquidity"],
-                "minVolume_5m": self.filters["min_volume_5m"],  # Correct 5-minute volume parameter
-                "minCreatedAt": timestamp_72h_ago,  # Oldest allowed (72h ago)
-                "maxCreatedAt": timestamp_45min_ago  # Newest allowed (45min ago)
+                "minMarketCap": 30000,
+                "maxMarketCap": 200000,
+                "minLiquidity": 15000,
+                "minVolume_5m": 1000,
+                "minCreatedAt": timestamp_72h_ago,   # Epoch ms
+                "maxCreatedAt": timestamp_45min_ago, # Epoch ms
+                "sort": "volume_24h:desc",
+                "limit": 20
             }
             
             logger.info(f"API params: {params}")
@@ -111,8 +113,55 @@ class SolanaTrackerFilteredDiscovery:
                 logger.warning(f"Unexpected response format: expected list, got {type(tokens)}")
                 return []
             
-            logger.info(f"Successfully fetched {len(tokens)} pre-filtered tokens from Solana Tracker")
-            return tokens
+            logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker - validating filters...")
+            
+            # VALIDATE FILTERING WORKS SERVER-SIDE - as required by expert
+            validated_tokens = []
+            for token in tokens:
+                market_cap = token.get('marketCapUsd', 0)
+                liquidity = token.get('liquidityUsd', 0)
+                volume_5m = token.get('volume_5m', 0)
+                created_at = token.get('createdAt', 0)
+                token_name = token.get('name', 'Unknown')
+                
+                # Print every token's key metrics immediately after API response
+                logger.info(f"Token: {token_name} | MarketCap: ${market_cap:,.0f} | Liquidity: ${liquidity:,.0f} | Volume5m: ${volume_5m:,.0f} | CreatedAt: {created_at}")
+                
+                # Block processing on invalid tokens - as required by expert
+                failed_filters = []
+                
+                if market_cap < 30000 or market_cap > 200000:
+                    failed_filters.append(f"MarketCap ${market_cap:,.0f} outside 30K-200K")
+                
+                if volume_5m < 1000:
+                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 1K")
+                
+                if liquidity < 15000:
+                    failed_filters.append(f"Liquidity ${liquidity:,.0f} below 15K")
+                
+                # Check age (45min to 72h ago)
+                current_time_ms = int(time.time() * 1000)
+                min_age_ms = current_time_ms - (72 * 60 * 60 * 1000)  # 72h ago
+                max_age_ms = current_time_ms - (45 * 60 * 1000)       # 45min ago
+                
+                if created_at < min_age_ms or created_at > max_age_ms:
+                    failed_filters.append(f"Age outside 45m-72h range")
+                
+                # Skip invalid tokens and log warning
+                if failed_filters:
+                    logger.warning(f"⚠️ Token {token_name} skipped — failed discovery filter validation: {', '.join(failed_filters)}")
+                    continue
+                
+                # Token passed all filters
+                validated_tokens.append(token)
+            
+            # Log warning if any token violated filter rules
+            if len(validated_tokens) < len(tokens):
+                logger.warning(f"⚠️ SERVER-SIDE FILTERING FAILED: {len(tokens) - len(validated_tokens)} tokens violated filter rules")
+                logger.warning(f"Params used: {params}")
+            
+            logger.info(f"✅ {len(validated_tokens)} tokens passed strict filter validation")
+            return validated_tokens
             
         except Exception as e:
             logger.error(f"Error fetching tokens from Solana Tracker API: {e}")

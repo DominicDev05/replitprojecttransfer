@@ -475,29 +475,22 @@ async def discover_tokens():
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
                         
-                        # Stage 1: Market Cap Validation (blocks fake tokens with no real trading)
-                        logger.info(f"🔍 Validating market cap for {token_name}")
+                        # Stage 1: Market Cap Validation (fallback check for extreme edge cases only)
+                        logger.info(f"🔍 Market validation check for {token_name}")
                         
                         # Check if token has real market cap on DexScreener
                         is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
                         
-                        # Apply strict market cap filter AFTER getting real market data
-                        if is_valid and market_data:
-                            real_mcap = market_data.get('market_cap', 0)
-                            if real_mcap < 30000 or real_mcap > 200000:
-                                logger.warning(f"❌ Market cap filter: {token_name} has ${real_mcap:,.0f} - outside 30K-200K range")
-                                logger.info(f"✅ Processed token: {token_name} ({token_address})")
-                                continue
-                        
+                        # Only check for extreme edge cases (0 market cap, no trading pairs)
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
                             logger.info(f"✅ Processed token: {token_name} ({token_address})")
                             continue
                         
-                        logger.info(f"✅ Market validation PASSED for {token_name}")
+                        # Log market data for debugging (discovery system already validated range)
                         if market_data:
-                            logger.info(f"📊 Real market cap: ${market_data['market_cap']:,.2f}")
-                            logger.info(f"💧 Real liquidity: ${market_data['liquidity_usd']:,.2f}")
+                            logger.info(f"📊 Market cap: ${market_data['market_cap']:,.2f}")
+                            logger.info(f"💧 Liquidity: ${market_data['liquidity_usd']:,.2f}")
                         
                         # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
