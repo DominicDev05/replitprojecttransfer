@@ -83,7 +83,7 @@ class SolanaTrackerFilteredDiscovery:
                 "minVolume_1h": 5000,  # Lowered from 15K to find more candidates
                 "minCreatedAt": timestamp_48h_ago,  # Oldest allowed (48h ago)
                 "maxCreatedAt": timestamp_60min_ago,  # Newest allowed (60min ago)
-                "limit": 30,  # Increased batch size for better discovery
+                "limit": 100,  # Large batch size to maximize discovery
                 "sort": "volume24h",  # Sort by 24h volume descending
                 "order": "desc"
             }
@@ -276,10 +276,8 @@ class SolanaTrackerFilteredDiscovery:
                 filter_stats["processed"] += 1
                 logger.info(f"✅ Added token to batch: {token_name} - 1h Volume: ${volume_1h:.2f}")
                 
-                # Early termination when we have enough valid tokens
-                if len(normalized_tokens) >= 5:
-                    logger.info(f"🎯 Found {len(normalized_tokens)} valid tokens, early termination")
-                    break
+                # Continue processing all tokens to maximize discovery
+                # Removed early termination to process full batch
                     
             except Exception as e:
                 logger.warning(f"Error normalizing token data: {e}")
