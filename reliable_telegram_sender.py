@@ -154,7 +154,7 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Get additional token data for advanced analysis
         security_data = token_data.get('security', {})
         social_data = token_data.get('social', {})
-        liquidity_data = token_data.get('liquidity', {})
+        liquidity_data = token_data.get('liquidity_lock', {})
         
         # Extract specific metrics with type conversions
         risk_score = float(security_data.get('risk_score', risk_level * 2))
