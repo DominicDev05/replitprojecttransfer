@@ -40,5 +40,236 @@
     "last_price": 0.0001294,
     "last_market_cap": 69351.0,
     "peak_roi": 1.0103878318132813
+  },
+  {
+    "token": "IP47",
+    "name": "Impeach President 47th",
+    "address": "8bSYhFxHjBMiNC2NFG74QTW8X2MtBzKKGPxbWa6spump",
+    "entry_price": 0,
+    "entry_market_cap": 3413.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373306.894947,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373306.894952,
+    "last_price": 0,
+    "last_market_cap": 3413.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "MILO",
+    "name": "Milo",
+    "address": "D5WtFkoBt1ryTy3e78dQQHfLgwggT3ncxNFQU2Hpw4K5",
+    "entry_price": 0,
+    "entry_market_cap": 33786.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373340.658184,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373340.658188,
+    "last_price": 0,
+    "last_market_cap": 33786.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "CAMPAIGN",
+    "name": "My Campaign",
+    "address": "4Z5mEj5ozMGc2FjsZN2X3ajJmi1zQuQrngqMBLiVpump",
+    "entry_price": 0,
+    "entry_market_cap": 3917.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749373350.264947,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373350.264952,
+    "last_price": 0,
+    "last_market_cap": 3917.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "POTUS",
+    "name": "PENIS OF THE UNITED STATES",
+    "address": "EJCaDfEAg3ZzV55CtjtzkQMMjc58ALDTRv6URVdTpump",
+    "entry_price": 0,
+    "entry_market_cap": 25513.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373358.307358,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373358.307362,
+    "last_price": 0,
+    "last_market_cap": 25513.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "Tenga",
+    "name": "Tenga fan token",
+    "address": "AEyQQgMu4kc6dwEjibKSyMBGEWujSDk44npJL8KGpump",
+    "entry_price": 0,
+    "entry_market_cap": 68351.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749373377.279866,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373377.27987,
+    "last_price": 0,
+    "last_market_cap": 68351.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "FOMO",
+    "name": "FOMO",
+    "address": "vcQU1MgoPs8BBURw78H49B6i8FxPg9Sr7TdDVoHpump",
+    "entry_price": 0,
+    "entry_market_cap": 5262.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373390.304854,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373390.304858,
+    "last_price": 0,
+    "last_market_cap": 5262.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "RUG",
+    "name": "Retards United Globally ",
+    "address": "SGNtdJLxqpzkJcZKsUegvDKKNUGLPUyrDatni91pump",
+    "entry_price": 0,
+    "entry_market_cap": 6052.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373400.966883,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373400.966887,
+    "last_price": 0,
+    "last_market_cap": 6052.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "BUCKY",
+    "name": "BUCKY",
+    "address": "3yieseijusQpLscDLJS2u4Vt554CA8yMqVZRb9cFpump",
+    "entry_price": 0,
+    "entry_market_cap": 3210.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373409.598825,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373409.598829,
+    "last_price": 0,
+    "last_market_cap": 3210.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "TURNIFY",
+    "name": "@grok turn her around ",
+    "address": "GCqwDE7JQYWoJ28jmmkYZ46jYCxAbiJ3WGX2zEjepump",
+    "entry_price": 0,
+    "entry_market_cap": 10883.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373419.484369,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373419.484373,
+    "last_price": 0,
+    "last_market_cap": 10883.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "cheddar",
+    "name": "cheddar",
+    "address": "AK6m63QWh7jd2sAebxcJ3M1D49twUpCGgkXY5oECpump",
+    "entry_price": 0,
+    "entry_market_cap": 3239.0,
+    "target_min_x": 2.3,
+    "target_max_x": 3.5,
+    "timestamp": 1749373440.012957,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373440.01296,
+    "last_price": 0,
+    "last_market_cap": 3239.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "QUANTSTRM",
+    "name": "Quant Stream",
+    "address": "D2tVh254ncJ7yd3LavyxF67zcbbvqHhKgatmhqmwpump",
+    "entry_price": 0,
+    "entry_market_cap": 36148.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749373449.47684,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749373449.476844,
+    "last_price": 0,
+    "last_market_cap": 36148.0,
+    "peak_roi": 1.0
   }
 ]

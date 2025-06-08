@@ -39,7 +39,7 @@ CONFIG = {
     "max_market_cap": 11000000,  # Maximum market cap ($)
     "min_social_score": 50,      # Minimum social score
     "max_risk_level": 2,         # Maximum risk level (1-5)
-    "min_volume_5min": 10000,    # Minimum 5-minute volume ($)
+    "min_volume_5min": 1000,     # Minimum 5-minute volume ($)
     "debug_mode": False,         # Print extra debugging info
 }
 
