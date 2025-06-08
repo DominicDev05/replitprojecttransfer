@@ -167,11 +167,11 @@ def load_discovered_tokens_from_file():
 # Load tokens initially
 load_discovered_tokens_from_file()
 
-# Discovery Configuration
+# Discovery Configuration - Updated to match your specifications
 config = {
-    "min_market_cap": 50000,  # Minimum market cap: $50K
-    "max_market_cap": 10000000,  # Maximum market cap: $10M
-    "min_5min_volume": 2000,  # Minimum 5-minute volume: $2000
+    "min_market_cap": 30000,  # Minimum market cap: $30K
+    "max_market_cap": 200000,  # Maximum market cap: $200K
+    "min_5min_volume": 1000,  # Minimum 5-minute volume: $1000
     "max_token_age_hours": 72,  # Maximum token age: 72 hours
     "max_risk_score": 75,  # Maximum risk score (0-100, lower is better)
     "discovery_interval": 30,  # Token discovery interval (seconds)

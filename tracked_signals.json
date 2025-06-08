@@ -15,7 +15,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375992.868353,
+    "last_check": 1749376195.824656,
     "last_price": 3.093e-06,
     "last_market_cap": 3094.0,
     "peak_roi": 1.0
@@ -36,7 +36,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375993.082043,
+    "last_check": 1749376196.033433,
     "last_price": 0.0006992,
     "last_market_cap": 369837.0,
     "peak_roi": 5.388225181386404
@@ -57,7 +57,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.312352,
+    "last_check": 1749376196.167793,
     "last_price": 3.413e-06,
     "last_market_cap": 3413.0,
     "peak_roi": 1.0
@@ -78,9 +78,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.411381,
-    "last_price": 3.417e-05,
-    "last_market_cap": 34175.0,
+    "last_check": 1749376196.273004,
+    "last_price": 3.418e-05,
+    "last_market_cap": 34183.0,
     "peak_roi": 1.0724856449416917
   },
   {
@@ -99,7 +99,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.556129,
+    "last_check": 1749376196.432498,
     "last_price": 3.875e-06,
     "last_market_cap": 3872.0,
     "peak_roi": 1.0
@@ -114,16 +114,16 @@
     "target_max_x": 2.8,
     "timestamp": 1749373358.307358,
     "alerts_sent": {
-      "min_target_reached": false,
+      "min_target_reached": true,
       "max_target_reached": false,
       "take_profit_pump": false,
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.699273,
-    "last_price": 3.05e-05,
-    "last_market_cap": 30502.0,
-    "peak_roi": 1.3218359267824247
+    "last_check": 1749376196.524492,
+    "last_price": 3.873e-05,
+    "last_market_cap": 38731.0,
+    "peak_roi": 1.5180888174656058
   },
   {
     "token": "Tenga",
@@ -141,9 +141,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.787292,
-    "last_price": 6.139e-05,
-    "last_market_cap": 61396.0,
+    "last_check": 1749376197.094635,
+    "last_price": 6.823e-05,
+    "last_market_cap": 68234.0,
     "peak_roi": 1.1942912320229404
   },
   {
@@ -162,7 +162,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.883864,
+    "last_check": 1749376197.137006,
     "last_price": 5.223e-06,
     "last_market_cap": 5223.0,
     "peak_roi": 1.0
@@ -183,7 +183,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375994.98503,
+    "last_check": 1749376197.229312,
     "last_price": 5.5e-06,
     "last_market_cap": 5500.0,
     "peak_roi": 1.0
@@ -204,7 +204,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375995.111556,
+    "last_check": 1749376197.37465,
     "last_price": 3.211e-06,
     "last_market_cap": 3210.0,
     "peak_roi": 1.0
@@ -225,9 +225,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375995.305323,
-    "last_price": 1.429e-05,
-    "last_market_cap": 14295.0,
+    "last_check": 1749376197.528372,
+    "last_price": 9.992e-06,
+    "last_market_cap": 9993.0,
     "peak_roi": 1.3135164936138932
   },
   {
@@ -246,7 +246,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375995.543814,
+    "last_check": 1749376197.71262,
     "last_price": 3.205e-06,
     "last_market_cap": 3206.0,
     "peak_roi": 1.054646495832047
@@ -267,7 +267,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375995.689229,
+    "last_check": 1749376197.856809,
     "last_price": 3.59e-05,
     "last_market_cap": 35906.0,
     "peak_roi": 1.062078123270997
@@ -288,7 +288,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375995.865283,
+    "last_check": 1749376198.032006,
     "last_price": 3.35e-06,
     "last_market_cap": 3351.0,
     "peak_roi": 1.0
@@ -309,9 +309,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.021275,
-    "last_price": 0.0001818,
-    "last_market_cap": 181841.0,
+    "last_check": 1749376198.145482,
+    "last_price": 0.0002003,
+    "last_market_cap": 200324.0,
     "peak_roi": 1.1241209697291354
   },
   {
@@ -330,7 +330,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.177869,
+    "last_check": 1749376198.291859,
     "last_price": 3.931e-06,
     "last_market_cap": 3930.0,
     "peak_roi": 1.0
@@ -351,7 +351,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.333447,
+    "last_check": 1749376198.413119,
     "last_price": 3.651e-06,
     "last_market_cap": 3651.0,
     "peak_roi": 1.0
@@ -372,7 +372,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.374523,
+    "last_check": 1749376198.551111,
     "last_price": 3.753e-06,
     "last_market_cap": 3752.0,
     "peak_roi": 1.0
@@ -393,7 +393,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.551947,
+    "last_check": 1749376198.725526,
     "last_price": 3.108e-06,
     "last_market_cap": 3108.0,
     "peak_roi": 1.0
@@ -414,7 +414,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.674373,
+    "last_check": 1749376198.846351,
     "last_price": 3.234e-06,
     "last_market_cap": 3235.0,
     "peak_roi": 1.0
@@ -435,7 +435,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.831448,
+    "last_check": 1749376199.062351,
     "last_price": 4.734e-06,
     "last_market_cap": 4732.0,
     "peak_roi": 1.0
@@ -456,9 +456,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375996.989623,
-    "last_price": 3.08e-05,
-    "last_market_cap": 30803.0,
+    "last_check": 1749376199.20345,
+    "last_price": 3.108e-05,
+    "last_market_cap": 31086.0,
     "peak_roi": 1.0816666100716492
   },
   {
@@ -477,7 +477,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.125206,
+    "last_check": 1749376199.357657,
     "last_price": 3.536e-06,
     "last_market_cap": 3533.0,
     "peak_roi": 1.0
@@ -498,7 +498,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.246952,
+    "last_check": 1749376199.487599,
     "last_price": 3.674e-06,
     "last_market_cap": 3674.0,
     "peak_roi": 1.0
@@ -519,9 +519,9 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.360183,
-    "last_price": 2.627e-05,
-    "last_market_cap": 26268.0,
+    "last_check": 1749376199.600174,
+    "last_price": 2.563e-05,
+    "last_market_cap": 25630.0,
     "peak_roi": 1.0
   },
   {
@@ -540,7 +540,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.458379,
+    "last_check": 1749376199.730442,
     "last_price": 3.443e-06,
     "last_market_cap": 3442.0,
     "peak_roi": 1.0
@@ -561,10 +561,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.566792,
-    "last_price": 5.61e-06,
-    "last_market_cap": 5609.0,
-    "peak_roi": 1.0
+    "last_check": 1749376199.866069,
+    "last_price": 6.213e-06,
+    "last_market_cap": 6212.0,
+    "peak_roi": 1.1075057942592264
   },
   {
     "token": "BTO",
@@ -582,10 +582,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.66644,
-    "last_price": 2.519e-05,
-    "last_market_cap": 25194.0,
-    "peak_roi": 1.0323717423373218
+    "last_check": 1749376200.001076,
+    "last_price": 2.657e-05,
+    "last_market_cap": 26576.0,
+    "peak_roi": 1.0890018029831174
   },
   {
     "token": "USEDTESLA",
@@ -603,10 +603,10 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.785319,
-    "last_price": 1.837e-05,
-    "last_market_cap": 18373.0,
-    "peak_roi": 1.000163309744148
+    "last_check": 1749376200.142239,
+    "last_price": 1.848e-05,
+    "last_market_cap": 18486.0,
+    "peak_roi": 1.006314643440392
   },
   {
     "token": "0.23%",
@@ -624,7 +624,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375997.910646,
+    "last_check": 1749376200.291337,
     "last_price": 3.406e-06,
     "last_market_cap": 3405.0,
     "peak_roi": 1.0
@@ -645,7 +645,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375998.04142,
+    "last_check": 1749376200.404467,
     "last_price": 4.931e-06,
     "last_market_cap": 4931.0,
     "peak_roi": 1.0
@@ -666,7 +666,7 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375998.133312,
+    "last_check": 1749376200.496255,
     "last_price": 3.167e-06,
     "last_market_cap": 3164.0,
     "peak_roi": 1.0
@@ -687,9 +687,156 @@
       "social_spike": false,
       "reversal_warning": false
     },
-    "last_check": 1749375998.256331,
+    "last_check": 1749376200.646668,
     "last_price": 3.34e-06,
     "last_market_cap": 3340.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "XCHAT",
+    "name": "XChat",
+    "address": "27e6NCoKUrtqecTW895NF1qGGSVuVfhazpFj1F5QbEHP",
+    "entry_price": 0,
+    "entry_market_cap": 99724.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376011.018524,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376200.79431,
+    "last_price": 9.548e-05,
+    "last_market_cap": 95482.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "PORNHUB",
+    "name": "PORNHUB OFFICIAL",
+    "address": "2nNMLj546CXVQS5Vn6NyuhcRbWcAZbDcSLWc33siedte",
+    "entry_price": 0,
+    "entry_market_cap": 93763.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376019.12518,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376200.98339,
+    "last_price": 9.329e-05,
+    "last_market_cap": 93297.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "test",
+    "name": "test",
+    "address": "6BDb39k2c38XhohUTghoTSSxaGZ65eNGf4kBcZL3Cssi",
+    "entry_price": 0,
+    "entry_market_cap": 4903.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376028.591187,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376201.153722,
+    "last_price": 4.902e-06,
+    "last_market_cap": 4903.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "GEN",
+    "name": "GEN",
+    "address": "kP3y5YZ8ePFhcwEqGPkdQzn3M9uSjTdosCDDpYPbonk",
+    "entry_price": 0,
+    "entry_market_cap": 2831.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376044.138317,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376201.284784,
+    "last_price": 2.831e-06,
+    "last_market_cap": 2831.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "BITWERK",
+    "name": "BiTwerK Coin",
+    "address": "CVibADnthtGkYwW5ReuU6jqxBFJbnzuzfqHv2YGFTWrk",
+    "entry_price": 0,
+    "entry_market_cap": 115465.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376206.613554,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376206.613558,
+    "last_price": 0,
+    "last_market_cap": 115465.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "AC",
+    "name": "Absolute cinema",
+    "address": "3VadGog4jyAc8pV3go5hm5UvXhHaBxs7B3xqUGzCbonk",
+    "entry_price": 0,
+    "entry_market_cap": 3394.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376215.812102,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376215.812106,
+    "last_price": 0,
+    "last_market_cap": 3394.0,
+    "peak_roi": 1.0
+  },
+  {
+    "token": "MAGAvsMUSK",
+    "name": "MAGA vs MUSK",
+    "address": "4RS8HY2yW1xegQo6V7puP1N9T12FNdTDdmxfiQ1zbonk",
+    "entry_price": 0,
+    "entry_market_cap": 3425.0,
+    "target_min_x": 1.5,
+    "target_max_x": 2.8,
+    "timestamp": 1749376224.213604,
+    "alerts_sent": {
+      "min_target_reached": false,
+      "max_target_reached": false,
+      "take_profit_pump": false,
+      "social_spike": false,
+      "reversal_warning": false
+    },
+    "last_check": 1749376224.213608,
+    "last_price": 0,
+    "last_market_cap": 3425.0,
     "peak_roi": 1.0
   }
 ]
