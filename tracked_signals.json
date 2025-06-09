@@ -1594,5 +1594,33 @@
     "last_price": 0.004194,
     "last_market_cap": 88086.0,
     "peak_roi": 1.6228375614878683
+  },
+  {
+    "id": 77,
+    "token_name": "AgentChain Token",
+    "token_symbol": "AGCH",
+    "token_address": "GNgiq5hJkxtzCs4NG2L3ebhHFv36UbFvxL3ikrNxWtuR",
+    "signal_timestamp": "2025-06-09T21:45:09.940625",
+    "signal_type": "SNIPER",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 70167.844064689,
+    "volume_5min_at_signal": 2129.0,
+    "liquidity_at_signal": 28320.04005653939,
+    "price_at_signal": null,
+    "tweet_count": 20,
+    "unique_users": 17,
+    "avg_engagement": 420.85,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

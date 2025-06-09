@@ -1,56 +1,158 @@
 import os
-import logging
-from flask import Flask, render_template, jsonify
-from simple_signal_tracker import signal_tracker
+import threading
 import asyncio
+import json
+from http.server import HTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs
+from simple_signal_tracker import signal_tracker
 
-# Setup logging
-logging.basicConfig(level=logging.DEBUG)
-logger = logging.getLogger(__name__)
-
-# Create Flask app
-app = Flask(__name__)
-app.secret_key = os.environ.get("SESSION_SECRET", "dev-key-change-in-production")
-
-@app.route('/')
-def dashboard():
-    """Main dashboard showing signal performance"""
-    try:
-        # Get performance summary
-        summary = signal_tracker.generate_performance_summary(days=7)
-        top_performers = signal_tracker.get_top_performers(timeframe='24h', limit=5)
+class StatusHandler(BaseHTTPRequestHandler):
+    """Simple HTTP handler for bot status"""
+    
+    def do_GET(self):
+        """Handle GET requests"""
+        parsed_path = urlparse(self.path)
         
-        return render_template('dashboard.html', 
-                             summary=summary, 
-                             top_performers=top_performers)
-    except Exception as e:
-        logger.error(f"Dashboard error: {e}")
-        return f"Dashboard Error: {e}", 500
+        if parsed_path.path == '/':
+            self.serve_status_page()
+        elif parsed_path.path == '/api/status':
+            self.serve_api_status()
+        else:
+            self.send_error(404)
+    
+    def serve_status_page(self):
+        """Serve status HTML page"""
+        try:
+            summary = signal_tracker.generate_performance_summary(days=7)
+            
+            # Simple status page HTML
+            html = f"""
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Solana Bot Status</title>
+                <style>
+                    body {{ font-family: Arial; margin: 40px; background: #0f1419; color: white; }}
+                    .card {{ background: #1a1f2e; padding: 20px; border-radius: 8px; margin: 20px 0; }}
+                    .metric {{ display: inline-block; margin: 10px 20px 10px 0; }}
+                    .value {{ font-size: 24px; color: #00d4ff; font-weight: bold; }}
+                    .label {{ font-size: 14px; color: #a0aec0; }}
+                    .status {{ color: #48bb78; }}
+                </style>
+            </head>
+            <body>
+                <h1>Solana Token Discovery Bot</h1>
+                <div class="card">
+                    <h2>System Status</h2>
+                    <p class="status">✅ Bot Running - Telegram Delivery Active</p>
+                    <p>Channel: @coincatcheraibot</p>
+                    <p>Discovery Interval: 5 minutes</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Signal Performance (7 days)</h2>
+                    <div class="metric">
+                        <div class="value">{summary.get('total_signals', 0)}</div>
+                        <div class="label">Total Signals</div>
+                    </div>
+                    <div class="metric">
+                        <div class="value">{summary.get('sniper_signals', 0)}</div>
+                        <div class="label">Sniper Signals</div>
+                    </div>
+                    <div class="metric">
+                        <div class="value">{summary.get('avg_conviction_score', 0):.1f}</div>
+                        <div class="label">Avg Conviction</div>
+                    </div>
+                    {"<div class='metric'><div class='value' style='color: " + ("#48bb78" if summary.get('avg_roi_24h', 0) > 0 else "#f56565") + "'>" + f"{summary.get('avg_roi_24h', 0):.1f}%" + "</div><div class='label'>Avg ROI (24h)</div></div>" if summary.get('avg_roi_24h') else ""}
+                </div>
+                
+                <div class="card">
+                    <h2>Filter Criteria</h2>
+                    <ul>
+                        <li>Market Cap: $30K - $200K</li>
+                        <li>5-min Volume: $2K+</li>
+                        <li>Token Age: 45min - 72 hours</li>
+                        <li>Conviction Score: 6+ (Early Entry), 10+ (Sniper)</li>
+                    </ul>
+                </div>
+            </body>
+            </html>
+            """
+            
+            self.send_response(200)
+            self.send_header('Content-type', 'text/html')
+            self.end_headers()
+            self.wfile.write(html.encode())
+            
+        except Exception as e:
+            self.send_error(500, f"Status Error: {e}")
+    
+    def serve_api_status(self):
+        """Serve API status JSON"""
+        try:
+            summary = signal_tracker.generate_performance_summary(days=7)
+            response = {
+                "status": "running",
+                "telegram_channel": "@coincatcheraibot",
+                "performance": summary
+            }
+            
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps(response).encode())
+            
+        except Exception as e:
+            self.send_error(500, f"API Error: {e}")
+    
+    def log_message(self, format, *args):
+        """Suppress request logging"""
+        pass
 
-@app.route('/api/signals')
-def api_signals():
-    """API endpoint for signal data"""
+def start_bot_thread():
+    """Start the token discovery bot in a separate thread"""
     try:
-        summary = signal_tracker.generate_performance_summary(days=7)
-        return jsonify(summary)
+        import start_bot
+        asyncio.run(start_bot.main())
     except Exception as e:
-        logger.error(f"API error: {e}")
-        return jsonify({"error": str(e)}), 500
+        print(f"Bot error: {e}")
 
-@app.route('/api/update-signals')
-def api_update_signals():
-    """API endpoint to trigger signal updates"""
+def start_status_server():
+    """Start the status web server"""
     try:
-        # Run async update in sync context
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        updated_count = loop.run_until_complete(signal_tracker.update_all_active_signals())
-        loop.close()
-        
-        return jsonify({"updated_signals": updated_count})
+        server = HTTPServer(('0.0.0.0', 5000), StatusHandler)
+        print("Status server running on http://0.0.0.0:5000")
+        server.serve_forever()
     except Exception as e:
-        logger.error(f"Update error: {e}")
-        return jsonify({"error": str(e)}), 500
+        print(f"Status server error: {e}")
+
+# Start bot in separate thread
+bot_thread = threading.Thread(target=start_bot_thread, daemon=True)
+bot_thread.start()
+
+# Create a simple app object for gunicorn compatibility
+class SimpleApp:
+    def __call__(self, environ, start_response):
+        # Simple WSGI application for gunicorn
+        try:
+            summary = signal_tracker.generate_performance_summary(days=7)
+            response_body = json.dumps({
+                "status": "running",
+                "telegram_channel": "@coincatcheraibot", 
+                "performance": summary
+            })
+            
+            status = '200 OK'
+            headers = [('Content-type', 'application/json')]
+            start_response(status, headers)
+            return [response_body.encode()]
+        except Exception as e:
+            status = '500 Internal Server Error'
+            headers = [('Content-type', 'text/plain')]
+            start_response(status, headers)
+            return [f"Error: {e}".encode()]
+
+app = SimpleApp()
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    start_status_server()
