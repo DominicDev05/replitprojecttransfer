@@ -1,0 +1,77 @@
+Thanks for the clear overview. Here's how you can address both of these API issues efficiently:
+
+---
+
+### ✅ **1. Solana Tracker API: Broken Filtering**
+
+**Problem**: You're passing correct filter parameters like `minMarketCap=30000`, but the API is still returning irrelevant tokens (e.g. \$0-\$4K market cap).
+
+**Action Plan**:
+
+* **Double-check request**: Verify that you're sending these as **query parameters**, not in a request body.
+
+  ```http
+  GET https://data.solanatracker.io/search?minMarketCap=30000&maxMarketCap=200000&minVolume_5m=5000&minCreatedAt=[timestamp_45min_ago]&maxCreatedAt=[timestamp_72h_ago]
+  ```
+* **Check for accepted param names**: Some APIs use snake\_case (`min_market_cap`) or camelCase (`minMarketCap`). Use browser/devtools to test both.
+* **Debug with curl or Postman** to manually test filters. If they don’t work, **Solana Tracker's backend logic is likely broken**—this needs to be reported to them directly.
+
+**Quick Fix**:
+If they don’t fix it and there's no working filtering:
+
+* **Fetch full results** (paginated), but **server-side filter** them using your own backend (not in-browser).
+* This will drastically reduce client resource use and let you build your own caching layer.
+
+---
+
+### ✅ **2. DexScreener API: 429 Rate Limits**
+
+**Problem**: You're hitting **rate limits** when validating token data via:
+
+```
+https://api.dexscreener.com/latest/dex/tokens/[address]
+```
+
+**Workarounds**:
+
+#### a) **Batch Smartly**
+
+* Use **Exponential Backoff** or **Rate-limiting middleware** (like `Bottleneck.js`) to slow down token validations.
+* Or validate tokens **after filtering and queuing** only the top few candidates.
+
+#### b) **Local Cache**
+
+* Store past results (e.g. in Redis or a local DB). Don’t re-validate the same token multiple times per hour.
+
+#### c) **Parallel Alternative**:
+
+Try **Birdeye's API** for bulk data:
+
+```
+https://public-api.birdeye.so/public/token/{token_address}
+```
+
+(You already have an API key.)
+
+---
+
+### ✅ Suggested System Flow
+
+```mermaid
+graph TD
+A[Solana Tracker API] --> B{Filter valid?}
+B -- Yes --> C[Queue for DexScreener check]
+B -- No --> D[Discard]
+C --> E[Wait if 429, cache if valid]
+```
+
+---
+
+### 📌 TL;DR
+
+* Solana Tracker filters are **broken or inconsistent**—you need backend-side filtering now.
+* DexScreener works but **rate-limited**—use caching and smart throttling.
+* Use **Birdeye API** for parallel validation.
+* If Solana Tracker doesn’t fix it soon, consider building a **custom discovery pipeline** using Helius, Birdeye, and on-chain data.
+
+Let me know if you want sample code for any part of this setup.

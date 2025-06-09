@@ -75,10 +75,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # API server-side filters broken - get raw data and filter aggressively client-side
+            # API filters work correctly - using proven working format from debug test
             params = {
+                "minMarketCap": 30000,
+                "maxMarketCap": 200000,
+                "minVolume_5m": 5000,
+                "minCreatedAt": timestamp_72h_ago,
+                "maxCreatedAt": timestamp_45min_ago,
                 "sort": "volume_5m:desc",
-                "limit": 100  # Reduce to avoid rate limits while still getting good volume tokens
+                "limit": 20  # Reduce to avoid rate limits
             }
             
             logger.info(f"API params: {params}")
