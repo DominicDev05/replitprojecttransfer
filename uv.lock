@@ -834,7 +834,7 @@ wheels = [
 
 [[package]]
 name = "flask"
-version = "3.0.0"
+version = "2.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "blinker" },
@@ -843,9 +843,9 @@ dependencies = [
     { name = "jinja2" },
     { name = "werkzeug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d8/09/c1a7354d3925a3c6c8cfdebf4245bae67d633ffda1ba415add06ffc839c5/flask-3.0.0.tar.gz", hash = "sha256:cfadcdb638b609361d29ec22360d6070a77d7463dcb3ab08d2c2f2f168845f58", size = 674171 }
+sdist = { url = "https://files.pythonhosted.org/packages/46/b7/4ace17e37abd9c21715dea5ee11774a25e404c486a7893fa18e764326ead/flask-2.3.3.tar.gz", hash = "sha256:09c347a92aa7ff4a8e7f3206795f30d826654baf38b873d0744cd571ca609efc", size = 672756 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/36/42/015c23096649b908c809c69388a805a571a3bea44362fe87e33fc3afa01f/flask-3.0.0-py3-none-any.whl", hash = "sha256:21128f47e4e3b9d597a3e8521a329bf56909b690fcc3fa3e477725aa81367638", size = 99724 },
+    { url = "https://files.pythonhosted.org/packages/fd/56/26f0be8adc2b4257df20c1c4260ddd0aa396cf8e75d90ab2f7ff99bc34f9/flask-2.3.3-py3-none-any.whl", hash = "sha256:f69fcd559dc907ed196ab9df0e48471709175e696d6e698dd4dbe940f96ce66b", size = 96112 },
 ]
 
 [[package]]
@@ -2261,6 +2261,7 @@ dependencies = [
     { name = "aiohttp" },
     { name = "anthropic" },
     { name = "asyncio" },
+    { name = "blinker" },
     { name = "brotli" },
     { name = "email-validator" },
     { name = "flask" },
@@ -2303,9 +2304,10 @@ requires-dist = [
     { name = "aiohttp", specifier = ">=3.11.16" },
     { name = "anthropic", specifier = ">=0.49.0" },
     { name = "asyncio", specifier = ">=3.4.3" },
+    { name = "blinker", specifier = ">=1.9.0" },
     { name = "brotli", specifier = ">=1.1.0" },
     { name = "email-validator", specifier = ">=2.2.0" },
-    { name = "flask", specifier = "==3.0.0" },
+    { name = "flask", specifier = "==2.3.3" },
     { name = "flask-sqlalchemy", specifier = ">=3.1.1" },
     { name = "gunicorn", specifier = ">=23.0.0" },
     { name = "jinja2", specifier = "==3.1.2" },

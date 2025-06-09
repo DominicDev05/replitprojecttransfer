@@ -1,7 +1,0 @@
-{
-  "all_caps": "^[A-Z0-9]+$",
-  "repetitive_chars": "(.)\\1{2,}",
-  "numbered": ".*\\d+$",
-  "special_chars": "[^\\w\\s]",
-  "short_symbols": "^[A-Za-z0-9]{1,3}$"
-}

@@ -1,9 +1,0 @@
-{
-  "status": "healthy",
-  "last_updated": 1747571875.534377,
-  "working_endpoints": [
-    "https://api.dexscreener.com"
-  ],
-  "degraded_endpoints": [],
-  "failed_endpoints": []
-}
