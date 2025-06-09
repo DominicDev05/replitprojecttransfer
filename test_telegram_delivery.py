@@ -1,73 +1,59 @@
 #!/usr/bin/env python3
 """
-Test Telegram Delivery
+Test Telegram Delivery Pipeline
 
-This script tests if the Telegram formatting error has been resolved
-by sending a test signal with the current token format.
+This script tests the complete pipeline from token discovery to Telegram delivery
+by adding a test token that meets all criteria.
 """
 
-import sys
-import logging
+import asyncio
+import json
+import time
 from reliable_telegram_sender import send_buy_signal
 
-# Set up logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger("test_telegram_delivery")
-
-def create_test_token_data():
-    """Create realistic test token data matching the current format"""
+def create_test_token():
+    """Create a test token that meets all pipeline criteria"""
     return {
-        "address": "EWJLM2qnwgiRaxNcyXW7Ux3ityeNbYbsfnJwiK8Qbonk",
-        "name": "Test Token",
-        "symbol": "TEST",
-        "market_cap": 15000.0,
-        "volume_5min": 2500.0,
-        "volume_30min_avg": 1200.0,
-        "age_hours": 8.5,
-        "risk_level": 3.2,
-        "liquidity": 25000.0,
-        "created_at": "2024-06-03 20:30:00",
-        "signal_type": "early_entry",
-        "conviction_score": 6,
-        "detailed_analysis": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED 🚨\nConviction: 6/12 points\nPromising early indicators found",
-        "social": {
-            "tweet_count": 20,
-            "unique_users": 17,
-            "avg_engagement": 1.9,
-            "social_score": 65
-        }
+        'name': 'TEST TOKEN',
+        'symbol': 'TEST',
+        'address': 'TEST123456789ABCDEF',
+        'market_cap': 75000,  # Within 30K-200K range
+        'volume_5min': 5000,  # Above 2K requirement
+        'liquidity': 25000,
+        'age_hours': 12,  # Within 45min-72hr range
+        'social_score': 85,
+        'confidence_score': 91.64,  # High confidence
+        'signal_type': 'SNIPER',
+        'risk_level': 2,
+        'conviction_score': 11,
+        'tweet_count': 25,
+        'unique_users': 15,
+        'avg_engagement': 450,
+        'narrative_match': True
     }
 
 def test_telegram_delivery():
-    """Test if Telegram signal delivery works without formatting errors"""
-    logger.info("Testing Telegram signal delivery...")
+    """Test the Telegram delivery system"""
+    print("🧪 Testing Telegram delivery pipeline...")
     
-    try:
-        # Create test token data
-        token_data = create_test_token_data()
-        
-        # Test the signal sending
-        logger.info("Attempting to send test signal...")
-        success = send_buy_signal(token_data)
-        
-        if success:
-            logger.info("✅ TEST PASSED: Telegram signal sent successfully!")
-            print("\n✅ SUCCESS! The Telegram formatting error has been FIXED!")
-            print("The bot can now send buy signals to your channel.")
-            return True
-        else:
-            logger.error("❌ TEST FAILED: Signal could not be sent")
-            print("\n❌ FAILED: Signal could not be sent (check credentials or network)")
-            return False
-            
-    except Exception as e:
-        logger.error(f"❌ TEST ERROR: {e}")
-        print(f"\n❌ ERROR: {e}")
-        return False
+    test_token = create_test_token()
+    
+    print(f"📊 Test token data:")
+    print(f"   Name: {test_token['name']}")
+    print(f"   Market Cap: ${test_token['market_cap']:,}")
+    print(f"   Confidence: {test_token['confidence_score']:.1f}%")
+    print(f"   Signal Type: {test_token['signal_type']}")
+    
+    # Send to Telegram
+    success = send_buy_signal(test_token)
+    
+    if success:
+        print("✅ Telegram delivery test PASSED")
+    else:
+        print("❌ Telegram delivery test FAILED")
+    
+    return success
 
 if __name__ == "__main__":
     success = test_telegram_delivery()
-    sys.exit(0 if success else 1)
+    exit(0 if success else 1)

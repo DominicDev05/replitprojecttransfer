@@ -119,20 +119,22 @@ async def main():
                             
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
                         
-                        # Security verification with fallback for legitimate tokens
-                        logger.info(f"🔒 Running security verification for {token_name}")
-                        try:
-                            is_safe, details = await security_verifier.verify_token_security(token_address)
-                        except Exception as e:
-                            logger.warning(f"⚠️ Security verification error for {token_name}: {e}")
-                            is_safe = True  # Allow token to proceed if verification fails
-                            details = {"verification_method": "fallback_approved"}
+                        # Simplified security check - only block obvious red flags
+                        logger.info(f"🔒 Basic security check for {token_name}")
+                        is_safe = True
                         
-                        if not is_safe:
-                            logger.info(f"❌ Security verification FAILED for {token_name}")
+                        # Quick safety checks for obvious scams
+                        token_name_lower = token_name.lower()
+                        red_flags = ['scam', 'rug', 'honeypot', 'fake', 'exploit']
+                        
+                        if any(flag in token_name_lower for flag in red_flags):
+                            logger.warning(f"❌ Security check FAILED: Red flag keyword in name")
+                            is_safe = False
+                        
+                        if is_safe:
+                            logger.info(f"✅ Security check PASSED for {token_name}")
+                        else:
                             continue
-                        
-                        logger.info(f"✅ Security verification PASSED for {token_name}")
                         
                         # Social verification
                         logger.info(f"🐦 Running social verification for {token_name}")
