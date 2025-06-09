@@ -75,10 +75,10 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # API FILTERS ARE BROKEN - Use minimal params and filter client-side
+            # API server-side filters broken - get raw data and filter aggressively client-side
             params = {
-                "sort": "volume_5m:desc",  # Sort by 5-minute volume
-                "limit": 500  # Get more tokens since we need to filter client-side
+                "sort": "volume_5m:desc",
+                "limit": 100  # Reduce to avoid rate limits while still getting good volume tokens
             }
             
             logger.info(f"API params: {params}")
@@ -125,18 +125,20 @@ class SolanaTrackerFilteredDiscovery:
                 # Print every token's key metrics immediately after API response
                 logger.info(f"Token: {token_name} | MarketCap: ${market_cap:,.0f} | Liquidity: ${liquidity:,.0f} | Volume5m: ${volume_5m:,.0f} | CreatedAt: {created_at}")
                 
-                # STRICT CLIENT-SIDE VALIDATION - API filters not working properly
+                # AGGRESSIVE CLIENT-SIDE FILTERING - API broken, must validate everything
                 failed_filters = []
                 
-                # Volume filter - CRITICAL for signal quality
-                if volume_5m < 5000:
-                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 5K minimum")
+                # Critical Volume Filter - Must have real trading activity
+                if not volume_5m or volume_5m < 5000:
+                    failed_filters.append(f"Volume5m {volume_5m:,.0f} below 5K")
                 
-                # Market cap filter
-                if market_cap < 30000 or market_cap > 200000:
-                    failed_filters.append(f"MarketCap ${market_cap:,.0f} outside 30K-200K")
+                # Market Cap Filter - Only mid-cap tokens 
+                if not market_cap or market_cap < 30000 or market_cap > 200000:
+                    failed_filters.append(f"MarketCap ${market_cap:,.0f} outside 30K-200K range")
                 
-                # Remove liquidity filter as requested - only use volume, market cap, and age
+                # Data Quality Filter - Reject tokens with missing critical data
+                if not created_at or created_at == 0:
+                    failed_filters.append(f"Missing creation timestamp")
                 
                 # Check age (45min to 72h ago)
                 current_time_ms = int(time.time() * 1000)
