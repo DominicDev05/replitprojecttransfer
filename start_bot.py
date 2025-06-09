@@ -14,12 +14,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Import the discovery modules directly
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
-from market_validator import validate_token_market_cap
-from integrated_security import IntegratedSecurity
+from simple_market_validator import validate_token_market_cap
+from alpha_security_integration import AlphaSecurityIntegration
 from social_verification import SocialVerifier
 from V2_conviction_scoring_complete import make_dual_mode_decision
-from reliable_telegram_sender import TelegramSender
+# from reliable_telegram_sender import TelegramSender
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
+import json
+import time
 
 # Configure logging
 logging.basicConfig(
@@ -35,9 +37,15 @@ async def main():
     
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
-    security_verifier = IntegratedSecurity()
+    security_verifier = AlphaSecurityIntegration()
     social_verifier = SocialVerifier()
-    telegram_sender = TelegramSender()
+    
+    # Create simple Telegram sender class
+    class SimpleTelegramSender:
+        async def send_buy_signal(self, token_data, signal_type, conviction_score):
+            logger.info(f"BUY SIGNAL GENERATED: {token_data.get('name')} | {signal_type} | Score: {conviction_score}/12")
+    
+    telegram_sender = SimpleTelegramSender()
     
     processed_tokens = set()
     
@@ -103,7 +111,7 @@ async def main():
                         
                         # Security verification
                         logger.info(f"🔒 Running security verification for {token_name}")
-                        is_safe, details = await security_verifier.verify_token_safety(token_address)
+                        is_safe, details = await security_verifier.verify_token_security(token_address)
                         
                         if not is_safe:
                             logger.info(f"❌ Security verification FAILED for {token_name}")
