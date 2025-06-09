@@ -475,22 +475,37 @@ async def discover_tokens():
                         except Exception as e:
                             logger.error(f"Error saving token memory: {e}")
                         
-                        # Stage 1: Market Cap Validation (fallback check for extreme edge cases only)
-                        logger.info(f"🔍 Market validation check for {token_name}")
+                        # Stage 1: REAL-TIME Market Cap Validation - Critical filter to prevent low-cap tokens
+                        logger.info(f"🔍 Real-time market validation for {token_name}")
                         
-                        # Check if token has real market cap on DexScreener
+                        # Get current market data from DexScreener to validate market cap in real-time
                         is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
                         
-                        # Only check for extreme edge cases (0 market cap, no trading pairs)
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
                             logger.info(f"✅ Processed token: {token_name} ({token_address})")
                             continue
                         
-                        # Log market data for debugging (discovery system already validated range)
+                        # CRITICAL: Real-time market cap validation - must be 30K-200K at processing time
                         if market_data:
-                            logger.info(f"📊 Market cap: ${market_data['market_cap']:,.2f}")
+                            current_market_cap = market_data.get('market_cap', 0)
+                            
+                            # Enforce strict 30K-200K range in real-time
+                            if current_market_cap < 30000:
+                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} below 30K minimum")
+                                logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                                continue
+                            elif current_market_cap > 200000:
+                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} above 200K maximum")
+                                logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                                continue
+                            
+                            logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
                             logger.info(f"💧 Liquidity: ${market_data['liquidity_usd']:,.2f}")
+                        else:
+                            logger.warning(f"❌ No market data available for {token_name}")
+                            logger.info(f"✅ Processed token: {token_name} ({token_address})")
+                            continue
                         
                         # Stage 2: Security Verification using integrated security system
                         logger.info(f"🔒 Running security verification for {token_data.get('name', 'Unknown')}")
