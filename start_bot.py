@@ -1,97 +1,170 @@
+#!/usr/bin/env python3
 """
-Start Bot
-
-This script provides a simple way to start the Memecoin Signal Bot.
+Simple startup script for the token discovery bot
 """
 
+import asyncio
 import os
 import sys
-import logging
-import argparse
 import time
-import subprocess
-from bot_control import start_bot, stop_bot, is_bot_running
+import logging
 
-# Set up logging
+# Add current directory to path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# Import the discovery modules directly
+from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
+from market_validator import validate_token_market_cap
+from integrated_security import IntegratedSecurity
+from social_verification import SocialVerifier
+from V2_conviction_scoring_complete import make_dual_mode_decision
+from reliable_telegram_sender import TelegramSender
+from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
+
+# Configure logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("bot_start.log"),
-        logging.StreamHandler(sys.stdout)
-    ]
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger("bot_starter")
+logger = logging.getLogger(__name__)
 
-def print_banner():
-    """Print bot banner"""
-    print("""
-╭──────────────────────────────────────────────────╮
-│                                                  │
-│   🚀 Memecoin Signal Bot - Solbix Monitor 🚀     │
-│                                                  │
-│   This bot monitors the Solbix channel for       │
-│   signals and filters them based on your         │
-│   optimized criteria:                            │
-│                                                  │
-│   • Market cap 70k-11m                          │
-│   • 5-min volume 10k+                           │
-│   • Top holder ≤35%                             │
-│   • Risk level ≤2                               │
-│   • Confidence score ≥70%                       │
-│   • Social score ≥50                            │
-│                                                  │
-│   The bot will analyze each signal and only      │
-│   send you the highest-quality opportunities.    │
-│                                                  │
-╰──────────────────────────────────────────────────╯
-    """)
-
-def main():
-    """Main function"""
-    parser = argparse.ArgumentParser(description='Start the Memecoin Signal Bot')
-    parser.add_argument('--mode', type=str, choices=['forever', 'listener', 'test'], 
-                       default='listener', help='Bot mode')
-    args = parser.parse_args()
+async def main():
+    """Main bot loop"""
+    logger.info("🚀 Starting Solana Token Discovery Bot")
+    logger.info("📊 Token tracking system has been reset - tracking new tokens only")
     
-    print_banner()
+    # Initialize components
+    solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
+    security_verifier = IntegratedSecurity()
+    social_verifier = SocialVerifier()
+    telegram_sender = TelegramSender()
     
-    # Check for required environment variables
-    if not os.environ.get('TELEGRAM_BOT_TOKEN'):
-        logger.error("TELEGRAM_BOT_TOKEN not set in environment")
-        print("❌ Error: TELEGRAM_BOT_TOKEN not set in environment")
-        print("Please set the environment variable and try again.")
-        return False
+    processed_tokens = set()
     
-    print(f"Starting in {args.mode} mode...")
-    
-    if args.mode == 'test':
-        # Run test mode
-        logger.info("Running in test mode...")
-        subprocess.run([sys.executable, 'test_specific_token.py'])
-        
-    elif args.mode == 'listener':
-        # Start the bot listener
-        logger.info("Starting bot in listener mode...")
-        
-        # Check if bot is already running
-        if is_bot_running():
-            logger.warning("Bot is already running, stopping first...")
-            stop_bot()
-            time.sleep(1)
-        
-        # Start bot listener
+    while True:
         try:
-            subprocess.run([sys.executable, 'bot_listener.py'])
-        except KeyboardInterrupt:
-            logger.info("Bot listener stopped by user")
-        
-    elif args.mode == 'forever':
-        # Start the bot in 24/7 mode with auto-restart
-        logger.info("Starting Solbix monitor in 24/7 mode with auto-restart...")
-        start_bot(mode='real')
-    
-    return True
+            logger.info("🔍 Starting discovery cycle...")
+            
+            # Load memory
+            discovered_token_memory = load_discovered_token_memory()
+            current_time = time.time()
+            
+            # Get tokens from discovery
+            filtered_tokens = solana_tracker_discovery.discover_tokens()
+            
+            if filtered_tokens:
+                logger.info(f"✅ Found {len(filtered_tokens)} tokens for processing")
+                
+                for token_data in filtered_tokens:
+                    try:
+                        token_address = token_data.get("address")
+                        token_name = token_data.get("name", "")
+                        
+                        if not token_address or not token_name:
+                            continue
+                        
+                        # Skip if already processed
+                        if token_address in processed_tokens:
+                            continue
+                        
+                        # Skip if in 24h memory
+                        if token_name in discovered_token_memory:
+                            logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        logger.info(f"🎯 Processing token: {token_name}")
+                        
+                        # Add to memory immediately
+                        discovered_token_memory[token_name] = current_time
+                        save_discovered_token_memory(discovered_token_memory)
+                        processed_tokens.add(token_address)
+                        
+                        # Real-time market validation
+                        logger.info(f"🔍 Real-time market validation for {token_name}")
+                        is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
+                        
+                        if not is_valid:
+                            logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
+                            continue
+                        
+                        # Check market cap range in real-time
+                        if market_data:
+                            current_market_cap = market_data.get('market_cap', 0)
+                            
+                            if current_market_cap < 30000:
+                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} below 30K minimum")
+                                continue
+                            elif current_market_cap > 200000:
+                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} above 200K maximum")
+                                continue
+                            
+                            logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
+                        
+                        # Security verification
+                        logger.info(f"🔒 Running security verification for {token_name}")
+                        is_safe, details = await security_verifier.verify_token_safety(token_address)
+                        
+                        if not is_safe:
+                            logger.info(f"❌ Security verification FAILED for {token_name}")
+                            continue
+                        
+                        logger.info(f"✅ Security verification PASSED for {token_name}")
+                        
+                        # Social verification
+                        logger.info(f"🐦 Running social verification for {token_name}")
+                        is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
+                        
+                        if is_socially_viable:
+                            logger.info(f"✅ Social verification PASSED for {token_name}")
+                            
+                            # Map data for conviction scoring
+                            token_data.update({
+                                "social_score": social_details.get("social_score", 0),
+                                "tweet_count": social_details.get("tweet_count", 0),
+                                "unique_users": social_details.get("unique_users", 0),
+                                "avg_engagement": social_details.get("avg_engagement", 0),
+                                "engagement_ratio": social_details.get("engagement_ratio", 0),
+                                "volume_5min": social_details.get("volume_5min", 0),
+                                "volume_30min_avg": social_details.get("volume_30min_avg", 1),
+                                "price_slope": 1,  # Positive momentum assumed
+                                "narrative_match": True
+                            })
+                            
+                            # Generate conviction score and decision
+                            decision, signal_type, conviction_score, detailed_analysis = make_dual_mode_decision(token_data)
+                            
+                            if decision == "BUY":
+                                logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
+                                
+                                # Send Telegram signal
+                                await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
+                                logger.info(f"📤 Telegram signal sent for {token_name}")
+                            else:
+                                logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
+                        else:
+                            logger.info(f"❌ Social verification FAILED for {token_name}")
+                        
+                        logger.info(f"✅ Processed token: {token_name}")
+                        
+                    except Exception as e:
+                        logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
+                        continue
+            else:
+                logger.info("❌ No tokens found in this discovery cycle")
+            
+            # Wait 5 minutes before next cycle
+            logger.info("⏱️ Waiting 5 minutes before next discovery...")
+            await asyncio.sleep(300)
+            
+        except Exception as e:
+            logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
+            await asyncio.sleep(10)
 
 if __name__ == "__main__":
-    main()
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        logger.info("🛑 Bot stopped by user")
+    except Exception as e:
+        logger.error(f"🔥 Fatal error: {e}")
