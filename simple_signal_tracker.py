@@ -305,28 +305,56 @@ class SimpleSignalTracker:
             # Filter signals from the specified period
             recent_signals = []
             for signal in self.signals:
-                signal_time = datetime.fromisoformat(signal['signal_timestamp'])
-                if signal_time >= cutoff_date:
-                    recent_signals.append(signal)
+                # Handle both old and new signal formats
+                timestamp_field = signal.get('signal_timestamp') or signal.get('timestamp')
+                if timestamp_field:
+                    if isinstance(timestamp_field, (int, float)):
+                        signal_time = datetime.fromtimestamp(timestamp_field)
+                    else:
+                        signal_time = datetime.fromisoformat(timestamp_field)
+                    
+                    if signal_time >= cutoff_date:
+                        recent_signals.append(signal)
             
             if not recent_signals:
                 return {"error": "No signals found in the specified period"}
             
-            # Calculate statistics
+            # Calculate statistics - handle both old and new formats
             total_signals = len(recent_signals)
-            sniper_count = len([s for s in recent_signals if s.get('signal_type') == 'SNIPER'])
-            early_entry_count = len([s for s in recent_signals if s.get('signal_type') == 'EARLY_ENTRY'])
+            sniper_count = 0
+            early_entry_count = 0
+            
+            for signal in recent_signals:
+                signal_type = signal.get('signal_type')
+                if not signal_type:
+                    # For old format, assume EARLY_ENTRY as default
+                    early_entry_count += 1
+                elif signal_type == 'SNIPER':
+                    sniper_count += 1
+                else:
+                    early_entry_count += 1
             
             # ROI statistics
             roi_24h_data = [s.get('roi_24h') for s in recent_signals if s.get('roi_24h') is not None]
             roi_1h_data = [s.get('roi_1h') for s in recent_signals if s.get('roi_1h') is not None]
+            
+            # Calculate average conviction score with fallback
+            conviction_scores = []
+            for signal in recent_signals:
+                score = signal.get('conviction_score', 0)
+                if score == 0:
+                    # Try to estimate from old format confidence or use default
+                    score = signal.get('confidence_percentage', 75) / 8.33
+                conviction_scores.append(score)
+            
+            avg_conviction = sum(conviction_scores) / len(conviction_scores) if conviction_scores else 0
             
             summary = {
                 "period_days": days,
                 "total_signals": total_signals,
                 "sniper_signals": sniper_count,
                 "early_entry_signals": early_entry_count,
-                "avg_conviction_score": sum(s.get('conviction_score', 0) for s in recent_signals) / total_signals,
+                "avg_conviction_score": avg_conviction,
                 "signals_with_24h_data": len(roi_24h_data),
                 "signals_with_1h_data": len(roi_1h_data)
             }
