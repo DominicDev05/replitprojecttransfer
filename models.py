@@ -1,145 +1,106 @@
-"""
-Database Models for Coin Catcher Bot
-
-This module contains all database models including the new SignalHistory
-table for tracking bot performance and enabling self-learning.
-"""
-
-import os
+from app import db
 from datetime import datetime
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy import Column, Integer, String, Float, DateTime, Boolean, Text
 
-class Base(DeclarativeBase):
-    pass
-
-db = SQLAlchemy(model_class=Base)
-
-class SignalHistory(db.Model):
-    """
-    Signal History table to track all bot recommendations and their performance.
-    This enables self-learning and continuous improvement of predictions.
-    """
-    __tablename__ = 'signal_history'
-
-    id = db.Column(db.Integer, primary_key=True)
-    token_address = db.Column(db.String(64), nullable=False, index=True)
-    name = db.Column(db.String(128), nullable=False)
-    symbol = db.Column(db.String(32), nullable=False)
-    signal_time = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-
-    # Signal data at time of recommendation
-    entry_price = db.Column(db.Float, nullable=False)
-    market_cap_entry = db.Column(db.Float)
-    confidence_score = db.Column(db.Float, nullable=False)  # ML prediction score
-    risk_score = db.Column(db.Float, nullable=False)
-    social_score = db.Column(db.Float, nullable=False)
-    liquidity_usd = db.Column(db.Float)
-    volume_5m = db.Column(db.Float)
+class TrackedSignal(db.Model):
+    __tablename__ = 'tracked_signals'
     
-    # Strategy data
-    strategy_type = db.Column(db.String(64))  # High-Momentum, Strong Growth, etc.
-    take_profit_targets = db.Column(db.Text)  # JSON string of targets
-    stop_loss_pct = db.Column(db.Float)
+    id = Column(Integer, primary_key=True)
+    token_name = Column(String(255), nullable=False)
+    token_symbol = Column(String(50), nullable=False)
+    token_address = Column(String(255), nullable=False, unique=True)
     
-    # Real-time performance tracking
-    current_price = db.Column(db.Float)
-    max_price = db.Column(db.Float)
-    min_price = db.Column(db.Float)
-    pnl_percentage = db.Column(db.Float, default=0.0)
-    max_drawdown = db.Column(db.Float, default=0.0)
-    duration_hours = db.Column(db.Float, default=0.0)
+    # Signal data
+    signal_timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
+    signal_type = Column(String(20), nullable=False)  # SNIPER or EARLY_ENTRY
+    conviction_score = Column(Integer, nullable=False)  # 0-12
+    confidence_percentage = Column(Float, nullable=False)  # Derived from conviction
     
-    # Performance milestones
-    hit_2x = db.Column(db.Boolean, default=False)
-    hit_5x = db.Column(db.Boolean, default=False)
-    hit_10x = db.Column(db.Boolean, default=False)
-    max_multiplier = db.Column(db.Float, default=1.0)
+    # Market data at signal time
+    market_cap_at_signal = Column(Float, nullable=False)
+    volume_5min_at_signal = Column(Float, nullable=False)
+    liquidity_at_signal = Column(Float, nullable=False)
+    price_at_signal = Column(Float, nullable=True)
     
-    # Outcome classification
-    is_profitable = db.Column(db.Boolean, default=None)  # None=pending, True/False=determined
-    outcome_category = db.Column(db.String(32))  # 'success', 'failure', 'rug', 'stagnant'
-    final_roi = db.Column(db.Float)  # Final return when signal is closed
+    # Social metrics
+    tweet_count = Column(Integer, nullable=True)
+    unique_users = Column(Integer, nullable=True)
+    avg_engagement = Column(Float, nullable=True)
+    social_score = Column(Float, nullable=True)
     
-    # Tracking metadata
-    is_active = db.Column(db.Boolean, default=True)  # Still tracking this signal
-    is_archived = db.Column(db.Boolean, default=False)  # Moved to archive
-    last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    notes = db.Column(db.Text)
+    # Performance tracking (updated later)
+    price_10m = Column(Float, nullable=True)
+    price_30m = Column(Float, nullable=True)
+    price_1h = Column(Float, nullable=True)
+    price_24h = Column(Float, nullable=True)
+    
+    # ROI calculations
+    roi_10m = Column(Float, nullable=True)
+    roi_30m = Column(Float, nullable=True)
+    roi_1h = Column(Float, nullable=True)
+    roi_24h = Column(Float, nullable=True)
+    
+    # Status tracking
+    is_active = Column(Boolean, default=True)
+    last_price_update = Column(DateTime, nullable=True)
+    notes = Column(Text, nullable=True)
     
     def __repr__(self):
-        return f'<SignalHistory {self.symbol} @ ${self.entry_price} ({self.pnl_percentage:.1f}%)>'
+        return f'<TrackedSignal {self.token_symbol}: {self.conviction_score}/12 at {self.signal_timestamp}>'
     
-    def to_dict(self):
-        """Convert to dictionary for JSON serialization"""
-        return {
-            'id': self.id,
-            'token_address': self.token_address,
-            'name': self.name,
-            'symbol': self.symbol,
-            'signal_time': self.signal_time.isoformat() if self.signal_time else None,
-            'entry_price': self.entry_price,
-            'current_price': self.current_price,
-            'pnl_percentage': self.pnl_percentage,
-            'max_drawdown': self.max_drawdown,
-            'confidence_score': self.confidence_score,
-            'risk_score': self.risk_score,
-            'social_score': self.social_score,
-            'is_profitable': self.is_profitable,
-            'outcome_category': self.outcome_category,
-            'duration_hours': self.duration_hours,
-            'strategy_type': self.strategy_type,
-            'hit_2x': self.hit_2x,
-            'hit_5x': self.hit_5x,
-            'hit_10x': self.hit_10x,
-            'max_multiplier': self.max_multiplier
-        }
+    def calculate_roi(self, current_price: float, timeframe: str) -> float:
+        """Calculate ROI for a given timeframe"""
+        if not self.price_at_signal or self.price_at_signal == 0:
+            return 0.0
+        
+        roi = ((current_price - self.price_at_signal) / self.price_at_signal) * 100
+        
+        # Update the appropriate ROI field
+        if timeframe == '10m':
+            self.roi_10m = roi
+            self.price_10m = current_price
+        elif timeframe == '30m':
+            self.roi_30m = roi
+            self.price_30m = current_price
+        elif timeframe == '1h':
+            self.roi_1h = roi
+            self.price_1h = current_price
+        elif timeframe == '24h':
+            self.roi_24h = roi
+            self.price_24h = current_price
+            
+        self.last_price_update = datetime.utcnow()
+        return roi
 
-class TokenMemory(db.Model):
-    """
-    24-hour memory of processed tokens to avoid duplicates
-    """
-    __tablename__ = 'token_memory'
+class SignalPerformanceMetrics(db.Model):
+    __tablename__ = 'signal_performance_metrics'
     
-    id = db.Column(db.Integer, primary_key=True)
-    token_address = db.Column(db.String(64), nullable=False, unique=True, index=True)
-    token_name = db.Column(db.String(128))
-    token_symbol = db.Column(db.String(32))
-    processed_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-    outcome = db.Column(db.String(32))  # 'market_fail', 'security_fail', 'social_fail', 'signal_sent'
+    id = Column(Integer, primary_key=True)
+    date = Column(DateTime, default=datetime.utcnow, nullable=False)
     
-    def __repr__(self):
-        return f'<TokenMemory {self.token_symbol} - {self.outcome}>'
-
-class ModelPerformance(db.Model):
-    """
-    Track ML model performance metrics over time
-    """
-    __tablename__ = 'model_performance'
-    
-    id = db.Column(db.Integer, primary_key=True)
-    model_version = db.Column(db.String(32), nullable=False)
-    evaluation_date = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    # Daily statistics
+    total_signals = Column(Integer, default=0)
+    sniper_signals = Column(Integer, default=0)
+    early_entry_signals = Column(Integer, default=0)
     
     # Performance metrics
-    precision = db.Column(db.Float)
-    recall = db.Column(db.Float)
-    f1_score = db.Column(db.Float)
-    accuracy = db.Column(db.Float)
+    avg_conviction_score = Column(Float, nullable=True)
+    avg_roi_10m = Column(Float, nullable=True)
+    avg_roi_30m = Column(Float, nullable=True)
+    avg_roi_1h = Column(Float, nullable=True)
+    avg_roi_24h = Column(Float, nullable=True)
     
-    # Counts
-    total_signals = db.Column(db.Integer, default=0)
-    true_positives = db.Column(db.Integer, default=0)
-    false_positives = db.Column(db.Integer, default=0)
-    true_negatives = db.Column(db.Integer, default=0)
-    false_negatives = db.Column(db.Integer, default=0)
+    # Success rates (positive ROI)
+    success_rate_10m = Column(Float, nullable=True)
+    success_rate_30m = Column(Float, nullable=True)
+    success_rate_1h = Column(Float, nullable=True)
+    success_rate_24h = Column(Float, nullable=True)
     
-    # ROI tracking
-    avg_roi_winners = db.Column(db.Float)
-    avg_roi_losers = db.Column(db.Float)
-    win_rate = db.Column(db.Float)
-    
-    notes = db.Column(db.Text)
+    # Best/worst performers
+    best_performer_24h = Column(String(255), nullable=True)
+    best_roi_24h = Column(Float, nullable=True)
+    worst_performer_24h = Column(String(255), nullable=True)
+    worst_roi_24h = Column(Float, nullable=True)
     
     def __repr__(self):
-        return f'<ModelPerformance v{self.model_version} - P:{self.precision:.2f} R:{self.recall:.2f}>'
+        return f'<SignalMetrics {self.date.strftime("%Y-%m-%d")}: {self.total_signals} signals>'

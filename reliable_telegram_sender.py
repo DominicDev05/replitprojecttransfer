@@ -119,6 +119,15 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Use ML-powered target prediction
         from ml_target_predictor import MLTargetPredictor
         
+        # Track signal for ROI analysis
+        try:
+            from simple_signal_tracker import signal_tracker
+            signal_tracker.save_signal(token_data, 
+                                     token_data.get('signal_type', 'EARLY_ENTRY'), 
+                                     int(confidence / 8.33))  # Convert percentage back to 0-12 scale
+        except Exception as e:
+            logger.error(f"❌ Error saving signal to database: {e}")
+        
         try:
             predictor = MLTargetPredictor()
             prediction_result = predictor.predict_targets(token_data)
