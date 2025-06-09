@@ -5322,5 +5322,27 @@
     "max_multiplier": null,
     "time_to_peak": null,
     "final_multiplier": null
+  },
+  {
+    "timestamp": "2025-06-09T09:08:52.032520",
+    "name": "MAKE CALIFORNIA AMERICA AGAIN",
+    "symbol": "MCAA",
+    "address": "J1uvypc8UqGUjbf5SadLhsGjeo6LhaBoNFhFCvnfJdjT",
+    "initial_market_cap": 137066.0,
+    "age_hours": 7.680908810833333,
+    "volume_5min": 15102.0,
+    "liquidity": 35033.627551285106,
+    "social_score": 85,
+    "mention_count": 0,
+    "engagement_24h": 0,
+    "unique_users": 18,
+    "sentiment_score": 50,
+    "risk_score": 4.0,
+    "confidence_score": 0,
+    "decision_score": 0,
+    "max_market_cap": null,
+    "max_multiplier": null,
+    "time_to_peak": null,
+    "final_multiplier": null
   }
 ]

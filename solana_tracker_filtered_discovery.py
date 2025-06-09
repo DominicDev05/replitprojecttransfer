@@ -75,15 +75,10 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
+            # API FILTERS ARE BROKEN - Use minimal params and filter client-side
             params = {
-                "minMarketCap": 30000,
-                "maxMarketCap": 200000,
-                "minLiquidity": 15000,
-                "minVolume_5m": 1000,  # Correct parameter name from API docs
-                "minCreatedAt": timestamp_72h_ago,   # Epoch ms
-                "maxCreatedAt": timestamp_45min_ago, # Epoch ms
-                "sort": "volume_5m:desc",  # Sort by 5-minute volume instead
-                "limit": 20
+                "sort": "volume_5m:desc",  # Sort by 5-minute volume
+                "limit": 500  # Get more tokens since we need to filter client-side
             }
             
             logger.info(f"API params: {params}")
@@ -113,9 +108,10 @@ class SolanaTrackerFilteredDiscovery:
                 logger.warning(f"Unexpected response format: expected list, got {type(tokens)}")
                 return []
             
-            logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker - validating filters...")
+            logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker - applying client-side filtering...")
+            logger.warning(f"⚠️ API server-side filters NOT working - applying strict client-side validation")
             
-            # VALIDATE FILTERING WORKS SERVER-SIDE - as required by expert
+            # CLIENT-SIDE FILTERING - API filters are broken
             validated_tokens = []
             rejected_count = 0
             
@@ -129,21 +125,18 @@ class SolanaTrackerFilteredDiscovery:
                 # Print every token's key metrics immediately after API response
                 logger.info(f"Token: {token_name} | MarketCap: ${market_cap:,.0f} | Liquidity: ${liquidity:,.0f} | Volume5m: ${volume_5m:,.0f} | CreatedAt: {created_at}")
                 
-                # STRICT VOLUME VALIDATION - Reject tokens with insufficient volume
-                # Apply stricter threshold due to API volume data inconsistencies
-                if volume_5m < 5000:  # Increased from 1000 to 5000 to filter out low-volume tokens
-                    logger.warning(f"🚫 VOLUME REJECTION: {token_name} has ${volume_5m:,.0f} volume < 5000 minimum - BLOCKED")
-                    rejected_count += 1
-                    continue
-                
-                # Block processing on other invalid criteria
+                # STRICT CLIENT-SIDE VALIDATION - API filters not working properly
                 failed_filters = []
                 
+                # Volume filter - CRITICAL for signal quality
+                if volume_5m < 5000:
+                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} below 5K minimum")
+                
+                # Market cap filter
                 if market_cap < 30000 or market_cap > 200000:
                     failed_filters.append(f"MarketCap ${market_cap:,.0f} outside 30K-200K")
                 
-                if liquidity < 15000:
-                    failed_filters.append(f"Liquidity ${liquidity:,.0f} below 15K")
+                # Remove liquidity filter as requested - only use volume, market cap, and age
                 
                 # Check age (45min to 72h ago)
                 current_time_ms = int(time.time() * 1000)
@@ -155,7 +148,7 @@ class SolanaTrackerFilteredDiscovery:
                 
                 # Skip invalid tokens and log warning
                 if failed_filters:
-                    logger.warning(f"⚠️ Token {token_name} skipped — failed discovery filter validation: {', '.join(failed_filters)}")
+                    logger.warning(f"🚫 REJECTED: {token_name} — {', '.join(failed_filters)}")
                     rejected_count += 1
                     continue
                 
