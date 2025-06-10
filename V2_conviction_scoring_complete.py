@@ -128,7 +128,7 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     
     # Market cap timing penalty - avoid tokens that are already pumped
     market_cap = token_data.get("market_cap", 0)
-    if market_cap > 150000:
+    if market_cap > 5000000:
         penalties += 1
         logger.info(f"❌ -1: Market cap too high, likely late entry (${market_cap:,.0f})")
     

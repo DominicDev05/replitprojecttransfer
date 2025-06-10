@@ -101,8 +101,8 @@ async def main():
                             continue
                         
                         # Check market cap range
-                        if token_data.get("market_cap", 0) > 150000:
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - market cap ${token_data.get('market_cap', 0):,.0f} > $150K (too late stage)")
+                        if token_data.get("market_cap", 0) > 5000000:
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)")
                             processed_tokens.add(token_address)
                             continue
                         
