@@ -93,7 +93,27 @@ async def main():
                         
                         logger.info(f"🎯 Processing token: {token_name}")
                         
-                        # Add to memory immediately
+                        # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
+                        # Check liquidity requirement
+                        if token_data.get("liquidity", 0) < 50000:
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - liquidity ${token_data.get('liquidity', 0):,.0f} < $50K minimum")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Check market cap range
+                        if token_data.get("market_cap", 0) > 150000:
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - market cap ${token_data.get('market_cap', 0):,.0f} > $150K (too late stage)")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Check token age (avoid traps)
+                        project_age_hours = token_data.get("project_age_hours", 0)
+                        if project_age_hours < 2:
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - age {project_age_hours:.1f}h < 2h minimum (likely trap)")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Add to memory after passing hard filters
                         discovered_token_memory[token_name] = current_time
                         save_discovered_token_memory(discovered_token_memory)
                         processed_tokens.add(token_address)

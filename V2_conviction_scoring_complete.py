@@ -101,8 +101,53 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         score += 1
         logger.info(f"✓ Narrative Match: True (+1 point)")
 
-    logger.info(f"🎯 Total Conviction Score: {score}/12 points")
-    return score
+    logger.info(f"🎯 Base Conviction Score: {score}/12 points")
+    
+    # NEW: Red Flag Penalty System (can reduce score below 0)
+    penalties = 0
+    
+    # Liquidity penalty - low liquidity is a major red flag
+    liquidity = token_data.get("liquidity", 0)
+    if liquidity < 50000:
+        penalties += 3
+        logger.info(f"❌ -3: Low liquidity under $50K (${liquidity:,.0f})")
+    
+    # Fake spike penalty - detect artificial volume pumps
+    volume_5min = token_data.get("volume_5min", 0)
+    volume_30min_avg = token_data.get("volume_30min_avg", 0)
+    if volume_5min > 30000 and volume_30min_avg < 2000:
+        penalties += 2
+        logger.info(f"❌ -2: Likely fake volume spike (5min: ${volume_5min:,.0f}, avg: ${volume_30min_avg:,.0f})")
+    
+    # Name filter penalty - avoid obvious scam/meme names
+    banned_words = ["penis", "rug", "scam", "pump", "kill", "hitler", "suicide", "rape", "nazi"]
+    token_name = token_data.get("name", "").lower()
+    if any(word in token_name for word in banned_words):
+        penalties += 2
+        logger.info(f"❌ -2: Name contains banned word: '{token_name}'")
+    
+    # Market cap timing penalty - avoid tokens that are already pumped
+    market_cap = token_data.get("market_cap", 0)
+    if market_cap > 150000:
+        penalties += 1
+        logger.info(f"❌ -1: Market cap too high, likely late entry (${market_cap:,.0f})")
+    
+    # Age penalty - too new tokens are often traps
+    project_age_hours = token_data.get("project_age_hours", 0)
+    if project_age_hours < 2:
+        penalties += 2
+        logger.info(f"❌ -2: Token too new, likely trap ({project_age_hours:.1f}h old)")
+    
+    # Apply penalties
+    final_score = max(0, score - penalties)  # Don't go below 0
+    
+    if penalties > 0:
+        logger.info(f"⚠️ Total Penalties Applied: -{penalties} points")
+        logger.info(f"🎯 Final Conviction Score: {final_score}/12 points (after penalties)")
+    else:
+        logger.info(f"🎯 Final Conviction Score: {final_score}/12 points")
+    
+    return final_score
 
 
 def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
@@ -115,19 +160,20 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     # Calculate V2 additive conviction score (0-12 points)
     conviction_score = calculate_additive_conviction(token_data)
 
-    # Dual-mode decision logic
-    if conviction_score >= 10:
+    # UPDATED: Stricter dual-mode decision logic for quality over quantity
+    # Changed thresholds: SNIPER ≥10→≥11, EARLY_ENTRY ≥6→≥9
+    if conviction_score >= 11:
         decision = "BUY"
         signal_type = "SNIPER"
         analysis = f"🎯 Sniper Mode Triggered\nScore: {conviction_score}/12 points\nUltra-high conviction signal"
-    elif conviction_score >= 6:
+    elif conviction_score >= 9:
         decision = "BUY"
         signal_type = "EARLY_ENTRY"
         analysis = f"⚡ Early Entry Mode\nScore: {conviction_score}/12 points\nPromising early opportunity"
     else:
         decision = "SKIP"
         signal_type = "none"
-        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/12 points\nNeed ≥6 for early entry, ≥10 for sniper"
+        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/12 points\nNeed ≥9 for early entry, ≥11 for sniper"
 
     return decision, signal_type, conviction_score, analysis
 

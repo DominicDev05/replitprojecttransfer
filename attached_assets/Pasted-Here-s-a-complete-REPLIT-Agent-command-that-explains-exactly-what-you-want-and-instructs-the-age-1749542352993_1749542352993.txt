@@ -1,0 +1,90 @@
+Here’s a **complete REPLIT Agent command** that explains exactly what you want and instructs the agent to:
+
+* Tighten the scoring thresholds
+* Add hard filters before scoring
+* Add penalty points for red flags
+* Update the scoring system
+* Explain all changes with inline comments
+
+---
+
+### 🧠 COPY–PASTE INTO REPLIT AGENT:
+
+````
+Update the token signal system to reduce the number of BUY signals. I want only 1–3 high-quality signals per day (not artificially capped, just stricter filters). Please do the following across the code:
+
+---
+
+🔧 1. In `make_dual_mode_decision()`:
+• Increase signal thresholds:
+  - Change SNIPER MODE from score ≥ 10 → score ≥ 11
+  - Change EARLY ENTRY from score ≥ 6 → score ≥ 9
+• Below is the new return logic:
+
+```python
+if score >= 11:
+    return "BUY (SNIPER MODE)", score, analysis
+elif score >= 9:
+    return "BUY (EARLY ENTRY)", score, analysis
+else:
+    return None, score, analysis
+````
+
+---
+
+🔧 2. In `start_bot.py` before scoring starts:
+• Add hard rejection rules for obviously weak tokens (to skip scoring them):
+
+```python
+if token.get("liquidity", 0) < 50000:
+    continue  # too illiquid
+if token.get("market_cap", 0) > 150000:
+    continue  # too late stage
+if token.get("project_age_hours", 0) < 2:
+    continue  # too new, likely a trap
+```
+
+---
+
+🔧 3. In `V2_conviction_scoring_complete.py`:
+• Add penalty-based scoring (red flag logic) **after** positive scoring:
+
+```python
+# Liquidity penalty
+if token.get("liquidity", 0) < 50000:
+    score -= 3
+    logger.info("❌ -3: Low liquidity under $50K")
+
+# Fake spike penalty
+if token.get("volume_5m", 0) > 30000 and token.get("volume_30min_avg", 0) < 2000:
+    score -= 2
+    logger.info("❌ -2: Likely fake volume spike")
+
+# Name filter penalty
+banned_words = ["penis", "rug", "scam", "pump", "kill", "hitler"]
+if any(word in token.get("name", "").lower() for word in banned_words):
+    score -= 2
+    logger.info("❌ -2: Name contains banned word")
+```
+
+---
+
+📁 4. Optional: Create `discarded_signals.json` and log all filtered-out tokens (score < 9) for future review.
+
+---
+
+Explain all changes in comments. Keep existing structure intact. I want cleaner, more accurate signals with stricter filtering.
+
+```
+
+---
+
+✅ Once you run this in Replit Agent, your system will:
+
+- Stop promoting low-liquidity junk
+- Skip meme trap tokens
+- Penalize red flags
+- Only send **strong, legit early signals** (1–3/day)
+
+Let me know when it's done and I’ll help test it!
+```
