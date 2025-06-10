@@ -196,7 +196,7 @@ def test_examples():
         "narrative_match": False,  # No points
         "token_name": "SALUTE"
     }
-    # Expected: 2+2+1+2+2 = 9/12 points → Early Entry
+    # Expected: 2+2+1+2+2 = 9/12 points → Early Entry (NEW THRESHOLD)
 
     # Example 2: catsweater (should score 4/12 - Skip)
     catsweater_data = {
@@ -212,7 +212,7 @@ def test_examples():
         "narrative_match": False,  # No points
         "token_name": "catsweater"
     }
-    # Expected: 2+2 = 4/12 points → Skip
+    # Expected: 2+2 = 4/12 points → Skip (NEW: needs ≥9 for entry)
 
     print("V2 Conviction Scoring Examples:")
     print("=" * 40)
