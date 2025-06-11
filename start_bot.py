@@ -148,8 +148,8 @@ async def main():
                             if current_market_cap < 30000:
                                 logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} below 30K minimum")
                                 continue
-                            elif current_market_cap > 200000:
-                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} above 200K maximum")
+                            elif current_market_cap > 5000000:
+                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} above $5M maximum")
                                 continue
                             
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
