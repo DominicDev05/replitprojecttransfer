@@ -91,7 +91,7 @@ class ChartAnalyzer:
                         return None
                     
                     # Find the best Solana pair
-                    solana_pairs = [p for p in pairs if p.get('chainId') == 'solana']
+                    solana_pairs = [p for p in pairs if p and p.get('chainId') == 'solana']
                     if not solana_pairs:
                         logger.warning(f"No Solana pairs found for price history: {token_address}")
                         return None

@@ -167,28 +167,47 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
 
 def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     """
-    Make dual-mode decision based on V2 conviction scoring
+    Make dual-mode decision based on V2 conviction scoring with chart analysis
     
     Returns:
         Tuple of (decision, signal_type, conviction_score, detailed_analysis)
     """
-    # Calculate V2 additive conviction score (0-12 points)
+    # Calculate V2 additive conviction score (0-15 points with chart analysis)
     conviction_score = calculate_additive_conviction(token_data)
+    
+    # Check for death spiral or extreme bearish patterns first
+    trend_direction = token_data.get("trend_direction", "neutral")
+    trend_score = token_data.get("trend_score", 0)
+    
+    # Hard block for death spirals regardless of social metrics
+    if trend_direction == "death_spiral" or trend_score <= -4:
+        decision = "SKIP"
+        signal_type = "DEATH_SPIRAL_BLOCKED"
+        analysis = f"🚨 BLOCKED: Death spiral pattern detected\nTrend: {trend_direction} (score: {trend_score})\nConviction: {conviction_score}/15\nChart analysis prevents signal"
+        return decision, signal_type, conviction_score, analysis
+    
+    # Block negative conviction scores (bearish trends override social signals)
+    if conviction_score < 0:
+        decision = "SKIP"
+        signal_type = "BEARISH_BLOCKED"
+        analysis = f"📉 BLOCKED: Bearish trend detected\nScore: {conviction_score}/15 (negative)\nTrend: {trend_direction}\nChart analysis prevents signal"
+        return decision, signal_type, conviction_score, analysis
 
-    # UPDATED: Stricter dual-mode decision logic for quality over quantity
-    # Changed thresholds: SNIPER ≥10→≥11, EARLY_ENTRY ≥6→≥9
-    if conviction_score >= 11:
+    # Updated thresholds for 15-point scale with chart analysis
+    # SNIPER: 13/15 (87%) - Ultra-high conviction with bullish chart
+    # EARLY_ENTRY: 10/15 (67%) - Strong conviction with neutral+ chart
+    if conviction_score >= 13:
         decision = "BUY"
         signal_type = "SNIPER"
-        analysis = f"🎯 Sniper Mode Triggered\nScore: {conviction_score}/12 points\nUltra-high conviction signal"
-    elif conviction_score >= 9:
+        analysis = f"🎯 Sniper Mode Triggered\nScore: {conviction_score}/15 points\nChart: {trend_direction} trend\nUltra-high conviction with strong chart confirmation"
+    elif conviction_score >= 10:
         decision = "BUY"
         signal_type = "EARLY_ENTRY"
-        analysis = f"⚡ Early Entry Mode\nScore: {conviction_score}/12 points\nPromising early opportunity"
+        analysis = f"⚡ Early Entry Mode\nScore: {conviction_score}/15 points\nChart: {trend_direction} trend\nStrong conviction with chart support"
     else:
         decision = "SKIP"
-        signal_type = "none"
-        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/12 points\nNeed ≥9 for early entry, ≥11 for sniper"
+        signal_type = "INSUFFICIENT_CONVICTION"
+        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/15 points\nChart: {trend_direction} trend\nNeed ≥10 for early entry, ≥13 for sniper"
 
     return decision, signal_type, conviction_score, analysis
 
