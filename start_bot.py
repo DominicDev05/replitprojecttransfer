@@ -19,6 +19,7 @@ from alpha_security_integration import AlphaSecurityIntegration
 from social_verification import SocialVerifier
 from V2_conviction_scoring_complete import make_dual_mode_decision
 from dexscreener_data_verifier import verify_token_data
+from chart_analyzer import analyze_token_trend, chart_analyzer
 from reliable_telegram_sender import send_buy_signal
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
 import json
@@ -106,6 +107,29 @@ async def main():
                         if was_corrected:
                             logger.info(f"✅ Data corrected by DexScreener for {token_name}")
                             token_data = verified_data
+                        
+                        # NEW: Chart trend analysis to prevent death spiral signals
+                        logger.info(f"📈 Analyzing chart trends for {token_name}")
+                        chart_analysis = await analyze_token_trend(token_address)
+                        
+                        # Check if signal should be blocked based on chart analysis
+                        should_block, block_reason = chart_analyzer.should_block_signal(chart_analysis)
+                        if should_block:
+                            logger.warning(f"❌ CHART FILTER: {token_name} blocked - {block_reason}")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Add chart data to token_data for conviction scoring
+                        token_data.update({
+                            'trend_direction': chart_analysis.get('trend_direction', 'neutral'),
+                            'trend_score': chart_analysis.get('trend_score', 0),
+                            'lifecycle_stage': chart_analysis.get('lifecycle_stage', 'unknown'),
+                            'chart_analysis_available': chart_analysis.get('analysis_available', False)
+                        })
+                        
+                        logger.info(f"📊 Chart analysis: {chart_analysis.get('trend_direction', 'neutral')} trend, "
+                                  f"score={chart_analysis.get('trend_score', 0)}, "
+                                  f"stage={chart_analysis.get('lifecycle_stage', 'unknown')}")
                         
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
                         # Check liquidity requirement (using verified data)

@@ -33,17 +33,18 @@ logger = logging.getLogger(__name__)
 
 def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     """
-    V2 Additive Conviction Scoring (0-12 points)
+    V2 Additive Conviction Scoring (0-15 points) - Updated with Chart Analysis
     
     Awards clear points for measurable performance indicators:
     - 2 points each: Tweet Count (20+), Unique Users (12+), Avg Engagement (400+), Volume Spike, Chart Momentum
     - 1 point each: High Engagement Ratio/Army tag, Narrative Match
+    - 3 points: Chart Trend Analysis (NEW: +3 bullish, 0 neutral, -3 bearish, -5 death spiral)
     
     Args:
         token_data: Token data dictionary
         
     Returns:
-        Conviction score (0-12 points)
+        Conviction score (0-15 points, can go negative for bearish trends)
     """
     score = 0
 
@@ -101,7 +102,21 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         score += 1
         logger.info(f"✓ Narrative Match: True (+1 point)")
 
-    logger.info(f"🎯 Base Conviction Score: {score}/12 points")
+    # Factor 8: Chart Trend Analysis (NEW - up to 3 points, can be negative)
+    trend_score = token_data.get("trend_score", 0)
+    trend_direction = token_data.get("trend_direction", "neutral")
+    lifecycle_stage = token_data.get("lifecycle_stage", "unknown")
+    
+    if trend_score != 0:
+        score += trend_score
+        if trend_score > 0:
+            logger.info(f"✅ Factor 8 AWARDED: {trend_direction} chart trend (+{trend_score} points, {lifecycle_stage} stage)")
+        else:
+            logger.warning(f"⚠️ Factor 8 PENALTY: {trend_direction} chart trend ({trend_score} points, {lifecycle_stage} stage)")
+    else:
+        logger.info(f"➡️ Factor 8: Neutral chart trend ({trend_direction}, {lifecycle_stage} stage)")
+
+    logger.info(f"🎯 Base Conviction Score: {score}/15 points (including chart analysis)")
     
     # NEW: Red Flag Penalty System (can reduce score below 0)
     penalties = 0
@@ -138,14 +153,14 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         penalties += 2
         logger.info(f"❌ -2: Token too new, likely trap ({project_age_hours:.1f}h old)")
     
-    # Apply penalties
-    final_score = max(0, score - penalties)  # Don't go below 0
+    # Apply penalties (can now go negative for bearish trends)
+    final_score = score - penalties
     
     if penalties > 0:
         logger.info(f"⚠️ Total Penalties Applied: -{penalties} points")
-        logger.info(f"🎯 Final Conviction Score: {final_score}/12 points (after penalties)")
+        logger.info(f"🎯 Final Conviction Score: {final_score}/15 points (after penalties)")
     else:
-        logger.info(f"🎯 Final Conviction Score: {final_score}/12 points")
+        logger.info(f"🎯 Final Conviction Score: {final_score}/15 points")
     
     return final_score
 

@@ -1,0 +1,155 @@
+Perfect. Here's your **detailed action plan** to improve the bot’s ability to detect downtrends, death spirals, and late-stage meme coins — **before** it sends a buy signal.
+
+---
+
+## 🧠 BOT IMPROVEMENT ACTION PLAN
+
+**Goal:** Prevent buy signals during late-stage or collapsing tokens (e.g. GIGAMASK). Add reliable **chart trend detection** before signals.
+
+---
+
+### 📍 PHASE 1: Real-Time Chart Data Integration
+
+#### 1.1 Integrate Historical Price Data
+
+* Use **DexScreener OHLC API** or similar to fetch 5m candles for the last 6–24 hours
+* Data required: `open`, `high`, `low`, `close`, `volume`
+* Cache responses for the token's address to avoid duplicate calls
+
+#### 1.2 Fetch Multi-Timeframe Views
+
+* Get price change and volume for these ranges:
+
+  * 1h
+  * 4h
+  * 12h
+  * 24h
+* Normalize all % changes to standard structure (e.g. price\_change\_1h, volume\_change\_1h, etc.)
+
+---
+
+### 📍 PHASE 2: Trend & Lifecycle Detection Engine
+
+#### 2.1 Trend Classifier Logic
+
+* Use indicators like:
+
+  * **Moving averages** (MA5, MA20): Check for bearish/bullish crossovers
+  * **Higher highs / lower lows**: Detect if it’s trending up or collapsing
+  * **Volume trend**: Flat or decreasing volume in a falling price = bad
+  * **Price velocity**: Speed of recent drop
+
+#### 2.2 Lifecycle Mapping
+
+* Map lifecycle phase:
+
+  * **Birth**: First 1–2h
+  * **Growth**: Increasing volume + price
+  * **Peak**: Sharp surge + massive volume
+  * **Death Spiral**: 50%+ drop from peak, declining volume
+
+---
+
+### 📍 PHASE 3: Chart Pattern Recognition
+
+#### 3.1 Identify Bearish Patterns (BLOCK)
+
+* Sudden 50%+ drop from ATH
+* 3+ red candles in 5m window
+* RSI < 30 (if applicable)
+* Low volume bounce after crash
+
+#### 3.2 Identify Bullish Patterns (BOOST)
+
+* Breakouts on high volume
+* Fresh ATHs with growing volume
+* Clean uptrend in short-term
+
+---
+
+### 📍 PHASE 4: Conviction Scoring System Integration
+
+#### 4.1 Add Chart Momentum Score
+
+* Current conviction score is out of 12
+* Add new weight: **Trend Score (out of +3 to -5)**
+
+  * Bullish: +3
+  * Sideways: 0
+  * Bearish: -3
+  * Death Spiral: -5 or BLOCK
+
+#### 4.2 Modify Buy Signal Criteria
+
+* If **trend\_score < 0**, early entry signals are suppressed
+* If **trend\_score ≤ -3**, all signals blocked
+* Log reason: `❌ Blocked by Chart Trend Filter (Death Spiral)`
+
+---
+
+### 📍 PHASE 5: Risk Management Rules
+
+#### 5.1 Anti-Crash Triggers
+
+* Skip if price dropped >30% in last 2h
+* Skip if price is down >70% from peak
+* Skip if 5m price change < -20% (extreme dump)
+
+#### 5.2 Volume Reliability
+
+* Require volume to be rising with price
+* If price is falling but volume stays flat: → BLOCK
+
+---
+
+### 📍 PHASE 6: Testing & Deployment
+
+#### 6.1 Backtest Known Failures
+
+* Run against past tokens like GIGAMASK, DJPEPE, CATMAN
+* Confirm bearish patterns would have blocked the signal
+
+#### 6.2 Real-Time Chart Monitor
+
+* Track blocked signals in logs:
+
+  * `GIGAMASK skipped — trend_score = -4 (death pattern detected)`
+* Analyze long-term accuracy of chart-confirmed vs social-only tokens
+
+---
+
+### 🧩 Implementation Structure Proposal
+
+```python
+class ChartAnalyzer:
+    def get_candles(token_address): ...
+    def compute_price_slopes(): ...
+    def detect_trend():  # returns "bullish", "neutral", "bearish"
+    def score_lifecycle():  # returns +3 to -5
+```
+
+Called during pipeline before conviction scoring. Inject score into token\_data:
+
+```python
+token_data["trend_score"] = chart_analyzer.get_trend_score()
+```
+
+Then modify conviction logic:
+
+```python
+if token_data["trend_score"] <= -3:
+    return "SKIP", "chart_blocked", ...
+```
+
+---
+
+### ✅ OUTCOME
+
+With this upgrade, the bot:
+
+* Will **block signals** during massive dumps or exhausted pumps
+* Will **boost** signals only if chart trend is strong
+* Will avoid late-stage collapse tokens like GIGAMASK
+* Will understand the **lifecycle phase** of tokens
+
+Let me know when you're ready to build — I can write the `ChartAnalyzer` module next.
