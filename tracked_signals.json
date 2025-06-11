@@ -1930,5 +1930,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 89,
+    "token_name": "GIGACHAD WIF MASK",
+    "token_symbol": "GIGAMASK",
+    "token_address": "HiMtRGM7RgFyFuDRbBpUQSkD3mTHBeZfpa9CVEuGpump",
+    "signal_timestamp": "2025-06-11T08:56:07.384575",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 181838.65502419413,
+    "volume_5min_at_signal": 47632.0,
+    "liquidity_at_signal": 52535.0628669354,
+    "price_at_signal": null,
+    "tweet_count": 20,
+    "unique_users": 20,
+    "avg_engagement": 9232.3,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
