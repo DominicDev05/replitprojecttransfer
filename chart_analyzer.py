@@ -13,6 +13,7 @@ import time
 import numpy as np
 from typing import Dict, Any, List, Optional, Tuple
 from datetime import datetime, timedelta
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -58,9 +59,14 @@ class ChartAnalyzer:
         """Add data to cache"""
         self.cache[key] = (data, time.time())
     
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=0.5, max=2),
+        retry=retry_if_exception_type((aiohttp.ClientError, asyncio.TimeoutError))
+    )
     async def get_price_history(self, token_address: str) -> Optional[List[Dict[str, Any]]]:
         """
-        Get historical price data for trend analysis
+        Get historical price data for trend analysis with API throttling and retry logic
         
         Args:
             token_address: Token contract address
@@ -76,6 +82,9 @@ class ChartAnalyzer:
             return cached_data
         
         await self.ensure_session()
+        
+        # Add throttling delay to prevent 429 errors
+        await asyncio.sleep(0.4)  # 400ms throttle between requests
         
         try:
             # Get token pairs for price history

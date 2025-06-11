@@ -13,6 +13,7 @@ import asyncio
 import re
 import urllib.parse
 from typing import Dict, List, Any, Optional, Tuple
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -233,8 +234,13 @@ class SocialVerifier:
                 "social_verification_status": "failed_error"
             }
     
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=5),
+        retry=retry_if_exception_type((requests.Timeout, requests.ConnectionError, requests.HTTPError))
+    )
     async def _get_social_metrics(self, token_symbol: str, token_name: str = None) -> Optional[Dict[str, Any]]:
-        """Get social metrics from TweetScout API with improved error handling"""
+        """Get social metrics from TweetScout API with retry logic for improved reliability"""
         try:
             import aiohttp
             
