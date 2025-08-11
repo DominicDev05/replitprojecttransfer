@@ -8,6 +8,20 @@ The Solana Memecoin Discovery System is a sophisticated cryptocurrency trading b
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Critical Discoveries
+
+### Signal Tracking Failure (August 2025)
+**Issue**: Bot successfully generated 12 signals August 4-9th, 2025, but tracking system failed due to import error in `reliable_telegram_sender.py`. All signals sent to Telegram but zero recorded.
+
+**Performance Pattern**:
+- August 4-8: 5 signals, 100% profitable (👍 reactions)  
+- August 9+: 7 signals, 100% rugpulls (💩 reactions)
+- Overall: 42% success rate (5/12), not 0% as previously documented
+
+**Fix Applied**: Enhanced tracking with backup system and comprehensive error handling.
+
+**Investigation Priority**: Analyze what external market factors caused complete performance reversal on August 9th.
+
 ## System Architecture
 
 ### Core Pipeline Architecture

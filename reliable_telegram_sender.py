@@ -119,14 +119,63 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Use ML-powered target prediction
         from ml_target_predictor import MLTargetPredictor
         
-        # Track signal for ROI analysis
+        # Track signal for ROI analysis with multiple fallbacks
+        signal_saved = False
+        
+        # Try primary tracker
         try:
             from simple_signal_tracker import signal_tracker
-            signal_tracker.save_signal(token_data, 
+            success = signal_tracker.save_signal(token_data, 
                                      token_data.get('signal_type', 'EARLY_ENTRY'), 
                                      int(confidence / 8.33))  # Convert percentage back to 0-12 scale
+            if success:
+                signal_saved = True
+                logger.info(f"✅ Signal tracked successfully in primary system")
         except Exception as e:
-            logger.error(f"❌ Error saving signal to database: {e}")
+            logger.error(f"❌ Primary signal tracking failed: {e}")
+        
+        # Fallback: Save to backup JSON file
+        if not signal_saved:
+            try:
+                import json
+                import time
+                backup_signal = {
+                    'token_name': name,
+                    'token_symbol': symbol,
+                    'token_address': address,
+                    'timestamp': time.time(),
+                    'signal_type': token_data.get('signal_type', 'EARLY_ENTRY'),
+                    'conviction_score': int(confidence / 8.33),
+                    'confidence_percentage': confidence,
+                    'market_cap': market_cap,
+                    'volume_5min': volume_5min,
+                    'liquidity': liquidity,
+                    'age_hours': created_hours_ago,
+                    'social_score': social_score,
+                    'risk_level': risk_level,
+                    'status': 'telegram_sent'
+                }
+                
+                # Load existing backup signals
+                backup_file = 'backup_signals.json'
+                backup_signals = []
+                if os.path.exists(backup_file):
+                    with open(backup_file, 'r') as f:
+                        backup_signals = json.load(f)
+                
+                backup_signals.append(backup_signal)
+                
+                with open(backup_file, 'w') as f:
+                    json.dump(backup_signals, f, indent=2)
+                
+                logger.info(f"✅ Signal saved to backup tracking system: {backup_file}")
+                signal_saved = True
+                
+            except Exception as e2:
+                logger.error(f"❌ Backup signal tracking also failed: {e2}")
+        
+        if not signal_saved:
+            logger.critical(f"🚨 CRITICAL: Signal for {name} sent to Telegram but NOT TRACKED ANYWHERE!")
         
         try:
             predictor = MLTargetPredictor()
