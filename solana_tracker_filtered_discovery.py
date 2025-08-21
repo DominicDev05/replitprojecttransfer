@@ -38,13 +38,13 @@ class SolanaTrackerFilteredDiscovery:
         }
         
         # Filter criteria - applied at API level (server-side)
-        # Updated to user specifications: 30K-200K market cap, 1000+ volume, <72h age
+        # OPTIMIZED FOR PROFITABLE TOKEN CAPTURE: Expanded range to catch winners
         self.filters = {
-            "min_market_cap": 30000,    # Minimum $30K market cap as requested
-            "max_market_cap": 200000,   # Maximum $200K market cap as requested
-            "min_liquidity": 15000,     # Keep minimum liquidity for tradeable positions
+            "min_market_cap": 10000,    # Lowered to catch AURA (+21,000%)
+            "max_market_cap": 500000,   # Raised to catch PUMP (+30%) and other winners
+            "min_liquidity": 15000,     # Will be scaled by market cap in processing
             "min_volume_5m": 1000,      # Minimum $1K 5-minute volume for real trading activity
-            "min_age_minutes": 45,      # Minimum age to allow real trading data development
+            "min_age_minutes": 15,      # Reduced to catch viral launch phase (was 45)
             "max_age_hours": 72         # Maximum 72 hours age as requested
         }
         
@@ -57,6 +57,10 @@ class SolanaTrackerFilteredDiscovery:
     def get_timestamp_45min_ago(self) -> int:
         """Get timestamp in milliseconds for 45 minutes ago"""
         return int((time.time() - 45 * 60) * 1000)
+    
+    def get_timestamp_15min_ago(self) -> int:
+        """Get timestamp in milliseconds for 15 minutes ago (optimized for viral detection)"""
+        return int((time.time() - 15 * 60) * 1000)
     
     def search_filtered_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -75,15 +79,15 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # API filters work correctly - remove limit to get ALL available tokens
+            # OPTIMIZED API FILTERS to catch profitable tokens
             params = {
-                "minMarketCap": 30000,
-                "maxMarketCap": 200000,
-                "minVolume_5m": 2000,  # Your specified 2K minimum requirement
+                "minMarketCap": 10000,   # Lowered to catch early viral tokens like AURA
+                "maxMarketCap": 500000,  # Raised to catch established winners
+                "minVolume_5m": 1000,    # Slightly reduced for earlier detection
                 "minCreatedAt": timestamp_72h_ago,
-                "maxCreatedAt": timestamp_45min_ago,
+                "maxCreatedAt": self.get_timestamp_15min_ago(),  # Reduced from 45min to 15min
                 "sort": "volume_5m:desc"
-                # No limit - get all 498+ available tokens
+                # No limit - get all available tokens in expanded range
             }
             
             logger.info(f"API params: {params}")
