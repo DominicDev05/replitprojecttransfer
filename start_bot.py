@@ -152,6 +152,28 @@ async def main():
                             processed_tokens.add(token_address)
                             continue
                         
+                        # NEW: Bot volume manipulation protection
+                        volume_24h = token_data.get("volume_24h", 0)
+                        market_cap = token_data.get("market_cap", 1)
+                        liquidity = token_data.get("liquidity", 0)
+                        
+                        # Filter 1: Volume/Market Cap ratio check (detect artificial volume)
+                        vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
+                        if vol_mc_ratio > 4.0:
+                            logger.warning(f"❌ BOT VOLUME FILTER: {token_name} rejected - suspicious volume/MC ratio {vol_mc_ratio:.1f}x (likely bot manipulation)")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Filter 2: Liquidity depth validation (ensure real backing)
+                        liquidity_mc_ratio = liquidity / market_cap if market_cap > 0 else 0
+                        if liquidity_mc_ratio < 0.15:  # Less than 15% liquidity backing
+                            logger.warning(f"❌ LIQUIDITY FILTER: {token_name} rejected - insufficient liquidity backing {liquidity_mc_ratio:.1%} (${liquidity:,.0f}/${market_cap:,.0f})")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Volume filters passed - log success
+                        logger.info(f"✅ VOLUME FILTERS PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liquidity: {liquidity_mc_ratio:.1%}")
+                        
                         # Add to memory after passing hard filters
                         discovered_token_memory[token_name] = current_time
                         save_discovered_token_memory(discovered_token_memory)
