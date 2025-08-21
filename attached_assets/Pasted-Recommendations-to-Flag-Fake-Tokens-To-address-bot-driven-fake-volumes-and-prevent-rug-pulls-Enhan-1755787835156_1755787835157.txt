@@ -1,0 +1,73 @@
+Recommendations to Flag Fake Tokens
+To address bot-driven fake volumes and prevent rug pulls:
+
+Enhance Market Validation (Stage 4):
+
+Modify MarketValidator in market_validator.py to analyze volume quality:
+pythonasync def _fetch_dexscreener_market_data(self, token_address: str) -> Optional[Dict[str, Any]]:
+    # Existing code...
+    market_data = {...}
+    # Add: Check unique wallets and buy/sell ratio
+    unique_wallets = await self._fetch_wallet_count(token_address)  # New Helius API call
+    buy_sell_ratio = await self._fetch_trade_ratio(token_address)   # New on-chain check
+    if unique_wallets < 50 or buy_sell_ratio < 0.7:  # <70% organic
+        return None  # Flag as suspicious
+    return market_data
+
+Use Helius API (already a fallback) to verify unique trading wallets (>50) and buy/sell balance. Wash trading shows low wallet diversity and symmetric trades.
+
+
+Adjust Conviction Scoring (Stage 7):
+
+In V2_conviction_scoring_complete.py, penalize extreme volume spikes:
+pythondef _calculate_factor_scores(self, social_metrics, chart_analysis, market_data):
+    scores = {...}
+    volume_ratio = market_data.get("volume_5min", 0) / market_data.get("volume_30min_avg", 1)
+    if volume_ratio > 5:  # Extreme spikes likely fake
+        scores["volume_spike"] = 0  # No points for suspicious volume
+    elif volume_ratio >= 2:
+        scores["volume_spike"] = 2
+    elif volume_ratio >= 1.5:
+        scores["volume_spike"] = 1
+    else:
+        scores["volume_spike"] = 0
+    return scores
+
+This caps bot-driven spikes, reducing fake tokens’ scores below 10.
+
+
+Add Post-Signal Monitoring:
+
+Extend SignalPerformanceTracker in simple_signal_tracker.py to poll DexScreener hourly for liquidity drops (>50%) post-signal, alerting @coincatcheraibot of potential rugs:
+pythonasync def monitor_signal(self, signal_data: Dict[str, Any]):
+    token_address = signal_data["token_address"]
+    initial_liquidity = signal_data["entry_liquidity"]
+    for _ in range(24):  # Check for 24h
+        current_data = await fetch_dexscreener_data(token_address)
+        if current_data["liquidity"] < initial_liquidity * 0.5:
+            await send_telegram_alert(f"RUG WARNING: {token_address} liquidity dropped")
+            break
+        await asyncio.sleep(3600)  # Wait 1h
+
+
+
+Incorporate X Sentiment (Stage 6):
+
+Enhance SocialVerifier to scan X for “rug” or “scam” mentions post-launch, lowering social_score if detected:
+pythonasync def _get_social_metrics(self, token_symbol: str, token_name: str = None):
+    result = await self._execute_tweetscout_search(query)
+    x_mentions = await self._search_x_for_risks(token_symbol)  # New X API call
+    if x_mentions.get("rug_mentions", 0) > 5:
+        result["social_score"] = max(0, result["social_score"] - 20)
+    return result
+
+
+
+Dynamic Thresholds:
+
+Adjust thresholds in volatile periods (e.g., raise min conviction to 12 if SOL dips >5% in 24h). Add to start_bot.py:
+pythonasync def process_token_pipeline(token_data):
+    sol_price_change = await fetch_sol_price_change()  # New API call
+    min_conviction = 12 if sol_price_change < -0.05 else 10
+    if token_data["conviction_score"] < min_conviction:
+        return
