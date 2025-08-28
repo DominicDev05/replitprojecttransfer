@@ -132,9 +132,9 @@ async def main():
                                   f"stage={chart_analysis.get('lifecycle_stage', 'unknown')}")
                         
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
-                        # Check liquidity requirement (using verified data)
-                        if token_data.get("liquidity", 0) < 15000:
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - liquidity ${token_data.get('liquidity', 0):,.0f} < $15K minimum")
+                        # Check liquidity requirement (using verified data) - LOWERED to $10K
+                        if token_data.get("liquidity", 0) < 10000:
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - liquidity ${token_data.get('liquidity', 0):,.0f} < $10K minimum")
                             processed_tokens.add(token_address)
                             continue
                         
@@ -144,11 +144,11 @@ async def main():
                             processed_tokens.add(token_address)
                             continue
                         
-                        # Check token age (avoid traps)
+                        # Check token age (avoid traps) - LOWERED to 45 minutes
                         project_age_hours = token_data.get("project_age_hours", 0)
                         age_hours = token_data.get("age_hours", project_age_hours)
-                        if age_hours < 1:
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - age {age_hours:.1f}h < 1h minimum (likely trap)")
+                        if age_hours < 0.75:  # 45 minutes = 0.75 hours
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - age {age_hours:.1f}h < 45min minimum (likely trap)")
                             processed_tokens.add(token_address)
                             continue
                         

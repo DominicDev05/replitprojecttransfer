@@ -40,9 +40,9 @@ class SolanaTrackerFilteredDiscovery:
         # Filter criteria - applied at API level (server-side)
         # OPTIMIZED FOR PROFITABLE TOKEN CAPTURE: Expanded range to catch winners
         self.filters = {
-            "min_market_cap": 10000,    # Lowered to catch AURA (+21,000%)
+            "min_market_cap": 10000,    # Optimized to catch AURA (+21,000%)
             "max_market_cap": 500000,   # Raised to catch PUMP (+30%) and other winners
-            "min_liquidity": 15000,     # Will be scaled by market cap in processing
+            "min_liquidity": 10000,     # LOWERED to $10K for better early detection
             "min_volume_5m": 1000,      # Minimum $1K 5-minute volume for real trading activity
             "min_age_minutes": 15,      # Reduced to catch viral launch phase (was 45)
             "max_age_hours": 72         # Maximum 72 hours age as requested

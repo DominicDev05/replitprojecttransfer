@@ -33,38 +33,38 @@ logger = logging.getLogger(__name__)
 
 def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     """
-    V2 Additive Conviction Scoring (0-15 points) - Updated with Chart Analysis
+    V2 Additive Conviction Scoring (0-16 points) - Updated with Chart Analysis & Community
     
     Awards clear points for measurable performance indicators:
-    - 2 points each: Tweet Count (20+), Unique Users (12+), Avg Engagement (400+), Volume Spike, Chart Momentum
-    - 1 point each: High Engagement Ratio/Army tag, Narrative Match
+    - 2 points each: Tweet Count (15+), Unique Users (10+), Avg Engagement (300+), Volume Spike, Chart Momentum
+    - 1 point each: High Engagement Ratio/Army tag, Narrative Match, Established Community (1K+ holders)
     - 3 points: Chart Trend Analysis (NEW: +3 bullish, 0 neutral, -3 bearish, -5 death spiral)
     
     Args:
         token_data: Token data dictionary
         
     Returns:
-        Conviction score (0-15 points, can go negative for bearish trends)
+        Conviction score (0-16 points, can go negative for bearish trends)
     """
     score = 0
 
-    # Factor 1: Tweet Count (2 points)
+    # Factor 1: Tweet Count (2 points) - LOWERED to 15
     tweet_count = token_data.get("tweet_count", 0)
-    if tweet_count >= 20:
+    if tweet_count >= 15:
         score += 2
-        logger.info(f"✓ Tweet Count: {tweet_count} ≥ 20 (+2 points)")
+        logger.info(f"✓ Tweet Count: {tweet_count} ≥ 15 (+2 points)")
 
-    # Factor 2: Unique Users (2 points)
+    # Factor 2: Unique Users (2 points) - LOWERED to 10
     unique_users = token_data.get("unique_users", 0)
-    if unique_users >= 12:
+    if unique_users >= 10:
         score += 2
-        logger.info(f"✓ Unique Users: {unique_users} ≥ 12 (+2 points)")
+        logger.info(f"✓ Unique Users: {unique_users} ≥ 10 (+2 points)")
 
-    # Factor 3: Average Engagement (2 points)
+    # Factor 3: Average Engagement (2 points) - LOWERED to 300
     avg_engagement = token_data.get("avg_engagement", 0)
-    if avg_engagement >= 400:
+    if avg_engagement >= 300:
         score += 2
-        logger.info(f"✓ Avg Engagement: {avg_engagement} ≥ 400 (+2 points)")
+        logger.info(f"✓ Avg Engagement: {avg_engagement} ≥ 300 (+2 points)")
 
     # Factor 4: Active Community Tag or High Engagement Ratio (1 point)
     engagement_ratio = token_data.get("engagement_ratio", 0)
@@ -102,7 +102,13 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         score += 1
         logger.info(f"✓ Narrative Match: True (+1 point)")
 
-    # Factor 8: Chart Trend Analysis (NEW - up to 3 points, can be negative)
+    # Factor 8: Established Community (NEW - 1 point for >1K holders)
+    holder_count = token_data.get("holder_count", 0)
+    if holder_count > 1000:
+        score += 1
+        logger.info(f"✓ Established Community: {holder_count} holders > 1K (+1 point)")
+
+    # Factor 9: Chart Trend Analysis (up to 3 points, can be negative)
     trend_score = token_data.get("trend_score", 0)
     trend_direction = token_data.get("trend_direction", "neutral")
     lifecycle_stage = token_data.get("lifecycle_stage", "unknown")
@@ -193,21 +199,21 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
         analysis = f"📉 BLOCKED: Bearish trend detected\nScore: {conviction_score}/15 (negative)\nTrend: {trend_direction}\nChart analysis prevents signal"
         return decision, signal_type, conviction_score, analysis
 
-    # Updated thresholds for 15-point scale with chart analysis
-    # SNIPER: 13/15 (87%) - Ultra-high conviction with bullish chart
-    # EARLY_ENTRY: 10/15 (67%) - Strong conviction with neutral+ chart
-    if conviction_score >= 13:
+    # Updated thresholds for 16-point scale with chart analysis
+    # SNIPER: 12/16 (75%) - Ultra-high conviction with bullish chart  
+    # EARLY_ENTRY: 9/16 (56%) - Strong conviction with neutral+ chart
+    if conviction_score >= 12:
         decision = "BUY"
         signal_type = "SNIPER"
-        analysis = f"🎯 Sniper Mode Triggered\nScore: {conviction_score}/15 points\nChart: {trend_direction} trend\nUltra-high conviction with strong chart confirmation"
-    elif conviction_score >= 10:
+        analysis = f"🎯 Sniper Mode Triggered\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nUltra-high conviction with strong chart confirmation"
+    elif conviction_score >= 9:
         decision = "BUY"
         signal_type = "EARLY_ENTRY"
-        analysis = f"⚡ Early Entry Mode\nScore: {conviction_score}/15 points\nChart: {trend_direction} trend\nStrong conviction with chart support"
+        analysis = f"⚡ Early Entry Mode\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nStrong conviction with chart support"
     else:
         decision = "SKIP"
         signal_type = "INSUFFICIENT_CONVICTION"
-        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/15 points\nChart: {trend_direction} trend\nNeed ≥10 for early entry, ≥13 for sniper"
+        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nNeed ≥9 for early entry, ≥12 for sniper"
 
     return decision, signal_type, conviction_score, analysis
 
