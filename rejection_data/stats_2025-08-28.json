@@ -1,0 +1,13 @@
+{
+  "date": "2025-08-28",
+  "tokens_processed": 54,
+  "hard_filter_rejections": 33,
+  "bot_volume_rejections": 12,
+  "chart_filter_rejections": 8,
+  "market_validation_rejections": 1,
+  "security_rejections": 0,
+  "social_rejections": 0,
+  "tokens_reaching_social": 0,
+  "signals_generated": 0,
+  "updated_at": "2025-08-28T22:52:15.126870"
+}

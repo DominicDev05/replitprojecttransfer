@@ -22,6 +22,7 @@ from dexscreener_data_verifier import verify_token_data
 from chart_analyzer import analyze_token_trend, chart_analyzer
 from reliable_telegram_sender import send_buy_signal
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
+from simple_rejection_tracker import rejection_tracker
 import json
 import time
 
@@ -116,6 +117,7 @@ async def main():
                         should_block, block_reason = chart_analyzer.should_block_signal(chart_analysis)
                         if should_block:
                             logger.warning(f"❌ CHART FILTER: {token_name} blocked - {block_reason}")
+                            rejection_tracker.log_rejection(token_data, "CHART_FILTER", block_reason, chart_analysis)
                             processed_tokens.add(token_address)
                             continue
                         
@@ -134,13 +136,17 @@ async def main():
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
                         # Check liquidity requirement (using verified data) - LOWERED to $10K
                         if token_data.get("liquidity", 0) < 10000:
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - liquidity ${token_data.get('liquidity', 0):,.0f} < $10K minimum")
+                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < $10K minimum"
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
                         
                         # Check market cap range
                         if token_data.get("market_cap", 0) > 5000000:
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)")
+                            rejection_reason = f"market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)"
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
                         
@@ -160,7 +166,9 @@ async def main():
                         # Filter 1: Volume/Market Cap ratio check (detect artificial volume)
                         vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
                         if vol_mc_ratio > 4.0:
-                            logger.warning(f"❌ BOT VOLUME FILTER: {token_name} rejected - suspicious volume/MC ratio {vol_mc_ratio:.1f}x (likely bot manipulation)")
+                            rejection_reason = f"suspicious volume/MC ratio {vol_mc_ratio:.1f}x (likely bot manipulation)"
+                            logger.warning(f"❌ BOT VOLUME FILTER: {token_name} rejected - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "BOT_VOLUME", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
                         
@@ -185,6 +193,7 @@ async def main():
                         
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
                             continue
                         
                         # Check market cap range in real-time
@@ -246,10 +255,12 @@ async def main():
                                 # Send Telegram signal
                                 await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
                                 logger.info(f"📤 Telegram signal sent for {token_name}")
+                                rejection_tracker.log_success(token_data, "SIGNAL_GENERATED")
                             else:
                                 logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
                         else:
                             logger.info(f"❌ Social verification FAILED for {token_name}")
+                            rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
                         
                         logger.info(f"✅ Processed token: {token_name}")
                         

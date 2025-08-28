@@ -50,6 +50,25 @@ Preferred communication style: Simple, everyday language.
 
 **Expected Impact**: Discovery cycles reduced from 300+ to 5-20 quality tokens with adequate liquidity.
 
+### Comprehensive Rejection Tracking System (August 28, 2025)
+**Implementation**: Added detailed tracking system for all token rejections to identify bottlenecks.
+
+**Features**:
+- JSON-based logging of every rejection with full token metrics
+- Stage-by-stage breakdown (HARD_FILTER, BOT_VOLUME, CHART_FILTER, etc.)
+- Pattern analysis for common rejection reasons
+- Daily statistics and processing efficiency metrics
+
+**Analysis Tools**:
+- `python3 view_rejection_data.py` - View today's rejection analysis
+- `python3 view_rejection_data.py 7` - Analyze last 7 days
+- `python3 view_rejection_data.py bottlenecks` - Identify main bottlenecks
+
+**Files Created**:
+- `rejection_data/rejections_YYYY-MM-DD.json` - Daily rejection logs
+- `rejection_data/stats_YYYY-MM-DD.json` - Daily processing statistics
+- `rejection_data/rejection_patterns.json` - Pattern analysis
+
 ## System Architecture
 
 ### Core Pipeline Architecture
