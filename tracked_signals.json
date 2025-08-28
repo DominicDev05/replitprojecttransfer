@@ -3022,5 +3022,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 128,
+    "token_name": "COPE BRO",
+    "token_symbol": "COPEBRO",
+    "token_address": "13SqpYe5jXCTkWoarj3aHffqgUF8TLNBCYMPkkp11ssh",
+    "signal_timestamp": "2025-08-28T20:09:04.304039",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 62016.946973711354,
+    "volume_5min_at_signal": 2067.0,
+    "liquidity_at_signal": 121024.1156520472,
+    "price_at_signal": 6.198e-05,
+    "tweet_count": 19,
+    "unique_users": 14,
+    "avg_engagement": 1136.0526315789473,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

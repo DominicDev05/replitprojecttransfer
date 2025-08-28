@@ -31,6 +31,13 @@ Preferred communication style: Simple, everyday language.
 
 **Fix Applied**: Enhanced tracking with backup system and comprehensive error handling.
 
+### Critical Uptime Issue (August 28, 2025)
+**Problem**: Bot missed "Cope" token during its discovery window (20x growth opportunity) due to computer shutdown causing downtime.
+
+**Impact**: Missed tokens that grow from <$500K to $10M+ during offline periods.
+
+**Solution Required**: Deploy to Replit Reserved VM for 24/7 uptime and continuous discovery.
+
 ## System Architecture
 
 ### Core Pipeline Architecture
