@@ -55,9 +55,11 @@ Preferred communication style: Simple, everyday language.
 
 **Features**:
 - JSON-based logging of every rejection with full token metrics
-- Stage-by-stage breakdown (HARD_FILTER, BOT_VOLUME, CHART_FILTER, etc.)
+- Complete pipeline tracking: HARD_FILTER, BOT_VOLUME, CHART_FILTER, MARKET_VALIDATION, SECURITY, SOCIAL, CONVICTION
+- Success tracking: SOCIAL_VERIFICATION, SIGNAL_GENERATED
 - Pattern analysis for common rejection reasons
 - Daily statistics and processing efficiency metrics
+- Bottleneck identification and optimization recommendations
 
 **Analysis Tools**:
 - `python3 view_rejection_data.py` - View today's rejection analysis

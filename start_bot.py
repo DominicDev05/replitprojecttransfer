@@ -154,7 +154,9 @@ async def main():
                         project_age_hours = token_data.get("project_age_hours", 0)
                         age_hours = token_data.get("age_hours", project_age_hours)
                         if age_hours < 0.75:  # 45 minutes = 0.75 hours
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - age {age_hours:.1f}h < 45min minimum (likely trap)")
+                            rejection_reason = f"age {age_hours:.1f}h < 45min minimum (likely trap)"
+                            logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
                         
@@ -175,7 +177,9 @@ async def main():
                         # Filter 2: Liquidity depth validation (ensure real backing)
                         liquidity_mc_ratio = liquidity / market_cap if market_cap > 0 else 0
                         if liquidity_mc_ratio < 0.15:  # Less than 15% liquidity backing
-                            logger.warning(f"❌ LIQUIDITY FILTER: {token_name} rejected - insufficient liquidity backing {liquidity_mc_ratio:.1%} (${liquidity:,.0f}/${market_cap:,.0f})")
+                            rejection_reason = f"insufficient liquidity backing {liquidity_mc_ratio:.1%} (${liquidity:,.0f}/${market_cap:,.0f})"
+                            logger.warning(f"❌ LIQUIDITY FILTER: {token_name} rejected - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
                         
@@ -201,10 +205,14 @@ async def main():
                             current_market_cap = market_data.get('market_cap', 0)
                             
                             if current_market_cap < 30000:
-                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} below 30K minimum")
+                                rejection_reason = f"Current market cap ${current_market_cap:,.0f} below 30K minimum"
+                                logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
+                                rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
                                 continue
                             elif current_market_cap > 5000000:
-                                logger.warning(f"❌ REJECTED {token_name}: Current market cap ${current_market_cap:,.0f} above $5M maximum")
+                                rejection_reason = f"Current market cap ${current_market_cap:,.0f} above $5M maximum"
+                                logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
+                                rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
                                 continue
                             
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
@@ -218,7 +226,9 @@ async def main():
                         red_flags = ['scam', 'rug', 'honeypot', 'fake', 'exploit']
                         
                         if any(flag in token_name_lower for flag in red_flags):
-                            logger.warning(f"❌ Security check FAILED: Red flag keyword in name")
+                            rejection_reason = f"Red flag keyword in name: {token_name}"
+                            logger.warning(f"❌ Security check FAILED: {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
                             is_safe = False
                         
                         if is_safe:
@@ -232,6 +242,7 @@ async def main():
                         
                         if is_socially_viable:
                             logger.info(f"✅ Social verification PASSED for {token_name}")
+                            rejection_tracker.log_success(token_data, "SOCIAL_VERIFICATION")
                             
                             # Map data for conviction scoring
                             token_data.update({
@@ -257,7 +268,9 @@ async def main():
                                 logger.info(f"📤 Telegram signal sent for {token_name}")
                                 rejection_tracker.log_success(token_data, "SIGNAL_GENERATED")
                             else:
+                                rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
                                 logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
+                                rejection_tracker.log_rejection(token_data, "CONVICTION", rejection_reason)
                         else:
                             logger.info(f"❌ Social verification FAILED for {token_name}")
                             rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
