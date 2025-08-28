@@ -38,6 +38,18 @@ Preferred communication style: Simple, everyday language.
 
 **Solution Required**: Deploy to Replit Reserved VM for 24/7 uptime and continuous discovery.
 
+### Discovery Filter Bug Fix (August 28, 2025)
+**Critical Issue**: Solana Tracker API called without liquidity filter, causing massive processing waste.
+
+**Problem**: 
+- API returned 300+ tokens with $0 liquidity per cycle
+- 99.9% rejected by local hard filters  
+- Processing 130K+ useless tokens daily
+
+**Fix Applied**: Added missing "minLiquidity": 10000 parameter to API calls.
+
+**Expected Impact**: Discovery cycles reduced from 300+ to 5-20 quality tokens with adequate liquidity.
+
 ## System Architecture
 
 ### Core Pipeline Architecture

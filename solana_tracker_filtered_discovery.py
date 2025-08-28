@@ -83,6 +83,7 @@ class SolanaTrackerFilteredDiscovery:
             params = {
                 "minMarketCap": 10000,   # Lowered to catch early viral tokens like AURA
                 "maxMarketCap": 500000,  # Raised to catch established winners
+                "minLiquidity": 10000,   # ✅ FIXED: Add missing liquidity filter!
                 "minVolume_5m": 1000,    # Slightly reduced for earlier detection
                 "minCreatedAt": timestamp_72h_ago,
                 "maxCreatedAt": self.get_timestamp_15min_ago(),  # Reduced from 45min to 15min
