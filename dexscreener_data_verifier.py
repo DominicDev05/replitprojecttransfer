@@ -154,7 +154,7 @@ class DexScreenerDataVerifier:
         corrected_data = original_data.copy()
         corrections_made = False
         
-        # Prioritize DexScreener data for critical metrics
+        # SMART DATA CORRECTION: Only fix clearly wrong data, preserve good pre-filtered data
         critical_fields = {
             'market_cap': 'market_cap',
             'liquidity': 'liquidity', 
@@ -167,9 +167,35 @@ class DexScreenerDataVerifier:
             original_value = float(original_data.get(field, 0))
             dex_value = float(dex_data.get(dex_field, 0))
             
-            # If DexScreener has significantly different data, use it
-            if dex_value > 0 and (original_value == 0 or abs(original_value - dex_value) / max(original_value, dex_value) > 0.2):
-                logger.info(f"🔧 Correcting {field}: {original_value:,.0f} → {dex_value:,.0f} for {original_data.get('name', 'Unknown')}")
+            # Only correct data in these cases:
+            # 1. Original data is missing (0 or None)
+            # 2. DexScreener data is significantly higher and original seems wrong
+            # 3. Don't override good pre-filtered liquidity data
+            
+            should_correct = False
+            
+            if original_value == 0 and dex_value > 0:
+                # Missing data - use DexScreener
+                should_correct = True
+                reason = "missing data"
+            elif field == 'liquidity' and original_value >= 10000 and dex_value > 0:
+                # CRITICAL: Don't override good liquidity data from pre-filtered APIs
+                # Solana Tracker already filtered for liquidity >= $50K
+                if dex_value < original_value * 0.1:  # DexScreener value is <10% of original
+                    logger.warning(f"🚨 DexScreener liquidity ${dex_value:,.0f} much lower than pre-filtered ${original_value:,.0f} - keeping original")
+                    should_correct = False
+                else:
+                    should_correct = False  # Keep pre-filtered liquidity data
+                    reason = "preserving pre-filtered data"
+            elif original_value > 0 and dex_value > 0:
+                # Both have data - only correct if DexScreener is significantly different
+                diff_ratio = abs(original_value - dex_value) / max(original_value, dex_value)
+                if diff_ratio > 0.5:  # More than 50% difference
+                    should_correct = True
+                    reason = f"{diff_ratio:.1%} difference"
+            
+            if should_correct:
+                logger.info(f"🔧 Correcting {field}: ${original_value:,.0f} → ${dex_value:,.0f} for {original_data.get('name', 'Unknown')} ({reason})")
                 corrected_data[field] = dex_value
                 corrections_made = True
         
