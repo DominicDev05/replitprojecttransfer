@@ -1,12 +1,12 @@
 {
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 463,
-    "avg_market_cap": 117258.56436747851,
-    "avg_liquidity": 1051.439654427647,
-    "avg_volume_24h": 2236606.7339740745,
+    "count": 482,
+    "avg_market_cap": 117279.99229926488,
+    "avg_liquidity": 1012.1135684647312,
+    "avg_volume_24h": 2266066.180020739,
     "first_seen": "2025-08-28T22:50:59.776287",
-    "last_seen": "2025-08-29T15:57:13.938345"
+    "last_seen": "2025-08-29T16:12:50.076973"
   },
   "CHART_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_FILTER_CHART_PATTERN",
@@ -19,30 +19,30 @@
   },
   "BOT_VOLUME_BOT_VOLUME": {
     "rejection_pattern": "BOT_VOLUME_BOT_VOLUME",
-    "count": 96,
-    "avg_market_cap": 112838.83001749602,
-    "avg_liquidity": 89004.25152815355,
-    "avg_volume_24h": 3347623.7035416663,
+    "count": 104,
+    "avg_market_cap": 112474.1546647933,
+    "avg_liquidity": 90512.21709420894,
+    "avg_volume_24h": 3395454.895384615,
     "first_seen": "2025-08-28T22:51:37.424117",
-    "last_seen": "2025-08-29T15:57:09.356797"
+    "last_seen": "2025-08-29T16:12:44.198060"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 114,
-    "avg_market_cap": 32524.22399972658,
-    "avg_liquidity": 22371.896788657414,
-    "avg_volume_24h": 1097908.3074561418,
+    "count": 120,
+    "avg_market_cap": 31674.401296694796,
+    "avg_liquidity": 22252.706022600745,
+    "avg_volume_24h": 1086234.8427500015,
     "first_seen": "2025-08-28T22:51:38.566962",
-    "last_seen": "2025-08-29T15:57:15.189502"
+    "last_seen": "2025-08-29T16:12:48.253745"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 64,
-    "avg_market_cap": 80231.1454794565,
-    "avg_liquidity": 79362.04287946777,
-    "avg_volume_24h": 15225.981249999997,
+    "count": 67,
+    "avg_market_cap": 81413.17279787903,
+    "avg_liquidity": 77808.9121094961,
+    "avg_volume_24h": 16378.138358208953,
     "first_seen": "2025-08-28T22:52:07.053976",
-    "last_seen": "2025-08-29T15:50:43.203943"
+    "last_seen": "2025-08-29T16:08:39.142499"
   },
   "CONVICTION_OTHER": {
     "rejection_pattern": "CONVICTION_OTHER",

@@ -139,9 +139,15 @@ class RealTimeMonitor:
             reason = risk_assessment.get('reason', 'Risk detected')
             current_roi = risk_assessment.get('current_roi', 0)
             
-            # Chart analysis
-            chart_signal = risk_assessment.get('chart_signal', 'NEUTRAL')
-            chart_reason = risk_assessment.get('chart_reason', '')
+            # Technical analysis details
+            technical_confidence = risk_assessment.get('technical_confidence', 0.5)
+            technical_reasons = risk_assessment.get('technical_reasons', [])
+            support_resistance = risk_assessment.get('support_resistance', {})
+            chart_patterns = risk_assessment.get('chart_patterns', {})
+            
+            # Support/Resistance levels
+            nearest_support = risk_assessment.get('position_analysis', {}).get('nearest_support')
+            nearest_resistance = risk_assessment.get('position_analysis', {}).get('nearest_resistance')
             
             # Create notification message
             if action == 'IMMEDIATE_SELL':
@@ -169,9 +175,14 @@ class RealTimeMonitor:
 • Urgency: {urgency}
 • Reason: {reason}
 
-**Chart Analysis:**
-• Signal: {chart_signal}
-• Analysis: {chart_reason}
+**Technical Analysis:**
+• Confidence: {technical_confidence:.1%}
+• Patterns: {len(chart_patterns.get('patterns', []))} detected
+• Trend: {chart_patterns.get('trend', 'neutral')}
+
+**Support/Resistance:**
+• Support: ${nearest_support:.6f} if nearest_support else 'None identified'
+• Resistance: ${nearest_resistance:.6f} if nearest_resistance else 'None identified'
 
 **Original Signal:**
 • Type: {signal_data.get('signal_type', 'Unknown')}

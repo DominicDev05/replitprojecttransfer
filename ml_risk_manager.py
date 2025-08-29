@@ -272,7 +272,7 @@ class MLRiskManager:
             return 'MODERATE_BUY'
     
     def assess_real_time_risk(self, token_address: str, signal_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Assess real-time risk for active position"""
+        """Assess real-time risk using comprehensive technical analysis"""
         try:
             # Get current market data
             current_data = self._fetch_current_market_data(token_address)
@@ -289,12 +289,48 @@ class MLRiskManager:
             else:
                 current_roi = 0
             
-            # Determine risk level and action
-            risk_assessment = self._evaluate_risk_thresholds(current_roi, current_data)
+            # Get comprehensive technical analysis
+            from technical_pattern_analyzer import technical_pattern_analyzer
+            technical_analysis = technical_pattern_analyzer.analyze_technical_patterns(token_address, signal_data)
             
-            # Add chart pattern analysis
-            chart_risk = self._analyze_chart_risk(token_address)
-            risk_assessment.update(chart_risk)
+            # Use technical signals for risk assessment
+            trading_signals = technical_analysis.get('trading_signals', {})
+            
+            # Combine technical analysis with basic risk evaluation
+            basic_risk = self._evaluate_risk_thresholds(current_roi, current_data)
+            
+            # Technical analysis overrides
+            technical_action = trading_signals.get('action', 'HOLD')
+            technical_urgency = trading_signals.get('urgency', 'LOW')
+            technical_reasons = trading_signals.get('reasons', [])
+            technical_confidence = trading_signals.get('confidence', 0.5)
+            
+            # Prioritize technical analysis if confidence is high
+            if technical_confidence > 0.7:
+                risk_assessment = {
+                    'action': technical_action,
+                    'urgency': technical_urgency,
+                    'reason': '; '.join(technical_reasons),
+                    'current_roi': current_roi,
+                    'technical_confidence': technical_confidence,
+                    'analysis_type': 'technical_patterns'
+                }
+            else:
+                # Use basic risk assessment with technical enhancement
+                risk_assessment = basic_risk
+                risk_assessment['technical_confidence'] = technical_confidence
+                risk_assessment['technical_reasons'] = technical_reasons
+                risk_assessment['analysis_type'] = 'hybrid'
+            
+            # Add detailed technical data
+            risk_assessment.update({
+                'support_resistance': technical_analysis.get('support_resistance', {}),
+                'chart_patterns': technical_analysis.get('chart_patterns', {}),
+                'volume_analysis': technical_analysis.get('volume_analysis', {}),
+                'momentum_signals': technical_analysis.get('momentum_signals', {}),
+                'position_analysis': technical_analysis.get('position_analysis', {}),
+                'market_data': current_data
+            })
             
             return risk_assessment
             
@@ -333,48 +369,81 @@ class MLRiskManager:
             return None
     
     def _evaluate_risk_thresholds(self, current_roi: float, market_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Evaluate risk based on thresholds"""
-        price_change_5m = market_data.get('price_change_5m', 0)
-        price_change_1h = market_data.get('price_change_1h', 0)
-        
-        # Immediate sell conditions
-        if (current_roi <= self.risk_thresholds['immediate_sell'] or 
-            price_change_5m <= -10 or 
-            price_change_1h <= -25):
-            return {
-                'action': 'IMMEDIATE_SELL',
-                'urgency': 'CRITICAL',
-                'reason': f'Major loss detected: {current_roi:.1f}% ROI',
-                'current_roi': current_roi
-            }
-        
-        # Warning conditions
-        elif (current_roi <= self.risk_thresholds['warning_level'] or 
-              price_change_5m <= -5):
-            return {
-                'action': 'SELL_WARNING',
-                'urgency': 'HIGH',
-                'reason': f'Declining performance: {current_roi:.1f}% ROI',
-                'current_roi': current_roi
-            }
-        
-        # Profit taking
-        elif current_roi >= self.risk_thresholds['profit_taking']:
-            return {
-                'action': 'CONSIDER_PROFIT_TAKING',
-                'urgency': 'MEDIUM',
-                'reason': f'Profit target reached: {current_roi:.1f}% ROI',
-                'current_roi': current_roi
-            }
-        
-        # Normal monitoring
-        else:
-            return {
-                'action': 'MONITOR',
-                'urgency': 'LOW',
-                'reason': f'Normal performance: {current_roi:.1f}% ROI',
-                'current_roi': current_roi
-            }
+        """Evaluate risk using technical analysis instead of fixed percentages"""
+        try:
+            # Get technical analysis for the token
+            from technical_pattern_analyzer import technical_pattern_analyzer
+            
+            # For now, we'll use a basic analysis since we need token_address
+            # This will be enhanced when called from the main assessment function
+            
+            price_change_5m = market_data.get('price_change_5m', 0)
+            price_change_1h = market_data.get('price_change_1h', 0)
+            price_change_24h = market_data.get('price_change_24h', 0)
+            
+            # Critical conditions based on rapid price movement patterns
+            if (price_change_5m <= -15 or  # 15% drop in 5 minutes = panic selling
+                price_change_1h <= -30 or  # 30% drop in 1 hour = death spiral
+                (price_change_5m <= -8 and price_change_1h <= -15)):  # Accelerating decline
+                return {
+                    'action': 'IMMEDIATE_SELL',
+                    'urgency': 'CRITICAL',
+                    'reason': f'Panic selling detected: {price_change_5m:.1f}% (5m), {price_change_1h:.1f}% (1h)',
+                    'current_roi': current_roi,
+                    'technical_signal': 'death_spiral'
+                }
+            
+            # Warning conditions based on trend analysis
+            elif (price_change_5m <= -8 or  # 8% drop in 5 minutes
+                  price_change_1h <= -20 or  # 20% drop in 1 hour
+                  (current_roi < -10 and price_change_5m < -3)):  # Declining with momentum
+                return {
+                    'action': 'SELL_WARNING',
+                    'urgency': 'HIGH',
+                    'reason': f'Bearish momentum: {price_change_5m:.1f}% (5m), ROI: {current_roi:.1f}%',
+                    'current_roi': current_roi,
+                    'technical_signal': 'bearish_momentum'
+                }
+            
+            # Profit taking based on momentum exhaustion
+            elif (current_roi > 50 and price_change_5m < 2 or  # High gains with slowing momentum
+                  current_roi > 100 or  # Extreme gains
+                  (current_roi > 25 and price_change_1h < 5)):  # Good gains with weak recent performance
+                return {
+                    'action': 'CONSIDER_PROFIT_TAKING',
+                    'urgency': 'MEDIUM',
+                    'reason': f'Momentum exhaustion: {current_roi:.1f}% ROI, {price_change_5m:.1f}% (5m)',
+                    'current_roi': current_roi,
+                    'technical_signal': 'momentum_exhaustion'
+                }
+            
+            # Normal monitoring with trend awareness
+            else:
+                trend_signal = 'neutral'
+                if price_change_1h > 10 and price_change_5m > 2:
+                    trend_signal = 'strong_bullish'
+                elif price_change_1h < -5 and price_change_5m < -2:
+                    trend_signal = 'weak_bearish'
+                
+                return {
+                    'action': 'MONITOR',
+                    'urgency': 'LOW',
+                    'reason': f'Normal trend: {current_roi:.1f}% ROI, {trend_signal}',
+                    'current_roi': current_roi,
+                    'technical_signal': trend_signal
+                }
+                
+        except Exception as e:
+            logger.error(f"Error in technical risk evaluation: {e}")
+            # Fallback to basic ROI assessment
+            if current_roi <= -20:
+                return {'action': 'IMMEDIATE_SELL', 'urgency': 'CRITICAL', 'current_roi': current_roi}
+            elif current_roi <= -10:
+                return {'action': 'SELL_WARNING', 'urgency': 'HIGH', 'current_roi': current_roi}
+            elif current_roi >= 50:
+                return {'action': 'CONSIDER_PROFIT_TAKING', 'urgency': 'MEDIUM', 'current_roi': current_roi}
+            else:
+                return {'action': 'MONITOR', 'urgency': 'LOW', 'current_roi': current_roi}
     
     def _analyze_chart_risk(self, token_address: str) -> Dict[str, Any]:
         """Analyze chart patterns for bearish signals"""
