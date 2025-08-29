@@ -268,9 +268,15 @@ async def main():
                                 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
-                                    # Log signal generation success
-                                    rejection_tracker.log_success(token_data, "SIGNAL_GENERATED")
-                                    logger.info(f"✅ Signal tracking logged for {token_name}")
+                                    
+                                    # Track signal for performance analysis (NOT in rejection stats)
+                                    from signal_performance_tracker import signal_performance_tracker
+                                    tracking_success = signal_performance_tracker.log_signal(token_data, signal_type, conviction_score)
+                                    
+                                    if tracking_success:
+                                        logger.info(f"✅ Signal logged for performance tracking: {token_name}")
+                                    else:
+                                        logger.warning(f"⚠️ Signal sent but tracking failed for {token_name}")
                                 else:
                                     logger.error(f"❌ Failed to send Telegram signal for {token_name}")
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
