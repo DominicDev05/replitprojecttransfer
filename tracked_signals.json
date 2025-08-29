@@ -3050,5 +3050,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 129,
+    "token_name": "Justice for Affan",
+    "token_symbol": "AFFAN",
+    "token_address": "9TNvhNhAGg3hgCGsjPQvkJ179A3GTVB1NSkmsP3Wpump",
+    "signal_timestamp": "2025-08-29T11:01:30.084820",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 166996.53954663585,
+    "volume_5min_at_signal": 28158.0,
+    "liquidity_at_signal": 51756.875592997414,
+    "price_at_signal": 0.0001704,
+    "tweet_count": 20,
+    "unique_users": 20,
+    "avg_engagement": 703.65,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
