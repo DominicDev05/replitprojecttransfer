@@ -79,16 +79,17 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # OPTIMIZED API FILTERS to catch profitable tokens
+            # API FILTERS - Note: These filters are BROKEN on server side!
+            # We still send them but rely on client-side filtering for actual enforcement
             params = {
-                "minMarketCap": 10000,   # Lowered to catch early viral tokens like AURA
-                "maxMarketCap": 500000,  # Raised to catch established winners
-                "minLiquidity": 10000,   # ✅ FIXED: Add missing liquidity filter!
-                "minVolume_5m": 1000,    # Slightly reduced for earlier detection
+                "minMarketCap": 50000,   # Higher to try reducing junk (though API ignores this)
+                "maxMarketCap": 500000,  # Max range for memecoin opportunities
+                "minLiquidity": 50000,   # Much higher since API filter is broken
+                "minVolume_5m": 5000,    # Higher threshold to reduce API load
                 "minCreatedAt": timestamp_72h_ago,
-                "maxCreatedAt": self.get_timestamp_15min_ago(),  # Reduced from 45min to 15min
-                "sort": "volume_5m:desc"
-                # No limit - get all available tokens in expanded range
+                "maxCreatedAt": self.get_timestamp_15min_ago(),
+                "sort": "volume_5m:desc",
+                "limit": 100  # Limit API response to reduce processing load
             }
             
             logger.info(f"API params: {params}")
@@ -121,61 +122,77 @@ class SolanaTrackerFilteredDiscovery:
             logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker - applying client-side filtering...")
             logger.warning(f"⚠️ API server-side filters NOT working - applying strict client-side validation")
             
-            # CLIENT-SIDE FILTERING - API filters are broken
+            # CRITICAL FIX: Aggressive client-side filtering since API filters are broken
             validated_tokens = []
             rejected_count = 0
             
+            logger.info(f"Raw API returned {len(tokens)} tokens - applying STRICT client-side filters")
+            
             for token in tokens:
                 market_cap = token.get('marketCapUsd', 0)
-                liquidity = token.get('liquidityUsd', 0)
+                liquidity = token.get('liquidityUsd', 0)  
                 volume_5m = token.get('volume_5m', 0)
+                volume_24h = token.get('volume_24h', 0)
                 created_at = token.get('createdAt', 0)
                 token_name = token.get('name', 'Unknown')
                 
-                # Print every token's key metrics immediately after API response
-                logger.info(f"Token: {token_name} | MarketCap: ${market_cap:,.0f} | Liquidity: ${liquidity:,.0f} | Volume5m: ${volume_5m:,.0f} | CreatedAt: {created_at}")
-                
-                # CLIENT-SIDE VALIDATION - API filters working, minimal validation needed
+                # STRICT CLIENT-SIDE FILTERING to compensate for broken API
                 failed_filters = []
                 
-                # Volume validation with 2K threshold
-                if not volume_5m or volume_5m < 2000:
-                    failed_filters.append(f"Volume5m {volume_5m:,.0f} below 2K")
+                # LIQUIDITY FILTER - Critical since API filter is broken
+                if not liquidity or liquidity < 10000:
+                    failed_filters.append(f"Liquidity ${liquidity:,.0f} < $10K minimum")
                 
-                # Market cap validation (API should handle this, but verify)
-                if not market_cap or market_cap < 30000 or market_cap > 200000:
-                    failed_filters.append(f"MarketCap ${market_cap:,.0f} outside range")
+                # MARKET CAP FILTER - API filter broken
+                if not market_cap or market_cap < 10000 or market_cap > 500000:
+                    failed_filters.append(f"MarketCap ${market_cap:,.0f} outside $10K-$500K range")
                 
-                # Data quality check
+                # VOLUME FILTER - Enhanced validation
+                if not volume_5m or volume_5m < 1000:
+                    failed_filters.append(f"Volume5m ${volume_5m:,.0f} < $1K minimum")
+                
+                # Data quality validation
                 if not created_at or created_at == 0:
-                    failed_filters.append(f"Missing timestamp")
+                    failed_filters.append(f"Missing creation timestamp")
                 
-                # Check age (45min to 72h ago)
+                # Age validation (15min to 72h ago) - optimized thresholds
                 current_time_ms = int(time.time() * 1000)
                 min_age_ms = current_time_ms - (72 * 60 * 60 * 1000)  # 72h ago
-                max_age_ms = current_time_ms - (45 * 60 * 1000)       # 45min ago
+                max_age_ms = current_time_ms - (15 * 60 * 1000)       # 15min ago (optimized)
                 
                 if created_at < min_age_ms or created_at > max_age_ms:
-                    failed_filters.append(f"Age outside 45m-72h range")
+                    failed_filters.append(f"Age outside 15m-72h range")
                 
-                # Skip invalid tokens and log warning
+                # Skip invalid tokens - don't waste processing time
                 if failed_filters:
-                    logger.warning(f"🚫 REJECTED: {token_name} — {', '.join(failed_filters)}")
                     rejected_count += 1
+                    # Only log first few rejections to avoid spam
+                    if rejected_count <= 5:
+                        logger.info(f"❌ REJECTED: {token_name} — {', '.join(failed_filters)}")
+                    elif rejected_count == 6:
+                        logger.info(f"❌ ... (suppressing further rejection logs)")
                     continue
                 
-                # Token passed all filters
+                # Token passed all strict filters - safe to process
+                logger.info(f"✅ PASSED: {token_name} | MC=${market_cap:,.0f} | Liq=${liquidity:,.0f} | Vol5m=${volume_5m:,.0f}")
                 validated_tokens.append(token)
             
-            if rejected_count > 0:
-                logger.warning(f"⚠️ VOLUME FILTER ACTIVE: Rejected {rejected_count} tokens with insufficient volume")
+            # Summary of filtering efficiency
+            efficiency = (len(validated_tokens) / len(tokens) * 100) if tokens else 0
             
-            # Log warning if any token violated filter rules
-            if len(validated_tokens) < len(tokens):
-                logger.warning(f"⚠️ SERVER-SIDE FILTERING FAILED: {len(tokens) - len(validated_tokens)} tokens violated filter rules")
-                logger.warning(f"Params used: {params}")
+            logger.warning(f"🚨 FILTERING SUMMARY:")
+            logger.warning(f"   API returned: {len(tokens)} tokens")
+            logger.warning(f"   Client rejected: {rejected_count} tokens")
+            logger.warning(f"   Valid tokens: {len(validated_tokens)} tokens")
+            logger.warning(f"   Efficiency: {efficiency:.1f}% (target: >80%)")
             
-            logger.info(f"✅ {len(validated_tokens)} tokens passed strict filter validation")
+            if efficiency < 50:
+                logger.error(f"❌ CRITICAL INEFFICIENCY: API filtering is completely broken!")
+                logger.error(f"   Recommendation: Switch to different API or raise thresholds")
+            elif efficiency < 80:
+                logger.warning(f"⚠️ LOW EFFICIENCY: API filtering partially broken")
+            
+            logger.info(f"✅ {len(validated_tokens)} high-quality tokens ready for processing")
             return validated_tokens
             
         except Exception as e:

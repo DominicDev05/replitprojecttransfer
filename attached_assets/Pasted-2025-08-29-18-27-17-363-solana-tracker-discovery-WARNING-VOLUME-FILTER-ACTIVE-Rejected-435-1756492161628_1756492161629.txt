@@ -1,0 +1,282 @@
+2025-08-29 18:27:17,363 - solana_tracker_discovery - WARNING - ⚠️ VOLUME FILTER ACTIVE: Rejected 435 tokens with insufficient volume
+2025-08-29 18:27:17,363 - solana_tracker_discovery - WARNING - ⚠️ SERVER-SIDE FILTERING FAILED: 435 tokens violated filter rules
+2025-08-29 18:27:17,363 - solana_tracker_discovery - WARNING - Params used: {'minMarketCap': 10000, 'maxMarketCap': 500000, 'minLiquidity': 10000, 'minVolume_5m': 1000, 'minCreatedAt': 1756232835791, 'maxCreatedAt': 1756491135791, 'sort': 'volume_5m:desc'}
+2025-08-29 18:27:17,363 - solana_tracker_discovery - INFO - ✅ 62 tokens passed strict filter validation
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: DogeFork🔥 (746.8 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Derage (317.8 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: China Moblie (452.9 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Rashism (155.1 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Solgni AI (722.5 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: DogeFork (658.6 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: AIShowSpeed (591.0 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Being a Man (101.8 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Xiaomi🔥 (743.7 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Little Red Book (507.6 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: AIShowSpeed (79.3 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: TSMC (211.0 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: 京东🔥 (710.5 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: iShowSpeed AI Companion (618.7 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Binance PILL (373.4 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: AlibabaAI (381.3 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Palantir (47.8 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: PepeFork (669.4 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Palantir (82.6 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: LVMH (330.0 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: LET IT GO (155.8 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: AIShowSpeed (105.9 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: GrokGov (87.7 min old)
+2025-08-29 18:27:17,364 - solana_tracker_discovery - INFO - ✅ Age validated: Cristiano Ronaldo (356.9 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: DELUSIONAL COIN (659.0 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Nezha (585.7 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: AIShowSpeed (359.5 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: CGPT (86.0 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: DMpro (680.9 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Doug 🔺 (225.6 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Bee-Bee (753.1 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Shoggoth Mini (130.2 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Blue Cat (676.4 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: iShowSpeed AI Companion (618.8 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Useless Red Circle (190.3 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Cope (716.3 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: gaslighting (355.8 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: hog (606.5 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Mongoru Inu (74.8 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: BUMCOIN (705.7 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Useless Red Circle (198.1 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: japanese aura (755.9 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Hope (91.6 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Justice for Affan (446.8 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: turtlewifwheels (183.8 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Frostie (760.6 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: unemployment glow (158.7 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Shoggoth AI Companion (143.3 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Y U NO (77.2 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Long Term Investment (347.3 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Brojak (434.2 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: DROG (215.0 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Yuki the Ferret (407.6 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: mootcoin (727.5 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: AIShowSpeed (609.2 min old)
+2025-08-29 18:27:17,365 - solana_tracker_discovery - INFO - ✅ Age validated: Murder Language Model (413.1 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Age validated: Being a Man (319.5 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Age validated: Monalisa (179.5 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Age validated: Human Slur (508.8 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Age validated: Dont Hide (272.1 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Age validated: Trolljak Master Baiter (542.9 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Age validated: Dodo (76.9 min old)
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - Age filtering: 62 → 62 tokens
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: DogeFork🔥 - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Derage - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: China Moblie - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Rashism - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Solgni AI - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: DogeFork - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: AIShowSpeed - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Being a Man - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Xiaomi🔥 - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Little Red Book - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: AIShowSpeed - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: TSMC - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: 京东🔥 - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: iShowSpeed AI Companion - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Binance PILL - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: AlibabaAI - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Palantir - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: PepeFork - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: Palantir - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: LVMH - Pipeline will handle security verification
+2025-08-29 18:27:17,366 - solana_tracker_discovery - INFO - ✅ Added token to batch: LET IT GO - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: AIShowSpeed - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: GrokGov - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Cristiano Ronaldo - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: DELUSIONAL COIN - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Nezha - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: AIShowSpeed - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: CGPT - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: DMpro - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Doug 🔺 - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Bee-Bee - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Shoggoth Mini - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Blue Cat - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: iShowSpeed AI Companion - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Useless Red Circle - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Cope - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: gaslighting - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: hog - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Mongoru Inu - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: BUMCOIN - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Useless Red Circle - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: japanese aura - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Hope - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Justice for Affan - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: turtlewifwheels - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Frostie - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: unemployment glow - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Shoggoth AI Companion - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Y U NO - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Long Term Investment - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Brojak - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: DROG - Pipeline will handle security verification
+2025-08-29 18:27:17,367 - solana_tracker_discovery - INFO - ✅ Added token to batch: Yuki the Ferret - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: mootcoin - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: AIShowSpeed - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Murder Language Model - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Being a Man - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Monalisa - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Human Slur - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Dont Hide - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Trolljak Master Baiter - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Added token to batch: Dodo - Pipeline will handle security verification
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - Normalized 62 tokens with valid data
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - ✅ Found 62 tokens meeting ALL criteria!
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - Token 1: DogeFork🔥 (DORK💎) - Age: 12.4h, Market Cap: $181,382, Liquidity: $212,333
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - Token 2: Derage (Derage) - Age: 5.3h, Market Cap: $194,183, Liquidity: $203,387
+2025-08-29 18:27:17,368 - solana_tracker_discovery - INFO - Token 3: China Moblie (移动) - Age: 7.5h, Market Cap: $140,183, Liquidity: $186,149
+2025-08-29 18:27:17,368 - start_bot - INFO - ✅ Found 62 tokens for processing
+2025-08-29 18:27:17,368 - start_bot - INFO - ⏱️ Waiting 1 minute before next discovery...
+^[[A^[[A^[[A^[[A^[[A^[[A^[[A2025-08-29 18:28:17,428 - start_bot - INFO - 🔍 Starting discovery cycle...
+2025-08-29 18:28:17,429 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-08-29 18:28:17,429 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-08-29 18:28:17,429 - solana_tracker_discovery - INFO - API params: {'minMarketCap': 10000, 'maxMarketCap': 500000, 'minLiquidity': 10000, 'minVolume_5m': 1000, 'minCreatedAt': 1756232897429, 'maxCreatedAt': 1756491197429, 'sort': 'volume_5m:desc'}
+2025-08-29 18:28:17,429 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-08-29 18:28:17,429 - solana_tracker_discovery - INFO - Headers: {'x-api-key': '801e2e2b-eae6-44c2-87d1-24ad43ecf6bf', 'Accept': 'application/json'}
+2025-08-29 18:28:19,057 - solana_tracker_discovery - INFO - Response status: 200
+2025-08-29 18:28:19,058 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"CLjbqUiF1SrxkHh3VN7X2AQjJ66MGGPC92vGMp9XsvQi_3WHV6zQpxsM6RbJuDhe1qBwT1LJFvjTcxTfhTFQT6221","name":"Little Pepe","symbol":"LILPEPE","mint":"CLjbqUiF1SrxkHh3VN7X2AQjJ66MGGPC92vGMp9XsvQi","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fimages.pump.fun%2Fcoin-image%2FCvuwnjS76HJBvH9ZJ7sGpsEGyzjnXLeh85HJebPBNe18%3Fvariant%3D86x86%26ipfs%3Dbafkreihb3txstdxwitqx7xpqxwghihxlfulenb2ekdeevqqiehvitqr5wm%26src%3Dhttps%253A%252F%252Fipfs.io%252Fipfs%252Fbafk
+2025-08-29 18:28:19,062 - solana_tracker_discovery - INFO - Successfully fetched 497 tokens from Solana Tracker - applying client-side filtering...
+2025-08-29 18:28:19,062 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT working - applying strict client-side validation
+2025-08-29 18:28:19,062 - solana_tracker_discovery - INFO - Token: Little Pepe | MarketCap: $336,406 | Liquidity: $479,845 | Volume5m: $719,231 | CreatedAt: 1756489695334
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Little Pepe — MarketCap $336,406 outside range, Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: The Eagle | MarketCap: $288,698 | Liquidity: $253,602 | Volume5m: $24,102 | CreatedAt: 1756491165252
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: The Eagle — MarketCap $288,698 outside range, Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Ducks in Space | MarketCap: $277,058 | Liquidity: $239,030 | Volume5m: $38,991 | CreatedAt: 1756469277848
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Ducks in Space — MarketCap $277,058 outside range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: DogeFork🔥 | MarketCap: $181,382 | Liquidity: $212,333 | Volume5m: $44,826 | CreatedAt: 1756447229000
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Y U NO GUY | MarketCap: $189,600 | Liquidity: $209,123 | Volume5m: $147,284 | CreatedAt: 1756490532994
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Y U NO GUY — Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Derage | MarketCap: $194,183 | Liquidity: $203,387 | Volume5m: $45,564 | CreatedAt: 1756472967649
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Copa | MarketCap: $145,490 | Liquidity: $195,804 | Volume5m: $243,127 | CreatedAt: 1756490238308
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Copa — Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: China Moblie | MarketCap: $140,183 | Liquidity: $186,149 | Volume5m: $56,803 | CreatedAt: 1756464865367
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Rashism | MarketCap: $184,139 | Liquidity: $184,122 | Volume5m: $29,733 | CreatedAt: 1756482732529
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Solgni AI | MarketCap: $153,943 | Liquidity: $179,354 | Volume5m: $8,161 | CreatedAt: 1756448685298
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: DogeFork | MarketCap: $142,539 | Liquidity: $165,457 | Volume5m: $40,295 | CreatedAt: 1756452521194
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: AIShowSpeed | MarketCap: $119,185 | Liquidity: $157,529 | Volume5m: $9,032 | CreatedAt: 1756456576043
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Being a Man | MarketCap: $113,372 | Liquidity: $155,886 | Volume5m: $69,733 | CreatedAt: 1756485931353
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Xiaomi🔥 | MarketCap: $106,831 | Liquidity: $153,880 | Volume5m: $44,579 | CreatedAt: 1756447414548
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: AIShowSpeed | MarketCap: $126,043 | Liquidity: $153,259 | Volume5m: $40,336 | CreatedAt: 1756487278752
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Little Red Book | MarketCap: $119,521 | Liquidity: $152,422 | Volume5m: $41,899 | CreatedAt: 1756461581532
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Y U NO GUY | MarketCap: $94,946 | Liquidity: $150,839 | Volume5m: $8,782 | CreatedAt: 1756489542726
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Y U NO GUY — Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: TSMC | MarketCap: $98,012 | Liquidity: $146,809 | Volume5m: $42,529 | CreatedAt: 1756479379733
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Mongoru Inu | MarketCap: $92,380 | Liquidity: $139,838 | Volume5m: $70,135 | CreatedAt: 1756490691913
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Mongoru Inu — Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: 京东🔥 | MarketCap: $87,857 | Liquidity: $138,890 | Volume5m: $42,193 | CreatedAt: 1756449406832
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: iShowSpeed AI Companion | MarketCap: $93,314 | Liquidity: $138,092 | Volume5m: $25,088 | CreatedAt: 1756454915622
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Binance PILL | MarketCap: $89,228 | Liquidity: $137,126 | Volume5m: $13,804 | CreatedAt: 1756469632387
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Leading The Future AI | MarketCap: $92,249 | Liquidity: $136,965 | Volume5m: $35,866 | CreatedAt: 1756490812271
+2025-08-29 18:28:19,063 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Leading The Future AI — Age outside 45m-72h range
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: Palantir | MarketCap: $88,748 | Liquidity: $136,867 | Volume5m: $39,884 | CreatedAt: 1756489166323
+2025-08-29 18:28:19,063 - solana_tracker_discovery - INFO - Token: AlibabaAI | MarketCap: $83,866 | Liquidity: $136,464 | Volume5m: $35,878 | CreatedAt: 1756469159297
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: PepeFork | MarketCap: $87,877 | Liquidity: $134,473 | Volume5m: $30,553 | CreatedAt: 1756451874546
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Palantir | MarketCap: $74,127 | Liquidity: $125,548 | Volume5m: $39,970 | CreatedAt: 1756487081775
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: LVMH | MarketCap: $68,659 | Liquidity: $122,932 | Volume5m: $45,359 | CreatedAt: 1756472237801
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: LET IT GO | MarketCap: $73,186 | Liquidity: $122,476 | Volume5m: $26,380 | CreatedAt: 1756482690456
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: AIShowSpeed | MarketCap: $77,495 | Liquidity: $120,801 | Volume5m: $41,074 | CreatedAt: 1756485680856
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: GrokGov | MarketCap: $74,414 | Liquidity: $117,854 | Volume5m: $39,204 | CreatedAt: 1756486772322
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Cristiano Ronaldo | MarketCap: $116,198 | Liquidity: $116,187 | Volume5m: $12,701 | CreatedAt: 1756470622924
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: DELUSIONAL COIN | MarketCap: $68,656 | Liquidity: $115,956 | Volume5m: $30,644 | CreatedAt: 1756452499393
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Nezha | MarketCap: $61,600 | Liquidity: $109,531 | Volume5m: $29,544 | CreatedAt: 1756456893870
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: AIShowSpeed | MarketCap: $56,850 | Liquidity: $105,119 | Volume5m: $45,069 | CreatedAt: 1756470465165
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: CGPT | MarketCap: $65,689 | Liquidity: $96,838 | Volume5m: $140,196 | CreatedAt: 1756486875795
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: The Eagle | MarketCap: $83,246 | Liquidity: $95,404 | Volume5m: $2,206 | CreatedAt: 1756490782454
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: The Eagle — Age outside 45m-72h range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: DogeFork | MarketCap: $360,290 | Liquidity: $84,266 | Volume5m: $17,330 | CreatedAt: 1756445422640
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: DogeFork — MarketCap $360,290 outside range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: DMpro | MarketCap: $105,008 | Liquidity: $81,789 | Volume5m: $38,246 | CreatedAt: 1756451183927
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Doraem | MarketCap: $74,836 | Liquidity: $80,521 | Volume5m: $52,755 | CreatedAt: 1756489845662
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Doraem — Age outside 45m-72h range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Copetard | MarketCap: $395,580 | Liquidity: $79,688 | Volume5m: $14,521 | CreatedAt: 1756479770882
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Copetard — MarketCap $395,580 outside range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: JELLY TIME | MarketCap: $404,347 | Liquidity: $79,203 | Volume5m: $15,887 | CreatedAt: 1756481793869
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: JELLY TIME — MarketCap $404,347 outside range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Doug 🔺 | MarketCap: $47,512 | Liquidity: $64,563 | Volume5m: $184,398 | CreatedAt: 1756478503992
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Y U NO GUY | MarketCap: $265,002 | Liquidity: $63,260 | Volume5m: $25,548 | CreatedAt: 1756488099451
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Y U NO GUY — MarketCap $265,002 outside range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Bee-Bee | MarketCap: $47,830 | Liquidity: $57,913 | Volume5m: $43,379 | CreatedAt: 1756446851323
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Shoggoth Mini | MarketCap: $176,008 | Liquidity: $54,419 | Volume5m: $12,091 | CreatedAt: 1756484225571
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Blue Cat | MarketCap: $39,394 | Liquidity: $53,932 | Volume5m: $122,923 | CreatedAt: 1756451450725
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: iShowSpeed AI Companion | MarketCap: $132,360 | Liquidity: $52,230 | Volume5m: $8,253 | CreatedAt: 1756454906414
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Useless Red Circle | MarketCap: $126,007 | Liquidity: $51,161 | Volume5m: $8,151 | CreatedAt: 1756480619677
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Cope | MarketCap: $118,098 | Liquidity: $50,124 | Volume5m: $6,365 | CreatedAt: 1756449060552
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: gaslighting | MarketCap: $162,796 | Liquidity: $48,674 | Volume5m: $6,661 | CreatedAt: 1756470686818
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: hog | MarketCap: $34,292 | Liquidity: $48,493 | Volume5m: $44,180 | CreatedAt: 1756455645156
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: spiritcoin | MarketCap: $156,719 | Liquidity: $48,152 | Volume5m: $34,289 | CreatedAt: 1756490004823
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: spiritcoin — Age outside 45m-72h range
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: Useless Red Circle | MarketCap: $83,163 | Liquidity: $47,301 | Volume5m: $47,259 | CreatedAt: 1756480151409
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: BUMCOIN | MarketCap: $126,975 | Liquidity: $47,117 | Volume5m: $4,607 | CreatedAt: 1756449696175
+2025-08-29 18:28:19,064 - solana_tracker_discovery - INFO - Token: CatGPT | MarketCap: $26,895 | Liquidity: $46,896 | Volume5m: $34,394 | CreatedAt: 1756452943043
+2025-08-29 18:28:19,064 - solana_tracker_discovery - WARNING - 🚫 REJECTED: CatGPT — MarketCap $26,895 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: japanese aura | MarketCap: $102,541 | Liquidity: $46,848 | Volume5m: $8,252 | CreatedAt: 1756446680354
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Hope | MarketCap: $82,701 | Liquidity: $46,596 | Volume5m: $24,609 | CreatedAt: 1756486538030
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Justice for Affan | MarketCap: $143,524 | Liquidity: $46,493 | Volume5m: $7,431 | CreatedAt: 1756465227484
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: turtlewifwheels | MarketCap: $143,101 | Liquidity: $46,338 | Volume5m: $8,133 | CreatedAt: 1756481009971
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Frostie | MarketCap: $99,784 | Liquidity: $46,305 | Volume5m: $9,187 | CreatedAt: 1756446398420
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: The Tranny Effect | MarketCap: $30,019 | Liquidity: $45,455 | Volume5m: $10,920 | CreatedAt: 1756491133851
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: The Tranny Effect — Age outside 45m-72h range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: unemployment glow | MarketCap: $139,210 | Liquidity: $45,318 | Volume5m: $8,715 | CreatedAt: 1756482517824
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Shoggoth AI Companion | MarketCap: $77,208 | Liquidity: $45,183 | Volume5m: $56,212 | CreatedAt: 1756483438881
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Y U NO | MarketCap: $75,515 | Liquidity: $44,499 | Volume5m: $37,116 | CreatedAt: 1756487407890
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: GOLD PEPE | MarketCap: $28,529 | Liquidity: $44,357 | Volume5m: $12,087 | CreatedAt: 1756490915898
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: GOLD PEPE — MarketCap $28,529 outside range, Age outside 45m-72h range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Pepeism | MarketCap: $24,545 | Liquidity: $44,300 | Volume5m: $59,912 | CreatedAt: 1756486364769
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Pepeism — MarketCap $24,545 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: capBEEbara | MarketCap: $28,037 | Liquidity: $44,222 | Volume5m: $10,025 | CreatedAt: 1756487259074
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: capBEEbara — MarketCap $28,037 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Mongoru Inu | MarketCap: $111,679 | Liquidity: $43,738 | Volume5m: $29,559 | CreatedAt: 1756487547391
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Murder Language Model | MarketCap: $111,221 | Liquidity: $43,663 | Volume5m: $17,705 | CreatedAt: 1756467253944
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Long Term Investment | MarketCap: $89,257 | Liquidity: $43,274 | Volume5m: $8,165 | CreatedAt: 1756471200224
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Rarest Chinese Pet | MarketCap: $26,351 | Liquidity: $42,696 | Volume5m: $11,144 | CreatedAt: 1756490488578
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Rarest Chinese Pet — MarketCap $26,351 outside range, Age outside 45m-72h range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Superman | MarketCap: $25,147 | Liquidity: $42,547 | Volume5m: $7,686 | CreatedAt: 1756474088835
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Superman — MarketCap $25,147 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Brojak | MarketCap: $87,632 | Liquidity: $42,510 | Volume5m: $5,295 | CreatedAt: 1756465984242
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: DROG | MarketCap: $87,225 | Liquidity: $42,469 | Volume5m: $8,069 | CreatedAt: 1756479136866
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: spiritcoin | MarketCap: $89,659 | Liquidity: $42,417 | Volume5m: $7,210 | CreatedAt: 1756490662964
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: spiritcoin — Age outside 45m-72h range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: MANYU | MarketCap: $25,859 | Liquidity: $42,212 | Volume5m: $36,009 | CreatedAt: 1756454292704
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: MANYU — MarketCap $25,859 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Yuki the Ferret | MarketCap: $116,918 | Liquidity: $41,727 | Volume5m: $8,874 | CreatedAt: 1756467583609
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: mootcoin | MarketCap: $111,328 | Liquidity: $41,183 | Volume5m: $5,850 | CreatedAt: 1756448388453
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: AIShowSpeed | MarketCap: $104,642 | Liquidity: $40,477 | Volume5m: $59,572 | CreatedAt: 1756455487915
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Being a Man | MarketCap: $92,343 | Liquidity: $40,092 | Volume5m: $24,476 | CreatedAt: 1756472867736
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Monalisa | MarketCap: $87,929 | Liquidity: $36,427 | Volume5m: $13,101 | CreatedAt: 1756481267867
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: your.fun | MarketCap: $235,114 | Liquidity: $33,928 | Volume5m: $2,711 | CreatedAt: 1756489002906
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: your.fun — MarketCap $235,114 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Echo | MarketCap: $232,657 | Liquidity: $33,736 | Volume5m: $5,499 | CreatedAt: 1756487092742
+2025-08-29 18:28:19,065 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Echo — MarketCap $232,657 outside range
+2025-08-29 18:28:19,065 - solana_tracker_discovery - INFO - Token: Human Slur | MarketCap: $65,194 | Liquidity: $32,241 | Volume5m: $2,168 | CreatedAt: 1756461510664
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: The new 9 to 5 | MarketCap: $66,907 | Liquidity: $31,755 | Volume5m: $1,014 | CreatedAt: 1756459078753
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: The new 9 to 5 — Volume5m 1,014 below 2K
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Flopium | MarketCap: $61,389 | Liquidity: $29,872 | Volume5m: $1,733 | CreatedAt: 1756478754056
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Flopium — Volume5m 1,733 below 2K
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Dont Hide | MarketCap: $33,417 | Liquidity: $29,451 | Volume5m: $2,684 | CreatedAt: 1756475709510
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: TURBOTURTLE | MarketCap: $28,808 | Liquidity: $28,655 | Volume5m: $6,899 | CreatedAt: 1756460922711
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: TURBOTURTLE — MarketCap $28,808 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Trolljak Master Baiter | MarketCap: $45,853 | Liquidity: $27,126 | Volume5m: $2,986 | CreatedAt: 1756459463092
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: we are your friends | MarketCap: $25,793 | Liquidity: $25,868 | Volume5m: $1,989 | CreatedAt: 1756488491499
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: we are your friends — Volume5m 1,989 below 2K, MarketCap $25,793 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Trevor x GTA V | MarketCap: $25,542 | Liquidity: $25,541 | Volume5m: $32,170 | CreatedAt: 1756444616633
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Trevor x GTA V — MarketCap $25,542 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Sexcoin | MarketCap: $25,410 | Liquidity: $25,408 | Volume5m: $49,758 | CreatedAt: 1756471761606
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Sexcoin — MarketCap $25,410 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: The Spirit of Unstability | MarketCap: $25,014 | Liquidity: $25,012 | Volume5m: $29,503 | CreatedAt: 1756469042750
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: The Spirit of Unstability — MarketCap $25,014 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Pam Bondi's | MarketCap: $24,993 | Liquidity: $24,994 | Volume5m: $21,463 | CreatedAt: 1756476257106
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Pam Bondi's — MarketCap $24,993 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Swift Effect Portfolio 500 | MarketCap: $24,984 | Liquidity: $24,983 | Volume5m: $35,338 | CreatedAt: 1756478759716
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Swift Effect Portfolio 500 — MarketCap $24,984 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Man’s Best Friend | MarketCap: $24,925 | Liquidity: $24,923 | Volume5m: $36,976 | CreatedAt: 1756480508082
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: Man’s Best Friend — MarketCap $24,925 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: COPEDOG | MarketCap: $24,714 | Liquidity: $24,713 | Volume5m: $34,922 | CreatedAt: 1756480845412
+2025-08-29 18:28:19,066 - solana_tracker_discovery - WARNING - 🚫 REJECTED: COPEDOG — MarketCap $24,714 outside range
+2025-08-29 18:28:19,066 - solana_tracker_discovery - INFO - Token: Protector of Peace | MarketCap: $24,148 | Liquidity: $24,146 | Volume5m: $31,460 | CreatedAt: 1756465957115
