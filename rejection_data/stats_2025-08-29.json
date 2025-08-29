@@ -1,13 +1,13 @@
 {
   "date": "2025-08-29",
-  "tokens_processed": 429,
-  "hard_filter_rejections": 230,
-  "bot_volume_rejections": 58,
-  "chart_filter_rejections": 71,
-  "market_validation_rejections": 61,
+  "tokens_processed": 459,
+  "hard_filter_rejections": 251,
+  "bot_volume_rejections": 60,
+  "chart_filter_rejections": 77,
+  "market_validation_rejections": 62,
   "security_rejections": 0,
   "social_rejections": 2,
   "tokens_reaching_social": 8,
   "signals_generated": 1,
-  "updated_at": "2025-08-29T15:49:18.922424"
+  "updated_at": "2025-08-29T15:50:43.203600"
 }
