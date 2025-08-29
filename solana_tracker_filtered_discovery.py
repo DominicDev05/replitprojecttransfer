@@ -79,17 +79,17 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # API FILTERS - CONFIRMED WORKING! Testing showed filters work correctly
-            # Server-side filtering returns tokens with $146K+ market cap and $200K+ liquidity as expected
+            # API FILTERS - PARTIALLY BROKEN! Liquidity filter doesn't work reliably
+            # Market cap filters work, but liquidity data is often wrong
             params = {
-                "minMarketCap": 50000,   # ✅ Working - returns tokens with $146K+ MC
+                "minMarketCap": 50000,   # ✅ Working - filters by market cap correctly
                 "maxMarketCap": 500000,  # ✅ Working - max range for memecoins
-                "minLiquidity": 50000,   # ✅ Working - returns tokens with $200K+ liquidity
-                "minVolume_5m": 5000,    # ✅ Working - minimum trading activity
+                "minLiquidity": 50000,   # ❌ BROKEN - returns tokens with $17 liquidity
+                "minVolume_5m": 5000,    # ✅ Working - filters by volume correctly
                 "minCreatedAt": timestamp_72h_ago,
                 "maxCreatedAt": self.get_timestamp_15min_ago(),
                 "sort": "volume_5m:desc",
-                "limit": 50  # Reduced limit since filters now work properly
+                "limit": 100  # Higher limit since we need to filter liquidity client-side
             }
             
             logger.info(f"API params: {params}")
@@ -119,8 +119,8 @@ class SolanaTrackerFilteredDiscovery:
                 logger.warning(f"Unexpected response format: expected list, got {type(tokens)}")
                 return []
             
-            logger.info(f"Successfully fetched {len(tokens)} pre-filtered tokens from Solana Tracker")
-            logger.info(f"✅ API server-side filters working - tokens already meet $50K+ liquidity requirement")
+            logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker")
+            logger.warning(f"⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity")
             
             # MINIMAL CLIENT-SIDE VALIDATION since API filters are working correctly
             validated_tokens = []

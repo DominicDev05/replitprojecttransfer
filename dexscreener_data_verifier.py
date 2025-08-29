@@ -178,15 +178,13 @@ class DexScreenerDataVerifier:
                 # Missing data - use DexScreener
                 should_correct = True
                 reason = "missing data"
-            elif field == 'liquidity' and original_value >= 10000 and dex_value > 0:
-                # CRITICAL: Don't override good liquidity data from pre-filtered APIs
-                # Solana Tracker already filtered for liquidity >= $50K
-                if dex_value < original_value * 0.1:  # DexScreener value is <10% of original
-                    logger.warning(f"🚨 DexScreener liquidity ${dex_value:,.0f} much lower than pre-filtered ${original_value:,.0f} - keeping original")
-                    should_correct = False
-                else:
-                    should_correct = False  # Keep pre-filtered liquidity data
-                    reason = "preserving pre-filtered data"
+            elif field == 'liquidity' and dex_value > 0:
+                # CRITICAL FIX: Always trust DexScreener liquidity data
+                # Solana Tracker API filters are broken - they return wrong liquidity values
+                should_correct = True
+                reason = f"using accurate on-chain data (was ${original_value:,.0f})"
+                if original_value >= 10000 and dex_value < 10000:
+                    logger.error(f"🚨 LIQUIDITY MISMATCH: Solana Tracker claimed ${original_value:,.0f} but actual is ${dex_value:,.0f}")
             elif original_value > 0 and dex_value > 0:
                 # Both have data - only correct if DexScreener is significantly different
                 diff_ratio = abs(original_value - dex_value) / max(original_value, dex_value)
