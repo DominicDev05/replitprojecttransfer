@@ -264,9 +264,16 @@ async def main():
                                 logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
                                 
                                 # Send Telegram signal
-                                await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
-                                logger.info(f"📤 Telegram signal sent for {token_name}")
-                                rejection_tracker.log_success(token_data, "SIGNAL_GENERATED")
+                                telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
+                                
+                                if telegram_success:
+                                    logger.info(f"📤 Telegram signal sent for {token_name}")
+                                    # Log signal generation success
+                                    rejection_tracker.log_success(token_data, "SIGNAL_GENERATED")
+                                    logger.info(f"✅ Signal tracking logged for {token_name}")
+                                else:
+                                    logger.error(f"❌ Failed to send Telegram signal for {token_name}")
+                                    rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
                             else:
                                 rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
                                 logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
