@@ -5,8 +5,9 @@ channel = "stable-24_05"
 packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "libxcrypt", "openssl", "pkg-config", "qhull", "tcl", "tk"]
 
 [deployment]
-deploymentTarget = "autoscale"
-run = ["gunicorn", "--bind", "0.0.0.0:5000", "main:app"]
+deploymentTarget = "gce"
+run = ["sh", "-c", "python3 start_bot.py"]
+ignorePorts = true
 
 [workflows]
 runButton = "Project"
