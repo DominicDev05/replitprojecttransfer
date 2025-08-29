@@ -257,8 +257,34 @@ async def main():
                                 "narrative_match": True
                             })
                             
-                            # Generate conviction score and decision
-                            decision, signal_type, conviction_score, detailed_analysis = make_dual_mode_decision(token_data)
+                            # Generate enhanced conviction score with ML adaptation
+                            try:
+                                from adaptive_conviction_system import adaptive_conviction_system
+                                enhanced_conviction, enhanced_analysis = adaptive_conviction_system.enhanced_conviction_scoring(token_data)
+                                
+                                # Use dynamic thresholds
+                                thresholds = adaptive_conviction_system.dynamic_thresholds
+                                sniper_threshold = thresholds.get('sniper_threshold', 11)
+                                early_threshold = thresholds.get('early_entry_threshold', 9)
+                                
+                                # Determine signal type with dynamic thresholds
+                                if enhanced_conviction >= sniper_threshold:
+                                    decision = "BUY"
+                                    signal_type = "SNIPER"
+                                elif enhanced_conviction >= early_threshold:
+                                    decision = "BUY"
+                                    signal_type = "EARLY_ENTRY"
+                                else:
+                                    decision = "PASS"
+                                    signal_type = "NONE"
+                                
+                                conviction_score = enhanced_conviction
+                                detailed_analysis = enhanced_analysis
+                                
+                            except Exception as e:
+                                logger.warning(f"Enhanced conviction failed, using fallback: {e}")
+                                # Fallback to original system
+                                decision, signal_type, conviction_score, detailed_analysis = make_dual_mode_decision(token_data)
                             
                             if decision == "BUY":
                                 logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
