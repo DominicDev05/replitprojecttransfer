@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-08-29T15:49:02.412244",
+    "token_name": "Justice for Affan",
+    "token_symbol": "AFFAN",
+    "token_address": "9TNvhNhAGg3hgCGsjPQvkJ179A3GTVB1NSkmsP3Wpump",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 166996.53954663585,
+    "liquidity_at_signal": 51756.875592997414,
+    "volume_5min_at_signal": 28158.0,
+    "volume_24h_at_signal": 0,
+    "price_at_signal": 0.0001704,
+    "age_hours_at_signal": 0,
+    "social_score": 85,
+    "tweet_count": 20,
+    "unique_users": 20,
+    "avg_engagement": 703.65,
+    "risk_level": 2,
+    "chart_trend": "bullish",
+    "chart_stage": "growth",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]
