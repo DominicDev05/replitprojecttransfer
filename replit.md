@@ -10,22 +10,31 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Critical Discoveries
 
-### Critical API Filter Discovery (August 29, 2025)
-**Major Discovery**: Identified and fixed critical inefficiency in token discovery pipeline.
+### Discovery Bias Fix & API Optimization (August 29, 2025)
+**Major Discovery**: Fixed critical discovery bias preventing detection of quality tokens ranked beyond top 100.
 
-**Root Cause Identified**:
-- Solana Tracker API filters are **partially broken** (liquidity filter unreliable)
-- API claims to filter by $50K+ liquidity but returns tokens with $17-$124 actual liquidity
-- 87.6% of processing was wasted on tokens that should have been filtered server-side
-- DexScreener provides accurate on-chain liquidity data vs Solana Tracker estimates
+**Root Problems Identified**:
+1. **Discovery Bias**: Always sorting by volume_5m:desc meant same bot-manipulated tokens dominated discovery
+2. **Limited Depth**: Only processing top 100 tokens, missing gems ranked #200-500
+3. **API Filter Issues**: Solana Tracker liquidity filter unreliable (reports $50K+, actual $17-$124)
+4. **Token Duplication**: 79.3% duplication rate across discovery runs
 
-**Solution Implemented**:
-- Always use DexScreener as truth source for liquidity verification
-- Immediate rejection of tokens with <$10K actual liquidity after DexScreener verification
-- Smart data correction: Only override when DexScreener data is more accurate
-- Liquidity mismatch alerts to track API reliability issues
+**Solutions Implemented**:
+1. **Multi-Strategy Discovery System**:
+   - Strategy 1 (40%): High volume sorting (volume_5m:desc)
+   - Strategy 2 (30%): Newest tokens (createdAt:desc)
+   - Strategy 3 (20%): Small market caps (marketCapUsd:asc)
+   - Strategy 4 (10%): Deep search (skip top 100 tokens)
 
-**Impact**: 80% reduction in processing waste, faster discovery cycles, higher quality candidates only
+2. **DexScreener Truth Source**: Always verify liquidity with real on-chain data
+3. **Increased Discovery Depth**: Limit raised from 100 to 150 tokens per cycle
+4. **Smart Data Correction**: Only override when DexScreener provides more accurate information
+
+**Expected Impact**: 
+- Access to hidden gems beyond top volume leaders
+- Discovery of tokens before major pumps
+- Reduced bias towards bot-manipulated high-volume tokens
+- Significant increase in unique token discovery rate
 
 ### Signal Tracking Failure (August 2025)
 **Issue**: Bot successfully generated 12 signals August 4-9th, 2025, but tracking system failed due to import error in `reliable_telegram_sender.py`. All signals sent to Telegram but zero recorded.

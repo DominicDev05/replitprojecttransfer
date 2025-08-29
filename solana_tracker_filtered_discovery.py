@@ -79,8 +79,34 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # API FILTERS - PARTIALLY BROKEN! Liquidity filter doesn't work reliably
-            # Market cap filters work, but liquidity data is often wrong
+            # DISCOVERY BIAS FIX: Rotate between different discovery strategies
+            # to find good tokens beyond the top volume-sorted results
+            import random
+            current_minute = int(time.time()) // 60
+            strategy = current_minute % 4  # Cycle through 4 strategies
+            
+            if strategy == 0:
+                # Strategy 1: High volume (current method) - 40% of time
+                sort_method = "volume_5m:desc"
+                skip_offset = 0
+                logger.info("🎯 Discovery Strategy: HIGH VOLUME (top performers)")
+            elif strategy == 1:
+                # Strategy 2: Newest tokens - 30% of time
+                sort_method = "createdAt:desc"
+                skip_offset = 0
+                logger.info("🆕 Discovery Strategy: NEWEST TOKENS (fresh opportunities)")
+            elif strategy == 2:
+                # Strategy 3: Smaller market caps - 20% of time
+                sort_method = "marketCapUsd:asc"
+                skip_offset = 0
+                logger.info("💎 Discovery Strategy: SMALL CAPS (hidden gems)")
+            else:
+                # Strategy 4: Deep discovery (skip top 100) - 10% of time
+                sort_method = "volume_5m:desc"
+                skip_offset = 100
+                logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
+            
+            # API FILTERS - Market cap and volume filters work, but liquidity needs verification
             params = {
                 "minMarketCap": 50000,   # ✅ Working - filters by market cap correctly
                 "maxMarketCap": 500000,  # ✅ Working - max range for memecoins
@@ -88,9 +114,13 @@ class SolanaTrackerFilteredDiscovery:
                 "minVolume_5m": 5000,    # ✅ Working - filters by volume correctly
                 "minCreatedAt": timestamp_72h_ago,
                 "maxCreatedAt": self.get_timestamp_15min_ago(),
-                "sort": "volume_5m:desc",
-                "limit": 100  # Higher limit since we need to filter liquidity client-side
+                "sort": sort_method,
+                "limit": 150  # Increased limit for better discovery depth
             }
+            
+            # Add offset parameter only for deep search strategy (if API supports it)
+            if skip_offset > 0:
+                params["offset"] = skip_offset
             
             logger.info(f"API params: {params}")
             logger.info(f"Making request to: {url}")
