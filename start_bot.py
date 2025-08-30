@@ -51,6 +51,17 @@ async def main():
             token_data['signal_type'] = signal_type
             token_data['risk_level'] = 2  # Low risk for passed tokens
             
+            # SECURITY CHECK: Final validation before signal
+            try:
+                from signal_security_monitor import validate_signal_security
+                
+                if not validate_signal_security(token_data, "start_bot_sender", conviction_score):
+                    logger.error(f"🚨 SECURITY BLOCK: Signal for {token_data.get('name')} failed final security validation")
+                    return
+            except Exception as e:
+                logger.error(f"Final security validation failed for {token_data.get('name', 'Unknown')}: {e}")
+                return
+            
             # Send to Telegram channel
             success = send_buy_signal(token_data)
             

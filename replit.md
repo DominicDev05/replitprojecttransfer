@@ -94,6 +94,34 @@ Preferred communication style: Simple, everyday language.
 - Accurate Telegram success/failure tracking
 - Comprehensive analytics for optimization
 
+### Security Bypass Leak Fixed (August 30, 2025)
+**CRITICAL SECURITY FIX**: Discovered and closed bypass pathway that allowed low-quality signals to circumvent quality controls.
+
+**Problem Identified**:
+- DUSD ("dark money") was correctly rejected for bot manipulation (53.5x volume/MC ratio) but sent via bypass pathway
+- Result: -80% performance vs +500% for legitimate signals
+- FLORK also used similar bypass method before security implementation
+
+**Root Cause**: `direct_telegram_test.py` allowed manual signal sending without conviction scoring requirements.
+
+**Security Measures Implemented**:
+1. **Bypass Pathway Disabled**: `direct_telegram_test.py` disabled with security warnings
+2. **Signal Security Monitor**: New `signal_security_monitor.py` validates all signals before sending
+3. **All Telegram Senders Secured**: Added conviction scoring validation to all signal sending methods
+4. **Manual Token Addition Secured**: Added warnings about quality requirements to `add_manual_token.py`
+
+**Quality Control Requirements (ENFORCED)**:
+- Market validation, hard filters, bot volume detection
+- Chart analysis, security verification, social verification  
+- Minimum 7/12 conviction points required
+- Security monitor final validation check
+
+**Expected Impact**: 
+- No more bypass signals possible
+- All signals pass rigorous quality controls
+- Complete signal tracking for ML learning
+- Security logging of all signal attempts
+
 ### Critical Uptime Issue (August 28, 2025)
 **Problem**: Bot missed "Cope" token during its discovery window (20x growth opportunity) due to computer shutdown causing downtime.
 

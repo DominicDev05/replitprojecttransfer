@@ -88,11 +88,17 @@ def create_manual_token_signal(token_address: str) -> Dict[str, Any]:
     }
 
 if __name__ == "__main__":
+    logger.warning("🔒 MANUAL TOKEN ADDITION - SECURITY NOTICE")
+    logger.warning("📊 All manually added tokens MUST pass conviction scoring")
+    logger.warning("✅ Minimum required: 7 conviction points")
+    logger.warning("🚨 No bypass signals allowed")
+    
     # Add Kiri token for reprocessing
     token_address = "MrTwBDuwMHbevZYceWhqEWJbCeLj6FkFiqfATWMpump"
     token_name = "Kiri"
     
     logger.info(f"🎯 Adding token {token_address} for immediate processing")
+    logger.info(f"🔒 Token will go through FULL quality pipeline")
     
     success = add_token_to_memory(token_address, token_name)
     
@@ -100,5 +106,6 @@ if __name__ == "__main__":
         logger.info(f"✅ Token successfully prepared for processing")
         logger.info(f"🔄 The token will be picked up in the next discovery cycle (within 5 minutes)")
         logger.info(f"📊 It will go through: Market → Security → Liquidity → Social → Decision")
+        logger.warning(f"⚠️  NO BYPASS: Token must score ≥7 conviction points to generate signal")
     else:
         logger.error(f"❌ Failed to add token")

@@ -248,6 +248,18 @@ Max. Target —> ${max_target:,.0f} ({multiplier_max:.1f}x)
         }
         
         try:
+            # SECURITY CHECK: Validate signal before sending
+            try:
+                from signal_security_monitor import validate_signal_security
+                conviction_score = token_data.get('conviction_score', 0)
+                
+                if not validate_signal_security(token_data, "enhanced_sender", conviction_score):
+                    logger.error(f"🚨 SECURITY BLOCK: Signal failed security validation")
+                    return False
+            except Exception as e:
+                logger.error(f"Security validation failed: {e}")
+                return False
+            
             response = requests.post(api_url, json=payload)
             telegram_success = response.status_code == 200
             

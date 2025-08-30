@@ -434,6 +434,18 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         except Exception as e:
             logger.error(f"❌ Error saving signal to database: {e}")
         
+        # SECURITY CHECK: Validate signal before sending
+        try:
+            from signal_security_monitor import validate_signal_security
+            conviction_score = int(confidence / 8.33) if confidence > 0 else 0
+            
+            if not validate_signal_security(token_data, "reliable_sender", conviction_score):
+                logger.error(f"🚨 SECURITY BLOCK: Signal for {name} failed security validation")
+                return False
+        except Exception as e:
+            logger.error(f"Security validation failed for {name}: {e}")
+            return False
+        
         # Send the message
         telegram_success = send_message(message)
         

@@ -173,6 +173,18 @@ class TelegramClientSender:
                 f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
             )
             
+            # SECURITY CHECK: Validate signal before sending
+            try:
+                from signal_security_monitor import validate_signal_security
+                conviction_score = token_data.get('conviction_score', 0)
+                
+                if not validate_signal_security(token_data, "telegram_client", conviction_score):
+                    logger.error(f"🚨 SECURITY BLOCK: Signal for {name} failed security validation")
+                    return False
+            except Exception as e:
+                logger.error(f"Security validation failed for {name}: {e}")
+                return False
+            
             # Send the message
             telegram_success = await self.send_message(target, message)
             

@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
 """
-Direct Telegram test using Bot API
+DISABLED: Direct Telegram bypass pathway
+
+This script has been disabled to prevent quality control bypass.
+All signals must go through the legitimate pipeline with conviction scoring.
 """
 
 import os
-import requests
 import logging
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 def send_direct_telegram_signal():
-    """Send signal directly using Telegram Bot API"""
+    """
+    DISABLED: This bypass pathway has been closed for security.
     
-    bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    if not bot_token:
-        logger.error("TELEGRAM_BOT_TOKEN not found")
-        return False
+    All signals must pass through legitimate pipeline with:
+    - Market validation
+    - Security verification  
+    - Social verification
+    - Conviction scoring (≥7 points required)
+    
+    Use the main bot pipeline instead.
+    """
+    logger.error("🚨 BYPASS PATHWAY DISABLED")
+    logger.error("🔒 All signals must pass conviction scoring")
+    logger.error("📊 Use legitimate pipeline: start_bot.py")
+    return False
     
     # Channel ID - using the bot channel
     channel_id = "@coincatcheraibot"
@@ -114,4 +125,10 @@ def send_direct_telegram_signal():
         return False
 
 if __name__ == "__main__":
-    send_direct_telegram_signal()
+    logger.error("🚨 SECURITY ALERT: Bypass pathway disabled")
+    logger.error("🔒 This script can no longer send signals")
+    logger.error("📊 Use start_bot.py for legitimate signal generation")
+    logger.error("✅ All signals require ≥7 conviction points")
+    print("\n⚠️  BYPASS PATHWAY CLOSED FOR SECURITY")
+    print("🔒 All signals must pass quality controls")
+    print("📊 Use legitimate pipeline with conviction scoring")
