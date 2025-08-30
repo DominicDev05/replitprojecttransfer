@@ -3106,5 +3106,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 131,
+    "token_name": "Join to save britain",
+    "token_symbol": "Advance UK",
+    "token_address": "DbbNzTsL8yLR3UNxAdmbbzRnP1nxZq5BxmEAixNipump",
+    "signal_timestamp": "2025-08-30T10:58:16.012179",
+    "signal_type": "SNIPER",
+    "conviction_score": 8,
+    "confidence_percentage": 66.64,
+    "market_cap_at_signal": 172205.73365820065,
+    "volume_5min_at_signal": 25880.0,
+    "liquidity_at_signal": 50651.45,
+    "price_at_signal": 0.0001735,
+    "tweet_count": 19,
+    "unique_users": 7,
+    "avg_engagement": 3166.4736842105262,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
