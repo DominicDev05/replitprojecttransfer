@@ -249,7 +249,16 @@ Max. Target —> ${max_target:,.0f} ({multiplier_max:.1f}x)
         
         try:
             response = requests.post(api_url, json=payload)
-            if response.status_code == 200:
+            telegram_success = response.status_code == 200
+            
+            # CRITICAL: Track this signal attempt
+            try:
+                from centralized_signal_tracker import track_signal
+                track_signal(token_data, telegram_success, "enhanced_sender")
+            except Exception as e:
+                logger.error(f"Failed to track signal for {token_data.get('name', 'Unknown')}: {e}")
+            
+            if telegram_success:
                 logger.info(f"Successfully sent signal for {token_data.get('symbol', 'Unknown')}")
                 return True
             else:
@@ -257,6 +266,14 @@ Max. Target —> ${max_target:,.0f} ({multiplier_max:.1f}x)
                 return False
         except Exception as e:
             logger.error(f"Error sending signal: {e}")
+            
+            # Track the failure
+            try:
+                from centralized_signal_tracker import track_signal
+                track_signal(token_data, False, "enhanced_sender")
+            except:
+                pass
+            
             return False
     
     def send_signal_from_file(self, signal_file: str) -> bool:

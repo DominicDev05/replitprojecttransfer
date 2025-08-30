@@ -26,5 +26,33 @@
     "min_target_multiplier": 3.5,
     "max_target_multiplier": 8.0,
     "ml_confidence_used": true
+  },
+  {
+    "timestamp": "2025-08-30T23:15:54.442996",
+    "token_name": "Raise the Colours",
+    "token_symbol": "RTC",
+    "token_address": "6GCGFFJFjRwU5Z84Gt4uW3zWfLGC1Fx5v6Nt7e49pump",
+    "signal_type": "SNIPER",
+    "conviction_score": 8,
+    "confidence_percentage": 74,
+    "market_cap_at_signal": 382394.3808820722,
+    "liquidity_at_signal": 75299.91,
+    "volume_5min_at_signal": 16533.0,
+    "volume_24h_at_signal": 615647.5,
+    "price_at_signal": 0.0003876,
+    "age_hours_at_signal": 20.924791994722224,
+    "social_score": 85.0,
+    "tweet_count": 18,
+    "unique_users": 15,
+    "avg_engagement": 25508.5,
+    "risk_level": 2,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "telegram_sent": true,
+    "status": "active",
+    "tracking_started": true,
+    "min_target_multiplier": 3.5,
+    "max_target_multiplier": 8.0,
+    "ml_confidence_used": true
   }
 ]

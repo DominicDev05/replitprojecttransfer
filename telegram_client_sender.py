@@ -174,7 +174,16 @@ class TelegramClientSender:
             )
             
             # Send the message
-            return await self.send_message(target, message)
+            telegram_success = await self.send_message(target, message)
+            
+            # CRITICAL: Track this signal attempt
+            try:
+                from centralized_signal_tracker import track_signal
+                track_signal(token_data, telegram_success, "telegram_client")
+            except Exception as e:
+                logger.error(f"Failed to track signal for {name}: {e}")
+            
+            return telegram_success
             
         except Exception as e:
             logger.error(f"Error sending buy signal: {e}", exc_info=True)

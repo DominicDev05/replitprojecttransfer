@@ -437,6 +437,13 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Send the message
         telegram_success = send_message(message)
         
+        # ALSO track via centralized system (backup to our existing tracking)
+        try:
+            from centralized_signal_tracker import track_signal
+            track_signal(token_data, telegram_success, "reliable_sender")
+        except Exception as e:
+            logger.error(f"Failed to track via centralized system for {name}: {e}")
+        
         # CRITICAL: Always log the signal attempt, regardless of success/failure
         try:
             import json

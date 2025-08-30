@@ -53,6 +53,14 @@ async def main():
             
             # Send to Telegram channel
             success = send_buy_signal(token_data)
+            
+            # CRITICAL: Track this signal attempt (in case it bypassed other tracking)
+            try:
+                from centralized_signal_tracker import track_signal
+                track_signal(token_data, success, "start_bot_sender")
+            except Exception as e:
+                logger.error(f"Failed to track signal for {token_data.get('name', 'Unknown')}: {e}")
+            
             if success:
                 logger.info(f"📤 Telegram signal sent for {token_data.get('name')} | {signal_type} | Score: {conviction_score}/12")
             else:
