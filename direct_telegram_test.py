@@ -61,9 +61,37 @@ def send_direct_telegram_signal():
         logger.info(f"Sending test signal to {channel_id}...")
         response = requests.post(url, json=payload, timeout=30)
         
-        if response.status_code == 200:
+        telegram_success = response.status_code == 200
+        
+        # CRITICAL: Track this bypass signal for ML learning
+        try:
+            from centralized_signal_tracker import track_signal
+            # Create fake token data to track the bypass signal
+            bypass_token_data = {
+                'name': 'AI Trump',
+                'symbol': 'AITRUMP',
+                'address': '2RBP6T5vs42bNraMhZZJRrfCy8kjUJ3aYF7aGJGXpump',
+                'market_cap': 45000,
+                'liquidity': 30000,
+                'confidence_score': 87,
+                'signal_type': 'BYPASS_TEST',
+                'conviction_score': 0,  # BYPASS = 0 conviction score
+                'risk_level': 5,  # BYPASS = HIGH RISK
+                'age_hours': 8,
+                'social_score': 50,
+                'volume_5min': 2500,
+                'bypass_pathway': True,
+                'quality_warning': 'BYPASSED ALL FILTERS - HIGH RISK'
+            }
+            track_signal(bypass_token_data, telegram_success, "BYPASS_direct_test")
+            logger.warning("🚨 BYPASS SIGNAL TRACKED: No conviction scoring applied!")
+        except Exception as e:
+            logger.error(f"Failed to track bypass signal: {e}")
+        
+        if telegram_success:
             logger.info("✅ Test signal sent successfully!")
             logger.info("Check your Telegram channel @coincatcheraibot")
+            logger.warning("⚠️ WARNING: This was a BYPASS signal - did not pass quality filters!")
             return True
         else:
             logger.error(f"❌ Failed: {response.status_code}, {response.text}")
@@ -71,6 +99,18 @@ def send_direct_telegram_signal():
             
     except Exception as e:
         logger.error(f"❌ Error: {e}")
+        
+        # Track the failure
+        try:
+            from centralized_signal_tracker import track_signal
+            bypass_token_data = {
+                'name': 'AI Trump', 'symbol': 'AITRUMP', 'bypass_pathway': True,
+                'address': '2RBP6T5vs42bNraMhZZJRrfCy8kjUJ3aYF7aGJGXpump'
+            }
+            track_signal(bypass_token_data, False, "BYPASS_direct_test")
+        except:
+            pass
+        
         return False
 
 if __name__ == "__main__":

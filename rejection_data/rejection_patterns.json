@@ -1,39 +1,39 @@
 {
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 1006,
-    "avg_market_cap": 102708.52631926122,
-    "avg_liquidity": 593.4925149105387,
-    "avg_volume_24h": 2057777.0689463187,
+    "count": 1042,
+    "avg_market_cap": 101794.2384597001,
+    "avg_liquidity": 588.363781190021,
+    "avg_volume_24h": 2041792.9464683277,
     "first_seen": "2025-08-28T22:50:59.776287",
-    "last_seen": "2025-08-30T23:20:19.345305"
+    "last_seen": "2025-08-30T23:24:06.313069"
   },
   "CHART_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_FILTER_CHART_PATTERN",
-    "count": 38,
-    "avg_market_cap": 248393.30108937508,
-    "avg_liquidity": 64054.32965778063,
-    "avg_volume_24h": 5266108.122631579,
+    "count": 39,
+    "avg_market_cap": 244404.6076230851,
+    "avg_liquidity": 66018.5778716837,
+    "avg_volume_24h": 5314808.537435898,
     "first_seen": "2025-08-28T22:51:36.277354",
-    "last_seen": "2025-08-30T23:20:02.295872"
+    "last_seen": "2025-08-30T23:23:47.955066"
   },
   "BOT_VOLUME_BOT_VOLUME": {
     "rejection_pattern": "BOT_VOLUME_BOT_VOLUME",
-    "count": 360,
-    "avg_market_cap": 159792.76532853628,
-    "avg_liquidity": 141200.0252060474,
-    "avg_volume_24h": 5234955.897916675,
+    "count": 367,
+    "avg_market_cap": 161011.75076897198,
+    "avg_liquidity": 140191.0001203735,
+    "avg_volume_24h": 5201954.770054502,
     "first_seen": "2025-08-28T22:51:37.424117",
-    "last_seen": "2025-08-30T23:20:05.163825"
+    "last_seen": "2025-08-30T23:25:08.214184"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 175,
-    "avg_market_cap": 59167.70050913737,
-    "avg_liquidity": 28496.89758944592,
-    "avg_volume_24h": 2852666.091142859,
+    "count": 177,
+    "avg_market_cap": 60542.19704545686,
+    "avg_liquidity": 28818.75942459343,
+    "avg_volume_24h": 2871186.2644067816,
     "first_seen": "2025-08-28T22:51:38.566962",
-    "last_seen": "2025-08-30T23:19:58.198510"
+    "last_seen": "2025-08-30T23:25:08.759175"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
