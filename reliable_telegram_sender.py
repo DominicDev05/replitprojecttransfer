@@ -435,7 +435,98 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             logger.error(f"❌ Error saving signal to database: {e}")
         
         # Send the message
-        return send_message(message)
+        telegram_success = send_message(message)
+        
+        # CRITICAL: Always log the signal attempt, regardless of success/failure
+        try:
+            import json
+            from datetime import datetime
+            import os
+            
+            # Create signal_performance directory if it doesn't exist
+            os.makedirs('signal_performance', exist_ok=True)
+            
+            # Prepare comprehensive signal data
+            signal_data = {
+                'timestamp': datetime.now().isoformat(),
+                'token_name': name,
+                'token_symbol': symbol,
+                'token_address': address,
+                'signal_type': token_data.get('signal_type', 'EARLY_ENTRY'),
+                'conviction_score': int(confidence / 8.33),  # Convert back to 0-12 scale
+                'confidence_percentage': confidence,
+                'market_cap_at_signal': market_cap,
+                'liquidity_at_signal': liquidity,
+                'volume_5min_at_signal': volume_5min,
+                'volume_24h_at_signal': token_data.get('volume_24h', 0),
+                'price_at_signal': token_data.get('price', 0),
+                'age_hours_at_signal': created_hours_ago,
+                'social_score': social_score,
+                'tweet_count': token_data.get('tweet_count', 0),
+                'unique_users': token_data.get('unique_users', 0),
+                'avg_engagement': token_data.get('avg_engagement', 0),
+                'risk_level': risk_level,
+                'chart_trend': token_data.get('chart_trend', 'unknown'),
+                'chart_stage': token_data.get('chart_stage', 'unknown'),
+                'telegram_sent': telegram_success,
+                'status': 'active',
+                'tracking_started': True,
+                'min_target_multiplier': min_multiplier,
+                'max_target_multiplier': max_multiplier,
+                'ml_confidence_used': True if 'ml_confidence' in locals() else False
+            }
+            
+            # Save to daily signals file
+            today = datetime.now().strftime('%Y-%m-%d')
+            signals_file = f'signal_performance/signals_{today}.json'
+            
+            # Read existing signals or create new list
+            if os.path.exists(signals_file):
+                with open(signals_file, 'r') as f:
+                    signals_list = json.load(f)
+            else:
+                signals_list = []
+            
+            # Add new signal
+            signals_list.append(signal_data)
+            
+            # Save updated signals
+            with open(signals_file, 'w') as f:
+                json.dump(signals_list, f, indent=2)
+            
+            # Also save stats
+            stats_file = f'signal_performance/stats_{today}.json'
+            total_signals = len(signals_list)
+            successful_telegram = sum(1 for s in signals_list if s.get('telegram_sent', False))
+            
+            stats_data = {
+                'date': today,
+                'total_signals': total_signals,
+                'successful_telegram_sends': successful_telegram,
+                'telegram_success_rate': (successful_telegram / total_signals * 100) if total_signals > 0 else 0,
+                'last_updated': datetime.now().isoformat()
+            }
+            
+            with open(stats_file, 'w') as f:
+                json.dump(stats_data, f, indent=2)
+            
+            if telegram_success:
+                logger.info(f"✅ SIGNAL FULLY TRACKED: {name} sent to Telegram and logged to {signals_file}")
+            else:
+                logger.error(f"❌ SIGNAL TRACKED AS FAILED: {name} failed to send but logged to {signals_file}")
+                
+        except Exception as tracking_error:
+            logger.critical(f"🚨 CRITICAL TRACKING FAILURE for {name}: {tracking_error}")
+            
+            # Emergency backup - write to simple log file
+            try:
+                with open('emergency_signal_backup.log', 'a') as f:
+                    f.write(f"{datetime.now().isoformat()} - SIGNAL: {name} ({symbol}) - {address} - Telegram: {telegram_success}\n")
+                logger.warning(f"📝 Emergency backup logged for {name}")
+            except:
+                logger.critical(f"🔥 COMPLETE TRACKING SYSTEM FAILURE for {name}!")
+        
+        return telegram_success
         
     except Exception as e:
         logger.error(f"Error formatting buy signal: {e}")
