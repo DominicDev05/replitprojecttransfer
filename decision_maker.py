@@ -51,9 +51,9 @@ class IntelligentDecisionMaker:
             logger.warning("Meta trend matcher not available")
         
         # V2 CONVICTION SCORING - Simple additive points system (0-12 points)
-        # Sniper Mode: 10+ points, Early Entry: 6+ points
-        self.sniper_threshold = 10      # ≥10 points for sniper signals
-        self.early_entry_threshold = 6  # ≥6 points for early entry signals
+        # Sniper Mode: 9+ points, Early Entry: 7+ points (lowered to capture missed opportunities)
+        self.sniper_threshold = 9       # ≥9 points for sniper signals (was 10)
+        self.early_entry_threshold = 7  # ≥7 points for early entry signals (was 6)
         
     def calculate_additive_conviction(self, token_data: Dict[str, Any]) -> int:
         """

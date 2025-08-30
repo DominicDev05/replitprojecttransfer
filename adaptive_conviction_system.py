@@ -33,8 +33,8 @@ class AdaptiveConvictionSystem:
             'timing_factors': 1.0
         }
         self.dynamic_thresholds = {
-            'sniper_threshold': 11,      # Original: 11
-            'early_entry_threshold': 9   # Original: 9
+            'sniper_threshold': 9,       # Lowered from 11 - missing too many 8-10 point opportunities
+            'early_entry_threshold': 7   # Lowered from 9 - capturing quality 7-8 point tokens
         }
         
     def analyze_performance_patterns(self) -> Dict[str, Any]:
