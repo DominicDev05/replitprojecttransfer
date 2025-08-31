@@ -1,9 +1,25 @@
 {
   "date": "2025-08-31",
-  "total_signals": 8,
-  "successful_telegram_sends": 8,
+  "total_signals": 11,
+  "successful_telegram_sends": 11,
   "telegram_success_rate": 100.0,
-  "recovered_missing_signals": 5,
-  "last_updated": "2025-08-31T10:07:12.847039",
-  "recovery_note": "Emergency recovery performed - 5 missing signals added from Telegram screenshots"
+  "sender_breakdown": {
+    "reliable_sender": {
+      "total": 2,
+      "successful": 2
+    },
+    "unknown": {
+      "total": 2,
+      "successful": 2
+    },
+    "start_bot_sender": {
+      "total": 2,
+      "successful": 2
+    },
+    "RECOVERED_FROM_TELEGRAM": {
+      "total": 5,
+      "successful": 5
+    }
+  },
+  "last_updated": "2025-08-31T10:16:32.804795"
 }
