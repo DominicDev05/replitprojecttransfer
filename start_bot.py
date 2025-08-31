@@ -43,9 +43,18 @@ async def main():
     security_verifier = AlphaSecurityIntegration()
     social_verifier = SocialVerifier()
     
-    # Create Telegram sender wrapper
+    # Create Telegram sender wrapper (SINGLE INSTANCE TO PREVENT DUPLICATES)
     class TelegramSender:
+        def __init__(self):
+            self.already_sent = set()  # Track sent signals this session
+        
         async def send_buy_signal(self, token_data, signal_type, conviction_score):
+            # DUPLICATE CHECK: Prevent same token being sent multiple times
+            token_address = token_data.get('address', '')
+            if token_address in self.already_sent:
+                logger.warning(f"🚫 ALREADY SENT: {token_data.get('name')} blocked from duplicate sending")
+                return False
+            
             # Add required fields for Telegram formatting
             token_data['confidence_score'] = conviction_score * 8.33  # Convert 12-point scale to percentage
             token_data['signal_type'] = signal_type
@@ -55,20 +64,24 @@ async def main():
             try:
                 from signal_security_monitor import validate_signal_security
                 
-                if not validate_signal_security(token_data, "start_bot_sender", conviction_score):
+                if not validate_signal_security(token_data, "unified_sender", conviction_score):
                     logger.error(f"🚨 SECURITY BLOCK: Signal for {token_data.get('name')} failed final security validation")
-                    return
+                    return False
             except Exception as e:
                 logger.error(f"Final security validation failed for {token_data.get('name', 'Unknown')}: {e}")
-                return
+                return False
             
             # Send to Telegram channel
             success = send_buy_signal(token_data)
             
+            # Mark as sent to prevent duplicates
+            if success:
+                self.already_sent.add(token_address)
+            
             # OFFLINE-RESISTANT: Track this signal even when user is offline
             try:
                 from offline_resistant_tracker import track_signal_offline_safe
-                tracking_success = track_signal_offline_safe(token_data, success, "start_bot_sender")
+                tracking_success = track_signal_offline_safe(token_data, success, "unified_sender")
                 
                 if not tracking_success:
                     logger.error(f"🚨 CRITICAL: Offline-resistant tracking failed for {token_data.get('name', 'Unknown')}")
@@ -80,12 +93,12 @@ async def main():
                 # Double fallback - bulletproof then old system
                 try:
                     from bulletproof_signal_tracker import track_signal as bulletproof_track
-                    bulletproof_track(token_data, success, "start_bot_sender")
+                    bulletproof_track(token_data, success, "unified_sender")
                     logger.warning(f"⚠️  Used bulletproof fallback tracking for {token_data.get('name', 'Unknown')}")
                 except Exception as bulletproof_error:
                     try:
                         from centralized_signal_tracker import track_signal as legacy_track
-                        legacy_track(token_data, success, "start_bot_sender")
+                        legacy_track(token_data, success, "unified_sender")
                         logger.warning(f"⚠️  Used legacy fallback tracking for {token_data.get('name', 'Unknown')}")
                     except Exception as legacy_error:
                         logger.error(f"❌ ALL tracking systems failed: {legacy_error}")
@@ -94,10 +107,8 @@ async def main():
                 logger.info(f"📤 Telegram signal sent for {token_data.get('name')} | {signal_type} | Score: {conviction_score}/12")
             else:
                 logger.error(f"❌ Failed to send Telegram signal for {token_data.get('name')}")
-                
-            # CRITICAL: AI Analysis Stage Integration Point
-            # This is where we'll integrate the AI final analysis once tracking is fixed
-            logger.info(f"🤖 AI Analysis Integration Ready for {token_data.get('name')}")
+            
+            return success
     
     telegram_sender = TelegramSender()
     
@@ -329,6 +340,37 @@ async def main():
                             
                             if decision == "BUY":
                                 logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
+                                
+                                # DEDUPLICATION: Check if signal already sent recently
+                                try:
+                                    from signal_deduplicator import should_send_signal
+                                    token_address = token_data.get('address', '')
+                                    
+                                    if not should_send_signal(token_address):
+                                        logger.warning(f"🚫 DUPLICATE BLOCKED: {token_name} already sent recently")
+                                        continue
+                                        
+                                except Exception as e:
+                                    logger.warning(f"Deduplication check failed: {e}")
+                                
+                                # AI ANALYSIS: Final quality check before sending
+                                try:
+                                    from complete_ai_pipeline import CompleteAIPipeline
+                                    ai_pipeline = CompleteAIPipeline()
+                                    
+                                    should_send, enhanced_data = ai_pipeline.process_signal_complete(token_data, conviction_score)
+                                    
+                                    if not should_send:
+                                        logger.info(f"🤖 AI REJECTED: {token_name} - {enhanced_data.get('ai_reasoning', 'Failed AI quality check')}")
+                                        continue
+                                        
+                                    # Use enhanced data with AI insights
+                                    token_data = enhanced_data
+                                    logger.info(f"🤖 AI APPROVED: {token_name} - Score: {enhanced_data.get('ai_score', 0):.1f}/10")
+                                    
+                                except Exception as e:
+                                    logger.error(f"AI analysis failed for {token_name}: {e}")
+                                    # Continue without AI analysis in case of error
                                 
                                 # Send Telegram signal
                                 telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
