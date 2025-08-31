@@ -3218,5 +3218,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 135,
+    "token_name": "WLFI Cult",
+    "token_symbol": "\ud83e\udd85\u261d\ufe0f",
+    "token_address": "cphfiUCPkE3rWEFzQgkbJQJurnTTpuYJudS1B4Vbonk",
+    "signal_timestamp": "2025-08-31T10:26:03.769924",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 7,
+    "confidence_percentage": 58.31,
+    "market_cap_at_signal": 301240.72418540885,
+    "volume_5min_at_signal": 5519.0,
+    "liquidity_at_signal": 75842.32,
+    "price_at_signal": 0.0003275,
+    "tweet_count": 19,
+    "unique_users": 15,
+    "avg_engagement": 45.421052631578945,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

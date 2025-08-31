@@ -65,25 +65,30 @@ async def main():
             # Send to Telegram channel
             success = send_buy_signal(token_data)
             
-            # BULLETPROOF: Track this signal with multiple failsafe mechanisms
+            # OFFLINE-RESISTANT: Track this signal even when user is offline
             try:
-                from bulletproof_signal_tracker import track_signal
-                tracking_success = track_signal(token_data, success, "start_bot_sender")
+                from offline_resistant_tracker import track_signal_offline_safe
+                tracking_success = track_signal_offline_safe(token_data, success, "start_bot_sender")
                 
                 if not tracking_success:
-                    logger.error(f"🚨 CRITICAL: Bulletproof tracking failed for {token_data.get('name', 'Unknown')}")
+                    logger.error(f"🚨 CRITICAL: Offline-resistant tracking failed for {token_data.get('name', 'Unknown')}")
                 else:
-                    logger.info(f"✅ Signal tracked with bulletproof system: {token_data.get('name', 'Unknown')}")
+                    logger.info(f"✅ Signal tracked with offline-resistant system: {token_data.get('name', 'Unknown')}")
             except Exception as e:
-                logger.error(f"❌ Bulletproof tracking system error for {token_data.get('name', 'Unknown')}: {e}")
+                logger.error(f"❌ Offline-resistant tracking error for {token_data.get('name', 'Unknown')}: {e}")
                 
-                # Fallback to old tracking system
+                # Double fallback - bulletproof then old system
                 try:
-                    from centralized_signal_tracker import track_signal as fallback_track
-                    fallback_track(token_data, success, "start_bot_sender")
-                    logger.warning(f"⚠️  Used fallback tracking for {token_data.get('name', 'Unknown')}")
-                except Exception as fallback_error:
-                    logger.error(f"❌ Even fallback tracking failed: {fallback_error}")
+                    from bulletproof_signal_tracker import track_signal as bulletproof_track
+                    bulletproof_track(token_data, success, "start_bot_sender")
+                    logger.warning(f"⚠️  Used bulletproof fallback tracking for {token_data.get('name', 'Unknown')}")
+                except Exception as bulletproof_error:
+                    try:
+                        from centralized_signal_tracker import track_signal as legacy_track
+                        legacy_track(token_data, success, "start_bot_sender")
+                        logger.warning(f"⚠️  Used legacy fallback tracking for {token_data.get('name', 'Unknown')}")
+                    except Exception as legacy_error:
+                        logger.error(f"❌ ALL tracking systems failed: {legacy_error}")
             
             if success:
                 logger.info(f"📤 Telegram signal sent for {token_data.get('name')} | {signal_type} | Score: {conviction_score}/12")
