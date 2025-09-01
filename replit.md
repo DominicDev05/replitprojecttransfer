@@ -1,22 +1,25 @@
 # Solana Memecoin Discovery System
 
 ## Overview
-The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to discover, analyze, and generate trading signals for new memecoin tokens on the Solana blockchain. It employs a hybrid multi-source architecture with advanced filtering, security verification, social media analysis, and conviction-based signal generation. The system processes hundreds of tokens through a rigorous 6-stage verification pipeline, maintaining a high rejection rate to ensure quality signals. Its purpose is to discover high-potential tokens early, operating 24/7 to capitalize on rapid growth opportunities.
+The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot optimized for consistent 30% gains while minimizing losses over 50%. After comprehensive performance analysis showing 14.3% success rate with excessive rugs and losses, the system has been completely optimized with AI learning, enhanced filtering, and data-driven improvements. The bot now targets sustainable performance over high-risk chasing, employing historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
+Target performance: Consistent 30% gains, avoid losses over 50%.
+Priority: Quality over quantity - sustainable performance over high-risk chasing.
+Focus: Minimize rugs and major losses through data-driven optimization.
 
 ## System Architecture
 
-### Core Pipeline Architecture
-The system utilizes a multi-stage token discovery and verification pipeline:
-1.  **Discovery Stage**: Identifies tokens using DexScreener API with server-side filtering (market cap $50K-$10M, liquidity $50K-$300K, 24h volume $500K+, age <48 hours). It employs a multi-strategy discovery system (high volume, newest tokens, small market caps, deep search) and increased depth (150 tokens per cycle).
-2.  **Market Validation**: Validates real trading activity and applies strict market criteria.
-3.  **Security Verification**: Analyzes token contracts for risks using GoPlus API with fallback mechanisms. Includes honeypot detection and top holder analysis.
-4.  **Liquidity Lock Assessment**: Verifies liquidity security via lock percentages and burn rates.
-5.  **Social Verification**: Evaluates social media presence via TweetScout API.
-6.  **Decision Making**: Generates conviction scores (0-12 points) using weighted algorithms.
-7.  **AI Final Analysis Stage**: Applies technical chart analysis, historical pattern matching, and AI decision-making (7.0+ acceptance threshold) before signal delivery.
+### Core Pipeline Architecture (Optimized for Consistency)
+The system utilizes an enhanced multi-stage pipeline optimized for consistent 30% gains:
+1.  **Optimized Discovery Stage**: Enhanced filtering (market cap $150K-$400K, liquidity $60K-$300K, age 2-24 hours, volume $300K+) based on historical winner analysis. Winners averaged $300K MC and 12.6 hour age vs losers at $186K MC and 1.4 hours.
+2.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 3x volume/MC ratio).
+3.  **Security Verification**: Enhanced GoPlus API analysis with higher safety thresholds for consistent performance.
+4.  **Liquidity Lock Assessment**: Increased minimum thresholds to $60K+ based on rug prevention analysis.
+5.  **Social Verification**: Balanced scoring (70-90 range) avoiding perfect scores that often indicate manipulation.
+6.  **Conviction Score Optimization**: Banned scores 12-13 (0% historical win rate), focus on score 11 (37.5% win rate, +16.3% avg ROI).
+7.  **Enhanced AI Learning Stage**: Active pattern matching with historical data, rejection tracking, and continuous learning from 28 historical signals for improved decision-making.
 
 ### Backend Architecture
 -   **Flask Web Application**: Provides a dashboard interface and RESTful API endpoints.

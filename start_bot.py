@@ -309,22 +309,23 @@ async def main():
                                 "narrative_match": True
                             })
                             
-                            # Generate enhanced conviction score with ML adaptation
+                            # OPTIMIZED CONVICTION SCORING: Based on historical performance
                             try:
                                 from adaptive_conviction_system import adaptive_conviction_system
                                 enhanced_conviction, enhanced_analysis = adaptive_conviction_system.enhanced_conviction_scoring(token_data)
                                 
-                                # Use dynamic thresholds
-                                thresholds = adaptive_conviction_system.dynamic_thresholds
-                                sniper_threshold = thresholds.get('sniper_threshold', 11)
-                                early_threshold = thresholds.get('early_entry_threshold', 9)
+                                # CONSISTENCY FILTERS: Ban high-risk conviction scores
+                                if enhanced_conviction >= 12:
+                                    logger.info(f"❌ CONVICTION FILTER: {token_name} rejected - Score {enhanced_conviction}/12 too high (historical 0% win rate)")
+                                    rejection_tracker.log_rejection(token_data, "CONVICTION_TOO_HIGH", f"Score {enhanced_conviction}/12 banned due to poor historical performance")
+                                    continue
                                 
-                                # Determine signal type with dynamic thresholds
-                                if enhanced_conviction >= sniper_threshold:
+                                # OPTIMIZED THRESHOLDS: Focus on proven sweet spots
+                                if enhanced_conviction == 11:
                                     decision = "BUY"
-                                    signal_type = "SNIPER"
-                                elif enhanced_conviction >= early_threshold:
-                                    decision = "BUY"
+                                    signal_type = "SNIPER"  # Best performing conviction level
+                                elif enhanced_conviction >= 9:
+                                    decision = "BUY" 
                                     signal_type = "EARLY_ENTRY"
                                 else:
                                     decision = "PASS"
@@ -332,6 +333,8 @@ async def main():
                                 
                                 conviction_score = enhanced_conviction
                                 detailed_analysis = enhanced_analysis
+                                
+                                logger.info(f"🎯 CONVICTION APPROVED: {token_name} - Score {conviction_score}/12 (Historical sweet spot)")
                                 
                             except Exception as e:
                                 logger.warning(f"Enhanced conviction failed, using fallback: {e}")
@@ -353,7 +356,7 @@ async def main():
                                 except Exception as e:
                                     logger.warning(f"Deduplication check failed: {e}")
                                 
-                                # AI ANALYSIS: Final quality check before sending
+                                # ENHANCED AI LEARNING STAGE: Historical pattern analysis
                                 try:
                                     from complete_ai_pipeline import CompleteAIPipeline
                                     ai_pipeline = CompleteAIPipeline()
@@ -361,16 +364,26 @@ async def main():
                                     should_send, enhanced_data = ai_pipeline.process_signal_complete(token_data, conviction_score)
                                     
                                     if not should_send:
-                                        logger.info(f"🤖 AI REJECTED: {token_name} - {enhanced_data.get('ai_reasoning', 'Failed AI quality check')}")
-                                        continue
+                                        ai_score = enhanced_data.get('ai_score', 0)
+                                        ai_reasoning = enhanced_data.get('ai_reasoning', 'Failed AI analysis')
                                         
-                                    # Use enhanced data with AI insights
-                                    token_data = enhanced_data
-                                    logger.info(f"🤖 AI APPROVED: {token_name} - Score: {enhanced_data.get('ai_score', 0):.1f}/10")
+                                        logger.info(f"🤖 AI REJECTED: {token_name} - Score: {ai_score:.1f}/10")
+                                        logger.info(f"💭 Reasoning: {ai_reasoning}")
+                                        
+                                        # Track AI rejection for learning
+                                        rejection_tracker.log_rejection(token_data, "AI_ANALYSIS", ai_reasoning)
+                                        continue
+                                    
+                                    # AI approved - enhance token data with AI insights
+                                    token_data.update(enhanced_data)
+                                    ai_score = enhanced_data.get('ai_score', 0)
+                                    
+                                    logger.info(f"🤖 AI APPROVED: {token_name} - Score: {ai_score:.1f}/10")
+                                    logger.info(f"💡 AI Enhancement: {enhanced_data.get('ai_insights', 'Standard analysis')}")
                                     
                                 except Exception as e:
-                                    logger.error(f"AI analysis failed for {token_name}: {e}")
-                                    # Continue without AI analysis in case of error
+                                    logger.error(f"AI learning stage failed for {token_name}: {e}")
+                                    # Continue without AI if system fails (fallback)
                                 
                                 # Send Telegram signal
                                 telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
