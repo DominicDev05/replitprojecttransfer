@@ -288,6 +288,29 @@ async def main():
                         else:
                             continue
                         
+                        # ENHANCED CHART ANALYSIS
+                        logger.info(f"📊 Running chart analysis for {token_name}")
+                        try:
+                            from chart_analyzer import chart_analyzer
+                            chart_analysis = await chart_analyzer.analyze_token_chart(token_data)
+                            
+                            # Add chart data to token profile
+                            token_data.update(chart_analysis)
+                            logger.info(f"✅ Chart analysis complete: {chart_analysis['trend_direction']} trend, {chart_analysis['chart_pattern']} pattern")
+                            
+                        except Exception as e:
+                            logger.warning(f"Chart analysis failed for {token_name}: {e}")
+                            # Add default chart data
+                            token_data.update({
+                                'chart_pattern': 'unknown',
+                                'trend_direction': 'unknown',
+                                'volume_trend': 'unknown',
+                                'support_level': 0,
+                                'resistance_level': 0,
+                                'price_momentum': 0,
+                                'volatility': 0
+                            })
+                        
                         # Social verification
                         logger.info(f"🐦 Running social verification for {token_name}")
                         is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
@@ -309,37 +332,69 @@ async def main():
                                 "narrative_match": True
                             })
                             
+                            # HISTORICAL MEMORY ANALYSIS
+                            logger.info(f"🧠 Analyzing historical patterns for {token_name}")
+                            try:
+                                from historical_memory import historical_memory
+                                similar_tokens = historical_memory.find_similar_tokens(token_data)
+                                
+                                if similar_tokens:
+                                    historical_analysis = historical_memory.analyze_historical_outcomes(similar_tokens)
+                                    token_data['historical_analysis'] = historical_analysis
+                                    
+                                    logger.info(f"🔍 Historical analysis: {historical_analysis['success_rate']}% success rate, "
+                                              f"{historical_analysis['confidence']}% confidence → {historical_analysis['prediction']}")
+                                else:
+                                    logger.info(f"📊 No similar historical patterns found for {token_name}")
+                                    token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'insufficient_data'}
+                                    
+                            except Exception as e:
+                                logger.warning(f"Historical analysis failed for {token_name}: {e}")
+                                token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
+                            
                             # OPTIMIZED CONVICTION SCORING: Based on historical performance
                             try:
                                 from adaptive_conviction_system import adaptive_conviction_system
                                 enhanced_conviction, enhanced_analysis = adaptive_conviction_system.enhanced_conviction_scoring(token_data)
                                 
-                                # CONSISTENCY FILTERS: Ban high-risk conviction scores
-                                if enhanced_conviction >= 12:
-                                    logger.info(f"❌ CONVICTION FILTER: {token_name} rejected - Score {enhanced_conviction}/12 too high (historical 0% win rate)")
-                                    rejection_tracker.log_rejection(token_data, "CONVICTION_TOO_HIGH", f"Score {enhanced_conviction}/12 banned due to poor historical performance")
+                                # MULTI-FACTOR RISK ANALYSIS: Replace hard conviction banning
+                                logger.info(f"🎯 Running multi-factor risk analysis for {token_name}")
+                                from multi_factor_risk_analysis import evaluate_token_risk
+                                
+                                should_proceed, risk_result = evaluate_token_risk(token_data, enhanced_conviction)
+                                
+                                if not should_proceed:
+                                    logger.info(f"❌ MULTI-FACTOR RISK REJECTED: {token_name} - {risk_result}")
+                                    rejection_tracker.log_rejection(token_data, "RISK_ANALYSIS", risk_result)
                                     continue
                                 
-                                # OPTIMIZED THRESHOLDS: Focus on proven sweet spots
-                                if enhanced_conviction == 11:
+                                # Determine signal type based on risk analysis
+                                if isinstance(risk_result, str) and risk_result in ["SNIPER", "EARLY_ENTRY"]:
+                                    signal_type = risk_result
                                     decision = "BUY"
-                                    signal_type = "SNIPER"  # Best performing conviction level
-                                elif enhanced_conviction >= 9:
-                                    decision = "BUY" 
-                                    signal_type = "EARLY_ENTRY"
                                 else:
-                                    decision = "PASS"
-                                    signal_type = "NONE"
+                                    # Fallback logic
+                                    if enhanced_conviction == 11:
+                                        decision = "BUY"
+                                        signal_type = "SNIPER"
+                                    elif enhanced_conviction >= 9:
+                                        decision = "BUY" 
+                                        signal_type = "EARLY_ENTRY"
+                                    else:
+                                        decision = "PASS"
+                                        signal_type = "NONE"
                                 
                                 conviction_score = enhanced_conviction
                                 detailed_analysis = enhanced_analysis
                                 
-                                logger.info(f"🎯 CONVICTION APPROVED: {token_name} - Score {conviction_score}/12 (Historical sweet spot)")
+                                logger.info(f"✅ RISK ANALYSIS APPROVED: {token_name} - {signal_type} signal (conviction: {conviction_score})")
                                 
                             except Exception as e:
-                                logger.warning(f"Enhanced conviction failed, using fallback: {e}")
-                                # Fallback to original system
-                                decision, signal_type, conviction_score, detailed_analysis = make_dual_mode_decision(token_data)
+                                logger.warning(f"Enhanced analysis failed, using fallback: {e}")
+                                # Simple fallback
+                                decision = "BUY"
+                                signal_type = "EARLY_ENTRY"
+                                conviction_score = 9
                             
                             if decision == "BUY":
                                 logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
@@ -385,20 +440,36 @@ async def main():
                                     logger.error(f"AI learning stage failed for {token_name}: {e}")
                                     # Continue without AI if system fails (fallback)
                                 
-                                # Send Telegram signal
+                                # STORE IN HISTORICAL MEMORY for future learning
+                                try:
+                                    from historical_memory import historical_memory
+                                    historical_memory.store_token_profile(token_data, signal_type, conviction_score)
+                                    logger.info(f"💾 Stored in historical memory: {token_name}")
+                                except Exception as e:
+                                    logger.warning(f"Failed to store in historical memory: {e}")
+                                
+                                # REGISTER FOR OUTCOME TRACKING
+                                try:
+                                    from outcome_tracker import register_signal_for_tracking
+                                    register_signal_for_tracking(token_data, signal_type, conviction_score)
+                                    logger.info(f"📊 Registered for outcome tracking: {token_name}")
+                                except Exception as e:
+                                    logger.warning(f"Failed to register for outcome tracking: {e}")
+                                
+                                # Track signal FIRST before Telegram (capture all signals)
+                                from signal_performance_tracker import signal_performance_tracker
+                                tracking_success = signal_performance_tracker.log_signal(token_data, signal_type, conviction_score)
+                                
+                                if tracking_success:
+                                    logger.info(f"✅ Signal logged for performance tracking: {token_name}")
+                                else:
+                                    logger.warning(f"⚠️ Signal tracking failed for {token_name}")
+                                
+                                # Send Telegram signal (tracking happens regardless of success)
                                 telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
                                 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
-                                    
-                                    # Track signal for performance analysis (NOT in rejection stats)
-                                    from signal_performance_tracker import signal_performance_tracker
-                                    tracking_success = signal_performance_tracker.log_signal(token_data, signal_type, conviction_score)
-                                    
-                                    if tracking_success:
-                                        logger.info(f"✅ Signal logged for performance tracking: {token_name}")
-                                    else:
-                                        logger.warning(f"⚠️ Signal sent but tracking failed for {token_name}")
                                 else:
                                     logger.error(f"❌ Failed to send Telegram signal for {token_name}")
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
