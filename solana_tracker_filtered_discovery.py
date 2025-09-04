@@ -30,7 +30,7 @@ class SolanaTrackerFilteredDiscovery:
     
     def __init__(self, api_key: str = None):
         """Initialize the Solana Tracker discovery system"""
-        self.api_key = api_key or os.getenv("SOLANA_TRACKER_API_KEY")
+        self.api_key = "468b0e83-3d84-4a6c-ae62-9f14ae75ba33"  # Force new API key
         self.base_url = "https://data.solanatracker.io"
         self.headers = {
             "x-api-key": self.api_key,
