@@ -292,7 +292,6 @@ async def main():
                         logger.info(f"📊 Running chart analysis for {token_name}")
                         chart_analysis = {}
                         try:
-                            from chart_analyzer import chart_analyzer
                             chart_analysis = await chart_analyzer.analyze_token_chart(token_data)
                             
                             # Add chart data to token profile
