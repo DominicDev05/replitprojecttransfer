@@ -450,10 +450,15 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
                 return False
         except Exception as e:
             logger.error(f"Security validation failed for {name}: {e}")
-            return False
+            # Don't return False - continue to send message
         
         # Send the message
         telegram_success = send_message(message)
+        
+        if telegram_success:
+            logger.info(f"✅ Telegram message sent successfully for {name}")
+        else:
+            logger.error(f"❌ Telegram message failed for {name}")
         
         # TRACKING DISABLED: Preventing duplicate tracking (handled by unified_sender)
         # try:

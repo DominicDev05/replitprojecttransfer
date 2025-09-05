@@ -3918,5 +3918,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 160,
+    "token_name": "TEST TOKEN",
+    "token_symbol": "TEST",
+    "token_address": "TestAddressForDeliveryCheck123",
+    "signal_timestamp": "2025-09-05T14:22:20.685134",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 250000.0,
+    "volume_5min_at_signal": 15000.0,
+    "liquidity_at_signal": 75000.0,
+    "price_at_signal": 0.00025,
+    "tweet_count": 25,
+    "unique_users": 20,
+    "avg_engagement": 45.5,
+    "social_score": 80,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
