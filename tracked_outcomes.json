@@ -54,5 +54,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "Bbq9nEcKL7jfRyU6LunTqPY1UYBbYA9xyjcmrJSXpump": {
+    "token_address": "Bbq9nEcKL7jfRyU6LunTqPY1UYBbYA9xyjcmrJSXpump",
+    "token_name": "MELT",
+    "token_symbol": "MELT",
+    "signal_timestamp": "2025-09-05T09:06:38.660751",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 8,
+    "entry_price": 0.0004113,
+    "entry_market_cap": 414100.2716793609,
+    "entry_liquidity": 82395.18,
+    "entry_volume_24h": 1353254.26,
+    "age_hours_at_signal": 28.216525858055554,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004113,
+    "worst_price": 0.0004113,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
