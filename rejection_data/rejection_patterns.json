@@ -1,12 +1,12 @@
 {
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 2014,
-    "avg_market_cap": 90009.33736641676,
-    "avg_liquidity": 548.5730784508454,
-    "avg_volume_24h": 2100537.5520059443,
+    "count": 2021,
+    "avg_market_cap": 89840.61047827624,
+    "avg_liquidity": 559.3313508164288,
+    "avg_volume_24h": 2094443.0366006785,
     "first_seen": "2025-08-28T22:50:59.776287",
-    "last_seen": "2025-09-05T09:34:06.200681"
+    "last_seen": "2025-09-05T14:13:37.554657"
   },
   "CHART_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_FILTER_CHART_PATTERN",
@@ -19,30 +19,30 @@
   },
   "BOT_VOLUME_BOT_VOLUME": {
     "rejection_pattern": "BOT_VOLUME_BOT_VOLUME",
-    "count": 767,
-    "avg_market_cap": 186278.8917404465,
-    "avg_liquidity": 147870.97198789736,
-    "avg_volume_24h": 5933819.782633642,
+    "count": 795,
+    "avg_market_cap": 186186.57205608056,
+    "avg_liquidity": 149236.17009398388,
+    "avg_volume_24h": 6043595.219220132,
     "first_seen": "2025-08-28T22:51:37.424117",
-    "last_seen": "2025-09-05T09:35:08.526037"
+    "last_seen": "2025-09-05T14:15:07.377201"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 292,
-    "avg_market_cap": 75923.64202928575,
-    "avg_liquidity": 30030.1298566885,
-    "avg_volume_24h": 2300733.500479455,
+    "count": 298,
+    "avg_market_cap": 77244.46532364402,
+    "avg_liquidity": 30325.669389775303,
+    "avg_volume_24h": 2294224.986610742,
     "first_seen": "2025-08-28T22:51:38.566962",
-    "last_seen": "2025-09-05T09:33:58.373714"
+    "last_seen": "2025-09-05T14:13:38.130774"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 168,
-    "avg_market_cap": 97493.18327886084,
-    "avg_liquidity": 105831.42823092418,
-    "avg_volume_24h": 8652.731785714286,
+    "count": 169,
+    "avg_market_cap": 97606.91003690058,
+    "avg_liquidity": 105844.77966609853,
+    "avg_volume_24h": 8601.532189349113,
     "first_seen": "2025-08-28T22:52:07.053976",
-    "last_seen": "2025-09-05T08:46:40.783729"
+    "last_seen": "2025-09-05T11:39:02.280523"
   },
   "CONVICTION_OTHER": {
     "rejection_pattern": "CONVICTION_OTHER",
@@ -55,21 +55,21 @@
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",
-    "count": 6,
-    "avg_market_cap": 196835.24786261158,
-    "avg_liquidity": 126455.36043983824,
-    "avg_volume_24h": 220746.31166666668,
+    "count": 7,
+    "avg_market_cap": 192869.6689340007,
+    "avg_liquidity": 121398.2746627185,
+    "avg_volume_24h": 261817.60714285713,
     "first_seen": "2025-08-29T11:38:39.363438",
-    "last_seen": "2025-09-05T08:46:39.510913"
+    "last_seen": "2025-09-05T10:52:56.910482"
   },
   "MARKET_VALIDATION_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "MARKET_VALIDATION_MARKET_CAP_THRESHOLD",
-    "count": 3,
-    "avg_market_cap": 27319.68235712512,
-    "avg_liquidity": 19345.3723191528,
-    "avg_volume_24h": 98934.66333333333,
+    "count": 5,
+    "avg_market_cap": 18288.609414275074,
+    "avg_liquidity": 15042.797391491684,
+    "avg_volume_24h": 59363.121999999996,
     "first_seen": "2025-08-29T12:08:36.996739",
-    "last_seen": "2025-09-04T22:42:52.171272"
+    "last_seen": "2025-09-05T14:15:08.845707"
   },
   "MARKET_VALIDATION_LOW_LIQUIDITY": {
     "rejection_pattern": "MARKET_VALIDATION_LOW_LIQUIDITY",
@@ -91,12 +91,12 @@
   },
   "AI_ANALYSIS_CHART_PATTERN": {
     "rejection_pattern": "AI_ANALYSIS_CHART_PATTERN",
-    "count": 22,
-    "avg_market_cap": 267702.3846926045,
-    "avg_liquidity": 80043.16227272726,
-    "avg_volume_24h": 653973.795909091,
+    "count": 29,
+    "avg_market_cap": 249075.98402203375,
+    "avg_liquidity": 72983.29724137933,
+    "avg_volume_24h": 556738.0244827586,
     "first_seen": "2025-09-01T08:55:37.830926",
-    "last_seen": "2025-09-05T09:10:47.863853"
+    "last_seen": "2025-09-05T14:13:33.524638"
   },
   "CONVICTION_TOO_HIGH_OTHER": {
     "rejection_pattern": "CONVICTION_TOO_HIGH_OTHER",

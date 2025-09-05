@@ -188,9 +188,9 @@ async def main():
                                   f"stage={chart_analysis.get('lifecycle_stage', 'unknown')}")
                         
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
-                        # Check liquidity requirement (using verified data) - LOWERED to $10K
-                        if token_data.get("liquidity", 0) < 10000:
-                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < $10K minimum"
+                        # EMERGENCY: Temporarily lower liquidity requirement to $5K to allow signals
+                        if token_data.get("liquidity", 0) < 5000:
+                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < $5K minimum"
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
@@ -219,9 +219,9 @@ async def main():
                         market_cap = token_data.get("market_cap", 1)
                         liquidity = token_data.get("liquidity", 0)
                         
-                        # Filter 1: Volume/Market Cap ratio check (detect artificial volume)
+                        # EMERGENCY: Temporarily increase bot volume tolerance to allow more signals  
                         vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-                        if vol_mc_ratio > 4.0:
+                        if vol_mc_ratio > 8.0:
                             rejection_reason = f"suspicious volume/MC ratio {vol_mc_ratio:.1f}x (likely bot manipulation)"
                             logger.warning(f"❌ BOT VOLUME FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "BOT_VOLUME", rejection_reason)

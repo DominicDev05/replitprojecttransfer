@@ -3890,5 +3890,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 159,
+    "token_name": "Meditating ChipMonk",
+    "token_symbol": "CHIPMONK",
+    "token_address": "8VQrjA7ixD77RdaTF6xPqHWv8dtdYjxgmDgPXeka4Kip",
+    "signal_timestamp": "2025-09-05T14:13:27.970350",
+    "signal_type": "SNIPER",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 444715.4999614412,
+    "volume_5min_at_signal": 39656.0,
+    "liquidity_at_signal": 84282.46,
+    "price_at_signal": 0.0004476,
+    "tweet_count": 20,
+    "unique_users": 18,
+    "avg_engagement": 215.45,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
