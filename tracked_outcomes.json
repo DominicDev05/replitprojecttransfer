@@ -110,5 +110,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "M3NC8TeMfosXhHLZC26BP8Et2h6ozcCXYF18nx4pump": {
+    "token_address": "M3NC8TeMfosXhHLZC26BP8Et2h6ozcCXYF18nx4pump",
+    "token_name": "Baby Troll",
+    "token_symbol": "Troll",
+    "signal_timestamp": "2025-09-05T17:21:46.814066",
+    "signal_type": "SNIPER",
+    "conviction_score": 11,
+    "entry_price": 0.0002568,
+    "entry_market_cap": 277561.0413408171,
+    "entry_liquidity": 72582.84,
+    "entry_volume_24h": 744572.19,
+    "age_hours_at_signal": 1.6238917083333333,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002568,
+    "worst_price": 0.0002568,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

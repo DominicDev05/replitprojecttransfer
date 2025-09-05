@@ -3946,5 +3946,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 161,
+    "token_name": "Baby Troll",
+    "token_symbol": "Troll",
+    "token_address": "M3NC8TeMfosXhHLZC26BP8Et2h6ozcCXYF18nx4pump",
+    "signal_timestamp": "2025-09-05T17:21:46.834261",
+    "signal_type": "SNIPER",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 277561.0413408171,
+    "volume_5min_at_signal": 34026.0,
+    "liquidity_at_signal": 72582.84,
+    "price_at_signal": 0.0002568,
+    "tweet_count": 19,
+    "unique_users": 19,
+    "avg_engagement": 154.8421052631579,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
