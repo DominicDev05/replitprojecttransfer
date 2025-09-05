@@ -1,0 +1,10 @@
+{
+  "liquidity_threshold": 7500,
+  "volume_mc_ratio_max": 6.0,
+  "chart_score_min": -4,
+  "conviction_threshold": 6,
+  "age_min_hours": 1.5,
+  "age_max_hours": 24,
+  "social_score_min": 65,
+  "risk_level_max": 3
+}
