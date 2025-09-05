@@ -19,12 +19,12 @@
   },
   "BOT_VOLUME_BOT_VOLUME": {
     "rejection_pattern": "BOT_VOLUME_BOT_VOLUME",
-    "count": 811,
-    "avg_market_cap": 186855.74359608325,
-    "avg_liquidity": 151514.78081962653,
-    "avg_volume_24h": 6177624.685203454,
+    "count": 812,
+    "avg_market_cap": 186966.66571861212,
+    "avg_liquidity": 151449.03308462698,
+    "avg_volume_24h": 6172610.905246307,
     "first_seen": "2025-08-28T22:51:37.424117",
-    "last_seen": "2025-09-05T14:32:33.218352"
+    "last_seen": "2025-09-05T14:37:37.829947"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
