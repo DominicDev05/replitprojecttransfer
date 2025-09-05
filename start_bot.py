@@ -23,6 +23,8 @@ from chart_analyzer import analyze_token_trend, chart_analyzer
 from reliable_telegram_sender import send_buy_signal
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
 from simple_rejection_tracker import rejection_tracker
+from real_time_roi_tracker import roi_tracker
+from ai_learning_system import get_ai_adjusted_conviction, update_ai_learning
 import json
 import time
 
@@ -292,7 +294,7 @@ async def main():
                         logger.info(f"📊 Running chart analysis for {token_name}")
                         chart_analysis = {}
                         try:
-                            chart_analysis = await chart_analyzer.analyze_token_chart(token_data)
+                            chart_analysis = await chart_analyzer.analyze_token_chart(token_address)
                             
                             # Add chart data to token profile
                             token_data.update(chart_analysis)
@@ -384,8 +386,15 @@ async def main():
                                         decision = "PASS"
                                         signal_type = "NONE"
                                 
-                                conviction_score = enhanced_conviction
+                                # AI LEARNING INTEGRATION: Adjust conviction based on historical performance
+                                ai_adjusted_conviction = get_ai_adjusted_conviction(token_data, enhanced_conviction)
+                                
+                                conviction_score = ai_adjusted_conviction
                                 detailed_analysis = enhanced_analysis
+                                
+                                # Log AI adjustment if it occurred
+                                if ai_adjusted_conviction != enhanced_conviction:
+                                    logger.info(f"🤖 AI LEARNING: Conviction adjusted {enhanced_conviction} → {ai_adjusted_conviction} for {token_name}")
                                 
                                 logger.info(f"✅ RISK ANALYSIS APPROVED: {token_name} - {signal_type} signal (conviction: {conviction_score})")
                                 

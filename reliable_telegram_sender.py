@@ -9,6 +9,7 @@ import os
 import sys
 import logging
 import requests
+import datetime
 from typing import Dict, Any, Optional
 
 # Set up logging
@@ -25,8 +26,12 @@ logger = logging.getLogger("telegram_sender")
 # Get bot token from environment
 BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
 if not BOT_TOKEN:
-    from config import TELEGRAM_BOT_TOKEN
-    BOT_TOKEN = TELEGRAM_BOT_TOKEN
+    try:
+        from config import TELEGRAM_BOT_TOKEN
+        BOT_TOKEN = TELEGRAM_BOT_TOKEN
+    except ImportError:
+        logger.error('No TELEGRAM_BOT_TOKEN found in environment or config')
+        BOT_TOKEN = None
 
 # Your personal Telegram ID
 PERSONAL_ID = 7426699378  # From config.py
@@ -415,7 +420,7 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         
         # Save signal to tracking database before sending
         try:
-            from signal_tracker import signal_tracker
+            from simple_signal_tracker import signal_tracker
             
             # Prepare strategy data
             strategy_data = {
@@ -465,7 +470,8 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             import os
             
             # Create signal_performance directory if it doesn't exist
-            os.makedirs('signal_performance', exist_ok=True)
+            if not os.path.exists('signal_performance'):
+                os.makedirs('signal_performance', exist_ok=True)
             
             # Prepare comprehensive signal data
             signal_data = {
