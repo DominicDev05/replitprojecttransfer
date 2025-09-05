@@ -188,9 +188,13 @@ async def main():
                                   f"stage={chart_analysis.get('lifecycle_stage', 'unknown')}")
                         
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
-                        # Check liquidity requirement (using verified data) - LOWERED to $10K
-                        if token_data.get("liquidity", 0) < 10000:
-                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < $10K minimum"
+                        # Dynamic liquidity requirement - adjusted by AI learning
+                        from dynamic_filter_adjustment import get_current_filter_settings
+                        filter_settings = get_current_filter_settings()
+                        liquidity_threshold = filter_settings.get("liquidity_threshold", 10000)
+                        
+                        if token_data.get("liquidity", 0) < liquidity_threshold:
+                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < ${liquidity_threshold:,.0f} minimum (dynamic)"
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
@@ -219,10 +223,11 @@ async def main():
                         market_cap = token_data.get("market_cap", 1)
                         liquidity = token_data.get("liquidity", 0)
                         
-                        # Filter 1: Volume/Market Cap ratio check (detect artificial volume)
+                        # Dynamic Volume/Market Cap ratio check - adjusted by AI learning
                         vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-                        if vol_mc_ratio > 4.0:
-                            rejection_reason = f"suspicious volume/MC ratio {vol_mc_ratio:.1f}x (likely bot manipulation)"
+                        volume_mc_threshold = filter_settings.get("volume_mc_ratio_max", 4.0)
+                        if vol_mc_ratio > volume_mc_threshold:
+                            rejection_reason = f"suspicious volume/MC ratio {vol_mc_ratio:.1f}x > {volume_mc_threshold:.1f}x threshold (dynamic)"
                             logger.warning(f"❌ BOT VOLUME FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "BOT_VOLUME", rejection_reason)
                             processed_tokens.add(token_address)
