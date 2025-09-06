@@ -1,6 +1,6 @@
 {
   "liquidity_threshold": 7500,
-  "volume_mc_ratio_max": 20.0,
+  "volume_mc_ratio_max": 35.0,
   "chart_score_min": -4,
   "conviction_threshold": 6,
   "age_min_hours": 1.5,
