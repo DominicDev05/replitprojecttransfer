@@ -232,13 +232,13 @@ async def main():
                         market_cap = token_data.get("market_cap", 1)
                         liquidity = token_data.get("liquidity", 0)
                         
-                        # Dynamic Volume/Market Cap ratio check - adjusted by AI learning
-                        vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-                        volume_mc_threshold = filter_settings.get("volume_mc_ratio_max", 4.0)
-                        if vol_mc_ratio > volume_mc_threshold:
-                            rejection_reason = f"suspicious volume/MC ratio {vol_mc_ratio:.1f}x > {volume_mc_threshold:.1f}x threshold (dynamic)"
-                            logger.warning(f"❌ BOT VOLUME FILTER: {token_name} rejected - {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "BOT_VOLUME", rejection_reason)
+                        # ENHANCED VOLUME ANALYSIS (Anti-Rug Protection) - Replaces simple ratio check
+                        from enhanced_volume_analysis import should_reject_for_volume
+                        
+                        should_reject, rejection_reason = should_reject_for_volume(token_data)
+                        if should_reject:
+                            logger.warning(f"❌ ENHANCED VOLUME FILTER: {token_name} rejected - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "ENHANCED_VOLUME", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
                         
