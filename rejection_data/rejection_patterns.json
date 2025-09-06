@@ -124,5 +124,14 @@
     "avg_volume_24h": 10506851.08,
     "first_seen": "2025-09-06T20:06:35.138861",
     "last_seen": "2025-09-06T20:06:35.138867"
+  },
+  "ENHANCED_VOLUME_LOW_VOLUME": {
+    "rejection_pattern": "ENHANCED_VOLUME_LOW_VOLUME",
+    "count": 1,
+    "avg_market_cap": 73191.64490170829,
+    "avg_liquidity": 129824.76,
+    "avg_volume_24h": 1788643.31,
+    "first_seen": "2025-09-06T20:13:22.346861",
+    "last_seen": "2025-09-06T20:13:22.346867"
   }
 }

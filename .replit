@@ -8,6 +8,7 @@ packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "
 deploymentTarget = "gce"
 run = ["sh", "-c", "python3 start_bot.py"]
 ignorePorts = true
+build = ["sh", "-c", "pip install -r requirements.txt"]
 
 [workflows]
 runButton = "Project"
