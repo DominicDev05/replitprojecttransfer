@@ -251,6 +251,9 @@ async def main():
                             processed_tokens.add(token_address)
                             continue
                         
+                        # Calculate volume/market cap ratio for logging
+                        vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
+                        
                         # Volume filters passed - log success
                         logger.info(f"✅ VOLUME FILTERS PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liquidity: {liquidity_mc_ratio:.1%}")
                         
