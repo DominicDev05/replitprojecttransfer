@@ -194,5 +194,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "GCD3uRmVCLgUxWGEnYKDt6ZE5fpDHFVvEaTzqgm2mcPN": {
+    "token_address": "GCD3uRmVCLgUxWGEnYKDt6ZE5fpDHFVvEaTzqgm2mcPN",
+    "token_name": "Justice for Iryna",
+    "token_symbol": "IRYNA",
+    "signal_timestamp": "2025-09-06T11:45:04.766167",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 11,
+    "entry_price": 7.877e-06,
+    "entry_market_cap": 77786.84967213441,
+    "entry_liquidity": 130673.14,
+    "entry_volume_24h": 1886727.09,
+    "age_hours_at_signal": 0.7657756697222222,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 7.877e-06,
+    "worst_price": 7.877e-06,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

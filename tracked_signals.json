@@ -4030,5 +4030,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 164,
+    "token_name": "Justice for Iryna",
+    "token_symbol": "IRYNA",
+    "token_address": "GCD3uRmVCLgUxWGEnYKDt6ZE5fpDHFVvEaTzqgm2mcPN",
+    "signal_timestamp": "2025-09-06T11:45:04.769138",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 77786.84967213441,
+    "volume_5min_at_signal": 27485.0,
+    "liquidity_at_signal": 130673.14,
+    "price_at_signal": 7.877e-06,
+    "tweet_count": 19,
+    "unique_users": 19,
+    "avg_engagement": 13080.421052631578,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

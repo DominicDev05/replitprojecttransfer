@@ -35,10 +35,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Import reliability monitor
+from bot_reliability_monitor import heartbeat, start_monitoring
+
 async def main():
     """Main bot loop"""
     logger.info("🚀 Starting Solana Token Discovery Bot")
     logger.info("📊 Token tracking system has been reset - tracking new tokens only")
+    
+    # Start reliability monitoring
+    start_monitoring()
     
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
@@ -118,6 +124,9 @@ async def main():
     
     while True:
         try:
+            # Send heartbeat to reliability monitor
+            heartbeat()
+            
             logger.info("🔍 Starting discovery cycle...")
             
             # Load memory
