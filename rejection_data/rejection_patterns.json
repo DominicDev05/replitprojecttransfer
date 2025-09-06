@@ -91,12 +91,12 @@
   },
   "AI_ANALYSIS_CHART_PATTERN": {
     "rejection_pattern": "AI_ANALYSIS_CHART_PATTERN",
-    "count": 59,
-    "avg_market_cap": 247528.78354524073,
-    "avg_liquidity": 73680.62491525424,
-    "avg_volume_24h": 737799.0269491526,
+    "count": 60,
+    "avg_market_cap": 244996.7294736373,
+    "avg_liquidity": 74767.73133333333,
+    "avg_volume_24h": 759191.7870000001,
     "first_seen": "2025-09-01T08:55:37.830926",
-    "last_seen": "2025-09-06T20:06:47.444094"
+    "last_seen": "2025-09-06T20:08:13.188483"
   },
   "CONVICTION_TOO_HIGH_OTHER": {
     "rejection_pattern": "CONVICTION_TOO_HIGH_OTHER",
