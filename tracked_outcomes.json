@@ -222,5 +222,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "q29umWshmh2fmm1CdRb4cBKhqtW9xX25ezNQi7Bpump": {
+    "token_address": "q29umWshmh2fmm1CdRb4cBKhqtW9xX25ezNQi7Bpump",
+    "token_name": "nunu",
+    "token_symbol": "nunu",
+    "signal_timestamp": "2025-09-07T16:27:47.330466",
+    "signal_type": "SNIPER",
+    "conviction_score": 11,
+    "entry_price": 0.0003648,
+    "entry_market_cap": 383483.6657148414,
+    "entry_liquidity": 75125.52,
+    "entry_volume_24h": 1228075.98,
+    "age_hours_at_signal": 9.18979117,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0003648,
+    "worst_price": 0.0003648,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

@@ -4058,5 +4058,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 165,
+    "token_name": "nunu",
+    "token_symbol": "nunu",
+    "token_address": "q29umWshmh2fmm1CdRb4cBKhqtW9xX25ezNQi7Bpump",
+    "signal_timestamp": "2025-09-07T16:27:47.347407",
+    "signal_type": "SNIPER",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 383483.6657148414,
+    "volume_5min_at_signal": 19655.0,
+    "liquidity_at_signal": 75125.52,
+    "price_at_signal": 0.0003648,
+    "tweet_count": 19,
+    "unique_users": 17,
+    "avg_engagement": 3081.8947368421054,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
