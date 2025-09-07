@@ -285,8 +285,8 @@ class AIFinalAnalysisStage:
             token_data, chart_analysis, historical_analysis
         )
         
-        # Decision thresholds
-        ACCEPT_THRESHOLD = 7.0  # Out of 10
+        # Decision thresholds - LOWERED FOR DATA COLLECTION PHASE
+        ACCEPT_THRESHOLD = 5.5  # Out of 10 (was 7.0 - lowered to collect more data)
         
         recommendation = "ACCEPT" if decision_score >= ACCEPT_THRESHOLD else "REJECT"
         
@@ -354,7 +354,7 @@ class AIFinalAnalysisStage:
             else:  # Poor historical performance
                 historical_score = 0.0
         else:
-            historical_score = 1.5  # Neutral score when insufficient data
+            historical_score = 2.0  # More generous score during data collection phase (was 1.5)
         
         total_score = base_score + chart_score + historical_score
         return min(total_score, 10.0)

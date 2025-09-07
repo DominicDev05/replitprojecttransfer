@@ -250,5 +250,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "BP8xvhTXJKWwNNwgc4TAhM5tWcLx4pEVRTFUr8dpump": {
+    "token_address": "BP8xvhTXJKWwNNwgc4TAhM5tWcLx4pEVRTFUr8dpump",
+    "token_name": "Stupid Useless Coin",
+    "token_symbol": "USELESS",
+    "signal_timestamp": "2025-09-07T17:15:32.482798",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "entry_price": 0.0002554,
+    "entry_market_cap": 264561.2696532296,
+    "entry_liquidity": 71574.69,
+    "entry_volume_24h": 537082.14,
+    "age_hours_at_signal": 1.2594146733333331,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002554,
+    "worst_price": 0.0002554,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
