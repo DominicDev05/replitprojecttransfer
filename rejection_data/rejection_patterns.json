@@ -127,11 +127,11 @@
   },
   "ENHANCED_VOLUME_LOW_VOLUME": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_VOLUME",
-    "count": 68,
-    "avg_market_cap": 169588.8092682359,
-    "avg_liquidity": 97823.0194642413,
-    "avg_volume_24h": 2837599.180294115,
+    "count": 69,
+    "avg_market_cap": 172426.94765240425,
+    "avg_liquidity": 97485.26410968708,
+    "avg_volume_24h": 2800500.3959420263,
     "first_seen": "2025-09-06T20:13:22.346861",
-    "last_seen": "2025-09-07T17:10:52.420120"
+    "last_seen": "2025-09-07T17:11:27.141811"
   }
 }
