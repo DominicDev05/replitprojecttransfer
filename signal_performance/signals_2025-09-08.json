@@ -78,7 +78,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Solana_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:41.360656",
@@ -106,7 +107,8 @@
     "tracking_started": true,
     "min_target_multiplier": 3.5,
     "max_target_multiplier": 8.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Solana_1757348352"
   },
   {
     "tracking_id": "Solana_1757347481",
@@ -212,7 +214,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Hyundao_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:43.021647",
@@ -240,7 +243,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Hyundao_1757348352"
   },
   {
     "tracking_id": "Hyundao_1757347483",
@@ -346,7 +350,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Hyundao_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:45.304989",
@@ -374,7 +379,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Hyundao_1757348352"
   },
   {
     "tracking_id": "Hyundao_1757347485",
@@ -480,7 +486,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Polyagent_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:48.005245",
@@ -508,7 +515,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Polyagent_1757348352"
   },
   {
     "tracking_id": "Polyagent_1757347488",
@@ -614,7 +622,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Polyagent_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:48.770841",
@@ -642,7 +651,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Polyagent_1757348352"
   },
   {
     "tracking_id": "Polyagent_1757347488",
@@ -779,7 +789,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Charlie_and_Lola_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:52.309270",
@@ -804,7 +815,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Charlie_and_Lola_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:52.772049",
@@ -832,7 +844,8 @@
     "tracking_started": true,
     "min_target_multiplier": 3.5,
     "max_target_multiplier": 8.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Charlie_and_Lola_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:52.841763",
@@ -860,7 +873,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Charlie_and_Lola_1757348352"
   },
   {
     "tracking_id": "Charlie and Lola_1757347492",
@@ -966,7 +980,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "PEPECOIN_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:57.606352",
@@ -994,7 +1009,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "PEPECOIN_1757348352"
   },
   {
     "tracking_id": "PEPECOIN_1757347497",
@@ -1100,7 +1116,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "PEPECOIN_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:04:58.508355",
@@ -1128,7 +1145,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "PEPECOIN_1757348352"
   },
   {
     "tracking_id": "PEPECOIN_1757347498",
@@ -1234,7 +1252,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Sol_Strategies_Inc_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:05:02.585224",
@@ -1262,7 +1281,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Sol_Strategies_Inc_1757348352"
   },
   {
     "tracking_id": "Sol Strategies Inc_1757347502",
@@ -1368,7 +1388,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Sol_Strategies_Inc_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:05:07.485143",
@@ -1396,7 +1417,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Sol_Strategies_Inc_1757348352"
   },
   {
     "tracking_id": "Sol Strategies Inc_1757347507",
@@ -1502,7 +1524,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Yee_1757348352"
   },
   {
     "timestamp": "2025-09-08T16:06:21.407350",
@@ -1530,7 +1553,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Yee_1757348352"
   },
   {
     "tracking_id": "Yee_1757347581",
@@ -1636,7 +1660,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Yee_1757348352"
   },
   {
     "tracking_id": "PumpScreener_1757347585",
@@ -1717,7 +1742,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "PumpScreener_1757348352"
   },
   {
     "tracking_id": "PumpScreener_1757347590",
@@ -1798,7 +1824,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "PumpScreener_1757348352"
   },
   {
     "tracking_id": "Valueless Token_1757347715",
@@ -1879,6 +1906,7 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Valueless_Token_1757348352"
   }
 ]

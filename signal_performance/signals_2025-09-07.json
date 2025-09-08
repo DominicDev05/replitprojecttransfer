@@ -190,7 +190,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "nunu_1757348352"
   },
   {
     "timestamp": "2025-09-07T16:27:47.969637",
@@ -218,7 +219,8 @@
     "tracking_started": true,
     "min_target_multiplier": 3.5,
     "max_target_multiplier": 8.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "nunu_1757348352"
   },
   {
     "tracking_id": "nunu_1757262467",
@@ -604,7 +606,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "Stupid_Useless_Coin_1757348352"
   },
   {
     "timestamp": "2025-09-07T17:15:32.988872",
@@ -632,7 +635,8 @@
     "tracking_started": true,
     "min_target_multiplier": 3.5,
     "max_target_multiplier": 8.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "Stupid_Useless_Coin_1757348352"
   },
   {
     "tracking_id": "Stupid Useless Coin_1757265332",
@@ -738,7 +742,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "waifu_combinator_1757348352"
   },
   {
     "tracking_id": "PRE-RICH_1757272982",
@@ -875,7 +880,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "PRE-RICH_1757348352"
   },
   {
     "timestamp": "2025-09-07T19:23:02.424720",
@@ -900,7 +906,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "The_Meme_Job_1757348352"
   },
   {
     "timestamp": "2025-09-07T19:23:02.942654",
@@ -928,7 +935,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "PRE-RICH_1757348352"
   },
   {
     "tracking_id": "PRE-RICH_1757272982",
@@ -981,7 +989,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "The_Meme_Job_1757348352"
   },
   {
     "tracking_id": "The Meme Job_1757272983",
@@ -1087,7 +1096,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "MorphBot_1757348352"
   },
   {
     "tracking_id": "PRE-RICH_1757272986",
@@ -1171,7 +1181,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "MorphBot_1757348352"
   },
   {
     "tracking_id": "MorphBot_1757272986",
@@ -1221,7 +1232,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "PRE-RICH_1757348352"
   },
   {
     "timestamp": "2025-09-07T19:23:07.109307",
@@ -1249,7 +1261,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "PRE-RICH_1757348352"
   },
   {
     "tracking_id": "PRE-RICH_1757272987",
@@ -1355,7 +1368,8 @@
     "chart_stage": "unknown",
     "status": "active",
     "tracking_started": true,
-    "telegram_sent": true
+    "telegram_sent": true,
+    "tracking_id": "MorphBot_1757348352"
   },
   {
     "timestamp": "2025-09-07T19:23:10.478750",
@@ -1383,7 +1397,8 @@
     "tracking_started": true,
     "min_target_multiplier": 2.5,
     "max_target_multiplier": 5.0,
-    "ml_confidence_used": true
+    "ml_confidence_used": true,
+    "tracking_id": "MorphBot_1757348352"
   },
   {
     "tracking_id": "MorphBot_1757272990",
