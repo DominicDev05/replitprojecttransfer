@@ -726,5 +726,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "FyyDnWQUAcGoJ4L7ab9P7VUFmT3Bs2ggW2DSJz5cpump": {
+    "token_address": "FyyDnWQUAcGoJ4L7ab9P7VUFmT3Bs2ggW2DSJz5cpump",
+    "token_name": "W Coin",
+    "token_symbol": "W Coin",
+    "signal_timestamp": "2025-09-08T17:38:51.520334",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 8,
+    "entry_price": 0.0003044,
+    "entry_market_cap": 290209.86841879,
+    "entry_liquidity": 74846.16,
+    "entry_volume_24h": 3270778.92,
+    "age_hours_at_signal": 19.834265786666666,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0003044,
+    "worst_price": 0.0003044,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
