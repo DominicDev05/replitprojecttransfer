@@ -1,0 +1,156 @@
+{
+  "timestamp": "2025-09-08T16:29:20.823503",
+  "summary": {
+    "total_signals": 64,
+    "successful_recoveries": 64,
+    "average_roi": 1.4080926012712207,
+    "best_roi": 172.05081669691472,
+    "worst_roi": -91.97729052466718
+  },
+  "detailed_analysis": {
+    "big_winners": {
+      "name": "Big Winners (50%+)",
+      "count": 9,
+      "avg_roi": 146.58102692075016,
+      "avg_market_cap": 274578.0360728509,
+      "avg_liquidity": 64386.846666666665,
+      "avg_age_hours": 19.493344691481482,
+      "avg_conviction": 8.666666666666666,
+      "avg_volume_24h": 1064048.1133333333,
+      "avg_volume_5m": 10401.666666666666,
+      "token_names": [
+        "nunu",
+        "nunu",
+        "nunu",
+        "PRE-RICH",
+        "PRE-RICH",
+        "PRE-RICH",
+        "PRE-RICH",
+        "PRE-RICH",
+        "PRE-RICH"
+      ]
+    },
+    "winners": {
+      "name": "Winners (10-50%)",
+      "count": 6,
+      "avg_roi": 15.413691726165487,
+      "avg_market_cap": 231312.99054288468,
+      "avg_liquidity": 61991.60999999999,
+      "avg_age_hours": 47.14595531875,
+      "avg_conviction": 7.0,
+      "avg_volume_24h": 567166.66,
+      "avg_volume_5m": 14709.0,
+      "token_names": [
+        "Sol Strategies Inc",
+        "Sol Strategies Inc",
+        "Sol Strategies Inc",
+        "Sol Strategies Inc",
+        "Sol Strategies Inc",
+        "Sol Strategies Inc"
+      ]
+    },
+    "breakeven": {
+      "name": "Breakeven (-10% to +10%)",
+      "count": 24,
+      "avg_roi": -1.8295514006179932,
+      "avg_market_cap": 357105.16808341816,
+      "avg_liquidity": 77093.35958333335,
+      "avg_age_hours": 6.821528220358796,
+      "avg_conviction": 7.875,
+      "avg_volume_24h": 1919081.9499999993,
+      "avg_volume_5m": 13702.208333333334,
+      "token_names": [
+        "Solana",
+        "Solana",
+        "Solana",
+        "Hyundao",
+        "Hyundao",
+        "Hyundao",
+        "Hyundao",
+        "Hyundao",
+        "Hyundao",
+        "Polyagent",
+        "Polyagent",
+        "Polyagent",
+        "Polyagent",
+        "Polyagent",
+        "Polyagent",
+        "Charlie and Lola",
+        "Charlie and Lola",
+        "Charlie and Lola",
+        "Charlie and Lola",
+        "Charlie and Lola",
+        "Yee",
+        "Yee",
+        "Yee",
+        "Yee"
+      ]
+    },
+    "losers": {
+      "name": "Losers (-10% to -50%)",
+      "count": 13,
+      "avg_roi": -20.57820444896279,
+      "avg_market_cap": 225576.27913457016,
+      "avg_liquidity": 60062.45461538461,
+      "avg_age_hours": 7.4140470835470085,
+      "avg_conviction": 7.6923076923076925,
+      "avg_volume_24h": 1206744.0776923075,
+      "avg_volume_5m": 7635.538461538462,
+      "token_names": [
+        "waifu combinator",
+        "PEPECOIN",
+        "PEPECOIN",
+        "PEPECOIN",
+        "PEPECOIN",
+        "PEPECOIN",
+        "PEPECOIN",
+        "PumpScreener",
+        "PumpScreener",
+        "Valueless Token",
+        "Royal Courts of Justice",
+        "Royal Courts of Justice",
+        "Royal Courts of Justice"
+      ]
+    },
+    "big_losers": {
+      "name": "Big Losers (>50% loss)",
+      "count": 12,
+      "avg_roi": -84.18063122591988,
+      "avg_market_cap": 238264.69701987502,
+      "avg_liquidity": 62651.48249999999,
+      "avg_age_hours": 2.138870478472222,
+      "avg_conviction": 7.916666666666667,
+      "avg_volume_24h": 817935.8775000003,
+      "avg_volume_5m": 15011.75,
+      "token_names": [
+        "Stupid Useless Coin",
+        "Stupid Useless Coin",
+        "Stupid Useless Coin",
+        "The Meme Job",
+        "The Meme Job",
+        "The Meme Job",
+        "MorphBot",
+        "MorphBot",
+        "MorphBot",
+        "MorphBot",
+        "MorphBot",
+        "MorphBot"
+      ]
+    }
+  },
+  "winning_patterns": [
+    "OLDER TOKENS WIN: Big winners avg 19.5h vs big losers 2.1h",
+    "HIGHER CONVICTION WINS: Big winners avg 8.7 vs big losers 7.9"
+  ],
+  "actionable_recommendations": [
+    "INCREASE minimum age filter to 13.6 hours",
+    "RAISE AI threshold to 8.7 (current winners averaged this)",
+    "WIN RATE TOO LOW (< 35%): Tighten ALL filters significantly"
+  ],
+  "learning_status": "COMPLETE",
+  "next_steps": [
+    "Implement recommended filter changes",
+    "Monitor performance with new settings",
+    "Repeat learning cycle in 24-48 hours"
+  ]
+}
