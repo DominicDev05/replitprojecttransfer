@@ -437,34 +437,59 @@ async def main():
                                 except Exception as e:
                                     logger.warning(f"Deduplication check failed: {e}")
                                 
-                                # ENHANCED AI LEARNING STAGE: Historical pattern analysis
+                                # 48-HOUR LEARNING AI: Compare token to historical winners/losers
                                 try:
-                                    from complete_ai_pipeline import CompleteAIPipeline
-                                    ai_pipeline = CompleteAIPipeline()
+                                    from learning_ai_system import LearningAI
+                                    learning_ai = LearningAI()
                                     
-                                    should_send, enhanced_data = ai_pipeline.process_signal_complete(token_data, conviction_score)
+                                    # Prepare token data for AI analysis
+                                    ai_token_data = {
+                                        'token_name': token_data.get('name', 'Unknown'),
+                                        'market_cap_at_signal': token_data.get('market_cap', 0),
+                                        'liquidity_at_signal': token_data.get('liquidity', 0),
+                                        'age_hours_at_signal': token_data.get('age_hours', 0),
+                                        'volume_24h_at_signal': token_data.get('volume_24h', 0),
+                                        'conviction_score': conviction_score
+                                    }
                                     
-                                    if not should_send:
-                                        ai_score = enhanced_data.get('ai_score', 0)
-                                        ai_reasoning = enhanced_data.get('ai_reasoning', 'Failed AI analysis')
+                                    # Get AI decision based on historical 48h performance patterns
+                                    ai_result = learning_ai.analyze_token(ai_token_data)
+                                    
+                                    if ai_result['ai_decision'] == "REJECT":
+                                        ai_confidence = ai_result['ai_confidence']
+                                        ai_reasoning = ai_result['ai_reasoning']
                                         
-                                        logger.info(f"🤖 AI REJECTED: {token_name} - Score: {ai_score:.1f}/10")
+                                        logger.warning(f"🤖 AI REJECTED: {token_name} (confidence: {ai_confidence:.1f}%)")
                                         logger.info(f"💭 Reasoning: {ai_reasoning}")
+                                        
+                                        # Show similar losers for learning
+                                        similar_losers = ai_result.get('prediction_details', {}).get('similar_losers', [])
+                                        for loser in similar_losers[:2]:
+                                            logger.info(f"   Similar to: {loser['token_name']} ({loser['roi']:+.1f}% ROI)")
                                         
                                         # Track AI rejection for learning
                                         rejection_tracker.log_rejection(token_data, "AI_ANALYSIS", ai_reasoning)
                                         continue
                                     
-                                    # AI approved - enhance token data with AI insights
-                                    token_data.update(enhanced_data)
-                                    ai_score = enhanced_data.get('ai_score', 0)
+                                    # AI approved - log similar winners for confidence
+                                    ai_confidence = ai_result['ai_confidence']
+                                    ai_reasoning = ai_result['ai_reasoning']
                                     
-                                    logger.info(f"🤖 AI APPROVED: {token_name} - Score: {ai_score:.1f}/10")
-                                    logger.info(f"💡 AI Enhancement: {enhanced_data.get('ai_insights', 'Standard analysis')}")
+                                    logger.info(f"🤖 AI APPROVED: {token_name} (confidence: {ai_confidence:.1f}%)")
+                                    logger.info(f"💡 Reasoning: {ai_reasoning}")
+                                    
+                                    # Show similar winners for transparency
+                                    similar_winners = ai_result.get('prediction_details', {}).get('similar_winners', [])
+                                    for winner in similar_winners[:2]:
+                                        logger.info(f"   Similar to: {winner['token_name']} ({winner['roi']:+.1f}% ROI)")
+                                    
+                                    # Add AI data to token for tracking
+                                    token_data['ai_confidence'] = ai_confidence
+                                    token_data['ai_reasoning'] = ai_reasoning
                                     
                                 except Exception as e:
-                                    logger.error(f"AI learning stage failed for {token_name}: {e}")
-                                    # Continue without AI if system fails (fallback)
+                                    logger.error(f"Learning AI failed for {token_name}: {e}")
+                                    # Continue without AI if system fails (data collection continues)
                                 
                                 # STORE IN HISTORICAL MEMORY for future learning
                                 try:
