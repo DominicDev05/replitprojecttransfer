@@ -122,19 +122,20 @@ class LearningAI:
         winner_avg_similarity = sum(sim[1] for sim in similar_winners) / len(similar_winners) if similar_winners else 0.0
         loser_avg_similarity = sum(sim[1] for sim in similar_losers) / len(similar_losers) if similar_losers else 0.0
         
-        # Make decision based on similarity
-        if winner_avg_similarity > loser_avg_similarity and winner_avg_similarity >= 0.6:
+        # RELAXED DECISION LOGIC FOR DATA COLLECTION PHASE
+        if winner_avg_similarity > loser_avg_similarity and winner_avg_similarity >= 0.3:  # Lowered from 0.6 to 0.3
             decision = "APPROVE"
             confidence = winner_avg_similarity * 100
             reason = f"Similar to historical winners (avg similarity: {winner_avg_similarity:.1%})"
-        elif loser_avg_similarity > winner_avg_similarity and loser_avg_similarity >= 0.6:
+        elif loser_avg_similarity > winner_avg_similarity and loser_avg_similarity >= 0.8:  # Raised from 0.6 to 0.8 (need very high similarity to losers to reject)
             decision = "REJECT" 
             confidence = loser_avg_similarity * 100
-            reason = f"Similar to historical losers (avg similarity: {loser_avg_similarity:.1%})"
+            reason = f"Very similar to historical losers (avg similarity: {loser_avg_similarity:.1%})"
         else:
-            decision = "REJECT"
-            confidence = 50.0
-            reason = "Insufficient similarity to historical data for confident prediction"
+            # RELAXED DEFAULT: APPROVE for data collection (was REJECT)
+            decision = "APPROVE"
+            confidence = 60.0  # Moderate confidence for data collection
+            reason = "Approved for data collection - building learning database"
         
         return {
             "decision": decision,

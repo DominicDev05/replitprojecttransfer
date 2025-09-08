@@ -1,12 +1,12 @@
 {
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 2073,
-    "avg_market_cap": 90276.40066453627,
-    "avg_liquidity": 586.9889580318397,
-    "avg_volume_24h": 2142032.4638108867,
+    "count": 2077,
+    "avg_market_cap": 90362.83256679113,
+    "avg_liquidity": 586.0669330765545,
+    "avg_volume_24h": 2147945.973712069,
     "first_seen": "2025-08-28T22:50:59.776287",
-    "last_seen": "2025-09-08T17:38:57.938538"
+    "last_seen": "2025-09-08T17:46:12.826688"
   },
   "CHART_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_FILTER_CHART_PATTERN",
@@ -28,12 +28,12 @@
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 447,
-    "avg_market_cap": 82469.40446414545,
-    "avg_liquidity": 31861.612590946395,
-    "avg_volume_24h": 2332426.625749444,
+    "count": 452,
+    "avg_market_cap": 81778.15883954207,
+    "avg_liquidity": 31819.468779099643,
+    "avg_volume_24h": 2313615.1867256667,
     "first_seen": "2025-08-28T22:51:38.566962",
-    "last_seen": "2025-09-08T17:39:02.208454"
+    "last_seen": "2025-09-08T17:46:18.095297"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
@@ -127,20 +127,20 @@
   },
   "ENHANCED_VOLUME_LOW_VOLUME": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_VOLUME",
-    "count": 174,
-    "avg_market_cap": 158553.53548866886,
-    "avg_liquidity": 127301.09409661063,
-    "avg_volume_24h": 4193018.556149425,
+    "count": 193,
+    "avg_market_cap": 157471.42341833696,
+    "avg_liquidity": 126878.08099756432,
+    "avg_volume_24h": 4079992.826735752,
     "first_seen": "2025-09-06T20:13:22.346861",
-    "last_seen": "2025-09-08T17:39:02.689714"
+    "last_seen": "2025-09-08T17:46:18.679739"
   },
   "ENHANCED_VOLUME_LOW_LIQUIDITY": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_LIQUIDITY",
-    "count": 6,
+    "count": 7,
     "avg_market_cap": 3594.0,
-    "avg_liquidity": 7552.05,
-    "avg_volume_24h": 2.64,
+    "avg_liquidity": 7552.050000000001,
+    "avg_volume_24h": 2.544285714285714,
     "first_seen": "2025-09-08T16:05:11.214649",
-    "last_seen": "2025-09-08T17:38:58.886566"
+    "last_seen": "2025-09-08T17:46:14.045585"
   }
 }
