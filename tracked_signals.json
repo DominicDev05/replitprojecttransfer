@@ -4394,5 +4394,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 177,
+    "token_name": "Royal Courts of Justice",
+    "token_symbol": "JUSTICE",
+    "token_address": "A1KeUEAYwDY9B72pfJtsHfiJq6yCa8dJgJYGYxYJpump",
+    "signal_timestamp": "2025-09-08T16:22:15.908531",
+    "signal_type": "SNIPER",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 154733.2793340227,
+    "volume_5min_at_signal": 7491.0,
+    "liquidity_at_signal": 53613.46,
+    "price_at_signal": 0.0001758,
+    "tweet_count": 19,
+    "unique_users": 18,
+    "avg_engagement": 4573.105263157895,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

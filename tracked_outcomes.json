@@ -642,5 +642,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "A1KeUEAYwDY9B72pfJtsHfiJq6yCa8dJgJYGYxYJpump": {
+    "token_address": "A1KeUEAYwDY9B72pfJtsHfiJq6yCa8dJgJYGYxYJpump",
+    "token_name": "Royal Courts of Justice",
+    "token_symbol": "JUSTICE",
+    "signal_timestamp": "2025-09-08T16:22:15.898986",
+    "signal_type": "SNIPER",
+    "conviction_score": 11,
+    "entry_price": 0.0001758,
+    "entry_market_cap": 154733.2793340227,
+    "entry_liquidity": 53613.46,
+    "entry_volume_24h": 1053101.68,
+    "age_hours_at_signal": 5.163972642222221,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001758,
+    "worst_price": 0.0001758,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
