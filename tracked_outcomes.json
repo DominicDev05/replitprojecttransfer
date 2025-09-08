@@ -614,5 +614,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "27XAaGg72Lg4xUnMYRPaWfvCVmMoE5eiD2aYy6mzpump": {
+    "token_address": "27XAaGg72Lg4xUnMYRPaWfvCVmMoE5eiD2aYy6mzpump",
+    "token_name": "Valueless Token",
+    "token_symbol": "VALUELESS",
+    "signal_timestamp": "2025-09-08T16:08:35.201642",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 5,
+    "entry_price": 0.0001349,
+    "entry_market_cap": 153077.3650848998,
+    "entry_liquidity": 47511.56,
+    "entry_volume_24h": 1383976.88,
+    "age_hours_at_signal": 1.0090846597222223,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001349,
+    "worst_price": 0.0001349,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
