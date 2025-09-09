@@ -152,13 +152,31 @@ async def main():
                         if not token_address or not token_name:
                             continue
                         
-                        # Skip if already processed
+                        # ENHANCED DUPLICATE CHECK: Skip if already processed this session
                         if token_address in processed_tokens:
+                            logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
                         
-                        # Skip if in 24h memory
+                        # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory
                         if token_name in discovered_token_memory:
                             logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # SIGNAL DUPLICATE CHECK: Skip if signal already sent recently
+                        try:
+                            from signal_deduplicator import should_send_signal
+                            
+                            if not should_send_signal(token_address):
+                                logger.info(f"⏭️ Skipping {token_name} - signal already sent recently")
+                                processed_tokens.add(token_address)
+                                continue
+                        except Exception as e:
+                            logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
+                        
+                        # TELEGRAM DUPLICATE CHECK: Skip if already sent by TelegramSender
+                        if token_address in telegram_sender.already_sent:
+                            logger.info(f"⏭️ Skipping {token_name} - already sent to Telegram this session")
                             processed_tokens.add(token_address)
                             continue
                         
@@ -425,17 +443,15 @@ async def main():
                             if decision == "BUY":
                                 logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
                                 
-                                # DEDUPLICATION: Check if signal already sent recently
-                                try:
-                                    from signal_deduplicator import should_send_signal
-                                    token_address = token_data.get('address', '')
-                                    
-                                    if not should_send_signal(token_address):
-                                        logger.warning(f"🚫 DUPLICATE BLOCKED: {token_name} already sent recently")
-                                        continue
-                                        
-                                except Exception as e:
-                                    logger.warning(f"Deduplication check failed: {e}")
+                                # FINAL DUPLICATE CHECK: Last chance to prevent duplicates
+                                token_address = token_data.get('address', '')
+                                
+                                # Check all deduplication systems one more time
+                                if (token_address in processed_tokens or 
+                                    token_address in telegram_sender.already_sent):
+                                    logger.warning(f"🚫 FINAL DUPLICATE BLOCK: {token_name} already processed/sent")
+                                    processed_tokens.add(token_address)
+                                    continue
                                 
                                 # 48-HOUR LEARNING AI: Compare token to historical winners/losers
                                 try:
@@ -507,6 +523,9 @@ async def main():
                                 except Exception as e:
                                     logger.warning(f"Failed to register for outcome tracking: {e}")
                                 
+                                # MARK AS PROCESSED IMMEDIATELY to prevent any duplicates
+                                processed_tokens.add(token_address)
+                                
                                 # Track signal FIRST before Telegram (capture all signals)
                                 from signal_performance_tracker import signal_performance_tracker
                                 tracking_success = signal_performance_tracker.log_signal(token_data, signal_type, conviction_score)
@@ -518,6 +537,14 @@ async def main():
                                 
                                 # Send Telegram signal (tracking happens regardless of success)
                                 telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
+                                
+                                # Mark in persistent deduplicator if Telegram success
+                                if telegram_success:
+                                    try:
+                                        from signal_deduplicator import mark_signal_sent
+                                        mark_signal_sent(token_address)
+                                    except Exception as e:
+                                        logger.warning(f"Failed to mark signal as sent: {e}")
                                 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
@@ -531,6 +558,9 @@ async def main():
                         else:
                             logger.info(f"❌ Social verification FAILED for {token_name}")
                             rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
+                        
+                        # ALWAYS mark as processed, even if no signal sent
+                        processed_tokens.add(token_address)
                         
                         logger.info(f"✅ Processed token: {token_name}")
                         
