@@ -41,9 +41,5 @@ waitForPort = 5000
 localPort = 5000
 externalPort = 80
 
-[[ports]]
-localPort = 34979
-externalPort = 3000
-
 [agent]
 integrations = ["web_scraper:1.0.0"]

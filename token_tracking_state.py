@@ -1,0 +1,305 @@
+"""
+Token Tracking State Management for Take-Profit and Sell Signals
+
+This module handles the persistent state of tokens being monitored after buy signals,
+including take-profit levels, monitoring rules, and lifecycle management.
+"""
+
+import json
+import os
+import time
+from datetime import datetime, timedelta
+from typing import Dict, List, Optional, Any
+from dataclasses import dataclass, asdict
+from enum import Enum
+import logging
+
+logger = logging.getLogger(__name__)
+
+class MonitoringStatus(Enum):
+    ACTIVE = "ACTIVE"
+    STOPPED = "STOPPED"
+
+class StopReason(Enum):
+    SELL_SIGNAL = "SELL_SIGNAL"
+    MAX_TAKE_PROFITS = "MAX_TAKE_PROFITS"  # 3 TP signals reached
+    TIME_EXPIRED = "TIME_EXPIRED"  # 72 hours passed
+    NO_ACTIVITY = "NO_ACTIVITY"  # Bot decided to stop due to lack of movement
+    MANUAL_STOP = "MANUAL_STOP"
+    ERROR = "ERROR"
+
+@dataclass
+class TakeProfitLevel:
+    """Individual take-profit level configuration"""
+    level: int  # 1, 2, or 3
+    target_price: float
+    target_multiplier: float  # e.g., 2.5x, 5.0x, 8.0x
+    hit: bool = False
+    hit_time: Optional[float] = None
+
+@dataclass
+class TrackingState:
+    """Persistent state for monitoring a token after buy signal"""
+    
+    # Token identification
+    address: str
+    symbol: str
+    name: str
+    
+    # Entry information
+    entry_time: float  # Unix timestamp
+    entry_price: float
+    entry_market_cap: int
+    
+    # Monitoring state
+    status: MonitoringStatus = MonitoringStatus.ACTIVE
+    monitoring_deadline: float = 0  # Unix timestamp (entry + 72h)
+    
+    # Price tracking
+    max_price_seen: float = 0
+    current_price: float = 0
+    last_price_update: float = 0
+    
+    # Take-profit configuration
+    take_profit_levels: List[TakeProfitLevel] = None
+    take_profits_hit: int = 0
+    
+    # Risk management
+    trailing_stop_pct: float = 15.0  # % retracement from high to trigger TP
+    hard_stop_pct: float = 25.0     # % loss to trigger sell signal
+    
+    # Signal tracking
+    last_signal_time: float = 0
+    signals_sent: List[str] = None  # Track what signals were sent
+    
+    # Stop tracking
+    stop_reason: Optional[StopReason] = None
+    stop_time: Optional[float] = None
+    final_price: Optional[float] = None
+    final_roi_pct: Optional[float] = None
+    
+    def __post_init__(self):
+        """Initialize default values after creation"""
+        if self.monitoring_deadline == 0:
+            self.monitoring_deadline = self.entry_time + (72 * 3600)  # 72 hours
+        
+        if self.max_price_seen == 0:
+            self.max_price_seen = self.entry_price
+            
+        if self.current_price == 0:
+            self.current_price = self.entry_price
+            
+        if self.last_price_update == 0:
+            self.last_price_update = self.entry_time
+            
+        if self.signals_sent is None:
+            self.signals_sent = []
+            
+        if self.take_profit_levels is None:
+            self.take_profit_levels = []
+    
+    @property
+    def current_roi_pct(self) -> float:
+        """Calculate current ROI percentage"""
+        if self.entry_price == 0:
+            return 0.0
+        return ((self.current_price - self.entry_price) / self.entry_price) * 100
+    
+    @property
+    def max_roi_pct(self) -> float:
+        """Calculate maximum ROI seen"""
+        if self.entry_price == 0:
+            return 0.0
+        return ((self.max_price_seen - self.entry_price) / self.entry_price) * 100
+    
+    @property
+    def drawdown_from_peak_pct(self) -> float:
+        """Calculate current drawdown from peak"""
+        if self.max_price_seen == 0:
+            return 0.0
+        return ((self.max_price_seen - self.current_price) / self.max_price_seen) * 100
+    
+    @property
+    def is_expired(self) -> bool:
+        """Check if monitoring period has expired"""
+        return time.time() > self.monitoring_deadline
+    
+    @property
+    def should_stop_monitoring(self) -> bool:
+        """Check if monitoring should stop based on rules"""
+        if self.status == MonitoringStatus.STOPPED:
+            return True
+        if self.is_expired:
+            return True
+        if self.take_profits_hit >= 3:
+            return True
+        if self.stop_reason is not None:
+            return True
+        return False
+    
+    def update_price(self, new_price: float) -> bool:
+        """Update current price and track maximum. Returns True if max updated."""
+        old_max = self.max_price_seen
+        self.current_price = new_price
+        self.last_price_update = time.time()
+        
+        if new_price > self.max_price_seen:
+            self.max_price_seen = new_price
+            return True
+        return False
+    
+    def add_take_profit_level(self, level: int, target_multiplier: float):
+        """Add a take-profit level"""
+        target_price = self.entry_price * target_multiplier
+        tp_level = TakeProfitLevel(
+            level=level,
+            target_price=target_price,
+            target_multiplier=target_multiplier
+        )
+        self.take_profit_levels.append(tp_level)
+        # Sort by level
+        self.take_profit_levels.sort(key=lambda x: x.level)
+    
+    def hit_take_profit(self, level: int) -> bool:
+        """Mark a take-profit level as hit. Returns True if successfully hit."""
+        for tp in self.take_profit_levels:
+            if tp.level == level and not tp.hit:
+                tp.hit = True
+                tp.hit_time = time.time()
+                self.take_profits_hit += 1
+                self.signals_sent.append(f"TP{level}")
+                self.last_signal_time = time.time()
+                return True
+        return False
+    
+    def stop_monitoring(self, reason: StopReason, final_price: Optional[float] = None):
+        """Stop monitoring with specified reason"""
+        self.status = MonitoringStatus.STOPPED
+        self.stop_reason = reason
+        self.stop_time = time.time()
+        
+        if final_price:
+            self.final_price = final_price
+            self.final_roi_pct = ((final_price - self.entry_price) / self.entry_price) * 100
+        else:
+            self.final_price = self.current_price
+            self.final_roi_pct = self.current_roi_pct
+
+class TrackingStateManager:
+    """Manages persistence and retrieval of tracking states"""
+    
+    def __init__(self, storage_dir: str = "data/token_tracking"):
+        self.storage_dir = storage_dir
+        os.makedirs(storage_dir, exist_ok=True)
+        logger.info(f"📁 TrackingStateManager initialized with storage: {storage_dir}")
+    
+    def _get_file_path(self, address: str) -> str:
+        """Get file path for token address"""
+        return os.path.join(self.storage_dir, f"{address}.json")
+    
+    def save_state(self, state: TrackingState) -> bool:
+        """Save tracking state to disk"""
+        try:
+            file_path = self._get_file_path(state.address)
+            
+            # Convert dataclass to dict, handling nested dataclasses
+            state_dict = asdict(state)
+            
+            # Convert enums to strings for JSON serialization
+            state_dict['status'] = state.status.value
+            if state.stop_reason:
+                state_dict['stop_reason'] = state.stop_reason.value
+            
+            with open(file_path, 'w') as f:
+                json.dump(state_dict, f, indent=2)
+            
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to save tracking state for {state.address}: {e}")
+            return False
+    
+    def load_state(self, address: str) -> Optional[TrackingState]:
+        """Load tracking state from disk"""
+        try:
+            file_path = self._get_file_path(address)
+            
+            if not os.path.exists(file_path):
+                return None
+            
+            with open(file_path, 'r') as f:
+                state_dict = json.load(f)
+            
+            # Convert string enums back to enum objects
+            state_dict['status'] = MonitoringStatus(state_dict['status'])
+            if state_dict.get('stop_reason'):
+                state_dict['stop_reason'] = StopReason(state_dict['stop_reason'])
+            
+            # Convert take_profit_levels list of dicts back to TakeProfitLevel objects
+            if 'take_profit_levels' in state_dict and state_dict['take_profit_levels']:
+                tp_levels = []
+                for tp_dict in state_dict['take_profit_levels']:
+                    tp_level = TakeProfitLevel(**tp_dict)
+                    tp_levels.append(tp_level)
+                state_dict['take_profit_levels'] = tp_levels
+            
+            state = TrackingState(**state_dict)
+            return state
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to load tracking state for {address}: {e}")
+            return None
+    
+    def delete_state(self, address: str) -> bool:
+        """Delete tracking state file"""
+        try:
+            file_path = self._get_file_path(address)
+            if os.path.exists(file_path):
+                os.remove(file_path)
+            return True
+        except Exception as e:
+            logger.error(f"❌ Failed to delete tracking state for {address}: {e}")
+            return False
+    
+    def get_all_active_states(self) -> List[TrackingState]:
+        """Get all active tracking states"""
+        active_states = []
+        
+        try:
+            for filename in os.listdir(self.storage_dir):
+                if filename.endswith('.json'):
+                    address = filename[:-5]  # Remove .json extension
+                    state = self.load_state(address)
+                    
+                    if state and state.status == MonitoringStatus.ACTIVE:
+                        active_states.append(state)
+                        
+        except Exception as e:
+            logger.error(f"❌ Failed to load active states: {e}")
+        
+        return active_states
+    
+    def cleanup_old_states(self, max_age_days: int = 7):
+        """Clean up old stopped tracking states"""
+        cutoff_time = time.time() - (max_age_days * 24 * 3600)
+        cleaned = 0
+        
+        try:
+            for filename in os.listdir(self.storage_dir):
+                if filename.endswith('.json'):
+                    address = filename[:-5]
+                    state = self.load_state(address)
+                    
+                    if (state and 
+                        state.status == MonitoringStatus.STOPPED and
+                        state.stop_time and 
+                        state.stop_time < cutoff_time):
+                        
+                        self.delete_state(address)
+                        cleaned += 1
+                        
+            if cleaned > 0:
+                logger.info(f"🧹 Cleaned up {cleaned} old tracking states")
+                
+        except Exception as e:
+            logger.error(f"❌ Failed to cleanup old states: {e}")

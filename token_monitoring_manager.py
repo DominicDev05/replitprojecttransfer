@@ -1,0 +1,421 @@
+"""
+Token Monitoring Manager for Take-Profit and Sell Signals
+
+This module manages continuous monitoring of tokens after buy signals,
+coordinating multiple token monitors with rate limiting and intelligent lifecycle management.
+"""
+
+import asyncio
+import time
+import logging
+from typing import Dict, List, Set, Optional, Tuple
+from datetime import datetime, timedelta
+
+from token_tracking_state import TrackingState, TrackingStateManager, MonitoringStatus, StopReason
+from chart_analyzer import ChartAnalyzer
+from enhanced_volume_analysis import EnhancedVolumeAnalyzer
+from dynamic_signal_generator import DynamicSignalGenerator
+from dexscreener_data_verifier import DexScreenerDataVerifier
+
+logger = logging.getLogger(__name__)
+
+class TokenMonitor:
+    """Individual token monitor with adaptive polling"""
+    
+    def __init__(self, state: TrackingState, manager: 'TokenMonitoringManager'):
+        self.state = state
+        self.manager = manager
+        self.monitoring_task: Optional[asyncio.Task] = None
+        self.poll_interval = 30  # Start with 30 seconds
+        self.min_poll_interval = 15  # Minimum 15 seconds
+        self.max_poll_interval = 300  # Maximum 5 minutes
+        
+    async def start_monitoring(self):
+        """Start the monitoring task"""
+        if self.monitoring_task and not self.monitoring_task.done():
+            return
+            
+        self.monitoring_task = asyncio.create_task(self._monitor_loop())
+        logger.info(f"🔍 Started monitoring {self.state.symbol} ({self.state.address[:8]}...)")
+    
+    async def stop_monitoring(self, reason: StopReason, notify: bool = True):
+        """Stop monitoring and cleanup"""
+        if self.monitoring_task:
+            self.monitoring_task.cancel()
+            try:
+                await self.monitoring_task
+            except asyncio.CancelledError:
+                pass
+        
+        self.state.stop_monitoring(reason)
+        await self.manager.state_manager.save_state(self.state)
+        
+        if notify:
+            await self.manager._send_stop_notification(self.state)
+        
+        logger.info(f"⏹️ Stopped monitoring {self.state.symbol}: {reason.value}")
+    
+    async def _monitor_loop(self):
+        """Main monitoring loop with adaptive polling"""
+        try:
+            while not self.state.should_stop_monitoring:
+                # Check rate limits before making requests
+                await self.manager.rate_limiter.acquire()
+                
+                # Update token data
+                success = await self._update_token_data()
+                
+                if success:
+                    # Analyze for signals
+                    await self._analyze_signals()
+                    
+                    # Update poll interval based on volatility
+                    self._adapt_poll_interval()
+                    
+                    # Save state
+                    self.manager.state_manager.save_state(self.state)
+                else:
+                    # On error, increase poll interval
+                    self.poll_interval = min(self.poll_interval * 1.5, self.max_poll_interval)
+                
+                # Check if we should stop
+                if self.state.should_stop_monitoring:
+                    reason = self._determine_stop_reason()
+                    await self.stop_monitoring(reason)
+                    break
+                
+                # Wait for next poll
+                await asyncio.sleep(self.poll_interval)
+                
+        except asyncio.CancelledError:
+            logger.debug(f"Monitoring cancelled for {self.state.symbol}")
+        except Exception as e:
+            logger.error(f"❌ Monitor error for {self.state.symbol}: {e}")
+            await self.stop_monitoring(StopReason.ERROR)
+    
+    async def _update_token_data(self) -> bool:
+        """Update token price and market data"""
+        try:
+            # Get current price data
+            dex_verifier = DexScreenerDataVerifier()
+            data = await dex_verifier.get_token_data_async(self.state.address)
+            
+            if not data or 'price' not in data:
+                return False
+            
+            new_price = float(data.get('price', 0))
+            if new_price <= 0:
+                return False
+            
+            # Update price tracking
+            price_increased = self.state.update_price(new_price)
+            
+            # Log significant price movements
+            roi = self.state.current_roi_pct
+            if abs(roi) > 10:  # Log if >10% movement
+                logger.info(f"💰 {self.state.symbol}: {roi:+.1f}% ROI (${new_price:.8f})")
+            
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to update data for {self.state.symbol}: {e}")
+            return False
+    
+    async def _analyze_signals(self):
+        """Analyze current conditions for take-profit and sell signals"""
+        try:
+            # Check take-profit conditions
+            await self._check_take_profit_signals()
+            
+            # Check sell signal conditions
+            await self._check_sell_signals()
+            
+        except Exception as e:
+            logger.error(f"❌ Signal analysis error for {self.state.symbol}: {e}")
+    
+    async def _check_take_profit_signals(self):
+        """Check for take-profit conditions"""
+        current_roi = self.state.current_roi_pct
+        
+        # Check price-based take-profits
+        for tp_level in self.state.take_profit_levels:
+            if not tp_level.hit and self.state.current_price >= tp_level.target_price:
+                # Hit the take-profit level
+                self.state.hit_take_profit(tp_level.level)
+                await self.manager._send_take_profit_signal(self.state, tp_level, "Price Target Hit")
+                logger.info(f"🎯 TP{tp_level.level} hit for {self.state.symbol} at {tp_level.target_multiplier:.1f}x")
+        
+        # Check trailing take-profit (retracement from high while profitable)
+        if (current_roi > 20 and  # Must be profitable
+            self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct and
+            self.state.take_profits_hit < 3):
+            
+            # Send trailing take-profit signal
+            await self.manager._send_take_profit_signal(
+                self.state, 
+                None, 
+                f"Trailing Stop: {self.state.drawdown_from_peak_pct:.1f}% retracement from peak"
+            )
+            self.state.take_profits_hit += 1
+            self.state.signals_sent.append(f"TRAILING_TP")
+            logger.info(f"📉 Trailing TP for {self.state.symbol}: {self.state.drawdown_from_peak_pct:.1f}% retracement")
+    
+    async def _check_sell_signals(self):
+        """Check for sell signal conditions"""
+        # Hard stop loss
+        if self.state.current_roi_pct <= -self.state.hard_stop_pct:
+            await self.manager._send_sell_signal(
+                self.state, 
+                f"Stop Loss: {self.state.current_roi_pct:.1f}% loss exceeds {self.state.hard_stop_pct}% limit"
+            )
+            await self.stop_monitoring(StopReason.SELL_SIGNAL)
+            return
+        
+        # Chart-based sell signals
+        try:
+            chart_analyzer = ChartAnalyzer()
+            chart_result = await chart_analyzer.analyze_chart_async(self.state.address)
+            
+            # Death spiral detection
+            if chart_result.get('trend_direction') == 'death_spiral':
+                await self.manager._send_sell_signal(self.state, "Death Spiral Pattern Detected")
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
+            
+            # Extremely bearish trend
+            trend_score = chart_result.get('trend_score', 0)
+            if trend_score <= -4:
+                await self.manager._send_sell_signal(
+                    self.state, 
+                    f"Extremely Bearish Trend (score: {trend_score})"
+                )
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
+            
+            # Major drawdown from peak
+            if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak"
+                )
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
+                
+        except Exception as e:
+            logger.error(f"❌ Chart analysis error for sell signals: {e}")
+    
+    def _adapt_poll_interval(self):
+        """Adapt polling interval based on volatility and activity"""
+        roi = abs(self.state.current_roi_pct)
+        drawdown = self.state.drawdown_from_peak_pct
+        
+        # Fast polling for high volatility
+        if roi > 50 or drawdown > 20:
+            self.poll_interval = self.min_poll_interval
+        elif roi > 20 or drawdown > 10:
+            self.poll_interval = 30
+        elif roi > 10:
+            self.poll_interval = 60
+        else:
+            # Slow polling for stable tokens
+            self.poll_interval = min(self.poll_interval * 1.1, self.max_poll_interval)
+    
+    def _determine_stop_reason(self) -> StopReason:
+        """Determine why monitoring should stop"""
+        if self.state.stop_reason:
+            return self.state.stop_reason
+        elif self.state.take_profits_hit >= 3:
+            return StopReason.MAX_TAKE_PROFITS
+        elif self.state.is_expired:
+            return StopReason.TIME_EXPIRED
+        else:
+            return StopReason.NO_ACTIVITY
+
+class RateLimiter:
+    """Simple rate limiter for API calls"""
+    
+    def __init__(self, max_calls_per_minute: int = 30):
+        self.max_calls = max_calls_per_minute
+        self.calls = []
+        self.lock = asyncio.Lock()
+    
+    async def acquire(self):
+        """Acquire a rate limit slot"""
+        async with self.lock:
+            now = time.time()
+            # Remove calls older than 1 minute
+            self.calls = [call_time for call_time in self.calls if now - call_time < 60]
+            
+            if len(self.calls) >= self.max_calls:
+                # Wait until we can make another call
+                wait_time = 60 - (now - self.calls[0]) + 1
+                await asyncio.sleep(wait_time)
+                return await self.acquire()
+            
+            self.calls.append(now)
+
+class TokenMonitoringManager:
+    """Central manager for all token monitoring activities"""
+    
+    def __init__(self):
+        self.state_manager = TrackingStateManager()
+        self.monitors: Dict[str, TokenMonitor] = {}
+        self.rate_limiter = RateLimiter(max_calls_per_minute=30)
+        self.cleanup_task: Optional[asyncio.Task] = None
+        
+        logger.info("🔧 TokenMonitoringManager initialized")
+    
+    async def start_monitoring_token(
+        self, 
+        address: str, 
+        symbol: str, 
+        name: str,
+        entry_price: float,
+        entry_market_cap: int,
+        take_profit_multipliers: List[float]
+    ) -> bool:
+        """Start monitoring a new token after buy signal"""
+        try:
+            # Create tracking state
+            state = TrackingState(
+                address=address,
+                symbol=symbol,
+                name=name,
+                entry_time=time.time(),
+                entry_price=entry_price,
+                entry_market_cap=entry_market_cap
+            )
+            
+            # Add take-profit levels
+            for i, multiplier in enumerate(take_profit_multipliers, 1):
+                state.add_take_profit_level(i, multiplier)
+            
+            # Save initial state
+            self.state_manager.save_state(state)
+            
+            # Create and start monitor
+            monitor = TokenMonitor(state, self)
+            self.monitors[address] = monitor
+            
+            await monitor.start_monitoring()
+            
+            logger.info(f"🎯 Started monitoring {symbol} with {len(take_profit_multipliers)} TP levels")
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to start monitoring {symbol}: {e}")
+            return False
+    
+    async def stop_monitoring_token(self, address: str, reason: StopReason = StopReason.MANUAL_STOP):
+        """Manually stop monitoring a token"""
+        if address in self.monitors:
+            await self.monitors[address].stop_monitoring(reason)
+            del self.monitors[address]
+    
+    async def recovery_startup(self):
+        """Recover monitoring from saved states on startup"""
+        logger.info("🔄 Recovering monitoring states from storage...")
+        
+        active_states = self.state_manager.get_all_active_states()
+        recovered = 0
+        
+        for state in active_states:
+            try:
+                # Check if still valid to monitor
+                if state.should_stop_monitoring:
+                    # Stop expired monitors
+                    reason = StopReason.TIME_EXPIRED if state.is_expired else StopReason.NO_ACTIVITY
+                    state.stop_monitoring(reason)
+                    self.state_manager.save_state(state)
+                    continue
+                
+                # Recover monitoring
+                monitor = TokenMonitor(state, self)
+                self.monitors[state.address] = monitor
+                await monitor.start_monitoring()
+                recovered += 1
+                
+            except Exception as e:
+                logger.error(f"❌ Failed to recover monitoring for {state.symbol}: {e}")
+        
+        logger.info(f"✅ Recovered monitoring for {recovered} tokens")
+        
+        # Start cleanup task
+        if not self.cleanup_task:
+            self.cleanup_task = asyncio.create_task(self._periodic_cleanup())
+    
+    async def get_monitoring_status(self) -> Dict[str, Dict]:
+        """Get status of all monitored tokens"""
+        status = {}
+        
+        for address, monitor in self.monitors.items():
+            state = monitor.state
+            status[address] = {
+                'symbol': state.symbol,
+                'entry_time': state.entry_time,
+                'current_roi_pct': state.current_roi_pct,
+                'max_roi_pct': state.max_roi_pct,
+                'take_profits_hit': state.take_profits_hit,
+                'time_remaining_hours': max(0, (state.monitoring_deadline - time.time()) / 3600),
+                'status': state.status.value
+            }
+        
+        return status
+    
+    async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional, reason: str):
+        """Send take-profit signal via Telegram"""
+        try:
+            # Import here to avoid circular imports
+            from reliable_telegram_sender import ReliableTelegramSender
+            
+            sender = ReliableTelegramSender()
+            await sender.send_take_profit_signal(state, tp_level, reason)
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to send take-profit signal: {e}")
+    
+    async def _send_sell_signal(self, state: TrackingState, reason: str):
+        """Send sell signal via Telegram"""
+        try:
+            from reliable_telegram_sender import ReliableTelegramSender
+            
+            sender = ReliableTelegramSender()
+            await sender.send_sell_signal(state, reason)
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to send sell signal: {e}")
+    
+    async def _send_stop_notification(self, state: TrackingState):
+        """Send stop monitoring notification"""
+        try:
+            from reliable_telegram_sender import ReliableTelegramSender
+            
+            sender = ReliableTelegramSender()
+            await sender.send_monitor_stop_notification(state)
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to send stop notification: {e}")
+    
+    async def _periodic_cleanup(self):
+        """Periodic cleanup of old states and stopped monitors"""
+        while True:
+            try:
+                # Cleanup old stopped states every hour
+                await asyncio.sleep(3600)
+                self.state_manager.cleanup_old_states(max_age_days=7)
+                
+                # Remove completed monitors
+                completed = [addr for addr, monitor in self.monitors.items() 
+                           if monitor.state.status == MonitoringStatus.STOPPED]
+                
+                for addr in completed:
+                    del self.monitors[addr]
+                
+                if completed:
+                    logger.info(f"🧹 Cleaned up {len(completed)} completed monitors")
+                    
+            except Exception as e:
+                logger.error(f"❌ Cleanup error: {e}")
+
+# Global instance
+token_monitor_manager = TokenMonitoringManager()

@@ -2,7 +2,7 @@
 Reliable Telegram Sender
 
 This module provides a more reliable way to send Telegram messages
-by using multiple fallback methods.
+by using multiple fallback methods, including take-profit and sell signals.
 """
 
 import os
@@ -422,6 +422,188 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
     except Exception as e:
         logger.error(f"Error formatting buy signal: {e}")
         return False
+
+def send_take_profit_signal(tracking_state, tp_level: Optional = None, reason: str = "") -> bool:
+    """
+    Send a take-profit signal to Telegram
+    
+    Args:
+        tracking_state: TrackingState object with token information
+        tp_level: TakeProfitLevel object (None for trailing stop)
+        reason: Reason for the take-profit signal
+        
+    Returns:
+        Success status
+    """
+    try:
+        current_roi = tracking_state.current_roi_pct
+        current_mc = int(tracking_state.current_price * tracking_state.entry_market_cap / tracking_state.entry_price) if tracking_state.entry_price > 0 else 0
+        
+        if tp_level:
+            # Price-based take-profit
+            level_text = f"TP{tp_level.level}"
+            target_text = f"{tp_level.target_multiplier:.1f}x target"
+        else:
+            # Trailing take-profit
+            level_text = "TRAILING TP"
+            target_text = f"{tracking_state.drawdown_from_peak_pct:.1f}% retracement"
+        
+        message = (
+            f"🎯 *TAKE PROFIT SIGNAL* 🎯\n\n"
+            f"*{tracking_state.symbol}* ({tracking_state.name})\n"
+            f"`{tracking_state.address}`\n\n"
+            f"📊 *{level_text} Hit*\n"
+            f"💰 Current ROI: *{current_roi:+.1f}%*\n"
+            f"📈 Target: {target_text}\n"
+            f"💵 Current MC: ${current_mc//1000}K\n\n"
+            f"📝 *Reason:* {reason}\n\n"
+            f"⏰ Entry: {datetime.datetime.fromtimestamp(tracking_state.entry_time).strftime('%H:%M')} "
+            f"({((time.time() - tracking_state.entry_time) / 3600):.1f}h ago)\n"
+            f"🎯 TP Signals: {tracking_state.take_profits_hit}/3\n\n"
+            f"💡 *Consider taking partial profits* - secure gains while letting runners continue!\n\n"
+            f"💰 [Sell on Raydium](https://raydium.io/swap/?inputCurrency={tracking_state.address}&outputCurrency=SOL)"
+        )
+        
+        return send_message(message)
+        
+    except Exception as e:
+        logger.error(f"Error sending take-profit signal: {e}")
+        return False
+
+def send_sell_signal(tracking_state, reason: str) -> bool:
+    """
+    Send a sell signal to Telegram
+    
+    Args:
+        tracking_state: TrackingState object with token information
+        reason: Reason for the sell signal
+        
+    Returns:
+        Success status
+    """
+    try:
+        current_roi = tracking_state.current_roi_pct
+        max_roi = tracking_state.max_roi_pct
+        current_mc = int(tracking_state.current_price * tracking_state.entry_market_cap / tracking_state.entry_price) if tracking_state.entry_price > 0 else 0
+        
+        # Determine urgency based on conditions
+        if current_roi <= -20:
+            urgency = "🚨 URGENT SELL"
+            color = "🔴"
+        elif current_roi <= -10:
+            urgency = "⚠️ SELL SIGNAL"
+            color = "🟡"
+        else:
+            urgency = "📉 SELL RECOMMENDED"
+            color = "🟠"
+        
+        message = (
+            f"{color} *{urgency}* {color}\n\n"
+            f"*{tracking_state.symbol}* ({tracking_state.name})\n"
+            f"`{tracking_state.address}`\n\n"
+            f"📊 *Performance Summary*\n"
+            f"💰 Current ROI: *{current_roi:+.1f}%*\n"
+            f"📈 Peak ROI: {max_roi:+.1f}%\n"
+            f"📉 Drawdown: {tracking_state.drawdown_from_peak_pct:.1f}%\n"
+            f"💵 Current MC: ${current_mc//1000}K\n\n"
+            f"🔍 *Sell Reason:*\n{reason}\n\n"
+            f"⏰ Position held: {((time.time() - tracking_state.entry_time) / 3600):.1f} hours\n"
+            f"🎯 TP Signals sent: {tracking_state.take_profits_hit}/3\n\n"
+            f"💡 *Action Required:* Consider selling to preserve capital and limit losses.\n\n"
+            f"💰 [Sell on Raydium](https://raydium.io/swap/?inputCurrency={tracking_state.address}&outputCurrency=SOL)"
+        )
+        
+        return send_message(message)
+        
+    except Exception as e:
+        logger.error(f"Error sending sell signal: {e}")
+        return False
+
+def send_monitor_stop_notification(tracking_state) -> bool:
+    """
+    Send a notification when monitoring stops for a token
+    
+    Args:
+        tracking_state: TrackingState object with token information
+        
+    Returns:
+        Success status
+    """
+    try:
+        final_roi = tracking_state.final_roi_pct or tracking_state.current_roi_pct
+        max_roi = tracking_state.max_roi_pct
+        hours_monitored = (tracking_state.stop_time or time.time() - tracking_state.entry_time) / 3600
+        
+        # Determine stop reason text
+        reason_map = {
+            'SELL_SIGNAL': 'Sell signal triggered',
+            'MAX_TAKE_PROFITS': '3 take-profit signals reached',
+            'TIME_EXPIRED': '72-hour monitoring period ended',
+            'NO_ACTIVITY': 'Insufficient price movement detected',
+            'MANUAL_STOP': 'Manually stopped',
+            'ERROR': 'Technical error occurred'
+        }
+        
+        reason_text = reason_map.get(tracking_state.stop_reason.value if tracking_state.stop_reason else 'UNKNOWN', 'Unknown reason')
+        
+        # Performance summary
+        if final_roi > 50:
+            performance = "🎉 Excellent"
+        elif final_roi > 20:
+            performance = "✅ Good"
+        elif final_roi > 0:
+            performance = "📈 Positive"
+        elif final_roi > -10:
+            performance = "⚖️ Neutral"
+        else:
+            performance = "📉 Loss"
+        
+        message = (
+            f"⏹️ *MONITORING STOPPED* ⏹️\n\n"
+            f"*{tracking_state.symbol}* ({tracking_state.name})\n"
+            f"`{tracking_state.address}`\n\n"
+            f"📊 *Final Performance*\n"
+            f"💰 Final ROI: *{final_roi:+.1f}%* ({performance})\n"
+            f"📈 Peak ROI: {max_roi:+.1f}%\n"
+            f"🎯 TP Signals: {tracking_state.take_profits_hit}/3\n"
+            f"⏰ Monitored: {hours_monitored:.1f} hours\n\n"
+            f"🔍 *Stop Reason:* {reason_text}\n\n"
+            f"💡 No further signals will be sent for this token.\n"
+            f"Thank you for following this opportunity!"
+        )
+        
+        return send_message(message)
+        
+    except Exception as e:
+        logger.error(f"Error sending stop notification: {e}")
+        return False
+
+class ReliableTelegramSender:
+    """Async-compatible wrapper for telegram sending functions"""
+    
+    def __init__(self):
+        pass
+    
+    async def send_take_profit_signal(self, tracking_state, tp_level=None, reason=""):
+        """Async wrapper for send_take_profit_signal"""
+        import asyncio
+        return await asyncio.get_event_loop().run_in_executor(
+            None, send_take_profit_signal, tracking_state, tp_level, reason
+        )
+    
+    async def send_sell_signal(self, tracking_state, reason):
+        """Async wrapper for send_sell_signal"""
+        import asyncio
+        return await asyncio.get_event_loop().run_in_executor(
+            None, send_sell_signal, tracking_state, reason
+        )
+    
+    async def send_monitor_stop_notification(self, tracking_state):
+        """Async wrapper for send_monitor_stop_notification"""
+        import asyncio
+        return await asyncio.get_event_loop().run_in_executor(
+            None, send_monitor_stop_notification, tracking_state
+        )
 
 def test():
     """Run a quick test"""
