@@ -121,8 +121,8 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         # Format risk level display with safe type conversion
         risk_display = "🔴" * int(min(risk_level, 5)) + "⚪" * int(5 - min(risk_level, 5))
         
-        # Use ML-powered target prediction
-        from ml_target_predictor import MLTargetPredictor
+        # Use dynamic signal generation for personalized targets
+        from dynamic_signal_generator import DynamicSignalGenerator
         
         # Track signal for ROI analysis with multiple fallbacks
         signal_saved = False
@@ -183,207 +183,62 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             logger.critical(f"🚨 CRITICAL: Signal for {name} sent to Telegram but NOT TRACKED ANYWHERE!")
         
         try:
-            predictor = MLTargetPredictor()
-            prediction_result = predictor.predict_targets(token_data)
+            # Normalize token data field names for consistent access
+            normalized_data = token_data.copy()
+            normalized_data['volume_5min'] = token_data.get('volume_5min') or token_data.get('volume_5m', 0)
+            normalized_data['age_hours'] = token_data.get('age_hours') or token_data.get('token_age_hours', created_hours_ago)
+            normalized_data['risk_level'] = token_data.get('risk_level', risk_level)
+            normalized_data['social_score'] = token_data.get('social_score', social_score)
+            normalized_data['market_cap'] = market_cap
+            normalized_data['liquidity'] = liquidity
             
-            # Handle different return types from ML predictor
-            if isinstance(prediction_result, tuple) and len(prediction_result) == 3:
-                min_multiplier, max_multiplier, ml_confidence = prediction_result
-                
-                # Ensure all values are numbers, not dictionaries
-                if isinstance(ml_confidence, (int, float)) and ml_confidence > confidence:
-                    confidence = ml_confidence
-                    
-                logger.info(f"🤖 ML Target Prediction: {min_multiplier:.1f}x - {max_multiplier:.1f}x (Confidence: {ml_confidence:.1f}%)")
-            else:
-                raise ValueError("Invalid ML prediction format")
+            # Use dynamic signal generator for personalized targets
+            generator = DynamicSignalGenerator()
+            min_multiplier, max_multiplier, target_reasoning = generator.calculate_dynamic_targets(normalized_data)
+            
+            logger.info(f"🎯 Dynamic Target Calculation: {min_multiplier:.1f}x - {max_multiplier:.1f}x")
+            logger.info(f"📊 Target Reasoning: {target_reasoning}")
                 
         except Exception as e:
-            logger.warning(f"ML prediction failed, using fallback: {e}")
-            # Fallback to enhanced logic
-            if confidence >= 85:
-                min_multiplier, max_multiplier = 6.0, 15.0
-            elif confidence >= 75:
-                min_multiplier, max_multiplier = 4.0, 10.0
-            else:
-                min_multiplier, max_multiplier = 3.0, 7.0
+            logger.warning(f"Dynamic target calculation failed, using fallback: {e}")
+            # Conservative fallback
+            min_multiplier, max_multiplier = 2.5, 5.0
+            target_reasoning = "Conservative fallback targets due to calculation error"
         
         min_target_mc = int(market_cap * min_multiplier)
         max_target_mc = int(market_cap * max_multiplier)
         
-        # Generate individualized, data-driven bullish analysis
-        bullish_reasons = []
+        # Generate dynamic, personalized analysis using new system
+        try:
+            bullish_reasons = generator.generate_personalized_analysis(normalized_data)
+            logger.info(f"📝 Generated {len(bullish_reasons)} personalized analysis points")
+        except Exception as e:
+            logger.warning(f"Dynamic analysis generation failed: {e}")
+            # Fallback to simple analysis
+            bullish_reasons = [
+                f"Token age {created_hours_ago:.1f}h in optimal discovery window",
+                f"Social score {social_score}/100 with community engagement",
+                f"Market cap ${market_cap//1000}K in prime growth zone"
+            ]
         
-        # Get additional token data for advanced analysis
-        security_data = token_data.get('security', {})
-        social_data = token_data.get('social', {})
-        liquidity_data = token_data.get('liquidity_lock', {})
+        # Generate dynamic entry strategy
+        try:
+            entry_strategy = generator.generate_entry_strategy(normalized_data, min_multiplier, max_multiplier)
+            logger.info(f"🎯 Entry Strategy: {entry_strategy['strategy_type']}")
+        except Exception as e:
+            logger.warning(f"Entry strategy generation failed: {e}")
+            entry_strategy = {
+                'strategy_type': 'Conservative',
+                'position_size': '1-3% portfolio',
+                'time_horizon': '5-21 days',
+                'entry_timing': 'DCA entry recommended',
+                'stop_loss': '15%',
+                'take_profits': ['2x', '4x', '7x']
+            }
         
-        # Extract specific metrics with type conversions
-        risk_score = float(security_data.get('risk_score', risk_level * 2))
-        owner_concentration = float(security_data.get('owner_concentration', 0))
-        mint_authority = security_data.get('mint_authority_renounced', False)
-        liquidity_locked_pct = float(liquidity_data.get('locked_percentage', 0))
-        lock_duration_days = float(liquidity_data.get('lock_duration_days', 0))
-        total_mentions = int(float(social_data.get('total_mentions', 0)))
-        mention_growth = float(social_data.get('mention_growth_1h', 0))
-        influencer_count = int(float(social_data.get('influencer_count', 0)))
+        # Use dynamic entry strategy from generator (replacing old static system)
         
-        # 1. AGE & TIMING ANALYSIS - Specific to token's launch window
-        age_analysis = ""
-        if created_hours_ago < 1:
-            minutes_old = int(created_hours_ago * 60)
-            age_analysis = f"Ultra-fresh stealth launch just {minutes_old} minutes old"
-        elif created_hours_ago < 2:
-            age_analysis = f"Fresh launch only {created_hours_ago:.1f}h old with early momentum building"
-        elif created_hours_ago < 6:
-            age_analysis = f"Early discovery window at {created_hours_ago:.1f}h - prime accumulation phase"
-        elif created_hours_ago < 24:
-            age_analysis = f"Token age {created_hours_ago:.1f}h - past initial volatility, trend forming"
-        else:
-            days = int(created_hours_ago / 24)
-            age_analysis = f"Established {days} day old token with proven staying power"
-        bullish_reasons.append(age_analysis)
-        
-        # 2. SOCIAL MOMENTUM ANALYSIS - Specific social metrics
-        if total_mentions > 100:
-            if mention_growth > 500:
-                social_analysis = f"Viral social explosion: {total_mentions}+ mentions with {mention_growth}% growth in 1 hour"
-            elif mention_growth > 200:
-                social_analysis = f"Strong social momentum: {total_mentions}+ mentions growing {mention_growth}% hourly"
-            elif influencer_count >= 3:
-                social_analysis = f"Influencer backing detected: {influencer_count} major crypto accounts posted about {symbol}"
-            else:
-                social_analysis = f"Solid community buzz: {total_mentions}+ organic mentions across platforms"
-        elif total_mentions > 50:
-            if mention_growth > 300:
-                social_analysis = f"Rapid social growth: {total_mentions}+ mentions surging {mention_growth}% in last hour"
-            else:
-                social_analysis = f"Growing social presence: {total_mentions}+ mentions with active community engagement"
-        elif total_mentions > 20:
-            social_analysis = f"Early social traction: {total_mentions}+ mentions - community starting to form"
-        else:
-            social_analysis = f"Stealth mode token with {social_score} social score - under the radar opportunity"
-        bullish_reasons.append(social_analysis)
-        
-        # 3. SECURITY & RISK ANALYSIS - Specific contract details
-        if risk_score <= 2 and mint_authority:
-            security_analysis = f"Premium security: Risk score {risk_score:.1f}/10 with renounced mint authority"
-        elif risk_score <= 3:
-            security_analysis = f"Low risk profile: Security score {risk_score:.1f}/10 with clean contract verification"
-        elif risk_score <= 4:
-            if owner_concentration < 15:
-                security_analysis = f"Acceptable risk: Score {risk_score:.1f}/10 with distributed ownership under {owner_concentration}%"
-            else:
-                security_analysis = f"Moderate risk: Score {risk_score:.1f}/10 - watch for owner concentration at {owner_concentration}%"
-        else:
-            security_analysis = f"Higher risk token: Score {risk_score:.1f}/10 - suitable for experienced traders only"
-        bullish_reasons.append(security_analysis)
-        
-        # 4. LIQUIDITY & TRADING ANALYSIS - Specific liquidity metrics
-        if liquidity >= 100000 and liquidity_locked_pct >= 80:
-            if lock_duration_days >= 365:
-                liquidity_analysis = f"Fortress liquidity: ${liquidity//1000}K locked {liquidity_locked_pct}% for {lock_duration_days} days"
-            elif lock_duration_days >= 90:
-                liquidity_analysis = f"Strong liquidity: ${liquidity//1000}K with {liquidity_locked_pct}% locked for {lock_duration_days} days"
-            else:
-                liquidity_analysis = f"Good liquidity: ${liquidity//1000}K with {liquidity_locked_pct}% locked short-term"
-        elif liquidity >= 50000:
-            if volume_5min > liquidity * 0.1:
-                volume_ratio = int((volume_5min / liquidity) * 100)
-                liquidity_analysis = f"High activity: ${liquidity//1000}K liquidity with {volume_ratio}% volume ratio in 5 minutes"
-            else:
-                liquidity_analysis = f"Decent liquidity: ${liquidity//1000}K pool with {volume_5min//1000}K trading volume"
-        elif liquidity >= 20000:
-            liquidity_analysis = f"Moderate liquidity: ${liquidity//1000}K - suitable for small to medium positions"
-        else:
-            liquidity_analysis = f"Limited liquidity: ${liquidity//1000}K - high volatility potential but increased slippage risk"
-        bullish_reasons.append(liquidity_analysis)
-        
-        # ADAPTIVE PROFIT TARGET CALCULATION based on token profile
-        # Calculate token profile score (0-100) to determine strategy
-        profile_score = 0
-        
-        # Age factor (newer = higher potential)
-        if created_hours_ago < 2:
-            profile_score += 25
-        elif created_hours_ago < 6:
-            profile_score += 20
-        elif created_hours_ago < 24:
-            profile_score += 15
-        else:
-            profile_score += 10
-            
-        # Social momentum factor
-        if mention_growth > 300:
-            profile_score += 25
-        elif mention_growth > 100:
-            profile_score += 20
-        elif total_mentions > 50:
-            profile_score += 15
-        else:
-            profile_score += 10
-            
-        # Security factor (lower risk = higher targets)
-        if risk_score <= 2:
-            profile_score += 25
-        elif risk_score <= 3:
-            profile_score += 20
-        elif risk_score <= 4:
-            profile_score += 15
-        else:
-            profile_score += 5
-            
-        # Liquidity factor (better liquidity = safer for higher targets)
-        if liquidity >= 100000 and liquidity_locked_pct >= 80:
-            profile_score += 25
-        elif liquidity >= 50000:
-            profile_score += 20
-        elif liquidity >= 20000:
-            profile_score += 15
-        else:
-            profile_score += 10
-            
-        # Generate strategy based on profile score
-        if profile_score >= 85:
-            strategy_type = "High-Momentum Breakout"
-            take_profit_1 = "3x"
-            take_profit_2 = "7x" 
-            take_profit_3 = "15x"
-            stop_loss = "15%"
-            strategy_note = "Aggressive momentum play - consider DCA entry with tight trailing stops"
-        elif profile_score >= 70:
-            strategy_type = "Strong Growth"
-            take_profit_1 = "2x"
-            take_profit_2 = "5x"
-            take_profit_3 = "10x"
-            stop_loss = "12%"
-            strategy_note = "Solid fundamentals - scale in on dips, hold core position longer"
-        elif profile_score >= 55:
-            strategy_type = "Steady Accumulation"
-            take_profit_1 = "2x"
-            take_profit_2 = "4x"
-            take_profit_3 = "7x"
-            stop_loss = "10%"
-            strategy_note = "Conservative approach - take profits gradually, preserve capital"
-        else:
-            strategy_type = "High-Risk Scalp"
-            take_profit_1 = "100%"
-            take_profit_2 = "200%"
-            take_profit_3 = "400%"
-            stop_loss = "8%"
-            strategy_note = "Quick scalp opportunity - tight stops, fast exits recommended"
-        
-        # Generate volume-based entry suggestion
-        if volume_5min > market_cap * 0.1:
-            entry_suggestion = "High volume detected - consider immediate small entry"
-        elif volume_5min > market_cap * 0.05:
-            entry_suggestion = "Good volume - DCA entry over 10-15 minutes recommended"
-        else:
-            entry_suggestion = "Lower volume - wait for volume spike or DCA slowly"
-        
-        # Select top 3 most relevant factors
-        bullish_reasons = bullish_reasons[:3]
+        # Format personalized analysis (already limited to top factors)
         bullish_analysis = "\n".join([f"• {reason}" for reason in bullish_reasons])
         
         # Get signal type for appropriate header
@@ -409,10 +264,14 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             f"📈 5min Vol: ${int(volume_5min//1000)}K\n\n"
             f"🎯 *Market Cap Targets*\n"
             f"Entry —> ${int(market_cap//1000)}K\n"
-            f"Min Target —> ${int(min_target_mc//1000)}K ({int(min_multiplier)}x)\n"
-            f"Max Target —> ${int(max_target_mc//1000)}K ({int(max_multiplier)}x)\n\n"
+            f"Min Target —> ${int(min_target_mc//1000)}K ({min_multiplier:.1f}x)\n"
+            f"Max Target —> ${int(max_target_mc//1000)}K ({max_multiplier:.1f}x)\n\n"
             f"🤖 *Signal Analysis:*\n"
             f"{bullish_analysis}\n\n"
+            f"🎲 *Strategy: {entry_strategy['strategy_type']}*\n"
+            f"📊 Position Size: {entry_strategy['position_size']}\n"
+            f"⏰ Time Horizon: {entry_strategy['time_horizon']}\n"
+            f"📈 Entry: {entry_strategy['entry_timing']}\n\n"
             f"⚠️ Risk Level: {risk_display}\n"
             f"🎯 Bot Confidence: {int(confidence)}%\n\n"
             f"💰 [Buy on Raydium](https://raydium.io/swap/?inputCurrency=SOL&outputCurrency={address})"
