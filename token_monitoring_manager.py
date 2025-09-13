@@ -48,7 +48,7 @@ class TokenMonitor:
                 pass
         
         self.state.stop_monitoring(reason)
-        await self.manager.state_manager.save_state(self.state)
+        self.manager.state_manager.save_state(self.state)
         
         if notify:
             await self.manager._send_stop_notification(self.state)

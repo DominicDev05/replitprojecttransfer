@@ -316,6 +316,52 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
         
         if telegram_success:
             logger.info(f"✅ Telegram message sent successfully for {name}")
+            
+            # START MONITORING: Automatically start monitoring for take-profit and sell signals
+            try:
+                from token_monitoring_manager import token_monitor_manager
+                
+                # Extract current price for monitoring
+                current_price = float(token_data.get('price', 0))
+                if current_price <= 0:
+                    # Calculate price from market cap and circulating supply
+                    total_supply = 1_000_000_000  # Assume 1B total supply for pump.fun tokens
+                    current_price = market_cap / total_supply if total_supply > 0 else 0
+                
+                # Set take-profit multipliers from dynamic calculation
+                take_profit_multipliers = [min_multiplier, (min_multiplier + max_multiplier) / 2, max_multiplier]
+                
+                # Start async monitoring (using asyncio.create_task to not block)
+                import asyncio
+                
+                async def start_monitoring_async():
+                    success = await token_monitor_manager.start_monitoring_token(
+                        address=address,
+                        symbol=symbol,
+                        name=name,
+                        entry_price=current_price,
+                        entry_market_cap=int(market_cap),
+                        take_profit_multipliers=take_profit_multipliers
+                    )
+                    
+                    if success:
+                        logger.info(f"🎯 Monitoring started for {symbol} with {len(take_profit_multipliers)} TP levels")
+                    else:
+                        logger.warning(f"⚠️ Failed to start monitoring for {symbol}")
+                
+                # Create task without waiting (fire and forget)
+                try:
+                    loop = asyncio.get_event_loop()
+                    loop.create_task(start_monitoring_async())
+                except RuntimeError:
+                    # No event loop running, create one
+                    asyncio.run(start_monitoring_async())
+                
+                logger.info(f"🔍 Token monitoring initiated for {symbol}")
+                
+            except Exception as monitoring_error:
+                logger.error(f"❌ Failed to start monitoring for {name}: {monitoring_error}")
+                # Don't fail the signal send if monitoring fails
         else:
             logger.error(f"❌ Telegram message failed for {name}")
         

@@ -51,6 +51,15 @@ async def main():
     security_verifier = AlphaSecurityIntegration()
     social_verifier = SocialVerifier()
     
+    # Initialize token monitoring system for take-profit and sell signals
+    try:
+        from token_monitoring_manager import token_monitor_manager
+        await token_monitor_manager.recovery_startup()
+        logger.info("✅ Token monitoring system initialized successfully")
+    except Exception as e:
+        logger.error(f"❌ Failed to initialize token monitoring system: {e}")
+        # Continue without monitoring (non-critical for discovery)
+    
     # Create Telegram sender wrapper (SINGLE INSTANCE TO PREVENT DUPLICATES)
     class TelegramSender:
         def __init__(self):
