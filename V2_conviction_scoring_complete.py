@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-COMPLETE V2 CONVICTION SCORING SYSTEM
-=====================================
+COMPLETE V2 CONVICTION SCORING SYSTEM WITH AI LEARNING
+======================================================
 
-This is the complete V2 additive conviction scoring system that awards clear points
-for measurable performance indicators. Total possible score: 12 points.
+This is the complete V2 additive conviction scoring system with AI learning integration
+that continuously adapts based on realized trading outcomes.
 
 SCORING BREAKDOWN:
 - Factor 1: Tweet Count ≥20 → +2 points
@@ -15,18 +15,21 @@ SCORING BREAKDOWN:
 - Factor 6: Chart Momentum (price_slope > 0) → +2 points
 - Factor 7: Narrative Match → +1 point
 
-SIGNAL THRESHOLDS:
-- Early Entry Mode: ≥6 points
-- Sniper Mode: ≥10 points
+AI ENHANCEMENTS:
+- AI-adjusted conviction scores based on historical performance
+- Dynamic thresholds that adapt to learned patterns
+- 10x potential prediction for enhanced decision making
+- Continuous learning from every buy signal outcome
 
-RECENT FIXES:
-- Fixed volume spike floating point precision issue
-- Added 1% tolerance for volume comparisons
-- Corrected display formatting (shows X/12 instead of X/100)
+SIGNAL THRESHOLDS (AI-ADJUSTED):
+- Early Entry Mode: ≥7 points (AI-adjusted)
+- Sniper Mode: ≥10 points (AI-adjusted)
+- 10x Mode: High 10x probability prediction
 """
 
 import logging
 from typing import Dict, Any
+from buy_signal_ai_learning import buy_signal_ai
 
 logger = logging.getLogger(__name__)
 
@@ -122,7 +125,7 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     else:
         logger.info(f"➡️ Factor 8: Neutral chart trend ({trend_direction}, {lifecycle_stage} stage)")
 
-    logger.info(f"🎯 Base Conviction Score: {score}/15 points (including chart analysis)")
+    logger.info(f"🎯 Base Conviction Score: {score}/16 points (including chart analysis)")
     
     # NEW: Red Flag Penalty System (can reduce score below 0)
     penalties = 0
@@ -164,22 +167,55 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     
     if penalties > 0:
         logger.info(f"⚠️ Total Penalties Applied: -{penalties} points")
-        logger.info(f"🎯 Final Conviction Score: {final_score}/15 points (after penalties)")
+        logger.info(f"🎯 Final Conviction Score: {final_score}/16 points (after penalties)")
     else:
-        logger.info(f"🎯 Final Conviction Score: {final_score}/15 points")
+        logger.info(f"🎯 Final Conviction Score: {final_score}/16 points")
+    
+    # AI LEARNING: Get AI-adjusted conviction score
+    try:
+        ai_adjusted_score = buy_signal_ai.get_ai_adjusted_conviction_score(final_score, token_data)
+        
+        if ai_adjusted_score != final_score:
+            logger.info(f"🤖 AI-Adjusted Conviction: {final_score} → {ai_adjusted_score} (AI learning applied)")
+            final_score = ai_adjusted_score
+        
+        # Get 10x potential prediction
+        ten_x_probability = buy_signal_ai.predict_10x_potential(token_data)
+        token_data['ten_x_probability'] = ten_x_probability
+        
+        if ten_x_probability > 0.5:  # High 10x potential
+            logger.info(f"🚀 HIGH 10x POTENTIAL: {ten_x_probability:.1%} probability - boosting score by +2")
+            final_score += 2
+        elif ten_x_probability < 0.15:  # Low 10x potential
+            logger.info(f"⚠️ LOW 10x POTENTIAL: {ten_x_probability:.1%} probability - reducing score by -1")
+            final_score -= 1
+        
+    except Exception as e:
+        logger.error(f"❌ AI adjustment failed: {e}")
     
     return final_score
 
 
 def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     """
-    Make dual-mode decision based on V2 conviction scoring with chart analysis
+    Make dual-mode decision based on V2 conviction scoring with AI-adjusted thresholds
     
     Returns:
         Tuple of (decision, signal_type, conviction_score, detailed_analysis)
     """
-    # Calculate V2 additive conviction score (0-15 points with chart analysis)
+    # Calculate V2 additive conviction score with AI adjustments
     conviction_score = calculate_additive_conviction(token_data)
+    
+    # Get AI-adjusted thresholds based on learned patterns
+    try:
+        ai_thresholds = buy_signal_ai.get_ai_adjusted_thresholds()
+        early_threshold = ai_thresholds["early_entry"]
+        sniper_threshold = ai_thresholds["sniper_mode"]
+        logger.info(f"🤖 Using AI-adjusted thresholds: Early={early_threshold}, Sniper={sniper_threshold}")
+    except Exception as e:
+        logger.error(f"❌ Failed to get AI thresholds: {e}")
+        early_threshold = 7
+        sniper_threshold = 10
     
     # Check for death spiral or extreme bearish patterns first
     trend_direction = token_data.get("trend_direction", "neutral")
@@ -199,21 +235,48 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
         analysis = f"📉 BLOCKED: Bearish trend detected\nScore: {conviction_score}/15 (negative)\nTrend: {trend_direction}\nChart analysis prevents signal"
         return decision, signal_type, conviction_score, analysis
 
-    # Updated thresholds for 16-point scale with chart analysis
-    # SNIPER: 12/16 (75%) - Ultra-high conviction with bullish chart  
-    # EARLY_ENTRY: 9/16 (56%) - Strong conviction with neutral+ chart
-    if conviction_score >= 12:
-        decision = "BUY"
-        signal_type = "SNIPER"
-        analysis = f"🎯 Sniper Mode Triggered\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nUltra-high conviction with strong chart confirmation"
-    elif conviction_score >= 9:
-        decision = "BUY"
-        signal_type = "EARLY_ENTRY"
-        analysis = f"⚡ Early Entry Mode\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nStrong conviction with chart support"
-    else:
-        decision = "SKIP"
-        signal_type = "INSUFFICIENT_CONVICTION"
-        analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nNeed ≥9 for early entry, ≥12 for sniper"
+    # AI-ADJUSTED DYNAMIC THRESHOLDS
+    # Use AI-learned thresholds instead of static values
+    try:
+        ai_thresholds = buy_signal_ai.get_ai_adjusted_thresholds()
+        early_threshold = ai_thresholds["early_entry"]
+        sniper_threshold = ai_thresholds["sniper_mode"]
+        
+        # Check for 10x potential mode
+        ten_x_probability = token_data.get('ten_x_probability', 0)
+        
+        if ten_x_probability > 0.7:  # Extremely high 10x potential
+            decision = "BUY"
+            signal_type = "TEN_X_MODE"
+            analysis = f"🚀 10X POTENTIAL MODE\nScore: {conviction_score}/16 points\n10x Probability: {ten_x_probability:.1%}\nChart: {trend_direction} trend\nAI predicts massive potential"
+        elif conviction_score >= sniper_threshold:
+            decision = "BUY"
+            signal_type = "SNIPER"
+            analysis = f"🎯 AI Sniper Mode\nScore: {conviction_score}/16 ≥ {sniper_threshold} (AI-adjusted)\n10x Probability: {ten_x_probability:.1%}\nChart: {trend_direction} trend\nUltra-high AI conviction"
+        elif conviction_score >= early_threshold:
+            decision = "BUY"
+            signal_type = "EARLY_ENTRY"
+            analysis = f"⚡ AI Early Entry\nScore: {conviction_score}/16 ≥ {early_threshold} (AI-adjusted)\n10x Probability: {ten_x_probability:.1%}\nChart: {trend_direction} trend\nStrong AI conviction"
+        else:
+            decision = "SKIP"
+            signal_type = "INSUFFICIENT_CONVICTION"
+            analysis = f"❌ Insufficient AI Conviction\nScore: {conviction_score}/16 (need ≥{early_threshold} early, ≥{sniper_threshold} sniper)\n10x Probability: {ten_x_probability:.1%}\nChart: {trend_direction} trend\nAI thresholds not met"
+    
+    except Exception as e:
+        logger.error(f"❌ AI threshold lookup failed: {e}")
+        # Fallback to static thresholds
+        if conviction_score >= 12:
+            decision = "BUY"
+            signal_type = "SNIPER"
+            analysis = f"🎯 Sniper Mode (Static)\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend"
+        elif conviction_score >= 9:
+            decision = "BUY"
+            signal_type = "EARLY_ENTRY"
+            analysis = f"⚡ Early Entry (Static)\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend"
+        else:
+            decision = "SKIP"
+            signal_type = "INSUFFICIENT_CONVICTION"
+            analysis = f"❌ Insufficient Conviction\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend"
 
     return decision, signal_type, conviction_score, analysis
 

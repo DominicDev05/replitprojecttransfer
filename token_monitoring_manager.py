@@ -17,6 +17,7 @@ from enhanced_volume_analysis import EnhancedVolumeAnalyzer
 from dynamic_signal_generator import DynamicSignalGenerator
 from dexscreener_data_verifier import DexScreenerDataVerifier
 from exit_strategy_ai_learning import exit_strategy_ai
+from buy_signal_ai_learning import buy_signal_ai
 
 logger = logging.getLogger(__name__)
 
@@ -61,11 +62,12 @@ class TokenMonitor:
             except asyncio.CancelledError:
                 pass
         
-        # AI LEARNING: Record monitoring completion outcome
+        # AI LEARNING: Record both exit strategy and buy signal outcomes
         try:
             hours_held = (time.time() - self.state.entry_time) / 3600
             token_data = build_enriched_token_data(self.state)
             
+            # Record exit strategy outcome
             exit_strategy_ai.record_monitoring_complete(
                 token_data=token_data,
                 final_roi=self.state.current_roi_pct,
@@ -73,8 +75,18 @@ class TokenMonitor:
                 hours_held=hours_held,
                 stop_reason=reason.value
             )
+            
+            # Record buy signal outcome for AI learning
+            buy_signal_ai.record_buy_signal_outcome(
+                token_data=token_data,
+                final_roi=self.state.current_roi_pct,
+                max_roi=self.state.max_roi_pct,
+                hours_held=hours_held,
+                conviction_score=getattr(self.state, 'conviction_score', 8)
+            )
+            
         except Exception as e:
-            logger.error(f"❌ Failed to record monitoring completion: {e}")
+            logger.error(f"❌ Failed to record AI learning outcomes: {e}")
         
         self.state.stop_monitoring(reason)
         self.manager.state_manager.save_state(self.state)
