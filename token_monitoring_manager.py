@@ -16,6 +16,7 @@ from chart_analyzer import ChartAnalyzer
 from enhanced_volume_analysis import EnhancedVolumeAnalyzer
 from dynamic_signal_generator import DynamicSignalGenerator
 from dexscreener_data_verifier import DexScreenerDataVerifier
+from exit_strategy_ai_learning import exit_strategy_ai
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +47,27 @@ class TokenMonitor:
                 await self.monitoring_task
             except asyncio.CancelledError:
                 pass
+        
+        # AI LEARNING: Record monitoring completion outcome
+        try:
+            hours_held = (time.time() - self.state.entry_time) / 3600
+            token_data = {
+                "address": self.state.address,
+                "symbol": self.state.symbol,
+                "name": self.state.name,
+                "entry_market_cap": self.state.entry_market_cap,
+                "conviction_score": getattr(self.state, 'conviction_score', 8)
+            }
+            
+            exit_strategy_ai.record_monitoring_complete(
+                token_data=token_data,
+                final_roi=self.state.current_roi_pct,
+                max_roi_achieved=self.state.max_roi_pct,
+                hours_held=hours_held,
+                stop_reason=reason.value
+            )
+        except Exception as e:
+            logger.error(f"❌ Failed to record monitoring completion: {e}")
         
         self.state.stop_monitoring(reason)
         self.manager.state_manager.save_state(self.state)
@@ -142,6 +164,28 @@ class TokenMonitor:
             if not tp_level.hit and self.state.current_price >= tp_level.target_price:
                 # Hit the take-profit level
                 self.state.hit_take_profit(tp_level.level)
+                
+                # AI LEARNING: Record take-profit outcome
+                try:
+                    hours_held = (time.time() - self.state.entry_time) / 3600
+                    token_data = {
+                        "address": self.state.address,
+                        "symbol": self.state.symbol,
+                        "name": self.state.name,
+                        "entry_market_cap": self.state.entry_market_cap,
+                        "conviction_score": getattr(self.state, 'conviction_score', 8)
+                    }
+                    
+                    exit_strategy_ai.record_take_profit_outcome(
+                        token_data=token_data,
+                        take_profit_level=tp_level.level,
+                        roi_at_exit=self.state.current_roi_pct,
+                        max_roi_achieved=self.state.max_roi_pct,
+                        hours_held=hours_held
+                    )
+                except Exception as e:
+                    logger.error(f"❌ Failed to record take-profit outcome: {e}")
+                
                 await self.manager._send_take_profit_signal(self.state, tp_level, "Price Target Hit")
                 logger.info(f"🎯 TP{tp_level.level} hit for {self.state.symbol} at {tp_level.target_multiplier:.1f}x")
         
@@ -164,6 +208,27 @@ class TokenMonitor:
         """Check for sell signal conditions"""
         # Hard stop loss
         if self.state.current_roi_pct <= -self.state.hard_stop_pct:
+            # AI LEARNING: Record sell signal outcome
+            try:
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                token_data = {
+                    "address": self.state.address,
+                    "symbol": self.state.symbol,
+                    "name": self.state.name,
+                    "entry_market_cap": self.state.entry_market_cap,
+                    "conviction_score": getattr(self.state, 'conviction_score', 8)
+                }
+                
+                exit_strategy_ai.record_sell_signal_outcome(
+                    token_data=token_data,
+                    sell_reason="stop_loss",
+                    roi_at_exit=self.state.current_roi_pct,
+                    max_roi_achieved=self.state.max_roi_pct,
+                    hours_held=hours_held
+                )
+            except Exception as e:
+                logger.error(f"❌ Failed to record sell signal outcome: {e}")
+            
             await self.manager._send_sell_signal(
                 self.state, 
                 f"Stop Loss: {self.state.current_roi_pct:.1f}% loss exceeds {self.state.hard_stop_pct}% limit"
@@ -178,6 +243,27 @@ class TokenMonitor:
             
             # Death spiral detection
             if chart_result.get('trend_direction') == 'death_spiral':
+                # AI LEARNING: Record death spiral sell outcome
+                try:
+                    hours_held = (time.time() - self.state.entry_time) / 3600
+                    token_data = {
+                        "address": self.state.address,
+                        "symbol": self.state.symbol,
+                        "name": self.state.name,
+                        "entry_market_cap": self.state.entry_market_cap,
+                        "conviction_score": getattr(self.state, 'conviction_score', 8)
+                    }
+                    
+                    exit_strategy_ai.record_sell_signal_outcome(
+                        token_data=token_data,
+                        sell_reason="death_spiral",
+                        roi_at_exit=self.state.current_roi_pct,
+                        max_roi_achieved=self.state.max_roi_pct,
+                        hours_held=hours_held
+                    )
+                except Exception as e:
+                    logger.error(f"❌ Failed to record death spiral outcome: {e}")
+                
                 await self.manager._send_sell_signal(self.state, "Death Spiral Pattern Detected")
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
@@ -194,6 +280,27 @@ class TokenMonitor:
             
             # Major drawdown from peak
             if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
+                # AI LEARNING: Record major drawdown sell outcome
+                try:
+                    hours_held = (time.time() - self.state.entry_time) / 3600
+                    token_data = {
+                        "address": self.state.address,
+                        "symbol": self.state.symbol,
+                        "name": self.state.name,
+                        "entry_market_cap": self.state.entry_market_cap,
+                        "conviction_score": getattr(self.state, 'conviction_score', 8)
+                    }
+                    
+                    exit_strategy_ai.record_sell_signal_outcome(
+                        token_data=token_data,
+                        sell_reason="major_drawdown",
+                        roi_at_exit=self.state.current_roi_pct,
+                        max_roi_achieved=self.state.max_roi_pct,
+                        hours_held=hours_held
+                    )
+                except Exception as e:
+                    logger.error(f"❌ Failed to record major drawdown outcome: {e}")
+                
                 await self.manager._send_sell_signal(
                     self.state,
                     f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak"
@@ -286,8 +393,30 @@ class TokenMonitoringManager:
                 entry_market_cap=entry_market_cap
             )
             
-            # Add take-profit levels
-            for i, multiplier in enumerate(take_profit_multipliers, 1):
+            # AI LEARNING: Get AI-adjusted take-profit levels
+            try:
+                token_data = {
+                    "address": address,
+                    "symbol": symbol,
+                    "name": name,
+                    "entry_market_cap": entry_market_cap,
+                    "conviction_score": 8  # Default score
+                }
+                
+                # Get AI-adjusted multipliers based on learned patterns
+                ai_adjusted_multipliers = exit_strategy_ai.get_ai_adjusted_take_profit_levels(token_data)
+                
+                # Use AI multipliers if available, fallback to provided ones
+                final_multipliers = ai_adjusted_multipliers if ai_adjusted_multipliers else take_profit_multipliers
+                
+                logger.info(f"🎯 AI-adjusted TP levels for {symbol}: {final_multipliers}")
+                
+            except Exception as e:
+                logger.error(f"❌ Failed to get AI-adjusted levels: {e}")
+                final_multipliers = take_profit_multipliers
+            
+            # Add take-profit levels (using AI-adjusted if available)
+            for i, multiplier in enumerate(final_multipliers, 1):
                 state.add_take_profit_level(i, multiplier)
             
             # Save initial state

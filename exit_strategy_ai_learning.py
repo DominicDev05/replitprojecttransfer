@@ -1,0 +1,449 @@
+#!/usr/bin/env python3
+"""
+Exit Strategy AI Learning System
+
+Learns from every take-profit and sell signal outcome to get smarter about:
+- When to take profits vs holding for bigger gains (10x potential vs 0.03x)
+- Opportunity assessment and timing intelligence
+- Dynamic threshold adjustment based on token characteristics
+"""
+
+import os
+import json
+import logging
+from datetime import datetime, timedelta
+from typing import Dict, Any, List, Optional, Tuple
+import numpy as np
+from enhanced_ai_learning_system import EnhancedAILearning
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("exit_strategy_ai")
+
+class ExitStrategyAILearning:
+    """AI system that learns from take-profit and sell signal outcomes"""
+    
+    def __init__(self):
+        self.learning_data_dir = "ai_learning"
+        self.exit_outcomes = []
+        self.opportunity_patterns = {}
+        self.timing_intelligence = {}
+        self.threshold_adjustments = {}
+        
+        # Create learning directory
+        os.makedirs(self.learning_data_dir, exist_ok=True)
+        
+        # Load existing data
+        self.load_exit_learning_data()
+        
+        logger.info("🎯 Exit Strategy AI Learning System initialized")
+    
+    def load_exit_learning_data(self):
+        """Load existing exit strategy learning data"""
+        try:
+            # Load exit outcomes history
+            outcomes_file = os.path.join(self.learning_data_dir, "exit_outcomes.json")
+            if os.path.exists(outcomes_file):
+                with open(outcomes_file, 'r') as f:
+                    self.exit_outcomes = json.load(f)
+            
+            # Load opportunity patterns
+            patterns_file = os.path.join(self.learning_data_dir, "opportunity_patterns.json")
+            if os.path.exists(patterns_file):
+                with open(patterns_file, 'r') as f:
+                    self.opportunity_patterns = json.load(f)
+            
+            # Load timing intelligence
+            timing_file = os.path.join(self.learning_data_dir, "timing_intelligence.json")
+            if os.path.exists(timing_file):
+                with open(timing_file, 'r') as f:
+                    self.timing_intelligence = json.load(f)
+            
+            # Load threshold adjustments
+            thresholds_file = os.path.join(self.learning_data_dir, "threshold_adjustments.json")
+            if os.path.exists(thresholds_file):
+                with open(thresholds_file, 'r') as f:
+                    self.threshold_adjustments = json.load(f)
+            
+            logger.info(f"📚 Loaded exit learning data: {len(self.exit_outcomes)} outcome records")
+            
+        except Exception as e:
+            logger.error(f"Error loading exit learning data: {e}")
+    
+    def save_exit_learning_data(self):
+        """Save exit strategy learning data"""
+        try:
+            # Save exit outcomes
+            with open(os.path.join(self.learning_data_dir, "exit_outcomes.json"), 'w') as f:
+                json.dump(self.exit_outcomes, f, indent=2)
+            
+            # Save opportunity patterns
+            with open(os.path.join(self.learning_data_dir, "opportunity_patterns.json"), 'w') as f:
+                json.dump(self.opportunity_patterns, f, indent=2)
+            
+            # Save timing intelligence
+            with open(os.path.join(self.learning_data_dir, "timing_intelligence.json"), 'w') as f:
+                json.dump(self.timing_intelligence, f, indent=2)
+            
+            # Save threshold adjustments
+            with open(os.path.join(self.learning_data_dir, "threshold_adjustments.json"), 'w') as f:
+                json.dump(self.threshold_adjustments, f, indent=2)
+            
+            logger.info("💾 Exit strategy learning data saved")
+            
+        except Exception as e:
+            logger.error(f"Error saving exit learning data: {e}")
+    
+    def record_take_profit_outcome(self, token_data: Dict[str, Any], 
+                                 take_profit_level: int, roi_at_exit: float, 
+                                 max_roi_achieved: float, hours_held: float):
+        """Record outcome of a take-profit signal"""
+        try:
+            outcome = {
+                "timestamp": datetime.now().isoformat(),
+                "token_address": token_data.get("address", ""),
+                "token_symbol": token_data.get("symbol", ""),
+                "exit_type": "take_profit",
+                "take_profit_level": take_profit_level,  # 1, 2, or 3
+                "roi_at_exit": roi_at_exit,
+                "max_roi_achieved": max_roi_achieved,
+                "hours_held": hours_held,
+                "opportunity_missed": max(0, max_roi_achieved - roi_at_exit),
+                "was_premature": max_roi_achieved > roi_at_exit * 1.5,  # Could have gained 50% more
+                
+                # Token characteristics for pattern learning
+                "entry_market_cap": token_data.get("entry_market_cap", 0),
+                "entry_liquidity": token_data.get("liquidity", 0),
+                "volume_profile": self._analyze_volume_profile(token_data),
+                "chart_momentum": token_data.get("chart_trend", "unknown"),
+                "social_strength": token_data.get("social_score", 0),
+                "conviction_score": token_data.get("conviction_score", 0)
+            }
+            
+            self.exit_outcomes.append(outcome)
+            self._update_opportunity_patterns(outcome)
+            self._update_timing_intelligence(outcome)
+            
+            logger.info(f"📊 Take-profit outcome recorded: {token_data.get('symbol')} TP{take_profit_level} at {roi_at_exit:.1f}% ROI")
+            
+            # Auto-save after each outcome
+            self.save_exit_learning_data()
+            
+        except Exception as e:
+            logger.error(f"Error recording take-profit outcome: {e}")
+    
+    def record_sell_signal_outcome(self, token_data: Dict[str, Any], 
+                                 sell_reason: str, roi_at_exit: float,
+                                 max_roi_achieved: float, hours_held: float,
+                                 final_roi: float = None):
+        """Record outcome of a sell signal"""
+        try:
+            # Check if sell was correct (prevented bigger loss) or premature
+            if final_roi is not None:
+                was_correct_sell = final_roi < roi_at_exit  # Sell prevented bigger loss
+                loss_prevented = max(0, roi_at_exit - final_roi)
+            else:
+                was_correct_sell = None  # Still monitoring
+                loss_prevented = 0
+            
+            outcome = {
+                "timestamp": datetime.now().isoformat(),
+                "token_address": token_data.get("address", ""),
+                "token_symbol": token_data.get("symbol", ""),
+                "exit_type": "sell_signal",
+                "sell_reason": sell_reason,
+                "roi_at_exit": roi_at_exit,
+                "max_roi_achieved": max_roi_achieved,
+                "final_roi": final_roi,
+                "hours_held": hours_held,
+                "was_correct_sell": was_correct_sell,
+                "loss_prevented": loss_prevented,
+                "was_premature": was_correct_sell is False,
+                
+                # Token characteristics
+                "entry_market_cap": token_data.get("entry_market_cap", 0),
+                "entry_liquidity": token_data.get("liquidity", 0),
+                "volume_profile": self._analyze_volume_profile(token_data),
+                "chart_momentum": token_data.get("chart_trend", "unknown"),
+                "social_strength": token_data.get("social_score", 0),
+                "conviction_score": token_data.get("conviction_score", 0)
+            }
+            
+            self.exit_outcomes.append(outcome)
+            self._update_sell_intelligence(outcome)
+            
+            logger.info(f"📊 Sell signal outcome recorded: {token_data.get('symbol')} due to {sell_reason} at {roi_at_exit:.1f}% ROI")
+            
+            # Auto-save after each outcome
+            self.save_exit_learning_data()
+            
+        except Exception as e:
+            logger.error(f"Error recording sell signal outcome: {e}")
+    
+    def record_monitoring_complete(self, token_data: Dict[str, Any], 
+                                 final_roi: float, max_roi_achieved: float, 
+                                 hours_held: float, stop_reason: str):
+        """Record outcome when monitoring period completes"""
+        try:
+            outcome = {
+                "timestamp": datetime.now().isoformat(),
+                "token_address": token_data.get("address", ""),
+                "token_symbol": token_data.get("symbol", ""),
+                "exit_type": "monitoring_complete",
+                "stop_reason": stop_reason,
+                "final_roi": final_roi,
+                "max_roi_achieved": max_roi_achieved,
+                "hours_held": hours_held,
+                "opportunity_size": self._categorize_opportunity(max_roi_achieved),
+                "outcome_category": self._categorize_outcome(final_roi, max_roi_achieved),
+                
+                # Token characteristics
+                "entry_market_cap": token_data.get("entry_market_cap", 0),
+                "entry_liquidity": token_data.get("liquidity", 0),
+                "volume_profile": self._analyze_volume_profile(token_data),
+                "chart_momentum": token_data.get("chart_trend", "unknown"),
+                "social_strength": token_data.get("social_score", 0),
+                "conviction_score": token_data.get("conviction_score", 0)
+            }
+            
+            self.exit_outcomes.append(outcome)
+            self._update_complete_outcome_learning(outcome)
+            
+            logger.info(f"📊 Monitoring complete: {token_data.get('symbol')} final ROI {final_roi:.1f}% (max {max_roi_achieved:.1f}%)")
+            
+            # Auto-save after each outcome
+            self.save_exit_learning_data()
+            
+        except Exception as e:
+            logger.error(f"Error recording monitoring complete: {e}")
+    
+    def get_ai_adjusted_take_profit_levels(self, token_data: Dict[str, Any]) -> List[float]:
+        """Get AI-adjusted take-profit levels based on learned patterns"""
+        try:
+            # Default multipliers
+            base_multipliers = [3.0, 5.0, 8.0]
+            
+            # Analyze token opportunity potential
+            opportunity_score = self._assess_opportunity_potential(token_data)
+            timing_confidence = self._assess_timing_confidence(token_data)
+            
+            # Adjust multipliers based on AI learning
+            adjusted_multipliers = []
+            for i, base_mult in enumerate(base_multipliers):
+                adjustment_factor = 1.0
+                
+                # Higher opportunity = higher targets
+                if opportunity_score > 0.8:  # High 10x+ potential
+                    adjustment_factor *= (1.5 if i >= 1 else 1.2)  # Raise TP2/TP3 more
+                elif opportunity_score < 0.3:  # Lower potential
+                    adjustment_factor *= 0.8  # Lower targets
+                
+                # High timing confidence = more aggressive
+                if timing_confidence > 0.7:
+                    adjustment_factor *= 1.2
+                elif timing_confidence < 0.4:
+                    adjustment_factor *= 0.9
+                
+                adjusted_mult = base_mult * adjustment_factor
+                adjusted_multipliers.append(round(adjusted_mult, 1))
+            
+            logger.info(f"🎯 AI-adjusted TP levels: {adjusted_multipliers} (opportunity: {opportunity_score:.2f}, timing: {timing_confidence:.2f})")
+            
+            return adjusted_multipliers
+            
+        except Exception as e:
+            logger.error(f"Error calculating AI-adjusted take-profit levels: {e}")
+            return [3.0, 5.0, 8.0]  # Fallback to defaults
+    
+    def should_hold_for_bigger_gains(self, token_data: Dict[str, Any], 
+                                   current_roi: float, tp_level: int) -> bool:
+        """AI decision on whether to hold for bigger gains instead of taking profit"""
+        try:
+            # Assess if this token has 10x+ potential
+            opportunity_score = self._assess_opportunity_potential(token_data)
+            
+            # Look at learned patterns for similar tokens
+            similar_outcomes = self._find_similar_token_outcomes(token_data)
+            
+            if not similar_outcomes:
+                return False  # No data, stick to original plan
+            
+            # Calculate how often similar tokens went much higher
+            big_gain_rate = len([o for o in similar_outcomes if o.get("max_roi_achieved", 0) > current_roi * 2]) / len(similar_outcomes)
+            
+            # High opportunity + good historical rate = hold for bigger gains
+            hold_threshold = 0.3 if tp_level == 1 else 0.5 if tp_level == 2 else 0.7
+            
+            should_hold = opportunity_score > 0.7 and big_gain_rate > hold_threshold
+            
+            if should_hold:
+                logger.info(f"🎯 AI suggests HOLD for bigger gains: opportunity={opportunity_score:.2f}, big_gain_rate={big_gain_rate:.2f}")
+            
+            return should_hold
+            
+        except Exception as e:
+            logger.error(f"Error in hold decision: {e}")
+            return False
+    
+    def get_ai_sell_threshold_adjustment(self, token_data: Dict[str, Any]) -> float:
+        """Get AI-adjusted sell signal threshold based on learned patterns"""
+        try:
+            # Base threshold (e.g., -35% drawdown)
+            base_threshold = -35.0
+            
+            # Assess token resilience based on similar past tokens
+            resilience_score = self._assess_token_resilience(token_data)
+            
+            # More resilient tokens = lower (more negative) thresholds
+            if resilience_score > 0.7:
+                adjustment = -10.0  # Can handle bigger drawdowns
+            elif resilience_score < 0.3:
+                adjustment = 10.0   # Quick to sell on problems
+            else:
+                adjustment = 0.0
+            
+            adjusted_threshold = base_threshold + adjustment
+            
+            logger.info(f"🛡️ AI-adjusted sell threshold: {adjusted_threshold:.1f}% (resilience: {resilience_score:.2f})")
+            
+            return adjusted_threshold
+            
+        except Exception as e:
+            logger.error(f"Error calculating AI sell threshold: {e}")
+            return -35.0  # Fallback
+    
+    # Helper methods
+    def _analyze_volume_profile(self, token_data: Dict[str, Any]) -> str:
+        """Analyze volume characteristics"""
+        volume_5m = token_data.get("volume_5min", 0)
+        volume_24h = token_data.get("volume_24h", 0)
+        market_cap = token_data.get("entry_market_cap", 1)
+        
+        if volume_24h > market_cap * 3:
+            return "explosive"
+        elif volume_24h > market_cap:
+            return "high"
+        elif volume_24h > market_cap * 0.5:
+            return "moderate"
+        else:
+            return "low"
+    
+    def _categorize_opportunity(self, max_roi: float) -> str:
+        """Categorize the opportunity size"""
+        if max_roi >= 1000:  # 10x+
+            return "massive"
+        elif max_roi >= 500:  # 5x+
+            return "large"
+        elif max_roi >= 200:  # 2x+
+            return "medium"
+        elif max_roi >= 50:   # 0.5x+
+            return "small"
+        else:
+            return "minimal"
+    
+    def _categorize_outcome(self, final_roi: float, max_roi: float) -> str:
+        """Categorize the outcome quality"""
+        if final_roi >= max_roi * 0.8:
+            return "excellent"  # Caught most of the move
+        elif final_roi >= max_roi * 0.5:
+            return "good"       # Caught half the move
+        elif final_roi >= 0:
+            return "break_even" # Didn't lose money
+        elif final_roi >= -30:
+            return "small_loss" # Minor loss
+        else:
+            return "large_loss" # Significant loss
+    
+    def _assess_opportunity_potential(self, token_data: Dict[str, Any]) -> float:
+        """Assess 10x potential based on token characteristics and learned patterns"""
+        score = 0.5  # Base score
+        
+        try:
+            # Market cap - smaller = higher potential
+            mc = token_data.get("entry_market_cap", 0)
+            if mc < 200_000:
+                score += 0.2
+            elif mc > 1_000_000:
+                score -= 0.2
+            
+            # Volume profile
+            volume_profile = self._analyze_volume_profile(token_data)
+            if volume_profile == "explosive":
+                score += 0.3
+            elif volume_profile == "high":
+                score += 0.1
+            elif volume_profile == "low":
+                score -= 0.2
+            
+            # Social strength
+            social = token_data.get("social_score", 0)
+            if social > 80:
+                score += 0.2
+            elif social < 30:
+                score -= 0.1
+            
+            # Chart momentum
+            chart = token_data.get("chart_trend", "")
+            if chart == "bullish":
+                score += 0.1
+            elif chart == "bearish":
+                score -= 0.2
+            
+            return max(0.0, min(1.0, score))
+            
+        except Exception as e:
+            logger.error(f"Error assessing opportunity potential: {e}")
+            return 0.5
+    
+    def _assess_timing_confidence(self, token_data: Dict[str, Any]) -> float:
+        """Assess confidence in timing based on learned patterns"""
+        # Placeholder - implement based on historical timing success
+        return 0.6
+    
+    def _assess_token_resilience(self, token_data: Dict[str, Any]) -> float:
+        """Assess how resilient token is to drawdowns"""
+        # Placeholder - implement based on historical resilience patterns
+        return 0.5
+    
+    def _find_similar_token_outcomes(self, token_data: Dict[str, Any]) -> List[Dict]:
+        """Find outcomes from similar tokens"""
+        similar = []
+        target_mc = token_data.get("entry_market_cap", 0)
+        target_volume = self._analyze_volume_profile(token_data)
+        
+        for outcome in self.exit_outcomes:
+            if (abs(outcome.get("entry_market_cap", 0) - target_mc) < target_mc * 0.5 and
+                outcome.get("volume_profile") == target_volume):
+                similar.append(outcome)
+        
+        return similar
+    
+    def _update_opportunity_patterns(self, outcome: Dict[str, Any]):
+        """Update learned patterns about opportunity assessment"""
+        # Implementation for learning opportunity patterns
+        pass
+    
+    def _update_timing_intelligence(self, outcome: Dict[str, Any]):
+        """Update learned patterns about timing"""
+        # Implementation for learning timing patterns
+        pass
+    
+    def _update_sell_intelligence(self, outcome: Dict[str, Any]):
+        """Update learned patterns about sell signals"""
+        # Implementation for learning sell signal patterns
+        pass
+    
+    def _update_complete_outcome_learning(self, outcome: Dict[str, Any]):
+        """Update learning from complete monitoring outcomes"""
+        # Implementation for learning from complete outcomes
+        pass
+
+# Global instance
+exit_strategy_ai = ExitStrategyAILearning()
+
+def get_ai_adjusted_conviction(token_data: Dict[str, Any], base_conviction: int) -> int:
+    """Get AI-adjusted conviction based on exit strategy learning"""
+    return base_conviction  # Placeholder
+
+def update_ai_learning(signal_result: Dict[str, Any]):
+    """Update AI learning from signal result"""
+    pass  # Placeholder
