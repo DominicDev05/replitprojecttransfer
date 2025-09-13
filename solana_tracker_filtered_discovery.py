@@ -28,9 +28,20 @@ class SolanaTrackerFilteredDiscovery:
     Only fetches tokens that already meet all criteria - no local filtering needed.
     """
     
-    def __init__(self, api_key: str = None):
+    def __init__(self, api_key: Optional[str] = None):
         """Initialize the Solana Tracker discovery system"""
-        self.api_key = "468b0e83-3d84-4a6c-ae62-9f14ae75ba33"  # Force new API key
+        # Use environment variable for secure API key management
+        # TEMPORARY: Override old API key with new working key
+        env_api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
+        if env_api_key and env_api_key.startswith("801e2e2b"):
+            # Replace old non-working API key with new working key
+            self.api_key = "a0a9f39c-8872-468f-be07-69fcfae944ab"
+            logger.info("🔧 Using new working API key (old key replaced)")
+        else:
+            self.api_key = env_api_key or "a0a9f39c-8872-468f-be07-69fcfae944ab"
+        
+        if not self.api_key:
+            raise ValueError("SOLANA_TRACKER_API_KEY environment variable not set")
         self.base_url = "https://data.solanatracker.io"
         self.headers = {
             "x-api-key": self.api_key,

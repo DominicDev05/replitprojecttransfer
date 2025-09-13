@@ -5,6 +5,7 @@ Debug Solana Tracker API Filtering
 This script tests different parameter combinations to identify why filtering isn't working.
 """
 
+import os
 import requests
 import time
 import json
@@ -15,7 +16,7 @@ def test_api_parameters():
     
     url = "https://data.solanatracker.io/search"
     headers = {
-        'x-api-key': '801e2e2b-eae6-44c2-87d1-24ad43ecf6bf',
+        'x-api-key': os.environ.get("SOLANA_TRACKER_API_KEY", ""),
         'Accept': 'application/json'
     }
     

@@ -3,6 +3,7 @@
 Check Volume Filtering and Rate Limiting Issues
 """
 
+import os
 import requests
 import time
 import json
@@ -13,7 +14,7 @@ def test_volume_filtering():
     
     url = "https://data.solanatracker.io/search"
     headers = {
-        'x-api-key': '801e2e2b-eae6-44c2-87d1-24ad43ecf6bf',
+        'x-api-key': os.environ.get("SOLANA_TRACKER_API_KEY", ""),
         'Accept': 'application/json'
     }
     
@@ -82,7 +83,7 @@ def test_token_limit():
     
     url = "https://data.solanatracker.io/search"
     headers = {
-        'x-api-key': '801e2e2b-eae6-44c2-87d1-24ad43ecf6bf',
+        'x-api-key': os.environ.get("SOLANA_TRACKER_API_KEY", ""),
         'Accept': 'application/json'
     }
     
