@@ -1,30 +1,30 @@
 {
   "ENHANCED_VOLUME_LOW_VOLUME": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_VOLUME",
-    "count": 619,
-    "avg_market_cap": 115904.32962257609,
-    "avg_liquidity": 98745.65176748112,
-    "avg_volume_24h": 3692221.9886106644,
+    "count": 760,
+    "avg_market_cap": 117687.31778927307,
+    "avg_liquidity": 98905.1300191225,
+    "avg_volume_24h": 3720620.843131582,
     "first_seen": "2025-09-09T18:26:22.987071",
-    "last_seen": "2025-09-13T14:56:17.823171"
+    "last_seen": "2025-09-13T15:01:12.769262"
   },
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 54,
-    "avg_market_cap": 100737.15953386821,
-    "avg_liquidity": 20.435185185185166,
-    "avg_volume_24h": 1101639.2496296305,
+    "count": 60,
+    "avg_market_cap": 97919.30471310377,
+    "avg_liquidity": 18.526333333333305,
+    "avg_volume_24h": 999877.4316666677,
     "first_seen": "2025-09-09T18:26:23.547627",
-    "last_seen": "2025-09-13T14:54:39.121220"
+    "last_seen": "2025-09-13T14:59:52.819530"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 192,
-    "avg_market_cap": 41103.08050163564,
-    "avg_liquidity": 21689.872343750005,
-    "avg_volume_24h": 1363084.0973958333,
+    "count": 243,
+    "avg_market_cap": 40377.9506120306,
+    "avg_liquidity": 20897.3332921811,
+    "avg_volume_24h": 1499658.721604938,
     "first_seen": "2025-09-09T18:26:27.109242",
-    "last_seen": "2025-09-13T14:56:16.128169"
+    "last_seen": "2025-09-13T15:01:13.316120"
   },
   "HARD_FILTER_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "HARD_FILTER_MARKET_CAP_THRESHOLD",
@@ -73,11 +73,11 @@
   },
   "ENHANCED_VOLUME_LOW_LIQUIDITY": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_LIQUIDITY",
-    "count": 13,
+    "count": 16,
     "avg_market_cap": 4341.0,
     "avg_liquidity": 8702.770000000002,
-    "avg_volume_24h": 1.6700000000000002,
+    "avg_volume_24h": 1.6700000000000004,
     "first_seen": "2025-09-13T14:12:24.008980",
-    "last_seen": "2025-09-13T14:56:11.211912"
+    "last_seen": "2025-09-13T15:01:05.208736"
   }
 }

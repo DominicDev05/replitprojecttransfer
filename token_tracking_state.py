@@ -51,6 +51,12 @@ class TrackingState:
     entry_price: float
     entry_market_cap: int
     
+    # Enhanced AI learning context
+    entry_liquidity: int = 0
+    chart_momentum: str = "neutral"  # bullish/neutral/bearish
+    social_strength: int = 50  # 0-100 score
+    conviction_score: int = 8  # conviction score used for signal
+    
     # Monitoring state
     status: MonitoringStatus = MonitoringStatus.ACTIVE
     monitoring_deadline: float = 0  # Unix timestamp (entry + 72h)

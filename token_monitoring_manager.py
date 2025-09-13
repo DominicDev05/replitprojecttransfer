@@ -20,6 +20,19 @@ from exit_strategy_ai_learning import exit_strategy_ai
 
 logger = logging.getLogger(__name__)
 
+def build_enriched_token_data(state: TrackingState) -> dict:
+    """Build enriched token data for AI learning with all context"""
+    return {
+        "address": state.address,
+        "symbol": state.symbol,
+        "name": state.name,
+        "entry_market_cap": state.entry_market_cap,
+        "entry_liquidity": getattr(state, 'entry_liquidity', 0),
+        "chart_momentum": getattr(state, 'chart_momentum', 'neutral'),
+        "social_strength": getattr(state, 'social_strength', 50),
+        "conviction_score": getattr(state, 'conviction_score', 8)
+    }
+
 class TokenMonitor:
     """Individual token monitor with adaptive polling"""
     
@@ -51,13 +64,7 @@ class TokenMonitor:
         # AI LEARNING: Record monitoring completion outcome
         try:
             hours_held = (time.time() - self.state.entry_time) / 3600
-            token_data = {
-                "address": self.state.address,
-                "symbol": self.state.symbol,
-                "name": self.state.name,
-                "entry_market_cap": self.state.entry_market_cap,
-                "conviction_score": getattr(self.state, 'conviction_score', 8)
-            }
+            token_data = build_enriched_token_data(self.state)
             
             exit_strategy_ai.record_monitoring_complete(
                 token_data=token_data,
@@ -168,13 +175,7 @@ class TokenMonitor:
                 # AI LEARNING: Record take-profit outcome
                 try:
                     hours_held = (time.time() - self.state.entry_time) / 3600
-                    token_data = {
-                        "address": self.state.address,
-                        "symbol": self.state.symbol,
-                        "name": self.state.name,
-                        "entry_market_cap": self.state.entry_market_cap,
-                        "conviction_score": getattr(self.state, 'conviction_score', 8)
-                    }
+                    token_data = build_enriched_token_data(self.state)
                     
                     exit_strategy_ai.record_take_profit_outcome(
                         token_data=token_data,
@@ -194,6 +195,21 @@ class TokenMonitor:
             self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct and
             self.state.take_profits_hit < 3):
             
+            # AI LEARNING: Record trailing take-profit outcome
+            try:
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                token_data = build_enriched_token_data(self.state)
+                
+                exit_strategy_ai.record_take_profit_outcome(
+                    token_data=token_data,
+                    take_profit_level=999,  # Special marker for trailing TP
+                    roi_at_exit=self.state.current_roi_pct,
+                    max_roi_achieved=self.state.max_roi_pct,
+                    hours_held=hours_held
+                )
+            except Exception as e:
+                logger.error(f"❌ Failed to record trailing TP outcome: {e}")
+            
             # Send trailing take-profit signal
             await self.manager._send_take_profit_signal(
                 self.state, 
@@ -211,13 +227,7 @@ class TokenMonitor:
             # AI LEARNING: Record sell signal outcome
             try:
                 hours_held = (time.time() - self.state.entry_time) / 3600
-                token_data = {
-                    "address": self.state.address,
-                    "symbol": self.state.symbol,
-                    "name": self.state.name,
-                    "entry_market_cap": self.state.entry_market_cap,
-                    "conviction_score": getattr(self.state, 'conviction_score', 8)
-                }
+                token_data = build_enriched_token_data(self.state)
                 
                 exit_strategy_ai.record_sell_signal_outcome(
                     token_data=token_data,
@@ -246,13 +256,7 @@ class TokenMonitor:
                 # AI LEARNING: Record death spiral sell outcome
                 try:
                     hours_held = (time.time() - self.state.entry_time) / 3600
-                    token_data = {
-                        "address": self.state.address,
-                        "symbol": self.state.symbol,
-                        "name": self.state.name,
-                        "entry_market_cap": self.state.entry_market_cap,
-                        "conviction_score": getattr(self.state, 'conviction_score', 8)
-                    }
+                    token_data = build_enriched_token_data(self.state)
                     
                     exit_strategy_ai.record_sell_signal_outcome(
                         token_data=token_data,
@@ -283,13 +287,7 @@ class TokenMonitor:
                 # AI LEARNING: Record major drawdown sell outcome
                 try:
                     hours_held = (time.time() - self.state.entry_time) / 3600
-                    token_data = {
-                        "address": self.state.address,
-                        "symbol": self.state.symbol,
-                        "name": self.state.name,
-                        "entry_market_cap": self.state.entry_market_cap,
-                        "conviction_score": getattr(self.state, 'conviction_score', 8)
-                    }
+                    token_data = build_enriched_token_data(self.state)
                     
                     exit_strategy_ai.record_sell_signal_outcome(
                         token_data=token_data,
@@ -379,37 +377,43 @@ class TokenMonitoringManager:
         name: str,
         entry_price: float,
         entry_market_cap: int,
-        take_profit_multipliers: List[float]
+        take_profit_multipliers: List[float],
+        entry_liquidity: int = 0,
+        chart_momentum: str = "neutral", 
+        social_strength: int = 50,
+        conviction_score: int = 8
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
-            # Create tracking state
+            # Create tracking state with enhanced AI context
             state = TrackingState(
                 address=address,
                 symbol=symbol,
                 name=name,
                 entry_time=time.time(),
                 entry_price=entry_price,
-                entry_market_cap=entry_market_cap
+                entry_market_cap=entry_market_cap,
+                entry_liquidity=entry_liquidity,
+                chart_momentum=chart_momentum,
+                social_strength=social_strength,
+                conviction_score=conviction_score
             )
             
             # AI LEARNING: Get AI-adjusted take-profit levels
             try:
-                token_data = {
-                    "address": address,
-                    "symbol": symbol,
-                    "name": name,
-                    "entry_market_cap": entry_market_cap,
-                    "conviction_score": 8  # Default score
-                }
+                # Build token data for AI assessment  
+                token_data = build_enriched_token_data(state)
                 
                 # Get AI-adjusted multipliers based on learned patterns
                 ai_adjusted_multipliers = exit_strategy_ai.get_ai_adjusted_take_profit_levels(token_data)
                 
                 # Use AI multipliers if available, fallback to provided ones
-                final_multipliers = ai_adjusted_multipliers if ai_adjusted_multipliers else take_profit_multipliers
-                
-                logger.info(f"🎯 AI-adjusted TP levels for {symbol}: {final_multipliers}")
+                if ai_adjusted_multipliers and len(ai_adjusted_multipliers) > 0:
+                    final_multipliers = ai_adjusted_multipliers
+                    logger.info(f"🤖 Using AI-adjusted TP levels for {symbol}: {final_multipliers}")
+                else:
+                    final_multipliers = take_profit_multipliers
+                    logger.info(f"📈 Using default TP levels for {symbol}: {final_multipliers}")
                 
             except Exception as e:
                 logger.error(f"❌ Failed to get AI-adjusted levels: {e}")
