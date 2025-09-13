@@ -19,12 +19,12 @@
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 132,
-    "avg_market_cap": 34716.24845901548,
-    "avg_liquidity": 21402.779621212114,
-    "avg_volume_24h": 1424684.4645454541,
+    "count": 133,
+    "avg_market_cap": 35325.53468691585,
+    "avg_liquidity": 21659.178195488716,
+    "avg_volume_24h": 1429142.8412030071,
     "first_seen": "2025-09-09T18:26:27.109242",
-    "last_seen": "2025-09-13T14:44:58.277174"
+    "last_seen": "2025-09-13T14:46:00.094846"
   },
   "HARD_FILTER_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "HARD_FILTER_MARKET_CAP_THRESHOLD",
