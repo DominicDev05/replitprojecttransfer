@@ -1,30 +1,30 @@
 {
   "ENHANCED_VOLUME_LOW_VOLUME": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_VOLUME",
-    "count": 927,
-    "avg_market_cap": 120499.37406164131,
-    "avg_liquidity": 101455.68493549207,
-    "avg_volume_24h": 3982635.131154267,
+    "count": 968,
+    "avg_market_cap": 118651.36900036622,
+    "avg_liquidity": 98980.92642097521,
+    "avg_volume_24h": 3883857.2117871963,
     "first_seen": "2025-09-09T18:26:22.987071",
-    "last_seen": "2025-09-13T15:12:35.113288"
+    "last_seen": "2025-09-13T15:13:40.628760"
   },
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 72,
-    "avg_market_cap": 93692.52248195713,
-    "avg_liquidity": 15.663055555555518,
-    "avg_volume_24h": 847234.7047222231,
+    "count": 75,
+    "avg_market_cap": 92847.1660357278,
+    "avg_liquidity": 15.09039999999996,
+    "avg_volume_24h": 816706.1593333341,
     "first_seen": "2025-09-09T18:26:23.547627",
-    "last_seen": "2025-09-13T15:11:23.055980"
+    "last_seen": "2025-09-13T15:12:51.197241"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 307,
-    "avg_market_cap": 47754.1274426235,
-    "avg_liquidity": 22477.90651465801,
-    "avg_volume_24h": 1549626.4671009763,
+    "count": 318,
+    "avg_market_cap": 48571.08564851951,
+    "avg_liquidity": 22728.42915094342,
+    "avg_volume_24h": 1543021.20908805,
     "first_seen": "2025-09-09T18:26:27.109242",
-    "last_seen": "2025-09-13T15:12:32.742996"
+    "last_seen": "2025-09-13T15:13:29.688801"
   },
   "HARD_FILTER_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "HARD_FILTER_MARKET_CAP_THRESHOLD",
@@ -73,12 +73,12 @@
   },
   "ENHANCED_VOLUME_LOW_LIQUIDITY": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_LIQUIDITY",
-    "count": 19,
+    "count": 20,
     "avg_market_cap": 4341.0,
     "avg_liquidity": 8702.77,
     "avg_volume_24h": 1.6700000000000006,
     "first_seen": "2025-09-13T14:12:24.008980",
-    "last_seen": "2025-09-13T15:11:12.412916"
+    "last_seen": "2025-09-13T15:12:40.898633"
   },
   "SECURITY_OTHER": {
     "rejection_pattern": "SECURITY_OTHER",
