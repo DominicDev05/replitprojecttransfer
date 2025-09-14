@@ -219,5 +219,22 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757872285.5874488,
+    "token_address": "4mNP2SNBFEJkQjeG7k4GX939XDsS4fYXNMAtn2bApump",
+    "token_symbol": "KirkAct",
+    "token_name": "The Charlie Kirk Act",
+    "entry_market_cap": 228480,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -25.342163355408392,
+    "max_roi": 1.1037527593819014,
+    "hours_held": 1.4788424723678164,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

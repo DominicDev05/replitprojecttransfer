@@ -628,5 +628,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-14T17:51:25.582857",
+    "token_address": "4mNP2SNBFEJkQjeG7k4GX939XDsS4fYXNMAtn2bApump",
+    "token_symbol": "KirkAct",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -25.342163355408392,
+    "max_roi_achieved": 1.1037527593819014,
+    "final_roi": null,
+    "hours_held": 1.4788419061899185,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 228480,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-14T17:51:25.584894",
+    "token_address": "4mNP2SNBFEJkQjeG7k4GX939XDsS4fYXNMAtn2bApump",
+    "token_symbol": "KirkAct",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -25.342163355408392,
+    "max_roi_achieved": 1.1037527593819014,
+    "hours_held": 1.4788424723678164,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 228480,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
