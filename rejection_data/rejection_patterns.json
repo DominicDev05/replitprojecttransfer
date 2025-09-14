@@ -10,21 +10,21 @@
   },
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 100,
-    "avg_market_cap": 103920.79212742214,
-    "avg_liquidity": 1514.3053,
-    "avg_volume_24h": 789507.1736000003,
+    "count": 103,
+    "avg_market_cap": 155121.31274507006,
+    "avg_liquidity": 7260.811456310679,
+    "avg_volume_24h": 952310.0479611653,
     "first_seen": "2025-09-09T18:26:23.547627",
-    "last_seen": "2025-09-14T14:58:44.956375"
+    "last_seen": "2025-09-14T17:47:21.133313"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
-    "count": 572,
-    "avg_market_cap": 51720.45187603735,
-    "avg_liquidity": 24264.200332167853,
-    "avg_volume_24h": 1323765.4465734293,
+    "count": 604,
+    "avg_market_cap": 50012.13498555849,
+    "avg_liquidity": 23863.56167218544,
+    "avg_volume_24h": 1276321.8076821205,
     "first_seen": "2025-09-09T18:26:27.109242",
-    "last_seen": "2025-09-14T16:34:42.797233"
+    "last_seen": "2025-09-14T17:47:24.860925"
   },
   "HARD_FILTER_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "HARD_FILTER_MARKET_CAP_THRESHOLD",
@@ -37,12 +37,12 @@
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 19,
-    "avg_market_cap": 119648.87358854711,
-    "avg_liquidity": 103193.49302153682,
-    "avg_volume_24h": 49347.94157894736,
+    "count": 20,
+    "avg_market_cap": 117634.4431564227,
+    "avg_liquidity": 100539.53620404024,
+    "avg_volume_24h": 46880.54449999999,
     "first_seen": "2025-09-09T18:31:42.510539",
-    "last_seen": "2025-09-14T16:04:33.349409"
+    "last_seen": "2025-09-14T17:22:42.722329"
   },
   "MARKET_VALIDATION_OTHER": {
     "rejection_pattern": "MARKET_VALIDATION_OTHER",
@@ -64,12 +64,12 @@
   },
   "MARKET_VALIDATION_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "MARKET_VALIDATION_MARKET_CAP_THRESHOLD",
-    "count": 38,
-    "avg_market_cap": 9405.473684210527,
-    "avg_liquidity": 12487.40052631579,
-    "avg_volume_24h": 14509.30657894737,
+    "count": 40,
+    "avg_market_cap": 9196.6,
+    "avg_liquidity": 12349.478500000001,
+    "avg_volume_24h": 13954.173250000002,
     "first_seen": "2025-09-13T14:12:18.691407",
-    "last_seen": "2025-09-14T16:17:36.295357"
+    "last_seen": "2025-09-14T17:47:23.458969"
   },
   "ENHANCED_VOLUME_LOW_LIQUIDITY": {
     "rejection_pattern": "ENHANCED_VOLUME_LOW_LIQUIDITY",
@@ -91,12 +91,12 @@
   },
   "RISK_ANALYSIS_LOW_VOLUME": {
     "rejection_pattern": "RISK_ANALYSIS_LOW_VOLUME",
-    "count": 7,
-    "avg_market_cap": 167842.13520175498,
-    "avg_liquidity": 93161.33571428573,
-    "avg_volume_24h": 1839443.3414285716,
+    "count": 12,
+    "avg_market_cap": 185429.9571549678,
+    "avg_liquidity": 159645.57749999998,
+    "avg_volume_24h": 2913055.535833333,
     "first_seen": "2025-09-13T16:33:05.611627",
-    "last_seen": "2025-09-14T15:28:33.016847"
+    "last_seen": "2025-09-14T17:47:15.627014"
   },
   "TELEGRAM_FAILED_OTHER": {
     "rejection_pattern": "TELEGRAM_FAILED_OTHER",
@@ -109,21 +109,21 @@
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",
-    "count": 2,
-    "avg_market_cap": 113838.62819062597,
-    "avg_liquidity": 83550.015,
-    "avg_volume_24h": 699682.015,
+    "count": 4,
+    "avg_market_cap": 138338.93997428764,
+    "avg_liquidity": 108965.31999999999,
+    "avg_volume_24h": 1538740.6275,
     "first_seen": "2025-09-14T13:50:12.180427",
-    "last_seen": "2025-09-14T13:50:15.262380"
+    "last_seen": "2025-09-14T17:47:20.671939"
   },
   "AI_ANALYSIS_OTHER": {
     "rejection_pattern": "AI_ANALYSIS_OTHER",
-    "count": 2,
-    "avg_market_cap": 266177.3982665879,
-    "avg_liquidity": 71178.88,
-    "avg_volume_24h": 1859664.89,
+    "count": 3,
+    "avg_market_cap": 231864.89975019774,
+    "avg_liquidity": 65599.5,
+    "avg_volume_24h": 1495344.9133333333,
     "first_seen": "2025-09-14T14:58:05.545921",
-    "last_seen": "2025-09-14T14:58:12.479744"
+    "last_seen": "2025-09-14T17:47:15.380323"
   },
   "SECURITY_SECURITY_RISK": {
     "rejection_pattern": "SECURITY_SECURITY_RISK",
