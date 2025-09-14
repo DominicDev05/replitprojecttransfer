@@ -1,0 +1,36 @@
+[
+  {
+    "timestamp": 1757862214.4637387,
+    "token_address": "2ai8RGyCG5jSsppWWA8Dg4egYC5jvLMCSrMmtcAupump",
+    "token_symbol": "Donate",
+    "token_name": "Charity Coin",
+    "entry_market_cap": 159184,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -71.072618254497,
+    "max_roi": 0.0,
+    "hours_held": 0.9971646140019099,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true
+  },
+  {
+    "timestamp": 1757862214.4788733,
+    "token_address": "71Pp3DnxEyP3yKfboujLNeiLF8yHUWiaZapsUkkApump",
+    "token_symbol": "KAT",
+    "token_name": "KAT",
+    "entry_market_cap": 100897,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -93.77514792899409,
+    "max_roi": 0.0,
+    "hours_held": 1.1188578783141243,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true
+  }
+]

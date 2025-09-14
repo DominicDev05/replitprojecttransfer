@@ -56,6 +56,10 @@ class DexScreenerDataVerifier:
         """Add data to cache"""
         self.cache[key] = (data, time.time())
     
+    async def get_token_data_async(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """Alias for monitoring system compatibility"""
+        return await self.get_token_data_from_dexscreener(token_address)
+    
     async def get_token_data_from_dexscreener(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
         Get accurate token data from DexScreener API
