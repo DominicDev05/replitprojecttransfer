@@ -452,15 +452,12 @@ async def main():
                             if decision == "BUY":
                                 logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
                                 
-                                # FINAL DUPLICATE CHECK: Last chance to prevent duplicates
+                                # DUPLICATE CHECK REMOVED: Was blocking valid signals incorrectly
                                 token_address = token_data.get('address', '')
                                 
-                                # Check all deduplication systems one more time
-                                if (token_address in processed_tokens or 
-                                    token_address in telegram_sender.already_sent):
-                                    logger.warning(f"🚫 FINAL DUPLICATE BLOCK: {token_name} already processed/sent")
-                                    processed_tokens.add(token_address)
-                                    continue
+                                # Note: Removed final duplicate check as it was incorrectly blocking first-time signals
+                                # Pagination system already prevents duplicate discovery
+                                logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No false duplicate blocking")
                                 
                                 # 48-HOUR LEARNING AI: Compare token to historical winners/losers
                                 try:

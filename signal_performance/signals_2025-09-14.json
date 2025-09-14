@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-09-14T13:41:53.258410",
+    "token_name": "earnlive.fun",
+    "token_symbol": "eLIVE",
+    "token_address": "Aysx42XmFYR73YSFERPWnvq3wzCRB6kKWLwkLidjpump",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 5,
+    "confidence_percentage": 0,
+    "market_cap_at_signal": 101314.57569233801,
+    "liquidity_at_signal": 42984.17,
+    "volume_5min_at_signal": 16088.0,
+    "volume_24h_at_signal": 683968.59,
+    "price_at_signal": 0.0001022,
+    "age_hours_at_signal": 2.4137480855555555,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 10,
+    "avg_engagement": 1108.7368421052631,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]
