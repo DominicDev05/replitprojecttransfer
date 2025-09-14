@@ -238,7 +238,7 @@
     "was_major_loss": false
   },
   {
-    "timestamp": 1757876136.8053753,
+    "timestamp": 1757876166.7678428,
     "token_address": "9uoefitLzTDxpyMrc9J1f3jDNtNegYiDeEG4SMzdtVZJ",
     "token_symbol": "ELIZABETH",
     "token_name": "Just Elizabeth Cat",
@@ -249,7 +249,7 @@
     "conviction_score": 8,
     "final_roi": 24.507296524747996,
     "max_roi": 47.88626448021663,
-    "hours_held": 3.9305522227287293,
+    "hours_held": 3.9388739388518865,
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false

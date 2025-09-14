@@ -13,7 +13,7 @@
   "monitoring_deadline": 1758121186.814476,
   "max_price_seen": 9.83e-05,
   "current_price": 8.276e-05,
-  "last_price_update": 1757876136.798618,
+  "last_price_update": 1757876166.7561395,
   "take_profit_levels": [
     {
       "level": 1,
@@ -47,7 +47,7 @@
     "TRAILING_TP"
   ],
   "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1757876136.806662,
+  "stop_time": 1757876166.769009,
   "final_price": 8.276e-05,
   "final_roi_pct": 24.507296524747996
 }
