@@ -569,7 +569,7 @@ async def main():
                                     logger.warning(f"⚠️ Signal tracking failed for {token_name}")
                                 
                                 # Send Telegram signal (tracking happens regardless of success)
-                                telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score)
+                                telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
                                 
                                 # Mark in persistent deduplicator if Telegram success
                                 if telegram_success:

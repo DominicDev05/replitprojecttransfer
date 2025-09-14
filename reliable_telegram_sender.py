@@ -86,7 +86,7 @@ def send_message(message: str, parse_mode="Markdown") -> bool:
     logger.error("All targets failed, could not send message")
     return False
 
-def send_buy_signal(token_data: Dict[str, Any]) -> bool:
+def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", conviction_score: int = 8, ai_reasoning: str = None) -> bool:
     """
     Send a buy signal to Telegram
     
@@ -268,6 +268,7 @@ def send_buy_signal(token_data: Dict[str, Any]) -> bool:
             f"Max Target —> ${int(max_target_mc//1000)}K ({max_multiplier:.1f}x)\n\n"
             f"🤖 *Signal Analysis:*\n"
             f"{bullish_analysis}\n\n"
+            f"{'🧠 *AI Reasoning:* ' + ai_reasoning + chr(10) + chr(10) if ai_reasoning else ''}"
             f"🎲 *Strategy: {entry_strategy['strategy_type']}*\n"
             f"📊 Position Size: {entry_strategy['position_size']}\n"
             f"⏰ Time Horizon: {entry_strategy['time_horizon']}\n"
