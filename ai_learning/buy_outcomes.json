@@ -100,5 +100,39 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757866839.049095,
+    "token_address": "GytvEbP1qvQfLAS32jKDuVrygKP3fq7hTCYpcD2Tpump",
+    "token_symbol": "OOG",
+    "token_name": "OOGWGAY",
+    "entry_market_cap": 407687,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -28.365611714690598,
+    "max_roi": 0.0,
+    "hours_held": 1.3757478831211727,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
+  },
+  {
+    "timestamp": 1757867056.3089592,
+    "token_address": "9vTtmaqYHNoXDr4rcSMeJdKbqBcZX19rnBnDDUYwD4ho",
+    "token_symbol": "CLIP",
+    "token_name": "CLIP IT",
+    "entry_market_cap": 179899,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 86.05324074074075,
+    "max_roi": 141.37731481481484,
+    "hours_held": 0.22269720594088235,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]

@@ -333,82 +333,185 @@ def get_ai_adjusted_conviction(signal_data: Dict[str, Any], base_conviction: int
 
 def make_ai_final_decision(token_data: Dict[str, Any], conviction_score: int) -> Tuple[bool, str]:
     """
-    AI makes final buy/no-buy decision based on historical patterns.
-    Does NOT change any filter settings - only final yes/no decision.
+    AI makes final buy/no-buy decision like a smart trader.
+    Analyzes chart patterns, understands the story, matches with historical patterns.
     
     Args:
         token_data: Complete token information after all filtering
-        conviction_score: Final conviction score (unchanged by AI)
+        conviction_score: Final conviction score (ignored - AI judges the token itself)
     
     Returns:
         (approved: bool, reasoning: str)
     """
     try:
-        # Get historical performance for this conviction score
-        conviction_key = str(conviction_score)
-        conviction_history = ai_learning.conviction_performance.get(conviction_key, {})
+        token_name = token_data.get('name', 'Unknown')
         
-        # Basic decision logic based on historical performance
-        if len(ai_learning.performance_history) < 3:
-            # Not enough data - approve
-            return True, "Insufficient historical data - approved"
+        # 1. CHART ANALYSIS: Is this showing bullish patterns?
+        chart_analysis = analyze_chart_patterns(token_data)
         
-        # Check conviction score performance
-        if conviction_key in ai_learning.conviction_performance:
-            total_signals = conviction_history.get("total", 0)
-            profitable_signals = conviction_history.get("profitable", 0)
-            
-            if total_signals >= 3:  # Need minimum data for decisions
-                success_rate = profitable_signals / total_signals
-                avg_roi = conviction_history.get("avg_roi", 0)
-                
-                # AI decision logic based on historical performance
-                if success_rate < 0.2:  # Less than 20% success rate
-                    return False, f"Low success rate for conviction {conviction_score}: {success_rate:.1%} ({profitable_signals}/{total_signals})"
-                elif success_rate > 0.6:  # High success rate
-                    return True, f"Strong performance for conviction {conviction_score}: {success_rate:.1%} success rate"
-                elif avg_roi < -30:  # Average losses too high
-                    return False, f"High average losses for conviction {conviction_score}: {avg_roi:.1f}% avg ROI"
-                else:
-                    return True, f"Acceptable performance for conviction {conviction_score}: {success_rate:.1%} success rate"
+        # 2. FUNDAMENTAL ANALYSIS: Why is this token pumping?
+        fundamental_story = analyze_token_story(token_data)
         
-        # Check for similar token patterns
-        market_cap = token_data.get('market_cap', 0)
-        liquidity = token_data.get('liquidity', 0)
-        social_score = token_data.get('social_score', 0)
+        # 3. PATTERN MATCHING: Find similar historical tokens
+        historical_matches = find_similar_historical_patterns(token_data, chart_analysis, fundamental_story)
         
-        # Look for similar patterns in historical data
-        similar_patterns = 0
-        positive_outcomes = 0
+        # 4. INTELLIGENT DECISION: Based on understanding
+        decision, reasoning = make_intelligent_trading_decision(
+            token_name, chart_analysis, fundamental_story, historical_matches
+        )
         
-        for signal in ai_learning.performance_history[-20:]:  # Check last 20 signals
-            signal_mc = signal.get('market_cap', 0)
-            signal_liq = signal.get('liquidity', 0)
-            signal_social = signal.get('social_score', 0)
-            signal_roi = signal.get('max_roi_24h', 0)
-            
-            # Check if similar (within 50% range)
-            if (abs(market_cap - signal_mc) < market_cap * 0.5 and
-                abs(liquidity - signal_liq) < liquidity * 0.5 and
-                abs(social_score - signal_social) < 20):
-                similar_patterns += 1
-                if signal_roi > 30:  # 30%+ gain
-                    positive_outcomes += 1
-        
-        if similar_patterns >= 3:
-            success_rate = positive_outcomes / similar_patterns
-            if success_rate < 0.3:
-                return False, f"Similar patterns underperformed: {positive_outcomes}/{similar_patterns} successful"
-            else:
-                return True, f"Similar patterns performed well: {positive_outcomes}/{similar_patterns} successful"
-        
-        # Default: approve (conservative approach)
-        return True, "No strong historical pattern against - approved"
+        return decision, reasoning
         
     except Exception as e:
-        logger.error(f"AI final decision error: {e}")
-        # Fail-safe: approve on error
-        return True, f"AI decision error - approved by default"
+        logger.error(f"AI trading analysis failed: {e}")
+        return True, "AI analysis failed - approved by default"
+
+
+def analyze_chart_patterns(token_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Analyze chart patterns like a technical analyst"""
+    analysis = {
+        "trend": "unknown",
+        "support_level": None,
+        "resistance_level": None,
+        "momentum": "neutral",
+        "breakout_potential": False,
+        "bullish_signals": [],
+        "bearish_signals": []
+    }
+    
+    try:
+        # Get chart data
+        chart_score = token_data.get('chart_trend_score', 0)
+        trend_direction = token_data.get('trend_direction', 'neutral')
+        volume_5min = token_data.get('volume_5min', 0)
+        volume_24h = token_data.get('volume_24h', 0)
+        price_change_1h = token_data.get('price_change_1h', 0)
+        
+        # Analyze trend
+        if chart_score >= 2:
+            analysis["trend"] = "bullish"
+            analysis["bullish_signals"].append(f"Strong bullish trend (score {chart_score})")
+        elif chart_score <= -2:
+            analysis["trend"] = "bearish" 
+            analysis["bearish_signals"].append(f"Bearish trend (score {chart_score})")
+        
+        # Volume analysis
+        if volume_5min > volume_24h * 0.1:  # 5min volume is >10% of 24h
+            analysis["momentum"] = "strong"
+            analysis["bullish_signals"].append("High momentum - strong 5min volume")
+        
+        # Price action
+        if price_change_1h > 10:
+            analysis["bullish_signals"].append(f"Strong upward momentum (+{price_change_1h:.1f}%)")
+        elif price_change_1h < -10:
+            analysis["bearish_signals"].append(f"Declining momentum ({price_change_1h:.1f}%)")
+        
+        # Breakout detection
+        market_cap = token_data.get('market_cap', 0)
+        if 150000 <= market_cap <= 400000 and analysis["momentum"] == "strong":
+            analysis["breakout_potential"] = True
+            analysis["bullish_signals"].append("In optimal breakout zone with strong momentum")
+            
+    except Exception as e:
+        logger.error(f"Chart analysis error: {e}")
+    
+    return analysis
+
+
+def analyze_token_story(token_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Understand why this token is pumping - the fundamental story"""
+    story = {
+        "narrative_strength": "unknown",
+        "social_activity": "low",
+        "community_engagement": "unknown", 
+        "pump_drivers": [],
+        "story_understanding": ""
+    }
+    
+    try:
+        token_name = token_data.get('name', '').lower()
+        social_score = token_data.get('social_score', 0)
+        volume_24h = token_data.get('volume_24h', 0)
+        age_hours = token_data.get('age_hours', 0)
+        
+        # Social activity analysis
+        if social_score >= 80:
+            story["social_activity"] = "high"
+            story["pump_drivers"].append("High social media engagement")
+        elif social_score >= 60:
+            story["social_activity"] = "moderate"
+            story["pump_drivers"].append("Growing social attention")
+        
+        # Volume vs age analysis
+        if volume_24h > 500000 and age_hours < 6:
+            story["pump_drivers"].append("Explosive early volume - viral potential")
+        elif volume_24h > 1000000:
+            story["pump_drivers"].append("High trading activity - strong interest")
+        
+        # Narrative analysis based on name/theme
+        meme_keywords = ['cat', 'dog', 'pepe', 'meme', 'ape', 'moon', 'rocket', 'elon', 'trump']
+        tech_keywords = ['ai', 'defi', 'nft', 'gaming', 'metaverse', 'web3']
+        
+        if any(keyword in token_name for keyword in meme_keywords):
+            story["narrative_strength"] = "meme_strong"
+            story["story_understanding"] = "Meme token with viral potential"
+        elif any(keyword in token_name for keyword in tech_keywords):
+            story["narrative_strength"] = "tech_trend"
+            story["story_understanding"] = "Tech narrative - following current trends"
+        else:
+            story["story_understanding"] = "Unique narrative - needs deeper analysis"
+        
+    except Exception as e:
+        logger.error(f"Story analysis error: {e}")
+    
+    return story
+
+
+def find_similar_historical_patterns(token_data: Dict[str, Any], chart_analysis: Dict, story: Dict) -> List[Dict]:
+    """Find historically similar tokens with similar patterns"""
+    matches = []
+    
+    try:
+        # This would match against historical data
+        # For now, return empty list - can be enhanced with actual historical matching
+        logger.info(f"🔍 Searching for similar patterns to {token_data.get('name', 'Unknown')}")
+        
+    except Exception as e:
+        logger.error(f"Historical matching error: {e}")
+    
+    return matches
+
+
+def make_intelligent_trading_decision(token_name: str, chart_analysis: Dict, story: Dict, historical_matches: List) -> Tuple[bool, str]:
+    """Make the final trading decision based on complete understanding"""
+    
+    # Count bullish vs bearish signals
+    bullish_signals = len(chart_analysis.get("bullish_signals", []))
+    bearish_signals = len(chart_analysis.get("bearish_signals", []))
+    pump_drivers = len(story.get("pump_drivers", []))
+    
+    # Decision logic based on understanding
+    if bearish_signals > bullish_signals + 1:
+        return False, f"❌ BEARISH: Chart shows {bearish_signals} bearish vs {bullish_signals} bullish signals"
+    
+    if chart_analysis.get("trend") == "bearish":
+        return False, f"❌ BEARISH TREND: Technical analysis shows bearish pattern"
+    
+    if bullish_signals >= 2 and pump_drivers >= 1:
+        return True, f"✅ BULLISH: {bullish_signals} bullish signals + {pump_drivers} pump drivers. {story.get('story_understanding', 'Strong fundamentals')}"
+    
+    if chart_analysis.get("breakout_potential") and story.get("social_activity") in ["moderate", "high"]:
+        return True, f"✅ BREAKOUT: Technical breakout potential with {story.get('social_activity')} social activity"
+    
+    if story.get("narrative_strength") == "meme_strong" and chart_analysis.get("momentum") == "strong":
+        return True, f"✅ VIRAL MEME: Strong narrative with momentum - {story.get('story_understanding')}"
+    
+    # If no clear bearish signals but has some bullish elements
+    if bearish_signals == 0 and (bullish_signals > 0 or pump_drivers > 0):
+        return True, f"✅ CAUTIOUS BUY: No bearish signals, {bullish_signals} bullish signals, {pump_drivers} drivers"
+    
+    # Default: if AI can't understand the token clearly
+    return False, f"❌ UNCLEAR: Insufficient bullish signals or story understanding for {token_name}"
 
 def get_learning_summary() -> Dict[str, Any]:
     """Get AI learning summary"""
