@@ -8,5 +8,15 @@
     "avg_roi": -43.028544281633074,
     "success_rate": 0.25,
     "adjustment_factor": 0.7
+  },
+  "8": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -50.8939292861908,
+    "max_roi_seen": 1.0006671114075931,
+    "ten_x_count": 0,
+    "avg_roi": -50.8939292861908,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
   }
 }

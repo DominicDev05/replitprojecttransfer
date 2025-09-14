@@ -1426,5 +1426,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "916q3obEPhCFf2hHV2LsoMJ2xNMnAGbbgVyDDv1r2emn": {
+    "token_address": "916q3obEPhCFf2hHV2LsoMJ2xNMnAGbbgVyDDv1r2emn",
+    "token_name": "GamerCoin",
+    "token_symbol": "GAMER",
+    "signal_timestamp": "2025-09-14T15:37:51.894751",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "entry_price": 1.036e-05,
+    "entry_market_cap": 104741.77147835412,
+    "entry_liquidity": 164340.49,
+    "entry_volume_24h": 1004469.62,
+    "age_hours_at_signal": 0.7538386075,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 1.036e-05,
+    "worst_price": 1.036e-05,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
