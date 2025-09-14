@@ -91,12 +91,12 @@
   },
   "RISK_ANALYSIS_LOW_VOLUME": {
     "rejection_pattern": "RISK_ANALYSIS_LOW_VOLUME",
-    "count": 2,
-    "avg_market_cap": 164128.2020823937,
-    "avg_liquidity": 54759.94,
-    "avg_volume_24h": 1246415.29,
+    "count": 3,
+    "avg_market_cap": 150696.61537275746,
+    "avg_liquidity": 95916.77,
+    "avg_volume_24h": 1605024.4400000002,
     "first_seen": "2025-09-13T16:33:05.611627",
-    "last_seen": "2025-09-14T13:26:26.522708"
+    "last_seen": "2025-09-14T13:43:00.861740"
   },
   "TELEGRAM_FAILED_OTHER": {
     "rejection_pattern": "TELEGRAM_FAILED_OTHER",
