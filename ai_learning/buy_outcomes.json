@@ -83,5 +83,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": true
+  },
+  {
+    "timestamp": 1757866062.793232,
+    "token_address": "HR7nZVNXWuMrNydutaXL9yEFCg6DH8PyGcSX59vgpump",
+    "token_symbol": "CLIP",
+    "token_name": "Clip Cash",
+    "entry_market_cap": 269980,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 96.87387711103128,
+    "max_roi": 140.6395975565936,
+    "hours_held": 1.0623275473382738,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]
