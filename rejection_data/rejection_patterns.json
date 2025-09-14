@@ -37,12 +37,12 @@
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 20,
-    "avg_market_cap": 117634.4431564227,
-    "avg_liquidity": 100539.53620404024,
-    "avg_volume_24h": 46880.54449999999,
+    "count": 22,
+    "avg_market_cap": 115529.65553636191,
+    "avg_liquidity": 96394.13315566015,
+    "avg_volume_24h": 42618.67681818181,
     "first_seen": "2025-09-09T18:31:42.510539",
-    "last_seen": "2025-09-14T17:22:42.722329"
+    "last_seen": "2025-09-14T17:49:48.756260"
   },
   "MARKET_VALIDATION_OTHER": {
     "rejection_pattern": "MARKET_VALIDATION_OTHER",
@@ -91,12 +91,12 @@
   },
   "RISK_ANALYSIS_LOW_VOLUME": {
     "rejection_pattern": "RISK_ANALYSIS_LOW_VOLUME",
-    "count": 12,
-    "avg_market_cap": 185429.9571549678,
-    "avg_liquidity": 159645.57749999998,
-    "avg_volume_24h": 2913055.535833333,
+    "count": 14,
+    "avg_market_cap": 176035.78172114576,
+    "avg_liquidity": 163043.69785714283,
+    "avg_volume_24h": 2678958.099285714,
     "first_seen": "2025-09-13T16:33:05.611627",
-    "last_seen": "2025-09-14T17:47:15.627014"
+    "last_seen": "2025-09-14T17:49:48.218213"
   },
   "TELEGRAM_FAILED_OTHER": {
     "rejection_pattern": "TELEGRAM_FAILED_OTHER",
