@@ -236,5 +236,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757876136.8053753,
+    "token_address": "9uoefitLzTDxpyMrc9J1f3jDNtNegYiDeEG4SMzdtVZJ",
+    "token_symbol": "ELIZABETH",
+    "token_name": "Just Elizabeth Cat",
+    "entry_market_cap": 67104,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 24.507296524747996,
+    "max_roi": 47.88626448021663,
+    "hours_held": 3.9305522227287293,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]
