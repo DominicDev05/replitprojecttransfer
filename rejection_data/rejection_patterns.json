@@ -118,12 +118,12 @@
   },
   "AI_ANALYSIS_OTHER": {
     "rejection_pattern": "AI_ANALYSIS_OTHER",
-    "count": 3,
-    "avg_market_cap": 231864.89975019774,
-    "avg_liquidity": 65599.5,
-    "avg_volume_24h": 1495344.9133333333,
+    "count": 4,
+    "avg_market_cap": 215560.85787853325,
+    "avg_liquidity": 62657.292499999996,
+    "avg_volume_24h": 1205935.115,
     "first_seen": "2025-09-14T14:58:05.545921",
-    "last_seen": "2025-09-14T17:47:15.380323"
+    "last_seen": "2025-09-14T18:59:57.488372"
   },
   "SECURITY_SECURITY_RISK": {
     "rejection_pattern": "SECURITY_SECURITY_RISK",
