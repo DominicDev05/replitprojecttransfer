@@ -130,11 +130,14 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     # NEW: Red Flag Penalty System (can reduce score below 0)
     penalties = 0
     
-    # Liquidity penalty - low liquidity is a major red flag
+    # Liquidity penalty - low liquidity is a red flag (REDUCED PENALTY)
     liquidity = token_data.get("liquidity", 0)
-    if liquidity < 50000:
-        penalties += 3
-        logger.info(f"❌ -3: Low liquidity under $50K (${liquidity:,.0f})")
+    if liquidity < 30000:
+        penalties += 2  # Reduced from 3
+        logger.info(f"❌ -2: Low liquidity under $30K (${liquidity:,.0f})")
+    elif liquidity < 50000:
+        penalties += 1  # New tier
+        logger.info(f"❌ -1: Moderate liquidity under $50K (${liquidity:,.0f})")
     
     # Fake spike penalty - detect artificial volume pumps
     volume_5min = token_data.get("volume_5min", 0)
@@ -156,11 +159,14 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         penalties += 1
         logger.info(f"❌ -1: Market cap too high, likely late entry (${market_cap:,.0f})")
     
-    # Age penalty - too new tokens are often traps
+    # Age penalty - too new tokens are often traps (RELAXED)
     project_age_hours = token_data.get("project_age_hours", 0)
-    if project_age_hours < 2:
+    if project_age_hours < 1:
         penalties += 2
-        logger.info(f"❌ -2: Token too new, likely trap ({project_age_hours:.1f}h old)")
+        logger.info(f"❌ -2: Token extremely new, likely trap ({project_age_hours:.1f}h old)")
+    elif project_age_hours < 2:
+        penalties += 1  # Reduced penalty for 1-2 hour old tokens
+        logger.info(f"❌ -1: Token very new ({project_age_hours:.1f}h old)")
     
     # Apply penalties (can now go negative for bearish trends)
     final_score = score - penalties

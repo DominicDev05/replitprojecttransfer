@@ -220,14 +220,25 @@ class AdaptiveConvictionSystem:
             enhanced_conviction = max(0, min(15, enhanced_conviction))  # Clamp to 0-15
             
             # Enhanced analysis
-            enhanced_analysis = analysis.copy()
-            enhanced_analysis.update({
-                'ml_prediction': ml_prediction,
-                'ml_adjustment': ml_adjustment,
-                'adaptive_weights': self.adaptation_weights,
-                'base_conviction': base_conviction,
-                'enhanced_conviction': enhanced_conviction
-            })
+            if isinstance(analysis, dict):
+                enhanced_analysis = analysis.copy()
+                enhanced_analysis.update({
+                    'ml_prediction': ml_prediction,
+                    'ml_adjustment': ml_adjustment,
+                    'adaptive_weights': self.adaptation_weights,
+                    'base_conviction': base_conviction,
+                    'enhanced_conviction': enhanced_conviction
+                })
+            else:
+                # Handle case where analysis is a string
+                enhanced_analysis = {
+                    'original_analysis': str(analysis),
+                    'ml_prediction': ml_prediction,
+                    'ml_adjustment': ml_adjustment,
+                    'adaptive_weights': self.adaptation_weights,
+                    'base_conviction': base_conviction,
+                    'enhanced_conviction': enhanced_conviction
+                }
             
             logger.info(f"Enhanced conviction: {base_conviction} → {enhanced_conviction} "
                        f"(ML adjustment: {ml_adjustment:+d})")
