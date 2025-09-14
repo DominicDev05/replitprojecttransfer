@@ -1,1 +1,12 @@
-{}
+{
+  "early_entry": {
+    "current": 7,
+    "samples": 0,
+    "avg_roi": 0
+  },
+  "sniper_mode": {
+    "current": 10,
+    "samples": 0,
+    "avg_roi": 0
+  }
+}

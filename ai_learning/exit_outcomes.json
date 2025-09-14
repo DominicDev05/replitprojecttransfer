@@ -74,5 +74,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-14T15:05:47.881748",
+    "token_address": "Cu6d4LQqUy1r1BpU79JyCwwiy4yqrAZBZBDPNgjPtime",
+    "token_symbol": "metablck",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -27.64227642276423,
+    "max_roi_achieved": 0.0,
+    "final_roi": null,
+    "hours_held": 0.009242434634102716,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 268767,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-14T15:05:47.883096",
+    "token_address": "Cu6d4LQqUy1r1BpU79JyCwwiy4yqrAZBZBDPNgjPtime",
+    "token_symbol": "metablck",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -27.64227642276423,
+    "max_roi_achieved": 0.0,
+    "hours_held": 0.009242808487680223,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 268767,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]

@@ -4926,5 +4926,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 196,
+    "token_name": "metablck",
+    "token_symbol": "metablck",
+    "token_address": "Cu6d4LQqUy1r1BpU79JyCwwiy4yqrAZBZBDPNgjPtime",
+    "signal_timestamp": "2025-09-14T15:05:13.931569",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 8,
+    "confidence_percentage": 66.64,
+    "market_cap_at_signal": 268767.9948336312,
+    "volume_5min_at_signal": 6692.0,
+    "liquidity_at_signal": 90954.28,
+    "price_at_signal": 3.69,
+    "tweet_count": 19,
+    "unique_users": 16,
+    "avg_engagement": 79.84210526315789,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

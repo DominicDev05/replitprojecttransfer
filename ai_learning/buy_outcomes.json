@@ -32,5 +32,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": true
+  },
+  {
+    "timestamp": 1757862347.8902657,
+    "token_address": "Cu6d4LQqUy1r1BpU79JyCwwiy4yqrAZBZBDPNgjPtime",
+    "token_symbol": "metablck",
+    "token_name": "metablck",
+    "entry_market_cap": 268767,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -27.64227642276423,
+    "max_roi": 0.0,
+    "hours_held": 0.009242808487680223,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]
