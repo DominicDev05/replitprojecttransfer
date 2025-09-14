@@ -1426,5 +1426,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "HdY5ffXGBNXnWbUL5Vz2deNHCwHoqmnH5jkAgTC4pump": {
+    "token_address": "HdY5ffXGBNXnWbUL5Vz2deNHCwHoqmnH5jkAgTC4pump",
+    "token_name": "BURGER COIN ",
+    "token_symbol": "BURGER",
+    "signal_timestamp": "2025-09-14T15:09:38.957354",
+    "signal_type": "SNIPER",
+    "conviction_score": 11,
+    "entry_price": 0.0001499,
+    "entry_market_cap": 144789.3446912477,
+    "entry_liquidity": 52730.78,
+    "entry_volume_24h": 119880.18,
+    "age_hours_at_signal": 46.86816630305556,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001499,
+    "worst_price": 0.0001499,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

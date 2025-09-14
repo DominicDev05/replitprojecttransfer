@@ -4954,5 +4954,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 197,
+    "token_name": "BURGER COIN ",
+    "token_symbol": "BURGER",
+    "token_address": "HdY5ffXGBNXnWbUL5Vz2deNHCwHoqmnH5jkAgTC4pump",
+    "signal_timestamp": "2025-09-14T15:09:38.962765",
+    "signal_type": "SNIPER",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 144789.3446912477,
+    "volume_5min_at_signal": 6061.0,
+    "liquidity_at_signal": 52730.78,
+    "price_at_signal": 0.0001499,
+    "tweet_count": 19,
+    "unique_users": 11,
+    "avg_engagement": 17860.57894736842,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

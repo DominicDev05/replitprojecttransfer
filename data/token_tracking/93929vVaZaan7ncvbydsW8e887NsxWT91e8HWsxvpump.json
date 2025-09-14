@@ -12,8 +12,8 @@
   "status": "ACTIVE",
   "monitoring_deadline": 1758118011.9188035,
   "max_price_seen": 0.0002902,
-  "current_price": 0.0002587,
-  "last_price_update": 1757862515.8469918,
+  "current_price": 0.0002434,
+  "last_price_update": 1757862606.1417565,
   "take_profit_levels": [
     {
       "level": 1,
@@ -37,11 +37,14 @@
       "hit_time": null
     }
   ],
-  "take_profits_hit": 0,
+  "take_profits_hit": 2,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [],
+  "signals_sent": [
+    "TRAILING_TP",
+    "TRAILING_TP"
+  ],
   "stop_reason": null,
   "stop_time": null,
   "final_price": null,
