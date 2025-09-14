@@ -5066,5 +5066,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 201,
+    "token_name": "BelievePoggers",
+    "token_symbol": "Ppoggerst",
+    "token_address": "Cd3RBMPhyuz9czdu8jQHEDuChPFqxANKAzi5wFFTcTqP",
+    "signal_timestamp": "2025-09-14T19:08:26.481207",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "confidence_percentage": 83.3,
+    "market_cap_at_signal": 86255.891949234,
+    "volume_5min_at_signal": 53280.0,
+    "liquidity_at_signal": 147858.19,
+    "price_at_signal": 8.458e-05,
+    "tweet_count": 19,
+    "unique_users": 12,
+    "avg_engagement": 10.842105263157896,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

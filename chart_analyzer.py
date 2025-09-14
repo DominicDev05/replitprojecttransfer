@@ -225,36 +225,36 @@ class ChartAnalyzer:
         change_h4 = indicators.get('change_h4', 0)
         change_h24 = indicators.get('change_h24', 0)
         
-        # Death spiral detection (highest priority)
+        # Death spiral detection (highest priority) - CALIBRATED FOR MEMECOIN VOLATILITY
         death_signals = 0
-        if peak_distance > 70:  # >70% down from peak
+        if peak_distance > 85:  # >85% down from peak (was 70%)
             death_signals += 2
-        if change_h1 < -30:  # >30% drop in 1 hour
+        if change_h1 < -50:  # >50% drop in 1 hour (was 30%)
             death_signals += 2
-        if change_h4 < -50:  # >50% drop in 4 hours
+        if change_h4 < -70:  # >70% drop in 4 hours (was 50%)
             death_signals += 2
         if price_slope < 0 and short_momentum < 0:  # Consistent downtrend
             death_signals += 1
         
-        if death_signals >= 3:
+        if death_signals >= 4:  # Require 4+ signals (was 3+)
             logger.warning(f"🚨 DEATH SPIRAL detected: peak_distance={peak_distance:.1f}%, "
                           f"h1_change={change_h1:.1f}%, death_signals={death_signals}")
             return 'death_spiral'
         
-        # Bearish pattern detection
+        # Bearish pattern detection - LESS AGGRESSIVE FOR MEMECOIN DISCOVERY
         bearish_signals = 0
-        if peak_distance > 50:  # >50% down from peak
+        if peak_distance > 75:  # >75% down from peak (was 50%)
             bearish_signals += 1
-        if change_h1 < -15:  # >15% drop in 1 hour
+        if change_h1 < -35:  # >35% drop in 1 hour (was 15%)
             bearish_signals += 1
-        if change_h4 < -25:  # >25% drop in 4 hours
+        if change_h4 < -50:  # >50% drop in 4 hours (was 25%)
             bearish_signals += 1
         if price_slope < 0:  # Negative trend
             bearish_signals += 1
         if short_momentum < 0:  # Recent downward momentum
             bearish_signals += 1
         
-        if bearish_signals >= 3:
+        if bearish_signals >= 4:  # Require 4+ signals (was 3+)
             logger.info(f"📉 Bearish trend detected: bearish_signals={bearish_signals}")
             return 'bearish'
         

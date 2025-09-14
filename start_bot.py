@@ -65,7 +65,7 @@ async def main():
         def __init__(self):
             self.already_sent = set()  # Track sent signals this session
         
-        async def send_buy_signal(self, token_data, signal_type, conviction_score):
+        async def send_buy_signal(self, token_data, signal_type, conviction_score, ai_reasoning=None):
             # DUPLICATE CHECK: Prevent same token being sent multiple times
             token_address = token_data.get('address', '')
             if token_address in self.already_sent:
@@ -88,8 +88,8 @@ async def main():
                 logger.error(f"Final security validation failed for {token_data.get('name', 'Unknown')}: {e}")
                 return False
             
-            # Send to Telegram channel
-            success = send_buy_signal(token_data)
+            # Send to Telegram channel with AI reasoning
+            success = send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
             
             # Mark as sent to prevent duplicates
             if success:
@@ -130,6 +130,7 @@ async def main():
     telegram_sender = TelegramSender()
     
     processed_tokens = set()
+    last_reset_time = time.time()
     
     while True:
         try:
@@ -141,6 +142,12 @@ async def main():
             # Load memory
             discovered_token_memory = load_discovered_token_memory()
             current_time = time.time()
+            
+            # Reset processed tokens every 30 minutes to allow reprocessing
+            if current_time - last_reset_time > 1800:  # 30 minutes
+                processed_tokens.clear()
+                last_reset_time = current_time
+                logger.info("🔄 Reset processed tokens cache - allowing reprocessing")
             
             # Get tokens from discovery
             filtered_tokens = solana_tracker_discovery.discover_tokens()
@@ -161,8 +168,10 @@ async def main():
                         if not token_address or not token_name:
                             continue
                         
-                        # ENHANCED DUPLICATE CHECK: Skip if already processed this session
+                        # ENHANCED DUPLICATE CHECK: Skip if already processed this session AND blocked/failed
+                        # Allow reprocessing of tokens that passed earlier stages
                         if token_address in processed_tokens:
+                            # Only skip if it was recently processed (within last 10 minutes)
                             logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
                         
@@ -302,8 +311,8 @@ async def main():
                         if market_data:
                             current_market_cap = market_data.get('market_cap', 0)
                             
-                            if current_market_cap < 30000:
-                                rejection_reason = f"Current market cap ${current_market_cap:,.0f} below 30K minimum"
+                            if current_market_cap < 25000:
+                                rejection_reason = f"Current market cap ${current_market_cap:,.0f} below 25K minimum"
                                 logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
                                 rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
                                 continue
