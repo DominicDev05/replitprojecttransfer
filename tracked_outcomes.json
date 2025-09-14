@@ -1874,5 +1874,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "4HoaDiJLBHQ6vnutgfW3isNhR7a4LoVHX3dLe5wNpump": {
+    "token_address": "4HoaDiJLBHQ6vnutgfW3isNhR7a4LoVHX3dLe5wNpump",
+    "token_name": "DOCTOR COIN",
+    "token_symbol": "DOC",
+    "signal_timestamp": "2025-09-14T19:00:40.212078",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "entry_price": 0.0002215,
+    "entry_market_cap": 218204.4890809292,
+    "entry_liquidity": 61975.49,
+    "entry_volume_24h": 207817.74,
+    "age_hours_at_signal": 11.781390728333333,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002215,
+    "worst_price": 0.0002215,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

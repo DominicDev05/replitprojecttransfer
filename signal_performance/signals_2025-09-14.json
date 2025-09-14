@@ -2370,5 +2370,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-09-14T19:00:40.216025",
+    "token_name": "DOCTOR COIN",
+    "token_symbol": "DOC",
+    "token_address": "4HoaDiJLBHQ6vnutgfW3isNhR7a4LoVHX3dLe5wNpump",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 0,
+    "market_cap_at_signal": 218204.4890809292,
+    "liquidity_at_signal": 61975.49,
+    "volume_5min_at_signal": 5542.0,
+    "volume_24h_at_signal": 207817.74,
+    "price_at_signal": 0.0002215,
+    "age_hours_at_signal": 11.781390728333333,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 12,
+    "avg_engagement": 23.842105263157894,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
