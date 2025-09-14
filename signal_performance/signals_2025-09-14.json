@@ -2170,5 +2170,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-09-14T17:48:26.790545",
+    "token_name": "THE LONGEST PUMPFUN STREAM",
+    "token_symbol": "PUMPATHON",
+    "token_address": "FVx6ZWGQFz7kyxhxYRQtEimBhKYHBfQbZSkrENzCbkR6",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "confidence_percentage": 0,
+    "market_cap_at_signal": 112681.07890210889,
+    "liquidity_at_signal": 181396.44,
+    "volume_5min_at_signal": 31548.0,
+    "volume_24h_at_signal": 1421129.74,
+    "price_at_signal": 1.12e-05,
+    "age_hours_at_signal": 0.7739869094444445,
+    "social_score": 70,
+    "tweet_count": 20,
+    "unique_users": 19,
+    "avg_engagement": 102.95,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
