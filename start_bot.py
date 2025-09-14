@@ -444,15 +444,9 @@ async def main():
                                         decision = "PASS"
                                         signal_type = "NONE"
                                 
-                                # AI LEARNING INTEGRATION: Adjust conviction based on historical performance
-                                ai_adjusted_conviction = get_ai_adjusted_conviction(token_data, enhanced_conviction)
-                                
-                                conviction_score = ai_adjusted_conviction
+                                # KEEP ORIGINAL CONVICTION - AI doesn't change filter settings
+                                conviction_score = enhanced_conviction
                                 detailed_analysis = enhanced_analysis
-                                
-                                # Log AI adjustment if it occurred
-                                if ai_adjusted_conviction != enhanced_conviction:
-                                    logger.info(f"🤖 AI LEARNING: Conviction adjusted {enhanced_conviction} → {ai_adjusted_conviction} for {token_name}")
                                 
                                 logger.info(f"✅ RISK ANALYSIS APPROVED: {token_name} - {signal_type} signal (conviction: {conviction_score})")
                                 
@@ -472,6 +466,25 @@ async def main():
                                 # Note: Removed final duplicate check as it was incorrectly blocking first-time signals
                                 # Pagination system already prevents duplicate discovery
                                 logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No false duplicate blocking")
+                                
+                                # AI FINAL DECISION: Only makes buy/no-buy decision (doesn't change filters)
+                                ai_decision_approved = True  # Default to approved
+                                try:
+                                    from ai_learning_system import make_ai_final_decision
+                                    ai_decision_approved, ai_reasoning = make_ai_final_decision(token_data, conviction_score)
+                                    
+                                    if ai_decision_approved:
+                                        logger.info(f"🤖 AI APPROVED: {token_name} - {ai_reasoning}")
+                                    else:
+                                        logger.warning(f"🤖 AI REJECTED: {token_name} - {ai_reasoning}")
+                                        rejection_tracker.log_rejection(token_data, "AI_FINAL_DECISION", ai_reasoning)
+                                except Exception as e:
+                                    logger.warning(f"AI final decision failed for {token_name}, proceeding: {e}")
+                                    ai_decision_approved = True  # Fail-safe: approve if AI fails
+                                
+                                # Only proceed if AI approved the final decision
+                                if not ai_decision_approved:
+                                    continue
                                 
                                 # 48-HOUR LEARNING AI: Compare token to historical winners/losers
                                 try:

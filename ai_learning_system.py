@@ -331,6 +331,85 @@ def get_ai_adjusted_conviction(signal_data: Dict[str, Any], base_conviction: int
     
     return final_conviction
 
+def make_ai_final_decision(token_data: Dict[str, Any], conviction_score: int) -> Tuple[bool, str]:
+    """
+    AI makes final buy/no-buy decision based on historical patterns.
+    Does NOT change any filter settings - only final yes/no decision.
+    
+    Args:
+        token_data: Complete token information after all filtering
+        conviction_score: Final conviction score (unchanged by AI)
+    
+    Returns:
+        (approved: bool, reasoning: str)
+    """
+    try:
+        # Get historical performance for this conviction score
+        conviction_key = str(conviction_score)
+        conviction_history = ai_learning.conviction_performance.get(conviction_key, {})
+        
+        # Basic decision logic based on historical performance
+        if len(ai_learning.performance_history) < 3:
+            # Not enough data - approve
+            return True, "Insufficient historical data - approved"
+        
+        # Check conviction score performance
+        if conviction_key in ai_learning.conviction_performance:
+            total_signals = conviction_history.get("total", 0)
+            profitable_signals = conviction_history.get("profitable", 0)
+            
+            if total_signals >= 3:  # Need minimum data for decisions
+                success_rate = profitable_signals / total_signals
+                avg_roi = conviction_history.get("avg_roi", 0)
+                
+                # AI decision logic based on historical performance
+                if success_rate < 0.2:  # Less than 20% success rate
+                    return False, f"Low success rate for conviction {conviction_score}: {success_rate:.1%} ({profitable_signals}/{total_signals})"
+                elif success_rate > 0.6:  # High success rate
+                    return True, f"Strong performance for conviction {conviction_score}: {success_rate:.1%} success rate"
+                elif avg_roi < -30:  # Average losses too high
+                    return False, f"High average losses for conviction {conviction_score}: {avg_roi:.1f}% avg ROI"
+                else:
+                    return True, f"Acceptable performance for conviction {conviction_score}: {success_rate:.1%} success rate"
+        
+        # Check for similar token patterns
+        market_cap = token_data.get('market_cap', 0)
+        liquidity = token_data.get('liquidity', 0)
+        social_score = token_data.get('social_score', 0)
+        
+        # Look for similar patterns in historical data
+        similar_patterns = 0
+        positive_outcomes = 0
+        
+        for signal in ai_learning.performance_history[-20:]:  # Check last 20 signals
+            signal_mc = signal.get('market_cap', 0)
+            signal_liq = signal.get('liquidity', 0)
+            signal_social = signal.get('social_score', 0)
+            signal_roi = signal.get('max_roi_24h', 0)
+            
+            # Check if similar (within 50% range)
+            if (abs(market_cap - signal_mc) < market_cap * 0.5 and
+                abs(liquidity - signal_liq) < liquidity * 0.5 and
+                abs(social_score - signal_social) < 20):
+                similar_patterns += 1
+                if signal_roi > 30:  # 30%+ gain
+                    positive_outcomes += 1
+        
+        if similar_patterns >= 3:
+            success_rate = positive_outcomes / similar_patterns
+            if success_rate < 0.3:
+                return False, f"Similar patterns underperformed: {positive_outcomes}/{similar_patterns} successful"
+            else:
+                return True, f"Similar patterns performed well: {positive_outcomes}/{similar_patterns} successful"
+        
+        # Default: approve (conservative approach)
+        return True, "No strong historical pattern against - approved"
+        
+    except Exception as e:
+        logger.error(f"AI final decision error: {e}")
+        # Fail-safe: approve on error
+        return True, f"AI decision error - approved by default"
+
 def get_learning_summary() -> Dict[str, Any]:
     """Get AI learning summary"""
     return ai_learning.generate_learning_summary()
