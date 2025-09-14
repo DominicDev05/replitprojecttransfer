@@ -4982,5 +4982,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 198,
+    "token_name": "HOOD",
+    "token_symbol": "HOOD",
+    "token_address": "3EZKbpU2JDQi1XUcNujqgKPG3u4yJ9CvJcaKNRbab85P",
+    "signal_timestamp": "2025-09-14T15:11:56.567786",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 279645.57190764317,
+    "volume_5min_at_signal": 5951.0,
+    "liquidity_at_signal": 87029.94,
+    "price_at_signal": 0.00031,
+    "tweet_count": 17,
+    "unique_users": 6,
+    "avg_engagement": 29627.470588235294,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

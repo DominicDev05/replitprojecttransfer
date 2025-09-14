@@ -148,5 +148,41 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-14T15:10:36.296747",
+    "token_address": "93929vVaZaan7ncvbydsW8e887NsxWT91e8HWsxvpump",
+    "token_symbol": "BoB",
+    "exit_type": "take_profit",
+    "take_profit_level": 999,
+    "roi_at_exit": 20.375865479723046,
+    "max_roi_achieved": 43.52126607319485,
+    "hours_held": 1.062327204744021,
+    "opportunity_missed": 23.145400593471805,
+    "was_premature": true,
+    "entry_market_cap": 232919,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-14T15:10:36.299368",
+    "token_address": "93929vVaZaan7ncvbydsW8e887NsxWT91e8HWsxvpump",
+    "token_symbol": "BoB",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 20.375865479723046,
+    "max_roi_achieved": 43.52126607319485,
+    "hours_held": 1.0623279323842791,
+    "opportunity_size": "minimal",
+    "outcome_category": "break_even",
+    "entry_market_cap": 232919,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]

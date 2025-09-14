@@ -1,12 +1,12 @@
 {
   "8": {
-    "total_signals": 3,
-    "profitable_signals": 0,
-    "total_roi": -192.49004260625534,
-    "max_roi_seen": 0,
+    "total_signals": 4,
+    "profitable_signals": 1,
+    "total_roi": -172.1141771265323,
+    "max_roi_seen": 43.52126607319485,
     "ten_x_count": 0,
-    "avg_roi": -64.16334753541845,
-    "success_rate": 0.0,
+    "avg_roi": -43.028544281633074,
+    "success_rate": 0.25,
     "adjustment_factor": 0.7
   }
 }

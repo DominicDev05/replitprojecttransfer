@@ -49,5 +49,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757862636.3195758,
+    "token_address": "93929vVaZaan7ncvbydsW8e887NsxWT91e8HWsxvpump",
+    "token_symbol": "BoB",
+    "token_name": "Bailing Out Bhaddies",
+    "entry_market_cap": 232919,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 20.375865479723046,
+    "max_roi": 43.52126607319485,
+    "hours_held": 1.0623279323842791,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]
