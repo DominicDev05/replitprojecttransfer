@@ -1510,5 +1510,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "733Xr5c3PThmBce5uLSnTzKT4LrAWoGy8tvQvcu8pump": {
+    "token_address": "733Xr5c3PThmBce5uLSnTzKT4LrAWoGy8tvQvcu8pump",
+    "token_name": "CameoCoin",
+    "token_symbol": "CAMEO",
+    "signal_timestamp": "2025-09-14T15:14:21.229228",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 10,
+    "entry_price": 0.0004958,
+    "entry_market_cap": 479968.83088513836,
+    "entry_liquidity": 101438.12,
+    "entry_volume_24h": 4616484.77,
+    "age_hours_at_signal": 15.780326245833335,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004958,
+    "worst_price": 0.0004958,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

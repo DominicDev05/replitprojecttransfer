@@ -5010,5 +5010,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 199,
+    "token_name": "CameoCoin",
+    "token_symbol": "CAMEO",
+    "token_address": "733Xr5c3PThmBce5uLSnTzKT4LrAWoGy8tvQvcu8pump",
+    "signal_timestamp": "2025-09-14T15:14:21.236049",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 479968.83088513836,
+    "volume_5min_at_signal": 10138.0,
+    "liquidity_at_signal": 101438.12,
+    "price_at_signal": 0.0004958,
+    "tweet_count": 19,
+    "unique_users": 11,
+    "avg_engagement": 683.1052631578947,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
