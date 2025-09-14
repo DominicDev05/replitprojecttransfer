@@ -4954,5 +4954,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 197,
+    "token_name": "CLIP IT",
+    "token_symbol": "CLIP",
+    "token_address": "9vTtmaqYHNoXDr4rcSMeJdKbqBcZX19rnBnDDUYwD4ho",
+    "signal_timestamp": "2025-09-14T16:10:53.761404",
+    "signal_type": "SNIPER",
+    "conviction_score": 11,
+    "confidence_percentage": 91.63,
+    "market_cap_at_signal": 179899.4370406547,
+    "volume_5min_at_signal": 25722.0,
+    "liquidity_at_signal": 54898.25,
+    "price_at_signal": 0.0001728,
+    "tweet_count": 19,
+    "unique_users": 14,
+    "avg_engagement": 5198.421052631579,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

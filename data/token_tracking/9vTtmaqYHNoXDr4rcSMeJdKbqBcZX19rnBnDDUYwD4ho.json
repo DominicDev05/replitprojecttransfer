@@ -1,0 +1,49 @@
+{
+  "address": "9vTtmaqYHNoXDr4rcSMeJdKbqBcZX19rnBnDDUYwD4ho",
+  "symbol": "CLIP",
+  "name": "CLIP IT",
+  "entry_time": 1757866254.514483,
+  "entry_price": 0.0001728,
+  "entry_market_cap": 179899,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758125454.514483,
+  "max_price_seen": 0.0001728,
+  "current_price": 0.0001728,
+  "last_price_update": 1757866254.5636098,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005184,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000864,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013824,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}
