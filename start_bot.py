@@ -315,24 +315,38 @@ async def main():
                             
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
                         
-                        # Simplified security check - only block obvious red flags
-                        logger.info(f"🔒 Basic security check for {token_name}")
-                        is_safe = True
+                        # PROPER SECURITY VERIFICATION - Using AlphaSecurityIntegration
+                        logger.info(f"🔒 Running comprehensive security verification for {token_name}")
                         
-                        # Quick safety checks for obvious scams
-                        token_name_lower = token_name.lower()
-                        red_flags = ['scam', 'rug', 'honeypot', 'fake', 'exploit']
-                        
-                        if any(flag in token_name_lower for flag in red_flags):
-                            rejection_reason = f"Red flag keyword in name: {token_name}"
-                            logger.warning(f"❌ Security check FAILED: {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
-                            is_safe = False
-                        
-                        if is_safe:
-                            logger.info(f"✅ Security check PASSED for {token_name}")
-                        else:
-                            continue
+                        try:
+                            is_safe, security_details = await security_verifier.verify_token_security(token_address, "solana")
+                            
+                            if not is_safe:
+                                risk_score = security_details.get("risk_score", 10)
+                                risk_factors = security_details.get("risk_factors", [])
+                                rejection_reason = f"Security verification failed - Risk score: {risk_score}, Factors: {', '.join(risk_factors[:3])}"
+                                logger.warning(f"❌ SECURITY VERIFICATION FAILED for {token_name}: {rejection_reason}")
+                                rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
+                                continue
+                            
+                            # Add security data to token profile
+                            token_data['security_verification'] = security_details
+                            risk_score = security_details.get("risk_score", 0)
+                            logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10)")
+                            
+                        except Exception as e:
+                            logger.error(f"❌ Security verification error for {token_name}: {e}")
+                            # Use fallback basic check for obvious scams only
+                            token_name_lower = token_name.lower()
+                            red_flags = ['scam', 'rug', 'honeypot', 'fake', 'exploit']
+                            
+                            if any(flag in token_name_lower for flag in red_flags):
+                                rejection_reason = f"Fallback security check: Red flag keyword in name"
+                                logger.warning(f"❌ Fallback security check FAILED: {rejection_reason}")
+                                rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
+                                continue
+                            
+                            logger.warning(f"⚠️ Security verification failed, but allowing token {token_name} (fallback passed)")
                         
                         # ENHANCED CHART ANALYSIS
                         logger.info(f"📊 Running chart analysis for {token_name}")

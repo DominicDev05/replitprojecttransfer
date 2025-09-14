@@ -1,0 +1,49 @@
+{
+  "address": "DmontnCftwBMs2tawQVL98CeNZPjwQi8gRJeoN7vWdLR",
+  "symbol": "StarsMint",
+  "name": "StarsMintXyz",
+  "entry_time": 1757862911.6837,
+  "entry_price": 0.000102,
+  "entry_market_cap": 101039,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758122111.6837,
+  "max_price_seen": 0.0001028,
+  "current_price": 0.0001028,
+  "last_price_update": 1757863481.0163367,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.000306,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00051,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.000816,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}
