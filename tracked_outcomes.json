@@ -1482,5 +1482,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "6xGQwRofbjRrpRMcZo9nUjHx5QjdX3oZF7bwA6s6pump": {
+    "token_address": "6xGQwRofbjRrpRMcZo9nUjHx5QjdX3oZF7bwA6s6pump",
+    "token_name": "SOLFOOD",
+    "token_symbol": "SOLFOOD",
+    "signal_timestamp": "2025-09-14T16:13:00.976609",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "entry_price": 0.0001738,
+    "entry_market_cap": 175121.7760483057,
+    "entry_liquidity": 55132.6,
+    "entry_volume_24h": 251360.02,
+    "age_hours_at_signal": 10.746747721666667,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001738,
+    "worst_price": 0.0001738,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
