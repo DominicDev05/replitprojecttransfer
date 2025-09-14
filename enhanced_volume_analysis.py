@@ -47,23 +47,29 @@ class EnhancedVolumeAnalyzer:
                 'recommended_action': 'reject'
             }
             
-            # 1. ORGANIC VOLUME DETECTION (Good signs)
+            # 1. ORGANIC VOLUME DETECTION (Good signs) - MEMECOIN OPTIMIZED
             organic_signals = []
             manipulation_signals = []
             
             # Healthy volume patterns (MEMECOIN-OPTIMIZED)
-            if 1.0 <= vol_mc_ratio <= 50.0:  # Increased upper limit for memecoins
+            if 0.5 <= vol_mc_ratio <= 80.0:  # More lenient range for memecoins
                 organic_signals.append("healthy_volume_ratio")
             
-            if 0.1 <= liquidity_ratio <= 0.8:
+            # More lenient liquidity ratio for memecoins  
+            if 0.05 <= liquidity_ratio <= 2.0:  # Much broader range
                 organic_signals.append("balanced_liquidity")
                 
-            if age_hours >= 2.0:
+            # Reduced age requirement for memecoins
+            if age_hours >= 0.5:  # Reduced from 2.0 to 0.5 hours
                 organic_signals.append("token_maturity")
                 
-            # Volume consistency (5m vs 24h alignment)
-            if abs(vol_mc_ratio - vol_5m_mc_ratio) < vol_mc_ratio * 0.3:
+            # More lenient volume consistency
+            if vol_5m_mc_ratio > 0 and (abs(vol_mc_ratio - vol_5m_mc_ratio) < vol_mc_ratio * 0.5):
                 organic_signals.append("volume_consistency")
+            
+            # Additional memecoin-friendly signals
+            if vol_mc_ratio >= 0.5:  # Any reasonable volume
+                organic_signals.append("has_trading_activity")
             
             # 2. MANIPULATION DETECTION (Red flags)
             
@@ -95,10 +101,12 @@ class EnhancedVolumeAnalyzer:
             # Penalty for manipulation signals  
             organic_score -= len(manipulation_signals) * 25
             
-            # Age bonus
+            # Age bonus (MEMECOIN-FRIENDLY)
             if age_hours >= 6.0:
                 organic_score += 15
-            elif age_hours >= 2.0:
+            elif age_hours >= 1.0:  # Reduced from 2.0 to 1.0
+                organic_score += 10  # Increased from 5 to 10
+            elif age_hours >= 0.25:  # New tier for very new tokens  
                 organic_score += 5
                 
             # Volume pattern bonus (MEMECOIN-OPTIMIZED)
@@ -130,12 +138,12 @@ class EnhancedVolumeAnalyzer:
             else:
                 rug_risk = "low"
                 
-            # 6. RECOMMENDATION (RELAXED THRESHOLDS)
-            if organic_score >= 40 and rug_risk in ["low", "medium"]:
+            # 6. RECOMMENDATION (MEMECOIN-OPTIMIZED THRESHOLDS)
+            if organic_score >= 30 and rug_risk in ["low", "medium"]:  # Reduced from 40
                 recommended_action = "allow"
-            elif organic_score >= 20 and rug_risk == "low":
+            elif organic_score >= 15 and rug_risk == "low":  # Reduced from 20
                 recommended_action = "caution_allow"
-            elif organic_score >= 15 and len(manipulation_signals) == 0:
+            elif organic_score >= 10 and len(manipulation_signals) == 0:  # Reduced from 15
                 recommended_action = "caution_allow"  # Allow if no manipulation detected
             else:
                 recommended_action = "reject"
@@ -183,7 +191,7 @@ class EnhancedVolumeAnalyzer:
                 primary_reason = manipulation_signals[0].replace('_', ' ')
                 reason = f"Volume manipulation detected: {primary_reason} (Score: {organic_score}/100)"
             else:
-                reason = f"Low organic volume score: {organic_score}/100 (minimum: 20)"
+                reason = f"Low organic volume score: {organic_score}/100 (minimum: 15)"
             return True, reason
             
         elif action == 'caution_allow':
