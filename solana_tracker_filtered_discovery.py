@@ -359,13 +359,23 @@ class SolanaTrackerFilteredDiscovery:
     
     def discover_tokens(self) -> List[Dict[str, Any]]:
         """
-        Main discovery method - returns only tokens meeting ALL criteria.
-        No local filtering needed - all filtering done server-side.
+        Main discovery method - returns only NEW tokens that haven't been processed yet.
+        Filters out already-processed tokens for maximum efficiency.
         
         Returns:
-            List of tokens that passed all filters at API level
+            List of NEW tokens that passed all filters and haven't been processed
         """
         logger.info("🎯 Starting Solana Tracker filtered token discovery...")
+        
+        # Load already-processed tokens to exclude them
+        try:
+            from token_memory_utils import load_discovered_token_memory
+            discovered_memory = load_discovered_token_memory()
+            processed_token_names = set(discovered_memory.keys())
+            logger.info(f"📚 Loaded {len(processed_token_names)} already-processed tokens from memory")
+        except Exception as e:
+            logger.warning(f"Failed to load token memory: {e}")
+            processed_token_names = set()
         
         # Get pre-filtered tokens from Solana Tracker
         raw_tokens = self.search_filtered_tokens()
@@ -377,20 +387,79 @@ class SolanaTrackerFilteredDiscovery:
         # Normalize the data
         normalized_tokens = self.normalize_token_data(raw_tokens)
         
-        # Log results
-        if normalized_tokens:
-            logger.info(f"✅ Found {len(normalized_tokens)} tokens meeting ALL criteria!")
+        # CRITICAL FIX: Filter out already-processed tokens
+        new_tokens = []
+        for token in normalized_tokens:
+            token_name = token.get('name', '')
+            token_address = token.get('address', '')
             
-            # Show top results
-            for i, token in enumerate(normalized_tokens[:3]):
-                logger.info(f"Token {i+1}: {token['name']} ({token['symbol']}) - "
+            # Skip if token name already processed
+            if token_name in processed_token_names:
+                continue
+                
+            # Additional check: skip if this exact address was processed
+            # (handles edge case of duplicate names)
+            if self._is_address_processed(token_address):
+                continue
+                
+            new_tokens.append(token)
+        
+        # Log efficiency results
+        original_count = len(normalized_tokens)
+        new_count = len(new_tokens)
+        efficiency = (new_count / original_count * 100) if original_count > 0 else 0
+        
+        logger.info(f"🔍 DISCOVERY EFFICIENCY:")
+        logger.info(f"   API returned: {original_count} tokens")
+        logger.info(f"   Already processed: {original_count - new_count} tokens")
+        logger.info(f"   NEW tokens found: {new_count} tokens")
+        logger.info(f"   Efficiency: {efficiency:.1f}% (fresh discovery)")
+        
+        # Log results
+        if new_tokens:
+            logger.info(f"✅ Found {len(new_tokens)} NEW tokens meeting ALL criteria!")
+            
+            # Show top NEW results
+            for i, token in enumerate(new_tokens[:3]):
+                logger.info(f"NEW Token {i+1}: {token['name']} ({token['symbol']}) - "
                           f"Age: {token['age_hours']:.1f}h, "
                           f"Market Cap: ${token['market_cap']:,.0f}, "
                           f"Liquidity: ${token['liquidity']:,.0f}")
         else:
-            logger.warning("❌ No valid tokens found meeting criteria")
+            logger.warning("❌ No NEW tokens found - all returned tokens were already processed")
         
-        return normalized_tokens
+        return new_tokens
+    
+    def _is_address_processed(self, address: str) -> bool:
+        """
+        Check if a token address has been processed recently.
+        Reads from various tracking files to ensure no duplicates.
+        """
+        if not address:
+            return False
+            
+        try:
+            # Check multiple tracking systems
+            tracking_files = [
+                '/tmp/processed_addresses.json',
+                'signal_performance/processed_addresses.json'
+            ]
+            
+            for file_path in tracking_files:
+                try:
+                    if os.path.exists(file_path):
+                        with open(file_path, 'r') as f:
+                            data = json.load(f)
+                            if address in data:
+                                return True
+                except Exception:
+                    continue
+                    
+            return False
+            
+        except Exception as e:
+            logger.debug(f"Error checking address history: {e}")
+            return False
     
     def run_discovery_loop(self, interval_seconds: int = 60):
         """
