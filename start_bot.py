@@ -624,9 +624,9 @@ async def main():
             else:
                 logger.info("❌ No tokens found in this discovery cycle")
             
-            # OPTIMIZED: Wait 1 minute for faster viral token detection
-            logger.info("⏱️ Waiting 1 minute before next discovery...")
-            await asyncio.sleep(60)
+            # OPTIMIZED: Wait 5 minutes for efficient discovery cycles
+            logger.info("⏱️ Waiting 5 minutes before next discovery...")
+            await asyncio.sleep(300)
             
         except Exception as e:
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
