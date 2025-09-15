@@ -73,7 +73,11 @@ async def main():
                 return False
             
             # Add required fields for Telegram formatting
-            token_data['confidence_score'] = conviction_score * 8.33  # Convert 12-point scale to percentage
+            # Convert 16-point scale (0-16) to percentage (0-100%), handle negative scores
+            if conviction_score >= 0:
+                token_data['confidence_score'] = min(100, (conviction_score / 16.0) * 100)  # Convert 16-point to 0-100%
+            else:
+                token_data['confidence_score'] = 0  # Handle negative scores as 0% confidence
             token_data['signal_type'] = signal_type
             token_data['risk_level'] = 2  # Low risk for passed tokens
             
