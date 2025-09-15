@@ -5766,5 +5766,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 226,
+    "token_name": "Clip Rank",
+    "token_symbol": "cliprank",
+    "token_address": "CwEsxH4sZrSHm1wGuzH6ZB2oW8KB2RWNsCNrLMYfpump",
+    "signal_timestamp": "2025-09-15T20:32:12.573513",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "confidence_percentage": 0.0,
+    "market_cap_at_signal": 490701.2998544375,
+    "volume_5min_at_signal": 21327.0,
+    "liquidity_at_signal": 109471.44,
+    "price_at_signal": 0.0006482,
+    "tweet_count": 19,
+    "unique_users": 13,
+    "avg_engagement": 47.31578947368421,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

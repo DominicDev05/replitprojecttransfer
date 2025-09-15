@@ -2966,5 +2966,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "CwEsxH4sZrSHm1wGuzH6ZB2oW8KB2RWNsCNrLMYfpump": {
+    "token_address": "CwEsxH4sZrSHm1wGuzH6ZB2oW8KB2RWNsCNrLMYfpump",
+    "token_name": "Clip Rank",
+    "token_symbol": "cliprank",
+    "signal_timestamp": "2025-09-15T20:32:12.549699",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0006482,
+    "entry_market_cap": 490701.2998544375,
+    "entry_liquidity": 109471.44,
+    "entry_volume_24h": 2527718.32,
+    "age_hours_at_signal": 18.20690186111111,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0006482,
+    "worst_price": 0.0006482,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

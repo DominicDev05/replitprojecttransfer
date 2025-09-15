@@ -345,10 +345,35 @@ class TokenMonitor:
         """Determine why monitoring should stop"""
         if self.state.stop_reason:
             return self.state.stop_reason
-        elif self.state.take_profits_hit >= 3:
-            return StopReason.MAX_TAKE_PROFITS
         elif self.state.is_expired:
             return StopReason.TIME_EXPIRED
+        # FIXED: Never stop monitoring just for hitting take-profit levels!
+        # Continue monitoring for moon bag potential even after 3/3 TP hits
+        # Only stop for real exit signals (sell, death spiral, etc.)
+        elif self.state.take_profits_hit >= 3:
+            # AI DECISION: Should we continue monitoring for moon potential?
+            try:
+                token_data = build_enriched_token_data(self.state)
+                
+                # Check if token has continued moon potential
+                moon_potential = exit_strategy_ai.assess_continued_moon_potential(
+                    token_data, 
+                    self.state.current_roi_pct, 
+                    self.state.max_roi_pct,
+                    self.state.take_profits_hit
+                )
+                
+                if moon_potential > 0.5:  # High moon potential - keep monitoring!
+                    logger.info(f"🚀 MOON BAG MODE: {self.state.symbol} has {moon_potential:.1%} moon potential - extending monitoring")
+                    return None  # Don't stop monitoring yet
+                else:
+                    logger.info(f"✅ MONITORING COMPLETE: {self.state.symbol} moon potential {moon_potential:.1%} - stopping monitoring")
+                    return StopReason.MAX_TAKE_PROFITS
+                    
+            except Exception as e:
+                logger.error(f"❌ Failed moon potential assessment: {e}")
+                # Fallback: extend monitoring time for safety
+                return None
         else:
             return StopReason.NO_ACTIVITY
 
