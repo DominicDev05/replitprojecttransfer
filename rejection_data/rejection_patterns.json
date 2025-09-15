@@ -136,11 +136,11 @@
   },
   "ULTRA_STRICT_CHART_OTHER": {
     "rejection_pattern": "ULTRA_STRICT_CHART_OTHER",
-    "count": 411,
-    "avg_market_cap": 103131552.97061542,
-    "avg_liquidity": 22822.523378362956,
-    "avg_volume_24h": 103278.37218978108,
+    "count": 412,
+    "avg_market_cap": 102882385.4500168,
+    "avg_liquidity": 22995.43349152227,
+    "avg_volume_24h": 111223.30157766996,
     "first_seen": "2025-09-15T14:18:30.353357",
-    "last_seen": "2025-09-15T15:54:48.853781"
+    "last_seen": "2025-09-15T16:29:54.400020"
   }
 }
