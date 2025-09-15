@@ -525,5 +525,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757942200.033481,
+    "token_address": "2zedBjBhYGSepXLSDP5ZrNTYLhy4b22PjS34LQkuuq3C",
+    "token_symbol": "OSRSTREAM",
+    "token_name": "OSRSTREAM",
+    "entry_market_cap": 177244,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -25.760992108229992,
+    "max_roi": 0.2818489289740615,
+    "hours_held": 2.4601012519333096,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

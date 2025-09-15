@@ -12,8 +12,17 @@ import json
 import asyncio
 import logging
 import requests
+import aiohttp
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
+
+# Import pipeline statistics tracker
+try:
+    from pipeline_statistics_tracker import track_discovery, track_filter, track_stage, track_rejection, save_stats
+    STATS_AVAILABLE = True
+except ImportError:
+    STATS_AVAILABLE = False
+    logger.warning("Pipeline statistics tracker not available")
 
 # Configure logging
 logging.basicConfig(
@@ -48,8 +57,8 @@ class SolanaTrackerFilteredDiscovery:
         self.filters = {
             "min_market_cap": 175000,   # SWEET SPOT: 86% success rate in $175K-$250K range
             "max_market_cap": 250000,   # HARD CUTOFF: 70% of losers exceeded $300K, optimal at $250K
-            "min_liquidity": 55000,     # WINNER RANGE: $55K-$65K optimal liquidity sweet spot
-            "max_liquidity": 65000,     # TIGHT RANGE: Avoid whale manipulation, perfect for 300%+ gains
+            "min_liquidity": 45000,     # BALANCED RANGE: $45K-$90K for viable tokens while avoiding rugs
+            "max_liquidity": 90000,     # EXPANDED: Less restrictive while still targeting explosive growth potential
             "min_volume_5m": 5000,      # HIGHER: Quality signal detection, winners had strong volume
             "min_volume_24h": 1000000,  # WINNER THRESHOLD: $1M-$2M volume range produced mega-gains  
             "max_volume_24h": 2000000,  # CAP: Avoid overhyped tokens, winners clustered in this range
@@ -58,6 +67,17 @@ class SolanaTrackerFilteredDiscovery:
             "max_age_hours": 6,         # TIGHT WINDOW: Ultra-early entry for 300%+ potential
             "secondary_age_min": 1080,  # SECONDARY WINDOW: 18-25h for reliable entry (fallback)
             "secondary_age_max": 25     # RELIABLE RANGE: Good for consistent 100%+ gains
+        }
+        
+        # DexScreener fallback configuration
+        self.dexscreener_headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Accept-Encoding": "gzip, deflate, br",
+            "Referer": "https://dexscreener.com/solana",
+            "Origin": "https://dexscreener.com",
+            "Connection": "keep-alive"
         }
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
@@ -122,8 +142,8 @@ class SolanaTrackerFilteredDiscovery:
             params = {
                 "minMarketCap": 175000,  # SWEET SPOT: 86% success rate in winner range
                 "maxMarketCap": 250000,  # HARD CUTOFF: Avoid 70% of failed tokens above $300K
-                "minLiquidity": 55000,   # TIGHT RANGE: $55K-$65K produced mega-gains
-                "maxLiquidity": 65000,   # AVOID: Higher liquidity often meant lower explosive potential
+                "minLiquidity": 45000,   # BALANCED RANGE: Expanded to $45K-$90K for better discovery
+                "maxLiquidity": 90000,   # VIABLE: Less restrictive while maintaining growth potential
                 "minVolume_5m": 5000,    # HIGHER: Winners had stronger volume signals
                 "minVolume_24h": 1000000, # WINNER THRESHOLD: $1M-$2M range for mega-gains
                 "maxVolume_24h": 2000000, # CAP: Winners clustered here, avoid overhyped
@@ -147,7 +167,14 @@ class SolanaTrackerFilteredDiscovery:
             
             if response.status_code != 200:
                 logger.error(f"Solana Tracker API error {response.status_code}: {response.text}")
-                return []
+                
+                # CRITICAL: Implement fallback discovery when Solana Tracker fails (403 = insufficient credits)
+                if response.status_code == 403:
+                    logger.warning("🚨 SOLANA TRACKER CREDITS EXHAUSTED - Activating fallback discovery")
+                    return self._fallback_dexscreener_discovery()
+                else:
+                    logger.warning("⚠️ Solana Tracker API temporarily unavailable - Activating fallback discovery") 
+                    return self._fallback_dexscreener_discovery()
             
             # Parse response according to Solana Tracker API format
             response_data = response.json()
@@ -172,7 +199,7 @@ class SolanaTrackerFilteredDiscovery:
             rejected_count = 0
             
             logger.info(f"🔍 Processing {len(tokens)} tokens with SWEET SPOT validation")
-            logger.info(f"🎯 86% SUCCESS RATE FILTERS: MC $175K-$250K, Liquidity $55K-$65K, Age 1-6h, Vol $1M-$2M")
+            logger.info(f"🎯 BALANCED SUCCESS FILTERS: MC $175K-$250K, Liquidity $45K-$90K, Age 1-6h, Vol $1M-$2M")
             
             for token in tokens:
                 market_cap = token.get('marketCapUsd', 0)
@@ -550,6 +577,112 @@ class SolanaTrackerFilteredDiscovery:
             logger.info(f"💾 Saved {len(tokens)} tokens to {filename}")
         except Exception as e:
             logger.error(f"Error saving tokens: {e}")
+    
+    def _fallback_dexscreener_discovery(self) -> List[Dict[str, Any]]:
+        """
+        Fallback discovery using DexScreener API when Solana Tracker fails.
+        Applies the same sweet spot filters to DexScreener trending tokens.
+        """
+        try:
+            logger.info("🔄 FALLBACK: Using DexScreener trending API for token discovery")
+            
+            # Track fallback activation
+            if STATS_AVAILABLE:
+                track_discovery(False, "fallback", 0)
+            
+            # Get trending tokens from DexScreener
+            trending_url = "https://api.dexscreener.com/latest/dex/trending"
+            
+            response = requests.get(trending_url, headers=self.dexscreener_headers, timeout=30)
+            
+            if response.status_code != 200:
+                logger.error(f"DexScreener trending API error {response.status_code}: {response.text}")
+                return []
+            
+            trending_data = response.json()
+            
+            # Extract Solana pairs only
+            solana_pairs = []
+            for pair in trending_data.get("pairs", []):
+                if pair.get("chainId") == "solana":
+                    # Convert DexScreener format to our expected format
+                    token_data = {
+                        "name": pair.get("baseToken", {}).get("name", "Unknown"),
+                        "symbol": pair.get("baseToken", {}).get("symbol", "Unknown"),
+                        "address": pair.get("baseToken", {}).get("address", ""),
+                        "marketCapUsd": float(pair.get("marketCap", 0) or 0),
+                        "liquidityUsd": float(pair.get("liquidity", {}).get("usd", 0) or 0),
+                        "volume_5m": float(pair.get("volume", {}).get("m5", 0) or 0),
+                        "volume_24h": float(pair.get("volume", {}).get("h24", 0) or 0),
+                        "createdAt": int(time.time() * 1000) - (int(pair.get("pairAge", 0)) * 3600 * 1000),  # Estimate creation time
+                        "price_change_24h": float(pair.get("priceChange", {}).get("h24", 0) or 0)
+                    }
+                    solana_pairs.append(token_data)
+            
+            logger.info(f"📈 DexScreener fallback found {len(solana_pairs)} Solana pairs")
+            
+            # Track discovery attempt
+            if STATS_AVAILABLE:
+                track_discovery(True, "dexscreener_fallback", len(solana_pairs))
+                track_stage("discovery_input", len(solana_pairs))
+            
+            # Apply the same sweet spot filters
+            validated_tokens = []
+            rejected_count = 0
+            
+            logger.info(f"🔍 Applying sweet spot filters to DexScreener tokens")
+            
+            for token in solana_pairs:
+                market_cap = token.get('marketCapUsd', 0)
+                liquidity = token.get('liquidityUsd', 0)  
+                volume_5m = token.get('volume_5m', 0)
+                volume_24h = token.get('volume_24h', 0)
+                created_at = token.get('createdAt', 0)
+                token_name = token.get('name', 'Unknown')
+                
+                # Apply same filter logic as main discovery
+                if market_cap < self.filters["min_market_cap"] or market_cap > self.filters["max_market_cap"]:
+                    logger.debug(f"❌ FALLBACK REJECTED {token_name}: MC ${market_cap:,.0f} outside range")
+                    rejected_count += 1
+                    continue
+                
+                if liquidity < self.filters["min_liquidity"] or liquidity > self.filters["max_liquidity"]:
+                    logger.debug(f"❌ FALLBACK REJECTED {token_name}: Liquidity ${liquidity:,.0f} outside range")
+                    rejected_count += 1
+                    continue
+                
+                # Volume/MC ratio check
+                volume_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
+                if volume_mc_ratio > self.filters["max_volume_mc_ratio"]:
+                    logger.debug(f"❌ FALLBACK REJECTED {token_name}: Volume/MC ratio {volume_mc_ratio:.2f} too high")
+                    rejected_count += 1
+                    continue
+                
+                # Age check (if we can determine it)
+                current_time = time.time() * 1000
+                age_minutes = (current_time - created_at) / 60000 if created_at > 0 else 0
+                age_hours = age_minutes / 60
+                
+                if created_at > 0:  # Only check age if we have creation time
+                    in_ultra_early = (age_minutes >= self.filters["min_age_minutes"] and age_hours <= self.filters["max_age_hours"])
+                    in_reliable = (age_minutes >= self.filters["secondary_age_min"] and age_hours <= self.filters["secondary_age_max"])
+                    
+                    if not (in_ultra_early or in_reliable):
+                        logger.debug(f"❌ FALLBACK REJECTED {token_name}: Age {age_hours:.1f}h outside windows")
+                        rejected_count += 1
+                        continue
+                
+                logger.info(f"✅ FALLBACK ACCEPTED {token_name}: MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}")
+                validated_tokens.append(token)
+            
+            fallback_efficiency = (len(validated_tokens) / len(solana_pairs) * 100) if solana_pairs else 0
+            logger.info(f"🎯 DexScreener fallback efficiency: {fallback_efficiency:.1f}% ({len(validated_tokens)}/{len(solana_pairs)} passed)")
+            
+            return validated_tokens
+            
+        except Exception as e:
+            logger.error(f"DexScreener fallback failed: {e}")
+            return []
 
 
 # Test function

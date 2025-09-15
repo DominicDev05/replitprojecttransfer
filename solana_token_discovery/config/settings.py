@@ -8,7 +8,7 @@ environment variables in a structured way using Pydantic.
 import os
 from typing import Dict, List, Optional, Any
 from pydantic import Field
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Try to load .env file if it exists
 try:
@@ -19,14 +19,14 @@ except ImportError:
 
 class APISettings(BaseSettings):
     """API-specific settings"""
-    birdeye_key: str = Field(default=os.environ.get("BIRDEYE_API_KEY", "5c7065736ea347cc930b7e5918384782"))
+    birdeye_key: Optional[str] = Field(default=os.environ.get("BIRDEYE_API_KEY"))
     birdeye_backup_key: Optional[str] = Field(default=os.environ.get("BIRDEYE_BACKUP_API_KEY"))
     birdeye_api_key: Optional[str] = Field(default=os.environ.get("BIRDEYE_API_KEY"))
     
-    solscan_key: str = Field(default=os.environ.get("SOLSCAN_API_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVhdGVkQXQiOjE3NDE4NjIwMzk3NTUsImVtYWlsIjoibm9sbGRvbWluaWNAeWFob28uY29tIiwiYWN0aW9uIjoidG9rZW4tYXBpIiwiYXBpVmVyc2lvbiI6InYyIiwiaWF0IjoxNzQxODYyMDM5fQ.HhZLDtZfeppFae9_R2sNStWpxmMDj6-mjB0RE0TyGZk"))
+    solscan_key: Optional[str] = Field(default=os.environ.get("SOLSCAN_API_KEY"))
     solscan_backup_key: Optional[str] = Field(default=os.environ.get("SOLSCAN_BACKUP_API_KEY"))
     
-    tweetscout_key: str = Field(default=os.environ.get("TWEETSCOUT_API_KEY", "4d96907e-5221-474a-ad3a-4fd8053e1c0e"))
+    tweetscout_key: Optional[str] = Field(default=os.environ.get("TWEETSCOUT_API_KEY"))
     tweetscout_api_key: Optional[str] = Field(default=os.environ.get("TWEETSCOUT_API_KEY"))
     
     # Rate limits (requests per minute)
@@ -74,9 +74,9 @@ class PipelineSettings(BaseSettings):
     discovery_enabled: bool = Field(default=os.environ.get("DISCOVERY_ENABLED", True))
     discovery_interval_seconds: int = Field(default=os.environ.get("DISCOVERY_INTERVAL_SECONDS", 60), ge=1)
     
-    # SWEET SPOT FILTERING CRITERIA: Optimized for 86% success rate based on winner analysis
-    min_liquidity_usd: float = Field(default=os.environ.get("MIN_LIQUIDITY_USD", 55000), ge=0)  # Winner range
-    max_liquidity_usd: float = Field(default=os.environ.get("MAX_LIQUIDITY_USD", 65000), ge=0)  # Tight sweet spot  
+    # BALANCED FILTERING CRITERIA: Adjusted for better discovery while maintaining quality
+    min_liquidity_usd: float = Field(default=os.environ.get("MIN_LIQUIDITY_USD", 45000), ge=0)  # Expanded range
+    max_liquidity_usd: float = Field(default=os.environ.get("MAX_LIQUIDITY_USD", 90000), ge=0)  # Less restrictive  
     min_market_cap_usd: float = Field(default=os.environ.get("MIN_MARKET_CAP_USD", 175000), ge=0)  # 86% success rate
     max_market_cap_usd: float = Field(default=os.environ.get("MAX_MARKET_CAP_USD", 250000), ge=0)  # Avoid 70% of losers
     min_volume_24h_usd: float = Field(default=os.environ.get("MIN_VOLUME_24H_USD", 1000000), ge=0)  # Winner threshold
@@ -146,10 +146,11 @@ class Settings(BaseSettings):
     # Development mode flag
     debug: bool = Field(default=os.environ.get("DEBUG", environment == "development"))
     
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = False
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8", 
+        case_sensitive=False
+    )
 
 # Create a global settings object
 settings = Settings()
