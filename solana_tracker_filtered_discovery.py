@@ -138,17 +138,18 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # BALANCED DISCOVERY: Apply reasonable basic filters to avoid random tokens
-            # ARCHITECTURE FIX: Basic quality filters at discovery level, detailed filtering in pipeline
+            # USER-SPECIFIED DISCOVERY FILTERS: Precise targeting for optimal tokens
+            # Market Cap: $100K-$500K, Liquidity: $45K+, Volume: $1M+, Age: 1-20 hours
             params = {
-                # TIME BOUNDS: Get tokens from 72h ago to 1h ago (broad time window)  
-                "minCreatedAt": timestamp_72h_ago,
-                "maxCreatedAt": int((time.time() - 60 * 60) * 1000),  # 1 hour ago: Ultra-early entry
+                # TIME BOUNDS: 1-20 hours old as specified
+                "minCreatedAt": int((time.time() - 20 * 60 * 60) * 1000),  # 20 hours ago
+                "maxCreatedAt": int((time.time() - 1 * 60 * 60) * 1000),   # 1 hour ago
                 
-                # BASIC QUALITY FILTERS: Prevent completely random tokens
-                "minMarketCap": 10000,      # $10K minimum - filter out brand new tokens
-                "minLiquidity": 5000,       # $5K minimum - ensure some tradability  
-                "minVolume_24h": 1000,      # $1K+ volume - show actual trading activity
+                # USER-SPECIFIED FILTERS: Exact requirements
+                "minMarketCap": 100000,     # $100K minimum
+                "maxMarketCap": 500000,     # $500K maximum  
+                "minLiquidity": 45000,      # $45K minimum
+                "minVolume_24h": 1000000,   # $1M+ daily volume
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,

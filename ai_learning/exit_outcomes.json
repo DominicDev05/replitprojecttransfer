@@ -1626,5 +1626,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T14:25:25.424767",
+    "token_address": "DfWGKkDHaDoWJJYVVXkhXYYUXDyKT2qW1BZwxdogpump",
+    "token_symbol": "Zoomer",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -10.819808572617564,
+    "max_roi_achieved": 39.03454015813565,
+    "final_roi": null,
+    "hours_held": 3.5960747935374577,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 240352,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T14:25:25.430545",
+    "token_address": "DfWGKkDHaDoWJJYVVXkhXYYUXDyKT2qW1BZwxdogpump",
+    "token_symbol": "Zoomer",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -10.819808572617564,
+    "max_roi_achieved": 39.03454015813565,
+    "hours_held": 3.596076399286588,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 240352,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
