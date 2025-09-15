@@ -5850,5 +5850,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 229,
+    "token_name": "ISO",
+    "token_symbol": "ISO Chain",
+    "token_address": "8Mbyx2UCQA62W9xvot6vpixqVrT46HxUYUfjLRucoE7Z",
+    "signal_timestamp": "2025-09-15T21:32:03.935765",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "confidence_percentage": 0.0,
+    "market_cap_at_signal": 290159.31340431137,
+    "volume_5min_at_signal": 1561995.0,
+    "liquidity_at_signal": 263296.88,
+    "price_at_signal": 0.0002901,
+    "tweet_count": 19,
+    "unique_users": 19,
+    "avg_engagement": 2881.4210526315787,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

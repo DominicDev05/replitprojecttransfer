@@ -51,7 +51,7 @@ class SignalPerformanceTracker:
                 "token_address": token_data.get('address', ''),
                 "signal_type": signal_type,
                 "conviction_score": conviction_score,
-                "confidence_percentage": token_data.get('confidence_score', 0),
+                "confidence_percentage": self._calculate_confidence_percentage(token_data),
                 "market_cap_at_signal": token_data.get('market_cap', 0),
                 "liquidity_at_signal": token_data.get('liquidity', 0),
                 "volume_5min_at_signal": token_data.get('volume_5min', 0),
@@ -91,6 +91,57 @@ class SignalPerformanceTracker:
         except Exception as e:
             logger.error(f"❌ Failed to log signal for performance tracking: {e}")
             return False
+            
+    def _calculate_confidence_percentage(self, token_data: Dict[str, Any]) -> float:
+        """
+        Calculate confidence percentage from various possible field names and scales
+        
+        Args:
+            token_data: Token information dictionary
+            
+        Returns:
+            Confidence percentage (0-100), clamped and rounded
+        """
+        try:
+            # Priority order: confidence_percentage > confidence > confidence_score
+            confidence = None
+            
+            # 1. Direct confidence_percentage (already 0-100 scale)
+            if 'confidence_percentage' in token_data and token_data['confidence_percentage'] is not None:
+                confidence = float(token_data['confidence_percentage'])
+                
+            # 2. confidence field (could be 0-1 or 0-100 scale)
+            elif 'confidence' in token_data and token_data['confidence'] is not None:
+                conf_val = float(token_data['confidence'])
+                # If <= 1, assume it's 0-1 scale and convert to percentage
+                confidence = conf_val * 100 if conf_val <= 1.0 else conf_val
+                
+            # 3. confidence_score field (could be 0-1 or 0-100 scale)
+            elif 'confidence_score' in token_data and token_data['confidence_score'] is not None:
+                conf_val = float(token_data['confidence_score'])
+                # If <= 1, assume it's 0-1 scale and convert to percentage
+                confidence = conf_val * 100 if conf_val <= 1.0 else conf_val
+                
+            # 4. Fallback: derive from conviction_score if available
+            elif 'conviction_score' in token_data:
+                conviction = token_data.get('conviction_score', 0)
+                # Map conviction score (0-12) to confidence percentage (50-98%)
+                if conviction > 0:
+                    confidence = 50.0 + (conviction * 4.0)  # 50% + 4%*points = 50-98%
+                else:
+                    confidence = 50.0  # Default moderate confidence
+                    
+            # 5. Last resort: moderate default
+            else:
+                confidence = 50.0
+                
+            # Clamp to [0, 100] and round to 2 decimal places
+            confidence = max(0.0, min(100.0, confidence))
+            return round(confidence, 2)
+            
+        except (ValueError, TypeError) as e:
+            logger.warning(f"Error calculating confidence percentage: {e}, using default 50%")
+            return 50.0
             
     def _update_daily_stats(self, date: str, signal_type: str):
         """Update daily statistics"""
