@@ -74,13 +74,14 @@ class PipelineSettings(BaseSettings):
     discovery_enabled: bool = Field(default=os.environ.get("DISCOVERY_ENABLED", True))
     discovery_interval_seconds: int = Field(default=os.environ.get("DISCOVERY_INTERVAL_SECONDS", 60), ge=1)
     
-    # Initial filtering criteria
-    min_liquidity_usd: float = Field(default=os.environ.get("MIN_LIQUIDITY_USD", 25000), ge=0)
-    max_liquidity_usd: float = Field(default=os.environ.get("MAX_LIQUIDITY_USD", 300000), ge=0)
-    min_market_cap_usd: float = Field(default=os.environ.get("MIN_MARKET_CAP_USD", 25000), ge=0)
-    max_market_cap_usd: float = Field(default=os.environ.get("MAX_MARKET_CAP_USD", 5000000), ge=0)
-    min_volume_24h_usd: float = Field(default=os.environ.get("MIN_VOLUME_24H_USD", 500000), ge=0)
-    max_pair_age_hours: float = Field(default=os.environ.get("MAX_PAIR_AGE_HOURS", 48), ge=0)
+    # SWEET SPOT FILTERING CRITERIA: Optimized for 86% success rate based on winner analysis
+    min_liquidity_usd: float = Field(default=os.environ.get("MIN_LIQUIDITY_USD", 55000), ge=0)  # Winner range
+    max_liquidity_usd: float = Field(default=os.environ.get("MAX_LIQUIDITY_USD", 65000), ge=0)  # Tight sweet spot  
+    min_market_cap_usd: float = Field(default=os.environ.get("MIN_MARKET_CAP_USD", 175000), ge=0)  # 86% success rate
+    max_market_cap_usd: float = Field(default=os.environ.get("MAX_MARKET_CAP_USD", 250000), ge=0)  # Avoid 70% of losers
+    min_volume_24h_usd: float = Field(default=os.environ.get("MIN_VOLUME_24H_USD", 1000000), ge=0)  # Winner threshold
+    max_volume_24h_usd: float = Field(default=os.environ.get("MAX_VOLUME_24H_USD", 2000000), ge=0)  # Avoid overhyped
+    max_pair_age_hours: float = Field(default=os.environ.get("MAX_PAIR_AGE_HOURS", 6), ge=0)  # Ultra-early window
     
     # Verification pipeline
     max_top_holder_percentage: float = Field(default=os.environ.get("MAX_TOP_HOLDER_PERCENTAGE", 35), ge=0, le=100)

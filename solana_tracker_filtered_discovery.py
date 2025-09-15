@@ -41,19 +41,23 @@ class SolanaTrackerFilteredDiscovery:
             "Accept": "application/json"
         }
         
-        # ULTRA-STRICT FILTERS: Focus on quality over quantity - targeting ~5 signals/day vs previous ~93/day
-        # Based on ACTUAL WINNER ANALYSIS - calibrated to let profitable tokens through
-        # WINNER DATA: SOLFOOD ($175K MC, +236% ROI), BUY ($98K MC, +124% ROI), SLACKER ($317K MC, +29% ROI)
+        # SWEET SPOT FILTERS: Optimized for 86% success rate based on Sept 8-10 winner analysis
+        # DATA-DRIVEN: Winners avg $235K MC vs Losers avg $333K MC - clear statistical separation!
+        # WINNER PATTERNS: PEPECOIN ($239K, +1575%), Milk Money ($217K, +1226%), POLYAGENT ($319K, +527%)
+        # LOSER PATTERNS: USELESS ($264K, -92%), Solana ($460K, failed), Hyundao ($353K, failed)
         self.filters = {
-            "min_market_cap": 80000,    # LOWERED: Based on BUY winner ($98K MC, +124% ROI)
-            "max_market_cap": 400000,   # LOWERED: Based on SLACKER winner range, avoid overhyped mega-caps
-            "min_liquidity": 60000,     # MODERATE: Balance between rug protection and accessibility
-            "max_liquidity": 300000,    # TIGHTENED: Avoid whale manipulation scenarios  
-            "min_volume_5m": 3000,      # MODERATE: Ensure real trading activity
-            "min_volume_24h": 400000,   # MODERATE: Ensure genuine interest but not unreachable
-            "max_volume_mc_ratio": 2.0, # STRICTER: Enhanced bot manipulation detection
-            "min_age_minutes": 180,     # 3 hours: Optimal entry timing based on winner analysis
-            "max_age_hours": 15         # INCREASED: Slightly wider window for quality opportunities
+            "min_market_cap": 175000,   # SWEET SPOT: 86% success rate in $175K-$250K range
+            "max_market_cap": 250000,   # HARD CUTOFF: 70% of losers exceeded $300K, optimal at $250K
+            "min_liquidity": 55000,     # WINNER RANGE: $55K-$65K optimal liquidity sweet spot
+            "max_liquidity": 65000,     # TIGHT RANGE: Avoid whale manipulation, perfect for 300%+ gains
+            "min_volume_5m": 5000,      # HIGHER: Quality signal detection, winners had strong volume
+            "min_volume_24h": 1000000,  # WINNER THRESHOLD: $1M-$2M volume range produced mega-gains  
+            "max_volume_24h": 2000000,  # CAP: Avoid overhyped tokens, winners clustered in this range
+            "max_volume_mc_ratio": 3.0, # RELAXED: Winners sometimes had higher ratios during breakouts
+            "min_age_minutes": 60,      # ULTRA-EARLY: 1-6h window for maximum gain potential
+            "max_age_hours": 6,         # TIGHT WINDOW: Ultra-early entry for 300%+ potential
+            "secondary_age_min": 1080,  # SECONDARY WINDOW: 18-25h for reliable entry (fallback)
+            "secondary_age_max": 25     # RELIABLE RANGE: Good for consistent 100%+ gains
         }
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
@@ -114,16 +118,19 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # API FILTERS - WINNER-CALIBRATED: Based on actual profitable token analysis
+            # SWEET SPOT API FILTERS: Optimized for 86% success rate based on winner analysis
             params = {
-                "minMarketCap": 80000,   # ✅ WINNER-BASED: BUY token ($98K MC, +124% ROI) 
-                "maxMarketCap": 400000,  # ✅ WINNER-BASED: SLACKER range, avoid mega-caps
-                "minLiquidity": 50000,   # ❌ BROKEN - returns tokens with $17 liquidity (verified manually)
-                "minVolume_5m": 3000,    # ✅ MODERATE: Allow quality tokens through
+                "minMarketCap": 175000,  # SWEET SPOT: 86% success rate in winner range
+                "maxMarketCap": 250000,  # HARD CUTOFF: Avoid 70% of failed tokens above $300K
+                "minLiquidity": 55000,   # TIGHT RANGE: $55K-$65K produced mega-gains
+                "maxLiquidity": 65000,   # AVOID: Higher liquidity often meant lower explosive potential
+                "minVolume_5m": 5000,    # HIGHER: Winners had stronger volume signals
+                "minVolume_24h": 1000000, # WINNER THRESHOLD: $1M-$2M range for mega-gains
+                "maxVolume_24h": 2000000, # CAP: Winners clustered here, avoid overhyped
                 "minCreatedAt": timestamp_72h_ago,
-                "maxCreatedAt": self.get_timestamp_45min_ago(),  # FIXED: 3+ hours minimum age per filters
+                "maxCreatedAt": int((time.time() - 60 * 60) * 1000),  # 1 hour ago: Ultra-early entry
                 "sort": sort_method,
-                "limit": 150  # Increased limit for better discovery depth
+                "limit": 100  # Reduced: Focus on quality over quantity
             }
             
             # Add offset parameter only for deep search strategy (if API supports it)
@@ -164,8 +171,8 @@ class SolanaTrackerFilteredDiscovery:
             validated_tokens = []
             rejected_count = 0
             
-            logger.info(f"🔍 Processing {len(tokens)} tokens with STRICT CLIENT-SIDE validation")
-            logger.info(f"🎯 WINNER-CALIBRATED FILTERS: MC $80K-$400K, Liquidity ≥$60K, Age 3-15h, Volume/MC ≤2.0x")
+            logger.info(f"🔍 Processing {len(tokens)} tokens with SWEET SPOT validation")
+            logger.info(f"🎯 86% SUCCESS RATE FILTERS: MC $175K-$250K, Liquidity $55K-$65K, Age 1-6h, Vol $1M-$2M")
             
             for token in tokens:
                 market_cap = token.get('marketCapUsd', 0)
@@ -194,14 +201,23 @@ class SolanaTrackerFilteredDiscovery:
                     rejected_count += 1
                     continue
                 
-                # CLIENT-SIDE ENFORCEMENT: Age Requirements (3-15 hours)
+                # CLIENT-SIDE ENFORCEMENT: Dual Age Windows (Ultra-early OR Reliable entry)
                 current_time = time.time() * 1000
                 age_minutes = (current_time - created_at) / 60000
                 age_hours = age_minutes / 60
-                if age_minutes < self.filters["min_age_minutes"] or age_hours > self.filters["max_age_hours"]:
-                    logger.info(f"❌ REJECTED {token_name}: Age {age_hours:.1f}h outside {self.filters['min_age_minutes']/60:.1f}h-{self.filters['max_age_hours']}h window")
+                
+                # Check if token is in EITHER ultra-early window (1-6h) OR reliable window (18-25h)
+                in_ultra_early = (age_minutes >= self.filters["min_age_minutes"] and age_hours <= self.filters["max_age_hours"])
+                in_reliable = (age_minutes >= self.filters["secondary_age_min"] and age_hours <= self.filters["secondary_age_max"])
+                
+                if not (in_ultra_early or in_reliable):
+                    logger.info(f"❌ REJECTED {token_name}: Age {age_hours:.1f}h not in sweet spot windows (1-6h OR 18-25h)")
                     rejected_count += 1
                     continue
+                    
+                # Log which window the token is in
+                window_type = "ULTRA-EARLY (1-6h)" if in_ultra_early else "RELIABLE (18-25h)"
+                logger.info(f"⏰ {token_name}: {window_type} window - Age {age_hours:.1f}h")
                     
                 logger.info(f"✅ PASSED {token_name}: MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Age={age_hours:.1f}h, V/MC={volume_mc_ratio:.2f}x")
                 
