@@ -219,8 +219,8 @@ class ExitStrategyAILearning:
     def get_ai_adjusted_take_profit_levels(self, token_data: Dict[str, Any]) -> List[float]:
         """Get AI-adjusted take-profit levels based on learned patterns"""
         try:
-            # Default multipliers
-            base_multipliers = [3.0, 5.0, 8.0]
+            # Default multipliers - FIXED: Realistic profit targets (30%, 50%, 80%)
+            base_multipliers = [1.3, 1.5, 1.8]
             
             # Analyze token opportunity potential
             opportunity_score = self._assess_opportunity_potential(token_data)
@@ -252,7 +252,7 @@ class ExitStrategyAILearning:
             
         except Exception as e:
             logger.error(f"Error calculating AI-adjusted take-profit levels: {e}")
-            return [3.0, 5.0, 8.0]  # Fallback to defaults
+            return [1.3, 1.5, 1.8]  # Fallback to realistic defaults
     
     def should_hold_for_bigger_gains(self, token_data: Dict[str, Any], 
                                    current_roi: float, tp_level: int) -> bool:
