@@ -121,7 +121,7 @@ class SolanaTrackerFilteredDiscovery:
                 "minLiquidity": 50000,   # ❌ BROKEN - returns tokens with $17 liquidity (verified manually)
                 "minVolume_5m": 3000,    # ✅ MODERATE: Allow quality tokens through
                 "minCreatedAt": timestamp_72h_ago,
-                "maxCreatedAt": self.get_timestamp_15min_ago(),
+                "maxCreatedAt": self.get_timestamp_45min_ago(),  # FIXED: 3+ hours minimum age per filters
                 "sort": sort_method,
                 "limit": 150  # Increased limit for better discovery depth
             }
@@ -132,7 +132,7 @@ class SolanaTrackerFilteredDiscovery:
             
             logger.info(f"API params: {params}")
             logger.info(f"Making request to: {url}")
-            logger.info(f"Headers: {self.headers}")
+            logger.info("Headers: [API key present - not logged for security]")
             
             response = requests.get(url, headers=self.headers, params=params, timeout=30)
             logger.info(f"Response status: {response.status_code}")
@@ -160,43 +160,64 @@ class SolanaTrackerFilteredDiscovery:
             logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker")
             logger.warning(f"⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity")
             
-            # MINIMAL CLIENT-SIDE VALIDATION since API filters are working correctly
+            # MANDATORY CLIENT-SIDE VALIDATION: API filters are unreliable per architect review
             validated_tokens = []
             rejected_count = 0
             
-            logger.info(f"Processing {len(tokens)} pre-filtered tokens (API filters working correctly)")
+            logger.info(f"🔍 Processing {len(tokens)} tokens with STRICT CLIENT-SIDE validation")
+            logger.info(f"🎯 WINNER-CALIBRATED FILTERS: MC $80K-$400K, Liquidity ≥$60K, Age 3-15h, Volume/MC ≤2.0x")
             
             for token in tokens:
                 market_cap = token.get('marketCapUsd', 0)
                 liquidity = token.get('liquidityUsd', 0)  
                 volume_5m = token.get('volume_5m', 0)
+                volume_24h = token.get('volume_24h', 0)
                 created_at = token.get('createdAt', 0)
                 token_name = token.get('name', 'Unknown')
                 
-                # MINIMAL VALIDATION - API already filtered properly
-                failed_filters = []
+                # CLIENT-SIDE ENFORCEMENT: Market Cap (Winner-Calibrated)
+                if market_cap < self.filters["min_market_cap"] or market_cap > self.filters["max_market_cap"]:
+                    logger.info(f"❌ REJECTED {token_name}: MC ${market_cap:,.0f} outside ${self.filters['min_market_cap']:,.0f}-${self.filters['max_market_cap']:,.0f}")
+                    rejected_count += 1
+                    continue
                 
-                # Basic data quality check
+                # CLIENT-SIDE ENFORCEMENT: Liquidity (API unreliable, must verify)
+                if liquidity < self.filters["min_liquidity"]:
+                    logger.info(f"❌ REJECTED {token_name}: Liquidity ${liquidity:,.0f} < ${self.filters['min_liquidity']:,.0f}")
+                    rejected_count += 1
+                    continue
+                
+                # CLIENT-SIDE ENFORCEMENT: Volume/MC Ratio (Bot Detection)
+                volume_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
+                if volume_mc_ratio > self.filters["max_volume_mc_ratio"]:
+                    logger.info(f"❌ REJECTED {token_name}: Volume/MC ratio {volume_mc_ratio:.2f} > {self.filters['max_volume_mc_ratio']:.2f} (bot manipulation)")
+                    rejected_count += 1
+                    continue
+                
+                # CLIENT-SIDE ENFORCEMENT: Age Requirements (3-15 hours)
+                current_time = time.time() * 1000
+                age_minutes = (current_time - created_at) / 60000
+                age_hours = age_minutes / 60
+                if age_minutes < self.filters["min_age_minutes"] or age_hours > self.filters["max_age_hours"]:
+                    logger.info(f"❌ REJECTED {token_name}: Age {age_hours:.1f}h outside {self.filters['min_age_minutes']/60:.1f}h-{self.filters['max_age_hours']}h window")
+                    rejected_count += 1
+                    continue
+                    
+                logger.info(f"✅ PASSED {token_name}: MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Age={age_hours:.1f}h, V/MC={volume_mc_ratio:.2f}x")
+                
+                # Final data quality check
+                failed_filters = []
                 if not created_at or created_at == 0:
                     failed_filters.append(f"Missing timestamp")
                 
-                # Age validation (15min to 72h ago)
-                current_time_ms = int(time.time() * 1000)
-                min_age_ms = current_time_ms - (72 * 60 * 60 * 1000)  # 72h ago
-                max_age_ms = current_time_ms - (15 * 60 * 1000)       # 15min ago
-                
-                if created_at < min_age_ms or created_at > max_age_ms:
-                    failed_filters.append(f"Age outside 15m-72h range")
-                
-                # Skip only clearly invalid tokens
+                # Skip only clearly invalid tokens  
                 if failed_filters:
+                    logger.info(f"❌ REJECTED: {token_name} — {', '.join(failed_filters)}")
                     rejected_count += 1
-                    if rejected_count <= 3:
-                        logger.info(f"❌ REJECTED: {token_name} — {', '.join(failed_filters)}")
                     continue
                 
-                # Token passed validation - ready for processing
-                logger.info(f"✅ VALIDATED: {token_name} | MC=${market_cap:,.0f} | Liq=${liquidity:,.0f} | Vol5m=${volume_5m:,.0f}")
+                # Token passed all validations - ready for processing
+                logger.info(f"✅ FINAL VALIDATION PASSED: {token_name}")
                 validated_tokens.append(token)
             
             # Summary of filtering efficiency

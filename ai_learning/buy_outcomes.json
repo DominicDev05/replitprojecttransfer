@@ -491,5 +491,22 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757940214.516731,
+    "token_address": "Gj3QEXMDyP5VrTh4deonPGFXsNpXXLbuit7BKvZ2bonk",
+    "token_symbol": "BUY",
+    "token_name": "Buy Button",
+    "entry_market_cap": 98379,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 87.61080404630306,
+    "max_roi": 131.20241943894044,
+    "hours_held": 21.49116007241938,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]
