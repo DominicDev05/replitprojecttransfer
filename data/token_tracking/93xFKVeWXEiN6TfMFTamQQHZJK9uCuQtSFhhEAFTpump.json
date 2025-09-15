@@ -1,0 +1,49 @@
+{
+  "address": "93xFKVeWXEiN6TfMFTamQQHZJK9uCuQtSFhhEAFTpump",
+  "symbol": "STUNT",
+  "name": "STUNT",
+  "entry_time": 1757963772.476612,
+  "entry_price": 0.0002238,
+  "entry_market_cap": 226128,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758222972.476612,
+  "max_price_seen": 0.0002361,
+  "current_price": 0.0002214,
+  "last_price_update": 1757963977.423313,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00053712,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008952,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00143232,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

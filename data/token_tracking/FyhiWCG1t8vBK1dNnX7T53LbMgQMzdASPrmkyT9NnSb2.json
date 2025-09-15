@@ -1,0 +1,49 @@
+{
+  "address": "FyhiWCG1t8vBK1dNnX7T53LbMgQMzdASPrmkyT9NnSb2",
+  "symbol": "VLR",
+  "name": "Velora",
+  "entry_time": 1757963720.0792344,
+  "entry_price": 0.0004609,
+  "entry_market_cap": 463446,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758222920.0792344,
+  "max_price_seen": 0.0004734,
+  "current_price": 0.0004664,
+  "last_price_update": 1757963925.363249,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00110616,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0018436,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00294976,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}
