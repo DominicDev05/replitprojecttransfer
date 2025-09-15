@@ -2574,5 +2574,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "GYCsAkmZ4CaYdWZs8tJgNPULDMbaML5Zcp3ZVFzHdQWW": {
+    "token_address": "GYCsAkmZ4CaYdWZs8tJgNPULDMbaML5Zcp3ZVFzHdQWW",
+    "token_name": "live on treadmill till 100mill",
+    "token_symbol": "$Runner",
+    "signal_timestamp": "2025-09-15T14:22:57.188885",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "entry_price": 0.0003836,
+    "entry_market_cap": 384446.5160091259,
+    "entry_liquidity": 644818.15,
+    "entry_volume_24h": 28199632.12,
+    "age_hours_at_signal": 1.2443560902777777,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0003836,
+    "worst_price": 0.0003836,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

@@ -138,16 +138,22 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # BROAD DISCOVERY: Get many tokens, filter in pipeline for quality
-            # ARCHITECTURE FIX: Apply only basic time + sorting filters at API level
+            # BALANCED DISCOVERY: Apply reasonable basic filters to avoid random tokens
+            # ARCHITECTURE FIX: Basic quality filters at discovery level, detailed filtering in pipeline
             params = {
                 # TIME BOUNDS: Get tokens from 72h ago to 1h ago (broad time window)  
                 "minCreatedAt": timestamp_72h_ago,
                 "maxCreatedAt": int((time.time() - 60 * 60) * 1000),  # 1 hour ago: Ultra-early entry
+                
+                # BASIC QUALITY FILTERS: Prevent completely random tokens
+                "minMarketCap": 10000,      # $10K minimum - filter out brand new tokens
+                "minLiquidity": 5000,       # $5K minimum - ensure some tradability  
+                "minVolume_24h": 1000,      # $1K+ volume - show actual trading activity
+                
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
-                # INCREASED LIMIT: Get more tokens for pipeline processing
-                "limit": 200  # Increased: More tokens for pipeline to filter
+                # REASONABLE LIMIT: Get quality tokens for pipeline processing
+                "limit": 100  # Quality over quantity
             }
             
             # Add offset parameter only for deep search strategy (if API supports it)
