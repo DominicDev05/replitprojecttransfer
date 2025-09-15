@@ -11,6 +11,7 @@ Learns from every take-profit and sell signal outcome to get smarter about:
 import os
 import json
 import logging
+import time
 from datetime import datetime, timedelta
 from typing import Dict, Any, List, Optional, Tuple
 import numpy as np
@@ -219,8 +220,9 @@ class ExitStrategyAILearning:
     def get_ai_adjusted_take_profit_levels(self, token_data: Dict[str, Any]) -> List[float]:
         """Get AI-adjusted take-profit levels based on learned patterns"""
         try:
-            # Default multipliers - FIXED: Realistic profit targets (30%, 50%, 80%)
-            base_multipliers = [1.3, 1.5, 1.8]
+            # NOTE: This method is being deprecated in favor of dynamic AI decisions
+            # Keeping for backward compatibility during transition
+            base_multipliers = [3.0, 5.0, 8.0]
             
             # Analyze token opportunity potential
             opportunity_score = self._assess_opportunity_potential(token_data)
@@ -252,7 +254,7 @@ class ExitStrategyAILearning:
             
         except Exception as e:
             logger.error(f"Error calculating AI-adjusted take-profit levels: {e}")
-            return [1.3, 1.5, 1.8]  # Fallback to realistic defaults
+            return [3.0, 5.0, 8.0]  # Fallback (being deprecated)
     
     def should_hold_for_bigger_gains(self, token_data: Dict[str, Any], 
                                    current_roi: float, tp_level: int) -> bool:
@@ -403,6 +405,35 @@ class ExitStrategyAILearning:
         """Assess how resilient token is to drawdowns"""
         # Placeholder - implement based on historical resilience patterns
         return 0.5
+    
+    def record_ai_exit_decision(self, token_data: Dict[str, Any], decision_type: str, 
+                                percent_exit: float, roi_at_decision: float, reasoning: str):
+        """Record AI-driven exit decision for learning"""
+        try:
+            decision_record = {
+                "timestamp": time.time(),
+                "token_symbol": token_data.get("symbol", "UNKNOWN"),
+                "token_address": token_data.get("address", ""),
+                "decision_type": decision_type,
+                "percent_exit": percent_exit,
+                "roi_at_decision": roi_at_decision,
+                "reasoning": reasoning,
+                "market_cap": token_data.get("market_cap", 0),
+                "liquidity": token_data.get("liquidity", 0),
+                "chart_trend": token_data.get("chart_trend", "unknown"),
+                "social_score": token_data.get("social_score", 0)
+            }
+            
+            # Add to outcomes for learning
+            self.exit_outcomes.append(decision_record)
+            
+            # Auto-save
+            self.save_exit_learning_data()
+            
+            logger.info(f"📚 AI Decision Recorded: {decision_type} {percent_exit}% for {token_data.get('symbol')} - {reasoning}")
+            
+        except Exception as e:
+            logger.error(f"Error recording AI exit decision: {e}")
     
     def _find_similar_token_outcomes(self, token_data: Dict[str, Any]) -> List[Dict]:
         """Find outcomes from similar tokens"""

@@ -1904,5 +1904,18 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": 1757970127.0424595,
+    "token_symbol": "GIVE",
+    "token_address": "CzNzRibBZHKgLMB7U3CX6p75E61Hv9GdhR1Vcn78pump",
+    "decision_type": "partial",
+    "percent_exit": 40.0,
+    "roi_at_decision": 57.58152820756963,
+    "reasoning": "Take 40% profits: prudent risk management. Current ROI: +57.6%",
+    "market_cap": 0,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

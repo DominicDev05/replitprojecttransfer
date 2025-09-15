@@ -175,62 +175,128 @@ class TokenMonitor:
             logger.error(f"❌ Signal analysis error for {self.state.symbol}: {e}")
     
     async def _check_take_profit_signals(self):
-        """Check for take-profit conditions"""
+        """AI-driven intelligent exit decisions"""
+        try:
+            # Import AI decision engine
+            from ai_exit_decision_engine import ai_exit_engine
+            
+            # Skip decisions if too recent (avoid spam)
+            current_time = time.time()
+            if (hasattr(self.state, 'last_ai_decision_time') and 
+                current_time - self.state.last_ai_decision_time < 300):  # 5 minute cooldown
+                return
+                
+            # Get enriched token data for AI analysis
+            token_data = build_enriched_token_data(self.state)
+            
+            # Let AI make the exit decision
+            decision = ai_exit_engine.make_exit_decision(token_data, self.state)
+            
+            # Update decision timestamp
+            self.state.last_ai_decision_time = current_time
+            
+            # Act on AI decision
+            if decision.action_type == 'hold':
+                # Log AI reasoning but don't send signal
+                logger.info(f"🧠 AI Decision for {self.state.symbol}: {decision.reasoning}")
+                
+            elif decision.action_type == 'partial':
+                # AI wants partial exit
+                await self._execute_partial_exit(decision, token_data)
+                
+            elif decision.action_type == 'full':
+                # AI wants full exit
+                await self._execute_full_exit(decision, token_data)
+                
+            elif decision.action_type == 'trail_adjust':
+                # AI wants to adjust trailing stop
+                await self._adjust_trailing_stop(decision, token_data)
+                
+        except Exception as e:
+            logger.error(f"❌ AI decision error for {self.state.symbol}: {e}")
+            # Fallback to simple trailing stop if AI fails
+            await self._fallback_trailing_stop()
+    
+    async def _execute_partial_exit(self, decision, token_data):
+        """Execute AI-recommended partial exit"""
+        try:
+            # Record the AI decision
+            exit_strategy_ai.record_ai_exit_decision(
+                token_data=token_data,
+                decision_type='partial',
+                percent_exit=decision.percent_to_exit,
+                roi_at_decision=self.state.current_roi_pct,
+                reasoning=decision.reasoning
+            )
+            
+            # Send partial take-profit signal with AI reasoning
+            await self.manager._send_take_profit_signal(
+                self.state, 
+                None,  # No fixed TP level for AI decisions
+                f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}"
+            )
+            
+            # Update position tracking
+            self.state.take_profits_hit += 1
+            self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
+            
+            logger.info(f"🧠 AI Partial Exit: {self.state.symbol} - {decision.reasoning}")
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to execute partial exit: {e}")
+    
+    async def _execute_full_exit(self, decision, token_data):
+        """Execute AI-recommended full exit"""
+        try:
+            # Record the AI decision
+            exit_strategy_ai.record_ai_exit_decision(
+                token_data=token_data,
+                decision_type='full',
+                percent_exit=100.0,
+                roi_at_decision=self.state.current_roi_pct,
+                reasoning=decision.reasoning
+            )
+            
+            # Send full exit signal
+            await self.manager._send_sell_signal(
+                self.state,
+                decision.reasoning
+            )
+            
+            # Mark as stopped
+            self.state.stop_reason = "AI_FULL_EXIT"
+            self.state.signals_sent.append("AI_FULL_EXIT")
+            
+            logger.info(f"🧠 AI Full Exit: {self.state.symbol} - {decision.reasoning}")
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to execute full exit: {e}")
+    
+    async def _adjust_trailing_stop(self, decision, token_data):
+        """Adjust trailing stop based on AI recommendation"""
+        try:
+            # AI can adjust trailing stop based on volatility/momentum
+            logger.info(f"🧠 AI Trail Adjust: {self.state.symbol} - {decision.reasoning}")
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to adjust trailing stop: {e}")
+    
+    async def _fallback_trailing_stop(self):
+        """Fallback trailing stop if AI fails"""
         current_roi = self.state.current_roi_pct
         
-        # Check price-based take-profits
-        for tp_level in self.state.take_profit_levels:
-            if not tp_level.hit and self.state.current_price >= tp_level.target_price:
-                # Hit the take-profit level
-                self.state.hit_take_profit(tp_level.level)
-                
-                # AI LEARNING: Record take-profit outcome
-                try:
-                    hours_held = (time.time() - self.state.entry_time) / 3600
-                    token_data = build_enriched_token_data(self.state)
-                    
-                    exit_strategy_ai.record_take_profit_outcome(
-                        token_data=token_data,
-                        take_profit_level=tp_level.level,
-                        roi_at_exit=self.state.current_roi_pct,
-                        max_roi_achieved=self.state.max_roi_pct,
-                        hours_held=hours_held
-                    )
-                except Exception as e:
-                    logger.error(f"❌ Failed to record take-profit outcome: {e}")
-                
-                await self.manager._send_take_profit_signal(self.state, tp_level, "Price Target Hit")
-                logger.info(f"🎯 TP{tp_level.level} hit for {self.state.symbol} at {tp_level.target_multiplier:.1f}x")
-        
-        # Check trailing take-profit (retracement from high while profitable)
+        # Simple trailing stop as fallback
         if (current_roi > 20 and  # Must be profitable
-            self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct and
-            self.state.take_profits_hit < 3):
+            self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct):
             
-            # AI LEARNING: Record trailing take-profit outcome
-            try:
-                hours_held = (time.time() - self.state.entry_time) / 3600
-                token_data = build_enriched_token_data(self.state)
-                
-                exit_strategy_ai.record_take_profit_outcome(
-                    token_data=token_data,
-                    take_profit_level=999,  # Special marker for trailing TP
-                    roi_at_exit=self.state.current_roi_pct,
-                    max_roi_achieved=self.state.max_roi_pct,
-                    hours_held=hours_held
-                )
-            except Exception as e:
-                logger.error(f"❌ Failed to record trailing TP outcome: {e}")
-            
-            # Send trailing take-profit signal
             await self.manager._send_take_profit_signal(
                 self.state, 
                 None, 
-                f"Trailing Stop: {self.state.drawdown_from_peak_pct:.1f}% retracement from peak"
+                f"Fallback Trailing Stop: {self.state.drawdown_from_peak_pct:.1f}% retracement"
             )
             self.state.take_profits_hit += 1
-            self.state.signals_sent.append(f"TRAILING_TP")
-            logger.info(f"📉 Trailing TP for {self.state.symbol}: {self.state.drawdown_from_peak_pct:.1f}% retracement")
+            self.state.signals_sent.append("FALLBACK_TP")
+            logger.info(f"📉 Fallback TP for {self.state.symbol}: {self.state.drawdown_from_peak_pct:.1f}% retracement")
     
     async def _check_sell_signals(self):
         """Check for sell signal conditions"""
