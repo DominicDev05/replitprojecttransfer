@@ -1917,5 +1917,18 @@
     "liquidity": 0,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1757970435.219337,
+    "token_symbol": "GIVE",
+    "token_address": "CzNzRibBZHKgLMB7U3CX6p75E61Hv9GdhR1Vcn78pump",
+    "decision_type": "partial",
+    "percent_exit": 35.0,
+    "roi_at_decision": 40.514163294453695,
+    "reasoning": "Take 35% profits: moderate reversal risk, high volatility regime. Current ROI: +40.5%",
+    "market_cap": 0,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]
