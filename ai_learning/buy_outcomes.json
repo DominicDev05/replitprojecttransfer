@@ -508,5 +508,22 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757941143.9980628,
+    "token_address": "HbKZ3Ek2YyaANR78baUTW8u5bFUpounUurFCB5LMXsXd",
+    "token_symbol": "XVM",
+    "token_name": "Volt",
+    "entry_market_cap": 420061,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -35.16685845799769,
+    "max_roi": 20.0,
+    "hours_held": 0.42061276766988964,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

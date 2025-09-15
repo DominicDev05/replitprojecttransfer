@@ -1512,5 +1512,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T12:59:03.971962",
+    "token_address": "HbKZ3Ek2YyaANR78baUTW8u5bFUpounUurFCB5LMXsXd",
+    "token_symbol": "XVM",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -35.16685845799769,
+    "max_roi_achieved": 20.0,
+    "final_roi": null,
+    "hours_held": 0.4206110793352127,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 420061,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T12:59:03.978045",
+    "token_address": "HbKZ3Ek2YyaANR78baUTW8u5bFUpounUurFCB5LMXsXd",
+    "token_symbol": "XVM",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -35.16685845799769,
+    "max_roi_achieved": 20.0,
+    "hours_held": 0.42061276766988964,
+    "opportunity_size": "minimal",
+    "outcome_category": "large_loss",
+    "entry_market_cap": 420061,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
