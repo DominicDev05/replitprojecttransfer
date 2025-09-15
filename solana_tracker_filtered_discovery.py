@@ -42,17 +42,18 @@ class SolanaTrackerFilteredDiscovery:
         }
         
         # ULTRA-STRICT FILTERS: Focus on quality over quantity - targeting ~5 signals/day vs previous ~93/day
-        # Based on 8.3% win rate analysis - dramatically tightened to improve performance
+        # Based on ACTUAL WINNER ANALYSIS - calibrated to let profitable tokens through
+        # WINNER DATA: SOLFOOD ($175K MC, +236% ROI), BUY ($98K MC, +124% ROI), SLACKER ($317K MC, +29% ROI)
         self.filters = {
-            "min_market_cap": 300000,   # DOUBLED: Focus on established tokens with stability
-            "max_market_cap": 600000,   # INCREASED: Avoid overhyped mega-caps
-            "min_liquidity": 120000,    # DOUBLED: Much higher liquidity requirement reduces rug risk
-            "max_liquidity": 400000,    # INCREASED: Avoid whale manipulation scenarios
-            "min_volume_5m": 2000,      # DOUBLED: Ensure real trading activity 
-            "min_volume_24h": 600000,   # DOUBLED: Ensure genuine strong interest
-            "max_volume_mc_ratio": 2.5, # TIGHTENED: Stricter bot manipulation detection
-            "min_age_minutes": 240,     # DOUBLED: 4 hours minimum - optimal entry timing  
-            "max_age_hours": 12         # HALVED: Tighter window for fresh opportunities
+            "min_market_cap": 80000,    # LOWERED: Based on BUY winner ($98K MC, +124% ROI)
+            "max_market_cap": 400000,   # LOWERED: Based on SLACKER winner range, avoid overhyped mega-caps
+            "min_liquidity": 60000,     # MODERATE: Balance between rug protection and accessibility
+            "max_liquidity": 300000,    # TIGHTENED: Avoid whale manipulation scenarios  
+            "min_volume_5m": 3000,      # MODERATE: Ensure real trading activity
+            "min_volume_24h": 400000,   # MODERATE: Ensure genuine interest but not unreachable
+            "max_volume_mc_ratio": 2.0, # STRICTER: Enhanced bot manipulation detection
+            "min_age_minutes": 180,     # 3 hours: Optimal entry timing based on winner analysis
+            "max_age_hours": 15         # INCREASED: Slightly wider window for quality opportunities
         }
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
@@ -113,12 +114,12 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # API FILTERS - Market cap and volume filters work, but liquidity needs verification  
+            # API FILTERS - WINNER-CALIBRATED: Based on actual profitable token analysis
             params = {
-                "minMarketCap": 300000,  # ✅ ULTRA-STRICT: Tripled minimum market cap for quality
-                "maxMarketCap": 500000,  # ✅ Working - max range for memecoins
-                "minLiquidity": 50000,   # ❌ BROKEN - returns tokens with $17 liquidity
-                "minVolume_5m": 5000,    # ✅ Working - filters by volume correctly
+                "minMarketCap": 80000,   # ✅ WINNER-BASED: BUY token ($98K MC, +124% ROI) 
+                "maxMarketCap": 400000,  # ✅ WINNER-BASED: SLACKER range, avoid mega-caps
+                "minLiquidity": 50000,   # ❌ BROKEN - returns tokens with $17 liquidity (verified manually)
+                "minVolume_5m": 3000,    # ✅ MODERATE: Allow quality tokens through
                 "minCreatedAt": timestamp_72h_ago,
                 "maxCreatedAt": self.get_timestamp_15min_ago(),
                 "sort": sort_method,

@@ -111,19 +111,25 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         score += 1
         logger.info(f"✓ Established Community: {holder_count} holders > 1K (+1 point)")
 
-    # Factor 9: Chart Trend Analysis (up to 3 points, can be negative)
+    # Factor 9: MANDATORY Chart Trend Analysis (up to +3 points, down to -5 points)
     trend_score = token_data.get("trend_score", 0)
-    trend_direction = token_data.get("trend_direction", "neutral")
+    trend_direction = token_data.get("trend_direction", "neutral") 
     lifecycle_stage = token_data.get("lifecycle_stage", "unknown")
     
-    if trend_score != 0:
+    # CRITICAL: Block tokens with missing chart analysis (99% of signals had "unknown")
+    if trend_direction == "unknown" or lifecycle_stage == "unknown":
+        logger.error(f"🚨 BLOCKING TOKEN: Missing chart analysis (trend: {trend_direction}, stage: {lifecycle_stage})")
+        return -999  # Force rejection for incomplete chart analysis
+    
+    if trend_score > 0:
         score += trend_score
-        if trend_score > 0:
-            logger.info(f"✅ Factor 8 AWARDED: {trend_direction} chart trend (+{trend_score} points, {lifecycle_stage} stage)")
-        else:
-            logger.warning(f"⚠️ Factor 8 PENALTY: {trend_direction} chart trend ({trend_score} points, {lifecycle_stage} stage)")
+        logger.info(f"✅ Factor 9 AWARDED: {trend_direction} chart trend (+{trend_score} points, {lifecycle_stage} stage)")
+    elif trend_score < 0:
+        score += trend_score  # Add negative score (penalty)
+        logger.warning(f"⚠️ Factor 9 PENALTY: {trend_direction} chart trend ({trend_score} points, {lifecycle_stage} stage)")
     else:
-        logger.info(f"➡️ Factor 8: Neutral chart trend ({trend_direction}, {lifecycle_stage} stage)")
+        # Even neutral trends get some consideration if properly analyzed
+        logger.info(f"➡️ Factor 9: Neutral chart trend ({trend_direction}, {lifecycle_stage} stage)")
 
     logger.info(f"🎯 Base Conviction Score: {score}/16 points (including chart analysis)")
     
@@ -223,11 +229,18 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
         early_threshold = 9  # ULTRA-STRICT: Raised from 7 to 9 for quality focus
         sniper_threshold = 12  # ULTRA-STRICT: Raised from 10 to 12 for elite signals
     
-    # Check for death spiral or extreme bearish patterns first
+    # SECURITY: Check for death spiral or extreme bearish patterns first
     trend_direction = token_data.get("trend_direction", "neutral")
     trend_score = token_data.get("trend_score", 0)
     
-    # Hard block for death spirals regardless of social metrics
+    # CRITICAL: Require proper chart analysis (prevent 99% "unknown" problem)
+    if trend_direction == "unknown" or token_data.get("lifecycle_stage") == "unknown":
+        decision = "SKIP"
+        signal_type = "INCOMPLETE_ANALYSIS"
+        analysis = f"🚨 BLOCKED: Incomplete chart analysis\nTrend: {trend_direction}\nLifecycle: {token_data.get('lifecycle_stage', 'unknown')}\nChart analysis is now MANDATORY for quality control"
+        return decision, signal_type, conviction_score, analysis
+    
+    # Hard block for death spirals regardless of social metrics  
     if trend_direction == "death_spiral" or trend_score <= -4:
         decision = "SKIP"
         signal_type = "DEATH_SPIRAL_BLOCKED"
