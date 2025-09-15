@@ -187,7 +187,19 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         symbol = token_data.get('symbol', 'UNKNOWN')
         name = token_data.get('name', 'Unknown Token')
         address = token_data.get('address', '')
-        confidence = int(float(token_data.get('confidence_score', 75)))
+        # Get confidence with enhanced calculation and proper fallback handling
+        raw_confidence = token_data.get('confidence_score', 75)
+        if raw_confidence and raw_confidence > 0:
+            confidence = max(25, int(float(raw_confidence)))
+        else:
+            # Fallback to enhanced calculation if available
+            try:
+                from decision_maker import DecisionMaker
+                decision_maker = DecisionMaker()
+                calculated_confidence = decision_maker.calculate_enhanced_confidence_score(token_data)
+                confidence = max(25, int(calculated_confidence)) if calculated_confidence > 0 else 75
+            except:
+                confidence = 75  # Ultimate fallback
         market_cap = float(token_data.get('market_cap', 0))
         volume_5min = float(token_data.get('volume_5min', 0))
         liquidity = float(token_data.get('liquidity', 0))

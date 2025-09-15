@@ -5878,5 +5878,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 230,
+    "token_name": "Freedom Of Speech",
+    "token_symbol": "Debate",
+    "token_address": "KPgzZJTpcePx5dCkPJUdruWRVBe7pgjps2pzw7fpump",
+    "signal_timestamp": "2025-09-15T22:52:53.610423",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 111753.76726089897,
+    "volume_5min_at_signal": 11040.0,
+    "liquidity_at_signal": 45196.31,
+    "price_at_signal": 0.0001071,
+    "tweet_count": 19,
+    "unique_users": 19,
+    "avg_engagement": 27805.157894736843,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
