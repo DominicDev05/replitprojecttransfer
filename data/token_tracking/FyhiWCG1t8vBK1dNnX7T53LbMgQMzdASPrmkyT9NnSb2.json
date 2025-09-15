@@ -12,8 +12,8 @@
   "status": "ACTIVE",
   "monitoring_deadline": 1758222920.0792344,
   "max_price_seen": 0.0005699,
-  "current_price": 0.000562,
-  "last_price_update": 1757967807.9974535,
+  "current_price": 0.0005603,
+  "last_price_update": 1757967899.7003467,
   "take_profit_levels": [
     {
       "level": 1,
