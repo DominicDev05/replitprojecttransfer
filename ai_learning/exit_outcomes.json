@@ -1702,5 +1702,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T19:30:40.100880",
+    "token_address": "58fehTKpz1ow1LWFwuQkgNd4r22cWXbynTgJqzjLpump",
+    "token_symbol": "GREYBTC",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -22.414599906410857,
+    "max_roi_achieved": 20.91717360786149,
+    "final_roi": null,
+    "hours_held": 8.68231529633204,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 213742,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T19:30:40.105099",
+    "token_address": "58fehTKpz1ow1LWFwuQkgNd4r22cWXbynTgJqzjLpump",
+    "token_symbol": "GREYBTC",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -22.414599906410857,
+    "max_roi_achieved": 20.91717360786149,
+    "hours_held": 8.682316466636127,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 213742,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]

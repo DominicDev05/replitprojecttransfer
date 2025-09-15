@@ -593,5 +593,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757964640.1080468,
+    "token_address": "58fehTKpz1ow1LWFwuQkgNd4r22cWXbynTgJqzjLpump",
+    "token_symbol": "GREYBTC",
+    "token_name": "GREYBTC",
+    "entry_market_cap": 213742,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -22.414599906410857,
+    "max_roi": 20.91717360786149,
+    "hours_held": 8.682316466636127,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

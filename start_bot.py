@@ -428,10 +428,13 @@ async def main():
                                 logger.warning(f"Historical analysis failed for {token_name}: {e}")
                                 token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
                             
-                            # OPTIMIZED CONVICTION SCORING: Based on historical performance
+                            # OPTIMIZED CONVICTION SCORING: Use direct V2 conviction scoring instead of adaptive system
                             try:
-                                from adaptive_conviction_system import adaptive_conviction_system
-                                enhanced_conviction, enhanced_analysis = adaptive_conviction_system.enhanced_conviction_scoring(token_data)
+                                # Use direct V2 conviction scoring for proper scores
+                                decision_result = make_dual_mode_decision(token_data)
+                                decision, signal_type_from_v2, enhanced_conviction, enhanced_analysis = decision_result
+                                
+                                logger.info(f"🎯 V2 CONVICTION SCORING: {token_name} = {enhanced_conviction} points, {signal_type_from_v2} mode")
                                 
                                 # MULTI-FACTOR RISK ANALYSIS: Replace hard conviction banning
                                 logger.info(f"🎯 Running multi-factor risk analysis for {token_name}")
