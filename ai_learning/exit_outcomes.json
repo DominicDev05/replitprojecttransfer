@@ -1664,5 +1664,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T14:44:18.105070",
+    "token_address": "zpYnUjeMXHDVWd5Yhp9raghB4HB2XiCgybaacV3pump",
+    "token_symbol": "SLACKER",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -17.630331753554504,
+    "max_roi_achieved": 32.82780410742495,
+    "final_roi": null,
+    "hours_held": 3.9172806970940695,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 316592,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T14:44:18.108743",
+    "token_address": "zpYnUjeMXHDVWd5Yhp9raghB4HB2XiCgybaacV3pump",
+    "token_symbol": "SLACKER",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -17.630331753554504,
+    "max_roi_achieved": 32.82780410742495,
+    "hours_held": 3.9172817303737006,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 316592,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]

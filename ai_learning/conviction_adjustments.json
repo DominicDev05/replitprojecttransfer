@@ -2,20 +2,20 @@
   "8": {
     "total_signals": 1,
     "profitable_signals": 0,
-    "total_roi": -18.25396825396825,
-    "max_roi_seen": 35.941043083900226,
+    "total_roi": -10.819808572617564,
+    "max_roi_seen": 39.03454015813565,
     "ten_x_count": 0,
-    "avg_roi": -18.25396825396825,
+    "avg_roi": -10.819808572617564,
     "success_rate": 0.0,
     "adjustment_factor": 1.0
   },
   "8": {
     "total_signals": 1,
     "profitable_signals": 0,
-    "total_roi": -10.819808572617564,
-    "max_roi_seen": 39.03454015813565,
+    "total_roi": -17.630331753554504,
+    "max_roi_seen": 32.82780410742495,
     "ten_x_count": 0,
-    "avg_roi": -10.819808572617564,
+    "avg_roi": -17.630331753554504,
     "success_rate": 0.0,
     "adjustment_factor": 1.0
   }
