@@ -1,0 +1,49 @@
+{
+  "address": "6CCFxgSXP5HaenJneafCSqxQqqnN3U7RTQmxyHwZpump",
+  "symbol": "FARMED",
+  "name": " you lowkey just got farmed :D",
+  "entry_time": 1757889360.1947317,
+  "entry_price": 0.0001779,
+  "entry_market_cap": 197407,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758148560.1947317,
+  "max_price_seen": 0.0002057,
+  "current_price": 0.0001235,
+  "last_price_update": 1757938536.83811,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005337,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008894999999999999,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0014232,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1757938536.9943023,
+  "final_price": 0.0001235,
+  "final_roi_pct": -30.578976953344572
+}

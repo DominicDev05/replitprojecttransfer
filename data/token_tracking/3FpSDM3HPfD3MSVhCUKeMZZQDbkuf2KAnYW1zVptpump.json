@@ -1,0 +1,53 @@
+{
+  "address": "3FpSDM3HPfD3MSVhCUKeMZZQDbkuf2KAnYW1zVptpump",
+  "symbol": "CLIPIT",
+  "name": "Clip It!",
+  "entry_time": 1757888936.6897488,
+  "entry_price": 0.0004082,
+  "entry_market_cap": 414799,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758148136.6897488,
+  "max_price_seen": 0.0006532,
+  "current_price": 0.0005223,
+  "last_price_update": 1757889225.983253,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00097968,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0016328,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0026124800000000004,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "TRAILING_TP",
+    "TRAILING_TP",
+    "TRAILING_TP"
+  ],
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1757889225.9909904,
+  "final_price": 0.0005223,
+  "final_roi_pct": 27.95198432141106
+}

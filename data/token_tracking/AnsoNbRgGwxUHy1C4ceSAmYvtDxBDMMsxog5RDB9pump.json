@@ -1,0 +1,49 @@
+{
+  "address": "AnsoNbRgGwxUHy1C4ceSAmYvtDxBDMMsxog5RDB9pump",
+  "symbol": "BECKER",
+  "name": "Alex Becker",
+  "entry_time": 1757888986.9730468,
+  "entry_price": 6.325e-05,
+  "entry_market_cap": 98086,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758148186.9730468,
+  "max_price_seen": 6.504e-05,
+  "current_price": 4.057e-05,
+  "last_price_update": 1757933307.272203,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00018975000000000003,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00031625,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.000506,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1757933307.3700135,
+  "final_price": 4.057e-05,
+  "final_roi_pct": -35.85770750988143
+}

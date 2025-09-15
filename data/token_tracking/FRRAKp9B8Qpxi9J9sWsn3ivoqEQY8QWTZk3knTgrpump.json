@@ -1,0 +1,49 @@
+{
+  "address": "FRRAKp9B8Qpxi9J9sWsn3ivoqEQY8QWTZk3knTgrpump",
+  "symbol": "UBER",
+  "name": "DOING UBER TIL 10MIL",
+  "entry_time": 1757933329.4379122,
+  "entry_price": 0.0004652,
+  "entry_market_cap": 470510,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758192529.4379122,
+  "max_price_seen": 0.0004652,
+  "current_price": 0.0002898,
+  "last_price_update": 1757938536.9069538,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00111648,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0018608,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00297728,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1757938537.0042772,
+  "final_price": 0.0002898,
+  "final_roi_pct": -37.70421324161651
+}

@@ -1,0 +1,49 @@
+{
+  "address": "6KeQaJXFHczWKjrcXdMGKP773JKQmMWDXy4446adpump",
+  "symbol": "ATOM",
+  "name": "Lost Bitcoin Layer",
+  "entry_time": 1757879394.7523935,
+  "entry_price": 0.0001681,
+  "entry_market_cap": 167977,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758138594.7523935,
+  "max_price_seen": 0.0001994,
+  "current_price": 0.0001199,
+  "last_price_update": 1757888920.7037299,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005043,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008405,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013448,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1757888920.7521937,
+  "final_price": 0.0001199,
+  "final_roi_pct": -28.673408685306363
+}

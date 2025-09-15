@@ -1,0 +1,49 @@
+{
+  "address": "14GMPMf3cRANLfJ9QYU19F5XogVGPjCB7f3NLACrpump",
+  "symbol": "DETECTIVE",
+  "name": "Just can't prove it",
+  "entry_time": 1757938560.9809177,
+  "entry_price": 0.0001764,
+  "entry_market_cap": 178528,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758197760.9809177,
+  "max_price_seen": 0.0001764,
+  "current_price": 0.0001764,
+  "last_price_update": 1757938561.0455513,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005292000000000001,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000882,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0014112,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

@@ -1,0 +1,49 @@
+{
+  "address": "BNs4XQRzJcMC1pqhKKjfsJrmFXHXoWhaGo2D1DJGpump",
+  "symbol": "HOMELESS",
+  "name": "HomeLess",
+  "entry_time": 1757879157.8677566,
+  "entry_price": 0.000342,
+  "entry_market_cap": 405409,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758138357.8677566,
+  "max_price_seen": 0.0004508,
+  "current_price": 0.0001357,
+  "last_price_update": 1757888920.7622917,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0008208,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.001368,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0021888000000000003,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1757888920.7769563,
+  "final_price": 0.0001357,
+  "final_roi_pct": -60.32163742690059
+}
