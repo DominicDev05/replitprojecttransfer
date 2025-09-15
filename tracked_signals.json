@@ -5794,5 +5794,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 227,
+    "token_name": "BREAD",
+    "token_symbol": "BREAD",
+    "token_address": "FaK32UGvw4sVjC62gHuPkcEhJd1h9VfhjAjxxeSupump",
+    "signal_timestamp": "2025-09-15T21:13:16.670966",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "confidence_percentage": 0.0,
+    "market_cap_at_signal": 498526.67694594944,
+    "volume_5min_at_signal": 9155.0,
+    "liquidity_at_signal": 96691.66,
+    "price_at_signal": 0.0004932,
+    "tweet_count": 19,
+    "unique_users": 17,
+    "avg_engagement": 40.421052631578945,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

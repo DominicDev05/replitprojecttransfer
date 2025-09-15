@@ -644,5 +644,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757970840.1740944,
+    "token_address": "CwEsxH4sZrSHm1wGuzH6ZB2oW8KB2RWNsCNrLMYfpump",
+    "token_symbol": "cliprank",
+    "token_name": "Clip Rank",
+    "entry_market_cap": 490701,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -27.56865165072509,
+    "max_roi": 11.43165689601975,
+    "hours_held": 0.6963912781741884,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

@@ -2994,5 +2994,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "FaK32UGvw4sVjC62gHuPkcEhJd1h9VfhjAjxxeSupump": {
+    "token_address": "FaK32UGvw4sVjC62gHuPkcEhJd1h9VfhjAjxxeSupump",
+    "token_name": "BREAD",
+    "token_symbol": "BREAD",
+    "signal_timestamp": "2025-09-15T21:13:16.657576",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0004932,
+    "entry_market_cap": 498526.67694594944,
+    "entry_liquidity": 96691.66,
+    "entry_volume_24h": 3030599.69,
+    "age_hours_at_signal": 7.584505976666667,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004932,
+    "worst_price": 0.0004932,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
