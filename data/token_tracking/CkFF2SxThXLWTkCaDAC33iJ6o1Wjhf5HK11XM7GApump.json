@@ -1,0 +1,49 @@
+{
+  "address": "CkFF2SxThXLWTkCaDAC33iJ6o1Wjhf5HK11XM7GApump",
+  "symbol": "tedzhar",
+  "name": "tedzhar",
+  "entry_time": 1757971122.2754693,
+  "entry_price": 0.0004196,
+  "entry_market_cap": 435115,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758230322.2754693,
+  "max_price_seen": 0.0004461,
+  "current_price": 0.0004276,
+  "last_price_update": 1757971192.8764224,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00100704,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0016784,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0026854400000000003,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

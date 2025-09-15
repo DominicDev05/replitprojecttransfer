@@ -3022,5 +3022,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "CkFF2SxThXLWTkCaDAC33iJ6o1Wjhf5HK11XM7GApump": {
+    "token_address": "CkFF2SxThXLWTkCaDAC33iJ6o1Wjhf5HK11XM7GApump",
+    "token_name": "tedzhar",
+    "token_symbol": "tedzhar",
+    "signal_timestamp": "2025-09-15T21:18:41.713233",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0004196,
+    "entry_market_cap": 435115.01995749975,
+    "entry_liquidity": 87316.71,
+    "entry_volume_24h": 1905482.43,
+    "age_hours_at_signal": 17.000413994166667,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004196,
+    "worst_price": 0.0004196,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

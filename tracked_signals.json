@@ -5822,5 +5822,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 228,
+    "token_name": "tedzhar",
+    "token_symbol": "tedzhar",
+    "token_address": "CkFF2SxThXLWTkCaDAC33iJ6o1Wjhf5HK11XM7GApump",
+    "signal_timestamp": "2025-09-15T21:18:41.721469",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "confidence_percentage": 0.0,
+    "market_cap_at_signal": 435115.01995749975,
+    "volume_5min_at_signal": 33175.0,
+    "liquidity_at_signal": 87316.71,
+    "price_at_signal": 0.0004196,
+    "tweet_count": 18,
+    "unique_users": 8,
+    "avg_engagement": 360.0,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
