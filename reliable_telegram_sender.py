@@ -86,7 +86,7 @@ def _should_block_duplicate(token_address: str, message_type: str, message: str)
     signal_key = f"{token_address}_{message_type}"
     if signal_key in _last_signal_cache:
         time_since = current_time - _last_signal_cache[signal_key]['timestamp']
-        if time_since < 60:  # Minimum 1 minute between same signal types
+        if time_since < 180:  # Minimum 3 minutes between same signal types
             logger.warning(f"🚫 Blocking {message_type} for {token_address[:8]}... (cooldown: {time_since:.1f}s)")
             return True
     
