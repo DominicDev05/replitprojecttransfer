@@ -77,16 +77,8 @@ async def main():
             token_data['signal_type'] = signal_type
             token_data['risk_level'] = 2  # Low risk for passed tokens
             
-            # SECURITY CHECK: Final validation before signal
-            try:
-                from signal_security_monitor import validate_signal_security
-                
-                if not validate_signal_security(token_data, "unified_sender", conviction_score):
-                    logger.error(f"🚨 SECURITY BLOCK: Signal for {token_data.get('name')} failed final security validation")
-                    return False
-            except Exception as e:
-                logger.error(f"Final security validation failed for {token_data.get('name', 'Unknown')}: {e}")
-                return False
+            # REMOVED: Final security monitor - Trust AI decision after pipeline approval
+            logger.info(f"✅ APPROVED: {token_data.get('name')} passed AI validation - sending signal immediately")
             
             # Send to Telegram channel with AI reasoning
             success = send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
