@@ -1886,5 +1886,23 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T20:46:17.965102",
+    "token_address": "FEsfj8QakGwUUYBbt5Lit8NU7ZNbmdDYzhm9VWBhpump",
+    "token_symbol": "Moon",
+    "exit_type": "take_profit",
+    "take_profit_level": 999,
+    "roi_at_exit": 59.15613621760548,
+    "max_roi_achieved": 92.6750910259156,
+    "hours_held": 1.5184274572796292,
+    "opportunity_missed": 33.51895480831013,
+    "was_premature": true,
+    "entry_market_cap": 470780,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
