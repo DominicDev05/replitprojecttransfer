@@ -542,5 +542,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757943292.749348,
+    "token_address": "14GMPMf3cRANLfJ9QYU19F5XogVGPjCB7f3NLACrpump",
+    "token_symbol": "DETECTIVE",
+    "token_name": "Just can't prove it",
+    "entry_market_cap": 178528,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -18.25396825396825,
+    "max_roi": 35.941043083900226,
+    "hours_held": 1.3143782299757003,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

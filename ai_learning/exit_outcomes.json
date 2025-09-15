@@ -1588,5 +1588,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T13:34:52.723771",
+    "token_address": "14GMPMf3cRANLfJ9QYU19F5XogVGPjCB7f3NLACrpump",
+    "token_symbol": "DETECTIVE",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -18.25396825396825,
+    "max_roi_achieved": 35.941043083900226,
+    "final_roi": null,
+    "hours_held": 1.3143730115890504,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 178528,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-15T13:34:52.742561",
+    "token_address": "14GMPMf3cRANLfJ9QYU19F5XogVGPjCB7f3NLACrpump",
+    "token_symbol": "DETECTIVE",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -18.25396825396825,
+    "max_roi_achieved": 35.941043083900226,
+    "hours_held": 1.3143782299757003,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 178528,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
