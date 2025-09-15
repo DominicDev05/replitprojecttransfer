@@ -11,6 +11,7 @@ import logging
 import requests
 import datetime
 import time
+import hashlib
 from typing import Dict, Any, Optional
 
 # Set up logging
@@ -39,6 +40,61 @@ PERSONAL_ID = 7426699378  # From config.py
 
 # Channel to send signals to
 CHANNEL_ID = "@coincatcheraibot"  # The Coin Catcher channel
+
+# Anti-spam cache for deduplication (5 minute TTL)
+_message_cache = {}
+_last_signal_cache = {}
+MESSAGE_COOLDOWN = 300  # 5 minutes
+
+def _clean_expired_cache():
+    """Clean expired entries from caches"""
+    current_time = time.time()
+    
+    # Clean message cache (keep for 10 minutes)
+    expired_msg_keys = [k for k, v in _message_cache.items() if current_time - v > 600]
+    for k in expired_msg_keys:
+        del _message_cache[k]
+    
+    # Clean signal cache (keep for 5 minutes)
+    expired_signal_keys = [k for k, v in _last_signal_cache.items() if current_time - v['timestamp'] > MESSAGE_COOLDOWN]
+    for k in expired_signal_keys:
+        del _last_signal_cache[k]
+
+def _get_message_hash(message: str) -> str:
+    """Get hash of message content for deduplication"""
+    # Remove timestamps and dynamic parts for better deduplication
+    cleaned = message.replace(datetime.datetime.now().strftime('%H:%M'), 'XX:XX')
+    return hashlib.md5(cleaned.encode()).hexdigest()[:12]
+
+def _should_block_duplicate(token_address: str, message_type: str, message: str) -> bool:
+    """Check if message should be blocked as duplicate"""
+    current_time = time.time()
+    _clean_expired_cache()
+    
+    # Create cache key
+    msg_hash = _get_message_hash(message)
+    cache_key = f"{token_address}_{message_type}_{msg_hash}"
+    
+    # Check if identical message sent recently
+    if cache_key in _message_cache:
+        time_since = current_time - _message_cache[cache_key]
+        if time_since < MESSAGE_COOLDOWN:
+            logger.warning(f"🚫 Blocking duplicate {message_type} for {token_address[:8]}... (sent {time_since:.1f}s ago)")
+            return True
+    
+    # Check signal-specific cooldown
+    signal_key = f"{token_address}_{message_type}"
+    if signal_key in _last_signal_cache:
+        time_since = current_time - _last_signal_cache[signal_key]['timestamp']
+        if time_since < 60:  # Minimum 1 minute between same signal types
+            logger.warning(f"🚫 Blocking {message_type} for {token_address[:8]}... (cooldown: {time_since:.1f}s)")
+            return True
+    
+    # Record this message
+    _message_cache[cache_key] = current_time
+    _last_signal_cache[signal_key] = {'timestamp': current_time, 'hash': msg_hash}
+    
+    return False
 
 def send_message(message: str, parse_mode="Markdown") -> bool:
     """
@@ -87,14 +143,13 @@ def send_message(message: str, parse_mode="Markdown") -> bool:
     logger.error("All targets failed, could not send message")
     return False
 
-def _calculate_profit_amount(tracking_state, roi_percentage: float) -> float:
-    """Calculate profit amount in dollars assuming $1000 entry"""
+def _format_multiplier(roi_percentage: float) -> str:
+    """Format ROI as multiplier (e.g., 200% = 3.0x, 1262% = 13.6x, 20% = 1.2x)"""
     try:
-        # Assume standard $1000 entry for profit calculation
-        entry_amount = 1000.0
-        return entry_amount * (roi_percentage / 100.0)
+        multiplier = 1 + (roi_percentage / 100.0)
+        return f"{multiplier:.1f}x"
     except:
-        return 0.0
+        return "1.0x"
 
 def _format_duration(hours: float) -> str:
     """Format duration properly instead of messy decimals"""
@@ -514,6 +569,17 @@ def send_take_profit_signal(tracking_state, tp_level: Optional = None, reason: s
         Success status
     """
     try:
+        # Anti-spam check
+        message_type = "TAKE_PROFIT"
+        token_address = tracking_state.address
+        
+        # Create preview message for spam detection
+        current_roi = tracking_state.current_roi_pct
+        preview_msg = f"TAKE PROFIT SIGNAL {tracking_state.symbol} {current_roi:+.1f}% {reason}"
+        
+        if _should_block_duplicate(token_address, message_type, preview_msg):
+            logger.info(f"⏭️ Skipped duplicate take profit signal for {tracking_state.symbol}")
+            return True  # Return True to avoid error handling
         current_roi = tracking_state.current_roi_pct
         current_mc = int(tracking_state.current_price * tracking_state.entry_market_cap / tracking_state.entry_price) if tracking_state.entry_price > 0 else 0
         
@@ -531,7 +597,7 @@ def send_take_profit_signal(tracking_state, tp_level: Optional = None, reason: s
             f"*{tracking_state.symbol}* ({tracking_state.name})\n"
             f"`{tracking_state.address}`\n\n"
             f"📊 *{level_text} Hit*\n"
-            f"💰 Current ROI: *{current_roi:+.1f}%* (${_calculate_profit_amount(tracking_state, current_roi):,.0f})\n"
+            f"💰 Current ROI: *{current_roi:+.1f}%* ({_format_multiplier(current_roi)})\n"
             f"📈 Target: {target_text}\n"
             f"💵 Current MC: ${current_mc//1000}K\n\n"
             f"📝 *Reason:* {reason}\n\n"
@@ -580,7 +646,7 @@ def send_sell_signal(tracking_state, reason: str) -> bool:
             f"*{tracking_state.symbol}* ({tracking_state.name})\n"
             f"`{tracking_state.address}`\n\n"
             f"📊 *Performance Summary*\n"
-            f"💰 Current ROI: *{current_roi:+.1f}%* (${_calculate_profit_amount(tracking_state, current_roi):,.0f})\n"
+            f"💰 Current ROI: *{current_roi:+.1f}%* ({_format_multiplier(current_roi)})\n"
             f"📈 Peak ROI: {max_roi:+.1f}%\n"
             f"📉 Drawdown: {tracking_state.drawdown_from_peak_pct:.1f}%\n"
             f"💵 Current MC: ${current_mc//1000}K\n\n"
@@ -641,7 +707,7 @@ def send_monitor_stop_notification(tracking_state) -> bool:
             f"*{tracking_state.symbol}* ({tracking_state.name})\n"
             f"`{tracking_state.address}`\n\n"
             f"📊 *Final Performance*\n"
-            f"💰 Final ROI: *{final_roi:+.1f}%* (${_calculate_profit_amount(tracking_state, final_roi):,.0f}) ({performance})\n"
+            f"💰 Final ROI: *{final_roi:+.1f}%* ({_format_multiplier(final_roi)}) ({performance})\n"
             f"📈 Peak ROI: {max_roi:+.1f}%\n"
             f"🎯 TP Signals: {tracking_state.take_profits_hit}/3\n"
             f"⏰ Monitored: {_format_duration(hours_monitored)}\n\n"
