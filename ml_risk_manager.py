@@ -445,13 +445,17 @@ class MLRiskManager:
             else:
                 return {'action': 'MONITOR', 'urgency': 'LOW', 'current_roi': current_roi}
     
-    def _analyze_chart_risk(self, token_address: str) -> Dict[str, Any]:
+    async def _analyze_chart_risk(self, token_address: str) -> Dict[str, Any]:
         """Analyze chart patterns for bearish signals"""
         try:
             from chart_analyzer import ChartAnalyzer
             
             chart_analyzer = ChartAnalyzer()
-            analysis = chart_analyzer.analyze_token_chart(token_address)
+            try:
+                analysis = await chart_analyzer.analyze_token_chart(token_address)
+            finally:
+                # CRITICAL: Always close the session to prevent resource leaks
+                await chart_analyzer.close()
             
             trend_direction = analysis.get('trend_direction', 'neutral')
             trend_score = analysis.get('trend_score', 0)

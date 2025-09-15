@@ -261,7 +261,11 @@ class TokenMonitor:
         # Chart-based sell signals
         try:
             chart_analyzer = ChartAnalyzer()
-            chart_result = await chart_analyzer.analyze_token_chart(self.state.address)
+            try:
+                chart_result = await chart_analyzer.analyze_token_chart(self.state.address)
+            finally:
+                # CRITICAL: Always close the session to prevent resource leaks
+                await chart_analyzer.close()
             
             # Death spiral detection
             if chart_result.get('trend_direction') == 'death_spiral':

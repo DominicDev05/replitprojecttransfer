@@ -5542,5 +5542,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 218,
+    "token_name": "Volt",
+    "token_symbol": "XVM",
+    "token_address": "HbKZ3Ek2YyaANR78baUTW8u5bFUpounUurFCB5LMXsXd",
+    "signal_timestamp": "2025-09-15T12:33:49.157334",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 420061.04661600187,
+    "volume_5min_at_signal": 1253700.0,
+    "liquidity_at_signal": 569096.11,
+    "price_at_signal": 0.0004345,
+    "tweet_count": 18,
+    "unique_users": 9,
+    "avg_engagement": 173.72222222222223,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

@@ -30,18 +30,11 @@ class SolanaTrackerFilteredDiscovery:
     
     def __init__(self, api_key: Optional[str] = None):
         """Initialize the Solana Tracker discovery system"""
-        # Use environment variable for secure API key management
-        # TEMPORARY: Override old API key with new working key
-        env_api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
-        if env_api_key and env_api_key.startswith("801e2e2b"):
-            # Replace old non-working API key with new working key
-            self.api_key = "a0a9f39c-8872-468f-be07-69fcfae944ab"
-            logger.info("🔧 Using new working API key (old key replaced)")
-        else:
-            self.api_key = env_api_key or "a0a9f39c-8872-468f-be07-69fcfae944ab"
+        # SECURITY: Use environment variable for secure API key management only
+        self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
         
         if not self.api_key:
-            raise ValueError("SOLANA_TRACKER_API_KEY environment variable not set")
+            raise ValueError("CRITICAL: SOLANA_TRACKER_API_KEY environment variable must be set - hard-coded keys removed for security")
         self.base_url = "https://data.solanatracker.io"
         self.headers = {
             "x-api-key": self.api_key,

@@ -474,5 +474,22 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757939716.9357977,
+    "token_address": "6xGQwRofbjRrpRMcZo9nUjHx5QjdX3oZF7bwA6s6pump",
+    "token_symbol": "SOLFOOD",
+    "token_name": "SOLFOOD",
+    "entry_market_cap": 175121,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 211.2773302646721,
+    "max_roi": 267.14614499424624,
+    "hours_held": 20.370917299720976,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]
