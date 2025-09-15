@@ -314,8 +314,8 @@ class BuySignalAILearning:
             # Load and update threshold calibrations
             if "early_entry" not in self.threshold_calibrations:
                 self.threshold_calibrations = {
-                    "early_entry": {"current": 7, "samples": 0, "avg_roi": 0},
-                    "sniper_mode": {"current": 10, "samples": 0, "avg_roi": 0}
+                    "early_entry": {"current": 9, "samples": 0, "avg_roi": 0},  # ULTRA-STRICT: Raised from 7 to 9
+                    "sniper_mode": {"current": 12, "samples": 0, "avg_roi": 0}  # ULTRA-STRICT: Raised from 10 to 12
                 }
             
             # If we have enough learning data, adjust thresholds
@@ -343,7 +343,7 @@ class BuySignalAILearning:
             
         except Exception as e:
             logger.error(f"❌ Failed to get adjusted thresholds: {e}")
-            return {"early_entry": 7, "sniper_mode": 10}
+            return {"early_entry": 9, "sniper_mode": 12}  # ULTRA-STRICT: Updated default fallbacks
     
     def _calculate_optimal_threshold(self, target_roi: float) -> int:
         """Calculate optimal conviction threshold for target ROI"""

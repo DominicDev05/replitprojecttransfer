@@ -48,17 +48,18 @@ class SolanaTrackerFilteredDiscovery:
             "Accept": "application/json"
         }
         
-        # OPTIMIZED FILTERS: Based on historical performance analysis for consistent 30% gains
+        # ULTRA-STRICT FILTERS: Focus on quality over quantity - targeting ~5 signals/day vs previous ~93/day
+        # Based on 8.3% win rate analysis - dramatically tightened to improve performance
         self.filters = {
-            "min_market_cap": 150000,   # Winners averaged $300K - higher threshold for stability
-            "max_market_cap": 400000,   # Avoid overhyped tokens that tend to dump
-            "min_liquidity": 60000,     # Winners had higher liquidity - reduces rug risk
-            "max_liquidity": 300000,    # Avoid whale manipulation scenarios
-            "min_volume_5m": 1000,      # Real trading activity 
-            "min_volume_24h": 300000,   # Ensure genuine interest
-            "max_volume_mc_ratio": 3.0, # Prevent bot manipulation detection
-            "min_age_minutes": 120,     # 2 hours minimum - avoid pump volatility  
-            "max_age_hours": 24         # Still fresh but past initial chaos
+            "min_market_cap": 300000,   # DOUBLED: Focus on established tokens with stability
+            "max_market_cap": 600000,   # INCREASED: Avoid overhyped mega-caps
+            "min_liquidity": 120000,    # DOUBLED: Much higher liquidity requirement reduces rug risk
+            "max_liquidity": 400000,    # INCREASED: Avoid whale manipulation scenarios
+            "min_volume_5m": 2000,      # DOUBLED: Ensure real trading activity 
+            "min_volume_24h": 600000,   # DOUBLED: Ensure genuine strong interest
+            "max_volume_mc_ratio": 2.5, # TIGHTENED: Stricter bot manipulation detection
+            "min_age_minutes": 240,     # DOUBLED: 4 hours minimum - optimal entry timing  
+            "max_age_hours": 12         # HALVED: Tighter window for fresh opportunities
         }
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
@@ -119,9 +120,9 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # API FILTERS - Market cap and volume filters work, but liquidity needs verification
+            # API FILTERS - Market cap and volume filters work, but liquidity needs verification  
             params = {
-                "minMarketCap": 50000,   # ✅ Working - filters by market cap correctly
+                "minMarketCap": 300000,  # ✅ ULTRA-STRICT: Tripled minimum market cap for quality
                 "maxMarketCap": 500000,  # ✅ Working - max range for memecoins
                 "minLiquidity": 50000,   # ❌ BROKEN - returns tokens with $17 liquidity
                 "minVolume_5m": 5000,    # ✅ Working - filters by volume correctly

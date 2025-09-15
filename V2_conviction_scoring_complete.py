@@ -220,8 +220,8 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
         logger.info(f"🤖 Using AI-adjusted thresholds: Early={early_threshold}, Sniper={sniper_threshold}")
     except Exception as e:
         logger.error(f"❌ Failed to get AI thresholds: {e}")
-        early_threshold = 7
-        sniper_threshold = 10
+        early_threshold = 9  # ULTRA-STRICT: Raised from 7 to 9 for quality focus
+        sniper_threshold = 12  # ULTRA-STRICT: Raised from 10 to 12 for elite signals
     
     # Check for death spiral or extreme bearish patterns first
     trend_direction = token_data.get("trend_direction", "neutral")
@@ -270,15 +270,15 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     
     except Exception as e:
         logger.error(f"❌ AI threshold lookup failed: {e}")
-        # Fallback to static thresholds
-        if conviction_score >= 12:
+        # ULTRA-STRICT FALLBACK THRESHOLDS for quality focus
+        if conviction_score >= 13:  # ULTRA-STRICT: Raised from 12 to 13
             decision = "BUY"
             signal_type = "SNIPER"
-            analysis = f"🎯 Sniper Mode (Static)\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend"
-        elif conviction_score >= 9:
+            analysis = f"🎯 Elite Sniper Mode (Static)\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nULTRA-HIGH conviction required"
+        elif conviction_score >= 10:  # ULTRA-STRICT: Raised from 9 to 10
             decision = "BUY"
             signal_type = "EARLY_ENTRY"
-            analysis = f"⚡ Early Entry (Static)\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend"
+            analysis = f"⚡ Premium Early Entry (Static)\nScore: {conviction_score}/16 points\nChart: {trend_direction} trend\nHIGH conviction required"
         else:
             decision = "SKIP"
             signal_type = "INSUFFICIENT_CONVICTION"

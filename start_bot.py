@@ -212,7 +212,19 @@ async def main():
                         logger.info(f"📈 Analyzing chart trends for {token_name}")
                         chart_analysis = await analyze_token_trend(token_address)
                         
-                        # Check if signal should be blocked based on chart analysis
+                        # ULTRA-STRICT CHART REQUIREMENTS: Only allow strong bullish trends
+                        trend_score = chart_analysis.get('trend_score', 0)
+                        trend_direction = chart_analysis.get('trend_direction', 'neutral')
+                        
+                        # Block if not strongly bullish (score must be ≥2 for bullish trends)
+                        if trend_score < 2 or trend_direction not in ['bullish', 'strong_bullish']:
+                            block_reason = f"Only strong bullish trends allowed - got {trend_direction} (score: {trend_score})"
+                            logger.warning(f"❌ ULTRA-STRICT CHART FILTER: {token_name} blocked - {block_reason}")
+                            rejection_tracker.log_rejection(token_data, "ULTRA_STRICT_CHART", block_reason, chart_analysis)
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Original chart blocking logic (death spirals, etc.)
                         should_block, block_reason = chart_analyzer.should_block_signal(chart_analysis)
                         if should_block:
                             logger.warning(f"❌ CHART FILTER: {token_name} blocked - {block_reason}")
