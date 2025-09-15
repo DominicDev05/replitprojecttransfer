@@ -626,7 +626,17 @@ def send_sell_signal(tracking_state, reason: str) -> bool:
         Success status
     """
     try:
+        # Anti-spam check
+        message_type = "SELL_SIGNAL"
+        token_address = tracking_state.address
+        
+        # Create preview message for spam detection
         current_roi = tracking_state.current_roi_pct
+        preview_msg = f"SELL SIGNAL {tracking_state.symbol} {current_roi:+.1f}% {reason[:50]}"
+        
+        if _should_block_duplicate(token_address, message_type, preview_msg):
+            logger.info(f"⏭️ Skipped duplicate sell signal for {tracking_state.symbol}")
+            return True  # Return True to avoid error handling
         max_roi = tracking_state.max_roi_pct
         current_mc = int(tracking_state.current_price * tracking_state.entry_market_cap / tracking_state.entry_price) if tracking_state.entry_price > 0 else 0
         
@@ -674,6 +684,17 @@ def send_monitor_stop_notification(tracking_state) -> bool:
         Success status
     """
     try:
+        # Anti-spam check
+        message_type = "MONITORING_STOPPED"
+        token_address = tracking_state.address
+        
+        # Create preview message for spam detection
+        final_roi = tracking_state.current_roi_pct
+        preview_msg = f"MONITORING STOPPED {tracking_state.symbol} {final_roi:+.1f}%"
+        
+        if _should_block_duplicate(token_address, message_type, preview_msg):
+            logger.info(f"⏭️ Skipped duplicate monitoring stop notification for {tracking_state.symbol}")
+            return True  # Return True to avoid error handling
         final_roi = tracking_state.final_roi_pct or tracking_state.current_roi_pct
         max_roi = tracking_state.max_roi_pct
         hours_monitored = ((tracking_state.stop_time or time.time()) - tracking_state.entry_time) / 3600
