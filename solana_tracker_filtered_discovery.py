@@ -138,19 +138,16 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # SWEET SPOT API FILTERS: Optimized for 86% success rate based on winner analysis
+            # BROAD DISCOVERY: Get many tokens, filter in pipeline for quality
+            # ARCHITECTURE FIX: Apply only basic time + sorting filters at API level
             params = {
-                "minMarketCap": 175000,  # SWEET SPOT: 86% success rate in winner range
-                "maxMarketCap": 250000,  # HARD CUTOFF: Avoid 70% of failed tokens above $300K
-                "minLiquidity": 45000,   # BALANCED RANGE: Expanded to $45K-$90K for better discovery
-                "maxLiquidity": 90000,   # VIABLE: Less restrictive while maintaining growth potential
-                "minVolume_5m": 5000,    # HIGHER: Winners had stronger volume signals
-                "minVolume_24h": 1000000, # WINNER THRESHOLD: $1M-$2M range for mega-gains
-                "maxVolume_24h": 2000000, # CAP: Winners clustered here, avoid overhyped
+                # TIME BOUNDS: Get tokens from 72h ago to 1h ago (broad time window)  
                 "minCreatedAt": timestamp_72h_ago,
                 "maxCreatedAt": int((time.time() - 60 * 60) * 1000),  # 1 hour ago: Ultra-early entry
+                # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
-                "limit": 100  # Reduced: Focus on quality over quantity
+                # INCREASED LIMIT: Get more tokens for pipeline processing
+                "limit": 200  # Increased: More tokens for pipeline to filter
             }
             
             # Add offset parameter only for deep search strategy (if API supports it)
@@ -194,91 +191,27 @@ class SolanaTrackerFilteredDiscovery:
             logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker")
             logger.warning(f"⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity")
             
-            # MANDATORY CLIENT-SIDE VALIDATION: API filters are unreliable per architect review
+            # BROAD DISCOVERY: Return all tokens for pipeline filtering
+            # ARCHITECTURE FIX: Let TokenFilter and downstream pipeline handle "sweet spot" criteria
+            logger.info(f"🔍 Successfully discovered {len(tokens)} tokens for pipeline processing")
+            logger.info(f"📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream")
+            
+            # Basic data quality check (keep only essential validation)
             validated_tokens = []
-            rejected_count = 0
-            
-            logger.info(f"🔍 Processing {len(tokens)} tokens with SWEET SPOT validation")
-            logger.info(f"🎯 BALANCED SUCCESS FILTERS: MC $175K-$250K, Liquidity $45K-$90K, Age 1-6h, Vol $1M-$2M")
-            
             for token in tokens:
-                market_cap = token.get('marketCapUsd', 0)
-                liquidity = token.get('liquidityUsd', 0)  
-                volume_5m = token.get('volume_5m', 0)
-                volume_24h = token.get('volume_24h', 0)
-                created_at = token.get('createdAt', 0)
                 token_name = token.get('name', 'Unknown')
+                created_at = token.get('createdAt', 0)
                 
-                # CLIENT-SIDE ENFORCEMENT: Market Cap (Winner-Calibrated)
-                if market_cap < self.filters["min_market_cap"] or market_cap > self.filters["max_market_cap"]:
-                    logger.info(f"❌ REJECTED {token_name}: MC ${market_cap:,.0f} outside ${self.filters['min_market_cap']:,.0f}-${self.filters['max_market_cap']:,.0f}")
-                    rejected_count += 1
-                    continue
-                
-                # CLIENT-SIDE ENFORCEMENT: Liquidity (API unreliable, must verify)
-                if liquidity < self.filters["min_liquidity"]:
-                    logger.info(f"❌ REJECTED {token_name}: Liquidity ${liquidity:,.0f} < ${self.filters['min_liquidity']:,.0f}")
-                    rejected_count += 1
-                    continue
-                
-                # CLIENT-SIDE ENFORCEMENT: Volume/MC Ratio (Bot Detection)
-                volume_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-                if volume_mc_ratio > self.filters["max_volume_mc_ratio"]:
-                    logger.info(f"❌ REJECTED {token_name}: Volume/MC ratio {volume_mc_ratio:.2f} > {self.filters['max_volume_mc_ratio']:.2f} (bot manipulation)")
-                    rejected_count += 1
-                    continue
-                
-                # CLIENT-SIDE ENFORCEMENT: Dual Age Windows (Ultra-early OR Reliable entry)
-                current_time = time.time() * 1000
-                age_minutes = (current_time - created_at) / 60000
-                age_hours = age_minutes / 60
-                
-                # Check if token is in EITHER ultra-early window (1-6h) OR reliable window (18-25h)
-                in_ultra_early = (age_minutes >= self.filters["min_age_minutes"] and age_hours <= self.filters["max_age_hours"])
-                in_reliable = (age_minutes >= self.filters["secondary_age_min"] and age_hours <= self.filters["secondary_age_max"])
-                
-                if not (in_ultra_early or in_reliable):
-                    logger.info(f"❌ REJECTED {token_name}: Age {age_hours:.1f}h not in sweet spot windows (1-6h OR 18-25h)")
-                    rejected_count += 1
-                    continue
-                    
-                # Log which window the token is in
-                window_type = "ULTRA-EARLY (1-6h)" if in_ultra_early else "RELIABLE (18-25h)"
-                logger.info(f"⏰ {token_name}: {window_type} window - Age {age_hours:.1f}h")
-                    
-                logger.info(f"✅ PASSED {token_name}: MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Age={age_hours:.1f}h, V/MC={volume_mc_ratio:.2f}x")
-                
-                # Final data quality check
-                failed_filters = []
+                # Skip only clearly invalid tokens without basic data
                 if not created_at or created_at == 0:
-                    failed_filters.append(f"Missing timestamp")
-                
-                # Skip only clearly invalid tokens  
-                if failed_filters:
-                    logger.info(f"❌ REJECTED: {token_name} — {', '.join(failed_filters)}")
-                    rejected_count += 1
+                    logger.debug(f"❌ SKIPPED: {token_name} — Missing timestamp")
                     continue
                 
-                # Token passed all validations - ready for processing
-                logger.info(f"✅ FINAL VALIDATION PASSED: {token_name}")
                 validated_tokens.append(token)
             
-            # Summary of filtering efficiency
-            efficiency = (len(validated_tokens) / len(tokens) * 100) if tokens else 0
+            logger.info(f"✅ {len(validated_tokens)} tokens ready for pipeline processing")
+            logger.info(f"📈 Discovery Success: {len(validated_tokens)} tokens sent to filtering pipeline")
             
-            logger.warning(f"🚨 FILTERING SUMMARY:")
-            logger.warning(f"   API returned: {len(tokens)} tokens")
-            logger.warning(f"   Client rejected: {rejected_count} tokens")
-            logger.warning(f"   Valid tokens: {len(validated_tokens)} tokens")
-            logger.warning(f"   Efficiency: {efficiency:.1f}% (target: >80%)")
-            
-            if efficiency < 50:
-                logger.error(f"❌ CRITICAL INEFFICIENCY: API filtering is completely broken!")
-                logger.error(f"   Recommendation: Switch to different API or raise thresholds")
-            elif efficiency < 80:
-                logger.warning(f"⚠️ LOW EFFICIENCY: API filtering partially broken")
-            
-            logger.info(f"✅ {len(validated_tokens)} high-quality tokens ready for processing")
             return validated_tokens
             
         except Exception as e:

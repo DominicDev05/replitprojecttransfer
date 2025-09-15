@@ -2546,5 +2546,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "3qWmrVgaSZTa6ULihKpX2ZxxgbG9h6SEHsEtGk1qGiaK": {
+    "token_address": "3qWmrVgaSZTa6ULihKpX2ZxxgbG9h6SEHsEtGk1qGiaK",
+    "token_name": "KindnessCoin",
+    "token_symbol": "KIND\ud83d\ude80",
+    "signal_timestamp": "2025-09-15T14:19:07.661212",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "entry_price": 9.372e-05,
+    "entry_market_cap": 93341.9445977558,
+    "entry_liquidity": 148467.34,
+    "entry_volume_24h": 3099270.92,
+    "age_hours_at_signal": 1.0040287763888889,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 9.372e-05,
+    "worst_price": 9.372e-05,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

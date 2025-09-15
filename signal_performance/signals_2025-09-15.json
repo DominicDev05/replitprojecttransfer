@@ -1605,5 +1605,30 @@
     "system_load": 10.04150390625,
     "disk_space_mb": 258010,
     "tracking_version": "2.0"
+  },
+  {
+    "timestamp": "2025-09-15T14:19:07.666842",
+    "token_name": "KindnessCoin",
+    "token_symbol": "KIND\ud83d\ude80",
+    "token_address": "3qWmrVgaSZTa6ULihKpX2ZxxgbG9h6SEHsEtGk1qGiaK",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "confidence_percentage": 0,
+    "market_cap_at_signal": 93341.9445977558,
+    "liquidity_at_signal": 148467.34,
+    "volume_5min_at_signal": 48485.0,
+    "volume_24h_at_signal": 3099270.92,
+    "price_at_signal": 9.372e-05,
+    "age_hours_at_signal": 1.0040287763888889,
+    "social_score": 70,
+    "tweet_count": 18,
+    "unique_users": 17,
+    "avg_engagement": 210.55555555555554,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
