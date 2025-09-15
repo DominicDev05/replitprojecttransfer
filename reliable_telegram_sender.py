@@ -87,6 +87,36 @@ def send_message(message: str, parse_mode="Markdown") -> bool:
     logger.error("All targets failed, could not send message")
     return False
 
+def _calculate_profit_amount(tracking_state, roi_percentage: float) -> float:
+    """Calculate profit amount in dollars assuming $1000 entry"""
+    try:
+        # Assume standard $1000 entry for profit calculation
+        entry_amount = 1000.0
+        return entry_amount * (roi_percentage / 100.0)
+    except:
+        return 0.0
+
+def _format_duration(hours: float) -> str:
+    """Format duration properly instead of messy decimals"""
+    try:
+        if hours < 1.0:
+            minutes = int(hours * 60)
+            return f"{minutes}min"
+        elif hours < 24.0:
+            return f"{hours:.1f}h"
+        elif hours < 168.0:  # less than 7 days
+            days = int(hours // 24)
+            remaining_hours = int(hours % 24)
+            if remaining_hours == 0:
+                return f"{days}d"
+            else:
+                return f"{days}d {remaining_hours}h"
+        else:
+            days = int(hours // 24)
+            return f"{days}d"
+    except:
+        return f"{hours:.1f}h"
+
 def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", conviction_score: int = 8, ai_reasoning: str = None) -> bool:
     """
     Send a buy signal to Telegram
@@ -501,12 +531,12 @@ def send_take_profit_signal(tracking_state, tp_level: Optional = None, reason: s
             f"*{tracking_state.symbol}* ({tracking_state.name})\n"
             f"`{tracking_state.address}`\n\n"
             f"📊 *{level_text} Hit*\n"
-            f"💰 Current ROI: *{current_roi:+.1f}%*\n"
+            f"💰 Current ROI: *{current_roi:+.1f}%* (${_calculate_profit_amount(tracking_state, current_roi):,.0f})\n"
             f"📈 Target: {target_text}\n"
             f"💵 Current MC: ${current_mc//1000}K\n\n"
             f"📝 *Reason:* {reason}\n\n"
             f"⏰ Entry: {datetime.datetime.fromtimestamp(tracking_state.entry_time).strftime('%H:%M')} "
-            f"({((time.time() - tracking_state.entry_time) / 3600):.1f}h ago)\n"
+            f"({_format_duration((time.time() - tracking_state.entry_time) / 3600)} ago)\n"
             f"🎯 TP Signals: {tracking_state.take_profits_hit}/3\n\n"
             f"💡 *Consider taking partial profits* - secure gains while letting runners continue!\n\n"
             f"💰 [Sell on Raydium](https://raydium.io/swap/?inputCurrency={tracking_state.address}&outputCurrency=SOL)"
@@ -550,12 +580,12 @@ def send_sell_signal(tracking_state, reason: str) -> bool:
             f"*{tracking_state.symbol}* ({tracking_state.name})\n"
             f"`{tracking_state.address}`\n\n"
             f"📊 *Performance Summary*\n"
-            f"💰 Current ROI: *{current_roi:+.1f}%*\n"
+            f"💰 Current ROI: *{current_roi:+.1f}%* (${_calculate_profit_amount(tracking_state, current_roi):,.0f})\n"
             f"📈 Peak ROI: {max_roi:+.1f}%\n"
             f"📉 Drawdown: {tracking_state.drawdown_from_peak_pct:.1f}%\n"
             f"💵 Current MC: ${current_mc//1000}K\n\n"
             f"🔍 *Sell Reason:*\n{reason}\n\n"
-            f"⏰ Position held: {((time.time() - tracking_state.entry_time) / 3600):.1f} hours\n"
+            f"⏰ Position held: {_format_duration((time.time() - tracking_state.entry_time) / 3600)}\n"
             f"🎯 TP Signals sent: {tracking_state.take_profits_hit}/3\n\n"
             f"💡 *Action Required:* Consider selling to preserve capital and limit losses.\n\n"
             f"💰 [Sell on Raydium](https://raydium.io/swap/?inputCurrency={tracking_state.address}&outputCurrency=SOL)"
@@ -580,7 +610,7 @@ def send_monitor_stop_notification(tracking_state) -> bool:
     try:
         final_roi = tracking_state.final_roi_pct or tracking_state.current_roi_pct
         max_roi = tracking_state.max_roi_pct
-        hours_monitored = (tracking_state.stop_time or time.time() - tracking_state.entry_time) / 3600
+        hours_monitored = ((tracking_state.stop_time or time.time()) - tracking_state.entry_time) / 3600
         
         # Determine stop reason text
         reason_map = {
@@ -611,10 +641,10 @@ def send_monitor_stop_notification(tracking_state) -> bool:
             f"*{tracking_state.symbol}* ({tracking_state.name})\n"
             f"`{tracking_state.address}`\n\n"
             f"📊 *Final Performance*\n"
-            f"💰 Final ROI: *{final_roi:+.1f}%* ({performance})\n"
+            f"💰 Final ROI: *{final_roi:+.1f}%* (${_calculate_profit_amount(tracking_state, final_roi):,.0f}) ({performance})\n"
             f"📈 Peak ROI: {max_roi:+.1f}%\n"
             f"🎯 TP Signals: {tracking_state.take_profits_hit}/3\n"
-            f"⏰ Monitored: {hours_monitored:.1f} hours\n\n"
+            f"⏰ Monitored: {_format_duration(hours_monitored)}\n\n"
             f"🔍 *Stop Reason:* {reason_text}\n\n"
             f"💡 No further signals will be sent for this token.\n"
             f"Thank you for following this opportunity!"

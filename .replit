@@ -49,5 +49,9 @@ externalPort = 3001
 localPort = 45963
 externalPort = 3000
 
+[[ports]]
+localPort = 46051
+externalPort = 3002
+
 [agent]
 integrations = ["web_scraper:1.0.0"]
