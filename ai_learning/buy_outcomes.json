@@ -610,5 +610,39 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1757967202.9195929,
+    "token_address": "93xFKVeWXEiN6TfMFTamQQHZJK9uCuQtSFhhEAFTpump",
+    "token_symbol": "STUNT",
+    "token_name": "STUNT",
+    "entry_market_cap": 226128,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 22.922252010723874,
+    "max_roi": 47.050938337801604,
+    "hours_held": 0.9529001335302989,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
+  },
+  {
+    "timestamp": 1757967744.419392,
+    "token_address": "GyuQzGxKiddt8DNGrA7bVbEbVuDktvAsAQRoxDLVpump",
+    "token_symbol": "COINIST",
+    "token_name": "VentureCoinist ",
+    "entry_market_cap": 383297,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -25.393081761006297,
+    "max_roi": 12.552410901467498,
+    "hours_held": 0.24322299261887867,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]
