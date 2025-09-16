@@ -4142,5 +4142,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump": {
+    "token_address": "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump",
+    "token_name": "DUMDEGENS",
+    "token_symbol": "DUM",
+    "signal_timestamp": "2025-09-16T14:51:08.620252",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0004885,
+    "entry_market_cap": 475783.85137460835,
+    "entry_liquidity": 95625.96,
+    "entry_volume_24h": 3552279.0,
+    "age_hours_at_signal": 1.0262724044444445,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004885,
+    "worst_price": 0.0004885,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

@@ -1,40 +1,15 @@
 {
-  "FB3HDpoyfFvUmVMXCWRNbgGkgEsoi9V1jt9xEWZvC8wU_buy": {
-    "timestamp": 1758033260.6842916,
+  "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump_buy": {
+    "timestamp": 1758034274.5611486,
     "ttl": 86400,
-    "token_address": "FB3HDpoyfFvUmVMXCWRNbgGkgEsoi9V1jt9xEWZvC8wU",
+    "token_address": "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "Make America Safe Again",
+      "token_name": "DUMDEGENS",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
-    }
-  },
-  "DJ2VPpbX2aCgWNqvbddU4PbGF3LJjeeAMxPvXgaApump_take_profit_partial": {
-    "timestamp": 1758033637.3905141,
-    "ttl": 86400,
-    "token_address": "DJ2VPpbX2aCgWNqvbddU4PbGF3LJjeeAMxPvXgaApump",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "FutureBets",
-      "level": "partial",
-      "roi_percent": 93.6285936285936,
-      "reason": "AI Partial Exit (40%): Take 40% profits: high volatility regime, approaching significant resistance. Current ROI: +93.6%"
-    }
-  },
-  "4VMukZ8a8izJutFLLmNd9JFHUQQBy5jQ2VzCXHo6pump_sell": {
-    "timestamp": 1758033638.5600128,
-    "ttl": 3600,
-    "token_address": "4VMukZ8a8izJutFLLmNd9JFHUQQBy5jQ2VzCXHo6pump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "COUNTING TO A MILLION LIVE",
-      "roi_percent": -7.863604732080727,
-      "reason": "Major Drawdown: 37.2% from peak"
     }
   }
 }

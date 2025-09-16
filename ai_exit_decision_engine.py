@@ -396,34 +396,63 @@ class AIExitDecisionEngine:
         return best_action
     
     def _calculate_optimal_partial_percent(self, context: Dict[str, Any]) -> float:
-        """Calculate optimal percentage for partial exit"""
-        base_percent = 40.0
-        
+        """Calculate optimal percentage for partial exit based on dynamic conditions"""
         current_roi = context.get('current_roi', 0)
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         momentum = context.get('momentum_score', 0.5)
+        volatility = context.get('volatility_regime', 'low')
+        resistance = context.get('resistance_proximity', 'clear')
+        time_hours = context.get('time_in_trade_hours', 0)
         
-        # Higher ROI = take more profit
-        if current_roi > 150:  # >2.5x
-            base_percent += 20
-        elif current_roi > 100:  # >2x
-            base_percent += 10
-        elif current_roi < 50:   # <1.5x
-            base_percent -= 15
-            
-        # Higher risk = take more profit
+        # Start with dynamic base based on ROI magnitude
+        if current_roi > 200:      # >3x - be very aggressive
+            base_percent = 65.0
+        elif current_roi > 150:    # >2.5x - aggressive profit taking
+            base_percent = 55.0
+        elif current_roi > 100:    # >2x - moderate profit taking  
+            base_percent = 45.0
+        elif current_roi > 75:     # >1.75x - cautious profit taking
+            base_percent = 35.0
+        elif current_roi > 50:     # >1.5x - minimal profit taking
+            base_percent = 25.0
+        else:                      # <1.5x - very conservative
+            base_percent = 20.0
+        
+        # Risk-based adjustments
         if reversal_risk == 'high':
-            base_percent += 25
+            base_percent += 20  # Get out faster
         elif reversal_risk == 'moderate':
             base_percent += 10
+        elif reversal_risk == 'low':
+            base_percent -= 5   # Hold more
             
-        # Lower momentum = take more profit
-        if momentum < 0.3:
-            base_percent += 15
-        elif momentum > 0.7:
+        # Momentum adjustments
+        if momentum > 0.8:      # Very strong momentum
+            base_percent -= 15  # Hold more, ride the wave
+        elif momentum > 0.6:    # Good momentum
             base_percent -= 10
+        elif momentum < 0.3:    # Weak momentum
+            base_percent += 15  # Exit more
             
-        return max(20, min(80, base_percent))
+        # Volatility adjustments
+        if volatility == 'high':
+            base_percent += 10  # More volatile = take profits
+        elif volatility == 'low':
+            base_percent -= 5   # Stable = hold more
+            
+        # Resistance adjustments
+        if resistance == 'major_resistance':
+            base_percent += 15  # Big resistance ahead
+        elif resistance == 'significant_resistance':
+            base_percent += 10
+            
+        # Time-based adjustments (opportunity cost)
+        if time_hours > 48:     # Been in trade too long
+            base_percent += 10
+        elif time_hours > 24:
+            base_percent += 5
+            
+        return max(15, min(85, base_percent))
     
     def _generate_hold_reasoning(self, context: Dict[str, Any]) -> str:
         """Generate reasoning for hold decision"""
