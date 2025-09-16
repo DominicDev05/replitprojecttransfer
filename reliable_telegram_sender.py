@@ -114,13 +114,6 @@ def send_message(message: str, parse_mode="Markdown") -> bool:
     Returns:
         Success status
     """
-    # 🚫 TRANSPORT-LAYER FILTER: Block standalone "MONITORING STOPPED" messages
-    # User wants these integrated into signals, not as separate messages
-    import re
-    if re.match(r'^\s*[📱⏹️]*\s*\*?MONITORING STOPPED\*?\s*[📱⏹️]*\s*\n', message, re.IGNORECASE | re.MULTILINE):
-        logger.info(f"🚫 Blocking standalone monitoring stopped message - should be integrated into signals")
-        return True  # Return success to prevent error handling downstream
-    
     # List of targets to try in order
     targets = [
         CHANNEL_ID,       # Try channel first
@@ -735,75 +728,7 @@ def send_sell_signal(tracking_state, reason: str) -> bool:
         logger.error(f"Error sending sell signal: {e}")
         return False
 
-def send_monitor_stop_notification(tracking_state) -> bool:
-    """
-    Send a notification when monitoring stops for a token
-    
-    Args:
-        tracking_state: TrackingState object with token information
-        
-    Returns:
-        Success status
-    """
-    try:
-        # Anti-spam check
-        message_type = "MONITORING_STOPPED"
-        token_address = tracking_state.address
-        
-        # Create preview message for spam detection
-        final_roi = tracking_state.current_roi_pct
-        preview_msg = f"MONITORING STOPPED {tracking_state.symbol} {final_roi:+.1f}%"
-        
-        if _should_block_duplicate(token_address, message_type, preview_msg):
-            logger.info(f"⏭️ Skipped duplicate monitoring stop notification for {tracking_state.symbol}")
-            return True  # Return True to avoid error handling
-        final_roi = tracking_state.final_roi_pct or tracking_state.current_roi_pct
-        max_roi = tracking_state.max_roi_pct
-        hours_monitored = ((tracking_state.stop_time or time.time()) - tracking_state.entry_time) / 3600
-        
-        # Determine stop reason text
-        reason_map = {
-            'SELL_SIGNAL': 'Sell signal triggered',
-            'MAX_TAKE_PROFITS': '3 take-profit signals reached',
-            'TIME_EXPIRED': '72-hour monitoring period ended',
-            'NO_ACTIVITY': 'Insufficient price movement detected',
-            'MANUAL_STOP': 'Manually stopped',
-            'ERROR': 'Technical error occurred'
-        }
-        
-        reason_text = reason_map.get(tracking_state.stop_reason.value if tracking_state.stop_reason else 'UNKNOWN', 'Unknown reason')
-        
-        # Performance summary
-        if final_roi > 50:
-            performance = "🎉 Excellent"
-        elif final_roi > 20:
-            performance = "✅ Good"
-        elif final_roi > 0:
-            performance = "📈 Positive"
-        elif final_roi > -10:
-            performance = "⚖️ Neutral"
-        else:
-            performance = "📉 Loss"
-        
-        message = (
-            f"⏹️ *MONITORING STOPPED* ⏹️\n\n"
-            f"*{tracking_state.symbol}* ({tracking_state.name})\n"
-            f"`{tracking_state.address}`\n\n"
-            f"📊 *Final Performance*\n"
-            f"💰 Final ROI: *{final_roi:+.1f}%* ({_format_multiplier(final_roi)}) ({performance})\n"
-            f"📈 Peak ROI: {max_roi:+.1f}%\n"
-            f"🎯 TP Signals: {tracking_state.take_profits_hit}/3\n"
-            f"⏰ Monitored: {_format_duration(hours_monitored)}\n\n"
-            f"🔍 *Stop Reason:* {reason_text}\n\n"
-            f"💡 No further signals will be sent for this token.\n"
-            f"Thank you for following this opportunity!"
-        )
-        
-        return send_message(message)
-        
-    except Exception as e:
-        logger.error(f"Error sending stop notification: {e}")
-        return False
+# Removed send_monitor_stop_notification - monitoring stop status should be integrated into signals, not separate messages
 
 class ReliableTelegramSender:
     """Async-compatible wrapper for telegram sending functions"""
@@ -825,12 +750,7 @@ class ReliableTelegramSender:
             None, send_sell_signal, tracking_state, reason
         )
     
-    async def send_monitor_stop_notification(self, tracking_state):
-        """Async wrapper for send_monitor_stop_notification"""
-        import asyncio
-        return await asyncio.get_event_loop().run_in_executor(
-            None, send_monitor_stop_notification, tracking_state
-        )
+    # Removed send_monitor_stop_notification async wrapper - monitoring stop status should be integrated into signals
 
 def test():
     """Run a quick test"""
