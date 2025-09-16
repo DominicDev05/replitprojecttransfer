@@ -1154,5 +1154,39 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1758041912.555701,
+    "token_address": "5Af97LQHE6MrEtrpDfjgH7QNNEccyDyjUHQGW8fwpump",
+    "token_symbol": "ZUMI",
+    "token_name": "Kazumi's World",
+    "entry_market_cap": 151815,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -26.032786885245894,
+    "max_roi": 4.196721311475423,
+    "hours_held": 6.1605530482530595,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
+  },
+  {
+    "timestamp": 1758042289.7135499,
+    "token_address": "2tk5akGQGdr9AHS7ixU6p1HfRMcUjMYqVUnsStbjrTqD",
+    "token_symbol": "STRV",
+    "token_name": "StarvingWiggerCoin",
+    "entry_market_cap": 346998,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -21.794134560092008,
+    "max_roi": 24.036802760207024,
+    "hours_held": 6.092003001504474,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

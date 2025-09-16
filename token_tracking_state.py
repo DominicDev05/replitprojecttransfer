@@ -66,6 +66,9 @@ class TrackingState:
     current_price: float = 0
     last_price_update: float = 0
     
+    # Market cap tracking (for AI decisions and telegram signals)
+    current_market_cap: int = 0
+    
     # Take-profit configuration
     take_profit_levels: List[TakeProfitLevel] = None
     take_profits_hit: int = 0
@@ -97,6 +100,10 @@ class TrackingState:
             
         if self.last_price_update == 0:
             self.last_price_update = self.entry_time
+            
+        # Initialize current market cap to entry market cap if not set
+        if self.current_market_cap == 0:
+            self.current_market_cap = self.entry_market_cap
             
         if self.signals_sent is None:
             self.signals_sent = []

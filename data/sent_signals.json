@@ -98,5 +98,29 @@
       "roi_percent": -20.0626959247649,
       "reason": "Major Drawdown: 39.2% from peak"
     }
+  },
+  "5Af97LQHE6MrEtrpDfjgH7QNNEccyDyjUHQGW8fwpump_sell": {
+    "timestamp": 1758041912.5370953,
+    "ttl": 3600,
+    "token_address": "5Af97LQHE6MrEtrpDfjgH7QNNEccyDyjUHQGW8fwpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Kazumi's World",
+      "roi_percent": -26.032786885245894,
+      "reason": "Stop Loss: -26.0% loss exceeds 25.0% limit"
+    }
+  },
+  "2tk5akGQGdr9AHS7ixU6p1HfRMcUjMYqVUnsStbjrTqD_sell": {
+    "timestamp": 1758042289.698443,
+    "ttl": 3600,
+    "token_address": "2tk5akGQGdr9AHS7ixU6p1HfRMcUjMYqVUnsStbjrTqD",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "StarvingWiggerCoin",
+      "roi_percent": -21.794134560092008,
+      "reason": "Major Drawdown: 36.9% from peak"
+    }
   }
 }

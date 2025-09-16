@@ -151,10 +151,16 @@ class TokenMonitor:
             # Update price tracking
             price_increased = self.state.update_price(new_price)
             
+            # **FIX: Update current market cap for AI and telegram signals**
+            current_market_cap = data.get('market_cap', 0)
+            if current_market_cap > 0:
+                self.state.current_market_cap = int(current_market_cap)
+                logger.debug(f"📊 {self.state.symbol}: Updated market cap to ${current_market_cap:,.0f}")
+            
             # Log significant price movements
             roi = self.state.current_roi_pct
             if abs(roi) > 10:  # Log if >10% movement
-                logger.info(f"💰 {self.state.symbol}: {roi:+.1f}% ROI (${new_price:.8f})")
+                logger.info(f"💰 {self.state.symbol}: {roi:+.1f}% ROI (${new_price:.8f}) | MC: ${self.state.current_market_cap:,.0f}")
             
             return True
             
@@ -612,7 +618,7 @@ class TokenMonitoringManager:
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
-                'market_cap': getattr(state, 'current_market_cap', 0)
+                'market_cap': state.current_market_cap
             }
             
             # Calculate ROI
@@ -634,7 +640,7 @@ class TokenMonitoringManager:
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
-                'market_cap': getattr(state, 'current_market_cap', 0)
+                'market_cap': state.current_market_cap
             }
             
             # Send full exit signal
@@ -654,7 +660,7 @@ class TokenMonitoringManager:
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
-                'market_cap': getattr(state, 'current_market_cap', 0)
+                'market_cap': state.current_market_cap
             }
             
             # Status updates disabled per user request - only buy/take-profit/sell signals
