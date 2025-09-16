@@ -1,0 +1,49 @@
+{
+  "address": "GEqNRTq4fcr2yZpw6i95YeCTUvLdQHErURdu7dYfpump",
+  "symbol": "memehq",
+  "name": "MemeHQ",
+  "entry_time": 1758026384.8580987,
+  "entry_price": 0.0001289,
+  "entry_market_cap": 129026,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758285584.8580987,
+  "max_price_seen": 0.0001289,
+  "current_price": 0.0001289,
+  "last_price_update": 1758026384.8580987,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00038669999999999997,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0006444999999999999,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0010312,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

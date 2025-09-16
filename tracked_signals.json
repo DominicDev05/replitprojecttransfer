@@ -26,5 +26,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 2,
+    "token_name": "MemeHQ",
+    "token_symbol": "memehq",
+    "token_address": "GEqNRTq4fcr2yZpw6i95YeCTUvLdQHErURdu7dYfpump",
+    "signal_timestamp": "2025-09-16T12:39:44.335453",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 129026.32798185648,
+    "volume_5min_at_signal": 212166.0,
+    "liquidity_at_signal": 46811.95,
+    "price_at_signal": 0.0001289,
+    "tweet_count": 19,
+    "unique_users": 18,
+    "avg_engagement": 8.421052631578947,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
