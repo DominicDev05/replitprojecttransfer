@@ -1,126 +1,15 @@
 {
-  "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump_buy": {
-    "timestamp": 1758034274.5611486,
+  "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump_buy": {
+    "timestamp": 1758045276.1137729,
     "ttl": 86400,
-    "token_address": "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump",
+    "token_address": "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "DUMDEGENS",
+      "token_name": "Homelander Blow",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
-    }
-  },
-  "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump_sell": {
-    "timestamp": 1758040954.01889,
-    "ttl": 3600,
-    "token_address": "3QRUj7aiWcw4iPoNX6E9kXAJvQMzhxcXtuUPJq9ypump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "DUMDEGENS",
-      "roi_percent": -36.86796315250767,
-      "reason": "Stop Loss: -36.9% loss exceeds 25.0% limit"
-    }
-  },
-  "3BrXeqzNKUKsM6MgkWFZX4E2cY8SiwYNwwmVzP2Rpump_take_profit_partial": {
-    "timestamp": 1758040954.7794847,
-    "ttl": 86400,
-    "token_address": "3BrXeqzNKUKsM6MgkWFZX4E2cY8SiwYNwwmVzP2Rpump",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "WALKING ACROSS AMERICA",
-      "level": "partial",
-      "roi_percent": 27.412280701754387,
-      "reason": "AI Partial Exit (40%): Take 40% profits: moderate reversal risk, high volatility regime. Current ROI: +27.4%"
-    }
-  },
-  "BZyWVPEVHWXBrFHtpHtSpbdxskjFTAAspnPmJbfGpump_take_profit_partial": {
-    "timestamp": 1758040955.36664,
-    "ttl": 86400,
-    "token_address": "BZyWVPEVHWXBrFHtpHtSpbdxskjFTAAspnPmJbfGpump",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "BEING LAMPS UNTIL 10M MC",
-      "level": "partial",
-      "roi_percent": 246.76746611053179,
-      "reason": "AI Partial Exit (60%): Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +246.8%"
-    }
-  },
-  "BvcMXynch2YSrA8CRsLa27zWCh89M9BHvrPGK41Ypump_take_profit_partial": {
-    "timestamp": 1758040955.957145,
-    "ttl": 86400,
-    "token_address": "BvcMXynch2YSrA8CRsLa27zWCh89M9BHvrPGK41Ypump",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "QR",
-      "level": "partial",
-      "roi_percent": 33.109118086696554,
-      "reason": "AI Partial Exit (40%): Take 40% profits: moderate reversal risk, high volatility regime. Current ROI: +33.1%"
-    }
-  },
-  "FB3HDpoyfFvUmVMXCWRNbgGkgEsoi9V1jt9xEWZvC8wU_sell": {
-    "timestamp": 1758040959.3372612,
-    "ttl": 3600,
-    "token_address": "FB3HDpoyfFvUmVMXCWRNbgGkgEsoi9V1jt9xEWZvC8wU",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Make America Safe Again",
-      "roi_percent": -98.74012921751614,
-      "reason": "Stop Loss: -98.7% loss exceeds 25.0% limit"
-    }
-  },
-  "2haVknL4tiDSYDEXLC1sJ6dXZG1S9JeTWhc3YRD3pump_sell": {
-    "timestamp": 1758040959.8797438,
-    "ttl": 3600,
-    "token_address": "2haVknL4tiDSYDEXLC1sJ6dXZG1S9JeTWhc3YRD3pump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "HARP DARP",
-      "roi_percent": -95.74426934097421,
-      "reason": "Stop Loss: -95.7% loss exceeds 25.0% limit"
-    }
-  },
-  "xZyi146mBikJqhrk7pRCbYdUCAsYXk2btWKWqG2pump_sell": {
-    "timestamp": 1758041568.8016698,
-    "ttl": 3600,
-    "token_address": "xZyi146mBikJqhrk7pRCbYdUCAsYXk2btWKWqG2pump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "SESH",
-      "roi_percent": -20.0626959247649,
-      "reason": "Major Drawdown: 39.2% from peak"
-    }
-  },
-  "5Af97LQHE6MrEtrpDfjgH7QNNEccyDyjUHQGW8fwpump_sell": {
-    "timestamp": 1758041912.5370953,
-    "ttl": 3600,
-    "token_address": "5Af97LQHE6MrEtrpDfjgH7QNNEccyDyjUHQGW8fwpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Kazumi's World",
-      "roi_percent": -26.032786885245894,
-      "reason": "Stop Loss: -26.0% loss exceeds 25.0% limit"
-    }
-  },
-  "2tk5akGQGdr9AHS7ixU6p1HfRMcUjMYqVUnsStbjrTqD_sell": {
-    "timestamp": 1758042289.698443,
-    "ttl": 3600,
-    "token_address": "2tk5akGQGdr9AHS7ixU6p1HfRMcUjMYqVUnsStbjrTqD",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "StarvingWiggerCoin",
-      "roi_percent": -21.794134560092008,
-      "reason": "Major Drawdown: 36.9% from peak"
     }
   }
 }

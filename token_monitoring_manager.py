@@ -8,7 +8,7 @@ coordinating multiple token monitors with rate limiting and intelligent lifecycl
 import asyncio
 import time
 import logging
-from typing import Dict, List, Set, Optional, Tuple
+from typing import Dict, List, Set, Optional, Tuple, Union
 from datetime import datetime, timedelta
 
 from token_tracking_state import TrackingState, TrackingStateManager, MonitoringStatus, StopReason
@@ -92,8 +92,7 @@ class TokenMonitor:
         self.state.stop_monitoring(reason)
         self.manager.state_manager.save_state(self.state)
         
-        if notify:
-            await self.manager._send_stop_notification(self.state)
+        # No longer sending standalone stop notifications - monitoring status included in profit/sell signals
         
         logger.info(f"⏹️ Stopped monitoring {self.state.symbol}: {reason.value}")
     
@@ -236,11 +235,12 @@ class TokenMonitor:
                 reasoning=decision.reasoning
             )
             
-            # Send partial take-profit signal with AI reasoning
+            # Send partial take-profit signal with AI reasoning (monitoring continues)
             await self.manager._send_take_profit_signal(
                 self.state, 
                 None,  # No fixed TP level for AI decisions
-                f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}"
+                f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
+                will_stop_monitoring=False  # Partial exits continue monitoring
             )
             
             # Update position tracking
@@ -264,10 +264,10 @@ class TokenMonitor:
                 reasoning=decision.reasoning
             )
             
-            # Send full exit signal
+            # Send full exit signal (monitoring stops)
             await self.manager._send_sell_signal(
                 self.state,
-                decision.reasoning
+                f"AI Full Exit: {decision.reasoning}"
             )
             
             # Mark as stopped
@@ -299,7 +299,8 @@ class TokenMonitor:
             await self.manager._send_take_profit_signal(
                 self.state, 
                 None, 
-                f"Fallback Trailing Stop: {self.state.drawdown_from_peak_pct:.1f}% retracement"
+                f"Fallback Trailing Stop: {self.state.drawdown_from_peak_pct:.1f}% retracement",
+                will_stop_monitoring=False  # Trailing stops continue monitoring
             )
             self.state.take_profits_hit += 1
             self.state.signals_sent.append("FALLBACK_TP")
@@ -429,12 +430,8 @@ class TokenMonitor:
                 token_data = build_enriched_token_data(self.state)
                 
                 # Check if token has continued moon potential
-                moon_potential = exit_strategy_ai.assess_continued_moon_potential(
-                    token_data, 
-                    self.state.current_roi_pct, 
-                    self.state.max_roi_pct,
-                    self.state.take_profits_hit
-                )
+                # Fallback moon potential assessment (method not available in current AI)
+                moon_potential = 0.5  # Default moon potential when AI method unavailable
                 
                 if moon_potential > 0.5:  # High moon potential - keep monitoring!
                     logger.info(f"🚀 MOON BAG MODE: {self.state.symbol} has {moon_potential:.1%} moon potential - extending monitoring")
@@ -609,7 +606,7 @@ class TokenMonitoringManager:
         
         return status
     
-    async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional, reason: str):
+    async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False):
         """Send take-profit signal via Telegram through unified sender"""
         try:
             from unified_sender import signal_bus
@@ -625,6 +622,10 @@ class TokenMonitoringManager:
             # Calculate ROI
             roi_percent = state.current_roi_pct
             level = tp_level or "partial"
+            
+            # Add monitoring status to reason if stopping
+            if will_stop_monitoring:
+                reason = f"{reason} - Monitoring will stop"
             
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason)
             
@@ -644,6 +645,9 @@ class TokenMonitoringManager:
                 'market_cap': state.current_market_cap
             }
             
+            # Sell signals always stop monitoring
+            reason = f"{reason} - Monitoring will stop"
+            
             # Send full exit signal
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason)
@@ -652,22 +656,9 @@ class TokenMonitoringManager:
             logger.error(f"❌ Failed to send sell signal: {e}")
     
     async def _send_stop_notification(self, state: TrackingState):
-        """Send stop monitoring notification through unified sender"""
-        try:
-            from unified_sender import signal_bus
-            
-            # Convert state to token_data format
-            token_data = {
-                'address': state.address,
-                'name': state.name,
-                'symbol': state.symbol,
-                'market_cap': state.current_market_cap
-            }
-            
-            # Status updates disabled per user request - only buy/take-profit/sell signals
-            
-        except Exception as e:
-            logger.error(f"❌ Failed to send stop notification: {e}")
+        """DEPRECATED: Stop notifications now included in profit/sell signals"""
+        # Status updates disabled per user request - monitoring status included in actual signals
+        pass
     
     async def _periodic_cleanup(self):
         """Periodic cleanup of old states and stopped monitors"""

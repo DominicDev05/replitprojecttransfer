@@ -1,7 +1,7 @@
 {
   "date": "2025-09-16",
-  "total_signals": 66,
-  "successful_telegram_sends": 66,
+  "total_signals": 80,
+  "successful_telegram_sends": 80,
   "telegram_success_rate": 100.0,
-  "last_updated": "2025-09-16T14:51:14.540399"
+  "last_updated": "2025-09-16T17:54:36.113283"
 }
