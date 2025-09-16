@@ -44,6 +44,24 @@ class SignalPerformanceTracker:
             today = datetime.now().strftime("%Y-%m-%d")
             signals_file = os.path.join(self.signals_dir, f"signals_{today}.json")
             
+            # CRITICAL: Check for duplicates before adding
+            token_address = token_data.get('address', '')
+            if not token_address:
+                logger.error("❌ Cannot log signal without token address")
+                return False
+                
+            # Load existing signals to check for duplicates
+            existing_signals = []
+            if os.path.exists(signals_file):
+                with open(signals_file, 'r') as f:
+                    existing_signals = json.load(f)
+            
+            # Check if token already logged today
+            for existing in existing_signals:
+                if existing.get('token_address') == token_address:
+                    logger.info(f"⏭️ DUPLICATE BLOCKED: {token_data.get('name', 'Unknown')} already logged today")
+                    return True  # Return True to indicate "success" (already tracked)
+            
             signal_record = {
                 "timestamp": datetime.now().isoformat(),
                 "token_name": token_data.get('name', 'Unknown'),
