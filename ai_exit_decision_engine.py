@@ -556,7 +556,8 @@ class AIExitDecisionEngine:
                     'address': token_data.get('address', ''),
                     'entry_price': getattr(tracking_state, 'entry_price', 0),
                     'current_price': getattr(tracking_state, 'current_price', 0),
-                    'market_cap': token_data.get('market_cap', 0),
+                    'market_cap': token_data.get('current_market_cap', tracking_state.current_market_cap),  # **FIX: Use current market cap**
+                    'entry_market_cap': token_data.get('entry_market_cap', tracking_state.entry_market_cap),
                     'liquidity': token_data.get('liquidity', 0)
                 },
                 'tracking_state': {

@@ -28,6 +28,7 @@ def build_enriched_token_data(state: TrackingState) -> dict:
         "symbol": state.symbol,
         "name": state.name,
         "entry_market_cap": state.entry_market_cap,
+        "current_market_cap": state.current_market_cap,  # **FIX: Add current market cap for AI**
         "entry_liquidity": getattr(state, 'entry_liquidity', 0),
         "chart_momentum": getattr(state, 'chart_momentum', 'neutral'),
         "social_strength": getattr(state, 'social_strength', 50),

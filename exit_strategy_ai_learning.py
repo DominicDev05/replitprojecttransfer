@@ -418,7 +418,7 @@ class ExitStrategyAILearning:
                 "percent_exit": percent_exit,
                 "roi_at_decision": roi_at_decision,
                 "reasoning": reasoning,
-                "market_cap": token_data.get("market_cap", 0),
+                "market_cap": token_data.get("current_market_cap", token_data.get("entry_market_cap", 0)),  # **FIX: Use current market cap**
                 "liquidity": token_data.get("liquidity", 0),
                 "chart_trend": token_data.get("chart_trend", "unknown"),
                 "social_score": token_data.get("social_score", 0)
