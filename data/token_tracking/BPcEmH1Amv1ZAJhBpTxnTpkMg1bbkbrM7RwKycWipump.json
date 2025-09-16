@@ -12,9 +12,9 @@
   "status": "ACTIVE",
   "monitoring_deadline": 1758304476.1472561,
   "max_price_seen": 0.0002156,
-  "current_price": 0.0001613,
-  "last_price_update": 1758052122.5351238,
-  "current_market_cap": 161330,
+  "current_price": 0.0001597,
+  "last_price_update": 1758052184.9227443,
+  "current_market_cap": 159797,
   "take_profit_levels": [
     {
       "level": 1,
