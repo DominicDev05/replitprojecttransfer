@@ -66,11 +66,26 @@ async def main():
             self.already_sent = set()  # Track sent signals this session
         
         async def send_buy_signal(self, token_data, signal_type, conviction_score, ai_reasoning=None):
-            # DUPLICATE CHECK: Prevent same token being sent multiple times
+            # 🛡️ BULLETPROOF DUPLICATE CHECK: Prevent same token being sent multiple times
             token_address = token_data.get('address', '')
+            token_name = token_data.get('name', 'Unknown')
+            
+            # Check in-memory duplicates first
             if token_address in self.already_sent:
-                logger.warning(f"🚫 ALREADY SENT: {token_data.get('name')} blocked from duplicate sending")
-                return False
+                logger.warning(f"🚫 ALREADY SENT (memory): {token_name} blocked from duplicate sending")
+                return True  # Return True to indicate "handled"
+                
+            # CRITICAL: Add to already_sent IMMEDIATELY to prevent race conditions
+            self.already_sent.add(token_address)
+            
+            # Double-check with persistent deduplication system
+            try:
+                from signal_deduplication_system import signal_dedup
+                if signal_dedup.is_duplicate(token_address, token_name):
+                    logger.warning(f"🚫 ALREADY SENT (persistent): {token_name} blocked by persistent deduplication")
+                    return True  # Already handled, return success
+            except Exception as e:
+                logger.warning(f"⚠️ Persistent deduplication check failed for {token_name}: {e}")
             
             # Add required fields for Telegram formatting
             # Convert 16-point scale (0-16) to percentage (0-100%), handle negative scores
@@ -87,9 +102,7 @@ async def main():
             # Send to Telegram channel with AI reasoning
             success = send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
             
-            # Mark as sent to prevent duplicates
-            if success:
-                self.already_sent.add(token_address)
+            # Note: already_sent was marked at the beginning to prevent race conditions
             
             # OFFLINE-RESISTANT: Track this signal even when user is offline
             try:
