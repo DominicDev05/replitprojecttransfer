@@ -110,5 +110,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 5,
+    "token_name": "base",
+    "token_symbol": "BASE",
+    "token_address": "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev",
+    "signal_timestamp": "2025-09-16T20:14:40.202931",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "confidence_percentage": 49.980000000000004,
+    "market_cap_at_signal": 437364.21888887027,
+    "volume_5min_at_signal": 1332360.0,
+    "liquidity_at_signal": 642550.58,
+    "price_at_signal": 0.0004354,
+    "tweet_count": 18,
+    "unique_users": 14,
+    "avg_engagement": 55770.11111111111,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

@@ -4310,5 +4310,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev": {
+    "token_address": "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev",
+    "token_name": "base",
+    "token_symbol": "BASE",
+    "signal_timestamp": "2025-09-16T20:14:40.184626",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0004354,
+    "entry_market_cap": 437364.21888887027,
+    "entry_liquidity": 642550.58,
+    "entry_volume_24h": 25944450.14,
+    "age_hours_at_signal": 1.0465332208333333,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004354,
+    "worst_price": 0.0004354,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

@@ -21,6 +21,17 @@ logging.basicConfig(
 )
 logger = logging.getLogger("telegram_sender")
 
+def format_market_cap(market_cap_value: float) -> str:
+    """Format market cap with K/M/B notation"""
+    if market_cap_value >= 1_000_000_000:
+        return f"{market_cap_value / 1_000_000_000:.1f}B"
+    elif market_cap_value >= 1_000_000:
+        return f"{market_cap_value / 1_000_000:.1f}M"
+    elif market_cap_value >= 1_000:
+        return f"{market_cap_value / 1_000:.0f}K"
+    else:
+        return f"{market_cap_value:.0f}"
+
 class EnhancedTelegramSender:
     """
     Enhanced Telegram Sender with reliable delivery
@@ -122,11 +133,11 @@ class EnhancedTelegramSender:
             
         # Age-based analysis
         if age_hours < 3:
-            bullish_points.append(f"Extremely early-stage opportunity (only {age_hours:.1f} hours old)")
+            bullish_points.append(f"Extremely early-stage opportunity (only {int(round(age_hours))} hours old)")
         elif age_hours < 12:
-            bullish_points.append(f"Very early-stage opportunity (only {age_hours:.1f} hours old)")
+            bullish_points.append(f"Very early-stage opportunity (only {int(round(age_hours))} hours old)")
         elif age_hours < 24:
-            bullish_points.append(f"Early-stage opportunity ({age_hours:.1f} hours old)")
+            bullish_points.append(f"Early-stage opportunity ({int(round(age_hours))} hours old)")
             
         # Volume-based analysis
         if volume_5m > 5000:
@@ -172,16 +183,16 @@ class EnhancedTelegramSender:
         signal = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
 
 🪙 {token_name} (${token_symbol})
-└{token_address}
+🔗 **CA:** `{token_address}`
 
-💎 Market Cap: ${market_cap:,}
-🕙 Created: {age_hours:.1f} hours ago
-📈 5min Vol: ${volume_5m:,}
+💎 Market Cap: ${format_market_cap(market_cap)}
+🕙 Created: {int(round(age_hours))} hours ago
+📈 5min Vol: ${format_market_cap(volume_5m)}
 
 🎯 Market Cap Target
-Entry —> ${market_cap:,}
-Min. Target —> ${min_target:,.0f} ({multiplier_min:.1f}x)
-Max. Target —> ${max_target:,.0f} ({multiplier_max:.1f}x)
+Entry —> ${format_market_cap(market_cap)}
+Min. Target —> ${format_market_cap(min_target)} ({multiplier_min:.1f}x)
+Max. Target —> ${format_market_cap(max_target)} ({multiplier_max:.1f}x)
 
 🎲 Probability Analysis:
 • Bot Confidence: {confidence:.0f}%
