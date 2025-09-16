@@ -30,6 +30,9 @@ class TelegramSignalService:
         self.signals_file.parent.mkdir(exist_ok=True)
         self.lock_file = Path("data/sent_signals.lock")
         
+        # Memory-based deduplication as failsafe  
+        self._memory_signals = {}
+        
         # Idempotency policies (TTL in seconds)
         self.policies = {
             "buy": 24 * 60 * 60,        # 24 hours - one buy signal per token per day
@@ -95,61 +98,92 @@ class TelegramSignalService:
         except Exception as e:
             logger.error(f"❌ Error saving sent signals: {e}")
     
+
     def _is_duplicate(self, token_address: str, signal_type: str, level: str = None) -> bool:
-        """Check if signal is a duplicate based on idempotency policies"""
-        if not self._acquire_lock():
-            logger.warning("⚠️ Could not acquire lock for duplicate check - allowing send to be safe")
-            return False
+        """Check if signal is a duplicate with bulletproof memory + file fallback"""
+        current_time = time.time()
         
-        try:
-            sent_signals = self._load_sent_signals()
+        # Create unique key for this signal
+        key = f"{token_address}_{signal_type}"
+        if level is not None:
+            key += f"_{level}"
+        
+        # MEMORY CHECK FIRST (always works, no locks needed)
+        if key in self._memory_signals:
+            time_since = current_time - self._memory_signals[key]
+            ttl = self.policies.get(signal_type, 86400)
             
-            # Create unique key for this signal
-            key = f"{token_address}_{signal_type}"
-            if level is not None:
-                key += f"_{level}"
-            
-            if key in sent_signals:
-                entry = sent_signals[key]
-                time_since = time.time() - entry.get('timestamp', 0)
-                ttl = self.policies.get(signal_type, 86400)
-                
-                if time_since < ttl:
-                    logger.info(f"🚫 [UnifiedSender] Idempotency skip: {signal_type} for {token_address[:8]}... (sent {time_since:.0f}s ago)")
-                    return True
-            
-            return False
-        finally:
-            self._release_lock()
+            if time_since < ttl:
+                logger.info(f"🚫 [UnifiedSender] MEMORY duplicate blocked: {signal_type} for {token_address[:8]}... (sent {time_since:.0f}s ago)")
+                return True
+        
+        # FILE CHECK SECOND (with retry on lock failure)
+        for attempt in range(3):  # Retry up to 3 times
+            if self._acquire_lock():
+                try:
+                    sent_signals = self._load_sent_signals()
+                    
+                    if key in sent_signals:
+                        entry = sent_signals[key]
+                        time_since = current_time - entry.get('timestamp', 0)
+                        ttl = self.policies.get(signal_type, 86400)
+                        
+                        if time_since < ttl:
+                            logger.info(f"🚫 [UnifiedSender] FILE duplicate blocked: {signal_type} for {token_address[:8]}... (sent {time_since:.0f}s ago)")
+                            return True
+                    
+                    return False
+                finally:
+                    self._release_lock()
+            else:
+                # If lock fails, wait briefly and retry
+                logger.warning(f"⚠️ Lock acquisition failed, attempt {attempt + 1}/3")
+                time.sleep(0.1 * (attempt + 1))  # Progressive backoff
+        
+        # If all lock attempts fail, rely ONLY on memory check (safer than allowing duplicates)
+        logger.warning(f"⚠️ [UnifiedSender] All lock attempts failed - relying on memory deduplication only")
+        return False  # Memory check already passed above
     
     def _mark_as_sent(self, token_address: str, signal_type: str, level: Optional[str] = None, metadata: Optional[Dict] = None):
-        """Mark signal as sent with metadata"""
-        if not self._acquire_lock():
-            logger.warning("⚠️ Could not acquire lock for marking sent - continuing without mark")
-            return
+        """Mark signal as sent with metadata in both memory and file"""
+        current_time = time.time()
         
-        try:
-            sent_signals = self._load_sent_signals()
-            
-            # Create unique key for this signal
-            key = f"{token_address}_{signal_type}"
-            if level is not None:
-                key += f"_{level}"
-            
-            # Store signal with metadata
-            sent_signals[key] = {
-                'timestamp': time.time(),
-                'ttl': self.policies.get(signal_type, 86400),
-                'token_address': token_address,
-                'signal_type': signal_type,
-                'level': level,
-                'metadata': metadata or {}
-            }
-            
-            self._save_sent_signals(sent_signals)
-            logger.info(f"✅ [UnifiedSender] Signal marked as sent: {signal_type} for {token_address[:8]}...")
-        finally:
-            self._release_lock()
+        # Create unique key for this signal
+        key = f"{token_address}_{signal_type}"
+        if level is not None:
+            key += f"_{level}"
+        
+        # ALWAYS update memory first (no lock needed, always works)
+        self._memory_signals[key] = current_time
+        logger.info(f"✅ [UnifiedSender] Signal marked in MEMORY: {signal_type} for {token_address[:8]}...")
+        
+        # Try to update file (with retry on lock failure)
+        for attempt in range(3):
+            if self._acquire_lock():
+                try:
+                    sent_signals = self._load_sent_signals()
+                    
+                    # Store signal with metadata
+                    sent_signals[key] = {
+                        'timestamp': current_time,
+                        'ttl': self.policies.get(signal_type, 86400),
+                        'token_address': token_address,
+                        'signal_type': signal_type,
+                        'level': level,
+                        'metadata': metadata or {}
+                    }
+                    
+                    self._save_sent_signals(sent_signals)
+                    logger.info(f"✅ [UnifiedSender] Signal marked in FILE: {signal_type} for {token_address[:8]}...")
+                    return  # Success!
+                finally:
+                    self._release_lock()
+            else:
+                logger.warning(f"⚠️ Mark-as-sent lock failed, attempt {attempt + 1}/3")
+                time.sleep(0.1 * (attempt + 1))
+        
+        # If file marking fails, memory is sufficient for deduplication
+        logger.warning(f"⚠️ [UnifiedSender] Could not mark in file after 3 attempts - relying on memory marking")
     
     async def send_buy_signal(self, token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None) -> bool:
         """Send buy signal with 24h deduplication"""
