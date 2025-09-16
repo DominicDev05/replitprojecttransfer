@@ -1188,5 +1188,39 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1758046507.860622,
+    "token_address": "39obbRw71cnYaCMvnWB5FeHyEaqJsWN3G4zAq1Ncpump",
+    "token_symbol": "GAZA",
+    "token_name": "GAZA COIN",
+    "entry_market_cap": 424085,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -27.10786622703722,
+    "max_roi": 0.23551577955722328,
+    "hours_held": 0.3455328328741921,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
+  },
+  {
+    "timestamp": 1758046508.1343184,
+    "token_address": "Frj1HzvqzTAKtf7YvD6GqQVAqpYcijnHaLW4dNdEpump",
+    "token_symbol": "$DOGE",
+    "token_name": "LIVE DOGE TILL 100M",
+    "entry_market_cap": 294049,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -28.586135895676044,
+    "max_roi": 1.7844886753603357,
+    "hours_held": 6.093897243804402,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

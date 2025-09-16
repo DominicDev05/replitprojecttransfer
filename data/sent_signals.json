@@ -11,5 +11,29 @@
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
     }
+  },
+  "Frj1HzvqzTAKtf7YvD6GqQVAqpYcijnHaLW4dNdEpump_sell": {
+    "timestamp": 1758046505.4027243,
+    "ttl": 3600,
+    "token_address": "Frj1HzvqzTAKtf7YvD6GqQVAqpYcijnHaLW4dNdEpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "LIVE DOGE TILL 100M",
+      "roi_percent": -28.586135895676044,
+      "reason": "Stop Loss: -28.6% loss exceeds 25.0% limit - Monitoring will stop"
+    }
+  },
+  "39obbRw71cnYaCMvnWB5FeHyEaqJsWN3G4zAq1Ncpump_sell": {
+    "timestamp": 1758046506.0531037,
+    "ttl": 3600,
+    "token_address": "39obbRw71cnYaCMvnWB5FeHyEaqJsWN3G4zAq1Ncpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "GAZA COIN",
+      "roi_percent": -27.10786622703722,
+      "reason": "Stop Loss: -27.1% loss exceeds 25.0% limit - Monitoring will stop"
+    }
   }
 }
