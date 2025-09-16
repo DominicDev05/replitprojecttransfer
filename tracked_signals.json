@@ -54,5 +54,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 3,
+    "token_name": "Muninn Tesla companion",
+    "token_symbol": "Muninn",
+    "token_address": "G8nE3VS6qAA11hTCzm9ZbkA7kgr4QrZJGmkSf83mpump",
+    "signal_timestamp": "2025-09-16T12:53:05.684043",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 112804.40970116598,
+    "volume_5min_at_signal": 663648.0,
+    "liquidity_at_signal": 45047.56,
+    "price_at_signal": 0.0001122,
+    "tweet_count": 19,
+    "unique_users": 15,
+    "avg_engagement": 18.05263157894737,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
