@@ -288,44 +288,9 @@ class TelegramSignalService:
             return False
     
     async def send_status(self, token_data: Dict, message: str) -> bool:
-        """Send status update with 10m deduplication"""
-        token_address = token_data.get('address', '')
-        token_name = token_data.get('name', 'Unknown')
-        
-        # Check for duplicate
-        if self._is_duplicate(token_address, "status"):
-            return True  # Already handled
-        
-        try:
-            from reliable_telegram_sender import send_message as transport_send
-            
-            # Create status message
-            status_message = f"""📢 **STATUS UPDATE** 📢
-
-🪙 **{token_name}** ({token_data.get('symbol', 'N/A')})
-💬 **Update**: {message}
-
-🔗 **Contract**: `{token_address}`"""
-            
-            success = transport_send(status_message)
-            
-            if success:
-                # Mark as sent
-                metadata = {
-                    'token_name': token_name,
-                    'message': message
-                }
-                self._mark_as_sent(token_address, "status", metadata=metadata)
-                
-                logger.info(f"✅ [UnifiedSender] Status sent: {token_name}")
-            else:
-                logger.error(f"❌ [UnifiedSender] Failed to send status: {token_name}")
-            
-            return success
-            
-        except Exception as e:
-            logger.error(f"❌ [UnifiedSender] Error sending status for {token_name}: {e}")
-            return False
+        """Status updates disabled per user request - only buy/take-profit/sell signals"""
+        logger.info("📛 [UnifiedSender] Status updates disabled - only sending buy/take-profit/sell signals")
+        return True  # Return success to avoid breaking calling code
     
     async def _track_signal(self, token_data: Dict, success: bool, source: str):
         """Centralized tracking - exactly once per confirmed send"""

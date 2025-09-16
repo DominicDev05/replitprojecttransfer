@@ -657,9 +657,7 @@ class TokenMonitoringManager:
                 'market_cap': getattr(state, 'current_market_cap', 0)
             }
             
-            # Send status update about monitoring stop
-            message = f"Monitoring stopped for {state.symbol} | Final ROI: {state.current_roi_pct:+.1f}% | Max ROI: {state.max_roi_pct:+.1f}%"
-            await signal_bus.send_status(token_data, message)
+            # Status updates disabled per user request - only buy/take-profit/sell signals
             
         except Exception as e:
             logger.error(f"❌ Failed to send stop notification: {e}")

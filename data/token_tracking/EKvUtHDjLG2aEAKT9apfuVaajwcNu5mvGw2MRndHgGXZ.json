@@ -1,0 +1,49 @@
+{
+  "address": "EKvUtHDjLG2aEAKT9apfuVaajwcNu5mvGw2MRndHgGXZ",
+  "symbol": "HOUSE",
+  "name": "10CENT HOUSE",
+  "entry_time": 1758029244.0641408,
+  "entry_price": 0.0001148,
+  "entry_market_cap": 118254,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758288444.0641408,
+  "max_price_seen": 0.0001148,
+  "current_price": 1.974e-05,
+  "last_price_update": 1758033238.2189949,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003444,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000574,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009184,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1758033246.5065656,
+  "final_price": 1.974e-05,
+  "final_roi_pct": -82.8048780487805
+}

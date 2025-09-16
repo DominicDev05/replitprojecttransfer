@@ -1,0 +1,49 @@
+{
+  "address": "8ah7rq8qyWkJoMCq4cnELUvMSJtWCxSQEkQ4wMz6pump",
+  "symbol": "REBUILD",
+  "name": "REBUILD",
+  "entry_time": 1758029234.1738126,
+  "entry_price": 0.0001187,
+  "entry_market_cap": 143761,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758288434.1738126,
+  "max_price_seen": 0.0001187,
+  "current_price": 4.133e-05,
+  "last_price_update": 1758033238.2048378,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003561,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005935,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009496,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1758033246.0171177,
+  "final_price": 4.133e-05,
+  "final_roi_pct": -65.18112889637743
+}
