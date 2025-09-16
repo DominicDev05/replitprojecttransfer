@@ -1,0 +1,50 @@
+{
+  "address": "9dNALpzUXwKVoN3bahxvwJcKTzgtKCRweEnA2MCopump",
+  "symbol": "ELLY",
+  "name": "ELLY",
+  "entry_time": 1758051302.0276246,
+  "entry_price": 0.0002049,
+  "entry_market_cap": 208874,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758310502.0276246,
+  "max_price_seen": 0.0002049,
+  "current_price": 0.0001483,
+  "last_price_update": 1758051613.5294027,
+  "current_market_cap": 148399,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004917599999999999,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008196,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013113600000000001,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1758051614.1281667,
+  "final_price": 0.0001483,
+  "final_roi_pct": -27.623230844314296
+}

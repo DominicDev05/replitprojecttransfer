@@ -1,39 +1,40 @@
 {
-  "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump_buy": {
-    "timestamp": 1758045276.1137729,
+  "9dNALpzUXwKVoN3bahxvwJcKTzgtKCRweEnA2MCopump_buy": {
+    "timestamp": 1758051301.9574199,
     "ttl": 86400,
-    "token_address": "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump",
+    "token_address": "9dNALpzUXwKVoN3bahxvwJcKTzgtKCRweEnA2MCopump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "Homelander Blow",
+      "token_name": "ELLY",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
     }
   },
-  "Frj1HzvqzTAKtf7YvD6GqQVAqpYcijnHaLW4dNdEpump_sell": {
-    "timestamp": 1758046505.4027243,
-    "ttl": 3600,
-    "token_address": "Frj1HzvqzTAKtf7YvD6GqQVAqpYcijnHaLW4dNdEpump",
-    "signal_type": "sell",
-    "level": null,
+  "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump_take_profit_partial": {
+    "timestamp": 1758051596.446951,
+    "ttl": 86400,
+    "token_address": "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump",
+    "signal_type": "take_profit",
+    "level": "partial",
     "metadata": {
-      "token_name": "LIVE DOGE TILL 100M",
-      "roi_percent": -28.586135895676044,
-      "reason": "Stop Loss: -28.6% loss exceeds 25.0% limit - Monitoring will stop"
+      "token_name": "Homelander Blow",
+      "level": "partial",
+      "roi_percent": 41.041831097079736,
+      "reason": "AI Partial Exit (25%): Take 25% profits: high volatility regime. Current ROI: +41.0%"
     }
   },
-  "39obbRw71cnYaCMvnWB5FeHyEaqJsWN3G4zAq1Ncpump_sell": {
-    "timestamp": 1758046506.0531037,
+  "9dNALpzUXwKVoN3bahxvwJcKTzgtKCRweEnA2MCopump_sell": {
+    "timestamp": 1758051614.1207683,
     "ttl": 3600,
-    "token_address": "39obbRw71cnYaCMvnWB5FeHyEaqJsWN3G4zAq1Ncpump",
+    "token_address": "9dNALpzUXwKVoN3bahxvwJcKTzgtKCRweEnA2MCopump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
-      "token_name": "GAZA COIN",
-      "roi_percent": -27.10786622703722,
-      "reason": "Stop Loss: -27.1% loss exceeds 25.0% limit - Monitoring will stop"
+      "token_name": "ELLY",
+      "roi_percent": -27.623230844314296,
+      "reason": "Stop Loss: -27.6% loss exceeds 25.0% limit - Monitoring will stop"
     }
   }
 }

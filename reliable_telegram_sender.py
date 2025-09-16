@@ -66,6 +66,13 @@ def _get_message_hash(message: str) -> str:
     cleaned = message.replace(datetime.datetime.now().strftime('%H:%M'), 'XX:XX')
     return hashlib.md5(cleaned.encode()).hexdigest()[:12]
 
+def format_market_cap(market_cap: float) -> str:
+    """Format market cap for better readability"""
+    if market_cap >= 1_000_000:
+        return f"{market_cap / 1_000_000:.1f}M"
+    else:
+        return f"{int(market_cap // 1000)}K"
+
 def _should_block_duplicate(token_address: str, message_type: str, message: str) -> bool:
     """Check if message should be blocked as duplicate"""
     current_time = time.time()
@@ -211,19 +218,23 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         if _should_block_duplicate(address, message_type, preview_msg):
             logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: Buy signal for {name} already sent recently")
             return True  # Return True to avoid error handling downstream
-        # Get confidence with enhanced calculation and proper fallback handling
-        raw_confidence = token_data.get('confidence_score', 75)
-        if raw_confidence and raw_confidence > 0:
-            confidence = max(25, int(float(raw_confidence)))
-        else:
-            # Fallback to enhanced calculation if available
-            try:
-                from decision_maker import DecisionMaker
-                decision_maker = DecisionMaker()
-                calculated_confidence = decision_maker.calculate_enhanced_confidence_score(token_data)
-                confidence = max(25, int(calculated_confidence)) if calculated_confidence > 0 else 75
-            except:
-                confidence = 75  # Ultimate fallback
+        # Calculate confidence score based on token data (0-100%)
+        try:
+            # Use confidence_score from token_data if available (already 0-100%)
+            if 'confidence_score' in token_data and token_data['confidence_score'] > 0:
+                confidence = max(0, min(100, int(token_data['confidence_score'])))
+            else:
+                # Fallback: Calculate from conviction score if available
+                conviction_score = token_data.get('conviction_score', 8)
+                if conviction_score >= 0:
+                    # Map conviction score (0-16) to confidence percentage (0-100%)
+                    confidence = max(10, min(100, (conviction_score / 16.0) * 100))
+                else:
+                    confidence = 50  # Moderate default for negative scores
+        except Exception as e:
+            logger.warning(f"Confidence calculation failed: {e}")
+            conviction_score = token_data.get('conviction_score', 8)
+            confidence = max(10, min(100, (conviction_score / 16.0) * 100)) if conviction_score >= 0 else 50
         market_cap = float(token_data.get('market_cap', 0))
         volume_5min = float(token_data.get('volume_5min', 0))
         liquidity = float(token_data.get('liquidity', 0))
@@ -231,13 +242,13 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         social_score = float(token_data.get('social_score', 0))
         risk_level = int(float(token_data.get('risk_level', 3)))
         
-        # Format created time
+        # Format created time (rounded, no decimals)
         if created_hours_ago <= 1:
             created_time = "just now"
         elif created_hours_ago < 24:
-            created_time = f"{created_hours_ago} hours ago"
+            created_time = f"{int(round(created_hours_ago))} hours ago"
         else:
-            days = created_hours_ago // 24
+            days = int(created_hours_ago // 24)
             created_time = f"{days} day{'s' if days > 1 else ''} ago"
         
         # Format risk level display with safe type conversion
@@ -338,7 +349,7 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
             logger.warning(f"Dynamic analysis generation failed: {e}")
             # Fallback to simple analysis
             bullish_reasons = [
-                f"Token age {created_hours_ago:.1f}h in optimal discovery window",
+                f"Token age {round(created_hours_ago)} hours ago",
                 f"Social score {social_score}/100 with community engagement",
                 f"Market cap ${market_cap//1000}K in prime growth zone"
             ]
@@ -380,14 +391,14 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         message = (
             f"{header}\n\n"
             f"🪙 {name} (${symbol})\n"
-            f"📐 `{address}`\n\n"
-            f"💎 Market Cap: ${int(market_cap//1000)}K\n"
+            f"🔗 **CA:** `{address}`\n\n"
+            f"💎 Market Cap: ${format_market_cap(market_cap)}\n"
             f"🕙 Created: {created_time}\n"
-            f"📈 5min Vol: ${int(volume_5min//1000)}K\n\n"
+            f"📈 5min Vol: ${format_market_cap(volume_5min)}\n\n"
             f"🎯 *Market Cap Targets*\n"
-            f"Entry —> ${int(market_cap//1000)}K\n"
-            f"Min Target —> ${int(min_target_mc//1000)}K ({min_multiplier:.1f}x)\n"
-            f"Max Target —> ${int(max_target_mc//1000)}K ({max_multiplier:.1f}x)\n\n"
+            f"Entry —> ${format_market_cap(market_cap)}\n"
+            f"Min Target —> ${format_market_cap(min_target_mc)} ({min_multiplier:.1f}x)\n"
+            f"Max Target —> ${format_market_cap(max_target_mc)} ({max_multiplier:.1f}x)\n\n"
             f"🤖 *Signal Analysis:*\n"
             f"{bullish_analysis}\n\n"
             f"{'🧠 *AI Reasoning:* ' + ai_reasoning + chr(10) + chr(10) if ai_reasoning else ''}"

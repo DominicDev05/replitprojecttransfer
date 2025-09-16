@@ -82,5 +82,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 4,
+    "token_name": "ELLY",
+    "token_symbol": "ELLY",
+    "token_address": "9dNALpzUXwKVoN3bahxvwJcKTzgtKCRweEnA2MCopump",
+    "signal_timestamp": "2025-09-16T19:35:01.408110",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 9,
+    "confidence_percentage": 74.97,
+    "market_cap_at_signal": 208874.78514680156,
+    "volume_5min_at_signal": 19982.0,
+    "liquidity_at_signal": 63538.53,
+    "price_at_signal": 0.0002049,
+    "tweet_count": 19,
+    "unique_users": 16,
+    "avg_engagement": 9879.0,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

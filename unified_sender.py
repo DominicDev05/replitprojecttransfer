@@ -287,7 +287,7 @@ class TelegramSignalService:
             status_emoji = "🚨" if roi_percent < 0 else "💰"
             roi_display = f"+{roi_percent:.1f}%" if roi_percent >= 0 else f"{roi_percent:.1f}%"
             
-            message = f"""{status_emoji} **FULL EXIT SIGNAL** {status_emoji}
+            message = f"""{status_emoji} **SELL SIGNAL** {status_emoji}
 
 📉 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📊 **Final ROI**: {roi_display}
