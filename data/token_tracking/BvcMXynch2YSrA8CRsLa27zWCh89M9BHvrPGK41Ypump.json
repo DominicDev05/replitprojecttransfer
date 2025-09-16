@@ -1,0 +1,49 @@
+{
+  "address": "BvcMXynch2YSrA8CRsLa27zWCh89M9BHvrPGK41Ypump",
+  "symbol": "QR",
+  "name": "QR",
+  "entry_time": 1758020074.0998695,
+  "entry_price": 0.0001338,
+  "entry_market_cap": 133590,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758279274.0998695,
+  "max_price_seen": 0.0001338,
+  "current_price": 0.0001338,
+  "last_price_update": 1758020074.0998695,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004014,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000669,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0010704,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

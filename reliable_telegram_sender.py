@@ -187,6 +187,29 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         symbol = token_data.get('symbol', 'UNKNOWN')
         name = token_data.get('name', 'Unknown Token')
         address = token_data.get('address', '')
+        
+        # CRITICAL: Check for duplicates FIRST before any processing
+        if not address:
+            logger.error(f"❌ No address found for token {name} - cannot check duplicates")
+            return False
+            
+        # BULLETPROOF DUPLICATE PROTECTION: Multiple layers
+        # Layer 1: Content-based duplicate check (existing system)
+        preview_msg = f"BUY_SIGNAL {name} {symbol}"
+        message_type = "buy_signal"
+        
+        if _should_block_duplicate(address, message_type, preview_msg):
+            logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: Buy signal for {name} already sent recently")
+            return True  # Return True to avoid error handling downstream
+            
+        # Layer 2: Persistent file-based duplicate check (bulletproof protection)
+        try:
+            from signal_deduplication_system import signal_dedup
+            if signal_dedup.is_duplicate(address, name):
+                return True  # Already logged by deduplication system
+        except Exception as e:
+            logger.warning(f"⚠️ Deduplication system check failed for {name}: {e}")
+            # Continue anyway - don't block signal if dedup system fails
         # Get confidence with enhanced calculation and proper fallback handling
         raw_confidence = token_data.get('confidence_score', 75)
         if raw_confidence and raw_confidence > 0:
@@ -415,6 +438,13 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         
         if telegram_success:
             logger.info(f"✅ Telegram message sent successfully for {name}")
+            
+            # MARK AS SENT: Update deduplication system to prevent future duplicates
+            try:
+                from signal_deduplication_system import signal_dedup
+                signal_dedup.mark_as_sent(address, name)
+            except Exception as e:
+                logger.warning(f"⚠️ Failed to mark signal as sent for {name}: {e}")
             
             # START MONITORING: Automatically start monitoring for take-profit and sell signals
             try:
