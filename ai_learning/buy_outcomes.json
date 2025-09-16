@@ -1256,5 +1256,39 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1758056267.5047421,
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "token_symbol": "SKX",
+    "token_name": "SKPANAX",
+    "entry_market_cap": 400216,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 260.04006009013517,
+    "max_roi": 260.04006009013517,
+    "hours_held": 3.0564538458983104,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
+  },
+  {
+    "timestamp": 1758056454.6447885,
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "token_symbol": "SKX",
+    "token_name": "SKPANAX",
+    "entry_market_cap": 400216,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": 260.04006009013517,
+    "max_roi": 260.04006009013517,
+    "hours_held": 3.108437868422932,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false
   }
 ]

@@ -234,16 +234,19 @@ class TelegramSignalService:
             return True  # Already handled
         
         try:
-            # Create take-profit message
+            # Import formatting functions
+            from reliable_telegram_sender import _format_multiplier, format_market_cap
+            
+            # Create take-profit message with proper formatting
             message = f"""🎯 **TAKE PROFIT ALERT** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
-📈 **ROI**: +{roi_percent:.1f}%
+📈 **ROI**: +{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
 🎯 **Level**: {level}
 💡 **Reason**: {reason or 'Target achieved'}
 
 🔗 **Contract**: `{token_address}`
-📊 **Current MC**: ${token_data.get('market_cap', 0):,.0f}
+📊 **Current MC**: ${format_market_cap(token_data.get('market_cap', 0))}
 
 ✅ **Take {level} profits now!**"""
             
@@ -281,20 +284,22 @@ class TelegramSignalService:
             return True  # Already handled
         
         try:
-            from reliable_telegram_sender import ReliableTelegramSender
+            # Import formatting functions
+            from reliable_telegram_sender import _format_multiplier, format_market_cap
             
-            # Create exit message
+            # Create exit message with proper formatting
             status_emoji = "🚨" if roi_percent < 0 else "💰"
             roi_display = f"+{roi_percent:.1f}%" if roi_percent >= 0 else f"{roi_percent:.1f}%"
+            multiplier_display = _format_multiplier(roi_percent)
             
             message = f"""{status_emoji} **SELL SIGNAL** {status_emoji}
 
 📉 **{token_name}** ({token_data.get('symbol', 'N/A')})
-📊 **Final ROI**: {roi_display}
+📊 **Final ROI**: {roi_display} ({multiplier_display})
 🔻 **Reason**: {reason}
 
 🔗 **Contract**: `{token_address}`
-📈 **Final MC**: ${token_data.get('market_cap', 0):,.0f}
+📈 **Final MC**: ${format_market_cap(token_data.get('market_cap', 0))}
 
 ⚠️ **Exit position immediately!**"""
             

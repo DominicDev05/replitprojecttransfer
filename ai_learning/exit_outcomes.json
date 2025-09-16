@@ -3860,7 +3860,7 @@
     "social_score": 0
   },
   {
-    "timestamp": 1758056142.4142544,
+    "timestamp": 1758055955.4100654,
     "token_symbol": "SKX",
     "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
     "decision_type": "partial",
@@ -3871,5 +3871,67 @@
     "liquidity": 0,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1758056267.0162654,
+    "token_symbol": "SKX",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "decision_type": "partial",
+    "percent_exit": 60.0,
+    "roi_at_decision": 260.04006009013517,
+    "reasoning": "Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%",
+    "market_cap": 1438364,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-09-16T20:57:47.486583",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "token_symbol": "SKX",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 260.04006009013517,
+    "max_roi_achieved": 260.04006009013517,
+    "hours_held": 3.0564538458983104,
+    "opportunity_size": "medium",
+    "outcome_category": "excellent",
+    "entry_market_cap": 400216,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": 1758056454.1533518,
+    "token_symbol": "SKX",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "decision_type": "partial",
+    "percent_exit": 60.0,
+    "roi_at_decision": 260.04006009013517,
+    "reasoning": "Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%",
+    "market_cap": 1438364,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-09-16T21:00:54.629064",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "token_symbol": "SKX",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 260.04006009013517,
+    "max_roi_achieved": 260.04006009013517,
+    "hours_held": 3.108437868422932,
+    "opportunity_size": "medium",
+    "outcome_category": "excellent",
+    "entry_market_cap": 400216,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
