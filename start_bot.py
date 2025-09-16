@@ -525,10 +525,14 @@ async def main():
                                     logger.warning(f"⚠️ Signal tracking failed for {token_name}")
                                 
                                 # Add required fields for Telegram formatting
+                                # Ensure conviction_score is properly handled (fix confidence calculation)
                                 if conviction_score >= 0:
-                                    token_data['confidence_score'] = min(100, (conviction_score / 16.0) * 100)  # Convert to 0-100%
+                                    calculated_confidence = min(100, max(10, (conviction_score / 16.0) * 100))  # Convert to 0-100%, min 10%
+                                    token_data['confidence_score'] = int(calculated_confidence)
+                                    logger.info(f"🎯 Confidence calculated: conviction={conviction_score} → confidence={calculated_confidence}%")
                                 else:
-                                    token_data['confidence_score'] = 0  # Handle negative scores
+                                    token_data['confidence_score'] = 50  # Use moderate default instead of 0
+                                    logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
                                 token_data['signal_type'] = signal_type
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
                                 

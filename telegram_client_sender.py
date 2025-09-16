@@ -135,13 +135,13 @@ class TelegramClientSender:
             social_score = token_data.get('social_score', 0)
             risk_level = token_data.get('risk_level', 3)
             
-            # Format created time
+            # Format created time (rounded, no decimals)
             if created_hours_ago <= 1:
                 created_time = "just now"
             elif created_hours_ago < 24:
-                created_time = f"{created_hours_ago} hours ago"
+                created_time = f"{int(round(created_hours_ago))} hours ago"
             else:
-                days = created_hours_ago // 24
+                days = int(created_hours_ago // 24)
                 created_time = f"{days} day{'s' if days > 1 else ''} ago"
             
             # Format risk level display

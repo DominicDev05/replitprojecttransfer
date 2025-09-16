@@ -218,23 +218,27 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         if _should_block_duplicate(address, message_type, preview_msg):
             logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: Buy signal for {name} already sent recently")
             return True  # Return True to avoid error handling downstream
-        # Calculate confidence score based on token data (0-100%)
+        # Calculate confidence score based on token data (0-100%) - NEVER allow 0%
         try:
             # Use confidence_score from token_data if available (already 0-100%)
             if 'confidence_score' in token_data and token_data['confidence_score'] > 0:
-                confidence = max(0, min(100, int(token_data['confidence_score'])))
+                confidence = max(10, min(100, int(token_data['confidence_score'])))  # Min 10%, never 0%
+                logger.debug(f"✅ Using confidence_score from token_data: {confidence}%")
             else:
                 # Fallback: Calculate from conviction score if available
                 conviction_score = token_data.get('conviction_score', 8)
                 if conviction_score >= 0:
-                    # Map conviction score (0-16) to confidence percentage (0-100%)
-                    confidence = max(10, min(100, (conviction_score / 16.0) * 100))
+                    # Map conviction score (0-16) to confidence percentage (10-100%) - NEVER 0%
+                    confidence = max(10, min(100, int((conviction_score / 16.0) * 100)))
+                    logger.debug(f"🔢 Calculated from conviction_score {conviction_score}: {confidence}%")
                 else:
                     confidence = 50  # Moderate default for negative scores
+                    logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
         except Exception as e:
             logger.warning(f"Confidence calculation failed: {e}")
             conviction_score = token_data.get('conviction_score', 8)
-            confidence = max(10, min(100, (conviction_score / 16.0) * 100)) if conviction_score >= 0 else 50
+            confidence = max(10, min(100, int((conviction_score / 16.0) * 100))) if conviction_score >= 0 else 50
+            logger.debug(f"🛠️ Fallback confidence calculation: {confidence}%")
         market_cap = float(token_data.get('market_cap', 0))
         volume_5min = float(token_data.get('volume_5min', 0))
         liquidity = float(token_data.get('liquidity', 0))

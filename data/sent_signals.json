@@ -1,15 +1,28 @@
 {
-  "4sZUuwvtJnTN3xUCNRobWnY1gdn3j29tuGEqxUJStZp6_buy": {
-    "timestamp": 1758057038.4634116,
+  "2BDGGXG7nbxANbbguFV71JiurLhL3zxFuCCtGe5K8vmr_buy": {
+    "timestamp": 1758060180.8814757,
     "ttl": 86400,
-    "token_address": "4sZUuwvtJnTN3xUCNRobWnY1gdn3j29tuGEqxUJStZp6",
+    "token_address": "2BDGGXG7nbxANbbguFV71JiurLhL3zxFuCCtGe5K8vmr",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "BRING BACK MEMECOINS",
+      "token_name": "Lombard",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
+    }
+  },
+  "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev_take_profit_partial": {
+    "timestamp": 1758060250.6679204,
+    "ttl": 86400,
+    "token_address": "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "base",
+      "level": "partial",
+      "roi_percent": 1065.365181442352,
+      "reason": "AI Partial Exit (60%): Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +1065.4%"
     }
   }
 }
