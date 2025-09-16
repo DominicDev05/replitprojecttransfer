@@ -1,0 +1,49 @@
+{
+  "address": "FDvPpogccJkvP4cW79ikndf3LByM6dZRhhRvG6Bppump",
+  "symbol": "kareem",
+  "name": "I\u2019m homeless Live ",
+  "entry_time": 1758019670.6709135,
+  "entry_price": 0.000294,
+  "entry_market_cap": 297707,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758278870.6709135,
+  "max_price_seen": 0.0002992,
+  "current_price": 0.0002992,
+  "last_price_update": 1758019704.5560534,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0007055999999999999,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.001176,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0018816,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

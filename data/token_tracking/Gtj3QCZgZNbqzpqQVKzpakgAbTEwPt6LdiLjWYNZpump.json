@@ -1,0 +1,53 @@
+{
+  "address": "Gtj3QCZgZNbqzpqQVKzpakgAbTEwPt6LdiLjWYNZpump",
+  "symbol": "yska",
+  "name": "yskaela",
+  "entry_time": 1757984689.9819694,
+  "entry_price": 0.0004962,
+  "entry_market_cap": 499251,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758243889.9819694,
+  "max_price_seen": 0.001721,
+  "current_price": 0.001721,
+  "last_price_update": 1758019652.400255,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00119088,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0019848,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00317568,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_50%",
+    "AI_PARTIAL_40%",
+    "AI_PARTIAL_50%"
+  ],
+  "stop_reason": null,
+  "stop_time": 1758019653.4406257,
+  "final_price": 0.001721,
+  "final_roi_pct": 246.83595324465938
+}

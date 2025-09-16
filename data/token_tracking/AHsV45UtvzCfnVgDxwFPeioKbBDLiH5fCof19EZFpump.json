@@ -1,0 +1,49 @@
+{
+  "address": "AHsV45UtvzCfnVgDxwFPeioKbBDLiH5fCof19EZFpump",
+  "symbol": "paws",
+  "name": "pets are worth saving",
+  "entry_time": 1758019757.0731392,
+  "entry_price": 0.0001432,
+  "entry_market_cap": 144661,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758278957.0731392,
+  "max_price_seen": 0.0001432,
+  "current_price": 0.0001432,
+  "last_price_update": 1758019757.0731392,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00042960000000000003,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007160000000000001,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0011456,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

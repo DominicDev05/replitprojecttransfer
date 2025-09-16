@@ -1,0 +1,49 @@
+{
+  "address": "5Af97LQHE6MrEtrpDfjgH7QNNEccyDyjUHQGW8fwpump",
+  "symbol": "ZUMI",
+  "name": "Kazumi's World",
+  "entry_time": 1758019734.5482445,
+  "entry_price": 0.0001525,
+  "entry_market_cap": 151815,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758278934.5482445,
+  "max_price_seen": 0.0001525,
+  "current_price": 0.0001525,
+  "last_price_update": 1758019734.5482445,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004575,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007624999999999999,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00122,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}
