@@ -144,12 +144,12 @@ def send_message(message: str, parse_mode="Markdown") -> bool:
     return False
 
 def _format_multiplier(roi_percentage: float) -> str:
-    """Format ROI as multiplier (e.g., 200% = 3.0x, 1262% = 13.6x, 20% = 1.2x)"""
+    """Format ROI as multiplier (e.g., 200% = 2.0x, 346% = 3.5x, 20% = 0.2x)"""
     try:
-        multiplier = 1 + (roi_percentage / 100.0)
+        multiplier = roi_percentage / 100.0
         return f"{multiplier:.1f}x"
     except:
-        return "1.0x"
+        return "0.0x"
 
 def _format_duration(hours: float) -> str:
     """Format duration properly instead of messy decimals"""

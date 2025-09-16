@@ -882,5 +882,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1758027556.8194354,
+    "token_address": "AHsV45UtvzCfnVgDxwFPeioKbBDLiH5fCof19EZFpump",
+    "token_symbol": "paws",
+    "token_name": "pets are worth saving",
+    "entry_market_cap": 144661,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -25.97765363128492,
+    "max_roi": 0.0,
+    "hours_held": 2.1665951044691933,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

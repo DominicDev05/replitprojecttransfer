@@ -11,5 +11,43 @@
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
     }
+  },
+  "GEqNRTq4fcr2yZpw6i95YeCTUvLdQHErURdu7dYfpump_take_profit_partial": {
+    "timestamp": 1758027555.4637687,
+    "ttl": 86400,
+    "token_address": "GEqNRTq4fcr2yZpw6i95YeCTUvLdQHErURdu7dYfpump",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "MemeHQ",
+      "level": "partial",
+      "roi_percent": 102.40496508921646,
+      "reason": "AI Partial Exit (40%): Take 40% profits: approaching significant resistance, substantial gains achieved. Current ROI: +102.4%"
+    }
+  },
+  "AHsV45UtvzCfnVgDxwFPeioKbBDLiH5fCof19EZFpump_sell": {
+    "timestamp": 1758027555.9668374,
+    "ttl": 3600,
+    "token_address": "AHsV45UtvzCfnVgDxwFPeioKbBDLiH5fCof19EZFpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "pets are worth saving",
+      "roi_percent": -25.97765363128492,
+      "reason": "Stop Loss: -26.0% loss exceeds 25.0% limit"
+    }
+  },
+  "H2bzYFpQTS21q4T4vfNNPGPDF48fYsuR536FqVdrpump_take_profit_partial": {
+    "timestamp": 1758027660.2073648,
+    "ttl": 86400,
+    "token_address": "H2bzYFpQTS21q4T4vfNNPGPDF48fYsuR536FqVdrpump",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "Roberto Vs The World",
+      "level": "partial",
+      "roi_percent": 127.22891566265062,
+      "reason": "AI Partial Exit (40%): Take 40% profits: approaching significant resistance, substantial gains achieved. Current ROI: +127.2%"
+    }
   }
 }

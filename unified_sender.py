@@ -297,7 +297,7 @@ class TelegramSignalService:
             return True  # Already handled
         
         try:
-            from reliable_telegram_sender import ReliableTelegramSender
+            from reliable_telegram_sender import send_message as transport_send
             
             # Create status message
             status_message = f"""📢 **STATUS UPDATE** 📢
@@ -307,8 +307,7 @@ class TelegramSignalService:
 
 🔗 **Contract**: `{token_address}`"""
             
-            sender = ReliableTelegramSender()
-            success = sender.send_message(status_message, parse_mode='Markdown')
+            success = transport_send(status_message)
             
             if success:
                 # Mark as sent
