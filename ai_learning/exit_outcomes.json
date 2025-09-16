@@ -3801,5 +3801,36 @@
     "liquidity": 0,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1758052216.1579862,
+    "token_symbol": "blowlander",
+    "token_address": "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump",
+    "decision_type": "partial",
+    "percent_exit": 55.0,
+    "roi_at_decision": 25.414364640883996,
+    "reasoning": "Take 55% profits: moderate reversal risk, high volatility regime. Current ROI: +25.4%",
+    "market_cap": 158927,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-09-16T19:50:16.622601",
+    "token_address": "BPcEmH1Amv1ZAJhBpTxnTpkMg1bbkbrM7RwKycWipump",
+    "token_symbol": "blowlander",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 25.414364640883996,
+    "max_roi_achieved": 70.16574585635361,
+    "hours_held": 1.9279098153114318,
+    "opportunity_size": "small",
+    "outcome_category": "break_even",
+    "entry_market_cap": 128710,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
