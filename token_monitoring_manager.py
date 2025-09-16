@@ -603,35 +603,63 @@ class TokenMonitoringManager:
         return status
     
     async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional, reason: str):
-        """Send take-profit signal via Telegram"""
+        """Send take-profit signal via Telegram through unified sender"""
         try:
-            # Import here to avoid circular imports
-            from reliable_telegram_sender import ReliableTelegramSender
+            from unified_sender import signal_bus
             
-            sender = ReliableTelegramSender()
-            await sender.send_take_profit_signal(state, tp_level, reason)
+            # Convert state to token_data format
+            token_data = {
+                'address': state.address,
+                'name': state.name,
+                'symbol': state.symbol,
+                'market_cap': getattr(state, 'current_market_cap', 0)
+            }
+            
+            # Calculate ROI
+            roi_percent = state.current_roi_pct
+            level = tp_level or "partial"
+            
+            await signal_bus.send_take_profit(token_data, level, roi_percent, reason)
             
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
     async def _send_sell_signal(self, state: TrackingState, reason: str):
-        """Send sell signal via Telegram"""
+        """Send sell signal via Telegram through unified sender"""
         try:
-            from reliable_telegram_sender import ReliableTelegramSender
+            from unified_sender import signal_bus
             
-            sender = ReliableTelegramSender()
-            await sender.send_sell_signal(state, reason)
+            # Convert state to token_data format
+            token_data = {
+                'address': state.address,
+                'name': state.name,
+                'symbol': state.symbol,
+                'market_cap': getattr(state, 'current_market_cap', 0)
+            }
+            
+            # Send full exit signal
+            roi_percent = state.current_roi_pct
+            await signal_bus.send_full_exit(token_data, roi_percent, reason)
             
         except Exception as e:
             logger.error(f"❌ Failed to send sell signal: {e}")
     
     async def _send_stop_notification(self, state: TrackingState):
-        """Send stop monitoring notification"""
+        """Send stop monitoring notification through unified sender"""
         try:
-            from reliable_telegram_sender import ReliableTelegramSender
+            from unified_sender import signal_bus
             
-            sender = ReliableTelegramSender()
-            await sender.send_monitor_stop_notification(state)
+            # Convert state to token_data format
+            token_data = {
+                'address': state.address,
+                'name': state.name,
+                'symbol': state.symbol,
+                'market_cap': getattr(state, 'current_market_cap', 0)
+            }
+            
+            # Send status update about monitoring stop
+            message = f"Monitoring stopped for {state.symbol} | Final ROI: {state.current_roi_pct:+.1f}% | Max ROI: {state.max_roi_pct:+.1f}%"
+            await signal_bus.send_status(token_data, message)
             
         except Exception as e:
             logger.error(f"❌ Failed to send stop notification: {e}")
