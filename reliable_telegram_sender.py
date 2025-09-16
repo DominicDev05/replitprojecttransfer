@@ -183,33 +183,34 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         Success status
     """
     try:
-        # Extract token data with explicit type conversions
-        symbol = token_data.get('symbol', 'UNKNOWN')
-        name = token_data.get('name', 'Unknown Token')
+        # CRITICAL: Extract address FIRST for deduplication
         address = token_data.get('address', '')
+        name = token_data.get('name', 'Unknown Token')
+        symbol = token_data.get('symbol', 'UNKNOWN')
         
-        # CRITICAL: Check for duplicates FIRST before any processing
         if not address:
             logger.error(f"❌ No address found for token {name} - cannot check duplicates")
             return False
             
-        # BULLETPROOF DUPLICATE PROTECTION: Multiple layers
-        # Layer 1: Content-based duplicate check (existing system)
+        # 🛡️ BULLETPROOF DUPLICATE PROTECTION - CHECK FIRST BEFORE ANY PROCESSING
+        # This prevents ALL duplicate signals, regardless of which system calls this function
+        
+        # Layer 1: Persistent file-based duplicate check (most reliable)
+        try:
+            from signal_deduplication_system import signal_dedup
+            if signal_dedup.is_duplicate(address, name):
+                logger.info(f"🚫 PERSISTENT DUPLICATE BLOCKED: {name} already sent within 24h")
+                return True  # Return True to indicate "handled" (already sent)
+        except Exception as e:
+            logger.warning(f"⚠️ Persistent deduplication check failed for {name}: {e}")
+            
+        # Layer 2: Content-based duplicate check (additional protection)
         preview_msg = f"BUY_SIGNAL {name} {symbol}"
         message_type = "buy_signal"
         
         if _should_block_duplicate(address, message_type, preview_msg):
             logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: Buy signal for {name} already sent recently")
             return True  # Return True to avoid error handling downstream
-            
-        # Layer 2: Persistent file-based duplicate check (bulletproof protection)
-        try:
-            from signal_deduplication_system import signal_dedup
-            if signal_dedup.is_duplicate(address, name):
-                return True  # Already logged by deduplication system
-        except Exception as e:
-            logger.warning(f"⚠️ Deduplication system check failed for {name}: {e}")
-            # Continue anyway - don't block signal if dedup system fails
         # Get confidence with enhanced calculation and proper fallback handling
         raw_confidence = token_data.get('confidence_score', 75)
         if raw_confidence and raw_confidence > 0:
@@ -443,6 +444,7 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
             try:
                 from signal_deduplication_system import signal_dedup
                 signal_dedup.mark_as_sent(address, name)
+                logger.info(f"🛡️ DUPLICATE PROTECTION ACTIVE: {name} marked as sent")
             except Exception as e:
                 logger.warning(f"⚠️ Failed to mark signal as sent for {name}: {e}")
             

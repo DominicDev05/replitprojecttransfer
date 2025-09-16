@@ -2237,5 +2237,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-16T11:15:25.711272",
+    "token_address": "H6gBc65mKd2g8ZhKd56EQ1kRwFpC2pt5DA778mtcpump",
+    "token_symbol": "MOM",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -14.00132714001327,
+    "max_roi_achieved": 61.31386861313868,
+    "final_roi": null,
+    "hours_held": 0.4409148069885042,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 150018,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-16T11:15:26.346444",
+    "token_address": "H6gBc65mKd2g8ZhKd56EQ1kRwFpC2pt5DA778mtcpump",
+    "token_symbol": "MOM",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -14.00132714001327,
+    "max_roi_achieved": 61.31386861313868,
+    "hours_held": 0.4410912419690026,
+    "opportunity_size": "small",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 150018,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]
