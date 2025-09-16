@@ -11,10 +11,10 @@
   "conviction_score": 8,
   "status": "ACTIVE",
   "monitoring_deadline": 1758304464.2527258,
-  "max_price_seen": 0.000469,
-  "current_price": 0.0004618,
-  "last_price_update": 1758054021.3324015,
-  "current_market_cap": 461804,
+  "max_price_seen": 0.001438,
+  "current_price": 0.001438,
+  "last_price_update": 1758056017.7212086,
+  "current_market_cap": 1438364,
   "take_profit_levels": [
     {
       "level": 1,
@@ -38,11 +38,13 @@
       "hit_time": null
     }
   ],
-  "take_profits_hit": 0,
+  "take_profits_hit": 1,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [],
+  "signals_sent": [
+    "AI_PARTIAL_60%"
+  ],
   "stop_reason": null,
   "stop_time": null,
   "final_price": null,

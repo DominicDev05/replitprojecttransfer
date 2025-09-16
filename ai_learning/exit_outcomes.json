@@ -3832,5 +3832,44 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": 1758055828.6435857,
+    "token_symbol": "SKX",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "decision_type": "partial",
+    "percent_exit": 60.0,
+    "roi_at_decision": 260.04006009013517,
+    "reasoning": "Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%",
+    "market_cap": 1438364,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1758055831.1405041,
+    "token_symbol": "SKX",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "decision_type": "partial",
+    "percent_exit": 60.0,
+    "roi_at_decision": 260.04006009013517,
+    "reasoning": "Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%",
+    "market_cap": 1438364,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1758055955.4100654,
+    "token_symbol": "SKX",
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "decision_type": "partial",
+    "percent_exit": 60.0,
+    "roi_at_decision": 260.04006009013517,
+    "reasoning": "Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%",
+    "market_cap": 1438364,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

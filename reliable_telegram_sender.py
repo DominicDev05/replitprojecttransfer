@@ -114,6 +114,13 @@ def send_message(message: str, parse_mode="Markdown") -> bool:
     Returns:
         Success status
     """
+    # 🚫 TRANSPORT-LAYER FILTER: Block standalone "MONITORING STOPPED" messages
+    # User wants these integrated into signals, not as separate messages
+    import re
+    if re.match(r'^\s*[📱⏹️]*\s*\*?MONITORING STOPPED\*?\s*[📱⏹️]*\s*\n', message, re.IGNORECASE | re.MULTILINE):
+        logger.info(f"🚫 Blocking standalone monitoring stopped message - should be integrated into signals")
+        return True  # Return success to prevent error handling downstream
+    
     # List of targets to try in order
     targets = [
         CHANNEL_ID,       # Try channel first

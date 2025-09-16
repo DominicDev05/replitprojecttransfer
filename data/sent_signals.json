@@ -11,5 +11,18 @@
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
     }
+  },
+  "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe_take_profit_partial": {
+    "timestamp": 1758055829.132882,
+    "ttl": 86400,
+    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "SKPANAX",
+      "level": "partial",
+      "roi_percent": 260.04006009013517,
+      "reason": "AI Partial Exit (60%): Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%"
+    }
   }
 }
