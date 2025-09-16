@@ -1,28 +1,15 @@
 {
-  "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev_buy": {
-    "timestamp": 1758053680.695722,
+  "4sZUuwvtJnTN3xUCNRobWnY1gdn3j29tuGEqxUJStZp6_buy": {
+    "timestamp": 1758057038.4634116,
     "ttl": 86400,
-    "token_address": "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev",
+    "token_address": "4sZUuwvtJnTN3xUCNRobWnY1gdn3j29tuGEqxUJStZp6",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "base",
+      "token_name": "BRING BACK MEMECOINS",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
-    }
-  },
-  "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe_take_profit_partial": {
-    "timestamp": 1758055829.132882,
-    "ttl": 86400,
-    "token_address": "ASsKBCn9DLgrEARuTz2ZVCZ5hNQ8tYYVTnyammyUvDZe",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "SKPANAX",
-      "level": "partial",
-      "roi_percent": 260.04006009013517,
-      "reason": "AI Partial Exit (60%): Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +260.0%"
     }
   }
 }

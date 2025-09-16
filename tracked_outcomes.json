@@ -4338,5 +4338,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "4sZUuwvtJnTN3xUCNRobWnY1gdn3j29tuGEqxUJStZp6": {
+    "token_address": "4sZUuwvtJnTN3xUCNRobWnY1gdn3j29tuGEqxUJStZp6",
+    "token_name": "BRING BACK MEMECOINS",
+    "token_symbol": "MEME",
+    "signal_timestamp": "2025-09-16T21:10:37.946954",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0002946,
+    "entry_market_cap": 313264.08892724256,
+    "entry_liquidity": 224729.95,
+    "entry_volume_24h": 25006982.39,
+    "age_hours_at_signal": 1.0480334897222223,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002946,
+    "worst_price": 0.0002946,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
