@@ -106,7 +106,7 @@ class TelegramSignalService:
             
             # Create unique key for this signal
             key = f"{token_address}_{signal_type}"
-            if level:
+            if level is not None:
                 key += f"_{level}"
             
             if key in sent_signals:
@@ -133,7 +133,7 @@ class TelegramSignalService:
             
             # Create unique key for this signal
             key = f"{token_address}_{signal_type}"
-            if level:
+            if level is not None:
                 key += f"_{level}"
             
             # Store signal with metadata
@@ -164,8 +164,8 @@ class TelegramSignalService:
         try:
             from reliable_telegram_sender import send_buy_signal as transport_send
             
-            # Send via transport
-            success = transport_send(token_data, signal_type, conviction_score, ai_reasoning)
+            # Send via transport  
+            success = transport_send(token_data, signal_type, conviction_score, ai_reasoning or "")
             
             if success:
                 # Mark as sent

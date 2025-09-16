@@ -20,7 +20,7 @@ from social_verification import SocialVerifier
 from V2_conviction_scoring_complete import make_dual_mode_decision
 from dexscreener_data_verifier import verify_token_data
 from chart_analyzer import analyze_token_trend, chart_analyzer
-from reliable_telegram_sender import send_buy_signal
+from unified_sender import signal_bus
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
 from simple_rejection_tracker import rejection_tracker
 from real_time_roi_tracker import roi_tracker
@@ -60,83 +60,7 @@ async def main():
         logger.error(f"❌ Failed to initialize token monitoring system: {e}")
         # Continue without monitoring (non-critical for discovery)
     
-    # Create Telegram sender wrapper (SINGLE INSTANCE TO PREVENT DUPLICATES)
-    class TelegramSender:
-        def __init__(self):
-            self.already_sent = set()  # Track sent signals this session
-        
-        async def send_buy_signal(self, token_data, signal_type, conviction_score, ai_reasoning=None):
-            # 🛡️ BULLETPROOF DUPLICATE CHECK: Prevent same token being sent multiple times
-            token_address = token_data.get('address', '')
-            token_name = token_data.get('name', 'Unknown')
-            
-            # Check in-memory duplicates first
-            if token_address in self.already_sent:
-                logger.warning(f"🚫 ALREADY SENT (memory): {token_name} blocked from duplicate sending")
-                return True  # Return True to indicate "handled"
-                
-            # CRITICAL: Add to already_sent IMMEDIATELY to prevent race conditions
-            self.already_sent.add(token_address)
-            
-            # Double-check with persistent deduplication system
-            try:
-                from signal_deduplication_system import signal_dedup
-                if signal_dedup.is_duplicate(token_address, token_name):
-                    logger.warning(f"🚫 ALREADY SENT (persistent): {token_name} blocked by persistent deduplication")
-                    return True  # Already handled, return success
-            except Exception as e:
-                logger.warning(f"⚠️ Persistent deduplication check failed for {token_name}: {e}")
-            
-            # Add required fields for Telegram formatting
-            # Convert 16-point scale (0-16) to percentage (0-100%), handle negative scores
-            if conviction_score >= 0:
-                token_data['confidence_score'] = min(100, (conviction_score / 16.0) * 100)  # Convert 16-point to 0-100%
-            else:
-                token_data['confidence_score'] = 0  # Handle negative scores as 0% confidence
-            token_data['signal_type'] = signal_type
-            token_data['risk_level'] = 2  # Low risk for passed tokens
-            
-            # REMOVED: Final security monitor - Trust AI decision after pipeline approval
-            logger.info(f"✅ APPROVED: {token_data.get('name')} passed AI validation - sending signal immediately")
-            
-            # Send to Telegram channel with AI reasoning
-            success = send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
-            
-            # Note: already_sent was marked at the beginning to prevent race conditions
-            
-            # OFFLINE-RESISTANT: Track this signal even when user is offline
-            try:
-                from offline_resistant_tracker import track_signal_offline_safe
-                tracking_success = track_signal_offline_safe(token_data, success, "unified_sender")
-                
-                if not tracking_success:
-                    logger.error(f"🚨 CRITICAL: Offline-resistant tracking failed for {token_data.get('name', 'Unknown')}")
-                else:
-                    logger.info(f"✅ Signal tracked with offline-resistant system: {token_data.get('name', 'Unknown')}")
-            except Exception as e:
-                logger.error(f"❌ Offline-resistant tracking error for {token_data.get('name', 'Unknown')}: {e}")
-                
-                # Double fallback - bulletproof then old system
-                try:
-                    from bulletproof_signal_tracker import track_signal as bulletproof_track
-                    bulletproof_track(token_data, success, "unified_sender")
-                    logger.warning(f"⚠️  Used bulletproof fallback tracking for {token_data.get('name', 'Unknown')}")
-                except Exception as bulletproof_error:
-                    try:
-                        from centralized_signal_tracker import track_signal as legacy_track
-                        legacy_track(token_data, success, "unified_sender")
-                        logger.warning(f"⚠️  Used legacy fallback tracking for {token_data.get('name', 'Unknown')}")
-                    except Exception as legacy_error:
-                        logger.error(f"❌ ALL tracking systems failed: {legacy_error}")
-            
-            if success:
-                logger.info(f"📤 Telegram signal sent for {token_data.get('name')} | {signal_type} | Score: {conviction_score}/12")
-            else:
-                logger.error(f"❌ Failed to send Telegram signal for {token_data.get('name')}")
-            
-            return success
-    
-    telegram_sender = TelegramSender()
+    # ✅ Use unified telegram sender (single source of truth - no more duplicates!)
     
     processed_tokens = set()
     last_reset_time = time.time()
@@ -201,11 +125,7 @@ async def main():
                         except Exception as e:
                             logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
                         
-                        # TELEGRAM DUPLICATE CHECK: Skip if already sent by TelegramSender
-                        if token_address in telegram_sender.already_sent:
-                            logger.info(f"⏭️ Skipping {token_name} - already sent to Telegram this session")
-                            processed_tokens.add(token_address)
-                            continue
+                        # Note: Duplicate check now handled by unified sender automatically
                         
                         logger.info(f"🎯 Processing token: {token_name}")
                         
@@ -604,8 +524,16 @@ async def main():
                                 else:
                                     logger.warning(f"⚠️ Signal tracking failed for {token_name}")
                                 
-                                # Send Telegram signal (tracking happens regardless of success)
-                                telegram_success = await telegram_sender.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
+                                # Add required fields for Telegram formatting
+                                if conviction_score >= 0:
+                                    token_data['confidence_score'] = min(100, (conviction_score / 16.0) * 100)  # Convert to 0-100%
+                                else:
+                                    token_data['confidence_score'] = 0  # Handle negative scores
+                                token_data['signal_type'] = signal_type
+                                token_data['risk_level'] = 2  # Low risk for passed tokens
+                                
+                                # Send Telegram signal via unified sender (handles tracking internally)
+                                telegram_success = await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
                                 
                                 # Mark in persistent deduplicator if Telegram success
                                 if telegram_success:

@@ -2651,5 +2651,31 @@
     "liquidity": 0,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1758026503.1567984,
+    "token_symbol": "ERIC TRUMP",
+    "token_address": "7cozJRjfQer5DzXxZMMHKrePBxoZwRqekrq9s4DSS4dN",
+    "decision_type": "partial",
+    "percent_exit": 50.0,
+    "roi_at_decision": 346.6092572658773,
+    "reasoning": "Take 50% profits: approaching major resistance, substantial gains achieved. Current ROI: +346.6%",
+    "market_cap": 0,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1758026520.4902656,
+    "token_symbol": "ERIC TRUMP",
+    "token_address": "7cozJRjfQer5DzXxZMMHKrePBxoZwRqekrq9s4DSS4dN",
+    "decision_type": "partial",
+    "percent_exit": 50.0,
+    "roi_at_decision": 346.6092572658773,
+    "reasoning": "Take 50% profits: approaching major resistance, substantial gains achieved. Current ROI: +346.6%",
+    "market_cap": 0,
+    "liquidity": 0,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]
