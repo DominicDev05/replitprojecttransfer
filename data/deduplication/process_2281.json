@@ -1,0 +1,15 @@
+{
+  "CQusF5yFupFtxajhT8WfbjRemg5znk9YcRcPSohvpump_sell": {
+    "timestamp": 1758101640.6623366,
+    "token_address": "CQusF5yFupFtxajhT8WfbjRemg5znk9YcRcPSohvpump",
+    "token_name": "mikadontlouz",
+    "signal_type": "sell",
+    "process_id": 2281,
+    "content_hash": "25901e85c6605978",
+    "metadata": {
+      "token_name": "mikadontlouz",
+      "roi_percent": -30.42218543046358,
+      "reason": "Stop Loss: -30.4% loss exceeds 25.0% limit - Monitoring will stop"
+    }
+  }
+}

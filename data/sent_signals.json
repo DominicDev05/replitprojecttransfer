@@ -12,16 +12,17 @@
       "ai_reasoning": "Approved for data collection - building learning database"
     }
   },
-  "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH_sell": {
-    "timestamp": 1758100374.8835042,
-    "ttl": 3600,
-    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
-    "signal_type": "sell",
-    "level": null,
+  "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump_take_profit_partial": {
+    "timestamp": 1758105792.1427314,
+    "ttl": 86400,
+    "token_address": "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump",
+    "signal_type": "take_profit",
+    "level": "partial",
     "metadata": {
-      "token_name": "The Money Bears",
-      "roi_percent": -14.455031373460375,
-      "reason": "Major Drawdown: 36.9% from peak - Monitoring will stop"
+      "token_name": "101 Year Old Pumpfun Livestreamr",
+      "level": "partial",
+      "roi_percent": 104.94940607127145,
+      "reason": "AI Partial Exit (35%): Take 35% profits: approaching significant resistance, substantial gains achieved. Current ROI: +104.9%"
     }
   }
 }

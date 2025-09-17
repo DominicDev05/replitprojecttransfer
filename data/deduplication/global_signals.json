@@ -1,1 +1,29 @@
-{}
+{
+  "CQusF5yFupFtxajhT8WfbjRemg5znk9YcRcPSohvpump_sell": {
+    "timestamp": 1758101640.6623366,
+    "token_address": "CQusF5yFupFtxajhT8WfbjRemg5znk9YcRcPSohvpump",
+    "token_name": "mikadontlouz",
+    "signal_type": "sell",
+    "process_id": 2281,
+    "content_hash": "25901e85c6605978",
+    "metadata": {
+      "token_name": "mikadontlouz",
+      "roi_percent": -30.42218543046358,
+      "reason": "Stop Loss: -30.4% loss exceeds 25.0% limit - Monitoring will stop"
+    }
+  },
+  "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump_take_profit_partial": {
+    "timestamp": 1758105792.142744,
+    "token_address": "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump",
+    "token_name": "101 Year Old Pumpfun Livestreamr",
+    "signal_type": "take_profit_partial",
+    "process_id": 172,
+    "content_hash": "1aada77da7d72980",
+    "metadata": {
+      "token_name": "101 Year Old Pumpfun Livestreamr",
+      "level": "partial",
+      "roi_percent": 104.94940607127145,
+      "reason": "AI Partial Exit (35%): Take 35% profits: approaching significant resistance, substantial gains achieved. Current ROI: +104.9%"
+    }
+  }
+}
