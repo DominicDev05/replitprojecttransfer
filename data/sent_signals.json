@@ -1,27 +1,15 @@
 {
-  "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump_buy": {
-    "timestamp": 1758097436.0233736,
+  "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH_buy": {
+    "timestamp": 1758099140.4762967,
     "ttl": 86400,
-    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "TECHLEAD",
+      "token_name": "The Money Bears",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
-    }
-  },
-  "81Ekdgi8zqTo7UmUi7Jx5P4B52mhwhCKGEp4qtBJpump_sell": {
-    "timestamp": 1758098393.3697507,
-    "ttl": 3600,
-    "token_address": "81Ekdgi8zqTo7UmUi7Jx5P4B52mhwhCKGEp4qtBJpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Most Talented Bald Man ",
-      "roi_percent": -28.71213986702783,
-      "reason": "Stop Loss: -28.7% loss exceeds 25.0% limit - Monitoring will stop"
     }
   }
 }

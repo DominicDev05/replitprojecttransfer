@@ -446,5 +446,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 17,
+    "token_name": "The Money Bears",
+    "token_symbol": "MoneyBear",
+    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
+    "signal_timestamp": "2025-09-17T08:52:19.973492",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "confidence_percentage": 49.980000000000004,
+    "market_cap_at_signal": 431368.20398769976,
+    "volume_5min_at_signal": 73559.0,
+    "liquidity_at_signal": 89490.17,
+    "price_at_signal": 0.0004303,
+    "tweet_count": 19,
+    "unique_users": 17,
+    "avg_engagement": 1192.5263157894738,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]
