@@ -30720,5 +30720,54 @@
       "max_roi": 0.31023784901758766,
       "drawdown": 11.718213058419249
     }
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-5.9%",
+      "confidence": 0.6,
+      "technical_context": {
+        "current_roi": -5.939569536423839,
+        "max_roi_achieved": 1.7384105960264986,
+        "drawdown_from_peak": 7.5467860048820254,
+        "time_in_trade_hours": 1.9625628510448667,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "unknown",
+        "social_momentum": 0,
+        "profit_velocity": -3.026435316879038,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1758101225.180689
+    },
+    "token_context": {
+      "symbol": "WIN",
+      "address": "CQusF5yFupFtxajhT8WfbjRemg5znk9YcRcPSohvpump",
+      "entry_price": 0.0004832,
+      "current_price": 0.0004545,
+      "market_cap": 454596,
+      "entry_market_cap": 488552,
+      "liquidity": 0
+    },
+    "tracking_state": {
+      "entry_time": 1758094159.9543042,
+      "current_roi": -5.939569536423839,
+      "max_roi": 1.7384105960264986,
+      "drawdown": 7.5467860048820254
+    }
   }
 ]
