@@ -184,27 +184,62 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     else:
         logger.info(f"🎯 Final Conviction Score: {final_score}/16 points")
     
-    # AI LEARNING: Get AI-adjusted conviction score
+    # NEW AI CONFIDENCE ANALYSIS: Complete historical pattern analysis
+    try:
+        from ai_confidence_analyzer import analyze_token_with_ai
+        
+        # Store base conviction before AI adjustments
+        token_data['base_conviction_score'] = final_score
+        
+        # Run comprehensive AI analysis (adds confidence fields to token_data)
+        token_data = analyze_token_with_ai(token_data)
+        
+        # Get AI confidence and reasoning
+        ai_confidence = token_data.get('confidence_percentage', 50.0)
+        ai_reasoning = token_data.get('ai_reasoning', 'No AI reasoning available')
+        
+        logger.info(f"🤖 AI CONFIDENCE ANALYSIS COMPLETE:")
+        logger.info(f"   Confidence: {ai_confidence:.1f}%")
+        logger.info(f"   ML Used: {token_data.get('ml_confidence_used', False)}")
+        logger.info(f"   Historical Sample: {token_data.get('historical_sample_size', 0)} similar tokens")
+        logger.info(f"   AI Reasoning: {ai_reasoning}")
+        
+    except Exception as e:
+        logger.error(f"❌ AI confidence analysis failed: {e}")
+        # Set default values if AI fails
+        token_data['confidence_percentage'] = 50.0
+        token_data['ml_confidence_used'] = False
+        token_data['ai_reasoning'] = f"AI analysis failed: {str(e)}"
+    
+    # LEGACY AI LEARNING: Get AI-adjusted conviction score (keep for compatibility)
     try:
         ai_adjusted_score = buy_signal_ai.get_ai_adjusted_conviction_score(final_score, token_data)
         
         if ai_adjusted_score != final_score:
-            logger.info(f"🤖 AI-Adjusted Conviction: {final_score} → {ai_adjusted_score} (AI learning applied)")
+            logger.info(f"🤖 LEGACY AI-Adjusted Conviction: {final_score} → {ai_adjusted_score} (legacy AI learning applied)")
             final_score = ai_adjusted_score
         
-        # Get 10x potential prediction
+        # Get 10x potential prediction (legacy)
         ten_x_probability = buy_signal_ai.predict_10x_potential(token_data)
-        token_data['ten_x_probability'] = ten_x_probability
         
-        if ten_x_probability > 0.5:  # High 10x potential
-            logger.info(f"🚀 HIGH 10x POTENTIAL: {ten_x_probability:.1%} probability - boosting score by +2")
+        # Compare with new AI 10x prediction
+        new_ten_x = token_data.get('ten_x_probability', 0.1)
+        if abs(ten_x_probability - new_ten_x) > 0.2:
+            logger.info(f"🔄 10x Prediction Comparison: Legacy {ten_x_probability:.1%} vs New AI {new_ten_x:.1%}")
+        
+        # Use the higher of the two 10x predictions
+        token_data['ten_x_probability'] = max(ten_x_probability, new_ten_x)
+        final_ten_x = token_data['ten_x_probability']
+        
+        if final_ten_x > 0.5:  # High 10x potential
+            logger.info(f"🚀 HIGH 10x POTENTIAL: {final_ten_x:.1%} probability - boosting score by +2")
             final_score += 2
-        elif ten_x_probability < 0.15:  # Low 10x potential
-            logger.info(f"⚠️ LOW 10x POTENTIAL: {ten_x_probability:.1%} probability - reducing score by -1")
+        elif final_ten_x < 0.15:  # Low 10x potential
+            logger.info(f"⚠️ LOW 10x POTENTIAL: {final_ten_x:.1%} probability - reducing score by -1")
             final_score -= 1
         
     except Exception as e:
-        logger.error(f"❌ AI adjustment failed: {e}")
+        logger.error(f"❌ Legacy AI adjustment failed: {e}")
     
     return final_score
 
