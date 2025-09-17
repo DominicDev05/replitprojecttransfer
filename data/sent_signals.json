@@ -1,12 +1,12 @@
 {
-  "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump_buy": {
-    "timestamp": 1758094171.5837183,
+  "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump_buy": {
+    "timestamp": 1758097436.0233736,
     "ttl": 86400,
-    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "OG",
+      "token_name": "TECHLEAD",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"

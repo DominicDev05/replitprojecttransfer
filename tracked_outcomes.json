@@ -4618,5 +4618,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump": {
+    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "token_name": "TECHLEAD",
+    "token_symbol": "TECHLEAD",
+    "signal_timestamp": "2025-09-17T08:23:55.514473",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.0004896,
+    "entry_market_cap": 490322.89534790965,
+    "entry_liquidity": 99863.58,
+    "entry_volume_24h": 3615973.75,
+    "age_hours_at_signal": 15.371545935555556,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004896,
+    "worst_price": 0.0004896,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

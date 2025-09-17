@@ -418,5 +418,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 16,
+    "token_name": "TECHLEAD",
+    "token_symbol": "TECHLEAD",
+    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "signal_timestamp": "2025-09-17T08:23:55.526936",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "confidence_percentage": 49.980000000000004,
+    "market_cap_at_signal": 490322.89534790965,
+    "volume_5min_at_signal": 715.0,
+    "liquidity_at_signal": 99863.58,
+    "price_at_signal": 0.0004896,
+    "tweet_count": 19,
+    "unique_users": 18,
+    "avg_engagement": 73.36842105263158,
+    "social_score": 70,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

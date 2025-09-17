@@ -232,8 +232,16 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
                     confidence = max(10, min(100, int((conviction_score / 16.0) * 100)))
                     logger.debug(f"🔢 Calculated from conviction_score {conviction_score}: {confidence}%")
                 else:
-                    confidence = 50  # Moderate default for negative scores
-                    logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
+                    # Only override confidence if AI hasn't already set it
+                    existing_confidence = token_data.get('confidence_percentage', 0)
+                    ml_used = token_data.get('ml_confidence_used', False)
+                    
+                    if ml_used and existing_confidence > 0:
+                        confidence = existing_confidence
+                        logger.info(f"✅ Preserving AI confidence {confidence}% despite negative conviction {conviction_score}")
+                    else:
+                        confidence = 50  # Moderate default for negative scores
+                        logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
         except Exception as e:
             logger.warning(f"Confidence calculation failed: {e}")
             conviction_score = token_data.get('conviction_score', 8)

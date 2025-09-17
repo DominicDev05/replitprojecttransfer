@@ -532,7 +532,14 @@ async def main():
                                     logger.info(f"🎯 Confidence calculated: conviction={conviction_score} → confidence={calculated_confidence}%")
                                 else:
                                     token_data['confidence_score'] = 50  # Use moderate default instead of 0
-                                    logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
+                                    # Only override confidence if AI hasn't already set it
+                                    existing_confidence = token_data.get('confidence_percentage', 0)
+                                    ml_used = token_data.get('ml_confidence_used', False)
+                                    
+                                    if ml_used and existing_confidence > 0:
+                                        logger.info(f"✅ Preserving AI confidence {existing_confidence}% despite negative conviction {conviction_score}")
+                                    else:
+                                        logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
                                 token_data['signal_type'] = signal_type
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
                                 
