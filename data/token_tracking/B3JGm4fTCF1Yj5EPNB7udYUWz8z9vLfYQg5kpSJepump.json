@@ -1,0 +1,50 @@
+{
+  "address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+  "symbol": "OG",
+  "name": "OG",
+  "entry_time": 1758094171.6082401,
+  "entry_price": 0.0002901,
+  "entry_market_cap": 294216,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1758353371.6082401,
+  "max_price_seen": 0.000291,
+  "current_price": 0.0002644,
+  "last_price_update": 1758095232.3160768,
+  "current_market_cap": 264405,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00069624,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0011604,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0018566400000000001,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}

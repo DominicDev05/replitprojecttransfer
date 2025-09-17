@@ -1,28 +1,15 @@
 {
-  "2BDGGXG7nbxANbbguFV71JiurLhL3zxFuCCtGe5K8vmr_buy": {
-    "timestamp": 1758060180.8814757,
+  "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump_buy": {
+    "timestamp": 1758094171.5837183,
     "ttl": 86400,
-    "token_address": "2BDGGXG7nbxANbbguFV71JiurLhL3zxFuCCtGe5K8vmr",
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "Lombard",
+      "token_name": "OG",
       "signal_type": "EARLY_ENTRY",
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
-    }
-  },
-  "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev_take_profit_partial": {
-    "timestamp": 1758060250.6679204,
-    "ttl": 86400,
-    "token_address": "9Stub1JTrjtcBz2AGyvD7hi2D6P5ixSM87utcHSY1Mev",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "base",
-      "level": "partial",
-      "roi_percent": 1065.365181442352,
-      "reason": "AI Partial Exit (60%): Take 60% profits: approaching major resistance, substantial gains achieved. Current ROI: +1065.4%"
     }
   }
 }

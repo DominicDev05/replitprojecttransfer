@@ -1,0 +1,50 @@
+{
+  "address": "9HY7KtBoGNAPxC6Hx989JqsppqV9HoLZxpYXzbDj1nJx",
+  "symbol": "CR7",
+  "name": "CR7 Official Cion",
+  "entry_time": 1758063295.5125816,
+  "entry_price": 0.0003812,
+  "entry_market_cap": 367626,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758322495.5125816,
+  "max_price_seen": 0.0004752,
+  "current_price": 4.005e-05,
+  "last_price_update": 1758094152.847739,
+  "current_market_cap": 40056,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00091488,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0015248,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00243968,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1758094153.233513,
+  "final_price": 4.005e-05,
+  "final_roi_pct": -89.49370409233998
+}

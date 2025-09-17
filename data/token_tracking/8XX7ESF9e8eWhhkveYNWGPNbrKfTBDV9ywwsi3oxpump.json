@@ -1,0 +1,50 @@
+{
+  "address": "8XX7ESF9e8eWhhkveYNWGPNbrKfTBDV9ywwsi3oxpump",
+  "symbol": "AGONY",
+  "name": "Agony",
+  "entry_time": 1758064519.2494824,
+  "entry_price": 0.0001118,
+  "entry_market_cap": 111655,
+  "entry_liquidity": 0,
+  "chart_momentum": "neutral",
+  "social_strength": 50,
+  "conviction_score": 8,
+  "status": "STOPPED",
+  "monitoring_deadline": 1758323719.2494824,
+  "max_price_seen": 0.0001118,
+  "current_price": 3.856e-05,
+  "last_price_update": 1758094151.7097077,
+  "current_market_cap": 38566,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00033539999999999997,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005589999999999999,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0008944,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1758094153.2242367,
+  "final_price": 3.856e-05,
+  "final_roi_pct": -65.5098389982111
+}
