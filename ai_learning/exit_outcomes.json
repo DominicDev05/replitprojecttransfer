@@ -4256,5 +4256,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-17T09:12:54.364778",
+    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
+    "token_symbol": "MoneyBear",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -14.455031373460375,
+    "max_roi_achieved": 35.55658842667907,
+    "final_roi": null,
+    "hours_held": 0.34273642440636953,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 431368,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-17T09:12:54.884975",
+    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
+    "token_symbol": "MoneyBear",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -14.455031373460375,
+    "max_roi_achieved": 35.55658842667907,
+    "hours_held": 0.3428809220923318,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 431368,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]

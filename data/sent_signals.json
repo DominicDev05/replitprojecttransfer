@@ -11,5 +11,17 @@
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
     }
+  },
+  "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH_sell": {
+    "timestamp": 1758100374.8835042,
+    "ttl": 3600,
+    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "The Money Bears",
+      "roi_percent": -14.455031373460375,
+      "reason": "Major Drawdown: 36.9% from peak - Monitoring will stop"
+    }
   }
 }

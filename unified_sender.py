@@ -76,8 +76,21 @@ class TelegramSignalService:
             cleaned_data = {}
             
             for key, entry in data.items():
-                if current_time - entry.get('timestamp', 0) < entry.get('ttl', 86400):
-                    cleaned_data[key] = entry
+                # Handle both old format (float timestamp) and new format (dict with metadata)
+                if isinstance(entry, (int, float)):
+                    # Old format: just timestamp
+                    if current_time - entry < 86400:  # Default 24h TTL
+                        # Convert to new format
+                        cleaned_data[key] = {
+                            'timestamp': entry,
+                            'ttl': 86400,
+                            'signal_type': 'buy',  # Default
+                            'metadata': {}
+                        }
+                elif isinstance(entry, dict):
+                    # New format: dict with metadata
+                    if current_time - entry.get('timestamp', 0) < entry.get('ttl', 86400):
+                        cleaned_data[key] = entry
             
             # Save cleaned data back if we removed anything
             if len(cleaned_data) < len(data):
@@ -99,99 +112,102 @@ class TelegramSignalService:
             logger.error(f"❌ Error saving sent signals: {e}")
     
 
-    def _is_duplicate(self, token_address: str, signal_type: str, level: str = None) -> bool:
-        """Check if signal is a duplicate with bulletproof memory + file fallback"""
-        current_time = time.time()
-        
-        # Create unique key for this signal
-        key = f"{token_address}_{signal_type}"
-        if level is not None:
-            key += f"_{level}"
-        
-        # MEMORY CHECK FIRST (always works, no locks needed)
-        if key in self._memory_signals:
-            time_since = current_time - self._memory_signals[key]
-            ttl = self.policies.get(signal_type, 86400)
+    def _is_duplicate(self, token_data: Dict, signal_type: str, level: str = None) -> bool:
+        """Check if signal is a duplicate using bulletproof cross-process protection"""
+        try:
+            from bulletproof_signal_deduplicator import bulletproof_dedup
             
-            if time_since < ttl:
-                logger.info(f"🚫 [UnifiedSender] MEMORY duplicate blocked: {signal_type} for {token_address[:8]}... (sent {time_since:.0f}s ago)")
-                return True
-        
-        # FILE CHECK SECOND (with retry on lock failure)
-        for attempt in range(3):  # Retry up to 3 times
-            if self._acquire_lock():
-                try:
-                    sent_signals = self._load_sent_signals()
-                    
-                    if key in sent_signals:
-                        entry = sent_signals[key]
-                        time_since = current_time - entry.get('timestamp', 0)
-                        ttl = self.policies.get(signal_type, 86400)
-                        
-                        if time_since < ttl:
-                            logger.info(f"🚫 [UnifiedSender] FILE duplicate blocked: {signal_type} for {token_address[:8]}... (sent {time_since:.0f}s ago)")
-                            return True
-                    
-                    return False
-                finally:
-                    self._release_lock()
-            else:
-                # If lock fails, wait briefly and retry
-                logger.warning(f"⚠️ Lock acquisition failed, attempt {attempt + 1}/3")
-                time.sleep(0.1 * (attempt + 1))  # Progressive backoff
-        
-        # If all lock attempts fail, rely ONLY on memory check (safer than allowing duplicates)
-        logger.warning(f"⚠️ [UnifiedSender] All lock attempts failed - relying on memory deduplication only")
-        return False  # Memory check already passed above
+            # Use the bulletproof system for cross-process protection
+            full_signal_type = signal_type
+            if level is not None:
+                full_signal_type += f"_{level}"
+            
+            return bulletproof_dedup.is_duplicate_signal(token_data, full_signal_type)
+            
+        except Exception as e:
+            logger.error(f"❌ [UnifiedSender] Error checking duplicates: {e}")
+            # Fallback to original memory check for safety
+            token_address = token_data.get('address', '')
+            if not token_address:
+                return True  # Block if no address
+            
+            # Simple fallback check
+            current_time = time.time()
+            key = f"{token_address}_{signal_type}"
+            if level is not None:
+                key += f"_{level}"
+            
+            if key in self._memory_signals:
+                time_since = current_time - self._memory_signals[key]
+                if time_since < 3600:  # 1 hour fallback protection
+                    logger.warning(f"🚫 [UnifiedSender] FALLBACK duplicate blocked: {signal_type} for {token_address[:8]}...")
+                    return True
+            
+            return False
     
-    def _mark_as_sent(self, token_address: str, signal_type: str, level: Optional[str] = None, metadata: Optional[Dict] = None):
-        """Mark signal as sent with metadata in both memory and file"""
+    def _mark_as_sent(self, token_data: Dict, signal_type: str, level: Optional[str] = None, metadata: Optional[Dict] = None):
+        """Mark signal as sent using bulletproof cross-process tracking"""
+        token_address = token_data.get('address', '')
+        token_name = token_data.get('name', 'Unknown')
+        
         current_time = time.time()
         
-        # Create unique key for this signal
+        # Update local memory for immediate fallback protection
         key = f"{token_address}_{signal_type}"
         if level is not None:
             key += f"_{level}"
-        
-        # ALWAYS update memory first (no lock needed, always works)
         self._memory_signals[key] = current_time
-        logger.info(f"✅ [UnifiedSender] Signal marked in MEMORY: {signal_type} for {token_address[:8]}...")
         
-        # Try to update file (with retry on lock failure)
-        for attempt in range(3):
-            if self._acquire_lock():
-                try:
-                    sent_signals = self._load_sent_signals()
-                    
-                    # Store signal with metadata
-                    sent_signals[key] = {
-                        'timestamp': current_time,
-                        'ttl': self.policies.get(signal_type, 86400),
-                        'token_address': token_address,
-                        'signal_type': signal_type,
-                        'level': level,
-                        'metadata': metadata or {}
-                    }
-                    
-                    self._save_sent_signals(sent_signals)
-                    logger.info(f"✅ [UnifiedSender] Signal marked in FILE: {signal_type} for {token_address[:8]}...")
-                    return  # Success!
-                finally:
-                    self._release_lock()
+        try:
+            from bulletproof_signal_deduplicator import bulletproof_dedup
+            
+            # Use bulletproof system for cross-process tracking
+            full_signal_type = signal_type
+            if level is not None:
+                full_signal_type += f"_{level}"
+            
+            success = bulletproof_dedup.mark_signal_sent(token_data, full_signal_type, metadata)
+            
+            if success:
+                logger.info(f"✅ [UnifiedSender] BULLETPROOF tracking: {signal_type} for {token_name} marked across all processes")
             else:
-                logger.warning(f"⚠️ Mark-as-sent lock failed, attempt {attempt + 1}/3")
-                time.sleep(0.1 * (attempt + 1))
+                logger.warning(f"⚠️ [UnifiedSender] Bulletproof tracking failed for {token_name} - using memory fallback")
+                
+        except Exception as e:
+            logger.error(f"❌ [UnifiedSender] Error marking signal as sent: {e}")
+            logger.warning(f"⚠️ [UnifiedSender] Falling back to memory-only tracking for {token_name}")
         
-        # If file marking fails, memory is sufficient for deduplication
-        logger.warning(f"⚠️ [UnifiedSender] Could not mark in file after 3 attempts - relying on memory marking")
+        # Always try to update the original file system as backup
+        try:
+            for attempt in range(2):  # Reduced attempts since we have bulletproof system
+                if self._acquire_lock():
+                    try:
+                        sent_signals = self._load_sent_signals()
+                        sent_signals[key] = {
+                            'timestamp': current_time,
+                            'ttl': self.policies.get(signal_type, 86400),
+                            'token_address': token_address,
+                            'signal_type': signal_type,
+                            'level': level,
+                            'metadata': metadata or {}
+                        }
+                        self._save_sent_signals(sent_signals)
+                        logger.info(f"✅ [UnifiedSender] BACKUP tracking updated: {signal_type} for {token_address[:8]}...")
+                        break
+                    finally:
+                        self._release_lock()
+                else:
+                    time.sleep(0.1)
+        except Exception as e:
+            logger.warning(f"⚠️ [UnifiedSender] Backup tracking failed (non-critical): {e}")
     
     async def send_buy_signal(self, token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None) -> bool:
         """Send buy signal with 24h deduplication"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        # Check for duplicate
-        if self._is_duplicate(token_address, "buy"):
+        # Check for duplicate using bulletproof cross-process protection
+        if self._is_duplicate(token_data, "buy"):
             return True  # Already handled
         
         # Import transport layer
@@ -202,14 +218,14 @@ class TelegramSignalService:
             success = transport_send(token_data, signal_type, conviction_score, ai_reasoning or "")
             
             if success:
-                # Mark as sent
+                # Mark as sent using bulletproof tracking
                 metadata = {
                     'token_name': token_name,
                     'signal_type': signal_type,
                     'conviction_score': conviction_score,
                     'ai_reasoning': ai_reasoning
                 }
-                self._mark_as_sent(token_address, "buy", None, metadata)
+                self._mark_as_sent(token_data, "buy", None, metadata)
                 
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")
@@ -229,8 +245,8 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        # Check for duplicate at this level
-        if self._is_duplicate(token_address, "take_profit", level):
+        # Check for duplicate at this level using bulletproof protection
+        if self._is_duplicate(token_data, "take_profit", level):
             return True  # Already handled
         
         try:
@@ -262,7 +278,7 @@ class TelegramSignalService:
                     'roi_percent': roi_percent,
                     'reason': reason
                 }
-                self._mark_as_sent(token_address, "take_profit", level, metadata)
+                self._mark_as_sent(token_data, "take_profit", level, metadata)
                 
                 logger.info(f"✅ [UnifiedSender] Take-profit sent: {token_name} at +{roi_percent:.1f}% ({level})")
             else:
@@ -279,8 +295,8 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        # Check for duplicate
-        if self._is_duplicate(token_address, "sell"):
+        # Check for duplicate using bulletproof protection
+        if self._is_duplicate(token_data, "sell"):
             return True  # Already handled
         
         try:
@@ -314,7 +330,7 @@ class TelegramSignalService:
                     'roi_percent': roi_percent,
                     'reason': reason
                 }
-                self._mark_as_sent(token_address, "sell", metadata=metadata)
+                self._mark_as_sent(token_data, "sell", None, metadata)
                 
                 logger.info(f"✅ [UnifiedSender] Full exit sent: {token_name} at {roi_display} ({reason})")
             else:

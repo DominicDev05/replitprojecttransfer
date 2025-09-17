@@ -189,34 +189,74 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
     Returns:
         Success status
     """
+    # 🛡️ BULLETPROOF GLOBAL DUPLICATE PROTECTION - ATOMIC CHECK
+    # This prevents ALL duplicate signals with file locking for race condition protection
+    import fcntl
+    import time
+    
+    address = token_data.get('address', '')
+    name = token_data.get('name', 'Unknown Token')
+    
+    if not address:
+        logger.error(f"❌ No address found for token {name} - cannot check duplicates")
+        return False
+    
+    # ATOMIC DUPLICATE CHECK: Use file locking to prevent race conditions
+    lock_file = f"data/signal_lock_{address[:12]}.lock"
+    os.makedirs("data", exist_ok=True)
+    
     try:
-        # CRITICAL: Extract address FIRST for deduplication
-        address = token_data.get('address', '')
-        name = token_data.get('name', 'Unknown Token')
+        with open(lock_file, 'w') as lock_fd:
+            fcntl.flock(lock_fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            
+            # Check deduplication using bulletproof cross-process system
+            try:
+                from bulletproof_signal_deduplicator import bulletproof_dedup
+                if bulletproof_dedup.is_duplicate_signal(token_data, "buy"):
+                    logger.info(f"🚫 BULLETPROOF DUPLICATE BLOCKED: {name} already sent (cross-process check)")
+                    return True  # Return True to indicate "handled" (already sent)
+            except Exception as e:
+                logger.warning(f"⚠️ Bulletproof deduplication check failed for {name}: {e}")
+                # Fallback to old system
+                try:
+                    from signal_deduplication_system import signal_dedup
+                    if signal_dedup.is_duplicate(address, name):
+                        logger.info(f"🚫 FALLBACK DUPLICATE BLOCKED: {name} already sent (file-locked check)")
+                        return True
+                except Exception as e2:
+                    logger.warning(f"⚠️ Fallback deduplication also failed for {name}: {e2}")
+            
+            # If we reach here, signal is unique - mark as processing immediately using bulletproof system
+            try:
+                from bulletproof_signal_deduplicator import bulletproof_dedup
+                bulletproof_dedup.mark_signal_sent(token_data, "buy", {'transport_layer': 'reliable_telegram_sender'})
+                logger.info(f"✅ BULLETPROOF LOCK: {name} marked as sent across all processes - proceeding with send")
+            except Exception as e:
+                logger.error(f"❌ Failed to mark {name} as sent during bulletproof check: {e}")
+                # Try fallback system
+                try:
+                    from signal_deduplication_system import signal_dedup
+                    signal_dedup.mark_as_sent(address, name)
+                    logger.info(f"✅ FALLBACK LOCK: {name} marked as sent - proceeding with send")
+                except Exception as e2:
+                    logger.error(f"❌ Both bulletproof and fallback marking failed for {name}: {e2}")
+                    return False
+                
+    except (IOError, OSError):
+        # Lock acquisition failed - another process is sending this signal
+        logger.info(f"🚫 ATOMIC LOCK BLOCKED: {name} already being processed by another instance")
+        return True  # Return True since another process is handling it
+    
+    try:
+        # CRITICAL: Extract data for processing
         symbol = token_data.get('symbol', 'UNKNOWN')
         
-        if not address:
-            logger.error(f"❌ No address found for token {name} - cannot check duplicates")
-            return False
-            
-        # 🛡️ BULLETPROOF DUPLICATE PROTECTION - CHECK FIRST BEFORE ANY PROCESSING
-        # This prevents ALL duplicate signals, regardless of which system calls this function
-        
-        # Layer 1: Persistent file-based duplicate check (most reliable)
-        try:
-            from signal_deduplication_system import signal_dedup
-            if signal_dedup.is_duplicate(address, name):
-                logger.info(f"🚫 PERSISTENT DUPLICATE BLOCKED: {name} already sent within 24h")
-                return True  # Return True to indicate "handled" (already sent)
-        except Exception as e:
-            logger.warning(f"⚠️ Persistent deduplication check failed for {name}: {e}")
-            
-        # Layer 2: Content-based duplicate check (additional protection)
+        # REDUNDANT PROTECTION: Additional checks (atomic check above is primary)
         preview_msg = f"BUY_SIGNAL {name} {symbol}"
         message_type = "buy_signal"
         
         if _should_block_duplicate(address, message_type, preview_msg):
-            logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: Buy signal for {name} already sent recently")
+            logger.warning(f"🚫 SECONDARY DUPLICATE BLOCKED: Buy signal for {name} (atomic check may have failed)")
             return True  # Return True to avoid error handling downstream
         # Calculate confidence score based on token data (0-100%) - NEVER allow 0%
         try:
