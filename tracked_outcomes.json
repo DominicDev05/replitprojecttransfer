@@ -4674,5 +4674,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "6UMuZxH9jLT3txQkQo6jWXX2HpHrM1mPkGRjE66pzhEp": {
+    "token_address": "6UMuZxH9jLT3txQkQo6jWXX2HpHrM1mPkGRjE66pzhEp",
+    "token_name": "BIG FAT CAT",
+    "token_symbol": "FATMEOW",
+    "signal_timestamp": "2025-09-17T14:24:32.599327",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "entry_price": 0.000233,
+    "entry_market_cap": 231434.35185591353,
+    "entry_liquidity": 70603.84,
+    "entry_volume_24h": 3777955.42,
+    "age_hours_at_signal": 8.888993527222222,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.000233,
+    "worst_price": 0.000233,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

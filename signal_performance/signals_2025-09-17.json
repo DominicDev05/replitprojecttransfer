@@ -466,5 +466,30 @@
     "system_load": 5.009765625,
     "disk_space_mb": 257788,
     "tracking_version": "2.0"
+  },
+  {
+    "timestamp": "2025-09-17T14:24:31.742889",
+    "token_name": "BIG FAT CAT",
+    "token_symbol": "FATMEOW",
+    "token_address": "6UMuZxH9jLT3txQkQo6jWXX2HpHrM1mPkGRjE66pzhEp",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": -999,
+    "confidence_percentage": 50.0,
+    "market_cap_at_signal": 231434.35185591353,
+    "liquidity_at_signal": 70603.84,
+    "volume_5min_at_signal": 26167.0,
+    "volume_24h_at_signal": 3777955.42,
+    "price_at_signal": 0.000233,
+    "age_hours_at_signal": 8.888401132777778,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 19,
+    "avg_engagement": 1180.5263157894738,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
