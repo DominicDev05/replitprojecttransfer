@@ -11,10 +11,10 @@
   "conviction_score": 8,
   "status": "ACTIVE",
   "monitoring_deadline": 1758353371.6082401,
-  "max_price_seen": 0.0002918,
-  "current_price": 0.0002918,
-  "last_price_update": 1758105977.13065,
-  "current_market_cap": 291841,
+  "max_price_seen": 0.000295,
+  "current_price": 0.000295,
+  "last_price_update": 1758106379.0314867,
+  "current_market_cap": 295015,
   "take_profit_levels": [
     {
       "level": 1,

@@ -92,7 +92,7 @@ class TokenMonitor:
         self.state.stop_monitoring(reason)
         self.manager.state_manager.save_state(self.state)
         
-        # No longer sending standalone stop notifications - monitoring status included in profit/sell signals
+        # No standalone monitoring stopped messages - status included in final sell/take-profit signals only
         
         logger.info(f"⏹️ Stopped monitoring {self.state.symbol}: {reason.value}")
     
@@ -325,9 +325,11 @@ class TokenMonitor:
             except Exception as e:
                 logger.error(f"❌ Failed to record sell signal outcome: {e}")
             
+            hours_held = (time.time() - self.state.entry_time) / 3600
             await self.manager._send_sell_signal(
                 self.state, 
-                f"Stop Loss: {self.state.current_roi_pct:.1f}% loss exceeds {self.state.hard_stop_pct}% limit"
+                f"Stop Loss: {self.state.current_roi_pct:.1f}% loss exceeds {self.state.hard_stop_pct}% limit",
+                monitoring_hours=hours_held
             )
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             return
@@ -358,7 +360,8 @@ class TokenMonitor:
                 except Exception as e:
                     logger.error(f"❌ Failed to record death spiral outcome: {e}")
                 
-                await self.manager._send_sell_signal(self.state, "Death Spiral Pattern Detected")
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                await self.manager._send_sell_signal(self.state, "Death Spiral Pattern Detected", monitoring_hours=hours_held)
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
@@ -389,9 +392,11 @@ class TokenMonitor:
                 except Exception as e:
                     logger.error(f"❌ Failed to record major drawdown outcome: {e}")
                 
+                hours_held = (time.time() - self.state.entry_time) / 3600
                 await self.manager._send_sell_signal(
                     self.state,
-                    f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak"
+                    f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
+                    monitoring_hours=hours_held
                 )
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
@@ -627,12 +632,15 @@ class TokenMonitoringManager:
             if will_stop_monitoring:
                 reason = f"{reason} - Monitoring will stop"
             
-            await signal_bus.send_take_profit(token_data, level, roi_percent, reason)
+            # Determine if monitoring continues after this take profit
+            monitoring_continues = not will_stop_monitoring
+            
+            await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues)
             
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
-    async def _send_sell_signal(self, state: TrackingState, reason: str):
+    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None):
         """Send sell signal via Telegram through unified sender"""
         try:
             from unified_sender import signal_bus
@@ -645,12 +653,13 @@ class TokenMonitoringManager:
                 'market_cap': state.current_market_cap
             }
             
-            # Sell signals always stop monitoring
-            reason = f"{reason} - Monitoring will stop"
+            # Calculate monitoring hours if not provided
+            if monitoring_hours is None:
+                monitoring_hours = (time.time() - state.entry_time) / 3600
             
-            # Send full exit signal
+            # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
-            await signal_bus.send_full_exit(token_data, roi_percent, reason)
+            await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours)
             
         except Exception as e:
             logger.error(f"❌ Failed to send sell signal: {e}")

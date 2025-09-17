@@ -240,7 +240,7 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending buy signal for {token_name}: {e}")
             return False
     
-    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None) -> bool:
+    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True) -> bool:
         """Send take-profit signal with per-level deduplication"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
@@ -253,13 +253,20 @@ class TelegramSignalService:
             # Import formatting functions
             from reliable_telegram_sender import _format_multiplier, format_market_cap
             
+            # Add monitoring status info
+            monitoring_status = ""
+            if monitoring_continues:
+                monitoring_status = "\n🔄 **Still monitoring** for additional opportunities"
+            else:
+                monitoring_status = "\n🛑 **Monitoring stopped** - No further signals for this token"
+            
             # Create take-profit message with proper formatting
             message = f"""🎯 **TAKE PROFIT ALERT** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📈 **ROI**: +{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
 🎯 **Level**: {level}
-💡 **Reason**: {reason or 'Target achieved'}
+💡 **Reason**: {reason or 'Target achieved'}{monitoring_status}
 
 🔗 **Contract**: `{token_address}`
 📊 **Current MC**: ${format_market_cap(token_data.get('market_cap', 0))}
@@ -276,7 +283,8 @@ class TelegramSignalService:
                     'token_name': token_name,
                     'level': level,
                     'roi_percent': roi_percent,
-                    'reason': reason
+                    'reason': reason,
+                    'monitoring_continues': monitoring_continues
                 }
                 self._mark_as_sent(token_data, "take_profit", level, metadata)
                 
@@ -290,8 +298,8 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending take-profit for {token_name}: {e}")
             return False
     
-    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str) -> bool:
-        """Send full exit signal with state-change deduplication"""
+    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None) -> bool:
+        """Send full exit signal with state-change deduplication and monitoring info"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
@@ -303,21 +311,27 @@ class TelegramSignalService:
             # Import formatting functions
             from reliable_telegram_sender import _format_multiplier, format_market_cap
             
-            # Create exit message with proper formatting
+            # Create exit message with proper formatting and monitoring info
             status_emoji = "🚨" if roi_percent < 0 else "💰"
             roi_display = f"+{roi_percent:.1f}%" if roi_percent >= 0 else f"{roi_percent:.1f}%"
             multiplier_display = _format_multiplier(roi_percent)
+            
+            # Add monitoring completion info
+            monitoring_info = ""
+            if monitoring_hours is not None:
+                monitoring_info = f"\n⏱️ **Monitored**: {monitoring_hours:.1f} hours"
             
             message = f"""{status_emoji} **SELL SIGNAL** {status_emoji}
 
 📉 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📊 **Final ROI**: {roi_display} ({multiplier_display})
-🔻 **Reason**: {reason}
+🔻 **Reason**: {reason}{monitoring_info}
 
 🔗 **Contract**: `{token_address}`
 📈 **Final MC**: ${format_market_cap(token_data.get('market_cap', 0))}
 
-⚠️ **Exit position immediately!**"""
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token."""
             
             # Use send_message function from reliable_telegram_sender
             from reliable_telegram_sender import send_message
@@ -328,7 +342,8 @@ class TelegramSignalService:
                 metadata = {
                     'token_name': token_name,
                     'roi_percent': roi_percent,
-                    'reason': reason
+                    'reason': reason,
+                    'monitoring_hours': monitoring_hours
                 }
                 self._mark_as_sent(token_data, "sell", None, metadata)
                 
@@ -388,13 +403,13 @@ async def send_buy_signal(token_data: Dict, signal_type: str, conviction_score: 
     """Send buy signal through unified service"""
     return await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
 
-async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None) -> bool:
+async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True) -> bool:
     """Send take-profit signal through unified service"""
-    return await signal_bus.send_take_profit(token_data, level, roi_percent, reason)
+    return await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues)
 
-async def send_full_exit(token_data: Dict, roi_percent: float, reason: str) -> bool:
+async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None) -> bool:
     """Send full exit signal through unified service"""
-    return await signal_bus.send_full_exit(token_data, roi_percent, reason)
+    return await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours)
 
 async def send_status(token_data: Dict, message: str) -> bool:
     """Send status update through unified service"""
