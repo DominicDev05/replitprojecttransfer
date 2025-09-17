@@ -11,5 +11,17 @@
       "conviction_score": -999,
       "ai_reasoning": "Approved for data collection - building learning database"
     }
+  },
+  "81Ekdgi8zqTo7UmUi7Jx5P4B52mhwhCKGEp4qtBJpump_sell": {
+    "timestamp": 1758098393.3697507,
+    "ttl": 3600,
+    "token_address": "81Ekdgi8zqTo7UmUi7Jx5P4B52mhwhCKGEp4qtBJpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Most Talented Bald Man ",
+      "roi_percent": -28.71213986702783,
+      "reason": "Stop Loss: -28.7% loss exceeds 25.0% limit - Monitoring will stop"
+    }
   }
 }
