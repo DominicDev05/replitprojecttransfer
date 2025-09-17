@@ -1477,5 +1477,22 @@
     "was_10x_plus": false,
     "was_profitable": true,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1758111503.307212,
+    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "token_symbol": "TECHLEAD",
+    "token_name": "TECHLEAD",
+    "entry_market_cap": 490322,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -4.3300653594771195,
+    "max_roi": 74.12173202614379,
+    "hours_held": 3.9075653237104415,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

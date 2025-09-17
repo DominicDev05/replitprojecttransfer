@@ -1,0 +1,16 @@
+{
+  "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump_sell": {
+    "timestamp": 1758111502.0992677,
+    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "token_name": "TECHLEAD",
+    "signal_type": "sell",
+    "process_id": 111,
+    "content_hash": "f779c33671e83b31",
+    "metadata": {
+      "token_name": "TECHLEAD",
+      "roi_percent": -4.3300653594771195,
+      "reason": "Major Drawdown: 45.1% from peak",
+      "monitoring_hours": 3.9070021520058313
+    }
+  }
+}

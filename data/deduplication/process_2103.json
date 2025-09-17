@@ -1,0 +1,17 @@
+{
+  "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump_take_profit_partial": {
+    "timestamp": 1758106891.660383,
+    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "token_name": "TECHLEAD",
+    "signal_type": "take_profit_partial",
+    "process_id": 2103,
+    "content_hash": "5ba9b1066a8ae066",
+    "metadata": {
+      "token_name": "TECHLEAD",
+      "level": "partial",
+      "roi_percent": 59.742647058823536,
+      "reason": "AI Partial Exit (15%): Take 15% profits: prudent risk management. Current ROI: +59.7%",
+      "monitoring_continues": true
+    }
+  }
+}
