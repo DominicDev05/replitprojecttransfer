@@ -285,8 +285,8 @@ class AIFinalAnalysisStage:
             token_data, chart_analysis, historical_analysis
         )
         
-        # Decision thresholds - LOWERED FOR DATA COLLECTION PHASE
-        ACCEPT_THRESHOLD = 5.5  # Out of 10 (was 7.0 - lowered to collect more data)
+        # Decision thresholds - UPGRADED TO 60% FOR STRICTER FILTERING
+        ACCEPT_THRESHOLD = 6.0  # Out of 10 (60% confidence - increased from 5.5 for better selectivity)
         
         recommendation = "ACCEPT" if decision_score >= ACCEPT_THRESHOLD else "REJECT"
         
