@@ -185,6 +185,7 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         logger.info(f"🎯 Final Conviction Score: {final_score}/16 points")
     
     # NEW AI CONFIDENCE ANALYSIS: Complete historical pattern analysis
+    logger.info(f"🤖 Starting AI confidence analysis for {token_data.get('name', 'Unknown')}...")
     try:
         from ai_confidence_analyzer import analyze_token_with_ai
         
@@ -192,20 +193,36 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         token_data['base_conviction_score'] = final_score
         
         # Run comprehensive AI analysis (adds confidence fields to token_data)
+        logger.info(f"🤖 Calling analyze_token_with_ai function...")
         token_data = analyze_token_with_ai(token_data)
         
         # Get AI confidence and reasoning
         ai_confidence = token_data.get('confidence_percentage', 50.0)
         ai_reasoning = token_data.get('ai_reasoning', 'No AI reasoning available')
+        ml_used = token_data.get('ml_confidence_used', False)
         
         logger.info(f"🤖 AI CONFIDENCE ANALYSIS COMPLETE:")
+        logger.info(f"   Token: {token_data.get('name', 'Unknown')}")
         logger.info(f"   Confidence: {ai_confidence:.1f}%")
-        logger.info(f"   ML Used: {token_data.get('ml_confidence_used', False)}")
+        logger.info(f"   ML Used: {ml_used}")
         logger.info(f"   Historical Sample: {token_data.get('historical_sample_size', 0)} similar tokens")
-        logger.info(f"   AI Reasoning: {ai_reasoning}")
+        logger.info(f"   AI Reasoning: {ai_reasoning[:150]}...")
         
+        if not ml_used:
+            logger.warning(f"⚠️ AI confidence analysis did not use ML for {token_data.get('name', 'Unknown')}!")
+        
+    except ImportError as e:
+        logger.error(f"❌ AI confidence import failed: {e}")
+        import traceback
+        logger.error(f"Import traceback: {traceback.format_exc()}")
+        # Set default values if AI fails
+        token_data['confidence_percentage'] = 50.0
+        token_data['ml_confidence_used'] = False
+        token_data['ai_reasoning'] = f"AI import failed: {str(e)}"
     except Exception as e:
         logger.error(f"❌ AI confidence analysis failed: {e}")
+        import traceback
+        logger.error(f"AI analysis traceback: {traceback.format_exc()}")
         # Set default values if AI fails
         token_data['confidence_percentage'] = 50.0
         token_data['ml_confidence_used'] = False
