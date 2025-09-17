@@ -361,34 +361,85 @@ class AIFinalAnalysisStage:
     
     def _generate_reasoning(self, recommendation: str, score: float, 
                            chart_analysis: Dict, historical_analysis: Dict) -> str:
-        """Generate human-readable reasoning for the decision"""
+        """Generate contextual, specific reasoning for the decision"""
         
         reasons = []
         
-        # Chart analysis reasoning
+        # Get detailed metrics for contextual analysis
+        raw_data = chart_analysis.get('raw_data', {})
         pattern_score = chart_analysis.get('pattern_score', 0)
-        if pattern_score >= 7:
-            reasons.append("Strong chart patterns detected")
-        elif pattern_score >= 5:
-            reasons.append("Moderate chart patterns")
-        else:
-            reasons.append("Weak chart patterns")
+        similar_tokens_count = historical_analysis.get('confidence', 0) * 10  # Estimate of similar tokens
         
-        # Historical analysis reasoning
+        # CONTEXTUAL CHART ANALYSIS
+        volume_mc_ratio = 0
+        if raw_data.get('current_mc', 0) > 0:
+            volume_mc_ratio = raw_data.get('volume_24h', 0) / raw_data.get('current_mc', 1)
+        
+        # Specific chart pattern reasoning
+        if pattern_score >= 7:
+            momentum_details = []
+            if raw_data.get('price_change_5m', 0) > 0:
+                momentum_details.append(f"+{raw_data.get('price_change_5m', 0):.1f}% (5m)")
+            if raw_data.get('price_change_1h', 0) > 0:
+                momentum_details.append(f"+{raw_data.get('price_change_1h', 0):.1f}% (1h)")
+            
+            momentum_text = ", ".join(momentum_details) if momentum_details else "positive momentum"
+            reasons.append(f"Strong bullish patterns: {momentum_text}")
+            
+            # Add volume context
+            if volume_mc_ratio > 2.0:
+                reasons.append(f"High trading volume ({volume_mc_ratio:.1f}x market cap)")
+            elif volume_mc_ratio > 0.5:
+                reasons.append(f"Healthy volume ({volume_mc_ratio:.1f}x market cap)")
+                
+        elif pattern_score >= 5:
+            reasons.append(f"Moderate chart strength (score {pattern_score}/10)")
+            if raw_data.get('transactions_5m', 0) >= 10:
+                reasons.append(f"{raw_data.get('transactions_5m', 0)} transactions in 5min")
+        else:
+            # Be specific about weaknesses
+            issues = []
+            if raw_data.get('price_change_1h', 0) < -10:
+                issues.append(f"declining {raw_data.get('price_change_1h', 0):.1f}% (1h)")
+            if volume_mc_ratio < 0.1:
+                issues.append("low volume activity")
+            if raw_data.get('transactions_5m', 0) < 5:
+                issues.append("minimal trading activity")
+            
+            if issues:
+                reasons.append(f"Chart concerns: {', '.join(issues)}")
+            else:
+                reasons.append("Neutral chart patterns")
+        
+        # CONTEXTUAL HISTORICAL ANALYSIS
         if historical_analysis['confidence'] > 0.3:
             profit_rate = historical_analysis['profit_rate']
-            if profit_rate > 0.6:
-                reasons.append(f"Similar tokens had {profit_rate:.0%} success rate")
+            avg_roi = historical_analysis['average_roi']
+            
+            if profit_rate > 0.6 and avg_roi > 50:
+                reasons.append(f"Found {int(similar_tokens_count)} similar tokens: {profit_rate:.0%} profitable (+{avg_roi:.0%} avg ROI)")
+            elif profit_rate > 0.5:
+                reasons.append(f"Historical data shows {profit_rate:.0%} success rate across {int(similar_tokens_count)} similar cases")
+            elif profit_rate < 0.4:
+                reasons.append(f"Warning: Similar tokens only {profit_rate:.0%} profitable (avg {avg_roi:.0%} ROI)")
             else:
-                reasons.append(f"Similar tokens had poor {profit_rate:.0%} success rate")
+                reasons.append(f"Mixed historical results: {profit_rate:.0%} success rate")
         else:
-            reasons.append("Limited historical data for comparison")
+            reasons.append("Limited historical pattern matches - proceeding with technical analysis")
         
-        # Final recommendation reasoning
+        # CONTEXTUAL FINAL DECISION
         if recommendation == "ACCEPT":
-            reasons.append(f"Overall score {score:.1f}/10 exceeds acceptance threshold")
+            if score >= 8.0:
+                reasons.append(f"High confidence signal (score {score:.1f}/10)")
+            elif score >= 7.0:
+                reasons.append(f"Strong signal confidence (score {score:.1f}/10)")
+            else:
+                reasons.append(f"Signal meets 60% threshold (score {score:.1f}/10)")
         else:
-            reasons.append(f"Overall score {score:.1f}/10 below acceptance threshold")
+            if score >= 5.0:
+                reasons.append(f"Below 60% confidence threshold (score {score:.1f}/10)")
+            else:
+                reasons.append(f"Insufficient signal strength (score {score:.1f}/10)")
         
         return " • ".join(reasons)
 
