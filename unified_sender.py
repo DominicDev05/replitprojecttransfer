@@ -202,7 +202,7 @@ class TelegramSignalService:
             logger.warning(f"⚠️ [UnifiedSender] Backup tracking failed (non-critical): {e}")
     
     async def send_buy_signal(self, token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None) -> bool:
-        """Send buy signal with 24h deduplication"""
+        """Send buy signal with AI confidence and 24h deduplication"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
@@ -212,10 +212,26 @@ class TelegramSignalService:
         
         # Import transport layer
         try:
-            from reliable_telegram_sender import send_buy_signal as transport_send
+            from reliable_telegram_sender import send_enhanced_buy_signal
             
-            # Send via transport  
-            success = transport_send(token_data, signal_type, conviction_score, ai_reasoning or "")
+            # Extract AI confidence data
+            ai_confidence = token_data.get('ai_confidence', 50)
+            signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
+            confidence_analyzer_score = token_data.get('ai_confidence_percentage', ai_confidence)
+            learning_ai_score = token_data.get('learning_ai_confidence', ai_confidence)
+            
+            # Enhanced signal data with AI confidence
+            enhanced_data = {
+                **token_data,
+                'ai_confidence_percentage': ai_confidence,
+                'signal_category': signal_category,
+                'confidence_analyzer_score': confidence_analyzer_score,
+                'learning_ai_score': learning_ai_score,
+                'bullish_prediction_type': token_data.get('bullish_prediction_type', '20_PERCENT')
+            }
+            
+            # Send via enhanced transport with AI confidence
+            success = send_enhanced_buy_signal(enhanced_data, signal_type, conviction_score, ai_reasoning or "")
             
             if success:
                 # Mark as sent using bulletproof tracking
@@ -223,16 +239,38 @@ class TelegramSignalService:
                     'token_name': token_name,
                     'signal_type': signal_type,
                     'conviction_score': conviction_score,
-                    'ai_reasoning': ai_reasoning
+                    'ai_reasoning': ai_reasoning,
+                    'ai_confidence': ai_confidence,
+                    'signal_category': signal_category
                 }
                 self._mark_as_sent(token_data, "buy", None, metadata)
                 
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")
                 
-                logger.info(f"✅ [UnifiedSender] Buy signal sent: {token_name} ({signal_type}, Score: {conviction_score})")
+                logger.info(f"✅ [UnifiedSender] Enhanced buy signal sent: {token_name} ({signal_type}, Score: {conviction_score}, AI: {ai_confidence:.1f}%, Category: {signal_category})")
             else:
-                logger.error(f"❌ [UnifiedSender] Failed to send buy signal: {token_name}")
+                logger.error(f"❌ [UnifiedSender] Failed to send enhanced buy signal: {token_name}")
+            
+            return success
+            
+        except ImportError:
+            # Fallback to original sender if enhanced version not available
+            logger.warning(f"⚠️ Enhanced sender not available, using fallback for {token_name}")
+            
+            from reliable_telegram_sender import send_buy_signal as transport_send
+            success = transport_send(token_data, signal_type, conviction_score, ai_reasoning or "")
+            
+            if success:
+                metadata = {
+                    'token_name': token_name,
+                    'signal_type': signal_type,
+                    'conviction_score': conviction_score,
+                    'ai_reasoning': ai_reasoning
+                }
+                self._mark_as_sent(token_data, "buy", None, metadata)
+                await self._track_signal(token_data, success, "unified_sender")
+                logger.info(f"✅ [UnifiedSender] Buy signal sent (fallback): {token_name} ({signal_type}, Score: {conviction_score})")
             
             return success
             

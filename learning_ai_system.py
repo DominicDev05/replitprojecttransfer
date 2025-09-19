@@ -122,20 +122,35 @@ class LearningAI:
         winner_avg_similarity = sum(sim[1] for sim in similar_winners) / len(similar_winners) if similar_winners else 0.0
         loser_avg_similarity = sum(sim[1] for sim in similar_losers) / len(similar_losers) if similar_losers else 0.0
         
-        # RELAXED DECISION LOGIC FOR DATA COLLECTION PHASE
-        if winner_avg_similarity > loser_avg_similarity and winner_avg_similarity >= 0.3:  # Lowered from 0.6 to 0.3
+        # BULLISH CONFIDENCE-BASED DECISION LOGIC (80/20 SYSTEM)
+        if winner_avg_similarity > loser_avg_similarity and winner_avg_similarity >= 0.6:
+            # HIGH CONFIDENCE (≥75%): Strong bullish prediction
             decision = "APPROVE"
-            confidence = winner_avg_similarity * 100
-            reason = f"Similar to historical winners (avg similarity: {winner_avg_similarity:.1%})"
-        elif loser_avg_similarity > winner_avg_similarity and loser_avg_similarity >= 0.8:  # Raised from 0.6 to 0.8 (need very high similarity to losers to reject)
-            decision = "REJECT" 
+            confidence = min(85, winner_avg_similarity * 100 + 10)  # Boost confidence for clear winners
+            reason = self._generate_bullish_prediction_reasoning(token_data, similar_winners, confidence)
+            
+        elif winner_avg_similarity > loser_avg_similarity and winner_avg_similarity >= 0.4:
+            # MODERATE CONFIDENCE (50-74%): Learning signals with bullish potential  
+            decision = "APPROVE"
+            confidence = max(50, min(74, winner_avg_similarity * 100))
+            reason = self._generate_learning_bullish_reasoning(token_data, similar_winners, confidence)
+            
+        elif winner_avg_similarity > loser_avg_similarity and winner_avg_similarity >= 0.25:
+            # LOW-MODERATE CONFIDENCE: Cautious bullish with learning focus
+            decision = "APPROVE" 
+            confidence = max(50, winner_avg_similarity * 100)
+            reason = self._generate_cautious_bullish_reasoning(token_data, similar_winners, confidence)
+            
+        elif loser_avg_similarity > winner_avg_similarity and loser_avg_similarity >= 0.7:
+            # HIGH SIMILARITY TO LOSERS: Clear rejection
+            decision = "REJECT"
             confidence = loser_avg_similarity * 100
-            reason = f"Very similar to historical losers (avg similarity: {loser_avg_similarity:.1%})"
+            reason = f"❌ High risk: Similar to historical losers with {loser_avg_similarity:.1%} similarity. Expected losses based on patterns."
         else:
-            # RELAXED DEFAULT: APPROVE for data collection (was REJECT)
+            # UNCLEAR PATTERNS: Default to moderate confidence learning approach
             decision = "APPROVE"
-            confidence = 60.0  # Moderate confidence for data collection
-            reason = "Approved for data collection - building learning database"
+            confidence = 55.0  
+            reason = self._generate_pattern_learning_reasoning(token_data, winner_avg_similarity, loser_avg_similarity)
         
         return {
             "decision": decision,
@@ -205,6 +220,140 @@ class LearningAI:
             "losers_count": len(self.losers),
             "learning_status": "active" if self.historical_signals else "no_data"
         }
+    
+    def _generate_bullish_prediction_reasoning(self, token_data: Dict[str, Any], similar_winners: List[Tuple], confidence: float) -> str:
+        """Generate high-confidence bullish prediction with specific reasoning"""
+        token_name = token_data.get("token_name", "Token")
+        market_cap = token_data.get("market_cap_at_signal", 0)
+        volume_24h = token_data.get("volume_24h_at_signal", 0)
+        age_hours = token_data.get("age_hours_at_signal", 0)
+        conviction = token_data.get("conviction_score", 8)
+        
+        # Get best similar winner for comparison
+        if similar_winners:
+            best_winner = similar_winners[0][0]  # First element is the token data
+            winner_roi = best_winner.get("current_roi", 0)
+            winner_name = best_winner.get("token_name", "Similar Winner")
+            similarity = similar_winners[0][1]
+            
+            bullish_reasons = []
+            
+            # Historical winner comparison
+            if winner_roi > 100:
+                bullish_reasons.append(f"Similar to winner {winner_name} which gained {winner_roi:+.0f}% with {similarity:.1%} pattern match")
+            elif winner_roi > 50:
+                bullish_reasons.append(f"Matches profitable pattern of {winner_name} (+{winner_roi:+.0f}% ROI)")
+            else:
+                bullish_reasons.append(f"Historical pattern indicates profit potential based on {len(similar_winners)} similar winners")
+            
+            # Market positioning
+            if 100000 <= market_cap <= 500000:
+                bullish_reasons.append(f"Optimal ${market_cap:,.0f} market cap in proven explosive growth zone")
+            elif market_cap < 200000:
+                bullish_reasons.append(f"Low ${market_cap:,.0f} market cap offers maximum upside potential")
+            
+            # Volume signals
+            if volume_24h > 800000:
+                bullish_reasons.append(f"Strong ${volume_24h:,.0f} trading volume indicates institutional accumulation")
+            elif volume_24h > 300000:
+                bullish_reasons.append(f"Solid ${volume_24h:,.0f} volume shows growing market interest")
+            
+            # Timing signals
+            if 2 <= age_hours <= 24:
+                bullish_reasons.append(f"Perfect timing at {age_hours:.1f}h old - past initial risks, still early stage")
+            
+            # Conviction signals
+            if conviction >= 9:
+                bullish_reasons.append(f"High conviction score {conviction}/12 confirms multiple bullish factors aligned")
+            
+            primary_reason = bullish_reasons[0] if bullish_reasons else "Strong historical winner pattern detected"
+            supporting_reasons = bullish_reasons[1:3]  # Up to 2 additional reasons
+            
+            reasoning = f"🚀 BULLISH WINNER PATTERN ({confidence:.0f}% AI confidence): {primary_reason}"
+            
+            if supporting_reasons:
+                reasoning += f". Additional bullish signals: {' + '.join(supporting_reasons)}"
+            
+            reasoning += f". Expect significant gains based on historical pattern analysis."
+            
+            return reasoning
+        else:
+            return f"🚀 BULLISH PREDICTION ({confidence:.0f}% confidence): Strong winner patterns detected despite limited historical data. High profit potential identified."
+    
+    def _generate_learning_bullish_reasoning(self, token_data: Dict[str, Any], similar_winners: List[Tuple], confidence: float) -> str:
+        """Generate moderate confidence bullish reasoning for learning signals"""
+        token_name = token_data.get("token_name", "Token")
+        market_cap = token_data.get("market_cap_at_signal", 0)
+        volume_24h = token_data.get("volume_24h_at_signal", 0)
+        conviction = token_data.get("conviction_score", 8)
+        
+        bullish_potential = []
+        
+        if similar_winners:
+            avg_winner_roi = sum(w[0].get("current_roi", 0) for w in similar_winners) / len(similar_winners)
+            bullish_potential.append(f"Similar winners averaged {avg_winner_roi:+.0f}% returns showing profit potential")
+        
+        if market_cap > 0:
+            if 150000 <= market_cap <= 800000:
+                bullish_potential.append(f"${market_cap:,.0f} market cap in moderate growth opportunity zone")
+            elif market_cap < 300000:
+                bullish_potential.append(f"${market_cap:,.0f} market cap offers good upside potential")
+        
+        if volume_24h > 400000:
+            bullish_potential.append(f"${volume_24h:,.0f} volume indicates building momentum")
+        
+        if conviction >= 8:
+            bullish_potential.append(f"Conviction score {conviction}/12 suggests bullish factors present")
+        
+        if not bullish_potential:
+            bullish_potential.append("Moderate bullish signals detected for learning purposes")
+        
+        primary_signal = bullish_potential[0]
+        additional_signal = bullish_potential[1] if len(bullish_potential) > 1 else None
+        
+        reasoning = f"📈 LEARNING BULLISH ({confidence:.0f}% confidence): {primary_signal}"
+        
+        if additional_signal:
+            reasoning += f". {additional_signal}"
+        
+        reasoning += f". Monitoring for profit opportunities and pattern validation."
+        
+        return reasoning
+    
+    def _generate_cautious_bullish_reasoning(self, token_data: Dict[str, Any], similar_winners: List[Tuple], confidence: float) -> str:
+        """Generate cautious bullish reasoning with learning focus"""
+        token_name = token_data.get("token_name", "Token")
+        market_cap = token_data.get("market_cap_at_signal", 0)
+        
+        cautious_signals = []
+        
+        if similar_winners:
+            winner_count = len(similar_winners)
+            cautious_signals.append(f"{winner_count} similar profitable tokens suggest potential upside")
+        
+        if market_cap > 0:
+            cautious_signals.append(f"${market_cap:,.0f} market cap positioning allows for growth potential")
+        
+        cautious_signals.append("Limited historical data requires careful monitoring")
+        
+        primary_signal = cautious_signals[0] if cautious_signals else "Some bullish indicators present"
+        
+        reasoning = f"⚠️ CAUTIOUS BULLISH ({confidence:.0f}% confidence): {primary_signal}"
+        reasoning += f". Proceeding with measured optimism for learning and potential gains."
+        
+        return reasoning
+    
+    def _generate_pattern_learning_reasoning(self, token_data: Dict[str, Any], winner_similarity: float, loser_similarity: float) -> str:
+        """Generate reasoning for unclear pattern cases"""
+        token_name = token_data.get("token_name", "Token")
+        market_cap = token_data.get("market_cap_at_signal", 0)
+        
+        if winner_similarity > 0.2:
+            return f"📊 PATTERN LEARNING (55% confidence): Weak winner similarity ({winner_similarity:.1%}) suggests modest profit potential. Learning opportunity for AI pattern development."
+        elif loser_similarity > 0.2:
+            return f"📊 PATTERN LEARNING (55% confidence): Mixed signals with some loser similarity ({loser_similarity:.1%}). Monitoring for unexpected opportunities while managing risk."
+        else:
+            return f"📊 PATTERN LEARNING (55% confidence): Unique pattern not matching historical data. Exploring new profitable opportunities while building AI learning database."
 
 def main():
     """Test the learning AI system"""

@@ -24,7 +24,7 @@ from unified_sender import signal_bus
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
 from simple_rejection_tracker import rejection_tracker
 from real_time_roi_tracker import roi_tracker
-from ai_learning_system import get_ai_adjusted_conviction, update_ai_learning
+from signal_ratio_manager import signal_ratio_manager
 import json
 import time
 
@@ -445,55 +445,141 @@ async def main():
                                 if not ai_decision_approved:
                                     continue
                                 
-                                # 48-HOUR LEARNING AI: Compare token to historical winners/losers
+                                # 🧠 AI CONFIDENCE-BASED 80/20 BULLISH SIGNAL SYSTEM
                                 try:
+                                    # Use both AI systems for comprehensive bullish analysis
                                     from learning_ai_system import LearningAI
-                                    learning_ai = LearningAI()
+                                    from ai_confidence_analyzer import AIConfidenceAnalyzer
                                     
-                                    # Prepare token data for AI analysis
+                                    learning_ai = LearningAI()
+                                    confidence_analyzer = AIConfidenceAnalyzer()
+                                    
+                                    # Prepare comprehensive token data for AI analysis
                                     ai_token_data = {
                                         'token_name': token_data.get('name', 'Unknown'),
+                                        'name': token_data.get('name', 'Unknown'),
                                         'market_cap_at_signal': token_data.get('market_cap', 0),
+                                        'market_cap': token_data.get('market_cap', 0),
                                         'liquidity_at_signal': token_data.get('liquidity', 0),
+                                        'liquidity': token_data.get('liquidity', 0),
                                         'age_hours_at_signal': token_data.get('age_hours', 0),
+                                        'age_hours': token_data.get('age_hours', 0),
                                         'volume_24h_at_signal': token_data.get('volume_24h', 0),
+                                        'volume_24h': token_data.get('volume_24h', 0),
+                                        'volume_5min': token_data.get('volume_5min', 0),
+                                        'social_score': token_data.get('social_score', 50),
+                                        'tweet_count': token_data.get('tweet_count', 0),
+                                        'unique_users': token_data.get('unique_users', 0),
+                                        'avg_engagement': token_data.get('avg_engagement', 0),
+                                        'price_change_1h': token_data.get('price_change_1h', 0),
+                                        'trend_direction': token_data.get('trend_direction', 'neutral'),
                                         'conviction_score': conviction_score
                                     }
                                     
-                                    # Get AI decision based on historical 48h performance patterns
-                                    ai_result = learning_ai.analyze_token(ai_token_data)
+                                    # 🚀 AI CONFIDENCE ANALYZER: Get bullish reasoning with confidence score
+                                    confidence_result = confidence_analyzer.analyze_token_confidence(ai_token_data.copy())
+                                    ai_confidence_percentage = confidence_result.get('confidence_percentage', 50)
+                                    ai_confidence_reasoning = confidence_result.get('ai_reasoning', 'AI analysis completed')
                                     
-                                    if ai_result['ai_decision'] == "REJECT":
-                                        ai_confidence = ai_result['ai_confidence']
-                                        ai_reasoning = ai_result['ai_reasoning']
+                                    # 📊 LEARNING AI: Historical pattern comparison  
+                                    learning_result = learning_ai.analyze_token(ai_token_data)
+                                    learning_decision = learning_result['ai_decision']
+                                    learning_confidence = learning_result['ai_confidence']
+                                    learning_reasoning = learning_result['ai_reasoning']
+                                    
+                                    # 🎯 80/20 BULLISH SYSTEM: Combine both AI systems for final decision
+                                    if learning_decision == "REJECT":
+                                        # Clear rejection from historical patterns
+                                        logger.warning(f"🤖 LEARNING AI REJECTED: {token_name} (confidence: {learning_confidence:.1f}%)")
+                                        logger.info(f"💭 Reasoning: {learning_reasoning}")
                                         
-                                        logger.warning(f"🤖 AI REJECTED: {token_name} (confidence: {ai_confidence:.1f}%)")
-                                        logger.info(f"💭 Reasoning: {ai_reasoning}")
-                                        
-                                        # Show similar losers for learning
-                                        similar_losers = ai_result.get('prediction_details', {}).get('similar_losers', [])
+                                        # Show similar losers for transparency
+                                        similar_losers = learning_result.get('prediction_details', {}).get('similar_losers', [])
                                         for loser in similar_losers[:2]:
                                             logger.info(f"   Similar to: {loser['token_name']} ({loser['roi']:+.1f}% ROI)")
                                         
-                                        # Track AI rejection for learning
-                                        rejection_tracker.log_rejection(token_data, "AI_ANALYSIS", ai_reasoning)
+                                        rejection_tracker.log_rejection(token_data, "LEARNING_AI_HISTORICAL", learning_reasoning)
                                         continue
                                     
-                                    # AI approved - log similar winners for confidence
-                                    ai_confidence = ai_result['ai_confidence']
-                                    ai_reasoning = ai_result['ai_reasoning']
+                                    # Both AI systems approved - determine signal type based on confidence
+                                    final_confidence = max(ai_confidence_percentage, learning_confidence)
                                     
-                                    logger.info(f"🤖 AI APPROVED: {token_name} (confidence: {ai_confidence:.1f}%)")
-                                    logger.info(f"💡 Reasoning: {ai_reasoning}")
+                                    # Choose the most bullish reasoning
+                                    if ai_confidence_percentage >= 75 and "🚀 BULLISH" in ai_confidence_reasoning:
+                                        # 80% SIGNALS: High confidence bullish predictions
+                                        final_reasoning = ai_confidence_reasoning
+                                        signal_category = "HIGH_CONFIDENCE_BULLISH"
+                                        logger.info(f"🚀 HIGH CONFIDENCE BULLISH AI: {token_name} ({ai_confidence_percentage:.1f}% confidence)")
+                                        
+                                    elif learning_confidence >= 75 and "🚀 BULLISH" in learning_reasoning:
+                                        # 80% SIGNALS: Historical pattern bullish
+                                        final_reasoning = learning_reasoning  
+                                        signal_category = "HIGH_CONFIDENCE_BULLISH"
+                                        logger.info(f"🚀 HIGH CONFIDENCE LEARNING AI: {token_name} ({learning_confidence:.1f}% confidence)")
+                                        
+                                    elif final_confidence >= 50:
+                                        # 20% SIGNALS: Learning signals with moderate confidence
+                                        if ai_confidence_percentage > learning_confidence:
+                                            final_reasoning = ai_confidence_reasoning
+                                        else:
+                                            final_reasoning = learning_reasoning
+                                        signal_category = "LEARNING_SIGNAL"
+                                        logger.info(f"📈 LEARNING SIGNAL: {token_name} ({final_confidence:.1f}% confidence)")
+                                        
+                                    else:
+                                        # Low confidence - should not reach here due to earlier filters
+                                        final_reasoning = "Moderate AI confidence for pattern learning"
+                                        signal_category = "LEARNING_SIGNAL"
+                                        logger.info(f"📊 MODERATE LEARNING: {token_name} ({final_confidence:.1f}% confidence)")
                                     
-                                    # Show similar winners for transparency
-                                    similar_winners = ai_result.get('prediction_details', {}).get('similar_winners', [])
-                                    for winner in similar_winners[:2]:
-                                        logger.info(f"   Similar to: {winner['token_name']} ({winner['roi']:+.1f}% ROI)")
+                                    # 🎯 80/20 RATIO ENFORCEMENT: Check if signal should be allowed
+                                    should_allow, ratio_reason = signal_ratio_manager.should_allow_signal(signal_category, final_confidence)
                                     
-                                    # Add AI data to token for tracking
-                                    token_data['ai_confidence'] = ai_confidence
-                                    token_data['ai_reasoning'] = ai_reasoning
+                                    if not should_allow:
+                                        logger.warning(f"⚖️ 80/20 RATIO BLOCKED: {token_name} - {ratio_reason}")
+                                        logger.info(signal_ratio_manager.get_stats_summary())
+                                        rejection_tracker.log_rejection(token_data, "RATIO_ENFORCEMENT", ratio_reason)
+                                        continue
+                                    
+                                    logger.info(f"✅ 80/20 RATIO APPROVED: {token_name} - {ratio_reason}")
+                                    
+                                    logger.info(f"🧠 AI REASONING: {final_reasoning}")
+                                    
+                                    # Show historical patterns for transparency
+                                    similar_winners = learning_result.get('prediction_details', {}).get('similar_winners', [])
+                                    if similar_winners:
+                                        logger.info(f"💡 Historical Winners Pattern:")
+                                        for winner in similar_winners[:2]:
+                                            logger.info(f"   → {winner['token_name']}: {winner['roi']:+.1f}% ROI")
+                                    
+                                    # Add comprehensive AI data to token for tracking and Telegram
+                                    token_data['ai_confidence'] = final_confidence
+                                    token_data['ai_reasoning'] = final_reasoning
+                                    token_data['ai_confidence_percentage'] = ai_confidence_percentage
+                                    token_data['learning_ai_confidence'] = learning_confidence
+                                    token_data['signal_category'] = signal_category
+                                    token_data['bullish_prediction_type'] = "80_PERCENT" if final_confidence >= 75 else "20_PERCENT"
+                                    
+                                    # 📊 LOG CONFIDENCE METRICS: Persist to pipeline_stats for tracking
+                                    try:
+                                        from pipeline_metrics_logger import log_ai_decision
+                                        log_ai_decision({
+                                            'token_name': token_name,
+                                            'token_address': token_data.get('address', ''),
+                                            'timestamp': time.time(),
+                                            'ai_confidence': final_confidence,
+                                            'confidence_analyzer_score': ai_confidence_percentage,
+                                            'learning_ai_score': learning_confidence,
+                                            'signal_category': signal_category,
+                                            'conviction_score': conviction_score,
+                                            'market_cap': token_data.get('market_cap', 0),
+                                            'ai_reasoning': final_reasoning[:200] + ('...' if len(final_reasoning) > 200 else ''),
+                                            'historical_sample_size': confidence_result.get('historical_sample_size', 0),
+                                            'pattern_score': confidence_result.get('pattern_score', 0),
+                                            'risk_adjustment': confidence_result.get('risk_adjustment', 0)
+                                        })
+                                    except Exception as e:
+                                        logger.warning(f"Failed to log AI metrics for {token_name}: {e}")
                                     
                                 except Exception as e:
                                     logger.error(f"Learning AI failed for {token_name}: {e}")
@@ -546,7 +632,14 @@ async def main():
                                 token_data['signal_type'] = signal_type
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
                                 
-                                # Send Telegram signal via unified sender (handles tracking internally)
+                                # Send Telegram signal via unified sender with AI confidence data
+                                ai_reasoning = token_data.get('ai_reasoning', 'AI analysis complete')
+                                final_confidence = token_data.get('ai_confidence', 50)
+                                signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
+                                
+                                # Log to ratio manager before sending
+                                signal_ratio_manager.log_signal_sent(token_data, signal_category, final_confidence, ai_reasoning)
+                                
                                 telegram_success = await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
                                 
                                 # Mark in persistent deduplicator if Telegram success

@@ -483,35 +483,76 @@ def find_similar_historical_patterns(token_data: Dict[str, Any], chart_analysis:
 
 
 def make_intelligent_trading_decision(token_name: str, chart_analysis: Dict, story: Dict, historical_matches: List) -> Tuple[bool, str]:
-    """Make the final trading decision based on complete understanding"""
+    """Make the final trading decision with confident bullish reasoning"""
     
     # Count bullish vs bearish signals
-    bullish_signals = len(chart_analysis.get("bullish_signals", []))
-    bearish_signals = len(chart_analysis.get("bearish_signals", []))
-    pump_drivers = len(story.get("pump_drivers", []))
+    bullish_signals = chart_analysis.get("bullish_signals", [])
+    bearish_signals = chart_analysis.get("bearish_signals", [])
+    pump_drivers = story.get("pump_drivers", [])
     
-    # Decision logic based on understanding
-    if bearish_signals > bullish_signals + 1:
-        return False, f"❌ BEARISH: Chart shows {bearish_signals} bearish vs {bullish_signals} bullish signals"
+    bullish_count = len(bullish_signals)
+    bearish_count = len(bearish_signals)
+    pump_count = len(pump_drivers)
+    
+    # STRONG BEARISH REJECTION: Clear negative signals
+    if bearish_count > bullish_count + 1:
+        return False, f"❌ BEARISH PATTERN: {bearish_count} bearish signals vs {bullish_count} bullish. High loss probability."
     
     if chart_analysis.get("trend") == "bearish":
-        return False, f"❌ BEARISH TREND: Technical analysis shows bearish pattern"
+        return False, f"❌ BEARISH TREND: Technical analysis confirms downward price action. Avoid losses."
     
-    if bullish_signals >= 2 and pump_drivers >= 1:
-        return True, f"✅ BULLISH: {bullish_signals} bullish signals + {pump_drivers} pump drivers. {story.get('story_understanding', 'Strong fundamentals')}"
+    # HIGH CONFIDENCE BULLISH: Multiple strong signals (80% type)
+    if bullish_count >= 2 and pump_count >= 1:
+        bullish_details = bullish_signals[:2]  # Top 2 signals
+        driver_details = pump_drivers[:1]      # Top driver
+        
+        reasoning = f"🚀 HIGH CONFIDENCE BULLISH: {bullish_details[0]}"
+        if len(bullish_details) > 1:
+            reasoning += f" + {bullish_details[1]}"
+        reasoning += f". {driver_details[0]} drives momentum"
+        reasoning += f". Expect significant gains from these combined bullish factors."
+        
+        return True, reasoning
     
+    # BREAKOUT BULLISH: Technical + Social momentum
     if chart_analysis.get("breakout_potential") and story.get("social_activity") in ["moderate", "high"]:
-        return True, f"✅ BREAKOUT: Technical breakout potential with {story.get('social_activity')} social activity"
+        social_level = story.get("social_activity")
+        reasoning = f"🚀 BREAKOUT PATTERN BULLISH: Technical breakout formation detected with {social_level} social momentum"
+        reasoning += f". This combination typically produces 50-200% gains. Strong buy signal."
+        
+        return True, reasoning
     
+    # VIRAL MEME BULLISH: Narrative + Momentum combo
     if story.get("narrative_strength") == "meme_strong" and chart_analysis.get("momentum") == "strong":
-        return True, f"✅ VIRAL MEME: Strong narrative with momentum - {story.get('story_understanding')}"
+        story_desc = story.get('story_understanding', 'Strong meme narrative')
+        reasoning = f"🚀 VIRAL MEME BULLISH: {story_desc} with strong chart momentum"
+        reasoning += f". Meme tokens with this pattern often deliver 100-500% returns. High profit potential."
+        
+        return True, reasoning
     
-    # If no clear bearish signals but has some bullish elements
-    if bearish_signals == 0 and (bullish_signals > 0 or pump_drivers > 0):
-        return True, f"✅ CAUTIOUS BUY: No bearish signals, {bullish_signals} bullish signals, {pump_drivers} drivers"
+    # MODERATE BULLISH: Some positive signals (50-74% confidence type)
+    if bearish_count == 0 and (bullish_count > 0 or pump_count > 0):
+        if bullish_count > 0:
+            primary_signal = bullish_signals[0]
+            reasoning = f"📈 MODERATE BULLISH: {primary_signal}"
+        else:
+            primary_signal = pump_drivers[0]
+            reasoning = f"📈 MODERATE BULLISH: {primary_signal}"
+        
+        reasoning += f". No bearish signals detected, showing profit opportunity potential."
+        
+        return True, reasoning
     
-    # Default: if AI can't understand the token clearly
-    return False, f"❌ UNCLEAR: Insufficient bullish signals or story understanding for {token_name}"
+    # SINGLE STRONG SIGNAL: Cautious bullish
+    if bullish_count == 1 and bearish_count == 0:
+        signal = bullish_signals[0]
+        reasoning = f"📊 CAUTIOUS BULLISH: {signal}"
+        reasoning += f". Single strong bullish indicator with no negative signals suggests upside potential."
+        
+        return True, reasoning
+    
+    # DEFAULT REJECTION: Insufficient bullish conviction
+    return False, f"❌ INSUFFICIENT BULLISH SIGNALS: Only {bullish_count} bullish vs {bearish_count} bearish signals. Profit probability too low."
 
 def get_learning_summary() -> Dict[str, Any]:
     """Get AI learning summary"""

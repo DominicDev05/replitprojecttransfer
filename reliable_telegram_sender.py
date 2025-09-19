@@ -179,6 +179,44 @@ def _format_duration(hours: float) -> str:
     except:
         return f"{hours:.1f}h"
 
+def send_enhanced_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", conviction_score: int = 8, ai_reasoning: str = None) -> bool:
+    """
+    Enhanced buy signal sender with AI confidence and 80/20 system integration
+    Includes AI confidence percentage and bullish reasoning category in messages
+    """
+    # Extract AI confidence data
+    ai_confidence = token_data.get('ai_confidence_percentage', 50)
+    signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
+    confidence_analyzer_score = token_data.get('confidence_analyzer_score', ai_confidence)
+    learning_ai_score = token_data.get('learning_ai_score', ai_confidence)
+    bullish_prediction_type = token_data.get('bullish_prediction_type', '20_PERCENT')
+    
+    # Determine signal emoji and header based on category
+    if signal_category == 'HIGH_CONFIDENCE_BULLISH':
+        confidence_emoji = "🚀"
+        signal_header = "🚀 *HIGH CONFIDENCE BULLISH SIGNAL!* 🚀"
+        signal_description = "High-confidence bullish prediction (80% signals)"
+    else:
+        confidence_emoji = "📈"
+        signal_header = "📈 *LEARNING SIGNAL OPPORTUNITY* 📈"
+        signal_description = "Learning signal with moderate confidence (20% signals)"
+    
+    # Add AI confidence section to token data for message formatting
+    enhanced_token_data = {
+        **token_data,
+        'signal_header': signal_header,
+        'signal_description': signal_description,
+        'confidence_emoji': confidence_emoji,
+        'ai_confidence_display': f"{ai_confidence:.1f}%",
+        'confidence_breakdown': f"AI Analyzer: {confidence_analyzer_score:.1f}% | Learning AI: {learning_ai_score:.1f}%",
+        'signal_category_display': signal_category.replace('_', ' ').title()
+    }
+    
+    logger.info(f"🤖 Enhanced signal: {signal_category} with {ai_confidence:.1f}% AI confidence")
+    
+    # Call the original function with enhanced data
+    return send_buy_signal(enhanced_token_data, signal_type, conviction_score, ai_reasoning)
+
 def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", conviction_score: int = 8, ai_reasoning: str = None) -> bool:
     """
     Send a buy signal to Telegram

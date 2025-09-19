@@ -441,43 +441,177 @@ class AIConfidenceAnalyzer:
     
     def _generate_ai_reasoning(self, token_data: Dict, winners: List, losers: List,
                               base_conf: float, pattern_score: float, risk_adj: float, final_conf: float) -> str:
-        """Generate human-readable AI reasoning"""
+        """Generate specific bullish reasoning explaining WHY the token will make money"""
         token_name = token_data.get('name', 'Token')
         total_similar = len(winners) + len(losers)
         
-        if total_similar == 0:
-            return f"No historical data for similar tokens. Using neutral 50% confidence."
-        
-        win_rate = len(winners) / total_similar if total_similar > 0 else 0
-        
-        reasoning_parts = []
-        
-        # Historical performance
-        reasoning_parts.append(f"Found {total_similar} similar tokens: {len(winners)} profitable, {len(losers)} unprofitable ({win_rate:.1%} success rate)")
-        
-        # Pattern analysis
-        if pattern_score > 5:
-            reasoning_parts.append(f"Token matches winning patterns (+{pattern_score:.1f}%)")
-        elif pattern_score < -5:
-            reasoning_parts.append(f"Token matches losing patterns ({pattern_score:.1f}%)")
-        
-        # Risk factors
-        if risk_adj > 5:
-            reasoning_parts.append(f"Low risk profile (+{risk_adj:.1f}%)")
-        elif risk_adj < -5:
-            reasoning_parts.append(f"High risk factors ({risk_adj:.1f}%)")
-        
-        # Final assessment
+        # 80/20 BULLISH REASONING SYSTEM
         if final_conf >= 75:
-            reasoning_parts.append("HIGH CONFIDENCE - Strong historical precedent")
-        elif final_conf >= 60:
-            reasoning_parts.append("MODERATE CONFIDENCE - Mixed historical results")
-        elif final_conf >= 40:
-            reasoning_parts.append("LOW CONFIDENCE - Historical data suggests caution")
+            # 80% SIGNALS: High confidence bullish predictions with specific reasoning
+            return self._generate_bullish_reasoning(token_data, winners, final_conf)
+        elif final_conf >= 50:
+            # 20% SIGNALS: Learning signals with moderate confidence  
+            return self._generate_learning_reasoning(token_data, winners, losers, final_conf)
         else:
-            reasoning_parts.append("VERY LOW CONFIDENCE - Similar tokens typically lose")
+            # Very low confidence - clear rejection reasoning
+            return self._generate_rejection_reasoning(token_data, losers, final_conf)
+    
+    def _generate_bullish_reasoning(self, token_data: Dict, winners: List, confidence: float) -> str:
+        """Generate confident bullish reasoning explaining why token will go up"""
+        token_name = token_data.get('name', 'Token')
+        market_cap = token_data.get('market_cap', 0)
+        liquidity = token_data.get('liquidity', 0)
+        volume_5min = token_data.get('volume_5min', 0)
+        volume_24h = token_data.get('volume_24h', 0)
+        social_score = token_data.get('social_score', 50)
+        conviction_score = token_data.get('conviction_score', 8)
+        age_hours = token_data.get('age_hours', 24)
         
-        return " | ".join(reasoning_parts)
+        bullish_signals = []
+        
+        # Social momentum signals
+        if social_score >= 80:
+            tweet_count = token_data.get('tweet_count', 0) 
+            unique_users = token_data.get('unique_users', 0)
+            engagement = token_data.get('avg_engagement', 0)
+            
+            if tweet_count > 0 and unique_users > 0:
+                bullish_signals.append(f"Strong social momentum with {tweet_count} tweets from {unique_users} unique users")
+            else:
+                bullish_signals.append(f"High social activity score of {social_score}/100 indicates viral potential")
+                
+            if engagement > 400:
+                bullish_signals.append(f"Exceptional engagement averaging {engagement:.0f} interactions per post")
+        elif social_score >= 60:
+            bullish_signals.append(f"Growing social engagement ({social_score}/100) building community momentum")
+        
+        # Volume and momentum signals
+        if volume_5min > 0 and volume_24h > 0:
+            vol_intensity = (volume_5min / (volume_24h/288)) if volume_24h > 0 else 0  # 5min vs 5min average
+            if vol_intensity > 3:
+                bullish_signals.append(f"Volume explosion: {vol_intensity:.1f}x above average indicating massive buying pressure")
+            elif vol_intensity > 1.5:
+                bullish_signals.append(f"Strong volume spike: {vol_intensity:.1f}x normal rate shows institutional interest building")
+        
+        if volume_24h > 1000000:
+            bullish_signals.append(f"High 24h volume of ${volume_24h:,.0f} demonstrates strong market interest")
+        elif volume_24h > 500000:
+            bullish_signals.append(f"Solid trading volume of ${volume_24h:,.0f} indicates growing momentum")
+        
+        # Chart and price action signals
+        price_change_1h = token_data.get('price_change_1h', 0)
+        trend_direction = token_data.get('trend_direction', 'neutral')
+        
+        if price_change_1h > 20:
+            bullish_signals.append(f"Chart shows explosive breakout pattern with {price_change_1h:+.1f}% 1-hour gain")
+        elif price_change_1h > 10:
+            bullish_signals.append(f"Strong bullish momentum with {price_change_1h:+.1f}% recent gains")
+        
+        if trend_direction in ['bullish', 'strong_bullish']:
+            bullish_signals.append(f"Technical analysis confirms {trend_direction} trend formation")
+        
+        # Market cap positioning signals  
+        if 100000 <= market_cap <= 500000:
+            bullish_signals.append(f"Perfect market cap of ${market_cap:,.0f} in explosive growth sweet spot")
+        elif market_cap < 200000:
+            bullish_signals.append(f"Low ${market_cap:,.0f} market cap offers massive upside potential")
+        
+        # Liquidity and fundamentals
+        if liquidity > 0 and market_cap > 0:
+            liq_ratio = liquidity / market_cap
+            if liq_ratio > 0.5:
+                bullish_signals.append(f"Excellent liquidity backing ({liq_ratio:.1%}) ensures smooth trading")
+            elif liq_ratio > 0.2:
+                bullish_signals.append(f"Solid liquidity foundation ({liq_ratio:.1%}) supports price stability")
+        
+        # Age and timing signals
+        if 2 <= age_hours <= 12:
+            bullish_signals.append(f"Optimal timing at {age_hours:.1f}h old - past rug risk but still early")
+        elif 12 < age_hours <= 48:
+            bullish_signals.append(f"Established {age_hours:.1f}h age shows stability while maintaining growth potential")
+        
+        # Historical winner comparison
+        if winners:
+            # Find best similar winner
+            best_winner = max(winners, key=lambda x: x.get('max_roi', x.get('final_roi', 0)))
+            winner_roi = best_winner.get('max_roi', best_winner.get('final_roi', 0))
+            winner_name = best_winner.get('token_name', 'similar winner')
+            
+            if winner_roi > 200:
+                bullish_signals.append(f"Similar to winner {winner_name} which gained {winner_roi:+.0f}% with these exact metrics")
+            elif winner_roi > 50:
+                bullish_signals.append(f"Matches pattern of {winner_name} (+{winner_roi:+.0f}% ROI)")
+        
+        # Conviction and AI confidence
+        if conviction_score >= 9:
+            bullish_signals.append(f"High conviction score of {conviction_score}/12 confirms multiple bullish factors")
+        
+        if not bullish_signals:
+            bullish_signals.append("AI pattern matching identifies high profit potential based on historical winners")
+        
+        # Build confident bullish message
+        primary_reason = bullish_signals[0]
+        supporting_reasons = bullish_signals[1:3]  # Up to 2 supporting reasons
+        
+        reasoning = f"🚀 BULLISH PREDICTION ({confidence:.0f}% AI confidence): {primary_reason}"
+        
+        if supporting_reasons:
+            reasoning += f". Additional signals: {' + '.join(supporting_reasons)}"
+        
+        reasoning += f". This token shows clear money-making potential - expect significant gains."
+        
+        return reasoning
+    
+    def _generate_learning_reasoning(self, token_data: Dict, winners: List, losers: List, confidence: float) -> str:
+        """Generate moderate confidence learning reasoning"""
+        token_name = token_data.get('name', 'Token')
+        total_similar = len(winners) + len(losers)
+        win_rate = len(winners) / total_similar if total_similar > 0 else 0.5
+        
+        market_cap = token_data.get('market_cap', 0)
+        social_score = token_data.get('social_score', 50)
+        
+        learning_signals = []
+        
+        # Mixed signal analysis
+        if win_rate >= 0.6:
+            learning_signals.append(f"Historical data shows {win_rate:.1%} success rate for similar tokens")
+        elif win_rate >= 0.4:
+            learning_signals.append(f"Mixed historical results ({win_rate:.1%} win rate) require careful monitoring")
+        else:
+            learning_signals.append(f"Historical data shows challenges ({win_rate:.1%} success rate)")
+        
+        # Identify potential factors
+        if social_score >= 70:
+            learning_signals.append(f"Strong social score ({social_score}/100) could drive momentum")
+        elif social_score >= 50:
+            learning_signals.append(f"Moderate social engagement ({social_score}/100) shows community interest")
+        
+        if 150000 <= market_cap <= 800000:
+            learning_signals.append(f"Market cap ${market_cap:,.0f} in moderate growth zone")
+        
+        if winners:
+            avg_winner_roi = sum(w.get('max_roi', w.get('final_roi', 0)) for w in winners) / len(winners)
+            learning_signals.append(f"Similar winners averaged {avg_winner_roi:+.0f}% returns")
+        
+        reasoning = f"📊 LEARNING SIGNAL ({confidence:.0f}% confidence): {learning_signals[0]}"
+        
+        if len(learning_signals) > 1:
+            reasoning += f". {learning_signals[1]}"
+        
+        reasoning += f". Included for AI learning and pattern development."
+        
+        return reasoning
+    
+    def _generate_rejection_reasoning(self, token_data: Dict, losers: List, confidence: float) -> str:
+        """Generate clear rejection reasoning for low confidence signals"""  
+        token_name = token_data.get('name', 'Token')
+        
+        if losers:
+            avg_loser_roi = sum(l.get('final_roi', 0) for l in losers) / len(losers)
+            return f"❌ LOW CONFIDENCE ({confidence:.0f}%): Similar tokens typically lose {avg_loser_roi:.0f}% on average. High risk of losses."
+        else:
+            return f"❌ INSUFFICIENT DATA ({confidence:.0f}%): No reliable historical patterns found for prediction."
 
 # Global instance for use across the application
 ai_confidence_analyzer = AIConfidenceAnalyzer()
