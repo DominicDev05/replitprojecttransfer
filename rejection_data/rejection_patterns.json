@@ -145,11 +145,11 @@
   },
   "DEATH_SPIRAL_FILTER_OTHER": {
     "rejection_pattern": "DEATH_SPIRAL_FILTER_OTHER",
-    "count": 5,
-    "avg_market_cap": 440535.5110404743,
-    "avg_liquidity": 121996.644,
-    "avg_volume_24h": 21396137.698,
+    "count": 6,
+    "avg_market_cap": 438975.43080091645,
+    "avg_liquidity": 121812.83,
+    "avg_volume_24h": 21397797.573333334,
     "first_seen": "2025-09-19T10:48:22.414352",
-    "last_seen": "2025-09-19T10:56:34.662799"
+    "last_seen": "2025-09-19T11:13:37.205286"
   }
 }
