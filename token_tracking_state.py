@@ -27,6 +27,7 @@ class StopReason(Enum):
     NO_ACTIVITY = "NO_ACTIVITY"  # Bot decided to stop due to lack of movement
     MANUAL_STOP = "MANUAL_STOP"
     ERROR = "ERROR"
+    SAFETY_FILTER_BLOCK = "SAFETY_FILTER_BLOCK"  # Token now fails safety filters - stop monitoring
 
 @dataclass
 class TakeProfitLevel:
