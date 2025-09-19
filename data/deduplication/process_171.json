@@ -1,0 +1,16 @@
+{
+  "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump_sell": {
+    "timestamp": 1758190171.8425975,
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+    "token_name": "OG",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "743d8c7865e80632",
+    "metadata": {
+      "token_name": "OG",
+      "roi_percent": -36.29782833505688,
+      "reason": "Stop Loss: -36.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 26.66659042901463
+    }
+  }
+}

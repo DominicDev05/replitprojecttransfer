@@ -1,17 +1,4 @@
 {
-  "25901e85c6605978": {
-    "timestamp": 1758101640.6623366,
-    "token_address": "CQusF5yFupFtxajhT8WfbjRemg5znk9YcRcPSohvpump",
-    "token_name": "mikadontlouz",
-    "signal_type": "sell",
-    "process_id": 2281,
-    "content_hash": "25901e85c6605978",
-    "metadata": {
-      "token_name": "mikadontlouz",
-      "roi_percent": -30.42218543046358,
-      "reason": "Stop Loss: -30.4% loss exceeds 25.0% limit - Monitoring will stop"
-    }
-  },
   "1aada77da7d72980": {
     "timestamp": 1758105792.142744,
     "token_address": "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump",
@@ -53,6 +40,20 @@
       "roi_percent": -4.3300653594771195,
       "reason": "Major Drawdown: 45.1% from peak",
       "monitoring_hours": 3.9070021520058313
+    }
+  },
+  "743d8c7865e80632": {
+    "timestamp": 1758190171.8425975,
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+    "token_name": "OG",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "743d8c7865e80632",
+    "metadata": {
+      "token_name": "OG",
+      "roi_percent": -36.29782833505688,
+      "reason": "Stop Loss: -36.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 26.66659042901463
     }
   }
 }

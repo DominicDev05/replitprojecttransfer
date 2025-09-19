@@ -4440,5 +4440,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-18T10:09:31.327992",
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+    "token_symbol": "OG",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -36.29782833505688,
+    "max_roi_achieved": 11.306446053085137,
+    "final_roi": null,
+    "hours_held": 26.66658881710635,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 294216,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-09-18T10:09:31.847349",
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+    "token_symbol": "OG",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -36.29782833505688,
+    "max_roi_achieved": 11.306446053085137,
+    "hours_held": 26.66673308187061,
+    "opportunity_size": "minimal",
+    "outcome_category": "large_loss",
+    "entry_market_cap": 294216,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 8
   }
 ]

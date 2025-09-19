@@ -1494,5 +1494,22 @@
     "was_10x_plus": false,
     "was_profitable": false,
     "was_major_loss": false
+  },
+  {
+    "timestamp": 1758190171.8522027,
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
+    "token_symbol": "OG",
+    "token_name": "OG",
+    "entry_market_cap": 294216,
+    "entry_liquidity": 0,
+    "social_score": 50,
+    "chart_momentum": "neutral",
+    "conviction_score": 8,
+    "final_roi": -36.29782833505688,
+    "max_roi": 11.306446053085137,
+    "hours_held": 26.66673308187061,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false
   }
 ]

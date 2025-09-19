@@ -137,44 +137,47 @@ async def main():
                             logger.info(f"✅ Data corrected by DexScreener for {token_name}")
                             token_data = verified_data
                         
-                        # NEW: Chart trend analysis to prevent death spiral signals
+                        # 80/20 BULLISH SYSTEM: Enhanced chart analysis for quality signals
                         logger.info(f"📈 Analyzing chart trends for {token_name}")
                         chart_analysis = await analyze_token_trend(token_address)
                         
-                        # RELAXED CHART REQUIREMENTS: Allow neutral trends through for AI analysis
                         trend_score = chart_analysis.get('trend_score', 0)
                         trend_direction = chart_analysis.get('trend_direction', 'neutral')
+                        lifecycle_stage = chart_analysis.get('lifecycle_stage', 'unknown')
                         
-                        # Only block severely bearish trends - let neutral and positive trends reach AI
-                        if trend_direction in ['bearish', 'strong_bearish'] or trend_score < 0:
-                            block_reason = f"Severely bearish trend blocked - got {trend_direction} (score: {trend_score})"
-                            logger.warning(f"❌ CHART FILTER: {token_name} blocked - {block_reason}")
-                            rejection_tracker.log_rejection(token_data, "CHART_FILTER", block_reason, chart_analysis)
+                        # STRICT BLOCKING: Only block death spirals and extreme bearish at this stage
+                        # Let the 80/20 system in make_dual_mode_decision handle the rest
+                        if trend_direction == 'death_spiral' or trend_score <= -4:
+                            block_reason = f"Death spiral blocked - {trend_direction} (score: {trend_score})"
+                            logger.warning(f"💀 DEATH SPIRAL FILTER: {token_name} blocked - {block_reason}")
+                            rejection_tracker.log_rejection(token_data, "DEATH_SPIRAL_FILTER", block_reason, chart_analysis)
                             processed_tokens.add(token_address)
                             continue
                         
-                        # Allow neutral, bullish, and strong_bullish trends to proceed to AI analysis
-                        logger.info(f"✅ CHART APPROVED: {token_name} - {trend_direction} trend (score: {trend_score}) proceeding to AI")
-                        
-                        # Original chart blocking logic (death spirals, etc.)
+                        # Enhanced chart blocking logic (existing safety checks)
                         should_block, block_reason = chart_analyzer.should_block_signal(chart_analysis)
                         if should_block:
-                            logger.warning(f"❌ CHART FILTER: {token_name} blocked - {block_reason}")
-                            rejection_tracker.log_rejection(token_data, "CHART_FILTER", block_reason, chart_analysis)
+                            logger.warning(f"⚠️ CHART SAFETY FILTER: {token_name} blocked - {block_reason}")
+                            rejection_tracker.log_rejection(token_data, "CHART_SAFETY_FILTER", block_reason, chart_analysis)
                             processed_tokens.add(token_address)
                             continue
                         
-                        # Add chart data to token_data for conviction scoring
+                        # Log chart analysis for 80/20 system decision making
+                        is_bullish_trend = trend_direction in ['bullish', 'strong_bullish']
+                        logger.info(f"📊 CHART ANALYSIS: {token_name} - {trend_direction} trend (score: {trend_score}, stage: {lifecycle_stage})")
+                        logger.info(f"🎯 80/20 SYSTEM: {'✅ BULLISH' if is_bullish_trend else '⚠️ NON-BULLISH'} trend detected - passing to conviction scoring")
+                        
+                        # Add enhanced chart data to token_data for 80/20 conviction scoring
                         token_data.update({
                             'trend_direction': chart_analysis.get('trend_direction', 'neutral'),
                             'trend_score': chart_analysis.get('trend_score', 0),
                             'lifecycle_stage': chart_analysis.get('lifecycle_stage', 'unknown'),
-                            'chart_analysis_available': chart_analysis.get('analysis_available', False)
+                            'chart_analysis_available': chart_analysis.get('analysis_available', True),
+                            'is_bullish_trend': is_bullish_trend,
+                            'chart_confidence': chart_analysis.get('confidence', 0.5)
                         })
                         
-                        logger.info(f"📊 Chart analysis: {chart_analysis.get('trend_direction', 'neutral')} trend, "
-                                  f"score={chart_analysis.get('trend_score', 0)}, "
-                                  f"stage={chart_analysis.get('lifecycle_stage', 'unknown')}")
+                        logger.info(f"📊 Chart data for 80/20 system: {trend_direction} trend (score: {trend_score}), {lifecycle_stage} stage, bullish: {is_bullish_trend}")
                         
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
                         # Dynamic liquidity requirement - adjusted by AI learning

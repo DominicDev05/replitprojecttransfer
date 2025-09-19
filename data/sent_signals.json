@@ -1,17 +1,4 @@
 {
-  "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH_buy": {
-    "timestamp": 1758099140.4762967,
-    "ttl": 86400,
-    "token_address": "Eo2cfEkpeVZrKjRtG34WZc3qzyeZeXjCRGWsEs4JTaNH",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "The Money Bears",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": -999,
-      "ai_reasoning": "Approved for data collection - building learning database"
-    }
-  },
   "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump_take_profit_partial": {
     "timestamp": 1758105792.1427314,
     "ttl": 86400,
@@ -39,17 +26,17 @@
       "monitoring_continues": true
     }
   },
-  "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump_sell": {
-    "timestamp": 1758111502.0992546,
+  "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump_sell": {
+    "timestamp": 1758190171.8425875,
     "ttl": 3600,
-    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
+    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
-      "token_name": "TECHLEAD",
-      "roi_percent": -4.3300653594771195,
-      "reason": "Major Drawdown: 45.1% from peak",
-      "monitoring_hours": 3.9070021520058313
+      "token_name": "OG",
+      "roi_percent": -36.29782833505688,
+      "reason": "Stop Loss: -36.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 26.66659042901463
     }
   }
 }

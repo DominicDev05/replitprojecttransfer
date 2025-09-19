@@ -9,7 +9,7 @@
   "chart_momentum": "neutral",
   "social_strength": 50,
   "conviction_score": 8,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1758222920.0792344,
   "max_price_seen": 0.0006842,
   "current_price": 0.0006825,
@@ -43,8 +43,8 @@
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
   "signals_sent": [],
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null
+  "stop_reason": "TIME_EXPIRED",
+  "stop_time": 1758277734.7153025,
+  "final_price": 0.0006825,
+  "final_roi_pct": 48.079843783901055
 }
