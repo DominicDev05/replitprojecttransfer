@@ -95,6 +95,7 @@ class BulletproofVolumeGuard:
             
         except Exception as e:
             # 🚨 ERROR = AUTOMATIC BLOCK (Safety first)
+            token_name = token_data.get('name', 'Unknown Token')  # Ensure token_name is defined
             reason = f"VOLUME ANALYSIS ERROR: {str(e)} - BLOCKING FOR SAFETY"
             logger.error(f"🚫 [BULLETPROOF_ERROR_BLOCK] {token_name}: {reason}")
             return True, reason, {}

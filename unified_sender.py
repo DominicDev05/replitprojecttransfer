@@ -112,7 +112,7 @@ class TelegramSignalService:
             logger.error(f"❌ Error saving sent signals: {e}")
     
 
-    def _is_duplicate(self, token_data: Dict, signal_type: str, level: str = None) -> bool:
+    def _is_duplicate(self, token_data: Dict, signal_type: str, level: Optional[str] = None) -> bool:
         """Check if signal is a duplicate using bulletproof cross-process protection"""
         try:
             from bulletproof_signal_deduplicator import bulletproof_dedup
@@ -234,7 +234,7 @@ class TelegramSignalService:
             
             if not should_send:
                 logger.error(f"🚨 [UnifiedSender] CONFIDENCE BYPASS BLOCKED: {token_name} - {confidence_reason}")
-                await self._mark_duplicate(token_address, "buy")  # Mark as processed to prevent retries
+                self._mark_as_sent(token_data, "buy", None, {'blocked_reason': confidence_reason})  # Mark as processed to prevent retries
                 return False
             
             # Enhanced signal data with AI confidence
