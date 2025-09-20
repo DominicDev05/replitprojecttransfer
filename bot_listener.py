@@ -9,10 +9,12 @@ import sys
 import logging
 import asyncio
 from telethon import TelegramClient, events
-from simplified_telegram_bot import send_message, send_buy_signal
+# SECURITY: Disabled old telegram bot that bypassed volume checks
+# from simplified_telegram_bot import send_message, send_buy_signal
 from message_parser import parse_signal_message, parse_contract_address
 import telegram_client_sender
-from save_buy_signals import save_buy_signal, send_enhanced_buy_signal
+# SECURITY: All signals must go through bulletproof volume guard
+# from save_buy_signals import save_buy_signal, send_enhanced_buy_signal
 
 # Set up logging
 logging.basicConfig(
@@ -207,30 +209,34 @@ async def handle_signal_message(message_text, from_user=None):
                 'risk_level': token_data.get('risk_level', 3)
             }
             
-            # Save to file - this ensures signals are never lost
-            save_success = save_buy_signal(client_token_data)
+            # SECURITY DISABLED: All signals must go through bulletproof volume guard
+            # save_success = save_buy_signal(client_token_data)
+            save_success = False  # Disabled for security
             if save_success:
                 logger.info(f"Buy signal for {symbol} saved to file for manual posting")
             
             # Try to send enhanced buy signal with image and DEX chart button
             try:
                 # Use enhanced signal format first
-                send_result = send_enhanced_buy_signal(client_token_data)
+                # SECURITY DISABLED: All signals must go through bulletproof volume guard
+                # send_result = send_enhanced_buy_signal(client_token_data)
+                send_result = False  # Disabled for security
                 
                 if send_result:
                     logger.info(f"Enhanced buy signal for {symbol} sent successfully with image and DEX chart button")
                 else:
                     logger.warning(f"Enhanced signal sender failed for {symbol}, falling back to basic sender")
                     
-                    # Fall back to basic sender if enhanced fails
-                    basic_result = send_buy_signal(
-                        CHAT_ID,
-                        symbol,
-                        name,
-                        token_data.get('contract_address', 'UNKNOWN'),
-                        confidence_score,
-                        market_cap
-                    )
+                    # SECURITY DISABLED: All signals must go through bulletproof volume guard
+                    # basic_result = send_buy_signal(
+                    #     CHAT_ID,
+                    #     symbol,
+                    #     name,
+                    #     token_data.get('contract_address', 'UNKNOWN'),
+                    #     confidence_score,
+                    #     market_cap
+                    # )
+                    basic_result = False  # Disabled for security
                     
                     if basic_result:
                         logger.info(f"Basic buy signal for {symbol} sent successfully via Bot API")
