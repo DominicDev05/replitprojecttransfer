@@ -428,19 +428,9 @@ class SecurityVerifier:
                     "has_liquidity_lock": False  # Helius doesn't directly provide this
                 }
                 
-                # Try to detect liquidity lock from top holders
-                # If the top holder is a known locker program, consider locked
-                if len(security_info.get("top_holders", [])) > 0:
-                    top_holder = security_info["top_holders"][0]
-                    if isinstance(top_holder, dict):
-                        top_holder_address = top_holder.get("address", "")
-                        if top_holder_address:
-                            known_locker_addresses = [
-                                "LocktDzaV1W2Bm9DeZeiyz4J9zs4fRqNiYqQyracRXw",
-                                "LQuKAz3FcJN3Xgj5K4MoKzrUfN7MtYP7spPpHsNxJfV",
-                                "UniRGenLM1XI7jHnfdVKyjnPVLZvS1sYvcLySWZK9ge"
-                            ]
-                            security_info["has_liquidity_lock"] = top_holder_address in known_locker_addresses
+                # CRITICAL FIX: Check LP token holders, not base token holders
+                # Base token holders are irrelevant for liquidity locks
+                security_info["has_liquidity_lock"] = await self._verify_lp_token_lock(token_address)
                 
                 return security_info
                 
@@ -537,19 +527,9 @@ class SecurityVerifier:
                     
                     security_info["top_holders"] = top_holders
                     
-                    # Check for liquidity lock
-                    if len(top_holders) > 0:
-                        for holder in top_holders:
-                            address = holder.get("address", "")
-                            if address:
-                                known_locker_addresses = [
-                                    "LocktDzaV1W2Bm9DeZeiyz4J9zs4fRqNiYqQyracRXw",
-                                    "LQuKAz3FcJN3Xgj5K4MoKzrUfN7MtYP7spPpHsNxJfV",
-                                    "UniRGenLM1XI7jHnfdVKyjnPVLZvS1sYvcLySWZK9ge"
-                                ]
-                                if address in known_locker_addresses:
-                                    security_info["has_liquidity_lock"] = True
-                                    break
+                    # CRITICAL FIX: Check LP token holders, not base token holders  
+                    # Base token holders are irrelevant for liquidity locks
+                    security_info["has_liquidity_lock"] = await self._verify_lp_token_lock(token_address)
                 
                 return security_info
                 
@@ -557,6 +537,178 @@ class SecurityVerifier:
             self.stats["solscan_errors"] += 1
             logger.error(f"Error verifying token with Solscan: {str(e)}")
             return None
+    
+    async def _verify_lp_token_lock(self, token_address: str) -> bool:
+        """
+        🔒 CRITICAL SECURITY FIX: Verify LP token locks, not base token holders
+        
+        This is the correct way to check if liquidity is actually locked:
+        1. Find the liquidity pool for this token
+        2. Get the LP token mint address
+        3. Check who holds the LP tokens 
+        4. Verify LP tokens are in known locker programs or burned
+        
+        Parameters:
+        - token_address: The base token address
+        
+        Returns:
+        - True if LP tokens are properly locked, False otherwise
+        """
+        try:
+            logger.info(f"🔍 Checking LP token lock for {token_address}")
+            
+            # Step 1: Get pool information from DexScreener
+            pool_info = await self._get_pool_info(token_address)
+            if not pool_info:
+                logger.warning(f"❌ No pool found for {token_address} - cannot verify LP lock")
+                return False
+            
+            lp_mint_address = pool_info.get('lp_mint')
+            pool_address = pool_info.get('pool_address')
+            
+            if not lp_mint_address:
+                logger.warning(f"❌ No LP mint address found for {token_address}")
+                return False
+            
+            # Step 2: Get LP token holders
+            lp_holders = await self._get_lp_token_holders(lp_mint_address)
+            if not lp_holders:
+                logger.warning(f"❌ Could not get LP token holders for {lp_mint_address}")
+                return False
+            
+            # Step 3: Check if LP tokens are locked
+            is_locked = self._check_lp_holders_locked(lp_holders, pool_address)
+            
+            if is_locked:
+                logger.info(f"✅ LP tokens are properly locked for {token_address}")
+            else:
+                logger.warning(f"❌ LP tokens are NOT locked for {token_address} - RUG RISK!")
+            
+            return is_locked
+            
+        except Exception as e:
+            logger.error(f"❌ Error verifying LP token lock for {token_address}: {e}")
+            return False  # Default to unsafe
+    
+    async def _get_pool_info(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """Get liquidity pool information from DexScreener"""
+        try:
+            if not self._session:
+                if HAVE_SESSION_MANAGER:
+                    self._session = await get_session()
+                else:
+                    import aiohttp
+                    self._session = aiohttp.ClientSession()
+            
+            url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
+            
+            async with self._session.get(url) as response:
+                if response.status != 200:
+                    return None
+                
+                data = await response.json()
+                pairs = data.get('pairs', [])
+                
+                if not pairs:
+                    return None
+                
+                # Get the main pair (highest liquidity)
+                main_pair = max(pairs, key=lambda p: p.get('liquidity', {}).get('usd', 0))
+                
+                return {
+                    'pool_address': main_pair.get('pairAddress'),
+                    'lp_mint': main_pair.get('pairAddress'),  # In Raydium, pair address IS the LP mint
+                    'dex': main_pair.get('dexId', ''),
+                    'liquidity_usd': main_pair.get('liquidity', {}).get('usd', 0)
+                }
+                
+        except Exception as e:
+            logger.error(f"Error getting pool info: {e}")
+            return None
+    
+    async def _get_lp_token_holders(self, lp_mint_address: str) -> Optional[List[Dict[str, Any]]]:
+        """Get LP token holders using Helius API"""
+        try:
+            if not self.helius_api_key or not self._session:
+                return None
+            
+            url = f"{HELIUS_API_URL}/token-metadata"
+            params = {
+                "api-key": self.helius_api_key,
+                "include": "all",
+                "mintAccounts": [lp_mint_address]
+            }
+            
+            async with self._session.post(url, json=params) as response:
+                if response.status != 200:
+                    return None
+                
+                data = await response.json()
+                
+                if not data or not isinstance(data, list) or len(data) == 0:
+                    return None
+                
+                lp_token_data = data[0]
+                return lp_token_data.get("topHolders", [])
+                
+        except Exception as e:
+            logger.error(f"Error getting LP token holders: {e}")
+            return None
+    
+    def _check_lp_holders_locked(self, lp_holders: List[Dict[str, Any]], pool_address: str) -> bool:
+        """
+        Check if LP tokens are held by known locker programs or burn addresses
+        
+        Returns True if majority of LP tokens are locked, False otherwise
+        """
+        try:
+            # Known LP locker programs and burn addresses
+            known_lockers = {
+                # Liquidity lockers
+                "LocktDzaV1W2Bm9DeZeiyz4J9zs4fRqNiYqQyracRXw",  # Lockt
+                "LQuKAz3FcJN3Xgj5K4MoKzrUfN7MtYP7spPpHsNxJfV",   # Another locker
+                "UniRGenLM1XI7jHnfdVKyjnPVLZvS1sYvcLySWZK9ge",   # Another locker
+                
+                # Burn addresses (common ways to "lock" liquidity)
+                "11111111111111111111111111111111",               # Standard burn address
+                "1111111111111111111111111111111111111111111111", # Extended burn
+                
+                # Raydium program addresses (sometimes used for locks)
+                "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",   # Raydium AMM
+                "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",   # Raydium Authority
+            }
+            
+            total_supply = 0
+            locked_amount = 0
+            
+            for holder in lp_holders:
+                holder_address = holder.get("address", "")
+                holder_amount = holder.get("amount", 0)
+                total_supply += holder_amount
+                
+                # Check if this holder is a known locker
+                if holder_address in known_lockers:
+                    locked_amount += holder_amount
+                    logger.info(f"✅ LP tokens locked by {holder_address}: {holder_amount}")
+                
+                # Check if holder is the pool itself (auto-burn scenario)
+                elif holder_address == pool_address:
+                    locked_amount += holder_amount
+                    logger.info(f"✅ LP tokens auto-burned in pool: {holder_amount}")
+            
+            # Calculate lock percentage
+            if total_supply > 0:
+                lock_percentage = (locked_amount / total_supply) * 100
+                logger.info(f"🔒 LP lock percentage: {lock_percentage:.1f}%")
+                
+                # Require at least 80% of LP tokens to be locked
+                return lock_percentage >= 80.0
+            
+            return False
+            
+        except Exception as e:
+            logger.error(f"Error checking LP holder locks: {e}")
+            return False
     
     def _calculate_final_score(self, result: Dict[str, Any]) -> None:
         """
