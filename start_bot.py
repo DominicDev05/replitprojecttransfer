@@ -271,11 +271,14 @@ async def main():
                             
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
                         
-                        # PROPER SECURITY VERIFICATION - Using AlphaSecurityIntegration
+                        # FIXED SECURITY VERIFICATION - Using proper GoPlus API integration
                         logger.info(f"🔒 Running comprehensive security verification for {token_name}")
                         
+                        # Import the FIXED security verification system
+                        from fixed_security_verification import verify_token_security, verify_signal_confidence
+                        
                         try:
-                            is_safe, security_details = await security_verifier.verify_token_security(token_address, "solana")
+                            is_safe, security_details = await verify_token_security(token_address)
                             
                             if not is_safe:
                                 risk_score = security_details.get("risk_score", 10)
@@ -632,10 +635,20 @@ async def main():
                                 token_data['signal_type'] = signal_type
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
                                 
-                                # Send Telegram signal via unified sender with AI confidence data
+                                # CRITICAL: Check confidence before sending signal (prevent 0% confidence signals)
                                 ai_reasoning = token_data.get('ai_reasoning', 'AI analysis complete')
                                 final_confidence = token_data.get('ai_confidence', 50)
                                 signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
+                                
+                                # CONFIDENCE VERIFICATION: Block low confidence signals (like Gold Card rug pull)
+                                should_send, confidence_reason = verify_signal_confidence(final_confidence, token_data)
+                                
+                                if not should_send:
+                                    logger.error(f"🚨 SIGNAL BLOCKED: {token_name} - {confidence_reason}")
+                                    rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", confidence_reason)
+                                    continue
+                                
+                                logger.info(f"✅ Confidence check PASSED: {token_name} - {confidence_reason}")
                                 
                                 # Log to ratio manager before sending
                                 signal_ratio_manager.log_signal_sent(token_data, signal_category, final_confidence, ai_reasoning)

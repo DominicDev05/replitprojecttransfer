@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""
+FIXED SECURITY VERIFICATION SYSTEM
+=================================
+
+This replaces the broken alpha_security_integration.py with a working system that:
+1. Uses GoPlus API for actual security verification
+2. Has strict fallbacks (REJECT when unsure)
+3. Blocks 0% confidence signals
+4. Detects rug pulls, honeypots, and scam tokens
+"""
+
+import os
+import json
+import time
+import asyncio
+import logging
+import requests
+from typing import Dict, Any, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
+
+class SecureTokenVerifier:
+    """
+    Secure Token Verification System with GoPlus API integration
+    """
+    
+    def __init__(self):
+        """Initialize security verification system"""
+        self.goplus_api_key = os.environ.get('GOPLUS_API_KEY', '')  # Optional but recommended
+        self.cache = {}
+        self.cache_expiry = 1800  # 30 minutes for security data
+        
+        # Strict security thresholds - BLOCK when uncertain
+        self.security_thresholds = {
+            'min_security_score': 7,  # Out of 10, be strict
+            'max_honeypot_risk': 0.2,  # Max 20% honeypot risk
+            'max_rug_risk': 0.3,      # Max 30% rug pull risk
+            'require_liquidity_lock': True,
+            'min_holder_count': 10    # Minimum holders
+        }
+        
+        logger.info("🔒 Fixed Security Verification System initialized")
+        logger.info(f"   GoPlus API Key: {'Present' if self.goplus_api_key else 'Not provided'}")
+        logger.info(f"   Security Thresholds: Min Score {self.security_thresholds['min_security_score']}/10")
+    
+    def _get_from_cache(self, token_address: str) -> Optional[Dict[str, Any]]:
+        """Get cached security data if not expired"""
+        if token_address in self.cache:
+            timestamp, data = self.cache[token_address]
+            if time.time() - timestamp < self.cache_expiry:
+                logger.info(f"Using cached security data for {token_address[:8]}...")
+                return data
+        return None
+    
+    def _add_to_cache(self, token_address: str, data: Dict[str, Any]):
+        """Cache security verification results"""
+        self.cache[token_address] = (time.time(), data)
+    
+    async def verify_token_security_goplus(self, token_address: str) -> Tuple[bool, Dict[str, Any]]:
+        """
+        Verify token security using GoPlus API
+        
+        Args:
+            token_address: Solana token address
+            
+        Returns:
+            Tuple of (is_safe, security_details)
+        """
+        # Check cache first
+        cached = self._get_from_cache(token_address)
+        if cached:
+            return cached['is_safe'], cached
+        
+        try:
+            # GoPlus API endpoint for Solana
+            url = f"https://api.gopluslabs.io/v1/token_security/solana"
+            params = {'contract_addresses': token_address}
+            
+            headers = {}
+            if self.goplus_api_key:
+                headers['Authorization'] = f'Bearer {self.goplus_api_key}'
+            
+            logger.info(f"🔍 Calling GoPlus API for {token_address[:8]}...")
+            response = requests.get(url, params=params, headers=headers, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                
+                # Parse GoPlus response
+                if 'result' in data and token_address in data['result']:
+                    token_data = data['result'][token_address]
+                    return await self._analyze_goplus_data(token_address, token_data)
+                else:
+                    logger.warning(f"⚠️ GoPlus API returned no data for {token_address[:8]}...")
+                    return await self._fallback_security_check(token_address, "no_goplus_data")
+            
+            else:
+                logger.warning(f"⚠️ GoPlus API error {response.status_code} for {token_address[:8]}...")
+                return await self._fallback_security_check(token_address, f"api_error_{response.status_code}")
+        
+        except Exception as e:
+            logger.error(f"❌ GoPlus API call failed for {token_address[:8]}...: {e}")
+            return await self._fallback_security_check(token_address, f"exception_{str(e)[:20]}")
+    
+    async def _analyze_goplus_data(self, token_address: str, goplus_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+        """
+        Analyze GoPlus security data and determine if token is safe
+        
+        Args:
+            token_address: Token address
+            goplus_data: Raw GoPlus API response data
+            
+        Returns:
+            Tuple of (is_safe, security_details)
+        """
+        # Initialize security analysis
+        security_details = {
+            'token_address': token_address,
+            'source': 'goplus_api',
+            'timestamp': int(time.time()),
+            'raw_data': goplus_data
+        }
+        
+        risk_factors = []
+        security_score = 10  # Start with perfect score, deduct for issues
+        
+        # Check honeypot status (CRITICAL)
+        is_honeypot = goplus_data.get('is_honeypot', '0')
+        if is_honeypot == '1':
+            risk_factors.append("HONEYPOT_DETECTED")
+            security_score = 0  # Immediate failure
+            logger.error(f"🚨 HONEYPOT DETECTED: {token_address[:8]}...")
+        
+        # Check if token can be sold (CRITICAL)
+        can_sell_all = goplus_data.get('can_sell_all', '1')
+        if can_sell_all != '1':
+            risk_factors.append("CANNOT_SELL")
+            security_score = 0  # Immediate failure
+            logger.error(f"🚨 CANNOT SELL DETECTED: {token_address[:8]}...")
+        
+        # Check ownership renounced
+        owner_address = goplus_data.get('owner_address', '')
+        if owner_address and owner_address != '0x0000000000000000000000000000000000000000':
+            risk_factors.append("OWNERSHIP_NOT_RENOUNCED")
+            security_score -= 3
+            logger.warning(f"⚠️ Ownership not renounced: {token_address[:8]}...")
+        
+        # Check mint function
+        can_take_back_ownership = goplus_data.get('can_take_back_ownership', '0')
+        if can_take_back_ownership == '1':
+            risk_factors.append("CAN_TAKE_BACK_OWNERSHIP")
+            security_score -= 2
+            logger.warning(f"⚠️ Can take back ownership: {token_address[:8]}...")
+        
+        # Check liquidity
+        liquidity_info = goplus_data.get('lp_total_supply', '0')
+        if not liquidity_info or float(liquidity_info) == 0:
+            risk_factors.append("NO_LIQUIDITY")
+            security_score -= 4
+            logger.error(f"🚨 NO LIQUIDITY: {token_address[:8]}...")
+        
+        # Check holder count
+        holder_count = int(goplus_data.get('holder_count', '0'))
+        if holder_count < self.security_thresholds['min_holder_count']:
+            risk_factors.append(f"LOW_HOLDER_COUNT_{holder_count}")
+            security_score -= 2
+            logger.warning(f"⚠️ Low holder count {holder_count}: {token_address[:8]}...")
+        
+        # Check buy/sell tax
+        buy_tax = float(goplus_data.get('buy_tax', '0'))
+        sell_tax = float(goplus_data.get('sell_tax', '0'))
+        if buy_tax > 0.10 or sell_tax > 0.10:  # >10% tax
+            risk_factors.append(f"HIGH_TAX_BUY_{buy_tax}_SELL_{sell_tax}")
+            security_score -= 1
+            logger.warning(f"⚠️ High tax buy:{buy_tax} sell:{sell_tax}: {token_address[:8]}...")
+        
+        # Determine final safety
+        is_safe = (
+            security_score >= self.security_thresholds['min_security_score'] and
+            len([r for r in risk_factors if r in ['HONEYPOT_DETECTED', 'CANNOT_SELL', 'NO_LIQUIDITY']]) == 0
+        )
+        
+        security_details.update({
+            'is_safe': is_safe,
+            'security_score': security_score,
+            'risk_factors': risk_factors,
+            'holder_count': holder_count,
+            'buy_tax': buy_tax,
+            'sell_tax': sell_tax,
+            'can_sell_all': can_sell_all,
+            'is_honeypot': is_honeypot,
+            'analysis_summary': f"Score: {security_score}/10, Risks: {len(risk_factors)}, Safe: {is_safe}"
+        })
+        
+        # Cache the results
+        self._add_to_cache(token_address, security_details)
+        
+        log_level = logger.info if is_safe else logger.error
+        log_level(f"🔒 Security Analysis: {token_address[:8]} - {security_details['analysis_summary']}")
+        
+        return is_safe, security_details
+    
+    async def _fallback_security_check(self, token_address: str, reason: str) -> Tuple[bool, Dict[str, Any]]:
+        """
+        STRICT FALLBACK: When we can't verify security, we REJECT the token
+        This is the opposite of the broken system that approved everything
+        
+        Args:
+            token_address: Token address
+            reason: Reason for fallback
+            
+        Returns:
+            Tuple of (False, security_details) - Always rejects when unsure
+        """
+        security_details = {
+            'token_address': token_address,
+            'source': 'fallback_security_check',
+            'timestamp': int(time.time()),
+            'is_safe': False,  # ALWAYS REJECT when unsure
+            'security_score': 0,
+            'risk_factors': [f"SECURITY_VERIFICATION_FAILED_{reason}"],
+            'analysis_summary': f"REJECTED: Cannot verify security ({reason})"
+        }
+        
+        logger.error(f"🚨 SECURITY FALLBACK REJECTION: {token_address[:8]} - {reason}")
+        
+        # Cache the rejection
+        self._add_to_cache(token_address, security_details)
+        
+        return False, security_details
+    
+    def verify_signal_confidence(self, bot_confidence: float, token_data: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Verify signal confidence and block 0% confidence signals
+        
+        Args:
+            bot_confidence: Bot confidence percentage (0-100)
+            token_data: Token data dictionary
+            
+        Returns:
+            Tuple of (should_send_signal, reason)
+        """
+        if bot_confidence <= 0:
+            reason = f"BLOCKED: 0% bot confidence (AI analysis failed)"
+            logger.error(f"🚨 CONFIDENCE BLOCK: {token_data.get('name', 'Unknown')[:15]} - {reason}")
+            return False, reason
+        
+        if bot_confidence < 10:
+            reason = f"BLOCKED: {bot_confidence}% confidence too low (minimum 10%)"
+            logger.warning(f"⚠️ LOW CONFIDENCE BLOCK: {token_data.get('name', 'Unknown')[:15]} - {reason}")
+            return False, reason
+        
+        return True, f"Confidence OK: {bot_confidence}%"
+
+
+# Global instance
+security_verifier = SecureTokenVerifier()
+
+async def verify_token_security(token_address: str) -> Tuple[bool, Dict[str, Any]]:
+    """
+    Main function for token security verification
+    
+    Args:
+        token_address: Token address to verify
+        
+    Returns:
+        Tuple of (is_safe, security_details)
+    """
+    return await security_verifier.verify_token_security_goplus(token_address)
+
+def verify_signal_confidence(bot_confidence: float, token_data: Dict[str, Any]) -> Tuple[bool, str]:
+    """
+    Verify signal confidence and block low confidence signals
+    
+    Args:
+        bot_confidence: Bot confidence percentage
+        token_data: Token data dictionary
+        
+    Returns:
+        Tuple of (should_send_signal, reason)
+    """
+    return security_verifier.verify_signal_confidence(bot_confidence, token_data)
+
+async def verify_batch_tokens(token_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Verify security for a batch of tokens
+    
+    Args:
+        token_list: List of token dictionaries
+        
+    Returns:
+        List of tokens with security verification results
+    """
+    verified_tokens = []
+    
+    for token in token_list:
+        token_address = token.get('address') or token.get('mint')
+        if not token_address:
+            logger.warning(f"⚠️ No address found for token: {token.get('name', 'Unknown')}")
+            continue
+        
+        is_safe, security_details = await verify_token_security(token_address)
+        
+        # Add security results to token data
+        token['security_verification'] = security_details
+        token['is_safe'] = is_safe
+        
+        if is_safe:
+            verified_tokens.append(token)
+            logger.info(f"✅ Security PASSED: {token.get('name', 'Unknown')[:20]}")
+        else:
+            logger.error(f"❌ Security FAILED: {token.get('name', 'Unknown')[:20]} - {', '.join(security_details.get('risk_factors', []))}")
+    
+    logger.info(f"🔒 Security Verification Complete: {len(verified_tokens)}/{len(token_list)} tokens passed")
+    return verified_tokens
