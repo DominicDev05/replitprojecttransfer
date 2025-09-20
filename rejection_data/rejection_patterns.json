@@ -181,11 +181,11 @@
   },
   "RATIO_ENFORCEMENT_OTHER": {
     "rejection_pattern": "RATIO_ENFORCEMENT_OTHER",
-    "count": 4,
-    "avg_market_cap": 469499.7251863587,
-    "avg_liquidity": 684773.0499999999,
-    "avg_volume_24h": 26364456.312500004,
+    "count": 5,
+    "avg_market_cap": 476425.6851621245,
+    "avg_liquidity": 676577.3459999999,
+    "avg_volume_24h": 27035888.752000004,
     "first_seen": "2025-09-20T10:13:15.588729",
-    "last_seen": "2025-09-20T11:42:50.303059"
+    "last_seen": "2025-09-20T13:01:11.130527"
   }
 }

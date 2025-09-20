@@ -1,0 +1,370 @@
+[
+  {
+    "symbol": "TSLA",
+    "entry_mc": 390514,
+    "max_roi_pct": 1262.5000000000002,
+    "final_roi_pct": 1262.5000000000002,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "BASE",
+    "entry_mc": 437364,
+    "max_roi_pct": 1065.365181442352,
+    "final_roi_pct": 1065.365181442352,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "ERIC TRUMP",
+    "entry_mc": 186185,
+    "max_roi_pct": 346.6092572658773,
+    "final_roi_pct": 346.6092572658773,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "SOLFOOD",
+    "entry_mc": 175121,
+    "max_roi_pct": 267.14614499424624,
+    "final_roi_pct": 211.2773302646721,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "SKX",
+    "entry_mc": 400216,
+    "max_roi_pct": 260.0400600901352,
+    "final_roi_pct": 260.0400600901352,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "LAMPS",
+    "entry_mc": 189858,
+    "max_roi_pct": 246.97601668404587,
+    "final_roi_pct": 186.28779979144937,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "yska",
+    "entry_mc": 499251,
+    "max_roi_pct": 246.83595324465938,
+    "final_roi_pct": 246.83595324465938,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "Pedos",
+    "entry_mc": 239746,
+    "max_roi_pct": 232.07467119219345,
+    "final_roi_pct": 232.07467119219345,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "RUNNER",
+    "entry_mc": 153137,
+    "max_roi_pct": 196.5322009907997,
+    "final_roi_pct": 100.42462845010616,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "CLIP",
+    "entry_mc": 179899,
+    "max_roi_pct": 141.37731481481484,
+    "final_roi_pct": 86.05324074074075,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "CLIP",
+    "entry_mc": 269980,
+    "max_roi_pct": 140.6395975565936,
+    "final_roi_pct": 96.87387711103128,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "FUTURE",
+    "entry_mc": 123282,
+    "max_roi_pct": 133.33333333333331,
+    "final_roi_pct": 93.62859362859359,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "BUY",
+    "entry_mc": 98379,
+    "max_roi_pct": 131.2024194389404,
+    "final_roi_pct": 87.61080404630306,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "ROBERTOA",
+    "entry_mc": 165452,
+    "max_roi_pct": 127.22891566265062,
+    "final_roi_pct": 78.73493975903617,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "grandma",
+    "entry_mc": 460027,
+    "max_roi_pct": 114.07831060272767,
+    "final_roi_pct": 114.07831060272767,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "memehq",
+    "entry_mc": 129026,
+    "max_roi_pct": 107.44763382467029,
+    "final_roi_pct": 63.5376260667184,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "Moon",
+    "entry_mc": 470780,
+    "max_roi_pct": 92.6750910259156,
+    "final_roi_pct": 59.15613621760547,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "LIVE",
+    "entry_mc": 254793,
+    "max_roi_pct": 82.25419664268586,
+    "final_roi_pct": 45.24380495603517,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "GIVE",
+    "entry_mc": 433439,
+    "max_roi_pct": 78.52892168531302,
+    "final_roi_pct": 40.514163294453695,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "QR",
+    "entry_mc": 133590,
+    "max_roi_pct": 76.98056801195816,
+    "final_roi_pct": 34.977578475336315,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "TECHLEAD",
+    "entry_mc": 490322,
+    "max_roi_pct": 74.12173202614379,
+    "final_roi_pct": -4.3300653594771195,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "walkusa",
+    "entry_mc": 314796,
+    "max_roi_pct": 71.9298245614035,
+    "final_roi_pct": 30.043859649122815,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "blowlander",
+    "entry_mc": 128710,
+    "max_roi_pct": 70.16574585635362,
+    "final_roi_pct": 25.414364640884003,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "MOM",
+    "entry_mc": 150018,
+    "max_roi_pct": 61.31386861313868,
+    "final_roi_pct": -14.001327140013265,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "CLIPIT",
+    "entry_mc": 414799,
+    "max_roi_pct": 60.019598236158764,
+    "final_roi_pct": 27.95198432141106,
+    "conviction_score": 8,
+    "source": "recent_7days"
+  },
+  {
+    "symbol": "CLIP",
+    "entry_mc": 269980,
+    "max_roi_pct": 140.6395975565936,
+    "final_roi_pct": 96.87387711103128,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "CLIP",
+    "entry_mc": 179899,
+    "max_roi_pct": 141.37731481481484,
+    "final_roi_pct": 86.05324074074075,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "LIVE",
+    "entry_mc": 254793,
+    "max_roi_pct": 82.25419664268586,
+    "final_roi_pct": 45.24380495603516,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "RUNNER",
+    "entry_mc": 153137,
+    "max_roi_pct": 196.5322009907997,
+    "final_roi_pct": 100.42462845010616,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "SOLFOOD",
+    "entry_mc": 175121,
+    "max_roi_pct": 267.14614499424624,
+    "final_roi_pct": 211.2773302646721,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "BUY",
+    "entry_mc": 98379,
+    "max_roi_pct": 131.20241943894044,
+    "final_roi_pct": 87.61080404630306,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "SKX",
+    "entry_mc": 400216,
+    "max_roi_pct": 260.04006009013517,
+    "final_roi_pct": 260.04006009013517,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "SKX",
+    "entry_mc": 400216,
+    "max_roi_pct": 260.04006009013517,
+    "final_roi_pct": 260.04006009013517,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "BASE",
+    "entry_mc": 437364,
+    "max_roi_pct": 1065.365181442352,
+    "final_roi_pct": 1065.365181442352,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "grandma",
+    "entry_mc": 460027,
+    "max_roi_pct": 114.07831060272768,
+    "final_roi_pct": 114.07831060272768,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 50,
+    "security_score": 0,
+    "conviction_score": 8,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "PUMP",
+    "entry_mc": 200000,
+    "max_roi_pct": 300.0,
+    "final_roi_pct": 80.0,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 85,
+    "security_score": 0,
+    "conviction_score": 10,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  },
+  {
+    "symbol": "PUMP",
+    "entry_mc": 200000,
+    "max_roi_pct": 300.0,
+    "final_roi_pct": 80.0,
+    "volume_24h": 0,
+    "liquidity": 0,
+    "age_hours": 0,
+    "social_score": 85,
+    "security_score": 0,
+    "conviction_score": 11,
+    "chart_score": 0,
+    "source": "user_manual_sept9"
+  }
+]

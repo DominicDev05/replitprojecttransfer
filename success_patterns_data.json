@@ -1,0 +1,13 @@
+{
+  "market_cap_optimal": {
+    "min": 165452.0,
+    "max": 400216.0,
+    "median": 239746
+  },
+  "roi_targets": {
+    "median": 140.6395975565936,
+    "mean": 241.78519039082545,
+    "max": 1262.5000000000002
+  },
+  "total_successful_signals": 37
+}
