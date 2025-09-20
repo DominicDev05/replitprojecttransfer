@@ -138,18 +138,18 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
             
-            # USER-SPECIFIED DISCOVERY FILTERS: Precise targeting for optimal tokens
-            # Market Cap: $100K-$500K, Liquidity: $45K+, Volume: $1M+, Age: 1-20 hours
+            # FUNNEL APPROACH: WIDER DISCOVERY → STRICT AI FILTERING
+            # Expand parameters to get 10-20 tokens reaching AI daily instead of 0
             params = {
-                # TIME BOUNDS: 1-20 hours old as specified
-                "minCreatedAt": int((time.time() - 20 * 60 * 60) * 1000),  # 20 hours ago
-                "maxCreatedAt": int((time.time() - 1 * 60 * 60) * 1000),   # 1 hour ago
+                # EXPANDED TIME BOUNDS: 30min-48h for broader opportunity window
+                "minCreatedAt": int((time.time() - 48 * 60 * 60) * 1000),  # 48 hours ago
+                "maxCreatedAt": int((time.time() - 30 * 60) * 1000),       # 30 minutes ago
                 
-                # USER-SPECIFIED FILTERS: Exact requirements
-                "minMarketCap": 100000,     # $100K minimum
-                "maxMarketCap": 500000,     # $500K maximum  
-                "minLiquidity": 45000,      # $45K minimum
-                "minVolume_24h": 1000000,   # $1M+ daily volume
+                # EXPANDED DISCOVERY FILTERS: Cast wider net for AI analysis
+                "minMarketCap": 50000,      # $50K minimum (was $100K)
+                "maxMarketCap": 800000,     # $800K maximum (was $500K)  
+                "minLiquidity": 20000,      # $20K minimum (was $45K)
+                "minVolume_24h": 500000,    # $500K daily volume (was $1M+)
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
