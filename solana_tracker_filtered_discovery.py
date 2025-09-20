@@ -165,8 +165,8 @@ class SolanaTrackerFilteredDiscovery:
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
-                # REASONABLE LIMIT: Get quality tokens for pipeline processing
-                "limit": 100  # Quality over quantity
+                # INCREASED LIMIT: Get more tokens to find diverse candidates
+                "limit": 150  # Increased from 100 to get more diversity
             }
             
             # Add offset parameter only for deep search strategy (if API supports it)

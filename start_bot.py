@@ -129,6 +129,12 @@ async def main():
                         
                         logger.info(f"🎯 Processing token: {token_name}")
                         
+                        # MEMORY FIX: Save token to memory immediately when processing starts
+                        # This prevents infinite reprocessing of rejected tokens
+                        discovered_token_memory[token_name] = current_time
+                        save_discovered_token_memory(discovered_token_memory)
+                        logger.info(f"💾 Saved {token_name} to memory to prevent reprocessing")
+                        
                         # NEW: DexScreener data verification and correction
                         logger.info(f"🔍 Verifying data with DexScreener for {token_name}")
                         verified_data, was_corrected = await verify_token_data(token_data)
