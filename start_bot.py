@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # Import the discovery modules directly
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from simple_market_validator import validate_token_market_cap
-from alpha_security_integration import AlphaSecurityIntegration
+from fixed_security_verification import SecureTokenVerifier
 from social_verification import SocialVerifier
 from V2_conviction_scoring_complete import make_dual_mode_decision
 from dexscreener_data_verifier import verify_token_data
@@ -48,7 +48,7 @@ async def main():
     
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
-    security_verifier = AlphaSecurityIntegration()
+    security_verifier = SecureTokenVerifier()
     social_verifier = SocialVerifier()
     
     # Initialize token monitoring system for take-profit and sell signals
@@ -278,7 +278,7 @@ async def main():
                         from fixed_security_verification import verify_token_security, verify_signal_confidence
                         
                         try:
-                            is_safe, security_details = await verify_token_security(token_address)
+                            is_safe, security_details = await security_verifier.verify_token_security_goplus(token_address)
                             
                             if not is_safe:
                                 risk_score = security_details.get("risk_score", 10)

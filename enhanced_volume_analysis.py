@@ -51,8 +51,8 @@ class EnhancedVolumeAnalyzer:
             organic_signals = []
             manipulation_signals = []
             
-            # Healthy volume patterns (MEMECOIN-OPTIMIZED)
-            if 0.5 <= vol_mc_ratio <= 80.0:  # More lenient range for memecoins
+            # Healthy volume patterns (STRICT ANTI-RUG)
+            if 0.1 <= vol_mc_ratio <= 3.0:  # STRICT: Max 3x volume/MC ratio
                 organic_signals.append("healthy_volume_ratio")
             
             # More lenient liquidity ratio for memecoins  
@@ -73,11 +73,11 @@ class EnhancedVolumeAnalyzer:
             
             # 2. MANIPULATION DETECTION (Red flags)
             
-            # Extreme volume spikes (RELAXED FOR MEMECOINS)  
-            if vol_mc_ratio > 100.0:  # Increased from 25.0 to 100.0
+            # Extreme volume spikes (STRICT ANTI-RUG)  
+            if vol_mc_ratio > 5.0:  # STRICT: Flag anything above 5x as manipulation
                 manipulation_signals.append(f"extreme_volume_spike_{vol_mc_ratio:.1f}x")
                 
-            if vol_5m_mc_ratio > 200.0:  # Increased from 40.0 to 200.0
+            if vol_5m_mc_ratio > 10.0:  # STRICT: Flag 5min volume spikes above 10x
                 manipulation_signals.append(f"suspicious_5m_volume_{vol_5m_mc_ratio:.1f}x")
             
             # Low liquidity with high volume (pump and dump)
