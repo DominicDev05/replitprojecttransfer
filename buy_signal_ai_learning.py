@@ -113,9 +113,6 @@ class BuySignalAILearning:
         except Exception as e:
             logger.error(f"Error loading user criteria: {e}")
             logger.warning("⚠️  Using fallback criteria")
-                
-        except Exception as e:
-            logger.error(f"Error loading sustainable ROI education: {e}")
     
     def _evaluate_sustainable_roi(self, token_data: Dict[str, Any], roi_data: Dict[str, Any]) -> Dict[str, Any]:
         """Evaluate if an outcome represents sustainable ROI or pump-and-dump pattern"""
