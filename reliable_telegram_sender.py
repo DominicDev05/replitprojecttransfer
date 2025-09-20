@@ -67,11 +67,27 @@ def _get_message_hash(message: str) -> str:
     return hashlib.md5(cleaned.encode()).hexdigest()[:12]
 
 def format_market_cap(market_cap: float) -> str:
-    """Format market cap for better readability"""
-    if market_cap >= 1_000_000:
-        return f"{market_cap / 1_000_000:.1f}M"
+    """Format market cap with K/M/B notation"""
+    if market_cap >= 1_000_000_000:
+        return f"${market_cap / 1_000_000_000:.1f}B"
+    elif market_cap >= 1_000_000:
+        return f"${market_cap / 1_000_000:.1f}M"
+    elif market_cap >= 1_000:
+        return f"${market_cap / 1_000:.0f}K"
     else:
-        return f"{int(market_cap // 1000)}K"
+        return f"${market_cap:.0f}"
+
+def format_hours_ago(hours: float) -> str:
+    """Format hours ago with proper rounding"""
+    if hours < 1.0:
+        minutes = int(hours * 60)
+        return f"{minutes} minutes ago"
+    else:
+        rounded_hours = round(hours, 1)
+        if rounded_hours == int(rounded_hours):
+            return f"{int(rounded_hours)} hours ago"
+        else:
+            return f"{rounded_hours} hours ago"
 
 def _should_block_duplicate(token_address: str, message_type: str, message: str) -> bool:
     """Check if message should be blocked as duplicate"""
@@ -332,14 +348,8 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         social_score = float(token_data.get('social_score', 0))
         risk_level = int(float(token_data.get('risk_level', 3)))
         
-        # Format created time (rounded, no decimals)
-        if created_hours_ago <= 1:
-            created_time = "just now"
-        elif created_hours_ago < 24:
-            created_time = f"{int(round(created_hours_ago))} hours ago"
-        else:
-            days = int(created_hours_ago // 24)
-            created_time = f"{days} day{'s' if days > 1 else ''} ago"
+        # Format created time using proper formatting function
+        created_time = format_hours_ago(created_hours_ago)
         
         # Format risk level display with safe type conversion
         risk_display = "🔴" * int(min(risk_level, 5)) + "⚪" * int(5 - min(risk_level, 5))

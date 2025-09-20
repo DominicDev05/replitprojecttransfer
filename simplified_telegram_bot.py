@@ -69,11 +69,13 @@ class SimpleSignalBot:
     
     async def format_and_send_signal(self, signal_data):
         """
-        Format a signal and send it to the Telegram channel
-        
-        Args:
-            signal_data: Signal data from the JSON file
+        🚫 SECURITY DISABLED: This old signal sender bypassed volume manipulation checks
+        All signals must now go through the bulletproof volume guard system.
         """
+        logger.error("🚫 OLD SIGNAL SENDER DISABLED: Use unified_sender.py with bulletproof volume guard")
+        return False
+        
+        # OLD CODE DISABLED FOR SECURITY:
         try:
             # Extract token info
             token = signal_data.get("token", {})
