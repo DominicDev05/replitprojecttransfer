@@ -227,6 +227,16 @@ class TelegramSignalService:
             confidence_analyzer_score = token_data.get('ai_confidence_percentage', ai_confidence)
             learning_ai_score = token_data.get('learning_ai_confidence', ai_confidence)
             
+            # 🚨 CRITICAL CONFIDENCE BYPASS PROTECTION 🚨
+            # Validate confidence even in unified sender to prevent bypasses
+            from fixed_security_verification import verify_signal_confidence
+            should_send, confidence_reason = verify_signal_confidence(ai_confidence, token_data)
+            
+            if not should_send:
+                logger.error(f"🚨 [UnifiedSender] CONFIDENCE BYPASS BLOCKED: {token_name} - {confidence_reason}")
+                await self._mark_duplicate(token_address, "buy")  # Mark as processed to prevent retries
+                return False
+            
             # Enhanced signal data with AI confidence
             enhanced_data = {
                 **token_data,
