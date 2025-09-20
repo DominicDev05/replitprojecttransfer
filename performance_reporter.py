@@ -220,6 +220,11 @@ The bot is actively discovering new opportunities.
         return message
     
     def send_telegram_message(self, message: str) -> bool:
+        """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+        logger.error("🚫 SECURITY BREACH BLOCKED: performance_reporter bypassed volume guard - use unified_sender.py")
+        return False
+        
+        # OLD BYPASS CODE DISABLED:
         """Send performance report to Telegram channel"""
         if not self.bot_token:
             logger.error("TELEGRAM_BOT_TOKEN not found")

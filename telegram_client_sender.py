@@ -80,6 +80,11 @@ class TelegramClientSender:
             logger.error(f"Error disconnecting from Telegram: {e}")
     
     async def send_message(self, target, message, parse_mode='markdown'):
+        """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+        logger.error("🚫 SECURITY BREACH BLOCKED: telegram_client_sender bypassed volume guard - use unified_sender.py")
+        return False
+        
+        # OLD BYPASS CODE DISABLED:
         """
         Send a message to a Telegram user or channel
         
@@ -112,6 +117,11 @@ class TelegramClientSender:
             return False
     
     async def send_buy_signal(self, target, token_data):
+        """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+        logger.error("🚫 SECURITY BREACH BLOCKED: telegram_client_sender buy signal bypassed volume guard - use unified_sender.py")
+        return False
+        
+        # OLD BYPASS CODE DISABLED:
         """
         Send a buy signal for a token
         
@@ -205,6 +215,11 @@ class TelegramClientSender:
 telegram_sender = TelegramClientSender()
 
 async def send_notification(target, message, parse_mode='markdown'):
+    """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+    logger.error("🚫 SECURITY BREACH BLOCKED: telegram_client_sender notification bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
     """
     Send a notification via the Telegram client
     
@@ -219,6 +234,11 @@ async def send_notification(target, message, parse_mode='markdown'):
     return await telegram_sender.send_message(target, message, parse_mode)
 
 async def send_buy_notification(target, token_data):
+    """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+    logger.error("🚫 SECURITY BREACH BLOCKED: telegram_client_sender buy notification bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
     """
     Send a buy notification via the Telegram client
     

@@ -26,6 +26,11 @@ class TelegramBotCommandHandler:
         logger.info("Telegram bot command handler initialized")
     
     def send_message(self, text: str, chat_id: str = None) -> bool:
+        """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+        logger.error("🚫 SECURITY BREACH BLOCKED: telegram_bot_commands bypassed volume guard - use unified_sender.py")
+        return False
+        
+        # OLD BYPASS CODE DISABLED:
         """Send a message to Telegram"""
         if not self.bot_token:
             logger.error("TELEGRAM_BOT_TOKEN not found")
