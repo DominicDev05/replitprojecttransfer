@@ -294,6 +294,13 @@ class TelegramSignalService:
         if self._is_duplicate(token_data, "take_profit", level):
             return True  # Already handled
         
+        # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
+        safety_check = await self._emergency_safety_verification(token_data)
+        if not safety_check['safe']:
+            logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} take-profit: {safety_check['reason']}")
+            logger.error(f"🚫 CRITICAL: Blocking potentially dangerous take-profit signal to protect users")
+            return False  # Block signal completely
+        
         try:
             # Import formatting functions
             from reliable_telegram_sender import _format_multiplier, format_market_cap
@@ -352,6 +359,17 @@ class TelegramSignalService:
         if self._is_duplicate(token_data, "sell"):
             return True  # Already handled
         
+        # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
+        # SPECIAL CASE: Allow emergency rug exit signals through
+        if reason and "RUG PULL" in reason.upper():
+            logger.warning(f"⚠️ [SAFETY_GATE] Allowing emergency rug exit for {token_name}")
+        else:
+            safety_check = await self._emergency_safety_verification(token_data)
+            if not safety_check['safe']:
+                logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} exit: {safety_check['reason']}")
+                logger.error(f"🚫 CRITICAL: Blocking potentially dangerous exit signal to protect users")
+                return False  # Block signal completely
+        
         try:
             # Import formatting functions
             from reliable_telegram_sender import _format_multiplier, format_market_cap
@@ -404,6 +422,15 @@ class TelegramSignalService:
     
     async def send_status(self, token_data: Dict, message: str) -> bool:
         """Status updates disabled per user request - only buy/take-profit/sell signals"""
+        token_name = token_data.get('name', 'Unknown')
+        
+        # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
+        # Even though status is disabled, check safety in case this is enabled later
+        safety_check = await self._emergency_safety_verification(token_data)
+        if not safety_check['safe']:
+            logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} status: {safety_check['reason']}")
+            logger.error(f"🚫 CRITICAL: Would block potentially dangerous status signal if enabled")
+        
         logger.info("📛 [UnifiedSender] Status updates disabled - only sending buy/take-profit/sell signals")
         return True  # Return success to avoid breaking calling code
     
