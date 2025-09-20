@@ -60,7 +60,7 @@ class SolanaTrackerFilteredDiscovery:
             "min_market_cap": 150000,   # AI SWEET SPOT: Expanded to $150K-$300K based on profitable patterns
             "max_market_cap": 300000,   # AI OPTIMIZED: Allow proven profitable range, winners averaged $235K-$280K
             "min_liquidity": 45000,     # BALANCED RANGE: $45K-$90K for viable tokens while avoiding rugs
-            "max_liquidity": 90000,     # EXPANDED: Less restrictive while still targeting explosive growth potential
+            "max_liquidity": 120000,    # INCREASED: Allow HOOD-level liquidity (95K) for profitable tokens
             "min_volume_5m": 5000,      # HIGHER: Quality signal detection, winners had strong volume
             "min_volume_24h": 1000000,  # WINNER THRESHOLD: $1M-$2M volume range produced mega-gains  
             "max_volume_24h": 2000000,  # CAP: Avoid overhyped tokens, winners clustered in this range
