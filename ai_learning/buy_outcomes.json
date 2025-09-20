@@ -14,7 +14,15 @@
     "hours_held": 0.9971646140019099,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543855",
+    "learning_roi": -71.072618254497
   },
   {
     "timestamp": 1757862214.4788733,
@@ -31,7 +39,15 @@
     "hours_held": 1.1188578783141243,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543873",
+    "learning_roi": -93.77514792899409
   },
   {
     "timestamp": 1757862347.8902657,
@@ -48,7 +64,15 @@
     "hours_held": 0.009242808487680223,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543879",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757862636.3195758,
@@ -64,8 +88,16 @@
     "max_roi": 43.52126607319485,
     "hours_held": 1.0623279323842791,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.4x profits, 1.1h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543889",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757865865.359968,
@@ -82,7 +114,15 @@
     "hours_held": 0.9127366242806116,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543894",
+    "learning_roi": -50.8939292861908
   },
   {
     "timestamp": 1757866062.793232,
@@ -99,7 +139,15 @@
     "hours_held": 1.0623275473382738,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 2.4x profits, 1.1h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543904",
+    "learning_roi": 96.87387711103128
   },
   {
     "timestamp": 1757866839.049095,
@@ -116,7 +164,15 @@
     "hours_held": 1.3757478831211727,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543907",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757867056.3089592,
@@ -132,8 +188,16 @@
     "max_roi": 141.37731481481484,
     "hours_held": 0.22269720594088235,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 2.4x profits, 0.2h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543919",
+    "learning_roi": -86.05324074074075
   },
   {
     "timestamp": 1757867625.771478,
@@ -150,7 +214,15 @@
     "hours_held": 0.3242137814892663,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543925",
+    "learning_roi": -30.548672566371675
   },
   {
     "timestamp": 1757867625.800989,
@@ -167,7 +239,15 @@
     "hours_held": 0.14884644362661573,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543930",
+    "learning_roi": -33.44594594594595
   },
   {
     "timestamp": 1757867849.3072023,
@@ -184,7 +264,15 @@
     "hours_held": 1.65183234333992,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543935",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757867997.1103256,
@@ -201,7 +289,15 @@
     "hours_held": 1.426469069454405,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543942",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757868074.7133431,
@@ -217,8 +313,16 @@
     "max_roi": 53.61290322580644,
     "hours_held": 1.4881952856646643,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 1.5x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543951",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757872285.5874488,
@@ -235,7 +339,15 @@
     "hours_held": 1.4788424723678164,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543955",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757876166.7678428,
@@ -251,8 +363,16 @@
     "max_roi": 47.88626448021663,
     "hours_held": 3.9388739388518865,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.5x profits, 3.9h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543959",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757878199.5674858,
@@ -268,8 +388,16 @@
     "max_roi": 51.337507114399564,
     "hours_held": 0.06813250482082367,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.5x profits, 0.1h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543963",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757888920.738692,
@@ -286,7 +414,15 @@
     "hours_held": 2.6460990950134065,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543967",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757888920.775362,
@@ -303,7 +439,15 @@
     "hours_held": 2.7119178032212785,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "major_loss",
+    "reason": "Major loss - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543970",
+    "learning_roi": -60.32163742690059
   },
   {
     "timestamp": 1757888920.7835863,
@@ -320,7 +464,15 @@
     "hours_held": 7.503857946395874,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.3x profits, 7.5h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543974",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757889225.9894757,
@@ -336,8 +488,16 @@
     "max_roi": 60.01959823615876,
     "hours_held": 0.08036017941104041,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.6x profits, 0.1h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543978",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757933307.3211913,
@@ -354,7 +514,15 @@
     "hours_held": 12.31836597343286,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543982",
+    "learning_roi": -61.05576208178438
   },
   {
     "timestamp": 1757933307.3328843,
@@ -371,7 +539,15 @@
     "hours_held": 12.311210249198808,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543985",
+    "learning_roi": -35.85770750988143
   },
   {
     "timestamp": 1757938536.8273585,
@@ -388,7 +564,15 @@
     "hours_held": 1.4489711669418548,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543988",
+    "learning_roi": -60.41846419327007
   },
   {
     "timestamp": 1757938536.9928212,
@@ -405,7 +589,15 @@
     "hours_held": 13.660210291544596,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543991",
+    "learning_roi": -30.578976953344572
   },
   {
     "timestamp": 1757938537.0020306,
@@ -422,7 +614,15 @@
     "hours_held": 1.4465436389711168,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543994",
+    "learning_roi": -37.70421324161651
   },
   {
     "timestamp": 1757939297.5861638,
@@ -439,7 +639,15 @@
     "hours_held": 0.19739594452910952,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.543997",
+    "learning_roi": -35.59644670050762
   },
   {
     "timestamp": 1757939314.9097848,
@@ -455,8 +663,16 @@
     "max_roi": 82.25419664268586,
     "hours_held": 1.6231918821732203,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 1.8x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544000",
+    "learning_roi": -45.24380495603516
   },
   {
     "timestamp": 1757939314.9378302,
@@ -473,7 +689,15 @@
     "hours_held": 1.6217391593588724,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 3.0x profits, 1.6h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544005",
+    "learning_roi": 100.42462845010616
   },
   {
     "timestamp": 1757939716.9357977,
@@ -490,7 +714,15 @@
     "hours_held": 20.370917299720976,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "excellent",
+    "reason": "Excellent: 3.7x profits, 20.4h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544009",
+    "learning_roi": 211.2773302646721
   },
   {
     "timestamp": 1757940214.516731,
@@ -507,7 +739,15 @@
     "hours_held": 21.49116007241938,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 2.3x profits, 21.5h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544012",
+    "learning_roi": 87.61080404630306
   },
   {
     "timestamp": 1757941143.9980628,
@@ -524,7 +764,15 @@
     "hours_held": 0.42061276766988964,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.2x profits, 0.4h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544016",
+    "learning_roi": -35.16685845799769
   },
   {
     "timestamp": 1757942200.033481,
@@ -541,7 +789,15 @@
     "hours_held": 2.4601012519333096,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544022",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757943292.749348,
@@ -558,7 +814,15 @@
     "hours_held": 1.3143782299757003,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.4x profits, 1.3h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544030",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757946325.4331956,
@@ -575,7 +839,15 @@
     "hours_held": 3.596076399286588,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.4x profits, 3.6h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544034",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757947458.1210794,
@@ -592,7 +864,15 @@
     "hours_held": 3.9172817303737006,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.3x profits, 3.9h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544038",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757964640.1080468,
@@ -609,7 +889,15 @@
     "hours_held": 8.682316466636127,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.2x profits, 8.7h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544042",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757967202.9195929,
@@ -625,8 +913,16 @@
     "max_roi": 47.050938337801604,
     "hours_held": 0.9529001335302989,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.5x profits, 1.0h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544046",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757967744.419392,
@@ -643,7 +939,15 @@
     "hours_held": 0.24322299261887867,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544049",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757970840.1740944,
@@ -660,7 +964,15 @@
     "hours_held": 0.6963912781741884,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544052",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757972339.613982,
@@ -677,7 +989,15 @@
     "hours_held": 0.33814861741330887,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544055",
+    "learning_roi": -30
   },
   {
     "timestamp": 1757977682.9351928,
@@ -694,7 +1014,15 @@
     "hours_held": 0.25244235614935556,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.2x profits, 0.3h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544059",
+    "learning_roi": -42.6704014939309
   },
   {
     "timestamp": 1757984378.0510883,
@@ -711,7 +1039,15 @@
     "hours_held": 3.7724481877353457,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544062",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758020349.7757602,
@@ -728,7 +1064,15 @@
     "hours_held": 0.18345985929171243,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544065",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758021326.3503232,
@@ -745,7 +1089,15 @@
     "hours_held": 0.4410912419690026,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.6x profits, 0.4h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544072",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758022794.1162226,
@@ -762,7 +1114,15 @@
     "hours_held": 0.8551832450098461,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544077",
+    "learning_roi": -36.6235167206041
   },
   {
     "timestamp": 1758022794.1357381,
@@ -779,7 +1139,15 @@
     "hours_held": 0.8421861104170482,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544080",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758022801.2728298,
@@ -796,7 +1164,15 @@
     "hours_held": 0.8426775644222896,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544082",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758024557.645274,
@@ -813,7 +1189,15 @@
     "hours_held": 1.3574919810560016,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 1.5x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544086",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758024558.176226,
@@ -830,7 +1214,15 @@
     "hours_held": 1.3376643290784624,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544089",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758025161.8487985,
@@ -847,7 +1239,15 @@
     "hours_held": 1.5211933314137989,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544092",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758025161.8606305,
@@ -864,7 +1264,15 @@
     "hours_held": 1.5107478191455206,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544095",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758025162.206935,
@@ -881,7 +1289,15 @@
     "hours_held": 1.5265179913573794,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544099",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758027556.8194354,
@@ -898,7 +1314,15 @@
     "hours_held": 2.1665951044691933,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544105",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758028921.253712,
@@ -915,7 +1339,15 @@
     "hours_held": 2.5539555790026984,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544111",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758033226.3815625,
@@ -932,7 +1364,15 @@
     "hours_held": 3.7602705511781904,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.3x profits, 3.8h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544118",
+    "learning_roi": -38.774002954209756
   },
   {
     "timestamp": 1758033232.6157916,
@@ -949,7 +1389,15 @@
     "hours_held": 3.7631370539135403,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "major_loss",
+    "reason": "Major loss - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544121",
+    "learning_roi": -74.69456469456469
   },
   {
     "timestamp": 1758033238.2571185,
@@ -966,7 +1414,15 @@
     "hours_held": 1.987903331650628,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544124",
+    "learning_roi": -31.3235294117647
   },
   {
     "timestamp": 1758033238.8320944,
@@ -983,7 +1439,15 @@
     "hours_held": 3.578965108394623,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544128",
+    "learning_roi": -47.50650477016479
   },
   {
     "timestamp": 1758033245.5133393,
@@ -1000,7 +1464,15 @@
     "hours_held": 1.683125581079059,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544131",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758033246.0152006,
@@ -1017,7 +1489,15 @@
     "hours_held": 1.114399182067977,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544134",
+    "learning_roi": -65.18112889637743
   },
   {
     "timestamp": 1758033246.504839,
@@ -1034,7 +1514,15 @@
     "hours_held": 1.1117879116535188,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544137",
+    "learning_roi": -82.8048780487805
   },
   {
     "timestamp": 1758033246.5115323,
@@ -1051,7 +1539,15 @@
     "hours_held": 3.2252096740404763,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.4x profits, 3.2h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544141",
+    "learning_roi": -34.60982658959537
   },
   {
     "timestamp": 1758033248.4399757,
@@ -1068,7 +1564,15 @@
     "hours_held": 3.7486864690648183,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.3x profits, 3.7h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544146",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758033638.580562,
@@ -1085,7 +1589,15 @@
     "hours_held": 3.520647130476104,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.5x profits, 3.5h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544150",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758040954.0292199,
@@ -1102,7 +1614,15 @@
     "hours_held": 1.855398050347964,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544153",
+    "learning_roi": -36.86796315250767
   },
   {
     "timestamp": 1758040959.9588208,
@@ -1119,7 +1639,15 @@
     "hours_held": 2.1386719373199674,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "major_loss",
+    "reason": "Major loss - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544157",
+    "learning_roi": -98.74012921751614
   },
   {
     "timestamp": 1758040959.968422,
@@ -1136,7 +1664,15 @@
     "hours_held": 11.656675434112548,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "major_loss",
+    "reason": "Major loss - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544160",
+    "learning_roi": -95.74426934097421
   },
   {
     "timestamp": 1758041568.8103745,
@@ -1153,7 +1689,15 @@
     "hours_held": 5.722268722587161,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.3x profits, 5.7h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544164",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758041912.555701,
@@ -1170,7 +1714,15 @@
     "hours_held": 6.1605530482530595,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544167",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758042289.7135499,
@@ -1187,7 +1739,15 @@
     "hours_held": 6.092003001504474,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.2x profits, 6.1h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544171",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758046507.860622,
@@ -1204,7 +1764,15 @@
     "hours_held": 0.3455328328741921,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544174",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758046508.1343184,
@@ -1221,7 +1789,15 @@
     "hours_held": 6.093897243804402,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544177",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758047824.869171,
@@ -1238,7 +1814,15 @@
     "hours_held": 0.7092139629522959,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544183",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758052216.6289134,
@@ -1254,8 +1838,16 @@
     "max_roi": 70.16574585635361,
     "hours_held": 1.9279098153114318,
     "was_10x_plus": false,
-    "was_profitable": true,
-    "was_major_loss": false
+    "was_profitable": false,
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 1.7x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544190",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758056267.5047421,
@@ -1272,7 +1864,15 @@
     "hours_held": 3.0564538458983104,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 3.6x profits, 3.1h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544198",
+    "learning_roi": 260.04006009013517
   },
   {
     "timestamp": 1758056454.6447885,
@@ -1289,7 +1889,15 @@
     "hours_held": 3.108437868422932,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 3.6x profits, 3.1h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544202",
+    "learning_roi": 260.04006009013517
   },
   {
     "timestamp": 1758058730.7060149,
@@ -1306,7 +1914,15 @@
     "hours_held": 0.4700581481721666,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "major_loss",
+    "reason": "Major loss - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544205",
+    "learning_roi": -58.1805838424983
   },
   {
     "timestamp": 1758060488.090001,
@@ -1323,7 +1939,15 @@
     "hours_held": 1.8909330640236537,
     "was_10x_plus": true,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 11.7x profits, 1.9h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544209",
+    "learning_roi": 1065.365181442352
   },
   {
     "timestamp": 1758094150.7213068,
@@ -1340,7 +1964,15 @@
     "hours_held": 9.83764339003298,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544212",
+    "learning_roi": -79.92811501597444
   },
   {
     "timestamp": 1758094153.1063054,
@@ -1357,7 +1989,15 @@
     "hours_held": 8.146911556522051,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544215",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758094153.11723,
@@ -1374,7 +2014,15 @@
     "hours_held": 8.571554832193586,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "major_loss",
+    "reason": "Major loss - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544218",
+    "learning_roi": -89.49370409233998
   },
   {
     "timestamp": 1758094153.1737862,
@@ -1391,7 +2039,15 @@
     "hours_held": 8.23164415187306,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true
+    "was_major_loss": true,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544222",
+    "learning_roi": -65.5098389982111
   },
   {
     "timestamp": 1758094156.9506204,
@@ -1408,7 +2064,15 @@
     "hours_held": 20.58181091964245,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.3x profits, 20.6h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544227",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758098393.3766508,
@@ -1425,7 +2089,15 @@
     "hours_held": 1.1738277927372192,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544234",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758100374.892922,
@@ -1442,7 +2114,15 @@
     "hours_held": 0.3428809220923318,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "unclear",
+    "reason": "Unclear pattern: 1.4x profits, 0.3h",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544238",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758101640.671701,
@@ -1459,7 +2139,15 @@
     "hours_held": 2.0779751953151493,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "no_pump",
+    "reason": "No pump/profit opportunity - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544241",
+    "learning_roi": -30.42218543046358
   },
   {
     "timestamp": 1758105866.6793654,
@@ -1476,7 +2164,15 @@
     "hours_held": 3.250768953363101,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "success",
+    "subcategory": "good",
+    "reason": "Good: 2.1x profits, 3.3h window",
+    "is_user_success": true,
+    "is_user_mixed": false,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544245",
+    "learning_roi": 114.07831060272768
   },
   {
     "timestamp": 1758111503.307212,
@@ -1493,7 +2189,15 @@
     "hours_held": 3.9075653237104415,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 1.7x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544248",
+    "learning_roi": -30
   },
   {
     "timestamp": 1758190171.8522027,
@@ -1510,7 +2214,15 @@
     "hours_held": 26.66673308187061,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": false
+    "was_major_loss": false,
+    "user_success_category": "failure",
+    "subcategory": "insufficient_profit",
+    "reason": "Insufficient profit opportunity",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544252",
+    "learning_roi": -36.29782833505688
   },
   {
     "timestamp": 1758368689.6536477,
@@ -1526,7 +2238,7 @@
     "max_roi": 300.0,
     "hours_held": 0.5,
     "was_10x_plus": false,
-    "was_profitable": true,
+    "was_profitable": false,
     "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
@@ -1534,7 +2246,15 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 45,
-    "exit_reason": "manual_exit"
+    "exit_reason": "manual_exit",
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 4.0x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544272",
+    "learning_roi": -80.0
   },
   {
     "timestamp": 1758368689.6602588,
@@ -1550,7 +2270,7 @@
     "max_roi": 50.0,
     "hours_held": 3.5,
     "was_10x_plus": false,
-    "was_profitable": true,
+    "was_profitable": false,
     "was_major_loss": false,
     "is_sustainable": true,
     "sustainable_reason": "Sustainable 45.0% gains held 210min",
@@ -1558,7 +2278,15 @@
     "has_liquidity_lock": true,
     "is_mintable": false,
     "top_holder_percentage": 25,
-    "exit_reason": "profit_target"
+    "exit_reason": "profit_target",
+    "user_success_category": "mixed",
+    "subcategory": "brief_profit",
+    "reason": "Mixed: 1.5x profits but brief window",
+    "is_user_success": false,
+    "is_user_mixed": true,
+    "is_user_failure": false,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544281",
+    "learning_roi": -45.0
   },
   {
     "timestamp": 1758368812.4380012,
@@ -1583,6 +2311,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 45,
-    "exit_reason": "rug_pull"
+    "exit_reason": "rug_pull",
+    "user_success_category": "failure",
+    "subcategory": "clear_rug",
+    "reason": "Rug pull - matches user failure pattern",
+    "is_user_success": false,
+    "is_user_mixed": false,
+    "is_user_failure": true,
+    "evaluation_timestamp": "2025-09-20T11:54:38.544286"
   }
 ]

@@ -48,10 +48,10 @@ class BuySignalAILearning:
         # Load existing data
         self.load_buy_learning_data()
         
-        # Load sustainable ROI education
-        self.load_sustainable_roi_education()
+        # Load USER'S practical criteria education
+        self.load_user_criteria_education()
         
-        logger.info("🎯 Buy Signal AI Learning System initialized - SUSTAINABLE ROI FOCUSED")
+        logger.info("🎯 Buy Signal AI Learning System initialized - USER CRITERIA FOCUSED")
     
     def load_buy_learning_data(self):
         """Load existing buy signal learning data"""
@@ -85,22 +85,34 @@ class BuySignalAILearning:
         except Exception as e:
             logger.error(f"Error loading buy learning data: {e}")
     
-    def load_sustainable_roi_education(self):
-        """Load sustainable ROI education and apply to AI learning"""
+    def load_user_criteria_education(self):
+        """Load user's practical success criteria and apply to AI learning"""
         try:
-            education_file = os.path.join(self.learning_data_dir, "sustainable_roi_education.json")
-            if os.path.exists(education_file):
-                with open(education_file, 'r') as f:
-                    education = json.load(f)
-                    
-                # Apply sustainable ROI understanding to AI learning
-                self.sustainable_roi_criteria = education.get("success_criteria", {})
-                self.failure_patterns = education.get("failure_patterns_to_avoid", {})
-                
-                logger.info("🎓 Applied sustainable ROI education to AI learning")
-                logger.info("✅ Focus: Quality sustainable tokens over pump-and-dumps")
-            else:
-                logger.warning("⚠️  No sustainable ROI education found - using default patterns")
+            # Load user's practical criteria from the evaluator
+            from user_success_criteria_evaluator import user_evaluator
+            
+            # Get user's example statistics
+            user_stats = user_evaluator.get_success_stats()
+            self.user_criteria = {
+                "approach": "practical_profit_opportunity_timing",
+                "success_factors": [
+                    "good_entry_timing_before_pump",
+                    "sufficient_profit_opportunity", 
+                    "reasonable_exit_window",
+                    "avoid_ath_entries"
+                ],
+                "example_success_rate": user_stats["clear_success_rate"],
+                "mixed_acceptable": True,
+                "focus": "profit_windows_over_sustainability"
+            }
+            
+            logger.info("🎓 Applied user's practical criteria to AI learning")
+            logger.info(f"✅ Focus: Profit opportunity timing ({user_stats['clear_success_rate']:.1f}% user success rate)")
+            logger.info("🎯 AI now matches user's practical trading approach")
+            
+        except Exception as e:
+            logger.error(f"Error loading user criteria: {e}")
+            logger.warning("⚠️  Using fallback criteria")
                 
         except Exception as e:
             logger.error(f"Error loading sustainable ROI education: {e}")
