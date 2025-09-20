@@ -108,5 +108,16 @@
     "signal_category": "LEARNING_SIGNAL",
     "historical_sample_size": 20,
     "pattern_score": 18
+  },
+  {
+    "timestamp": 1758367165.2097418,
+    "datetime": "2025-09-20 11:19:25",
+    "token_name": "MOCHI CULT",
+    "ai_confidence": 76.0,
+    "confidence_analyzer_score": 76.0,
+    "learning_ai_score": 56.212792521370936,
+    "signal_category": "HIGH_CONFIDENCE_BULLISH",
+    "historical_sample_size": 20,
+    "pattern_score": 18
   }
 ]

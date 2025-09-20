@@ -301,5 +301,30 @@
     "system_load": 8.47021484375,
     "disk_space_mb": 257765,
     "tracking_version": "2.0"
+  },
+  {
+    "timestamp": "2025-09-20T11:19:25.279592",
+    "token_name": "MOCHI CULT",
+    "token_symbol": "MOCHI",
+    "token_address": "4ky1REfghVawQ6EPZGdx7zss5KNKStwE8swjii3uU5sD",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 7,
+    "confidence_percentage": 76.0,
+    "market_cap_at_signal": 506708.49929825444,
+    "liquidity_at_signal": 121075.81,
+    "volume_5min_at_signal": 18738.0,
+    "volume_24h_at_signal": 17934762.64,
+    "price_at_signal": 0.0004987,
+    "age_hours_at_signal": 28.143930667777777,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 15,
+    "avg_engagement": 259.2105263157895,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

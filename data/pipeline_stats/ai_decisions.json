@@ -158,5 +158,21 @@
     "pattern_score": 18,
     "risk_adjustment": 3,
     "datetime": "2025-09-20 01:47:45"
+  },
+  {
+    "token_name": "MOCHI CULT",
+    "token_address": "4ky1REfghVawQ6EPZGdx7zss5KNKStwE8swjii3uU5sD",
+    "timestamp": 1758367165.2097418,
+    "ai_confidence": 76.0,
+    "confidence_analyzer_score": 76.0,
+    "learning_ai_score": 56.212792521370936,
+    "signal_category": "HIGH_CONFIDENCE_BULLISH",
+    "conviction_score": 7,
+    "market_cap": 506708.49929825444,
+    "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (76% AI confidence): Growing social engagement (70/100) building community momentum. Additional signals: High 24h volume of $17,934,763 demonstrates strong market interest + Solid...",
+    "historical_sample_size": 20,
+    "pattern_score": 18,
+    "risk_adjustment": 8,
+    "datetime": "2025-09-20 11:19:25"
   }
 ]
