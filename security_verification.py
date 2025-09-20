@@ -302,11 +302,11 @@ class SecurityVerifier:
         if is_mintable:
             security_data["issues"].append("Token is mintable")
         
-        # Check top holder concentration (USE CONFIG THRESHOLD) 
+        # Check top holder concentration (STRICT SECURITY RESTORED)
         from solana_token_discovery.config.settings import settings
         max_holder_threshold = settings.pipeline.max_top_holder_percentage
         if security_data["top_holder_percentage"] >= max_holder_threshold:
-            security_data["issues"].append(f"Top holder owns >= {max_holder_threshold}% (extreme concentration)")
+            security_data["issues"].append(f"Top holder owns >= {max_holder_threshold}% - high concentration risk")
         
         # Check if token is frozen (critical security check)
         is_frozen = get_safe_nested_value(security_info, "is_frozen", False)
@@ -327,20 +327,13 @@ class SecurityVerifier:
         if is_mintable:
             security_score -= 50
         
-        # Use centralized config for thresholds
+        # STRICT SECURITY: Heavy penalties for concentration risks
         from solana_token_discovery.config.settings import settings
-        max_holder_threshold = settings.pipeline.max_top_holder_percentage
-        if security_data["top_holder_percentage"] >= max_holder_threshold:  # CENTRALIZED: Use config threshold
-            security_score -= 40
-        elif security_data["top_holder_percentage"] >= 50:  # NEW: Moderate penalty for high concentration
-            security_score -= 20
-            
-        # AI SWEET SPOT OVERRIDE: Allow historically profitable patterns for AI evaluation
-        # Historical analysis shows tokens in $150K-$300K range with early timing 
-        # generated 20-97% profits despite security flags (CLIP +96.9%, HOOD +24.1%, TTP +26.4%)
-        # Note: This function is called per token, market_cap should be passed via verification context
-        # For now, skip AI override in this scoring function - implement in verification layer
-        pass
+        max_holder_threshold = settings.pipeline.max_top_holder_percentage  
+        if security_data["top_holder_percentage"] >= max_holder_threshold:
+            security_score -= 40  # Major penalty for high concentration
+        
+        # REMOVED: AI sweet spot override - security filters protect against rug pulls
         
         if is_frozen:
             security_score -= 30
