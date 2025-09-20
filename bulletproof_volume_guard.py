@@ -19,8 +19,8 @@ class BulletproofVolumeGuard:
     """
     
     def __init__(self):
-        # ULTRA-STRICT THRESHOLDS - NO COMPROMISES
-        self.MAX_VOLUME_MC_RATIO = 3.0      # HARD LIMIT: 3x volume/MC ratio
+        # BALANCED THRESHOLDS - Block manipulation while allowing legitimate signals
+        self.MAX_VOLUME_MC_RATIO = 5.0      # HARD LIMIT: 5x volume/MC ratio (adjusted for legitimate signals)
         self.MAX_5M_VOLUME_RATIO = 5.0      # HARD LIMIT: 5x for 5-minute volume
         self.MIN_LIQUIDITY_RATIO = 0.15     # Minimum liquidity requirement
         self.MAX_LIQUIDITY_RATIO = 1.5      # Maximum to prevent fake liquidity
