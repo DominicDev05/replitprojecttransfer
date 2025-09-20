@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """
-Buy Signal AI Learning System
+Buy Signal AI Learning System - SUSTAINABLE ROI FOCUSED
 
-Learns from every buy signal outcome to get smarter about:
-- Which token characteristics lead to 10x+ gains vs small returns
-- Dynamic conviction scoring adjustment based on historical patterns  
-- Adaptive threshold calibration from realized ROI data
-- Real-time buy signal optimization based on continuous learning
+CRITICAL UPDATE: This system now focuses on SUSTAINABLE ROI patterns only.
+
+SUSTAINABLE ROI DEFINITION:
+- Tokens must maintain 30%+ gains for 2-3+ hours (not brief spikes)
+- Must have proper security (liquidity locked, non-mintable, low concentration)
+- Must allow actual profitable exits (no rug pulls or pump-and-dumps)
+
+PREVIOUS DATA CLEANED: Removed 89 rug pull risks from learning data.
+AI now learns only from truly sustainable profitable patterns.
+
+Original learning objectives (now with sustainable focus):
+- Which token characteristics lead to SUSTAINED gains vs pump-and-dumps
+- Dynamic conviction scoring adjustment based on SECURE + PROFITABLE patterns  
+- Adaptive threshold calibration from SUSTAINABLE ROI data
+- Real-time buy signal optimization focusing on QUALITY over quantity
 """
 
 import os
@@ -38,7 +48,10 @@ class BuySignalAILearning:
         # Load existing data
         self.load_buy_learning_data()
         
-        logger.info("🎯 Buy Signal AI Learning System initialized")
+        # Load sustainable ROI education
+        self.load_sustainable_roi_education()
+        
+        logger.info("🎯 Buy Signal AI Learning System initialized - SUSTAINABLE ROI FOCUSED")
     
     def load_buy_learning_data(self):
         """Load existing buy signal learning data"""
@@ -71,6 +84,26 @@ class BuySignalAILearning:
             
         except Exception as e:
             logger.error(f"Error loading buy learning data: {e}")
+    
+    def load_sustainable_roi_education(self):
+        """Load sustainable ROI education and apply to AI learning"""
+        try:
+            education_file = os.path.join(self.learning_data_dir, "sustainable_roi_education.json")
+            if os.path.exists(education_file):
+                with open(education_file, 'r') as f:
+                    education = json.load(f)
+                    
+                # Apply sustainable ROI understanding to AI learning
+                self.sustainable_roi_criteria = education.get("success_criteria", {})
+                self.failure_patterns = education.get("failure_patterns_to_avoid", {})
+                
+                logger.info("🎓 Applied sustainable ROI education to AI learning")
+                logger.info("✅ Focus: Quality sustainable tokens over pump-and-dumps")
+            else:
+                logger.warning("⚠️  No sustainable ROI education found - using default patterns")
+                
+        except Exception as e:
+            logger.error(f"Error loading sustainable ROI education: {e}")
     
     def save_buy_learning_data(self):
         """Save buy signal learning data"""

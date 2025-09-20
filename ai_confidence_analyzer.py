@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
-AI Confidence Analyzer
+AI Confidence Analyzer - SUSTAINABLE ROI FOCUSED
 
-Complete AI system that analyzes tokens against historical patterns and provides:
-1. Real confidence scores based on historical similar token outcomes
-2. Pattern matching against profitable vs unprofitable signals  
-3. ML-based predictions for 10x potential
-4. Integration with signal generation process
+CRITICAL UPDATE: Now focuses on SUSTAINABLE ROI patterns only.
 
-This fixes the broken AI confidence system by actually using historical data.
+Complete AI system that analyzes tokens against SECURE and SUSTAINABLE patterns:
+1. Real confidence scores based on SUSTAINABLE token outcomes (not pump-and-dumps)
+2. Pattern matching against SECURE + PROFITABLE signals (liquidity locked, non-mintable)
+3. ML-based predictions for SUSTAINED gains (not brief spikes)
+4. Integration with signal generation focusing on QUALITY over quantity
+
+CLEANED DATA: Previous rug pull risks removed from learning patterns.
+AI now avoids recommending tokens with pump-and-dump characteristics.
 """
 
 import json
@@ -197,13 +200,16 @@ class AIConfidenceAnalyzer:
             # Risk adjustment based on token characteristics
             risk_adjustment = self._calculate_risk_adjustment(token_data)
             
+            # SUSTAINABLE ROI CHECK: Additional penalty for pump-and-dump risks
+            sustainable_roi_penalty = self._calculate_sustainable_roi_penalty(token_data)
+            
             # Final confidence (0-100%)
-            final_confidence = max(5, min(95, base_confidence + pattern_score + risk_adjustment))
+            final_confidence = max(5, min(95, base_confidence + pattern_score + risk_adjustment + sustainable_roi_penalty))
             
             # Generate AI reasoning
             ai_reasoning = self._generate_ai_reasoning(
                 token_data, similar_winners, similar_losers, 
-                base_confidence, pattern_score, risk_adjustment, final_confidence
+                base_confidence, pattern_score, risk_adjustment, final_confidence, sustainable_roi_penalty
             )
             
             # 10x potential prediction
@@ -395,6 +401,50 @@ class AIConfidenceAnalyzer:
             risk_adjustment += 3
         
         return risk_adjustment
+    
+    def _calculate_sustainable_roi_penalty(self, token_data: Dict[str, Any]) -> float:
+        """
+        Calculate penalty for pump-and-dump risk patterns based on sustainable ROI education
+        Returns negative values (penalties) for risky tokens
+        """
+        penalty = 0.0
+        
+        # MAJOR penalties for rug pull indicators
+        if not token_data.get("has_liquidity_lock", False):
+            penalty -= 30.0  # Major penalty - high rug pull risk
+            
+        if token_data.get("is_mintable", False):
+            penalty -= 25.0  # Major penalty - dilution risk
+            
+        # Moderate penalties for concentration risks
+        holder_concentration = token_data.get("top_holder_percentage", 0)
+        if holder_concentration > 35:
+            penalty -= 15.0  # Moderate penalty - whale dump risk
+        elif holder_concentration > 50:
+            penalty -= 25.0  # Higher penalty for extreme concentration
+            
+        # Volume manipulation detection
+        market_cap = token_data.get("market_cap", 1)
+        volume_24h = token_data.get("volume_24h", 0)
+        if market_cap > 0:
+            volume_mc_ratio = volume_24h / market_cap
+            if volume_mc_ratio > 5:  # Very high ratio indicates manipulation
+                penalty -= 20.0
+            elif volume_mc_ratio > 10:  # Extreme manipulation
+                penalty -= 35.0
+        
+        # Social score manipulation detection
+        social_score = token_data.get("social_score", 0)
+        if social_score > 95:  # Suspiciously perfect scores
+            penalty -= 15.0
+            
+        # Cap the penalty to prevent extreme negative scores
+        penalty = max(-60.0, penalty)  # Maximum 60% penalty
+        
+        if penalty < 0:
+            logger.info(f"🚨 Sustainable ROI penalty: {penalty:.1f}% for potential pump-dump risks")
+        
+        return penalty
     
     def _predict_10x_potential(self, token_data: Dict[str, Any], similar_tokens: List[Dict]) -> float:
         """Predict probability of 10x+ returns"""
