@@ -120,6 +120,11 @@ def _should_block_duplicate(token_address: str, message_type: str, message: str)
     return False
 
 def send_message(message: str, parse_mode="Markdown") -> bool:
+    # SECURITY CRITICAL: This sender has been DISABLED to prevent security bypasses
+    # All signals must go through unified_sender.py for proper security verification
+    logger.error("🚨 SECURITY BLOCK: reliable_telegram_sender.py is DISABLED - Use unified_sender.py")
+    logger.error("🚨 BYPASS ATTEMPT BLOCKED: This would have sent a signal without security verification")
+    return False
     """
     🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard
     All signals must go through unified_sender.py with volume verification
