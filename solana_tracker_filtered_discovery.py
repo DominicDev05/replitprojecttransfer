@@ -113,32 +113,42 @@ class SolanaTrackerFilteredDiscovery:
             timestamp_72h_ago = self.get_timestamp_72h_ago()
             timestamp_45min_ago = self.get_timestamp_45min_ago()
             
-            # DISCOVERY BIAS FIX: Rotate between different discovery strategies
+            # PAGINATION & DISCOVERY FIX: Rotate through different pages and strategies
             # to find good tokens beyond the top volume-sorted results
             import random
             current_minute = int(time.time()) // 60
-            strategy = current_minute % 4  # Cycle through 4 strategies
+            strategy = current_minute % 6  # Cycle through 6 strategies for better coverage
             
             if strategy == 0:
-                # Strategy 1: High volume (current method) - 40% of time
+                # Strategy 1: High volume page 1 (25% of time)
                 sort_method = "volume_5m:desc"
                 skip_offset = 0
-                logger.info("🎯 Discovery Strategy: HIGH VOLUME (top performers)")
+                logger.info("🎯 Discovery Strategy: HIGH VOLUME - PAGE 1")
             elif strategy == 1:
-                # Strategy 2: Newest tokens - 30% of time
-                sort_method = "createdAt:desc"
-                skip_offset = 0
-                logger.info("🆕 Discovery Strategy: NEWEST TOKENS (fresh opportunities)")
-            elif strategy == 2:
-                # Strategy 3: Smaller market caps - 20% of time
-                sort_method = "marketCapUsd:asc"
-                skip_offset = 0
-                logger.info("💎 Discovery Strategy: SMALL CAPS (hidden gems)")
-            else:
-                # Strategy 4: Deep discovery (skip top 100) - 10% of time
+                # Strategy 2: High volume page 2 (25% of time)  
                 sort_method = "volume_5m:desc"
                 skip_offset = 100
-                logger.info("🔍 Discovery Strategy: DEEP SEARCH (beyond top 100)")
+                logger.info("🎯 Discovery Strategy: HIGH VOLUME - PAGE 2")
+            elif strategy == 2:
+                # Strategy 3: Newest tokens page 1 (20% of time)
+                sort_method = "createdAt:desc"
+                skip_offset = 0
+                logger.info("🆕 Discovery Strategy: NEWEST TOKENS - PAGE 1")
+            elif strategy == 3:
+                # Strategy 4: Newest tokens page 2 (20% of time)
+                sort_method = "createdAt:desc"
+                skip_offset = 100
+                logger.info("🆕 Discovery Strategy: NEWEST TOKENS - PAGE 2")
+            elif strategy == 4:
+                # Strategy 5: Small caps exploration (5% of time)
+                sort_method = "marketCapUsd:asc"
+                skip_offset = 0
+                logger.info("💎 Discovery Strategy: SMALL CAPS - DEEP GEMS")
+            else:
+                # Strategy 6: Deep discovery (skip top 200) (5% of time)
+                sort_method = "volume_5m:desc"
+                skip_offset = 200
+                logger.info("🔍 Discovery Strategy: DEEP SEARCH - PAGE 3+")
             
             # FUNNEL APPROACH: WIDER DISCOVERY → STRICT AI FILTERING
             # Expand parameters to get 10-20 tokens reaching AI daily instead of 0
@@ -388,48 +398,57 @@ class SolanaTrackerFilteredDiscovery:
         # Normalize the data
         normalized_tokens = self.normalize_token_data(raw_tokens)
         
-        # CRITICAL FIX: Filter out already-processed tokens
+        # IMPROVED DISCOVERY: Mix new tokens + re-evaluation of old tokens
         new_tokens = []
+        re_eval_tokens = []
+        
         for token in normalized_tokens:
             token_name = token.get('name', '')
             token_address = token.get('address', '')
             
-            # Skip if token name already processed
-            if token_name in processed_token_names:
-                continue
-                
-            # Additional check: skip if this exact address was processed
-            # (handles edge case of duplicate names)
-            if self._is_address_processed(token_address):
-                continue
-                
-            new_tokens.append(token)
+            # Check if token was seen before
+            is_previously_seen = (token_name in processed_token_names or 
+                                self._is_address_processed(token_address))
+            
+            if not is_previously_seen:
+                # Completely new token - always process
+                new_tokens.append(token)
+            else:
+                # Previously seen token - add to re-evaluation candidates
+                # Re-evaluate 20% of previously seen tokens (metrics may have improved)
+                if len(re_eval_tokens) < max(1, len(normalized_tokens) // 5):
+                    re_eval_tokens.append(token)
         
-        # Log efficiency results
+        # Combine new tokens + re-evaluation tokens
+        final_tokens = new_tokens + re_eval_tokens
+        
+        # Log enhanced discovery results
         original_count = len(normalized_tokens)
         new_count = len(new_tokens)
-        efficiency = (new_count / original_count * 100) if original_count > 0 else 0
+        re_eval_count = len(re_eval_tokens)
+        total_processing = len(final_tokens)
         
-        logger.info(f"🔍 DISCOVERY EFFICIENCY:")
+        logger.info(f"🔍 ENHANCED DISCOVERY RESULTS:")
         logger.info(f"   API returned: {original_count} tokens")
-        logger.info(f"   Already processed: {original_count - new_count} tokens")
-        logger.info(f"   NEW tokens found: {new_count} tokens")
-        logger.info(f"   Efficiency: {efficiency:.1f}% (fresh discovery)")
+        logger.info(f"   NEW tokens: {new_count} tokens")
+        logger.info(f"   Re-evaluation candidates: {re_eval_count} tokens")
+        logger.info(f"   TOTAL for processing: {total_processing} tokens")
         
-        # Log results
-        if new_tokens:
-            logger.info(f"✅ Found {len(new_tokens)} NEW tokens meeting ALL criteria!")
+        # Log results for both new and re-evaluation
+        if final_tokens:
+            logger.info(f"✅ Found {total_processing} tokens for processing (NEW + RE-EVAL)!")
             
-            # Show top NEW results
-            for i, token in enumerate(new_tokens[:3]):
-                logger.info(f"NEW Token {i+1}: {token['name']} ({token['symbol']}) - "
+            # Show top results
+            for i, token in enumerate(final_tokens[:3]):
+                token_type = "NEW" if token in new_tokens else "RE-EVAL"
+                logger.info(f"{token_type} Token {i+1}: {token['name']} ({token['symbol']}) - "
                           f"Age: {token['age_hours']:.1f}h, "
                           f"Market Cap: ${token['market_cap']:,.0f}, "
                           f"Liquidity: ${token['liquidity']:,.0f}")
         else:
-            logger.warning("❌ No NEW tokens found - all returned tokens were already processed")
+            logger.warning("❌ No tokens found for processing")
         
-        return new_tokens
+        return final_tokens
     
     def _is_address_processed(self, address: str) -> bool:
         """
