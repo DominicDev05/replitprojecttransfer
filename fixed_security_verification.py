@@ -73,8 +73,8 @@ class SecureTokenVerifier:
             return cached['is_safe'], cached
         
         try:
-            # GoPlus API endpoint for Solana
-            url = f"https://api.gopluslabs.io/v1/token_security/solana"
+            # GoPlus API endpoint for Solana (CORRECT endpoint as of 2025)
+            url = "https://api.gopluslabs.io/api/v1/solana/token_security"
             params = {'contract_addresses': token_address}
             
             headers = {}
