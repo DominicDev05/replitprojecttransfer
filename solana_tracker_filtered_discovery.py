@@ -16,6 +16,13 @@ import aiohttp
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
 
+# Configure logging FIRST before any logger calls
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger("solana_tracker_discovery")
+
 # Import pipeline statistics tracker
 try:
     from pipeline_statistics_tracker import track_discovery, track_filter, track_stage, track_rejection, save_stats
@@ -24,12 +31,7 @@ except ImportError:
     STATS_AVAILABLE = False
     logger.warning("Pipeline statistics tracker not available")
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger("solana_tracker_discovery")
+# Logging already configured above
 
 class SolanaTrackerFilteredDiscovery:
     """

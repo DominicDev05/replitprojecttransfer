@@ -302,9 +302,11 @@ class SecurityVerifier:
         if is_mintable:
             security_data["issues"].append("Token is mintable")
         
-        # Check top holder concentration (RELAXED for sweet spot tokens) 
-        if security_data["top_holder_percentage"] >= 70:  # INCREASED: Allow early concentration, focus on extreme cases
-            security_data["issues"].append("Top holder owns >= 70% (extreme concentration)")
+        # Check top holder concentration (USE CONFIG THRESHOLD) 
+        from solana_token_discovery.config.settings import settings
+        max_holder_threshold = settings.pipeline.max_top_holder_percentage
+        if security_data["top_holder_percentage"] >= max_holder_threshold:
+            security_data["issues"].append(f"Top holder owns >= {max_holder_threshold}% (extreme concentration)")
         
         # Check if token is frozen (critical security check)
         is_frozen = get_safe_nested_value(security_info, "is_frozen", False)
@@ -325,7 +327,10 @@ class SecurityVerifier:
         if is_mintable:
             security_score -= 50
         
-        if security_data["top_holder_percentage"] >= 70:  # RELAXED: Allow early token concentration patterns
+        # Use centralized config for thresholds
+        from solana_token_discovery.config.settings import settings
+        max_holder_threshold = settings.pipeline.max_top_holder_percentage
+        if security_data["top_holder_percentage"] >= max_holder_threshold:  # CENTRALIZED: Use config threshold
             security_score -= 40
         elif security_data["top_holder_percentage"] >= 50:  # NEW: Moderate penalty for high concentration
             security_score -= 20
