@@ -485,6 +485,17 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         signal_category = token_data.get('signal_category', 'UNKNOWN')
         
+        # 🚨 EMERGENCY RULE 0: BULLETPROOF VOLUME MANIPULATION CHECK (HIGHEST PRIORITY) 🚨
+        try:
+            from bulletproof_volume_guard import validate_signal_safety
+            is_safe, volume_reason = validate_signal_safety(token_data)
+            if not is_safe:
+                logger.error(f"🚫 [BULLETPROOF_FINAL_BLOCK] {token_name}: {volume_reason}")
+                return {'safe': False, 'reason': f'VOLUME MANIPULATION DETECTED: {volume_reason}'}
+        except Exception as e:
+            logger.error(f"🚫 [BULLETPROOF_ERROR] {token_name}: Volume check failed - {e}")
+            return {'safe': False, 'reason': f'Volume safety check error: {str(e)}'}
+        
         # EMERGENCY RULE 1: No LEARNING_SIGNAL to users until they meet full safety
         if signal_category == 'LEARNING_SIGNAL':
             return {

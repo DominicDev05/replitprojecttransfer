@@ -215,13 +215,13 @@ async def main():
                         market_cap = token_data.get("market_cap", 1)
                         liquidity = token_data.get("liquidity", 0)
                         
-                        # ENHANCED VOLUME ANALYSIS (Anti-Rug Protection) - Replaces simple ratio check
-                        from enhanced_volume_analysis import should_reject_for_volume
+                        # 🚨 BULLETPROOF VOLUME MANIPULATION GUARD (ZERO TOLERANCE) 🚨
+                        from bulletproof_volume_guard import check_token_manipulation
                         
-                        should_reject, rejection_reason = should_reject_for_volume(token_data)
-                        if should_reject:
-                            logger.warning(f"❌ ENHANCED VOLUME FILTER: {token_name} rejected - {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "ENHANCED_VOLUME", rejection_reason)
+                        is_manipulated, manipulation_reason = check_token_manipulation(token_data)
+                        if is_manipulated:
+                            logger.error(f"🚫 BULLETPROOF VOLUME BLOCK: {token_name} - {manipulation_reason}")
+                            rejection_tracker.log_rejection(token_data, "VOLUME_MANIPULATION", manipulation_reason)
                             processed_tokens.add(token_address)
                             continue
                         
