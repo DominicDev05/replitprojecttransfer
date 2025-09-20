@@ -609,7 +609,6 @@ def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", convic
         try:
             import json
             from datetime import datetime
-            import os
             
             # Create signal_performance directory if it doesn't exist
             if not os.path.exists('signal_performance'):

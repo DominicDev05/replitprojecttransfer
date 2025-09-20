@@ -94,5 +94,53 @@
     "pattern_score": 3,
     "risk_adjustment": 8,
     "datetime": "2025-09-20 01:35:29"
+  },
+  {
+    "token_name": "ELEVATE",
+    "token_address": "4DhkgnquNNf6xQ4KRLg7j43BGoQHRUtT3J5sBArfpump",
+    "timestamp": 1758332137.5866408,
+    "ai_confidence": 85,
+    "confidence_analyzer_score": 56.0,
+    "learning_ai_score": 85,
+    "signal_category": "HIGH_CONFIDENCE_BULLISH",
+    "conviction_score": 9,
+    "market_cap": 170066.4294191858,
+    "ai_reasoning": "\ud83d\ude80 BULLISH WINNER PATTERN (85% AI confidence): Similar to winner PRE-RICH which gained +172% with 80.8% pattern match. Additional bullish signals: Optimal $170,066 market cap in proven explosive growth...",
+    "historical_sample_size": 20,
+    "pattern_score": 3,
+    "risk_adjustment": 8,
+    "datetime": "2025-09-20 01:35:37"
+  },
+  {
+    "token_name": "RateCoin",
+    "token_address": "2wQ7b9uNdP7EUsKXguZqdD1PmrtBkoKwPCKySNMmpump",
+    "timestamp": 1758332141.5024042,
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 51.0,
+    "learning_ai_score": 55.0,
+    "signal_category": "LEARNING_SIGNAL",
+    "conviction_score": 5,
+    "market_cap": 141098.066637948,
+    "ai_reasoning": "\ud83d\udcca PATTERN LEARNING (55% confidence): Weak winner similarity (53.7%) suggests modest profit potential. Learning opportunity for AI pattern development.",
+    "historical_sample_size": 20,
+    "pattern_score": 3,
+    "risk_adjustment": -2,
+    "datetime": "2025-09-20 01:35:41"
+  },
+  {
+    "token_name": "WagerFi",
+    "token_address": "3MLpX3VviXDhzZzQwFMHXSRSdXvWWsycLEt3xcTapump",
+    "timestamp": 1758332144.655489,
+    "ai_confidence": 61.0,
+    "confidence_analyzer_score": 61.0,
+    "learning_ai_score": 55.0,
+    "signal_category": "LEARNING_SIGNAL",
+    "conviction_score": 5,
+    "market_cap": 104752.27307864508,
+    "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (61% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (70/100) could drive momentum. Included for AI learning and pattern develo...",
+    "historical_sample_size": 20,
+    "pattern_score": 3,
+    "risk_adjustment": 8,
+    "datetime": "2025-09-20 01:35:44"
   }
 ]

@@ -1,22 +1,25 @@
 {
   "2025-09-20": {
     "date": "2025-09-20",
-    "total_decisions": 6,
-    "high_confidence_bullish": 5,
-    "learning_signals": 1,
-    "avg_ai_confidence": 78.51021290983265,
-    "avg_conviction_score": 7.166666666666667,
-    "confidence_sum": 471.06127745899585,
-    "conviction_sum": 43,
+    "total_decisions": 9,
+    "high_confidence_bullish": 6,
+    "learning_signals": 3,
+    "avg_ai_confidence": 74.67347527322175,
+    "avg_conviction_score": 6.888888888888889,
+    "confidence_sum": 672.0612774589958,
+    "conviction_sum": 62,
     "tokens_processed": [
       "The Official 67 Coin",
       "RECRUIT",
       "the pumpfun number",
       "YUGE COIN",
       "IDIOT",
-      "One bull run to change your life"
+      "One bull run to change your life",
+      "ELEVATE",
+      "RateCoin",
+      "WagerFi"
     ],
-    "bullish_ratio": 0.8333333333333334,
-    "learning_ratio": 0.16666666666666666
+    "bullish_ratio": 0.6666666666666666,
+    "learning_ratio": 0.3333333333333333
   }
 }

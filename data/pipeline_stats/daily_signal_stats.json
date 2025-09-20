@@ -1,13 +1,13 @@
 {
   "2025-09-20": {
     "date": "2025-09-20",
-    "total_signals": 6,
-    "bullish_count": 5,
-    "learning_count": 1,
-    "bullish_ratio": 0.8333333333333334,
-    "learning_ratio": 0.16666666666666666,
-    "today_bullish": 5,
-    "today_learning": 1,
-    "last_updated": 1758332129.6920204
+    "total_signals": 9,
+    "bullish_count": 6,
+    "learning_count": 3,
+    "bullish_ratio": 0.6666666666666666,
+    "learning_ratio": 0.3333333333333333,
+    "today_bullish": 6,
+    "today_learning": 3,
+    "last_updated": 1758332144.6778846
   }
 }

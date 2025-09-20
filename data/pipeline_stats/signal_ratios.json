@@ -59,8 +59,38 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH WINNER PATTERN (85% AI confidence): Similar to winner PRE-RICH which gained +172% with 76.6% pattern match. Additional bullish signals: Optimal $195,640 market cap in proven explosive growth...",
       "market_cap": 195639.65094696786,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1758332137.622613,
+      "token_name": "ELEVATE",
+      "token_address": "4DhkgnquNNf6xQ4KRLg7j43BGoQHRUtT3J5sBArfpump",
+      "category": "HIGH_CONFIDENCE_BULLISH",
+      "ai_confidence": 85,
+      "ai_reasoning": "\ud83d\ude80 BULLISH WINNER PATTERN (85% AI confidence): Similar to winner PRE-RICH which gained +172% with 80.8% pattern match. Additional bullish signals: Optimal $170,066 market cap in proven explosive growth...",
+      "market_cap": 170066.4294191858,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1758332141.5276017,
+      "token_name": "RateCoin",
+      "token_address": "2wQ7b9uNdP7EUsKXguZqdD1PmrtBkoKwPCKySNMmpump",
+      "category": "LEARNING_SIGNAL",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcca PATTERN LEARNING (55% confidence): Weak winner similarity (53.7%) suggests modest profit potential. Learning opportunity for AI pattern development.",
+      "market_cap": 141098.066637948,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1758332144.6773682,
+      "token_name": "WagerFi",
+      "token_address": "3MLpX3VviXDhzZzQwFMHXSRSdXvWWsycLEt3xcTapump",
+      "category": "LEARNING_SIGNAL",
+      "ai_confidence": 61.0,
+      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (61% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (70/100) could drive momentum. Included for AI learning and pattern develo...",
+      "market_cap": 104752.27307864508,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1758332129.6914349,
-  "total_signals": 6
+  "last_updated": 1758332144.677376,
+  "total_signals": 9
 }
