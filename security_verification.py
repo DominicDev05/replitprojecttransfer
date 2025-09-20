@@ -302,9 +302,9 @@ class SecurityVerifier:
         if is_mintable:
             security_data["issues"].append("Token is mintable")
         
-        # Check top holder concentration (critical security check)
-        if security_data["top_holder_percentage"] >= 35:
-            security_data["issues"].append("Top holder owns >= 35%")
+        # Check top holder concentration (RELAXED for sweet spot tokens) 
+        if security_data["top_holder_percentage"] >= 70:  # INCREASED: Allow early concentration, focus on extreme cases
+            security_data["issues"].append("Top holder owns >= 70% (extreme concentration)")
         
         # Check if token is frozen (critical security check)
         is_frozen = get_safe_nested_value(security_info, "is_frozen", False)
@@ -325,8 +325,10 @@ class SecurityVerifier:
         if is_mintable:
             security_score -= 50
         
-        if security_data["top_holder_percentage"] >= 35:
+        if security_data["top_holder_percentage"] >= 70:  # RELAXED: Allow early token concentration patterns
             security_score -= 40
+        elif security_data["top_holder_percentage"] >= 50:  # NEW: Moderate penalty for high concentration
+            security_score -= 20
         
         if is_frozen:
             security_score -= 30

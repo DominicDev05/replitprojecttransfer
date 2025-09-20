@@ -83,10 +83,10 @@ class PipelineSettings(BaseSettings):
     max_volume_24h_usd: float = Field(default=os.environ.get("MAX_VOLUME_24H_USD", 2000000), ge=0)  # Avoid overhyped
     max_pair_age_hours: float = Field(default=os.environ.get("MAX_PAIR_AGE_HOURS", 6), ge=0)  # Ultra-early window
     
-    # Verification pipeline
-    max_top_holder_percentage: float = Field(default=os.environ.get("MAX_TOP_HOLDER_PERCENTAGE", 35), ge=0, le=100)
-    min_social_score: float = Field(default=os.environ.get("MIN_SOCIAL_SCORE", 50), ge=0, le=100)
-    max_risk_level: int = Field(default=os.environ.get("MAX_RISK_LEVEL", 2), ge=1, le=5)
+    # Verification pipeline - RELAXED for sweet spot token discovery
+    max_top_holder_percentage: float = Field(default=os.environ.get("MAX_TOP_HOLDER_PERCENTAGE", 60), ge=0, le=100)  # Allow early concentration
+    min_social_score: float = Field(default=os.environ.get("MIN_SOCIAL_SCORE", 30), ge=0, le=100)  # Reduced for early tokens  
+    max_risk_level: int = Field(default=os.environ.get("MAX_RISK_LEVEL", 3), ge=1, le=5)  # Allow medium risk for AI evaluation
     
     # Tracking pipeline
     tracking_enabled: bool = Field(default=os.environ.get("TRACKING_ENABLED", True))
