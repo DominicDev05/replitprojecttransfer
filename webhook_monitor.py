@@ -19,7 +19,8 @@ import logging
 import asyncio
 from flask import Flask, request, jsonify
 from threading import Thread
-from simplified_telegram_bot import send_message, send_buy_signal
+# 🚫 SECURITY DISABLED: Webhook bypassed bulletproof volume guard
+# from simplified_telegram_bot import send_message, send_buy_signal
 from message_parser import parse_signal_message
 
 # Set up logging
