@@ -177,8 +177,8 @@ class TokenFilter:
         # Call the global filter function with AI-OPTIMIZED criteria - align with sweet spots
         filtered_tokens = filter_tokens(
             tokens,
-            min_market_cap=50000,      # $50K - Lower bound for discovery
-            max_market_cap=10000000,   # $10M - Allow AI sweet spot range ($150K-$300K)
+            min_market_cap=50000,      # $50K - Lower bound for discovery (below user success range)
+            max_market_cap=10000000,   # $10M - Allow user success range ($95K-$500K)
             min_volume=200000,         # $200K - Reduced to allow more candidates for AI evaluation
             min_liquidity=30000,       # $30K - Reduced minimum for early tokens
             max_liquidity=5000000,     # $5M - INCREASED: AI learned high liquidity is GOOD (+8 points)

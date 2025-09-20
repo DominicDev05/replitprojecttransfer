@@ -77,8 +77,8 @@ class PipelineSettings(BaseSettings):
     # AI OPTIMIZED FILTERING: Aligned with AI's learned sweet spots from 89+ historical outcomes
     min_liquidity_usd: float = Field(default=os.environ.get("MIN_LIQUIDITY_USD", 45000), ge=0)  # Maintain liquidity range
     max_liquidity_usd: float = Field(default=os.environ.get("MAX_LIQUIDITY_USD", 90000), ge=0)  # Less restrictive  
-    min_market_cap_usd: float = Field(default=os.environ.get("MIN_MARKET_CAP_USD", 150000), ge=0)  # AI sweet spot start
-    max_market_cap_usd: float = Field(default=os.environ.get("MAX_MARKET_CAP_USD", 300000), ge=0)  # AI proven profitable range
+    min_market_cap_usd: float = Field(default=os.environ.get("MIN_MARKET_CAP_USD", 95000), ge=0)   # USER SUCCESS: Capture all successful patterns ($98K+)
+    max_market_cap_usd: float = Field(default=os.environ.get("MAX_MARKET_CAP_USD", 500000), ge=0)  # USER SUCCESS: Capture high-ROI winners ($460K+)
     min_volume_24h_usd: float = Field(default=os.environ.get("MIN_VOLUME_24H_USD", 1000000), ge=0)  # Winner threshold
     max_volume_24h_usd: float = Field(default=os.environ.get("MAX_VOLUME_24H_USD", 2000000), ge=0)  # Avoid overhyped
     max_pair_age_hours: float = Field(default=os.environ.get("MAX_PAIR_AGE_HOURS", 6), ge=0)  # Ultra-early window

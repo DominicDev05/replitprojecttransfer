@@ -52,13 +52,13 @@ class SolanaTrackerFilteredDiscovery:
             "Accept": "application/json"
         }
         
-        # AI LEARNED SWEET SPOTS: Based on 89+ historical outcomes analysis
-        # DATA-DRIVEN: Winners cluster in $150K-$300K range (CLIP $270K +96.9%, HOOD $280K +24.1%)
-        # AI ANALYSIS: $150K-$300K range shows 75%+ success rate with consistent 20-30% gains
-        # BLOCKED WINNERS: Previous $250K limit rejected CLIP ($270K), HOOD ($280K) and other profitable tokens
+        # USER SUCCESS PATTERNS: Based on user's practical criteria analysis (8 successful tokens)
+        # CRITICAL FINDINGS: Previous filters blocked 5/8 successful tokens including 1,065% ROI winner
+        # USER SUCCESSES: Range $98K-$460K (BASE $437K=1065% ROI, SKX $400K=260% ROI, BUY $98K=131% ROI)
+        # FIXED RANGES: Expanded to capture ALL user-defined successful patterns
         self.filters = {
-            "min_market_cap": 150000,   # AI SWEET SPOT: Expanded to $150K-$300K based on profitable patterns
-            "max_market_cap": 300000,   # AI OPTIMIZED: Allow proven profitable range, winners averaged $235K-$280K
+            "min_market_cap": 95000,    # USER SUCCESS: Capture BUY ($98K, 131% ROI) and similar early opportunities
+            "max_market_cap": 500000,   # USER SUCCESS: Capture BASE ($437K, 1065% ROI) and high-cap winners
             "min_liquidity": 45000,     # BALANCED RANGE: $45K-$90K for viable tokens while avoiding rugs
             "max_liquidity": 300000,    # RESTORED: Reasonable upper limit to avoid over-hyped tokens
             "min_volume_5m": 5000,      # HIGHER: Quality signal detection, winners had strong volume
