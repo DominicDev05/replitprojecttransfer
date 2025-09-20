@@ -179,7 +179,7 @@ class TokenFilter:
             tokens,
             min_market_cap=165452,     # SUCCESS PATTERN: Q1 of all winners - optimal entry threshold
             max_market_cap=400216,     # SUCCESS PATTERN: Q3 of all winners - maximum success range
-            min_volume=300000,         # WINNER THRESHOLD: Volume pattern from successful tokens
+            min_volume=5000,           # REALISTIC THRESHOLD: 5K volume in 5 minutes for fresh tokens
             min_liquidity=60000,       # SUCCESS PATTERN: Higher liquidity = sustainable performance
             max_liquidity=300000,      # WINNER RANGE: Avoid over-hyped, focus on proven sweet spot
             max_age_hours=12           # OPTIMAL WINDOW: 2-12 hours = peak performance timeframe
@@ -221,7 +221,7 @@ async def filter_tokens_async(
     tokens: List[Dict[str, Any]],
     min_market_cap: int = 165452,     # SUCCESS PATTERN: Q1 of winners - proven optimal entry
     max_market_cap: int = 400216,     # SUCCESS PATTERN: Q3 of winners - maximum success range
-    min_volume: int = 300000,         # WINNER THRESHOLD: Volume pattern from 37 successful signals
+    min_volume: int = 5000,           # REALISTIC THRESHOLD: 5K volume in 5 minutes for fresh tokens
     min_liquidity: int = 60000,       # SUCCESS PATTERN: Higher liquidity = lower rug risk
     max_liquidity: int = 300000,      # WINNER CEILING: Avoid over-hyped, focus on sustainable growth
     max_age_hours: int = 12,          # OPTIMAL TIMING: 2-12 hour sweet spot from winner analysis
@@ -438,7 +438,7 @@ def filter_tokens(
     tokens: List[Dict[str, Any]],
     min_market_cap: int = 50000,      # $50K - Lower bound for discovery  
     max_market_cap: int = 10000000,   # $10M - Allow AI sweet spot range
-    min_volume: int = 200000,         # $200K - Reduced for AI evaluation
+    min_volume: int = 5000,           # $5K in 5 minutes - realistic for fresh tokens
     min_liquidity: int = 30000,       # $30K - Reduced minimum for early tokens
     max_liquidity: int = 5000000,     # $5M - AI learned high liquidity is profitable  
     max_age_hours: int = 72,          # 72 hours - Extended for AI evaluation

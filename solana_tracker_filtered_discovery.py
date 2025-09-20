@@ -61,8 +61,8 @@ class SolanaTrackerFilteredDiscovery:
             "max_market_cap": 400216,   # SUCCESS PATTERN: Q3 of all winners - maximum successful range
             "min_liquidity": 60000,     # WINNER PATTERN: Higher liquidity = lower rug risk, sustainable pumps
             "max_liquidity": 300000,    # SUCCESS RANGE: Winners had healthy but not excessive liquidity
-            "min_volume_5m": 10000,     # QUALITY SIGNAL: Winners showed consistent volume patterns
-            "min_volume_24h": 300000,   # PATTERN MATCH: Volume threshold that successful tokens exceeded
+            "min_volume_5m": 5000,      # REALISTIC SIGNAL: 5K volume in 5 minutes for fresh tokens
+            "min_volume_24h": 5000,     # FALLBACK: Use same 5K minimum for 24h (will be 5min volume for new tokens)
             "max_volume_24h": 2000000,  # SUCCESS CEILING: Avoid over-hyped tokens, focus on sustainable growth
             "max_volume_mc_ratio": 3.0, # WINNER ANALYSIS: Successful tokens stayed within healthy ratios
             "min_age_minutes": 120,     # SUCCESS WINDOW: 2-12 hour sweet spot from winner analysis
@@ -161,7 +161,7 @@ class SolanaTrackerFilteredDiscovery:
                 "minMarketCap": 50000,      # $50K minimum (was $100K)
                 "maxMarketCap": 800000,     # $800K maximum (was $500K)  
                 "minLiquidity": 20000,      # $20K minimum (was $45K)
-                "minVolume_24h": 500000,    # $500K daily volume (was $1M+)
+                "minVolume_5m": 5000,       # $5K in 5 minutes - realistic for fresh tokens
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
