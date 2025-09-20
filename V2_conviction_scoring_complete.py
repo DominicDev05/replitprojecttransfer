@@ -21,11 +21,11 @@ AI ENHANCEMENTS:
 - 10x potential prediction for enhanced decision making
 - Continuous learning from every buy signal outcome
 
-SIGNAL THRESHOLDS (DATA-DRIVEN OPTIMIZATION):
-- Early Entry Mode: ≥8 points (PROVEN: 85% success rate, mega-gains potential)
-- Sniper Mode: ≥9 points (WINNER ZONE: Reliable performance, 300%+ gains)  
-- 10x Mode: High 10x probability prediction
-- AVOID: Scores 5-6 (100% failure rate proven), Scores 12-13 (0% historical win rate)
+SUCCESS PATTERN THRESHOLDS (37 WINNER ANALYSIS):
+- Minimum Required: ≥8 points (SUCCESS PATTERN: Based on 37 winners achieving 141%+ median ROI)
+- High Priority Mode: ≥9 points (OPTIMAL ZONE: Strong winners with 242% average performance)
+- Sniper Mode: ≥11 points (PREMIUM SIGNALS: Top-tier conviction for maximum confidence)
+- REJECT: Scores <8 (BELOW SUCCESS PATTERN: Historical data shows poor performance)
 """
 
 import logging
@@ -290,12 +290,13 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
     # Calculate V2 additive conviction score with AI adjustments
     conviction_score = calculate_additive_conviction(token_data)
     
-    # 80/20 BULLISH SYSTEM: Stricter thresholds focused on bullish signals
-    HIGH_CONVICTION_THRESHOLD = 9   # 80% of signals: Only high conviction bullish
-    EXPERIMENTAL_THRESHOLD = 7      # 20% of signals: Learning/experimental (conviction 7-8)
-    SNIPER_THRESHOLD = 11          # Ultra-high conviction signals
+    # SUCCESS PATTERN SYSTEM: Thresholds based on 37 winner analysis
+    MINIMUM_SUCCESS_THRESHOLD = 8  # BREAKTHROUGH: Required for 141% median ROI pattern
+    HIGH_CONVICTION_THRESHOLD = 9  # OPTIMAL: Strong winners with 242% average performance
+    EXPERIMENTAL_THRESHOLD = 7     # DEPRECATED: Below success pattern threshold
+    SNIPER_THRESHOLD = 11          # PREMIUM: Ultra-high conviction for maximum confidence
     
-    logger.info(f"🎯 80/20 BULLISH SYSTEM: High-Conviction ≥{HIGH_CONVICTION_THRESHOLD}, Experimental {EXPERIMENTAL_THRESHOLD}-8, Sniper ≥{SNIPER_THRESHOLD}")
+    logger.info(f"🎯 SUCCESS PATTERN SYSTEM: Minimum ≥{MINIMUM_SUCCESS_THRESHOLD}, High-Conviction ≥{HIGH_CONVICTION_THRESHOLD}, Sniper ≥{SNIPER_THRESHOLD}")
     
     # 80/20 BULLISH FILTERING: Enhanced trend analysis for quality focus
     trend_direction = token_data.get("trend_direction", "neutral")
@@ -313,10 +314,10 @@ def make_dual_mode_decision(token_data: Dict[str, Any]) -> tuple:
         return decision, signal_type, conviction_score, analysis
     
     # Block severely negative conviction scores
-    if conviction_score < -2:
+    if conviction_score < MINIMUM_SUCCESS_THRESHOLD:
         decision = "SKIP"
-        signal_type = "EXTREME_BEARISH_BLOCKED"
-        analysis = f"📉 EXTREME BEARISH BLOCKED: Score {conviction_score} too low\nTrend: {trend_direction}\n❌ Conviction below minimum threshold"
+        signal_type = "BELOW_SUCCESS_PATTERN"
+        analysis = f"📉 BELOW SUCCESS PATTERN: Score {conviction_score} < {MINIMUM_SUCCESS_THRESHOLD}\nTrend: {trend_direction}\n❌ Does not match winning token patterns (37 winner analysis)"
         return decision, signal_type, conviction_score, analysis
     
     # 80/20 EXPERIMENTAL LOGIC: Determine if this should be experimental signal

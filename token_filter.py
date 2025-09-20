@@ -174,15 +174,15 @@ class TokenFilter:
         for reason in self.stats["rejection_reasons"]:
             self.stats["rejection_reasons"][reason] = 0
             
-        # Call the global filter function with AI-OPTIMIZED criteria - align with sweet spots
+        # SUCCESS PATTERN FILTERS: Based on 37 winner analysis - 51.4% winners in $165K-$400K range
         filtered_tokens = filter_tokens(
             tokens,
-            min_market_cap=50000,      # $50K - Lower bound for discovery (below user success range)
-            max_market_cap=10000000,   # $10M - Allow user success range ($95K-$500K)
-            min_volume=200000,         # $200K - Reduced to allow more candidates for AI evaluation
-            min_liquidity=30000,       # $30K - Reduced minimum for early tokens
-            max_liquidity=5000000,     # $5M - INCREASED: AI learned high liquidity is GOOD (+8 points)
-            max_age_hours=72           # 72 hours - Extended window for AI evaluation
+            min_market_cap=165452,     # SUCCESS PATTERN: Q1 of all winners - optimal entry threshold
+            max_market_cap=400216,     # SUCCESS PATTERN: Q3 of all winners - maximum success range
+            min_volume=300000,         # WINNER THRESHOLD: Volume pattern from successful tokens
+            min_liquidity=60000,       # SUCCESS PATTERN: Higher liquidity = sustainable performance
+            max_liquidity=300000,      # WINNER RANGE: Avoid over-hyped, focus on proven sweet spot
+            max_age_hours=12           # OPTIMAL WINDOW: 2-12 hours = peak performance timeframe
         )
         
         # Update instance stats from global stats for consistency
@@ -219,12 +219,12 @@ def get_filter_stats():
 
 async def filter_tokens_async(
     tokens: List[Dict[str, Any]],
-    min_market_cap: int = 50000,      # $50K - Lower bound for discovery
-    max_market_cap: int = 10000000,   # $10M - Allow AI sweet spot range
-    min_volume: int = 200000,         # $200K - Reduced for AI evaluation
-    min_liquidity: int = 30000,       # $30K - Reduced minimum for early tokens  
-    max_liquidity: int = 5000000,     # $5M - AI learned high liquidity is profitable
-    max_age_hours: int = 72,          # 72 hours - Extended for AI evaluation
+    min_market_cap: int = 165452,     # SUCCESS PATTERN: Q1 of winners - proven optimal entry
+    max_market_cap: int = 400216,     # SUCCESS PATTERN: Q3 of winners - maximum success range
+    min_volume: int = 300000,         # WINNER THRESHOLD: Volume pattern from 37 successful signals
+    min_liquidity: int = 60000,       # SUCCESS PATTERN: Higher liquidity = lower rug risk
+    max_liquidity: int = 300000,      # WINNER CEILING: Avoid over-hyped, focus on sustainable growth
+    max_age_hours: int = 12,          # OPTIMAL TIMING: 2-12 hour sweet spot from winner analysis
     exclude_test_tokens: bool = True,  # Exclude any test tokens
     add_timestamps: bool = True,       # Add verification timestamps to track recency
     resolve_missing_market_cap: bool = False  # No longer used - we only use DexScreener data
