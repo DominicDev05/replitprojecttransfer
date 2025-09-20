@@ -474,5 +474,33 @@
     "roi_24h": null,
     "last_price_update": null,
     "is_active": true
+  },
+  {
+    "id": 18,
+    "token_name": "USA TIKTOK",
+    "token_symbol": "USATOK",
+    "token_address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+    "signal_timestamp": "2025-09-20T01:47:45.920220",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 8,
+    "confidence_percentage": 66.64,
+    "market_cap_at_signal": 447147.3625873375,
+    "volume_5min_at_signal": 992683.0,
+    "liquidity_at_signal": 685368.38,
+    "price_at_signal": 0.0004409,
+    "tweet_count": 19,
+    "unique_users": 19,
+    "avg_engagement": 703.4736842105264,
+    "social_score": 85,
+    "price_10m": null,
+    "price_30m": null,
+    "price_1h": null,
+    "price_24h": null,
+    "roi_10m": null,
+    "roi_30m": null,
+    "roi_1h": null,
+    "roi_24h": null,
+    "last_price_update": null,
+    "is_active": true
   }
 ]

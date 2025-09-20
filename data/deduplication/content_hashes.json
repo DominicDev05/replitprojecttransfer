@@ -1,59 +1,18 @@
 {
-  "1aada77da7d72980": {
-    "timestamp": 1758105792.142744,
-    "token_address": "4CBToKTRKfBsv8RMfzMr6VfKQ8PLRYeG6RFGZmq4pump",
-    "token_name": "101 Year Old Pumpfun Livestreamr",
-    "signal_type": "take_profit_partial",
-    "process_id": 172,
-    "content_hash": "1aada77da7d72980",
+  "a3f95d36bc6a312c": {
+    "timestamp": 1758332866.4178429,
+    "token_address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+    "token_name": "USA TIKTOK",
+    "signal_type": "buy",
+    "process_id": 2476,
+    "content_hash": "a3f95d36bc6a312c",
     "metadata": {
-      "token_name": "101 Year Old Pumpfun Livestreamr",
-      "level": "partial",
-      "roi_percent": 104.94940607127145,
-      "reason": "AI Partial Exit (35%): Take 35% profits: approaching significant resistance, substantial gains achieved. Current ROI: +104.9%"
-    }
-  },
-  "5ba9b1066a8ae066": {
-    "timestamp": 1758106891.660383,
-    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
-    "token_name": "TECHLEAD",
-    "signal_type": "take_profit_partial",
-    "process_id": 2103,
-    "content_hash": "5ba9b1066a8ae066",
-    "metadata": {
-      "token_name": "TECHLEAD",
-      "level": "partial",
-      "roi_percent": 59.742647058823536,
-      "reason": "AI Partial Exit (15%): Take 15% profits: prudent risk management. Current ROI: +59.7%",
-      "monitoring_continues": true
-    }
-  },
-  "f779c33671e83b31": {
-    "timestamp": 1758111502.0992677,
-    "token_address": "4xobQBtd2wpYh6dCGTbAJKb9yBuiexUs3FGA95QVpump",
-    "token_name": "TECHLEAD",
-    "signal_type": "sell",
-    "process_id": 111,
-    "content_hash": "f779c33671e83b31",
-    "metadata": {
-      "token_name": "TECHLEAD",
-      "roi_percent": -4.3300653594771195,
-      "reason": "Major Drawdown: 45.1% from peak",
-      "monitoring_hours": 3.9070021520058313
-    }
-  },
-  "743d8c7865e80632": {
-    "timestamp": 1758190171.8425975,
-    "token_address": "B3JGm4fTCF1Yj5EPNB7udYUWz8z9vLfYQg5kpSJepump",
-    "token_name": "OG",
-    "signal_type": "sell",
-    "process_id": 171,
-    "content_hash": "743d8c7865e80632",
-    "metadata": {
-      "token_name": "OG",
-      "roi_percent": -36.29782833505688,
-      "reason": "Stop Loss: -36.3% loss exceeds 25.0% limit",
-      "monitoring_hours": 26.66659042901463
+      "token_name": "USA TIKTOK",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 11,
+      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (71% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (85/100) could drive momentum. Included for AI learning and pattern development.",
+      "ai_confidence": 71.0,
+      "signal_category": "LEARNING_SIGNAL"
     }
   }
 }

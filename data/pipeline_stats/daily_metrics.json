@@ -1,13 +1,13 @@
 {
   "2025-09-20": {
     "date": "2025-09-20",
-    "total_decisions": 9,
+    "total_decisions": 10,
     "high_confidence_bullish": 6,
-    "learning_signals": 3,
-    "avg_ai_confidence": 74.67347527322175,
-    "avg_conviction_score": 6.888888888888889,
-    "confidence_sum": 672.0612774589958,
-    "conviction_sum": 62,
+    "learning_signals": 4,
+    "avg_ai_confidence": 74.30612774589959,
+    "avg_conviction_score": 7.3,
+    "confidence_sum": 743.0612774589958,
+    "conviction_sum": 73,
     "tokens_processed": [
       "The Official 67 Coin",
       "RECRUIT",
@@ -17,9 +17,10 @@
       "One bull run to change your life",
       "ELEVATE",
       "RateCoin",
-      "WagerFi"
+      "WagerFi",
+      "USA TIKTOK"
     ],
-    "bullish_ratio": 0.6666666666666666,
-    "learning_ratio": 0.3333333333333333
+    "bullish_ratio": 0.6,
+    "learning_ratio": 0.4
   }
 }

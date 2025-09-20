@@ -97,5 +97,16 @@
     "signal_category": "LEARNING_SIGNAL",
     "historical_sample_size": 20,
     "pattern_score": 3
+  },
+  {
+    "timestamp": 1758332865.857975,
+    "datetime": "2025-09-20 01:47:45",
+    "token_name": "USA TIKTOK",
+    "ai_confidence": 71.0,
+    "confidence_analyzer_score": 71.0,
+    "learning_ai_score": 55.0,
+    "signal_category": "LEARNING_SIGNAL",
+    "historical_sample_size": 20,
+    "pattern_score": 18
   }
 ]

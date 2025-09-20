@@ -1419,5 +1419,201 @@
       "max_roi": 0.0,
       "drawdown": 0.03447087211306529
     }
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +0.0%",
+      "confidence": 0.72,
+      "technical_context": {
+        "current_roi": 0.0,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 2.0679632822672526e-05,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "unknown",
+        "social_momentum": 0,
+        "profit_velocity": 0.0,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1758332866.515808
+    },
+    "token_context": {
+      "symbol": "USATOK",
+      "address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+      "entry_price": 0.0004409,
+      "current_price": 0.0004409,
+      "market_cap": 440975,
+      "entry_market_cap": 447147,
+      "liquidity": 0
+    },
+    "tracking_state": {
+      "entry_time": 1758332866.4411175,
+      "current_roi": 0.0,
+      "max_roi": 0.0,
+      "drawdown": 0.0
+    }
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +17.8%",
+      "confidence": 0.84,
+      "technical_context": {
+        "current_roi": 17.78180993422545,
+        "max_roi_achieved": 17.78180993422545,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 8.423609530528386,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "unknown",
+        "social_momentum": 0,
+        "profit_velocity": 2.110948977842583,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1758363191.4355156
+    },
+    "token_context": {
+      "symbol": "USATOK",
+      "address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+      "entry_price": 0.0004409,
+      "current_price": 0.0005193,
+      "market_cap": 519304,
+      "entry_market_cap": 447147,
+      "liquidity": 0
+    },
+    "tracking_state": {
+      "entry_time": 1758332866.4411175,
+      "current_roi": 17.78180993422545,
+      "max_roi": 17.78180993422545,
+      "drawdown": 0.0
+    }
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +17.8%",
+      "confidence": 0.84,
+      "technical_context": {
+        "current_roi": 17.78180993422545,
+        "max_roi_achieved": 17.78180993422545,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 8.424155078728994,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "unknown",
+        "social_momentum": 0,
+        "profit_velocity": 2.1108122724257745,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1758363193.3995008
+    },
+    "token_context": {
+      "symbol": "USATOK",
+      "address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+      "entry_price": 0.0004409,
+      "current_price": 0.0005193,
+      "market_cap": 519304,
+      "entry_market_cap": 447147,
+      "liquidity": 0
+    },
+    "tracking_state": {
+      "entry_time": 1758332866.4411175,
+      "current_roi": 17.78180993422545,
+      "max_roi": 17.78180993422545,
+      "drawdown": 0.0
+    }
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +17.8%",
+      "confidence": 0.84,
+      "technical_context": {
+        "current_roi": 17.78180993422545,
+        "max_roi_achieved": 17.78180993422545,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 8.508264975150427,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "unknown",
+        "social_momentum": 0,
+        "profit_velocity": 2.0899454797705257,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1758363496.1951163
+    },
+    "token_context": {
+      "symbol": "USATOK",
+      "address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+      "entry_price": 0.0004409,
+      "current_price": 0.0005193,
+      "market_cap": 519304,
+      "entry_market_cap": 447147,
+      "liquidity": 0
+    },
+    "tracking_state": {
+      "entry_time": 1758332866.4411175,
+      "current_roi": 17.78180993422545,
+      "max_roi": 17.78180993422545,
+      "drawdown": 0.0
+    }
   }
 ]

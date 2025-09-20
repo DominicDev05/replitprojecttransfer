@@ -250,5 +250,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc": {
+    "token_address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+    "token_name": "USA TIKTOK",
+    "token_symbol": "USATOK",
+    "signal_timestamp": "2025-09-20T01:47:45.892986",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 11,
+    "entry_price": 0.0004409,
+    "entry_market_cap": 447147.3625873375,
+    "entry_liquidity": 685368.38,
+    "entry_volume_24h": 25804261.45,
+    "age_hours_at_signal": 0.7914163755555556,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0004409,
+    "worst_price": 0.0004409,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

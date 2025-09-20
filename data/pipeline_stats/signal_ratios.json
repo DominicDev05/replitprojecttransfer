@@ -89,8 +89,18 @@
       "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (61% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (70/100) could drive momentum. Included for AI learning and pattern develo...",
       "market_cap": 104752.27307864508,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1758332865.8975735,
+      "token_name": "USA TIKTOK",
+      "token_address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
+      "category": "LEARNING_SIGNAL",
+      "ai_confidence": 71.0,
+      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (71% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (85/100) could drive momentum. Included for AI learning and pattern develo...",
+      "market_cap": 447147.3625873375,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1758332144.677376,
-  "total_signals": 9
+  "last_updated": 1758332865.8975801,
+  "total_signals": 10
 }

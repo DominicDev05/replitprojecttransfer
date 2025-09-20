@@ -210,6 +210,13 @@ class TelegramSignalService:
         if self._is_duplicate(token_data, "buy"):
             return True  # Already handled
         
+        # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
+        safety_check = await self._emergency_safety_verification(token_data)
+        if not safety_check['safe']:
+            logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name}: {safety_check['reason']}")
+            logger.error(f"🚫 CRITICAL: Blocking potentially dangerous signal to protect users")
+            return False  # Block signal completely
+        
         # Import transport layer
         try:
             from reliable_telegram_sender import send_enhanced_buy_signal
@@ -431,6 +438,68 @@ class TelegramSignalService:
                 continue
         
         logger.error("❌ [UnifiedSender] ALL tracking systems failed")
+
+    async def _emergency_safety_verification(self, token_data: Dict) -> Dict[str, Any]:
+        """
+        🚨 EMERGENCY SAFETY GATE 🚨
+        Final verification before any signal reaches users - prevents rug pulls
+        """
+        token_name = token_data.get('name', 'Unknown')
+        token_address = token_data.get('address', '')
+        signal_category = token_data.get('signal_category', 'UNKNOWN')
+        
+        # EMERGENCY RULE 1: No LEARNING_SIGNAL to users until they meet full safety
+        if signal_category == 'LEARNING_SIGNAL':
+            return {
+                'safe': False,
+                'reason': 'LEARNING_SIGNAL disabled for user safety - internal logging only'
+            }
+        
+        # EMERGENCY RULE 2: Fresh liquidity verification (within 30 seconds)
+        try:
+            import requests
+            import time
+            
+            # Get fresh DexScreener data
+            dex_url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
+            response = requests.get(dex_url, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                pairs = data.get('pairs', [])
+                
+                if not pairs:
+                    return {'safe': False, 'reason': 'No trading pairs found - not tradeable'}
+                
+                # Check main pair liquidity
+                main_pair = pairs[0]  # Highest volume pair
+                fresh_liquidity = main_pair.get('liquidity', {}).get('usd', 0)
+                
+                # EMERGENCY RULE 3: Minimum $5K liquidity floor (non-adjustable)
+                if fresh_liquidity < 5000:
+                    return {
+                        'safe': False, 
+                        'reason': f'Fresh liquidity ${fresh_liquidity:,.0f} below $5K safety floor'
+                    }
+                
+                logger.info(f"✅ [SAFETY_GATE] Fresh liquidity verified: ${fresh_liquidity:,.0f} for {token_name}")
+                
+        except Exception as e:
+            logger.error(f"❌ [SAFETY_GATE] Failed fresh liquidity check for {token_name}: {e}")
+            return {'safe': False, 'reason': 'Fresh liquidity verification failed'}
+        
+        # EMERGENCY RULE 4: Security verification required
+        security_verified = token_data.get('security_verified', False)
+        has_liquidity_lock = token_data.get('has_liquidity_lock', False)
+        
+        if not security_verified:
+            return {'safe': False, 'reason': 'Security verification not completed'}
+        
+        if not has_liquidity_lock:
+            return {'safe': False, 'reason': 'No liquidity lock detected - rug pull risk'}
+        
+        # All safety checks passed
+        return {'safe': True, 'reason': 'All safety checks passed'}
 
 
 # Global singleton instance
