@@ -21,6 +21,11 @@ async def send_notification(channel: str, data: dict) -> bool:
         return False
 
 async def send_telegram_notification(data: dict) -> bool:
+    """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+    print("🚫 SECURITY BREACH BLOCKED: alpha_meme_analyzer telegram notifier bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
     """
     Send notification via Telegram bot.
     """

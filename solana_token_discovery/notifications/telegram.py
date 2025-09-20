@@ -40,6 +40,11 @@ class TelegramNotifier:
             logger.warning("Telegram notifier disabled due to missing credentials")
     
     async def send_notifications(self) -> int:
+        """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+        logger.error("🚫 SECURITY BREACH BLOCKED: solana_token_discovery telegram notifier bypassed volume guard - use unified_sender.py")
+        return 0
+        
+        # OLD BYPASS CODE DISABLED:
         """
         Send notifications for new signals.
         

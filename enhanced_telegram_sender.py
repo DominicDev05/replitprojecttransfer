@@ -208,6 +208,11 @@ Max. Target —> ${format_market_cap(max_target)} ({multiplier_max:.1f}x)
         return signal
     
     def send_signal(self, token_data: Dict[str, Any], parse_mode: str = 'Markdown') -> bool:
+        """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+        logger.error("🚫 SECURITY BREACH BLOCKED: enhanced_telegram_sender bypassed volume guard - use unified_sender.py")
+        return False
+        
+        # OLD BYPASS CODE DISABLED:
         """
         Send a signal to Telegram
         
@@ -322,6 +327,11 @@ Max. Target —> ${format_market_cap(max_target)} ({multiplier_max:.1f}x)
 telegram_sender = EnhancedTelegramSender()
 
 def send_signal(token_data: Dict[str, Any]) -> bool:
+    """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
+    logger.error("🚫 SECURITY BREACH BLOCKED: enhanced_telegram_sender global function bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
     """
     Send a signal using the enhanced Telegram sender
     
