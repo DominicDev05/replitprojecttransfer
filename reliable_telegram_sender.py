@@ -121,6 +121,14 @@ def _should_block_duplicate(token_address: str, message_type: str, message: str)
 
 def send_message(message: str, parse_mode="Markdown") -> bool:
     """
+    🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard
+    All signals must go through unified_sender.py with volume verification
+    """
+    logger.error("🚫 SECURITY BREACH BLOCKED: reliable_telegram_sender bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
+    """
     Send a message to Telegram with multiple fallbacks
     
     Args:
@@ -197,6 +205,13 @@ def _format_duration(hours: float) -> str:
 
 def send_enhanced_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", conviction_score: int = 8, ai_reasoning: str = None) -> bool:
     """
+    🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard
+    """
+    logger.error("🚫 SECURITY BREACH BLOCKED: send_enhanced_buy_signal bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
+    """
     Enhanced buy signal sender with AI confidence and 80/20 system integration
     Includes AI confidence percentage and bullish reasoning category in messages
     """
@@ -234,6 +249,13 @@ def send_enhanced_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY
     return send_buy_signal(enhanced_token_data, signal_type, conviction_score, ai_reasoning)
 
 def send_buy_signal(token_data: Dict[str, Any], signal_type: str = "BUY", conviction_score: int = 8, ai_reasoning: str = None) -> bool:
+    """
+    🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard
+    """
+    logger.error("🚫 SECURITY BREACH BLOCKED: send_buy_signal bypassed volume guard - use unified_sender.py")
+    return False
+    
+    # OLD BYPASS CODE DISABLED:
     """
     Send a buy signal to Telegram
     
