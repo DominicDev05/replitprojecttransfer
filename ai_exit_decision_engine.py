@@ -228,6 +228,28 @@ class AIExitDecisionEngine:
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
         try:
+            # 🚨 CRITICAL RUG KILL-SWITCH 🚨
+            # Check for liquidity removal (rug pull) before any analysis
+            current_liquidity = token_data.get('liquidity', 0)
+            if current_liquidity == 0:
+                logger.error(f"🚨 RUG PULL DETECTED: {token_data.get('name', 'Unknown')} has ZERO liquidity!")
+                logger.error(f"🚨 EMERGENCY EXIT: Overriding all AI decisions - immediate exit required")
+                return ExitDecision(
+                    action_type='emergency_rug_exit',
+                    percent_to_exit=100.0,
+                    reasoning='🚨 CRITICAL RUG PULL ALERT: Liquidity removed ($0) - immediate exit required. Token is no longer tradeable.',
+                    confidence=1.0,
+                    technical_context={'emergency': True, 'liquidity': 0, 'rug_detected': True},
+                    risk_assessment={'risk_level': 'CRITICAL', 'rug_pull': True},
+                    potential_upside=0.0,
+                    decision_timestamp=time.time()
+                )
+            
+            # Additional safety check for very low liquidity
+            if current_liquidity > 0 and current_liquidity < 5000:
+                logger.warning(f"⚠️ LOW LIQUIDITY WARNING: {token_data.get('name', 'Unknown')} liquidity: ${current_liquidity:,.0f}")
+                # Continue with analysis but flag as high risk
+            
             # Get technical context
             context = self.context_aggregator.get_technical_context(token_data, tracking_state)
             
