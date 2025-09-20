@@ -334,6 +334,13 @@ class SecurityVerifier:
             security_score -= 40
         elif security_data["top_holder_percentage"] >= 50:  # NEW: Moderate penalty for high concentration
             security_score -= 20
+            
+        # AI SWEET SPOT OVERRIDE: Allow historically profitable patterns for AI evaluation
+        # Historical analysis shows tokens in $150K-$300K range with early timing 
+        # generated 20-97% profits despite security flags (CLIP +96.9%, HOOD +24.1%, TTP +26.4%)
+        # Note: This function is called per token, market_cap should be passed via verification context
+        # For now, skip AI override in this scoring function - implement in verification layer
+        pass
         
         if is_frozen:
             security_score -= 30

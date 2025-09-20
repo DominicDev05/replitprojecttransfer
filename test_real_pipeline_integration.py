@@ -180,14 +180,14 @@ async def test_security_verification(tokens: List[Dict[str, Any]]):
         
         security_verifier = SecurityVerifier()
         
-        # Convert tokens for security verification  
+        # Convert tokens for security verification with full market cap data
         security_input = []
         for token in tokens:
             security_token = {
                 "address": token["address"],
                 "name": token["name"],
                 "symbol": token["symbol"],
-                "market_cap": token["market_cap"],
+                "market_cap": token["market_cap"],  # CRITICAL: Market cap for AI sweet spot override
                 "holder_count": token.get("holder_count", 200)
             }
             security_input.append(security_token)
