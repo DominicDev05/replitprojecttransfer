@@ -109,19 +109,27 @@ class UserSuccessCriteriaEvaluator:
         if final_roi < -50:  # Major loss
             return self._create_evaluation("failure", "major_loss", "Major loss - matches user failure pattern")
         
-        # ✅ SUCCESS PATTERNS (like user's successes)
-        if profit_multiplier >= 3.0 and holding_time_hours >= 4:  # 3x+ profits held 4+ hours
+        # ✅ SUCCESS PATTERNS (like user's successes) - FIXED: Relaxed time requirements per architect
+        if profit_multiplier >= 3.0:  # 3x+ profits - immediate success regardless of time
             return self._create_evaluation("success", "excellent", f"Excellent: {profit_multiplier:.1f}x profits, {holding_time_hours:.1f}h window")
         
-        if profit_multiplier >= 2.0 and holding_time_hours >= 1:  # 2x+ profits held 1+ hours  
+        # Handle missing time data - if high ROI but no time data, still consider success
+        if profit_multiplier >= 2.0 and holding_time_hours == 0:  # High ROI but no time data
+            return self._create_evaluation("success", "high_roi_no_time", f"Success: {profit_multiplier:.1f}x profits (time data missing but high ROI)")
+        
+        if profit_multiplier >= 2.0 and holding_time_hours >= 0.25:  # 2x+ profits with 15+ min window
             return self._create_evaluation("success", "good", f"Good: {profit_multiplier:.1f}x profits, {holding_time_hours:.1f}h window")
         
-        # ✅❌ MIXED PATTERNS (profitable but concerning)
-        if profit_multiplier >= 1.5 and holding_time_hours >= 0.5:  # 1.5x+ but brief
-            if holding_time_hours < 2 or profit_multiplier < 2:
-                return self._create_evaluation("mixed", "brief_profit", f"Mixed: {profit_multiplier:.1f}x profits but brief window")
+        # Handle brief but profitable spikes
+        if profit_multiplier >= 2.0 and holding_time_hours < 0.25:  # Brief spike < 15 min
+            return self._create_evaluation("mixed", "brief_spike", f"Mixed: {profit_multiplier:.1f}x profits but very brief window (<15min)")
+        
+        # ✅❌ MIXED PATTERNS (profitable but concerning) - FIXED: Lowered requirements  
+        if profit_multiplier >= 1.5 and holding_time_hours >= 0.25:  # 1.5x+ with 15+ min window
+            if holding_time_hours >= 2 and profit_multiplier >= 1.8:  # Promote longer holds
+                return self._create_evaluation("success", "adequate", f"Adequate: {profit_multiplier:.1f}x profits with good window")
             else:
-                return self._create_evaluation("success", "adequate", f"Adequate: {profit_multiplier:.1f}x profits")
+                return self._create_evaluation("mixed", "brief_profit", f"Mixed: {profit_multiplier:.1f}x profits but brief window")
         
         # ❌ INSUFFICIENT PROFIT PATTERNS
         if profit_multiplier < 1.2:  # Less than 20% profit potential
