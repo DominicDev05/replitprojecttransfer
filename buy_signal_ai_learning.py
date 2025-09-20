@@ -105,6 +105,90 @@ class BuySignalAILearning:
         except Exception as e:
             logger.error(f"Error loading sustainable ROI education: {e}")
     
+    def _evaluate_sustainable_roi(self, token_data: Dict[str, Any], roi_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Evaluate if an outcome represents sustainable ROI or pump-and-dump pattern"""
+        
+        final_roi = roi_data.get("final_roi", 0)
+        max_roi = roi_data.get("max_roi", 0)
+        holding_time_minutes = roi_data.get("holding_time_minutes", 0)
+        exit_reason = roi_data.get("exit_reason", "")
+        
+        # Security checks
+        has_liquidity_lock = token_data.get("has_liquidity_lock", False)
+        is_mintable = token_data.get("is_mintable", True)
+        top_holder_percentage = token_data.get("top_holder_percentage", 0)
+        
+        # Clear failure cases (learn from these)
+        if exit_reason in ["rug_pull", "liquidity_removed", "token_dead"]:
+            return {
+                "sustainable": False,
+                "clear_failure": True,
+                "reason": f"Clear rug pull/failure - learn to avoid ({exit_reason})"
+            }
+        
+        # Security red flags indicate rug pull risk
+        if not has_liquidity_lock:
+            return {
+                "sustainable": False,
+                "clear_failure": True,
+                "reason": "No liquidity lock - rug pull risk (learn to avoid)"
+            }
+        
+        if is_mintable:
+            return {
+                "sustainable": False,
+                "clear_failure": True,
+                "reason": "Mintable token - dilution risk (learn to avoid)"
+            }
+        
+        if top_holder_percentage > 35:
+            return {
+                "sustainable": False,
+                "clear_failure": True,
+                "reason": f"High concentration {top_holder_percentage:.1f}% - whale dump risk"
+            }
+        
+        # Sustainable success criteria
+        if final_roi >= 30 and holding_time_minutes >= 120:  # 30%+ gains held for 2+ hours
+            sustainability_ratio = final_roi / max(max_roi, final_roi) if max_roi > 0 else 1.0
+            if sustainability_ratio >= 0.5:  # Final ROI is at least 50% of peak
+                return {
+                    "sustainable": True,
+                    "clear_failure": False,
+                    "reason": f"Sustainable {final_roi:.1f}% gains held {holding_time_minutes:.0f}min"
+                }
+        
+        # Pump-and-dump patterns (don't learn from these)
+        if max_roi > 50 and final_roi < max_roi * 0.3:  # Big spike then crash
+            return {
+                "sustainable": False,
+                "clear_failure": False,
+                "reason": f"Pump-dump: {max_roi:.1f}% peak crashed to {final_roi:.1f}%"
+            }
+        
+        # Brief spikes (not sustainable)
+        if final_roi > 0 and holding_time_minutes < 60:  # Less than 1 hour
+            return {
+                "sustainable": False,
+                "clear_failure": False,
+                "reason": f"Brief spike: {final_roi:.1f}% for only {holding_time_minutes:.0f}min"
+            }
+        
+        # Clear losses (learn from these)
+        if final_roi < -20:
+            return {
+                "sustainable": False,
+                "clear_failure": True,
+                "reason": f"Clear loss {final_roi:.1f}% - learn to avoid pattern"
+            }
+        
+        # Marginal cases - don't learn from unclear patterns
+        return {
+            "sustainable": False,
+            "clear_failure": False,
+            "reason": f"Unclear pattern: {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min"
+        }
+    
     def save_buy_learning_data(self):
         """Save buy signal learning data"""
         try:
@@ -134,9 +218,31 @@ class BuySignalAILearning:
             logger.error(f"Error saving buy learning data: {e}")
     
     def record_buy_signal_outcome(self, token_data: Dict[str, Any], final_roi: float, 
-                                max_roi: float, hours_held: float, conviction_score: int):
-        """Record the outcome of a buy signal for AI learning"""
+                                max_roi: float, hours_held: float, conviction_score: int, exit_reason: str = "unknown"):
+        """Record the outcome of a buy signal for AI learning - SUSTAINABLE ROI FOCUSED"""
         try:
+            # SUSTAINABLE ROI EVALUATION: Only learn from quality patterns
+            roi_data = {
+                "final_roi": final_roi,
+                "max_roi": max_roi,
+                "holding_time_minutes": int(hours_held * 60),  # Convert hours to minutes
+                "exit_reason": exit_reason,
+                "was_profitable": final_roi > 0,
+                "was_10x_plus": max_roi >= 1000
+            }
+            
+            # Evaluate if this outcome represents sustainable ROI
+            sustainable_assessment = self._evaluate_sustainable_roi(token_data, roi_data)
+            
+            # CORRECT PROFITABILITY CLASSIFICATION FOR LEARNING
+            # If it's a clear failure (rug pull risk), treat as unprofitable regardless of actual ROI
+            is_sustainable_success = sustainable_assessment.get("sustainable", False)
+            is_clear_failure = sustainable_assessment.get("clear_failure", False)
+            
+            # For learning purposes: only sustainable successes count as profitable
+            learning_was_profitable = is_sustainable_success  # Only true sustainable successes
+            learning_roi = final_roi if is_sustainable_success else min(-30, -abs(final_roi))  # Failures get negative learning ROI
+            
             outcome = {
                 "timestamp": time.time(),
                 "token_address": token_data.get("address"),
@@ -147,33 +253,47 @@ class BuySignalAILearning:
                 "social_score": token_data.get("social_strength", 50),
                 "chart_momentum": token_data.get("chart_momentum", "neutral"),
                 "conviction_score": conviction_score,
-                "final_roi": final_roi,
+                "final_roi": final_roi,  # Actual ROI for tracking
+                "learning_roi": learning_roi,  # ROI for learning models (negative for failures)
                 "max_roi": max_roi,
                 "hours_held": hours_held,
-                "was_10x_plus": max_roi >= 1000,  # 10x = 1000% ROI
-                "was_profitable": final_roi > 0,
-                "was_major_loss": final_roi < -50
+                "was_10x_plus": max_roi >= 1000 and is_sustainable_success,  # Only sustainable 10x count
+                "was_profitable": learning_was_profitable,  # Only sustainable successes count as profitable
+                "was_major_loss": final_roi < -50 or is_clear_failure,  # Clear failures are major losses
+                # NEW: Sustainable ROI tracking
+                "is_sustainable": is_sustainable_success,
+                "sustainable_reason": sustainable_assessment.get("reason", ""),
+                "clear_failure": is_clear_failure,
+                "has_liquidity_lock": token_data.get("has_liquidity_lock", False),
+                "is_mintable": token_data.get("is_mintable", True),
+                "top_holder_percentage": token_data.get("top_holder_percentage", 0),
+                "exit_reason": exit_reason
             }
             
-            self.buy_outcomes.append(outcome)
-            
-            # Learn from this outcome
-            self._update_learning_models(outcome)
+            # ONLY LEARN FROM SUSTAINABLE PATTERNS OR CLEAR FAILURES
+            if sustainable_assessment.get("sustainable", False) or sustainable_assessment.get("clear_failure", False):
+                self.buy_outcomes.append(outcome)
+                
+                # Learn from this outcome
+                self._update_learning_models(outcome)
+                
+                roi_status = "🚀 10x+" if outcome["was_10x_plus"] else "📈 Profitable" if outcome["was_profitable"] else "📉 Loss"
+                logger.info(f"📚 SUSTAINABLE LEARNING: {token_data.get('symbol')} - {roi_status} ({sustainable_assessment['reason']})")
+            else:
+                logger.warning(f"🚫 FILTERED OUT: {token_data.get('symbol')} - {sustainable_assessment['reason']} (not learning from unclear patterns)")
             
             # Save data
             self.save_buy_learning_data()
-            
-            roi_status = "🚀 10x+" if outcome["was_10x_plus"] else "📈 Profitable" if outcome["was_profitable"] else "📉 Loss"
-            logger.info(f"🧠 Recorded buy outcome: {token_data.get('symbol')} - {roi_status} (Final: {final_roi:.1f}%, Max: {max_roi:.1f}%)")
             
         except Exception as e:
             logger.error(f"❌ Failed to record buy outcome: {e}")
     
     def _update_learning_models(self, outcome: Dict[str, Any]):
-        """Update AI learning models based on new outcome"""
+        """Update AI learning models based on new outcome - SUSTAINABLE ROI FOCUSED"""
         try:
-            # Update conviction score effectiveness
+            # Update conviction score effectiveness using LEARNING ROI (not actual ROI)
             conviction_score = outcome["conviction_score"]
+            learning_roi = outcome.get("learning_roi", outcome["final_roi"])  # Use learning ROI for statistics
             
             if conviction_score not in self.conviction_adjustments:
                 self.conviction_adjustments[conviction_score] = {
@@ -189,16 +309,16 @@ class BuySignalAILearning:
             
             adj = self.conviction_adjustments[conviction_score]
             adj["total_signals"] += 1
-            adj["total_roi"] += outcome["final_roi"]
-            adj["max_roi_seen"] = max(adj["max_roi_seen"], outcome["max_roi"])
+            adj["total_roi"] += learning_roi  # Use learning ROI (negative for failures)
+            adj["max_roi_seen"] = max(adj["max_roi_seen"], outcome["max_roi"]) if outcome["is_sustainable"] else adj["max_roi_seen"]
             
-            if outcome["was_profitable"]:
+            if outcome["was_profitable"]:  # Only sustainable successes count as profitable
                 adj["profitable_signals"] += 1
             
-            if outcome["was_10x_plus"]:
+            if outcome["was_10x_plus"]:  # Only sustainable 10x count
                 adj["ten_x_count"] += 1
             
-            # Calculate metrics
+            # Calculate metrics using corrected data
             adj["avg_roi"] = adj["total_roi"] / adj["total_signals"]
             adj["success_rate"] = adj["profitable_signals"] / adj["total_signals"]
             

@@ -490,10 +490,35 @@ class AIConfidenceAnalyzer:
         return min(0.9, max(0.01, base_probability))
     
     def _generate_ai_reasoning(self, token_data: Dict, winners: List, losers: List,
-                              base_conf: float, pattern_score: float, risk_adj: float, final_conf: float) -> str:
-        """Generate specific bullish reasoning explaining WHY the token will make money"""
+                              base_conf: float, pattern_score: float, risk_adj: float, final_conf: float, 
+                              sustainable_roi_penalty: float = 0.0) -> str:
+        """Generate specific reasoning explaining confidence score and sustainable ROI assessment"""
         token_name = token_data.get('name', 'Token')
         total_similar = len(winners) + len(losers)
+        
+        # Start with sustainable ROI assessment if there are penalties
+        reasoning_parts = []
+        if sustainable_roi_penalty < 0:
+            risk_factors = []
+            if not token_data.get("has_liquidity_lock", False):
+                risk_factors.append("no liquidity lock")
+            if token_data.get("is_mintable", False):
+                risk_factors.append("mintable token")
+            if token_data.get("top_holder_percentage", 0) > 35:
+                risk_factors.append(f"high concentration ({token_data.get('top_holder_percentage', 0):.1f}%)")
+            
+            market_cap = token_data.get("market_cap", 1)
+            volume_24h = token_data.get("volume_24h", 0)
+            if market_cap > 0 and volume_24h / market_cap > 5:
+                risk_factors.append("suspicious volume/MC ratio")
+            
+            if token_data.get("social_score", 0) > 95:
+                risk_factors.append("suspiciously high social score")
+            
+            if risk_factors:
+                reasoning_parts.append(f"⚠️ SUSTAINABLE ROI RISKS: {', '.join(risk_factors)} (confidence reduced by {abs(sustainable_roi_penalty):.0f}%)")
+        else:
+            reasoning_parts.append("✅ SUSTAINABLE ROI CHECK: No major rug pull risks detected")
         
         # 80/20 BULLISH REASONING SYSTEM
         if final_conf >= 75:
