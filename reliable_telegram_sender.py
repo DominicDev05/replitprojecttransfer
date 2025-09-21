@@ -3,6 +3,9 @@ Reliable Telegram Sender
 
 This module provides a more reliable way to send Telegram messages
 by using multiple fallback methods, including take-profit and sell signals.
+
+SECURITY WARNING: This legacy sender bypasses signal security controls.
+Only the unified_sender should be used for new signals.
 """
 
 import os
@@ -13,6 +16,37 @@ import datetime
 import time
 import hashlib
 from typing import Dict, Any, Optional
+
+# SECURITY GUARD: Block unauthorized signal sending
+if not os.environ.get("FORCE_LEGACY_SENDER") == "1":
+    logging.warning("🚫 BLOCKED_LEGACY_SENDER: reliable_telegram_sender blocked for security")
+    logging.warning("🔒 All signals must go through unified_sender with SignalSecurityMonitor validation")
+    logging.warning("💡 Use FORCE_LEGACY_SENDER=1 only for emergency testing")
+    
+    # Define dummy functions to prevent errors but block functionality
+    def send_message(*args, **kwargs):
+        logging.error("🚫 Legacy sender blocked - use unified_sender instead")
+        return False
+    
+    def send_buy_signal(*args, **kwargs):
+        logging.error("🚫 Legacy buy signal blocked - use unified_sender instead") 
+        return False
+        
+    def send_sell_signal(*args, **kwargs):
+        logging.error("🚫 Legacy sell signal blocked - use unified_sender instead")
+        return False
+    
+    def send_take_profit_signal(*args, **kwargs):
+        logging.error("🚫 Legacy take-profit signal blocked - use unified_sender instead")
+        return False
+    
+    # Exit early to prevent the rest of the module from loading
+    # Define module-level functions to prevent import errors
+    __all__ = ['send_message', 'send_buy_signal', 'send_sell_signal', 'send_take_profit_signal']
+    
+    # Block further execution of the module
+    import sys
+    sys.exit()
 
 # Set up logging
 logging.basicConfig(
