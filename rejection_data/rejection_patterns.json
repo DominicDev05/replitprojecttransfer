@@ -199,12 +199,12 @@
   },
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
-    "count": 76,
-    "avg_market_cap": 248666.15513113362,
-    "avg_liquidity": 294006.2314473684,
-    "avg_volume_24h": 13661971.169868434,
+    "count": 77,
+    "avg_market_cap": 249576.9602174447,
+    "avg_liquidity": 291141.291038961,
+    "avg_volume_24h": 13485340.532337675,
     "first_seen": "2025-09-20T16:07:03.882550",
-    "last_seen": "2025-09-21T13:42:48.478756"
+    "last_seen": "2025-09-21T22:07:43.795514"
   },
   "VOLUME_MANIPULATION_LOW_LIQUIDITY": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_LIQUIDITY",

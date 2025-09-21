@@ -308,5 +308,96 @@
         "reason": "Volume/MC ratio 11.8x exceeds 3.0x limit (MATURE, 97.5m old)"
       }
     ]
+  },
+  "3eqdQKWpaRnFs6AKP2s29bJ3JJkNRAVRBDVcRpMV1vHH": {
+    "token_name": "Charlie Kirk Remembrance Day",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.7890818,
+    "first_attempt_time": 1758492462.7890818,
+    "last_rejection_reason": "Volume/MC ratio 29.7x exceeds 8.0x limit (MEDIUM, 15.2m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.7890818,
+        "reason": "Volume/MC ratio 29.7x exceeds 8.0x limit (MEDIUM, 15.2m old)"
+      }
+    ]
+  },
+  "6DAhvVfdM9ZkZg6zgR88sDUHGjkZhRP8YejMcHfeVEXe": {
+    "token_name": "Charlie Kirks memorial slogan",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.7914593,
+    "first_attempt_time": 1758492462.7914593,
+    "last_rejection_reason": "Volume/MC ratio 64.8x exceeds 3.0x limit (MATURE, 63.9m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.7914593,
+        "reason": "Volume/MC ratio 64.8x exceeds 3.0x limit (MATURE, 63.9m old)"
+      }
+    ]
+  },
+  "DSM4wddn3eTGNvZ9jN67NJAtLNA43yTaSH2j273vHTQg": {
+    "token_name": "Will",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.840584,
+    "first_attempt_time": 1758492462.840584,
+    "last_rejection_reason": "Volume/MC ratio 28.9x exceeds 3.0x limit (MATURE, 198.6m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.840584,
+        "reason": "Volume/MC ratio 28.9x exceeds 3.0x limit (MATURE, 198.6m old)"
+      }
+    ]
+  },
+  "D8zLu4AuboAUmrc3tDcyYnenK9gVpNeEo4r8dGdVL7x3": {
+    "token_name": "0G Labs (\u00d8,G) - AI L1",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.871326,
+    "first_attempt_time": 1758492462.871326,
+    "last_rejection_reason": "Volume/MC ratio 64.9x exceeds 3.0x limit (MATURE, 80.3m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.871326,
+        "reason": "Volume/MC ratio 64.9x exceeds 3.0x limit (MATURE, 80.3m old)"
+      }
+    ]
+  },
+  "EgAHxQTwg6L4fu6hKtK8Z8PZupie2SLMRSqoiQ2SKX4g": {
+    "token_name": "Remembering Charlie Kirk",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.8769155,
+    "first_attempt_time": 1758492462.8769155,
+    "last_rejection_reason": "Volume/MC ratio 51.0x exceeds 8.0x limit (MEDIUM, 23.7m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.8769155,
+        "reason": "Volume/MC ratio 51.0x exceeds 8.0x limit (MEDIUM, 23.7m old)"
+      }
+    ]
+  },
+  "3rSKhRtrjHnSZhRsgoAtrWRVM8rcf8DYv8Quea1epump": {
+    "token_name": "Will",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.879638,
+    "first_attempt_time": 1758492462.879638,
+    "last_rejection_reason": "Volume/MC ratio 4.2x exceeds 3.0x limit (MATURE, 221.5m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.879638,
+        "reason": "Volume/MC ratio 4.2x exceeds 3.0x limit (MATURE, 221.5m old)"
+      }
+    ]
+  },
+  "BR4sacH5vBdoJsdV7aC3X4JZTAAtBPFsDEQsGLy3pump": {
+    "token_name": "House + Gold",
+    "attempts": 1,
+    "last_attempt_time": 1758492462.882521,
+    "first_attempt_time": 1758492462.882521,
+    "last_rejection_reason": "Volume/MC ratio 6.9x exceeds 3.0x limit (MATURE, 671.6m old)",
+    "rejection_history": [
+      {
+        "time": 1758492462.882521,
+        "reason": "Volume/MC ratio 6.9x exceeds 3.0x limit (MATURE, 671.6m old)"
+      }
+    ]
   }
 }
