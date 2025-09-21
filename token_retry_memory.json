@@ -102,5 +102,31 @@
         "reason": "Volume/MC ratio 4.2x exceeds 3.0x limit (MATURE, 238.4m old)"
       }
     ]
+  },
+  "y3Px7zQBLRv2mXzsaN9VJ6oCDmctFu8LLhq3e7dSX2r": {
+    "token_name": "MetaMask Coin",
+    "attempts": 1,
+    "last_attempt_time": 1758461522.2939048,
+    "first_attempt_time": 1758461522.2939048,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1758461522.2939048,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
+      }
+    ]
+  },
+  "4jdswJeqqmstjnDa91Lzz8qZwvfvfTezr6FmhXW5bGb5": {
+    "token_name": "OG Labs",
+    "attempts": 1,
+    "last_attempt_time": 1758461522.2948546,
+    "first_attempt_time": 1758461522.2948546,
+    "last_rejection_reason": "Liquidity/MC ratio 1.6% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1758461522.2948546,
+        "reason": "Liquidity/MC ratio 1.6% too high (max 100%)"
+      }
+    ]
   }
 }

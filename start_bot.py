@@ -129,6 +129,17 @@ async def main():
                         
                         logger.info(f"🎯 Processing token: {token_name}")
                         
+                        # RETRY SYSTEM: Check if token should be processed based on cooldown logic
+                        try:
+                            from token_retry_system import retry_system
+                            should_process, retry_reason = retry_system.should_process_token(token_data)
+                            if not should_process:
+                                logger.info(f"🔄 [RetrySystem] Skipping {token_name}: {retry_reason}")
+                                processed_tokens.add(token_address)
+                                continue
+                        except Exception as e:
+                            logger.warning(f"Retry system check failed for {token_name}: {e}")
+                        
                         # MEMORY FIX: Save token to memory immediately when processing starts
                         # This prevents infinite reprocessing of rejected tokens
                         discovered_token_memory[token_name] = current_time
@@ -195,6 +206,11 @@ async def main():
                             rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < ${liquidity_threshold:,.0f} minimum (dynamic)"
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
+                            # Record retry for liquidity rejection
+                            try:
+                                retry_system.record_rejection(token_data, rejection_reason)
+                            except:
+                                pass
                             processed_tokens.add(token_address)
                             continue
                         
@@ -203,6 +219,11 @@ async def main():
                             rejection_reason = f"market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)"
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
+                            # Record retry for market cap rejection
+                            try:
+                                retry_system.record_rejection(token_data, rejection_reason)
+                            except:
+                                pass
                             processed_tokens.add(token_address)
                             continue
                         
@@ -255,6 +276,11 @@ async def main():
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
+                            # Record retry for market validation rejection
+                            try:
+                                retry_system.record_rejection(token_data, rejection_reason)
+                            except:
+                                pass
                             continue
                         
                         # Check market cap range in real-time

@@ -32,7 +32,7 @@ class TokenRetrySystem:
             2: 20 * 60,   # 20 minutes after second rejection  
             3: 60 * 60,   # 1 hour after third rejection
         }
-        self.max_attempts = 3
+        self.max_attempts = 4  # Initial + 3 retries: 15min, 20min, 1hour
         
     def load_retry_memory(self) -> Dict[str, Dict]:
         """Load retry memory from file"""
