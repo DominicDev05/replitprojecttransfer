@@ -140,27 +140,27 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 100
                 logger.info("🆕 Discovery Strategy: NEWEST TOKENS - PAGE 2")
             elif strategy == 4:
-                # Strategy 5: Small caps exploration (5% of time)
-                sort_method = "marketCapUsd:asc"
+                # Strategy 5: Market cap focused (10% of time) - more emphasis on quality
+                sort_method = "marketCapUsd:desc"
                 skip_offset = 0
-                logger.info("💎 Discovery Strategy: SMALL CAPS - DEEP GEMS")
+                logger.info("💎 Discovery Strategy: QUALITY CAPS - ESTABLISHED TOKENS")
             else:
-                # Strategy 6: Deep discovery (skip top 200) (5% of time)
-                sort_method = "volume_5m:desc"
-                skip_offset = 200
-                logger.info("🔍 Discovery Strategy: DEEP SEARCH - PAGE 3+")
+                # Strategy 6: Liquidity focused (10% of time) - prioritize real liquidity
+                sort_method = "liquidityUsd:desc"
+                skip_offset = 0
+                logger.info("🔍 Discovery Strategy: HIGH LIQUIDITY - REAL TRADING")
             
-            # FUNNEL APPROACH: WIDER DISCOVERY → STRICT AI FILTERING
-            # Expand parameters to get 10-20 tokens reaching AI daily instead of 0
+            # OPTIMIZED FILTERING: Target legitimate tokens in sweet spot ranges
+            # Focus on 150K-400K market cap range where real projects typically exist
             params = {
-                # EXPANDED TIME BOUNDS: 30min-48h for broader opportunity window
-                "minCreatedAt": int((time.time() - 48 * 60 * 60) * 1000),  # 48 hours ago
-                "maxCreatedAt": int((time.time() - 30 * 60) * 1000),       # 30 minutes ago
+                # OPTIMIZED TIME BOUNDS: 2-12 hour window for quality tokens
+                "minCreatedAt": int((time.time() - 12 * 60 * 60) * 1000),  # 12 hours ago
+                "maxCreatedAt": int((time.time() - 2 * 60 * 60) * 1000),   # 2 hours ago
                 
-                # EXPANDED DISCOVERY FILTERS: Cast wider net for AI analysis
-                "minMarketCap": 50000,      # $50K minimum (was $100K)
-                "maxMarketCap": 800000,     # $800K maximum (was $500K)  
-                "minLiquidity": 20000,      # $20K minimum (was $45K)
+                # QUALITY-FOCUSED FILTERS: Target legitimate project sweet spot
+                "minMarketCap": 150000,     # $150K minimum - avoid fresh rugs
+                "maxMarketCap": 400000,     # $400K maximum - avoid mega pumps  
+                "minLiquidity": 60000,      # $60K minimum - ensure real liquidity
                 "minVolume_5m": 5000,       # $5K in 5 minutes - realistic for fresh tokens
                 
                 # SORTING: Different strategies to discover diverse tokens
@@ -263,7 +263,8 @@ class SolanaTrackerFilteredDiscovery:
 
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Apply local age filtering to ensure tokens are between 45 minutes and 72 hours old.
+        Apply local age filtering to ensure tokens are between 2 and 12 hours old.
+        This sweet spot avoids fresh rugs and captures tokens with proven activity.
         
         Args:
             tokens: List of tokens to filter
@@ -273,8 +274,8 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 45 * 60  # 45 minutes
-        max_age_seconds = 72 * 3600  # 72 hours
+        min_age_seconds = 2 * 3600    # 2 hours - avoid fresh rugs
+        max_age_seconds = 12 * 3600   # 12 hours - capture proven tokens
         
         for token in tokens:
             # Get token creation time (try different possible field names)
@@ -305,6 +306,64 @@ class SolanaTrackerFilteredDiscovery:
         
         return filtered_tokens
 
+    def apply_volume_ratio_prescreening(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Apply volume ratio pre-screening to filter out obvious pump & dumps.
+        This catches manipulation before expensive analysis stages.
+        
+        Args:
+            tokens: List of tokens to pre-screen
+            
+        Returns:
+            List of tokens that pass volume ratio checks
+        """
+        filtered_tokens = []
+        
+        for token in tokens:
+            token_name = token.get('name', 'Unknown')
+            market_cap = float(token.get('marketCapUsd', 0))
+            volume_5m = float(token.get('volume_5m', 0))
+            volume_24h = float(token.get('volume', 0) or token.get('volume_24h', 0))
+            liquidity = float(token.get('liquidityUsd', 0))
+            
+            # Skip tokens with missing critical data
+            if market_cap <= 0:
+                logger.debug(f"❌ {token_name}: Missing market cap data")
+                continue
+                
+            # Volume/MC ratio check (3x maximum for legitimate tokens)
+            if volume_24h > 0 and market_cap > 0:
+                volume_mc_ratio = volume_24h / market_cap
+                if volume_mc_ratio > 3.0:
+                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - Volume/MC ratio {volume_mc_ratio:.1f}x exceeds 3.0x limit")
+                    continue
+            
+            # 5-minute volume extrapolation check (for fresh tokens)
+            if volume_5m > 0 and market_cap > 0:
+                # Extrapolate 5min volume to 24h (288 * 5min periods)
+                extrapolated_24h = volume_5m * 288
+                extrap_ratio = extrapolated_24h / market_cap
+                if extrap_ratio > 3.0:
+                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - 5min volume spike {extrap_ratio:.1f}x exceeds 3.0x limit")
+                    continue
+            
+            # Liquidity/MC ratio check (must be between 20-100% for real tokens)
+            if liquidity > 0 and market_cap > 0:
+                liquidity_mc_ratio = liquidity / market_cap
+                if liquidity_mc_ratio < 0.20:
+                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too low (min 20%)")
+                    continue
+                if liquidity_mc_ratio > 1.00:
+                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too high (max 100%)")
+                    continue
+            
+            # Token passed all pre-screening checks
+            logger.info(f"✅ PRE-SCREEN PASS: {token_name} - Volume/MC: {volume_24h/market_cap if market_cap > 0 else 0:.1f}x, Liquidity/MC: {liquidity/market_cap if market_cap > 0 else 0:.1f}%")
+            filtered_tokens.append(token)
+        
+        logger.info(f"📊 Volume pre-screening: {len(tokens)} → {len(filtered_tokens)} tokens passed")
+        return filtered_tokens
+
     def normalize_token_data(self, raw_tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
         Convert Solana Tracker API response to normalized format with real risk data.
@@ -319,9 +378,13 @@ class SolanaTrackerFilteredDiscovery:
         age_filtered_tokens = self.apply_age_filter(raw_tokens)
         logger.info(f"Age filtering: {len(raw_tokens)} → {len(age_filtered_tokens)} tokens")
         
+        # Apply volume ratio pre-screening to filter out obvious pump & dumps
+        volume_filtered_tokens = self.apply_volume_ratio_prescreening(age_filtered_tokens)
+        logger.info(f"Volume pre-screening: {len(age_filtered_tokens)} → {len(volume_filtered_tokens)} tokens")
+        
         normalized_tokens = []
         
-        for token in age_filtered_tokens:
+        for token in volume_filtered_tokens:
             try:
                 # Extract basic token information
                 token_address = token.get("mint", "")
