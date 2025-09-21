@@ -61,11 +61,11 @@ class SolanaTrackerFilteredDiscovery:
             "max_market_cap": 400216,   # SUCCESS PATTERN: Q3 of all winners - maximum successful range
             "min_liquidity": 60000,     # WINNER PATTERN: Higher liquidity = lower rug risk, sustainable pumps
             "max_liquidity": 300000,    # SUCCESS RANGE: Winners had healthy but not excessive liquidity
-            "min_volume_5m": 5000,      # REALISTIC SIGNAL: 5K volume in 5 minutes for fresh tokens
+            "min_volume_5m": 3000,      # EARLY SIGNAL: 3K volume in 5 minutes for very early tokens
             "min_volume_24h": 5000,     # FALLBACK: Use same 5K minimum for 24h (will be 5min volume for new tokens)
             "max_volume_24h": 2000000,  # SUCCESS CEILING: Avoid over-hyped tokens, focus on sustainable growth
             "max_volume_mc_ratio": 3.0, # WINNER ANALYSIS: Successful tokens stayed within healthy ratios
-            "min_age_minutes": 120,     # SUCCESS WINDOW: 2-12 hour sweet spot from winner analysis
+            "min_age_minutes": 0,       # EARLY CATCH: 0 min to catch tokens before first pump
             "max_age_hours": 12,        # OPTIMAL ENTRY: Winners peaked within this timeframe
             "secondary_age_min": 1080,  # BACKUP WINDOW: Secondary opportunity for consistent gains
             "secondary_age_max": 25     # RELIABLE FALLBACK: Proven range for steady performance
@@ -263,8 +263,8 @@ class SolanaTrackerFilteredDiscovery:
 
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Apply local age filtering to ensure tokens are between 2 and 12 hours old.
-        This sweet spot avoids fresh rugs and captures tokens with proven activity.
+        Apply local age filtering using dynamic configuration.
+        Now supports 0 minutes minimum to catch very early tokens before first pump.
         
         Args:
             tokens: List of tokens to filter
@@ -274,8 +274,8 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 2 * 3600    # 2 hours - avoid fresh rugs
-        max_age_seconds = 12 * 3600   # 12 hours - capture proven tokens
+        min_age_seconds = self.filters["min_age_minutes"] * 60  # Use dynamic setting
+        max_age_seconds = self.filters["max_age_hours"] * 3600  # Use dynamic setting
         
         for token in tokens:
             # Get token creation time (try different possible field names)
@@ -306,60 +306,91 @@ class SolanaTrackerFilteredDiscovery:
         
         return filtered_tokens
 
-    def apply_volume_ratio_prescreening(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def apply_volume_ratio_prescreening_with_retry(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
-        Apply volume ratio pre-screening to filter out obvious pump & dumps.
-        This catches manipulation before expensive analysis stages.
+        Apply volume ratio pre-screening with smart retry system.
+        Tokens that fail get cooldown periods instead of permanent rejection.
         
         Args:
             tokens: List of tokens to pre-screen
             
         Returns:
-            List of tokens that pass volume ratio checks
+            List of tokens that pass volume ratio checks OR are ready for retry
         """
         filtered_tokens = []
+        retry_system = None
+        
+        # Try to load retry system
+        try:
+            from token_retry_system import retry_system
+        except ImportError:
+            logger.warning("Retry system not available - using legacy filtering")
         
         for token in tokens:
             token_name = token.get('name', 'Unknown')
+            token_address = token.get('mint', token.get('address', ''))
             market_cap = float(token.get('marketCapUsd', 0))
             volume_5m = float(token.get('volume_5m', 0))
             volume_24h = float(token.get('volume', 0) or token.get('volume_24h', 0))
             liquidity = float(token.get('liquidityUsd', 0))
             
+            # Create token data for retry system
+            token_data = {
+                'name': token_name,
+                'address': token_address,
+                'market_cap': market_cap,
+                'volume_5m': volume_5m,
+                'volume_24h': volume_24h,
+                'liquidity': liquidity
+            }
+            
+            # Check if token should be processed based on retry logic
+            if retry_system:
+                should_process, reason = retry_system.should_process_token(token_data)
+                if not should_process:
+                    logger.debug(f"🔄 [RetrySystem] Skipping {token_name}: {reason}")
+                    continue
+            
             # Skip tokens with missing critical data
             if market_cap <= 0:
                 logger.debug(f"❌ {token_name}: Missing market cap data")
+                if retry_system:
+                    retry_system.record_rejection(token_data, "Missing market cap data")
                 continue
                 
+            rejection_reason = None
+            
             # Volume/MC ratio check (3x maximum for legitimate tokens)
             if volume_24h > 0 and market_cap > 0:
                 volume_mc_ratio = volume_24h / market_cap
                 if volume_mc_ratio > 3.0:
-                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - Volume/MC ratio {volume_mc_ratio:.1f}x exceeds 3.0x limit")
-                    continue
+                    rejection_reason = f"Volume/MC ratio {volume_mc_ratio:.1f}x exceeds 3.0x limit"
             
             # 5-minute volume extrapolation check (for fresh tokens)
-            if volume_5m > 0 and market_cap > 0:
+            if not rejection_reason and volume_5m > 0 and market_cap > 0:
                 # Extrapolate 5min volume to 24h (288 * 5min periods)
                 extrapolated_24h = volume_5m * 288
                 extrap_ratio = extrapolated_24h / market_cap
                 if extrap_ratio > 3.0:
-                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - 5min volume spike {extrap_ratio:.1f}x exceeds 3.0x limit")
-                    continue
+                    rejection_reason = f"5min volume spike {extrap_ratio:.1f}x exceeds 3.0x limit"
             
             # Liquidity/MC ratio check (must be between 20-100% for real tokens)
-            if liquidity > 0 and market_cap > 0:
+            if not rejection_reason and liquidity > 0 and market_cap > 0:
                 liquidity_mc_ratio = liquidity / market_cap
                 if liquidity_mc_ratio < 0.20:
-                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too low (min 20%)")
-                    continue
-                if liquidity_mc_ratio > 1.00:
-                    logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too high (max 100%)")
-                    continue
+                    rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too low (min 20%)"
+                elif liquidity_mc_ratio > 1.00:
+                    rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too high (max 100%)"
             
-            # Token passed all pre-screening checks
-            logger.info(f"✅ PRE-SCREEN PASS: {token_name} - Volume/MC: {volume_24h/market_cap if market_cap > 0 else 0:.1f}x, Liquidity/MC: {liquidity/market_cap if market_cap > 0 else 0:.1f}%")
-            filtered_tokens.append(token)
+            # Handle rejection or acceptance
+            if rejection_reason:
+                logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - {rejection_reason}")
+                if retry_system:
+                    retry_system.record_rejection(token_data, rejection_reason)
+            else:
+                # Token passed all pre-screening checks
+                logger.info(f"✅ PRE-SCREEN PASS: {token_name} - Volume/MC: {volume_24h/market_cap if market_cap > 0 else 0:.1f}x, Liquidity/MC: {liquidity/market_cap if market_cap > 0 else 0:.1f}%")
+                filtered_tokens.append(token)
         
         logger.info(f"📊 Volume pre-screening: {len(tokens)} → {len(filtered_tokens)} tokens passed")
         return filtered_tokens
@@ -378,8 +409,8 @@ class SolanaTrackerFilteredDiscovery:
         age_filtered_tokens = self.apply_age_filter(raw_tokens)
         logger.info(f"Age filtering: {len(raw_tokens)} → {len(age_filtered_tokens)} tokens")
         
-        # Apply volume ratio pre-screening to filter out obvious pump & dumps
-        volume_filtered_tokens = self.apply_volume_ratio_prescreening(age_filtered_tokens)
+        # Apply volume ratio pre-screening with retry system to filter out obvious pump & dumps
+        volume_filtered_tokens = self.apply_volume_ratio_prescreening_with_retry(age_filtered_tokens)
         logger.info(f"Volume pre-screening: {len(age_filtered_tokens)} → {len(volume_filtered_tokens)} tokens")
         
         normalized_tokens = []
@@ -450,6 +481,15 @@ class SolanaTrackerFilteredDiscovery:
         except Exception as e:
             logger.warning(f"Failed to load token memory: {e}")
             processed_token_names = set()
+        
+        # Load retry system for smart cooldowns
+        try:
+            from token_retry_system import retry_system
+            retry_stats = retry_system.get_retry_stats()
+            logger.info(f"🔄 Retry system: {retry_stats['active_retries']} ready, {retry_stats['awaiting_retry']} cooling down, {retry_stats['permanently_blocked']} blocked")
+        except Exception as e:
+            logger.warning(f"Failed to load retry system: {e}")
+            retry_system = None
         
         # Get pre-filtered tokens from Solana Tracker
         raw_tokens = self.search_filtered_tokens()
