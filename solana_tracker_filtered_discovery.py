@@ -65,7 +65,7 @@ class SolanaTrackerFilteredDiscovery:
             "min_volume_24h": 5000,     # FALLBACK: Use same 5K minimum for 24h (will be 5min volume for new tokens)
             "max_volume_24h": 2000000,  # SUCCESS CEILING: Avoid over-hyped tokens, focus on sustainable growth
             "max_volume_mc_ratio": 3.0, # WINNER ANALYSIS: Successful tokens stayed within healthy ratios
-            "min_age_minutes": 0,       # EARLY CATCH: 0 min to catch tokens before first pump
+            "min_age_minutes": 15,      # STABLE ENTRY: 15 min to give tokens chance to establish
             "max_age_hours": 12,        # OPTIMAL ENTRY: Winners peaked within this timeframe
             "secondary_age_min": 1080,  # BACKUP WINDOW: Secondary opportunity for consistent gains
             "secondary_age_max": 25     # RELIABLE FALLBACK: Proven range for steady performance
