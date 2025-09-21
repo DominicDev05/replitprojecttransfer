@@ -20,8 +20,15 @@ class PerformanceReporter:
     def __init__(self):
         self.signals_file = "tracked_signals.json"
         self.last_report_file = "last_performance_report.json"
-        self.bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
-        self.channel_id = os.environ.get("TELEGRAM_CHANNEL_ID", "@coincatcheraibot")
+        # SECURITY: Block direct telegram access - route through unified_sender only
+        if not os.environ.get("FORCE_LEGACY_SENDER") == "1":
+            self.bot_token = None
+            self.channel_id = None
+            logger.warning("🚫 BLOCKED_LEGACY_SENDER: performance_reporter telegram access blocked")
+            logger.warning("🔒 Use unified_sender for any telegram notifications")
+        else:
+            self.bot_token = os.environ.get("TELEGRAM_BOT_TOKEN") 
+            self.channel_id = os.environ.get("TELEGRAM_CHANNEL_ID", "@coincatcheraibot")
         
         logger.info("Performance Reporter initialized")
     

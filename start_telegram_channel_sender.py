@@ -2,7 +2,8 @@
 """
 Telegram Channel Sender
 
-This script sets up a Telegram bot to send signals to a dedicated channel.
+SECURITY WARNING: This legacy channel sender bypasses all signal security controls.
+Only the unified_sender should be used for new signals.
 """
 import os
 import sys
@@ -12,6 +13,16 @@ import argparse
 import asyncio
 from telethon import TelegramClient, functions, types
 from telethon.errors import ChatAdminRequiredError, ChannelPrivateError
+
+# SECURITY GUARD: Block unauthorized signal sending
+if not os.environ.get("FORCE_LEGACY_SENDER") == "1":
+    logging.error("🚫 BLOCKED_LEGACY_SENDER: start_telegram_channel_sender.py blocked for security")
+    logging.error("🔒 All signals must go through unified_sender with SignalSecurityMonitor validation")
+    logging.error("💡 Use FORCE_LEGACY_SENDER=1 only for emergency testing")
+    
+    # Block further execution
+    import sys
+    sys.exit("🚫 Legacy sender blocked - use unified_sender instead")
 
 # Configure logging
 logging.basicConfig(
