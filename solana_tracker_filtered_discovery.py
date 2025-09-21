@@ -153,15 +153,15 @@ class SolanaTrackerFilteredDiscovery:
             # OPTIMIZED FILTERING: Target legitimate tokens in sweet spot ranges
             # Focus on 150K-400K market cap range where real projects typically exist
             params = {
-                # OPTIMIZED TIME BOUNDS: 2-12 hour window for quality tokens
-                "minCreatedAt": int((time.time() - 12 * 60 * 60) * 1000),  # 12 hours ago
-                "maxCreatedAt": int((time.time() - 2 * 60 * 60) * 1000),   # 2 hours ago
+                # AGGRESSIVE TIME BOUNDS: 0-12 hour window for early detection
+                "minCreatedAt": int((time.time() - self.filters["max_age_hours"] * 60 * 60) * 1000),  # Dynamic max age
+                "maxCreatedAt": int(time.time() * 1000),   # Current time (0 min age minimum)
                 
                 # QUALITY-FOCUSED FILTERS: Target legitimate project sweet spot
                 "minMarketCap": 150000,     # $150K minimum - avoid fresh rugs
                 "maxMarketCap": 400000,     # $400K maximum - avoid mega pumps  
                 "minLiquidity": 60000,      # $60K minimum - ensure real liquidity
-                "minVolume_5m": 5000,       # $5K in 5 minutes - realistic for fresh tokens
+                "minVolume_5m": self.filters["min_volume_5m"],  # Dynamic volume threshold
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
@@ -360,19 +360,47 @@ class SolanaTrackerFilteredDiscovery:
                 
             rejection_reason = None
             
-            # Volume/MC ratio check (3x maximum for legitimate tokens)
+            # AGE-AWARE VOLUME SCREENING: Different thresholds based on token age
+            # Very early tokens naturally have high volume/MC ratios during initial pumps
+            token_created_at = token.get('createdAt', 0)
+            if token_created_at > 0:
+                # Convert to minutes if in milliseconds
+                if token_created_at > 1e12:
+                    token_created_at = token_created_at / 1000
+                token_age_minutes = (time.time() - token_created_at) / 60
+            else:
+                token_age_minutes = 999  # Unknown age - treat as old for safety
+            
+            # Dynamic volume/MC ratio limits based on age
+            if token_age_minutes < 15:
+                # Very early tokens (0-15 min): Allow high ratios, skip 5min extrapolation
+                max_volume_mc_ratio = 15.0  # Higher limit for initial pump
+                skip_5min_check = True
+                age_category = "EARLY"
+            elif token_age_minutes < 60:
+                # Medium age tokens (15-60 min): Gradual tightening
+                max_volume_mc_ratio = 8.0
+                skip_5min_check = False  
+                age_category = "MEDIUM"
+            else:
+                # Older tokens (60+ min): Strict limits
+                max_volume_mc_ratio = 3.0
+                skip_5min_check = False
+                age_category = "MATURE"
+            
+            # Volume/MC ratio check with age-aware limits
             if volume_24h > 0 and market_cap > 0:
                 volume_mc_ratio = volume_24h / market_cap
-                if volume_mc_ratio > 3.0:
-                    rejection_reason = f"Volume/MC ratio {volume_mc_ratio:.1f}x exceeds 3.0x limit"
+                if volume_mc_ratio > max_volume_mc_ratio:
+                    rejection_reason = f"Volume/MC ratio {volume_mc_ratio:.1f}x exceeds {max_volume_mc_ratio}x limit ({age_category}, {token_age_minutes:.1f}m old)"
             
-            # 5-minute volume extrapolation check (for fresh tokens)
-            if not rejection_reason and volume_5m > 0 and market_cap > 0:
+            # 5-minute volume extrapolation check (skip for very early tokens)
+            if not rejection_reason and not skip_5min_check and volume_5m > 0 and market_cap > 0:
                 # Extrapolate 5min volume to 24h (288 * 5min periods)
                 extrapolated_24h = volume_5m * 288
                 extrap_ratio = extrapolated_24h / market_cap
-                if extrap_ratio > 3.0:
-                    rejection_reason = f"5min volume spike {extrap_ratio:.1f}x exceeds 3.0x limit"
+                if extrap_ratio > max_volume_mc_ratio:
+                    rejection_reason = f"5min volume spike {extrap_ratio:.1f}x exceeds {max_volume_mc_ratio}x limit ({age_category})"
             
             # Liquidity/MC ratio check (must be between 20-100% for real tokens)
             if not rejection_reason and liquidity > 0 and market_cap > 0:

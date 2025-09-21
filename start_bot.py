@@ -206,15 +206,12 @@ async def main():
                             processed_tokens.add(token_address)
                             continue
                         
-                        # Check token age (avoid traps) - LOWERED to 45 minutes
+                        # EARLY DETECTION: Allow 0+ minute tokens to catch before first pump
+                        # Removed age filter - rely on discovery stage filtering instead
+                        # User specifically requested 0 minute minimum for early opportunities
                         project_age_hours = token_data.get("project_age_hours", 0)
                         age_hours = token_data.get("age_hours", project_age_hours)
-                        if age_hours < 0.75:  # 45 minutes = 0.75 hours
-                            rejection_reason = f"age {age_hours:.1f}h < 45min minimum (likely trap)"
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
-                            processed_tokens.add(token_address)
-                            continue
+                        logger.info(f"⚡ EARLY DETECTION: {token_name} age {age_hours:.1f}h - no minimum age restriction")
                         
                         # NEW: Bot volume manipulation protection
                         volume_24h = token_data.get("volume_24h", 0)

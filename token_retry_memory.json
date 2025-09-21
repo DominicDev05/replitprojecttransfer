@@ -1,0 +1,106 @@
+{
+  "C18WVBU3U9Y9tppCTXB8UPRxXFibZqGk69fAfPsb3hEM": {
+    "token_name": "Plasma",
+    "attempts": 1,
+    "last_attempt_time": 1758461225.098082,
+    "first_attempt_time": 1758461225.098082,
+    "last_rejection_reason": "Volume/MC ratio 45.1x exceeds 3.0x limit",
+    "rejection_history": [
+      {
+        "time": 1758461225.098082,
+        "reason": "Volume/MC ratio 45.1x exceeds 3.0x limit"
+      }
+    ]
+  },
+  "9Nrta1VhHkT96jDYLaoZenU25TAu5zMX841andvjB7zc": {
+    "token_name": "AITECH",
+    "attempts": 1,
+    "last_attempt_time": 1758461225.0993462,
+    "first_attempt_time": 1758461225.0993462,
+    "last_rejection_reason": "Volume/MC ratio 69.4x exceeds 3.0x limit",
+    "rejection_history": [
+      {
+        "time": 1758461225.0993462,
+        "reason": "Volume/MC ratio 69.4x exceeds 3.0x limit"
+      }
+    ]
+  },
+  "ErxhRA99KjewByfGjVFYUt1w4WYdkaEc2htLQFXtNZyT": {
+    "token_name": "0G Labs ",
+    "attempts": 1,
+    "last_attempt_time": 1758461225.1001215,
+    "first_attempt_time": 1758461225.1001215,
+    "last_rejection_reason": "Volume/MC ratio 17.3x exceeds 3.0x limit",
+    "rejection_history": [
+      {
+        "time": 1758461225.1001215,
+        "reason": "Volume/MC ratio 17.3x exceeds 3.0x limit"
+      }
+    ]
+  },
+  "4HtxYPoH8ewausLt52Ua2Z5vMgdAuAsFxjE9sxbMBajY": {
+    "token_name": "Anguilla Intelligence",
+    "attempts": 1,
+    "last_attempt_time": 1758461225.101105,
+    "first_attempt_time": 1758461225.101105,
+    "last_rejection_reason": "Volume/MC ratio 39.9x exceeds 3.0x limit",
+    "rejection_history": [
+      {
+        "time": 1758461225.101105,
+        "reason": "Volume/MC ratio 39.9x exceeds 3.0x limit"
+      }
+    ]
+  },
+  "BegBnKoqiBmjXxKwtGtTCKRTGoxTi3kFaYArnGpiXcdR": {
+    "token_name": "STAKE.COM",
+    "attempts": 1,
+    "last_attempt_time": 1758461225.102362,
+    "first_attempt_time": 1758461225.102362,
+    "last_rejection_reason": "5min volume spike 24.2x exceeds 3.0x limit",
+    "rejection_history": [
+      {
+        "time": 1758461225.102362,
+        "reason": "5min volume spike 24.2x exceeds 3.0x limit"
+      }
+    ]
+  },
+  "DWwFCJ7avyMPMp3rLGMiotNH9fPFoAyPEi9D4GkEpump": {
+    "token_name": "Trillion Peso March",
+    "attempts": 1,
+    "last_attempt_time": 1758461225.1035132,
+    "first_attempt_time": 1758461225.1035132,
+    "last_rejection_reason": "5min volume spike 14.2x exceeds 3.0x limit",
+    "rejection_history": [
+      {
+        "time": 1758461225.1035132,
+        "reason": "5min volume spike 14.2x exceeds 3.0x limit"
+      }
+    ]
+  },
+  "BeuNnDxhdGjKSpjYMTHCkgjiAYBHDnHDdXrY71emRHCL": {
+    "token_name": "MetaMask Coin",
+    "attempts": 1,
+    "last_attempt_time": 1758461347.875717,
+    "first_attempt_time": 1758461347.875717,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1758461347.875717,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "AFuevpaR3KiXZPcJyFrNyNvZd7kvDqahB3KUDpGwpump": {
+    "token_name": "GESTAPO",
+    "attempts": 1,
+    "last_attempt_time": 1758461409.5045161,
+    "first_attempt_time": 1758461409.5045161,
+    "last_rejection_reason": "Volume/MC ratio 4.2x exceeds 3.0x limit (MATURE, 238.4m old)",
+    "rejection_history": [
+      {
+        "time": 1758461409.5045161,
+        "reason": "Volume/MC ratio 4.2x exceeds 3.0x limit (MATURE, 238.4m old)"
+      }
+    ]
+  }
+}

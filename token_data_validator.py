@@ -182,8 +182,8 @@ class TokenDataValidator:
         if self.is_spam_token(token_name, token_symbol):
             return False, None, "Spam pattern detected"
         
-        # Step 2: Check minimum age requirement (45 minutes)
-        meets_age, age_info = self.check_token_age(token_created_at, min_age_minutes=45)
+        # Step 2: EARLY DETECTION - Allow 0+ minute tokens (user requested change)
+        meets_age, age_info = self.check_token_age(token_created_at, min_age_minutes=0)
         if not meets_age:
             logger.warning(f"❌ {age_info}")
             return False, None, age_info
