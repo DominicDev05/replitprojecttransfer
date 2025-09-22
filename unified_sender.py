@@ -364,6 +364,12 @@ class TelegramSignalService:
     
     async def _send_telegram_message(self, message: str) -> bool:
         """Send message directly via Telegram Bot API"""
+        # 🚨 LEGACY PATTERN DETECTION - Block legacy formatters
+        if "16.3149646825 hours ago" in message or "Bot Confidence:" in message or "3.5x" in message and "7.0x" in message:
+            logger.error("🚨 LEGACY PATTERN BLOCKED: Message contains legacy formatting patterns")
+            logger.error(f"🚨 BLOCKED MESSAGE PREVIEW: {message[:200]}...")
+            return False
+            
         try:
             import requests
             

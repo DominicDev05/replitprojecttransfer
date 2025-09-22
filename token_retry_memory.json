@@ -555,5 +555,109 @@
         "reason": "Volume/MC ratio 22.3x exceeds 8.0x limit (MEDIUM, 45.0m old)"
       }
     ]
+  },
+  "Aag45jh7uQtSLicfjcCQjgejgvPLY8pRqAsnnPAMX367": {
+    "token_name": "Plasma",
+    "attempts": 1,
+    "last_attempt_time": 1758548675.8700001,
+    "first_attempt_time": 1758548675.8700001,
+    "last_rejection_reason": "Volume/MC ratio 3.8x exceeds 3.0x limit (MATURE, 84.9m old)",
+    "rejection_history": [
+      {
+        "time": 1758548675.8700001,
+        "reason": "Volume/MC ratio 3.8x exceeds 3.0x limit (MATURE, 84.9m old)"
+      }
+    ]
+  },
+  "7bLSpyBkNZTFKjvo2Gb6wMjrAroSsWeSvn8TvtGcxKtx": {
+    "token_name": "anoma",
+    "attempts": 1,
+    "last_attempt_time": 1758548675.8736787,
+    "first_attempt_time": 1758548675.8736787,
+    "last_rejection_reason": "Volume/MC ratio 7.4x exceeds 3.0x limit (MATURE, 65.1m old)",
+    "rejection_history": [
+      {
+        "time": 1758548675.8736787,
+        "reason": "Volume/MC ratio 7.4x exceeds 3.0x limit (MATURE, 65.1m old)"
+      }
+    ]
+  },
+  "ERgtGtBz4VAtL1CJy5bvpE7YnMojUTAMcR7XUmMfM6Tu": {
+    "token_name": "Plasma",
+    "attempts": 1,
+    "last_attempt_time": 1758562239.3166363,
+    "first_attempt_time": 1758562239.3166363,
+    "last_rejection_reason": "Volume/MC ratio 31.9x exceeds 8.0x limit (MEDIUM, 18.3m old)",
+    "rejection_history": [
+      {
+        "time": 1758562239.3166363,
+        "reason": "Volume/MC ratio 31.9x exceeds 8.0x limit (MEDIUM, 18.3m old)"
+      }
+    ]
+  },
+  "6F17E6iy4wMdMspFToTRUmFGEmKo8nCLFni4DLtdVbSm": {
+    "token_name": "1 coin can change your life",
+    "attempts": 1,
+    "last_attempt_time": 1758562239.3274083,
+    "first_attempt_time": 1758562239.3274083,
+    "last_rejection_reason": "Volume/MC ratio 51.9x exceeds 8.0x limit (MEDIUM, 39.9m old)",
+    "rejection_history": [
+      {
+        "time": 1758562239.3274083,
+        "reason": "Volume/MC ratio 51.9x exceeds 8.0x limit (MEDIUM, 39.9m old)"
+      }
+    ]
+  },
+  "4mr5Sgk2F6EJoUnPneZukEReh5qZjVK2mzxPztPTxyuN": {
+    "token_name": "OG Labs",
+    "attempts": 1,
+    "last_attempt_time": 1758562239.3888757,
+    "first_attempt_time": 1758562239.3888757,
+    "last_rejection_reason": "Volume/MC ratio 63.2x exceeds 3.0x limit (MATURE, 103.2m old)",
+    "rejection_history": [
+      {
+        "time": 1758562239.3888757,
+        "reason": "Volume/MC ratio 63.2x exceeds 3.0x limit (MATURE, 103.2m old)"
+      }
+    ]
+  },
+  "CxKkYFjnYrPqBQtJL9W3co45EtUyuKciCwNUbUETXmpJ": {
+    "token_name": "Remembering Charlie Kirk",
+    "attempts": 1,
+    "last_attempt_time": 1758562239.4484208,
+    "first_attempt_time": 1758562239.4484208,
+    "last_rejection_reason": "Volume/MC ratio 46.3x exceeds 8.0x limit (MEDIUM, 36.5m old)",
+    "rejection_history": [
+      {
+        "time": 1758562239.4484208,
+        "reason": "Volume/MC ratio 46.3x exceeds 8.0x limit (MEDIUM, 36.5m old)"
+      }
+    ]
+  },
+  "ESGbucRYhJLa1B157Jmot7ou1RPUsg4m18gcbvRN5LmU": {
+    "token_name": "\u30c8\u30e0",
+    "attempts": 1,
+    "last_attempt_time": 1758562239.820062,
+    "first_attempt_time": 1758562239.820062,
+    "last_rejection_reason": "Volume/MC ratio 87.5x exceeds 8.0x limit (MEDIUM, 32.0m old)",
+    "rejection_history": [
+      {
+        "time": 1758562239.820062,
+        "reason": "Volume/MC ratio 87.5x exceeds 8.0x limit (MEDIUM, 32.0m old)"
+      }
+    ]
+  },
+  "HnpufhgSJXAykUAsthT7rT1fWHqX5sV2rBdPV1tJ7v5e": {
+    "token_name": "MetaMask Coin",
+    "attempts": 1,
+    "last_attempt_time": 1758562432.1778796,
+    "first_attempt_time": 1758562432.1778796,
+    "last_rejection_reason": "5min volume spike 20.3x exceeds 8.0x limit (MEDIUM)",
+    "rejection_history": [
+      {
+        "time": 1758562432.1778796,
+        "reason": "5min volume spike 20.3x exceeds 8.0x limit (MEDIUM)"
+      }
+    ]
   }
 }

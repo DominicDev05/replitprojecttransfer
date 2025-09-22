@@ -179,8 +179,13 @@ class EnhancedTelegramSender:
         risk_empty = "⚪" * (5 - risk_level)
         risk_display = f"{risk_filled}{risk_empty} ({risk_level}/5)"
         
-        # Format the signal exactly as requested
-        signal = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
+        # 🚫 SECURITY DISABLED: This legacy formatter bypassed security checks
+        logger.error("🚫 LEGACY FORMATTER BLOCKED: enhanced_telegram_sender.format_enhanced_signal bypassed unified sender")
+        logger.error("🚫 USE unified_sender.format_enhanced_signal_message INSTEAD")
+        return "🚫 LEGACY FORMATTER DISABLED - Use unified_sender.py"
+        
+        # OLD LEGACY FORMATTING DISABLED:
+        signal = f"""🚫 DISABLED - 🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
 
 🪙 {token_name} (${token_symbol})
 🔗 **CA:** `{token_address}`
