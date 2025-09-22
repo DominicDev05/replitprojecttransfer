@@ -412,8 +412,18 @@ class TelegramSignalService:
             return False  # Block signal completely
         
         try:
-            # Import formatting functions
-            from reliable_telegram_sender import _format_multiplier, format_market_cap
+            # Use local formatting functions (bypassing blocked reliable_telegram_sender)
+            def _format_multiplier(roi_percent):
+                multiplier = (100 + roi_percent) / 100
+                return f"{multiplier:.1f}x"
+            
+            def format_market_cap(market_cap):
+                if market_cap >= 1_000_000:
+                    return f"{market_cap / 1_000_000:.1f}M"
+                elif market_cap >= 1_000:
+                    return f"{market_cap / 1_000:.0f}K"
+                else:
+                    return f"{market_cap:.0f}"
             
             # Add monitoring status info
             monitoring_status = ""
@@ -435,9 +445,8 @@ class TelegramSignalService:
 
 ✅ **Take {level} profits now!**"""
             
-            # Use send_message function from reliable_telegram_sender
-            from reliable_telegram_sender import send_message
-            success = send_message(message, parse_mode='Markdown')
+            # Send message using internal method (bypassing blocked reliable_telegram_sender)
+            success = self._send_telegram_message(message)
             
             if success:
                 # Mark as sent for this level
@@ -481,8 +490,18 @@ class TelegramSignalService:
                 return False  # Block signal completely
         
         try:
-            # Import formatting functions
-            from reliable_telegram_sender import _format_multiplier, format_market_cap
+            # Use local formatting functions (bypassing blocked reliable_telegram_sender)
+            def _format_multiplier(roi_percent):
+                multiplier = (100 + roi_percent) / 100
+                return f"{multiplier:.1f}x"
+            
+            def format_market_cap(market_cap):
+                if market_cap >= 1_000_000:
+                    return f"{market_cap / 1_000_000:.1f}M"
+                elif market_cap >= 1_000:
+                    return f"{market_cap / 1_000:.0f}K"
+                else:
+                    return f"{market_cap:.0f}"
             
             # Create exit message with proper formatting and monitoring info
             status_emoji = "🚨" if roi_percent < 0 else "💰"
@@ -506,9 +525,8 @@ class TelegramSignalService:
 ⚠️ **Exit position immediately!**
 🛑 **Monitoring stopped** - No further signals for this token."""
             
-            # Use send_message function from reliable_telegram_sender
-            from reliable_telegram_sender import send_message
-            success = send_message(message, parse_mode='Markdown')
+            # Send message using internal method (bypassing blocked reliable_telegram_sender)
+            success = self._send_telegram_message(message)
             
             if success:
                 # Mark as sent
