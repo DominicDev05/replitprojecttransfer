@@ -1137,5 +1137,18 @@
         "reason": "Volume/MC ratio 44.3x exceeds 3.0x limit (MATURE, 252.9m old)"
       }
     ]
+  },
+  "8SqcouDc4NT5hxabXRzfpUM7fs63TRj2XbZq8hVRudW4": {
+    "token_name": "CRAIG MAMMALTON",
+    "attempts": 1,
+    "last_attempt_time": 1758594045.1315243,
+    "first_attempt_time": 1758594045.1315243,
+    "last_rejection_reason": "5min volume spike 37.0x exceeds 8.0x limit (MEDIUM)",
+    "rejection_history": [
+      {
+        "time": 1758594045.1315243,
+        "reason": "5min volume spike 37.0x exceeds 8.0x limit (MEDIUM)"
+      }
+    ]
   }
 }
