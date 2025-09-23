@@ -1144,14 +1144,18 @@
   },
   "8SqcouDc4NT5hxabXRzfpUM7fs63TRj2XbZq8hVRudW4": {
     "token_name": "CRAIG MAMMALTON",
-    "attempts": 1,
-    "last_attempt_time": 1758594045.1315243,
+    "attempts": 2,
+    "last_attempt_time": 1758595022.3416574,
     "first_attempt_time": 1758594045.1315243,
-    "last_rejection_reason": "5min volume spike 37.0x exceeds 8.0x limit (MEDIUM)",
+    "last_rejection_reason": "5min volume spike 25.6x exceeds 8.0x limit (MEDIUM)",
     "rejection_history": [
       {
         "time": 1758594045.1315243,
         "reason": "5min volume spike 37.0x exceeds 8.0x limit (MEDIUM)"
+      },
+      {
+        "time": 1758595022.3416574,
+        "reason": "5min volume spike 25.6x exceeds 8.0x limit (MEDIUM)"
       }
     ]
   },
@@ -1165,6 +1169,32 @@
       {
         "time": 1758594596.7283182,
         "reason": "Volume/MC ratio 12.6x exceeds 3.0x limit (MATURE, 111.8m old)"
+      }
+    ]
+  },
+  "499LzwyhXyi4Cf3Pt9E5TCXkeZEbVrw5XcoL6nSyEeHE": {
+    "token_name": "$OFFICIAL BLESS COIN",
+    "attempts": 1,
+    "last_attempt_time": 1758595022.3305674,
+    "first_attempt_time": 1758595022.3305674,
+    "last_rejection_reason": "Volume/MC ratio 9.5x exceeds 3.0x limit (MATURE, 130.9m old)",
+    "rejection_history": [
+      {
+        "time": 1758595022.3305674,
+        "reason": "Volume/MC ratio 9.5x exceeds 3.0x limit (MATURE, 130.9m old)"
+      }
+    ]
+  },
+  "9pniudhMvhVNRFQn9KdYo1dxNegy1sx4QrM3oKumrBSe": {
+    "token_name": "AttackTheAI Token",
+    "attempts": 1,
+    "last_attempt_time": 1758595022.335645,
+    "first_attempt_time": 1758595022.335645,
+    "last_rejection_reason": "Volume/MC ratio 39.5x exceeds 8.0x limit (MEDIUM, 44.8m old)",
+    "rejection_history": [
+      {
+        "time": 1758595022.335645,
+        "reason": "Volume/MC ratio 39.5x exceeds 8.0x limit (MEDIUM, 44.8m old)"
       }
     ]
   }
