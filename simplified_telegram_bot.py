@@ -72,7 +72,9 @@ class SimpleSignalBot:
         🚫 SECURITY DISABLED: This old signal sender bypassed volume manipulation checks
         All signals must now go through the bulletproof volume guard system.
         """
-        logger.error("🚫 OLD SIGNAL SENDER DISABLED: Use unified_sender.py with bulletproof volume guard")
+        logger.error("🚫 LEGACY SIGNAL SENDER BLOCKED: simplified_telegram_bot bypassed unified sender")
+        logger.error("🚨 THIS IS THE SOURCE OF BROKEN FORMATTING: 'Bot Confidence: 0%' and '1.0596386575 hours ago'")
+        logger.error("🚫 USE unified_sender.py INSTEAD")
         return False
         
         # OLD CODE DISABLED FOR SECURITY:

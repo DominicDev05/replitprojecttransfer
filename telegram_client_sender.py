@@ -117,6 +117,11 @@ class TelegramClientSender:
             return False
     
     async def send_buy_signal(self, target, token_data):
+        """🚫 LEGACY BYPASSER BLOCKED: Use unified_sender.py instead"""
+        logger.error("🚫 CRITICAL BYPASSER BLOCKED: telegram_client_sender.send_buy_signal bypassed unified sender")
+        logger.error("🚨 THIS IS THE SOURCE OF: 'Bot Confidence: 0%' and '1.0596386575 hours ago'")
+        logger.error("🚫 USE unified_sender.py INSTEAD")
+        return False
         """🚫 SECURITY DISABLED: This sender bypassed bulletproof volume guard"""
         logger.error("🚫 SECURITY BREACH BLOCKED: telegram_client_sender buy signal bypassed volume guard - use unified_sender.py")
         return False
