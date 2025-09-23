@@ -1075,14 +1075,18 @@
   },
   "Hue4dDTebXw7bUEoeWR9mbDNtXKdCJVuzV7sp5PNTNTQ": {
     "token_name": "OG Labs",
-    "attempts": 1,
-    "last_attempt_time": 1758593444.3206491,
+    "attempts": 2,
+    "last_attempt_time": 1758594596.6904352,
     "first_attempt_time": 1758593444.3206491,
-    "last_rejection_reason": "Volume/MC ratio 72.7x exceeds 8.0x limit (MEDIUM, 41.9m old)",
+    "last_rejection_reason": "Volume/MC ratio 85.9x exceeds 3.0x limit (MATURE, 61.1m old)",
     "rejection_history": [
       {
         "time": 1758593444.3206491,
         "reason": "Volume/MC ratio 72.7x exceeds 8.0x limit (MEDIUM, 41.9m old)"
+      },
+      {
+        "time": 1758594596.6904352,
+        "reason": "Volume/MC ratio 85.9x exceeds 3.0x limit (MATURE, 61.1m old)"
       }
     ]
   },
@@ -1148,6 +1152,19 @@
       {
         "time": 1758594045.1315243,
         "reason": "5min volume spike 37.0x exceeds 8.0x limit (MEDIUM)"
+      }
+    ]
+  },
+  "8ghZ9r44gSF4wN7Nh1NbBLAXjZtnMbiMksNZzuqMqoKc": {
+    "token_name": "\u54af\u54af",
+    "attempts": 1,
+    "last_attempt_time": 1758594596.7283182,
+    "first_attempt_time": 1758594596.7283182,
+    "last_rejection_reason": "Volume/MC ratio 12.6x exceeds 3.0x limit (MATURE, 111.8m old)",
+    "rejection_history": [
+      {
+        "time": 1758594596.7283182,
+        "reason": "Volume/MC ratio 12.6x exceeds 3.0x limit (MATURE, 111.8m old)"
       }
     ]
   }
