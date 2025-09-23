@@ -3,6 +3,9 @@
 Simple startup script for the token discovery bot
 """
 
+# 🛡️ CRITICAL: Install Telegram Network Guard FIRST to prevent bypasses
+import telegram_network_guard  # This auto-installs protection
+
 import asyncio
 import os
 import sys
