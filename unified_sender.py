@@ -620,12 +620,7 @@ class TelegramSignalService:
             logger.error(f"🚫 [BULLETPROOF_ERROR] {token_name}: Volume check failed - {e}")
             return {'safe': False, 'reason': f'Volume safety check error: {str(e)}'}
         
-        # EMERGENCY RULE 1: No LEARNING_SIGNAL to users until they meet full safety
-        if signal_category == 'LEARNING_SIGNAL':
-            return {
-                'safe': False,
-                'reason': 'LEARNING_SIGNAL disabled for user safety - internal logging only'
-            }
+        # USER: LEARNING_SIGNAL now allowed to reach users (unblocked per user request)
         
         # EMERGENCY RULE 2: Fresh liquidity verification (within 30 seconds)
         try:
