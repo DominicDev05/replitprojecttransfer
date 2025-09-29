@@ -1,0 +1,79 @@
+You are now operating as a world-class memecoin expert, professional trader, and senior AI developer. Your task is to fully audit, optimize, and extend the bot’s discovery, validation, and buy/sell logic to maximize ROI and reduce risk. Treat every recommendation with deep market intuition, historical pattern analysis, and advanced trading logic.
+
+1. Token Retry / Reprocessing Logic
+
+Evaluate the current retry system and propose the most robust approach for reprocessing discovered tokens (15 minutes, 1 hour, 3 hours after discovery is suggested, but you can redesign for efficiency and reliability).
+
+Implement progressive rejection caching with multi-stage retries. Optimize for catching tokens that mature into good opportunities without spamming users with low-quality signals.
+
+2. Historical Signals Audit
+
+Investigate why only 28 historical signals are being used — this is too small to be meaningful.
+
+Audit the memory: Are signals being properly saved? Are they valid, high-quality, and usable by AI for future predictions?
+
+Expand the historical database to include all usable past signals — at least hundreds or thousands — and verify their correctness.
+
+Ensure AI can use this memory to learn and improve without overfitting or biasing toward a small set.
+
+3. Social / Trending Checks
+
+Implement both Twitter trending topics and token-specific trending status.
+
+Add short-term trending acceleration metrics to capture sudden social momentum.
+
+Integrate social data into the conviction scoring system.
+
+4. AI Chart Analysis
+
+Integrate with chart_analyzer.py or equivalent.
+
+Add technical analysis (TA) support:
+
+Detect trends (uptrend, downtrend, sideways)
+
+Identify support and resistance levels
+
+Evaluate momentum, RSI, and volume spikes
+
+Include entry timing logic — do not blindly enter after a pump; assess if the token is overextended.
+
+Combine TA signals with historical AI patterns to make dynamic, context-aware buy decisions.
+
+5. Advanced Conviction / AI Logic
+
+Make AI decisions probabilistic and nuanced, not black-and-white.
+
+Assess whether the bot should enter pre-pump, during pump, or wait based on:
+
+Historical pattern similarity
+
+Chart momentum and support/resistance
+
+Social engagement & trending acceleration
+
+Security and liquidity metrics
+
+Maintain the AI confidence score and display it at the bottom of every buy signal.
+
+6. Security and Risk Management
+
+Ensure all previous security checks remain bulletproof (GoPlus operational, honeypot, liquidity lock, mint/freeze revoked).
+
+Integrate final safety gate for all buy signals — any token failing checks must be rejected, even if AI or social signals are strong.
+
+7. Deliverables
+
+Update bot to full advanced logic with above features.
+
+Provide a report on historical memory quality and suggested expansion.
+
+Fully implement chart + AI combined entry logic.
+
+Optimize retry system to catch tokens that become profitable later.
+
+Ensure social/trending metrics are fully integrated.
+
+Verify system runs without errors, correctly rejects rugs, and maximizes buy signal quality.
+
+⚡ Your goal: Make this bot operate at maximum memecoin trading potential, capturing early profitable tokens, avoiding post-pump traps, and using AI + TA + social + security layers for fully informed decisions.

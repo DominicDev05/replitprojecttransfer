@@ -26,13 +26,13 @@ class TokenRetrySystem:
     """Manages token retry attempts with smart cooldown periods"""
     
     def __init__(self):
-        # Cooldown periods in seconds
+        # EXPERT OPTIMIZED: Progressive cooldown periods for token maturation
         self.cooldowns = {
-            1: 15 * 60,   # 15 minutes after first rejection
-            2: 20 * 60,   # 20 minutes after second rejection  
-            3: 60 * 60,   # 1 hour after third rejection
+            1: 15 * 60,    # 15 minutes after first rejection (token needs time to mature)
+            2: 60 * 60,    # 1 hour after second rejection (allow significant development)
+            3: 3 * 60 * 60 # 3 hours after third rejection (final chance for late bloomers)
         }
-        self.max_attempts = 4  # Initial + 3 retries: 15min, 20min, 1hour
+        self.max_attempts = 4  # Initial + 3 retries: 15min, 1hr, 3hr for maximum opportunity capture
         
     def load_retry_memory(self) -> Dict[str, Dict]:
         """Load retry memory from file"""
