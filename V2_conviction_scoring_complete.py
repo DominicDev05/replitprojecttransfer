@@ -147,7 +147,44 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         # Neutral trends - no bonus but no penalty
         logger.info(f"➡️ Factor 9: Neutral chart trend ({trend_direction}, {lifecycle_stage} stage) - 0 points")
 
-    logger.info(f"🎯 Base Conviction Score: {score}/16 points (including chart analysis)")
+    # EXPERT Factor 10: Entry Timing Analysis (RSI & Overextension Detection)
+    entry_signal = token_data.get("entry_signal", "NEUTRAL")
+    entry_quality = token_data.get("entry_quality", "FAIR")
+    rsi = token_data.get("rsi", 50)
+    
+    if entry_signal == "AVOID_OVEREXTENDED":
+        penalties = getattr(calculate_additive_conviction, '_temp_penalties', 0) + 3
+        logger.warning(f"🚫 ENTRY TIMING: Token OVEREXTENDED - likely post-pump! (-3 points) RSI={rsi}")
+    elif entry_signal == "GOOD_OVERSOLD":
+        score += 2
+        logger.info(f"✓ ENTRY TIMING: Token oversold - good bounce opportunity (+2 points) RSI={rsi}")
+    elif entry_signal == "GOOD_MOMENTUM":
+        score += 1
+        logger.info(f"✓ ENTRY TIMING: Healthy momentum with good RSI (+1 point) RSI={rsi}")
+    elif entry_signal == "CAUTION_EXTENDED":
+        penalties = getattr(calculate_additive_conviction, '_temp_penalties', 0) + 1
+        logger.warning(f"⚠️ ENTRY TIMING: Some overextension signals (-1 point) RSI={rsi}")
+    else:
+        logger.info(f"➡️ ENTRY TIMING: Neutral ({entry_signal}) RSI={rsi}")
+    
+    # EXPERT Factor 11: Social Trending Acceleration & Influencer Score
+    trending_status = token_data.get("trending_status", "NORMAL")
+    trending_acceleration = token_data.get("trending_acceleration", 1.0)
+    influencer_score = token_data.get("influencer_score", 0)
+    
+    if trending_status == "TRENDING" and trending_acceleration >= 3.0:
+        score += 3
+        logger.info(f"🔥 TRENDING EXPLOSION: {trending_acceleration:.1f}x acceleration (+3 points)")
+    elif trending_status == "TRENDING" and trending_acceleration >= 2.0:
+        score += 2
+        logger.info(f"📈 TRENDING: {trending_acceleration:.1f}x acceleration (+2 points)")
+    elif influencer_score >= 50:
+        score += 1
+        logger.info(f"⭐ INFLUENCER ATTENTION: {influencer_score:.0f}/100 score (+1 point)")
+    else:
+        logger.info(f"➡️ SOCIAL TREND: Normal activity (acceleration={trending_acceleration:.1f}x)")
+    
+    logger.info(f"🎯 EXPERT Base Conviction Score: {score}/20 points (including TA + social trending)")
     
     # NEW: Red Flag Penalty System (can reduce score below 0)
     penalties = 0
