@@ -1,22 +1,36 @@
 #!/usr/bin/env python3
 """
-Redis Rejection Caching System
+Redis Rejection Caching System - PROGRESSIVE TIMEOUTS
 
-ENHANCEMENT: Prevents requeue of rejected tokens using Redis cache
-When rejecting, write redis.set(f"token:{address}:rejected","1",ex=86400)
-Before processing, skip if key exists.
+ENHANCEMENT: Prevents requeue of rejected tokens using progressive rejection timeouts
+- 1st rejection: 15 minutes
+- 2nd rejection: 15 minutes (another 15 minutes)
+- 3rd rejection: 1 hour
+- 4th+ rejection: 4 hours
+
+This allows good tokens that don't initially match all criteria to be retried.
 """
 
 import os
+import json
 import logging
-from typing import Optional
+import time
+from typing import Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
 class RedisRejectionCache:
     """
-    Redis-based rejection caching to prevent reprocessing rejected tokens
+    Redis-based rejection caching with progressive timeouts
     """
+    
+    # Progressive timeout durations in seconds
+    TIMEOUT_DURATIONS = {
+        1: 900,      # 1st rejection: 15 minutes
+        2: 900,      # 2nd rejection: 15 minutes
+        3: 3600,     # 3rd rejection: 1 hour
+        4: 14400,    # 4th+ rejection: 4 hours (default)
+    }
     
     def __init__(self):
         """Initialize Redis client if available"""
@@ -33,7 +47,7 @@ class RedisRejectionCache:
             # Test connection
             self.redis_client.ping()
             self.cache_enabled = True
-            logger.info("✅ Redis rejection cache enabled")
+            logger.info("✅ Redis rejection cache enabled with PROGRESSIVE TIMEOUTS")
             
         except ImportError:
             logger.warning("⚠️ Redis not installed - rejection cache disabled")
@@ -44,14 +58,48 @@ class RedisRejectionCache:
     
     def _init_fallback_cache(self):
         """Initialize in-memory fallback cache when Redis unavailable"""
+        # Store as {address: {'count': int, 'expires_at': float}}
         self.fallback_cache = {}
-        import time
-        self.fallback_cache_timestamps = {}
-        logger.info("✅ Fallback in-memory rejection cache enabled")
+        logger.info("✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS")
+    
+    def _get_timeout_duration(self, rejection_count: int) -> int:
+        """
+        Get timeout duration based on rejection count
+        
+        Args:
+            rejection_count: Number of times token has been rejected
+            
+        Returns:
+            Timeout duration in seconds
+        """
+        # Use timeout for rejection count, default to 4h for 4+ rejections
+        return self.TIMEOUT_DURATIONS.get(rejection_count, 14400)
+    
+    def _get_rejection_count(self, token_address: str) -> int:
+        """
+        Get current rejection count for a token
+        
+        Args:
+            token_address: Token address
+            
+        Returns:
+            Current rejection count
+        """
+        try:
+            if self.cache_enabled and self.redis_client:
+                count_key = f"token:{token_address}:rejection_count"
+                count = self.redis_client.get(count_key)
+                return int(count) if count else 0
+            else:
+                data = self.fallback_cache.get(token_address, {})
+                return data.get('count', 0)
+        except Exception as e:
+            logger.error(f"❌ Failed to get rejection count: {e}")
+            return 0
     
     def mark_token_rejected(self, token_address: str, reason: str = "rejected") -> bool:
         """
-        ENHANCEMENT: Mark token as rejected with 24-hour expiration
+        ENHANCEMENT: Mark token as rejected with progressive timeout
         
         Args:
             token_address: Token address to mark as rejected
@@ -61,25 +109,42 @@ class RedisRejectionCache:
             True if successfully cached, False otherwise
         """
         try:
+            # Get current rejection count
+            current_count = self._get_rejection_count(token_address)
+            new_count = current_count + 1
+            
+            # Get timeout duration for this rejection count
+            timeout_seconds = self._get_timeout_duration(new_count)
+            timeout_minutes = timeout_seconds / 60
+            
             if self.cache_enabled and self.redis_client:
-                # Redis caching with 24-hour expiration
+                # Redis caching with progressive timeout
                 cache_key = f"token:{token_address}:rejected"
-                self.redis_client.set(cache_key, "1", ex=86400)  # 24 hours
-                logger.info(f"✅ REDIS_CACHE: Marked {token_address[:8]}... as rejected for 24h")
+                count_key = f"token:{token_address}:rejection_count"
+                
+                # Store rejection marker with expiration
+                self.redis_client.set(cache_key, str(new_count), ex=timeout_seconds)
+                
+                # Store rejection count (expires with rejection marker)
+                self.redis_client.set(count_key, str(new_count), ex=timeout_seconds)
+                
+                logger.info(f"✅ REDIS_CACHE: {token_address[:8]}... rejection #{new_count} - cached for {timeout_minutes:.0f}min")
                 return True
             else:
                 # Fallback to in-memory cache
-                import time
-                self.fallback_cache[token_address] = True
-                self.fallback_cache_timestamps[token_address] = time.time()
-                logger.info(f"✅ FALLBACK_CACHE: Marked {token_address[:8]}... as rejected")
+                expires_at = time.time() + timeout_seconds
+                self.fallback_cache[token_address] = {
+                    'count': new_count,
+                    'expires_at': expires_at
+                }
+                logger.info(f"✅ FALLBACK_CACHE: {token_address[:8]}... rejection #{new_count} - cached for {timeout_minutes:.0f}min")
                 return True
                 
         except Exception as e:
             logger.error(f"❌ Failed to cache rejection for {token_address[:8]}...: {e}")
             return False
     
-    def is_token_rejected(self, token_address: str) -> bool:
+    def is_token_rejected(self, token_address: str) -> Tuple[bool, int]:
         """
         Check if token is in rejection cache
         
@@ -87,7 +152,7 @@ class RedisRejectionCache:
             token_address: Token address to check
             
         Returns:
-            True if token is cached as rejected, False otherwise
+            Tuple of (is_rejected, rejection_count)
         """
         try:
             if self.cache_enabled and self.redis_client:
@@ -95,26 +160,28 @@ class RedisRejectionCache:
                 cache_key = f"token:{token_address}:rejected"
                 result = self.redis_client.get(cache_key)
                 if result:
-                    logger.info(f"🚫 REDIS_CACHE_HIT: {token_address[:8]}... already rejected")
-                    return True
+                    rejection_count = int(result)
+                    logger.info(f"🚫 REDIS_CACHE_HIT: {token_address[:8]}... already rejected (count: {rejection_count})")
+                    return True, rejection_count
             else:
                 # Check fallback cache with expiration
-                import time
                 if token_address in self.fallback_cache:
-                    timestamp = self.fallback_cache_timestamps.get(token_address, 0)
-                    if time.time() - timestamp < 86400:  # 24 hours
-                        logger.info(f"🚫 FALLBACK_CACHE_HIT: {token_address[:8]}... already rejected")
-                        return True
+                    data = self.fallback_cache[token_address]
+                    expires_at = data.get('expires_at', 0)
+                    rejection_count = data.get('count', 0)
+                    
+                    if time.time() < expires_at:
+                        logger.info(f"🚫 FALLBACK_CACHE_HIT: {token_address[:8]}... already rejected (count: {rejection_count})")
+                        return True, rejection_count
                     else:
                         # Expired - remove from cache
                         del self.fallback_cache[token_address]
-                        del self.fallback_cache_timestamps[token_address]
             
-            return False
+            return False, 0
             
         except Exception as e:
             logger.error(f"❌ Failed to check rejection cache for {token_address[:8]}...: {e}")
-            return False
+            return False, 0
     
     def clear_token_rejection(self, token_address: str) -> bool:
         """
@@ -129,12 +196,13 @@ class RedisRejectionCache:
         try:
             if self.cache_enabled and self.redis_client:
                 cache_key = f"token:{token_address}:rejected"
+                count_key = f"token:{token_address}:rejection_count"
                 self.redis_client.delete(cache_key)
+                self.redis_client.delete(count_key)
                 logger.info(f"✅ REDIS_CLEAR: Cleared rejection for {token_address[:8]}...")
             else:
                 if token_address in self.fallback_cache:
                     del self.fallback_cache[token_address]
-                    del self.fallback_cache_timestamps[token_address]
                 logger.info(f"✅ FALLBACK_CLEAR: Cleared rejection for {token_address[:8]}...")
             
             return True
@@ -147,11 +215,11 @@ class RedisRejectionCache:
 rejection_cache = RedisRejectionCache()
 
 def mark_token_rejected(token_address: str, reason: str = "rejected") -> bool:
-    """Mark token as rejected for 24 hours"""
+    """Mark token as rejected with progressive timeout"""
     return rejection_cache.mark_token_rejected(token_address, reason)
 
-def is_token_rejected(token_address: str) -> bool:
-    """Check if token is in rejection cache"""
+def is_token_rejected(token_address: str) -> Tuple[bool, int]:
+    """Check if token is in rejection cache - returns (is_rejected, rejection_count)"""
     return rejection_cache.is_token_rejected(token_address)
 
 def clear_token_rejection(token_address: str) -> bool:

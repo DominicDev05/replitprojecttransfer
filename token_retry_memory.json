@@ -376,5 +376,18 @@
         "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
       }
     ]
+  },
+  "Cev5ieoWssvLg7YV18ch4LCxsvJ9fLAyNo9QuUM5h5QW": {
+    "token_name": "HYPE",
+    "attempts": 1,
+    "last_attempt_time": 1759175370.6902525,
+    "first_attempt_time": 1759175370.6902525,
+    "last_rejection_reason": "Volume/MC ratio 63.0x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 30.8m old)",
+    "rejection_history": [
+      {
+        "time": 1759175370.6902525,
+        "reason": "Volume/MC ratio 63.0x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 30.8m old)"
+      }
+    ]
   }
 }
