@@ -565,11 +565,20 @@ async def main():
                                         signal_category = "LEARNING_SIGNAL"
                                         logger.info(f"📈 LEARNING SIGNAL: {token_name} ({final_confidence:.1f}% confidence)")
                                         
-                                    else:
-                                        # Low confidence - should not reach here due to earlier filters
-                                        final_reasoning = "Moderate AI confidence for pattern learning"
+                                    elif final_confidence >= 30:
+                                        # MINIMUM LEARNING: Signals with 30-50% confidence for data collection
+                                        if ai_confidence_percentage > learning_confidence:
+                                            final_reasoning = ai_confidence_reasoning
+                                        else:
+                                            final_reasoning = learning_reasoning
                                         signal_category = "LEARNING_SIGNAL"
-                                        logger.info(f"📊 MODERATE LEARNING: {token_name} ({final_confidence:.1f}% confidence)")
+                                        logger.info(f"📊 MINIMUM LEARNING: {token_name} ({final_confidence:.1f}% confidence - meets 30% threshold)")
+                                        
+                                    else:
+                                        # CRITICAL: Block very low confidence tokens that failed AI analysis
+                                        logger.error(f"🚫 [LOW_CONFIDENCE_BLOCKED] {token_name}: {final_confidence:.1f}% confidence below 30% minimum threshold")
+                                        rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", f"AI confidence {final_confidence:.1f}% below 30% minimum - prevents 0% confidence rugs")
+                                        continue
                                     
                                     # 🎯 80/20 RATIO ENFORCEMENT: Check if signal should be allowed
                                     should_allow, ratio_reason = signal_ratio_manager.should_allow_signal(signal_category, final_confidence)
