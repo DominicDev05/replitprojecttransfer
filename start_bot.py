@@ -556,8 +556,8 @@ async def main():
                                         signal_category = "HIGH_CONFIDENCE_BULLISH"
                                         logger.info(f"🚀 HIGH CONFIDENCE LEARNING AI: {token_name} ({learning_confidence:.1f}% confidence)")
                                         
-                                    elif final_confidence >= 50:
-                                        # 20% SIGNALS: Learning signals with moderate confidence
+                                    elif final_confidence >= 60:
+                                        # LEARNING SIGNALS: Moderate confidence for data collection
                                         if ai_confidence_percentage > learning_confidence:
                                             final_reasoning = ai_confidence_reasoning
                                         else:
@@ -565,19 +565,10 @@ async def main():
                                         signal_category = "LEARNING_SIGNAL"
                                         logger.info(f"📈 LEARNING SIGNAL: {token_name} ({final_confidence:.1f}% confidence)")
                                         
-                                    elif final_confidence >= 30:
-                                        # MINIMUM LEARNING: Signals with 30-50% confidence for data collection
-                                        if ai_confidence_percentage > learning_confidence:
-                                            final_reasoning = ai_confidence_reasoning
-                                        else:
-                                            final_reasoning = learning_reasoning
-                                        signal_category = "LEARNING_SIGNAL"
-                                        logger.info(f"📊 MINIMUM LEARNING: {token_name} ({final_confidence:.1f}% confidence - meets 30% threshold)")
-                                        
                                     else:
-                                        # CRITICAL: Block very low confidence tokens that failed AI analysis
-                                        logger.error(f"🚫 [LOW_CONFIDENCE_BLOCKED] {token_name}: {final_confidence:.1f}% confidence below 30% minimum threshold")
-                                        rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", f"AI confidence {final_confidence:.1f}% below 30% minimum - prevents 0% confidence rugs")
+                                        # CRITICAL: Block low confidence tokens - minimum 60% required
+                                        logger.error(f"🚫 [LOW_CONFIDENCE_BLOCKED] {token_name}: {final_confidence:.1f}% confidence below 60% minimum threshold")
+                                        rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", f"AI confidence {final_confidence:.1f}% below 60% minimum - quality threshold for all buy signals")
                                         continue
                                     
                                     # 🎯 80/20 RATIO ENFORCEMENT: Check if signal should be allowed

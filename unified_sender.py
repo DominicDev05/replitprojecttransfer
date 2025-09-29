@@ -620,17 +620,16 @@ class TelegramSignalService:
             logger.error(f"🚫 [BULLETPROOF_ERROR] {token_name}: Volume check failed - {e}")
             return {'safe': False, 'reason': f'Volume safety check error: {str(e)}'}
         
-        # EMERGENCY RULE 1: LEARNING_SIGNAL minimum confidence requirement
-        # Allows learning signals but blocks 0% confidence rugs
-        if signal_category == 'LEARNING_SIGNAL':
-            ai_confidence = token_data.get('ai_confidence', 0)
-            if ai_confidence < 30:
-                logger.error(f"🚫 [LEARNING_SIGNAL_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below 30% minimum")
-                return {
-                    'safe': False,
-                    'reason': f'LEARNING_SIGNAL requires minimum 30% confidence (got {ai_confidence:.1f}%) - protects against 0% confidence rugs'
-                }
-            logger.info(f"✅ [LEARNING_SIGNAL_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes 30% threshold")
+        # EMERGENCY RULE 1: Minimum 60% confidence requirement for ALL signals
+        # No signals sent with less than 60% AI confidence
+        ai_confidence = token_data.get('ai_confidence', 0)
+        if ai_confidence < 60:
+            logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below 60% minimum")
+            return {
+                'safe': False,
+                'reason': f'All signals require minimum 60% AI confidence (got {ai_confidence:.1f}%) - protects against low-quality signals'
+            }
+        logger.info(f"✅ [CONFIDENCE_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes 60% threshold")
         
         # EMERGENCY RULE 2: Fresh liquidity verification (within 30 seconds)
         try:
