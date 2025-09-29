@@ -2191,5 +2191,44 @@
         "reason": "5min volume spike 213.7x exceeds 8.0x limit (STANDARD)"
       }
     ]
+  },
+  "4Pi1edELU6uMs9YaPn9jcgNQBjjqL1LNtoFwPykTmnAn": {
+    "token_name": "trillions",
+    "attempts": 1,
+    "last_attempt_time": 1759178875.4167767,
+    "first_attempt_time": 1759178875.4167767,
+    "last_rejection_reason": "Volume/MC ratio 8.6x exceeds 8.0x limit (STANDARD, 6.5m old)",
+    "rejection_history": [
+      {
+        "time": 1759178875.4167767,
+        "reason": "Volume/MC ratio 8.6x exceeds 8.0x limit (STANDARD, 6.5m old)"
+      }
+    ]
+  },
+  "7BgkxxLmZ6idYwnTT5UkUudpHvL6zARenpdjZhDyyDPS": {
+    "token_name": "\u6296\u97f3",
+    "attempts": 1,
+    "last_attempt_time": 1759178875.43147,
+    "first_attempt_time": 1759178875.43147,
+    "last_rejection_reason": "5min volume spike 28.2x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178875.43147,
+        "reason": "5min volume spike 28.2x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "ANcd7yVgGoAb5JsnPfkvPoRx2zhkyMipiepMSy1Rpump": {
+    "token_name": "Justice for Carson",
+    "attempts": 1,
+    "last_attempt_time": 1759178875.436312,
+    "first_attempt_time": 1759178875.436312,
+    "last_rejection_reason": "5min volume spike 13.8x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178875.436312,
+        "reason": "5min volume spike 13.8x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
   }
 }
