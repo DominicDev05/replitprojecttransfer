@@ -369,6 +369,45 @@ class SolanaTrackerFilteredDiscovery:
             logger.warning(f"Error fetching detailed token data for {token_address}: {e}")
             return None
 
+    def validate_ultra_early_token(self, token: Dict[str, Any], token_age_minutes: float) -> Tuple[bool, str]:
+        """
+        ENHANCEMENT: Validate ultra-early tokens (0-2 minutes) with granular safeguards
+        
+        For tokens 0-2 minutes old, apply additional verification:
+        - min_initial_tx_count >= 3 in first 60s (approximated by volume)
+        - unique_wallet_buyer_count >= 2 (approximated by minimum liquidity)
+        - min_liquidity_usd >= 200
+        
+        Args:
+            token: Token data
+            token_age_minutes: Age in minutes
+            
+        Returns:
+            Tuple of (is_valid, reason)
+        """
+        if token_age_minutes > 2.0:
+            return True, "Token age > 2min, standard validation applies"
+        
+        token_name = token.get('name', 'Unknown')
+        liquidity = float(token.get('liquidityUsd', 0))
+        
+        # EARLY DISCOVERY SAFEGUARD 1: Minimum liquidity for ultra-early tokens
+        if liquidity < 200:
+            return False, f"Ultra-early token liquidity ${liquidity:.0f} below $200 minimum"
+        
+        # EARLY DISCOVERY SAFEGUARD 2: Transaction count validation (approximated by volume)
+        volume_5m = float(token.get('volume5min', 0))
+        if volume_5m < 100:  # Proxy: $100+ volume suggests at least 3 transactions
+            return False, f"Ultra-early token insufficient transaction activity (volume_5m: ${volume_5m:.0f})"
+        
+        # EARLY DISCOVERY SAFEGUARD 3: Market cap validation for 0-2min tokens
+        market_cap = float(token.get('marketCapUsd', 0))
+        if market_cap < 1000:  # Ultra-early tokens need minimum $1K market cap
+            return False, f"Ultra-early token market cap ${market_cap:.0f} below $1,000 minimum"
+        
+        logger.info(f"✅ ULTRA-EARLY VALIDATION PASSED: {token_name} ({token_age_minutes:.1f}min old, ${liquidity:.0f} liq, ${volume_5m:.0f} vol)")
+        return True, f"Ultra-early token validation passed: {token_age_minutes:.1f}min old"
+
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
         Apply local age filtering using dynamic configuration.
@@ -382,7 +421,7 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = self.filters["min_age_minutes"] * 60  # Use dynamic setting
+        min_age_seconds = 30  # ENHANCEMENT: Set to 30 seconds minimum as requested
         max_age_seconds = self.filters["max_age_hours"] * 3600  # Use dynamic setting
         
         for token in tokens:
@@ -407,6 +446,12 @@ class SolanaTrackerFilteredDiscovery:
             
             if token_age_seconds > max_age_seconds:
                 logger.info(f"⏰ Skipping {token.get('name', 'unknown')} - too old ({token_age_minutes/60:.1f} hours)")
+                continue
+            
+            # ENHANCEMENT: Apply ultra-early token validation for 0-2 minute tokens
+            is_valid, validation_reason = self.validate_ultra_early_token(token, token_age_minutes)
+            if not is_valid:
+                logger.warning(f"🚫 ULTRA-EARLY REJECT: {token.get('name', 'unknown')} - {validation_reason}")
                 continue
             
             logger.info(f"✅ Age validated: {token.get('name', 'unknown')} ({token_age_minutes:.1f} min old)")
