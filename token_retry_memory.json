@@ -2165,5 +2165,31 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "9NEyoTC1nh1dEcZv8xMH19UXN42Ei83C9ncAEbYvj2Ej": {
+    "token_name": "Carson The Squirrel",
+    "attempts": 1,
+    "last_attempt_time": 1759178746.9093387,
+    "first_attempt_time": 1759178746.9093387,
+    "last_rejection_reason": "5min volume spike 612.0x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178746.9093387,
+        "reason": "5min volume spike 612.0x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3EFGG8DHMyBmqXKvwLzJp5ypbdHHK5hQKDAmwUYUpump": {
+    "token_name": "PIBBLY",
+    "attempts": 1,
+    "last_attempt_time": 1759178746.953525,
+    "first_attempt_time": 1759178746.953525,
+    "last_rejection_reason": "5min volume spike 213.7x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178746.953525,
+        "reason": "5min volume spike 213.7x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
   }
 }

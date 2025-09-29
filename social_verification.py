@@ -249,7 +249,7 @@ class SocialVerifier:
         wait=wait_exponential(multiplier=1, min=1, max=5),
         retry=retry_if_exception_type((requests.Timeout, requests.ConnectionError, requests.HTTPError))
     )
-    async def _get_social_metrics(self, token_symbol: str, token_name: str = None) -> Optional[Dict[str, Any]]:
+    async def _get_social_metrics(self, token_symbol: str, token_name: Optional[str] = None) -> Optional[Dict[str, Any]]:
         """Get social metrics from TweetScout API with retry logic for improved reliability"""
         try:
             import aiohttp
@@ -470,7 +470,21 @@ class SocialVerifier:
             
         except Exception as e:
             logger.error(f"Error analyzing tweets: {e}")
-            return None
+            return {
+                "mention_count_24h": 0,
+                "engagement_24h": 0,
+                "sentiment_score": 0,
+                "momentum_score": 0,
+                "viral_score": 0,
+                "unique_users": 0,
+                "total_social_score": 0,
+                "trending_acceleration": 1.0,
+                "trending_status": "ERROR",
+                "is_trending": False,
+                "influencer_score": 0,
+                "verified_users": 0,
+                "high_follower_users": 0
+            }
     
     def _calculate_trending_acceleration(self, tweet_timestamps: List[str], total_tweets: int) -> float:
         """

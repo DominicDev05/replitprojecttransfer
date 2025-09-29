@@ -90,6 +90,10 @@ class ChartAnalyzer:
             # Get token pairs for price history
             url = f"{self.base_url}/search/?q={token_address}"
             
+            if self.session is None:
+                logger.error("Session is None in get_price_history")
+                return None
+            
             async with self.session.get(url) as response:
                 if response.status == 200:
                     data = await response.json()

@@ -416,23 +416,126 @@ class BuySignalAILearning:
             logger.error(f"❌ Failed to calculate feature adjustments: {e}")
             return 0
     
-    def predict_10x_potential(self, token_data: Dict[str, Any]) -> float:
-        """Predict the probability of 10x+ returns based on learned patterns"""
+    def calculate_pattern_similarity(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        EXPERT: Calculate probabilistic pattern similarity to historical winners
+        Returns similarity score (0-1) and matched pattern characteristics
+        """
         try:
+            if len(self.buy_outcomes) < 5:
+                return {"similarity_score": 0.5, "matched_patterns": 0, "confidence": "low"}
+            
+            # Get historical winners (sustainable successes)
+            winners = [o for o in self.buy_outcomes if o.get("is_sustainable", False) and o.get("was_profitable", False)]
+            
+            if not winners:
+                return {"similarity_score": 0.5, "matched_patterns": 0, "confidence": "low"}
+            
+            # Extract current token features
+            current_features = {
+                "market_cap": token_data.get("entry_market_cap", 0),
+                "liquidity": token_data.get("entry_liquidity", 0),
+                "social_score": token_data.get("social_strength", 50),
+                "chart_momentum": token_data.get("chart_momentum", "neutral"),
+                "conviction": token_data.get("conviction_score", 0)
+            }
+            
+            # Calculate similarity to each winner
+            similarities = []
+            for winner in winners:
+                feature_matches = 0
+                total_features = 0
+                
+                # Market cap similarity (±50%)
+                if winner.get("entry_market_cap", 0) > 0:
+                    mc_ratio = current_features["market_cap"] / winner["entry_market_cap"]
+                    if 0.5 <= mc_ratio <= 2.0:
+                        feature_matches += 1
+                    total_features += 1
+                
+                # Liquidity similarity (±50%)
+                if winner.get("entry_liquidity", 0) > 0:
+                    liq_ratio = current_features["liquidity"] / winner["entry_liquidity"]
+                    if 0.5 <= liq_ratio <= 2.0:
+                        feature_matches += 1
+                    total_features += 1
+                
+                # Social score similarity (±20 points)
+                winner_social = winner.get("social_score", 50)
+                if abs(current_features["social_score"] - winner_social) <= 20:
+                    feature_matches += 1
+                total_features += 1
+                
+                # Chart momentum match
+                if current_features["chart_momentum"] == winner.get("chart_momentum", "neutral"):
+                    feature_matches += 1
+                total_features += 1
+                
+                # Conviction score similarity (±2 points)
+                winner_conviction = winner.get("conviction_score", 0)
+                if abs(current_features["conviction"] - winner_conviction) <= 2:
+                    feature_matches += 1
+                total_features += 1
+                
+                # Calculate similarity for this winner
+                if total_features > 0:
+                    similarity = feature_matches / total_features
+                    similarities.append(similarity)
+            
+            # Calculate average similarity and confidence
+            avg_similarity = sum(similarities) / len(similarities) if similarities else 0.5
+            matched_patterns = sum(1 for s in similarities if s >= 0.6)  # 60%+ similarity
+            
+            confidence = "high" if matched_patterns >= 3 else "medium" if matched_patterns >= 1 else "low"
+            
+            logger.info(f"📊 PATTERN SIMILARITY: {avg_similarity:.1%} (matched {matched_patterns}/{len(winners)} winners, {confidence} confidence)")
+            
+            return {
+                "similarity_score": round(avg_similarity, 2),
+                "matched_patterns": matched_patterns,
+                "total_winners": len(winners),
+                "confidence": confidence,
+                "probabilistic_score": avg_similarity * 100  # 0-100 scale
+            }
+            
+        except Exception as e:
+            logger.error(f"Error calculating pattern similarity: {e}")
+            return {"similarity_score": 0.5, "matched_patterns": 0, "confidence": "low"}
+    
+    def predict_10x_potential(self, token_data: Dict[str, Any]) -> float:
+        """EXPERT: Predict 10x+ probability using pattern similarity and historical data"""
+        try:
+            # EXPERT: Get pattern similarity to historical winners
+            pattern_analysis = self.calculate_pattern_similarity(token_data)
+            similarity_score = pattern_analysis.get("similarity_score", 0.5)
+            matched_patterns = pattern_analysis.get("matched_patterns", 0)
+            
             # Extract features
             market_cap = token_data.get("entry_market_cap", 0)
             liquidity = token_data.get("entry_liquidity", 0)
             social_score = token_data.get("social_strength", 50)
             chart_momentum = token_data.get("chart_momentum", "neutral")
             
-            # Simple rule-based model (can be upgraded to ML later)
-            probability = 0.1  # Base 10% chance
+            # EXPERT: Base probability weighted by pattern similarity (30% weight)
+            base_prob = 0.1
+            similarity_weight = 0.3
+            pattern_prob = similarity_score * similarity_weight  # 0-0.3 from pattern matching
+            
+            probability = base_prob + pattern_prob
+            
+            # EXPERT: Pattern match bonus (high confidence = extra boost)
+            if matched_patterns >= 3:  # Matches 3+ historical winners
+                probability += 0.2
+                logger.info(f"  🎯 Pattern Match Bonus: +0.2 ({matched_patterns} winner matches)")
+            elif matched_patterns >= 1:
+                probability += 0.1
+                logger.info(f"  🎯 Pattern Match Bonus: +0.1 ({matched_patterns} winner matches)")
             
             # Market cap factor (smaller = higher potential)
             if market_cap < 100000:
-                probability += 0.3
+                probability += 0.25
             elif market_cap < 200000:
-                probability += 0.2
+                probability += 0.15
             elif market_cap < 400000:
                 probability += 0.1
             else:
@@ -442,19 +545,19 @@ class BuySignalAILearning:
             if liquidity > 0 and market_cap > 0:
                 liquidity_ratio = liquidity / market_cap
                 if 0.3 <= liquidity_ratio <= 0.8:  # Sweet spot
-                    probability += 0.2
+                    probability += 0.15
                 elif liquidity_ratio > 1.0:  # Very high liquidity
                     probability += 0.1
             
             # Chart momentum
             if chart_momentum == "bullish":
-                probability += 0.3
+                probability += 0.25
             elif chart_momentum == "bearish":
                 probability -= 0.4
             
             # Social viral potential
             if social_score > 80:
-                probability += 0.2
+                probability += 0.15
             elif social_score > 60:
                 probability += 0.1
             elif social_score < 30:
@@ -462,6 +565,9 @@ class BuySignalAILearning:
             
             # Cap probability
             probability = max(0.01, min(probability, 0.95))
+            
+            # Store pattern analysis in token_data for transparency
+            token_data['pattern_similarity'] = pattern_analysis
             
             logger.info(f"🎯 10x potential prediction: {probability:.1%} for {token_data.get('symbol', 'Unknown')}")
             return probability
