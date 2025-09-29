@@ -11,15 +11,38 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 
 ## System Architecture
 
-### Core Pipeline Architecture (Optimized for Consistency)
-The system utilizes an enhanced multi-stage pipeline optimized for consistent 30% gains:
-1.  **Optimized Discovery Stage**: Enhanced filtering (market cap $150K-$400K, liquidity $60K-$300K, age 2-24 hours, volume $300K+) based on historical winner analysis. Winners averaged $300K MC and 12.6 hour age vs losers at $186K MC and 1.4 hours.
-2.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 3x volume/MC ratio).
-3.  **Security Verification**: Enhanced GoPlus API analysis with higher safety thresholds for consistent performance.
-4.  **Liquidity Lock Assessment**: Increased minimum thresholds to $60K+ based on rug prevention analysis.
-5.  **Social Verification**: Balanced scoring (70-90 range) avoiding perfect scores that often indicate manipulation.
-6.  **Conviction Score Optimization**: Banned scores 12-13 (0% historical win rate), focus on score 11 (37.5% win rate, +16.3% avg ROI).
-7.  **Enhanced AI Learning Stage**: Active pattern matching with historical data, rejection tracking, and continuous learning from 28 historical signals for improved decision-making.
+### Core Pipeline Architecture (Expert-Level Optimization)
+The system utilizes an advanced multi-stage pipeline with 7 expert enhancements for consistent 30% gains:
+
+1.  **Progressive Token Reprocessing**: Multi-stage retry system (15min, 1hr, 3hr intervals) allows tokens to mature and meet criteria over time, preventing premature rejection of promising opportunities.
+
+2.  **Optimized Discovery Stage**: Enhanced filtering (market cap $150K-$400K, liquidity $60K-$300K, age 2-24 hours, volume $300K+) based on analysis of 92 buy outcomes and 255 exit decisions.
+
+3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 8x volume/MC ratio).
+
+4.  **Security Verification**: Enhanced GoPlus API analysis with bulletproof 7-layer security (risk score 7/10 minimum, honeypot detection, liquidity locks $60K+, zero-tolerance failure blocking).
+
+5.  **Social Verification with Trending Detection**: 
+   - Twitter trending status (trending vs normal)
+   - Acceleration velocity tracking (2x-5x+ acceleration)
+   - Influencer score (0-100) based on verified users & high-follower accounts
+   - Balanced scoring (70-90 range) avoiding manipulation indicators
+
+6.  **Technical Chart Analysis (TA)**:
+   - RSI calculation (14-period) for overbought/oversold detection
+   - Momentum tracking (bullish/bearish/neutral)
+   - Support/resistance levels
+   - Entry timing logic with 4-signal overextension detection (RSI>70, recent pump, at peak, high volatility)
+
+7.  **Expanded Conviction Scoring (0-20 points)**:
+   - Factor 10: Entry Timing Analysis (-3 to +2 points) prevents buying post-pump tokens
+   - Factor 11: Social Trending & Acceleration (+0 to +3 points) captures viral momentum
+   - Enhanced from 16-point to 20-point scale
+
+8.  **Probabilistic AI Pattern Similarity**:
+   - Compares new tokens to historical winners using 5-feature similarity scoring
+   - Pattern match bonus in 10x probability calculation
+   - Learning from 92 buy outcomes with sustainable ROI focus
 
 ### Backend Architecture
 -   **Flask Web Application**: Provides a dashboard interface and RESTful API endpoints.

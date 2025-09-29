@@ -1908,14 +1908,18 @@
   },
   "J8zjyj4HHnGap8efyyH9aR67y4u7ifvgZc128KKFpump": {
     "token_name": "Pumps",
-    "attempts": 1,
-    "last_attempt_time": 1759178005.5924723,
+    "attempts": 2,
+    "last_attempt_time": 1759179176.5444696,
     "first_attempt_time": 1759178005.5924723,
-    "last_rejection_reason": "Volume/MC ratio 9.6x exceeds 8.0x limit (STANDARD, 62.6m old)",
+    "last_rejection_reason": "Volume/MC ratio 8.4x exceeds 8.0x limit (STANDARD, 82.1m old)",
     "rejection_history": [
       {
         "time": 1759178005.5924723,
         "reason": "Volume/MC ratio 9.6x exceeds 8.0x limit (STANDARD, 62.6m old)"
+      },
+      {
+        "time": 1759179176.5444696,
+        "reason": "Volume/MC ratio 8.4x exceeds 8.0x limit (STANDARD, 82.1m old)"
       }
     ]
   },
@@ -2228,6 +2232,71 @@
       {
         "time": 1759178875.436312,
         "reason": "5min volume spike 13.8x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FhJJ2g3nUty9QQCuS8vyu3tJoGPTWGmgQ7rB6ia9azAp": {
+    "token_name": "\u200e .",
+    "attempts": 1,
+    "last_attempt_time": 1759179176.5231044,
+    "first_attempt_time": 1759179176.5231044,
+    "last_rejection_reason": "5min volume spike 49.2x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759179176.5231044,
+        "reason": "5min volume spike 49.2x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "J1ePwgL6S2eC3rQ4Ve9qCRtcXGqDSwNhaS9H8zDikk8U": {
+    "token_name": "AsterSHIBA",
+    "attempts": 1,
+    "last_attempt_time": 1759179176.5571074,
+    "first_attempt_time": 1759179176.5571074,
+    "last_rejection_reason": "Volume/MC ratio 10.4x exceeds 8.0x limit (STANDARD, 545.4m old)",
+    "rejection_history": [
+      {
+        "time": 1759179176.5571074,
+        "reason": "Volume/MC ratio 10.4x exceeds 8.0x limit (STANDARD, 545.4m old)"
+      }
+    ]
+  },
+  "9Q1eHAaHc5KG4NsHbHjbo3sTK1JShawYvNgNcGHypump": {
+    "token_name": "Just A Squirrel Guy",
+    "attempts": 1,
+    "last_attempt_time": 1759179176.5670812,
+    "first_attempt_time": 1759179176.5670812,
+    "last_rejection_reason": "5min volume spike 16.8x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759179176.5670812,
+        "reason": "5min volume spike 16.8x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4mDSnA46QRRoTKKTuwBqizRtwq9qNLM7bZtHgMx2pump": {
+    "token_name": "Carson The Squirrel",
+    "attempts": 1,
+    "last_attempt_time": 1759179176.5825992,
+    "first_attempt_time": 1759179176.5825992,
+    "last_rejection_reason": "5min volume spike 49.7x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759179176.5825992,
+        "reason": "5min volume spike 49.7x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "qNkJGPfoS1m2rQn7yjipYCHwbgEueiB9UVAP1cGdaos": {
+    "token_name": "Sympson",
+    "attempts": 1,
+    "last_attempt_time": 1759179176.5921888,
+    "first_attempt_time": 1759179176.5921888,
+    "last_rejection_reason": "5min volume spike 179.8x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759179176.5921888,
+        "reason": "5min volume spike 179.8x exceeds 8.0x limit (STANDARD)"
       }
     ]
   }
