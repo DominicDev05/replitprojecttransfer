@@ -1988,5 +1988,109 @@
         "reason": "5min volume spike 29.0x exceeds 8.0x limit (STANDARD)"
       }
     ]
+  },
+  "F4iUtvwdYEpTUeFKvuKrRcbAvKNfugo2L1sG9GSuQXLr": {
+    "token_name": "Swarm Network\u2728\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1759178416.0417373,
+    "first_attempt_time": 1759178416.0417373,
+    "last_rejection_reason": "5min volume spike 48.7x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178416.0417373,
+        "reason": "5min volume spike 48.7x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8n7icgVAdKtC2xFyqWy9JHpxcKfJGUwECGDfEvbenjJF": {
+    "token_name": "Falcon Finance",
+    "attempts": 1,
+    "last_attempt_time": 1759178416.0736125,
+    "first_attempt_time": 1759178416.0736125,
+    "last_rejection_reason": "5min volume spike 93.2x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178416.0736125,
+        "reason": "5min volume spike 93.2x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "CPawCtbsuCsvYYMXRwZAsJEC5Wba4TVQzPvAj9FqgN5V": {
+    "token_name": "HYPE",
+    "attempts": 1,
+    "last_attempt_time": 1759178473.7161448,
+    "first_attempt_time": 1759178473.7161448,
+    "last_rejection_reason": "5min volume spike 741.3x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178473.7161448,
+        "reason": "5min volume spike 741.3x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "D8UzYYXEhMxHMin6jHpTs9aJSZpAPzPxXQZpWjVvvbkm": {
+    "token_name": "PredictFolio",
+    "attempts": 1,
+    "last_attempt_time": 1759178500.4290195,
+    "first_attempt_time": 1759178500.4290195,
+    "last_rejection_reason": "5min volume spike 81.4x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178500.4290195,
+        "reason": "5min volume spike 81.4x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4dZ2jZNQst13BnAsPwps4jnya2XyfbxTwNXRBdS8zCLn": {
+    "token_name": "NIGGACZ",
+    "attempts": 1,
+    "last_attempt_time": 1759178576.946623,
+    "first_attempt_time": 1759178576.946623,
+    "last_rejection_reason": "5min volume spike 14.3x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178576.946623,
+        "reason": "5min volume spike 14.3x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HkGiseyARtWgiDKPaQXHQZAozJSKor6QdjZnXXLzm4QQ": {
+    "token_name": "autistic brainrot",
+    "attempts": 1,
+    "last_attempt_time": 1759178576.9566457,
+    "first_attempt_time": 1759178576.9566457,
+    "last_rejection_reason": "5min volume spike 46.7x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178576.9566457,
+        "reason": "5min volume spike 46.7x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "H4v9TEPP2NJs3tAKp22QBevrcTQ2UjFWRLiMb6LWpump": {
+    "token_name": "Just A Squirrel Guy",
+    "attempts": 1,
+    "last_attempt_time": 1759178577.0022287,
+    "first_attempt_time": 1759178577.0022287,
+    "last_rejection_reason": "5min volume spike 278.4x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759178577.0022287,
+        "reason": "5min volume spike 278.4x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5GeD4wtsRiD4patWtnh1AnhMJUj1NUCNroaUZ8dDbonk": {
+    "token_name": "hot dog",
+    "attempts": 1,
+    "last_attempt_time": 1759178577.0126264,
+    "first_attempt_time": 1759178577.0126264,
+    "last_rejection_reason": "Volume/MC ratio 11.0x exceeds 8.0x limit (STANDARD, 1311.0m old)",
+    "rejection_history": [
+      {
+        "time": 1759178577.0126264,
+        "reason": "Volume/MC ratio 11.0x exceeds 8.0x limit (STANDARD, 1311.0m old)"
+      }
+    ]
   }
 }

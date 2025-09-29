@@ -328,11 +328,14 @@ class SocialVerifier:
             return None
     
     async def _analyze_tweets(self, tweets: List[Dict]) -> Dict[str, Any]:
-        """Analyze tweet data to extract metrics"""
+        """EXPERT: Analyze tweet data with trending detection and acceleration metrics"""
         try:
             total_engagement = 0
             unique_users = set()
             sentiment_scores = []
+            tweet_timestamps = []
+            verified_users = 0
+            high_follower_users = 0
             
             for tweet in tweets:
                 # Calculate engagement - TweetScout format
@@ -350,6 +353,18 @@ class SocialVerifier:
                 if user_identifier:
                     unique_users.add(user_identifier)
                 
+                # EXPERT: Track user quality for trending analysis
+                user_data = tweet.get('user', {})
+                if user_data.get('verified', False):
+                    verified_users += 1
+                if user_data.get('followers_count', 0) > 10000:
+                    high_follower_users += 1
+                
+                # EXPERT: Track timestamps for acceleration analysis
+                created_at = tweet.get('created_at', '')
+                if created_at:
+                    tweet_timestamps.append(created_at)
+                
                 # Simple sentiment analysis
                 text = tweet.get('text', '').lower()
                 sentiment = self._calculate_sentiment(text)
@@ -359,6 +374,24 @@ class SocialVerifier:
             mention_count = len(tweets)
             avg_sentiment = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 50
             avg_engagement = total_engagement / mention_count if mention_count > 0 else 0
+            
+            # EXPERT: Calculate trending acceleration (tweet velocity over time)
+            trending_acceleration = self._calculate_trending_acceleration(tweet_timestamps, mention_count)
+            
+            # EXPERT: Calculate influencer score (verified + high follower users)
+            influencer_score = 0
+            if mention_count > 0:
+                influencer_ratio = (verified_users + high_follower_users) / mention_count
+                influencer_score = min(100, influencer_ratio * 100)
+            
+            # EXPERT: Determine if token is trending
+            is_trending = (
+                trending_acceleration > 2.0 or  # 2x acceleration in recent period
+                (verified_users >= 2 and mention_count >= 15) or  # Verified user attention
+                (high_follower_users >= 5 and avg_engagement > 1000)  # High-quality attention
+            )
+            
+            trending_status = "TRENDING" if is_trending else "NORMAL"
             
             # NEW PROGRESSIVE SCORING SYSTEM
             
@@ -406,11 +439,14 @@ class SocialVerifier:
             final_social_score = round(base_score * quality_multiplier, 2)
             
             # Debug logging with new progressive system
-            logger.info(f"🔍 NEW PROGRESSIVE SOCIAL SCORE:")
+            logger.info(f"🔍 EXPERT PROGRESSIVE SOCIAL SCORE:")
             logger.info(f"  📊 Mentions: {mention_count} → Volume Score: {volume_score}/100")
             logger.info(f"  🔥 Avg Engagement: {avg_engagement:.1f} → Engagement Score: {engagement_score}/100")
             logger.info(f"  💭 Sentiment: {avg_sentiment:.1f}/100")
             logger.info(f"  👥 Unique Users: {len(unique_users)} (Multiplier: {user_diversity_multiplier})")
+            logger.info(f"  📈 Trending Acceleration: {trending_acceleration:.2f}x")
+            logger.info(f"  ⭐ Influencer Score: {influencer_score:.1f}/100 ({verified_users} verified, {high_follower_users} high-follower)")
+            logger.info(f"  🎯 Trending Status: {trending_status}")
             logger.info(f"  🧮 Base Score: {base_score:.1f}")
             logger.info(f"  ⚡ Quality Multiplier: {quality_multiplier}")
             logger.info(f"  🎯 Final Score: {final_social_score}/100")
@@ -422,12 +458,63 @@ class SocialVerifier:
                 "momentum_score": volume_score,
                 "viral_score": engagement_score,
                 "unique_users": len(unique_users),
-                "total_social_score": final_social_score
+                "total_social_score": final_social_score,
+                # EXPERT: Trending detection metrics
+                "trending_acceleration": round(trending_acceleration, 2),
+                "trending_status": trending_status,
+                "is_trending": is_trending,
+                "influencer_score": round(influencer_score, 1),
+                "verified_users": verified_users,
+                "high_follower_users": high_follower_users
             }
             
         except Exception as e:
             logger.error(f"Error analyzing tweets: {e}")
             return None
+    
+    def _calculate_trending_acceleration(self, tweet_timestamps: List[str], total_tweets: int) -> float:
+        """
+        EXPERT: Calculate trending acceleration based on tweet velocity
+        Returns: acceleration multiplier (1.0 = normal, >2.0 = trending)
+        """
+        try:
+            if not tweet_timestamps or total_tweets < 5:
+                return 1.0
+            
+            from datetime import datetime, timedelta
+            import dateutil.parser
+            
+            now = datetime.now()
+            recent_window = now - timedelta(hours=1)  # Last hour
+            older_window = now - timedelta(hours=6)   # 1-6 hours ago
+            
+            recent_count = 0
+            older_count = 0
+            
+            for timestamp_str in tweet_timestamps:
+                try:
+                    tweet_time = dateutil.parser.parse(timestamp_str)
+                    if tweet_time >= recent_window:
+                        recent_count += 1
+                    elif tweet_time >= older_window:
+                        older_count += 1
+                except:
+                    continue
+            
+            # Calculate acceleration: (recent rate) / (older rate)
+            if older_count > 0:
+                recent_rate = recent_count / 1.0  # Tweets per hour in recent window
+                older_rate = older_count / 5.0    # Tweets per hour in older window
+                acceleration = recent_rate / older_rate if older_rate > 0 else 1.0
+            else:
+                # All tweets are recent = high acceleration
+                acceleration = 3.0 if recent_count >= 10 else 1.5
+            
+            return min(acceleration, 5.0)  # Cap at 5x acceleration
+            
+        except Exception as e:
+            logger.warning(f"Error calculating trending acceleration: {e}")
+            return 1.0
     
     def _generate_fallback_social_score(self, token_data: Dict[str, Any], token_name: str, token_symbol: str) -> Optional[Dict[str, Any]]:
         """Generate REALISTIC fallback social scoring based on token fundamentals (15-95 range)"""

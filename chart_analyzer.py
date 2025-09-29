@@ -148,13 +148,13 @@ class ChartAnalyzer:
     
     def calculate_trend_indicators(self, price_history: List[Dict[str, Any]]) -> Dict[str, float]:
         """
-        Calculate technical indicators for trend analysis
+        EXPERT: Calculate technical indicators including RSI, momentum, and entry timing
         
         Args:
             price_history: List of historical price data
             
         Returns:
-            Dictionary of calculated indicators
+            Dictionary of calculated indicators including RSI and overextension signals
         """
         if not price_history or len(price_history) < 2:
             return {}
@@ -176,6 +176,19 @@ class ChartAnalyzer:
                     short_slope = (prices[-1] - prices[-3]) / 2
                     indicators['short_momentum'] = short_slope
             
+            # EXPERT: Calculate RSI (Relative Strength Index)
+            if len(prices) >= 14:
+                rsi = self._calculate_rsi(prices, period=14)
+                indicators['rsi'] = rsi
+                indicators['rsi_overbought'] = rsi > 70  # Overbought signal
+                indicators['rsi_oversold'] = rsi < 30    # Oversold signal
+            elif len(prices) >= 6:
+                # Simplified RSI for shorter history
+                rsi = self._calculate_rsi(prices, period=min(6, len(prices)))
+                indicators['rsi'] = rsi
+                indicators['rsi_overbought'] = rsi > 70
+                indicators['rsi_oversold'] = rsi < 30
+            
             # Price volatility
             if len(prices) >= 3:
                 price_changes = [prices[i] - prices[i-1] for i in range(1, len(prices))]
@@ -195,14 +208,126 @@ class ChartAnalyzer:
             peak_distance = ((max_historical_price - current_price) / max_historical_price * 100) if max_historical_price > 0 else 0
             indicators['peak_distance_pct'] = peak_distance
             
-            logger.info(f"Calculated indicators: slope={indicators.get('price_slope', 0):.6f}, "
+            # EXPERT: Entry timing analysis - detect if overextended (post-pump)
+            entry_timing = self._analyze_entry_timing(indicators, prices, current_price)
+            indicators.update(entry_timing)
+            
+            logger.info(f"EXPERT Indicators: RSI={indicators.get('rsi', 'N/A')}, "
+                       f"slope={indicators.get('price_slope', 0):.6f}, "
                        f"peak_distance={peak_distance:.1f}%, "
-                       f"h1_change={indicators.get('change_h1', 0):.1f}%")
+                       f"h1_change={indicators.get('change_h1', 0):.1f}%, "
+                       f"entry_signal={indicators.get('entry_signal', 'NEUTRAL')}")
             
         except Exception as e:
             logger.error(f"Error calculating indicators: {e}")
             
         return indicators
+    
+    def _calculate_rsi(self, prices: List[float], period: int = 14) -> float:
+        """
+        EXPERT: Calculate Relative Strength Index (RSI)
+        Returns: RSI value between 0-100
+        """
+        try:
+            if len(prices) < period:
+                period = len(prices)
+            
+            if period < 2:
+                return 50.0  # Neutral if not enough data
+            
+            # Calculate price changes
+            deltas = [prices[i] - prices[i-1] for i in range(1, len(prices))]
+            
+            # Separate gains and losses
+            gains = [d if d > 0 else 0 for d in deltas]
+            losses = [-d if d < 0 else 0 for d in deltas]
+            
+            # Calculate average gain and loss over the period
+            avg_gain = sum(gains[-period:]) / period if gains else 0
+            avg_loss = sum(losses[-period:]) / period if losses else 0
+            
+            # Calculate RS and RSI
+            if avg_loss == 0:
+                return 100.0 if avg_gain > 0 else 50.0
+            
+            rs = avg_gain / avg_loss
+            rsi = 100 - (100 / (1 + rs))
+            
+            return round(rsi, 2)
+            
+        except Exception as e:
+            logger.error(f"Error calculating RSI: {e}")
+            return 50.0  # Return neutral on error
+    
+    def _analyze_entry_timing(self, indicators: Dict[str, Any], prices: List[float], current_price: float) -> Dict[str, Any]:
+        """
+        EXPERT: Analyze if this is a good entry point or if token is overextended (post-pump)
+        """
+        try:
+            timing_analysis = {}
+            
+            # Get key indicators
+            rsi = indicators.get('rsi', 50)
+            change_m5 = indicators.get('change_m5', 0)
+            change_h1 = indicators.get('change_h1', 0)
+            peak_distance = indicators.get('peak_distance_pct', 0)
+            
+            # Detect overextension signals
+            overextended_signals = 0
+            
+            # Signal 1: RSI overbought (>70)
+            if rsi > 70:
+                overextended_signals += 2
+                timing_analysis['rsi_overextended'] = True
+            
+            # Signal 2: Massive recent pump (>50% in 5min or >100% in 1hr)
+            if change_m5 > 50 or change_h1 > 100:
+                overextended_signals += 3
+                timing_analysis['recent_pump'] = True
+            
+            # Signal 3: At or near recent peak (<5% from peak)
+            if peak_distance < 5:
+                overextended_signals += 1
+                timing_analysis['at_peak'] = True
+            
+            # Signal 4: Vertical price action (rapid acceleration)
+            if len(prices) >= 3:
+                recent_volatility = np.std(prices[-3:])
+                avg_price = np.mean(prices[-3:])
+                if avg_price > 0 and (recent_volatility / avg_price) > 0.3:  # >30% volatility
+                    overextended_signals += 1
+                    timing_analysis['high_volatility'] = True
+            
+            # Determine entry signal
+            if overextended_signals >= 4:
+                entry_signal = "AVOID_OVEREXTENDED"
+                timing_analysis['entry_quality'] = "POOR"
+                timing_analysis['reason'] = "Token is overextended - likely post-pump, high risk"
+            elif overextended_signals >= 2:
+                entry_signal = "CAUTION_EXTENDED"
+                timing_analysis['entry_quality'] = "FAIR"
+                timing_analysis['reason'] = "Some overextension signals - exercise caution"
+            elif rsi < 30:
+                entry_signal = "GOOD_OVERSOLD"
+                timing_analysis['entry_quality'] = "GOOD"
+                timing_analysis['reason'] = "Token oversold - potential bounce opportunity"
+            elif 40 <= rsi <= 60 and change_h1 > 0:
+                entry_signal = "GOOD_MOMENTUM"
+                timing_analysis['entry_quality'] = "GOOD"
+                timing_analysis['reason'] = "Healthy momentum with good RSI"
+            else:
+                entry_signal = "NEUTRAL"
+                timing_analysis['entry_quality'] = "FAIR"
+                timing_analysis['reason'] = "No clear overextension or opportunity signals"
+            
+            timing_analysis['entry_signal'] = entry_signal
+            timing_analysis['overextended_signals'] = overextended_signals
+            
+            return timing_analysis
+            
+        except Exception as e:
+            logger.error(f"Error in entry timing analysis: {e}")
+            return {'entry_signal': 'NEUTRAL', 'entry_quality': 'FAIR'}
     
     def detect_trend_direction(self, indicators: Dict[str, float]) -> str:
         """
