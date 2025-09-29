@@ -338,5 +338,18 @@
         "reason": "Volume/MC ratio 71.9x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 30.3m old)"
       }
     ]
+  },
+  "5WdKdydsLsuE4J7kRRnvzYTNf6VJyNvMAoExQoqdb5BM": {
+    "token_name": "Blackcock",
+    "attempts": 1,
+    "last_attempt_time": 1759174307.379129,
+    "first_attempt_time": 1759174307.379129,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759174307.379129,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }

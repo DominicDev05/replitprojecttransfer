@@ -26,6 +26,10 @@ from chart_analyzer import analyze_token_trend, chart_analyzer
 from unified_sender import signal_bus
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
 from simple_rejection_tracker import rejection_tracker
+# ENHANCEMENT: Import new hardening systems
+from redis_rejection_cache import mark_token_rejected, is_token_rejected
+from database_archiver import archive_rejected_token
+from monitoring_hooks import increment_rugs_blocked, track_discovery_time, track_signal_sent, log_metrics_summary
 from real_time_roi_tracker import roi_tracker
 from signal_ratio_manager import signal_ratio_manager
 import json
@@ -718,6 +722,9 @@ async def main():
                         continue
             else:
                 logger.info("❌ No tokens found in this discovery cycle")
+            
+            # ENHANCEMENT: Log operational metrics summary every cycle
+            log_metrics_summary()
             
             # OPTIMIZED: Wait 5 minutes for efficient discovery cycles
             logger.info("⏱️ Waiting 5 minutes before next discovery...")

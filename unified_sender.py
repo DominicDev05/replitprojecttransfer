@@ -673,6 +673,48 @@ class TelegramSignalService:
         # All safety checks passed
         return {'safe': True, 'reason': 'All safety checks passed'}
 
+    def _log_comprehensive_signal_data(self, token_data: Dict, signal_type: str, conviction_score: int, telegram_success: bool, delivery_time: float = 0):
+        """
+        ENHANCEMENT: Comprehensive signal logging for traceability
+        Logs: token_symbol, token_address, security_passed, sender_module, score, ai_confidence
+        """
+        try:
+            token_symbol = token_data.get('symbol', 'UNK')
+            token_address = token_data.get('address', 'Unknown')
+            security_passed = token_data.get('security_verified', False)
+            sender_module = "unified_sender"
+            score = conviction_score
+            ai_confidence = token_data.get('ai_confidence', 50)
+            
+            # Comprehensive logging entry
+            logger.info(f"🔍 SIGNAL_TRACEABILITY: symbol={token_symbol}, address={token_address}, security_passed={security_passed}, sender_module={sender_module}, score={score}, ai_confidence={ai_confidence}%, telegram_success={telegram_success}, delivery_time={delivery_time:.3f}s")
+            
+            # Also log to file for audit trail
+            import json
+            from pathlib import Path
+            
+            audit_entry = {
+                'timestamp': time.time(),
+                'token_symbol': token_symbol,
+                'token_address': token_address,
+                'security_passed': security_passed,
+                'sender_module': sender_module,
+                'conviction_score': score,
+                'ai_confidence': ai_confidence,
+                'telegram_success': telegram_success,
+                'delivery_time': delivery_time,
+                'signal_type': signal_type
+            }
+            
+            audit_log_path = Path("data/signal_audit_log.jsonl")
+            audit_log_path.parent.mkdir(exist_ok=True)
+            
+            with open(audit_log_path, "a") as f:
+                f.write(json.dumps(audit_entry) + "\n")
+                
+        except Exception as e:
+            logger.error(f"❌ Failed to log comprehensive signal data: {e}")
+
 
 # Global singleton instance
 signal_bus = TelegramSignalService()
