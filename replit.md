@@ -63,6 +63,7 @@ The system utilizes an advanced multi-stage pipeline with 7 expert enhancements 
 -   **Token Contract Analysis**: Assigns security risk scores (0-10 scale) via GoPlus API.
 -   **Red Flag Filtering**: Automatically rejects tokens matching scam patterns.
 -   **Signal Security Monitor**: Validates all signals against quality controls and conviction scoring before sending, preventing bypass pathways.
+-   **Minimum Confidence Enforcement**: Two-layer protection blocks all signals with <30% AI confidence (pipeline rejection + emergency safety gate) to prevent 0% confidence rug pulls from reaching users. LEARNING_SIGNAL category requires minimum 30% confidence for data collection safety.
 
 ### Signal Generation
 -   **V2 Conviction Scoring**: An additive system with measurable factors.
