@@ -1,6 +1,23 @@
 #!/usr/bin/env python3
 """
-Enhanced Telegram Sender
+🚫 SECURITY BLOCK: Enhanced Telegram Sender - Legacy Bypass Disabled
+
+This sender bypasses unified_sender security controls and must not be used.
+All signals must go through unified_sender.py for proper verification.
+"""
+
+import os
+import sys
+import logging
+
+# SECURITY GUARD: Block unauthorized bypass sending
+if not os.environ.get("FORCE_LEGACY_BYPASS") == "1":
+    logging.error("🚫 BLOCKED: enhanced_telegram_sender.py bypasses security controls")
+    logging.error("🔒 Use unified_sender.py instead for secure signal delivery")
+    sys.exit("🚫 Legacy bypass blocked - use unified_sender instead")
+
+"""
+Enhanced Telegram Sender (LEGACY - BYPASSES SECURITY)
 
 This module provides a reliable Telegram sender that formats signals
 according to the enhanced format.

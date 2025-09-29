@@ -224,10 +224,21 @@ class SecureTokenVerifier:
             'is_safe': False,  # ALWAYS REJECT when unsure
             'security_score': 0,
             'risk_factors': [f"SECURITY_VERIFICATION_FAILED_{reason}"],
-            'analysis_summary': f"REJECTED: Cannot verify security ({reason})"
+            'analysis_summary': f"REJECTED: Cannot verify security ({reason})",
+            # ENHANCEMENT: Full security result logging (unknown values for failed verification)
+            'lp_locked': False,
+            'mint_revoked': False,
+            'freeze_removed': False,
+            'honeypot_ok': False,
+            'holder_count': 0,
+            'ownership_renounced': False,
+            'security_verification_failed': True,
+            'failure_reason': reason
         }
         
         logger.error(f"🚨 SECURITY FALLBACK REJECTION: {token_address[:8]} - {reason}")
+        logger.error(f"   Security Details: LP_LOCKED=Unknown, MINT_REVOKED=Unknown, FREEZE_REMOVED=Unknown, HONEYPOT_OK=Unknown")
+        logger.error(f"   Full Payload: {reason}")
         
         # Cache the rejection
         self._add_to_cache(token_address, security_details)

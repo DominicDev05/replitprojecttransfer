@@ -1,4 +1,21 @@
 """
+🚫 SECURITY BLOCK: Legacy bypass sender disabled for safety
+
+This sender bypasses unified_sender security controls.
+All signals must go through unified_sender.py for proper verification.
+"""
+
+import sys
+import os
+import logging
+
+# SECURITY GUARD: Block unauthorized bypass sending
+if not os.environ.get("FORCE_LEGACY_BYPASS") == "1":
+    logging.error("🚫 BLOCKED: send_verified_token.py bypasses security controls")
+    logging.error("🔒 Use unified_sender.py instead for secure signal delivery")
+    sys.exit("🚫 Legacy bypass blocked - use unified_sender instead")
+
+"""
 Send a verified token to Telegram
 
 This script formats and sends one of the socially verified tokens to Telegram
