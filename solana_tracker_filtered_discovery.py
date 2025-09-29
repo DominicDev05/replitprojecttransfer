@@ -65,7 +65,7 @@ class SolanaTrackerFilteredDiscovery:
             "min_volume_24h": 5000,     # FALLBACK: Use same 5K minimum for 24h (will be 5min volume for new tokens)
             "max_volume_24h": 2000000,  # SUCCESS CEILING: Avoid over-hyped tokens, focus on sustainable growth
             "max_volume_mc_ratio": 3.0, # WINNER ANALYSIS: Successful tokens stayed within healthy ratios
-            "min_age_minutes": 15,      # STABLE ENTRY: 15 min to give tokens chance to establish
+            "min_age_minutes": 0,       # 🚀 ULTRA-EARLY DETECTION: Catch tokens before first pump (user analysis: B2F missed at $1.2M, needed $7K-$400K entry)
             "max_age_hours": 12,        # OPTIMAL ENTRY: Winners peaked within this timeframe
             "secondary_age_min": 1080,  # BACKUP WINDOW: Secondary opportunity for consistent gains
             "secondary_age_max": 25     # RELIABLE FALLBACK: Proven range for steady performance
@@ -92,9 +92,13 @@ class SolanaTrackerFilteredDiscovery:
         """Get timestamp in milliseconds for 45 minutes ago"""
         return int((time.time() - 45 * 60) * 1000)
     
-    def get_timestamp_15min_ago(self) -> int:
-        """Get timestamp in milliseconds for 15 minutes ago (optimized for viral detection)"""
-        return int((time.time() - 15 * 60) * 1000)
+    def get_timestamp_now(self) -> int:
+        """Get current timestamp in milliseconds for ultra-early detection"""
+        return int(time.time() * 1000)
+    
+    def get_timestamp_5min_ago(self) -> int:
+        """Get timestamp in milliseconds for 5 minutes ago (ultra-early detection window)"""
+        return int((time.time() - 5 * 60) * 1000)
     
     def search_filtered_tokens(self) -> List[Dict[str, Any]]:
         """
@@ -109,9 +113,9 @@ class SolanaTrackerFilteredDiscovery:
             # Build API request with all filters applied server-side
             url = f"{self.base_url}/search"
             
-            # Calculate timestamp range: 45 minutes to 72 hours ago
+            # Calculate timestamp range: NOW to 72 hours ago (catch ultra-early opportunities)
             timestamp_72h_ago = self.get_timestamp_72h_ago()
-            timestamp_45min_ago = self.get_timestamp_45min_ago()
+            timestamp_now = self.get_timestamp_now()
             
             # PAGINATION & DISCOVERY FIX: Rotate through different pages and strategies
             # to find good tokens beyond the top volume-sorted results

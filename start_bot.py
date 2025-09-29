@@ -327,17 +327,17 @@ async def main():
                             
                         except Exception as e:
                             logger.error(f"❌ Security verification error for {token_name}: {e}")
-                            # Use fallback basic check for obvious scams only
-                            token_name_lower = token_name.lower()
-                            red_flags = ['scam', 'rug', 'honeypot', 'fake', 'exploit']
                             
-                            if any(flag in token_name_lower for flag in red_flags):
-                                rejection_reason = f"Fallback security check: Red flag keyword in name"
-                                logger.warning(f"❌ Fallback security check FAILED: {rejection_reason}")
-                                rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
-                                continue
+                            # 🚨 CRITICAL SECURITY FIX: REJECT ALL TOKENS WHEN SECURITY CHECK FAILS
+                            # This was the exact bug causing rugs like $Plasma, $MetaMask, $Back to pass!
+                            # Previous weak fallback only checked obvious names, letting sophisticated rugs through
                             
-                            logger.warning(f"⚠️ Security verification failed, but allowing token {token_name} (fallback passed)")
+                            rejection_reason = f"Security verification failed with error: {str(e)[:100]} - BLOCKED for safety (zero tolerance for security failures)"
+                            logger.error(f"🚫 SECURITY SYSTEM FAILURE BLOCK: {token_name} - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "SECURITY_SYSTEM_FAILURE", rejection_reason)
+                            
+                            # BULLETPROOF: When security check fails, ALWAYS reject to prevent rugs
+                            continue
                         
                         # ENHANCED CHART ANALYSIS
                         logger.info(f"📊 Running chart analysis for {token_name}")

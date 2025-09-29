@@ -203,6 +203,10 @@ class SecureTokenVerifier:
     
     async def _fallback_security_check(self, token_address: str, reason: str) -> Tuple[bool, Dict[str, Any]]:
         """
+        CRITICAL SECURITY FALLBACK: After rug analysis, this should REJECT by default
+        Previous version was too permissive and let rugs through like $Plasma, $MetaMask, etc.
+        """
+        """
         STRICT FALLBACK: When we can't verify security, we REJECT the token
         This is the opposite of the broken system that approved everything
         

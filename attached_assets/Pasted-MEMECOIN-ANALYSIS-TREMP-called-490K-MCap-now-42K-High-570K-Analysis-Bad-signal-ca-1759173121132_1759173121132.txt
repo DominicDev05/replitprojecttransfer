@@ -1,0 +1,117 @@
+MEMECOIN ANALYSIS 
+
+$TREMP: 
+- called 490K MCap —> now 42K 
+- High: 570K 
+- Analysis: Bad signal, called after the initial pump, only went down afterwards, high was around 20% +ROI (not enough gain) also only profitable for a few minutes (low reward/low time for user to take profits) (Very bad) 
+- Bonus: coin was very good, ran up in 2 hours to a 1.5 Million MCap but we had no profit 
+—> discovered during the downfall 
+❌
+
+$Plasma (XPL)
+—> Liquidity Rug 
+❌ 
+
+$Daddytroll 
+- called 301K MCap —> now 9.1K 
+- High: 340K 
+- Analysis: Bad signal, called after the initial pump, only went down afterwards. Could have taken profit, but ROI was very low (around 24%) and only for a few minutes (very bad) 
+- Bonus: Should have called at around 200K MCap 
+❌ 
+
+
+$JLG
+- called at 137K MCap —> now 21K 
+- High: 200K, but very suspicious. 5 Minutes after launch reach 550K 
+- Analysis: called after the ATH. Bot sent sell message with ROI Loss of -26%. Didn’t wait for later pump. (went up again to 200K) But even the 200k pump was just for a few minutes, so it was shit anyways. Very bad signal. User could have never taken profits. So it actually good the bot send the sell signal, but it should have never even send the buy signal at first. 
+❌
+
+
+$Raptor: 
+- Called at 321K MCap —> now 7.7K 
+- Analysis: Coin dumped 50% after signal went out. (Very very bad). Later pumped a bit to 330K (ROI of 2%). Impossible to take profit. 
+- Bonus: Should have called the token at 108K (9:45) and take profit at around 10:50, 450K 
+- Over one hour: 5x - exactly what our Bot should be looking for. 
+❌
+
+
+
+$MetaMask 
+—> Rug —> Liquidity removed 
+❌
+
+$Back 
+—> Rug —> Token is freezable 
+❌
+
+$The token 
+-> Rug —> Token is freezable 
+❌
+
+$Q4 Called 397k —> Now 600k
+- Analysis good call, the token is perfect it’s talking about the last quarter of the year which had just started, that’s why it’s firing perfectly. Has a narrative. The token got discovered AFTER the first pump. It launched and pumped from 10k to 450k in around 3 hours, we discovered it 40 minutes later near the top, the buy signal came and then it pulled back 70%… so very bad timing… the token stayed down for the next 3 days it slowly started to recover and went to a high of 900k.  So it found a good token, but at a bad time, it crashed after the buy signal and it missed the first pump…. 
+- Also our sell signal then came at -45%, which makes sense, but obv we would have missed out on profits. So the big problem here is the timing of the investment. 
+❌
+
+$Butterfly called 237k —> Now 88K 
+- The token is good, has no red flags, but the problem is we discovered it too late… it had gone up to 600k in the first 4 hours. We found it 7 hours later, but by then it would never recover… 
+❌
+
+$P4D called 474k Mcap —> Now 7k 
+—> We found it after the pump, so we bought near the top and never saw a recovery. 
+❌
+
+$Naked Crab 
+- Token got freezes 
+❌
+
+$Asterina 
+-> Bad token and found after the pump
+
+$Cheesecoin 
+—> Missed pump never in profit from 212k call out to 6k now…
+
+
+
+
+Okay conclusion, very bad performance… I even stopped continuing to analyze… I started with buy signals on the 25th and got till the 27th… after I didn’t even bother looking. No profits, only big losses. We see rug tokens recommended…. I couldn’t even find all token, because today in the 29th token that went to zero get deleted…. Meaning a lot more rugs then I have listed above.
+
+
+Prompt for Replit Agent:
+
+Analyze and fix the Solana meme coin discovery bot CoinCatcher. Current problems: late entries (after pumps), unprofitable calls, rugs slipping through, and duplicate/ghost buy signals.
+
+Tasks:
+	1.	Rug Bug Fix
+
+	•	Trace all buy signal senders (Telegram, DB, logs). Ensure there is only one source of truth.
+	•	Rejected tokens must be fully dropped → enforce return / continue correctly.
+	•	Audit async workers: prevent race conditions where a buy signal fires before security check completes.
+	•	Check for duplicate/legacy scripts still sending signals.
+	•	Ensure global cache/DB marks rejected tokens so they cannot be reprocessed.
+	•	Add logging to every buy signal with module name + “security passed” flag.
+
+	2.	Discovery & Timing
+
+	•	Detect tokens earlier (10k–150k MCap range). Avoid signals after first exponential pump.
+	•	Prioritize fresh launches.
+	•	Block signals where profit windows are <5 minutes.
+
+	3.	Filtering & Scoring
+
+	•	Require all rug/security checks (LP locked, mint authority revoked, freeze authority removed, honeypot test passed).
+	•	Add scoring: liquidity + volume sustainability, narrative/virality, social traction (real vs bots), entry timing.
+	•	Only send signals above threshold.
+
+	4.	Buy/Sell Logic
+
+	•	Buy signals: only if early entry + rug checks passed.
+	•	Sell signals: trigger at realistic profit points (2x–5x) or momentum/volume decline.
+	•	Never issue signals when entry is already unprofitable.
+
+	5.	Diagnostics
+
+	•	Each signal must log: filter results, score breakdown, and sender module.
+	•	If bad signals occur, logs should reveal if cause = rug bypass, late entry, or scoring failure.
+
+Goal: Eliminate rug signals, improve timing, and ensure users receive only early, profitable, and safe opportunities.
