@@ -14,7 +14,7 @@ import logging
 import requests
 import aiohttp
 from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, Tuple
 
 # Configure logging FIRST before any logger calls
 logging.basicConfig(

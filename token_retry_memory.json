@@ -134,10 +134,10 @@
   },
   "C6XkGBvAWx5vrL6GxZpZbwjAhUqeg4eCiWtBbAUp2ps4": {
     "token_name": "zkVerify",
-    "attempts": 2,
-    "last_attempt_time": 1759173702.8549986,
+    "attempts": 3,
+    "last_attempt_time": 1759175304.0747206,
     "first_attempt_time": 1759172763.4030654,
-    "last_rejection_reason": "Volume/MC ratio 57.5x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 35.9m old)",
+    "last_rejection_reason": "Volume/MC ratio 83.0x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 62.5m old)",
     "rejection_history": [
       {
         "time": 1759172763.4030654,
@@ -146,6 +146,10 @@
       {
         "time": 1759173702.8549986,
         "reason": "Volume/MC ratio 57.5x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 35.9m old)"
+      },
+      {
+        "time": 1759175304.0747206,
+        "reason": "Volume/MC ratio 83.0x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 62.5m old)"
       }
     ]
   },
@@ -164,10 +168,10 @@
   },
   "2fFULt9hmwqdQhGsUTj8feUieU39WUwHcyamTkiyEpvY": {
     "token_name": "zk Verify",
-    "attempts": 2,
-    "last_attempt_time": 1759173702.8638313,
+    "attempts": 3,
+    "last_attempt_time": 1759175304.0857294,
     "first_attempt_time": 1759172763.4165812,
-    "last_rejection_reason": "Liquidity/MC ratio 1.3% too high (max 100%)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.2% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1759172763.4165812,
@@ -176,6 +180,10 @@
       {
         "time": 1759173702.8638313,
         "reason": "Liquidity/MC ratio 1.3% too high (max 100%)"
+      },
+      {
+        "time": 1759175304.0857294,
+        "reason": "Liquidity/MC ratio 1.2% too high (max 100%)"
       }
     ]
   },
@@ -328,14 +336,18 @@
   },
   "DNsahVtuVyPWbxCDf9vX77AiyyPQXPdWYpHbJFGzpE1m": {
     "token_name": "Quanto",
-    "attempts": 1,
-    "last_attempt_time": 1759174005.6025257,
+    "attempts": 2,
+    "last_attempt_time": 1759175304.0886014,
     "first_attempt_time": 1759174005.6025257,
-    "last_rejection_reason": "Volume/MC ratio 71.9x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 30.3m old)",
+    "last_rejection_reason": "Volume/MC ratio 125.9x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 51.9m old)",
     "rejection_history": [
       {
         "time": 1759174005.6025257,
         "reason": "Volume/MC ratio 71.9x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 30.3m old)"
+      },
+      {
+        "time": 1759175304.0886014,
+        "reason": "Volume/MC ratio 125.9x exceeds 50.0x limit (SWEET_SPOT_MEDIUM, 51.9m old)"
       }
     ]
   },
@@ -349,6 +361,19 @@
       {
         "time": 1759174307.379129,
         "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "EaeyaeoHbGaMKdcDfWoAeMnGpELV8Amvp5p4nTe7so8S": {
+    "token_name": "SWARM NETWORK",
+    "attempts": 1,
+    "last_attempt_time": 1759175304.0787616,
+    "first_attempt_time": 1759175304.0787616,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759175304.0787616,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
       }
     ]
   }
