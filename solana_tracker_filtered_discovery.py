@@ -55,20 +55,15 @@ class SolanaTrackerFilteredDiscovery:
         # SUCCESS PATTERN OPTIMIZATION: Based on analysis of 37 successful buy signals
         # BREAKTHROUGH FINDINGS: 51.4% of winners were in $150K-$400K range (median $240K)
         # PROVEN PERFORMANCE: Median winner achieves 141% ROI (2.4x), average 242% ROI (3.4x)
-        # AI BLUEPRINT: Exact parameters from winning tokens for maximum success probability
+        # USER-OPTIMIZED: Simplified discovery filters for broader token capture
         self.filters = {
-            "min_market_cap": 165452,   # SUCCESS PATTERN: Q1 of all winners - optimal entry range
-            "max_market_cap": 400216,   # SUCCESS PATTERN: Q3 of all winners - maximum successful range
-            "min_liquidity": 60000,     # WINNER PATTERN: Higher liquidity = lower rug risk, sustainable pumps
-            "max_liquidity": 300000,    # SUCCESS RANGE: Winners had healthy but not excessive liquidity
-            "min_volume_5m": 3000,      # EARLY SIGNAL: 3K volume in 5 minutes for very early tokens
-            "min_volume_24h": 5000,     # FALLBACK: Use same 5K minimum for 24h (will be 5min volume for new tokens)
-            "max_volume_24h": 2000000,  # SUCCESS CEILING: Avoid over-hyped tokens, focus on sustainable growth
-            "max_volume_mc_ratio": 3.0, # WINNER ANALYSIS: Successful tokens stayed within healthy ratios
-            "min_age_minutes": 0,       # 🚀 ULTRA-EARLY DETECTION: Catch tokens before first pump (user analysis: B2F missed at $1.2M, needed $7K-$400K entry)
-            "max_age_hours": 12,        # OPTIMAL ENTRY: Winners peaked within this timeframe
-            "secondary_age_min": 1080,  # BACKUP WINDOW: Secondary opportunity for consistent gains
-            "secondary_age_max": 25     # RELIABLE FALLBACK: Proven range for steady performance
+            "min_market_cap": 50000,    # USER: Lowered to 50k for earlier detection
+            "max_market_cap": 400000,   # USER: Keep 400k upper limit
+            "min_liquidity": 20000,     # USER: Lowered to 20k minimum
+            "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
+            "min_age_minutes": 5,       # USER: Minimum 5 minutes age
+            "max_age_hours": 24,        # USER: Extended to 24 hours maximum
+            "max_volume_mc_ratio": 8.0  # USER: STRICT 8x maximum ratio - NEVER exceed
         }
         
         # DexScreener fallback configuration
@@ -154,18 +149,17 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 0
                 logger.info("🔍 Discovery Strategy: HIGH LIQUIDITY - REAL TRADING")
             
-            # OPTIMIZED FILTERING: Target legitimate tokens in sweet spot ranges
-            # Focus on 150K-400K market cap range where real projects typically exist
+            # USER-OPTIMIZED FILTERING: Simplified discovery with broader capture
             params = {
-                # AGGRESSIVE TIME BOUNDS: 0-12 hour window for early detection
-                "minCreatedAt": int((time.time() - self.filters["max_age_hours"] * 60 * 60) * 1000),  # Dynamic max age
-                "maxCreatedAt": int(time.time() * 1000),   # Current time (0 min age minimum)
+                # USER: 5 minutes to 24 hours age window
+                "minCreatedAt": int((time.time() - self.filters["max_age_hours"] * 60 * 60) * 1000),  # 24 hours ago
+                "maxCreatedAt": int((time.time() - self.filters["min_age_minutes"] * 60) * 1000),     # 5 minutes ago
                 
-                # QUALITY-FOCUSED FILTERS: Target legitimate project sweet spot
-                "minMarketCap": 150000,     # $150K minimum - avoid fresh rugs
-                "maxMarketCap": 400000,     # $400K maximum - avoid mega pumps  
-                "minLiquidity": 60000,      # $60K minimum - ensure real liquidity
-                "minVolume_5m": self.filters["min_volume_5m"],  # Dynamic volume threshold
+                # USER: Market cap $50K-$400K
+                "minMarketCap": self.filters["min_market_cap"],  # 50K minimum
+                "maxMarketCap": self.filters["max_market_cap"],  # 400K maximum
+                "minLiquidity": self.filters["min_liquidity"],   # 20K minimum
+                "minVolume_5m": self.filters["min_volume_5m"],   # 3K volume requirement
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
@@ -371,12 +365,9 @@ class SolanaTrackerFilteredDiscovery:
 
     def validate_ultra_early_token(self, token: Dict[str, Any], token_age_minutes: float) -> Tuple[bool, str]:
         """
-        ENHANCEMENT: Validate ultra-early tokens (0-2 minutes) with granular safeguards
+        USER-SIMPLIFIED: Basic market cap validation only
         
-        For tokens 0-2 minutes old, apply additional verification:
-        - min_initial_tx_count >= 3 in first 60s (approximated by volume)
-        - unique_wallet_buyer_count >= 2 (approximated by minimum liquidity)
-        - min_liquidity_usd >= 200
+        For very young tokens, only verify market cap exists and is reasonable.
         
         Args:
             token: Token data
@@ -385,28 +376,15 @@ class SolanaTrackerFilteredDiscovery:
         Returns:
             Tuple of (is_valid, reason)
         """
-        if token_age_minutes > 2.0:
-            return True, "Token age > 2min, standard validation applies"
-        
         token_name = token.get('name', 'Unknown')
-        liquidity = float(token.get('liquidityUsd', 0))
         
-        # EARLY DISCOVERY SAFEGUARD 1: Minimum liquidity for ultra-early tokens
-        if liquidity < 200:
-            return False, f"Ultra-early token liquidity ${liquidity:.0f} below $200 minimum"
-        
-        # EARLY DISCOVERY SAFEGUARD 2: Transaction count validation (approximated by volume)
-        volume_5m = float(token.get('volume5min', 0))
-        if volume_5m < 100:  # Proxy: $100+ volume suggests at least 3 transactions
-            return False, f"Ultra-early token insufficient transaction activity (volume_5m: ${volume_5m:.0f})"
-        
-        # EARLY DISCOVERY SAFEGUARD 3: Market cap validation for 0-2min tokens
+        # USER: Only validate market cap - must exist and be reasonable
         market_cap = float(token.get('marketCapUsd', 0))
-        if market_cap < 1000:  # Ultra-early tokens need minimum $1K market cap
-            return False, f"Ultra-early token market cap ${market_cap:.0f} below $1,000 minimum"
+        if market_cap < 100:  # Bare minimum - token must have some market cap
+            return False, f"Token market cap ${market_cap:.0f} too low (must be > $100)"
         
-        logger.info(f"✅ ULTRA-EARLY VALIDATION PASSED: {token_name} ({token_age_minutes:.1f}min old, ${liquidity:.0f} liq, ${volume_5m:.0f} vol)")
-        return True, f"Ultra-early token validation passed: {token_age_minutes:.1f}min old"
+        logger.info(f"✅ BASIC VALIDATION PASSED: {token_name} (${market_cap:.0f} MC)")
+        return True, f"Basic validation passed: {token_age_minutes:.1f}min old"
 
     def apply_age_filter(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
@@ -421,7 +399,7 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 30  # ENHANCEMENT: Set to 30 seconds minimum as requested
+        min_age_seconds = 300  # USER: Set to 5 minutes (300 seconds) minimum
         max_age_seconds = self.filters["max_age_hours"] * 3600  # Use dynamic setting
         
         for token in tokens:
@@ -524,36 +502,11 @@ class SolanaTrackerFilteredDiscovery:
             else:
                 token_age_minutes = 999  # Unknown age - treat as old for safety
             
-            # B2F-OPTIMIZED VOLUME SCREENING: Catch pumping tokens during optimal entry window
-            # Analysis: B2F likely had 20x-50x ratios during $100K-$400K range - we must allow this!
-            if market_cap >= 150000 and market_cap <= 400000:
-                # SWEET SPOT RANGE: Very permissive for tokens in our target range
-                if token_age_minutes < 30:
-                    max_volume_mc_ratio = 75.0  # Allow massive ratios for early pump detection
-                    skip_5min_check = True
-                    age_category = "SWEET_SPOT_EARLY"
-                elif token_age_minutes < 120:
-                    max_volume_mc_ratio = 50.0  # Still very permissive for medium pump
-                    skip_5min_check = True
-                    age_category = "SWEET_SPOT_MEDIUM"
-                else:
-                    max_volume_mc_ratio = 25.0  # Relaxed for sustained pump
-                    skip_5min_check = False
-                    age_category = "SWEET_SPOT_MATURE"
-            else:
-                # REGULAR FILTERING: Stricter for tokens outside sweet spot
-                if token_age_minutes < 15:
-                    max_volume_mc_ratio = 15.0
-                    skip_5min_check = True
-                    age_category = "EARLY"
-                elif token_age_minutes < 60:
-                    max_volume_mc_ratio = 8.0
-                    skip_5min_check = False  
-                    age_category = "MEDIUM"
-                else:
-                    max_volume_mc_ratio = 3.0
-                    skip_5min_check = False
-                    age_category = "MATURE"
+            # USER: STRICT 8x MAXIMUM VOLUME/MC RATIO - NEVER EXCEED
+            # No dynamic scaling - unified 8x limit for all tokens regardless of age or market cap
+            max_volume_mc_ratio = self.filters["max_volume_mc_ratio"]  # Fixed 8.0x max
+            skip_5min_check = False
+            age_category = "STANDARD"
             
             # Volume/MC ratio check with age-aware limits
             if volume_24h > 0 and market_cap > 0:
