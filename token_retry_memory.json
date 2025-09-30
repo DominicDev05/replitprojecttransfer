@@ -882,5 +882,57 @@
         "reason": "5min volume spike 53.6x exceeds 12.0x limit (STANDARD)"
       }
     ]
+  },
+  "28Vk35tfCvMN9862Fcooo1uRCaYLjS9Vmd6cCj8A3ZHd": {
+    "token_name": "Pepe Dollar",
+    "attempts": 1,
+    "last_attempt_time": 1759261461.0314493,
+    "first_attempt_time": 1759261461.0314493,
+    "last_rejection_reason": "Volume/MC ratio 17.2x exceeds 12.0x limit (STANDARD, 7.8m old)",
+    "rejection_history": [
+      {
+        "time": 1759261461.0314493,
+        "reason": "Volume/MC ratio 17.2x exceeds 12.0x limit (STANDARD, 7.8m old)"
+      }
+    ]
+  },
+  "Bw3sEap2n8dFYKekUDGTw6rdhKRJVYmeDdcvW7vHEjsf": {
+    "token_name": "REAL IVY",
+    "attempts": 1,
+    "last_attempt_time": 1759261461.0368679,
+    "first_attempt_time": 1759261461.0368679,
+    "last_rejection_reason": "5min volume spike 160.1x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261461.0368679,
+        "reason": "5min volume spike 160.1x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GSnXGtaQh8wRamF7z1R7bpBu4KZ1GACtg3AFzbDMNWQ5": {
+    "token_name": "cheap coin",
+    "attempts": 1,
+    "last_attempt_time": 1759261461.0434723,
+    "first_attempt_time": 1759261461.0434723,
+    "last_rejection_reason": "5min volume spike 176.2x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261461.0434723,
+        "reason": "5min volume spike 176.2x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EBr4trNVgxtXgMrUH1NbdCSHxhLmC4USgQJEsUiVbonk": {
+    "token_name": "USX Coin",
+    "attempts": 1,
+    "last_attempt_time": 1759261461.05888,
+    "first_attempt_time": 1759261461.05888,
+    "last_rejection_reason": "5min volume spike 16.9x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261461.05888,
+        "reason": "5min volume spike 16.9x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }
