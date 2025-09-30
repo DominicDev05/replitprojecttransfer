@@ -19,9 +19,9 @@ class BulletproofVolumeGuard:
     """
     
     def __init__(self):
-        # RELAXED THRESHOLDS - Allow more tokens to reach AI stage (per user request)
-        self.MAX_VOLUME_MC_RATIO = 50.0      # LIMIT: 50x volume/MC ratio (increased from 5x)
-        self.MAX_5M_VOLUME_RATIO = 50.0      # LIMIT: 50x for 5-minute volume (increased from 5x)
+        # BALANCED THRESHOLDS - Allow more tokens while maintaining security (per architect recommendation)
+        self.MAX_VOLUME_MC_RATIO = 12.0      # LIMIT: 12x volume/MC ratio (increased from 5x, safer than 50x)
+        self.MAX_5M_VOLUME_RATIO = 12.0      # LIMIT: 12x for 5-minute volume (increased from 5x, safer than 50x)
         self.MIN_LIQUIDITY_RATIO = 0.15     # Minimum liquidity requirement
         self.MAX_LIQUIDITY_RATIO = 1.5      # Maximum to prevent fake liquidity
         

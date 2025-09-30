@@ -1874,5 +1874,148 @@
         "reason": "5min volume spike 57.0x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "DAVoWqnXxZbQRsjH2Vkyrz64YS7giDCG74gGMNv7haZa": {
+    "token_name": "Meteora",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.5053701,
+    "first_attempt_time": 1759229687.5053701,
+    "last_rejection_reason": "5min volume spike 514.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.5053701,
+        "reason": "5min volume spike 514.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5ogXKELQsgwwhk5P8rNvh8iwBaSUhHX8o7vah8Bd2o8G": {
+    "token_name": "OpenEden/SOL",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.5593424,
+    "first_attempt_time": 1759229687.5593424,
+    "last_rejection_reason": "5min volume spike 795.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.5593424,
+        "reason": "5min volume spike 795.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8d7ex1uMbuLr9mk1GYayA7tuUT1NNVwyui6NWfZc67HF": {
+    "token_name": "zk Verify\u26a1\ufe0f",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.5637195,
+    "first_attempt_time": 1759229687.5637195,
+    "last_rejection_reason": "5min volume spike 85.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.5637195,
+        "reason": "5min volume spike 85.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3XqvtCyYc7p6NMnQwreSbSkhbUEwuhnNa5QR1GrawJgA": {
+    "token_name": "Nebula Nickel",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.5851738,
+    "first_attempt_time": 1759229687.5851738,
+    "last_rejection_reason": "5min volume spike 178.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.5851738,
+        "reason": "5min volume spike 178.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "J3KGyy8JQoMHyFBK7efJWvCQE6eHJ1pCyBLHXe4j1R1n": {
+    "token_name": "#BoycottNFL",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.5899775,
+    "first_attempt_time": 1759229687.5899775,
+    "last_rejection_reason": "5min volume spike 174.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.5899775,
+        "reason": "5min volume spike 174.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EHQKqkGa8W5pfXUsKmmq5HVgcEsS3Cf23vyn5HRX68TG": {
+    "token_name": "Make Animals Great Again",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.609394,
+    "first_attempt_time": 1759229687.609394,
+    "last_rejection_reason": "5min volume spike 175.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.609394,
+        "reason": "5min volume spike 175.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "7GVnBfQsT1a8GsSYbCBtsT2KuNK3PRhja6MVeXhJq7kh": {
+    "token_name": "1st CHINA MEMECOIN",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.6305075,
+    "first_attempt_time": 1759229687.6305075,
+    "last_rejection_reason": "5min volume spike 188.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.6305075,
+        "reason": "5min volume spike 188.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3ZCrGkpEr7HyPpyHpCUqm4iDAXZ3RmAHnND5SdsAuACn": {
+    "token_name": "nose",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.6552987,
+    "first_attempt_time": 1759229687.6552987,
+    "last_rejection_reason": "5min volume spike 85.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.6552987,
+        "reason": "5min volume spike 85.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "ef4oZSes522hMvJ1XRTK4fHKQtfYfsNYo73DSJkUR7s": {
+    "token_name": "Ola \u039elixir",
+    "attempts": 1,
+    "last_attempt_time": 1759229687.6663673,
+    "first_attempt_time": 1759229687.6663673,
+    "last_rejection_reason": "5min volume spike 139.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229687.6663673,
+        "reason": "5min volume spike 139.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GqvKLrbaUneeoxsxXTvQU1fhUdhxUkao2aRDZk47pump": {
+    "token_name": "liquid",
+    "attempts": 1,
+    "last_attempt_time": 1759229690.92801,
+    "first_attempt_time": 1759229690.92801,
+    "last_rejection_reason": "5min volume spike 16.9x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229690.92801,
+        "reason": "5min volume spike 16.9x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3aLKXy9ARbnePb9iswjYnj2JovTvjsDTGKUrUtjbpump": {
+    "token_name": "Nebula Nickel",
+    "attempts": 1,
+    "last_attempt_time": 1759229690.9760287,
+    "first_attempt_time": 1759229690.9760287,
+    "last_rejection_reason": "Volume/MC ratio 30.9x exceeds 12.0x limit (STANDARD, 588.5m old)",
+    "rejection_history": [
+      {
+        "time": 1759229690.9760287,
+        "reason": "Volume/MC ratio 30.9x exceeds 12.0x limit (STANDARD, 588.5m old)"
+      }
+    ]
   }
 }
