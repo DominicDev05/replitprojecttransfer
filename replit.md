@@ -13,6 +13,12 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - ✅ Confirmed by architect: Only active pipeline remains, no critical systems deleted
 - ✅ Bot running error-free with proper AI confidence enforcement
 
+**Retry System Optimizations:**
+- ✅ Enhanced logging clarity: Separate indicators for first-time tokens (🆕 FIRST-TIME) vs retry candidates (🔄 RETRY)
+- ✅ Comprehensive deduplication: Tracks tokens by both name AND contract address to prevent duplicate processing
+- ✅ Permanent blocking of volume manipulation: Tokens rejected for volume manipulation are permanently blocked and never retried
+- ✅ Persistent permanent blocks: Volume manipulation blocks persist across bot restarts
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Target performance: Consistent 30% gains, avoid losses over 50%.
