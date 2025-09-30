@@ -1861,5 +1861,18 @@
         "reason": "5min volume spike 482.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "6Tj2deB4rcRZEVh4y8jqHiH3UeH1yXgtXDPdqpM7aJ47": {
+    "token_name": "Swarm Network\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1759229386.4445834,
+    "first_attempt_time": 1759229386.4445834,
+    "last_rejection_reason": "5min volume spike 57.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229386.4445834,
+        "reason": "5min volume spike 57.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
