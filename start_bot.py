@@ -117,10 +117,11 @@ async def main():
                         
                         # Re-evaluation candidates get a second chance
                         if is_reevaluation:
-                            logger.info(f"🔄 Re-evaluating {token_name} - retry system candidate")
+                            logger.info(f"🔄 RETRY CANDIDATE: Re-evaluating {token_name} - retry system candidate")
                         
-                        # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory
-                        if token_name in discovered_token_memory:
+                        # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address)
+                        # Check both name and address for comprehensive deduplication
+                        if token_name in discovered_token_memory or token_address in discovered_token_memory:
                             logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
                             processed_tokens.add(token_address)
                             continue
@@ -138,7 +139,11 @@ async def main():
                         
                         # Note: Duplicate check now handled by unified sender automatically
                         
-                        logger.info(f"🎯 Processing token: {token_name}")
+                        # CLARITY: Log distinction between first-time tokens and retry candidates
+                        if is_reevaluation:
+                            logger.info(f"🔄 RETRY: Processing retry candidate: {token_name}")
+                        else:
+                            logger.info(f"🆕 FIRST-TIME: Processing new token: {token_name}")
                         
                         # RETRY SYSTEM: Check if token should be processed based on cooldown logic
                         try:
@@ -153,9 +158,11 @@ async def main():
                         
                         # MEMORY FIX: Save token to memory immediately when processing starts
                         # This prevents infinite reprocessing of rejected tokens
+                        # Store by BOTH name and address for comprehensive deduplication
                         discovered_token_memory[token_name] = current_time
+                        discovered_token_memory[token_address] = current_time
                         save_discovered_token_memory(discovered_token_memory)
-                        logger.info(f"💾 Saved {token_name} to memory to prevent reprocessing")
+                        logger.info(f"💾 Saved {token_name} ({token_address[:8]}...) to memory to prevent reprocessing")
                         
                         # NEW: DexScreener data verification and correction
                         logger.info(f"🔍 Verifying data with DexScreener for {token_name}")
@@ -256,6 +263,13 @@ async def main():
                         if is_manipulated:
                             logger.error(f"🚫 BULLETPROOF VOLUME BLOCK: {token_name} - {manipulation_reason}")
                             rejection_tracker.log_rejection(token_data, "VOLUME_MANIPULATION", manipulation_reason)
+                            
+                            # PERMANENT BLOCK: Volume manipulation tokens should NOT be retried
+                            try:
+                                retry_system.record_permanent_block(token_data, f"Volume manipulation: {manipulation_reason}")
+                            except:
+                                pass
+                            
                             processed_tokens.add(token_address)
                             continue
                         

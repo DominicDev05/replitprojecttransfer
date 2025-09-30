@@ -1,0 +1,14 @@
+2025-09-30 13:23:54,032 - start_bot - INFO - 🔍 Starting discovery cycle...
+2025-09-30 13:23:54,032 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-09-30 13:23:54,032 - solana_tracker_discovery - INFO - 📚 Loaded 56 already-processed tokens from memory
+2025-09-30 13:23:54,033 - solana_tracker_discovery - INFO - 🔄 Retry system: 197 ready, 89 cooling down, 0 blocked
+2025-09-30 13:23:54,033 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-09-30 13:23:54,034 - solana_tracker_discovery - INFO - 🔍 Discovery Strategy: HIGH LIQUIDITY - REAL TRADING
+2025-09-30 13:23:54,034 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1759152234034, 'maxCreatedAt': 1759238334034, 'minMarketCap': 50000, 'maxMarketCap': 400000, 'minLiquidity': 20000, 'minVolume_5m': 3000, 'sort': 'liquidityUsd:desc', 'limit': 150}
+2025-09-30 13:23:54,034 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-09-30 13:23:54,034 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-09-30 13:23:54,994 - solana_tracker_discovery - INFO - Response status: 200
+2025-09-30 13:23:54,994 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"FsD2NvA7hXKzUAtUyhHtmofbAQ7uW8VmkqWamuRnCB91_7PfbNvargFazWZnVVGuyJLjNNWwkhVmBMP3Pbf4xRHAE","name":"StrikeBit AI","symbol":"STRIKE","mint":"FsD2NvA7hXKzUAtUyhHtmofbAQ7uW8VmkqWamuRnCB91","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1846031395761934340%2Fd2Qh7IJt_400x400.jpg","decimals":6,"hasSocials":true,"poolAddress":"7PfbNvargFazWZnVVGuyJLjNNWwkhVmBMP3Pbf4xRHAE","liquidityUsd":473637.5572397781,"marketCapUsd"
+2025-09-30 13:23:54,995 - solana_tracker_discovery - INFO - Successfully fetched 61 tokens from Solana Tracker
+2025-09-30 13:23:54,995 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-09-30 13:23:54,995 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 61 tokens for pipeline processing

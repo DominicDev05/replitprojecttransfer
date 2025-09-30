@@ -34,6 +34,13 @@ class TokenRetrySystem:
         }
         self.max_attempts = 4  # Initial + 3 retries: 15min, 1hr, 3hr for maximum opportunity capture
         
+        # Permanent block reasons (tokens that should NEVER be retried)
+        self.permanent_block_reasons = [
+            "VOLUME_MANIPULATION",
+            "SECURITY_CRITICAL",
+            "RUG_PULL_DETECTED"
+        ]
+        
     def load_retry_memory(self) -> Dict[str, Dict]:
         """Load retry memory from file"""
         try:
@@ -47,8 +54,11 @@ class TokenRetrySystem:
                 
                 cleaned_memory = {}
                 for token_address, retry_data in memory.items():
+                    # ALWAYS keep permanent blocks (volume manipulation, security critical)
+                    if retry_data.get('permanent_block', False):
+                        cleaned_memory[token_address] = retry_data
                     # Keep if last attempt was within 48 hours or still has attempts left
-                    if retry_data.get('last_attempt_time', 0) > cutoff_time and retry_data.get('attempts', 0) < self.max_attempts:
+                    elif retry_data.get('last_attempt_time', 0) > cutoff_time and retry_data.get('attempts', 0) < self.max_attempts:
                         cleaned_memory[token_address] = retry_data
                 
                 return cleaned_memory
@@ -89,7 +99,14 @@ class TokenRetrySystem:
         retry_data = memory[token_address]
         attempts = retry_data.get('attempts', 0)
         last_attempt_time = retry_data.get('last_attempt_time', 0)
+        is_permanent_block = retry_data.get('permanent_block', False)
+        permanent_block_reason = retry_data.get('permanent_block_reason', '')
         current_time = time.time()
+        
+        # Check if permanently blocked (volume manipulation, security critical, etc.)
+        if is_permanent_block:
+            logger.warning(f"⛔ [RetrySystem] {token_name} PERMANENTLY BLOCKED - {permanent_block_reason}")
+            return False, f"Permanently blocked: {permanent_block_reason}"
         
         # If exceeded max attempts, permanently block
         if attempts >= self.max_attempts:
@@ -155,6 +172,44 @@ class TokenRetrySystem:
         
         self.save_retry_memory(memory)
     
+    def record_permanent_block(self, token_data: Dict[str, Any], block_reason: str):
+        """
+        Permanently block a token from retry system (e.g., volume manipulation, security critical)
+        
+        Args:
+            token_data: Token information
+            block_reason: Reason for permanent block
+        """
+        token_address = token_data.get('address', '')
+        token_name = token_data.get('name', 'Unknown')
+        
+        if not token_address:
+            return
+        
+        memory = self.load_retry_memory()
+        current_time = time.time()
+        
+        # Mark as permanently blocked with max attempts exceeded
+        memory[token_address] = {
+            'token_name': token_name,
+            'attempts': self.max_attempts,  # Max attempts = permanent block
+            'last_attempt_time': current_time,
+            'first_attempt_time': current_time,
+            'last_rejection_reason': block_reason,
+            'permanent_block': True,
+            'permanent_block_reason': block_reason,
+            'rejection_history': [{
+                'time': current_time,
+                'reason': block_reason,
+                'permanent': True
+            }]
+        }
+        
+        logger.warning(f"🚫 [RetrySystem] PERMANENTLY BLOCKED: {token_name} - {block_reason}")
+        logger.info(f"⛔ [RetrySystem] {token_name} will NEVER be retried")
+        
+        self.save_retry_memory(memory)
+    
     def get_retry_stats(self) -> Dict[str, Any]:
         """Get statistics about retry system usage"""
         memory = self.load_retry_memory()
@@ -175,8 +230,9 @@ class TokenRetrySystem:
         for token_address, retry_data in memory.items():
             attempts = retry_data.get('attempts', 0)
             last_attempt_time = retry_data.get('last_attempt_time', 0)
+            is_permanent = retry_data.get('permanent_block', False)
             
-            if attempts >= self.max_attempts:
+            if attempts >= self.max_attempts or is_permanent:
                 permanently_blocked += 1
             else:
                 required_cooldown = self.cooldowns.get(attempts, 0)
