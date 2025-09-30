@@ -6073,5 +6073,122 @@
         "permanent": true
       }
     ]
+  },
+  "2ox5bmmoX23pg14PyaUARv3KrT9foqJ1xS3CqYfdJtHj": {
+    "token_name": "US GOVERNMENT SHUTDOWN",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.716443,
+    "first_attempt_time": 1759252310.716443,
+    "last_rejection_reason": "5min volume spike 720.1x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.716443,
+        "reason": "5min volume spike 720.1x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3gbDD5vHZqBqACGfe4gbTsERLE81xmp6YVKdRpQUQWrP": {
+    "token_name": "from 0 to hero",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.7347791,
+    "first_attempt_time": 1759252310.7347791,
+    "last_rejection_reason": "Volume/MC ratio 161.4x exceeds 12.0x limit (STANDARD, 60.7m old)",
+    "rejection_history": [
+      {
+        "time": 1759252310.7347791,
+        "reason": "Volume/MC ratio 161.4x exceeds 12.0x limit (STANDARD, 60.7m old)"
+      }
+    ]
+  },
+  "N4TSFNuZ9p3eJC6oNL4kYM5BEeYRYAmZMDvQs1Adaos": {
+    "token_name": "Hidden Gem",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.7815597,
+    "first_attempt_time": 1759252310.7815597,
+    "last_rejection_reason": "5min volume spike 78.7x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.7815597,
+        "reason": "5min volume spike 78.7x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "47AGevgTx6Rx8K318mWqFE2LJa6KVqPkXmNmtBShpump": {
+    "token_name": "HyperAGI Token",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.7969413,
+    "first_attempt_time": 1759252310.7969413,
+    "last_rejection_reason": "5min volume spike 14.3x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.7969413,
+        "reason": "5min volume spike 14.3x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6FRkGkvD2rC7Z43tZdA3YuYstQzSKt2yiM2wpfA6pump": {
+    "token_name": "Sora By OpenAI",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.8348258,
+    "first_attempt_time": 1759252310.8348258,
+    "last_rejection_reason": "5min volume spike 16.2x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.8348258,
+        "reason": "5min volume spike 16.2x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9xazBNtQKNFriVwGBcVHyhJGrjBHzWkps4TNSm6Ypump": {
+    "token_name": "#SaveYoungBob",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.8518915,
+    "first_attempt_time": 1759252310.8518915,
+    "last_rejection_reason": "5min volume spike 24.2x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.8518915,
+        "reason": "5min volume spike 24.2x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9ns75vC6hPPZbWT7Xh5xc6HRogSpT1CCMSxy5rbXpump": {
+    "token_name": "Baby Nana",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.8910377,
+    "first_attempt_time": 1759252310.8910377,
+    "last_rejection_reason": "5min volume spike 23.6x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.8910377,
+        "reason": "5min volume spike 23.6x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FEHgyvvDx1XxCXJocdXY9nsNrbd4EJT1DJro3TwySvFt": {
+    "token_name": "Crypto + Stocks",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.9024642,
+    "first_attempt_time": 1759252310.9024642,
+    "last_rejection_reason": "5min volume spike 55.0x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759252310.9024642,
+        "reason": "5min volume spike 55.0x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "33ZB217fQm9rV5KmJbxYpYWzk3q28Gi4c1mwqFuuUckV": {
+    "token_name": "Bitcoin queen",
+    "attempts": 1,
+    "last_attempt_time": 1759252310.9157462,
+    "first_attempt_time": 1759252310.9157462,
+    "last_rejection_reason": "Volume/MC ratio 23.0x exceeds 12.0x limit (STANDARD, 1363.6m old)",
+    "rejection_history": [
+      {
+        "time": 1759252310.9157462,
+        "reason": "Volume/MC ratio 23.0x exceeds 12.0x limit (STANDARD, 1363.6m old)"
+      }
+    ]
   }
 }
