@@ -1,0 +1,27 @@
+2025-09-30 13:07:00,269 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Gooblagoon - MC=$314,367, Vol/MC: 9.2x, Age: 612.5m - EXACTLY THE B2F WINDOW!
+2025-09-30 13:07:00,305 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for doeg coin - allowing processing
+2025-09-30 13:07:00,306 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: doeg coin - 5min volume spike 36.2x exceeds 12.0x limit (STANDARD)
+2025-09-30 13:07:00,307 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for doeg coin: 5min volume spike 36.2x exceeds 12.0x limit (STANDARD)
+2025-09-30 13:07:00,307 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 13:22:00
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 65 → 1 tokens passed
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - Volume pre-screening: 65 → 1 tokens
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - ✅ Added token to batch: Gooblagoon - Pipeline will handle security verification
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - Normalized 1 tokens with valid data
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - 🔍 ENHANCED DISCOVERY RESULTS:
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO -    API returned: 1 tokens
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO -    NEW tokens: 0 tokens
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO -    Re-evaluation candidates: 1 tokens
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO -    TOTAL for processing: 1 tokens
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - ✅ Found 1 tokens for processing (NEW + RE-EVAL)!
+2025-09-30 13:07:00,329 - solana_tracker_discovery - INFO - RE-EVAL Token 1: Gooblagoon (GOOBLAGOON) - Age: 10.2h, Market Cap: $314,367, Liquidity: $72,448
+2025-09-30 13:07:00,329 - start_bot - INFO - ✅ Found 1 tokens for processing
+2025-09-30 13:07:00,329 - start_bot - INFO - ⏭️ Skipping Gooblagoon - already processed this session
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO -    🛡️ Rugs blocked: 0
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO -    ⚠️ False rejects: 0
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO -    ⏱️ Avg discovery time: 0.000s
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO -    📤 Signals per hour: 0.0
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO -    🔍 Total discoveries: 0
+2025-09-30 13:07:00,329 - monitoring_hooks - INFO -    📊 Total signals sent: 0
+2025-09-30 13:07:00,330 - monitoring_hooks - INFO -    🚨 Security violations: 0
+2025-09-30 13:07:00,330 - start_bot - INFO - ⏱️ Waiting 5 minutes before next discovery...
