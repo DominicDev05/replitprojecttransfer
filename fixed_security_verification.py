@@ -160,6 +160,19 @@ class SecureTokenVerifier:
             security_score -= 4
             logger.error(f"🚨 NO LIQUIDITY: {token_address[:8]}...")
         
+        # CRITICAL: Check LP lock status (prevents rug pulls like ANI)
+        lp_holder_count = int(goplus_data.get('lp_holder_count', '0'))
+        if self.security_thresholds['require_liquidity_lock']:
+            # If LP tokens are not locked (held by multiple holders or burner), it's a rug risk
+            if lp_holder_count > 5:  # Multiple holders = not locked
+                risk_factors.append(f"LP_NOT_LOCKED_HOLDERS_{lp_holder_count}")
+                security_score -= 5  # Major penalty - rug pull risk
+                logger.error(f"🚨 LP NOT LOCKED: {lp_holder_count} holders (should be burn address or lock contract): {token_address[:8]}...")
+            elif lp_holder_count == 0:
+                risk_factors.append("NO_LP_HOLDERS")
+                security_score -= 5
+                logger.error(f"🚨 NO LP HOLDERS: Liquidity could be removed anytime: {token_address[:8]}...")
+        
         # Check holder count
         holder_count = int(goplus_data.get('holder_count', '0'))
         if holder_count < self.security_thresholds['min_holder_count']:

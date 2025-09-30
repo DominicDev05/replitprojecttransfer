@@ -151,10 +151,14 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
     entry_signal = token_data.get("entry_signal", "NEUTRAL")
     entry_quality = token_data.get("entry_quality", "FAIR")
     rsi = token_data.get("rsi", 50)
+    overextended_signals = token_data.get("overextended_signals", 0)
     
     if entry_signal == "AVOID_OVEREXTENDED":
-        penalties = getattr(calculate_additive_conviction, '_temp_penalties', 0) + 3
-        logger.warning(f"🚫 ENTRY TIMING: Token OVEREXTENDED - likely post-pump! (-3 points) RSI={rsi}")
+        # CRITICAL FIX: Hard block tokens that are overextended (post-pump)
+        # This prevents buying tokens AFTER the pump instead of BEFORE
+        logger.error(f"🚫 HARD REJECT - POST-PUMP DETECTED: Token shows {overextended_signals} overextension signals (RSI={rsi})")
+        logger.error(f"   ❌ This token likely already pumped - we find tokens BEFORE pumps, not after")
+        return -999  # Hard rejection - prevents buying after pump
     elif entry_signal == "GOOD_OVERSOLD":
         score += 2
         logger.info(f"✓ ENTRY TIMING: Token oversold - good bounce opportunity (+2 points) RSI={rsi}")
@@ -162,8 +166,9 @@ def calculate_additive_conviction(token_data: Dict[str, Any]) -> int:
         score += 1
         logger.info(f"✓ ENTRY TIMING: Healthy momentum with good RSI (+1 point) RSI={rsi}")
     elif entry_signal == "CAUTION_EXTENDED":
-        penalties = getattr(calculate_additive_conviction, '_temp_penalties', 0) + 1
-        logger.warning(f"⚠️ ENTRY TIMING: Some overextension signals (-1 point) RSI={rsi}")
+        # Moderate caution - apply penalty but don't block entirely
+        penalties = getattr(calculate_additive_conviction, '_temp_penalties', 0) + 2
+        logger.warning(f"⚠️ ENTRY TIMING: {overextended_signals} overextension signals detected (-2 points) RSI={rsi}")
     else:
         logger.info(f"➡️ ENTRY TIMING: Neutral ({entry_signal}) RSI={rsi}")
     
