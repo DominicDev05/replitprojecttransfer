@@ -29,6 +29,26 @@ client = None
 
 async def send_notification(message):
     """Send a notification to the specified Telegram ID"""
+    
+    # >>> TRACE LOGGING: Legacy telegram client path
+    token_id = "UNKNOWN"
+    decision = "UNKNOWN"
+    try:
+        if "📐" in message:
+            token_id = message.split("📐")[1].split("\n")[0].strip()
+        if "BUY" in message.upper():
+            decision = "BUY_SIGNAL"
+        elif "TAKE PROFIT" in message.upper():
+            decision = "TAKE_PROFIT"
+        elif "SELL" in message.upper():
+            decision = "SELL"
+    except:
+        pass
+    
+    print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [telegram_client.py] [send_notification] token={token_id} decision={decision}")
+    print(f">>> MESSAGE PREVIEW (first 200 chars): {message[:200]}...\n")
+    logger.info(f">>> TELEGRAM SEND PATH: [telegram_client.py] [send_notification] token={token_id} decision={decision}")
+    
     try:
         if client and client.is_connected():
             await client.send_message(NOTIFICATION_TELEGRAM_ID, message)

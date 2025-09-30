@@ -174,5 +174,47 @@
     "pattern_score": 18,
     "risk_adjustment": 8,
     "datetime": "2025-09-20 11:19:25"
+  },
+  {
+    "token_name": "Sora By OpenAI",
+    "token_address": "48yjoFSJ8m6jgDorrYvwfxoLCPAuML9sGz975ZAJtbBY",
+    "timestamp": 1759265422.6448138,
+    "ai_confidence": 60.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 106564.96029152746,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Sora By OpenAI is a BUY:**\n1. viral social activity\n2. good liquidity 37.5%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
+    "pattern_match_count": 436,
+    "historical_win_rate": 0.006880733944954129,
+    "datetime": "2025-09-30 20:50:22"
+  },
+  {
+    "token_name": "VIRUS",
+    "token_address": "HD3YYYU4Dkno7pqfTQuKTSzELtDtHkUTfVxg3tqApump",
+    "timestamp": 1759268745.0346572,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 107682.5469910719,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on VIRUS:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 438,
+    "historical_win_rate": 0.00684931506849315,
+    "datetime": "2025-09-30 21:45:45"
+  },
+  {
+    "token_name": "GOVERNMENT SHUTDOWN",
+    "token_address": "21pkuSDNidqH4NYdauP2Jz22mnR8DdW3dBh8eqVPpump",
+    "timestamp": 1759269948.5833929,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 78151.09336854609,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why GOVERNMENT SHUTDOWN is a BUY:**\n1. viral social activity\n2. good liquidity 43.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potent...",
+    "pattern_match_count": 422,
+    "historical_win_rate": 0.004739336492890996,
+    "datetime": "2025-09-30 22:05:48"
   }
 ]

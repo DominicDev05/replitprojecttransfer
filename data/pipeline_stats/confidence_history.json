@@ -119,5 +119,38 @@
     "signal_category": "HIGH_CONFIDENCE_BULLISH",
     "historical_sample_size": 20,
     "pattern_score": 18
+  },
+  {
+    "timestamp": 1759265422.6448138,
+    "datetime": "2025-09-30 20:50:22",
+    "token_name": "Sora By OpenAI",
+    "ai_confidence": 60.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759268745.0346572,
+    "datetime": "2025-09-30 21:45:45",
+    "token_name": "VIRUS",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759269948.5833929,
+    "datetime": "2025-09-30 22:05:48",
+    "token_name": "GOVERNMENT SHUTDOWN",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

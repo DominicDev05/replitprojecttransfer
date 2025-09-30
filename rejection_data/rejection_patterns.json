@@ -100,12 +100,12 @@
   },
   "TELEGRAM_FAILED_OTHER": {
     "rejection_pattern": "TELEGRAM_FAILED_OTHER",
-    "count": 57,
-    "avg_market_cap": 248642.80130473763,
-    "avg_liquidity": 145177.77491228067,
-    "avg_volume_24h": 4936255.305263156,
+    "count": 60,
+    "avg_market_cap": 241083.97125035318,
+    "avg_liquidity": 139820.31949999995,
+    "avg_volume_24h": 4706133.243333331,
     "first_seen": "2025-09-14T13:41:53.259953",
-    "last_seen": "2025-09-20T11:19:25.345038"
+    "last_seen": "2025-09-30T22:05:48.682416"
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",
@@ -127,12 +127,12 @@
   },
   "SECURITY_SECURITY_RISK": {
     "rejection_pattern": "SECURITY_SECURITY_RISK",
-    "count": 11,
-    "avg_market_cap": 182988.7539881841,
-    "avg_liquidity": 129153.33363636363,
-    "avg_volume_24h": 3354484.6181818172,
+    "count": 12,
+    "avg_market_cap": 180121.10642077474,
+    "avg_liquidity": 122437.62999999999,
+    "avg_volume_24h": 3124860.3874999993,
     "first_seen": "2025-09-14T15:23:32.863896",
-    "last_seen": "2025-09-14T16:06:42.480293"
+    "last_seen": "2025-09-30T20:50:19.390074"
   },
   "ULTRA_STRICT_CHART_OTHER": {
     "rejection_pattern": "ULTRA_STRICT_CHART_OTHER",
@@ -190,12 +190,12 @@
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 29,
-    "avg_market_cap": 278740.8706061166,
-    "avg_liquidity": 202529.12068965525,
-    "avg_volume_24h": 6926934.921034479,
+    "count": 31,
+    "avg_market_cap": 271432.1568122268,
+    "avg_liquidity": 196960.12000000005,
+    "avg_volume_24h": 6507642.559999997,
     "first_seen": "2025-09-20T13:47:53.069172",
-    "last_seen": "2025-09-30T19:54:29.931432"
+    "last_seen": "2025-09-30T22:15:52.187747"
   },
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
@@ -232,5 +232,14 @@
     "avg_volume_24h": 515652.6425,
     "first_seen": "2025-09-30T17:54:43.289375",
     "last_seen": "2025-09-30T19:59:10.499296"
+  },
+  "SUPER_AI_REJECT_SECURITY_RISK": {
+    "rejection_pattern": "SUPER_AI_REJECT_SECURITY_RISK",
+    "count": 1,
+    "avg_market_cap": 244590.7329962516,
+    "avg_liquidity": 57978.02,
+    "avg_volume_24h": 31418.49,
+    "first_seen": "2025-09-30T20:45:17.414057",
+    "last_seen": "2025-09-30T20:45:17.414061"
   }
 }

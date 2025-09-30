@@ -592,6 +592,13 @@ async def main():
                                 # Log to ratio manager before sending
                                 signal_ratio_manager.log_signal_sent(token_data, signal_category, final_confidence, ai_reasoning)
                                 
+                                # >>> TRACE LOGGING: Main bot send trigger point
+                                print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [start_bot.py] [main] token={token_address[:16]}... decision={signal_type}")
+                                print(f">>> SEND DATA: signal_type={signal_type}, conviction_score={conviction_score}, final_confidence={final_confidence}")
+                                print(f">>> AI_REASONING: {ai_reasoning[:100]}...")
+                                print(f">>> TOKEN_DATA CONFIDENCE FIELDS: ai_confidence={token_data.get('ai_confidence')}, confidence_percentage={token_data.get('confidence_percentage')}, confidence_score={token_data.get('confidence_score')}\n")
+                                logger.info(f">>> TELEGRAM SEND PATH: [start_bot.py] token={token_name}, signal_type={signal_type}")
+                                
                                 telegram_success = await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
                                 
                                 # Mark in persistent deduplicator if Telegram success

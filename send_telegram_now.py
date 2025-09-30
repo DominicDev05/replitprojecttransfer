@@ -111,6 +111,13 @@ async def main():
             # Format message
             message = await format_signal_message(signal)
             
+            # >>> TRACE LOGGING: Legacy send path
+            token_address = signal.get('token_address', 'UNKNOWN')
+            signal_type = signal.get('signal_type', 'UNKNOWN')
+            print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [send_telegram_now.py] [main] token={token_address[:16]}... decision={signal_type}")
+            print(f">>> MESSAGE PREVIEW (first 200 chars): {message[:200]}...\n")
+            logger.info(f">>> TELEGRAM SEND PATH: [send_telegram_now.py] [main] token={token_address[:16]}... decision={signal_type}")
+            
             # Send to Telegram
             await client.send_message(TARGET_CHAT, message, parse_mode='md')
             logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to Telegram")

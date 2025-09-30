@@ -41,6 +41,15 @@ def format_hours_clean(hours: float) -> str:
 
 def format_enhanced_signal_message(token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: str) -> str:
     """Create properly formatted signal message with clean numbers and AI confidence"""
+    
+    # >>> TRACE LOGGING: Formatter entry point
+    token_name = token_data.get('name', 'Unknown')
+    token_address = token_data.get('address', 'Unknown')
+    print(f"\n>>> TELEGRAM FORMATTER TRIGGERED: [unified_sender.py] [format_enhanced_signal_message]")
+    print(f">>> FORMATTER INPUT: signal_type='{signal_type}', conviction_score={conviction_score}")
+    print(f">>> FORMATTER INPUT: ai_reasoning[:100]='{ai_reasoning[:100] if ai_reasoning else 'None'}...'")
+    print(f">>> FORMATTER INPUT: token={token_name} ({token_address[:16]}...)\n")
+    
     # Extract basic data
     symbol = token_data.get('symbol', 'UNK')
     name = token_data.get('name', 'Unknown')
@@ -73,7 +82,10 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     risk_display = "🔴" * risk_level + "⚪" * (5 - risk_level)
     
     # CHECK IF THIS IS A LEARNING SIGNAL (data collection)
-    if signal_type == "LEARNING" or "APPROVED FOR DATA LEARNING" in ai_reasoning:
+    is_learning = signal_type == "LEARNING" or "APPROVED FOR DATA LEARNING" in ai_reasoning.upper()
+    print(f">>> FORMATTER DECISION: is_learning={is_learning} (signal_type='{signal_type}', 'APPROVED FOR DATA LEARNING' in reasoning={('APPROVED FOR DATA LEARNING' in ai_reasoning.upper())})")
+    
+    if is_learning:
         # LEARNING SIGNAL FORMAT - Focus on data collection
         message = f"""📚 LEARNING SIGNAL - DATA COLLECTION 📚
 
@@ -138,6 +150,7 @@ Max Target —> ${max_target_display} (11.5x)
 
 💰 Buy on Raydium"""
     
+    print(f">>> FORMATTER OUTPUT: Returning {'LEARNING' if is_learning else 'BUY'} signal format")
     return message
 
 class TelegramSignalService:
@@ -329,6 +342,13 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
+        # >>> TRACE LOGGING: Entry point for buy signal
+        print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [send_buy_signal] token={token_address[:16]}... decision=BUY_REQUEST")
+        print(f">>> SIGNAL DATA: signal_type={signal_type}, conviction_score={conviction_score}")
+        print(f">>> AI REASONING: {ai_reasoning[:100] if ai_reasoning else 'None'}...")
+        print(f">>> TOKEN DATA KEYS: {list(token_data.keys())}\n")
+        logger.info(f">>> TELEGRAM SEND PATH: [send_buy_signal] signal_type={signal_type}, token={token_name}")
+        
         # Check for duplicate using bulletproof cross-process protection
         if self._is_duplicate(token_data, "buy"):
             return True  # Already handled
@@ -393,6 +413,28 @@ class TelegramSignalService:
     
     async def _send_telegram_message(self, message: str) -> bool:
         """Send message directly via Telegram Bot API"""
+        
+        # >>> TRACE LOGGING: Extract token info from message
+        token_id = "UNKNOWN"
+        decision = "UNKNOWN"
+        try:
+            if "📐" in message:
+                token_id = message.split("📐")[1].split("\n")[0].strip()
+            if "🚨 NEW MEMECOIN OPPORTUNITY DETECTED!" in message:
+                decision = "BUY_SIGNAL"
+            elif "📚 LEARNING SIGNAL" in message:
+                decision = "LEARNING_SIGNAL"
+            elif "TAKE PROFIT" in message:
+                decision = "TAKE_PROFIT"
+            elif "FULL EXIT" in message:
+                decision = "SELL_SIGNAL"
+        except:
+            pass
+        
+        print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token={token_id} decision={decision}")
+        print(f">>> MESSAGE PREVIEW (first 300 chars):\n{message[:300]}\n")
+        logger.info(f">>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token={token_id} decision={decision}")
+        
         # 🚨 LEGACY PATTERN DETECTION - Block legacy formatters
         if "16.3149646825 hours ago" in message or "Bot Confidence:" in message or "3.5x" in message and "7.0x" in message:
             logger.error("🚨 LEGACY PATTERN BLOCKED: Message contains legacy formatting patterns")

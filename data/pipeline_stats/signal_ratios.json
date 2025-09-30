@@ -109,8 +109,28 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (76% AI confidence): Growing social engagement (70/100) building community momentum. Additional signals: High 24h volume of $17,934,763 demonstrates strong market interest + Solid...",
       "market_cap": 506708.49929825444,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759265422.7073793,
+      "token_name": "Sora By OpenAI",
+      "token_address": "48yjoFSJ8m6jgDorrYvwfxoLCPAuML9sGz975ZAJtbBY",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Sora By OpenAI is a BUY:**\n1. viral social activity\n2. good liquidity 37.5%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
+      "market_cap": 106564.96029152746,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759269948.618728,
+      "token_name": "GOVERNMENT SHUTDOWN",
+      "token_address": "21pkuSDNidqH4NYdauP2Jz22mnR8DdW3dBh8eqVPpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why GOVERNMENT SHUTDOWN is a BUY:**\n1. viral social activity\n2. good liquidity 43.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potent...",
+      "market_cap": 78151.09336854609,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1758367165.2809591,
-  "total_signals": 11
+  "last_updated": 1759269948.6187327,
+  "total_signals": 13
 }
