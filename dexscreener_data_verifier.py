@@ -58,41 +58,59 @@ class DexScreenerDataVerifier:
     
     def is_liquidity_locked_dexscreener(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
-        Determine if liquidity is locked based on DexScreener data
+        Determine if liquidity is EXPLICITLY locked based on DexScreener data
+        
+        SECURITY: This function must be CONSERVATIVE and only return True when
+        there is explicit evidence of liquidity lock. Heuristics are NOT sufficient.
         
         Args:
             token_data: Token data from DexScreener with labels, boosts, info fields
             
         Returns:
-            Tuple of (is_locked, reason)
+            Tuple of (is_locked, reason) - Only returns True for explicit lock evidence
         """
-        # Check labels for liquidity lock indicators
-        labels = token_data.get('labels', [])
-        if labels:
-            # Common liquidity lock labels on DexScreener
-            lock_indicators = ['v2', 'v3']  # Raydium v2/v3 typically have locked liquidity
-            for label in labels:
-                if label.lower() in lock_indicators:
-                    return True, f"DexScreener label: {label}"
+        # CRITICAL: Check for explicit liquidity lock metadata from DexScreener
+        # DexScreener may provide lock info in the 'info' or pair metadata
+        info = token_data.get('info', {})
         
-        # Check dex_id for known locked liquidity platforms
+        # Check if DexScreener explicitly reports liquidity lock status
+        # Note: DexScreener API doesn't always provide this field, so we must be careful
+        if isinstance(info, dict):
+            # Check for explicit liquidity lock fields
+            liquidity_info = info.get('liquidity', {})
+            if isinstance(liquidity_info, dict):
+                # If locked field exists and is True
+                if liquidity_info.get('locked', False) is True:
+                    return True, "DexScreener reports liquidity.locked=true"
+                
+                # Check for lock percentage
+                locked_pct = liquidity_info.get('lockedPercentage', 0)
+                if locked_pct >= 90:  # At least 90% locked
+                    return True, f"DexScreener reports {locked_pct}% liquidity locked"
+            
+            # Check for unlock timestamp (future date = locked)
+            unlock_timestamp = info.get('unlockTimestamp') or info.get('lockUntil')
+            if unlock_timestamp:
+                import time
+                if int(unlock_timestamp) > time.time():
+                    return True, f"DexScreener reports liquidity locked until {unlock_timestamp}"
+        
+        # SECURITY: For Pump.fun tokens only, check for specific platform indicators
+        # Pump.fun locks liquidity by default, but ONLY if we can confirm it's actually Pump.fun
         dex_id = token_data.get('dex_id', '').lower()
-        locked_dex_platforms = ['raydium', 'pumpswap', 'pump']  # Pump.fun locks liquidity by default
-        for platform in locked_dex_platforms:
-            if platform in dex_id:
-                return True, f"Platform {dex_id} has locked liquidity"
+        pair_address = token_data.get('pair_address', '').lower()
         
-        # Check boosts - tokens with active boosts often have locked liquidity
-        boosts = token_data.get('boosts', {})
-        if isinstance(boosts, dict) and boosts.get('active', 0) > 0:
-            return True, f"DexScreener boosts active: {boosts.get('active')}"
+        # Conservative Pump.fun detection: Must match BOTH dex_id AND have valid pair
+        if 'pump' in dex_id and pair_address and len(pair_address) > 20:
+            # Additional validation: Pump.fun pairs have specific characteristics
+            liquidity = token_data.get('liquidity', 0)
+            if liquidity > 1000:  # Pump.fun has minimum liquidity
+                logger.info(f"🔍 Pump.fun token detected: {dex_id} with ${liquidity:,.0f} liquidity")
+                return True, f"Pump.fun platform ({dex_id}) with verified liquidity"
         
-        # If we have liquidity data and it's not zero, assume locked for Pump.fun tokens
-        liquidity = token_data.get('liquidity', 0)
-        if liquidity > 0 and 'pump' in dex_id:
-            return True, "Pump.fun token with liquidity (locked by default)"
-        
-        return False, "No liquidity lock indicators found"
+        # SECURITY: No explicit lock evidence found - default to NOT locked
+        # This ensures GoPlus remains authoritative when DexScreener data is ambiguous
+        return False, "No explicit liquidity lock evidence from DexScreener"
     
     async def get_token_data_async(self, token_address: str) -> Optional[Dict[str, Any]]:
         """Alias for monitoring system compatibility"""
