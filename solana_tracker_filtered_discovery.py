@@ -670,11 +670,13 @@ class SolanaTrackerFilteredDiscovery:
             
             if not is_previously_seen:
                 # Completely new token - always process
+                token['is_reevaluation'] = False
                 new_tokens.append(token)
             else:
                 # Previously seen token - add to re-evaluation candidates
                 # Re-evaluate 20% of previously seen tokens (metrics may have improved)
                 if len(re_eval_tokens) < max(1, len(normalized_tokens) // 5):
+                    token['is_reevaluation'] = True
                     re_eval_tokens.append(token)
         
         # Combine new tokens + re-evaluation tokens

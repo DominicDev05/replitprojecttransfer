@@ -15,7 +15,6 @@ import time
 from datetime import datetime, timedelta
 from typing import Dict, Any, List, Optional, Tuple
 import numpy as np
-from enhanced_ai_learning_system import EnhancedAILearning
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("exit_strategy_ai")

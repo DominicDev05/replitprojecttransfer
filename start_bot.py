@@ -104,16 +104,20 @@ async def main():
                     try:
                         token_address = token_data.get("address")
                         token_name = token_data.get("name", "")
+                        is_reevaluation = token_data.get("is_reevaluation", False)
                         
                         if not token_address or not token_name:
                             continue
                         
-                        # ENHANCED DUPLICATE CHECK: Skip if already processed this session AND blocked/failed
-                        # Allow reprocessing of tokens that passed earlier stages
-                        if token_address in processed_tokens:
-                            # Only skip if it was recently processed (within last 10 minutes)
+                        # ENHANCED DUPLICATE CHECK: Skip if already processed this session
+                        # BUT: Allow re-evaluation candidates to bypass session cache (retry system needs this)
+                        if token_address in processed_tokens and not is_reevaluation:
                             logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
+                        
+                        # Re-evaluation candidates get a second chance
+                        if is_reevaluation:
+                            logger.info(f"🔄 Re-evaluating {token_name} - retry system candidate")
                         
                         # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory
                         if token_name in discovered_token_memory:

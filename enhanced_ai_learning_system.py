@@ -328,11 +328,14 @@ class EnhancedAILearning(AILearningSystem):
         
         logger.info("✅ Comprehensive learning cycle complete")
 
-# Global enhanced AI instance
-enhanced_ai = EnhancedAILearning()
+# Global enhanced AI instance (lazy initialization to avoid startup logs)
+enhanced_ai = None
 
 def run_enhanced_learning():
     """Main function to run enhanced AI learning"""
+    global enhanced_ai
+    if enhanced_ai is None:
+        enhanced_ai = EnhancedAILearning()
     enhanced_ai.run_comprehensive_learning_cycle()
     return enhanced_ai.comprehensive_data
 

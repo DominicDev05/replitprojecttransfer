@@ -311,18 +311,26 @@ class AILearningSystem:
             logger.error(f"Error generating learning summary: {e}")
             return {}
 
-# Global AI learning instance
-ai_learning = AILearningSystem()
+# Global AI learning instance (lazy initialization to avoid startup logs)
+ai_learning = None
+
+def _get_ai_learning():
+    """Lazy initialization of AI learning system"""
+    global ai_learning
+    if ai_learning is None:
+        ai_learning = AILearningSystem()
+    return ai_learning
 
 # Integration functions
 def update_ai_learning(signals_with_roi: List[Dict[str, Any]]):
     """Update AI learning with signal performance data"""
-    ai_learning.update_performance_learning(signals_with_roi)
+    _get_ai_learning().update_performance_learning(signals_with_roi)
 
 def get_ai_adjusted_conviction(signal_data: Dict[str, Any], base_conviction: int) -> int:
     """Get AI-adjusted conviction score"""
-    conviction_adj = ai_learning.get_conviction_score_adjustment(base_conviction)
-    pattern_adj = ai_learning.get_pattern_score_adjustment(signal_data)
+    ai = _get_ai_learning()
+    conviction_adj = ai.get_conviction_score_adjustment(base_conviction)
+    pattern_adj = ai.get_pattern_score_adjustment(signal_data)
     
     final_conviction = max(0, min(11, conviction_adj + pattern_adj))
     
