@@ -1471,14 +1471,18 @@
   },
   "2zDAVs49DMqFkkgkcKo1pnyrWRxMzX3KFUW3a4Nfo78v": {
     "token_name": "Klink Finance",
-    "attempts": 1,
-    "last_attempt_time": 1759227807.2047353,
+    "attempts": 2,
+    "last_attempt_time": 1759228849.1904309,
     "first_attempt_time": 1759227807.2047353,
-    "last_rejection_reason": "5min volume spike 162.0x exceeds 8.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 11.8x exceeds 8.0x limit (STANDARD, 24.7m old)",
     "rejection_history": [
       {
         "time": 1759227807.2047353,
         "reason": "5min volume spike 162.0x exceeds 8.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759228849.1904309,
+        "reason": "Volume/MC ratio 11.8x exceeds 8.0x limit (STANDARD, 24.7m old)"
       }
     ]
   },
@@ -1661,6 +1665,58 @@
       {
         "time": 1759228548.098487,
         "reason": "5min volume spike 23.0x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "55UqzG9ipoECpxNgxh8zVKpRseFM7KnTMdLw1Se3tBy4": {
+    "token_name": "Cocaine Ken",
+    "attempts": 1,
+    "last_attempt_time": 1759228849.2057564,
+    "first_attempt_time": 1759228849.2057564,
+    "last_rejection_reason": "5min volume spike 164.8x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759228849.2057564,
+        "reason": "5min volume spike 164.8x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EBr4trNVgxtXgMrUH1NbdCSHxhLmC4USgQJEsUiVbonk": {
+    "token_name": "USX Coin",
+    "attempts": 1,
+    "last_attempt_time": 1759228849.2169814,
+    "first_attempt_time": 1759228849.2169814,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1759228849.2169814,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      }
+    ]
+  },
+  "EzZm7izd16eFBkPWiNgovURu72s3mr4UpSP1HtGWPdqc": {
+    "token_name": "No, I\u00b4m not a Human",
+    "attempts": 1,
+    "last_attempt_time": 1759228849.2230191,
+    "first_attempt_time": 1759228849.2230191,
+    "last_rejection_reason": "5min volume spike 85.9x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759228849.2230191,
+        "reason": "5min volume spike 85.9x exceeds 8.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6Xw2VDBQESzhKt8Dkhme7W2mM8GkPu1Yf4wRR71Qpump": {
+    "token_name": "7 Euro Coin",
+    "attempts": 1,
+    "last_attempt_time": 1759228849.2360523,
+    "first_attempt_time": 1759228849.2360523,
+    "last_rejection_reason": "5min volume spike 12.2x exceeds 8.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759228849.2360523,
+        "reason": "5min volume spike 12.2x exceeds 8.0x limit (STANDARD)"
       }
     ]
   }
