@@ -2200,14 +2200,18 @@
   },
   "F4G8vH4s4LTVz9wp5Gu8E21fcqG5j1AhFnhPSPbsJwf8": {
     "token_name": "OpenEden_Dex\u2728\ud83d\udd25",
-    "attempts": 1,
-    "last_attempt_time": 1759229852.384608,
+    "attempts": 2,
+    "last_attempt_time": 1759230756.891498,
     "first_attempt_time": 1759229852.384608,
-    "last_rejection_reason": "5min volume spike 1307.1x exceeds 12.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 15.1x exceeds 12.0x limit (STANDARD, 20.5m old)",
     "rejection_history": [
       {
         "time": 1759229852.384608,
         "reason": "5min volume spike 1307.1x exceeds 12.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759230756.891498,
+        "reason": "Volume/MC ratio 15.1x exceeds 12.0x limit (STANDARD, 20.5m old)"
       }
     ]
   },
@@ -2390,6 +2394,19 @@
       {
         "time": 1759230658.4796052,
         "reason": "5min volume spike 156.2x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "UXen71YJpLmm1qect5E8Bww3z2T798n1Wy4Ybs4PVFY": {
+    "token_name": "zkVerify",
+    "attempts": 1,
+    "last_attempt_time": 1759230756.9337318,
+    "first_attempt_time": 1759230756.9337318,
+    "last_rejection_reason": "Liquidity/MC ratio 0.1% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1759230756.9337318,
+        "reason": "Liquidity/MC ratio 0.1% too low (min 20%)"
       }
     ]
   }
