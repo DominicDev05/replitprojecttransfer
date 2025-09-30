@@ -486,11 +486,11 @@ async def main():
                                 
                                 # 🧠 AI CONFIDENCE-BASED 80/20 BULLISH SIGNAL SYSTEM
                                 try:
-                                    # Use both AI systems for comprehensive bullish analysis
-                                    from learning_ai_system import LearningAI
+                                    # Use BuySignalAILearning (newest system with 92 buy outcomes)
+                                    from buy_signal_ai_learning import BuySignalAILearning
                                     from ai_confidence_analyzer import AIConfidenceAnalyzer
                                     
-                                    learning_ai = LearningAI()
+                                    learning_ai = BuySignalAILearning()
                                     confidence_analyzer = AIConfidenceAnalyzer()
                                     
                                     # Prepare comprehensive token data for AI analysis
@@ -520,11 +520,21 @@ async def main():
                                     ai_confidence_percentage = confidence_result.get('confidence_percentage', 50)
                                     ai_confidence_reasoning = confidence_result.get('ai_reasoning', 'AI analysis completed')
                                     
-                                    # 📊 LEARNING AI: Historical pattern comparison  
-                                    learning_result = learning_ai.analyze_token(ai_token_data)
-                                    learning_decision = learning_result['ai_decision']
-                                    learning_confidence = learning_result['ai_confidence']
-                                    learning_reasoning = learning_result['ai_reasoning']
+                                    # 📊 LEARNING AI: Historical pattern comparison using BuySignalAILearning
+                                    pattern_similarity = learning_ai.calculate_pattern_similarity(ai_token_data)
+                                    win_rate = pattern_similarity.get('win_rate', 50)
+                                    avg_roi = pattern_similarity.get('avg_roi', 0)
+                                    similar_count = pattern_similarity.get('similar_count', 0)
+                                    
+                                    # Make decision based on historical patterns
+                                    if similar_count >= 3 and win_rate < 40:  # Clear pattern of failure
+                                        learning_decision = "REJECT"
+                                        learning_confidence = 100 - win_rate
+                                        learning_reasoning = f"Historical pattern shows {win_rate:.0f}% win rate ({similar_count} similar tokens, avg ROI: {avg_roi:+.1f}%)"
+                                    else:
+                                        learning_decision = "APPROVE"
+                                        learning_confidence = win_rate if similar_count >= 3 else 50
+                                        learning_reasoning = f"Pattern analysis: {win_rate:.0f}% win rate from {similar_count} similar tokens"
                                     
                                     # 🎯 80/20 BULLISH SYSTEM: Combine both AI systems for final decision
                                     if learning_decision == "REJECT":

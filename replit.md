@@ -18,7 +18,7 @@ The system utilizes an advanced multi-stage pipeline with 7 expert enhancements 
 
 2.  **Optimized Discovery Stage**: Enhanced filtering (market cap $150K-$400K, liquidity $60K-$300K, age 2-24 hours, volume $300K+) based on analysis of 92 buy outcomes and 255 exit decisions.
 
-3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 8x volume/MC ratio).
+3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 50x volume/MC ratio - increased from 8x to allow more tokens to reach AI stage).
 
 4.  **Security Verification**: Enhanced GoPlus API analysis with bulletproof 7-layer security (risk score 7/10 minimum, honeypot detection, liquidity locks $60K+, zero-tolerance failure blocking).
 
@@ -39,10 +39,11 @@ The system utilizes an advanced multi-stage pipeline with 7 expert enhancements 
    - Factor 11: Social Trending & Acceleration (+0 to +3 points) captures viral momentum
    - Enhanced from 16-point to 20-point scale
 
-8.  **Probabilistic AI Pattern Similarity**:
-   - Compares new tokens to historical winners using 5-feature similarity scoring
-   - Pattern match bonus in 10x probability calculation
-   - Learning from 92 buy outcomes with sustainable ROI focus
+8.  **Probabilistic AI Pattern Similarity (BuySignalAILearning)**:
+   - Primary AI system with 92 buy outcomes (Sept 20 data) consolidated from disconnected systems
+   - Pattern similarity analysis using 5-feature scoring for historical comparison
+   - Win rate prediction based on similar tokens (rejects <40% win rate patterns)
+   - Sustainable ROI focus with user criteria education integration
 
 ### Backend Architecture
 -   **Flask Web Application**: Provides a dashboard interface and RESTful API endpoints.
