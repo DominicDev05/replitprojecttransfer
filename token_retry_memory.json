@@ -1618,5 +1618,18 @@
         "reason": "5min volume spike 73.0x exceeds 12.0x limit (STANDARD)"
       }
     ]
+  },
+  "DyXqKZDN6eEJSTniPhB5rycztPCByLUL4phQ14j6pump": {
+    "token_name": "Nigga Nailong",
+    "attempts": 1,
+    "last_attempt_time": 1759262872.179694,
+    "first_attempt_time": 1759262872.179694,
+    "last_rejection_reason": "5min volume spike 18.3x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759262872.179694,
+        "reason": "5min volume spike 18.3x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }

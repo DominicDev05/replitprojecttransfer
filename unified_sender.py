@@ -68,16 +68,45 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     min_target_display = format_smart_number(min_target)
     max_target_display = format_smart_number(max_target)
     
-    # Create confident AI reasoning if not provided
-    if not ai_reasoning or "approved for data collection" in ai_reasoning.lower():
-        ai_reasoning = f"Strong bullish indicators detected: {age_hours:.0f}h mature token showing sustained volume momentum ({volume_5min/market_cap*100:.0f}% MC traded), solid community engagement, and optimal market cap positioning for growth."
-    
     # Risk level calculation
     risk_level = min(5, max(1, token_data.get('risk_level', 3)))
     risk_display = "🔴" * risk_level + "⚪" * (5 - risk_level)
     
-    # Create the formatted message
-    message = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
+    # CHECK IF THIS IS A LEARNING SIGNAL (data collection)
+    if signal_type == "LEARNING" or "APPROVED FOR DATA LEARNING" in ai_reasoning:
+        # LEARNING SIGNAL FORMAT - Focus on data collection
+        message = f"""📚 LEARNING SIGNAL - DATA COLLECTION 📚
+
+🪙 {name} (${symbol})
+📐 {address}
+
+💎 Market Cap: ${market_cap_display}
+🕙 Created: {created_time}
+📈 5min Vol: ${volume_display}
+💧 Liquidity: ${liquidity_display}
+
+🧠 AI Analysis: {ai_reasoning}
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: {ai_confidence_percentage:.0f}%
+⚠️ Risk Level: {risk_display}
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium"""
+    
+    else:
+        # REGULAR BUY SIGNAL FORMAT
+        # Create confident AI reasoning if not provided
+        if not ai_reasoning or "approved for data collection" in ai_reasoning.lower():
+            ai_reasoning = f"Strong bullish indicators detected: {age_hours:.0f}h mature token showing sustained volume momentum ({volume_5min/market_cap*100:.0f}% MC traded), solid community engagement, and optimal market cap positioning for growth."
+        
+        message = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
 
 🪙 {name} (${symbol})
 📐 {address}
