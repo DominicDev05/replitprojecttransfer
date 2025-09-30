@@ -2499,5 +2499,18 @@
         "reason": "5min volume spike 169.8x exceeds 12.0x limit (STANDARD)"
       }
     ]
+  },
+  "Dk6jqXZmCcASNWWYmYG5XDnxNvn8GzJyoNfrahP88vQm": {
+    "token_name": "#BoycottNFL",
+    "attempts": 1,
+    "last_attempt_time": 1759231110.796378,
+    "first_attempt_time": 1759231110.796378,
+    "last_rejection_reason": "5min volume spike 177.3x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759231110.796378,
+        "reason": "5min volume spike 177.3x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }

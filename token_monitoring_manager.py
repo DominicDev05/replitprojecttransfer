@@ -14,7 +14,8 @@ from datetime import datetime, timedelta
 from token_tracking_state import TrackingState, TrackingStateManager, MonitoringStatus, StopReason
 from chart_analyzer import ChartAnalyzer
 from enhanced_volume_analysis import EnhancedVolumeAnalyzer
-from dynamic_signal_generator import DynamicSignalGenerator
+# LEGACY IMPORT DISABLED: dynamic_signal_generator deleted as part of cleanup
+# from dynamic_signal_generator import DynamicSignalGenerator
 from dexscreener_data_verifier import DexScreenerDataVerifier
 from exit_strategy_ai_learning import exit_strategy_ai
 from buy_signal_ai_learning import buy_signal_ai

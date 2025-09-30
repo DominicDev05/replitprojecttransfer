@@ -204,13 +204,12 @@ async def main():
                         logger.info(f"📊 Chart data for 80/20 system: {trend_direction} trend (score: {trend_score}), {lifecycle_stage} stage, bullish: {is_bullish_trend}")
                         
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
-                        # Dynamic liquidity requirement - adjusted by AI learning
-                        from dynamic_filter_adjustment import get_current_filter_settings
-                        filter_settings = get_current_filter_settings()
-                        liquidity_threshold = filter_settings.get("liquidity_threshold", 10000)
+                        # LEGACY DYNAMIC FILTER DISABLED: dynamic_filter_adjustment deleted as part of cleanup
+                        # Static liquidity requirement
+                        liquidity_threshold = 20000  # Static threshold (was dynamic)
                         
                         if token_data.get("liquidity", 0) < liquidity_threshold:
-                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < ${liquidity_threshold:,.0f} minimum (dynamic)"
+                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < ${liquidity_threshold:,.0f} minimum"
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             # Record retry for liquidity rejection
