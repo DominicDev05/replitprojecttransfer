@@ -313,7 +313,8 @@ async def main():
                         from fixed_security_verification import verify_token_security, verify_signal_confidence
                         
                         try:
-                            is_safe, security_details = await security_verifier.verify_token_security_goplus(token_address)
+                            # Pass DexScreener data for liquidity lock cross-checking
+                            is_safe, security_details = await security_verifier.verify_token_security_goplus(token_address, token_data)
                             
                             if not is_safe:
                                 risk_score = security_details.get("risk_score", 10)

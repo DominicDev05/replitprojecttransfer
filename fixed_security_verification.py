@@ -57,12 +57,13 @@ class SecureTokenVerifier:
         """Cache security verification results"""
         self.cache[token_address] = (time.time(), data)
     
-    async def verify_token_security_goplus(self, token_address: str) -> Tuple[bool, Dict[str, Any]]:
+    async def verify_token_security_goplus(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify token security using GoPlus API
+        Verify token security using GoPlus API with DexScreener cross-check
         
         Args:
             token_address: Solana token address
+            dexscreener_data: Optional DexScreener data for liquidity lock cross-checking
             
         Returns:
             Tuple of (is_safe, security_details)
@@ -90,7 +91,7 @@ class SecureTokenVerifier:
                 # Parse GoPlus response
                 if 'result' in data and token_address in data['result']:
                     token_data = data['result'][token_address]
-                    return await self._analyze_goplus_data(token_address, token_data)
+                    return await self._analyze_goplus_data(token_address, token_data, dexscreener_data)
                 else:
                     logger.warning(f"⚠️ GoPlus API returned no data for {token_address[:8]}...")
                     return await self._fallback_security_check(token_address, "no_goplus_data")
@@ -103,13 +104,15 @@ class SecureTokenVerifier:
             logger.error(f"❌ GoPlus API call failed for {token_address[:8]}...: {e}")
             return await self._fallback_security_check(token_address, f"exception_{str(e)[:20]}")
     
-    async def _analyze_goplus_data(self, token_address: str, goplus_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+    async def _analyze_goplus_data(self, token_address: str, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
         """
         Analyze GoPlus security data and determine if token is safe
+        Cross-checks with DexScreener for liquidity lock verification
         
         Args:
             token_address: Token address
             goplus_data: Raw GoPlus API response data
+            dexscreener_data: Optional DexScreener data for cross-checking
             
         Returns:
             Tuple of (is_safe, security_details)
@@ -161,17 +164,44 @@ class SecureTokenVerifier:
             logger.error(f"🚨 NO LIQUIDITY: {token_address[:8]}...")
         
         # CRITICAL: Check LP lock status (prevents rug pulls like ANI)
+        # CROSS-CHECK WITH DEXSCREENER for Pump.fun and other platform tokens
         lp_holder_count = int(goplus_data.get('lp_holder_count', '0'))
+        liquidity_issue_detected = False
+        dexscreener_override = False
+        lp_issue_reason = ""  # Initialize to prevent unbound variable error
+        
         if self.security_thresholds['require_liquidity_lock']:
             # If LP tokens are not locked (held by multiple holders or burner), it's a rug risk
             if lp_holder_count > 5:  # Multiple holders = not locked
-                risk_factors.append(f"LP_NOT_LOCKED_HOLDERS_{lp_holder_count}")
-                security_score -= 5  # Major penalty - rug pull risk
-                logger.error(f"🚨 LP NOT LOCKED: {lp_holder_count} holders (should be burn address or lock contract): {token_address[:8]}...")
+                liquidity_issue_detected = True
+                lp_issue_reason = f"LP_NOT_LOCKED_HOLDERS_{lp_holder_count}"
+                logger.warning(f"⚠️ GoPlus reports LP NOT LOCKED: {lp_holder_count} holders: {token_address[:8]}...")
             elif lp_holder_count == 0:
-                risk_factors.append("NO_LP_HOLDERS")
+                liquidity_issue_detected = True
+                lp_issue_reason = "NO_LP_HOLDERS"
+                logger.warning(f"⚠️ GoPlus reports NO LP HOLDERS: {token_address[:8]}...")
+            
+            # CROSS-CHECK with DexScreener if GoPlus reports liquidity issues
+            if liquidity_issue_detected and dexscreener_data:
+                from dexscreener_data_verifier import DexScreenerDataVerifier
+                verifier = DexScreenerDataVerifier()
+                is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
+                
+                if is_locked_dex:
+                    # DexScreener confirms liquidity is locked - OVERRIDE GoPlus
+                    dexscreener_override = True
+                    logger.info(f"🔒 Liquidity lock confirmed by DexScreener (GoPlus mismatch): {lock_reason}")
+                    logger.info(f"   GoPlus reported: {lp_issue_reason}, but DexScreener shows: {lock_reason}")
+                else:
+                    # Both sources confirm no lock - REJECT
+                    risk_factors.append(lp_issue_reason)
+                    security_score -= 5  # Major penalty - rug pull risk
+                    logger.error(f"🚨 LP NOT LOCKED: Both GoPlus and DexScreener confirm no liquidity lock: {token_address[:8]}...")
+            elif liquidity_issue_detected:
+                # No DexScreener data to cross-check - use GoPlus result
+                risk_factors.append(lp_issue_reason)
                 security_score -= 5
-                logger.error(f"🚨 NO LP HOLDERS: Liquidity could be removed anytime: {token_address[:8]}...")
+                logger.error(f"🚨 {lp_issue_reason}: {token_address[:8]}...")
         
         # Check holder count
         holder_count = int(goplus_data.get('holder_count', '0'))
@@ -285,17 +315,18 @@ class SecureTokenVerifier:
 # Global instance
 security_verifier = SecureTokenVerifier()
 
-async def verify_token_security(token_address: str) -> Tuple[bool, Dict[str, Any]]:
+async def verify_token_security(token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
     """
-    Main function for token security verification
+    Main function for token security verification with DexScreener cross-check
     
     Args:
         token_address: Token address to verify
+        dexscreener_data: Optional DexScreener data for liquidity lock cross-checking
         
     Returns:
         Tuple of (is_safe, security_details)
     """
-    return await security_verifier.verify_token_security_goplus(token_address)
+    return await security_verifier.verify_token_security_goplus(token_address, dexscreener_data)
 
 def verify_signal_confidence(bot_confidence: float, token_data: Dict[str, Any]) -> Tuple[bool, str]:
     """

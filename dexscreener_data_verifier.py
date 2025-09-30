@@ -56,6 +56,44 @@ class DexScreenerDataVerifier:
         """Add data to cache"""
         self.cache[key] = (data, time.time())
     
+    def is_liquidity_locked_dexscreener(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Determine if liquidity is locked based on DexScreener data
+        
+        Args:
+            token_data: Token data from DexScreener with labels, boosts, info fields
+            
+        Returns:
+            Tuple of (is_locked, reason)
+        """
+        # Check labels for liquidity lock indicators
+        labels = token_data.get('labels', [])
+        if labels:
+            # Common liquidity lock labels on DexScreener
+            lock_indicators = ['v2', 'v3']  # Raydium v2/v3 typically have locked liquidity
+            for label in labels:
+                if label.lower() in lock_indicators:
+                    return True, f"DexScreener label: {label}"
+        
+        # Check dex_id for known locked liquidity platforms
+        dex_id = token_data.get('dex_id', '').lower()
+        locked_dex_platforms = ['raydium', 'pumpswap', 'pump']  # Pump.fun locks liquidity by default
+        for platform in locked_dex_platforms:
+            if platform in dex_id:
+                return True, f"Platform {dex_id} has locked liquidity"
+        
+        # Check boosts - tokens with active boosts often have locked liquidity
+        boosts = token_data.get('boosts', {})
+        if isinstance(boosts, dict) and boosts.get('active', 0) > 0:
+            return True, f"DexScreener boosts active: {boosts.get('active')}"
+        
+        # If we have liquidity data and it's not zero, assume locked for Pump.fun tokens
+        liquidity = token_data.get('liquidity', 0)
+        if liquidity > 0 and 'pump' in dex_id:
+            return True, "Pump.fun token with liquidity (locked by default)"
+        
+        return False, "No liquidity lock indicators found"
+    
     async def get_token_data_async(self, token_address: str) -> Optional[Dict[str, Any]]:
         """Alias for monitoring system compatibility"""
         return await self.get_token_data_from_dexscreener(token_address)
@@ -101,7 +139,7 @@ class DexScreenerDataVerifier:
                     # Sort by liquidity and take the best pair
                     best_pair = max(solana_pairs, key=lambda x: float((x.get('liquidity') or {}).get('usd', 0)))
                     
-                    # Extract accurate data
+                    # Extract accurate data including liquidity lock indicators
                     token_data = {
                         'address': token_address,
                         'name': best_pair.get('baseToken', {}).get('name', 'Unknown'),
@@ -116,6 +154,10 @@ class DexScreenerDataVerifier:
                         'source': 'DexScreener_Verified',
                         'pair_address': best_pair.get('pairAddress', ''),
                         'dex_id': best_pair.get('dexId', ''),
+                        # Liquidity lock indicators
+                        'labels': best_pair.get('labels', []),
+                        'boosts': best_pair.get('boosts', {}),
+                        'info': best_pair.get('info', {}),
                     }
                     
                     # Cache the result
