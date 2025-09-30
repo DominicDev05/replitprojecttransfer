@@ -1695,27 +1695,35 @@
   },
   "EBr4trNVgxtXgMrUH1NbdCSHxhLmC4USgQJEsUiVbonk": {
     "token_name": "USX Coin",
-    "attempts": 1,
-    "last_attempt_time": 1759228849.2169814,
+    "attempts": 2,
+    "last_attempt_time": 1759229852.3920002,
     "first_attempt_time": 1759228849.2169814,
     "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
     "rejection_history": [
       {
         "time": 1759228849.2169814,
         "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      },
+      {
+        "time": 1759229852.3920002,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
   },
   "EzZm7izd16eFBkPWiNgovURu72s3mr4UpSP1HtGWPdqc": {
     "token_name": "No, I\u00b4m not a Human",
-    "attempts": 1,
-    "last_attempt_time": 1759228849.2230191,
+    "attempts": 2,
+    "last_attempt_time": 1759229852.4011104,
     "first_attempt_time": 1759228849.2230191,
-    "last_rejection_reason": "5min volume spike 85.9x exceeds 8.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 72.9x exceeds 12.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759228849.2230191,
         "reason": "5min volume spike 85.9x exceeds 8.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759229852.4011104,
+        "reason": "5min volume spike 72.9x exceeds 12.0x limit (STANDARD)"
       }
     ]
   },
@@ -2015,6 +2023,19 @@
       {
         "time": 1759229690.9760287,
         "reason": "Volume/MC ratio 30.9x exceeds 12.0x limit (STANDARD, 588.5m old)"
+      }
+    ]
+  },
+  "F4G8vH4s4LTVz9wp5Gu8E21fcqG5j1AhFnhPSPbsJwf8": {
+    "token_name": "OpenEden_Dex\u2728\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1759229852.384608,
+    "first_attempt_time": 1759229852.384608,
+    "last_rejection_reason": "5min volume spike 1307.1x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759229852.384608,
+        "reason": "5min volume spike 1307.1x exceeds 12.0x limit (STANDARD)"
       }
     ]
   }

@@ -18,7 +18,7 @@ The system utilizes an advanced multi-stage pipeline with 7 expert enhancements 
 
 2.  **Optimized Discovery Stage**: Enhanced filtering (market cap $150K-$400K, liquidity $60K-$300K, age 2-24 hours, volume $300K+) based on analysis of 92 buy outcomes and 255 exit decisions.
 
-3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 50x volume/MC ratio - increased from 8x to allow more tokens to reach AI stage).
+3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 12x volume/MC ratio - balanced increase from 8x per architect recommendation).
 
 4.  **Security Verification**: Enhanced GoPlus API analysis with bulletproof 7-layer security (risk score 7/10 minimum, honeypot detection, liquidity locks $60K+, zero-tolerance failure blocking).
 
