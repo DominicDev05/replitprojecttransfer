@@ -64,6 +64,8 @@ The system utilizes an advanced multi-stage pipeline with 7 expert enhancements 
 -   **Red Flag Filtering**: Automatically rejects tokens matching scam patterns.
 -   **Signal Security Monitor**: Validates all signals against quality controls and conviction scoring before sending, preventing bypass pathways.
 -   **Minimum Confidence Enforcement**: Two-layer protection blocks all signals with <60% AI confidence (pipeline rejection + emergency safety gate) to prevent low-quality and rug pull signals from reaching users. All buy signals require minimum 60% AI confidence regardless of category.
+-   **Post-Pump Detection**: Hard blocks tokens showing 4+ overextension signals (RSI>70, recent pump >50%, at peak, high volatility) with immediate rejection to prevent buying AFTER pumps instead of BEFORE.
+-   **LP Lock Verification**: Enforces liquidity lock requirements by checking LP holder count. Rejects tokens with >5 LP holders (not locked) or 0 LP holders (removable) to prevent rug pulls like ANI where liquidity is removed after signal.
 
 ### Signal Generation
 -   **V2 Conviction Scoring**: An additive system with measurable factors.
