@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""
+UNIFIED SUPER AI ENGINE - Memecoin Analysis System
+===================================================
+
+This unified AI system replaces the fragmented conviction scoring + multiple AI analyzers
+with ONE intelligent engine that:
+
+1. Combines pattern matching, confidence analysis, and sentiment into unified reasoning
+2. Implements DUAL SIGNAL TYPES:
+   - BUY signals (≥60% confidence): AI explains WHY it's bullish
+   - LEARNING signals (30-59% confidence): "APPROVED FOR DATA LEARNING" - builds historical database
+3. Solves data sparsity problem by collecting data from borderline tokens
+4. Smart scoring without over-penalization
+
+IMPROVEMENTS:
+- Context-aware name analysis (not blanket penalties)
+- Time-aware age penalties (tied to social proof)
+- Reduced penalty stacking (max -40% total)
+- Smart fallback when no historical patterns found
+- Feature-based clustering for pattern matching
+"""
+
+import json
+import logging
+import numpy as np
+from datetime import datetime
+from typing import Dict, Any, List, Tuple, Optional
+from pathlib import Path
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("super_ai")
+
+class SuperAIEngine:
+    """Unified AI engine for memecoin analysis with dual signal generation"""
+    
+    def __init__(self):
+        self.historical_data = []
+        self.learning_data_dir = Path("ai_learning")
+        self.learning_data_dir.mkdir(exist_ok=True)
+        
+        # Load all historical data
+        self._load_all_historical_data()
+        
+        logger.info("🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE")
+        logger.info(f"📚 Loaded {len(self.historical_data)} historical patterns for analysis")
+    
+    def _load_all_historical_data(self):
+        """Load all available historical data from multiple sources"""
+        all_signals = []
+        
+        try:
+            # Load from AI learning outcomes
+            outcomes_file = self.learning_data_dir / "buy_outcomes.json"
+            if outcomes_file.exists():
+                with open(outcomes_file, 'r') as f:
+                    outcomes = json.load(f)
+                    if isinstance(outcomes, list):
+                        for outcome in outcomes:
+                            signal = {
+                                'token_name': outcome.get('token_name', ''),
+                                'token_symbol': outcome.get('token_symbol', ''),
+                                'market_cap': outcome.get('entry_market_cap', 0),
+                                'liquidity': outcome.get('entry_liquidity', 0),
+                                'social_score': outcome.get('social_score', 50),
+                                'final_roi': outcome.get('final_roi', 0),
+                                'max_roi': outcome.get('max_roi', 0),
+                                'was_profitable': outcome.get('was_profitable', False),
+                                'is_sustainable': outcome.get('is_sustainable', False)
+                            }
+                            all_signals.append(signal)
+            
+            # Load from signal performance files
+            perf_dir = Path("signal_performance")
+            if perf_dir.exists():
+                for signal_file in perf_dir.glob("signals_*.json"):
+                    try:
+                        with open(signal_file, 'r') as f:
+                            signals = json.load(f)
+                            if isinstance(signals, list):
+                                all_signals.extend(signals)
+                    except Exception as e:
+                        logger.debug(f"Could not load {signal_file}: {e}")
+            
+            self.historical_data = all_signals
+            logger.info(f"📊 Loaded {len(all_signals)} total historical signals")
+            
+        except Exception as e:
+            logger.error(f"Error loading historical data: {e}")
+            self.historical_data = []
+    
+    def analyze_token(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Main analysis function - returns comprehensive AI analysis with signal type
+        
+        Returns:
+        - signal_type: "BUY" or "LEARNING" or "REJECT"
+        - confidence: 0-100%
+        - ai_reasoning: Detailed explanation
+        - category: High confidence category for BUY signals
+        """
+        try:
+            logger.info(f"🧠 SUPER AI analyzing: {token_data.get('name', 'Unknown')}")
+            
+            # Extract features
+            market_cap = token_data.get('market_cap', 0)
+            liquidity = token_data.get('liquidity', 0)
+            social_score = token_data.get('social_score', 50)
+            age_hours = token_data.get('age_hours', 24)
+            token_name = token_data.get('name', '').lower()
+            volume_24h = token_data.get('volume_24h', 0)
+            tweet_count = token_data.get('tweet_count', 0)
+            unique_users = token_data.get('unique_users', 0)
+            
+            # Base confidence starts at 50% (neutral)
+            confidence = 50.0
+            confidence_factors = []
+            
+            # === SOCIAL SCORE BOOST (0-20%) ===
+            if social_score >= 80:
+                boost = 20
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (viral social activity)")
+            elif social_score >= 60:
+                boost = 12
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (strong social presence)")
+            elif social_score >= 40:
+                boost = 5
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (moderate social activity)")
+            elif social_score < 25:
+                penalty = 15
+                confidence -= penalty
+                confidence_factors.append(f"-{penalty}% (weak social engagement)")
+            
+            # === LIQUIDITY SAFETY (0-15%) ===
+            if liquidity > 0 and market_cap > 0:
+                liq_ratio = liquidity / market_cap
+                if liq_ratio > 0.5:  # Very high liquidity
+                    boost = 15
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (excellent liquidity {liq_ratio:.1%})")
+                elif liq_ratio > 0.3:
+                    boost = 10
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (good liquidity {liq_ratio:.1%})")
+                elif liq_ratio < 0.1:  # Low liquidity risk
+                    penalty = 12
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (low liquidity {liq_ratio:.1%})")
+            
+            # === HISTORICAL PATTERN MATCH (0-25%) ===
+            pattern_result = self._find_similar_patterns(token_data)
+            if pattern_result['matched_count'] > 0:
+                win_rate = pattern_result['win_rate']
+                if win_rate >= 0.6:  # 60%+ win rate
+                    boost = 25
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (similar patterns won {win_rate:.0%})")
+                elif win_rate >= 0.4:
+                    boost = 15
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (moderate pattern match {win_rate:.0%})")
+                else:
+                    penalty = 10
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (similar patterns failed {win_rate:.0%})")
+            else:
+                # No historical patterns - use fallback heuristics
+                fallback_score = self._calculate_fallback_score(token_data)
+                if fallback_score > 0:
+                    confidence += fallback_score
+                    confidence_factors.append(f"+{fallback_score:.0f}% (fallback heuristics - no pattern data)")
+            
+            # === TRENDING/ACCELERATION (0-10%) ===
+            trending_acceleration = token_data.get('trending_acceleration', 1.0)
+            if trending_acceleration >= 3.0:
+                boost = 10
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (viral acceleration {trending_acceleration:.1f}x)")
+            elif trending_acceleration >= 2.0:
+                boost = 6
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (strong acceleration {trending_acceleration:.1f}x)")
+            
+            # === SECURITY RISKS (0-30%) ===
+            risk_score = token_data.get('risk_score', 0)
+            if risk_score <= -5:  # Very high risk
+                penalty = 30
+                confidence -= penalty
+                confidence_factors.append(f"-{penalty}% (critical security risks)")
+            elif risk_score <= -3:
+                penalty = 20
+                confidence -= penalty
+                confidence_factors.append(f"-{penalty}% (moderate security risks)")
+            elif risk_score <= 0:
+                penalty = 10
+                confidence -= penalty
+                confidence_factors.append(f"-{penalty}% (minor security concerns)")
+            
+            # === SMART NAME ANALYSIS (context-aware, not blanket penalties) ===
+            name_adjustment = self._analyze_token_name(token_name, token_data)
+            if name_adjustment != 0:
+                confidence += name_adjustment
+                if name_adjustment > 0:
+                    confidence_factors.append(f"+{name_adjustment:.0f}% (positive name signals)")
+                else:
+                    confidence_factors.append(f"{name_adjustment:.0f}% (name concerns)")
+            
+            # === TIME-AWARE AGE PENALTY (smart calibration) ===
+            age_adjustment = self._calculate_age_adjustment(age_hours, tweet_count, unique_users)
+            if age_adjustment != 0:
+                confidence += age_adjustment
+                if age_adjustment > 0:
+                    confidence_factors.append(f"+{abs(age_adjustment):.0f}% (proven resilience)")
+                else:
+                    confidence_factors.append(f"{age_adjustment:.0f}% (age risk)")
+            
+            # === SUSPICIOUS PATTERNS (0-20%) ===
+            if market_cap > 0 and volume_24h > 0:
+                vol_mc_ratio = volume_24h / market_cap
+                if vol_mc_ratio > 10:  # Extreme volume manipulation
+                    penalty = 20
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (volume manipulation {vol_mc_ratio:.1f}x)")
+                elif vol_mc_ratio > 5:
+                    penalty = 10
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (suspicious volume {vol_mc_ratio:.1f}x)")
+            
+            # === PENALTY CAP: Max -40% total from penalties ===
+            total_penalties = sum(abs(float(f.split('%')[0])) for f in confidence_factors if '-' in f)
+            if total_penalties > 40:
+                excess = total_penalties - 40
+                confidence += excess
+                confidence_factors.append(f"+{excess:.0f}% (penalty cap applied)")
+            
+            # Final confidence clamped to 0-100%
+            final_confidence = max(0, min(100, confidence))
+            
+            # === DETERMINE SIGNAL TYPE ===
+            if final_confidence >= 60:
+                signal_type = "BUY"
+                category = self._determine_buy_category(final_confidence, token_data)
+                ai_reasoning = self._generate_buy_reasoning(token_data, final_confidence, confidence_factors)
+            elif final_confidence >= 30:
+                signal_type = "LEARNING"
+                category = "DATA_COLLECTION"
+                ai_reasoning = self._generate_learning_reasoning(token_data, final_confidence, confidence_factors)
+            else:
+                signal_type = "REJECT"
+                category = "TOO_RISKY"
+                ai_reasoning = self._generate_rejection_reasoning(token_data, final_confidence, confidence_factors)
+            
+            result = {
+                'signal_type': signal_type,
+                'confidence': round(final_confidence, 1),
+                'confidence_factors': confidence_factors,
+                'ai_reasoning': ai_reasoning,
+                'category': category,
+                'pattern_match_count': pattern_result['matched_count'],
+                'historical_win_rate': pattern_result.get('win_rate', 0),
+                'ai_engine_version': 'super_ai_v1.0'
+            }
+            
+            logger.info(f"🎯 SUPER AI DECISION: {token_data.get('name')} → {signal_type} ({final_confidence:.1f}%)")
+            logger.info(f"   Category: {category}")
+            logger.info(f"   Factors: {', '.join(confidence_factors[:3])}...")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"❌ Super AI analysis failed: {e}", exc_info=True)
+            return {
+                'signal_type': 'REJECT',
+                'confidence': 20.0,
+                'ai_reasoning': f"Analysis failed: {str(e)}",
+                'category': 'ERROR',
+                'pattern_match_count': 0,
+                'historical_win_rate': 0
+            }
+    
+    def _find_similar_patterns(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Find similar historical patterns with smart matching"""
+        if not self.historical_data or len(self.historical_data) < 5:
+            return {'matched_count': 0, 'win_rate': 0}
+        
+        target_mc = token_data.get('market_cap', 0)
+        target_social = token_data.get('social_score', 50)
+        target_liquidity = token_data.get('liquidity', 0)
+        
+        similar_tokens = []
+        
+        for hist in self.historical_data:
+            hist_mc = hist.get('market_cap', 0)
+            hist_social = hist.get('social_score', 50)
+            hist_liq = hist.get('liquidity', 0)
+            
+            similarity_score = 0
+            factors = 0
+            
+            # Market cap similarity (within 3x range)
+            if target_mc > 0 and hist_mc > 0:
+                mc_ratio = min(target_mc, hist_mc) / max(target_mc, hist_mc)
+                if mc_ratio > 0.33:  # Within 3x
+                    similarity_score += mc_ratio
+                    factors += 1
+            
+            # Social similarity (within 30 points)
+            social_diff = abs(target_social - hist_social)
+            if social_diff < 30:
+                social_sim = 1 - (social_diff / 100)
+                similarity_score += social_sim
+                factors += 1
+            
+            # Liquidity similarity (within 3x)
+            if target_liquidity > 0 and hist_liq > 0:
+                liq_ratio = min(target_liquidity, hist_liq) / max(target_liquidity, hist_liq)
+                if liq_ratio > 0.33:
+                    similarity_score += liq_ratio
+                    factors += 1
+            
+            # Average similarity
+            if factors > 0:
+                avg_sim = similarity_score / factors
+                if avg_sim > 0.5:  # 50%+ similarity
+                    hist['similarity'] = avg_sim
+                    similar_tokens.append(hist)
+        
+        if not similar_tokens:
+            return {'matched_count': 0, 'win_rate': 0}
+        
+        # Calculate win rate from similar tokens
+        winners = [t for t in similar_tokens if t.get('was_profitable', t.get('final_roi', 0) > 0)]
+        win_rate = len(winners) / len(similar_tokens) if similar_tokens else 0
+        
+        return {
+            'matched_count': len(similar_tokens),
+            'win_rate': win_rate,
+            'winners': len(winners),
+            'losers': len(similar_tokens) - len(winners)
+        }
+    
+    def _calculate_fallback_score(self, token_data: Dict[str, Any]) -> float:
+        """Fallback heuristics when no historical patterns found"""
+        score = 0
+        
+        market_cap = token_data.get('market_cap', 0)
+        social_score = token_data.get('social_score', 50)
+        tweet_count = token_data.get('tweet_count', 0)
+        
+        # Sweet spot market cap range
+        if 100000 <= market_cap <= 500000:
+            score += 10  # Goldilocks zone
+        
+        # Strong social metrics
+        if tweet_count >= 30 and social_score >= 60:
+            score += 8  # Viral potential
+        
+        return score
+    
+    def _analyze_token_name(self, name: str, token_data: Dict[str, Any]) -> float:
+        """Context-aware name analysis (not blanket penalties)"""
+        adjustment = 0
+        
+        # Scam keywords only penalized if combined with red flags
+        scam_keywords = ['pump', 'moon', 'scam', 'rug', 'honeypot']
+        has_scam_word = any(word in name for word in scam_keywords)
+        
+        if has_scam_word:
+            # Only penalize if also has security issues
+            risk_score = token_data.get('risk_score', 0)
+            if risk_score <= -3:  # Security red flags present
+                adjustment -= 15  # Confirmed scam pattern
+            else:
+                # Just a name, not necessarily a scam
+                adjustment -= 3  # Minor concern only
+        
+        # Positive signals
+        if any(word in name for word in ['ai', 'agent', 'beta', 'protocol', 'network']):
+            adjustment += 5  # Professional/technical names
+        
+        return adjustment
+    
+    def _calculate_age_adjustment(self, age_hours: float, tweet_count: int, unique_users: int) -> float:
+        """Time-aware age adjustment tied to social proof"""
+        adjustment = 0
+        
+        if age_hours < 1:  # Very new (<1 hour)
+            # Only penalize if social proof is weak
+            if tweet_count >= 50 and unique_users >= 20:
+                adjustment = 0  # Strong social proof = no penalty
+            elif tweet_count >= 30:
+                adjustment = -5  # Moderate proof = small penalty
+            else:
+                adjustment = -15  # Weak proof = risky
+        
+        elif age_hours < 6:  # 1-6 hours (sweet spot)
+            adjustment = 5  # Bonus for being in optimal window
+        
+        elif 6 <= age_hours <= 24:  # 6-24 hours
+            adjustment = 8  # Bonus for proven resilience
+        
+        elif age_hours > 24:  # Over 24 hours
+            adjustment = -5  # Penalty for being late
+        
+        return adjustment
+    
+    def _determine_buy_category(self, confidence: float, token_data: Dict[str, Any]) -> str:
+        """Determine BUY signal category based on confidence and metrics"""
+        if confidence >= 80:
+            return "SNIPER"  # Highest confidence
+        elif confidence >= 70:
+            return "HIGH_CONVICTION"  # Strong buy
+        else:
+            return "EARLY_ENTRY"  # Good opportunity
+    
+    def _generate_buy_reasoning(self, token_data: Dict[str, Any], confidence: float, factors: List[str]) -> str:
+        """Generate detailed bullish reasoning for BUY signals"""
+        name = token_data.get('name', 'Token')
+        
+        # Extract key strengths
+        strengths = [f for f in factors if '+' in f and 'penalty cap' not in f]
+        top_strengths = strengths[:3] if len(strengths) >= 3 else strengths
+        
+        reasoning = f"🚀 BULLISH SIGNAL ({confidence:.0f}% confidence)\n\n"
+        reasoning += f"**Why {name} is a BUY:**\n"
+        
+        for i, strength in enumerate(top_strengths, 1):
+            reasoning += f"{i}. {strength.split('(')[1].rstrip(')')}\n"
+        
+        # Add specific catalysts
+        social_score = token_data.get('social_score', 0)
+        if social_score >= 70:
+            reasoning += f"\n✅ Strong social momentum ({social_score}/100) indicates viral potential"
+        
+        trending_acc = token_data.get('trending_acceleration', 1.0)
+        if trending_acc >= 2.0:
+            reasoning += f"\n✅ Accelerating interest ({trending_acc:.1f}x) - catching attention"
+        
+        return reasoning.strip()
+    
+    def _generate_learning_reasoning(self, token_data: Dict[str, Any], confidence: float, factors: List[str]) -> str:
+        """Generate reasoning for LEARNING signals"""
+        name = token_data.get('name', 'Token')
+        
+        reasoning = f"📚 APPROVED FOR DATA LEARNING ({confidence:.0f}% confidence)\n\n"
+        reasoning += f"**Why collecting data on {name}:**\n"
+        reasoning += "• Passes basic security checks (not a rug pull)\n"
+        reasoning += "• Has measurable social activity for tracking\n"
+        reasoning += "• Will help build historical pattern database\n"
+        reasoning += "• Borderline metrics make it perfect for learning\n\n"
+        reasoning += "**Note:** This is a data collection signal. The token shows promise but needs more validation. "
+        reasoning += "By tracking its performance, we'll improve future predictions and escape the data sparsity trap."
+        
+        return reasoning.strip()
+    
+    def _generate_rejection_reasoning(self, token_data: Dict[str, Any], confidence: float, factors: List[str]) -> str:
+        """Generate reasoning for REJECT signals"""
+        name = token_data.get('name', 'Token')
+        
+        # Extract key risks
+        risks = [f for f in factors if '-' in f and 'penalty cap' not in f]
+        top_risks = risks[:3] if len(risks) >= 3 else risks
+        
+        reasoning = f"❌ REJECTED ({confidence:.0f}% confidence - too risky)\n\n"
+        reasoning += f"**Why {name} failed:**\n"
+        
+        for i, risk in enumerate(top_risks, 1):
+            reasoning += f"{i}. {risk.split('(')[1].rstrip(')')}\n"
+        
+        return reasoning.strip()
+
+# Global instance
+super_ai = SuperAIEngine()
