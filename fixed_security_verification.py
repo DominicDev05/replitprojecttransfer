@@ -104,7 +104,7 @@ class SecureTokenVerifier:
             logger.error(f"❌ GoPlus API call failed for {token_address[:8]}...: {e}")
             return await self._fallback_security_check(token_address, f"exception_{str(e)[:20]}")
     
-    async def _analyze_goplus_data(self, token_address: str, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
+    async def _analyze_goplus_data(self, token_address: str, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None, use_graduated_scoring: bool = True) -> Tuple[bool, Dict[str, Any]]:
         """
         Analyze GoPlus security data and determine if token is safe
         Cross-checks with DexScreener for liquidity lock verification
@@ -113,10 +113,48 @@ class SecureTokenVerifier:
             token_address: Token address
             goplus_data: Raw GoPlus API response data
             dexscreener_data: Optional DexScreener data for cross-checking
+            use_graduated_scoring: If True, use graduated risk scoring instead of hard blocks
             
         Returns:
             Tuple of (is_safe, security_details)
         """
+        # USE GRADUATED RISK SCORING (default behavior)
+        if use_graduated_scoring:
+            from graduated_security_scoring import verify_token_with_risk_scoring
+            pass_to_ai, risk_score, scoring_details = await verify_token_with_risk_scoring(
+                token_address, goplus_data, dexscreener_data
+            )
+            
+            # Convert to security_details format expected by callers
+            security_details = {
+                'token_address': token_address,
+                'source': 'graduated_risk_scoring',
+                'timestamp': int(time.time()),
+                'is_safe': pass_to_ai,  # "safe" now means "pass to AI stage"
+                'risk_score': risk_score,
+                'security_score': risk_score + 10,  # Convert to 0-20 scale for compatibility
+                'risk_factors': scoring_details['risk_factors'],
+                'score_breakdown': scoring_details['score_breakdown'],
+                'holder_count': scoring_details['holder_count'],
+                'lp_holder_count': scoring_details['lp_holder_count'],
+                'lp_locked': scoring_details['lp_locked'],
+                'ownership_renounced': scoring_details['ownership_renounced'],
+                'buy_tax': scoring_details['buy_tax'],
+                'sell_tax': scoring_details['sell_tax'],
+                'pass_to_ai': pass_to_ai,
+                'graduated_scoring': True,
+                'analysis_summary': f"Risk Score: {risk_score}, Pass to AI: {pass_to_ai}"
+            }
+            
+            # Cache the results
+            self._add_to_cache(token_address, security_details)
+            
+            log_level = logger.info if pass_to_ai else logger.warning
+            log_level(f"📊 Risk Scoring: {token_address[:8]} - {security_details['analysis_summary']}")
+            
+            return pass_to_ai, security_details
+        
+        # LEGACY: Old hard-blocking logic (kept for reference but not used by default)
         # Initialize security analysis
         security_details = {
             'token_address': token_address,

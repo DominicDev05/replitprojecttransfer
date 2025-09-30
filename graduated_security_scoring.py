@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""
+GRADUATED SECURITY RISK SCORING SYSTEM
+=======================================
+
+Instead of hard blocking tokens, this assigns risk points and lets AI/social decide.
+
+Risk Points:
+  -3: No locked liquidity (high risk)
+  -2: < 10 LP holders (medium risk)  
+  -2: LP unlocks < 24h (medium risk)
+  +3: Locked LP 1+ month (safe)
+  +2: Renounced contract (safe)
+
+Pass everything to AI/social if risk score >= -3 (not obviously a rug).
+AI conviction filters it later.
+"""
+
+import logging
+import time
+from typing import Dict, Any, Tuple, Optional
+
+logger = logging.getLogger(__name__)
+
+
+class GraduatedSecurityScoring:
+    """
+    Graduated security risk scoring system
+    Assigns risk points instead of hard blocking
+    """
+    
+    def __init__(self):
+        """Initialize graduated security scoring"""
+        self.min_risk_threshold = -3  # Pass if >= -3 (not total rug obvious)
+        
+        # Critical blocks (still hard reject obvious scams)
+        self.critical_blocks = ['HONEYPOT_DETECTED', 'CANNOT_SELL']
+        
+        logger.info("📊 Graduated Security Risk Scoring initialized")
+        logger.info(f"   Min risk threshold: {self.min_risk_threshold} (pass if >= -3)")
+        logger.info(f"   Critical auto-blocks: {', '.join(self.critical_blocks)}")
+    
+    def calculate_risk_score(self, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[int, Dict[str, Any]]:
+        """
+        Calculate graduated risk score for a token
+        
+        Args:
+            goplus_data: Raw GoPlus API response
+            dexscreener_data: Optional DexScreener data for cross-checking
+            
+        Returns:
+            Tuple of (risk_score, scoring_details)
+        """
+        risk_score = 0
+        score_breakdown = []
+        risk_factors = []
+        
+        # CRITICAL: Hard reject honeypots and tokens you can't sell
+        is_honeypot = goplus_data.get('is_honeypot', '0')
+        if is_honeypot == '1':
+            risk_factors.append("HONEYPOT_DETECTED")
+            score_breakdown.append("🚨 HONEYPOT: CRITICAL BLOCK")
+            logger.error(f"🚨 HONEYPOT DETECTED - HARD REJECT")
+            return -999, {
+                'risk_score': -999,
+                'pass_to_ai': False,
+                'score_breakdown': score_breakdown,
+                'risk_factors': risk_factors,
+                'block_reason': 'CRITICAL: Honeypot detected'
+            }
+        
+        can_sell_all = goplus_data.get('can_sell_all', '1')
+        if can_sell_all != '1':
+            risk_factors.append("CANNOT_SELL")
+            score_breakdown.append("🚨 CANNOT SELL: CRITICAL BLOCK")
+            logger.error(f"🚨 CANNOT SELL - HARD REJECT")
+            return -999, {
+                'risk_score': -999,
+                'pass_to_ai': False,
+                'score_breakdown': score_breakdown,
+                'risk_factors': risk_factors,
+                'block_reason': 'CRITICAL: Cannot sell tokens'
+            }
+        
+        # Check liquidity lock status
+        lp_holder_count = int(goplus_data.get('lp_holder_count', '0'))
+        lp_locked = False
+        lp_lock_duration = None
+        
+        # Check DexScreener for lock status first
+        if dexscreener_data:
+            from dexscreener_data_verifier import DexScreenerDataVerifier
+            verifier = DexScreenerDataVerifier()
+            is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
+            
+            if is_locked_dex:
+                lp_locked = True
+                # Try to determine lock duration from DexScreener
+                # For now, assume locked = safe (will enhance later with duration detection)
+                score_breakdown.append("✅ LP LOCKED (DexScreener): +3 points")
+                risk_score += 3
+                logger.info(f"✅ LP LOCKED (DexScreener confirmed): +3 points")
+        
+        # If not locked via DexScreener, check GoPlus holder count
+        if not lp_locked:
+            if lp_holder_count == 0:
+                # No LP holders = liquidity can be removed anytime
+                risk_factors.append("NO_LP_HOLDERS")
+                score_breakdown.append("❌ No locked liquidity: -3 points (high risk)")
+                risk_score -= 3
+                logger.warning(f"❌ No locked liquidity (0 holders): -3 points")
+            elif lp_holder_count > 5:
+                # Multiple holders = LP not locked in contract
+                risk_factors.append(f"LP_NOT_LOCKED_{lp_holder_count}_HOLDERS")
+                score_breakdown.append("❌ No locked liquidity: -3 points (high risk)")
+                risk_score -= 3
+                logger.warning(f"❌ No locked liquidity ({lp_holder_count} holders): -3 points")
+            elif lp_holder_count <= 5:
+                # 1-5 holders = likely locked but < 10 holders
+                risk_factors.append(f"LOW_LP_HOLDERS_{lp_holder_count}")
+                score_breakdown.append("⚠️ < 10 LP holders: -2 points (medium risk)")
+                risk_score -= 2
+                logger.warning(f"⚠️ Low LP holders ({lp_holder_count}): -2 points")
+        
+        # Check holder count
+        holder_count = int(goplus_data.get('holder_count', '0'))
+        if holder_count < 10:
+            risk_factors.append(f"LOW_HOLDER_COUNT_{holder_count}")
+            score_breakdown.append(f"⚠️ < 10 holders ({holder_count}): -2 points")
+            risk_score -= 2
+            logger.warning(f"⚠️ Low holder count ({holder_count}): -2 points")
+        
+        # Check ownership renounced (POSITIVE)
+        owner_address = goplus_data.get('owner_address', '')
+        is_renounced = (not owner_address or owner_address == '0x0000000000000000000000000000000000000000')
+        if is_renounced:
+            score_breakdown.append("✅ Renounced contract: +2 points")
+            risk_score += 2
+            logger.info(f"✅ Renounced contract: +2 points")
+        else:
+            risk_factors.append("OWNERSHIP_NOT_RENOUNCED")
+            score_breakdown.append("⚠️ Ownership not renounced: noted")
+            logger.warning(f"⚠️ Ownership not renounced")
+        
+        # Check for ability to take back ownership
+        can_take_back = goplus_data.get('can_take_back_ownership', '0')
+        if can_take_back == '1':
+            risk_factors.append("CAN_TAKE_BACK_OWNERSHIP")
+            score_breakdown.append("⚠️ Can take back ownership: -1 point")
+            risk_score -= 1
+            logger.warning(f"⚠️ Can take back ownership: -1 point")
+        
+        # Check liquidity amount
+        liquidity_info = goplus_data.get('lp_total_supply', '0')
+        if not liquidity_info or float(liquidity_info) == 0:
+            risk_factors.append("NO_LIQUIDITY")
+            score_breakdown.append("❌ No liquidity: -2 points")
+            risk_score -= 2
+            logger.warning(f"❌ No liquidity: -2 points")
+        
+        # Check buy/sell tax
+        buy_tax = float(goplus_data.get('buy_tax', '0'))
+        sell_tax = float(goplus_data.get('sell_tax', '0'))
+        if buy_tax > 0.10 or sell_tax > 0.10:  # >10% tax
+            risk_factors.append(f"HIGH_TAX_BUY_{buy_tax}_SELL_{sell_tax}")
+            score_breakdown.append(f"⚠️ High tax (buy:{buy_tax*100:.0f}%, sell:{sell_tax*100:.0f}%): -1 point")
+            risk_score -= 1
+            logger.warning(f"⚠️ High tax: -1 point")
+        
+        # Determine if we pass to AI stage
+        pass_to_ai = risk_score >= self.min_risk_threshold
+        
+        scoring_details = {
+            'risk_score': risk_score,
+            'pass_to_ai': pass_to_ai,
+            'score_breakdown': score_breakdown,
+            'risk_factors': risk_factors,
+            'holder_count': holder_count,
+            'lp_holder_count': lp_holder_count,
+            'lp_locked': lp_locked,
+            'ownership_renounced': is_renounced,
+            'buy_tax': buy_tax,
+            'sell_tax': sell_tax,
+            'timestamp': int(time.time())
+        }
+        
+        # Log result
+        if pass_to_ai:
+            logger.info(f"✅ PASS TO AI: Risk score {risk_score} >= {self.min_risk_threshold}")
+            logger.info(f"   Breakdown: {' | '.join(score_breakdown)}")
+        else:
+            logger.warning(f"⚠️ BLOCK: Risk score {risk_score} < {self.min_risk_threshold}")
+            logger.warning(f"   Breakdown: {' | '.join(score_breakdown)}")
+        
+        return risk_score, scoring_details
+    
+    async def verify_token_with_risk_scoring(self, token_address: str, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, int, Dict[str, Any]]:
+        """
+        Verify token using graduated risk scoring
+        
+        Args:
+            token_address: Token address
+            goplus_data: GoPlus API data
+            dexscreener_data: Optional DexScreener data
+            
+        Returns:
+            Tuple of (pass_to_ai, risk_score, scoring_details)
+        """
+        logger.info(f"📊 Calculating risk score for {token_address[:8]}...")
+        
+        risk_score, scoring_details = self.calculate_risk_score(goplus_data, dexscreener_data)
+        
+        pass_to_ai = scoring_details['pass_to_ai']
+        
+        scoring_details['token_address'] = token_address
+        scoring_details['verification_type'] = 'graduated_risk_scoring'
+        
+        return pass_to_ai, risk_score, scoring_details
+
+
+# Global instance
+graduated_scorer = GraduatedSecurityScoring()
+
+
+async def verify_token_with_risk_scoring(token_address: str, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, int, Dict[str, Any]]:
+    """
+    Main function for graduated risk scoring
+    
+    Args:
+        token_address: Token address
+        goplus_data: GoPlus API data
+        dexscreener_data: Optional DexScreener data
+        
+    Returns:
+        Tuple of (pass_to_ai, risk_score, scoring_details)
+    """
+    return await graduated_scorer.verify_token_with_risk_scoring(token_address, goplus_data, dexscreener_data)

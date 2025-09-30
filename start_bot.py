@@ -256,7 +256,10 @@ async def main():
                         market_cap = token_data.get("market_cap", 1)
                         liquidity = token_data.get("liquidity", 0)
                         
-                        # 🚨 BULLETPROOF VOLUME MANIPULATION GUARD (ZERO TOLERANCE) 🚨
+                        # CRITICAL: Add age_hours to token_data for dynamic volume thresholds
+                        token_data['age_hours'] = age_hours
+                        
+                        # 🚨 BULLETPROOF VOLUME MANIPULATION GUARD (DYNAMIC AGE-BASED THRESHOLDS) 🚨
                         from bulletproof_volume_guard import check_token_manipulation
                         
                         is_manipulated, manipulation_reason = check_token_manipulation(token_data)

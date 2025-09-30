@@ -19,18 +19,55 @@ class BulletproofVolumeGuard:
     """
     
     def __init__(self):
-        # BALANCED THRESHOLDS - Allow more tokens while maintaining security (per architect recommendation)
-        self.MAX_VOLUME_MC_RATIO = 12.0      # LIMIT: 12x volume/MC ratio (increased from 5x, safer than 50x)
-        self.MAX_5M_VOLUME_RATIO = 12.0      # LIMIT: 12x for 5-minute volume (increased from 5x, safer than 50x)
+        # DYNAMIC AGE-BASED THRESHOLDS - More lenient for young tokens (expect volatility)
+        # Early stage tokens are naturally volatile, so we use graduated thresholds
+        self.AGE_BASED_THRESHOLDS = {
+            'very_young': {'age_hours': 1.0, 'max_ratio': 20.0},   # < 1h: Allow 20x (very early, high volatility expected)
+            'young': {'age_hours': 6.0, 'max_ratio': 15.0},         # 1-6h: Allow 15x (settling down)
+            'mature': {'age_hours': 24.0, 'max_ratio': 12.0}        # 6-24h: Allow 12x (should be stable)
+        }
+        
+        # Fallback for tokens without age data
+        self.DEFAULT_MAX_RATIO = 12.0
+        
+        # Liquidity ratio thresholds (unchanged)
         self.MIN_LIQUIDITY_RATIO = 0.15     # Minimum liquidity requirement
         self.MAX_LIQUIDITY_RATIO = 1.5      # Maximum to prevent fake liquidity
         
+        logger.info("📊 Dynamic volume thresholds enabled:")
+        logger.info(f"   < 1h old: {self.AGE_BASED_THRESHOLDS['very_young']['max_ratio']}x ratio")
+        logger.info(f"   1-6h old: {self.AGE_BASED_THRESHOLDS['young']['max_ratio']}x ratio")
+        logger.info(f"   6-24h old: {self.AGE_BASED_THRESHOLDS['mature']['max_ratio']}x ratio")
+        
+    def _get_age_based_threshold(self, token_age_hours: float) -> Tuple[float, str]:
+        """
+        Get volume threshold based on token age
+        
+        Args:
+            token_age_hours: Token age in hours
+            
+        Returns:
+            Tuple of (max_ratio, age_category)
+        """
+        if token_age_hours < self.AGE_BASED_THRESHOLDS['very_young']['age_hours']:
+            return (self.AGE_BASED_THRESHOLDS['very_young']['max_ratio'], 'very_young')
+        elif token_age_hours < self.AGE_BASED_THRESHOLDS['young']['age_hours']:
+            return (self.AGE_BASED_THRESHOLDS['young']['max_ratio'], 'young')
+        elif token_age_hours < self.AGE_BASED_THRESHOLDS['mature']['age_hours']:
+            return (self.AGE_BASED_THRESHOLDS['mature']['max_ratio'], 'mature')
+        else:
+            # > 24h old: use default strict threshold
+            return (self.DEFAULT_MAX_RATIO, 'old')
+    
     def check_volume_manipulation(self, token_data: Dict[str, Any]) -> Tuple[bool, str, Dict[str, Any]]:
         """
-        BULLETPROOF volume manipulation check.
+        DYNAMIC volume manipulation check with age-based thresholds.
         Returns: (is_manipulated, reason, detailed_analysis)
         
-        If ANY manipulation is detected, token is IMMEDIATELY blocked.
+        Uses graduated thresholds based on token age:
+        - < 1h: 20x ratio (very volatile, early stage)
+        - 1-6h: 15x ratio (settling down)
+        - 6-24h: 12x ratio (should be stable)
         """
         try:
             token_name = token_data.get('name', 'Unknown Token')
@@ -38,6 +75,10 @@ class BulletproofVolumeGuard:
             volume_24h = float(token_data.get('volume_24h', 0))
             volume_5m = float(token_data.get('volume_5m', 0))
             liquidity = float(token_data.get('liquidity', 0))
+            token_age_hours = float(token_data.get('age_hours', 24))  # Default to mature if unknown
+            
+            # Get dynamic threshold based on age
+            max_ratio, age_category = self._get_age_based_threshold(token_age_hours)
             
             # Calculate critical ratios
             vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else float('inf')
@@ -51,19 +92,22 @@ class BulletproofVolumeGuard:
                 'market_cap': market_cap,
                 'volume_24h': volume_24h,
                 'volume_5m': volume_5m,
-                'liquidity': liquidity
+                'liquidity': liquidity,
+                'token_age_hours': token_age_hours,
+                'age_category': age_category,
+                'max_ratio_applied': max_ratio
             }
             
-            # 🚨 CRITICAL CHECK 1: Volume/Market Cap Ratio (ZERO TOLERANCE)
-            if vol_mc_ratio > self.MAX_VOLUME_MC_RATIO:
-                reason = f"VOLUME MANIPULATION: {vol_mc_ratio:.1f}x volume/MC ratio (Max allowed: {self.MAX_VOLUME_MC_RATIO}x)"
-                logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name}: {reason}")
+            # 🚨 CRITICAL CHECK 1: Volume/Market Cap Ratio (AGE-ADJUSTED)
+            if vol_mc_ratio > max_ratio:
+                reason = f"VOLUME MANIPULATION: {vol_mc_ratio:.1f}x volume/MC ratio (Max for {age_category} token: {max_ratio}x)"
+                logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name} ({age_category}, {token_age_hours:.1f}h): {reason}")
                 return True, reason, analysis
                 
-            # 🚨 CRITICAL CHECK 2: 5-Minute Volume Spike (ZERO TOLERANCE)  
-            if vol_5m_ratio > self.MAX_5M_VOLUME_RATIO:
-                reason = f"5-MINUTE VOLUME SPIKE: {vol_5m_ratio:.1f}x extrapolated ratio (Max allowed: {self.MAX_5M_VOLUME_RATIO}x)"
-                logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name}: {reason}")
+            # 🚨 CRITICAL CHECK 2: 5-Minute Volume Spike (AGE-ADJUSTED)  
+            if vol_5m_ratio > max_ratio:
+                reason = f"5-MINUTE VOLUME SPIKE: {vol_5m_ratio:.1f}x extrapolated ratio (Max for {age_category} token: {max_ratio}x)"
+                logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name} ({age_category}, {token_age_hours:.1f}h): {reason}")
                 return True, reason, analysis
                 
             # 🚨 CRITICAL CHECK 3: Liquidity Manipulation
@@ -90,8 +134,8 @@ class BulletproofVolumeGuard:
                 return True, reason, analysis
                 
             # ✅ All checks passed - token is clean
-            logger.info(f"✅ [BULLETPROOF_CLEAN] {token_name}: Volume ratio {vol_mc_ratio:.2f}x, all checks passed")
-            return False, f"Clean volume pattern: {vol_mc_ratio:.2f}x ratio", analysis
+            logger.info(f"✅ [BULLETPROOF_CLEAN] {token_name} ({age_category}, {token_age_hours:.1f}h): Volume ratio {vol_mc_ratio:.2f}x, threshold {max_ratio}x, all checks passed")
+            return False, f"Clean volume pattern: {vol_mc_ratio:.2f}x ratio (age-adjusted threshold: {max_ratio}x)", analysis
             
         except Exception as e:
             # 🚨 ERROR = AUTOMATIC BLOCK (Safety first)

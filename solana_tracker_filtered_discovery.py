@@ -55,11 +55,11 @@ class SolanaTrackerFilteredDiscovery:
         # SUCCESS PATTERN OPTIMIZATION: Based on analysis of 37 successful buy signals
         # BREAKTHROUGH FINDINGS: 51.4% of winners were in $150K-$400K range (median $240K)
         # PROVEN PERFORMANCE: Median winner achieves 141% ROI (2.4x), average 242% ROI (3.4x)
-        # USER-OPTIMIZED: Simplified discovery filters for broader token capture
+        # USER-OPTIMIZED: Lower thresholds to catch early launches (most legit memes start with 5k-15k liquidity)
         self.filters = {
             "min_market_cap": 50000,    # USER: Lowered to 50k for earlier detection
             "max_market_cap": 400000,   # USER: Keep 400k upper limit
-            "min_liquidity": 20000,     # USER: Lowered to 20k minimum
+            "min_liquidity": 5000,      # USER: Lowered to 5k minimum (most legit launches start here)
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
             "min_age_minutes": 5,       # USER: Minimum 5 minutes age
             "max_age_hours": 24,        # USER: Extended to 24 hours maximum
