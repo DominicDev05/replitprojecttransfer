@@ -20,7 +20,7 @@ from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from simple_market_validator import validate_token_market_cap
 from fixed_security_verification import SecureTokenVerifier
 from social_verification import SocialVerifier
-from V2_conviction_scoring_complete import make_dual_mode_decision
+from super_ai_engine import super_ai
 from dexscreener_data_verifier import verify_token_data
 from chart_analyzer import analyze_token_trend, chart_analyzer
 from unified_sender import signal_bus
@@ -428,56 +428,69 @@ async def main():
                                 logger.warning(f"Historical analysis failed for {token_name}: {e}")
                                 token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
                             
-                            # OPTIMIZED CONVICTION SCORING: Use direct V2 conviction scoring instead of adaptive system
+                            # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                             try:
-                                # Use direct V2 conviction scoring for proper scores
-                                decision_result = make_dual_mode_decision(token_data)
-                                decision, signal_type_from_v2, enhanced_conviction, enhanced_analysis = decision_result
+                                # Prepare comprehensive token data for super AI
+                                ai_token_data = {
+                                    'name': token_data.get('name', 'Unknown'),
+                                    'market_cap': token_data.get('market_cap', 0),
+                                    'liquidity': token_data.get('liquidity', 0),
+                                    'social_score': token_data.get('social_score', 50),
+                                    'age_hours': token_data.get('age_hours', 24),
+                                    'volume_24h': token_data.get('volume_24h', 0),
+                                    'volume_5min': token_data.get('volume_5min', 0),
+                                    'tweet_count': token_data.get('tweet_count', 0),
+                                    'unique_users': token_data.get('unique_users', 0),
+                                    'trending_acceleration': token_data.get('trending_acceleration', 1.0),
+                                    'risk_score': token_data.get('risk_score', 0),
+                                    'trend_direction': token_data.get('trend_direction', 'neutral'),
+                                    'trend_score': token_data.get('trend_score', 0)
+                                }
                                 
-                                logger.info(f"🎯 V2 CONVICTION SCORING: {token_name} = {enhanced_conviction} points, {signal_type_from_v2} mode")
+                                # Analyze token with super AI
+                                super_ai_result = super_ai.analyze_token(ai_token_data)
                                 
-                                # MULTI-FACTOR RISK ANALYSIS: Replace hard conviction banning
-                                logger.info(f"🎯 Running multi-factor risk analysis for {token_name}")
-                                from multi_factor_risk_analysis import evaluate_token_risk
+                                signal_type_decision = super_ai_result.get('signal_type', 'REJECT')
+                                final_confidence = super_ai_result.get('confidence', 0)
+                                ai_reasoning = super_ai_result.get('ai_reasoning', 'AI analysis completed')
+                                signal_category = super_ai_result.get('category', 'UNKNOWN')
                                 
-                                should_proceed, risk_result = evaluate_token_risk(token_data, enhanced_conviction)
+                                logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
+                                logger.info(f"   Category: {signal_category}")
+                                logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
                                 
-                                if not should_proceed:
-                                    logger.info(f"❌ MULTI-FACTOR RISK REJECTED: {token_name} - {risk_result}")
-                                    rejection_tracker.log_rejection(token_data, "RISK_ANALYSIS", risk_result)
+                                # Handle signal types
+                                if signal_type_decision == "REJECT":
+                                    logger.warning(f"❌ SUPER AI REJECTED: {token_name} - {ai_reasoning}")
+                                    rejection_tracker.log_rejection(token_data, "SUPER_AI_REJECT", ai_reasoning)
                                     continue
                                 
-                                # Determine signal type based on risk analysis
-                                if isinstance(risk_result, str) and risk_result in ["SNIPER", "EARLY_ENTRY"]:
-                                    signal_type = risk_result
+                                elif signal_type_decision == "LEARNING":
+                                    logger.info(f"📚 LEARNING SIGNAL: {token_name} - Approved for data collection")
+                                    decision = "LEARNING"
+                                    signal_type = "LEARNING"
+                                    conviction_score = int(final_confidence / 10)  # Convert confidence to legacy score
+                                
+                                elif signal_type_decision == "BUY":
+                                    logger.info(f"🚀 BUY SIGNAL: {token_name} - {signal_category}")
                                     decision = "BUY"
+                                    signal_type = signal_category  # SNIPER, HIGH_CONVICTION, or EARLY_ENTRY
+                                    conviction_score = int(final_confidence / 10)  # Convert confidence to legacy score
+                                
                                 else:
-                                    # Fallback logic
-                                    if enhanced_conviction == 11:
-                                        decision = "BUY"
-                                        signal_type = "SNIPER"
-                                    elif enhanced_conviction >= 9:
-                                        decision = "BUY" 
-                                        signal_type = "EARLY_ENTRY"
-                                    else:
-                                        decision = "PASS"
-                                        signal_type = "NONE"
+                                    logger.error(f"Unknown signal type: {signal_type_decision}")
+                                    continue
                                 
-                                # KEEP ORIGINAL CONVICTION - AI doesn't change filter settings
-                                conviction_score = enhanced_conviction
-                                detailed_analysis = enhanced_analysis
-                                
-                                logger.info(f"✅ RISK ANALYSIS APPROVED: {token_name} - {signal_type} signal (conviction: {conviction_score})")
+                                logger.info(f"🎯 SIGNAL APPROVED: {token_name} | {signal_type} | Confidence: {final_confidence:.1f}%")
                                 
                             except Exception as e:
-                                logger.warning(f"Enhanced analysis failed, using fallback: {e}")
-                                # Simple fallback
-                                decision = "BUY"
-                                signal_type = "EARLY_ENTRY"
-                                conviction_score = 9
+                                logger.error(f"Super AI analysis failed for {token_name}: {e}", exc_info=True)
+                                # Reject on AI failure for safety
+                                rejection_tracker.log_rejection(token_data, "SUPER_AI_ERROR", str(e))
+                                continue
                             
-                            if decision == "BUY":
-                                logger.info(f"🎯 BUY SIGNAL: {token_name} | {signal_type} Mode | Conviction: {conviction_score}/12")
+                            if decision in ["BUY", "LEARNING"]:
+                                logger.info(f"🎯 {decision} SIGNAL: {token_name} | {signal_type} Mode | Confidence: {final_confidence:.1f}%")
                                 
                                 # DUPLICATE CHECK REMOVED: Was blocking valid signals incorrectly
                                 token_address = token_data.get('address', '')
@@ -486,174 +499,33 @@ async def main():
                                 # Pagination system already prevents duplicate discovery
                                 logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No false duplicate blocking")
                                 
-                                # AI FINAL DECISION: Only makes buy/no-buy decision (doesn't change filters)
-                                ai_decision_approved = True  # Default to approved
-                                try:
-                                    from ai_learning_system import make_ai_final_decision
-                                    ai_decision_approved, ai_reasoning = make_ai_final_decision(token_data, conviction_score)
-                                    
-                                    if ai_decision_approved:
-                                        logger.info(f"🤖 AI APPROVED: {token_name} - {ai_reasoning}")
-                                    else:
-                                        logger.warning(f"🤖 AI REJECTED: {token_name} - {ai_reasoning}")
-                                        rejection_tracker.log_rejection(token_data, "AI_FINAL_DECISION", ai_reasoning)
-                                except Exception as e:
-                                    logger.warning(f"AI final decision failed for {token_name}, proceeding: {e}")
-                                    ai_decision_approved = True  # Fail-safe: approve if AI fails
+                                # 📊 ADD SUPER AI DATA TO TOKEN for tracking and Telegram
+                                token_data['ai_confidence'] = final_confidence
+                                token_data['ai_reasoning'] = ai_reasoning
+                                token_data['signal_category'] = signal_category
+                                token_data['confidence_percentage'] = final_confidence
+                                token_data['ml_confidence_used'] = True
+                                token_data['bullish_prediction_type'] = "BUY_SIGNAL" if decision == "BUY" else "LEARNING_SIGNAL"
+                                token_data['super_ai_engine_version'] = super_ai_result.get('ai_engine_version', 'v1.0')
                                 
-                                # Only proceed if AI approved the final decision
-                                if not ai_decision_approved:
-                                    continue
-                                
-                                # 🧠 AI CONFIDENCE-BASED 80/20 BULLISH SIGNAL SYSTEM
+                                # Log AI metrics
                                 try:
-                                    # Use BuySignalAILearning (newest system with 92 buy outcomes)
-                                    from buy_signal_ai_learning import BuySignalAILearning
-                                    from ai_confidence_analyzer import AIConfidenceAnalyzer
-                                    
-                                    learning_ai = BuySignalAILearning()
-                                    confidence_analyzer = AIConfidenceAnalyzer()
-                                    
-                                    # Prepare comprehensive token data for AI analysis
-                                    ai_token_data = {
-                                        'token_name': token_data.get('name', 'Unknown'),
-                                        'name': token_data.get('name', 'Unknown'),
-                                        'market_cap_at_signal': token_data.get('market_cap', 0),
+                                    from pipeline_metrics_logger import log_ai_decision
+                                    log_ai_decision({
+                                        'token_name': token_name,
+                                        'token_address': token_data.get('address', ''),
+                                        'timestamp': time.time(),
+                                        'ai_confidence': final_confidence,
+                                        'signal_category': signal_category,
+                                        'signal_type': signal_type_decision,
+                                        'conviction_score': conviction_score,
                                         'market_cap': token_data.get('market_cap', 0),
-                                        'liquidity_at_signal': token_data.get('liquidity', 0),
-                                        'liquidity': token_data.get('liquidity', 0),
-                                        'age_hours_at_signal': token_data.get('age_hours', 0),
-                                        'age_hours': token_data.get('age_hours', 0),
-                                        'volume_24h_at_signal': token_data.get('volume_24h', 0),
-                                        'volume_24h': token_data.get('volume_24h', 0),
-                                        'volume_5min': token_data.get('volume_5min', 0),
-                                        'social_score': token_data.get('social_score', 50),
-                                        'tweet_count': token_data.get('tweet_count', 0),
-                                        'unique_users': token_data.get('unique_users', 0),
-                                        'avg_engagement': token_data.get('avg_engagement', 0),
-                                        'price_change_1h': token_data.get('price_change_1h', 0),
-                                        'trend_direction': token_data.get('trend_direction', 'neutral'),
-                                        'conviction_score': conviction_score
-                                    }
-                                    
-                                    # 🚀 AI CONFIDENCE ANALYZER: Get bullish reasoning with confidence score
-                                    confidence_result = confidence_analyzer.analyze_token_confidence(ai_token_data.copy())
-                                    ai_confidence_percentage = confidence_result.get('confidence_percentage', 50)
-                                    ai_confidence_reasoning = confidence_result.get('ai_reasoning', 'AI analysis completed')
-                                    
-                                    # 📊 LEARNING AI: Historical pattern comparison using BuySignalAILearning
-                                    pattern_similarity = learning_ai.calculate_pattern_similarity(ai_token_data)
-                                    win_rate = pattern_similarity.get('win_rate', 50)
-                                    avg_roi = pattern_similarity.get('avg_roi', 0)
-                                    similar_count = pattern_similarity.get('similar_count', 0)
-                                    
-                                    # Make decision based on historical patterns
-                                    if similar_count >= 3 and win_rate < 40:  # Clear pattern of failure
-                                        learning_decision = "REJECT"
-                                        learning_confidence = 100 - win_rate
-                                        learning_reasoning = f"Historical pattern shows {win_rate:.0f}% win rate ({similar_count} similar tokens, avg ROI: {avg_roi:+.1f}%)"
-                                    else:
-                                        learning_decision = "APPROVE"
-                                        learning_confidence = win_rate if similar_count >= 3 else 50
-                                        learning_reasoning = f"Pattern analysis: {win_rate:.0f}% win rate from {similar_count} similar tokens"
-                                    
-                                    # 🎯 80/20 BULLISH SYSTEM: Combine both AI systems for final decision
-                                    if learning_decision == "REJECT":
-                                        # Clear rejection from historical patterns
-                                        logger.warning(f"🤖 LEARNING AI REJECTED: {token_name} (confidence: {learning_confidence:.1f}%)")
-                                        logger.info(f"💭 Reasoning: {learning_reasoning}")
-                                        
-                                        # Show similar losers for transparency
-                                        similar_losers = learning_result.get('prediction_details', {}).get('similar_losers', [])
-                                        for loser in similar_losers[:2]:
-                                            logger.info(f"   Similar to: {loser['token_name']} ({loser['roi']:+.1f}% ROI)")
-                                        
-                                        rejection_tracker.log_rejection(token_data, "LEARNING_AI_HISTORICAL", learning_reasoning)
-                                        continue
-                                    
-                                    # Both AI systems approved - determine signal type based on confidence
-                                    final_confidence = max(ai_confidence_percentage, learning_confidence)
-                                    
-                                    # Choose the most bullish reasoning
-                                    if ai_confidence_percentage >= 75 and "🚀 BULLISH" in ai_confidence_reasoning:
-                                        # 80% SIGNALS: High confidence bullish predictions
-                                        final_reasoning = ai_confidence_reasoning
-                                        signal_category = "HIGH_CONFIDENCE_BULLISH"
-                                        logger.info(f"🚀 HIGH CONFIDENCE BULLISH AI: {token_name} ({ai_confidence_percentage:.1f}% confidence)")
-                                        
-                                    elif learning_confidence >= 75 and "🚀 BULLISH" in learning_reasoning:
-                                        # 80% SIGNALS: Historical pattern bullish
-                                        final_reasoning = learning_reasoning  
-                                        signal_category = "HIGH_CONFIDENCE_BULLISH"
-                                        logger.info(f"🚀 HIGH CONFIDENCE LEARNING AI: {token_name} ({learning_confidence:.1f}% confidence)")
-                                        
-                                    elif final_confidence >= 60:
-                                        # LEARNING SIGNALS: Moderate confidence for data collection
-                                        if ai_confidence_percentage > learning_confidence:
-                                            final_reasoning = ai_confidence_reasoning
-                                        else:
-                                            final_reasoning = learning_reasoning
-                                        signal_category = "LEARNING_SIGNAL"
-                                        logger.info(f"📈 LEARNING SIGNAL: {token_name} ({final_confidence:.1f}% confidence)")
-                                        
-                                    else:
-                                        # CRITICAL: Block low confidence tokens - minimum 60% required
-                                        logger.error(f"🚫 [LOW_CONFIDENCE_BLOCKED] {token_name}: {final_confidence:.1f}% confidence below 60% minimum threshold")
-                                        rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", f"AI confidence {final_confidence:.1f}% below 60% minimum - quality threshold for all buy signals")
-                                        continue
-                                    
-                                    # 🎯 80/20 RATIO ENFORCEMENT: Check if signal should be allowed
-                                    should_allow, ratio_reason = signal_ratio_manager.should_allow_signal(signal_category, final_confidence)
-                                    
-                                    if not should_allow:
-                                        logger.warning(f"⚖️ 80/20 RATIO BLOCKED: {token_name} - {ratio_reason}")
-                                        logger.info(signal_ratio_manager.get_stats_summary())
-                                        rejection_tracker.log_rejection(token_data, "RATIO_ENFORCEMENT", ratio_reason)
-                                        continue
-                                    
-                                    logger.info(f"✅ 80/20 RATIO APPROVED: {token_name} - {ratio_reason}")
-                                    
-                                    logger.info(f"🧠 AI REASONING: {final_reasoning}")
-                                    
-                                    # Show historical patterns for transparency
-                                    similar_winners = learning_result.get('prediction_details', {}).get('similar_winners', [])
-                                    if similar_winners:
-                                        logger.info(f"💡 Historical Winners Pattern:")
-                                        for winner in similar_winners[:2]:
-                                            logger.info(f"   → {winner['token_name']}: {winner['roi']:+.1f}% ROI")
-                                    
-                                    # Add comprehensive AI data to token for tracking and Telegram
-                                    token_data['ai_confidence'] = final_confidence
-                                    token_data['ai_reasoning'] = final_reasoning
-                                    token_data['ai_confidence_percentage'] = ai_confidence_percentage
-                                    token_data['learning_ai_confidence'] = learning_confidence
-                                    token_data['signal_category'] = signal_category
-                                    token_data['bullish_prediction_type'] = "80_PERCENT" if final_confidence >= 75 else "20_PERCENT"
-                                    
-                                    # 📊 LOG CONFIDENCE METRICS: Persist to pipeline_stats for tracking
-                                    try:
-                                        from pipeline_metrics_logger import log_ai_decision
-                                        log_ai_decision({
-                                            'token_name': token_name,
-                                            'token_address': token_data.get('address', ''),
-                                            'timestamp': time.time(),
-                                            'ai_confidence': final_confidence,
-                                            'confidence_analyzer_score': ai_confidence_percentage,
-                                            'learning_ai_score': learning_confidence,
-                                            'signal_category': signal_category,
-                                            'conviction_score': conviction_score,
-                                            'market_cap': token_data.get('market_cap', 0),
-                                            'ai_reasoning': final_reasoning[:200] + ('...' if len(final_reasoning) > 200 else ''),
-                                            'historical_sample_size': confidence_result.get('historical_sample_size', 0),
-                                            'pattern_score': confidence_result.get('pattern_score', 0),
-                                            'risk_adjustment': confidence_result.get('risk_adjustment', 0)
-                                        })
-                                    except Exception as e:
-                                        logger.warning(f"Failed to log AI metrics for {token_name}: {e}")
-                                    
+                                        'ai_reasoning': ai_reasoning[:200] + ('...' if len(ai_reasoning) > 200 else ''),
+                                        'pattern_match_count': super_ai_result.get('pattern_match_count', 0),
+                                        'historical_win_rate': super_ai_result.get('historical_win_rate', 0)
+                                    })
                                 except Exception as e:
-                                    logger.error(f"Learning AI failed for {token_name}: {e}")
-                                    # Continue without AI if system fails (data collection continues)
+                                    logger.warning(f"Failed to log AI metrics for {token_name}: {e}")
                                 
                                 # STORE IN HISTORICAL MEMORY for future learning
                                 try:
