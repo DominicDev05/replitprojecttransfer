@@ -226,11 +226,11 @@
   },
   "LOW_CONFIDENCE_OTHER": {
     "rejection_pattern": "LOW_CONFIDENCE_OTHER",
-    "count": 5,
-    "avg_market_cap": 190366.3110818292,
-    "avg_liquidity": 89666.20999999999,
-    "avg_volume_24h": 456467.658,
+    "count": 6,
+    "avg_market_cap": 180734.16443821404,
+    "avg_liquidity": 82255.46666666666,
+    "avg_volume_24h": 512378.0716666667,
     "first_seen": "2025-09-30T17:54:43.289375",
-    "last_seen": "2025-09-30T19:34:14.238139"
+    "last_seen": "2025-09-30T19:39:19.939432"
   }
 }

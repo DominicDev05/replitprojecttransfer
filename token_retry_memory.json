@@ -817,5 +817,70 @@
         "reason": "Liquidity/MC ratio 0.0% too low (min 20%)"
       }
     ]
+  },
+  "4d87N8T8Cdf4uv3WrJBtU41hFwsLFLPbfbhe3L29kFqt": {
+    "token_name": "\u30b0\u30ec\u30fc\u30b9",
+    "attempts": 1,
+    "last_attempt_time": 1759261155.2964647,
+    "first_attempt_time": 1759261155.2964647,
+    "last_rejection_reason": "5min volume spike 170.6x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261155.2964647,
+        "reason": "5min volume spike 170.6x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8HcQr7x7tgrBFyZk8zYVzPpk3i9EwdE1u89j8HksQyj1": {
+    "token_name": "N Word Pass",
+    "attempts": 1,
+    "last_attempt_time": 1759261155.300053,
+    "first_attempt_time": 1759261155.300053,
+    "last_rejection_reason": "5min volume spike 172.4x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261155.300053,
+        "reason": "5min volume spike 172.4x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5hvtgVrt5ZHBYjHKQvg9C7oDM8PD73ooDWn8KKvWpump": {
+    "token_name": "Pump Strategy ",
+    "attempts": 1,
+    "last_attempt_time": 1759261155.3165126,
+    "first_attempt_time": 1759261155.3165126,
+    "last_rejection_reason": "5min volume spike 16.5x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261155.3165126,
+        "reason": "5min volume spike 16.5x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9ns75vC6hPPZbWT7Xh5xc6HRogSpT1CCMSxy5rbXpump": {
+    "token_name": "Baby Nana",
+    "attempts": 1,
+    "last_attempt_time": 1759261155.3220232,
+    "first_attempt_time": 1759261155.3220232,
+    "last_rejection_reason": "5min volume spike 21.5x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261155.3220232,
+        "reason": "5min volume spike 21.5x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6NQwCJxSDTerVm98nw4Xey3ZQSBX5oKmokXo6ci9Webo": {
+    "token_name": "Pumpnite",
+    "attempts": 1,
+    "last_attempt_time": 1759261155.3248641,
+    "first_attempt_time": 1759261155.3248641,
+    "last_rejection_reason": "5min volume spike 53.6x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759261155.3248641,
+        "reason": "5min volume spike 53.6x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }
