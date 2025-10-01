@@ -208,6 +208,9 @@ class HourlyStatisticsReporter:
     
     def send_hourly_report(self):
         """Generate and send hourly report if it's time"""
+        time_since_last = (datetime.now() - self.last_report_time).total_seconds() / 60
+        logger.debug(f"⏰ Time since last report: {time_since_last:.1f} minutes (need 60 for next report)")
+        
         if self.should_send_report():
             logger.info("📊 Generating hourly statistics report...")
             
