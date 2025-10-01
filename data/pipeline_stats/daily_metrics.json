@@ -43,13 +43,13 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 18,
+    "total_decisions": 19,
     "high_confidence_bullish": 0,
-    "learning_signals": 18,
-    "avg_ai_confidence": 51.833333333333336,
-    "avg_conviction_score": 4.611111111111111,
-    "confidence_sum": 933.0,
-    "conviction_sum": 83,
+    "learning_signals": 19,
+    "avg_ai_confidence": 52.0,
+    "avg_conviction_score": 4.631578947368421,
+    "confidence_sum": 988.0,
+    "conviction_sum": 88,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
@@ -68,7 +68,8 @@
       "WooF! \ud83d\udc36 Coin",
       "1 month can change your life",
       "LeBron Game Face ",
-      "Allcargo"
+      "Allcargo",
+      "Autistic Super Mega Retard"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

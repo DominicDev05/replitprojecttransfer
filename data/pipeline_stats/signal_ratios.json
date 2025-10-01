@@ -159,8 +159,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Allcargo:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
       "market_cap": 368816.2403936606,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759346964.870491,
+      "token_name": "Autistic Super Mega Retard",
+      "token_address": "HaRAM4gnPcMsFRAKNb4g7RNpZC5xqgVoAMj4dNA3pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Autistic Super Mega Retard:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Wi...",
+      "market_cap": 349596.72357056825,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759344752.255518,
-  "total_signals": 16
+  "last_updated": 1759346964.8704965,
+  "total_signals": 17
 }

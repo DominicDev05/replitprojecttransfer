@@ -454,5 +454,19 @@
     "pattern_match_count": 501,
     "historical_win_rate": 0.015968063872255488,
     "datetime": "2025-10-01 18:52:32"
+  },
+  {
+    "token_name": "Autistic Super Mega Retard",
+    "token_address": "HaRAM4gnPcMsFRAKNb4g7RNpZC5xqgVoAMj4dNA3pump",
+    "timestamp": 1759346964.4738681,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 349596.72357056825,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Autistic Super Mega Retard:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Wi...",
+    "pattern_match_count": 469,
+    "historical_win_rate": 0.01279317697228145,
+    "datetime": "2025-10-01 19:29:24"
   }
 ]

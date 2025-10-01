@@ -423,5 +423,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-01T19:29:24.868902",
+    "token_name": "Autistic Super Mega Retard",
+    "token_symbol": "ASMR",
+    "token_address": "HaRAM4gnPcMsFRAKNb4g7RNpZC5xqgVoAMj4dNA3pump",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "confidence_percentage": 55.0,
+    "market_cap_at_signal": 349596.72357056825,
+    "liquidity_at_signal": 75401.81,
+    "volume_5min_at_signal": 5835.0,
+    "volume_24h_at_signal": 565459.86,
+    "price_at_signal": 0.0003548,
+    "age_hours_at_signal": 1.7876287711111112,
+    "social_score": 85,
+    "tweet_count": 20,
+    "unique_users": 15,
+    "avg_engagement": 7265.6,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
