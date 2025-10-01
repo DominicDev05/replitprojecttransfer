@@ -23,7 +23,8 @@ from social_verification import SocialVerifier
 from super_ai_engine import super_ai
 from dexscreener_data_verifier import verify_token_data
 from chart_analyzer import analyze_token_trend, chart_analyzer
-from unified_sender import signal_bus
+# from unified_sender import signal_bus  # OLD - REPLACED
+from fresh_telegram_sender import send_telegram_signal  # FRESH v3.0
 from token_memory_utils import load_discovered_token_memory, save_discovered_token_memory
 from simple_rejection_tracker import rejection_tracker
 # ENHANCEMENT: Import new hardening systems
@@ -599,7 +600,13 @@ async def main():
                                 print(f">>> TOKEN_DATA CONFIDENCE FIELDS: ai_confidence={token_data.get('ai_confidence')}, confidence_percentage={token_data.get('confidence_percentage')}, confidence_score={token_data.get('confidence_score')}\n")
                                 logger.info(f">>> TELEGRAM SEND PATH: [start_bot.py] token={token_name}, signal_type={signal_type}")
                                 
-                                telegram_success = await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
+                                # FRESH v3.0 SENDER - Direct call, no await needed
+                                telegram_success = send_telegram_signal(
+                                    token_data=token_data,
+                                    signal_type=signal_type,
+                                    ai_confidence=final_confidence,
+                                    ai_reasoning=ai_reasoning
+                                )
                                 
                                 # Mark in persistent deduplicator if Telegram success
                                 if telegram_success:
