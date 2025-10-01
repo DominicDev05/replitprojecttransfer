@@ -502,5 +502,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "H6nbxKXrntd1UA1KBgJmt5ToJWH4Wj2kEGzrSzpUpump": {
+    "token_address": "H6nbxKXrntd1UA1KBgJmt5ToJWH4Wj2kEGzrSzpUpump",
+    "token_name": "ShredCoin",
+    "token_symbol": "SHRED",
+    "signal_timestamp": "2025-10-01T14:39:12.864138",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 0.0002578,
+    "entry_market_cap": 210857.26964723054,
+    "entry_liquidity": 63428.98,
+    "entry_volume_24h": 118714.24,
+    "age_hours_at_signal": 1.6104655597222222,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002578,
+    "worst_price": 0.0002578,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

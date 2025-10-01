@@ -314,5 +314,19 @@
     "pattern_match_count": 466,
     "historical_win_rate": 0.008583690987124463,
     "datetime": "2025-10-01 13:59:42"
+  },
+  {
+    "token_name": "ShredCoin",
+    "token_address": "H6nbxKXrntd1UA1KBgJmt5ToJWH4Wj2kEGzrSzpUpump",
+    "timestamp": 1759329552.8193545,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 210857.26964723054,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ShredCoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 492,
+    "historical_win_rate": 0.016260162601626018,
+    "datetime": "2025-10-01 14:39:12"
   }
 ]

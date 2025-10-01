@@ -59,8 +59,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why World Martial Arts Token is a BUY:**\n1. viral social activity\n2. good liquidity 30.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral p...",
       "market_cap": 176891.49240011245,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759329552.8671663,
+      "token_name": "ShredCoin",
+      "token_address": "H6nbxKXrntd1UA1KBgJmt5ToJWH4Wj2kEGzrSzpUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ShredCoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 210857.26964723054,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759327182.629121,
-  "total_signals": 6
+  "last_updated": 1759329552.8671732,
+  "total_signals": 7
 }

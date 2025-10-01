@@ -100,12 +100,12 @@
   },
   "TELEGRAM_FAILED_OTHER": {
     "rejection_pattern": "TELEGRAM_FAILED_OTHER",
-    "count": 67,
-    "avg_market_cap": 239265.44154944867,
-    "avg_liquidity": 132527.39492537308,
-    "avg_volume_24h": 4293720.0964179095,
+    "count": 68,
+    "avg_market_cap": 238847.67431559254,
+    "avg_liquidity": 131511.24176470586,
+    "avg_volume_24h": 4232322.951470587,
     "first_seen": "2025-09-14T13:41:53.259953",
-    "last_seen": "2025-10-01T13:59:42.691460"
+    "last_seen": "2025-10-01T14:39:12.870407"
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",
