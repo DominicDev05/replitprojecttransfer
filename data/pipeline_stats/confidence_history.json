@@ -383,5 +383,27 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759351913.695303,
+    "datetime": "2025-10-01 20:51:53",
+    "token_name": "market cap",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759351937.7880263,
+    "datetime": "2025-10-01 20:52:17",
+    "token_name": "Bloomer Arc",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

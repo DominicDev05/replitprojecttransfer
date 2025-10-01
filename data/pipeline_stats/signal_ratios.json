@@ -179,8 +179,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 1214574.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759351913.7358701,
+      "token_name": "market cap",
+      "token_address": "CoZBkPqTTJU9EMktDs2tcs43jH2DwEunq8n9qX8npump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 45.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on market cap:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 67101.46448553217,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759351937.8596494,
+      "token_name": "Bloomer Arc",
+      "token_address": "3SG5bSoWiUeXbG3pfUbQyRo7TXRAEiZD6ySLtnkMpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Bloomer Arc:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 161015.99620739464,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759350856.633646,
-  "total_signals": 18
+  "last_updated": 1759351937.8596556,
+  "total_signals": 20
 }

@@ -351,6 +351,7 @@ async def main():
                                 risk_factors = security_details.get("risk_factors", [])
                                 rejection_reason = f"Security verification failed - Risk score: {risk_score}, Factors: {', '.join(risk_factors[:3])}"
                                 logger.warning(f"❌ SECURITY VERIFICATION FAILED for {token_name}: {rejection_reason}")
+                                stats_reporter.log_security_failed(token_name, f"Risk score: {risk_score}")
                                 rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
                                 continue
                             
@@ -358,6 +359,7 @@ async def main():
                             token_data['security_verification'] = security_details
                             risk_score = security_details.get("risk_score", 0)
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10)")
+                            stats_reporter.log_security_passed(token_name)
                             
                         except Exception as e:
                             logger.error(f"❌ Security verification error for {token_name}: {e}")
@@ -368,6 +370,7 @@ async def main():
                             
                             rejection_reason = f"Security verification failed with error: {str(e)[:100]} - BLOCKED for safety (zero tolerance for security failures)"
                             logger.error(f"🚫 SECURITY SYSTEM FAILURE BLOCK: {token_name} - {rejection_reason}")
+                            stats_reporter.log_security_failed(token_name, "System failure")
                             rejection_tracker.log_rejection(token_data, "SECURITY_SYSTEM_FAILURE", rejection_reason)
                             
                             # BULLETPROOF: When security check fails, ALWAYS reject to prevent rugs

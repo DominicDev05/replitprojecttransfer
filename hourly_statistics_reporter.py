@@ -35,6 +35,7 @@ class HourlyStatisticsReporter:
         self.stats = {
             'discovered': 0,
             'validation_passed': 0,
+            'security_passed': 0,
             'volume_blocked': 0,
             'chart_blocked': 0,
             'market_failed': 0,
@@ -77,6 +78,10 @@ class HourlyStatisticsReporter:
         """Log token failing market validation"""
         self.stats['market_failed'] += 1
         self.stats['rejected_reasons']['No Trading Pairs'] += 1
+    
+    def log_security_passed(self, token_name: str):
+        """Log token passing security checks"""
+        self.stats['security_passed'] += 1
     
     def log_security_failed(self, token_name: str, reason: str):
         """Log token failing security checks"""
@@ -136,61 +141,36 @@ class HourlyStatisticsReporter:
         social_total = self.stats['social_passed'] + self.stats['social_failed']
         social_rate = (self.stats['social_passed'] / social_total * 100) if social_total > 0 else 0
         
-        # Build report
-        report = f"""📊 **HOURLY PIPELINE STATISTICS**
+        # Build clean funnel report (ONLY passing metrics - user preference)
+        report = f"""📊 **HOURLY PIPELINE REPORT**
 ⏰ {now.strftime('%Y-%m-%d %H:%M:%S')}
-⏱️ Reporting Period: {hours:.1f} hours
+⏱️ Period: {hours:.1f} hours
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-**🔍 DISCOVERY STAGE:**
-• Tokens Discovered: **{self.stats['discovered']}**
-• Unique Tokens Processed: **{len(self.stats['unique_tokens'])}**
-• API Errors: {self.stats['api_errors']}
-• Rate Limits Hit: {self.stats['rate_limits']}
+**📈 TOKEN FUNNEL (Passing Only):**
 
-**✅ VALIDATION PIPELINE:**
-• Passed Initial Validation: **{self.stats['validation_passed']}** ({validation_rate:.1f}%)
-• Volume Manipulation Blocked: **{self.stats['volume_blocked']}**
-• Chart Safety Blocked: **{self.stats['chart_blocked']}**
-• Market Validation Failed: **{self.stats['market_failed']}**
-• Security Failed: **{self.stats['security_failed']}**
+🔍 Discovered: {self.stats['discovered']} tokens
+    ↓
+✅ Passed Volume: {self.stats['validation_passed']} tokens
+    ↓
+🔒 Passed Security: {self.stats['security_passed']} tokens
+    ↓
+🐦 Passed Social: {self.stats['social_passed']} tokens
+    ↓
+🤖 AI Analyzed: {self.stats['ai_analyzed']} tokens
+    ↓
+📤 Signals Sent: {self.stats['telegram_sent']} signals
 
-**🐦 SOCIAL VERIFICATION:**
-• Passed: **{self.stats['social_passed']}** ({social_rate:.1f}%)
-• Failed: **{self.stats['social_failed']}**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-**🤖 AI ANALYSIS STAGE:**
-• Tokens Analyzed: **{self.stats['ai_analyzed']}**
-• BUY Signals: **{self.stats['buy_signals']}** 🚀
-• LEARNING Signals: **{self.stats['learning_signals']}** 📚
-• Total Signals: **{self.stats['total_signals']}**
+**🚀 SIGNAL BREAKDOWN:**
+• BUY Signals: {self.stats['buy_signals']}
+• LEARNING Signals: {self.stats['learning_signals']}
 
-**📤 TELEGRAM DELIVERY:**
-• Successfully Sent: **{self.stats['telegram_sent']}** ✅
-• Failed to Send: **{self.stats['telegram_failed']}** ❌
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-**📉 TOP REJECTION REASONS:**"""
-
-        # Add top rejection reasons
-        if self.stats['rejected_reasons']:
-            sorted_reasons = sorted(self.stats['rejected_reasons'].items(), key=lambda x: x[1], reverse=True)[:5]
-            for reason, count in sorted_reasons:
-                report += f"\n• {reason}: **{count}** tokens"
-        else:
-            report += "\n• No rejections this hour"
-
-        report += f"""
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-**📊 PIPELINE EFFICIENCY:**
-• Discovery → Validation: **{validation_rate:.1f}%**
-• Validation → Social: **{(self.stats['social_passed'] / self.stats['validation_passed'] * 100) if self.stats['validation_passed'] > 0 else 0:.1f}%**
-• Social → AI: **{(self.stats['ai_analyzed'] / self.stats['social_passed'] * 100) if self.stats['social_passed'] > 0 else 0:.1f}%**
-• AI → Signals: **{(self.stats['total_signals'] / self.stats['ai_analyzed'] * 100) if self.stats['ai_analyzed'] > 0 else 0:.1f}%**
+**📊 CONVERSION RATES:**
+• Discovery → AI: {(self.stats['ai_analyzed'] / self.stats['discovered'] * 100) if self.stats['discovered'] > 0 else 0:.1f}%
+• AI → Signals: {(self.stats['total_signals'] / self.stats['ai_analyzed'] * 100) if self.stats['ai_analyzed'] > 0 else 0:.1f}%
 
 **⏱️ NEXT REPORT:** {(now + timedelta(hours=1)).strftime('%H:%M:%S')}
 """

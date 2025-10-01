@@ -43,13 +43,13 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 21,
+    "total_decisions": 23,
     "high_confidence_bullish": 0,
-    "learning_signals": 21,
-    "avg_ai_confidence": 52.57142857142857,
-    "avg_conviction_score": 4.666666666666667,
-    "confidence_sum": 1104.0,
-    "conviction_sum": 98,
+    "learning_signals": 23,
+    "avg_ai_confidence": 52.43478260869565,
+    "avg_conviction_score": 4.6521739130434785,
+    "confidence_sum": 1206.0,
+    "conviction_sum": 107,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
@@ -71,7 +71,9 @@
       "Allcargo",
       "Autistic Super Mega Retard",
       "Fire",
-      "Fire"
+      "Fire",
+      "market cap",
+      "Bloomer Arc"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

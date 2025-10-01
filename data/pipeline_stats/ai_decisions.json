@@ -496,5 +496,33 @@
     "pattern_match_count": 414,
     "historical_win_rate": 0.0,
     "datetime": "2025-10-01 20:34:16"
+  },
+  {
+    "token_name": "market cap",
+    "token_address": "CoZBkPqTTJU9EMktDs2tcs43jH2DwEunq8n9qX8npump",
+    "timestamp": 1759351913.695303,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 67101.46448553217,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on market cap:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 430,
+    "historical_win_rate": 0.002325581395348837,
+    "datetime": "2025-10-01 20:51:53"
+  },
+  {
+    "token_name": "Bloomer Arc",
+    "token_address": "3SG5bSoWiUeXbG3pfUbQyRo7TXRAEiZD6ySLtnkMpump",
+    "timestamp": 1759351937.7880263,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 161015.99620739464,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Bloomer Arc:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 505,
+    "historical_win_rate": 0.015841584158415842,
+    "datetime": "2025-10-01 20:52:17"
   }
 ]
