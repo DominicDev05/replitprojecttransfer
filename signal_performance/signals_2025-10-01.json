@@ -448,5 +448,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-01T20:34:16.284228",
+    "token_name": "Earth",
+    "token_symbol": "Earth",
+    "token_address": "C5dung8xf2vxRmygs9EtydtvwNtZo1xfQvBdG1Htmoon",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "confidence_percentage": 58.0,
+    "market_cap_at_signal": 1214574.0,
+    "liquidity_at_signal": 232662.35,
+    "volume_5min_at_signal": 6911.0,
+    "volume_24h_at_signal": 530791.27,
+    "price_at_signal": 0.001214,
+    "age_hours_at_signal": 9.532379721666667,
+    "social_score": 85,
+    "tweet_count": 18,
+    "unique_users": 7,
+    "avg_engagement": 31520.5,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

@@ -468,5 +468,33 @@
     "pattern_match_count": 469,
     "historical_win_rate": 0.01279317697228145,
     "datetime": "2025-10-01 19:29:24"
+  },
+  {
+    "token_name": "Fire",
+    "token_address": "C5dung8xf2vxRmygs9EtydtvwNtZo1xfQvBdG1Htmoon",
+    "timestamp": 1759350856.1746016,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 1214574.0,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 414,
+    "historical_win_rate": 0.0,
+    "datetime": "2025-10-01 20:34:16"
+  },
+  {
+    "token_name": "Fire",
+    "token_address": "C5dung8xf2vxRmygs9EtydtvwNtZo1xfQvBdG1Htmoon",
+    "timestamp": 1759350856.5819085,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 1214574.0,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 414,
+    "historical_win_rate": 0.0,
+    "datetime": "2025-10-01 20:34:16"
   }
 ]

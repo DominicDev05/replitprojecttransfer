@@ -43,13 +43,13 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 19,
+    "total_decisions": 21,
     "high_confidence_bullish": 0,
-    "learning_signals": 19,
-    "avg_ai_confidence": 52.0,
-    "avg_conviction_score": 4.631578947368421,
-    "confidence_sum": 988.0,
-    "conviction_sum": 88,
+    "learning_signals": 21,
+    "avg_ai_confidence": 52.57142857142857,
+    "avg_conviction_score": 4.666666666666667,
+    "confidence_sum": 1104.0,
+    "conviction_sum": 98,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
@@ -69,7 +69,9 @@
       "1 month can change your life",
       "LeBron Game Face ",
       "Allcargo",
-      "Autistic Super Mega Retard"
+      "Autistic Super Mega Retard",
+      "Fire",
+      "Fire"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

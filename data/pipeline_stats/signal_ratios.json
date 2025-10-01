@@ -169,8 +169,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Autistic Super Mega Retard:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Wi...",
       "market_cap": 349596.72357056825,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759350856.6336396,
+      "token_name": "Earth",
+      "token_address": "C5dung8xf2vxRmygs9EtydtvwNtZo1xfQvBdG1Htmoon",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 1214574.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759346964.8704965,
-  "total_signals": 17
+  "last_updated": 1759350856.633646,
+  "total_signals": 18
 }

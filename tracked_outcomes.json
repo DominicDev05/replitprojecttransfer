@@ -810,5 +810,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "C5dung8xf2vxRmygs9EtydtvwNtZo1xfQvBdG1Htmoon": {
+    "token_address": "C5dung8xf2vxRmygs9EtydtvwNtZo1xfQvBdG1Htmoon",
+    "token_name": "Earth",
+    "token_symbol": "Earth",
+    "signal_timestamp": "2025-10-01T20:34:16.630528",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 0.001214,
+    "entry_market_cap": 1214574.0,
+    "entry_liquidity": 232662.35,
+    "entry_volume_24h": 530791.27,
+    "age_hours_at_signal": 9.532890979722223,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.001214,
+    "worst_price": 0.001214,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
