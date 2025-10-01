@@ -390,5 +390,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "C7KjcYKZmSzMEcagVqqh3DE4kcv8sBk7WhiKwGtCpump": {
+    "token_address": "C7KjcYKZmSzMEcagVqqh3DE4kcv8sBk7WhiKwGtCpump",
+    "token_name": "Cancel Netflix",
+    "token_symbol": "NoFlix",
+    "signal_timestamp": "2025-10-01T12:22:46.991341",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.0002819,
+    "entry_market_cap": 280264.33968750393,
+    "entry_liquidity": 71783.42,
+    "entry_volume_24h": 2449448.45,
+    "age_hours_at_signal": 13.809979370833332,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002819,
+    "worst_price": 0.0002819,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

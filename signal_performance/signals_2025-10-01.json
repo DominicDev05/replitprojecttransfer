@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-10-01T12:22:46.993194",
+    "token_name": "Cancel Netflix",
+    "token_symbol": "NoFlix",
+    "token_address": "C7KjcYKZmSzMEcagVqqh3DE4kcv8sBk7WhiKwGtCpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 48.0,
+    "market_cap_at_signal": 280264.33968750393,
+    "liquidity_at_signal": 71783.42,
+    "volume_5min_at_signal": 8632.0,
+    "volume_24h_at_signal": 2449448.45,
+    "price_at_signal": 0.0002819,
+    "age_hours_at_signal": 13.809979370833332,
+    "social_score": 85,
+    "tweet_count": 18,
+    "unique_users": 16,
+    "avg_engagement": 53962.5,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]

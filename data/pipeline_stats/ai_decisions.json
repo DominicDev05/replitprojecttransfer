@@ -216,5 +216,19 @@
     "pattern_match_count": 422,
     "historical_win_rate": 0.004739336492890996,
     "datetime": "2025-09-30 22:05:48"
+  },
+  {
+    "token_name": "Cancel Netflix",
+    "token_address": "C7KjcYKZmSzMEcagVqqh3DE4kcv8sBk7WhiKwGtCpump",
+    "timestamp": 1759321366.909239,
+    "ai_confidence": 48.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 280264.33968750393,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Cancel Netflix:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 469,
+    "historical_win_rate": 0.014925373134328358,
+    "datetime": "2025-10-01 12:22:46"
   }
 ]

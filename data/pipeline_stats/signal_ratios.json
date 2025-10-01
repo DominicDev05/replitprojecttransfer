@@ -129,8 +129,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why GOVERNMENT SHUTDOWN is a BUY:**\n1. viral social activity\n2. good liquidity 43.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potent...",
       "market_cap": 78151.09336854609,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759321366.9945407,
+      "token_name": "Cancel Netflix",
+      "token_address": "C7KjcYKZmSzMEcagVqqh3DE4kcv8sBk7WhiKwGtCpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 48.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Cancel Netflix:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+      "market_cap": 280264.33968750393,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759269948.6187327,
-  "total_signals": 13
+  "last_updated": 1759321366.994549,
+  "total_signals": 14
 }
