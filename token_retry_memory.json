@@ -3995,5 +3995,83 @@
         "reason": "5min volume spike 66.8x exceeds 12.0x limit (STANDARD)"
       }
     ]
+  },
+  "5wTh7bp199LorSFeuTdZh6djcKs6mDYvvbdMBzGdpV1p": {
+    "token_name": "@cz_binance",
+    "attempts": 1,
+    "last_attempt_time": 1759347262.395315,
+    "first_attempt_time": 1759347262.395315,
+    "last_rejection_reason": "Volume/MC ratio 16.0x exceeds 12.0x limit (STANDARD, 5.8m old)",
+    "rejection_history": [
+      {
+        "time": 1759347262.395315,
+        "reason": "Volume/MC ratio 16.0x exceeds 12.0x limit (STANDARD, 5.8m old)"
+      }
+    ]
+  },
+  "FGzAKKNBdem22cTmr2vJscCU2G1XgLPLy6VHKWUqz4Vf": {
+    "token_name": "Dogearmy",
+    "attempts": 1,
+    "last_attempt_time": 1759347262.409864,
+    "first_attempt_time": 1759347262.409864,
+    "last_rejection_reason": "5min volume spike 221.0x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759347262.409864,
+        "reason": "5min volume spike 221.0x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "B2kjgKuECYu4yUNeLAuJQXX9pnvG8AW8YTXkHx62T9Qs": {
+    "token_name": "Autistic Super Mega Retard",
+    "attempts": 1,
+    "last_attempt_time": 1759347262.4176748,
+    "first_attempt_time": 1759347262.4176748,
+    "last_rejection_reason": "Volume/MC ratio 16.7x exceeds 12.0x limit (STANDARD, 16.0m old)",
+    "rejection_history": [
+      {
+        "time": 1759347262.4176748,
+        "reason": "Volume/MC ratio 16.7x exceeds 12.0x limit (STANDARD, 16.0m old)"
+      }
+    ]
+  },
+  "G7MPvBhW2TWKH11Dokw2kd4mE188pqMNn9XD2QEFbonk": {
+    "token_name": "Sombrero Memes",
+    "attempts": 1,
+    "last_attempt_time": 1759347262.5118976,
+    "first_attempt_time": 1759347262.5118976,
+    "last_rejection_reason": "5min volume spike 15.4x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759347262.5118976,
+        "reason": "5min volume spike 15.4x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GYgRDio7RR57KBtnL3hzKeajYHcbz4SvUY4g9Yo2pump": {
+    "token_name": "Pamela",
+    "attempts": 1,
+    "last_attempt_time": 1759347262.5251062,
+    "first_attempt_time": 1759347262.5251062,
+    "last_rejection_reason": "5min volume spike 17.4x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759347262.5251062,
+        "reason": "5min volume spike 17.4x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3SG5bSoWiUeXbG3pfUbQyRo7TXRAEiZD6ySLtnkMpump": {
+    "token_name": "Bloomer Arc",
+    "attempts": 1,
+    "last_attempt_time": 1759347262.542102,
+    "first_attempt_time": 1759347262.542102,
+    "last_rejection_reason": "5min volume spike 35.4x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759347262.542102,
+        "reason": "5min volume spike 35.4x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }
