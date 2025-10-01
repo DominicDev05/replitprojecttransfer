@@ -11,11 +11,17 @@ import os
 import time
 import logging
 import fcntl
+import traceback
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional, Literal
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+def debug_trace(tag: str):
+    """Trace Telegram send with full stack"""
+    stack = "".join(traceback.format_stack(limit=5))
+    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
 
 def format_smart_number(value: float) -> str:
     """Format numbers intelligently - use M for millions, K for thousands"""
@@ -459,6 +465,7 @@ class TelegramSignalService:
                 "disable_web_page_preview": True
             }
             
+            debug_trace("unified_sender.py/_send_telegram_message")
             response = requests.post(url, data=data, timeout=30)
             
             if response.status_code == 200:

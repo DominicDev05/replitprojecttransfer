@@ -43,15 +43,20 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 1,
+    "total_decisions": 6,
     "high_confidence_bullish": 0,
-    "learning_signals": 1,
-    "avg_ai_confidence": 48.0,
-    "avg_conviction_score": 4.0,
-    "confidence_sum": 48.0,
-    "conviction_sum": 4,
+    "learning_signals": 6,
+    "avg_ai_confidence": 50.166666666666664,
+    "avg_conviction_score": 4.5,
+    "confidence_sum": 301.0,
+    "conviction_sum": 27,
     "tokens_processed": [
-      "Cancel Netflix"
+      "Cancel Netflix",
+      "ScapeFun",
+      "disintegrating squirrel",
+      "applecat",
+      "Niggtober",
+      "The Moose"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

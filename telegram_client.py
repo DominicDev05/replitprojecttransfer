@@ -1,11 +1,17 @@
 import logging
 import asyncio
 import threading
+import traceback
 from datetime import datetime
 from telethon import TelegramClient, events
 from telethon.tl.types import PeerChannel, InputPeerChannel
 import time
 import os
+
+def debug_trace(tag: str):
+    """Trace Telegram send with full stack"""
+    stack = "".join(traceback.format_stack(limit=5))
+    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
 
 from config import (
     TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_PHONE, 
@@ -51,6 +57,7 @@ async def send_notification(message):
     
     try:
         if client and client.is_connected():
+            debug_trace("telegram_client.py/send_notification")
             await client.send_message(NOTIFICATION_TELEGRAM_ID, message)
             logger.info(f"Notification sent to {NOTIFICATION_TELEGRAM_ID}")
         else:
@@ -299,6 +306,7 @@ async def start_client():
         # Test notification if we have a notification ID
         if NOTIFICATION_TELEGRAM_ID:
             try:
+                debug_trace("telegram_client.py/start_client")
                 await client.send_message(NOTIFICATION_TELEGRAM_ID, "🤖 Memecoin Signal Bot is now connected and ready to provide signals!")
                 logger.info(f"Test notification sent to {NOTIFICATION_TELEGRAM_ID}")
             except Exception as e:

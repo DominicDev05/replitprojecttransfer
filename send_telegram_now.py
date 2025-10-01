@@ -10,8 +10,14 @@ import os
 import json
 import asyncio
 import logging
+import traceback
 from telethon import TelegramClient
 from datetime import datetime
+
+def debug_trace(tag: str):
+    """Trace Telegram send with full stack"""
+    stack = "".join(traceback.format_stack(limit=5))
+    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
 
 # SECURITY GUARD: Block unauthorized signal sending
 if not os.environ.get("FORCE_LEGACY_SENDER") == "1":
@@ -119,6 +125,7 @@ async def main():
             logger.info(f">>> TELEGRAM SEND PATH: [send_telegram_now.py] [main] token={token_address[:16]}... decision={signal_type}")
             
             # Send to Telegram
+            debug_trace("send_telegram_now.py/main")
             await client.send_message(TARGET_CHAT, message, parse_mode='md')
             logger.info(f"Sent {signal['signal_type']} signal for {signal['symbol']} to Telegram")
         

@@ -1,116 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1758332090.3178246,
-      "token_name": "The Official 67 Coin",
-      "token_address": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 76.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (76% AI confidence): Growing social engagement (70/100) building community momentum. Additional signals: High 24h volume of $8,022,224 demonstrates strong market interest + Establ...",
-      "market_cap": 789851.8620102627,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332098.4320338,
-      "token_name": "RECRUIT",
-      "token_address": "3xqp9ybyD9ijcwwt2GVja1WFVioFZxgc283Jma2Spump",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 76.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (76% AI confidence): Strong social momentum with 19 tweets from 14 unique users. Additional signals: Exceptional engagement averaging 4733 interactions per post + High 24h volume ...",
-      "market_cap": 655892.5243235544,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332103.6130033,
-      "token_name": "the pumpfun number",
-      "token_address": "BdcYN77LFJLU2tKAWzRuci2j78LeELrz8fceC2Hapump",
-      "category": "LEARNING_SIGNAL",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (65% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (70/100) could drive momentum. Included for AI learning and pattern develo...",
-      "market_cap": 379815.8701105109,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332115.8895302,
-      "token_name": "YUGE COIN",
-      "token_address": "9jqwsJNCCXQKBB4DmC86QDwBhaAGzG9HrZA4rqi5bonk",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 85,
-      "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (76% AI confidence): Growing social engagement (70/100) building community momentum. Additional signals: High 24h volume of $1,216,941 demonstrates strong market interest + Perfec...",
-      "market_cap": 279200.36648423615,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332120.6945503,
-      "token_name": "IDIOT",
-      "token_address": "GcPf1ZsZHvnjauhXoFvGMmc2gM73aJ63AYxYC6JAQVoG",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 84.06127745899582,
-      "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (81% AI confidence): Strong social momentum with 19 tweets from 12 unique users. Additional signals: Exceptional engagement averaging 5771 interactions per post + High 24h volume ...",
-      "market_cap": 256661.1805067704,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332129.6914268,
-      "token_name": "One bull run to change your life",
-      "token_address": "EVGox5PPxnFqTsMXMoUBSCUhszqK6UUYf9W7pkwfpump",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 85,
-      "ai_reasoning": "\ud83d\ude80 BULLISH WINNER PATTERN (85% AI confidence): Similar to winner PRE-RICH which gained +172% with 76.6% pattern match. Additional bullish signals: Optimal $195,640 market cap in proven explosive growth...",
-      "market_cap": 195639.65094696786,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332137.622613,
-      "token_name": "ELEVATE",
-      "token_address": "4DhkgnquNNf6xQ4KRLg7j43BGoQHRUtT3J5sBArfpump",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 85,
-      "ai_reasoning": "\ud83d\ude80 BULLISH WINNER PATTERN (85% AI confidence): Similar to winner PRE-RICH which gained +172% with 80.8% pattern match. Additional bullish signals: Optimal $170,066 market cap in proven explosive growth...",
-      "market_cap": 170066.4294191858,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332141.5276017,
-      "token_name": "RateCoin",
-      "token_address": "2wQ7b9uNdP7EUsKXguZqdD1PmrtBkoKwPCKySNMmpump",
-      "category": "LEARNING_SIGNAL",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcca PATTERN LEARNING (55% confidence): Weak winner similarity (53.7%) suggests modest profit potential. Learning opportunity for AI pattern development.",
-      "market_cap": 141098.066637948,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332144.6773682,
-      "token_name": "WagerFi",
-      "token_address": "3MLpX3VviXDhzZzQwFMHXSRSdXvWWsycLEt3xcTapump",
-      "category": "LEARNING_SIGNAL",
-      "ai_confidence": 61.0,
-      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (61% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (70/100) could drive momentum. Included for AI learning and pattern develo...",
-      "market_cap": 104752.27307864508,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758332865.8975735,
-      "token_name": "USA TIKTOK",
-      "token_address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
-      "category": "LEARNING_SIGNAL",
-      "ai_confidence": 71.0,
-      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (71% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (85/100) could drive momentum. Included for AI learning and pattern develo...",
-      "market_cap": 447147.3625873375,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1758367165.2809541,
-      "token_name": "MOCHI CULT",
-      "token_address": "4ky1REfghVawQ6EPZGdx7zss5KNKStwE8swjii3uU5sD",
-      "category": "HIGH_CONFIDENCE_BULLISH",
-      "ai_confidence": 76.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH PREDICTION (76% AI confidence): Growing social engagement (70/100) building community momentum. Additional signals: High 24h volume of $17,934,763 demonstrates strong market interest + Solid...",
-      "market_cap": 506708.49929825444,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759265422.7073793,
       "token_name": "Sora By OpenAI",
       "token_address": "48yjoFSJ8m6jgDorrYvwfxoLCPAuML9sGz975ZAJtbBY",
@@ -139,8 +29,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Cancel Netflix:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
       "market_cap": 280264.33968750393,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759326192.229765,
+      "token_name": "Niggtober",
+      "token_address": "EkfzQkfLKdpVYLkGsWuS9pgoZhw48gCbE1LqkJ9wpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Niggtober is a BUY:**\n1. strong social presence\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 177254.72375253114,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759326382.8341012,
+      "token_name": "The Moose",
+      "token_address": "9aYRtbp2SyciPTod3NZy6YML6wk7e1XRSapXuzJopump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on The Moose:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 229841.5894547845,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759321366.994549,
-  "total_signals": 14
+  "last_updated": 1759326382.8341079,
+  "total_signals": 5
 }

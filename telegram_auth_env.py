@@ -8,8 +8,14 @@ It uses environment variables to avoid the need for manual code entry.
 import os
 import asyncio
 import logging
+import traceback
 from telethon import TelegramClient
 from config import TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_PHONE, NOTIFICATION_TELEGRAM_ID
+
+def debug_trace(tag: str):
+    """Trace Telegram send with full stack"""
+    stack = "".join(traceback.format_stack(limit=5))
+    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, 
@@ -47,6 +53,7 @@ async def test_connection_only():
             if NOTIFICATION_TELEGRAM_ID:
                 try:
                     logger.info(f"Sending test message to {NOTIFICATION_TELEGRAM_ID}...")
+                    debug_trace("telegram_auth_env.py/test_connection_only")
                     await client.send_message(
                         NOTIFICATION_TELEGRAM_ID, 
                         "✅ Connection test successful! The Memecoin Signal Bot is connected and ready."
