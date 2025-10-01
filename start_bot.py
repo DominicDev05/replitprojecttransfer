@@ -46,6 +46,9 @@ logger = logging.getLogger(__name__)
 # Import reliability monitor
 from bot_reliability_monitor import heartbeat, start_monitoring
 
+# Import hourly statistics reporter
+from hourly_statistics_reporter import stats_reporter
+
 async def main():
     """Main bot loop"""
     logger.info("🚀 Starting Solana Token Discovery Bot")
@@ -95,6 +98,9 @@ async def main():
             
             if filtered_tokens:
                 logger.info(f"✅ Found {len(filtered_tokens)} tokens for processing")
+                
+                # Track discovery statistics
+                stats_reporter.log_discovery(len(filtered_tokens))
                 
                 # Sort tokens by market cap descending to process best candidates first
                 filtered_tokens_sorted = sorted(filtered_tokens, 
@@ -195,6 +201,7 @@ async def main():
                         if should_block:
                             logger.warning(f"⚠️ CHART SAFETY FILTER: {token_name} blocked - {block_reason}")
                             rejection_tracker.log_rejection(token_data, "CHART_SAFETY_FILTER", block_reason, chart_analysis)
+                            stats_reporter.log_chart_blocked(token_name, block_reason)
                             processed_tokens.add(token_address)
                             continue
                         
@@ -291,6 +298,7 @@ async def main():
                         
                         # Volume filters passed - log success
                         logger.info(f"✅ VOLUME FILTERS PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liquidity: {liquidity_mc_ratio:.1%}")
+                        stats_reporter.log_validation_passed(token_name)
                         
                         # Add to memory after passing hard filters
                         discovered_token_memory[token_name] = current_time
@@ -394,6 +402,7 @@ async def main():
                         
                         if is_socially_viable:
                             logger.info(f"✅ Social verification PASSED for {token_name}")
+                            stats_reporter.log_social_passed(token_name)
                             rejection_tracker.log_success(token_data, "SOCIAL_VERIFICATION")
                             
                             # Map data for conviction scoring
@@ -459,6 +468,9 @@ async def main():
                                 logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
                                 logger.info(f"   Category: {signal_category}")
                                 logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
+                                
+                                # Track AI analysis statistics
+                                stats_reporter.log_ai_analyzed(token_name, signal_type_decision, final_confidence)
                                 
                                 # Handle signal types
                                 if signal_type_decision == "REJECT":
@@ -618,8 +630,10 @@ async def main():
                                 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
+                                    stats_reporter.log_telegram_sent(token_name, signal_type)
                                 else:
                                     logger.error(f"❌ Failed to send Telegram signal for {token_name}")
+                                    stats_reporter.log_telegram_failed(token_name, "Telegram delivery failed")
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
                             else:
                                 rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
@@ -627,6 +641,7 @@ async def main():
                                 rejection_tracker.log_rejection(token_data, "CONVICTION", rejection_reason)
                         else:
                             logger.info(f"❌ Social verification FAILED for {token_name}")
+                            stats_reporter.log_social_failed(token_name)
                             rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
                         
                         # ALWAYS mark as processed, even if no signal sent
@@ -642,6 +657,9 @@ async def main():
             
             # ENHANCEMENT: Log operational metrics summary every cycle
             log_metrics_summary()
+            
+            # Check and send hourly statistics report if it's time
+            stats_reporter.send_hourly_report()
             
             # OPTIMIZED: Wait 5 minutes for efficient discovery cycles
             logger.info("⏱️ Waiting 5 minutes before next discovery...")

@@ -5012,5 +5012,99 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "3wUfbRX6vTZmdzf9HBfkXzS8EtrqoPzHRmiW2XBcCTSG": {
+    "token_name": "Microsoft Copilot AI",
+    "attempts": 1,
+    "last_attempt_time": 1759351404.222731,
+    "first_attempt_time": 1759351404.222731,
+    "last_rejection_reason": "5min volume spike 180.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351404.222731,
+        "reason": "5min volume spike 180.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "Dhxbbqq2hL6KX3nXruNmGYkqRNvH4xqGmcJii1brbonk": {
+    "token_name": "dendotshow",
+    "attempts": 1,
+    "last_attempt_time": 1759351404.2430747,
+    "first_attempt_time": 1759351404.2430747,
+    "last_rejection_reason": "5min volume spike 58.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351404.2430747,
+        "reason": "5min volume spike 58.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DLAvvVuSfeMoeFLY8rr6QrtwpPSQwnA6Uc89v53bbonk": {
+    "token_name": "big poo",
+    "attempts": 1,
+    "last_attempt_time": 1759351404.2698371,
+    "first_attempt_time": 1759351404.2698371,
+    "last_rejection_reason": "5min volume spike 96.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351404.2698371,
+        "reason": "5min volume spike 96.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GUavpENxwg3WpsRHTJYDo6KWayqbMej47x5MuQAcbonk": {
+    "token_name": "Pumpkin the Bonkey",
+    "attempts": 1,
+    "last_attempt_time": 1759351404.305944,
+    "first_attempt_time": 1759351404.305944,
+    "last_rejection_reason": "5min volume spike 359.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351404.305944,
+        "reason": "5min volume spike 359.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9NTrUoP6FnmLwC9fU3q4rQ4xDFMN7Hiwain9MbL3ntam": {
+    "token_name": "Dump.fun",
+    "attempts": 1,
+    "last_attempt_time": 1759351404.3427317,
+    "first_attempt_time": 1759351404.3427317,
+    "last_rejection_reason": "5min volume spike 152.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351404.3427317,
+        "reason": "5min volume spike 152.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EYm1QBZHxGVfLvws55M3oMvWMEpXvq1UYEJi9StaaPcA": {
+    "token_name": "Charlie $inger",
+    "attempts": 4,
+    "last_attempt_time": 1759351404.9773781,
+    "first_attempt_time": 1759351404.9773781,
+    "last_rejection_reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.132 ratio (Min required: 0.15)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.132 ratio (Min required: 0.15)",
+    "rejection_history": [
+      {
+        "time": 1759351404.9773781,
+        "reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.132 ratio (Min required: 0.15)",
+        "permanent": true
+      }
+    ]
+  },
+  "5bNK1HYrk85t6FcjFD5AaSTWKHp9YPh4Cng1R5YUr3KL": {
+    "token_name": "STREET FIGHT CHALLENGE FOR $100",
+    "attempts": 1,
+    "last_attempt_time": 1759351507.7446065,
+    "first_attempt_time": 1759351507.7446065,
+    "last_rejection_reason": "5min volume spike 161.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351507.7446065,
+        "reason": "5min volume spike 161.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
