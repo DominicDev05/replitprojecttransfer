@@ -240,5 +240,38 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759331982.311066,
+    "datetime": "2025-10-01 15:19:42",
+    "token_name": " Bella The Smiling Dog",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759333770.8878791,
+    "datetime": "2025-10-01 15:49:30",
+    "token_name": "Earth",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759333770.8876946,
+    "datetime": "2025-10-01 15:49:30",
+    "token_name": "Earth",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

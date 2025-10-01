@@ -43,13 +43,13 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 8,
+    "total_decisions": 11,
     "high_confidence_bullish": 0,
-    "learning_signals": 8,
-    "avg_ai_confidence": 52.875,
-    "avg_conviction_score": 4.75,
-    "confidence_sum": 423.0,
-    "conviction_sum": 38,
+    "learning_signals": 11,
+    "avg_ai_confidence": 50.36363636363637,
+    "avg_conviction_score": 4.454545454545454,
+    "confidence_sum": 554.0,
+    "conviction_sum": 49,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
@@ -58,7 +58,10 @@
       "Niggtober",
       "The Moose",
       "World Martial Arts Token",
-      "ShredCoin"
+      "ShredCoin",
+      " Bella The Smiling Dog",
+      "Earth",
+      "Earth"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

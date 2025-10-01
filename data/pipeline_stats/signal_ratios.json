@@ -69,8 +69,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ShredCoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
       "market_cap": 210857.26964723054,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759331982.6898472,
+      "token_name": " Bella The Smiling Dog",
+      "token_address": "86R3YAYXMXvk3VdrC6evNVfRNE2HHUo29ziqvxj5pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 37.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on  Bella The Smiling Dog:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will h...",
+      "market_cap": 303323.3440444583,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759333771.507723,
+      "token_name": "Earth",
+      "token_address": "HPy8hh4wtSSC3hHHjXwMYfgFxKVcPziGesVSWgL7jupx",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 239747.65551579505,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759329552.8671732,
-  "total_signals": 7
+  "last_updated": 1759333771.5077293,
+  "total_signals": 9
 }

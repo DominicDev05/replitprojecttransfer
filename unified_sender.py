@@ -89,6 +89,7 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     if is_learning:
         # LEARNING SIGNAL FORMAT - Focus on data collection
         message = f"""📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
 
 🪙 {name} (${symbol})
 📐 {address}
@@ -120,6 +121,7 @@ This token passed basic security checks and shows promise, but needs more valida
             ai_reasoning = f"Strong bullish indicators detected: {age_hours:.0f}h mature token showing sustained volume momentum ({volume_5min/market_cap*100:.0f}% MC traded), solid community engagement, and optimal market cap positioning for growth."
         
         message = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
+[✅ CODE v2.0 ACTIVE]
 
 🪙 {name} (${symbol})
 📐 {address}

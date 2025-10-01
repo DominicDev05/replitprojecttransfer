@@ -328,5 +328,33 @@
     "pattern_match_count": 492,
     "historical_win_rate": 0.016260162601626018,
     "datetime": "2025-10-01 14:39:12"
+  },
+  {
+    "token_name": " Bella The Smiling Dog",
+    "token_address": "86R3YAYXMXvk3VdrC6evNVfRNE2HHUo29ziqvxj5pump",
+    "timestamp": 1759331982.311066,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 303323.3440444583,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on  Bella The Smiling Dog:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will h...",
+    "pattern_match_count": 493,
+    "historical_win_rate": 0.016227180527383367,
+    "datetime": "2025-10-01 15:19:42"
+  },
+  {
+    "token_name": "Earth",
+    "token_address": "HPy8hh4wtSSC3hHHjXwMYfgFxKVcPziGesVSWgL7jupx",
+    "timestamp": 1759333770.8876946,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 239747.65551579505,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 494,
+    "historical_win_rate": 0.016194331983805668,
+    "datetime": "2025-10-01 15:49:30"
   }
 ]
