@@ -43,20 +43,21 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 6,
+    "total_decisions": 7,
     "high_confidence_bullish": 0,
-    "learning_signals": 6,
-    "avg_ai_confidence": 50.166666666666664,
-    "avg_conviction_score": 4.5,
-    "confidence_sum": 301.0,
-    "conviction_sum": 27,
+    "learning_signals": 7,
+    "avg_ai_confidence": 52.285714285714285,
+    "avg_conviction_score": 4.714285714285714,
+    "confidence_sum": 366.0,
+    "conviction_sum": 33,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
       "disintegrating squirrel",
       "applecat",
       "Niggtober",
-      "The Moose"
+      "The Moose",
+      "World Martial Arts Token"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

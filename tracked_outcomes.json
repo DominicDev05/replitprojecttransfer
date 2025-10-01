@@ -474,5 +474,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "7ia696N4bxeeikgaaRJ8Vx3u7mytxCZMReeLRbo1JbNr": {
+    "token_address": "7ia696N4bxeeikgaaRJ8Vx3u7mytxCZMReeLRbo1JbNr",
+    "token_name": "World Martial Arts Token",
+    "token_symbol": "WMA",
+    "signal_timestamp": "2025-10-01T13:59:42.622809",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "entry_price": 0.0001818,
+    "entry_market_cap": 176891.49240011245,
+    "entry_liquidity": 54596.79,
+    "entry_volume_24h": 59192.94,
+    "age_hours_at_signal": 2.1565582286111113,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001818,
+    "worst_price": 0.0001818,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

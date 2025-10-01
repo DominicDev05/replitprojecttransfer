@@ -300,5 +300,19 @@
     "pattern_match_count": 473,
     "historical_win_rate": 0.012684989429175475,
     "datetime": "2025-10-01 13:46:22"
+  },
+  {
+    "token_name": "World Martial Arts Token",
+    "token_address": "7ia696N4bxeeikgaaRJ8Vx3u7mytxCZMReeLRbo1JbNr",
+    "timestamp": 1759327182.5852826,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 176891.49240011245,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why World Martial Arts Token is a BUY:**\n1. viral social activity\n2. good liquidity 30.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral p...",
+    "pattern_match_count": 466,
+    "historical_win_rate": 0.008583690987124463,
+    "datetime": "2025-10-01 13:59:42"
   }
 ]

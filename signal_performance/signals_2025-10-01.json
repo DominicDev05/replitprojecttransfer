@@ -148,5 +148,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-01T13:59:42.625904",
+    "token_name": "World Martial Arts Token",
+    "token_symbol": "WMA",
+    "token_address": "7ia696N4bxeeikgaaRJ8Vx3u7mytxCZMReeLRbo1JbNr",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "confidence_percentage": 65.0,
+    "market_cap_at_signal": 176891.49240011245,
+    "liquidity_at_signal": 54596.79,
+    "volume_5min_at_signal": 4340.0,
+    "volume_24h_at_signal": 59192.94,
+    "price_at_signal": 0.0001818,
+    "age_hours_at_signal": 2.1565582286111113,
+    "social_score": 85,
+    "tweet_count": 20,
+    "unique_users": 19,
+    "avg_engagement": 9925.75,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
