@@ -7347,5 +7347,57 @@
         "reason": "5min volume spike 23.6x exceeds 12.0x limit (STANDARD)"
       }
     ]
+  },
+  "E6DNZhoTDpA89FcZA2my44G2srg3HSUMznQGwCPQsxKP": {
+    "token_name": "Bella The Smiling Dog",
+    "attempts": 1,
+    "last_attempt_time": 1759328639.3995934,
+    "first_attempt_time": 1759328639.3995934,
+    "last_rejection_reason": "Volume/MC ratio 25.9x exceeds 12.0x limit (STANDARD, 8.7m old)",
+    "rejection_history": [
+      {
+        "time": 1759328639.3995934,
+        "reason": "Volume/MC ratio 25.9x exceeds 12.0x limit (STANDARD, 8.7m old)"
+      }
+    ]
+  },
+  "BJcViS74n8E9yQSRr8zPDfAVZBod496CjeuVrFfKHFbt": {
+    "token_name": "Bella The Smiling Dog",
+    "attempts": 1,
+    "last_attempt_time": 1759328639.4266949,
+    "first_attempt_time": 1759328639.4266949,
+    "last_rejection_reason": "Volume/MC ratio 24.7x exceeds 12.0x limit (STANDARD, 7.7m old)",
+    "rejection_history": [
+      {
+        "time": 1759328639.4266949,
+        "reason": "Volume/MC ratio 24.7x exceeds 12.0x limit (STANDARD, 7.7m old)"
+      }
+    ]
+  },
+  "J4uUQRKRcHc6Dq7nwYqJeCSESbhn2tnG1pgkPehSf7qC": {
+    "token_name": "OpenAI-Developers\ud83d\udd1d",
+    "attempts": 1,
+    "last_attempt_time": 1759328639.467993,
+    "first_attempt_time": 1759328639.467993,
+    "last_rejection_reason": "5min volume spike 271.8x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759328639.467993,
+        "reason": "5min volume spike 271.8x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "56HHJ691FsMmdwVFrPmZD5KfN1HkcQY5zpav5MfEpump": {
+    "token_name": "Dogtober",
+    "attempts": 1,
+    "last_attempt_time": 1759328639.540466,
+    "first_attempt_time": 1759328639.540466,
+    "last_rejection_reason": "5min volume spike 15.3x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759328639.540466,
+        "reason": "5min volume spike 15.3x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }
