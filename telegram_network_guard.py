@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 _original_requests_post = requests.post
 _authorized_senders = {
     'unified_sender.py',
+    'fresh_telegram_sender.py',  # FRESH v3.0 SENDER
     'TelegramSignalService'
 }
 

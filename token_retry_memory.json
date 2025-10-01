@@ -3584,5 +3584,44 @@
         "reason": "5min volume spike 283.2x exceeds 12.0x limit (STANDARD)"
       }
     ]
+  },
+  "24WRv64PAtdfmVrZuhQwycQQhDmWVmw3C2dFSDhu4qC8": {
+    "token_name": "#FREEGRETA",
+    "attempts": 1,
+    "last_attempt_time": 1759344822.1930056,
+    "first_attempt_time": 1759344822.1930056,
+    "last_rejection_reason": "5min volume spike 14.4x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759344822.1930056,
+        "reason": "5min volume spike 14.4x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3FDZzoYV2dtV15f718hjA1QwUnFhWay1UwnnD83KmhGa": {
+    "token_name": "Autistic Super Mega Retard",
+    "attempts": 1,
+    "last_attempt_time": 1759344822.2361217,
+    "first_attempt_time": 1759344822.2361217,
+    "last_rejection_reason": "5min volume spike 934.7x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759344822.2361217,
+        "reason": "5min volume spike 934.7x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8nKSKxwXW3Xb8mgUQXwHX4JG4xXAtjr6ZhytpVXvpump": {
+    "token_name": "Onc\u0301\u036dhai\u0322\u036e\u0352n\u0346\u031a Alchemy ",
+    "attempts": 1,
+    "last_attempt_time": 1759344942.2018614,
+    "first_attempt_time": 1759344942.2018614,
+    "last_rejection_reason": "5min volume spike 14.3x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759344942.2018614,
+        "reason": "5min volume spike 14.3x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
   }
 }
