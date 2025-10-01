@@ -5106,5 +5106,31 @@
         "reason": "5min volume spike 161.0x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "CwLaG3hnNhNWg9rryXuW26evFrC5KjjXrx4PvJWYcnr8": {
+    "token_name": "niggaliquid",
+    "attempts": 1,
+    "last_attempt_time": 1759351574.1313632,
+    "first_attempt_time": 1759351574.1313632,
+    "last_rejection_reason": "5min volume spike 1213.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351574.1313632,
+        "reason": "5min volume spike 1213.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4egoaiGkghyY9xeSbACCGhUZorQbXB3nLzpJohQ3bonk": {
+    "token_name": "MnStr",
+    "attempts": 1,
+    "last_attempt_time": 1759351574.187173,
+    "first_attempt_time": 1759351574.187173,
+    "last_rejection_reason": "5min volume spike 80.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759351574.187173,
+        "reason": "5min volume spike 80.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
