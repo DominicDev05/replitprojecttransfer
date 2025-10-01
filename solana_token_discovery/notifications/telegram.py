@@ -7,14 +7,9 @@ Sends notifications for signals via Telegram.
 import time
 import asyncio
 import requests
-import traceback
 from datetime import datetime
 from typing import List, Dict, Any, Optional
-
-def debug_trace(tag: str):
-    """Trace Telegram send with full stack"""
-    stack = "".join(traceback.format_stack(limit=5))
-    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
+from utils.debug_trace import debug_trace
 
 from solana_token_discovery.config.settings import settings
 from solana_token_discovery.utils.logger import Logger
@@ -151,7 +146,7 @@ class TelegramNotifier:
                 message = f"Signal: {signal.signal_type} for {signal.token_symbol}"
             
             # Send message
-            debug_trace("solana_token_discovery/notifications/telegram.py/_send_signal_notification")
+            debug_trace()
             response = requests.post(
                 f"{self.base_url}/sendMessage",
                 json={

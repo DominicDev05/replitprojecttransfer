@@ -10,15 +10,10 @@ import logging
 import os
 import asyncio
 import threading
-import traceback
 from datetime import datetime, timedelta
 from typing import Dict, List, Any
 import requests
-
-def debug_trace(tag: str):
-    """Trace Telegram send with full stack"""
-    stack = "".join(traceback.format_stack(limit=5))
-    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
+from utils.debug_trace import debug_trace
 
 logger = logging.getLogger(__name__)
 
@@ -251,7 +246,7 @@ The bot is actively discovering new opportunities.
         }
         
         try:
-            debug_trace("performance_reporter.py/send_telegram_message")
+            debug_trace()
             response = requests.post(url, data=data, timeout=10)
             if response.status_code == 200:
                 logger.info("📊 Performance report sent to Telegram")

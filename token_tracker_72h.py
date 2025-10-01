@@ -12,15 +12,10 @@ import time
 import logging
 import asyncio
 import aiohttp
-import traceback
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
 from telegram_signal_sender import send_telegram_message
-
-def debug_trace(tag: str):
-    """Trace Telegram send with full stack"""
-    stack = "".join(traceback.format_stack(limit=5))
-    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
+from utils.debug_trace import debug_trace
 
 # Configure logging
 logging.basicConfig(
@@ -204,7 +199,7 @@ class TokenTracker72H:
 
 💡 <b>Strategy:</b> {'Keep moonbag for higher targets' if target_type == 'min' else 'Consider full exit or small moonbag'}"""
 
-        debug_trace("token_tracker_72h.py/send_target_reached_alert")
+        debug_trace()
         success = send_telegram_message(message)
         if success:
             token['alerts_sent'][f'{target_type}_target_reached'] = True
@@ -223,7 +218,7 @@ class TokenTracker72H:
 
 ⚠️ <b>Reason:</b> Sudden pumps often reverse quickly"""
 
-        debug_trace("token_tracker_72h.py/send_pump_alert")
+        debug_trace()
         success = send_telegram_message(message)
         if success:
             token['alerts_sent']['take_profit_pump'] = True
@@ -241,7 +236,7 @@ class TokenTracker72H:
 💡 <b>Action:</b> Take profits and protect gains
 ⚠️ <b>Reason:</b> Price reversing from peak - protect your profits"""
 
-        debug_trace("token_tracker_72h.py/send_reversal_warning")
+        debug_trace()
         success = send_telegram_message(message)
         if success:
             token['alerts_sent']['reversal_warning'] = True

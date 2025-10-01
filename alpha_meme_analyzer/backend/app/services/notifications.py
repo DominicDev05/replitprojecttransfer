@@ -1,13 +1,8 @@
 import aiohttp
 import smtplib
-import traceback
 from email.mime.text import MIMEText
 from app.core.config import settings
-
-def debug_trace(tag: str):
-    """Trace Telegram send with full stack"""
-    stack = "".join(traceback.format_stack(limit=5))
-    print(f"\n🚨 TELEGRAM SEND TRACED [{tag}] 🚨\n{stack}\n")
+from utils.debug_trace import debug_trace
 
 async def send_notification(channel: str, data: dict) -> bool:
     """
@@ -49,7 +44,7 @@ async def send_telegram_notification(data: dict) -> bool:
                 "parse_mode": "HTML"
             }
             
-            debug_trace("alpha_meme_analyzer/backend/app/services/notifications.py/send_telegram_notification")
+            debug_trace()
             async with session.post(url, json=payload) as response:
                 return response.status == 200
                 
