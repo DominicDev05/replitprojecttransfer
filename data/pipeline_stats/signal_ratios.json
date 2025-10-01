@@ -89,8 +89,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Earth:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 239747.65551579505,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759334551.546041,
+      "token_name": "Air",
+      "token_address": "6xwUh6hVrVhWH8fe5zgmHvwWNnQsSGuhMxYLwCdX45mn",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Air is a BUY:**\n1. viral social activity\n2. good liquidity 30.1%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 236709.01028865852,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759335947.3032598,
+      "token_name": "The Aura Shift",
+      "token_address": "ERws9eoTKEQ3HJbdXEtEDZLsT7c8tGUkuWqnugszpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on The Aura Shift:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+      "market_cap": 174578.03618599146,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759333771.5077293,
-  "total_signals": 9
+  "last_updated": 1759335947.303267,
+  "total_signals": 11
 }

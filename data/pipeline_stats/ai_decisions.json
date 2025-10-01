@@ -356,5 +356,33 @@
     "pattern_match_count": 494,
     "historical_win_rate": 0.016194331983805668,
     "datetime": "2025-10-01 15:49:30"
+  },
+  {
+    "token_name": "Air",
+    "token_address": "6xwUh6hVrVhWH8fe5zgmHvwWNnQsSGuhMxYLwCdX45mn",
+    "timestamp": 1759334551.5094702,
+    "ai_confidence": 70.0,
+    "signal_category": "HIGH_CONVICTION",
+    "signal_type": "BUY",
+    "conviction_score": 7,
+    "market_cap": 236709.01028865852,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Air is a BUY:**\n1. viral social activity\n2. good liquidity 30.1%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 480,
+    "historical_win_rate": 0.014583333333333334,
+    "datetime": "2025-10-01 16:02:31"
+  },
+  {
+    "token_name": "The Aura Shift",
+    "token_address": "ERws9eoTKEQ3HJbdXEtEDZLsT7c8tGUkuWqnugszpump",
+    "timestamp": 1759335947.268568,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 174578.03618599146,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on The Aura Shift:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 496,
+    "historical_win_rate": 0.016129032258064516,
+    "datetime": "2025-10-01 16:25:47"
   }
 ]

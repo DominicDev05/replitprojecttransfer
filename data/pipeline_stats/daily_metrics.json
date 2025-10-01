@@ -43,13 +43,13 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 11,
+    "total_decisions": 13,
     "high_confidence_bullish": 0,
-    "learning_signals": 11,
-    "avg_ai_confidence": 50.36363636363637,
-    "avg_conviction_score": 4.454545454545454,
-    "confidence_sum": 554.0,
-    "conviction_sum": 49,
+    "learning_signals": 13,
+    "avg_ai_confidence": 51.61538461538461,
+    "avg_conviction_score": 4.615384615384615,
+    "confidence_sum": 671.0,
+    "conviction_sum": 60,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
@@ -61,7 +61,9 @@
       "ShredCoin",
       " Bella The Smiling Dog",
       "Earth",
-      "Earth"
+      "Earth",
+      "Air",
+      "The Aura Shift"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
