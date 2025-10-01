@@ -911,5 +911,57 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "A86eBNymW7NUYpDLaNPcQy5RBv6EfFsxaqLd6vN2sziz": {
+    "token_name": "PEACE",
+    "attempts": 1,
+    "last_attempt_time": 1759356105.998089,
+    "first_attempt_time": 1759356105.998089,
+    "last_rejection_reason": "Liquidity/MC ratio 1.9% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759356105.998089,
+        "reason": "Liquidity/MC ratio 1.9% too high (max 100%)"
+      }
+    ]
+  },
+  "6v4CSqo7aaRXLodu7bMQCNKcR787dnEhSScAbAhotUqA": {
+    "token_name": "we just ape",
+    "attempts": 1,
+    "last_attempt_time": 1759356106.0256588,
+    "first_attempt_time": 1759356106.0256588,
+    "last_rejection_reason": "5min volume spike 112.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759356106.0256588,
+        "reason": "5min volume spike 112.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "rZizkwmVdV8Xft5FzkfjQq2jM1cvZV8s459gUbwdaos": {
+    "token_name": "PINKAT",
+    "attempts": 1,
+    "last_attempt_time": 1759356106.1172245,
+    "first_attempt_time": 1759356106.1172245,
+    "last_rejection_reason": "5min volume spike 78.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759356106.1172245,
+        "reason": "5min volume spike 78.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5vDVVTUChUdvzprCDtMMM5DytwvUvNps6UYn3zHapump": {
+    "token_name": "Sombrero Meme",
+    "attempts": 1,
+    "last_attempt_time": 1759356106.793633,
+    "first_attempt_time": 1759356106.793633,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759356106.793633,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }
