@@ -199,8 +199,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Bloomer Arc:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
       "market_cap": 161015.99620739464,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759356670.009813,
+      "token_name": "Acorn Land Labs",
+      "token_address": "4FHrb6DQ5nLnumsxJQiZB9i1oZwHry6W63766J8Lpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Acorn Land Labs is a BUY:**\n1. viral social activity\n2. good liquidity 43.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 82852.38582075867,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759351937.8596556,
-  "total_signals": 20
+  "last_updated": 1759356670.0098195,
+  "total_signals": 21
 }

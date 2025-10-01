@@ -523,5 +523,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-01T22:11:10.001148",
+    "token_name": "Acorn Land Labs",
+    "token_symbol": "$ALL",
+    "token_address": "4FHrb6DQ5nLnumsxJQiZB9i1oZwHry6W63766J8Lpump",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "confidence_percentage": 65.0,
+    "market_cap_at_signal": 82852.38582075867,
+    "liquidity_at_signal": 35616.26,
+    "volume_5min_at_signal": 3660.0,
+    "volume_24h_at_signal": 94259.63,
+    "price_at_signal": 8.196e-05,
+    "age_hours_at_signal": 2.2799661194444445,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 14,
+    "avg_engagement": 1158.7894736842106,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

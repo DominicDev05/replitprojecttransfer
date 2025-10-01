@@ -43,13 +43,13 @@
   },
   "2025-10-01": {
     "date": "2025-10-01",
-    "total_decisions": 23,
+    "total_decisions": 24,
     "high_confidence_bullish": 0,
-    "learning_signals": 23,
-    "avg_ai_confidence": 52.43478260869565,
-    "avg_conviction_score": 4.6521739130434785,
-    "confidence_sum": 1206.0,
-    "conviction_sum": 107,
+    "learning_signals": 24,
+    "avg_ai_confidence": 52.958333333333336,
+    "avg_conviction_score": 4.708333333333333,
+    "confidence_sum": 1271.0,
+    "conviction_sum": 113,
     "tokens_processed": [
       "Cancel Netflix",
       "ScapeFun",
@@ -73,7 +73,8 @@
       "Fire",
       "Fire",
       "market cap",
-      "Bloomer Arc"
+      "Bloomer Arc",
+      "Acorn Land Labs"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -524,5 +524,19 @@
     "pattern_match_count": 505,
     "historical_win_rate": 0.015841584158415842,
     "datetime": "2025-10-01 20:52:17"
+  },
+  {
+    "token_name": "Acorn Land Labs",
+    "token_address": "4FHrb6DQ5nLnumsxJQiZB9i1oZwHry6W63766J8Lpump",
+    "timestamp": 1759356669.660718,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 82852.38582075867,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Acorn Land Labs is a BUY:**\n1. viral social activity\n2. good liquidity 43.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 449,
+    "historical_win_rate": 0.004454342984409799,
+    "datetime": "2025-10-01 22:11:09"
   }
 ]

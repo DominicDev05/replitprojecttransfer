@@ -17,18 +17,109 @@ logger = logging.getLogger(__name__)
 class HourlyStatisticsReporter:
     """Tracks and reports comprehensive pipeline statistics every hour"""
     
+    PERSISTENCE_FILE = "/tmp/hourly_stats_data.json"
+    
     def __init__(self):
         self.telegram_token = os.environ.get('TELEGRAM_BOT_TOKEN')
         self.telegram_channel = os.environ.get('TELEGRAM_CHANNEL_ID')
         
-        # Statistics counters
-        self.reset_counters()
-        self.start_time = datetime.now()
-        self.last_report_time = datetime.now()
+        # Load persisted data or initialize fresh
+        self._load_persisted_data()
         
         logger.info("📊 Hourly Statistics Reporter initialized")
         logger.info(f"   Telegram Channel: {self.telegram_channel}")
         logger.info(f"   Reporting interval: Every 60 minutes")
+        
+        # Show time until next report
+        if self.last_report_time:
+            time_since = (datetime.now() - self.last_report_time).total_seconds() / 60
+            time_remaining = max(0, 60 - time_since)
+            logger.info(f"   ⏰ Next report in: {time_remaining:.1f} minutes")
+            logger.info(f"   📊 Current stats: {self.stats['discovered']} discovered, {self.stats['telegram_sent']} sent")
+    
+    def _load_persisted_data(self):
+        """Load persisted statistics from disk with robust validation"""
+        try:
+            if os.path.exists(self.PERSISTENCE_FILE):
+                with open(self.PERSISTENCE_FILE, 'r') as f:
+                    data = json.load(f)
+                
+                # Validate required keys exist
+                if 'stats' not in data or not isinstance(data['stats'], dict):
+                    logger.warning("⚠️ Corrupted persistence file: missing or invalid 'stats'")
+                    raise ValueError("Invalid stats data")
+                
+                # Get stats with validation
+                stats = data['stats']
+                
+                # Initialize with defaults first
+                self.reset_counters()
+                
+                # Restore each counter safely with validation
+                for key in self.stats.keys():
+                    if key in stats:
+                        if key == 'unique_tokens':
+                            # Convert list back to set
+                            self.stats['unique_tokens'] = set(stats['unique_tokens'])
+                        elif key == 'rejected_reasons':
+                            # Convert dict back to defaultdict
+                            self.stats['rejected_reasons'] = defaultdict(int, stats['rejected_reasons'])
+                        else:
+                            self.stats[key] = stats[key]
+                
+                # Restore timestamps
+                last_report_str = data.get('last_report_time')
+                if last_report_str:
+                    self.last_report_time = datetime.fromisoformat(last_report_str)
+                else:
+                    self.last_report_time = datetime.now()
+                
+                start_time_str = data.get('start_time')
+                if start_time_str:
+                    self.start_time = datetime.fromisoformat(start_time_str)
+                else:
+                    self.start_time = datetime.now()
+                
+                logger.info("✅ Loaded persisted statistics from disk")
+                logger.info(f"   Last report: {self.last_report_time.strftime('%Y-%m-%d %H:%M:%S')}")
+            else:
+                # No persisted data, start fresh
+                self.reset_counters()
+                self.start_time = datetime.now()
+                self.last_report_time = datetime.now()
+                logger.info("📝 Starting with fresh statistics")
+        
+        except Exception as e:
+            logger.error(f"❌ Error loading persisted data: {e} - starting fresh")
+            # Fall back to fresh counters
+            self.reset_counters()
+            self.start_time = datetime.now()
+            self.last_report_time = datetime.now()
+    
+    def _save_to_disk(self):
+        """Save current statistics to disk for persistence"""
+        try:
+            # Prepare data for JSON serialization
+            data = {
+                'stats': {
+                    **self.stats,
+                    'unique_tokens': list(self.stats['unique_tokens']),  # Convert set to list
+                    'rejected_reasons': dict(self.stats['rejected_reasons'])  # Convert defaultdict to dict
+                },
+                'last_report_time': self.last_report_time.isoformat(),
+                'start_time': self.start_time.isoformat()
+            }
+            
+            # Atomic write using temp file
+            temp_file = f"{self.PERSISTENCE_FILE}.tmp"
+            with open(temp_file, 'w') as f:
+                json.dump(data, f, indent=2)
+            
+            # Atomic rename
+            os.replace(temp_file, self.PERSISTENCE_FILE)
+            
+        except Exception as e:
+            logger.error(f"❌ Error saving statistics to disk: {e}")
     
     def reset_counters(self):
         """Reset all statistics counters for a new hour"""
@@ -58,44 +149,53 @@ class HourlyStatisticsReporter:
     def log_discovery(self, count: int):
         """Log discovered tokens count"""
         self.stats['discovered'] += count
+        self._save_to_disk()
     
     def log_validation_passed(self, token_name: str):
         """Log token passing validation"""
         self.stats['validation_passed'] += 1
         self.stats['unique_tokens'].add(token_name)
+        self._save_to_disk()
     
     def log_volume_blocked(self, token_name: str):
         """Log token blocked for volume manipulation"""
         self.stats['volume_blocked'] += 1
         self.stats['rejected_reasons']['Volume Manipulation'] += 1
+        self._save_to_disk()
     
     def log_chart_blocked(self, token_name: str, reason: str):
         """Log token blocked by chart safety filter"""
         self.stats['chart_blocked'] += 1
         self.stats['rejected_reasons'][f'Chart Safety ({reason})'] += 1
+        self._save_to_disk()
     
     def log_market_failed(self, token_name: str):
         """Log token failing market validation"""
         self.stats['market_failed'] += 1
         self.stats['rejected_reasons']['No Trading Pairs'] += 1
+        self._save_to_disk()
     
     def log_security_passed(self, token_name: str):
         """Log token passing security checks"""
         self.stats['security_passed'] += 1
+        self._save_to_disk()
     
     def log_security_failed(self, token_name: str, reason: str):
         """Log token failing security checks"""
         self.stats['security_failed'] += 1
         self.stats['rejected_reasons'][f'Security ({reason})'] += 1
+        self._save_to_disk()
     
     def log_social_passed(self, token_name: str):
         """Log token passing social verification"""
         self.stats['social_passed'] += 1
+        self._save_to_disk()
     
     def log_social_failed(self, token_name: str):
         """Log token failing social verification"""
         self.stats['social_failed'] += 1
         self.stats['rejected_reasons']['Social Verification'] += 1
+        self._save_to_disk()
     
     def log_ai_analyzed(self, token_name: str, signal_type: str, confidence: float):
         """Log AI analysis"""
@@ -107,22 +207,28 @@ class HourlyStatisticsReporter:
         elif signal_type in ['LEARNING', 'DATA_COLLECTION']:
             self.stats['learning_signals'] += 1
             self.stats['total_signals'] += 1
+        
+        self._save_to_disk()
     
     def log_telegram_sent(self, token_name: str, signal_type: str):
         """Log successful Telegram send"""
         self.stats['telegram_sent'] += 1
+        self._save_to_disk()
     
     def log_telegram_failed(self, token_name: str, error: str):
         """Log failed Telegram send"""
         self.stats['telegram_failed'] += 1
+        self._save_to_disk()
     
     def log_api_error(self):
         """Log API error"""
         self.stats['api_errors'] += 1
+        self._save_to_disk()
     
     def log_rate_limit(self):
         """Log rate limit hit"""
         self.stats['rate_limits'] += 1
+        self._save_to_disk()
     
     def should_send_report(self) -> bool:
         """Check if it's time to send hourly report"""
@@ -222,6 +328,8 @@ class HourlyStatisticsReporter:
                 # Reset counters for next hour
                 self.reset_counters()
                 self.last_report_time = datetime.now()
+                # CRITICAL: Persist the reset state immediately
+                self._save_to_disk()
             else:
                 logger.error("❌ Failed to send hourly report")
     
@@ -235,6 +343,8 @@ class HourlyStatisticsReporter:
             logger.info("✅ Manual report sent successfully")
             self.reset_counters()
             self.last_report_time = datetime.now()
+            # CRITICAL: Persist the reset state immediately
+            self._save_to_disk()
         
         return success
 
