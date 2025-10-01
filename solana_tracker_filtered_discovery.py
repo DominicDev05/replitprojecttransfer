@@ -63,7 +63,7 @@ class SolanaTrackerFilteredDiscovery:
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
             "min_age_minutes": 5,       # USER: Minimum 5 minutes age
             "max_age_hours": 24,        # USER: Extended to 24 hours maximum
-            "max_volume_mc_ratio": 12.0  # USER: Balanced 12x limit per architect recommendation (safer than 50x)
+            "max_volume_mc_ratio": 50.0  # USER: Increased to 50x to allow more tokens through to AI stage
         }
         
         # DexScreener fallback configuration

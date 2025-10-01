@@ -4,21 +4,28 @@
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot optimized for consistent 30% gains while minimizing losses over 50%. After comprehensive performance analysis showing 14.3% success rate with excessive rugs and losses, the system has been completely optimized with AI learning, enhanced filtering, and data-driven improvements. The bot now targets sustainable performance over high-risk chasing, employing historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals.
 
 ## Recent Changes (October 1, 2025)
+
+**Fresh Telegram Sender v3.0 & New Channel:**
+- ✅ Created `fresh_telegram_sender.py` - completely rebuilt from scratch to replace all legacy formatting bugs
+- ✅ Fixed persistent formatting issues: Clean hours ("2 hours ago" not "1.185..."), correct multipliers (5.5x/11.5x), AI Confidence display
+- ✅ Version stamp `[✅ FRESH v3.0 ACTIVE]` included in all signals for verification
+- ✅ New Telegram channel (ID: -1002949350483) linked exclusively to fresh sender
+- ✅ Updated Telegram Network Guard to authorize fresh sender
+- ✅ Old channel abandoned - all future signals go to new channel with correct formatting
+
+**Lowered Filtering Criteria (User Requested):**
+- ✅ **Volume/MC Ratio**: Increased from 12x to **50x** to allow more tokens with momentum to pass
+- ✅ **Social Verification**: Changed from "2 out of 3" to **"1 out of 3"** metrics required
+- ✅ **Tweet Threshold**: Lowered from 15 to **10 tweets**
+- ✅ **User Threshold**: Lowered from 8 to **5 unique users**
+- 🎯 **Goal**: Allow 3-5x more tokens to reach the AI stage for better signal frequency
+
 **Super AI Engine Integration:**
 - ✅ Created unified `super_ai_engine.py` combining conviction scoring, AI confidence analysis, and pattern matching
 - ✅ Implemented dual-signal architecture: BUY signals (≥60% AI confidence) vs LEARNING signals (30-59% confidence)
 - ✅ BUY signals include AI bullish reasoning explaining why the token is a strong opportunity
 - ✅ LEARNING signals tagged "📚 APPROVED FOR DATA LEARNING" to build historical pattern database
-- ✅ Deleted fragmented `V2_conviction_scoring_complete.py` - all scoring now unified in Super AI
-- ✅ Streamlined pipeline: start_bot.py → super_ai.analyze_token() → unified_sender.signal_bus
-
-**Telegram Send Path Security & Logging:**
-- ✅ Comprehensive trace logging across all Telegram send functions (unified_sender, start_bot)
-- ✅ Every send logs: file/function/token/decision with message preview for debugging
-- ✅ Fixed formatting bugs: "AI Confidence" (not "Bot Confidence"), clean hour formatting ("4 hours ago" not "4.512... hours ago")
-- ✅ Corrected multipliers: 5.5x/11.5x for BUY signals (was showing variable 4x-17x)
-- ✅ Legacy pattern blocking: Detects and blocks old "Bot Confidence" messages to prevent regressions
-- ✅ Confirmed by architect: unified_sender.py is the ONLY active send path, no bypass routes exist
+- ✅ Streamlined pipeline: start_bot.py → super_ai.analyze_token() → fresh_telegram_sender
 
 **Previous Updates (September 30, 2025):**
 - ✅ Eliminated all legacy bypass pathways that could send signals without AI confidence checks
@@ -40,17 +47,18 @@ The system utilizes an advanced multi-stage pipeline with 7 expert enhancements 
 
 1.  **Progressive Token Reprocessing**: Multi-stage retry system (15min, 1hr, 3hr intervals) allows tokens to mature and meet criteria over time, preventing premature rejection of promising opportunities.
 
-2.  **Optimized Discovery Stage**: Enhanced filtering (market cap $150K-$400K, liquidity $60K-$300K, age 2-24 hours, volume $300K+) based on analysis of 92 buy outcomes and 255 exit decisions.
+2.  **Optimized Discovery Stage**: Enhanced filtering (market cap $50K-$400K, liquidity $5K minimum, age 5min-24 hours, volume $3K+) optimized for early detection.
 
-3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 12x volume/MC ratio - balanced increase from 8x per architect recommendation).
+3.  **Market Validation**: Validates real trading activity with bot manipulation detection (max 50x volume/MC ratio - increased to allow more momentum tokens through to AI).
 
 4.  **Security Verification**: Enhanced GoPlus API analysis with bulletproof 7-layer security (risk score 7/10 minimum, honeypot detection, liquidity locks $60K+, zero-tolerance failure blocking).
 
-5.  **Social Verification with Trending Detection**: 
+5.  **Social Verification with Trending Detection** (Lowered Thresholds): 
    - Twitter trending status (trending vs normal)
    - Acceleration velocity tracking (2x-5x+ acceleration)
    - Influencer score (0-100) based on verified users & high-follower accounts
-   - Balanced scoring (70-90 range) avoiding manipulation indicators
+   - **Flexible 1-out-of-3 system**: Only 1 of (10+ tweets, 5+ users, 300+ engagement) required
+   - Balanced scoring avoiding manipulation indicators
 
 6.  **Technical Chart Analysis (TA)**:
    - RSI calculation (14-period) for overbought/oversold detection

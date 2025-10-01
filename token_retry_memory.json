@@ -4498,5 +4498,125 @@
         "reason": "Volume/MC ratio 20.5x exceeds 12.0x limit (STANDARD, 1183.9m old)"
       }
     ]
+  },
+  "EQf5A1SCyeGmXFrBnjK1oeR2ZfLbCNhTcTtKzyEGZzjk": {
+    "token_name": "Reality VS Netflix",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.484266,
+    "first_attempt_time": 1759348648.484266,
+    "last_rejection_reason": "Volume/MC ratio 28.6x exceeds 12.0x limit (STANDARD, 7.7m old)",
+    "rejection_history": [
+      {
+        "time": 1759348648.484266,
+        "reason": "Volume/MC ratio 28.6x exceeds 12.0x limit (STANDARD, 7.7m old)"
+      }
+    ]
+  },
+  "AuvoMsAMLZsTnghp7N89JaXYWEkBeDs6A8vYRqaMP294": {
+    "token_name": "Amazon.",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.4983792,
+    "first_attempt_time": 1759348648.4983792,
+    "last_rejection_reason": "5min volume spike 325.8x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.4983792,
+        "reason": "5min volume spike 325.8x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "Hf6X3rwUD5i73YNWvALhpW4E5TRSi31ip3rkZLScY3V1": {
+    "token_name": "\ud83e\udd8a\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.514693,
+    "first_attempt_time": 1759348648.514693,
+    "last_rejection_reason": "5min volume spike 30.6x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.514693,
+        "reason": "5min volume spike 30.6x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FZWwRj5XgKhxcZ7uQHN1dYAz9PMXHR3AvDiMeYMyyESy": {
+    "token_name": "Reality VS Netflix",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.5332937,
+    "first_attempt_time": 1759348648.5332937,
+    "last_rejection_reason": "5min volume spike 37.0x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.5332937,
+        "reason": "5min volume spike 37.0x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3RNxC24e2GLcgwWC9vTc2qy65tiWRXsWyUsPvpfEj3Jk": {
+    "token_name": "sombwewos",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.5564187,
+    "first_attempt_time": 1759348648.5564187,
+    "last_rejection_reason": "5min volume spike 35.8x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.5564187,
+        "reason": "5min volume spike 35.8x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "pcaXWLHjkRfaMJf5nhNhbdm6BmPrAL5Suv5SE41daos": {
+    "token_name": "Zygo the frog",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.5825274,
+    "first_attempt_time": 1759348648.5825274,
+    "last_rejection_reason": "5min volume spike 61.8x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.5825274,
+        "reason": "5min volume spike 61.8x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "Dn5cVZ9AvJVzk5b7za9YNkzkCMbrXkPvEbC4wMBMpump": {
+    "token_name": "StatiCKy",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.6090765,
+    "first_attempt_time": 1759348648.6090765,
+    "last_rejection_reason": "5min volume spike 23.7x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.6090765,
+        "reason": "5min volume spike 23.7x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "D3pywFmp4wd78GvJCDrTsgZHQsLQG93SEcn7pVYSuDjB": {
+    "token_name": "Cancel Netflix.",
+    "attempts": 1,
+    "last_attempt_time": 1759348648.6222856,
+    "first_attempt_time": 1759348648.6222856,
+    "last_rejection_reason": "5min volume spike 84.6x exceeds 12.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759348648.6222856,
+        "reason": "5min volume spike 84.6x exceeds 12.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8Bc5SFMC668AqT9CHcEdJiJZtu2oYoXG7iLPWKkSbonk": {
+    "token_name": "DU2",
+    "attempts": 4,
+    "last_attempt_time": 1759348666.0012524,
+    "first_attempt_time": 1759348666.0012524,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.5x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.5x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759348666.0012524,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.5x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }

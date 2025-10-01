@@ -139,12 +139,12 @@ class SocialVerifier:
             # Get average engagement for stricter filtering
             avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
             
-            # FLEXIBLE 2-OUT-OF-3 VERIFICATION SYSTEM
+            # FLEXIBLE 1-OUT-OF-3 VERIFICATION SYSTEM (USER REQUESTED)
             if self.criteria["quality_filter_enabled"]:
-                # Define the three key metrics with relaxed thresholds
-                tweets_threshold = mention_count >= 15  # Relaxed from 20+
-                users_threshold = unique_users >= 8     # Relaxed from higher values
-                engagement_threshold = avg_engagement >= 300  # Relaxed from 400+
+                # Define the three key metrics with USER-LOWERED thresholds
+                tweets_threshold = mention_count >= 10  # USER: Lowered from 15 to 10
+                users_threshold = unique_users >= 5     # USER: Lowered from 8 to 5
+                engagement_threshold = avg_engagement >= 300  # Keep at 300
                 
                 # Count how many metrics pass
                 metrics_passed = sum([tweets_threshold, users_threshold, engagement_threshold])
@@ -154,15 +154,18 @@ class SocialVerifier:
                 if social_metrics and 'tweets' in str(social_metrics):
                     verified_boost = 5
                 
-                # PASS CONDITIONS: 2 out of 3 metrics OR high social score
-                if metrics_passed >= 2:
+                # PASS CONDITIONS: 1 out of 3 metrics OR high social score (USER REQUESTED)
+                if metrics_passed >= 1:
                     # Calculate score based on performance level
                     if metrics_passed == 3:
                         social_score = 85 + verified_boost  # All 3 metrics passed
                         tier_name = "TIER 1 (3/3 metrics)"
-                    else:
+                    elif metrics_passed == 2:
                         social_score = 70 + verified_boost  # 2 out of 3 metrics passed
                         tier_name = "TIER 2 (2/3 metrics)"
+                    else:
+                        social_score = 55 + verified_boost  # 1 out of 3 metrics passed
+                        tier_name = "TIER 3 (1/3 metrics)"
                     
                     is_viable = True
                     logger.info(f"✅ {tier_name} PASSED for {token_name}")
@@ -179,8 +182,8 @@ class SocialVerifier:
                 
                 # Enhanced logging for transparency
                 logger.info(f"📊 METRIC ANALYSIS for {token_name}:")
-                logger.info(f"  Tweets ≥15: {mention_count} {'✅' if tweets_threshold else '❌'}")
-                logger.info(f"  Users ≥8: {unique_users} {'✅' if users_threshold else '❌'}")
+                logger.info(f"  Tweets ≥10: {mention_count} {'✅' if tweets_threshold else '❌'}")
+                logger.info(f"  Users ≥5: {unique_users} {'✅' if users_threshold else '❌'}")
                 logger.info(f"  Avg Engagement ≥300: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
                 logger.info(f"  Metrics Passed: {metrics_passed}/3")
                 logger.info(f"  Social Score: {social_score}/100")
