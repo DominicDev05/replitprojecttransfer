@@ -5,6 +5,14 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 
 ## Recent Changes (October 1, 2025)
 
+**Automated Hourly Statistics Reporter:**
+- ✅ Created `hourly_statistics_reporter.py` - fully automated pipeline performance tracking and Telegram reporting
+- ✅ Comprehensive funnel tracking: Discovery → Volume → Security → Social → AI → Telegram delivery
+- ✅ Positive-only funnel display showing passing tokens at each stage (no "blocked/failed" language per user preference)
+- ✅ Automatic hourly reports sent to Telegram channel -1002949350483
+- ✅ Full pipeline instrumentation: All stages tracked with both pass/fail metrics for complete visibility
+- ✅ Signal breakdown showing BUY vs LEARNING signal distribution
+
 **Fresh Telegram Sender v3.0 & New Channel:**
 - ✅ Created `fresh_telegram_sender.py` - completely rebuilt from scratch to replace all legacy formatting bugs
 - ✅ Fixed persistent formatting issues: Clean hours ("2 hours ago" not "1.185..."), correct multipliers (5.5x/11.5x), AI Confidence display
