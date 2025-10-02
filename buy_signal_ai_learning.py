@@ -226,6 +226,13 @@ class BuySignalAILearning:
         except Exception as e:
             logger.error(f"Error saving buy learning data: {e}")
     
+    def reload_learning_data(self):
+        """Reload buy learning data from files - called after new outcomes are added"""
+        logger.info("🔄 Reloading buy signal learning data...")
+        self.load_buy_learning_data()
+        self.load_user_criteria_education()
+        logger.info("✅ Buy signal learning data reloaded - AI will use latest outcomes")
+    
     def record_buy_signal_outcome(self, token_data: Dict[str, Any], final_roi: float, 
                                 max_roi: float, hours_held: float, conviction_score: int, exit_reason: str = "unknown"):
         """Record the outcome of a buy signal for AI learning - SUSTAINABLE ROI FOCUSED"""

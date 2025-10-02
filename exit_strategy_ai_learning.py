@@ -93,6 +93,12 @@ class ExitStrategyAILearning:
         except Exception as e:
             logger.error(f"Error saving exit learning data: {e}")
     
+    def reload_learning_data(self):
+        """Reload exit learning data from files - called after new exit signals are added"""
+        logger.info("🔄 Reloading exit strategy learning data...")
+        self.load_exit_learning_data()
+        logger.info("✅ Exit strategy learning data reloaded - AI will use latest outcomes")
+    
     def record_take_profit_outcome(self, token_data: Dict[str, Any], 
                                  take_profit_level: int, roi_at_exit: float, 
                                  max_roi_achieved: float, hours_held: float):

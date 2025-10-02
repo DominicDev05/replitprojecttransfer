@@ -2915,5 +2915,73 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "HTeHN8RjQ8L93obi9iX7u6MX5ALPXLCqokSj4vbsR9pw": {
+    "token_name": "Just Elizabeth Cat",
+    "attempts": 1,
+    "last_attempt_time": 1759410265.2037764,
+    "first_attempt_time": 1759410265.2037764,
+    "last_rejection_reason": "5min volume spike 323.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759410265.2037764,
+        "reason": "5min volume spike 323.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4u4LaVtu5xWngxhg8qpqgcxygepjEHsUYHbScugtnJs1": {
+    "token_name": "Polyhedra",
+    "attempts": 1,
+    "last_attempt_time": 1759410265.2898784,
+    "first_attempt_time": 1759410265.2898784,
+    "last_rejection_reason": "5min volume spike 144.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759410265.2898784,
+        "reason": "5min volume spike 144.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "C1WgYJvKYcMWx3CcebuheiMxkRwVEbosTVSosJYSCvKU": {
+    "token_name": "GOATLON MUSK.",
+    "attempts": 1,
+    "last_attempt_time": 1759410345.395411,
+    "first_attempt_time": 1759410345.395411,
+    "last_rejection_reason": "5min volume spike 79.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759410345.395411,
+        "reason": "5min volume spike 79.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GcNMS5afndb5F6ZsWFirXwcA5EeTy8E9xHyrMZGapump": {
+    "token_name": "Justice for Max",
+    "attempts": 4,
+    "last_attempt_time": 1759410346.3610895,
+    "first_attempt_time": 1759410346.3610895,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 30.4x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 30.4x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759410346.3610895,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 30.4x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "67CZkw3Z4mYzEWdzGUSLZxwSkETzHyxmi64LVceaTQNv": {
+    "token_name": "Baby Troll",
+    "attempts": 1,
+    "last_attempt_time": 1759410360.1365716,
+    "first_attempt_time": 1759410360.1365716,
+    "last_rejection_reason": "Volume/MC ratio 127.8x exceeds 50.0x limit (STANDARD, 1347.5m old)",
+    "rejection_history": [
+      {
+        "time": 1759410360.1365716,
+        "reason": "Volume/MC ratio 127.8x exceeds 50.0x limit (STANDARD, 1347.5m old)"
+      }
+    ]
   }
 }

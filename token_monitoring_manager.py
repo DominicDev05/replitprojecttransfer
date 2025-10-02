@@ -690,6 +690,14 @@ class TokenMonitoringManager:
                     db.session.add(exit_signal)
                     db.session.commit()
                     logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
+                
+                # 📊 LOG TO HOURLY STATS
+                try:
+                    from hourly_statistics_reporter import stats_reporter
+                    if stats_reporter:
+                        stats_reporter.log_tp_signal(state.name)
+                except Exception as stats_error:
+                    logger.error(f"❌ Failed to log TP signal to stats: {stats_error}")
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
@@ -770,6 +778,33 @@ class TokenMonitoringManager:
                     db.session.add(exit_signal)
                     db.session.commit()
                     logger.info(f"💾 Saved SELL signal to database: {state.name} ({outcome})")
+                
+                # 📊 LOG TO HOURLY STATS
+                try:
+                    from hourly_statistics_reporter import stats_reporter
+                    if stats_reporter:
+                        stats_reporter.log_sell_signal(state.name)
+                except Exception as stats_error:
+                    logger.error(f"❌ Failed to log SELL signal to stats: {stats_error}")
+                
+                # 🧠 RELOAD AI LEARNING DATA - CRITICAL FOR CONTINUOUS IMPROVEMENT
+                logger.info(f"🔄 Reloading AI learning data after {state.name} exit...")
+                try:
+                    # Import and reload exit strategy AI
+                    from exit_strategy_ai_learning import exit_learning_system
+                    if exit_learning_system:
+                        exit_learning_system.reload_learning_data()
+                        logger.info("✅ Exit Strategy AI learning data reloaded")
+                    
+                    # Import and reload buy signal AI
+                    from buy_signal_ai_learning import buy_learning_system
+                    if buy_learning_system:
+                        buy_learning_system.reload_learning_data()
+                        logger.info("✅ Buy Signal AI learning data reloaded")
+                    
+                    logger.info(f"🎓 AI systems updated - next signal will use {state.name} outcome data")
+                except Exception as reload_error:
+                    logger.error(f"❌ Failed to reload AI learning data: {reload_error}")
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
