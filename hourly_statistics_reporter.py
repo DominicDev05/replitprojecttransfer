@@ -267,30 +267,37 @@ class HourlyStatisticsReporter:
         self._save_to_database()
     
     def should_send_report(self) -> bool:
-        """Check if it's time to send hourly report"""
-        time_since_last_report = datetime.now() - self.last_report_time
-        return time_since_last_report >= timedelta(hours=1)
+        """Check if it's time to send hourly report - ONLY on full hours (XX:00)"""
+        now = datetime.now()
+        current_hour = now.hour
+        current_minute = now.minute
+        
+        # Get last report hour
+        last_hour = self.last_report_time.hour
+        
+        # Only send if:
+        # 1. Current minute is 00 (on the hour)
+        # 2. We haven't sent a report for this hour yet
+        is_on_the_hour = current_minute == 0
+        is_new_hour = current_hour != last_hour
+        
+        return is_on_the_hour and is_new_hour
     
     def generate_report(self) -> str:
         """Generate comprehensive statistics report"""
         now = datetime.now()
-        duration = now - self.last_report_time
-        hours = duration.total_seconds() / 3600
         
-        # Calculate pass rates
-        total_discovered = self.stats['discovered']
-        validation_rate = (self.stats['validation_passed'] / total_discovered * 100) if total_discovered > 0 else 0
-        social_total = self.stats['social_passed'] + self.stats['social_failed']
-        social_rate = (self.stats['social_passed'] / social_total * 100) if social_total > 0 else 0
+        # Get top 3 tokens by ROI from signal tracking
+        top_tokens = self._get_top_performing_tokens()
+        top_tokens_text = "\n".join([f"  {i+1}. {t['name']}: {t['roi']:+.1f}%" for i, t in enumerate(top_tokens)]) if top_tokens else "  No signals tracked yet"
         
-        # Build clean funnel report (ONLY passing metrics - user preference)
+        # Build clean funnel report
         report = f"""📊 **HOURLY PIPELINE REPORT**
-⏰ {now.strftime('%Y-%m-%d %H:%M:%S')}
-⏱️ Period: {hours:.1f} hours
+🕐 Hour: {now.strftime('%H:00')}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-**📈 TOKEN FUNNEL (Passing Only):**
+**📈 TOKEN FUNNEL:**
 
 🔍 Discovered: {self.stats['discovered']} tokens
     ↓
@@ -312,14 +319,39 @@ class HourlyStatisticsReporter:
 • 💰 TP Signals: {self.stats['tp_signals']}
 • 🚨 SELL Signals: {self.stats['sell_signals']}
 
-**📊 CONVERSION RATES:**
-• Discovery → AI: {(self.stats['ai_analyzed'] / self.stats['discovered'] * 100) if self.stats['discovered'] > 0 else 0:.1f}%
-• AI → Signals: {(self.stats['total_signals'] / self.stats['ai_analyzed'] * 100) if self.stats['ai_analyzed'] > 0 else 0:.1f}%
-
-**⏱️ NEXT REPORT:** {(now + timedelta(hours=1)).strftime('%H:%M:%S')}
+**🏆 TOP 3 TOKENS:**
+{top_tokens_text}
 """
         
         return report
+    
+    def _get_top_performing_tokens(self) -> List[Dict[str, Any]]:
+        """Get top 3 performing tokens from exit signals database"""
+        try:
+            with app.app_context():
+                # Get top 3 completed exit signals by ROI
+                from models import ExitSignal
+                
+                top_exits = db.session.query(ExitSignal).filter(
+                    ExitSignal.exit_roi_pct.isnot(None),
+                    ExitSignal.exit_type == 'SELL'  # Only completed exits
+                ).order_by(
+                    ExitSignal.exit_roi_pct.desc()
+                ).limit(3).all()
+                
+                if not top_exits:
+                    return []
+                
+                return [
+                    {
+                        'name': exit.token_name,
+                        'roi': exit.exit_roi_pct
+                    }
+                    for exit in top_exits
+                ]
+        except Exception as e:
+            logger.debug(f"Could not load top performers: {e}")
+            return []
     
     def send_report_to_telegram(self, report: str):
         """Send statistics report to Telegram"""
@@ -363,10 +395,10 @@ class HourlyStatisticsReporter:
         if self.should_send_report():
             # 🔒 Set lock IMMEDIATELY to prevent race condition
             self._sending_report = True
+            old_time = self.last_report_time  # Initialize before try block
             
             try:
                 # ⏰ Update timestamp BEFORE sending to prevent duplicates
-                old_time = self.last_report_time
                 self.last_report_time = datetime.now()
                 
                 logger.info("📊 Generating hourly statistics report...")
