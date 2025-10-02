@@ -538,5 +538,19 @@
     "pattern_match_count": 449,
     "historical_win_rate": 0.004454342984409799,
     "datetime": "2025-10-01 22:11:09"
+  },
+  {
+    "token_name": "ADLOWS",
+    "token_address": "EbWx89dZ7cMceY6CAyeK13au7FD4eGata6KV2AyvBLV",
+    "timestamp": 1759367385.8091154,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 125777.81115889188,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on ADLOWS:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 507,
+    "historical_win_rate": 0.015779092702169626,
+    "datetime": "2025-10-02 01:09:45"
   }
 ]

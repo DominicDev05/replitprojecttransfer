@@ -416,5 +416,16 @@
     "signal_category": "EARLY_ENTRY",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759367385.8091154,
+    "datetime": "2025-10-02 01:09:45",
+    "token_name": "ADLOWS",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

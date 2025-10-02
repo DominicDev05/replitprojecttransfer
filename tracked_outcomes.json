@@ -922,5 +922,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "EbWx89dZ7cMceY6CAyeK13au7FD4eGata6KV2AyvBLV": {
+    "token_address": "EbWx89dZ7cMceY6CAyeK13au7FD4eGata6KV2AyvBLV",
+    "token_name": "ADLOWS",
+    "token_symbol": "ADLOWS",
+    "signal_timestamp": "2025-10-02T01:09:45.857436",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 0.0001213,
+    "entry_market_cap": 125777.81115889188,
+    "entry_liquidity": 104646.99,
+    "entry_volume_24h": 893504.25,
+    "age_hours_at_signal": 7.038452138888889,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001213,
+    "worst_price": 0.0001213,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
