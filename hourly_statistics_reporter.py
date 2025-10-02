@@ -23,6 +23,9 @@ class HourlyStatisticsReporter:
         self.telegram_token = os.environ.get('TELEGRAM_BOT_TOKEN')
         self.telegram_channel = os.environ.get('TELEGRAM_CHANNEL_ID')
         
+        # 🔒 RACE CONDITION FIX: Add lock to prevent duplicate reports
+        self._sending_report = False
+        
         # Load persisted data or initialize fresh
         self._load_persisted_data()
         
@@ -329,24 +332,49 @@ class HourlyStatisticsReporter:
     
     def send_hourly_report(self):
         """Generate and send hourly report if it's time"""
+        # 🔒 RACE CONDITION FIX: Prevent duplicate sends with lock
+        if self._sending_report:
+            logger.debug("⏭️ Skipping report check - already sending")
+            return
+        
         time_since_last = (datetime.now() - self.last_report_time).total_seconds() / 60
         logger.debug(f"⏰ Time since last report: {time_since_last:.1f} minutes (need 60 for next report)")
         
         if self.should_send_report():
-            logger.info("📊 Generating hourly statistics report...")
+            # 🔒 Set lock IMMEDIATELY to prevent race condition
+            self._sending_report = True
             
-            report = self.generate_report()
-            success = self.send_report_to_telegram(report)
-            
-            if success:
-                logger.info("✅ Hourly report sent successfully")
-                # Reset counters for next hour
-                self.reset_counters()
+            try:
+                # ⏰ Update timestamp BEFORE sending to prevent duplicates
+                old_time = self.last_report_time
                 self.last_report_time = datetime.now()
-                # CRITICAL: Persist the reset state immediately
-                self._save_to_database()
-            else:
-                logger.error("❌ Failed to send hourly report")
+                
+                logger.info("📊 Generating hourly statistics report...")
+                
+                report = self.generate_report()
+                success = self.send_report_to_telegram(report)
+                
+                if success:
+                    logger.info("✅ Hourly report sent successfully")
+                    # Reset counters for next hour
+                    self.reset_counters()
+                    # CRITICAL: Persist the reset state immediately
+                    self._save_to_database()
+                else:
+                    logger.error("❌ Failed to send hourly report")
+                    # Restore old timestamp if send failed
+                    self.last_report_time = old_time
+                    # Save restored state to prevent skipping next hour
+                    self._save_to_database()
+            
+            except Exception as e:
+                logger.error(f"❌ Exception during hourly report: {e}")
+                # Restore old timestamp on exception
+                self.last_report_time = old_time
+            
+            finally:
+                # 🔓 ALWAYS release lock, even on exceptions
+                self._sending_report = False
     
     def force_send_report(self):
         """Force send report immediately (for testing or manual trigger)"""

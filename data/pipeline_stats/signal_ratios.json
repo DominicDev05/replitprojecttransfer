@@ -229,8 +229,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on SHROOMIE MOOD:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
       "market_cap": 312800.08062754764,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759399598.643663,
+      "token_name": "Shiba Inu",
+      "token_address": "Fxb3L31nNVcGreA29JHzt57YFLsmpy2f1vpqb3vCHvoT",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Shiba Inu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 277346.71557996626,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759408584.5182133,
+      "token_name": "Big Dick Randy",
+      "token_address": "EPpuZMvM32WrFGqsGEaMPYKfxRHDkofnzgSWx9tfpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Big Dick Randy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+      "market_cap": 89531.3742686504,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759392033.1374006,
-  "total_signals": 23
+  "last_updated": 1759408584.5182188,
+  "total_signals": 25
 }

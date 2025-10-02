@@ -81,19 +81,21 @@
   },
   "2025-10-02": {
     "date": "2025-10-02",
-    "total_decisions": 5,
+    "total_decisions": 7,
     "high_confidence_bullish": 0,
-    "learning_signals": 5,
-    "avg_ai_confidence": 54.0,
+    "learning_signals": 7,
+    "avg_ai_confidence": 53.57142857142857,
     "avg_conviction_score": 5.0,
-    "confidence_sum": 270.0,
-    "conviction_sum": 25,
+    "confidence_sum": 375.0,
+    "conviction_sum": 35,
     "tokens_processed": [
       "ADLOWS",
       "CTA.fun: @tagCTA on X",
       "INFINITY",
       "INFINITY",
-      "SHROOMIE MOOD"
+      "SHROOMIE MOOD",
+      "Shiba Inu",
+      "Big Dick Randy"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

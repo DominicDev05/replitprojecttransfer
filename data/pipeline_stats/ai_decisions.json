@@ -608,5 +608,33 @@
     "pattern_match_count": 482,
     "historical_win_rate": 0.012448132780082987,
     "datetime": "2025-10-02 08:00:33"
+  },
+  {
+    "token_name": "Shiba Inu",
+    "token_address": "Fxb3L31nNVcGreA29JHzt57YFLsmpy2f1vpqb3vCHvoT",
+    "timestamp": 1759399598.540243,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 277346.71557996626,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Shiba Inu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 496,
+    "historical_win_rate": 0.014112903225806451,
+    "datetime": "2025-10-02 10:06:38"
+  },
+  {
+    "token_name": "Big Dick Randy",
+    "token_address": "EPpuZMvM32WrFGqsGEaMPYKfxRHDkofnzgSWx9tfpump",
+    "timestamp": 1759408584.4780455,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 89531.3742686504,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Big Dick Randy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 304,
+    "historical_win_rate": 0.02631578947368421,
+    "datetime": "2025-10-02 12:36:24"
   }
 ]

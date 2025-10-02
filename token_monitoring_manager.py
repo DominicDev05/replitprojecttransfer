@@ -649,6 +649,51 @@ class TokenMonitoringManager:
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues)
             logger.info(f"✅ SAFE SIGNAL: Take-profit sent for {state.name} after safety validation")
             
+            # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
+            try:
+                from models import app, db, ExitSignal
+                from datetime import datetime
+                
+                with app.app_context():
+                    # Determine outcome category
+                    if roi_percent >= 20:
+                        outcome = 'WIN'
+                    elif roi_percent > 0:
+                        outcome = 'BREAKEVEN'
+                    else:
+                        outcome = 'LOSS'
+                    
+                    exit_signal = ExitSignal(
+                        token_address=state.address,
+                        token_name=state.name,
+                        token_symbol=state.symbol,
+                        entry_timestamp=datetime.fromtimestamp(state.entry_time),
+                        entry_price=state.entry_price,
+                        entry_market_cap=state.entry_market_cap,
+                        entry_liquidity=getattr(state, 'entry_liquidity', 0),
+                        entry_signal_type=getattr(state, 'signal_type', 'UNKNOWN'),
+                        entry_conviction_score=getattr(state, 'conviction_score', 0),
+                        entry_ai_confidence=getattr(state, 'ai_confidence', 0),
+                        exit_timestamp=datetime.now(),
+                        exit_price=state.current_price,
+                        exit_market_cap=state.current_market_cap,
+                        exit_type='TAKE_PROFIT',
+                        exit_roi_pct=roi_percent,
+                        max_roi_pct=state.max_roi_pct,
+                        hours_held=(time.time() - state.entry_time) / 3600,
+                        ai_exit_reasoning=reason,
+                        chart_pattern=getattr(state, 'chart_pattern', None),
+                        trend_direction=getattr(state, 'trend_direction', None),
+                        outcome_category=outcome
+                    )
+                    
+                    db.session.add(exit_signal)
+                    db.session.commit()
+                    logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
+            
+            except Exception as db_error:
+                logger.error(f"❌ Failed to save exit signal to database: {db_error}")
+            
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
@@ -683,6 +728,51 @@ class TokenMonitoringManager:
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours)
             logger.info(f"✅ SAFE SIGNAL: Sell signal sent for {state.name} after safety validation")
+            
+            # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
+            try:
+                from models import app, db, ExitSignal
+                from datetime import datetime
+                
+                with app.app_context():
+                    # Determine outcome category
+                    if roi_percent >= 20:
+                        outcome = 'WIN'
+                    elif roi_percent > 0:
+                        outcome = 'BREAKEVEN'
+                    else:
+                        outcome = 'LOSS'
+                    
+                    exit_signal = ExitSignal(
+                        token_address=state.address,
+                        token_name=state.name,
+                        token_symbol=state.symbol,
+                        entry_timestamp=datetime.fromtimestamp(state.entry_time),
+                        entry_price=state.entry_price,
+                        entry_market_cap=state.entry_market_cap,
+                        entry_liquidity=getattr(state, 'entry_liquidity', 0),
+                        entry_signal_type=getattr(state, 'signal_type', 'UNKNOWN'),
+                        entry_conviction_score=getattr(state, 'conviction_score', 0),
+                        entry_ai_confidence=getattr(state, 'ai_confidence', 0),
+                        exit_timestamp=datetime.now(),
+                        exit_price=state.current_price,
+                        exit_market_cap=state.current_market_cap,
+                        exit_type='SELL',
+                        exit_roi_pct=roi_percent,
+                        max_roi_pct=state.max_roi_pct,
+                        hours_held=monitoring_hours,
+                        ai_exit_reasoning=reason,
+                        chart_pattern=getattr(state, 'chart_pattern', None),
+                        trend_direction=getattr(state, 'trend_direction', None),
+                        outcome_category=outcome
+                    )
+                    
+                    db.session.add(exit_signal)
+                    db.session.commit()
+                    logger.info(f"💾 Saved SELL signal to database: {state.name} ({outcome})")
+            
+            except Exception as db_error:
+                logger.error(f"❌ Failed to save exit signal to database: {db_error}")
             
         except Exception as e:
             logger.error(f"❌ Failed to send sell signal: {e}")

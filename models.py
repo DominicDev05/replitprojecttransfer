@@ -124,6 +124,63 @@ class RejectionAnalytics(db.Model):
     trend_direction = db.Column(db.String(20))  # increasing, decreasing, stable
     impact_score = db.Column(db.Float)  # How much this pattern affects overall processing
 
+class ExitSignal(db.Model):
+    """
+    Stores all exit/take-profit/sell signals for AI learning.
+    Tracks complete lifecycle from entry to exit with all metrics.
+    """
+    __tablename__ = 'exit_signals'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200), nullable=False)
+    token_symbol = db.Column(db.String(50))
+    
+    # Entry metrics
+    entry_timestamp = db.Column(db.DateTime, nullable=False)
+    entry_price = db.Column(db.Float, nullable=False)
+    entry_market_cap = db.Column(db.Float, nullable=False)
+    entry_liquidity = db.Column(db.Float)
+    
+    # Entry signal details
+    entry_signal_type = db.Column(db.String(50))  # EARLY_ENTRY, SNIPER, LEARNING
+    entry_conviction_score = db.Column(db.Integer)
+    entry_ai_confidence = db.Column(db.Float)
+    
+    # Exit metrics
+    exit_timestamp = db.Column(db.DateTime, nullable=False)
+    exit_price = db.Column(db.Float, nullable=False)
+    exit_market_cap = db.Column(db.Float)
+    
+    # Exit signal details
+    exit_type = db.Column(db.String(50), nullable=False)  # TAKE_PROFIT, SELL, AI_PARTIAL, AI_FULL
+    exit_roi_pct = db.Column(db.Float, nullable=False)  # ROI at exit
+    max_roi_pct = db.Column(db.Float)  # Maximum ROI achieved
+    hours_held = db.Column(db.Float)  # Time from entry to exit
+    
+    # AI exit decision context
+    ai_exit_reasoning = db.Column(db.Text)  # Why AI decided to exit
+    ai_exit_confidence = db.Column(db.Float)  # AI confidence in exit decision
+    
+    # Technical context at exit
+    chart_pattern = db.Column(db.String(50))
+    trend_direction = db.Column(db.String(20))
+    support_level = db.Column(db.Float)
+    resistance_level = db.Column(db.Float)
+    
+    # Performance category
+    outcome_category = db.Column(db.String(20))  # WIN, LOSS, BREAKEVEN
+    
+    # Indexes for AI learning queries
+    __table_args__ = (
+        Index('idx_exit_type', 'exit_type'),
+        Index('idx_exit_timestamp', 'exit_timestamp'),
+        Index('idx_outcome_category', 'outcome_category'),
+        Index('idx_entry_signal_type', 'entry_signal_type'),
+    )
+
 class HourlyStatistics(db.Model):
     """
     Persistent storage for hourly pipeline statistics.
