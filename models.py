@@ -123,3 +123,43 @@ class RejectionAnalytics(db.Model):
     # Trend analysis
     trend_direction = db.Column(db.String(20))  # increasing, decreasing, stable
     impact_score = db.Column(db.Float)  # How much this pattern affects overall processing
+
+class HourlyStatistics(db.Model):
+    """
+    Persistent storage for hourly pipeline statistics.
+    Stores a single row that gets updated continuously and reset after each hourly report.
+    """
+    __tablename__ = 'hourly_statistics'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Pipeline counters
+    discovered = db.Column(db.Integer, default=0)
+    validation_passed = db.Column(db.Integer, default=0)
+    security_passed = db.Column(db.Integer, default=0)
+    volume_blocked = db.Column(db.Integer, default=0)
+    chart_blocked = db.Column(db.Integer, default=0)
+    market_failed = db.Column(db.Integer, default=0)
+    security_failed = db.Column(db.Integer, default=0)
+    social_passed = db.Column(db.Integer, default=0)
+    social_failed = db.Column(db.Integer, default=0)
+    ai_analyzed = db.Column(db.Integer, default=0)
+    buy_signals = db.Column(db.Integer, default=0)
+    learning_signals = db.Column(db.Integer, default=0)
+    total_signals = db.Column(db.Integer, default=0)
+    telegram_sent = db.Column(db.Integer, default=0)
+    telegram_failed = db.Column(db.Integer, default=0)
+    
+    # System metrics
+    api_errors = db.Column(db.Integer, default=0)
+    rate_limits = db.Column(db.Integer, default=0)
+    
+    # JSON data (stored as text)
+    unique_tokens = db.Column(db.Text, default='[]')  # JSON array
+    rejected_reasons = db.Column(db.Text, default='{}')  # JSON object
+    top_performers = db.Column(db.Text, default='[]')  # JSON array
+    
+    # Timestamps
+    last_report_time = db.Column(db.DateTime, default=datetime.utcnow)
+    start_time = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
