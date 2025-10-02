@@ -63,6 +63,8 @@ class HourlyStatisticsReporter:
                         'buy_signals': stats_row.buy_signals,
                         'learning_signals': stats_row.learning_signals,
                         'total_signals': stats_row.total_signals,
+                        'tp_signals': getattr(stats_row, 'tp_signals', 0),
+                        'sell_signals': getattr(stats_row, 'sell_signals', 0),
                         'telegram_sent': stats_row.telegram_sent,
                         'telegram_failed': stats_row.telegram_failed,
                         'unique_tokens': set(json.loads(stats_row.unique_tokens)),
@@ -118,6 +120,8 @@ class HourlyStatisticsReporter:
                 stats_row.buy_signals = self.stats['buy_signals']
                 stats_row.learning_signals = self.stats['learning_signals']
                 stats_row.total_signals = self.stats['total_signals']
+                stats_row.tp_signals = self.stats['tp_signals']
+                stats_row.sell_signals = self.stats['sell_signals']
                 stats_row.telegram_sent = self.stats['telegram_sent']
                 stats_row.telegram_failed = self.stats['telegram_failed']
                 stats_row.api_errors = self.stats['api_errors']
@@ -155,6 +159,8 @@ class HourlyStatisticsReporter:
             'buy_signals': 0,
             'learning_signals': 0,
             'total_signals': 0,
+            'tp_signals': 0,
+            'sell_signals': 0,
             'telegram_sent': 0,
             'telegram_failed': 0,
             'unique_tokens': set(),
@@ -238,6 +244,18 @@ class HourlyStatisticsReporter:
         self.stats['telegram_failed'] += 1
         self._save_to_database()
     
+    def log_tp_signal(self, token_name: str):
+        """Log take-profit signal sent"""
+        self.stats['tp_signals'] += 1
+        self._save_to_database()
+        logger.info(f"📊 TP signal logged for {token_name} (total: {self.stats['tp_signals']})")
+    
+    def log_sell_signal(self, token_name: str):
+        """Log sell signal sent"""
+        self.stats['sell_signals'] += 1
+        self._save_to_database()
+        logger.info(f"📊 SELL signal logged for {token_name} (total: {self.stats['sell_signals']})")
+    
     def log_api_error(self):
         """Log API error"""
         self.stats['api_errors'] += 1
@@ -291,6 +309,8 @@ class HourlyStatisticsReporter:
 **🚀 SIGNAL BREAKDOWN:**
 • BUY Signals: {self.stats['buy_signals']}
 • LEARNING Signals: {self.stats['learning_signals']}
+• 💰 TP Signals: {self.stats['tp_signals']}
+• 🚨 SELL Signals: {self.stats['sell_signals']}
 
 **📊 CONVERSION RATES:**
 • Discovery → AI: {(self.stats['ai_analyzed'] / self.stats['discovered'] * 100) if self.stats['discovered'] > 0 else 0:.1f}%

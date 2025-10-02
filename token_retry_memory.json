@@ -2902,5 +2902,18 @@
         "reason": "5min volume spike 52.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "89MXd9hHAXnK5hsT5QbpQfRUxiUFSfGAKGr3vHNjEUGW": {
+    "token_name": "EVAA Protocol\ud83d\udc8e\ud83d\udc8e",
+    "attempts": 1,
+    "last_attempt_time": 1759410136.279611,
+    "first_attempt_time": 1759410136.279611,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759410136.279611,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }

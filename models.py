@@ -204,6 +204,8 @@ class HourlyStatistics(db.Model):
     buy_signals = db.Column(db.Integer, default=0)
     learning_signals = db.Column(db.Integer, default=0)
     total_signals = db.Column(db.Integer, default=0)
+    tp_signals = db.Column(db.Integer, default=0)
+    sell_signals = db.Column(db.Integer, default=0)
     telegram_sent = db.Column(db.Integer, default=0)
     telegram_failed = db.Column(db.Integer, default=0)
     
