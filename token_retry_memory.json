@@ -852,5 +852,86 @@
         "permanent": true
       }
     ]
+  },
+  "gcvWsbUzT4SV1iBZ1y3RZxc8s866ajuFrpzUSGhdaos": {
+    "token_name": "PONCAT",
+    "attempts": 1,
+    "last_attempt_time": 1759392625.562592,
+    "first_attempt_time": 1759392625.562592,
+    "last_rejection_reason": "5min volume spike 79.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759392625.562592,
+        "reason": "5min volume spike 79.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8u7EgAHvJ4YENE9DuWJFdoCTKLvYvLTWGE8pDSN27zgy": {
+    "token_name": "Finn",
+    "attempts": 1,
+    "last_attempt_time": 1759392625.5656207,
+    "first_attempt_time": 1759392625.5656207,
+    "last_rejection_reason": "5min volume spike 95.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759392625.5656207,
+        "reason": "5min volume spike 95.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "y6LWSEA1weSRsXtBDYeEAB8GsUvNDhixVwbY5Ddpump": {
+    "token_name": "Border Collie Vanilla",
+    "attempts": 1,
+    "last_attempt_time": 1759392625.5814478,
+    "first_attempt_time": 1759392625.5814478,
+    "last_rejection_reason": "5min volume spike 162.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759392625.5814478,
+        "reason": "5min volume spike 162.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6aZExc5Lx6tpVEUa8P4ZFxPeANXMzMKQXZD1McAWzv9x": {
+    "token_name": "Milk & Mocha Token",
+    "attempts": 1,
+    "last_attempt_time": 1759392625.5867429,
+    "first_attempt_time": 1759392625.5867429,
+    "last_rejection_reason": "5min volume spike 152.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759392625.5867429,
+        "reason": "5min volume spike 152.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4yUktcDCB7LAAPip2ZpyJpZraB4BMAhcNjydbx9Zbonk": {
+    "token_name": "JEFF BEZOS",
+    "attempts": 4,
+    "last_attempt_time": 1759392627.0676723,
+    "first_attempt_time": 1759392627.0676723,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759392627.0676723,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "6eZhBzUwF4rYZAs7AzTQz6XLk8x8uJNUHpaTYDN8JqSz": {
+    "token_name": "DoubleZero IBRL/acc",
+    "attempts": 1,
+    "last_attempt_time": 1759392628.1095815,
+    "first_attempt_time": 1759392628.1095815,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759392628.1095815,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }
