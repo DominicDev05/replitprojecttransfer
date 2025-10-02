@@ -3,14 +3,22 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot optimized for consistent 30% gains while minimizing losses over 50%. After comprehensive performance analysis showing 14.3% success rate with excessive rugs and losses, the system has been completely optimized with AI learning, enhanced filtering, and data-driven improvements. The bot now targets sustainable performance over high-risk chasing, employing historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals.
 
-## Recent Changes (October 1, 2025)
+## Recent Changes (October 2, 2025)
 
-**Automated Hourly Statistics Reporter with Persistent Storage:**
+**PostgreSQL Database Persistence for Hourly Statistics:**
+- ✅ Migrated hourly statistics from /tmp JSON files to PostgreSQL database for true persistence
+- ✅ Created `HourlyStatistics` database table with all counters, timestamps, and JSON-serialized data
+- ✅ **Survives republishing**: Statistics now persist across bot restarts AND Replit republishing (unlike /tmp files)
+- ✅ **Zero data loss**: All statistics survive system updates, crashes, and deployments
+- ✅ Database-backed persistence with immediate commits after every update
+- ✅ Fixed integration with solana_tracker_filtered_discovery.py for proper statistics tracking
+- ✅ Verified end-to-end: Statistics load correctly on startup and persist indefinitely
+- 🔍 **Architect reviewed**: Implementation confirmed solid with no data corruption risks
+
+**Previous Updates (October 1, 2025):**
+
+**Automated Hourly Statistics Reporter:**
 - ✅ Created `hourly_statistics_reporter.py` - fully automated pipeline performance tracking and Telegram reporting
-- ✅ **Persistent JSON storage** (`/tmp/hourly_stats_data.json`) - statistics survive bot restarts with no data loss
-- ✅ **Crash-safe saves**: Atomic file writes (temp + rename) after every statistic update
-- ✅ **Robust data recovery**: Validates loaded data with graceful fallback to fresh state on corruption
-- ✅ **Timer preservation**: Last report time and hourly schedule persist across restarts
 - ✅ Comprehensive funnel tracking: Discovery → Volume → Security → Social → AI → Telegram delivery
 - ✅ Positive-only funnel display showing passing tokens at each stage (no "blocked/failed" language per user preference)
 - ✅ Automatic hourly reports sent to Telegram channel -1002949350483
