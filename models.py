@@ -220,5 +220,6 @@ class HourlyStatistics(db.Model):
     
     # Timestamps
     last_report_time = db.Column(db.DateTime, default=datetime.utcnow)
+    last_report_slot = db.Column(db.DateTime, default=datetime.utcnow)  # Hour-slot for deduplication
     start_time = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

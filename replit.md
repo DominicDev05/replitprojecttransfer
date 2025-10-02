@@ -15,13 +15,16 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - ✅ **Database Schema**: Tracks entry/exit prices, market caps, conviction scores, AI confidence, hours held, max ROI, and complete decision reasoning
 - 🎯 **Goal**: Build comprehensive exit decision database for AI to learn optimal profit-taking strategies and minimize losses
 
-**HOURLY REPORT BUG FIX - RACE CONDITION & DUPLICATE PREVENTION:**
-- ✅ **Fixed Duplicate Hourly Reports**: Implemented proper locking mechanism with try/finally to prevent race conditions
-- ✅ **Exception-Safe Lock Release**: Lock ALWAYS releases even on exceptions, preventing permanent reporter deadlock
-- ✅ **Timestamp Restoration**: Proper timestamp handling on both success and failure paths prevents skipping hours
-- ✅ **Database State Persistence**: All state changes (success/failure/exception) immediately saved to prevent data loss
-- ✅ **Bulletproof Recovery**: Reporter recovers correctly after exceptions and continues hourly reporting without interruption
-- 🔍 **Architect Reviewed**: Implementation confirmed solid with no deadlock or state corruption risks
+**HOURLY REPORT BUG FIX - CRITICAL DATABASE SCHEMA & DUPLICATE PREVENTION:**
+- ✅ **ROOT CAUSE IDENTIFIED**: Missing `last_report_slot` database column caused old report system to persist
+- ✅ **Database Schema Fixed**: Added `last_report_slot` column to `HourlyStatistics` table for hour-based deduplication
+- ✅ **Hour-Slot Logic**: Reports now trigger at top of each hour (e.g., 18:00) instead of random times (17:31)
+- ✅ **Report Period Display**: Shows "Period: 15:00-16:00" instead of confusing current time
+- ✅ **Clean Funnel Format**: Removed old "CONVERSION RATES" format, using positive-only funnel display
+- ✅ **Database Migration**: Successfully migrated existing data without data loss
+- ✅ **Proper Locking**: Implemented try/finally locking mechanism to prevent race conditions
+- ✅ **Exception-Safe Recovery**: Lock ALWAYS releases even on exceptions, preventing permanent deadlock
+- 🔍 **Architect Reviewed**: Schema fix resolves deployment issue where cached bytecode ran old code
 
 **PostgreSQL Database Persistence for Hourly Statistics:**
 - ✅ Migrated hourly statistics from /tmp JSON files to PostgreSQL database for true persistence

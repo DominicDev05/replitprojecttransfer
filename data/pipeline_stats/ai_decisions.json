@@ -636,5 +636,33 @@
     "pattern_match_count": 304,
     "historical_win_rate": 0.02631578947368421,
     "datetime": "2025-10-02 12:36:24"
+  },
+  {
+    "token_name": "Owlock",
+    "token_address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+    "timestamp": 1759421378.7263136,
+    "ai_confidence": 42.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 57076.15122686352,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (42% confidence)\n\n**Why collecting data on Owlock:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 513,
+    "historical_win_rate": 0.015594541910331383,
+    "datetime": "2025-10-02 16:09:38"
+  },
+  {
+    "token_name": "Owlock",
+    "token_address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+    "timestamp": 1759421378.7918477,
+    "ai_confidence": 42.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 57076.15122686352,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (42% confidence)\n\n**Why collecting data on Owlock:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 513,
+    "historical_win_rate": 0.015594541910331383,
+    "datetime": "2025-10-02 16:09:38"
   }
 ]

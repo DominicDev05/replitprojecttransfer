@@ -1090,5 +1090,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump": {
+    "token_address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+    "token_name": "Owlock",
+    "token_symbol": "Owl",
+    "signal_timestamp": "2025-10-02T16:09:38.819907",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 5.681e-05,
+    "entry_market_cap": 57076.15122686352,
+    "entry_liquidity": 30184.73,
+    "entry_volume_24h": 154037.65,
+    "age_hours_at_signal": 0.49268412055555555,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 5.681e-05,
+    "worst_price": 5.681e-05,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

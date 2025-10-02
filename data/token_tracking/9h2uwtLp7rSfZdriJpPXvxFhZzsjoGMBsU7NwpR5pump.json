@@ -1,0 +1,50 @@
+{
+  "address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+  "symbol": "Owl",
+  "name": "Owlock",
+  "entry_time": 1759421379.6576498,
+  "entry_price": 5.681e-05,
+  "entry_market_cap": 57076,
+  "entry_liquidity": 30184,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 4,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1759680579.6576498,
+  "max_price_seen": 5.681e-05,
+  "current_price": 5.452e-05,
+  "last_price_update": 1759421413.4983692,
+  "current_market_cap": 54525,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00017043,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00028405,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00045448,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null
+}
