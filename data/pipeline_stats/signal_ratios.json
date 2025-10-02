@@ -219,8 +219,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on INFINITY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
       "market_cap": 309418.9268616172,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759392033.1373942,
+      "token_name": "SHROOMIE MOOD",
+      "token_address": "9V7Hc1vBMMxNTABgk8zWxtB2i5hLmXJKUB5GK6gqrfz6",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on SHROOMIE MOOD:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+      "market_cap": 312800.08062754764,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759386236.117243,
-  "total_signals": 22
+  "last_updated": 1759392033.1374006,
+  "total_signals": 23
 }

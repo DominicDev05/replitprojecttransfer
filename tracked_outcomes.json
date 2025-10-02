@@ -1006,5 +1006,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "9V7Hc1vBMMxNTABgk8zWxtB2i5hLmXJKUB5GK6gqrfz6": {
+    "token_address": "9V7Hc1vBMMxNTABgk8zWxtB2i5hLmXJKUB5GK6gqrfz6",
+    "token_name": "SHROOMIE MOOD",
+    "token_symbol": "SHROOMIE",
+    "signal_timestamp": "2025-10-02T08:00:33.130100",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 0.0003093,
+    "entry_market_cap": 312800.08062754764,
+    "entry_liquidity": 71776.96,
+    "entry_volume_24h": 1031765.96,
+    "age_hours_at_signal": 3.0713157527777777,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0003093,
+    "worst_price": 0.0003093,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

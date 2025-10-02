@@ -594,5 +594,19 @@
     "pattern_match_count": 480,
     "historical_win_rate": 0.0125,
     "datetime": "2025-10-02 06:23:55"
+  },
+  {
+    "token_name": "SHROOMIE MOOD",
+    "token_address": "9V7Hc1vBMMxNTABgk8zWxtB2i5hLmXJKUB5GK6gqrfz6",
+    "timestamp": 1759392033.1000798,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 312800.08062754764,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on SHROOMIE MOOD:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 482,
+    "historical_win_rate": 0.012448132780082987,
+    "datetime": "2025-10-02 08:00:33"
   }
 ]
