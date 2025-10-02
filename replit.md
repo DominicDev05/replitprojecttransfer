@@ -5,6 +5,24 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 
 ## Recent Changes (October 2, 2025)
 
+**EXIT SIGNAL SYSTEM - AI-DRIVEN TAKE-PROFIT & POSITION MONITORING:**
+- ✅ **Full Exit Signal System Operational**: AI now constantly monitors ALL positions and automatically decides when to take profits or exit
+- ✅ **PostgreSQL Exit Signal Database**: Created `exit_signals` table storing every exit decision with complete AI context for learning
+- ✅ **Historical Exit Data Captured**: Support/resistance levels, chart patterns, AI reasoning, ROI metrics, and outcome categories (WIN/LOSS/BREAKEVEN)
+- ✅ **Token Monitoring Connected**: All signaled tokens (both BUY and LEARNING) automatically tracked for exit opportunities
+- ✅ **AI Learning Integration**: Exit Strategy AI (255 outcomes) analyzes historical patterns to improve future exit timing
+- ✅ **Dual Exit Types**: TAKE_PROFIT signals (partial exits with continued monitoring) + SELL signals (full exits after monitoring period)
+- ✅ **Database Schema**: Tracks entry/exit prices, market caps, conviction scores, AI confidence, hours held, max ROI, and complete decision reasoning
+- 🎯 **Goal**: Build comprehensive exit decision database for AI to learn optimal profit-taking strategies and minimize losses
+
+**HOURLY REPORT BUG FIX - RACE CONDITION & DUPLICATE PREVENTION:**
+- ✅ **Fixed Duplicate Hourly Reports**: Implemented proper locking mechanism with try/finally to prevent race conditions
+- ✅ **Exception-Safe Lock Release**: Lock ALWAYS releases even on exceptions, preventing permanent reporter deadlock
+- ✅ **Timestamp Restoration**: Proper timestamp handling on both success and failure paths prevents skipping hours
+- ✅ **Database State Persistence**: All state changes (success/failure/exception) immediately saved to prevent data loss
+- ✅ **Bulletproof Recovery**: Reporter recovers correctly after exceptions and continues hourly reporting without interruption
+- 🔍 **Architect Reviewed**: Implementation confirmed solid with no deadlock or state corruption risks
+
 **PostgreSQL Database Persistence for Hourly Statistics:**
 - ✅ Migrated hourly statistics from /tmp JSON files to PostgreSQL database for true persistence
 - ✅ Created `HourlyStatistics` database table with all counters, timestamps, and JSON-serialized data
