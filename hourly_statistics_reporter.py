@@ -77,13 +77,19 @@ class HourlyStatisticsReporter:
                     self.last_report_time = stats_row.last_report_time
                     self.start_time = stats_row.start_time
                     
+                    # Derive hour slot from last report time (zero out minutes/seconds)
+                    self.last_report_slot = self.last_report_time.replace(minute=0, second=0, microsecond=0)
+                    
                     logger.info("✅ Loaded persisted statistics from database")
                     logger.info(f"   Last report: {self.last_report_time.strftime('%Y-%m-%d %H:%M:%S')}")
+                    logger.info(f"   Last report slot: {self.last_report_slot.strftime('%Y-%m-%d %H:00:00')}")
                 else:
                     # Create new row
                     self.reset_counters()
                     self.start_time = datetime.now()
                     self.last_report_time = datetime.now()
+                    # Initialize hour slot
+                    self.last_report_slot = self.last_report_time.replace(minute=0, second=0, microsecond=0)
                     self._save_to_database()
                     logger.info("📝 Created new statistics in database")
         
@@ -93,6 +99,8 @@ class HourlyStatisticsReporter:
             self.reset_counters()
             self.start_time = datetime.now()
             self.last_report_time = datetime.now()
+            # Initialize hour slot
+            self.last_report_slot = self.last_report_time.replace(minute=0, second=0, microsecond=0)
     
     def _save_to_database(self):
         """Save current statistics to database for persistence"""
@@ -267,21 +275,16 @@ class HourlyStatisticsReporter:
         self._save_to_database()
     
     def should_send_report(self) -> bool:
-        """Check if it's time to send hourly report - ONLY on full hours (XX:00)"""
+        """Check if it's time to send hourly report - hour-slot comparison"""
         now = datetime.now()
-        current_hour = now.hour
-        current_minute = now.minute
         
-        # Get last report hour
-        last_hour = self.last_report_time.hour
+        # Compute current hour slot (zero out minutes/seconds/microseconds)
+        current_slot = now.replace(minute=0, second=0, microsecond=0)
         
-        # Only send if:
-        # 1. Current minute is 00 (on the hour)
-        # 2. We haven't sent a report for this hour yet
-        is_on_the_hour = current_minute == 0
-        is_new_hour = current_hour != last_hour
-        
-        return is_on_the_hour and is_new_hour
+        # Send report if we've entered a new hour slot
+        # This triggers on the FIRST check after the hour changes
+        # e.g., last report at 14:21 (slot 14:00) → next check at 15:04 (slot 15:00) → SEND!
+        return current_slot != self.last_report_slot
     
     def generate_report(self) -> str:
         """Generate comprehensive statistics report"""
@@ -396,10 +399,13 @@ class HourlyStatisticsReporter:
             # 🔒 Set lock IMMEDIATELY to prevent race condition
             self._sending_report = True
             old_time = self.last_report_time  # Initialize before try block
+            old_slot = self.last_report_slot
             
             try:
-                # ⏰ Update timestamp BEFORE sending to prevent duplicates
-                self.last_report_time = datetime.now()
+                # ⏰ Update timestamp AND slot BEFORE sending to prevent duplicates
+                now = datetime.now()
+                self.last_report_time = now
+                self.last_report_slot = now.replace(minute=0, second=0, microsecond=0)
                 
                 logger.info("📊 Generating hourly statistics report...")
                 
@@ -414,15 +420,17 @@ class HourlyStatisticsReporter:
                     self._save_to_database()
                 else:
                     logger.error("❌ Failed to send hourly report")
-                    # Restore old timestamp if send failed
+                    # Restore old timestamp AND slot if send failed
                     self.last_report_time = old_time
+                    self.last_report_slot = old_slot
                     # Save restored state to prevent skipping next hour
                     self._save_to_database()
             
             except Exception as e:
                 logger.error(f"❌ Exception during hourly report: {e}")
-                # Restore old timestamp on exception
+                # Restore old timestamp AND slot on exception
                 self.last_report_time = old_time
+                self.last_report_slot = old_slot
             
             finally:
                 # 🔓 ALWAYS release lock, even on exceptions
@@ -437,7 +445,9 @@ class HourlyStatisticsReporter:
         if success:
             logger.info("✅ Manual report sent successfully")
             self.reset_counters()
-            self.last_report_time = datetime.now()
+            now = datetime.now()
+            self.last_report_time = now
+            self.last_report_slot = now.replace(minute=0, second=0, microsecond=0)
             # CRITICAL: Persist the reset state immediately
             self._save_to_database()
         
