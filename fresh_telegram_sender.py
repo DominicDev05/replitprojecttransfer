@@ -160,3 +160,161 @@ Max Target —> ${max_target_display} (11.5x)
     except Exception as e:
         logger.error(f"❌ Failed to send telegram signal: {e}")
         return False
+
+
+async def send_take_profit_signal(token_data, level, roi_percent, reason, monitoring_continues=True):
+    """
+    Send take-profit signal to Telegram
+    
+    Args:
+        token_data: Token information dict
+        level: "FIRST", "SECOND", etc.
+        roi_percent: ROI percentage achieved
+        reason: AI reasoning for exit
+        monitoring_continues: Whether monitoring will continue
+    """
+    symbol = token_data.get('symbol', 'UNK')
+    name = token_data.get('name', 'Unknown')
+    address = token_data.get('address', 'Unknown')
+    market_cap = float(token_data.get('market_cap', 0))
+    price = token_data.get('price', 0)
+    
+    mc_display = format_number(market_cap)
+    roi_sign = "+" if roi_percent > 0 else ""
+    
+    continue_text = "✅ Monitoring continues for further gains" if monitoring_continues else "🛑 Position fully exited"
+    
+    message = f"""💰 TAKE-PROFIT SIGNAL - {level.upper()} 💰
+[✅ FRESH v3.0 ACTIVE]
+
+🪙 {name} (${symbol})
+📐 {address[:8]}...{address[-8:]}
+
+📈 Performance:
+• Current ROI: {roi_sign}{roi_percent:.1f}%
+• Market Cap: ${mc_display}
+• Current Price: ${price:.8f}
+
+🧠 AI Exit Reasoning:
+{reason}
+
+📊 Action: {level.upper()} Take-Profit
+{continue_text}
+
+⏰ AI will notify if further action needed"""
+    
+    # Send to Telegram
+    telegram_token = os.environ.get('TELEGRAM_BOT_TOKEN')
+    telegram_channel = os.environ.get('TELEGRAM_CHANNEL_ID')
+    
+    if not telegram_token or not telegram_channel:
+        logger.error("❌ Missing Telegram credentials")
+        return False
+    
+    url = f"https://api.telegram.org/bot{telegram_token}/sendMessage"
+    payload = {
+        "chat_id": telegram_channel,
+        "text": message,
+        "parse_mode": "HTML"
+    }
+    
+    try:
+        logger.info(f"💰 [FRESH v3.0] Sending TAKE-PROFIT signal for {name} ({roi_sign}{roi_percent:.1f}%)")
+        response = requests.post(url, json=payload, timeout=10)
+        
+        if response.status_code == 200:
+            logger.info(f"✅ [FRESH v3.0] Take-profit signal sent successfully")
+            return True
+        else:
+            logger.error(f"❌ Telegram API error: {response.status_code}")
+            return False
+    except Exception as e:
+        logger.error(f"❌ Failed to send take-profit signal: {e}")
+        return False
+
+
+async def send_full_exit_signal(token_data, roi_percent, reason, monitoring_hours=None):
+    """
+    Send full exit/sell signal to Telegram
+    
+    Args:
+        token_data: Token information dict
+        roi_percent: Final ROI percentage
+        reason: AI reasoning for exit
+        monitoring_hours: How long token was monitored
+    """
+    symbol = token_data.get('symbol', 'UNK')
+    name = token_data.get('name', 'Unknown')
+    address = token_data.get('address', 'Unknown')
+    market_cap = float(token_data.get('market_cap', 0))
+    price = token_data.get('price', 0)
+    
+    mc_display = format_number(market_cap)
+    roi_sign = "+" if roi_percent > 0 else ""
+    
+    # Outcome emoji
+    if roi_percent >= 30:
+        outcome_emoji = "🎉"
+        outcome_text = "BIG WIN"
+    elif roi_percent >= 10:
+        outcome_emoji = "✅"
+        outcome_text = "WIN"
+    elif roi_percent > 0:
+        outcome_emoji = "🟢"
+        outcome_text = "SMALL WIN"
+    elif roi_percent == 0:
+        outcome_emoji = "⚪"
+        outcome_text = "BREAKEVEN"
+    else:
+        outcome_emoji = "🔴"
+        outcome_text = "LOSS"
+    
+    hours_text = f"\n⏱️ Monitored for: {monitoring_hours:.1f} hours" if monitoring_hours else ""
+    
+    message = f"""🚨 FULL EXIT SIGNAL - {outcome_text} {outcome_emoji}
+[✅ FRESH v3.0 ACTIVE]
+
+🪙 {name} (${symbol})
+📐 {address[:8]}...{address[-8:]}
+
+📊 Final Results:
+• Final ROI: {roi_sign}{roi_percent:.1f}%
+• Final Market Cap: ${mc_display}
+• Final Price: ${price:.8f}{hours_text}
+
+🧠 AI Exit Reasoning:
+{reason}
+
+🛑 Position Closed
+✅ Outcome saved for AI learning
+
+📚 This data improves future signal accuracy"""
+    
+    # Send to Telegram
+    telegram_token = os.environ.get('TELEGRAM_BOT_TOKEN')
+    telegram_channel = os.environ.get('TELEGRAM_CHANNEL_ID')
+    
+    if not telegram_token or not telegram_channel:
+        logger.error("❌ Missing Telegram credentials")
+        return False
+    
+    url = f"https://api.telegram.org/bot{telegram_token}/sendMessage"
+    payload = {
+        "chat_id": telegram_channel,
+        "text": message,
+        "parse_mode": "HTML"
+    }
+    
+    try:
+        logger.info(f"🚨 [FRESH v3.0] Sending SELL signal for {name} ({roi_sign}{roi_percent:.1f}%)")
+        response = requests.post(url, json=payload, timeout=10)
+        
+        if response.status_code == 200:
+            logger.info(f"✅ [FRESH v3.0] Sell signal sent successfully")
+            return True
+        else:
+            logger.error(f"❌ Telegram API error: {response.status_code}")
+            return False
+    except Exception as e:
+        logger.error(f"❌ Failed to send sell signal: {e}")
+        return False
