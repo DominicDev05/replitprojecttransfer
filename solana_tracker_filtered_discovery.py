@@ -23,13 +23,13 @@ logging.basicConfig(
 )
 logger = logging.getLogger("solana_tracker_discovery")
 
-# Import pipeline statistics tracker
+# Import hourly statistics reporter
 try:
-    from pipeline_statistics_tracker import track_discovery, track_filter, track_stage, track_rejection, save_stats
+    from hourly_statistics_reporter import stats_reporter
     STATS_AVAILABLE = True
 except ImportError:
     STATS_AVAILABLE = False
-    logger.warning("Pipeline statistics tracker not available")
+    logger.warning("Hourly statistics reporter not available")
 
 # Logging already configured above
 
@@ -809,7 +809,7 @@ class SolanaTrackerFilteredDiscovery:
             
             # Track fallback activation
             if STATS_AVAILABLE:
-                track_discovery(False, "fallback", 0)
+                stats_reporter.log_discovery(0)
             
             # Get trending tokens from DexScreener
             trending_url = "https://api.dexscreener.com/latest/dex/trending"
@@ -844,8 +844,7 @@ class SolanaTrackerFilteredDiscovery:
             
             # Track discovery attempt
             if STATS_AVAILABLE:
-                track_discovery(True, "dexscreener_fallback", len(solana_pairs))
-                track_stage("discovery_input", len(solana_pairs))
+                stats_reporter.log_discovery(len(solana_pairs))
             
             # Apply the same sweet spot filters
             validated_tokens = []
@@ -914,7 +913,7 @@ class SolanaTrackerFilteredDiscovery:
             
             # Track second fallback activation
             if STATS_AVAILABLE:
-                track_discovery(False, "birdeye_fallback", 0)
+                stats_reporter.log_discovery(0)
             
             # Use BirdEye trending API
             birdeye_url = "https://public-api.birdeye.so/defi/trending_tokens/solana"
@@ -950,8 +949,7 @@ class SolanaTrackerFilteredDiscovery:
             
             # Track discovery attempt
             if STATS_AVAILABLE:
-                track_discovery(True, "birdeye_fallback", len(tokens))
-                track_stage("discovery_input", len(tokens))
+                stats_reporter.log_discovery(len(tokens))
             
             # Apply filters
             validated_tokens = []
@@ -980,7 +978,7 @@ class SolanaTrackerFilteredDiscovery:
             
             # Track final fallback activation
             if STATS_AVAILABLE:
-                track_discovery(False, "jupiter_fallback", 0)
+                stats_reporter.log_discovery(0)
             
             # Get all tokens from Jupiter
             jupiter_url = "https://token.jup.ag/all"
@@ -1015,8 +1013,7 @@ class SolanaTrackerFilteredDiscovery:
             
             # Track discovery attempt
             if STATS_AVAILABLE:
-                track_discovery(True, "jupiter_fallback", len(solana_tokens))
-                track_stage("discovery_input", len(solana_tokens))
+                stats_reporter.log_discovery(len(solana_tokens))
             
             return solana_tokens[:10]  # Return small set for testing
             
