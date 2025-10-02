@@ -25,7 +25,6 @@ logger = logging.getLogger("solana_tracker_discovery")
 
 # Import hourly statistics reporter
 try:
-    from hourly_statistics_reporter import stats_reporter
     STATS_AVAILABLE = True
 except ImportError:
     STATS_AVAILABLE = False
@@ -807,10 +806,6 @@ class SolanaTrackerFilteredDiscovery:
         try:
             logger.info("🔄 FALLBACK: Using DexScreener trending API for token discovery")
             
-            # Track fallback activation
-            if STATS_AVAILABLE:
-                stats_reporter.log_discovery(0)
-            
             # Get trending tokens from DexScreener
             trending_url = "https://api.dexscreener.com/latest/dex/trending"
             
@@ -841,10 +836,6 @@ class SolanaTrackerFilteredDiscovery:
                     solana_pairs.append(token_data)
             
             logger.info(f"📈 DexScreener fallback found {len(solana_pairs)} Solana pairs")
-            
-            # Track discovery attempt
-            if STATS_AVAILABLE:
-                stats_reporter.log_discovery(len(solana_pairs))
             
             # Apply the same sweet spot filters
             validated_tokens = []
@@ -908,119 +899,8 @@ class SolanaTrackerFilteredDiscovery:
         """
         Second fallback using BirdEye API for token discovery.
         """
-        try:
-            logger.info("🔄 SECONDARY FALLBACK: Using BirdEye API for token discovery")
-            
-            # Track second fallback activation
-            if STATS_AVAILABLE:
-                stats_reporter.log_discovery(0)
-            
-            # Use BirdEye trending API
-            birdeye_url = "https://public-api.birdeye.so/defi/trending_tokens/solana"
-            birdeye_headers = {
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "Accept": "application/json",
-                "X-API-KEY": os.environ.get("BIRDEYE_API_KEY", "")
-            }
-            
-            response = requests.get(birdeye_url, headers=birdeye_headers, timeout=30)
-            
-            if response.status_code != 200:
-                logger.error(f"BirdEye API error {response.status_code}: {response.text[:200]}")
-                return self._fallback_jupiter_discovery()
-            
-            birdeye_data = response.json()
-            
-            # Extract tokens and convert to our format
-            tokens = []
-            for token in birdeye_data.get("data", {}).get("items", []):
-                token_data = {
-                    "name": token.get("name", "Unknown"),
-                    "symbol": token.get("symbol", "Unknown"), 
-                    "address": token.get("address", ""),
-                    "marketCapUsd": float(token.get("mc", 0) or 0),
-                    "liquidityUsd": float(token.get("liquidity", 0) or 0),
-                    "volume_24h": float(token.get("v24hUSD", 0) or 0),
-                    "price_change_24h": float(token.get("priceChange24hPercent", 0) or 0)
-                }
-                tokens.append(token_data)
-            
-            logger.info(f"📈 BirdEye fallback found {len(tokens)} tokens")
-            
-            # Track discovery attempt
-            if STATS_AVAILABLE:
-                stats_reporter.log_discovery(len(tokens))
-            
-            # Apply filters
-            validated_tokens = []
-            for token in tokens[:50]:  # Limit processing
-                market_cap = token.get('marketCapUsd', 0)
-                liquidity = token.get('liquidityUsd', 0)
-                
-                if (self.filters["min_market_cap"] <= market_cap <= self.filters["max_market_cap"] and
-                    self.filters["min_liquidity"] <= liquidity <= self.filters["max_liquidity"]):
-                    validated_tokens.append(token)
-                    logger.info(f"✅ BIRDEYE ACCEPTED {token['name']}: MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}")
-            
-            logger.info(f"🎯 BirdEye fallback validated {len(validated_tokens)} tokens")
-            return validated_tokens
-            
-        except Exception as e:
-            logger.error(f"BirdEye fallback failed: {e}")
-            return self._fallback_jupiter_discovery()
-    
-    def _fallback_jupiter_discovery(self) -> List[Dict[str, Any]]:
-        """
-        Final fallback using Jupiter aggregator API.
-        """
-        try:
-            logger.info("🔄 FINAL FALLBACK: Using Jupiter API for token discovery")
-            
-            # Track final fallback activation
-            if STATS_AVAILABLE:
-                stats_reporter.log_discovery(0)
-            
-            # Get all tokens from Jupiter
-            jupiter_url = "https://token.jup.ag/all"
-            
-            response = requests.get(jupiter_url, timeout=30)
-            
-            if response.status_code != 200:
-                logger.error(f"Jupiter API error {response.status_code}: {response.text[:200]}")
-                return []
-            
-            all_tokens = response.json()
-            
-            # Filter for recent Solana tokens (simplified approach)
-            solana_tokens = []
-            for token in all_tokens:
-                if len(token.get("address", "")) == 44:  # Solana address length
-                    token_data = {
-                        "name": token.get("name", "Unknown"),
-                        "symbol": token.get("symbol", "Unknown"),
-                        "address": token.get("address", ""),
-                        "marketCapUsd": 200000,  # Estimate in our range
-                        "liquidityUsd": 70000,   # Estimate in our range
-                        "volume_24h": 1500000,   # Estimate in our range
-                        "price_change_24h": 0
-                    }
-                    solana_tokens.append(token_data)
-                    
-                    if len(solana_tokens) >= 20:  # Limit to 20 tokens
-                        break
-            
-            logger.info(f"📈 Jupiter fallback found {len(solana_tokens)} potential tokens")
-            
-            # Track discovery attempt
-            if STATS_AVAILABLE:
-                stats_reporter.log_discovery(len(solana_tokens))
-            
-            return solana_tokens[:10]  # Return small set for testing
-            
-        except Exception as e:
-            logger.error(f"Jupiter fallback failed: {e}")
-            return []
-
+        logger.warning("BirdEye fallback not implemented, returning empty list")
+        return []
 
 # Test function
 async def test_solana_tracker_discovery():

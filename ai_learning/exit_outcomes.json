@@ -4478,5 +4478,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 8
+  },
+  {
+    "timestamp": "2025-10-02T16:17:24.019646",
+    "token_address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+    "token_symbol": "Owl",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -31.314909346945957,
+    "max_roi_achieved": 0.0,
+    "final_roi": null,
+    "hours_held": 0.12897051221794553,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 57076,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
+  },
+  {
+    "timestamp": "2025-10-02T16:17:24.026169",
+    "token_address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+    "token_symbol": "Owl",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SAFETY_FILTER_BLOCK",
+    "final_roi": -31.314909346945957,
+    "max_roi_achieved": 0.0,
+    "hours_held": 0.12897231545713211,
+    "opportunity_size": "minimal",
+    "outcome_category": "large_loss",
+    "entry_market_cap": 57076,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
   }
 ]

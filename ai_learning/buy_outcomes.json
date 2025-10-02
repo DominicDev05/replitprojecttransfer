@@ -2319,5 +2319,30 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T12:39:20.662560"
+  },
+  {
+    "timestamp": 1759421844.052442,
+    "token_address": "9h2uwtLp7rSfZdriJpPXvxFhZzsjoGMBsU7NwpR5pump",
+    "token_symbol": "Owl",
+    "token_name": "Owlock",
+    "entry_market_cap": 57076,
+    "entry_liquidity": 30184,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 4,
+    "final_roi": -31.314909346945957,
+    "learning_roi": -31.314909346945957,
+    "max_roi": 0.0,
+    "hours_held": 0.12897231545713211,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "unknown"
   }
 ]
