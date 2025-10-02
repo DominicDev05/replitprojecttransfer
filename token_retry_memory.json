@@ -4327,5 +4327,86 @@
         "reason": "5min volume spike 189.1x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "8GK6DCpnfzxRZSiC8WnZZ2GJatMANZA2jnLNwEiBzmsA": {
+    "token_name": "birb",
+    "attempts": 1,
+    "last_attempt_time": 1759418355.0384057,
+    "first_attempt_time": 1759418355.0384057,
+    "last_rejection_reason": "5min volume spike 1193.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759418355.0384057,
+        "reason": "5min volume spike 1193.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "F6411fDyaoUFhdZXqNptFAsbZvs7qZUjgkhsvejogUgg": {
+    "token_name": "Ask Alpha",
+    "attempts": 1,
+    "last_attempt_time": 1759418355.1597283,
+    "first_attempt_time": 1759418355.1597283,
+    "last_rejection_reason": "5min volume spike 876.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759418355.1597283,
+        "reason": "5min volume spike 876.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4ZLzK4eCwRoZTi7YN3Ukfm5PiBxmnFsU9vL9soFGpump": {
+    "token_name": "Supergirl",
+    "attempts": 1,
+    "last_attempt_time": 1759418355.2637825,
+    "first_attempt_time": 1759418355.2637825,
+    "last_rejection_reason": "5min volume spike 75.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759418355.2637825,
+        "reason": "5min volume spike 75.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6Nq8FpQPZkdd2TFnyybsRnXZpBWmmRmaBVY327WyNE9q": {
+    "token_name": "STONK.",
+    "attempts": 1,
+    "last_attempt_time": 1759418355.380507,
+    "first_attempt_time": 1759418355.380507,
+    "last_rejection_reason": "5min volume spike 177.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759418355.380507,
+        "reason": "5min volume spike 177.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GzbeuiPpAbcMRsMrmzHSiLBti6hV8nRESvUmu7s6pump": {
+    "token_name": "Antoinne Trumpiette",
+    "attempts": 4,
+    "last_attempt_time": 1759418356.3909469,
+    "first_attempt_time": 1759418356.3909469,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 30.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 30.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759418356.3909469,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 30.0x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "HkRsgwdHqYgRn4W6zDPzTkzYNKR5RjdK6EU5xczfpump": {
+    "token_name": "Sombrero",
+    "attempts": 1,
+    "last_attempt_time": 1759418357.4318206,
+    "first_attempt_time": 1759418357.4318206,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759418357.4318206,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }

@@ -294,9 +294,14 @@ class HourlyStatisticsReporter:
         top_tokens = self._get_top_performing_tokens()
         top_tokens_text = "\n".join([f"  {i+1}. {t['name']}: {t['roi']:+.1f}%" for i, t in enumerate(top_tokens)]) if top_tokens else "  No signals tracked yet"
         
+        # The report covers stats from last_report_slot to now
+        # Show the period covered (e.g., "15:00-16:00" if collected during that hour)
+        report_period_start = self.last_report_slot.strftime('%H:00')
+        report_period_end = now.strftime('%H:00')
+        
         # Build clean funnel report
         report = f"""📊 **HOURLY PIPELINE REPORT**
-🕐 Hour: {now.strftime('%H:00')}
+🕐 Period: {report_period_start}-{report_period_end}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
