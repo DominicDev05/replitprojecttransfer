@@ -552,5 +552,47 @@
     "pattern_match_count": 507,
     "historical_win_rate": 0.015779092702169626,
     "datetime": "2025-10-02 01:09:45"
+  },
+  {
+    "token_name": "CTA.fun: @tagCTA on X",
+    "token_address": "CTAY7vRmiQr4GK87rJoXiRquRJwVjVioGLQkp1F2Zfun",
+    "timestamp": 1759386224.0068696,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 341662.2023851963,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on CTA.fun: @tagCTA on X:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will he...",
+    "pattern_match_count": 475,
+    "historical_win_rate": 0.01263157894736842,
+    "datetime": "2025-10-02 06:23:44"
+  },
+  {
+    "token_name": "INFINITY",
+    "token_address": "6BpsMNh6eCDvTH9d5SR3CjPnvB6GpMtuQVrpPthRpump",
+    "timestamp": 1759386228.4245787,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 311383.03626518504,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on INFINITY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 480,
+    "historical_win_rate": 0.0125,
+    "datetime": "2025-10-02 06:23:48"
+  },
+  {
+    "token_name": "INFINITY",
+    "token_address": "6BpsMNh6eCDvTH9d5SR3CjPnvB6GpMtuQVrpPthRpump",
+    "timestamp": 1759386235.728117,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 309418.9268616172,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on INFINITY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 480,
+    "historical_win_rate": 0.0125,
+    "datetime": "2025-10-02 06:23:55"
   }
 ]

@@ -81,15 +81,18 @@
   },
   "2025-10-02": {
     "date": "2025-10-02",
-    "total_decisions": 1,
+    "total_decisions": 4,
     "high_confidence_bullish": 0,
-    "learning_signals": 1,
-    "avg_ai_confidence": 55.0,
+    "learning_signals": 4,
+    "avg_ai_confidence": 53.75,
     "avg_conviction_score": 5.0,
-    "confidence_sum": 55.0,
-    "conviction_sum": 5,
+    "confidence_sum": 215.0,
+    "conviction_sum": 20,
     "tokens_processed": [
-      "ADLOWS"
+      "ADLOWS",
+      "CTA.fun: @tagCTA on X",
+      "INFINITY",
+      "INFINITY"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

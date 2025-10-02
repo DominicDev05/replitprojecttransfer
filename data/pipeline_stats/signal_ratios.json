@@ -1,26 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759265422.7073793,
-      "token_name": "Sora By OpenAI",
-      "token_address": "48yjoFSJ8m6jgDorrYvwfxoLCPAuML9sGz975ZAJtbBY",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 60.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Sora By OpenAI is a BUY:**\n1. viral social activity\n2. good liquidity 37.5%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
-      "market_cap": 106564.96029152746,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759269948.618728,
-      "token_name": "GOVERNMENT SHUTDOWN",
-      "token_address": "21pkuSDNidqH4NYdauP2Jz22mnR8DdW3dBh8eqVPpump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why GOVERNMENT SHUTDOWN is a BUY:**\n1. viral social activity\n2. good liquidity 43.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potent...",
-      "market_cap": 78151.09336854609,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759321366.9945407,
       "token_name": "Cancel Netflix",
       "token_address": "C7KjcYKZmSzMEcagVqqh3DE4kcv8sBk7WhiKwGtCpump",
@@ -219,8 +199,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on ADLOWS:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
       "market_cap": 125777.81115889188,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759386224.0619764,
+      "token_name": "CTA.fun: @tagCTA on X",
+      "token_address": "CTAY7vRmiQr4GK87rJoXiRquRJwVjVioGLQkp1F2Zfun",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on CTA.fun: @tagCTA on X:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will he...",
+      "market_cap": 341662.2023851963,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759386236.1172352,
+      "token_name": "INFINITY",
+      "token_address": "6BpsMNh6eCDvTH9d5SR3CjPnvB6GpMtuQVrpPthRpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on INFINITY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 309418.9268616172,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759367385.8655987,
+  "last_updated": 1759386236.117243,
   "total_signals": 22
 }
