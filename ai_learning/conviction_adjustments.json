@@ -79,10 +79,20 @@
     "success_rate": 0.0,
     "adjustment_factor": 1.0
   },
-  "4": {
+  "7": {
     "total_signals": 1,
     "profitable_signals": 0,
     "total_roi": -30,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -30.0,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "3": {
+    "total_signals": 2,
+    "profitable_signals": 0,
+    "total_roi": -60,
     "max_roi_seen": 0,
     "ten_x_count": 0,
     "avg_roi": -30.0,

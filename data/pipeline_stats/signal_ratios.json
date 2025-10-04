@@ -79,8 +79,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on TamaleStrategy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
       "market_cap": 111345.39336592877,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759605015.383821,
+      "token_name": "stimmy",
+      "token_address": "5vnrQYeEprdPxHKK7bqRnzaAVQHNEGLU7TrM6MpRqxup",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 37.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on stimmy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+      "market_cap": 50929.211993729645,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759594402.2927172,
-  "total_signals": 8
+  "last_updated": 1759605015.3838284,
+  "total_signals": 9
 }

@@ -1510,5 +1510,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "5vnrQYeEprdPxHKK7bqRnzaAVQHNEGLU7TrM6MpRqxup": {
+    "token_address": "5vnrQYeEprdPxHKK7bqRnzaAVQHNEGLU7TrM6MpRqxup",
+    "token_name": "stimmy",
+    "token_symbol": "stimmy",
+    "signal_timestamp": "2025-10-04T19:10:15.376747",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "entry_price": 4.999e-05,
+    "entry_market_cap": 50929.211993729645,
+    "entry_liquidity": 21264.26,
+    "entry_volume_24h": 71742.62,
+    "age_hours_at_signal": 0.6593772527777778,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 4.999e-05,
+    "worst_price": 4.999e-05,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

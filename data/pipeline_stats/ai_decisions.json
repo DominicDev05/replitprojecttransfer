@@ -972,5 +972,19 @@
     "pattern_match_count": 325,
     "historical_win_rate": 0.024615384615384615,
     "datetime": "2025-10-04 16:13:22"
+  },
+  {
+    "token_name": "stimmy",
+    "token_address": "5vnrQYeEprdPxHKK7bqRnzaAVQHNEGLU7TrM6MpRqxup",
+    "timestamp": 1759605015.3080595,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 50929.211993729645,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on stimmy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 545,
+    "historical_win_rate": 0.014678899082568808,
+    "datetime": "2025-10-04 19:10:15"
   }
 ]
