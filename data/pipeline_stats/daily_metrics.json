@@ -130,13 +130,13 @@
   },
   "2025-10-04": {
     "date": "2025-10-04",
-    "total_decisions": 14,
+    "total_decisions": 15,
     "high_confidence_bullish": 0,
-    "learning_signals": 14,
-    "avg_ai_confidence": 48.92857142857143,
-    "avg_conviction_score": 4.357142857142857,
-    "confidence_sum": 685.0,
-    "conviction_sum": 61,
+    "learning_signals": 15,
+    "avg_ai_confidence": 49.333333333333336,
+    "avg_conviction_score": 4.4,
+    "confidence_sum": 740.0,
+    "conviction_sum": 66,
     "tokens_processed": [
       "Green Cult of Investors",
       "Green Cult of Investors",
@@ -151,7 +151,8 @@
       "stimmy",
       "Hoot Hoot",
       "One Meme",
-      "FUTARCHY"
+      "FUTARCHY",
+      "One Meme"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

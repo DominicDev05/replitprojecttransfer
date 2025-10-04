@@ -5086,5 +5086,62 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1759621311.90354,
+    "token_symbol": "FUTARCHY",
+    "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+    "decision_type": "partial",
+    "percent_exit": 25.0,
+    "roi_at_decision": 55.41950113378684,
+    "reasoning": "Take 25% profits: prudent risk management. Current ROI: +55.4%",
+    "market_cap": 342706,
+    "liquidity": 76520,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759621376.3947809,
+    "token_symbol": "FUTARCHY",
+    "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+    "decision_type": "partial",
+    "percent_exit": 30.0,
+    "roi_at_decision": 46.71201814058957,
+    "reasoning": "Take 30% profits: prudent risk management. Current ROI: +46.7%",
+    "market_cap": 323556,
+    "liquidity": 74351,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759621380.8532734,
+    "token_symbol": "FUTARCHY",
+    "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+    "decision_type": "partial",
+    "percent_exit": 30.0,
+    "roi_at_decision": 46.71201814058957,
+    "reasoning": "Take 30% profits: prudent risk management. Current ROI: +46.7%",
+    "market_cap": 323556,
+    "liquidity": 74351,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-04T23:43:02.766943",
+    "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+    "token_symbol": "FUTARCHY",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 46.71201814058957,
+    "max_roi_achieved": 67.4829931972789,
+    "hours_held": 0.38177308016353184,
+    "opportunity_size": "small",
+    "outcome_category": "good",
+    "entry_market_cap": 223330,
+    "entry_liquidity": 74351,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
   }
 ]

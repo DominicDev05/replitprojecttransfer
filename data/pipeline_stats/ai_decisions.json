@@ -1028,5 +1028,19 @@
     "pattern_match_count": 551,
     "historical_win_rate": 0.014519056261343012,
     "datetime": "2025-10-04 23:20:07"
+  },
+  {
+    "token_name": "One Meme",
+    "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+    "timestamp": 1759620753.875899,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 184971.9114989144,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 526,
+    "historical_win_rate": 0.0076045627376425855,
+    "datetime": "2025-10-04 23:32:33"
   }
 ]

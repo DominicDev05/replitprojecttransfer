@@ -160,8 +160,13 @@ class TokenMonitor:
                 self.state.current_market_cap = int(current_market_cap)
                 logger.debug(f"📊 {self.state.symbol}: Updated market cap to ${current_market_cap:,.0f}")
             
-            # Update market correlation detector with token snapshot
+            # **FIX: Update current liquidity for AI rug detection**
             liquidity = data.get('liquidity', 0)
+            if liquidity > 0:
+                self.state.current_liquidity = int(liquidity)
+                logger.debug(f"💧 {self.state.symbol}: Updated liquidity to ${liquidity:,.0f}")
+            
+            # Update market correlation detector with token snapshot
             market_correlation_detector.update_token_snapshot(
                 address=self.state.address,
                 market_cap=current_market_cap,
@@ -635,7 +640,8 @@ class TokenMonitoringManager:
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
-                'market_cap': state.current_market_cap
+                'market_cap': state.current_market_cap,
+                'liquidity': getattr(state, 'current_liquidity', 0)  # **FIX: Add liquidity for safety checks**
             }
             
             # Calculate ROI
@@ -720,7 +726,8 @@ class TokenMonitoringManager:
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
-                'market_cap': state.current_market_cap
+                'market_cap': state.current_market_cap,
+                'liquidity': getattr(state, 'current_liquidity', 0)  # **FIX: Add liquidity for safety checks**
             }
             
             # Calculate monitoring hours if not provided
