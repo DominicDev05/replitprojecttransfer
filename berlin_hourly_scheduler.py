@@ -26,7 +26,8 @@ class BerlinHourlyScheduler:
     
     def __init__(self):
         self.telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN")
-        self.telegram_channel = os.environ.get("TELEGRAM_CHANNEL_ID")
+        # Admin channel for hourly reports only
+        self.admin_channel = "2792384211"
         
         # Atomic lock to prevent duplicate sends
         self.send_lock = threading.Lock()
@@ -202,18 +203,18 @@ Report Time: {now.strftime('%H:%M')} Berlin
 ⏱️ NEXT REPORT: {next_report_time}
 """
         
-        # Send to Telegram
-        if self.telegram_token and self.telegram_channel:
+        # Send to Admin Telegram channel
+        if self.telegram_token and self.admin_channel:
             try:
                 url = f"https://api.telegram.org/bot{self.telegram_token}/sendMessage"
                 payload = {
-                    'chat_id': self.telegram_channel,
+                    'chat_id': self.admin_channel,
                     'text': report,
                     'disable_web_page_preview': True
                 }
                 response = requests.post(url, json=payload, timeout=10)
                 if response.status_code == 200:
-                    logger.info(f"✅ Hourly report sent at {now.strftime('%H:%M')} Berlin time - Funnel format")
+                    logger.info(f"✅ Hourly report sent to ADMIN channel at {now.strftime('%H:%M')} Berlin time")
                 else:
                     logger.error(f"❌ Telegram error: {response.status_code}")
             except Exception as e:

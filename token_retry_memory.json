@@ -6594,18 +6594,17 @@
   },
   "BC4gBmhaPA8QpegjpwJuz74LPETPSiWXTx1E37gwpump": {
     "token_name": "backed by gold",
-    "attempts": 2,
-    "last_attempt_time": 1759610733.0602193,
-    "first_attempt_time": 1759609525.8732724,
-    "last_rejection_reason": "5min volume spike 120.7x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1759614338.9961522,
+    "first_attempt_time": 1759614338.9961522,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 24.3x extrapolated ratio (Max for young token: 15.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 24.3x extrapolated ratio (Max for young token: 15.0x)",
     "rejection_history": [
       {
-        "time": 1759609525.8732724,
-        "reason": "5min volume spike 235.1x exceeds 50.0x limit (STANDARD)"
-      },
-      {
-        "time": 1759610733.0602193,
-        "reason": "5min volume spike 120.7x exceeds 50.0x limit (STANDARD)"
+        "time": 1759614338.9961522,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 24.3x extrapolated ratio (Max for young token: 15.0x)",
+        "permanent": true
       }
     ]
   },
@@ -7805,6 +7804,84 @@
       {
         "time": 1759614062.3644314,
         "reason": "5min volume spike 183.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9a2RmXWhbWw1NnXWu4grN1fT3dwEfinKoLfo4cUBc5Lo": {
+    "token_name": "Ronald Exantus",
+    "attempts": 1,
+    "last_attempt_time": 1759614338.148062,
+    "first_attempt_time": 1759614338.148062,
+    "last_rejection_reason": "5min volume spike 673.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759614338.148062,
+        "reason": "5min volume spike 673.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FMa7kvFkKFVdVTSx3RG63ibNqeZK5tqAXJKiNmAVpump": {
+    "token_name": "Chad Pepe",
+    "attempts": 1,
+    "last_attempt_time": 1759614338.2417316,
+    "first_attempt_time": 1759614338.2417316,
+    "last_rejection_reason": "5min volume spike 141.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759614338.2417316,
+        "reason": "5min volume spike 141.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "e5YkdcVoGknCtqJkmXFKufZoKydNtJFApLu1skjdaos": {
+    "token_name": "Block Miner",
+    "attempts": 1,
+    "last_attempt_time": 1759614338.2924829,
+    "first_attempt_time": 1759614338.2924829,
+    "last_rejection_reason": "5min volume spike 63.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759614338.2924829,
+        "reason": "5min volume spike 63.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8atq6SHZC6n2LLK5r9j9SuTJu1V1BvrbWEK5QmTFFqJP": {
+    "token_name": "Cypher - Crypto Card \ud83d\udcb3",
+    "attempts": 1,
+    "last_attempt_time": 1759614507.6234221,
+    "first_attempt_time": 1759614507.6234221,
+    "last_rejection_reason": "5min volume spike 835.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759614507.6234221,
+        "reason": "5min volume spike 835.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BLiMRYpJkXDa3MjmcBRL9RrSghc6fw43tr14QWM6ovmd": {
+    "token_name": "CZ \ud83d\udd36 BNB",
+    "attempts": 1,
+    "last_attempt_time": 1759614507.7054217,
+    "first_attempt_time": 1759614507.7054217,
+    "last_rejection_reason": "5min volume spike 77.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759614507.7054217,
+        "reason": "5min volume spike 77.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "JY2YxWe855v2SVFobskiNCzTJs6Vwih3nXRuq7qdaos": {
+    "token_name": "Ditto community",
+    "attempts": 1,
+    "last_attempt_time": 1759614561.255141,
+    "first_attempt_time": 1759614561.255141,
+    "last_rejection_reason": "5min volume spike 50.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759614561.255141,
+        "reason": "5min volume spike 50.5x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
