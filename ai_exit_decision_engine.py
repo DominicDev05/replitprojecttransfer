@@ -298,7 +298,8 @@ class AIExitDecisionEngine:
         })
         
         # Action 2: Partial exit (20-60%)
-        if current_roi > 20:  # Only consider if profitable
+        # 🚨 CRITICAL FIX: Lower threshold to 15% to catch more profit opportunities
+        if current_roi > 15:  # Consider partial exits earlier
             partial_score = self._score_partial_exit(context, tracking_state)
             percent = self._calculate_optimal_partial_percent(context)
             actions.append({
@@ -329,13 +330,29 @@ class AIExitDecisionEngine:
     def _score_hold_action(self, context: Dict[str, Any], tracking_state) -> float:
         """Score the hold action"""
         score = 0.5  # Base score
+        current_roi = context.get('current_roi', 0)
         
-        # Positive factors for holding
+        # 🚨 CRITICAL FIX: Heavily penalize holding at high ROI to trigger profit-taking
+        # The goal is 30% gains - strongly encourage exits beyond that
+        if current_roi > 100:  # 2x gains
+            score -= 0.5  # Strong penalty for holding at 100%+ ROI
+        elif current_roi > 60:  # 60%+ gains
+            score -= 0.35  # Heavy penalty
+        elif current_roi > 40:  # 40%+ gains  
+            score -= 0.25  # Moderate penalty
+        elif current_roi > 25:  # 25%+ gains (near target)
+            score -= 0.15  # Light penalty
+        
+        # Positive factors for holding (reduced weight)
         momentum = context.get('momentum_score', 0.5)
         trend_strength = context.get('trend_strength', 0.5)
         
-        score += momentum * 0.3
-        score += trend_strength * 0.2
+        # Reduce momentum/trend influence when profitable
+        momentum_weight = 0.2 if current_roi > 30 else 0.3
+        trend_weight = 0.1 if current_roi > 30 else 0.2
+        
+        score += momentum * momentum_weight
+        score += trend_strength * trend_weight
         
         # Negative factors
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
@@ -355,14 +372,21 @@ class AIExitDecisionEngine:
     
     def _score_partial_exit(self, context: Dict[str, Any], tracking_state) -> float:
         """Score partial exit action"""
-        score = 0.6  # Slightly favor taking some profits
+        score = 0.7  # 🚨 CRITICAL FIX: Start higher to favor profit-taking
         
         current_roi = context.get('current_roi', 0)
         
-        # Higher ROI = more attractive to take partial profits
-        if current_roi > 100:  # 2x
+        # 🚨 CRITICAL FIX: Aggressively increase score at target ROI levels
+        # Goal is 30% gains - strongly encourage exits at/above that level
+        if current_roi > 100:  # 2x gains - VERY attractive for partial exit
+            score += 0.3
+        elif current_roi > 60:  # 60%+ gains - highly attractive
+            score += 0.25
+        elif current_roi > 40:  # 40%+ gains - attractive
             score += 0.2
-        elif current_roi > 50:
+        elif current_roi > 25:  # 25%+ gains (near 30% target) - moderately attractive
+            score += 0.15
+        elif current_roi > 20:  # 20%+ gains - somewhat attractive
             score += 0.1
             
         # Risk factors increase partial exit attractiveness  
@@ -384,6 +408,13 @@ class AIExitDecisionEngine:
     def _score_full_exit(self, context: Dict[str, Any], tracking_state) -> float:
         """Score full exit action"""
         score = 0.3  # Conservative base
+        current_roi = context.get('current_roi', 0)
+        
+        # 🚨 CRITICAL FIX: Boost full exit at extreme ROI levels (100%+)
+        if current_roi > 150:  # 2.5x+ gains - consider full exit
+            score += 0.3
+        elif current_roi > 100:  # 2x gains - moderately consider full exit
+            score += 0.2
         
         # Strong signals for full exit
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
@@ -399,7 +430,6 @@ class AIExitDecisionEngine:
             
         # Major resistance + high ROI
         resistance = context.get('resistance_proximity', 'clear')
-        current_roi = context.get('current_roi', 0)
         if resistance == 'major_resistance' and current_roi > 150:
             score += 0.4
             
@@ -407,6 +437,24 @@ class AIExitDecisionEngine:
     
     def _select_best_action(self, actions: List[Dict[str, Any]], context: Dict[str, Any]) -> Dict[str, Any]:
         """Select the best action from evaluated options"""
+        current_roi = context.get('current_roi', 0)
+        
+        # 🚨 CRITICAL GUARANTEE: Force partial exits at target ROI levels
+        # Goal is 30% gains - ensure we ALWAYS exit at/above that threshold
+        if current_roi >= 30:
+            # At 30%+ ROI, FORCE partial exit regardless of other factors
+            partial_actions = [a for a in actions if a['type'] == 'partial']
+            if partial_actions:
+                logger.warning(f"🎯 FORCED PARTIAL EXIT at {current_roi:.1f}% ROI (target achieved)")
+                return partial_actions[0]
+        
+        # At extreme ROI (80%+), strongly consider full exit
+        if current_roi >= 80:
+            full_actions = [a for a in actions if a['type'] == 'full']
+            if full_actions:
+                # Boost full exit score at extreme levels
+                full_actions[0]['score'] = max(full_actions[0]['score'], 0.8)
+        
         # Find action with highest score
         best_action = max(actions, key=lambda x: x['score'])
         
