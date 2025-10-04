@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from typing import Dict, List, Optional
 import json
+import threading
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -24,6 +25,9 @@ class BerlinHourlyScheduler:
     def __init__(self):
         self.telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN")
         self.telegram_channel = os.environ.get("TELEGRAM_CHANNEL_ID")
+        
+        # Atomic lock to prevent duplicate sends
+        self.send_lock = threading.Lock()
         
         # Metrics counters
         self.tokens_discovered = 0
@@ -40,32 +44,37 @@ class BerlinHourlyScheduler:
         # TOP 3 tokens tracking
         self.token_rois: Dict[str, float] = {}  # {token_name: roi_percent}
         
-        # Load last sent hour
-        self.last_sent_hour = self._load_last_sent_hour()
+        # Load last sent timestamp
+        self.last_sent_timestamp = self._load_last_sent_timestamp()
         
         logger.info("✅ Berlin Hourly Scheduler initialized")
         logger.info(f"   Timezone: Europe/Berlin")
-        logger.info(f"   Last sent hour: {self.last_sent_hour}")
+        logger.info(f"   Last sent: {self.last_sent_timestamp}")
     
-    def _load_last_sent_hour(self) -> Optional[int]:
-        """Load the last hour we sent a report"""
+    def _load_last_sent_timestamp(self) -> Optional[str]:
+        """Load the last timestamp we sent a report (ISO format with date+hour)"""
         try:
             if os.path.exists(LAST_SENT_FILE):
                 with open(LAST_SENT_FILE, 'r') as f:
                     data = json.load(f)
-                    return data.get('last_hour')
+                    return data.get('last_sent_timestamp')
         except Exception as e:
-            logger.error(f"Failed to load last sent hour: {e}")
+            logger.error(f"Failed to load last sent timestamp: {e}")
         return None
     
-    def _save_last_sent_hour(self, hour: int):
-        """Save the hour we just sent a report"""
+    def _save_last_sent_timestamp(self, timestamp_str: str):
+        """Save the timestamp we just sent a report (ISO format)"""
         try:
             with open(LAST_SENT_FILE, 'w') as f:
-                json.dump({'last_hour': hour, 'timestamp': datetime.now(BERLIN_TZ).isoformat()}, f)
-            logger.info(f"💾 Saved last sent hour: {hour}")
+                json.dump({'last_sent_timestamp': timestamp_str}, f)
+            logger.info(f"💾 Saved last sent timestamp: {timestamp_str}")
         except Exception as e:
-            logger.error(f"Failed to save last sent hour: {e}")
+            logger.error(f"Failed to save last sent timestamp: {e}")
+    
+    def _get_current_hour_timestamp(self) -> str:
+        """Get current hour timestamp in format: YYYY-MM-DD-HH (e.g., 2025-10-04-18)"""
+        now = datetime.now(BERLIN_TZ)
+        return now.strftime("%Y-%m-%d-%H")
     
     def _seconds_until_next_hour(self) -> int:
         """Calculate seconds until next XX:00 in Berlin time"""
@@ -75,32 +84,42 @@ class BerlinHourlyScheduler:
         return int(delta)
     
     async def run(self):
-        """Main scheduler loop - waits until XX:00 then sends report"""
+        """Main scheduler loop - sleeps until XX:00 then sends report"""
         logger.info("🕐 Berlin Hourly Scheduler started")
+        
+        # Initial sleep to next top of hour
+        initial_sleep = self._seconds_until_next_hour()
+        logger.info(f"⏰ Sleeping {initial_sleep}s until next top of hour")
+        await asyncio.sleep(initial_sleep)
         
         while True:
             try:
-                # Calculate Berlin time
-                now = datetime.now(BERLIN_TZ)
-                current_hour = now.hour
+                # We're now at or just past top of hour in Berlin time
+                current_hour_timestamp = self._get_current_hour_timestamp()
                 
-                # Check if we're at top of hour AND haven't sent this hour yet
-                if now.minute == 0 and now.second < 5:  # Within first 5 seconds of hour
-                    if current_hour != self.last_sent_hour:
-                        logger.info(f"📊 TOP OF HOUR DETECTED: {current_hour}:00 Berlin time - sending report")
-                        await self.send_report()
-                        self.last_sent_hour = current_hour
-                        self._save_last_sent_hour(current_hour)
-                        self.reset_counters()
+                # Check if we already sent for this hour (atomic lock)
+                with self.send_lock:
+                    if current_hour_timestamp != self.last_sent_timestamp:
+                        now = datetime.now(BERLIN_TZ)
+                        logger.info(f"📊 TOP OF HOUR: {now.strftime('%H:%M')} Berlin - sending report")
                         
-                        # Sleep for 60 seconds to avoid duplicate send in same minute
-                        await asyncio.sleep(60)
+                        await self.send_report()
+                        
+                        # Save AFTER successful send
+                        self.last_sent_timestamp = current_hour_timestamp
+                        self._save_last_sent_timestamp(current_hour_timestamp)
+                        self.reset_counters()
+                    else:
+                        logger.info(f"⏭️ Already sent report for {current_hour_timestamp}")
                 
-                # Sleep for 30 seconds between checks
-                await asyncio.sleep(30)
+                # Sleep until next top of hour
+                sleep_duration = self._seconds_until_next_hour()
+                logger.info(f"⏰ Next report in {sleep_duration}s")
+                await asyncio.sleep(sleep_duration)
                 
             except Exception as e:
                 logger.error(f"❌ Scheduler error: {e}")
+                # On error, sleep 1 minute then retry
                 await asyncio.sleep(60)
     
     async def send_report(self):

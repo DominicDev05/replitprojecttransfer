@@ -2610,5 +2610,18 @@
         "reason": "5min volume spike 190.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "9hLj1BgfBJfygQw2Hbra3VZXme3RLzsGjbYDBDxz1ZBi": {
+    "token_name": "Pudgy Pandas",
+    "attempts": 1,
+    "last_attempt_time": 1759594522.4980412,
+    "first_attempt_time": 1759594522.4980412,
+    "last_rejection_reason": "5min volume spike 772.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594522.4980412,
+        "reason": "5min volume spike 772.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }

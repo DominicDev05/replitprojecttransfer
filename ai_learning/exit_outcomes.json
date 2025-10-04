@@ -4820,5 +4820,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 4
+  },
+  {
+    "timestamp": "2025-10-04T16:18:37.163503",
+    "token_address": "5CRbpvuyFa4m5Rezv1Nh3uubRRj1fJDwBAXEUyJ4pump",
+    "token_symbol": "WMB",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -34.93611297915267,
+    "max_roi_achieved": 0.0,
+    "final_roi": null,
+    "hours_held": 0.23383450547854107,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 252481,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-04T16:18:37.183022",
+    "token_address": "5CRbpvuyFa4m5Rezv1Nh3uubRRj1fJDwBAXEUyJ4pump",
+    "token_symbol": "WMB",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SAFETY_FILTER_BLOCK",
+    "final_roi": -34.93611297915267,
+    "max_roi_achieved": 0.0,
+    "hours_held": 0.23383992883894178,
+    "opportunity_size": "minimal",
+    "outcome_category": "large_loss",
+    "entry_market_cap": 252481,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]
