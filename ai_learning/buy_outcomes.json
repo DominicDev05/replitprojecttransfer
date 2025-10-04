@@ -2569,5 +2569,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "unknown"
+  },
+  {
+    "timestamp": 1759595986.206509,
+    "token_address": "5YoADZWSt1MUexcUWc5Ss1ngq1njedFkmV31x7Vxpump",
+    "token_symbol": "DON'T",
+    "token_name": "DON'T LOOK",
+    "entry_market_cap": 362546,
+    "entry_liquidity": 75991,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -34.316427783902974,
+    "learning_roi": -34.316427783902974,
+    "max_roi": 0.16538037486218707,
+    "hours_held": 0.5002282961209615,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "unknown"
   }
 ]
