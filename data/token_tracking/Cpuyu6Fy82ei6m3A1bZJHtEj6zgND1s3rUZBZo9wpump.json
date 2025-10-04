@@ -1,0 +1,50 @@
+{
+  "address": "Cpuyu6Fy82ei6m3A1bZJHtEj6zgND1s3rUZBZo9wpump",
+  "symbol": "Sepe",
+  "name": "Solana Pepe",
+  "entry_time": 1759575128.6597097,
+  "entry_price": 0.0001125,
+  "entry_market_cap": 114878,
+  "entry_liquidity": 44258,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 4,
+  "status": "STOPPED",
+  "monitoring_deadline": 1759834328.6597097,
+  "max_price_seen": 0.0001773,
+  "current_price": 0.0001082,
+  "last_price_update": 1759582146.653831,
+  "current_market_cap": 108260,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003375,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005625,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SAFETY_FILTER_BLOCK",
+  "stop_time": 1759582147.1272326,
+  "final_price": 0.0001082,
+  "final_roi_pct": -3.8222222222222184
+}

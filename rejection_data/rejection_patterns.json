@@ -10,12 +10,12 @@
   },
   "HARD_FILTER_LOW_LIQUIDITY": {
     "rejection_pattern": "HARD_FILTER_LOW_LIQUIDITY",
-    "count": 149,
-    "avg_market_cap": 7518860.359978288,
-    "avg_liquidity": 10463.130805369128,
-    "avg_volume_24h": 887983.7561744966,
+    "count": 152,
+    "avg_market_cap": 7373768.94315629,
+    "avg_liquidity": 10257.447302631579,
+    "avg_volume_24h": 870457.9172368421,
     "first_seen": "2025-09-09T18:26:23.547627",
-    "last_seen": "2025-10-02T14:26:42.525443"
+    "last_seen": "2025-10-04T12:39:56.580949"
   },
   "CHART_FILTER_OTHER": {
     "rejection_pattern": "CHART_FILTER_OTHER",
@@ -28,21 +28,21 @@
   },
   "HARD_FILTER_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "HARD_FILTER_MARKET_CAP_THRESHOLD",
-    "count": 14,
-    "avg_market_cap": 1672370361.7952213,
-    "avg_liquidity": 111019.88245898242,
-    "avg_volume_24h": 401864.42571428564,
+    "count": 15,
+    "avg_market_cap": 1561342165.8088732,
+    "avg_liquidity": 126093.86896171693,
+    "avg_volume_24h": 490427.78466666664,
     "first_seen": "2025-09-09T18:26:35.729219",
-    "last_seen": "2025-09-15T14:22:34.923860"
+    "last_seen": "2025-10-04T10:47:01.923219"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 114,
-    "avg_market_cap": 141604.40647072814,
-    "avg_liquidity": 94139.9767570591,
-    "avg_volume_24h": 19400.760877192988,
+    "count": 191,
+    "avg_market_cap": 131818.70272186273,
+    "avg_liquidity": 89026.98652851523,
+    "avg_volume_24h": 13683.855759162307,
     "first_seen": "2025-09-09T18:31:42.510539",
-    "last_seen": "2025-10-02T16:54:54.960283"
+    "last_seen": "2025-10-04T16:04:39.147529"
   },
   "MARKET_VALIDATION_OTHER": {
     "rejection_pattern": "MARKET_VALIDATION_OTHER",
@@ -145,21 +145,21 @@
   },
   "DEATH_SPIRAL_FILTER_OTHER": {
     "rejection_pattern": "DEATH_SPIRAL_FILTER_OTHER",
-    "count": 28,
-    "avg_market_cap": 249789.3235298492,
-    "avg_liquidity": 61287.59785714286,
-    "avg_volume_24h": 9954114.37714286,
+    "count": 35,
+    "avg_market_cap": 211272.23681706892,
+    "avg_liquidity": 52752.85428571428,
+    "avg_volume_24h": 8390269.80057143,
     "first_seen": "2025-09-19T10:48:22.414352",
-    "last_seen": "2025-10-02T14:21:36.747095"
+    "last_seen": "2025-10-03T17:36:36.444910"
   },
   "CHART_SAFETY_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_SAFETY_FILTER_CHART_PATTERN",
-    "count": 25,
-    "avg_market_cap": 118872.9466953774,
-    "avg_liquidity": 47240.53240000001,
-    "avg_volume_24h": 1705481.9795999997,
+    "count": 36,
+    "avg_market_cap": 111095.49683344828,
+    "avg_liquidity": 44960.48638888891,
+    "avg_volume_24h": 1576068.1174999995,
     "first_seen": "2025-09-19T14:37:23.014038",
-    "last_seen": "2025-10-02T14:41:55.411720"
+    "last_seen": "2025-10-04T16:04:39.826605"
   },
   "LEARNING_AI_HISTORICAL_OTHER": {
     "rejection_pattern": "LEARNING_AI_HISTORICAL_OTHER",
@@ -172,12 +172,12 @@
   },
   "CHART_SAFETY_FILTER_OTHER": {
     "rejection_pattern": "CHART_SAFETY_FILTER_OTHER",
-    "count": 46,
-    "avg_market_cap": 286255.32223262166,
-    "avg_liquidity": 54751.40608695652,
-    "avg_volume_24h": 8612798.386086954,
+    "count": 47,
+    "avg_market_cap": 280175.9323978851,
+    "avg_liquidity": 53609.871276595746,
+    "avg_volume_24h": 8429913.85148936,
     "first_seen": "2025-09-20T01:35:25.789251",
-    "last_seen": "2025-10-01T20:34:18.008739"
+    "last_seen": "2025-10-02T23:42:59.632005"
   },
   "RATIO_ENFORCEMENT_OTHER": {
     "rejection_pattern": "RATIO_ENFORCEMENT_OTHER",
@@ -190,30 +190,30 @@
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 44,
-    "avg_market_cap": 269942.6932542769,
-    "avg_liquidity": 193069.7034090909,
-    "avg_volume_24h": 4617939.79022727,
+    "count": 55,
+    "avg_market_cap": 259091.97676775054,
+    "avg_liquidity": 169223.2441818182,
+    "avg_volume_24h": 3716173.6672727256,
     "first_seen": "2025-09-20T13:47:53.069172",
-    "last_seen": "2025-10-02T10:21:31.969231"
+    "last_seen": "2025-10-04T01:14:11.334474"
   },
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
-    "count": 207,
-    "avg_market_cap": 203610.34911328705,
-    "avg_liquidity": 158142.8925120772,
-    "avg_volume_24h": 5562238.132850247,
+    "count": 406,
+    "avg_market_cap": 178339.9722211377,
+    "avg_liquidity": 111670.92120689632,
+    "avg_volume_24h": 3024503.2663300503,
     "first_seen": "2025-09-20T16:07:03.882550",
-    "last_seen": "2025-10-02T16:54:54.297777"
+    "last_seen": "2025-10-04T16:09:45.956507"
   },
   "VOLUME_MANIPULATION_LOW_LIQUIDITY": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_LIQUIDITY",
-    "count": 21,
-    "avg_market_cap": 199891.51479561592,
-    "avg_liquidity": 58182.609304798214,
-    "avg_volume_24h": 55195.14904761905,
+    "count": 25,
+    "avg_market_cap": 388839.59242831735,
+    "avg_liquidity": 62558.428616030506,
+    "avg_volume_24h": 54251.38120000001,
     "first_seen": "2025-09-20T19:57:34.176751",
-    "last_seen": "2025-10-02T09:56:16.434666"
+    "last_seen": "2025-10-03T19:02:07.962946"
   },
   "HARD_FILTER_OTHER": {
     "rejection_pattern": "HARD_FILTER_OTHER",

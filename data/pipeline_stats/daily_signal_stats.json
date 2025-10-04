@@ -34,13 +34,35 @@
   },
   "2025-10-02": {
     "date": "2025-10-02",
-    "total_signals": 18,
+    "total_signals": 12,
     "bullish_count": 0,
     "learning_count": 0,
     "bullish_ratio": 0.0,
     "learning_ratio": 0.0,
     "today_bullish": 0,
     "today_learning": 0,
-    "last_updated": 1759421378.8397033
+    "last_updated": 1759448588.5967307
+  },
+  "2025-10-03": {
+    "date": "2025-10-03",
+    "total_signals": 4,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1759514206.9247837
+  },
+  "2025-10-04": {
+    "date": "2025-10-04",
+    "total_signals": 7,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1759594184.8497474
   }
 }

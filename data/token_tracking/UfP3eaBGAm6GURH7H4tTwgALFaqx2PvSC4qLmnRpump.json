@@ -1,0 +1,50 @@
+{
+  "address": "UfP3eaBGAm6GURH7H4tTwgALFaqx2PvSC4qLmnRpump",
+  "symbol": "GWACIAS",
+  "name": "gwacias",
+  "entry_time": 1759451598.9665284,
+  "entry_price": 0.0001251,
+  "entry_market_cap": 126303,
+  "entry_liquidity": 47092,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 4,
+  "status": "STOPPED",
+  "monitoring_deadline": 1759710798.9665284,
+  "max_price_seen": 0.0001264,
+  "current_price": 8.947e-05,
+  "last_price_update": 1759452756.6338763,
+  "current_market_cap": 89476,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003753,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0006255,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0010008,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SAFETY_FILTER_BLOCK",
+  "stop_time": 1759452756.6500015,
+  "final_price": 8.947e-05,
+  "final_roi_pct": -28.481215027977626
+}

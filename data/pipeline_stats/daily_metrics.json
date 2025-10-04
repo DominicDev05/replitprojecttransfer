@@ -81,13 +81,13 @@
   },
   "2025-10-02": {
     "date": "2025-10-02",
-    "total_decisions": 9,
+    "total_decisions": 15,
     "high_confidence_bullish": 0,
-    "learning_signals": 9,
-    "avg_ai_confidence": 51.0,
-    "avg_conviction_score": 4.777777777777778,
-    "confidence_sum": 459.0,
-    "conviction_sum": 43,
+    "learning_signals": 15,
+    "avg_ai_confidence": 47.666666666666664,
+    "avg_conviction_score": 4.4,
+    "confidence_sum": 715.0,
+    "conviction_sum": 66,
     "tokens_processed": [
       "ADLOWS",
       "CTA.fun: @tagCTA on X",
@@ -97,7 +97,56 @@
       "Shiba Inu",
       "Big Dick Randy",
       "Owlock",
-      "Owlock"
+      "Owlock",
+      "Talentedwavyiconicnonchalant",
+      "Trolloween",
+      "Trolloween",
+      "Meme Season",
+      "Talentedwavyiconicnonchalant",
+      "PEPE BUTT"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
+  },
+  "2025-10-03": {
+    "date": "2025-10-03",
+    "total_decisions": 6,
+    "high_confidence_bullish": 0,
+    "learning_signals": 6,
+    "avg_ai_confidence": 49.666666666666664,
+    "avg_conviction_score": 4.666666666666667,
+    "confidence_sum": 298.0,
+    "conviction_sum": 28,
+    "tokens_processed": [
+      "gwacias",
+      "CTA.fun: @tagCTA on X",
+      "INFINITY",
+      "Just a Haunted House",
+      "X402",
+      "This is a coin"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
+  },
+  "2025-10-04": {
+    "date": "2025-10-04",
+    "total_decisions": 9,
+    "high_confidence_bullish": 0,
+    "learning_signals": 9,
+    "avg_ai_confidence": 48.666666666666664,
+    "avg_conviction_score": 4.333333333333333,
+    "confidence_sum": 438.0,
+    "conviction_sum": 39,
+    "tokens_processed": [
+      "Green Cult of Investors",
+      "Green Cult of Investors",
+      "Solana Pepe",
+      "Binance Super Smart Chain",
+      "Gnobi",
+      "WMB",
+      "CAT CORNER COIN",
+      "CAT CORNER COIN",
+      "DON'T LOOK"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -1,0 +1,50 @@
+{
+  "address": "C2Y7jaEfZbK4Ne3Hda9BM9LpwMs6VLnGLy46sDTeBo4m",
+  "symbol": "TWIN",
+  "name": "Talentedwavyiconicnonchalant",
+  "entry_time": 1759448579.0395803,
+  "entry_price": 0.000306,
+  "entry_market_cap": 308195,
+  "entry_liquidity": 74684,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 4,
+  "status": "STOPPED",
+  "monitoring_deadline": 1759707779.0395803,
+  "max_price_seen": 0.0003263,
+  "current_price": 0.0002244,
+  "last_price_update": 1759450389.6407385,
+  "current_market_cap": 224410,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0007344,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.001224,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0019584000000000003,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": "SAFETY_FILTER_BLOCK",
+  "stop_time": 1759450389.6703095,
+  "final_price": 0.0002244,
+  "final_roi_pct": -26.666666666666668
+}
