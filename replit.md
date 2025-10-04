@@ -59,6 +59,11 @@ The system utilizes a multi-stage pipeline designed for consistent performance:
 -   **Chart Analysis Integration**: Uses support/resistance, trend direction, and momentum for intelligent decisions.
 -   **Historical Success Rates**: Calculates success rates of hold/partial/full exits in similar situations.
 -   **Goal-Oriented**: Designed to sell near tops and prevent significant losses through learned patterns.
+-   **ROI Velocity Tracking**: Monitors profit rate changes across 5min/15min/30min windows to detect momentum shifts and acceleration patterns, enabling early detection of trend reversals.
+-   **Risk-Adjusted Position Sizing**: Dynamically adjusts exit percentages (15-85%) based on volatility, liquidity health, ROI velocity, momentum, and resistance levels for optimal risk management.
+-   **Multi-Timeframe Reversal Detection**: Analyzes price changes across 5m/15m/1h timeframes with weighted confluence scoring to detect reversal patterns across multiple timescales.
+-   **Market Correlation Detection**: Tracks similar tokens by market cap range, detects sector-wide dumps (60%+ tokens dumping), and boosts exit urgency during correlated market movements.
+-   **Exit Success Rate Tracking**: Records all exit decisions, evaluates outcomes 24 hours later (excellent/good/poor ratings), and builds historical data for continuous AI improvement and weight auto-tuning.
 
 ## External Dependencies
 
