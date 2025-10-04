@@ -23,8 +23,7 @@ _original_requests_post = requests.post
 _authorized_senders = {
     'unified_sender.py',
     'fresh_telegram_sender.py',  # FRESH v3.0 SENDER
-    'hourly_statistics_reporter.py',  # OLD HOURLY STATISTICS REPORTER (deprecated)
-    'simple_hourly_reporter.py',  # NEW SIMPLE HOURLY REPORTER
+    'berlin_hourly_scheduler.py',  # BERLIN TIMEZONE HOURLY REPORTER (XX:00 only)
     'TelegramSignalService'
 }
 

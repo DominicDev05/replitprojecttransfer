@@ -69,8 +69,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on DON'T LOOK:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
       "market_cap": 362546.7709502441,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759594402.292709,
+      "token_name": "TamaleStrategy",
+      "token_address": "9d7BPiiFi5s3s618DkZ2YvqQU7xk7Bbx9N5vAzcFpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on TamaleStrategy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+      "market_cap": 111345.39336592877,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759594184.849329,
-  "total_signals": 7
+  "last_updated": 1759594402.2927172,
+  "total_signals": 8
 }

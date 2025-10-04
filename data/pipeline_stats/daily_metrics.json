@@ -130,13 +130,13 @@
   },
   "2025-10-04": {
     "date": "2025-10-04",
-    "total_decisions": 9,
+    "total_decisions": 10,
     "high_confidence_bullish": 0,
-    "learning_signals": 9,
-    "avg_ai_confidence": 48.666666666666664,
-    "avg_conviction_score": 4.333333333333333,
-    "confidence_sum": 438.0,
-    "conviction_sum": 39,
+    "learning_signals": 10,
+    "avg_ai_confidence": 49.1,
+    "avg_conviction_score": 4.4,
+    "confidence_sum": 491.0,
+    "conviction_sum": 44,
     "tokens_processed": [
       "Green Cult of Investors",
       "Green Cult of Investors",
@@ -146,7 +146,8 @@
       "WMB",
       "CAT CORNER COIN",
       "CAT CORNER COIN",
-      "DON'T LOOK"
+      "DON'T LOOK",
+      "TamaleStrategy"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

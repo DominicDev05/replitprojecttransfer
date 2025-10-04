@@ -958,5 +958,19 @@
     "pattern_match_count": 499,
     "historical_win_rate": 0.01002004008016032,
     "datetime": "2025-10-04 16:09:44"
+  },
+  {
+    "token_name": "TamaleStrategy",
+    "token_address": "9d7BPiiFi5s3s618DkZ2YvqQU7xk7Bbx9N5vAzcFpump",
+    "timestamp": 1759594402.2607112,
+    "ai_confidence": 53.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 111345.39336592877,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on TamaleStrategy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 325,
+    "historical_win_rate": 0.024615384615384615,
+    "datetime": "2025-10-04 16:13:22"
   }
 ]

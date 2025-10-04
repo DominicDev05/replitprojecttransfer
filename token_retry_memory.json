@@ -2516,5 +2516,73 @@
         "permanent": true
       }
     ]
+  },
+  "fom93DBkzVRsYsZmM2h4H7C83ZN66useAhNPMcMsvvz": {
+    "token_name": "Palu",
+    "attempts": 1,
+    "last_attempt_time": 1759594391.0408149,
+    "first_attempt_time": 1759594391.0408149,
+    "last_rejection_reason": "5min volume spike 657.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594391.0408149,
+        "reason": "5min volume spike 657.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5rDgaVkJAcbaZKQwcazzLccUPsd7pJLz5dKYC6bupump": {
+    "token_name": "ump",
+    "attempts": 1,
+    "last_attempt_time": 1759594391.0731795,
+    "first_attempt_time": 1759594391.0731795,
+    "last_rejection_reason": "5min volume spike 142.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594391.0731795,
+        "reason": "5min volume spike 142.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "2EKHQiGCZWLaKzWENsDWDiqJ5t3K8rTEkiBekNvhpump": {
+    "token_name": "manifest",
+    "attempts": 1,
+    "last_attempt_time": 1759594391.0818028,
+    "first_attempt_time": 1759594391.0818028,
+    "last_rejection_reason": "5min volume spike 75.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594391.0818028,
+        "reason": "5min volume spike 75.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5vVqFenx3fPEpxMmaDP3fjBEjrRVNC8Z6Rj4Kds36b2F": {
+    "token_name": "MetaMask.eth \ud83e\udd8a",
+    "attempts": 1,
+    "last_attempt_time": 1759594398.8949053,
+    "first_attempt_time": 1759594398.8949053,
+    "last_rejection_reason": "5min volume spike 494.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594398.8949053,
+        "reason": "5min volume spike 494.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BjRsb1sgYG4F63zDF7r9VzcHPfXXZbm2mq3UvvSFpump": {
+    "token_name": "One Meme",
+    "attempts": 4,
+    "last_attempt_time": 1759594399.5602868,
+    "first_attempt_time": 1759594399.5602868,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 29.7x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 29.7x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759594399.5602868,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 29.7x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }

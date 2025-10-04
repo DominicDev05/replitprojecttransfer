@@ -46,8 +46,8 @@ logger = logging.getLogger(__name__)
 # Import reliability monitor
 from bot_reliability_monitor import heartbeat, start_monitoring
 
-# Import simple hourly reporter
-from simple_hourly_reporter import simple_reporter
+# Import Berlin timezone hourly reporter
+from berlin_hourly_scheduler import berlin_scheduler
 
 async def main():
     """Main bot loop"""
@@ -56,6 +56,10 @@ async def main():
     
     # Start reliability monitoring
     start_monitoring()
+    
+    # Start Berlin hourly report scheduler in background
+    asyncio.create_task(berlin_scheduler.run())
+    logger.info("✅ Berlin hourly report scheduler started - reports at XX:00 only")
     
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
@@ -100,7 +104,7 @@ async def main():
                 logger.info(f"✅ Found {len(filtered_tokens)} tokens for processing")
                 
                 # Track discovery statistics
-                simple_reporter.log_discovery(len(filtered_tokens))
+                berlin_scheduler.log_discovery(len(filtered_tokens))
                 
                 # Sort tokens by market cap descending to process best candidates first
                 filtered_tokens_sorted = sorted(filtered_tokens, 
@@ -690,8 +694,7 @@ async def main():
             # ENHANCEMENT: Log operational metrics summary every cycle
             log_metrics_summary()
             
-            # Check and send hourly statistics report if it's time
-            simple_reporter.check_and_send()
+            # NOTE: Hourly reports handled by Berlin scheduler running in background (sends at XX:00 only)
             
             # OPTIMIZED: Wait 5 minutes for efficient discovery cycles
             logger.info("⏱️ Waiting 5 minutes before next discovery...")
