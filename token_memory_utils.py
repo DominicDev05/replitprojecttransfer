@@ -21,9 +21,18 @@ def load_discovered_token_memory():
             cutoff_time = current_time - (24 * 60 * 60)  # 24 hours ago
             
             cleaned_memory = {}
+            removed_count = 0
             for token_name, timestamp in memory.items():
                 if timestamp > cutoff_time:
                     cleaned_memory[token_name] = timestamp
+                else:
+                    removed_count += 1
+            
+            # Save cleaned memory back to file immediately
+            if removed_count > 0:
+                with open(MEMORY_FILE, 'w') as f:
+                    json.dump(cleaned_memory, f)
+                print(f"🧹 Cleaned {removed_count} expired entries from token memory")
             
             return cleaned_memory
         else:

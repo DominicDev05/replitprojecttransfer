@@ -627,7 +627,8 @@ class TokenMonitoringManager:
         try:
             # 🛡️ CRITICAL SAFETY FIX: Re-validate token safety before sending ANY signals
             # This prevents blocked tokens from sending take-profit signals for old positions
-            is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name)
+            entry_liq = getattr(state, 'entry_liquidity', 0)
+            is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
             
             if not is_safe_to_signal:
                 logger.warning(f"🚫 SAFETY BLOCK: Prevented take-profit signal for {state.name} - token now fails safety filters")
@@ -720,7 +721,8 @@ class TokenMonitoringManager:
         try:
             # 🛡️ CRITICAL SAFETY FIX: Re-validate token safety before sending ANY signals
             # This prevents blocked tokens from sending sell signals for old positions
-            is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name)
+            entry_liq = getattr(state, 'entry_liquidity', 0)
+            is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
             
             if not is_safe_to_signal:
                 logger.warning(f"🚫 SAFETY BLOCK: Prevented sell signal for {state.name} - token now fails safety filters")
@@ -822,18 +824,17 @@ class TokenMonitoringManager:
         except Exception as e:
             logger.error(f"❌ Failed to send sell signal: {e}")
     
-    async def _validate_token_safety_for_signaling(self, address: str, name: str) -> bool:
+    async def _validate_token_safety_for_signaling(self, address: str, name: str, entry_liquidity: float = 0) -> bool:
         """
-        🛡️ CRITICAL SAFETY VALIDATION: Re-validate token against current safety filters before sending ANY signals
+        🛡️ CONTEXT-AWARE SAFETY VALIDATION: Re-validate token with tolerance for existing positions
         
-        This prevents blocked tokens from sending take-profit/sell signals for historical positions.
+        Uses entry-time context to avoid blocking legitimate positions due to normal market movement.
         Returns True if token is safe to signal, False if it should be blocked.
         """
         try:
             logger.info(f"🔍 SAFETY CHECK: Validating {name} against current safety filters...")
             
             # Import current safety filters
-            from enhanced_volume_analysis import should_reject_for_volume
             from alpha_security_integration import AlphaSecurityIntegration
             
             # Get current token data for validation
@@ -849,16 +850,10 @@ class TokenMonitoringManager:
                 current_data, was_corrected = await verify_token_data(basic_token_data)
                 
                 if not current_data or not current_data.get('market_cap'):
-                    logger.warning(f"⚠️ SAFETY CHECK: Could not get current data for {name} - blocking as precaution")
-                    return False
+                    logger.warning(f"⚠️ SAFETY CHECK: Could not get current data for {name} - allowing existing position")
+                    return True  # Don't block existing positions due to data issues
                 
-                # Check volume manipulation (same filters used in discovery)
-                should_reject, rejection_reason = should_reject_for_volume(current_data)
-                if should_reject:
-                    logger.warning(f"🚫 SAFETY BLOCK: {name} fails volume analysis - {rejection_reason}")
-                    return False
-                
-                # Check security verification
+                # Check security verification (CRITICAL - always enforce)
                 security_verifier = AlphaSecurityIntegration()
                 is_safe, security_details = await security_verifier.verify_token_security(address, "solana")
                 
@@ -868,35 +863,43 @@ class TokenMonitoringManager:
                     logger.warning(f"🚫 SAFETY BLOCK: {name} fails security check - Risk: {risk_score}, Factors: {risk_factors[:3]}")
                     return False
                 
-                # Additional safety checks based on current market conditions
+                # Get current market conditions
                 market_cap = current_data.get('market_cap', 0)
                 volume_24h = current_data.get('volume_24h', 0)
                 liquidity = current_data.get('liquidity', 0)
                 
-                # Check for death spiral conditions (massive volume spikes indicating manipulation)
+                # Check for death spiral conditions (extreme manipulation)
                 vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
                 
-                if vol_mc_ratio > 100:  # Extreme volume manipulation
+                if vol_mc_ratio > 200:  # Only block EXTREME manipulation (was 100)
                     logger.warning(f"🚫 SAFETY BLOCK: {name} has extreme volume manipulation - {vol_mc_ratio:.1f}x ratio")
                     return False
                 
-                # Check for liquidity rugs
-                if liquidity < 10000:  # Minimum liquidity threshold
-                    logger.warning(f"🚫 SAFETY BLOCK: {name} has insufficient liquidity - ${liquidity:,.0f}")
-                    return False
+                # Context-aware liquidity check: compare to entry if available
+                if entry_liquidity > 0:
+                    # Allow 80% drop from entry liquidity before blocking
+                    min_acceptable_liquidity = entry_liquidity * 0.2
+                    if liquidity < min_acceptable_liquidity:
+                        logger.warning(f"🚫 SAFETY BLOCK: {name} liquidity dropped >80% from entry (${entry_liquidity:,.0f} → ${liquidity:,.0f})")
+                        return False
+                else:
+                    # No entry context - use absolute minimum (lowered threshold)
+                    if liquidity < 3000:  # Reduced from $10K to $3K for existing positions
+                        logger.warning(f"🚫 SAFETY BLOCK: {name} has critically low liquidity - ${liquidity:,.0f}")
+                        return False
                 
                 logger.info(f"✅ SAFETY PASSED: {name} is safe to send signals (Vol/MC: {vol_mc_ratio:.1f}x, Liq: ${liquidity:,.0f})")
                 return True
                 
             except Exception as data_error:
                 logger.error(f"❌ SAFETY CHECK: Failed to get current data for {name}: {data_error}")
-                # If we can't validate safety, block as precaution
-                return False
+                # Don't block existing positions due to data errors
+                return True
                 
         except Exception as e:
             logger.error(f"❌ SAFETY VALIDATION ERROR for {name}: {e}")
-            # If safety validation fails, block as precaution
-            return False
+            # Don't block existing positions due to validation errors
+            return True
     
     async def stop_monitoring_token(self, address: str, reason: StopReason, notify: bool = True):
         """Stop monitoring a specific token immediately"""
