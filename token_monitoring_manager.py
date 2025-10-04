@@ -631,8 +631,9 @@ class TokenMonitoringManager:
             is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
             
             if not is_safe_to_signal:
-                logger.warning(f"🚫 SAFETY BLOCK: Prevented take-profit signal for {state.name} - token now fails safety filters")
-                # Stop monitoring immediately instead of sending blocked signal
+                logger.warning(f"🚫 SAFETY BLOCK: {state.name} fails safety filters - sending SELL signal instead of TP")
+                # CRITICAL: Always send SELL signal before stopping - user must receive exit notification
+                await self._send_sell_signal(state, "Safety filter triggered - recommend exit", monitoring_hours=(time.time() - state.entry_time) / 3600)
                 await self.stop_monitoring_token(state.address, StopReason.SAFETY_FILTER_BLOCK, notify=False)
                 return
             
@@ -717,18 +718,17 @@ class TokenMonitoringManager:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
     async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None):
-        """Send sell signal via Telegram through unified sender WITH SAFETY RE-VALIDATION"""
+        """Send sell signal via Telegram through unified sender - ALWAYS SENDS"""
         try:
-            # 🛡️ CRITICAL SAFETY FIX: Re-validate token safety before sending ANY signals
-            # This prevents blocked tokens from sending sell signals for old positions
+            # For SELL signals, ALWAYS send regardless of safety checks
+            # User MUST be notified when position is being closed
             entry_liq = getattr(state, 'entry_liquidity', 0)
             is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
             
             if not is_safe_to_signal:
-                logger.warning(f"🚫 SAFETY BLOCK: Prevented sell signal for {state.name} - token now fails safety filters")
-                # Stop monitoring immediately instead of sending blocked signal
-                await self.stop_monitoring_token(state.address, StopReason.SAFETY_FILTER_BLOCK, notify=False)
-                return
+                # Enhance reason to indicate safety concern, but STILL SEND THE SIGNAL
+                reason = f"{reason} + SAFETY ALERT: Token now fails security filters"
+                logger.warning(f"⚠️ SAFETY CONCERN: {state.name} fails safety but SELL signal will be sent (user must be notified)")
             
             from unified_sender import signal_bus
             

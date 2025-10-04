@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """
+🔒 LOCKED SYSTEM - DO NOT MODIFY 🔒
+=====================================
+This buy signal system is WORKING and LOCKED.
+DO NOT make changes without explicit user approval.
+
 UNIFIED SUPER AI ENGINE - Memecoin Analysis System
 ===================================================
 

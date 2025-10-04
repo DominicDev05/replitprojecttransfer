@@ -1,4 +1,9 @@
 """
+🔒 LOCKED SYSTEM - DO NOT MODIFY 🔒
+=====================================
+This buy signal system is WORKING and LOCKED.
+DO NOT make changes without explicit user approval.
+
 Adaptive Conviction System
 
 Machine learning system that adapts conviction scoring based on:
