@@ -1,6 +1,7 @@
 """
 Berlin Timezone Hourly Report Scheduler
 Sends reports EXACTLY at XX:00 Berlin time, once per hour only
+Shows overall bot performance and all currently tracked positions
 """
 import os
 import time
@@ -12,6 +13,7 @@ from zoneinfo import ZoneInfo
 from typing import Dict, List, Optional
 import json
 import threading
+from token_tracking_state import TrackingStateManager, MonitoringStatus
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -123,47 +125,61 @@ class BerlinHourlyScheduler:
                 await asyncio.sleep(60)
     
     async def send_report(self):
-        """Generate and send hourly report to Telegram"""
+        """Generate and send hourly report showing overall bot performance"""
         now = datetime.now(BERLIN_TZ)
         
-        # Get TOP 3 tokens by ROI
-        top_3 = self._get_top_3_tokens()
-        top_3_section = "\n".join([
-            f"{'🥇' if i==0 else '🥈' if i==1 else '🥉'} {token} {roi:+.0f}% ({roi/100:.1f}x)"
-            for i, (token, roi) in enumerate(top_3)
-        ]) if top_3 else " No signals yet"
+        # Get all actively monitored positions from TrackingStateManager
+        state_manager = TrackingStateManager()
+        active_positions = state_manager.get_all_active_states()
         
-        # Build report in user's exact format
-        report = f"""📊 **HOURLY PIPELINE REPORT** 🕐
+        # Sort by ROI descending
+        active_positions.sort(key=lambda s: s.current_roi_pct, reverse=True)
+        
+        # Build active positions section
+        if active_positions:
+            positions_text = ""
+            for i, state in enumerate(active_positions[:10], 1):  # Show top 10
+                emoji = "🥇" if i == 1 else "🥈" if i == 2 else "🥉" if i == 3 else "📊"
+                multiplier = (state.current_roi_pct / 100) + 1
+                positions_text += f"{emoji} **{state.symbol}**: {state.current_roi_pct:+.1f}% ({multiplier:.2f}x)\n"
+                positions_text += f"    Entry: ${state.entry_price:.8f} → Now: ${state.current_price:.8f}\n"
+                
+                # Calculate time held
+                hours_held = (time.time() - state.entry_time) / 3600
+                if hours_held < 1:
+                    time_held = f"{int(hours_held * 60)}m"
+                else:
+                    time_held = f"{hours_held:.1f}h"
+                positions_text += f"    MC: ${state.current_market_cap:,.0f} | Held: {time_held}\n\n"
+        else:
+            positions_text = "No active positions currently being monitored.\n"
+        
+        # Total tracked is the number of active positions
+        total_tracked = len(active_positions)
+        
+        # Build report showing overall bot performance
+        report = f"""📊 **BOT PERFORMANCE REPORT** 🤖
 ━━━━━━━━━━━━━━━━━━━━
 
-**📈 TOKEN FUNNEL:**
+**💼 ACTIVE POSITIONS ({len(active_positions)}):**
+{positions_text}
+━━━━━━━━━━━━━━━━━━━━
 
+**📈 LAST HOUR ACTIVITY:**
 🔍 Discovered: {self.tokens_discovered} tokens
-    ↓
-✅ Passed Volume: {self.tokens_passed_volume} tokens
-    ↓
-🔒 Passed Security: {self.tokens_passed_security} tokens
-    ↓
-🐦 Passed Social: {self.tokens_passed_social} tokens
-    ↓
-🤖 AI Analyzed: {self.tokens_ai_analyzed} tokens
-    ↓
-📤 Signals Sent: {self.signals_sent} signals
+✅ Passed Volume: {self.tokens_passed_volume} 
+🔒 Passed Security: {self.tokens_passed_security}
+🐦 Passed Social: {self.tokens_passed_social}
+🤖 AI Analyzed: {self.tokens_ai_analyzed}
+
+**🚀 SIGNALS:**
+• 📤 New BUY Signals: {self.buy_signals}
+• 🎓 Learning Signals: {self.learning_signals}
+• 🎯 TP Signals: {self.tp_signals}
+• 🔴 SELL Signals: {self.sell_signals}
 
 ━━━━━━━━━━━━━━━━━━━━
-
-**🚀 SIGNAL BREAKDOWN:**
-• BUY Signals: {self.buy_signals}
-• LEARNING Signals: {self.learning_signals}
-
-• TP Signals: {self.tp_signals}
-• SELL Signals: {self.sell_signals}
-━━━━━━━━━━━━━━━━━━━━
-**🏆 TOP 3 TOKENS:**
-{top_3_section}
-
-_Report Time: {now.strftime('%H:%M')} Berlin_
+_Report Time: {now.strftime('%H:%M')} Berlin | Total Tracked: {total_tracked}_
 """
         
         # Send to Telegram
@@ -178,7 +194,7 @@ _Report Time: {now.strftime('%H:%M')} Berlin_
                 }
                 response = requests.post(url, json=payload, timeout=10)
                 if response.status_code == 200:
-                    logger.info(f"✅ Hourly report sent at {now.strftime('%H:%M')} Berlin time")
+                    logger.info(f"✅ Hourly report sent at {now.strftime('%H:%M')} Berlin time - {len(active_positions)} active positions")
                 else:
                     logger.error(f"❌ Telegram error: {response.status_code}")
             except Exception as e:
