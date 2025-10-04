@@ -1,0 +1,172 @@
+For some reason I just got two of these hourly reports at the wrong time and old formatting: have a look: 
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-04 16:40:18
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 32 tokens
+    ↓
+✅ Passed Volume: 1 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 CONVERSION RATES:
+• Discovery → AI: 0.0%
+• AI → Signals: 0.0%
+
+⏱️ NEXT REPORT: 17:40:18
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-04 16:45:21
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 15 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 CONVERSION RATES:
+• Discovery → AI: 0.0%
+• AI → Signals: 0.0%
+
+⏱️ NEXT REPORT: 17:45:21
+
+
+Obviusoly there is a mistake, I believe maybe they are stuck in a cycle and they really will send their next report in an hour! Id that’s true we need to find these loops and deactivate them. But I see that the hourly report at XX:00 is working! Great here you can see it: 
+
+📊 HOURLY PIPELINE REPORT 🕐
+━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL:
+
+🔍 Discovered: 4 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+• TP Signals: 0
+• SELL Signals: 0
+━━━━━━━━━━━━━━━━━━━━
+🏆 TOP 3 TOKENS:
+ No signals yet
+
+Report Time: 18:59 Berlin
+
+
+
+I keep waiting and we got one more hourly report. It got send at the wrong time, please investigate, I think it’s similar to the stuck loop before maybe? 
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-04 17:40:50
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 16 tokens
+    ↓
+✅ Passed Volume: 3 tokens
+    ↓
+🔒 Passed Security: 1 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 1 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 1
+• LEARNING Signals: 0
+
+📊 CONVERSION RATES:
+• Discovery → AI: 6.2%
+• AI → Signals: 100.0%
+
+⏱️ NEXT REPORT: 18:40:50
+
+
+Next for some reason the REAL hourly report got in seen twice: 
+
+📊 HOURLY PIPELINE REPORT 🕐
+━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL:
+
+🔍 Discovered: 2 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+• TP Signals: 0
+• SELL Signals: 0
+━━━━━━━━━━━━━━━━━━━━
+🏆 TOP 3 TOKENS:
+ No signals yet
+
+Report Time: 19:59 Berlin
+
+
+It says it’s not tracking signals? But I am sure we are tracking nh signals correct? Didn’t you say 5 before? Also why are the metrics so low? Is it reading data correctly? 
