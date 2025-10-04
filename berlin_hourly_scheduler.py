@@ -27,7 +27,7 @@ class BerlinHourlyScheduler:
     def __init__(self):
         self.telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN")
         # Admin channel for hourly reports only
-        self.admin_channel = "2792384211"
+        self.admin_channel = "-2792384211"
         
         # Atomic lock to prevent duplicate sends
         self.send_lock = threading.Lock()
