@@ -125,24 +125,25 @@ class BerlinHourlyScheduler:
                 await asyncio.sleep(60)
     
     async def send_report(self):
-        """Generate and send hourly report showing overall bot performance"""
+        """Generate and send hourly report in funnel format"""
         now = datetime.now(BERLIN_TZ)
+        
+        # Calculate hours since last report (default 1.0)
+        period_hours = 1.0
         
         # Get all actively monitored positions from TrackingStateManager
         state_manager = TrackingStateManager()
         active_positions = state_manager.get_all_active_states()
         
-        # Sort by ROI descending
+        # Sort by ROI descending for TOP 3
         active_positions.sort(key=lambda s: s.current_roi_pct, reverse=True)
         
-        # Build active positions section
+        # Build TOP 3 TOKENS section
+        top_3_text = ""
         if active_positions:
-            positions_text = ""
-            for i, state in enumerate(active_positions[:10], 1):  # Show top 10
-                emoji = "🥇" if i == 1 else "🥈" if i == 2 else "🥉" if i == 3 else "📊"
+            for i, state in enumerate(active_positions[:3], 1):
+                emoji = "🥇" if i == 1 else "🥈" if i == 2 else "🥉"
                 multiplier = (state.current_roi_pct / 100) + 1
-                positions_text += f"{emoji} **{state.symbol}**: {state.current_roi_pct:+.1f}% ({multiplier:.2f}x)\n"
-                positions_text += f"    Entry: ${state.entry_price:.8f} → Now: ${state.current_price:.8f}\n"
                 
                 # Calculate time held
                 hours_held = (time.time() - state.entry_time) / 3600
@@ -150,36 +151,55 @@ class BerlinHourlyScheduler:
                     time_held = f"{int(hours_held * 60)}m"
                 else:
                     time_held = f"{hours_held:.1f}h"
-                positions_text += f"    MC: ${state.current_market_cap:,.0f} | Held: {time_held}\n\n"
-        else:
-            positions_text = "No active positions currently being monitored.\n"
+                
+                # Format with MC progression (Entry MC → NOW MC)
+                entry_mc = state.entry_market_cap if hasattr(state, 'entry_market_cap') else state.current_market_cap / multiplier
+                top_3_text += f"{emoji} {state.symbol} {state.current_roi_pct:+.0f}% ({multiplier:.2f}x)\n"
+                top_3_text += f"Entry: ${entry_mc:,.0f} --> NOW: ${state.current_market_cap:,.0f} | Held: {time_held}\n\n"
         
-        # Total tracked is the number of active positions
-        total_tracked = len(active_positions)
+        if not top_3_text:
+            top_3_text = "No active positions yet\n"
         
-        # Build report showing overall bot performance
-        report = f"""📊 **BOT PERFORMANCE REPORT** 🤖
-━━━━━━━━━━━━━━━━━━━━
+        # Calculate next report time
+        next_hour = (now + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+        next_report_time = next_hour.strftime('%H:%M:%S')
+        
+        # Build funnel-based report
+        report = f"""📊 HOURLY PIPELINE REPORT
+⏰ {now.strftime('%Y-%m-%d %H:%M')}
+⏱️ Period: {period_hours} hours
 
-**💼 ACTIVE POSITIONS ({len(active_positions)}):**
-{positions_text}
-━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-**📈 LAST HOUR ACTIVITY:**
+📈 TOKEN FUNNEL (Passing Only):
+
 🔍 Discovered: {self.tokens_discovered} tokens
-✅ Passed Volume: {self.tokens_passed_volume} 
-🔒 Passed Security: {self.tokens_passed_security}
-🐦 Passed Social: {self.tokens_passed_social}
-🤖 AI Analyzed: {self.tokens_ai_analyzed}
+    ↓
+✅ Passed Volume: {self.tokens_passed_volume} tokens
+    ↓
+🔒 Passed Security: {self.tokens_passed_security} tokens
+    ↓
+🐦 Passed Social: {self.tokens_passed_social} tokens
+    ↓
+🤖 AI Analyzed: {self.tokens_ai_analyzed} tokens
+    ↓
+📤 Signals Sent: {self.signals_sent} signals
 
-**🚀 SIGNALS:**
-• 📤 New BUY Signals: {self.buy_signals}
-• 🎓 Learning Signals: {self.learning_signals}
-• 🎯 TP Signals: {self.tp_signals}
-• 🔴 SELL Signals: {self.sell_signals}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-━━━━━━━━━━━━━━━━━━━━
-_Report Time: {now.strftime('%H:%M')} Berlin | Total Tracked: {total_tracked}_
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: {self.buy_signals}
+• LEARNING Signals: {self.learning_signals}
+• TP Signals: {self.tp_signals}
+• Sell Signals: {self.sell_signals}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+{top_3_text}
+Report Time: {now.strftime('%H:%M')} Berlin
+
+⏱️ NEXT REPORT: {next_report_time}
 """
         
         # Send to Telegram
@@ -189,12 +209,11 @@ _Report Time: {now.strftime('%H:%M')} Berlin | Total Tracked: {total_tracked}_
                 payload = {
                     'chat_id': self.telegram_channel,
                     'text': report,
-                    'parse_mode': 'Markdown',
                     'disable_web_page_preview': True
                 }
                 response = requests.post(url, json=payload, timeout=10)
                 if response.status_code == 200:
-                    logger.info(f"✅ Hourly report sent at {now.strftime('%H:%M')} Berlin time - {len(active_positions)} active positions")
+                    logger.info(f"✅ Hourly report sent at {now.strftime('%H:%M')} Berlin time - Funnel format")
                 else:
                     logger.error(f"❌ Telegram error: {response.status_code}")
             except Exception as e:
