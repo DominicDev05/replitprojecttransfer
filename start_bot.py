@@ -131,11 +131,12 @@ async def main():
                             logger.info(f"🔄 RETRY CANDIDATE: Re-evaluating {token_name} - retry system candidate")
                         
                         # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address)
-                        # Check both name and address for comprehensive deduplication
-                        if token_name in discovered_token_memory or token_address in discovered_token_memory:
-                            logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
-                            processed_tokens.add(token_address)
-                            continue
+                        # BUT: Allow re-evaluation candidates to bypass 24h memory (retry system needs this)
+                        if not is_reevaluation:
+                            if token_name in discovered_token_memory or token_address in discovered_token_memory:
+                                logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                                processed_tokens.add(token_address)
+                                continue
                         
                         # SIGNAL DUPLICATE CHECK: Skip if signal already sent recently
                         try:

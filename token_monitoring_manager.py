@@ -631,9 +631,8 @@ class TokenMonitoringManager:
             is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
             
             if not is_safe_to_signal:
-                logger.warning(f"🚫 SAFETY BLOCK: {state.name} fails safety filters - sending SELL signal instead of TP")
-                # CRITICAL: Always send SELL signal before stopping - user must receive exit notification
-                await self._send_sell_signal(state, "Safety filter triggered - recommend exit", monitoring_hours=(time.time() - state.entry_time) / 3600)
+                logger.warning(f"🚫 SAFETY BLOCK: {state.name} fails safety filters - stop_monitoring_token will send SELL signal")
+                # CRITICAL: stop_monitoring_token will handle SELL signal for SAFETY_FILTER_BLOCK
                 await self.stop_monitoring_token(state.address, StopReason.SAFETY_FILTER_BLOCK, notify=False)
                 return
             
@@ -902,10 +901,20 @@ class TokenMonitoringManager:
             return True
     
     async def stop_monitoring_token(self, address: str, reason: StopReason, notify: bool = True):
-        """Stop monitoring a specific token immediately"""
+        """Stop monitoring a specific token immediately - ALWAYS SENDS SELL SIGNAL FOR SAFETY STOPS"""
         try:
             if address in self.monitors:
                 monitor = self.monitors[address]
+                
+                # CRITICAL: Always send SELL signal before stopping if safety filter triggered
+                if reason == StopReason.SAFETY_FILTER_BLOCK:
+                    logger.warning(f"🚫 SAFETY STOP: {monitor.state.name} - sending SELL signal before stopping")
+                    await self._send_sell_signal(
+                        monitor.state,
+                        f"Safety filter triggered - {reason.value}",
+                        monitoring_hours=(time.time() - monitor.state.entry_time) / 3600
+                    )
+                
                 await monitor.stop_monitoring(reason, notify)
                 del self.monitors[address]
                 logger.info(f"⏹️ Stopped monitoring {monitor.state.symbol} due to: {reason.value}")
