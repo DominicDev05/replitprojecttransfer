@@ -1,0 +1,120 @@
+{
+  "address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+  "symbol": "FUTARCHY",
+  "name": "FUTARCHY",
+  "entry_time": 1759620008.3838427,
+  "entry_price": 0.0002205,
+  "entry_market_cap": 223330,
+  "entry_liquidity": 61085,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 4,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1759879208.3838427,
+  "max_price_seen": 0.0003092,
+  "current_price": 0.0002634,
+  "last_price_update": 1759620442.8886528,
+  "current_market_cap": 263420,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005292,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000882,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0014112,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759620008.4531004,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759620042.0900164,
+      "roi": -0.3628117913832165
+    },
+    {
+      "timestamp": 1759620078.999734,
+      "roi": 26.712018140589578
+    },
+    {
+      "timestamp": 1759620109.5990934,
+      "roi": 13.287981859410436
+    },
+    {
+      "timestamp": 1759620140.21977,
+      "roi": 40.22675736961451
+    },
+    {
+      "timestamp": 1759620170.7380848,
+      "roi": 40.22675736961451
+    },
+    {
+      "timestamp": 1759620201.3369966,
+      "roi": 33.87755102040818
+    },
+    {
+      "timestamp": 1759620231.943559,
+      "roi": 32.83446712018142
+    },
+    {
+      "timestamp": 1759620249.4138792,
+      "roi": 32.83446712018142
+    },
+    {
+      "timestamp": 1759620277.1797743,
+      "roi": 32.51700680272109
+    },
+    {
+      "timestamp": 1759620307.74237,
+      "roi": 32.51700680272109
+    },
+    {
+      "timestamp": 1759620344.1642365,
+      "roi": 27.029478458049883
+    },
+    {
+      "timestamp": 1759620373.63896,
+      "roi": 23.764172335600918
+    },
+    {
+      "timestamp": 1759620379.0106218,
+      "roi": 23.764172335600918
+    },
+    {
+      "timestamp": 1759620409.593135,
+      "roi": 18.004535147392286
+    },
+    {
+      "timestamp": 1759620434.3706045,
+      "roi": 18.004535147392286
+    },
+    {
+      "timestamp": 1759620442.888654,
+      "roi": 19.455782312925177
+    }
+  ]
+}

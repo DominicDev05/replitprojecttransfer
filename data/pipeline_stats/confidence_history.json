@@ -768,5 +768,38 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759616659.9472115,
+    "datetime": "2025-10-04 22:24:19",
+    "token_name": "Hoot Hoot",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759616660.7297843,
+    "datetime": "2025-10-04 22:24:20",
+    "token_name": "One Meme",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759620007.7412255,
+    "datetime": "2025-10-04 23:20:07",
+    "token_name": "FUTARCHY",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

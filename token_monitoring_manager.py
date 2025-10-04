@@ -32,6 +32,7 @@ def build_enriched_token_data(state: TrackingState) -> dict:
         "entry_market_cap": state.entry_market_cap,
         "current_market_cap": state.current_market_cap,  # **FIX: Add current market cap for AI**
         "entry_liquidity": getattr(state, 'entry_liquidity', 0),
+        "liquidity": getattr(state, 'current_liquidity', 0),  # **FIX: Add current liquidity for AI rug detection**
         "chart_momentum": getattr(state, 'chart_momentum', 'neutral'),
         "social_strength": getattr(state, 'social_strength', 50),
         "conviction_score": getattr(state, 'conviction_score', 8)
@@ -200,7 +201,7 @@ class TokenMonitor:
             # Skip decisions if too recent (avoid spam)
             current_time = time.time()
             if (hasattr(self.state, 'last_ai_decision_time') and 
-                current_time - self.state.last_ai_decision_time < 300):  # 5 minute cooldown
+                current_time - self.state.last_ai_decision_time < 60):  # 1 minute cooldown
                 return
                 
             # Get enriched token data for AI analysis

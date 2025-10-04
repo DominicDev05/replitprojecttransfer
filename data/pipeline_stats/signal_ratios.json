@@ -89,8 +89,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on stimmy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
       "market_cap": 50929.211993729645,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759616660.793587,
+      "token_name": "One Meme",
+      "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 162398.9216427902,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759620007.833846,
+      "token_name": "FUTARCHY",
+      "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on FUTARCHY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 223330.64272052245,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759605015.3838284,
-  "total_signals": 9
+  "last_updated": 1759620007.833851,
+  "total_signals": 11
 }
