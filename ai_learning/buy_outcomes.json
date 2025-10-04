@@ -2594,5 +2594,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "unknown"
+  },
+  {
+    "timestamp": 1759598236.4290347,
+    "token_address": "6BpsMNh6eCDvTH9d5SR3CjPnvB6GpMtuQVrpPthRpump",
+    "token_symbol": "INFINITY",
+    "token_name": "INFINITY",
+    "entry_market_cap": 351657,
+    "entry_liquidity": 79081,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 4,
+    "final_roi": -3.480011504170253,
+    "learning_roi": -30,
+    "max_roi": 70.06039689387403,
+    "hours_held": 39.65831939107842,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "unknown"
   }
 ]

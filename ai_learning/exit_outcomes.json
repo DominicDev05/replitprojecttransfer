@@ -4896,5 +4896,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-04T17:17:16.406550",
+    "token_address": "6BpsMNh6eCDvTH9d5SR3CjPnvB6GpMtuQVrpPthRpump",
+    "token_symbol": "INFINITY",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -3.480011504170253,
+    "max_roi_achieved": 70.06039689387403,
+    "final_roi": null,
+    "hours_held": 39.658317064378,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 351657,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
+  },
+  {
+    "timestamp": "2025-10-04T17:17:16.414917",
+    "token_address": "6BpsMNh6eCDvTH9d5SR3CjPnvB6GpMtuQVrpPthRpump",
+    "token_symbol": "INFINITY",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SAFETY_FILTER_BLOCK",
+    "final_roi": -3.480011504170253,
+    "max_roi_achieved": 70.06039689387403,
+    "hours_held": 39.65831939107842,
+    "opportunity_size": "small",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 351657,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
   }
 ]

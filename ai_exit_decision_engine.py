@@ -46,8 +46,8 @@ class TechnicalContextAggregator:
                 'drawdown_from_peak': drawdown_from_peak,
                 'time_in_trade_hours': time_in_trade,
                 
-                # Trend analysis
-                'trend_direction': token_data.get('chart_trend', 'unknown'),
+                # Trend analysis - use chart_momentum from token_data
+                'trend_direction': token_data.get('chart_momentum', 'unknown'),
                 'trend_strength': self._assess_trend_strength(token_data),
                 'momentum_score': self._calculate_momentum_score(token_data, tracking_state),
                 
@@ -133,8 +133,8 @@ class TechnicalContextAggregator:
             elif drawdown > 10:
                 signals['bearish_signals'] += 1
                 
-            # Check trend direction vs ROI
-            trend = token_data.get('chart_trend', 'unknown')
+            # Check trend direction vs ROI - use chart_momentum from token_data
+            trend = token_data.get('chart_momentum', 'unknown')
             current_roi = tracking_state.current_roi_pct
             
             if trend == 'bearish' and current_roi > 20:
@@ -328,40 +328,31 @@ class AIExitDecisionEngine:
         return actions
     
     def _score_hold_action(self, context: Dict[str, Any], tracking_state) -> float:
-        """Score the hold action"""
+        """Score the hold action using intelligent pattern analysis"""
         score = 0.5  # Base score
         current_roi = context.get('current_roi', 0)
         
-        # 🚨 CRITICAL FIX: Heavily penalize holding at high ROI to trigger profit-taking
-        # The goal is 30% gains - strongly encourage exits beyond that
-        if current_roi > 100:  # 2x gains
-            score -= 0.5  # Strong penalty for holding at 100%+ ROI
-        elif current_roi > 60:  # 60%+ gains
-            score -= 0.35  # Heavy penalty
-        elif current_roi > 40:  # 40%+ gains  
-            score -= 0.25  # Moderate penalty
-        elif current_roi > 25:  # 25%+ gains (near target)
-            score -= 0.15  # Light penalty
+        # Learn from similar historical patterns
+        similar_holds = self._find_similar_hold_patterns(context)
+        if similar_holds:
+            historical_success_rate = similar_holds.get('success_rate', 0.5)
+            score = score * 0.5 + historical_success_rate * 0.5  # Blend with historical data
         
-        # Positive factors for holding (reduced weight)
+        # Positive factors for holding
         momentum = context.get('momentum_score', 0.5)
         trend_strength = context.get('trend_strength', 0.5)
         
-        # Reduce momentum/trend influence when profitable
-        momentum_weight = 0.2 if current_roi > 30 else 0.3
-        trend_weight = 0.1 if current_roi > 30 else 0.2
+        score += momentum * 0.3
+        score += trend_strength * 0.2
         
-        score += momentum * momentum_weight
-        score += trend_strength * trend_weight
-        
-        # Negative factors
+        # Negative factors from chart analysis
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         if reversal_risk == 'high':
             score -= 0.4
         elif reversal_risk == 'moderate':
             score -= 0.2
             
-        # Resistance proximity
+        # Resistance proximity from chart patterns
         resistance = context.get('resistance_proximity', 'clear')
         if resistance == 'major_resistance':
             score -= 0.3
@@ -371,23 +362,25 @@ class AIExitDecisionEngine:
         return max(0, min(1, score))
     
     def _score_partial_exit(self, context: Dict[str, Any], tracking_state) -> float:
-        """Score partial exit action"""
-        score = 0.7  # 🚨 CRITICAL FIX: Start higher to favor profit-taking
+        """Score partial exit action using AI pattern learning"""
+        score = 0.6  # Base score
         
         current_roi = context.get('current_roi', 0)
         
-        # 🚨 CRITICAL FIX: Aggressively increase score at target ROI levels
-        # Goal is 30% gains - strongly encourage exits at/above that level
-        if current_roi > 100:  # 2x gains - VERY attractive for partial exit
-            score += 0.3
-        elif current_roi > 60:  # 60%+ gains - highly attractive
-            score += 0.25
-        elif current_roi > 40:  # 40%+ gains - attractive
-            score += 0.2
-        elif current_roi > 25:  # 25%+ gains (near 30% target) - moderately attractive
-            score += 0.15
-        elif current_roi > 20:  # 20%+ gains - somewhat attractive
-            score += 0.1
+        # Learn from similar successful partial exits in history
+        similar_partials = self._find_similar_partial_exit_patterns(context, current_roi)
+        if similar_partials:
+            # If similar patterns successfully exited at this level, boost score
+            avg_success_roi = similar_partials.get('avg_exit_roi', 0)
+            pattern_match_strength = similar_partials.get('match_strength', 0)
+            
+            if current_roi >= avg_success_roi * 0.9:  # Near historical exit point
+                score += 0.3 * pattern_match_strength
+            
+        # Increase score if approaching ROI where similar tokens reversed
+        reversal_patterns = self._find_reversal_patterns_at_roi(current_roi)
+        if reversal_patterns:
+            score += 0.2 * reversal_patterns.get('reversal_likelihood', 0)
             
         # Risk factors increase partial exit attractiveness  
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
@@ -406,55 +399,38 @@ class AIExitDecisionEngine:
         return max(0, min(1, score))
     
     def _score_full_exit(self, context: Dict[str, Any], tracking_state) -> float:
-        """Score full exit action"""
+        """Score full exit action using intelligent pattern recognition"""
         score = 0.3  # Conservative base
         current_roi = context.get('current_roi', 0)
         
-        # 🚨 CRITICAL FIX: Boost full exit at extreme ROI levels (100%+)
-        if current_roi > 150:  # 2.5x+ gains - consider full exit
-            score += 0.3
-        elif current_roi > 100:  # 2x gains - moderately consider full exit
-            score += 0.2
+        # Learn from historical full exits - when did they work best?
+        similar_full_exits = self._find_similar_full_exit_patterns(context)
+        if similar_full_exits:
+            success_rate = similar_full_exits.get('success_rate', 0)
+            if success_rate > 0.7:  # Strong historical success
+                score += 0.3
         
         # Strong signals for full exit
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         if reversal_risk == 'high':
             score += 0.5
             
-        # Death spiral or very bearish
-        trend = context.get('technical_context', {}).get('chart_trend', 'unknown')
+        # Death spiral or very bearish from chart analysis - FIX: read from correct location
+        trend = context.get('trend_direction', 'unknown')
         if trend == 'death_spiral':
             score += 0.6
         elif trend == 'bearish':
             score += 0.3
             
-        # Major resistance + high ROI
+        # Major resistance from chart patterns
         resistance = context.get('resistance_proximity', 'clear')
-        if resistance == 'major_resistance' and current_roi > 150:
-            score += 0.4
+        if resistance == 'major_resistance':
+            score += 0.3
             
         return max(0, min(1, score))
     
     def _select_best_action(self, actions: List[Dict[str, Any]], context: Dict[str, Any]) -> Dict[str, Any]:
-        """Select the best action from evaluated options"""
-        current_roi = context.get('current_roi', 0)
-        
-        # 🚨 CRITICAL GUARANTEE: Force partial exits at target ROI levels
-        # Goal is 30% gains - ensure we ALWAYS exit at/above that threshold
-        if current_roi >= 30:
-            # At 30%+ ROI, FORCE partial exit regardless of other factors
-            partial_actions = [a for a in actions if a['type'] == 'partial']
-            if partial_actions:
-                logger.warning(f"🎯 FORCED PARTIAL EXIT at {current_roi:.1f}% ROI (target achieved)")
-                return partial_actions[0]
-        
-        # At extreme ROI (80%+), strongly consider full exit
-        if current_roi >= 80:
-            full_actions = [a for a in actions if a['type'] == 'full']
-            if full_actions:
-                # Boost full exit score at extreme levels
-                full_actions[0]['score'] = max(full_actions[0]['score'], 0.8)
-        
+        """Select the best action from evaluated options using AI learning"""
         # Find action with highest score
         best_action = max(actions, key=lambda x: x['score'])
         
@@ -577,7 +553,8 @@ class AIExitDecisionEngine:
         if reversal_risk == 'high':
             reasons.append("high reversal risk detected")
         
-        chart_trend = context.get('chart_trend', 'unknown')
+        # FIX: Use correct key 'trend_direction' from context
+        chart_trend = context.get('trend_direction', 'unknown')
         if chart_trend == 'death_spiral':
             reasons.append("death spiral pattern")
         elif chart_trend == 'bearish':
@@ -617,8 +594,9 @@ class AIExitDecisionEngine:
         )
     
     def _log_decision(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state):
-        """Log decision for learning"""
+        """Log decision for learning with complete context"""
         try:
+            # Store comprehensive data for pattern learning
             decision_record = {
                 'decision': asdict(decision),
                 'token_context': {
@@ -626,16 +604,20 @@ class AIExitDecisionEngine:
                     'address': token_data.get('address', ''),
                     'entry_price': getattr(tracking_state, 'entry_price', 0),
                     'current_price': getattr(tracking_state, 'current_price', 0),
-                    'market_cap': token_data.get('current_market_cap', tracking_state.current_market_cap),  # **FIX: Use current market cap**
-                    'entry_market_cap': token_data.get('entry_market_cap', tracking_state.entry_market_cap),
-                    'liquidity': token_data.get('liquidity', 0)
+                    'market_cap': token_data.get('current_market_cap', getattr(tracking_state, 'current_market_cap', 0)),
+                    'entry_market_cap': token_data.get('entry_market_cap', getattr(tracking_state, 'entry_market_cap', 0)),
+                    'liquidity': token_data.get('liquidity', 0),
+                    # Add chart trend for pattern learning - use chart_momentum from token_data
+                    'trend_direction': token_data.get('chart_momentum', 'unknown')
                 },
                 'tracking_state': {
                     'entry_time': getattr(tracking_state, 'entry_time', 0),
                     'current_roi': getattr(tracking_state, 'current_roi_pct', 0),
                     'max_roi': getattr(tracking_state, 'max_roi_pct', 0),
                     'drawdown': getattr(tracking_state, 'drawdown_from_peak_pct', 0)
-                }
+                },
+                # Store timestamp for outcome tracking later
+                'decision_timestamp': time.time()
             }
             
             self.decisions_history.append(decision_record)
@@ -667,6 +649,172 @@ class AIExitDecisionEngine:
             logger.info(f"🧠 Considering {len(historical_contexts)} similar historical contexts")
             
         return action
+    
+    def _find_similar_hold_patterns(self, context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Find similar historical hold patterns to learn from"""
+        try:
+            current_roi = context.get('current_roi', 0)
+            trend = context.get('trend_direction', 'unknown')
+            
+            similar_holds = []
+            
+            for record in self.decisions_history[-200:]:  # Last 200 decisions
+                decision = record.get('decision', {})
+                if decision.get('action_type') != 'hold':
+                    continue
+                    
+                hist_roi = record.get('tracking_state', {}).get('current_roi', 0)
+                # Use stored trend from token_context
+                hist_trend = record.get('token_context', {}).get('trend_direction', 'unknown')
+                
+                # Similar ROI range (±20%) and similar trend
+                if abs(hist_roi - current_roi) < 20:
+                    # Accept if trends match or if either is unknown
+                    if trend == hist_trend or trend == 'unknown' or hist_trend == 'unknown':
+                        similar_holds.append(record)
+            
+            if not similar_holds:
+                return None
+            
+            # Calculate success rate: did holding lead to higher ROI?
+            # Use max_roi as proxy for "what happened next"
+            success_count = 0
+            for hold_record in similar_holds:
+                hist_current_roi = hold_record.get('tracking_state', {}).get('current_roi', 0)
+                hist_max_roi = hold_record.get('tracking_state', {}).get('max_roi', 0)
+                
+                # Success if max ROI exceeded current by 10%+ (holding paid off)
+                if hist_max_roi > hist_current_roi + 10:
+                    success_count += 1
+            
+            success_rate = success_count / len(similar_holds) if similar_holds else 0.5
+            
+            logger.info(f"🧠 Found {len(similar_holds)} similar hold patterns, success rate: {success_rate:.1%}")
+            
+            return {
+                'success_rate': success_rate,
+                'pattern_count': len(similar_holds)
+            }
+            
+        except Exception as e:
+            logger.error(f"Error finding similar hold patterns: {e}")
+            return None
+    
+    def _find_similar_partial_exit_patterns(self, context: Dict[str, Any], current_roi: float) -> Optional[Dict[str, Any]]:
+        """Find similar successful partial exit patterns"""
+        try:
+            similar_exits = []
+            
+            for record in self.decisions_history[-100:]:
+                decision = record.get('decision', {})
+                if decision.get('action_type') != 'partial':
+                    continue
+                
+                hist_roi = record.get('tracking_state', {}).get('current_roi', 0)
+                hist_max_roi = record.get('tracking_state', {}).get('max_roi', 0)
+                
+                # Similar ROI range (±25%)
+                if abs(hist_roi - current_roi) < 25:
+                    similar_exits.append({
+                        'exit_roi': hist_roi,
+                        'max_roi': hist_max_roi,
+                        'success': hist_max_roi <= hist_roi + 10  # Exited near top
+                    })
+            
+            if not similar_exits:
+                return None
+            
+            # Calculate average successful exit ROI
+            successful_exits = [e for e in similar_exits if e['success']]
+            if not successful_exits:
+                return None
+                
+            avg_exit_roi = sum(e['exit_roi'] for e in successful_exits) / len(successful_exits)
+            match_strength = len(successful_exits) / len(similar_exits)
+            
+            return {
+                'avg_exit_roi': avg_exit_roi,
+                'match_strength': match_strength,
+                'pattern_count': len(successful_exits)
+            }
+            
+        except Exception as e:
+            logger.error(f"Error finding partial exit patterns: {e}")
+            return None
+    
+    def _find_reversal_patterns_at_roi(self, current_roi: float) -> Optional[Dict[str, Any]]:
+        """Find where similar tokens reversed from current ROI level"""
+        try:
+            reversals = []
+            
+            for record in self.decisions_history[-100:]:
+                hist_current_roi = record.get('tracking_state', {}).get('current_roi', 0)
+                hist_max_roi = record.get('tracking_state', {}).get('max_roi', 0)
+                hist_drawdown = record.get('tracking_state', {}).get('drawdown', 0)
+                
+                # Was this token near current ROI at peak before reversal?
+                if hist_max_roi > current_roi * 0.9 and hist_max_roi < current_roi * 1.1:
+                    if hist_drawdown > 20:  # Significant reversal
+                        reversals.append({
+                            'peak_roi': hist_max_roi,
+                            'reversal_size': hist_drawdown
+                        })
+            
+            if not reversals:
+                return None
+            
+            # Calculate reversal likelihood
+            reversal_likelihood = min(1.0, len(reversals) / 10)  # More reversals = higher risk
+            
+            return {
+                'reversal_likelihood': reversal_likelihood,
+                'reversal_count': len(reversals)
+            }
+            
+        except Exception as e:
+            logger.error(f"Error finding reversal patterns: {e}")
+            return None
+    
+    def _find_similar_full_exit_patterns(self, context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Find similar full exit patterns and their success"""
+        try:
+            reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
+            current_roi = context.get('current_roi', 0)
+            
+            similar_full_exits = []
+            
+            for record in self.decisions_history[-100:]:
+                decision = record.get('decision', {})
+                if decision.get('action_type') != 'full':
+                    continue
+                
+                hist_roi = record.get('tracking_state', {}).get('current_roi', 0)
+                hist_max_roi = record.get('tracking_state', {}).get('max_roi', 0)
+                hist_risk = decision.get('technical_context', {}).get('reversal_signals', {}).get('reversal_risk', 'low')
+                
+                # Similar risk profile and ROI
+                if hist_risk == reversal_risk and abs(hist_roi - current_roi) < 30:
+                    # Success if exited near peak (within 15%)
+                    success = hist_max_roi <= hist_roi + 15
+                    similar_full_exits.append({
+                        'exit_roi': hist_roi,
+                        'success': success
+                    })
+            
+            if not similar_full_exits:
+                return None
+            
+            success_count = sum(1 for e in similar_full_exits if e['success'])
+            success_rate = success_count / len(similar_full_exits)
+            
+            return {
+                'success_rate': success_rate,
+                'pattern_count': len(similar_full_exits)
+            }
+            
+        except Exception as e:
+            logger.error(f"Error finding full exit patterns: {e}")
+            return None
     
     def load_historical_decisions(self):
         """Load historical decisions for learning"""

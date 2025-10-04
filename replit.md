@@ -52,6 +52,14 @@ The system utilizes a multi-stage pipeline designed for consistent performance:
 -   **Quality Over Quantity**: Strict thresholds for 1-3 high-quality signals daily.
 -   **ML Predictions**: Provides 3.5x - 8.0x multiplier predictions.
 
+### Intelligent AI Exit System
+-   **Pattern Learning**: Learns from 1,600+ historical exit decisions to identify optimal exit timing.
+-   **Similar Pattern Matching**: Compares current token charts with past successful exits at similar ROI levels.
+-   **Reversal Detection**: Identifies where similar tokens reversed from current ROI to time exits before drops.
+-   **Chart Analysis Integration**: Uses support/resistance, trend direction, and momentum for intelligent decisions.
+-   **Historical Success Rates**: Calculates success rates of hold/partial/full exits in similar situations.
+-   **Goal-Oriented**: Designed to sell near tops and prevent significant losses through learned patterns.
+
 ## External Dependencies
 
 ### Primary APIs
