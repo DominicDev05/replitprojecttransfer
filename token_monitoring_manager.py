@@ -19,6 +19,7 @@ from enhanced_volume_analysis import EnhancedVolumeAnalyzer
 from dexscreener_data_verifier import DexScreenerDataVerifier
 from exit_strategy_ai_learning import exit_strategy_ai
 from buy_signal_ai_learning import buy_signal_ai
+from market_correlation_detector import market_correlation_detector
 
 logger = logging.getLogger(__name__)
 
@@ -157,6 +158,15 @@ class TokenMonitor:
             if current_market_cap > 0:
                 self.state.current_market_cap = int(current_market_cap)
                 logger.debug(f"📊 {self.state.symbol}: Updated market cap to ${current_market_cap:,.0f}")
+            
+            # Update market correlation detector with token snapshot
+            liquidity = data.get('liquidity', 0)
+            market_correlation_detector.update_token_snapshot(
+                address=self.state.address,
+                market_cap=current_market_cap,
+                price=new_price,
+                liquidity=liquidity
+            )
             
             # Log significant price movements
             roi = self.state.current_roi_pct

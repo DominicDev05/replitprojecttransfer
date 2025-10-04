@@ -40,9 +40,9 @@
     "adjustment_factor": 1.0
   },
   "4": {
-    "total_signals": 2,
+    "total_signals": 1,
     "profitable_signals": 0,
-    "total_roi": -60,
+    "total_roi": -30,
     "max_roi_seen": 0,
     "ten_x_count": 0,
     "avg_roi": -30.0,

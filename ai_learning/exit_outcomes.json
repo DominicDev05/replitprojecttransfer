@@ -4934,5 +4934,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 4
+  },
+  {
+    "timestamp": "2025-10-04T17:50:44.533473",
+    "token_address": "5KdxTT7kAprcuvsjBTwC1SpXGgN9yjfACd7D1bfBpump",
+    "token_symbol": "CCC",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -17.25955204216075,
+    "max_roi_achieved": 35.30961791831357,
+    "final_roi": null,
+    "hours_held": 1.7684934200843174,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 154719,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
+  },
+  {
+    "timestamp": "2025-10-04T17:50:44.551640",
+    "token_address": "5KdxTT7kAprcuvsjBTwC1SpXGgN9yjfACd7D1bfBpump",
+    "token_symbol": "CCC",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SAFETY_FILTER_BLOCK",
+    "final_roi": -17.25955204216075,
+    "max_roi_achieved": 35.30961791831357,
+    "hours_held": 1.7684984660810894,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 154719,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 4
   }
 ]

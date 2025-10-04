@@ -9,6 +9,8 @@ import time
 import json
 from dataclasses import dataclass, asdict
 import os
+from market_correlation_detector import market_correlation_detector
+from exit_outcome_tracker import exit_outcome_tracker
 
 logger = logging.getLogger(__name__)
 
@@ -51,15 +53,23 @@ class TechnicalContextAggregator:
                 'trend_strength': self._assess_trend_strength(token_data),
                 'momentum_score': self._calculate_momentum_score(token_data, tracking_state),
                 
+                # ROI Velocity Tracking (Improvement #1)
+                'roi_velocity_5min': tracking_state.get_roi_velocity(5),
+                'roi_velocity_15min': tracking_state.get_roi_velocity(15),
+                'roi_velocity_30min': tracking_state.get_roi_velocity(30),
+                'roi_acceleration': self._calculate_roi_acceleration(tracking_state),
+                
                 # Risk factors
                 'volatility_regime': self._assess_volatility_regime(tracking_state),
                 'reversal_signals': self._detect_reversal_signals(token_data, tracking_state),
+                'multi_timeframe_reversal': self._detect_multi_timeframe_reversal(token_data),
                 'resistance_proximity': self._check_resistance_proximity(current_roi, max_roi),
                 
                 # Market structure
                 'volume_profile': self._analyze_volume_profile(token_data),
                 'liquidity_health': self._assess_liquidity_health(token_data),
                 'social_momentum': token_data.get('social_score', 0),
+                'market_correlation': self._detect_market_correlation(token_data),
                 
                 # Position context
                 'profit_velocity': self._calculate_profit_velocity(tracking_state),
@@ -215,6 +225,112 @@ class TechnicalContextAggregator:
         if time_hours > 24:
             return 1.0 + (time_hours - 24) / 24 * 0.1
         return 1.0
+    
+    def _calculate_roi_acceleration(self, tracking_state) -> Optional[float]:
+        """Calculate ROI acceleration (change in velocity)"""
+        try:
+            vel_5min = tracking_state.get_roi_velocity(5)
+            vel_15min = tracking_state.get_roi_velocity(15)
+            
+            if vel_5min is not None and vel_15min is not None:
+                # Positive acceleration = speeding up, negative = slowing down
+                return vel_5min - vel_15min
+            return None
+        except:
+            return None
+    
+    def _detect_multi_timeframe_reversal(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Detect reversal signals across multiple timeframes (Improvement #1)"""
+        result = {
+            'timeframes_bearish': 0,
+            'timeframes_bullish': 0,
+            'confluence_strength': 0.0,  # 0-1 score
+            'reversal_confirmed': False
+        }
+        
+        try:
+            # Get price history with multiple timeframes from token_data
+            price_history = token_data.get('price_history', [])
+            
+            if not price_history:
+                return result
+            
+            # Analyze each timeframe for reversal signals
+            bearish_count = 0
+            bullish_count = 0
+            total_timeframes = 0
+            
+            # Check 5min, 1h, 4h timeframes (weighted by importance)
+            timeframe_weights = {
+                'm5': 1.0,   # 5min - most recent, weight 1x
+                'h1': 1.5,   # 1hour - intermediate, weight 1.5x
+                'h4': 2.0    # 4hour - longer trend, weight 2x
+            }
+            
+            weighted_bearish = 0.0
+            weighted_bullish = 0.0
+            total_weight = 0.0
+            
+            for tf_data in price_history:
+                timeframe = tf_data.get('timeframe', '')
+                change_pct = tf_data.get('change_pct', 0)
+                
+                if timeframe not in timeframe_weights:
+                    continue
+                
+                weight = timeframe_weights[timeframe]
+                total_weight += weight
+                total_timeframes += 1
+                
+                # Bearish signals: negative price change
+                if change_pct < -5:  # >5% decline
+                    bearish_count += 1
+                    weighted_bearish += weight * min(abs(change_pct) / 10, 1.0)
+                elif change_pct < -2:  # >2% decline
+                    weighted_bearish += weight * 0.5
+                
+                # Bullish signals: positive price change
+                if change_pct > 5:  # >5% gain
+                    bullish_count += 1
+                    weighted_bullish += weight * min(change_pct / 10, 1.0)
+                elif change_pct > 2:  # >2% gain
+                    weighted_bullish += weight * 0.5
+            
+            result['timeframes_bearish'] = bearish_count
+            result['timeframes_bullish'] = bullish_count
+            
+            # Calculate confluence strength (weighted average)
+            if total_weight > 0:
+                net_signal = (weighted_bearish - weighted_bullish) / total_weight
+                result['confluence_strength'] = max(0, min(1, net_signal))
+            
+            # Reversal confirmed if 2+ timeframes bearish OR strong weighted signal
+            if bearish_count >= 2 or result['confluence_strength'] > 0.6:
+                result['reversal_confirmed'] = True
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting multi-timeframe reversal: {e}")
+            return result
+    
+    def _detect_market_correlation(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Detect if similar tokens are dumping (Market Correlation - Improvement #5)"""
+        try:
+            address = token_data.get('address', '')
+            market_cap = token_data.get('market_cap', 0)
+            
+            if not address or market_cap == 0:
+                return {'sector_bearish': False, 'correlation_strength': 0.0}
+            
+            # Get market correlation analysis
+            correlation_data = market_correlation_detector.detect_sector_dump(address, market_cap)
+            
+            return correlation_data
+            
+        except Exception as e:
+            logger.error(f"Error detecting market correlation: {e}")
+            return {'sector_bearish': False, 'correlation_strength': 0.0}
 
 class AIExitDecisionEngine:
     """Main AI decision engine for exit strategies"""
@@ -273,6 +389,19 @@ class AIExitDecisionEngine:
             
             # Log decision for learning
             self._log_decision(decision, token_data, tracking_state)
+            
+            # Track exit outcome for continuous improvement (Improvement #6)
+            if decision.action_type in ['partial', 'full']:
+                exit_outcome_tracker.record_exit_decision(
+                    decision_data={
+                        'address': token_data.get('address', ''),
+                        'symbol': token_data.get('symbol', 'UNKNOWN'),
+                        'action_type': decision.action_type,
+                        'percent_to_exit': decision.percent_to_exit
+                    },
+                    context=context,
+                    tracking_state=tracking_state
+                )
             
             return decision
             
@@ -345,6 +474,31 @@ class AIExitDecisionEngine:
         score += momentum * 0.3
         score += trend_strength * 0.2
         
+        # ROI Velocity Analysis (Improvement #2)
+        roi_velocity_5min = context.get('roi_velocity_5min')
+        roi_velocity_15min = context.get('roi_velocity_15min')
+        roi_acceleration = context.get('roi_acceleration')
+        
+        if roi_velocity_5min is not None:
+            # Positive velocity = ROI increasing, favor holding
+            if roi_velocity_5min > 10:  # >10% per hour growth
+                score += 0.25
+            elif roi_velocity_5min > 0:
+                score += 0.1
+            # Negative velocity = ROI decreasing, reduce hold score
+            elif roi_velocity_5min < -10:  # Rapid decline
+                score -= 0.3
+            elif roi_velocity_5min < 0:
+                score -= 0.15
+        
+        if roi_acceleration is not None:
+            # Positive acceleration = momentum building, good for holding
+            if roi_acceleration > 5:
+                score += 0.15
+            # Negative acceleration = momentum fading, reduce hold
+            elif roi_acceleration < -5:
+                score -= 0.2
+        
         # Negative factors from chart analysis
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         if reversal_risk == 'high':
@@ -381,6 +535,41 @@ class AIExitDecisionEngine:
         reversal_patterns = self._find_reversal_patterns_at_roi(current_roi)
         if reversal_patterns:
             score += 0.2 * reversal_patterns.get('reversal_likelihood', 0)
+        
+        # ROI Velocity Analysis (Improvement #2)
+        roi_velocity_5min = context.get('roi_velocity_5min')
+        roi_velocity_15min = context.get('roi_velocity_15min')
+        roi_acceleration = context.get('roi_acceleration')
+        
+        # Slowing momentum = good time for partial exit
+        if roi_velocity_5min is not None:
+            if roi_velocity_5min < 0:  # Negative velocity
+                score += 0.2
+            elif roi_velocity_5min < 5:  # Slowing down
+                score += 0.1
+        
+        if roi_acceleration is not None and roi_acceleration < -5:
+            # Decelerating significantly = take some profit
+            score += 0.25
+        
+        # Multi-Timeframe Reversal Analysis (Improvement #1)
+        mtf_reversal = context.get('multi_timeframe_reversal', {})
+        if mtf_reversal.get('reversal_confirmed', False):
+            # Multiple timeframes showing bearish = strong partial exit signal
+            score += 0.3
+        elif mtf_reversal.get('confluence_strength', 0) > 0.4:
+            # Moderate confluence = take some profit
+            score += 0.15
+        
+        # Market Correlation Analysis (Improvement #5)
+        market_corr = context.get('market_correlation', {})
+        if market_corr.get('sector_bearish', False):
+            # Sector-wide dump = exit before it hits this token
+            score += 0.35
+            logger.info(f"🔴 SECTOR DUMP DETECTED: {market_corr.get('tokens_dumping', 0)}/{market_corr.get('similar_tokens_tracked', 0)} similar tokens dumping")
+        elif market_corr.get('dump_percentage', 0) > 40:
+            # Moderate sector weakness
+            score += 0.2
             
         # Risk factors increase partial exit attractiveness  
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
@@ -409,6 +598,44 @@ class AIExitDecisionEngine:
             success_rate = similar_full_exits.get('success_rate', 0)
             if success_rate > 0.7:  # Strong historical success
                 score += 0.3
+        
+        # ROI Velocity Analysis (Improvement #2)
+        roi_velocity_5min = context.get('roi_velocity_5min')
+        roi_velocity_15min = context.get('roi_velocity_15min')
+        roi_acceleration = context.get('roi_acceleration')
+        
+        # Rapid decline = strong signal for full exit
+        if roi_velocity_5min is not None:
+            if roi_velocity_5min < -20:  # Very rapid decline
+                score += 0.4
+            elif roi_velocity_5min < -10:  # Significant decline
+                score += 0.25
+        
+        if roi_acceleration is not None and roi_acceleration < -10:
+            # Sharply decelerating = exit now
+            score += 0.3
+        
+        # Multi-Timeframe Reversal Analysis (Improvement #1)
+        mtf_reversal = context.get('multi_timeframe_reversal', {})
+        timeframes_bearish = mtf_reversal.get('timeframes_bearish', 0)
+        confluence_strength = mtf_reversal.get('confluence_strength', 0)
+        
+        if timeframes_bearish >= 3:  # All timeframes bearish
+            score += 0.5
+        elif mtf_reversal.get('reversal_confirmed', False):
+            score += 0.35
+        elif confluence_strength > 0.5:
+            score += 0.2
+        
+        # Market Correlation Analysis (Improvement #5)
+        market_corr = context.get('market_correlation', {})
+        if market_corr.get('sector_bearish', False):
+            # Sector-wide dump = STRONG full exit signal
+            score += 0.5
+            logger.warning(f"⚠️ SECTOR DUMP: {market_corr.get('dump_percentage', 0):.0f}% of similar tokens dumping")
+        elif market_corr.get('correlation_strength', 0) > 0.6:
+            # Strong bearish correlation
+            score += 0.3
         
         # Strong signals for full exit
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
@@ -442,7 +669,7 @@ class AIExitDecisionEngine:
         return best_action
     
     def _calculate_optimal_partial_percent(self, context: Dict[str, Any]) -> float:
-        """Calculate optimal percentage for partial exit based on dynamic conditions"""
+        """Calculate optimal percentage for partial exit based on RISK-ADJUSTED dynamic conditions"""
         current_roi = context.get('current_roi', 0)
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         momentum = context.get('momentum_score', 0.5)
@@ -464,7 +691,7 @@ class AIExitDecisionEngine:
         else:                      # <1.5x - very conservative
             base_percent = 20.0
         
-        # Risk-based adjustments
+        # Risk-based adjustments (Improvement #3: Risk-Adjusted Position Sizing)
         if reversal_risk == 'high':
             base_percent += 20  # Get out faster
         elif reversal_risk == 'moderate':
@@ -480,9 +707,9 @@ class AIExitDecisionEngine:
         elif momentum < 0.3:    # Weak momentum
             base_percent += 15  # Exit more
             
-        # Volatility adjustments
+        # Volatility adjustments (Improvement #3)
         if volatility == 'high':
-            base_percent += 10  # More volatile = take profits
+            base_percent += 15  # More volatile = take more profits
         elif volatility == 'low':
             base_percent -= 5   # Stable = hold more
             
@@ -491,6 +718,25 @@ class AIExitDecisionEngine:
             base_percent += 15  # Big resistance ahead
         elif resistance == 'significant_resistance':
             base_percent += 10
+        
+        # Liquidity health adjustments (Improvement #3)
+        liquidity_health = context.get('liquidity_health', 'unknown')
+        if liquidity_health == 'poor':
+            base_percent += 10  # Poor liquidity = exit more
+        elif liquidity_health == 'fair':
+            base_percent += 5
+        elif liquidity_health == 'excellent':
+            base_percent -= 5   # Great liquidity = can hold more
+        
+        # ROI Velocity adjustments (Improvement #3)
+        roi_velocity_5min = context.get('roi_velocity_5min')
+        if roi_velocity_5min is not None:
+            if roi_velocity_5min < -10:  # Rapid decline
+                base_percent += 20  # Exit aggressively
+            elif roi_velocity_5min < 0:  # Declining
+                base_percent += 10
+            elif roi_velocity_5min > 10:  # Rapid growth
+                base_percent -= 10  # Hold more, ride the wave
             
         # Time-based adjustments (opportunity cost)
         if time_hours > 48:     # Been in trade too long
@@ -498,7 +744,8 @@ class AIExitDecisionEngine:
         elif time_hours > 24:
             base_percent += 5
             
-        return max(15, min(85, base_percent))
+        # Ensure within bounds (20-80% for partial exits)
+        return max(20, min(80, base_percent))
     
     def _generate_hold_reasoning(self, context: Dict[str, Any]) -> str:
         """Generate reasoning for hold decision"""

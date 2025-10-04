@@ -1,0 +1,106 @@
+# 🚀 Proposed Improvements
+
+### 1. **Multi-Timeframe Reversal Detection**
+**Current State:** Single-timeframe reversal analysis  
+**Improvement:** Analyze multiple timeframes (5m, 15m, 1h) for reversal confluence
+
+**Benefits:**
+- Detect early reversals from shorter timeframes
+- Confirm trends with longer timeframes
+- Reduce false signals from single timeframe noise
+
+**Implementation:**
+- Query DexScreener for 5m, 15m, 1h price data
+- Weight reversal signals by timeframe agreement
+- Boost exit score when multiple timeframes show reversal
+
+**Complexity:** Medium | **Impact:** High
+
+---
+
+### 2. **ROI Velocity Tracking**
+**Current State:** Tracks current ROI and max ROI  
+**Improvement:** Calculate ROI change rate (velocity) over time
+
+**Benefits:**
+- Identify slowing momentum (ROI growth decelerating)
+- Detect rapid dumps (negative velocity acceleration)
+- Time exits when velocity turns negative
+
+**Implementation:**
+- Track ROI changes over 5min, 15min, 30min windows
+- Calculate velocity: `(current_roi - previous_roi) / time_delta`
+- Add velocity to scoring: negative velocity → boost exit score
+
+**Complexity:** Low | **Impact:** High
+
+---
+
+### 3. **Weighted Historical Learning**
+**Current State:** All historical patterns weighted equally  
+**Improvement:** Weight recent patterns higher than old patterns
+
+**Benefits:**
+- Adapt to changing market conditions
+- More relevant learning from recent behavior
+- Reduce impact of outdated patterns
+
+**Implementation:**
+- Add time-decay factor: `weight = e^(-age_in_days / decay_constant)`
+- Weight recent patterns (last 7 days) 3x higher
+- Recalculate success rates with weighted averages
+
+**Complexity:** Low | **Impact:** Medium
+
+---
+
+### 4. **Risk-Adjusted Position Sizing**
+**Current State:** Fixed partial exit percentages (20-60%)  
+**Improvement:** Calculate optimal exit percentage based on risk level
+
+**Benefits:**
+- Exit larger % when risk is high
+- Exit smaller % when trend is strong
+- Dynamically adjust to market conditions
+
+**Implementation:**
+```python
+def calculate_risk_adjusted_exit_percent(context):
+    base_percent = 40
+    
+    # Increase if high risk
+    if context['reversal_risk'] == 'high':
+        base_percent += 20
+    if context['volatility_regime'] == 'high':
+        base_percent += 15
+    if context['liquidity_health'] == 'declining':
+        base_percent += 10
+    
+    # Decrease if strong trend
+    if context['trend_strength'] > 0.8:
+        base_percent -= 15
+    if context['momentum_score'] > 0.7:
+        base_percent -= 10
+    
+    return max(20, min(80, base_percent))
+```
+
+**Complexity:** Low | **Impact:** Medium-High
+
+---
+
+### 5. **Market Correlation Detection**
+**Current State:** Analyzes each token independently  
+**Improvement:** Detect when similar tokens are dumping simultaneously
+
+**Benefits:**
+- Early warning when market sector turns bearish
+- Exit before broader selloff hits your token
+- Identify market-wide vs token-specific movements
+
+**Implementation:**
+- Track top 10 memecoins in similar MC range
+- Calculate correlation coefficient with their movements
+- Boost exit score if 60%+ of similar tokens dumping
+
+**Complexity:** Medium | **Impact:** High

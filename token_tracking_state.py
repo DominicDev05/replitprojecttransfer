@@ -88,6 +88,9 @@ class TrackingState:
     final_price: Optional[float] = None
     final_roi_pct: Optional[float] = None
     
+    # ROI Velocity Tracking (for Exit AI improvements)
+    roi_history: List[Dict[str, float]] = None  # List of {timestamp, roi} snapshots
+    
     def __post_init__(self):
         """Initialize default values after creation"""
         if self.monitoring_deadline == 0:
@@ -111,6 +114,9 @@ class TrackingState:
             
         if self.take_profit_levels is None:
             self.take_profit_levels = []
+            
+        if self.roi_history is None:
+            self.roi_history = []
     
     @property
     def current_roi_pct(self) -> float:
@@ -157,10 +163,55 @@ class TrackingState:
         self.current_price = new_price
         self.last_price_update = time.time()
         
+        # Track ROI history for velocity calculations
+        self._record_roi_snapshot()
+        
         if new_price > self.max_price_seen:
             self.max_price_seen = new_price
             return True
         return False
+    
+    def _record_roi_snapshot(self):
+        """Record current ROI for velocity tracking"""
+        current_time = time.time()
+        current_roi = self.current_roi_pct
+        
+        # Add current snapshot
+        self.roi_history.append({
+            'timestamp': current_time,
+            'roi': current_roi
+        })
+        
+        # Keep only last 60 snapshots (30 minutes at 30-second intervals)
+        if len(self.roi_history) > 60:
+            self.roi_history = self.roi_history[-60:]
+    
+    def get_roi_velocity(self, window_minutes: int = 5) -> Optional[float]:
+        """Calculate ROI velocity (% change per hour) over specified window"""
+        if not self.roi_history or len(self.roi_history) < 2:
+            return None
+        
+        current_time = time.time()
+        window_seconds = window_minutes * 60
+        
+        # Find snapshot at start of window
+        start_snapshot = None
+        for snapshot in reversed(self.roi_history):
+            if current_time - snapshot['timestamp'] >= window_seconds:
+                start_snapshot = snapshot
+                break
+        
+        if not start_snapshot:
+            # Not enough history, use earliest available
+            start_snapshot = self.roi_history[0]
+        
+        # Calculate velocity: (roi_change / time_hours)
+        roi_change = self.current_roi_pct - start_snapshot['roi']
+        time_delta_hours = (current_time - start_snapshot['timestamp']) / 3600
+        
+        if time_delta_hours > 0:
+            return roi_change / time_delta_hours
+        return None
     
     def add_take_profit_level(self, level: int, target_multiplier: float):
         """Add a take-profit level"""
