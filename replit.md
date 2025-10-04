@@ -12,6 +12,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 **CRITICAL USER RULES:**
 - **Positions MUST always send TP/SELL signals before stopping monitoring** - No silent stops allowed
 - **Buy Signal System LOCKED** - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval
+- **NO SAFETY FILTERS FOR ACTIVE POSITIONS** - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## System Architecture
 

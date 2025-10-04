@@ -623,19 +623,10 @@ class TokenMonitoringManager:
         return status
     
     async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False):
-        """Send take-profit signal via Telegram through unified sender WITH SAFETY RE-VALIDATION"""
+        """Send take-profit signal via Telegram through unified sender"""
         try:
-            # 🛡️ CRITICAL SAFETY FIX: Re-validate token safety before sending ANY signals
-            # This prevents blocked tokens from sending take-profit signals for old positions
-            entry_liq = getattr(state, 'entry_liquidity', 0)
-            is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
-            
-            if not is_safe_to_signal:
-                logger.warning(f"🚫 SAFETY BLOCK: {state.name} fails safety filters - stop_monitoring_token will send SELL signal")
-                # CRITICAL: stop_monitoring_token will handle SELL signal for SAFETY_FILTER_BLOCK
-                await self.stop_monitoring_token(state.address, StopReason.SAFETY_FILTER_BLOCK, notify=False)
-                return
-            
+            # NO SAFETY FILTER FOR ACTIVE POSITIONS
+            # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
             
             # Convert state to token_data format
@@ -719,16 +710,8 @@ class TokenMonitoringManager:
     async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None):
         """Send sell signal via Telegram through unified sender - ALWAYS SENDS"""
         try:
-            # For SELL signals, ALWAYS send regardless of safety checks
-            # User MUST be notified when position is being closed
-            entry_liq = getattr(state, 'entry_liquidity', 0)
-            is_safe_to_signal = await self._validate_token_safety_for_signaling(state.address, state.name, entry_liq)
-            
-            if not is_safe_to_signal:
-                # Enhance reason to indicate safety concern, but STILL SEND THE SIGNAL
-                reason = f"{reason} + SAFETY ALERT: Token now fails security filters"
-                logger.warning(f"⚠️ SAFETY CONCERN: {state.name} fails safety but SELL signal will be sent (user must be notified)")
-            
+            # NO SAFETY FILTER FOR ACTIVE POSITIONS
+            # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
             
             # Convert state to token_data format
@@ -901,20 +884,10 @@ class TokenMonitoringManager:
             return True
     
     async def stop_monitoring_token(self, address: str, reason: StopReason, notify: bool = True):
-        """Stop monitoring a specific token immediately - ALWAYS SENDS SELL SIGNAL FOR SAFETY STOPS"""
+        """Stop monitoring a specific token immediately"""
         try:
             if address in self.monitors:
                 monitor = self.monitors[address]
-                
-                # CRITICAL: Always send SELL signal before stopping if safety filter triggered
-                if reason == StopReason.SAFETY_FILTER_BLOCK:
-                    logger.warning(f"🚫 SAFETY STOP: {monitor.state.name} - sending SELL signal before stopping")
-                    await self._send_sell_signal(
-                        monitor.state,
-                        f"Safety filter triggered - {reason.value}",
-                        monitoring_hours=(time.time() - monitor.state.entry_time) / 3600
-                    )
-                
                 await monitor.stop_monitoring(reason, notify)
                 del self.monitors[address]
                 logger.info(f"⏹️ Stopped monitoring {monitor.state.symbol} due to: {reason.value}")
