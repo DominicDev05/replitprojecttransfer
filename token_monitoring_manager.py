@@ -649,6 +649,14 @@ class TokenMonitoringManager:
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues)
             logger.info(f"✅ SAFE SIGNAL: Take-profit sent for {state.name} after safety validation")
             
+            # 📊 LOG TO HOURLY STATS
+            try:
+                from berlin_hourly_scheduler import berlin_scheduler
+                berlin_scheduler.log_tp_signal()
+                berlin_scheduler.log_token_roi(state.name, roi_percent)
+            except Exception as stats_error:
+                logger.error(f"❌ Failed to log TP signal to stats: {stats_error}")
+            
             # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
             try:
                 from models import app, db, ExitSignal
@@ -728,6 +736,14 @@ class TokenMonitoringManager:
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours)
             logger.info(f"✅ SAFE SIGNAL: Sell signal sent for {state.name} after safety validation")
+            
+            # 📊 LOG TO HOURLY STATS
+            try:
+                from berlin_hourly_scheduler import berlin_scheduler
+                berlin_scheduler.log_sell_signal()
+                berlin_scheduler.log_token_roi(state.name, roi_percent)
+            except Exception as stats_error:
+                logger.error(f"❌ Failed to log SELL signal to stats: {stats_error}")
             
             # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
             try:

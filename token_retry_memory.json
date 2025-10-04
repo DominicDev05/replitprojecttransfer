@@ -2584,5 +2584,31 @@
         "permanent": true
       }
     ]
+  },
+  "7DoDGpd9Wigh8zqzXnZ7vKTtFmR23PFWjD3peETdaos": {
+    "token_name": "Mirai-0",
+    "attempts": 1,
+    "last_attempt_time": 1759594479.844872,
+    "first_attempt_time": 1759594479.844872,
+    "last_rejection_reason": "5min volume spike 52.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594479.844872,
+        "reason": "5min volume spike 52.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GcNHxb7C3pLS1RzUNbBNq1i9YhV923au7LisVnVWtanM": {
+    "token_name": "Tokenized Gold",
+    "attempts": 1,
+    "last_attempt_time": 1759594496.1228793,
+    "first_attempt_time": 1759594496.1228793,
+    "last_rejection_reason": "5min volume spike 190.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759594496.1228793,
+        "reason": "5min volume spike 190.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
