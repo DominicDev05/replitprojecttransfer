@@ -5070,5 +5070,70 @@
       "drawdown": 10.627046084109795
     },
     "decision_timestamp": 1759623187.763581
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-7.4%",
+      "confidence": 0.24675324675324667,
+      "technical_context": {
+        "current_roi": -7.367021276595737,
+        "max_roi_achieved": 5.611702127659581,
+        "drawdown_from_peak": 12.28909594560564,
+        "time_in_trade_hours": 1.8301844592226877,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -6.178053986911598,
+        "roi_velocity_15min": 2.5785407861417324,
+        "roi_velocity_30min": 5.248799614894601,
+        "roi_acceleration": -8.756594427854107,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 1,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -4.025288923721414,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1759623249.1472208
+    },
+    "token_context": {
+      "symbol": "hoothoot",
+      "address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+      "entry_price": 0.000376,
+      "current_price": 0.0003483,
+      "market_cap": 348393,
+      "entry_market_cap": 380224,
+      "liquidity": 75176,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759616660.4828575,
+      "current_roi": -7.367021276595737,
+      "max_roi": 5.611702127659581,
+      "drawdown": 12.28909594560564
+    },
+    "decision_timestamp": 1759623249.1473281
   }
 ]
