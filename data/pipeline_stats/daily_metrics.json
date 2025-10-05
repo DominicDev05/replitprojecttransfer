@@ -159,13 +159,13 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 36,
+    "total_decisions": 39,
     "high_confidence_bullish": 0,
-    "learning_signals": 36,
-    "avg_ai_confidence": 55.27777777777778,
+    "learning_signals": 39,
+    "avg_ai_confidence": 55.48717948717949,
     "avg_conviction_score": 5.0,
-    "confidence_sum": 1990.0,
-    "conviction_sum": 180,
+    "confidence_sum": 2164.0,
+    "conviction_sum": 195,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
@@ -201,6 +201,9 @@
       "pronouns are that/coin",
       "Pets",
       "Pets",
+      "Calvin",
+      "Calvin",
+      "Calvin",
       "Calvin",
       "Calvin"
     ],

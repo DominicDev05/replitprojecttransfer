@@ -1546,5 +1546,47 @@
     "pattern_match_count": 528,
     "historical_win_rate": 0.011363636363636364,
     "datetime": "2025-10-05 19:40:42"
+  },
+  {
+    "token_name": "Calvin",
+    "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+    "timestamp": 1759696192.476994,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 262031.2279804247,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 549,
+    "historical_win_rate": 0.012750455373406194,
+    "datetime": "2025-10-05 20:29:52"
+  },
+  {
+    "token_name": "Calvin",
+    "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+    "timestamp": 1759697457.4734492,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 209764.02942454492,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 545,
+    "historical_win_rate": 0.009174311926605505,
+    "datetime": "2025-10-05 20:50:57"
+  },
+  {
+    "token_name": "Calvin",
+    "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+    "timestamp": 1759697459.4595327,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 209764.02942454492,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 545,
+    "historical_win_rate": 0.009174311926605505,
+    "datetime": "2025-10-05 20:50:59"
   }
 ]
