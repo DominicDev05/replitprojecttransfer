@@ -1790,5 +1790,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "5rQMkZh7eYD1biRJHvWCh9EfGFTSfzE5qyX64uFU3DCA": {
+    "token_address": "5rQMkZh7eYD1biRJHvWCh9EfGFTSfzE5qyX64uFU3DCA",
+    "token_name": "$1 Trump Coin",
+    "token_symbol": "$1",
+    "signal_timestamp": "2025-10-05T17:01:21.073784",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.001514,
+    "entry_market_cap": 150836.36696082604,
+    "entry_liquidity": 54276.5,
+    "entry_volume_24h": 5343.96,
+    "age_hours_at_signal": 0.8899302966666667,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.001514,
+    "worst_price": 0.001514,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

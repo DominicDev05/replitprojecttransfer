@@ -303,6 +303,50 @@ async def verify_token_data(token_data: Dict[str, Any]) -> Tuple[Dict[str, Any],
     """
     return await dex_verifier.verify_and_correct_token_data(token_data)
 
+async def get_token_from_dexscreener(token_address: str) -> Optional[Dict[str, Any]]:
+    """
+    Get token data from DexScreener for passive learning tracker
+    
+    Args:
+        token_address: Token contract address
+        
+    Returns:
+        Dict with price, market_cap, liquidity, or None if not found
+    """
+    verifier = DexScreenerDataVerifier()
+    
+    try:
+        await verifier.ensure_session()
+        
+        # Try to get token data from DexScreener
+        url = f"{verifier.base_url}/tokens/solana/{token_address}"
+        
+        async with verifier.session.get(url) as response:
+            if response.status == 200:
+                data = await response.json()
+                
+                # Extract first pair (most liquid)
+                pairs = data.get('pairs', [])
+                if not pairs:
+                    return None
+                
+                pair = pairs[0]
+                
+                return {
+                    'price': float(pair.get('priceUsd', 0)),
+                    'market_cap': float(pair.get('fdv', 0) or pair.get('marketCap', 0)),
+                    'liquidity': float(pair.get('liquidity', {}).get('usd', 0))
+                }
+            else:
+                logger.warning(f"DexScreener returned {response.status} for {token_address}")
+                return None
+                
+    except Exception as e:
+        logger.error(f"Error fetching DexScreener data for {token_address}: {e}")
+        return None
+    finally:
+        await verifier.close()
+
 async def test_verification():
     """Test the DexScreener verification"""
     test_token = {

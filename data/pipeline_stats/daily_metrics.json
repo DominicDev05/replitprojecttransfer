@@ -159,13 +159,13 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 25,
+    "total_decisions": 26,
     "high_confidence_bullish": 0,
-    "learning_signals": 25,
-    "avg_ai_confidence": 56.08,
-    "avg_conviction_score": 5.12,
-    "confidence_sum": 1402.0,
-    "conviction_sum": 128,
+    "learning_signals": 26,
+    "avg_ai_confidence": 55.65384615384615,
+    "avg_conviction_score": 5.076923076923077,
+    "confidence_sum": 1447.0,
+    "conviction_sum": 132,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
@@ -191,7 +191,8 @@
       "Calvin",
       "Feed The Pump",
       "Feed The Pump",
-      "Salahuddin2004"
+      "Salahuddin2004",
+      "$1 Trump Coin"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

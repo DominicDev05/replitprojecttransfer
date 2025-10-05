@@ -271,7 +271,7 @@ class PassiveLearningTracker:
     def _feed_to_exit_ai(self, state: PassiveLearningState):
         """Feed learning outcome to exit AI for improved future decisions"""
         try:
-            from exit_strategy_ai import exit_strategy_ai
+            from exit_strategy_ai_learning import exit_strategy_ai
             
             # Build enriched outcome data
             outcome_data = {

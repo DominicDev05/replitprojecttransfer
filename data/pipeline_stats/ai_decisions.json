@@ -1392,5 +1392,19 @@
     "pattern_match_count": 341,
     "historical_win_rate": 0.02346041055718475,
     "datetime": "2025-10-05 14:39:54"
+  },
+  {
+    "token_name": "$1 Trump Coin",
+    "token_address": "5rQMkZh7eYD1biRJHvWCh9EfGFTSfzE5qyX64uFU3DCA",
+    "timestamp": 1759683681.0155165,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 150836.36696082604,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on $1 Trump Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 531,
+    "historical_win_rate": 0.007532956685499058,
+    "datetime": "2025-10-05 17:01:21"
   }
 ]
