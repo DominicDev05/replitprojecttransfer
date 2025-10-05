@@ -1,0 +1,341 @@
+"""
+Passive Learning Tracker - Post-Exit Token Monitoring for AI Learning
+
+Tracks tokens AFTER sell/TP signals to learn if we exited too early/late.
+Uses hourly checks (not minute-by-minute) to conserve resources.
+Smart stopping logic decides when to end learning based on token activity.
+
+Author: AI Trading Bot
+"""
+
+import asyncio
+import time
+import json
+import logging
+from pathlib import Path
+from typing import Dict, List, Optional
+from dataclasses import dataclass, asdict
+from datetime import datetime, timedelta
+from enum import Enum
+
+logger = logging.getLogger("passive_learning")
+
+class LearningStatus(Enum):
+    """Status of passive learning tracking"""
+    ACTIVE = "active"           # Actively tracking for learning
+    STOPPED_DEAD = "stopped_dead"     # Stopped: token is dead
+    STOPPED_LEARNED = "stopped_learned"  # Stopped: collected enough data
+    STOPPED_ERROR = "stopped_error"    # Stopped: too many errors
+
+@dataclass
+class PassiveLearningState:
+    """State of a token being tracked for post-exit learning"""
+    # Token identification
+    address: str
+    symbol: str
+    name: str
+    
+    # Exit information (when active monitoring stopped)
+    exit_time: float
+    exit_price: float
+    exit_market_cap: float
+    exit_roi_pct: float
+    exit_reason: str  # "TAKE_PROFIT", "SELL_SIGNAL", etc.
+    
+    # Entry information (for reference)
+    entry_price: float
+    entry_market_cap: float
+    entry_time: float
+    
+    # Learning tracking
+    learning_start_time: float
+    last_check_time: float
+    check_count: int = 0
+    
+    # Current state
+    current_price: float = 0.0
+    current_market_cap: float = 0.0
+    current_roi_vs_exit: float = 0.0  # How much it moved since we exited
+    peak_price_after_exit: float = 0.0
+    peak_mc_after_exit: float = 0.0
+    
+    # Movement tracking for "dead" detection
+    last_significant_movement_time: float = 0.0
+    hours_stagnant: float = 0.0
+    
+    # Status
+    status: LearningStatus = LearningStatus.ACTIVE
+    stop_reason: Optional[str] = None
+    
+    # AI learning outcome
+    learning_outcome: Optional[str] = None  # "sold_too_early", "sold_perfectly", "held_too_long"
+    
+    def to_dict(self) -> dict:
+        """Convert to dictionary for JSON storage"""
+        data = asdict(self)
+        data['status'] = self.status.value
+        return data
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> 'PassiveLearningState':
+        """Create from dictionary"""
+        if 'status' in data and isinstance(data['status'], str):
+            data['status'] = LearningStatus(data['status'])
+        return cls(**data)
+
+
+class PassiveLearningTracker:
+    """Manages passive learning tracking for post-exit tokens"""
+    
+    def __init__(self, storage_dir: str = "data/passive_learning"):
+        self.storage_dir = Path(storage_dir)
+        self.storage_dir.mkdir(parents=True, exist_ok=True)
+        
+        self.learning_states: Dict[str, PassiveLearningState] = {}
+        self.check_interval = 3600  # 1 hour between checks
+        
+        # Smart stopping thresholds
+        self.dead_mc_threshold = 20000  # Below $20K = likely dead
+        self.dead_stagnant_hours = 24   # No movement for 24h = dead
+        self.significant_movement_pct = 10.0  # 10% move = significant
+        self.max_learning_days = 7      # Track for max 7 days
+        
+        logger.info("🎓 Passive Learning Tracker initialized")
+        logger.info(f"   Check interval: {self.check_interval}s (1 hour)")
+        logger.info(f"   Dead token threshold: ${self.dead_mc_threshold:,} MC")
+        logger.info(f"   Stagnant timeout: {self.dead_stagnant_hours}h")
+    
+    def start_learning(self, state_data: dict):
+        """
+        Start passive learning for a token that just exited active monitoring
+        
+        Args:
+            state_data: Dict with exit info and entry reference data
+        """
+        address = state_data['address']
+        
+        # Create learning state
+        learning_state = PassiveLearningState(
+            address=address,
+            symbol=state_data['symbol'],
+            name=state_data['name'],
+            exit_time=time.time(),
+            exit_price=state_data.get('final_price', state_data.get('current_price', 0)),
+            exit_market_cap=state_data.get('final_market_cap', state_data.get('current_market_cap', 0)),
+            exit_roi_pct=state_data.get('final_roi_pct', 0),
+            exit_reason=state_data.get('stop_reason', 'UNKNOWN'),
+            entry_price=state_data.get('entry_price', 0),
+            entry_market_cap=state_data.get('entry_market_cap', 0),
+            entry_time=state_data.get('entry_time', time.time()),
+            learning_start_time=time.time(),
+            last_check_time=time.time(),
+            last_significant_movement_time=time.time()
+        )
+        
+        self.learning_states[address] = learning_state
+        self._save_state(learning_state)
+        
+        logger.info(f"🎓 Started passive learning for {learning_state.symbol}")
+        logger.info(f"   Exit: ${learning_state.exit_market_cap:,.0f} MC at {learning_state.exit_roi_pct:+.1f}% ROI")
+        logger.info(f"   Will track hourly to learn if we exited too early/late")
+    
+    async def check_learning_tokens(self):
+        """Hourly check of all learning tokens"""
+        if not self.learning_states:
+            return
+        
+        logger.info(f"🔍 Checking {len(self.learning_states)} learning tokens...")
+        
+        for address, state in list(self.learning_states.items()):
+            if state.status != LearningStatus.ACTIVE:
+                continue
+            
+            try:
+                await self._check_token(state)
+            except Exception as e:
+                logger.error(f"❌ Error checking {state.symbol}: {e}")
+                state.check_count += 1
+                
+                # Stop after too many errors
+                if state.check_count > 10:
+                    state.status = LearningStatus.STOPPED_ERROR
+                    state.stop_reason = f"Too many check errors: {e}"
+                    self._finalize_learning(state)
+    
+    async def _check_token(self, state: PassiveLearningState):
+        """Check a single token and update learning state"""
+        from dexscreener_data_verifier import get_token_from_dexscreener
+        
+        # Get current price/MC from DexScreener
+        token_data = await get_token_from_dexscreener(state.address)
+        
+        if not token_data or token_data.get('market_cap', 0) == 0:
+            logger.warning(f"⚠️ No data for {state.symbol} - may be delisted")
+            state.check_count += 1
+            return
+        
+        # Update current state
+        state.current_price = token_data.get('price', 0)
+        state.current_market_cap = token_data.get('market_cap', 0)
+        state.last_check_time = time.time()
+        state.check_count += 1
+        
+        # Calculate ROI since exit
+        if state.exit_market_cap > 0:
+            state.current_roi_vs_exit = ((state.current_market_cap / state.exit_market_cap) - 1) * 100
+        
+        # Track peak after exit
+        if state.current_market_cap > state.peak_mc_after_exit:
+            state.peak_mc_after_exit = state.current_market_cap
+            state.peak_price_after_exit = state.current_price
+        
+        # Check for significant movement
+        if abs(state.current_roi_vs_exit) >= self.significant_movement_pct:
+            state.last_significant_movement_time = time.time()
+            state.hours_stagnant = 0
+        else:
+            hours_since_movement = (time.time() - state.last_significant_movement_time) / 3600
+            state.hours_stagnant = hours_since_movement
+        
+        logger.info(f"📊 {state.symbol}: ${state.current_market_cap:,.0f} MC ({state.current_roi_vs_exit:+.1f}% vs exit)")
+        
+        # Check if we should stop learning
+        should_stop, reason = self._should_stop_learning(state)
+        
+        if should_stop:
+            state.status = LearningStatus.STOPPED_LEARNED
+            state.stop_reason = reason
+            self._finalize_learning(state)
+        else:
+            self._save_state(state)
+    
+    def _should_stop_learning(self, state: PassiveLearningState) -> tuple[bool, Optional[str]]:
+        """
+        Decide if we should stop learning from this token
+        
+        Returns: (should_stop, reason)
+        """
+        # Check 1: Token is dead (low MC + no movement)
+        if state.current_market_cap < self.dead_mc_threshold:
+            if state.hours_stagnant >= self.dead_stagnant_hours:
+                return True, f"Token dead: ${state.current_market_cap:,.0f} MC, no movement for {state.hours_stagnant:.1f}h"
+        
+        # Check 2: Maximum learning time reached
+        learning_hours = (time.time() - state.learning_start_time) / 3600
+        if learning_hours >= (self.max_learning_days * 24):
+            return True, f"Max learning time reached: {learning_hours:.1f}h ({self.max_learning_days} days)"
+        
+        # Check 3: Stagnant for too long (regardless of MC)
+        if state.hours_stagnant >= self.dead_stagnant_hours:
+            return True, f"No significant movement for {state.hours_stagnant:.1f}h"
+        
+        # Continue learning
+        return False, None
+    
+    def _finalize_learning(self, state: PassiveLearningState):
+        """Finalize learning and determine outcome"""
+        # Determine learning outcome
+        peak_roi_after_exit = ((state.peak_mc_after_exit / state.exit_market_cap) - 1) * 100 if state.exit_market_cap > 0 else 0
+        
+        if peak_roi_after_exit >= 100:  # Went up 2x+ after we sold
+            state.learning_outcome = "sold_too_early"
+            logger.warning(f"📚 LEARNING: {state.symbol} - SOLD TOO EARLY! Went +{peak_roi_after_exit:.0f}% after exit")
+        elif peak_roi_after_exit <= -30:  # Crashed 30%+ after we sold
+            state.learning_outcome = "sold_perfectly"
+            logger.info(f"📚 LEARNING: {state.symbol} - SOLD PERFECTLY! Crashed {peak_roi_after_exit:.0f}% after exit")
+        elif -30 < peak_roi_after_exit < 50:  # Moderate movement
+            state.learning_outcome = "sold_at_good_time"
+            logger.info(f"📚 LEARNING: {state.symbol} - Good exit timing ({peak_roi_after_exit:+.0f}% after)")
+        else:  # 50-100% gain after exit
+            state.learning_outcome = "could_have_held_longer"
+            logger.info(f"📚 LEARNING: {state.symbol} - Could have held longer (+{peak_roi_after_exit:.0f}% after exit)")
+        
+        # Save final state
+        self._save_state(state)
+        
+        # Feed to exit AI for learning
+        self._feed_to_exit_ai(state)
+        
+        # Remove from active tracking
+        if state.address in self.learning_states:
+            del self.learning_states[state.address]
+        
+        logger.info(f"✅ Stopped learning from {state.symbol}: {state.stop_reason}")
+    
+    def _feed_to_exit_ai(self, state: PassiveLearningState):
+        """Feed learning outcome to exit AI for improved future decisions"""
+        try:
+            from exit_strategy_ai import exit_strategy_ai
+            
+            # Build enriched outcome data
+            outcome_data = {
+                'token_address': state.address,
+                'symbol': state.symbol,
+                'entry_mc': state.entry_market_cap,
+                'exit_mc': state.exit_market_cap,
+                'exit_roi': state.exit_roi_pct,
+                'peak_mc_after_exit': state.peak_mc_after_exit,
+                'peak_roi_after_exit': ((state.peak_mc_after_exit / state.exit_market_cap) - 1) * 100,
+                'learning_outcome': state.learning_outcome,
+                'exit_reason': state.exit_reason,
+                'days_tracked': (time.time() - state.learning_start_time) / 86400
+            }
+            
+            exit_strategy_ai.record_post_exit_learning(outcome_data)
+            logger.info(f"✅ Fed learning outcome to exit AI: {state.learning_outcome}")
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to feed learning to exit AI: {e}")
+    
+    def _save_state(self, state: PassiveLearningState):
+        """Save learning state to disk"""
+        file_path = self.storage_dir / f"{state.address}.json"
+        try:
+            with open(file_path, 'w') as f:
+                json.dump(state.to_dict(), f, indent=2)
+        except Exception as e:
+            logger.error(f"❌ Failed to save learning state for {state.symbol}: {e}")
+    
+    def _load_states(self):
+        """Load all learning states from disk on startup"""
+        if not self.storage_dir.exists():
+            return
+        
+        for file_path in self.storage_dir.glob("*.json"):
+            try:
+                with open(file_path, 'r') as f:
+                    data = json.load(f)
+                    state = PassiveLearningState.from_dict(data)
+                    
+                    # Only load active states
+                    if state.status == LearningStatus.ACTIVE:
+                        self.learning_states[state.address] = state
+                        logger.info(f"📂 Loaded learning state for {state.symbol}")
+            except Exception as e:
+                logger.error(f"❌ Failed to load learning state from {file_path}: {e}")
+    
+    async def run(self):
+        """Main loop - check learning tokens hourly"""
+        logger.info("🎓 Passive learning tracker started")
+        
+        # Load existing states
+        self._load_states()
+        
+        while True:
+            try:
+                await self.check_learning_tokens()
+                
+                # Log status
+                if self.learning_states:
+                    logger.info(f"🎓 Currently learning from {len(self.learning_states)} tokens")
+                
+                # Wait 1 hour
+                await asyncio.sleep(self.check_interval)
+                
+            except Exception as e:
+                logger.error(f"❌ Passive learning error: {e}")
+                await asyncio.sleep(60)
+
+
+# Global instance
+passive_learning_tracker = PassiveLearningTracker()

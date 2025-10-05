@@ -64,6 +64,11 @@ async def main():
     asyncio.create_task(berlin_scheduler.run())
     logger.info("✅ Berlin hourly report scheduler started - reports at XX:00 only")
     
+    # Start passive learning tracker (learns from tokens post-exit)
+    from passive_learning_tracker import passive_learning_tracker
+    asyncio.create_task(passive_learning_tracker.run())
+    logger.info("✅ Passive learning tracker started - hourly post-exit tracking")
+    
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
     security_verifier = SecureTokenVerifier()

@@ -6528,5 +6528,21 @@
         "reason": "5min volume spike 86.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "4iymcm3TBi1hVfYWvry6kssreiw6NoWVnQ777ysVnTwh": {
+    "token_name": "FUCK OG",
+    "attempts": 4,
+    "last_attempt_time": 1759683097.3754718,
+    "first_attempt_time": 1759683097.3754718,
+    "last_rejection_reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.138 ratio (Min required: 0.15)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.138 ratio (Min required: 0.15)",
+    "rejection_history": [
+      {
+        "time": 1759683097.3754718,
+        "reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.138 ratio (Min required: 0.15)",
+        "permanent": true
+      }
+    ]
   }
 }

@@ -92,6 +92,31 @@ class TokenMonitor:
         except Exception as e:
             logger.error(f"❌ Failed to record AI learning outcomes: {e}")
         
+        # PASSIVE LEARNING: Start post-exit tracking to learn if we sold too early/late
+        try:
+            from passive_learning_tracker import passive_learning_tracker
+            
+            # Build state data for passive learning
+            passive_state_data = {
+                'address': self.state.address,
+                'symbol': self.state.symbol,
+                'name': self.state.name,
+                'final_price': self.state.current_price,
+                'current_price': self.state.current_price,
+                'final_market_cap': self.state.current_market_cap,
+                'current_market_cap': self.state.current_market_cap,
+                'final_roi_pct': self.state.current_roi_pct,
+                'stop_reason': reason.value,
+                'entry_price': self.state.entry_price,
+                'entry_market_cap': self.state.entry_market_cap,
+                'entry_time': self.state.entry_time
+            }
+            
+            passive_learning_tracker.start_learning(passive_state_data)
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to start passive learning: {e}")
+        
         self.state.stop_monitoring(reason)
         self.manager.state_manager.save_state(self.state)
         
