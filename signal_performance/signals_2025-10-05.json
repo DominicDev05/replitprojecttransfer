@@ -198,5 +198,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-05T14:39:54.950793",
+    "token_name": "Salahuddin2004",
+    "token_symbol": "SALAH",
+    "token_address": "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "confidence_percentage": 30.0,
+    "market_cap_at_signal": 109381.37462695187,
+    "liquidity_at_signal": 41886.76,
+    "volume_5min_at_signal": 3534.0,
+    "volume_24h_at_signal": 7803.74,
+    "price_at_signal": 0.000108,
+    "age_hours_at_signal": 0.08859429305555556,
+    "social_score": 55,
+    "tweet_count": 19,
+    "unique_users": 1,
+    "avg_engagement": 3.1578947368421053,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

@@ -249,8 +249,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on Feed The Pump:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
       "market_cap": 194482.2751802291,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759675194.9524417,
+      "token_name": "Salahuddin2004",
+      "token_address": "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 30.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (30% confidence)\n\n**Why collecting data on Salahuddin2004:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+      "market_cap": 109381.37462695187,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759671089.0618978,
-  "total_signals": 25
+  "last_updated": 1759675194.952447,
+  "total_signals": 26
 }

@@ -159,13 +159,13 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 24,
+    "total_decisions": 25,
     "high_confidence_bullish": 0,
-    "learning_signals": 24,
-    "avg_ai_confidence": 57.166666666666664,
-    "avg_conviction_score": 5.208333333333333,
-    "confidence_sum": 1372.0,
-    "conviction_sum": 125,
+    "learning_signals": 25,
+    "avg_ai_confidence": 56.08,
+    "avg_conviction_score": 5.12,
+    "confidence_sum": 1402.0,
+    "conviction_sum": 128,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
@@ -190,7 +190,8 @@
       "Calvin",
       "Calvin",
       "Feed The Pump",
-      "Feed The Pump"
+      "Feed The Pump",
+      "Salahuddin2004"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

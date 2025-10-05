@@ -1762,5 +1762,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump": {
+    "token_address": "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump",
+    "token_name": "Salahuddin2004",
+    "token_symbol": "SALAH",
+    "signal_timestamp": "2025-10-05T14:39:54.946156",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "entry_price": 0.000108,
+    "entry_market_cap": 109381.37462695187,
+    "entry_liquidity": 41886.76,
+    "entry_volume_24h": 7803.74,
+    "age_hours_at_signal": 0.08859429305555556,
+    "social_score_at_signal": 55,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.000108,
+    "worst_price": 0.000108,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

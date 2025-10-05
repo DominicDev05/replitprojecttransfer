@@ -1378,5 +1378,19 @@
     "pattern_match_count": 537,
     "historical_win_rate": 0.0074487895716946,
     "datetime": "2025-10-05 13:31:29"
+  },
+  {
+    "token_name": "Salahuddin2004",
+    "token_address": "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump",
+    "timestamp": 1759675194.442255,
+    "ai_confidence": 30.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 109381.37462695187,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (30% confidence)\n\n**Why collecting data on Salahuddin2004:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 341,
+    "historical_win_rate": 0.02346041055718475,
+    "datetime": "2025-10-05 14:39:54"
   }
 ]
