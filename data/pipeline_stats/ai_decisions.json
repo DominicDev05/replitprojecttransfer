@@ -1154,5 +1154,47 @@
     "pattern_match_count": 518,
     "historical_win_rate": 0.009652509652509652,
     "datetime": "2025-10-05 01:54:48"
+  },
+  {
+    "token_name": "cat wif fish",
+    "token_address": "725fUhXwYmLH4DNujYGbaowMKXQERArvsWBfk7CKpump",
+    "timestamp": 1759633478.0393999,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 213744.72558463112,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on cat wif fish:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+    "pattern_match_count": 558,
+    "historical_win_rate": 0.014336917562724014,
+    "datetime": "2025-10-05 03:04:38"
+  },
+  {
+    "token_name": "Calvin",
+    "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+    "timestamp": 1759633481.526956,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 207717.09864677422,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 31.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 535,
+    "historical_win_rate": 0.009345794392523364,
+    "datetime": "2025-10-05 03:04:41"
+  },
+  {
+    "token_name": "Calvin",
+    "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+    "timestamp": 1759633481.6117406,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 207717.09864677422,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 31.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 535,
+    "historical_win_rate": 0.009345794392523364,
+    "datetime": "2025-10-05 03:04:41"
   }
 ]

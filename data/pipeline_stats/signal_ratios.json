@@ -179,8 +179,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Hoot Hoot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
       "market_cap": 374422.06493131665,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759633481.6591513,
+      "token_name": "Calvin",
+      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 31.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 207717.09864677422,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759629288.7338526,
-  "total_signals": 18
+  "last_updated": 1759633481.6591582,
+  "total_signals": 19
 }

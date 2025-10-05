@@ -5181,5 +5181,25 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-05T03:02:46.718639",
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "token_symbol": "hoothoot",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -30.026595744680844,
+    "max_roi_achieved": 5.611702127659581,
+    "final_roi": null,
+    "hours_held": 4.640621046688821,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 380224,
+    "entry_liquidity": 67032,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

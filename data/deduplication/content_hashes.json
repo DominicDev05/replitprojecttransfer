@@ -13,5 +13,19 @@
       "reason": "Test Signal - Please Ignore (from active monitoring)",
       "monitoring_continues": false
     }
+  },
+  "39fe6212a3020d7c": {
+    "timestamp": 1759633367.3389473,
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "token_name": "Hoot Hoot",
+    "signal_type": "sell",
+    "process_id": 80,
+    "content_hash": "39fe6212a3020d7c",
+    "metadata": {
+      "token_name": "Hoot Hoot",
+      "roi_percent": -30.026595744680844,
+      "reason": "Stop Loss: -30.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.640624894499779
+    }
   }
 }
