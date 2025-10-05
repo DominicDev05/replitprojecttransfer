@@ -1,56 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759578582.3567338,
-      "token_name": "Binance Super Smart Chain",
-      "token_address": "EBoXrDiJe363nGrHQoBUN2k2GJzQs11N7kUqUUNVpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 45.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Binance Super Smart Chain:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Wil...",
-      "market_cap": 197998.84048418846,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759580091.5557723,
-      "token_name": "Gnobi",
-      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 37.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on Gnobi:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
-      "market_cap": 66358.96958091694,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759593877.4502149,
-      "token_name": "CAT CORNER COIN",
-      "token_address": "5KdxTT7kAprcuvsjBTwC1SpXGgN9yjfACd7D1bfBpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 45.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on CAT CORNER COIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bui...",
-      "market_cap": 154719.38130344922,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759594184.849323,
-      "token_name": "DON'T LOOK",
-      "token_address": "5YoADZWSt1MUexcUWc5Ss1ngq1njedFkmV31x7Vxpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on DON'T LOOK:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
-      "market_cap": 362546.7709502441,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759594402.292709,
-      "token_name": "TamaleStrategy",
-      "token_address": "9d7BPiiFi5s3s618DkZ2YvqQU7xk7Bbx9N5vAzcFpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 53.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on TamaleStrategy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
-      "market_cap": 111345.39336592877,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759605015.383821,
       "token_name": "stimmy",
       "token_address": "5vnrQYeEprdPxHKK7bqRnzaAVQHNEGLU7TrM6MpRqxup",
@@ -271,16 +221,56 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759688863.9322894,
+      "timestamp": 1759688683.9249086,
+      "token_name": "FUTARCHY",
+      "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on FUTARCHY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 378400.16916301963,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759688871.7386649,
       "token_name": "Calvin",
       "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
       "category": "DATA_COLLECTION",
       "ai_confidence": 58.0,
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 387255.37926587154,
+      "market_cap": 391477.08220644924,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759689056.3329215,
+      "token_name": "pronouns are that/coin",
+      "token_address": "3ViHjF8Gy7qXyXTVRfgeQosSuZCRJAs8kdHF475Fpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on pronouns are that/coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will h...",
+      "market_cap": 221363.92923934205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759689975.6365154,
+      "token_name": "Pets",
+      "token_address": "HF9GHYi2a5fh9gCQLgzRg4PLyBnJTBs9uMhUXJvSdoge",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Pets:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historic...",
+      "market_cap": 167847.23035923703,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759693242.7544208,
+      "token_name": "Calvin",
+      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+      "market_cap": 323142.36351399304,
       "conviction_score": 0
     }
   ],
-  "last_updated": 1759688863.9322937,
-  "total_signals": 28
+  "last_updated": 1759693242.754429,
+  "total_signals": 27
 }

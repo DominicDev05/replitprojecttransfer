@@ -1,0 +1,127 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-05 17:52:45
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 29 tokens
+    ↓
+✅ Passed Volume: 4 tokens
+    ↓
+🔒 Passed Security: 1 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 1 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 1
+
+📊 CONVERSION RATES:
+• Discovery → AI: 3.4%
+• AI → Signals: 100.0%
+
+⏱️ NEXT REPORT: 18:52:45
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-05 18:53:18
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 31 tokens
+    ↓
+✅ Passed Volume: 3 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 CONVERSION RATES:
+• Discovery → AI: 0.0%
+• AI → Signals: 0.0%
+
+⏱️ NEXT REPORT: 19:53:18
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-05 19:43:44
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 14 tokens
+    ↓
+✅ Passed Volume: 1 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 CONVERSION RATES:
+• Discovery → AI: 0.0%
+• AI → Signals: 0.0%
+
+⏱️ NEXT REPORT: 20:43:44
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-10-05 19:53:47
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 29 tokens
+    ↓
+✅ Passed Volume: 3 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 CONVERSION RATES:
+• Discovery → AI: 0.0%
+• AI → Signals: 0.0%
+
+⏱️ NEXT REPORT: 20:53:47

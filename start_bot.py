@@ -3,6 +3,9 @@
 Simple startup script for the token discovery bot
 """
 
+# 🚫 NUCLEAR OPTION: Universal content-based blocker (patches ALL telegram methods)
+import telegram_universal_blocker  # BLOCKS old format reports across all libraries
+
 # 🛡️ CRITICAL: Install Telegram Network Guard FIRST to prevent bypasses
 import telegram_network_guard  # This auto-installs protection
 
