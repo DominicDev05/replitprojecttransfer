@@ -10855,5 +10855,70 @@
       "drawdown": 4.2054898010576744
     },
     "decision_timestamp": 1759634131.4063718
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +0.3%",
+      "confidence": 0.03118572833765565,
+      "technical_context": {
+        "current_roi": 0.26595744680851713,
+        "max_roi_achieved": 5.611702127659581,
+        "drawdown_from_peak": 5.061697305464619,
+        "time_in_trade_hours": 4.872733187344339,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.037914691943128846,
+        "roi_velocity_5min": -10.779956397372972,
+        "roi_velocity_15min": 7.807701879248595,
+        "roi_velocity_30min": 7.122476385228648,
+        "roi_acceleration": -18.587657672666914,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 0.054580752907364145,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.037914691943128846,
+      "decision_timestamp": 1759634202.3228705
+    },
+    "token_context": {
+      "symbol": "hoothoot",
+      "address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+      "entry_price": 0.000376,
+      "current_price": 0.000377,
+      "market_cap": 377067,
+      "entry_market_cap": 380224,
+      "liquidity": 78943,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759616660.4828575,
+      "current_roi": 0.26595744680851713,
+      "max_roi": 5.611702127659581,
+      "drawdown": 5.061697305464619
+    },
+    "decision_timestamp": 1759634202.3230188
   }
 ]
