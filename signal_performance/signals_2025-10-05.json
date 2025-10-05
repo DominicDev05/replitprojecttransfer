@@ -248,5 +248,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-05T18:24:43.923532",
+    "token_name": "FUTARCHY",
+    "token_symbol": "FUTARCHY",
+    "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 40.0,
+    "market_cap_at_signal": 378400.16916301963,
+    "liquidity_at_signal": 85934.72,
+    "volume_5min_at_signal": 10642.0,
+    "volume_24h_at_signal": 3667572.56,
+    "price_at_signal": 0.0003873,
+    "age_hours_at_signal": 23.88227600833333,
+    "social_score": 70,
+    "tweet_count": 18,
+    "unique_users": 16,
+    "avg_engagement": 49.333333333333336,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

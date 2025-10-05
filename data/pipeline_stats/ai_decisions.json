@@ -1406,5 +1406,19 @@
     "pattern_match_count": 531,
     "historical_win_rate": 0.007532956685499058,
     "datetime": "2025-10-05 17:01:21"
+  },
+  {
+    "token_name": "FUTARCHY",
+    "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+    "timestamp": 1759688683.8108008,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 378400.16916301963,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on FUTARCHY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 565,
+    "historical_win_rate": 0.01415929203539823,
+    "datetime": "2025-10-05 18:24:43"
   }
 ]

@@ -269,8 +269,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on $1 Trump Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
       "market_cap": 150836.36696082604,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759688683.9249086,
+      "token_name": "FUTARCHY",
+      "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on FUTARCHY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 378400.16916301963,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759683681.0861456,
-  "total_signals": 27
+  "last_updated": 1759688683.9249148,
+  "total_signals": 28
 }
