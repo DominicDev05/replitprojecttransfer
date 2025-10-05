@@ -15,7 +15,9 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - **NO SAFETY FILTERS FOR ACTIVE POSITIONS** - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+- **2025-10-05 (Latest)**: Fixed hourly report "No active positions" bug - Berlin scheduler was creating a new TrackingStateManager instance instead of using the global token_monitor_manager.state_manager. Fixed by injecting state_manager reference in start_bot.py after monitoring system initialization. Hourly reports now show actual tracked positions with ROI and market cap progression.
 - **2025-10-05**: Fixed critical signal delivery bug - Exit signals (TP/SELL) from active monitoring positions were being blocked by emergency safety verification. Added `from_active_monitoring` flag to `send_take_profit()` and `send_full_exit()` methods to bypass safety checks for active positions, ensuring compliance with "NO SAFETY FILTERS FOR ACTIVE POSITIONS" rule. Safety checks remain in place for new buy signals.
+- **2025-10-05**: Investigated and cleaned up rogue hourly reports - Deleted all Python caches (.pyc files) that could contain old code. Confirmed current codebase has no sources sending old "CONVERSION RATES" format reports. Berlin hourly scheduler correctly sends to admin channel (-1002792384211) only.
 
 ## System Architecture
 

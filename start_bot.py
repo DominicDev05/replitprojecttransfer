@@ -74,6 +74,10 @@ async def main():
         from token_monitoring_manager import token_monitor_manager
         await token_monitor_manager.recovery_startup()
         logger.info("✅ Token monitoring system initialized successfully")
+        
+        # Inject state_manager into berlin_scheduler to show active positions
+        berlin_scheduler.state_manager = token_monitor_manager.state_manager
+        logger.info("✅ Berlin scheduler connected to monitoring state")
     except Exception as e:
         logger.error(f"❌ Failed to initialize token monitoring system: {e}")
         # Continue without monitoring (non-critical for discovery)

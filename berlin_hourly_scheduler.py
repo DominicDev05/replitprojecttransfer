@@ -24,13 +24,16 @@ LAST_SENT_FILE = "/tmp/last_hourly_report.json"
 class BerlinHourlyScheduler:
     """Scheduler that sends reports at exact top of hour in Berlin timezone"""
     
-    def __init__(self):
+    def __init__(self, state_manager=None):
         self.telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN")
         # Admin channel for hourly reports only
         self.admin_channel = "-1002792384211"
         
         # Atomic lock to prevent duplicate sends
         self.send_lock = threading.Lock()
+        
+        # Reference to the global state manager (injected to avoid circular imports)
+        self.state_manager = state_manager
         
         # Metrics counters
         self.tokens_discovered = 0
@@ -137,9 +140,15 @@ class BerlinHourlyScheduler:
         # Calculate hours since last report (default 1.0)
         period_hours = 1.0
         
-        # Get all actively monitored positions from TrackingStateManager
-        state_manager = TrackingStateManager()
-        active_positions = state_manager.get_all_active_states()
+        # Get all actively monitored positions from injected state manager
+        active_positions = []
+        if self.state_manager:
+            try:
+                active_positions = self.state_manager.get_all_active_states()
+            except Exception as e:
+                logger.error(f"Failed to get active positions: {e}")
+        else:
+            logger.warning("⚠️ No state manager available - cannot show active positions")
         
         # Sort by ROI descending for TOP 3
         active_positions.sort(key=lambda s: s.current_roi_pct, reverse=True)
@@ -281,5 +290,5 @@ Report Time: {now.strftime('%H:%M')} Berlin
         self.token_rois[token_name] = roi_percent
 
 
-# Global instance
-berlin_scheduler = BerlinHourlyScheduler()
+# Global instance - state_manager will be injected after initialization in start_bot.py
+berlin_scheduler = BerlinHourlyScheduler(state_manager=None)
