@@ -189,8 +189,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 31.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 207717.09864677422,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759634135.4849002,
+      "token_name": "Calvin",
+      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+      "market_cap": 223701.34438761204,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759633481.6591582,
-  "total_signals": 19
+  "last_updated": 1759634135.484906,
+  "total_signals": 20
 }

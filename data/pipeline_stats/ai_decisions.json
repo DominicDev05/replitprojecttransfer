@@ -1196,5 +1196,19 @@
     "pattern_match_count": 535,
     "historical_win_rate": 0.009345794392523364,
     "datetime": "2025-10-05 03:04:41"
+  },
+  {
+    "token_name": "Calvin",
+    "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+    "timestamp": 1759634135.4393635,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 223701.34438761204,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 541,
+    "historical_win_rate": 0.011090573012939002,
+    "datetime": "2025-10-05 03:15:35"
   }
 ]

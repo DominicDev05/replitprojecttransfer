@@ -159,13 +159,13 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 11,
+    "total_decisions": 12,
     "high_confidence_bullish": 0,
-    "learning_signals": 11,
-    "avg_ai_confidence": 55.72727272727273,
-    "avg_conviction_score": 5.090909090909091,
-    "confidence_sum": 613.0,
-    "conviction_sum": 56,
+    "learning_signals": 12,
+    "avg_ai_confidence": 55.666666666666664,
+    "avg_conviction_score": 5.083333333333333,
+    "confidence_sum": 668.0,
+    "conviction_sum": 61,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
@@ -176,6 +176,7 @@
       "PUMPFUN OFFICE ORGY",
       "Hoot Hoot",
       "cat wif fish",
+      "Calvin",
       "Calvin",
       "Calvin"
     ],
