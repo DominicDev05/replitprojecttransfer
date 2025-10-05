@@ -2744,5 +2744,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "unknown"
+  },
+  {
+    "timestamp": 1759622829.0711155,
+    "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+    "token_symbol": "ONE",
+    "token_name": "One Meme",
+    "entry_market_cap": 184971,
+    "entry_liquidity": 56624,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -27.14054927302099,
+    "learning_roi": -30,
+    "max_roi": 5.600430802369418,
+    "hours_held": 0.5762826882468329,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "unknown"
   }
 ]
