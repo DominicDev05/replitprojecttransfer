@@ -139,8 +139,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
       "market_cap": 176115.1791793539,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759628404.3595145,
+      "token_name": "Gnobi",
+      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Gnobi is a BUY:**\n1. strong social presence\n2. good liquidity 30.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 173716.29892846433,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759628412.677975,
+      "token_name": "Gnobi",
+      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Gnobi is a BUY:**\n1. strong social presence\n2. good liquidity 30.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 173716.29892846433,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759623976.5547614,
-  "total_signals": 14
+  "last_updated": 1759628412.677981,
+  "total_signals": 16
 }

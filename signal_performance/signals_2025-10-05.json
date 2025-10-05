@@ -48,5 +48,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-05T01:40:04.358599",
+    "token_name": "Gnobi",
+    "token_symbol": "GNOBI",
+    "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 6,
+    "confidence_percentage": 60.0,
+    "market_cap_at_signal": 173716.29892846433,
+    "liquidity_at_signal": 53451.17,
+    "volume_5min_at_signal": 3682.0,
+    "volume_24h_at_signal": 430959.7,
+    "price_at_signal": 0.0001751,
+    "age_hours_at_signal": 13.769549305277778,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 12,
+    "avg_engagement": 19.473684210526315,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

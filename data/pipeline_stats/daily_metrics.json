@@ -159,17 +159,19 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 3,
+    "total_decisions": 5,
     "high_confidence_bullish": 0,
-    "learning_signals": 3,
-    "avg_ai_confidence": 57.0,
-    "avg_conviction_score": 5.0,
-    "confidence_sum": 171.0,
-    "conviction_sum": 15,
+    "learning_signals": 5,
+    "avg_ai_confidence": 58.2,
+    "avg_conviction_score": 5.4,
+    "confidence_sum": 291.0,
+    "conviction_sum": 27,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
-      "One Meme"
+      "One Meme",
+      "Gnobi",
+      "Gnobi"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

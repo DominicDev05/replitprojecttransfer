@@ -630,10 +630,13 @@ class TokenMonitoringManager:
     
     async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False):
         """Send take-profit signal via Telegram through unified sender"""
+        logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
+        print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
         try:
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
+            logger.info(f"🚨 [TRACE] About to call signal_bus.send_take_profit for {state.name}")
             
             # Convert state to token_data format
             token_data = {
@@ -716,10 +719,13 @@ class TokenMonitoringManager:
     
     async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None):
         """Send sell signal via Telegram through unified sender - ALWAYS SENDS"""
+        logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
+        print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         try:
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
+            logger.info(f"🚨 [TRACE] About to call signal_bus.send_full_exit for {state.name}")
             
             # Convert state to token_data format
             token_data = {

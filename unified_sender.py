@@ -481,8 +481,12 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
+        logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI")
+        print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI")
+        
         # Check for duplicate at this level using bulletproof protection
         if self._is_duplicate(token_data, "take_profit", level):
+            logger.info(f"⏭️ [TRACE] Skipping duplicate TP signal for {token_name}")
             return True  # Already handled
         
         # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
@@ -555,8 +559,12 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
+        logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason}")
+        print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason}")
+        
         # Check for duplicate using bulletproof protection
         if self._is_duplicate(token_data, "sell"):
+            logger.info(f"⏭️ [TRACE] Skipping duplicate SELL signal for {token_name}")
             return True  # Already handled
         
         # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
