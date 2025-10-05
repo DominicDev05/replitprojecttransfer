@@ -82,10 +82,10 @@
   "5": {
     "total_signals": 1,
     "profitable_signals": 0,
-    "total_roi": -30,
+    "total_roi": -30.079787234042566,
     "max_roi_seen": 0,
     "ten_x_count": 0,
-    "avg_roi": -30.0,
+    "avg_roi": -30.079787234042566,
     "success_rate": 0.0,
     "adjustment_factor": 1.0
   }

@@ -27,5 +27,20 @@
       "reason": "Stop Loss: -30.0% loss exceeds 25.0% limit",
       "monitoring_hours": 4.640624894499779
     }
+  },
+  "837e0a9399a8be22": {
+    "timestamp": 1759663214.403914,
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "token_name": "Hoot Hoot",
+    "signal_type": "take_profit_partial",
+    "process_id": 93,
+    "content_hash": "837e0a9399a8be22",
+    "metadata": {
+      "token_name": "Hoot Hoot",
+      "level": "partial",
+      "roi_percent": 30.079787234042566,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +30.1%",
+      "monitoring_continues": true
+    }
   }
 }

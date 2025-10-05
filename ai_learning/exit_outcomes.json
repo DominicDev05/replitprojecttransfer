@@ -5201,5 +5201,62 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1759663213.8860576,
+    "token_symbol": "hoothoot",
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 30.079787234042566,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +30.1%",
+    "market_cap": 489155,
+    "liquidity": 90287,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759663279.9436927,
+    "token_symbol": "hoothoot",
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 30.079787234042566,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +30.1%",
+    "market_cap": 489155,
+    "liquidity": 90287,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759663341.5388844,
+    "token_symbol": "hoothoot",
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 30.079787234042566,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +30.1%",
+    "market_cap": 489155,
+    "liquidity": 90287,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-05T11:22:22.504931",
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "token_symbol": "hoothoot",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 30.079787234042566,
+    "max_roi_achieved": 30.079787234042566,
+    "hours_held": 12.967228350440662,
+    "opportunity_size": "minimal",
+    "outcome_category": "excellent",
+    "entry_market_cap": 380224,
+    "entry_liquidity": 90287,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

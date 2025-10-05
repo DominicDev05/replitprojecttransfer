@@ -2769,5 +2769,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "unknown"
+  },
+  {
+    "timestamp": 1759663342.510973,
+    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+    "token_symbol": "hoothoot",
+    "token_name": "Hoot Hoot",
+    "entry_market_cap": 380224,
+    "entry_liquidity": 77968,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": 30.079787234042566,
+    "learning_roi": -30.079787234042566,
+    "max_roi": 30.079787234042566,
+    "hours_held": 12.967228350440662,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "unknown"
   }
 ]

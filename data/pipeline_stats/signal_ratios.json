@@ -1,26 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759574819.661825,
-      "token_name": "Green Cult of Investors",
-      "token_address": "49STvRfTDg1AbAnvYeB8to3Hj3E9UQb5TZp3wXstdaos",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Green Cult of Investors:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will ...",
-      "market_cap": 139036.02269792918,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759575128.0856416,
-      "token_name": "Solana Pepe",
-      "token_address": "Cpuyu6Fy82ei6m3A1bZJHtEj6zgND1s3rUZBZo9wpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 47.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Solana Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
-      "market_cap": 114878.35892374191,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759578582.3567338,
       "token_name": "Binance Super Smart Chain",
       "token_address": "EBoXrDiJe363nGrHQoBUN2k2GJzQs11N7kUqUUNVpump",
@@ -199,8 +179,78 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
       "market_cap": 223701.34438761204,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759634741.2661514,
+      "token_name": "Hoot Hoot",
+      "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Hoot Hoot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 378279.4166859598,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759634745.0367396,
+      "token_name": "One Meme",
+      "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 160952.39020668942,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759636496.4945743,
+      "token_name": "Calvin",
+      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+      "market_cap": 250578.89137665136,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759663222.952997,
+      "token_name": "Gnobi",
+      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Gnobi:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 203882.0929234053,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759664135.779581,
+      "token_name": "Non Binary Eco Terrorist",
+      "token_address": "26Dm3ZP2mw6XQE1uPhZMbHDceAr9iBPvatTU1LunGP9e",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Non Binary Eco Terrorist:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will...",
+      "market_cap": 151118.58124556017,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759665652.207307,
+      "token_name": "Calvin",
+      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 68.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 34.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 186535.10905314842,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759671089.0618913,
+      "token_name": "Feed The Pump",
+      "token_address": "4EaMC1DSMJa9zaetDjeGRD7ud6aGPFyfEMsWtboYpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 52.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on Feed The Pump:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+      "market_cap": 194482.2751802291,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759634135.484906,
-  "total_signals": 20
+  "last_updated": 1759671089.0618978,
+  "total_signals": 25
 }
