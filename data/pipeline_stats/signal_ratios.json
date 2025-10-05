@@ -271,16 +271,16 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759688683.9249086,
-      "token_name": "FUTARCHY",
-      "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
+      "timestamp": 1759688863.9322894,
+      "token_name": "Calvin",
+      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
       "category": "DATA_COLLECTION",
-      "ai_confidence": 40.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on FUTARCHY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 378400.16916301963,
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+      "market_cap": 387255.37926587154,
       "conviction_score": 0
     }
   ],
-  "last_updated": 1759688683.9249148,
+  "last_updated": 1759688863.9322937,
   "total_signals": 28
 }

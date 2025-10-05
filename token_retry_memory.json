@@ -407,5 +407,112 @@
         "reason": "liquidity $253 < $20,000 minimum"
       }
     ]
+  },
+  "HQMmVBPNe5j9gktoCmbbsdkWfEM3cuD9r2dkF3NGkaWQ": {
+    "token_name": "MAKE CRIME ILLEGAL AGAIN",
+    "attempts": 1,
+    "last_attempt_time": 1759688860.0087457,
+    "first_attempt_time": 1759688860.0087457,
+    "last_rejection_reason": "5min volume spike 169.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759688860.0087457,
+        "reason": "5min volume spike 169.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5EEFxMtTeEjN33GdP11iB3DB1pCuNAkZ6k34MZ1Pcht9": {
+    "token_name": "Builder",
+    "attempts": 1,
+    "last_attempt_time": 1759688860.0100753,
+    "first_attempt_time": 1759688860.0100753,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759688860.0100753,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "4udS9PZXE1qXM9VJhwQMmPZZJgijQeJ74ez6KzLZ87BQ": {
+    "token_name": "FUTARCHY",
+    "attempts": 1,
+    "last_attempt_time": 1759688860.040284,
+    "first_attempt_time": 1759688860.040284,
+    "last_rejection_reason": "Volume/MC ratio 125.3x exceeds 50.0x limit (STANDARD, 228.9m old)",
+    "rejection_history": [
+      {
+        "time": 1759688860.040284,
+        "reason": "Volume/MC ratio 125.3x exceeds 50.0x limit (STANDARD, 228.9m old)"
+      }
+    ]
+  },
+  "2T56iZbufc56E3auiLLN5E8vuXqj6Ni5HfiqMTubffyv": {
+    "token_name": "Yonatllhs",
+    "attempts": 1,
+    "last_attempt_time": 1759688860.0419462,
+    "first_attempt_time": 1759688860.0419462,
+    "last_rejection_reason": "5min volume spike 183.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759688860.0419462,
+        "reason": "5min volume spike 183.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BHtY4w1m4gHLynDxx6RwmU75bNmBadfVcVcQmyWopump": {
+    "token_name": "penguin wif backpack ",
+    "attempts": 1,
+    "last_attempt_time": 1759688860.0445054,
+    "first_attempt_time": 1759688860.0445054,
+    "last_rejection_reason": "Liquidity/MC ratio 0.1% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1759688860.0445054,
+        "reason": "Liquidity/MC ratio 0.1% too low (min 20%)"
+      }
+    ]
+  },
+  "GYu1pnBJULe7LYuFwdmQZceTwCneJ68jsaNUZPFp1qHZ": {
+    "token_name": "yepe",
+    "attempts": 1,
+    "last_attempt_time": 1759688864.6484787,
+    "first_attempt_time": 1759688864.6484787,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759688864.6484787,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "Bk1HWqaPR5b9XndcRuqgdJkdKaHi93SfWj4wb8H3pump": {
+    "token_name": "currency of earth",
+    "attempts": 4,
+    "last_attempt_time": 1759688865.2509587,
+    "first_attempt_time": 1759688865.2509587,
+    "last_rejection_reason": "Volume manipulation: VOLUME MANIPULATION: 15.8x volume/MC ratio (Max for mature token: 12.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: VOLUME MANIPULATION: 15.8x volume/MC ratio (Max for mature token: 12.0x)",
+    "rejection_history": [
+      {
+        "time": 1759688865.2509587,
+        "reason": "Volume manipulation: VOLUME MANIPULATION: 15.8x volume/MC ratio (Max for mature token: 12.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "F4zHsWbbjBkVfV8BBff3pvGsV4CxHL4X6CVa5AVXpump": {
+    "token_name": "EPEP",
+    "attempts": 1,
+    "last_attempt_time": 1759688867.5061703,
+    "first_attempt_time": 1759688867.5061703,
+    "last_rejection_reason": "5min volume spike 61.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759688867.5061703,
+        "reason": "5min volume spike 61.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
