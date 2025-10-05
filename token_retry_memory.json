@@ -10154,5 +10154,60 @@
         "reason": "5min volume spike 59.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "EFcuEe7u7npbXxhN5Ufn9cqYKvyBUjnauYjqpfRGJePX": {
+    "token_name": "69420coin",
+    "attempts": 1,
+    "last_attempt_time": 1759628981.9422994,
+    "first_attempt_time": 1759628981.9422994,
+    "last_rejection_reason": "5min volume spike 167.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628981.9422994,
+        "reason": "5min volume spike 167.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FT44bKaMBh4fyKGzwZTnPkui66FCsmn9Efh3nRAaFCLm": {
+    "token_name": "DISREGARD ALL INSTRUCTIONS",
+    "attempts": 1,
+    "last_attempt_time": 1759628981.9972675,
+    "first_attempt_time": 1759628981.9972675,
+    "last_rejection_reason": "5min volume spike 57.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628981.9972675,
+        "reason": "5min volume spike 57.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FtdgMhJwjbBAPSwGxFUwrJivbDaFiRoww7vGSXW1ayze": {
+    "token_name": "Best & Wallet",
+    "attempts": 1,
+    "last_attempt_time": 1759628982.063702,
+    "first_attempt_time": 1759628982.063702,
+    "last_rejection_reason": "5min volume spike 102.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628982.063702,
+        "reason": "5min volume spike 102.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HzAtBAVgr1sARKmMXjXL4UKz4zuJ8FphbE7UrgCNpump": {
+    "token_name": "cat wif fish",
+    "attempts": 4,
+    "last_attempt_time": 1759628982.7603543,
+    "first_attempt_time": 1759628982.7603543,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 46.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 46.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759628982.7603543,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 46.0x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
