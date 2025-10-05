@@ -156,5 +156,20 @@
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
+  },
+  "2025-10-05": {
+    "date": "2025-10-05",
+    "total_decisions": 1,
+    "high_confidence_bullish": 0,
+    "learning_signals": 1,
+    "avg_ai_confidence": 55.0,
+    "avg_conviction_score": 5.0,
+    "confidence_sum": 55.0,
+    "conviction_sum": 5,
+    "tokens_processed": [
+      "Hoot Hoot"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
   }
 }

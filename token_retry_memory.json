@@ -9115,27 +9115,35 @@
   },
   "9iZUarmWKmMkZd3rxsMsZZE7R7wTr2ZtRrkJPftgVve2": {
     "token_name": "COCA\ud83c\udf0c",
-    "attempts": 1,
-    "last_attempt_time": 1759621922.7632604,
+    "attempts": 2,
+    "last_attempt_time": 1759622939.6423402,
     "first_attempt_time": 1759621922.7632604,
-    "last_rejection_reason": "5min volume spike 1111.4x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 1986.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759621922.7632604,
         "reason": "5min volume spike 1111.4x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759622939.6423402,
+        "reason": "5min volume spike 1986.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
   "3xYQuU4yWsqRdofjGeuBwXnda5ghKiUjH8VK1r7HFHvF": {
     "token_name": "Moonwalk Fitness",
-    "attempts": 1,
-    "last_attempt_time": 1759621922.8187764,
+    "attempts": 2,
+    "last_attempt_time": 1759622939.5672092,
     "first_attempt_time": 1759621922.8187764,
-    "last_rejection_reason": "5min volume spike 807.1x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 354.9x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759621922.8187764,
         "reason": "5min volume spike 807.1x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759622939.5672092,
+        "reason": "5min volume spike 354.9x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -9330,6 +9338,84 @@
         "time": 1759622637.774192,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 37.7x extrapolated ratio (Max for very_young token: 20.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "BVQ4hACDox1f2BgCJTAGknvdoefPoFjarY1GHjBUWKJa": {
+    "token_name": "Cypher - Crypto Card \ud83d\udcb3",
+    "attempts": 1,
+    "last_attempt_time": 1759622939.4138103,
+    "first_attempt_time": 1759622939.4138103,
+    "last_rejection_reason": "5min volume spike 521.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759622939.4138103,
+        "reason": "5min volume spike 521.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "AwRt8wgUgXrSSYnKYeowM89JWLzurLSVjhBHaohSS5cg": {
+    "token_name": "BNBCHAT",
+    "attempts": 1,
+    "last_attempt_time": 1759622939.52688,
+    "first_attempt_time": 1759622939.52688,
+    "last_rejection_reason": "5min volume spike 557.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759622939.52688,
+        "reason": "5min volume spike 557.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8kTP5UGSUtWkwhyMDqJ7S2dJjjfGJ5QEGPZcF5GA9fhT": {
+    "token_name": "MetaMask \u2728\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1759622939.6208239,
+    "first_attempt_time": 1759622939.6208239,
+    "last_rejection_reason": "5min volume spike 65.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759622939.6208239,
+        "reason": "5min volume spike 65.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HaHySrYKoCgTh1V8keCuGcCsAQ2QBuk6X3SUAD2BhA3o": {
+    "token_name": "Rafoon Reversal",
+    "attempts": 1,
+    "last_attempt_time": 1759622939.667943,
+    "first_attempt_time": 1759622939.667943,
+    "last_rejection_reason": "5min volume spike 190.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759622939.667943,
+        "reason": "5min volume spike 190.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "j6UGz5Juo2DPSk7VrgTgwNGpzxTdMSyhJEdJoUjdaos": {
+    "token_name": "One Meme",
+    "attempts": 1,
+    "last_attempt_time": 1759622939.7717965,
+    "first_attempt_time": 1759622939.7717965,
+    "last_rejection_reason": "5min volume spike 97.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759622939.7717965,
+        "reason": "5min volume spike 97.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9pcstYnM6zvk84uCRhG3R9NJ8VhAGJ782f9FgEsXpump": {
+    "token_name": "Im Tired Boss",
+    "attempts": 1,
+    "last_attempt_time": 1759622944.152807,
+    "first_attempt_time": 1759622944.152807,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759622944.152807,
+        "reason": "No Solana trading pairs found"
       }
     ]
   }
