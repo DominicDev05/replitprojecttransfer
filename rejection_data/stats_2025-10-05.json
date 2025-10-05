@@ -1,6 +1,6 @@
 {
   "date": "2025-10-05",
-  "tokens_processed": 224,
+  "tokens_processed": 227,
   "hard_filter_rejections": 1,
   "bot_volume_rejections": 0,
   "chart_filter_rejections": 0,
@@ -9,5 +9,5 @@
   "social_rejections": 0,
   "tokens_reaching_social": 26,
   "signals_generated": 0,
-  "updated_at": "2025-10-05T17:07:14.133279"
+  "updated_at": "2025-10-05T17:19:21.022415"
 }
