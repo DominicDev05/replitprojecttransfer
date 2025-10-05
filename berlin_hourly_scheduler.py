@@ -117,6 +117,11 @@ class BerlinHourlyScheduler:
                 
                 # Sleep until next top of hour
                 sleep_duration = self._seconds_until_next_hour()
+                
+                # Prevent tight loop: minimum 10 seconds sleep
+                if sleep_duration < 10:
+                    sleep_duration = max(10, 3600 - sleep_duration % 3600)
+                
                 logger.info(f"⏰ Next report in {sleep_duration}s")
                 await asyncio.sleep(sleep_duration)
                 

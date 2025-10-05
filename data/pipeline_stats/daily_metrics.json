@@ -159,13 +159,13 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 7,
+    "total_decisions": 8,
     "high_confidence_bullish": 0,
-    "learning_signals": 7,
-    "avg_ai_confidence": 54.0,
+    "learning_signals": 8,
+    "avg_ai_confidence": 54.5,
     "avg_conviction_score": 5.0,
-    "confidence_sum": 378.0,
-    "conviction_sum": 35,
+    "confidence_sum": 436.0,
+    "conviction_sum": 40,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
@@ -173,7 +173,8 @@
       "Gnobi",
       "Gnobi",
       "PUMPFUN OFFICE ORGY",
-      "PUMPFUN OFFICE ORGY"
+      "PUMPFUN OFFICE ORGY",
+      "Hoot Hoot"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
