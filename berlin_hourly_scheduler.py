@@ -175,8 +175,9 @@ class BerlinHourlyScheduler:
         if not top_3_text:
             top_3_text = "No active positions yet\n"
         
-        # Calculate next report time
-        next_hour = (now + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+        # Calculate next report time (always at least 1 hour from now, rounded to top of hour)
+        # Add 1 hour + 1 minute to ensure we always get the NEXT hourly boundary
+        next_hour = (now + timedelta(hours=1, minutes=1)).replace(minute=0, second=0, microsecond=0)
         next_report_time = next_hour.strftime('%H:%M:%S')
         
         # Build funnel-based report
