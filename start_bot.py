@@ -704,9 +704,9 @@ async def main():
             
             # NOTE: Hourly reports handled by Berlin scheduler running in background (sends at XX:00 only)
             
-            # OPTIMIZED: Wait 5 minutes for efficient discovery cycles
-            logger.info("⏱️ Waiting 5 minutes before next discovery...")
-            await asyncio.sleep(300)
+            # OPTIMIZED: Wait 3 minutes for high-frequency discovery (20 cycles/hour for 50+ tokens)
+            logger.info("⏱️ Waiting 3 minutes before next discovery...")
+            await asyncio.sleep(180)
             
         except Exception as e:
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
