@@ -1056,5 +1056,33 @@
     "pattern_match_count": 516,
     "historical_win_rate": 0.009689922480620155,
     "datetime": "2025-10-05 00:09:03"
+  },
+  {
+    "token_name": "One Meme",
+    "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+    "timestamp": 1759623946.5658638,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 179200.87009246676,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 528,
+    "historical_win_rate": 0.007575757575757576,
+    "datetime": "2025-10-05 00:25:46"
+  },
+  {
+    "token_name": "One Meme",
+    "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+    "timestamp": 1759623976.4880342,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 176115.1791793539,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 528,
+    "historical_win_rate": 0.007575757575757576,
+    "datetime": "2025-10-05 00:26:16"
   }
 ]

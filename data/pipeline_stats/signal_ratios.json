@@ -129,8 +129,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Hoot Hoot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
       "market_cap": 354965.48104494985,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759623976.5547543,
+      "token_name": "One Meme",
+      "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 176115.1791793539,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759622943.5168931,
-  "total_signals": 13
+  "last_updated": 1759623976.5547614,
+  "total_signals": 14
 }
