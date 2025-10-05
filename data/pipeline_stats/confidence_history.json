@@ -867,5 +867,27 @@
     "signal_category": "EARLY_ENTRY",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759628672.0238035,
+    "datetime": "2025-10-05 01:44:32",
+    "token_name": "PUMPFUN OFFICE ORGY",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759628680.6014078,
+    "datetime": "2025-10-05 01:44:40",
+    "token_name": "PUMPFUN OFFICE ORGY",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

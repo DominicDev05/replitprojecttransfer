@@ -10086,5 +10086,73 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "BzK83QkbFRcYmz89Ss2WGnmtpy2NrBEpJLLfHedV4oFW": {
+    "token_name": "1",
+    "attempts": 4,
+    "last_attempt_time": 1759628515.4196782,
+    "first_attempt_time": 1759628515.4196782,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 61.7x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 61.7x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759628515.4196782,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 61.7x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "2SGVA5wAAcxGgAenN21H9o1jc5YjcZY4esAkPZwUdeF3": {
+    "token_name": "Cult of 13",
+    "attempts": 1,
+    "last_attempt_time": 1759628667.7886806,
+    "first_attempt_time": 1759628667.7886806,
+    "last_rejection_reason": "5min volume spike 181.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628667.7886806,
+        "reason": "5min volume spike 181.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FXeXZZVm64DEvSJQV9PjBZahET6F86WVnLmg3Su4ajpS": {
+    "token_name": "Aspecta",
+    "attempts": 1,
+    "last_attempt_time": 1759628667.8381827,
+    "first_attempt_time": 1759628667.8381827,
+    "last_rejection_reason": "5min volume spike 871.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628667.8381827,
+        "reason": "5min volume spike 871.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "yo68wxQUebkX9Hdshj4zD4o41MBox435eRBQsMedaos": {
+    "token_name": "The month the market wakes up",
+    "attempts": 1,
+    "last_attempt_time": 1759628667.940659,
+    "first_attempt_time": 1759628667.940659,
+    "last_rejection_reason": "5min volume spike 140.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628667.940659,
+        "reason": "5min volume spike 140.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EAVABgjSthiVxFfQdciWYB93iVzHNWeEVKnPcEzYJREr": {
+    "token_name": "Pandu Pandas",
+    "attempts": 1,
+    "last_attempt_time": 1759628667.96385,
+    "first_attempt_time": 1759628667.96385,
+    "last_rejection_reason": "5min volume spike 59.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759628667.96385,
+        "reason": "5min volume spike 59.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }

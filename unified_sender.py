@@ -476,25 +476,30 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending Telegram message: {e}")
             return False
     
-    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True) -> bool:
+    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False) -> bool:
         """Send take-profit signal with per-level deduplication"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI")
-        print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI")
+        logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
+        print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         
         # Check for duplicate at this level using bulletproof protection
         if self._is_duplicate(token_data, "take_profit", level):
             logger.info(f"⏭️ [TRACE] Skipping duplicate TP signal for {token_name}")
             return True  # Already handled
         
-        # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
-        safety_check = await self._emergency_safety_verification(token_data)
-        if not safety_check['safe']:
-            logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} take-profit: {safety_check['reason']}")
-            logger.error(f"🚫 CRITICAL: Blocking potentially dangerous take-profit signal to protect users")
-            return False  # Block signal completely
+        # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
+        # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring
+        if from_active_monitoring:
+            logger.info(f"✅ [ACTIVE_POSITION] Bypassing safety checks for {token_name} - already monitoring")
+        else:
+            # Only apply safety gate for NEW signals, not for active monitoring positions
+            safety_check = await self._emergency_safety_verification(token_data)
+            if not safety_check['safe']:
+                logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} take-profit: {safety_check['reason']}")
+                logger.error(f"🚫 CRITICAL: Blocking potentially dangerous take-profit signal to protect users")
+                return False  # Block signal completely
         
         try:
             # Use local formatting functions (bypassing blocked reliable_telegram_sender)
@@ -554,24 +559,28 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending take-profit for {token_name}: {e}")
             return False
     
-    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None) -> bool:
+    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False) -> bool:
         """Send full exit signal with state-change deduplication and monitoring info"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason}")
-        print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason}")
+        logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
+        print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         
         # Check for duplicate using bulletproof protection
         if self._is_duplicate(token_data, "sell"):
             logger.info(f"⏭️ [TRACE] Skipping duplicate SELL signal for {token_name}")
             return True  # Already handled
         
-        # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
-        # SPECIAL CASE: Allow emergency rug exit signals through
-        if reason and "RUG PULL" in reason.upper():
+        # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
+        # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring
+        if from_active_monitoring:
+            logger.info(f"✅ [ACTIVE_POSITION] Bypassing safety checks for {token_name} - already monitoring")
+        elif reason and "RUG PULL" in reason.upper():
+            # SPECIAL CASE: Allow emergency rug exit signals through
             logger.warning(f"⚠️ [SAFETY_GATE] Allowing emergency rug exit for {token_name}")
         else:
+            # Only apply safety gate for NEW signals, not for active monitoring positions
             safety_check = await self._emergency_safety_verification(token_data)
             if not safety_check['safe']:
                 logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} exit: {safety_check['reason']}")
@@ -811,13 +820,13 @@ async def send_buy_signal(token_data: Dict, signal_type: str, conviction_score: 
     """Send buy signal through unified service"""
     return await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
 
-async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True) -> bool:
+async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False) -> bool:
     """Send take-profit signal through unified service"""
-    return await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues)
+    return await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring)
 
-async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None) -> bool:
+async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False) -> bool:
     """Send full exit signal through unified service"""
-    return await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours)
+    return await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring)
 
 async def send_status(token_data: Dict, message: str) -> bool:
     """Send status update through unified service"""

@@ -14,6 +14,9 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - **Buy Signal System LOCKED** - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval
 - **NO SAFETY FILTERS FOR ACTIVE POSITIONS** - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
+## Recent Changes
+- **2025-10-05**: Fixed critical signal delivery bug - Exit signals (TP/SELL) from active monitoring positions were being blocked by emergency safety verification. Added `from_active_monitoring` flag to `send_take_profit()` and `send_full_exit()` methods to bypass safety checks for active positions, ensuring compliance with "NO SAFETY FILTERS FOR ACTIVE POSITIONS" rule. Safety checks remain in place for new buy signals.
+
 ## System Architecture
 
 ### Core Pipeline Architecture

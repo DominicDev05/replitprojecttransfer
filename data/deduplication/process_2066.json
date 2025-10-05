@@ -1,0 +1,17 @@
+{
+  "TEST123456789_take_profit_TEST": {
+    "timestamp": 1759628585.76572,
+    "token_address": "TEST123456789",
+    "token_name": "Test Token",
+    "signal_type": "take_profit_TEST",
+    "process_id": 2066,
+    "content_hash": "0f994c1102ed0429",
+    "metadata": {
+      "token_name": "Test Token",
+      "level": "TEST",
+      "roi_percent": 25.5,
+      "reason": "Test Signal - Please Ignore (from active monitoring)",
+      "monitoring_continues": false
+    }
+  }
+}

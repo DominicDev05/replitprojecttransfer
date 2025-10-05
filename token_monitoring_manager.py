@@ -658,8 +658,8 @@ class TokenMonitoringManager:
             # Determine if monitoring continues after this take profit
             monitoring_continues = not will_stop_monitoring
             
-            await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues)
-            logger.info(f"✅ SAFE SIGNAL: Take-profit sent for {state.name} after safety validation")
+            await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
+            logger.info(f"✅ SAFE SIGNAL: Take-profit sent for {state.name} (from active monitoring)")
             
             # 📊 LOG TO HOURLY STATS
             try:
@@ -742,8 +742,8 @@ class TokenMonitoringManager:
             
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
-            await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours)
-            logger.info(f"✅ SAFE SIGNAL: Sell signal sent for {state.name} after safety validation")
+            await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
+            logger.info(f"✅ SAFE SIGNAL: Sell signal sent for {state.name} (from active monitoring)")
             
             # 📊 LOG TO HOURLY STATS
             try:

@@ -159,19 +159,21 @@
   },
   "2025-10-05": {
     "date": "2025-10-05",
-    "total_decisions": 5,
+    "total_decisions": 7,
     "high_confidence_bullish": 0,
-    "learning_signals": 5,
-    "avg_ai_confidence": 58.2,
-    "avg_conviction_score": 5.4,
-    "confidence_sum": 291.0,
-    "conviction_sum": 27,
+    "learning_signals": 7,
+    "avg_ai_confidence": 54.0,
+    "avg_conviction_score": 5.0,
+    "confidence_sum": 378.0,
+    "conviction_sum": 35,
     "tokens_processed": [
       "Hoot Hoot",
       "One Meme",
       "One Meme",
       "Gnobi",
-      "Gnobi"
+      "Gnobi",
+      "PUMPFUN OFFICE ORGY",
+      "PUMPFUN OFFICE ORGY"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

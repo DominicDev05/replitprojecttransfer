@@ -1,18 +1,17 @@
 {
-  "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc_buy": {
-    "timestamp": 1758332866.4178429,
-    "token_address": "Fv4WRCbWu1dfYfLpuzRN3hBGh2vKUziN782GG8JeJkXc",
-    "token_name": "USA TIKTOK",
-    "signal_type": "buy",
-    "process_id": 2476,
-    "content_hash": "a3f95d36bc6a312c",
+  "TEST123456789_take_profit_TEST": {
+    "timestamp": 1759628585.76572,
+    "token_address": "TEST123456789",
+    "token_name": "Test Token",
+    "signal_type": "take_profit_TEST",
+    "process_id": 2066,
+    "content_hash": "0f994c1102ed0429",
     "metadata": {
-      "token_name": "USA TIKTOK",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 11,
-      "ai_reasoning": "\ud83d\udcca LEARNING SIGNAL (71% confidence): Mixed historical results (50.0% win rate) require careful monitoring. Strong social score (85/100) could drive momentum. Included for AI learning and pattern development.",
-      "ai_confidence": 71.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "token_name": "Test Token",
+      "level": "TEST",
+      "roi_percent": 25.5,
+      "reason": "Test Signal - Please Ignore (from active monitoring)",
+      "monitoring_continues": false
     }
   }
 }

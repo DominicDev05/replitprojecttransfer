@@ -73,5 +73,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-05T01:44:32.079887",
+    "token_name": "PUMPFUN OFFICE ORGY",
+    "token_symbol": "PORGY",
+    "token_address": "F42reUtaCxm3bNGjNQxTa3fKEJNyriHM23Ln3vBpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 40.0,
+    "market_cap_at_signal": 179360.13916943915,
+    "liquidity_at_signal": 55638.86,
+    "volume_5min_at_signal": 6351.0,
+    "volume_24h_at_signal": 1314628.78,
+    "price_at_signal": 0.000178,
+    "age_hours_at_signal": 8.014739252222222,
+    "social_score": 55,
+    "tweet_count": 8,
+    "unique_users": 7,
+    "avg_engagement": 46.75,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

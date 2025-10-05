@@ -1622,5 +1622,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "F42reUtaCxm3bNGjNQxTa3fKEJNyriHM23Ln3vBpump": {
+    "token_address": "F42reUtaCxm3bNGjNQxTa3fKEJNyriHM23Ln3vBpump",
+    "token_name": "PUMPFUN OFFICE ORGY",
+    "token_symbol": "PORGY",
+    "signal_timestamp": "2025-10-05T01:44:40.867627",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.000178,
+    "entry_market_cap": 179889.42767654627,
+    "entry_liquidity": 55638.86,
+    "entry_volume_24h": 1314628.78,
+    "age_hours_at_signal": 8.017255274166667,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.000178,
+    "worst_price": 0.000178,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
