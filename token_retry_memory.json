@@ -5701,10 +5701,10 @@
   },
   "Br4LgdBodU9oc8D9AzTgyvZeoeoPrsRREP8rdZyEcEBH": {
     "token_name": "binance charity",
-    "attempts": 2,
-    "last_attempt_time": 1759680219.9407365,
+    "attempts": 3,
+    "last_attempt_time": 1759683957.0211177,
     "first_attempt_time": 1759679308.6848822,
-    "last_rejection_reason": "5min volume spike 179.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 100.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759679308.6848822,
@@ -5713,6 +5713,10 @@
       {
         "time": 1759680219.9407365,
         "reason": "5min volume spike 179.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759683957.0211177,
+        "reason": "5min volume spike 100.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -6476,14 +6480,18 @@
   },
   "BngyVuC1qdCvGkd327tzHbpmz8p8M3NtAi9Rx3YbrMcd": {
     "token_name": "3I/ATLAS\ud83d\udd25",
-    "attempts": 1,
-    "last_attempt_time": 1759682896.816568,
+    "attempts": 2,
+    "last_attempt_time": 1759683957.233269,
     "first_attempt_time": 1759682896.816568,
-    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1759682896.816568,
         "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
+      },
+      {
+        "time": 1759683957.233269,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
       }
     ]
   },
@@ -6756,6 +6764,58 @@
       {
         "time": 1759683774.8554678,
         "reason": "5min volume spike 248.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4cQSkLb9JwTGc9Lxn17ek1GMoEhcQfyHj1wkW8XjgtJr": {
+    "token_name": "unruggable_io",
+    "attempts": 1,
+    "last_attempt_time": 1759683956.9969509,
+    "first_attempt_time": 1759683956.9969509,
+    "last_rejection_reason": "5min volume spike 779.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759683956.9969509,
+        "reason": "5min volume spike 779.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9gw69g8b4bvNY92Lehd461Vab4ahpeUmfDqvxFrYnVcm": {
+    "token_name": "The Meme",
+    "attempts": 1,
+    "last_attempt_time": 1759684032.6713603,
+    "first_attempt_time": 1759684032.6713603,
+    "last_rejection_reason": "5min volume spike 172.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759684032.6713603,
+        "reason": "5min volume spike 172.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "78wPEduhg8YTKXU2owh6Lm22boGTSbzUfU79tLFZTdxC": {
+    "token_name": "@4onbsc\ud83d\udd25..",
+    "attempts": 1,
+    "last_attempt_time": 1759684032.6897278,
+    "first_attempt_time": 1759684032.6897278,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759684032.6897278,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
+      }
+    ]
+  },
+  "69d1nNJG8hdDrksJPWWZJt9nvE2mv8zZrwyrai3vsFxZ": {
+    "token_name": "Increase Bandwith Reduce Latency",
+    "attempts": 1,
+    "last_attempt_time": 1759684032.7657344,
+    "first_attempt_time": 1759684032.7657344,
+    "last_rejection_reason": "5min volume spike 196.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759684032.7657344,
+        "reason": "5min volume spike 196.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
