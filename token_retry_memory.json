@@ -5434,8 +5434,8 @@
   },
   "BHtY4w1m4gHLynDxx6RwmU75bNmBadfVcVcQmyWopump": {
     "token_name": "penguin wif backpack ",
-    "attempts": 2,
-    "last_attempt_time": 1759679610.7111151,
+    "attempts": 3,
+    "last_attempt_time": 1759683301.4887378,
     "first_attempt_time": 1759678099.4091897,
     "last_rejection_reason": "Liquidity/MC ratio 0.1% too low (min 20%)",
     "rejection_history": [
@@ -5445,6 +5445,10 @@
       },
       {
         "time": 1759679610.7111151,
+        "reason": "Liquidity/MC ratio 0.1% too low (min 20%)"
+      },
+      {
+        "time": 1759683301.4887378,
         "reason": "Liquidity/MC ratio 0.1% too low (min 20%)"
       }
     ]
@@ -6541,6 +6545,87 @@
       {
         "time": 1759683097.3754718,
         "reason": "Volume manipulation: INSUFFICIENT LIQUIDITY: 0.138 ratio (Min required: 0.15)",
+        "permanent": true
+      }
+    ]
+  },
+  "9oC1Q5dMQDNVcpn8m5N36Hk544sU4ZrBdYTA75jkYfzr": {
+    "token_name": "PunkStrategy",
+    "attempts": 1,
+    "last_attempt_time": 1759683194.6029875,
+    "first_attempt_time": 1759683194.6029875,
+    "last_rejection_reason": "5min volume spike 610.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759683194.6029875,
+        "reason": "5min volume spike 610.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "33EQJvHLbxdkqng38UNKLhc5Y3tvhxQsMtXCgMkQHmzU": {
+    "token_name": "dog wif light",
+    "attempts": 1,
+    "last_attempt_time": 1759683194.661059,
+    "first_attempt_time": 1759683194.661059,
+    "last_rejection_reason": "5min volume spike 206.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759683194.661059,
+        "reason": "5min volume spike 206.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GPKsVC6aCnGKaj6jreLwXKutzXVv8Ahfhb81MmEf1gNv": {
+    "token_name": "Amazon\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1759683301.3411043,
+    "first_attempt_time": 1759683301.3411043,
+    "last_rejection_reason": "5min volume spike 295.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759683301.3411043,
+        "reason": "5min volume spike 295.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EwrTxkHBjrepKWwph5k16Gn6iH5Tyv1uh5EHGKdtpump": {
+    "token_name": "fiw",
+    "attempts": 1,
+    "last_attempt_time": 1759683301.4286473,
+    "first_attempt_time": 1759683301.4286473,
+    "last_rejection_reason": "5min volume spike 66.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759683301.4286473,
+        "reason": "5min volume spike 66.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "A6yXFY9uEi2GEg4MKxCVzSoSdCqsgUmjSbtPY6JV4uKN": {
+    "token_name": "token$IAU",
+    "attempts": 1,
+    "last_attempt_time": 1759683301.4583144,
+    "first_attempt_time": 1759683301.4583144,
+    "last_rejection_reason": "5min volume spike 1518.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759683301.4583144,
+        "reason": "5min volume spike 1518.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "Yuw6aD8Mh8NprpwEiFaboRy2Uak4gqiJQBv4hwDdaos": {
+    "token_name": "Plazzy the dog",
+    "attempts": 4,
+    "last_attempt_time": 1759683302.158043,
+    "first_attempt_time": 1759683302.158043,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.6x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.6x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759683302.158043,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.6x extrapolated ratio (Max for very_young token: 20.0x)",
         "permanent": true
       }
     ]

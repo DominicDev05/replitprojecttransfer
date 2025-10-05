@@ -222,6 +222,35 @@ class ExitStrategyAILearning:
         except Exception as e:
             logger.error(f"Error recording monitoring complete: {e}")
     
+    def record_post_exit_learning(self, outcome_data: Dict[str, Any]):
+        """Record passive learning outcome (post-exit tracking)"""
+        try:
+            outcome = {
+                "timestamp": datetime.now().isoformat(),
+                "token_address": outcome_data.get("token_address", ""),
+                "token_symbol": outcome_data.get("symbol", ""),
+                "exit_type": "post_exit_learning",
+                "learning_outcome": outcome_data.get("learning_outcome", ""),
+                "exit_roi": outcome_data.get("exit_roi", 0),
+                "peak_roi_after_exit": outcome_data.get("peak_roi_after_exit", 0),
+                "entry_mc": outcome_data.get("entry_mc", 0),
+                "exit_mc": outcome_data.get("exit_mc", 0),
+                "peak_mc_after_exit": outcome_data.get("peak_mc_after_exit", 0),
+                "exit_reason": outcome_data.get("exit_reason", ""),
+                "days_tracked": outcome_data.get("days_tracked", 0)
+            }
+            
+            self.exit_outcomes.append(outcome)
+            
+            logger.info(f"📚 Post-exit learning recorded: {outcome_data.get('symbol')} - {outcome_data.get('learning_outcome')}")
+            logger.info(f"   Exit: {outcome_data.get('exit_roi'):.1f}% → Peak after: {outcome_data.get('peak_roi_after_exit'):.1f}%")
+            
+            # Auto-save after each outcome
+            self.save_exit_learning_data()
+            
+        except Exception as e:
+            logger.error(f"Error recording post-exit learning: {e}")
+    
     def get_ai_adjusted_take_profit_levels(self, token_data: Dict[str, Any]) -> List[float]:
         """Get AI-adjusted take-profit levels based on learned patterns"""
         try:

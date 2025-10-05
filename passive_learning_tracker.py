@@ -100,10 +100,16 @@ class PassiveLearningTracker:
         self.significant_movement_pct = 10.0  # 10% move = significant
         self.max_learning_days = 7      # Track for max 7 days
         
+        # Load existing states from disk
+        self._load_states()
+        
         logger.info("🎓 Passive Learning Tracker initialized")
         logger.info(f"   Check interval: {self.check_interval}s (1 hour)")
         logger.info(f"   Dead token threshold: ${self.dead_mc_threshold:,} MC")
         logger.info(f"   Stagnant timeout: {self.dead_stagnant_hours}h")
+        
+        if self.learning_states:
+            logger.info(f"   📂 Loaded {len(self.learning_states)} active learning states from storage")
     
     def start_learning(self, state_data: dict):
         """
