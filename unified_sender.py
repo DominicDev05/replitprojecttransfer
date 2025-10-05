@@ -527,7 +527,7 @@ class TelegramSignalService:
 ✅ **Take {level} profits now!**"""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
-            success = self._send_telegram_message(message)
+            success = await self._send_telegram_message(message)
             
             if success:
                 # Mark as sent for this level
@@ -607,7 +607,7 @@ class TelegramSignalService:
 🛑 **Monitoring stopped** - No further signals for this token."""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
-            success = self._send_telegram_message(message)
+            success = await self._send_telegram_message(message)
             
             if success:
                 # Mark as sent

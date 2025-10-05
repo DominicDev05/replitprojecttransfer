@@ -9418,5 +9418,34 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "J6VnET6APc5pbFTZReWosA9WYjXoafLC1NHjFp4C2vJM": {
+    "token_name": "msk\ud83e\uddec\ud83d\udc7d\ud83d\udc8a",
+    "attempts": 1,
+    "last_attempt_time": 1759623053.577011,
+    "first_attempt_time": 1759623053.577011,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759623053.577011,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "2JcroDzQWS9oMUWLyfZmJ4U7RbcLukoP13yhAnPspump": {
+    "token_name": "Picassojak",
+    "attempts": 4,
+    "last_attempt_time": 1759623062.802049,
+    "first_attempt_time": 1759623062.802049,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 40.2x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 40.2x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759623062.802049,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 40.2x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
