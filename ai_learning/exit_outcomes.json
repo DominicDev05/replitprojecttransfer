@@ -5887,5 +5887,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-06T19:56:20.969971",
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "token_symbol": "CANVAS",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -20.005667327854926,
+    "max_roi_achieved": 27.21734202323604,
+    "final_roi": null,
+    "hours_held": 0.5389053954018487,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 96983,
+    "entry_liquidity": 30762,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 6
+  },
+  {
+    "timestamp": "2025-10-06T19:56:23.207328",
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "token_symbol": "CANVAS",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -20.005667327854926,
+    "max_roi_achieved": 27.21734202323604,
+    "hours_held": 0.5395268816418118,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 96983,
+    "entry_liquidity": 30762,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 6
   }
 ]

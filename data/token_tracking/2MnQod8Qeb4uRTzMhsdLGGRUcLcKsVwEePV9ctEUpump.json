@@ -2,107 +2,59 @@
   "address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
   "symbol": "X402",
   "name": "X402 ",
-  "entry_time": 1759778649.6716971,
-  "entry_price": 0.0002006,
-  "entry_market_cap": 200431,
-  "entry_liquidity": 58314,
+  "entry_time": 1759780774.537861,
+  "entry_price": 0.0002625,
+  "entry_market_cap": 264135,
+  "entry_liquidity": 66809,
   "chart_momentum": "unknown",
   "social_strength": 70,
   "conviction_score": 5,
-  "status": "STOPPED",
-  "monitoring_deadline": 1760037849.6716971,
-  "max_price_seen": 0.0002622,
-  "current_price": 0.0002516,
-  "last_price_update": 1759780350.2100463,
-  "current_market_cap": 251692,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760039974.537861,
+  "max_price_seen": 0.0002653,
+  "current_price": 0.0002653,
+  "last_price_update": 1759780808.3041363,
+  "current_market_cap": 265341,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00048143999999999997,
+      "target_price": 0.0006299999999999999,
       "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0008024,
+      "target_price": 0.00105,
       "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00128384,
+      "target_price": 0.00168,
       "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
     }
   ],
-  "take_profits_hit": 3,
+  "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [
-    "AI_PARTIAL_20%",
-    "AI_PARTIAL_20%",
-    "AI_PARTIAL_20%"
-  ],
-  "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1759780352.8736784,
-  "final_price": 0.0002516,
-  "final_roi_pct": 25.423728813559322,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759778650.0250285,
+      "timestamp": 1759780774.5909727,
       "roi": 0.0
     },
     {
-      "timestamp": 1759778683.6956048,
-      "roi": 2.143569292123627
-    },
-    {
-      "timestamp": 1759778720.5163202,
-      "roi": 7.427716849451651
-    },
-    {
-      "timestamp": 1759778761.0590627,
-      "roi": 7.278165503489532
-    },
-    {
-      "timestamp": 1759778805.5142295,
-      "roi": 15.2542372881356
-    },
-    {
-      "timestamp": 1759778866.0942883,
-      "roi": 12.3629112662014
-    },
-    {
-      "timestamp": 1759778926.6526804,
-      "roi": 13.359920239282156
-    },
-    {
-      "timestamp": 1759778987.2434359,
-      "roi": 23.37986041874377
-    },
-    {
-      "timestamp": 1759779017.8262615,
-      "roi": 27.91625124626122
-    },
-    {
-      "timestamp": 1759779048.339807,
-      "roi": 28.5643070787637
-    },
-    {
-      "timestamp": 1759779079.4368804,
-      "roi": 30.707876370887327
-    },
-    {
-      "timestamp": 1759779110.088466,
-      "roi": 28.66400797607178
-    },
-    {
-      "timestamp": 1759780350.2100477,
-      "roi": 25.423728813559322
+      "timestamp": 1759780808.304137,
+      "roi": 1.066666666666672
     }
   ]
 }

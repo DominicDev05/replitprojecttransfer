@@ -260,22 +260,55 @@ class HourlyMetricsDB:
                 logger.info("Reset hourly statistics in database")
     
     def update_last_report_time(self, report_slot: datetime):
-        """Update the last report timestamp for deduplication."""
+        """Update the last report timestamp for deduplication with row locking."""
         with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+            # Use SELECT FOR UPDATE to prevent race conditions
+            stats = session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 stats.last_report_time = datetime.utcnow()
                 stats.last_report_slot = report_slot
                 stats.updated_at = datetime.utcnow()
-                logger.info(f"Updated last report time to {report_slot}")
+                logger.info(f"✅ Updated last report time to {report_slot} with DB lock")
     
     def get_last_report_slot(self) -> Optional[datetime]:
-        """Get the last hourly report slot to prevent duplicates."""
+        """Get the last hourly report slot to prevent duplicates with row locking."""
         with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+            # Use SELECT FOR UPDATE to ensure consistent reads during report checks
+            stats = session.query(HourlyStatistics).with_for_update().first()
             if stats:
-                return stats.last_report_slot
+                slot = stats.last_report_slot
+                logger.debug(f"🔍 Retrieved last report slot: {slot} (with DB lock)")
+                return slot
         return None
+    
+    def check_and_set_report_slot(self, report_slot: datetime) -> bool:
+        """
+        Atomically check if report was sent for this slot, and set it if not.
+        Returns True if report should be sent (slot was not previously set).
+        Returns False if report was already sent for this slot.
+        Uses database-level locking to prevent race conditions.
+        """
+        with self._get_session() as session:
+            # Lock the row for this entire transaction
+            stats = session.query(HourlyStatistics).with_for_update().first()
+            if stats:
+                last_slot = stats.last_report_slot
+                
+                # Check if report was already sent for this hour slot
+                if last_slot and last_slot == report_slot:
+                    logger.warning(f"⚠️ [DB LOCK] Report already sent for slot {report_slot}")
+                    return False  # Don't send - already sent
+                
+                # Update the slot atomically (still holding the lock)
+                stats.last_report_time = datetime.utcnow()
+                stats.last_report_slot = report_slot
+                stats.updated_at = datetime.utcnow()
+                logger.info(f"✅ [DB LOCK] Atomically reserved slot {report_slot} for report")
+                return True  # Send the report
+            
+            # No stats row - something is wrong
+            logger.error("❌ No hourly_statistics row found during check_and_set")
+            return False
     
     def log_telegram_send(
         self,

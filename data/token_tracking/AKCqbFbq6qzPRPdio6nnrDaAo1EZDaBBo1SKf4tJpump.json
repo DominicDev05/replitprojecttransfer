@@ -2,131 +2,59 @@
   "address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
   "symbol": "PANDOO",
   "name": "Baby Pandu",
-  "entry_time": 1759775242.7764866,
-  "entry_price": 0.0003891,
-  "entry_market_cap": 386427,
-  "entry_liquidity": 83583,
+  "entry_time": 1759780765.353111,
+  "entry_price": 0.00041,
+  "entry_market_cap": 397878,
+  "entry_liquidity": 85939,
   "chart_momentum": "unknown",
-  "social_strength": 85,
+  "social_strength": 70,
   "conviction_score": 5,
-  "status": "STOPPED",
-  "monitoring_deadline": 1760034442.7764866,
-  "max_price_seen": 0.0004921,
-  "current_price": 0.0004785,
-  "last_price_update": 1759778433.3931313,
-  "current_market_cap": 478518,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760039965.353111,
+  "max_price_seen": 0.00041,
+  "current_price": 0.0004027,
+  "last_price_update": 1759780799.2302911,
+  "current_market_cap": 402757,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00093384,
+      "target_price": 0.0009839999999999998,
       "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0015564,
+      "target_price": 0.00164,
       "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0024902400000000003,
+      "target_price": 0.002624,
       "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
     }
   ],
-  "take_profits_hit": 3,
+  "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [
-    "AI_PARTIAL_20%",
-    "AI_PARTIAL_20%",
-    "AI_PARTIAL_20%"
-  ],
-  "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1759778435.1884377,
-  "final_price": 0.0004785,
-  "final_roi_pct": 22.97609868928295,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759775242.8464155,
+      "timestamp": 1759780765.4540505,
       "roi": 0.0
     },
     {
-      "timestamp": 1759775276.7826629,
-      "roi": -3.03263942431252
-    },
-    {
-      "timestamp": 1759775313.8073478,
-      "roi": -2.3644307375995903
-    },
-    {
-      "timestamp": 1759775354.5042446,
-      "roi": -3.983551786173233
-    },
-    {
-      "timestamp": 1759775399.1579769,
-      "roi": -6.810588537651001
-    },
-    {
-      "timestamp": 1759775448.3329,
-      "roi": -9.920328964276539
-    },
-    {
-      "timestamp": 1759775502.107036,
-      "roi": -1.0794140323824333
-    },
-    {
-      "timestamp": 1759775561.290804,
-      "roi": 8.404009252120272
-    },
-    {
-      "timestamp": 1759775626.2658887,
-      "roi": 26.471344127473646
-    },
-    {
-      "timestamp": 1759775656.84026,
-      "roi": 26.471344127473646
-    },
-    {
-      "timestamp": 1759775687.564998,
-      "roi": 24.029812387561037
-    },
-    {
-      "timestamp": 1759775718.275859,
-      "roi": 19.480853251092263
-    },
-    {
-      "timestamp": 1759775778.9192915,
-      "roi": 16.294011822153678
-    },
-    {
-      "timestamp": 1759778247.0652993,
-      "roi": 21.331277306604974
-    },
-    {
-      "timestamp": 1759778277.6011848,
-      "roi": 20.53456694937034
-    },
-    {
-      "timestamp": 1759778308.1585326,
-      "roi": 18.761243896170647
-    },
-    {
-      "timestamp": 1759778369.3965712,
-      "roi": 20.380364944744276
-    },
-    {
-      "timestamp": 1759778402.8549287,
-      "roi": 22.97609868928295
-    },
-    {
-      "timestamp": 1759778433.3931322,
-      "roi": 22.97609868928295
+      "timestamp": 1759780799.230292,
+      "roi": -1.7804878048780524
     }
   ]
 }

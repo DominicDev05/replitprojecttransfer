@@ -2759,5 +2759,60 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759780765.184434,
+    "datetime": "2025-10-06 19:59:25",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759780769.893901,
+    "datetime": "2025-10-06 19:59:29",
+    "token_name": "PerpFun DEX",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759780774.4693935,
+    "datetime": "2025-10-06 19:59:34",
+    "token_name": "X402 ",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759780779.3478942,
+    "datetime": "2025-10-06 19:59:39",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759780785.8993523,
+    "datetime": "2025-10-06 19:59:45",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

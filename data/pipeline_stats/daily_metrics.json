@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 138,
+    "total_decisions": 143,
     "high_confidence_bullish": 0,
-    "learning_signals": 138,
-    "avg_ai_confidence": 55.42028985507246,
-    "avg_conviction_score": 5.188405797101449,
-    "confidence_sum": 7648.0,
-    "conviction_sum": 716,
+    "learning_signals": 143,
+    "avg_ai_confidence": 55.3006993006993,
+    "avg_conviction_score": 5.181818181818182,
+    "confidence_sum": 7908.0,
+    "conviction_sum": 741,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -357,7 +357,12 @@
       "PumpFun Doge",
       "X402 ",
       "A Blank Canvas",
-      "X402 "
+      "X402 ",
+      "Baby Pandu",
+      "PerpFun DEX",
+      "X402 ",
+      "ORDA FINANCE",
+      "A Blank Canvas"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

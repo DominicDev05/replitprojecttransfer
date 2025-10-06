@@ -98,31 +98,33 @@ class BerlinHourlyScheduler:
                     lock_file = open(SCHEDULER_LOCK_FILE, 'w')
                     # Try to acquire exclusive lock (blocks until available)
                     fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
-                    logger.info("🔒 Acquired scheduler lock - checking if report needed")
+                    logger.info("🔒 Acquired file lock - performing atomic DB check-and-set")
                     
                     # Create datetime object for this hour slot (for database comparison)
                     current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
                     
-                    # Re-load timestamp from DATABASE to catch reports sent by other processes
-                    last_report_slot = self._get_last_report_slot_from_db()
+                    # 🚀 ATOMIC DATABASE CHECK-AND-SET: Prevents ALL race conditions
+                    # This uses SELECT FOR UPDATE to lock the database row during check+update
+                    should_send = metrics_db.check_and_set_report_slot(current_hour_dt)
                     
-                    # Compare datetime objects (database-based deduplication)
-                    if last_report_slot and last_report_slot == current_hour_dt:
-                        logger.warning(f"⏭️ SKIPPING: Another scheduler already sent report for {current_hour_timestamp}")
-                    else:
+                    if should_send:
                         logger.info(f"📊 SENDING REPORT: {now.strftime('%H:%M')} Berlin")
+                        logger.info(f"   [AUDIT] Report slot {current_hour_timestamp} atomically reserved")
                         
+                        # Send the report
                         await self.send_report()
                         
-                        # Save AFTER successful send - database-atomic operation
-                        self._save_report_timestamp_to_db(current_hour_dt)
                         logger.info(f"✅ Report sent successfully for {current_hour_timestamp}")
+                    else:
+                        logger.warning(f"⏭️ SKIPPING: Another scheduler already sent report for {current_hour_timestamp}")
+                        logger.warning(f"   [AUDIT] Database lock prevented duplicate")
                     
                 finally:
-                    # Release lock
+                    # Release file lock
                     if lock_file:
                         fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
                         lock_file.close()
+                        logger.debug("🔓 Released file lock")
                         logger.info("🔓 Released scheduler lock")
                 
                 # Sleep until next top of hour

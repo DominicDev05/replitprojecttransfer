@@ -499,7 +499,7 @@ async def main():
                                 logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
                                 
                                 # Track AI analysis statistics
-                                berlin_scheduler.log_ai_analyzed()
+                                berlin_scheduler.log_ai_analyzed(signal_category)
                                 
                                 # Handle signal types
                                 if signal_type_decision == "REJECT":
