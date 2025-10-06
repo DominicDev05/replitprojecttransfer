@@ -2070,5 +2070,47 @@
     "pattern_match_count": 574,
     "historical_win_rate": 0.005226480836236934,
     "datetime": "2025-10-06 21:01:21"
+  },
+  {
+    "token_name": "ORDA FINANCE",
+    "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+    "timestamp": 1759784672.5256896,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 144535.90181518375,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+    "pattern_match_count": 630,
+    "historical_win_rate": 0.012698412698412698,
+    "datetime": "2025-10-06 21:04:32"
+  },
+  {
+    "token_name": "PerpFun DEX",
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "timestamp": 1759785244.3836339,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 218324.02867975083,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 609,
+    "historical_win_rate": 0.008210180623973728,
+    "datetime": "2025-10-06 21:14:04"
+  },
+  {
+    "token_name": "Sora AI Jake Paul",
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "timestamp": 1759785436.1173084,
+    "ai_confidence": 73.0,
+    "signal_category": "HIGH_CONVICTION",
+    "signal_type": "BUY",
+    "conviction_score": 7,
+    "market_cap": 155547.9439478467,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 33.8%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+    "pattern_match_count": 597,
+    "historical_win_rate": 0.006700167504187605,
+    "datetime": "2025-10-06 21:17:16"
   }
 ]

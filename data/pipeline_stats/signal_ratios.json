@@ -1439,8 +1439,38 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 96983.256633321,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759784672.5970576,
+      "token_name": "ORDA FINANCE",
+      "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 144535.90181518375,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759785244.4297876,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 218324.02867975083,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759785436.1903687,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 33.8%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+      "market_cap": 155547.9439478467,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759784481.098378,
-  "total_signals": 144
+  "last_updated": 1759785436.190376,
+  "total_signals": 147
 }

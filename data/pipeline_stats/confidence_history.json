@@ -3298,5 +3298,38 @@
     "signal_category": "EARLY_ENTRY",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784672.5256896,
+    "datetime": "2025-10-06 21:04:32",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759785244.3836339,
+    "datetime": "2025-10-06 21:14:04",
+    "token_name": "PerpFun DEX",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759785436.1173084,
+    "datetime": "2025-10-06 21:17:16",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 73.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

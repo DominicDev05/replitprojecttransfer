@@ -276,17 +276,17 @@
     }
   },
   "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_take_profit_partial": {
-    "timestamp": 1759778611.9031124,
+    "timestamp": 1759784850.4722998,
     "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
     "token_name": "PerpFun DEX",
     "signal_type": "take_profit_partial",
-    "process_id": 195,
-    "content_hash": "8cd005ca1c3937c0",
+    "process_id": 2725,
+    "content_hash": "fcddcbec155b2a9c",
     "metadata": {
       "token_name": "PerpFun DEX",
       "level": "partial",
-      "roi_percent": 20.557332115121064,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +20.6%",
+      "roi_percent": 25.726193419479188,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +25.7%",
       "monitoring_continues": true
     }
   },
@@ -410,17 +410,17 @@
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_sell": {
-    "timestamp": 1759783034.5806518,
+    "timestamp": 1759785389.850824,
     "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
     "token_name": "ORDA FINANCE",
     "signal_type": "sell",
-    "process_id": 132,
-    "content_hash": "b866cfb4529e8af7",
+    "process_id": 2725,
+    "content_hash": "9c3065b4248e50f8",
     "metadata": {
       "token_name": "ORDA FINANCE",
-      "roi_percent": 10.643776824034326,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.6%",
-      "monitoring_hours": 0.6257478592130873
+      "roi_percent": -92.59003009651641,
+      "reason": "Stop Loss: -92.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.19909035325050353
     }
   },
   "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS_sell": {
@@ -465,6 +465,21 @@
       "roi_percent": -30.54227677830893,
       "reason": "Stop Loss: -30.5% loss exceeds 25.0% limit",
       "monitoring_hours": 0.9246662998861737
+    }
+  },
+  "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ_take_profit_partial": {
+    "timestamp": 1759785534.0629988,
+    "token_address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
+    "token_name": "Pandjak",
+    "signal_type": "take_profit_partial",
+    "process_id": 2725,
+    "content_hash": "79d25a646241bc10",
+    "metadata": {
+      "token_name": "Pandjak",
+      "level": "partial",
+      "roi_percent": 29.550500659832757,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +29.6%",
+      "monitoring_continues": true
     }
   }
 }

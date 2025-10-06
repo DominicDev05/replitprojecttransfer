@@ -206,7 +206,7 @@
     }
   },
   "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_take_profit_partial": {
-    "timestamp": 1759778611.903096,
+    "timestamp": 1759784850.4722767,
     "ttl": 86400,
     "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
     "signal_type": "take_profit",
@@ -214,8 +214,8 @@
     "metadata": {
       "token_name": "PerpFun DEX",
       "level": "partial",
-      "roi_percent": 20.557332115121064,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +20.6%",
+      "roi_percent": 25.726193419479188,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +25.7%",
       "monitoring_continues": true
     }
   },
@@ -261,19 +261,6 @@
       "signal_category": "DATA_COLLECTION"
     }
   },
-  "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump_sell": {
-    "timestamp": 1759781027.4571602,
-    "ttl": 3600,
-    "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "GRAB AI",
-      "roi_percent": -25.03639010189229,
-      "reason": "Stop Loss: -25.0% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.768099021712939
-    }
-  },
   "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_buy": {
     "timestamp": 1759781159.2436247,
     "ttl": 86400,
@@ -287,19 +274,6 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 31.2%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "ai_confidence": 70.0,
       "signal_category": "HIGH_CONVICTION"
-    }
-  },
-  "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump_sell": {
-    "timestamp": 1759781172.1505613,
-    "ttl": 3600,
-    "token_address": "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "PumpFun Doge",
-      "roi_percent": -35.381429064549536,
-      "reason": "Stop Loss: -35.4% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.7544305056995816
     }
   },
   "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump_buy": {
@@ -344,16 +318,16 @@
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_sell": {
-    "timestamp": 1759783034.5806363,
+    "timestamp": 1759785389.8507988,
     "ttl": 3600,
     "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "ORDA FINANCE",
-      "roi_percent": 10.643776824034326,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.6%",
-      "monitoring_hours": 0.6257478592130873
+      "roi_percent": -92.59003009651641,
+      "reason": "Stop Loss: -92.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.19909035325050353
     }
   },
   "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS_sell": {
@@ -408,6 +382,20 @@
       "roi_percent": -30.54227677830893,
       "reason": "Stop Loss: -30.5% loss exceeds 25.0% limit",
       "monitoring_hours": 0.9246662998861737
+    }
+  },
+  "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ_take_profit_partial": {
+    "timestamp": 1759785534.062985,
+    "ttl": 86400,
+    "token_address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "Pandjak",
+      "level": "partial",
+      "roi_percent": 29.550500659832757,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +29.6%",
+      "monitoring_continues": true
     }
   }
 }
