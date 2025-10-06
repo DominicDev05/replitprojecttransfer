@@ -130,21 +130,25 @@ def start_status_server():
 # Gunicorn spawns multiple workers, each importing this file - use lock to start bot only once
 import fcntl
 
+# Module-level variable to hold the lock file handle (prevents lock from being released)
+_bot_lock_file = None
+
 def start_bot_with_lock():
     """Start bot only if we can acquire the lock (prevents duplicate instances)"""
+    global _bot_lock_file
     lock_file_path = '/tmp/solana_bot.lock'
     try:
-        lock_file = open(lock_file_path, 'w')
+        _bot_lock_file = open(lock_file_path, 'w')
         # Try to acquire exclusive lock (non-blocking)
-        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(_bot_lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         
         # We got the lock! Start the bot
         print("✅ Lock acquired - starting bot (this worker is the master)")
         bot_thread = threading.Thread(target=start_bot_thread, daemon=True)
         bot_thread.start()
         
-        # Keep lock file open to maintain the lock
-        # Don't close it - when process dies, lock is released
+        # Keep lock file open by storing in module-level variable
+        # Lock will be held until process dies
         
     except IOError:
         # Another worker already has the lock - don't start bot

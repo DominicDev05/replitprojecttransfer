@@ -6014,27 +6014,35 @@
   },
   "E69Wf8Um64PbfT4hMSy1mhnGzTPK7zWmPfjkz4hNnSH4": {
     "token_name": "3I/ATLAS\ud83d\udd25",
-    "attempts": 1,
-    "last_attempt_time": 1759715520.9757268,
+    "attempts": 2,
+    "last_attempt_time": 1759716478.265627,
     "first_attempt_time": 1759715520.9757268,
-    "last_rejection_reason": "Liquidity/MC ratio 1.9% too high (max 100%)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1759715520.9757268,
         "reason": "Liquidity/MC ratio 1.9% too high (max 100%)"
+      },
+      {
+        "time": 1759716478.265627,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
       }
     ]
   },
   "o7iDbnhKAL7JjDAM11K8a2AiA6g94MFUynArHbBpump": {
     "token_name": "ur coin",
-    "attempts": 1,
-    "last_attempt_time": 1759715521.0700758,
+    "attempts": 2,
+    "last_attempt_time": 1759716478.4234324,
     "first_attempt_time": 1759715521.0700758,
-    "last_rejection_reason": "5min volume spike 87.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 92.3x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759715521.0700758,
         "reason": "5min volume spike 87.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759716478.4234324,
+        "reason": "5min volume spike 92.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -6304,6 +6312,32 @@
       {
         "time": 1759716376.7920463,
         "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "GUemSB8b6YXbWt58Uy2A6x9LhSgFL3BKdaDfnzicYGo3": {
+    "token_name": "Nasdaq666",
+    "attempts": 1,
+    "last_attempt_time": 1759716478.2914608,
+    "first_attempt_time": 1759716478.2914608,
+    "last_rejection_reason": "5min volume spike 1191.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759716478.2914608,
+        "reason": "5min volume spike 1191.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8V2Qj6Ruu8JUkxTAhrjVff6UpjyD8hZVC9irFb54ybWD": {
+    "token_name": "@4onbsc\ud83d\udd25..",
+    "attempts": 1,
+    "last_attempt_time": 1759716478.3257372,
+    "first_attempt_time": 1759716478.3257372,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759716478.3257372,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
       }
     ]
   }
