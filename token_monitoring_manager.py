@@ -120,6 +120,11 @@ class TokenMonitor:
         self.state.stop_monitoring(reason)
         self.manager.state_manager.save_state(self.state)
         
+        # CRITICAL: Remove this monitor from manager's dict to prevent duplicate signals
+        if self.state.address in self.manager.monitors:
+            del self.manager.monitors[self.state.address]
+            logger.debug(f"🗑️ Removed {self.state.symbol} from active monitors dict")
+        
         # No standalone monitoring stopped messages - status included in final sell/take-profit signals only
         
         logger.info(f"⏹️ Stopped monitoring {self.state.symbol}: {reason.value}")
@@ -128,6 +133,11 @@ class TokenMonitor:
         """Main monitoring loop with adaptive polling"""
         try:
             while not self.state.should_stop_monitoring:
+                # SAFETY: Double-check status hasn't changed (prevent race conditions)
+                if self.state.status == MonitoringStatus.STOPPED:
+                    logger.debug(f"🛑 {self.state.symbol} already stopped, exiting loop")
+                    break
+                    
                 # Check rate limits before making requests
                 await self.manager.rate_limiter.acquire()
                 
