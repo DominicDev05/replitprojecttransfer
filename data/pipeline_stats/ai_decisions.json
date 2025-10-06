@@ -2182,5 +2182,19 @@
     "pattern_match_count": 574,
     "historical_win_rate": 0.005226480836236934,
     "datetime": "2025-10-06 21:23:12"
+  },
+  {
+    "token_name": "X402 ",
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "timestamp": 1759786466.5770135,
+    "ai_confidence": 60.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 176644.92244120446,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 30.7%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+    "pattern_match_count": 630,
+    "historical_win_rate": 0.012698412698412698,
+    "datetime": "2025-10-06 21:34:26"
   }
 ]
