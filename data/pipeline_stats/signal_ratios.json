@@ -1769,8 +1769,58 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 32.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 96983.256633321,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759789694.5149896,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. strong social presence\n2. good liquidity 31.5%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral pot...",
+      "market_cap": 174317.53020399503,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759789881.990887,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 276061.6956502414,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759790989.070294,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 30.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 176182.45189993226,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759791363.3393664,
+      "token_name": "A Blank Canvas",
+      "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 68.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 33.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 96983.256633321,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759791739.397922,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 48.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 285736.27145799366,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759789502.4912822,
-  "total_signals": 177
+  "last_updated": 1759791739.3979304,
+  "total_signals": 182
 }

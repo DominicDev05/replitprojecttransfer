@@ -234,16 +234,16 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
-    "timestamp": 1759789503.2222636,
+    "timestamp": 1759791364.098821,
     "ttl": 3600,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -40.16374003691369,
-      "reason": "Stop Loss: -40.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 6.030089325375027e-05
+      "roi_percent": -34.223523710340984,
+      "reason": "Stop Loss: -34.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.579544809129503e-05
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_buy": {
@@ -321,29 +321,43 @@
     }
   },
   "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
-    "timestamp": 1759786794.6988342,
+    "timestamp": 1759789921.124331,
     "ttl": 3600,
     "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "Sora AI Jake Paul",
-      "roi_percent": -27.476821997809953,
-      "reason": "Stop Loss: -27.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.8028943735361099
+      "roi_percent": 14.233025419728945,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +14.2%",
+      "monitoring_hours": 0.7016124324003855
     }
   },
-  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
-    "timestamp": 1759787543.765598,
+  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_take_profit_partial": {
+    "timestamp": 1759791090.101457,
+    "ttl": 86400,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "level": "partial",
+      "roi_percent": 19.018225416912866,
+      "reason": "AI Partial Exit (45%): Take 45% profits: high volatility regime. Current ROI: +19.0%",
+      "monitoring_continues": true
+    }
+  },
+  "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump_sell": {
+    "timestamp": 1759791604.342331,
     "ttl": 3600,
-    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
-      "token_name": "PerpFun DEX",
-      "roi_percent": -25.321700553555328,
-      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.19581068754196168
+      "token_name": "Baby Pandu",
+      "roi_percent": -26.301952118900505,
+      "reason": "Stop Loss: -26.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5900826203160816
     }
   }
 }

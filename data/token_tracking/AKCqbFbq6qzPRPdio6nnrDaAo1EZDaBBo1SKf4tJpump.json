@@ -2,40 +2,40 @@
   "address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
   "symbol": "PANDOO",
   "name": "Baby Pandu",
-  "entry_time": 1759789497.173605,
-  "entry_price": 0.0003687,
-  "entry_market_cap": 370659,
-  "entry_liquidity": 81469,
+  "entry_time": 1759791739.4037535,
+  "entry_price": 0.0002857,
+  "entry_market_cap": 285736,
+  "entry_liquidity": 71762,
   "chart_momentum": "unknown",
-  "social_strength": 70,
-  "conviction_score": 5,
+  "social_strength": 85,
+  "conviction_score": 4,
   "signal_type": "LEARNING",
-  "ai_confidence": 50.0,
+  "ai_confidence": 48.0,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760048697.173605,
-  "max_price_seen": 0.0003718,
-  "current_price": 0.0003606,
-  "last_price_update": 1759789652.9798758,
-  "current_market_cap": 360691,
-  "max_market_cap": 371806,
+  "monitoring_deadline": 1760050939.4037535,
+  "max_price_seen": 0.0002857,
+  "current_price": 0.0002623,
+  "last_price_update": 1759792216.6295943,
+  "current_market_cap": 262363,
+  "max_market_cap": 285780,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00088488,
+      "target_price": 0.00068568,
       "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0014748,
+      "target_price": 0.0011428,
       "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0023596800000000003,
+      "target_price": 0.0018284800000000002,
       "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
@@ -52,24 +52,52 @@
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759789497.3481493,
+      "timestamp": 1759791739.4651961,
       "roi": 0.0
     },
     {
-      "timestamp": 1759789531.0618901,
-      "roi": -1.1911217588133567
+      "timestamp": 1759791773.2517903,
+      "roi": 0.015398829688943641
     },
     {
-      "timestamp": 1759789567.8891957,
-      "roi": 0.3094488465139117
+      "timestamp": 1759791810.2025273,
+      "roi": -0.5760562197273007
     },
     {
-      "timestamp": 1759789608.4757237,
-      "roi": -0.3280643394602586
+      "timestamp": 1759791850.8833947,
+      "roi": -0.6128034269395526
     },
     {
-      "timestamp": 1759789652.9798768,
-      "roi": -0.6752837513725554
+      "timestamp": 1759791895.454809,
+      "roi": -0.6128034269395526
+    },
+    {
+      "timestamp": 1759791944.5529573,
+      "roi": -0.6128034269395526
+    },
+    {
+      "timestamp": 1759791998.3586206,
+      "roi": -0.6128034269395526
+    },
+    {
+      "timestamp": 1759792057.5834522,
+      "roi": -9.424433743035529
+    },
+    {
+      "timestamp": 1759792122.5348253,
+      "roi": -8.296819441722429
+    },
+    {
+      "timestamp": 1759792194.0284915,
+      "roi": -9.509477279726742
+    },
+    {
+      "timestamp": 1759792205.372781,
+      "roi": -8.179928325447266
+    },
+    {
+      "timestamp": 1759792216.629596,
+      "roi": -8.179928325447266
     }
   ]
 }

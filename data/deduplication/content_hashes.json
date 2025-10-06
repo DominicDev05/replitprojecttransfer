@@ -321,7 +321,7 @@
     }
   },
   "660cdcec104ecc78": {
-    "timestamp": 1759789503.2222826,
+    "timestamp": 1759791364.0988326,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "token_name": "A Blank Canvas",
     "signal_type": "sell",
@@ -329,9 +329,9 @@
     "content_hash": "660cdcec104ecc78",
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -40.16374003691369,
-      "reason": "Stop Loss: -40.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 6.030089325375027e-05
+      "roi_percent": -34.223523710340984,
+      "reason": "Stop Loss: -34.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.579544809129503e-05
     }
   },
   "acd6dec7749ce070": {
@@ -511,17 +511,17 @@
     }
   },
   "9eb8f53921832211": {
-    "timestamp": 1759784094.689854,
+    "timestamp": 1759791532.0680048,
     "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
     "token_name": "Baby Pandu",
     "signal_type": "sell",
-    "process_id": 1711,
+    "process_id": 11936,
     "content_hash": "9eb8f53921832211",
     "metadata": {
       "token_name": "Baby Pandu",
-      "roi_percent": -30.54227677830893,
-      "reason": "Stop Loss: -30.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.9246662998861737
+      "roi_percent": -25.066975306143924,
+      "reason": "Stop Loss: -25.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5650865034924613
     }
   },
   "fcddcbec155b2a9c": {
@@ -667,6 +667,64 @@
       "roi_percent": -25.321700553555328,
       "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
       "monitoring_hours": 0.19581068754196168
+    }
+  },
+  "7dc4794f28fe3afc": {
+    "timestamp": 1759789921.1243439,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "token_name": "Sora AI Jake Paul",
+    "signal_type": "sell",
+    "process_id": 11936,
+    "content_hash": "7dc4794f28fe3afc",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "roi_percent": 14.233025419728945,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +14.2%",
+      "monitoring_hours": 0.7016124324003855
+    }
+  },
+  "47441196a042cc0b": {
+    "timestamp": 1759791090.1014726,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "token_name": "Sora AI Jake Paul",
+    "signal_type": "take_profit_partial",
+    "process_id": 11936,
+    "content_hash": "47441196a042cc0b",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "level": "partial",
+      "roi_percent": 19.018225416912866,
+      "reason": "AI Partial Exit (45%): Take 45% profits: high volatility regime. Current ROI: +19.0%",
+      "monitoring_continues": true
+    }
+  },
+  "042b90e080c29d91": {
+    "timestamp": 1759791026.7410219,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "token_name": "Sora AI Jake Paul",
+    "signal_type": "take_profit_partial",
+    "process_id": 11936,
+    "content_hash": "042b90e080c29d91",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "level": "partial",
+      "roi_percent": 34.78719803576244,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +34.8%",
+      "monitoring_continues": true
+    }
+  },
+  "6d4716c0f0afee63": {
+    "timestamp": 1759791604.3423495,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "sell",
+    "process_id": 11936,
+    "content_hash": "6d4716c0f0afee63",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "roi_percent": -26.301952118900505,
+      "reason": "Stop Loss: -26.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5900826203160816
     }
   }
 }

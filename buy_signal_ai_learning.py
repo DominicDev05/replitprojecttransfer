@@ -397,12 +397,6 @@ class BuySignalAILearning:
             # Apply feature-based adjustments
             adjusted_conviction += self._get_feature_adjustments(token_data)
             
-            # SELF-ASSESSMENT OVERRIDE: Apply stricter minimum if AI realized it's underperforming
-            if hasattr(self, 'min_conviction_override'):
-                if adjusted_conviction < self.min_conviction_override:
-                    logger.warning(f"🧠 AI SELF-OVERRIDE: Conviction {adjusted_conviction} below self-imposed minimum {self.min_conviction_override} - BLOCKING")
-                    return 0  # Block this signal entirely
-            
             # Cap at reasonable bounds
             adjusted_conviction = max(0, min(adjusted_conviction, 20))
             
@@ -603,13 +597,6 @@ class BuySignalAILearning:
             # Cap probability
             probability = max(0.01, min(probability, 0.95))
             
-            # SELF-ASSESSMENT OVERRIDE: Apply stricter confidence minimum if AI realized poor performance
-            if hasattr(self, 'min_confidence_override'):
-                min_confidence_decimal = self.min_confidence_override / 100.0  # Convert 70% to 0.70
-                if probability < min_confidence_decimal:
-                    logger.warning(f"🧠 AI SELF-OVERRIDE: Confidence {probability:.1%} below self-imposed minimum {self.min_confidence_override}% - BLOCKING")
-                    return 0.0  # Block this signal entirely
-            
             # Store pattern analysis in token_data for transparency
             token_data['pattern_similarity'] = pattern_analysis
             
@@ -741,24 +728,14 @@ class BuySignalAILearning:
                 critique = f"🚨 CRITICAL: Win rate is only {win_rate:.1f}% - FAR below 60% target. I am making too many bad calls!"
                 assessment["self_critique"].append(critique)
                 logger.warning(f"🧠 AI SELF-ASSESSMENT: {critique}")
-                
-                # ADJUSTMENT: Increase minimum confidence requirement
-                if not hasattr(self, 'min_confidence_override'):
-                    self.min_confidence_override = 70  # Raise from 60% to 70%
-                    assessment["adjustments_made"].append("Raised minimum confidence to 70% (was 60%)")
-                    logger.warning(f"🔧 AI ADJUSTMENT: Raising confidence bar to 70% to be more selective")
+                logger.info(f"📊 AI observes poor performance but threshold controls are now fixed (50%/65% system)")
             
             # Self-realize major loss problem
             if major_loss_rate > 30:
                 critique = f"🚨 CRITICAL: Major loss rate is {major_loss_rate:.1f}% - I'm picking too many rug pulls!"
                 assessment["self_critique"].append(critique)
                 logger.warning(f"🧠 AI SELF-ASSESSMENT: {critique}")
-                
-                # ADJUSTMENT: Increase conviction score requirement
-                if not hasattr(self, 'min_conviction_override'):
-                    self.min_conviction_override = 9  # Raise from 7 to 9
-                    assessment["adjustments_made"].append("Raised minimum conviction to 9 (was 7)")
-                    logger.warning(f"🔧 AI ADJUSTMENT: Only accepting conviction ≥9 to reduce rugs")
+                logger.info(f"📊 AI observes high loss rate but threshold controls are now fixed (50%/65% system)")
             
             # Self-realize declining performance
             if performance_trend == "declining":
