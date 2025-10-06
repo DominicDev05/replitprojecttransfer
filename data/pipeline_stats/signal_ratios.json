@@ -899,8 +899,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "market_cap": 47157.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759771141.318908,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 48.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 272572.0937896819,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759770951.1007903,
-  "total_signals": 90
+  "last_updated": 1759771141.3189163,
+  "total_signals": 91
 }

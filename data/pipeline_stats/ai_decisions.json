@@ -992,5 +992,19 @@
     "pattern_match_count": 593,
     "historical_win_rate": 0.013490725126475547,
     "datetime": "2025-10-06 17:15:51"
+  },
+  {
+    "token_name": "Baby Pandu",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "timestamp": 1759771141.2760026,
+    "ai_confidence": 48.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 272572.0937896819,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 573,
+    "historical_win_rate": 0.012216404886561954,
+    "datetime": "2025-10-06 17:19:01"
   }
 ]
