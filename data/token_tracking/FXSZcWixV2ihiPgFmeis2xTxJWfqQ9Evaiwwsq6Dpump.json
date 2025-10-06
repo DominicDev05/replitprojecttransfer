@@ -2,40 +2,40 @@
   "address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
   "symbol": "CANVAS",
   "name": "A Blank Canvas",
-  "entry_time": 1759788430.5546398,
-  "entry_price": 4.96e-05,
+  "entry_time": 1759789374.592383,
+  "entry_price": 5.803e-05,
   "entry_market_cap": 96983,
-  "entry_liquidity": 28765,
+  "entry_liquidity": 31168,
   "chart_momentum": "unknown",
   "social_strength": 85,
-  "conviction_score": 5,
-  "signal_type": "LEARNING",
-  "ai_confidence": 55.0,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 68.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1760047630.5546398,
-  "max_price_seen": 4.96e-05,
-  "current_price": 4.96e-05,
-  "last_price_update": 1759788430.6286638,
-  "current_market_cap": 49610,
+  "monitoring_deadline": 1760048574.592383,
+  "max_price_seen": 5.803e-05,
+  "current_price": 5.803e-05,
+  "last_price_update": 1759789374.6684432,
+  "current_market_cap": 58031,
   "max_market_cap": 96983,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00014879999999999998,
+      "target_price": 0.00017409,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.000248,
+      "target_price": 0.00029015,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0003968,
+      "target_price": 0.00046424,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -44,18 +44,18 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1759788432.130978,
+  "last_signal_time": 1759789376.1656735,
   "signals_sent": [
     "SELL",
     "SELL"
   ],
   "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1759788432.675506,
-  "final_price": 4.96e-05,
-  "final_roi_pct": -48.8467050926451,
+  "stop_time": 1759789376.6883755,
+  "final_price": 5.803e-05,
+  "final_roi_pct": -40.16374003691369,
   "roi_history": [
     {
-      "timestamp": 1759788430.6286654,
+      "timestamp": 1759789374.668445,
       "roi": 0.0
     }
   ]

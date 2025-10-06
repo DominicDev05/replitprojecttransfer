@@ -3562,5 +3562,49 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789234.8740377,
+    "datetime": "2025-10-06 22:20:34",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789269.6936705,
+    "datetime": "2025-10-06 22:21:09",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789294.9749315,
+    "datetime": "2025-10-06 22:21:34",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789374.5495682,
+    "datetime": "2025-10-06 22:22:54",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

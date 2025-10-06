@@ -259,8 +259,9 @@ class PassiveLearningTracker:
         # Save final state
         self._save_state(state)
         
-        # Feed to exit AI for learning
+        # Feed to BOTH Exit AI and Buy Signal AI for comprehensive learning
         self._feed_to_exit_ai(state)
+        self._feed_to_buy_signal_ai(state)
         
         # Remove from active tracking
         if state.address in self.learning_states:
@@ -292,6 +293,31 @@ class PassiveLearningTracker:
             
         except Exception as e:
             logger.error(f"❌ Failed to feed learning to exit AI: {e}")
+    
+    def _feed_to_buy_signal_ai(self, state: PassiveLearningState):
+        """Feed learning outcome to buy signal AI to improve entry pattern recognition"""
+        try:
+            from buy_signal_ai_learning import buy_signal_ai
+            
+            # Build enriched outcome data
+            outcome_data = {
+                'token_address': state.address,
+                'symbol': state.symbol,
+                'entry_mc': state.entry_market_cap,
+                'exit_mc': state.exit_market_cap,
+                'exit_roi': state.exit_roi_pct,
+                'peak_mc_after_exit': state.peak_mc_after_exit,
+                'peak_roi_after_exit': ((state.peak_mc_after_exit / state.exit_market_cap) - 1) * 100,
+                'learning_outcome': state.learning_outcome,
+                'exit_reason': state.exit_reason,
+                'days_tracked': (time.time() - state.learning_start_time) / 86400
+            }
+            
+            buy_signal_ai.record_post_exit_learning(outcome_data)
+            logger.info(f"✅ Fed learning outcome to buy signal AI: {state.learning_outcome}")
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to feed learning to buy signal AI: {e}")
     
     def _save_state(self, state: PassiveLearningState):
         """Save learning state to disk"""

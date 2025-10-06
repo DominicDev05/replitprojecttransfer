@@ -240,6 +240,10 @@ class TokenMonitor:
     async def _analyze_signals(self):
         """Analyze current conditions for take-profit and sell signals"""
         try:
+            # CRITICAL GUARD: Skip ALL signal analysis if already stopped/sold
+            if self.state.status == MonitoringStatus.STOPPED or "SELL" in self.state.signals_sent:
+                return
+            
             # Check take-profit conditions
             await self._check_take_profit_signals()
             
@@ -377,17 +381,16 @@ class TokenMonitor:
     
     async def _check_sell_signals(self):
         """Check for sell signal conditions"""
-        # IDEMPOTENT GUARD: Prevent duplicate SELL signals
+        # ATOMIC GUARD: Prevent duplicate SELL signals with immediate status change
         if self.state.status == MonitoringStatus.STOPPED:
-            logger.debug(f"🛑 {self.state.symbol} already stopped, skipping sell checks")
             return
         if "SELL" in self.state.signals_sent:
-            logger.debug(f"🛑 {self.state.symbol} SELL already sent, skipping")
             return
         
-        # Hard stop loss
+        # Hard stop loss - ATOMIC: Check and set status/flag IMMEDIATELY
         if self.state.current_roi_pct <= -self.state.hard_stop_pct:
-            # MARK SELL FIRST to prevent duplicate execution
+            # CRITICAL: Set BOTH status and flag IMMEDIATELY before any async operations
+            self.state.status = MonitoringStatus.STOPPED
             self.state.signals_sent.append("SELL")
             
             # AI LEARNING: Record sell signal outcome
@@ -440,7 +443,8 @@ class TokenMonitor:
             
             # Death spiral detection
             if chart_result.get('trend_direction') == 'death_spiral':
-                # MARK SELL FIRST to prevent duplicate execution
+                # ATOMIC: Set status and flag IMMEDIATELY
+                self.state.status = MonitoringStatus.STOPPED
                 self.state.signals_sent.append("SELL")
                 
                 # AI LEARNING: Record death spiral sell outcome
@@ -523,7 +527,8 @@ class TokenMonitor:
             
             # Major drawdown from peak
             if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
-                # MARK SELL FIRST to prevent duplicate execution
+                # ATOMIC: Set status and flag IMMEDIATELY
+                self.state.status = MonitoringStatus.STOPPED
                 self.state.signals_sent.append("SELL")
                 
                 # AI LEARNING: Record major drawdown sell outcome

@@ -306,17 +306,17 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
-    "timestamp": 1759788431.3150096,
+    "timestamp": 1759789375.347258,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "token_name": "A Blank Canvas",
     "signal_type": "sell",
-    "process_id": 9481,
-    "content_hash": "63cf66cd23e4b2ff",
+    "process_id": 11241,
+    "content_hash": "660cdcec104ecc78",
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -48.8467050926451,
-      "reason": "Stop Loss: -48.8% loss exceeds 25.0% limit",
-      "monitoring_hours": 7.032513618469238e-05
+      "roi_percent": -40.16374003691369,
+      "reason": "Stop Loss: -40.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.384279992845323e-05
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_buy": {

@@ -234,16 +234,16 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
-    "timestamp": 1759788431.314997,
+    "timestamp": 1759789375.3472435,
     "ttl": 3600,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -48.8467050926451,
-      "reason": "Stop Loss: -48.8% loss exceeds 25.0% limit",
-      "monitoring_hours": 7.032513618469238e-05
+      "roi_percent": -40.16374003691369,
+      "reason": "Stop Loss: -40.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.384279992845323e-05
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_buy": {
@@ -289,19 +289,6 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Tikihakamiki is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "ai_confidence": 60.0,
       "signal_category": "EARLY_ENTRY"
-    }
-  },
-  "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_sell": {
-    "timestamp": 1759785389.8507988,
-    "ttl": 3600,
-    "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "ORDA FINANCE",
-      "roi_percent": -92.59003009651641,
-      "reason": "Stop Loss: -92.6% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.19909035325050353
     }
   },
   "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ_buy": {

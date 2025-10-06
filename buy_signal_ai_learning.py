@@ -671,6 +671,67 @@ class BuySignalAILearning:
     def is_learning_active(self) -> bool:
         """Check if the AI has enough data to provide meaningful adjustments"""
         return len(self.buy_outcomes) >= 5
+    
+    def record_post_exit_learning(self, outcome_data: Dict[str, Any]):
+        """
+        Learn from post-exit token performance tracked by passive learning system.
+        
+        This connects the Buy Signal AI to real-world token longevity:
+        - "sold_too_early" = Token had LASTING MOMENTUM (excellent buy signal!)
+        - "could_have_held_longer" = Moderate lasting momentum (good buy signal)
+        - "sold_perfectly" = We exited before crash (neutral - good exit timing)
+        - "sold_at_good_time" = Normal behavior (neutral)
+        """
+        try:
+            learning_outcome = outcome_data.get('learning_outcome', '')
+            peak_roi_after_exit = outcome_data.get('peak_roi_after_exit', 0)
+            exit_roi = outcome_data.get('exit_roi', 0)
+            
+            # Find the original buy outcome to enrich it with post-exit data
+            token_address = outcome_data.get('token_address', '')
+            
+            # Search for matching buy outcome
+            for buy_outcome in self.buy_outcomes:
+                if buy_outcome.get('token_address') == token_address:
+                    # Enrich with post-exit learning data
+                    buy_outcome['post_exit_learning'] = {
+                        'learning_outcome': learning_outcome,
+                        'peak_roi_after_exit': peak_roi_after_exit,
+                        'exit_roi': exit_roi,
+                        'days_tracked': outcome_data.get('days_tracked', 0)
+                    }
+                    
+                    # Adjust learning ROI based on post-exit performance
+                    if learning_outcome == "sold_too_early":
+                        # Token had lasting momentum - BOOST this pattern's learning value
+                        buy_outcome['has_lasting_momentum'] = True
+                        buy_outcome['learning_roi'] = max(buy_outcome.get('learning_roi', 0), 50)  # Treat as at least 50% success
+                        logger.info(f"🚀 POST-EXIT LEARNING: {outcome_data.get('symbol')} had LASTING MOMENTUM - boosting pattern")
+                        
+                    elif learning_outcome == "could_have_held_longer":
+                        # Moderate lasting momentum - REWARD this pattern
+                        buy_outcome['has_lasting_momentum'] = True
+                        buy_outcome['learning_roi'] = max(buy_outcome.get('learning_roi', 0), 30)  # Treat as at least 30% success
+                        logger.info(f"📈 POST-EXIT LEARNING: {outcome_data.get('symbol')} had moderate momentum - rewarding pattern")
+                        
+                    elif learning_outcome == "sold_perfectly":
+                        # We caught the top - exit was good, entry was risky (neutral adjustment)
+                        logger.info(f"✅ POST-EXIT LEARNING: {outcome_data.get('symbol')} - exit timing was perfect")
+                        
+                    # Re-update learning models with enriched data
+                    self._update_learning_models(buy_outcome)
+                    
+                    # Save updated data
+                    self.save_buy_learning_data()
+                    
+                    logger.info(f"📚 Buy AI learned from post-exit: {outcome_data.get('symbol')} - {learning_outcome}")
+                    return
+            
+            # If we didn't find a matching buy outcome, log it
+            logger.warning(f"⚠️ No matching buy outcome found for post-exit learning: {outcome_data.get('symbol')}")
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to record post-exit learning in Buy AI: {e}")
 
 
 # Global instance - Export for use in other modules
