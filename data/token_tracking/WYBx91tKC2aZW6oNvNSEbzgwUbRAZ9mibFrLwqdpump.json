@@ -1,0 +1,120 @@
+{
+  "address": "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump",
+  "symbol": "PFD",
+  "name": "PumpFun Doge",
+  "entry_time": 1759778455.619248,
+  "entry_price": 0.0002897,
+  "entry_market_cap": 293455,
+  "entry_liquidity": 72368,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 4,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760037655.619248,
+  "max_price_seen": 0.0002978,
+  "current_price": 0.0002936,
+  "last_price_update": 1759779102.717353,
+  "current_market_cap": 293674,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0006952799999999999,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0011588,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0018540800000000001,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759778455.7204263,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759778489.3343434,
+      "roi": 2.7959958577839075
+    },
+    {
+      "timestamp": 1759778526.2523386,
+      "roi": -3.1066620642043503
+    },
+    {
+      "timestamp": 1759778566.8713892,
+      "roi": -5.419399378667588
+    },
+    {
+      "timestamp": 1759778613.8437066,
+      "roi": -7.386952019330334
+    },
+    {
+      "timestamp": 1759778662.782429,
+      "roi": -7.55954435623058
+    },
+    {
+      "timestamp": 1759778693.3930032,
+      "roi": -12.495685191577499
+    },
+    {
+      "timestamp": 1759778723.9952922,
+      "roi": -12.495685191577499
+    },
+    {
+      "timestamp": 1759778754.6349757,
+      "roi": -13.565757680358987
+    },
+    {
+      "timestamp": 1759778785.2831576,
+      "roi": -5.143251639627194
+    },
+    {
+      "timestamp": 1759778818.7956238,
+      "roi": -5.0051777701069975
+    },
+    {
+      "timestamp": 1759778855.8384702,
+      "roi": 2.726958923023828
+    },
+    {
+      "timestamp": 1759778896.2861638,
+      "roi": 0.06903693476009833
+    },
+    {
+      "timestamp": 1759778940.8565814,
+      "roi": 1.139109423541604
+    },
+    {
+      "timestamp": 1759778989.9614618,
+      "roi": -1.1045909561615357
+    },
+    {
+      "timestamp": 1759779043.7364392,
+      "roi": -0.06903693476009833
+    },
+    {
+      "timestamp": 1759779102.7173543,
+      "roi": 1.34622022782188
+    }
+  ]
+}

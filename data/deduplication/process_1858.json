@@ -1,1 +1,16 @@
-{}
+{
+  "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump_sell": {
+    "timestamp": 1759775223.7339032,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_name": "X402 ",
+    "signal_type": "sell",
+    "process_id": 1858,
+    "content_hash": "ae5af518e8ce9fe4",
+    "metadata": {
+      "token_name": "X402 ",
+      "roi_percent": -26.523297491039422,
+      "reason": "Stop Loss: -26.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.2355083204640283
+    }
+  }
+}

@@ -2,37 +2,37 @@
   "address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
   "symbol": "DD",
   "name": "Degen Duel",
-  "entry_time": 1759774873.309096,
-  "entry_price": 4.544e-05,
-  "entry_market_cap": 45449,
-  "entry_liquidity": 28412,
+  "entry_time": 1759778265.1523304,
+  "entry_price": 4.567e-05,
+  "entry_market_cap": 45678,
+  "entry_liquidity": 28473,
   "chart_momentum": "unknown",
   "social_strength": 70,
   "conviction_score": 6,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760034073.309096,
-  "max_price_seen": 4.544e-05,
-  "current_price": 4.544e-05,
-  "last_price_update": 1759775077.6474223,
-  "current_market_cap": 45449,
+  "monitoring_deadline": 1760037465.1523304,
+  "max_price_seen": 4.567e-05,
+  "current_price": 4.381e-05,
+  "last_price_update": 1759779081.8104787,
+  "current_market_cap": 43812,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00013632,
+      "target_price": 0.00013701000000000002,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0002272,
+      "target_price": 0.00022835,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00036352,
+      "target_price": 0.00036536,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -49,28 +49,60 @@
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759774873.3749807,
+      "timestamp": 1759778265.215116,
       "roi": 0.0
     },
     {
-      "timestamp": 1759774906.9172301,
+      "timestamp": 1759778298.7811186,
       "roi": 0.0
     },
     {
-      "timestamp": 1759774943.7642214,
+      "timestamp": 1759778335.6205604,
       "roi": 0.0
     },
     {
-      "timestamp": 1759774984.2391849,
+      "timestamp": 1759778376.1605458,
       "roi": 0.0
     },
     {
-      "timestamp": 1759775028.7326403,
+      "timestamp": 1759778420.6448345,
       "roi": 0.0
     },
     {
-      "timestamp": 1759775077.6474235,
+      "timestamp": 1759778469.5369024,
       "roi": 0.0
+    },
+    {
+      "timestamp": 1759778523.2121909,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759778582.243611,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759778647.0672743,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759778718.405843,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759778796.7733815,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759778882.9771957,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759778977.6953125,
+      "roi": -4.0726954236917
+    },
+    {
+      "timestamp": 1759779081.8104796,
+      "roi": -4.0726954236917
     }
   ]
 }

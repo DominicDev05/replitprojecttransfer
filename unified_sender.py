@@ -518,10 +518,14 @@ class TelegramSignalService:
         logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         
-        # Check for duplicate at this level using bulletproof protection
-        if self._is_duplicate(token_data, "take_profit", level):
-            logger.info(f"⏭️ [TRACE] Skipping duplicate TP signal for {token_name}")
-            return True  # Already handled
+        # 🚨 CRITICAL: NEVER BLOCK TP SIGNALS FROM ACTIVE MONITORING 🚨
+        # Check for duplicate ONLY if NOT from active monitoring (prevents user losses)
+        if not from_active_monitoring:
+            if self._is_duplicate(token_data, "take_profit", level):
+                logger.info(f"⏭️ [TRACE] Skipping duplicate TP signal for {token_name}")
+                return True  # Already handled
+        else:
+            logger.info(f"✅ [ACTIVE_MONITORING] Bypassing duplicate check for TP - EXIT SIGNALS HAVE PRIORITY")
         
         # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
         # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring
@@ -618,10 +622,14 @@ class TelegramSignalService:
         logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         
-        # Check for duplicate using bulletproof protection
-        if self._is_duplicate(token_data, "sell"):
-            logger.info(f"⏭️ [TRACE] Skipping duplicate SELL signal for {token_name}")
-            return True  # Already handled
+        # 🚨 CRITICAL: NEVER BLOCK SELL SIGNALS FROM ACTIVE MONITORING 🚨
+        # Check for duplicate ONLY if NOT from active monitoring (prevents user losses)
+        if not from_active_monitoring:
+            if self._is_duplicate(token_data, "sell"):
+                logger.info(f"⏭️ [TRACE] Skipping duplicate SELL signal for {token_name}")
+                return True  # Already handled
+        else:
+            logger.info(f"✅ [ACTIVE_MONITORING] Bypassing duplicate check for SELL - EXIT SIGNALS HAVE PRIORITY")
         
         # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
         # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring

@@ -1,46 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759688683.9249086,
-      "token_name": "FUTARCHY",
-      "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 40.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on FUTARCHY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 378400.16916301963,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759688871.7386649,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 391477.08220644924,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759689056.3329215,
-      "token_name": "pronouns are that/coin",
-      "token_address": "3ViHjF8Gy7qXyXTVRfgeQosSuZCRJAs8kdHF475Fpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on pronouns are that/coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will h...",
-      "market_cap": 221363.92923934205,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759689975.6365154,
-      "token_name": "Pets",
-      "token_address": "HF9GHYi2a5fh9gCQLgzRg4PLyBnJTBs9uMhUXJvSdoge",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Pets:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historic...",
-      "market_cap": 167847.23035923703,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759693242.7544208,
       "token_name": "Calvin",
       "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
@@ -1019,8 +979,88 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 62.5%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "market_cap": 45449.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759775242.7735865,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 386427.09728318494,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759775246.2883306,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 37.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 123392.14974432344,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759778256.5382981,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 218935.95356120908,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759778261.7118397,
+      "token_name": "GRAB AI",
+      "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why GRAB AI is a BUY:**\n1. viral social activity\n2. good liquidity 34.7%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 138402.46626914412,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759778265.1483817,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 62.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 45678.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759778453.8928564,
+      "token_name": "PumpFun Doge",
+      "token_address": "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 44.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (44% confidence)\n\n**Why collecting data on PumpFun Doge:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 293455.2810322551,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759778460.7972577,
+      "token_name": "A Blank Canvas",
+      "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 32.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 96983.256633321,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759778649.661516,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on X402 :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 200431.69779561248,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759774873.3050957,
-  "total_signals": 102
+  "last_updated": 1759778649.6615212,
+  "total_signals": 106
 }
