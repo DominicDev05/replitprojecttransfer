@@ -5450,5 +5450,36 @@
     "liquidity": 89908,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1759774987.4317856,
+    "token_symbol": "PANDOO",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "decision_type": "partial",
+    "percent_exit": 30.0,
+    "roi_at_decision": 47.030342156229835,
+    "reasoning": "Take 30% profits: prudent risk management. Current ROI: +47.0%",
+    "market_cap": 455590,
+    "liquidity": 90471,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-06T18:23:08.404756",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_symbol": "PANDOO",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 47.030342156229835,
+    "max_roi_achieved": 70.36797934151066,
+    "hours_held": 1.6266855424642563,
+    "opportunity_size": "small",
+    "outcome_category": "good",
+    "entry_market_cap": 293710,
+    "entry_liquidity": 90471,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]
