@@ -4367,5 +4367,31 @@
         "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
+  },
+  "EkebpBcJ8bWVKPtmNYM1pGV5KgstQgqC4NigbKy1BRrQ": {
+    "token_name": "zero",
+    "attempts": 1,
+    "last_attempt_time": 1759708953.20623,
+    "first_attempt_time": 1759708953.20623,
+    "last_rejection_reason": "5min volume spike 181.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759708953.20623,
+        "reason": "5min volume spike 181.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4q9TFm9TnXjw4L1DHysseRVbd33tjLJm9mjWxzR1pump": {
+    "token_name": "The Forgotten Number",
+    "attempts": 1,
+    "last_attempt_time": 1759708953.9740229,
+    "first_attempt_time": 1759708953.9740229,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759708953.9740229,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }
