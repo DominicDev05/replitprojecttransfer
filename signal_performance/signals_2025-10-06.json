@@ -298,5 +298,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-06T14:37:43.401931",
+    "token_name": "PerpFun DEX",
+    "token_symbol": "PERP",
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 47.0,
+    "market_cap_at_signal": 229177.62417212807,
+    "liquidity_at_signal": 61047.31,
+    "volume_5min_at_signal": 7450.0,
+    "volume_24h_at_signal": 213883.29,
+    "price_at_signal": 0.0002218,
+    "age_hours_at_signal": 1.7909824944444444,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 17,
+    "avg_engagement": 119.63157894736842,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 from contextlib import contextmanager
 from sqlalchemy.orm import Session
-from models import db, HourlyStatistics, TelegramAuditLog
+from models import db, HourlyStatistics, TelegramAuditLog, app
 
 logger = logging.getLogger(__name__)
 
@@ -20,19 +20,22 @@ class HourlyMetricsDB:
     """
     
     def __init__(self):
-        self._ensure_stats_row()
+        # Initialize within app context
+        with app.app_context():
+            self._ensure_stats_row()
     
     @contextmanager
     def _get_session(self):
-        """Context manager for database sessions."""
-        session = db.session
-        try:
-            yield session
-            session.commit()
-        except Exception as e:
-            session.rollback()
-            logger.error(f"Database session error: {e}")
-            raise
+        """Context manager for database sessions with Flask app context."""
+        with app.app_context():
+            session = db.session
+            try:
+                yield session
+                session.commit()
+            except Exception as e:
+                session.rollback()
+                logger.error(f"Database session error: {e}")
+                raise
     
     def _ensure_stats_row(self):
         """Ensure exactly one row exists in hourly_statistics table."""

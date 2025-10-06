@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 45,
+    "total_decisions": 50,
     "high_confidence_bullish": 0,
-    "learning_signals": 45,
-    "avg_ai_confidence": 52.68888888888889,
-    "avg_conviction_score": 4.777777777777778,
-    "confidence_sum": 2371.0,
-    "conviction_sum": 215,
+    "learning_signals": 50,
+    "avg_ai_confidence": 52.5,
+    "avg_conviction_score": 4.78,
+    "confidence_sum": 2625.0,
+    "conviction_sum": 239,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -264,7 +264,12 @@
       "Agent Builder By OpenAI",
       "Agent Builder By OpenAI",
       "POOCOIN",
-      "POOCOIN"
+      "POOCOIN",
+      "POOCOIN",
+      "POOCOIN",
+      "PerpFun DEX",
+      "PerpFun DEX",
+      "X402 "
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
