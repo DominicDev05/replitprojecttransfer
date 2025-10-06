@@ -91,23 +91,36 @@ class BerlinHourlyScheduler:
     
     async def run(self):
         """Main scheduler loop - sleeps until XX:00 then sends report"""
-        logger.info("🕐 Berlin Hourly Scheduler started")
+        logger.info("="*80)
+        logger.info("🕐 Berlin Hourly Scheduler STARTING")
+        logger.info("="*80)
         
         # Initial sleep to next top of hour
+        now_berlin = datetime.now(BERLIN_TZ)
         initial_sleep = self._seconds_until_next_hour()
-        logger.info(f"⏰ Sleeping {initial_sleep}s until next top of hour")
+        next_hour = now_berlin + timedelta(seconds=initial_sleep)
+        logger.info(f"⏰ Current Berlin time: {now_berlin.strftime('%H:%M:%S')}")
+        logger.info(f"⏰ Sleeping {initial_sleep}s until next top of hour: {next_hour.strftime('%H:%M:%S')}")
         await asyncio.sleep(initial_sleep)
+        
+        logger.info("✅ Wake up! Starting hourly loop...")
         
         while True:
             try:
                 # We're now at or just past top of hour in Berlin time
                 current_hour_timestamp = self._get_current_hour_timestamp()
+                now = datetime.now(BERLIN_TZ)
+                
+                logger.info("="*80)
+                logger.info(f"🕐 TOP OF HOUR CHECK: {now.strftime('%Y-%m-%d %H:%M:%S')} Berlin")
+                logger.info(f"📌 Current hour timestamp: {current_hour_timestamp}")
+                logger.info(f"📌 Last sent timestamp: {self.last_sent_timestamp}")
+                logger.info("="*80)
                 
                 # Check if we already sent for this hour (atomic lock)
                 with self.send_lock:
                     if current_hour_timestamp != self.last_sent_timestamp:
-                        now = datetime.now(BERLIN_TZ)
-                        logger.info(f"📊 TOP OF HOUR: {now.strftime('%H:%M')} Berlin - sending report")
+                        logger.info(f"📊 SENDING REPORT: {now.strftime('%H:%M')} Berlin")
                         
                         await self.send_report()
                         
@@ -115,8 +128,10 @@ class BerlinHourlyScheduler:
                         self.last_sent_timestamp = current_hour_timestamp
                         self._save_last_sent_timestamp(current_hour_timestamp)
                         self.reset_counters()
+                        
+                        logger.info(f"✅ Report sent successfully for {current_hour_timestamp}")
                     else:
-                        logger.info(f"⏭️ Already sent report for {current_hour_timestamp}")
+                        logger.warning(f"⏭️ SKIPPING: Already sent report for {current_hour_timestamp}")
                 
                 # Sleep until next top of hour
                 sleep_duration = self._seconds_until_next_hour()
@@ -125,17 +140,20 @@ class BerlinHourlyScheduler:
                 if sleep_duration < 10:
                     sleep_duration = max(10, 3600 - sleep_duration % 3600)
                 
-                logger.info(f"⏰ Next report in {sleep_duration}s")
+                next_report_time = (now + timedelta(seconds=sleep_duration)).strftime('%H:%M:%S')
+                logger.info(f"⏰ Sleeping {sleep_duration}s until next report at {next_report_time} Berlin")
                 await asyncio.sleep(sleep_duration)
                 
             except Exception as e:
-                logger.error(f"❌ Scheduler error: {e}")
+                logger.error(f"❌ SCHEDULER ERROR: {e}", exc_info=True)
                 # On error, sleep 1 minute then retry
+                logger.info("⏰ Error recovery: sleeping 60s then retrying...")
                 await asyncio.sleep(60)
     
     async def send_report(self):
         """Generate and send hourly report in funnel format"""
         now = datetime.now(BERLIN_TZ)
+        logger.info(f"📝 Generating report for {now.strftime('%H:%M')} Berlin...")
         
         # Calculate hours since last report (default 1.0)
         period_hours = 1.0
@@ -227,15 +245,25 @@ Report Time: {now.strftime('%H:%M')} Berlin
                     'text': report,
                     'disable_web_page_preview': True
                 }
+                logger.info(f"📤 Sending report to ADMIN channel {self.admin_channel}...")
+                logger.info(f"📝 Report length: {len(report)} characters")
+                
                 response = requests.post(url, json=payload, timeout=10)
+                
+                logger.info(f"📡 Telegram response status: {response.status_code}")
+                
                 if response.status_code == 200:
-                    logger.info(f"✅ Hourly report sent to ADMIN channel at {now.strftime('%H:%M')} Berlin time")
+                    logger.info(f"✅ REPORT SENT SUCCESSFULLY to ADMIN channel at {now.strftime('%H:%M')} Berlin time")
+                    logger.info(f"✅ Message delivered to channel {self.admin_channel}")
                 else:
-                    logger.error(f"❌ Telegram error: {response.status_code}")
+                    logger.error(f"❌ Telegram API error: {response.status_code}")
+                    logger.error(f"❌ Response: {response.text}")
             except Exception as e:
-                logger.error(f"❌ Failed to send report: {e}")
+                logger.error(f"❌ Failed to send report: {e}", exc_info=True)
         else:
-            logger.warning("⚠️ Missing Telegram credentials")
+            logger.error("⚠️ Missing Telegram credentials!")
+            logger.error(f"   Token present: {bool(self.telegram_token)}")
+            logger.error(f"   Channel ID: {self.admin_channel}")
     
     def _get_top_3_tokens(self) -> List[tuple]:
         """Get top 3 tokens by ROI"""
