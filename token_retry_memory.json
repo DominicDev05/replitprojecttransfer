@@ -4393,5 +4393,57 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "7Dt1n2bJHPoBSAWfiEZnQw3ouy3fvzFjYZXHQszCvZAd": {
+    "token_name": "Everlyn",
+    "attempts": 1,
+    "last_attempt_time": 1759709138.2101247,
+    "first_attempt_time": 1759709138.2101247,
+    "last_rejection_reason": "5min volume spike 730.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759709138.2101247,
+        "reason": "5min volume spike 730.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "kNfG5kUozrGXDxRwUH3vR9TfNypxExGM5kTwTFxz4Dr": {
+    "token_name": "The Pumpers",
+    "attempts": 1,
+    "last_attempt_time": 1759709138.2411315,
+    "first_attempt_time": 1759709138.2411315,
+    "last_rejection_reason": "5min volume spike 181.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759709138.2411315,
+        "reason": "5min volume spike 181.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "7mUB273bumeKLWCmwFrEgWvtVgKBnMX1qw3f4tQT1CuB": {
+    "token_name": "PokeBattle",
+    "attempts": 1,
+    "last_attempt_time": 1759709138.25948,
+    "first_attempt_time": 1759709138.25948,
+    "last_rejection_reason": "5min volume spike 741.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759709138.25948,
+        "reason": "5min volume spike 741.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "B4jCoL5wfWLFzDhhaDYNQQLmgVfLn5SebaTSjWGHJzjb": {
+    "token_name": "whoami",
+    "attempts": 1,
+    "last_attempt_time": 1759709138.272102,
+    "first_attempt_time": 1759709138.272102,
+    "last_rejection_reason": "5min volume spike 209.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759709138.272102,
+        "reason": "5min volume spike 209.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
