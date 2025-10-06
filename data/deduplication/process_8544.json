@@ -1,0 +1,16 @@
+{
+  "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
+    "timestamp": 1759788048.7572265,
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "token_name": "A Blank Canvas",
+    "signal_type": "sell",
+    "process_id": 8544,
+    "content_hash": "63cf66cd23e4b2ff",
+    "metadata": {
+      "token_name": "A Blank Canvas",
+      "roi_percent": -46.79170576286566,
+      "reason": "Stop Loss: -46.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.0018019150363074408
+    }
+  }
+}

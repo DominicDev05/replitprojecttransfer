@@ -174,10 +174,25 @@ class ExitStrategyAILearning:
                 "conviction_score": token_data.get("conviction_score", 0)
             }
             
-            self.exit_outcomes.append(outcome)
-            self._update_sell_intelligence(outcome)
+            # DEDUPLICATION: Check if we already recorded this exact outcome recently
+            token_addr = token_data.get("address")
+            current_time = time.time()
+            is_duplicate = False
             
-            logger.info(f"📊 Sell signal outcome recorded: {token_data.get('symbol')} due to {sell_reason} at {roi_at_exit:.1f}% ROI")
+            for existing_outcome in self.exit_outcomes:
+                # Check if same token + same sell_reason within 30 seconds
+                existing_time = datetime.fromisoformat(existing_outcome.get("timestamp", "1970-01-01")).timestamp() if isinstance(existing_outcome.get("timestamp"), str) else existing_outcome.get("timestamp", 0)
+                if (existing_outcome.get("token_address") == token_addr and
+                    existing_outcome.get("sell_reason") == sell_reason and
+                    abs(existing_time - current_time) < 30):
+                    is_duplicate = True
+                    logger.warning(f"🚫 DUPLICATE SELL OUTCOME BLOCKED: {token_data.get('symbol')} - {sell_reason} already recorded {current_time - existing_time:.1f}s ago")
+                    break
+            
+            if not is_duplicate:
+                self.exit_outcomes.append(outcome)
+                self._update_sell_intelligence(outcome)
+                logger.info(f"📊 Sell signal outcome recorded: {token_data.get('symbol')} due to {sell_reason} at {roi_at_exit:.1f}% ROI")
             
             # Auto-save after each outcome
             self.save_exit_learning_data()
@@ -211,10 +226,25 @@ class ExitStrategyAILearning:
                 "conviction_score": token_data.get("conviction_score", 0)
             }
             
-            self.exit_outcomes.append(outcome)
-            self._update_complete_outcome_learning(outcome)
+            # DEDUPLICATION: Check if we already recorded this exact outcome recently
+            token_addr = token_data.get("address")
+            current_time = time.time()
+            is_duplicate = False
             
-            logger.info(f"📊 Monitoring complete: {token_data.get('symbol')} final ROI {final_roi:.1f}% (max {max_roi_achieved:.1f}%)")
+            for existing_outcome in self.exit_outcomes:
+                # Check if same token + same stop_reason within 30 seconds
+                existing_time = datetime.fromisoformat(existing_outcome.get("timestamp", "1970-01-01")).timestamp() if isinstance(existing_outcome.get("timestamp"), str) else existing_outcome.get("timestamp", 0)
+                if (existing_outcome.get("token_address") == token_addr and
+                    existing_outcome.get("stop_reason") == stop_reason and
+                    abs(existing_time - current_time) < 30):
+                    is_duplicate = True
+                    logger.warning(f"🚫 DUPLICATE MONITORING OUTCOME BLOCKED: {token_data.get('symbol')} - {stop_reason} already recorded {current_time - existing_time:.1f}s ago")
+                    break
+            
+            if not is_duplicate:
+                self.exit_outcomes.append(outcome)
+                self._update_complete_outcome_learning(outcome)
+                logger.info(f"📊 Monitoring complete: {token_data.get('symbol')} final ROI {final_roi:.1f}% (max {max_roi_achieved:.1f}%)")
             
             # Auto-save after each outcome
             self.save_exit_learning_data()

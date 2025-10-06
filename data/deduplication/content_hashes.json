@@ -598,17 +598,17 @@
     }
   },
   "63cf66cd23e4b2ff": {
-    "timestamp": 1759785793.4600327,
+    "timestamp": 1759788339.428768,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "token_name": "A Blank Canvas",
     "signal_type": "sell",
-    "process_id": 5060,
+    "process_id": 9321,
     "content_hash": "63cf66cd23e4b2ff",
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -47.616592598702866,
-      "reason": "Stop Loss: -47.6% loss exceeds 25.0% limit",
-      "monitoring_hours": 4.537887043423123e-05
+      "roi_percent": -45.558499943289036,
+      "reason": "Stop Loss: -45.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 5.721588929494222e-05
     }
   },
   "cd5e0e4630f4a973": {
@@ -623,6 +623,50 @@
       "roi_percent": -27.476821997809953,
       "reason": "Stop Loss: -27.5% loss exceeds 25.0% limit",
       "monitoring_hours": 0.8028943735361099
+    }
+  },
+  "6f27786d4575da86": {
+    "timestamp": 1759787060.5493038,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "take_profit_partial",
+    "process_id": 5539,
+    "content_hash": "6f27786d4575da86",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "level": "partial",
+      "roi_percent": 21.474047745552483,
+      "reason": "AI Partial Exit (30%): Take 30% profits: prudent risk management. Current ROI: +21.5%",
+      "monitoring_continues": true
+    }
+  },
+  "9f159c1058906571": {
+    "timestamp": 1759787123.6973724,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "take_profit_partial",
+    "process_id": 5539,
+    "content_hash": "9f159c1058906571",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "level": "partial",
+      "roi_percent": 33.11912570308349,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +33.1%",
+      "monitoring_continues": true
+    }
+  },
+  "4f03ab6249d424b6": {
+    "timestamp": 1759787543.7656114,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "sell",
+    "process_id": 5539,
+    "content_hash": "4f03ab6249d424b6",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -25.321700553555328,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.19581068754196168
     }
   }
 }

@@ -49,6 +49,7 @@ class TokenMonitor:
         self.min_poll_interval = 15  # Minimum 15 seconds
         self.max_poll_interval = 300  # Maximum 5 minutes
         self._stop_called = False  # Prevent double-stop
+        self._ai_outcome_recorded = False  # Track if AI learning outcome was recorded
         
     async def start_monitoring(self):
         """Start the monitoring task"""
@@ -73,9 +74,9 @@ class TokenMonitor:
             except asyncio.CancelledError:
                 pass
         
-        # AI LEARNING: Record outcomes (skip if already recorded by sell/TP handlers)
-        # SELL_SIGNAL and MAX_TAKE_PROFITS already record their outcomes before calling stop_monitoring
-        if reason not in [StopReason.SELL_SIGNAL, StopReason.MAX_TAKE_PROFITS]:
+        # AI LEARNING: Record outcomes ONLY if not already recorded by exit handlers
+        # Exit handlers set _ai_outcome_recorded=True after successful recording
+        if not self._ai_outcome_recorded:
             try:
                 hours_held = (time.time() - self.state.entry_time) / 3600
                 token_data = build_enriched_token_data(self.state)
@@ -95,11 +96,14 @@ class TokenMonitor:
                     final_roi=self.state.current_roi_pct,
                     max_roi=self.state.max_roi_pct,
                     hours_held=hours_held,
-                    conviction_score=getattr(self.state, 'conviction_score', 8)
+                    conviction_score=getattr(self.state, 'conviction_score', 8),
+                    exit_reason=reason.value
                 )
                 
+                logger.info(f"✅ Fallback AI learning recorded for {self.state.symbol} ({reason.value})")
+                
             except Exception as e:
-                logger.error(f"❌ Failed to record AI learning outcomes: {e}")
+                logger.error(f"❌ Failed to record AI learning outcomes in fallback: {e}")
         
         # PASSIVE LEARNING: Start post-exit tracking to learn if we sold too early/late
         try:
@@ -398,8 +402,23 @@ class TokenMonitor:
                     max_roi_achieved=self.state.max_roi_pct,
                     hours_held=hours_held
                 )
+                
+                # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
+                buy_signal_ai.record_buy_signal_outcome(
+                    token_data=token_data,
+                    final_roi=self.state.current_roi_pct,
+                    max_roi=self.state.max_roi_pct,
+                    hours_held=hours_held,
+                    conviction_score=getattr(self.state, 'conviction_score', 8),
+                    exit_reason="stop_loss"
+                )
+                
+                # Mark as recorded to prevent double-recording in stop_monitoring
+                self._ai_outcome_recorded = True
+                
             except Exception as e:
                 logger.error(f"❌ Failed to record sell signal outcome: {e}")
+                # Don't set flag - let stop_monitoring retry as fallback
             
             hours_held = (time.time() - self.state.entry_time) / 3600
             await self.manager._send_sell_signal(
@@ -436,8 +455,23 @@ class TokenMonitor:
                         max_roi_achieved=self.state.max_roi_pct,
                         hours_held=hours_held
                     )
+                    
+                    # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
+                    buy_signal_ai.record_buy_signal_outcome(
+                        token_data=token_data,
+                        final_roi=self.state.current_roi_pct,
+                        max_roi=self.state.max_roi_pct,
+                        hours_held=hours_held,
+                        conviction_score=getattr(self.state, 'conviction_score', 8),
+                        exit_reason="death_spiral"
+                    )
+                    
+                    # Mark as recorded to prevent double-recording in stop_monitoring
+                    self._ai_outcome_recorded = True
+                    
                 except Exception as e:
                     logger.error(f"❌ Failed to record death spiral outcome: {e}")
+                    # Don't set flag - let stop_monitoring retry as fallback
                 
                 hours_held = (time.time() - self.state.entry_time) / 3600
                 await self.manager._send_sell_signal(self.state, "Death Spiral Pattern Detected", monitoring_hours=hours_held)
@@ -449,6 +483,36 @@ class TokenMonitor:
             if trend_score <= -4:
                 # MARK SELL FIRST to prevent duplicate execution
                 self.state.signals_sent.append("SELL")
+                
+                # AI LEARNING: Record bearish trend sell outcome
+                try:
+                    hours_held = (time.time() - self.state.entry_time) / 3600
+                    token_data = build_enriched_token_data(self.state)
+                    
+                    exit_strategy_ai.record_sell_signal_outcome(
+                        token_data=token_data,
+                        sell_reason="bearish_trend",
+                        roi_at_exit=self.state.current_roi_pct,
+                        max_roi_achieved=self.state.max_roi_pct,
+                        hours_held=hours_held
+                    )
+                    
+                    # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
+                    buy_signal_ai.record_buy_signal_outcome(
+                        token_data=token_data,
+                        final_roi=self.state.current_roi_pct,
+                        max_roi=self.state.max_roi_pct,
+                        hours_held=hours_held,
+                        conviction_score=getattr(self.state, 'conviction_score', 8),
+                        exit_reason="bearish_trend"
+                    )
+                    
+                    # Mark as recorded to prevent double-recording in stop_monitoring
+                    self._ai_outcome_recorded = True
+                    
+                except Exception as e:
+                    logger.error(f"❌ Failed to record bearish trend outcome: {e}")
+                    # Don't set flag - let stop_monitoring retry as fallback
                 
                 await self.manager._send_sell_signal(
                     self.state, 
@@ -474,8 +538,23 @@ class TokenMonitor:
                         max_roi_achieved=self.state.max_roi_pct,
                         hours_held=hours_held
                     )
+                    
+                    # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
+                    buy_signal_ai.record_buy_signal_outcome(
+                        token_data=token_data,
+                        final_roi=self.state.current_roi_pct,
+                        max_roi=self.state.max_roi_pct,
+                        hours_held=hours_held,
+                        conviction_score=getattr(self.state, 'conviction_score', 8),
+                        exit_reason="major_drawdown"
+                    )
+                    
+                    # Mark as recorded to prevent double-recording in stop_monitoring
+                    self._ai_outcome_recorded = True
+                    
                 except Exception as e:
                     logger.error(f"❌ Failed to record major drawdown outcome: {e}")
+                    # Don't set flag - let stop_monitoring retry as fallback
                 
                 hours_held = (time.time() - self.state.entry_time) / 3600
                 await self.manager._send_sell_signal(
@@ -874,16 +953,14 @@ class TokenMonitoringManager:
                 # 🧠 RELOAD AI LEARNING DATA - CRITICAL FOR CONTINUOUS IMPROVEMENT
                 logger.info(f"🔄 Reloading AI learning data after {state.name} exit...")
                 try:
-                    # Import and reload exit strategy AI
-                    from exit_strategy_ai_learning import exit_learning_system
-                    if exit_learning_system:
-                        exit_learning_system.reload_learning_data()
+                    # Reload exit strategy AI (already imported at top)
+                    if exit_strategy_ai:
+                        exit_strategy_ai.reload_learning_data()
                         logger.info("✅ Exit Strategy AI learning data reloaded")
                     
-                    # Import and reload buy signal AI
-                    from buy_signal_ai_learning import buy_learning_system
-                    if buy_learning_system:
-                        buy_learning_system.reload_learning_data()
+                    # Reload buy signal AI (already imported at top)
+                    if buy_signal_ai:
+                        buy_signal_ai.reload_learning_data()
                         logger.info("✅ Buy Signal AI learning data reloaded")
                     
                     logger.info(f"🎓 AI systems updated - next signal will use {state.name} outcome data")

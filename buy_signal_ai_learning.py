@@ -293,13 +293,28 @@ class BuySignalAILearning:
             
             # ONLY LEARN FROM SUSTAINABLE PATTERNS OR CLEAR FAILURES
             if sustainable_assessment.get("sustainable", False) or sustainable_assessment.get("clear_failure", False):
-                self.buy_outcomes.append(outcome)
+                # DEDUPLICATION: Check if we already recorded this exact outcome recently
+                token_addr = token_data.get("address")
+                current_time = time.time()
+                is_duplicate = False
                 
-                # Learn from this outcome
-                self._update_learning_models(outcome)
+                for existing_outcome in self.buy_outcomes:
+                    # Check if same token + same exit_reason within 30 seconds
+                    if (existing_outcome.get("token_address") == token_addr and
+                        existing_outcome.get("exit_reason") == exit_reason and
+                        abs(existing_outcome.get("timestamp", 0) - current_time) < 30):
+                        is_duplicate = True
+                        logger.warning(f"🚫 DUPLICATE OUTCOME BLOCKED: {token_data.get('symbol')} - {exit_reason} already recorded {current_time - existing_outcome.get('timestamp', 0):.1f}s ago")
+                        break
                 
-                roi_status = "🚀 10x+" if outcome["was_10x_plus"] else "📈 Profitable" if outcome["was_profitable"] else "📉 Loss"
-                logger.info(f"📚 SUSTAINABLE LEARNING: {token_data.get('symbol')} - {roi_status} ({sustainable_assessment['reason']})")
+                if not is_duplicate:
+                    self.buy_outcomes.append(outcome)
+                    
+                    # Learn from this outcome
+                    self._update_learning_models(outcome)
+                    
+                    roi_status = "🚀 10x+" if outcome["was_10x_plus"] else "📈 Profitable" if outcome["was_profitable"] else "📉 Loss"
+                    logger.info(f"📚 SUSTAINABLE LEARNING: {token_data.get('symbol')} - {roi_status} ({sustainable_assessment['reason']})")
             else:
                 logger.warning(f"🚫 FILTERED OUT: {token_data.get('symbol')} - {sustainable_assessment['reason']} (not learning from unclear patterns)")
             
