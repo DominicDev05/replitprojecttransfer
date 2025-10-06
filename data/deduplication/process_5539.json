@@ -1,1 +1,16 @@
-{}
+{
+  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
+    "timestamp": 1759786794.6988459,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "token_name": "Sora AI Jake Paul",
+    "signal_type": "sell",
+    "process_id": 5539,
+    "content_hash": "cd5e0e4630f4a973",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "roi_percent": -27.476821997809953,
+      "reason": "Stop Loss: -27.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.8028943735361099
+    }
+  }
+}

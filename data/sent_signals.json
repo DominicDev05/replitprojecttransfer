@@ -291,32 +291,6 @@
       "signal_category": "EARLY_ENTRY"
     }
   },
-  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
-    "timestamp": 1759782916.1761386,
-    "ttl": 3600,
-    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "PerpFun DEX",
-      "roi_percent": -26.420454545454554,
-      "reason": "Stop Loss: -26.4% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.5960409889618555
-    }
-  },
-  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
-    "timestamp": 1759782951.361358,
-    "ttl": 3600,
-    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Sora AI Jake Paul",
-      "roi_percent": 10.296586457750411,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.3%",
-      "monitoring_hours": 0.48282175309128234
-    }
-  },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_sell": {
     "timestamp": 1759785389.8507988,
     "ttl": 3600,
@@ -396,6 +370,19 @@
       "roi_percent": 30.24660858470564,
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +30.2%",
       "monitoring_continues": true
+    }
+  },
+  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
+    "timestamp": 1759786794.6988342,
+    "ttl": 3600,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "roi_percent": -27.476821997809953,
+      "reason": "Stop Loss: -27.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.8028943735361099
     }
   }
 }
