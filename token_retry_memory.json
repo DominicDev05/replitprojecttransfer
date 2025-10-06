@@ -2690,14 +2690,18 @@
   },
   "6UgJJWfpnFqyqHcXYaxaLQ3ZH6L129Uy9STmtMEk8UcS": {
     "token_name": "Cap",
-    "attempts": 1,
-    "last_attempt_time": 1759785036.163327,
+    "attempts": 2,
+    "last_attempt_time": 1759786086.09977,
     "first_attempt_time": 1759785036.163327,
-    "last_rejection_reason": "5min volume spike 842.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 61.4x exceeds 50.0x limit (STANDARD, 24.0m old)",
     "rejection_history": [
       {
         "time": 1759785036.163327,
         "reason": "5min volume spike 842.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759786086.09977,
+        "reason": "Volume/MC ratio 61.4x exceeds 50.0x limit (STANDARD, 24.0m old)"
       }
     ]
   },
@@ -2938,6 +2942,58 @@
       {
         "time": 1759785902.241888,
         "reason": "5min volume spike 92.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "34ykGYPYYFx3ZCRAdSF7sipb7RkvweiGCG828EjKSQMf": {
+    "token_name": "UseUniversalX",
+    "attempts": 1,
+    "last_attempt_time": 1759786086.1137066,
+    "first_attempt_time": 1759786086.1137066,
+    "last_rejection_reason": "5min volume spike 171.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759786086.1137066,
+        "reason": "5min volume spike 171.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DxqTsZfvDLpq9n9Nz56cNBR51wQKjBqckfYRqCuzSXEj": {
+    "token_name": "PIPE NETWORK\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1759786086.1284542,
+    "first_attempt_time": 1759786086.1284542,
+    "last_rejection_reason": "5min volume spike 95.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759786086.1284542,
+        "reason": "5min volume spike 95.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "V9NuHJLL5PJ44BoLtNDWbQ2fiyXB14TVwpv9wxapump": {
+    "token_name": "Retarded Estate Tokenized Trust",
+    "attempts": 1,
+    "last_attempt_time": 1759786086.1560478,
+    "first_attempt_time": 1759786086.1560478,
+    "last_rejection_reason": "5min volume spike 85.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759786086.1560478,
+        "reason": "5min volume spike 85.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9zZLenAzHfpPzC31qmGupmwZ6xM67PZffioi5G6Lpump": {
+    "token_name": "WOB",
+    "attempts": 1,
+    "last_attempt_time": 1759786090.1603174,
+    "first_attempt_time": 1759786090.1603174,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759786090.1603174,
+        "reason": "No Solana trading pairs found"
       }
     ]
   }
