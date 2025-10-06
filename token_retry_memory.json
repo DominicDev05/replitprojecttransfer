@@ -4548,14 +4548,18 @@
   },
   "GNDXNJ1er9DvzWq6R6Gs6eu6sL6dUUYnGzVskJELe7ZE": {
     "token_name": "UxGsol",
-    "attempts": 1,
-    "last_attempt_time": 1759791353.7460363,
+    "attempts": 2,
+    "last_attempt_time": 1759792348.0486429,
     "first_attempt_time": 1759791353.7460363,
-    "last_rejection_reason": "5min volume spike 771.1x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 546.5x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759791353.7460363,
         "reason": "5min volume spike 771.1x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759792348.0486429,
+        "reason": "5min volume spike 546.5x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },

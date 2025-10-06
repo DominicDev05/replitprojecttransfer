@@ -328,7 +328,12 @@ class SecureTokenVerifier:
     
     def verify_signal_confidence(self, bot_confidence: float, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
-        Verify signal confidence and block 0% confidence signals
+        Verify signal confidence using FIXED THRESHOLDS (no AI self-imposed limits)
+        
+        SIMPLE SYSTEM:
+        - Below 50% confidence → BLOCKED (too risky)
+        - 50-65% confidence → LEARNING SIGNAL (experimental)
+        - Above 65% confidence → BUY SIGNAL (confident)
         
         Args:
             bot_confidence: Bot confidence percentage (0-100)
@@ -337,17 +342,27 @@ class SecureTokenVerifier:
         Returns:
             Tuple of (should_send_signal, reason)
         """
-        if bot_confidence <= 0:
-            reason = f"BLOCKED: 0% bot confidence (AI analysis failed)"
-            logger.error(f"🚨 CONFIDENCE BLOCK: {token_data.get('name', 'Unknown')[:15]} - {reason}")
+        token_name = token_data.get('name', 'Unknown')[:15]
+        
+        # BLOCKED: Below 50% confidence
+        if bot_confidence < 50:
+            reason = f"BLOCKED: {bot_confidence:.1f}% confidence below 50% threshold"
+            logger.warning(f"🚫 CONFIDENCE BLOCK: {token_name} - {reason}")
             return False, reason
         
-        if bot_confidence < 10:
-            reason = f"BLOCKED: {bot_confidence}% confidence too low (minimum 10%)"
-            logger.warning(f"⚠️ LOW CONFIDENCE BLOCK: {token_data.get('name', 'Unknown')[:15]} - {reason}")
-            return False, reason
+        # LEARNING SIGNAL: 50-65% confidence (experimental)
+        elif bot_confidence < 65:
+            token_data['signal_category'] = 'LEARNING_SIGNAL'
+            reason = f"LEARNING SIGNAL: {bot_confidence:.1f}% confidence (experimental, 50-65% range)"
+            logger.info(f"🧪 LEARNING SIGNAL: {token_name} - {reason}")
+            return True, reason
         
-        return True, f"Confidence OK: {bot_confidence}%"
+        # BUY SIGNAL: 65%+ confidence (confident)
+        else:
+            token_data['signal_category'] = 'BUY_SIGNAL'
+            reason = f"BUY SIGNAL: {bot_confidence:.1f}% confidence (confident, 65%+ range)"
+            logger.info(f"✅ BUY SIGNAL: {token_name} - {reason}")
+            return True, reason
 
 
 # Global instance
