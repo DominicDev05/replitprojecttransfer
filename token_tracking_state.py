@@ -69,6 +69,7 @@ class TrackingState:
     
     # Market cap tracking (for AI decisions and telegram signals)
     current_market_cap: int = 0
+    max_market_cap: int = 0  # Track peak market cap for accurate ROI/drawdown calculations
     
     # Take-profit configuration
     take_profit_levels: List[TakeProfitLevel] = None
@@ -109,6 +110,10 @@ class TrackingState:
         if self.current_market_cap == 0:
             self.current_market_cap = self.entry_market_cap
             
+        # Initialize max market cap to entry market cap if not set
+        if self.max_market_cap == 0:
+            self.max_market_cap = self.entry_market_cap
+            
         if self.signals_sent is None:
             self.signals_sent = []
             
@@ -130,16 +135,14 @@ class TrackingState:
         """Calculate maximum ROI seen using market cap"""
         if self.entry_market_cap == 0:
             return 0.0
-        max_mc = max(self.current_market_cap, self.entry_market_cap)
-        return ((max_mc - self.entry_market_cap) / self.entry_market_cap) * 100
+        return ((self.max_market_cap - self.entry_market_cap) / self.entry_market_cap) * 100
     
     @property
     def drawdown_from_peak_pct(self) -> float:
         """Calculate current drawdown from peak using market cap"""
-        max_mc = max(self.current_market_cap, self.entry_market_cap)
-        if max_mc == 0:
+        if self.max_market_cap == 0:
             return 0.0
-        return ((max_mc - self.current_market_cap) / max_mc) * 100
+        return ((self.max_market_cap - self.current_market_cap) / self.max_market_cap) * 100
     
     @property
     def is_expired(self) -> bool:

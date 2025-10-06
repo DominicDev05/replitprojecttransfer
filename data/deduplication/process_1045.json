@@ -1,0 +1,46 @@
+{
+  "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
+    "timestamp": 1759783790.196077,
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "token_name": "A Blank Canvas",
+    "signal_type": "sell",
+    "process_id": 1045,
+    "content_hash": "ac3909a6b3bd8d71",
+    "metadata": {
+      "token_name": "A Blank Canvas",
+      "roi_percent": -27.105781425610676,
+      "reason": "Stop Loss: -27.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 3.90045510398017e-05
+    }
+  },
+  "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS_sell": {
+    "timestamp": 1759783777.637893,
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "token_name": "Degen Duel",
+    "signal_type": "sell",
+    "process_id": 1045,
+    "content_hash": "ddbe68b45f9975ee",
+    "metadata": {
+      "token_name": "Degen Duel",
+      "roi_percent": -30.187398747756035,
+      "reason": "Stop Loss: -30.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.531094081732962
+    }
+  },
+  "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ_buy": {
+    "timestamp": 1759783784.4024577,
+    "token_address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
+    "token_name": "Pandjak",
+    "signal_type": "buy",
+    "process_id": 1045,
+    "content_hash": "b187d5a3116e74a7",
+    "metadata": {
+      "token_name": "Pandjak",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Pandjak:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "DATA_COLLECTION"
+    }
+  }
+}

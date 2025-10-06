@@ -1,0 +1,105 @@
+{
+  "address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
+  "symbol": "PANDJAK",
+  "name": "Pandjak",
+  "entry_time": 1759783787.1881409,
+  "entry_price": 0.0001617,
+  "entry_market_cap": 159889,
+  "entry_liquidity": 50138,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 5,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760042987.1881409,
+  "max_price_seen": 0.0001673,
+  "current_price": 0.0001672,
+  "last_price_update": 1759784061.9519746,
+  "current_market_cap": 167275,
+  "max_market_cap": 167356,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00048510000000000003,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008085,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0012936,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759783787.2468643,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759783821.342547,
+      "roi": 1.178942891631069
+    },
+    {
+      "timestamp": 1759783858.1495888,
+      "roi": 2.0626809849332974
+    },
+    {
+      "timestamp": 1759783865.144744,
+      "roi": 2.292840658206631
+    },
+    {
+      "timestamp": 1759783876.6710663,
+      "roi": 2.292840658206631
+    },
+    {
+      "timestamp": 1759783893.2505307,
+      "roi": 2.292840658206631
+    },
+    {
+      "timestamp": 1759783899.519659,
+      "roi": 1.7474623019719933
+    },
+    {
+      "timestamp": 1759783933.7021694,
+      "roi": 1.7474623019719933
+    },
+    {
+      "timestamp": 1759783970.7990162,
+      "roi": 2.4141748337909426
+    },
+    {
+      "timestamp": 1759784011.5151005,
+      "roi": 3.8232773986953448
+    },
+    {
+      "timestamp": 1759784027.0963254,
+      "roi": 4.670114892206468
+    },
+    {
+      "timestamp": 1759784053.755832,
+      "roi": 4.670114892206468
+    },
+    {
+      "timestamp": 1759784061.9519763,
+      "roi": 4.619454746730544
+    }
+  ]
+}

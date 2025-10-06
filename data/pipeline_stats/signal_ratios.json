@@ -1,16 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759697459.4852777,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 209764.02942454492,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759712655.1176362,
       "token_name": "Bjorn to be Alive",
       "token_address": "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump",
@@ -1199,8 +1189,128 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
       "market_cap": 198191.3152389887,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783783.7065253,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Sora AI Jake Paul:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
+      "market_cap": 211637.16905806615,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783787.1839998,
+      "token_name": "Pandjak",
+      "token_address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Pandjak:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 159889.5693919826,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783792.4468164,
+      "token_name": "A Blank Canvas",
+      "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 35.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 96983.256633321,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783870.3367674,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 63.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (63% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. positive name signals\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
+      "market_cap": 205925.33479782587,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783880.8322444,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Sora AI Jake Paul:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
+      "market_cap": 205925.33479782587,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783885.1450052,
+      "token_name": "ORDA FINANCE",
+      "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 168679.7758408592,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783903.745719,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Sora AI Jake Paul:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
+      "market_cap": 205475.23984022808,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783909.8740244,
+      "token_name": "ORDA FINANCE",
+      "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 167018.17383137034,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783914.220191,
+      "token_name": "A Blank Canvas",
+      "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 35.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 96983.256633321,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759784033.3184469,
+      "token_name": "ORDA FINANCE",
+      "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 170679.76814205036,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759784038.896093,
+      "token_name": "A Blank Canvas",
+      "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 36.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 96983.256633321,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759784066.4219155,
+      "token_name": "ORDA FINANCE",
+      "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 170679.76814205036,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759783062.1170769,
-  "total_signals": 120
+  "last_updated": 1759784066.421923,
+  "total_signals": 131
 }

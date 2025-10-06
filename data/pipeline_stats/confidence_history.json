@@ -2990,5 +2990,170 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783776.8924887,
+    "datetime": "2025-10-06 20:49:36",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783783.5531662,
+    "datetime": "2025-10-06 20:49:43",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783783.7302413,
+    "datetime": "2025-10-06 20:49:43",
+    "token_name": "Pandjak",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783787.0937295,
+    "datetime": "2025-10-06 20:49:47",
+    "token_name": "Pandjak",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783789.4724963,
+    "datetime": "2025-10-06 20:49:49",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783792.3909047,
+    "datetime": "2025-10-06 20:49:52",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783870.2925627,
+    "datetime": "2025-10-06 20:51:10",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 63.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783880.7911286,
+    "datetime": "2025-10-06 20:51:20",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783885.1068304,
+    "datetime": "2025-10-06 20:51:25",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783903.6850438,
+    "datetime": "2025-10-06 20:51:43",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783909.8177812,
+    "datetime": "2025-10-06 20:51:49",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759783914.1652317,
+    "datetime": "2025-10-06 20:51:54",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784033.0303588,
+    "datetime": "2025-10-06 20:53:53",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784038.8383374,
+    "datetime": "2025-10-06 20:53:58",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784066.3846488,
+    "datetime": "2025-10-06 20:54:26",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

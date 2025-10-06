@@ -2,37 +2,38 @@
   "address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
   "symbol": "CANVAS",
   "name": "A Blank Canvas",
-  "entry_time": 1759782680.770414,
-  "entry_price": 6.907e-05,
+  "entry_time": 1759784038.9009385,
+  "entry_price": 7.416e-05,
   "entry_market_cap": 96983,
-  "entry_liquidity": 33946,
+  "entry_liquidity": 35157,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 6,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760041880.770414,
-  "max_price_seen": 7.343e-05,
-  "current_price": 6.482e-05,
-  "last_price_update": 1759783212.7413754,
-  "current_market_cap": 64822,
+  "monitoring_deadline": 1760043238.9009385,
+  "max_price_seen": 7.416e-05,
+  "current_price": 7.416e-05,
+  "last_price_update": 1759784062.1965823,
+  "current_market_cap": 74169,
+  "max_market_cap": 96983,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00020721,
+      "target_price": 0.00022248,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.00034535,
+      "target_price": 0.00037079999999999996,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00055256,
+      "target_price": 0.00059328,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -49,48 +50,16 @@
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759782680.8294327,
-      "roi": 1.6070652960764362
+      "timestamp": 1759784038.9609795,
+      "roi": 0.0
     },
     {
-      "timestamp": 1759782714.8974597,
-      "roi": 1.6070652960764362
+      "timestamp": 1759784053.3978841,
+      "roi": -23.5237103409876
     },
     {
-      "timestamp": 1759782751.7320204,
-      "roi": 2.0848414651802516
-    },
-    {
-      "timestamp": 1759782792.2340956,
-      "roi": 6.312436658462437
-    },
-    {
-      "timestamp": 1759782836.6656353,
-      "roi": 6.312436658462437
-    },
-    {
-      "timestamp": 1759782885.5363426,
-      "roi": 5.096279137107273
-    },
-    {
-      "timestamp": 1759782939.1822743,
-      "roi": 2.229622122484439
-    },
-    {
-      "timestamp": 1759782998.2197917,
-      "roi": 3.489213841030837
-    },
-    {
-      "timestamp": 1759783063.0365663,
-      "roi": 0.7962936151730126
-    },
-    {
-      "timestamp": 1759783134.3438787,
-      "roi": 0.7962936151730126
-    },
-    {
-      "timestamp": 1759783212.7413762,
-      "roi": -6.153177935427819
+      "timestamp": 1759784062.196584,
+      "roi": -23.5237103409876
     }
   ]
 }

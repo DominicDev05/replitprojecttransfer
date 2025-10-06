@@ -2,38 +2,39 @@
   "address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
   "symbol": "FAKEPAUL",
   "name": "Sora AI Jake Paul",
-  "entry_time": 1759781212.696952,
-  "entry_price": 0.0001787,
-  "entry_market_cap": 177077,
-  "entry_liquidity": 55664,
+  "entry_time": 1759783903.7504325,
+  "entry_price": 0.0002059,
+  "entry_market_cap": 205475,
+  "entry_liquidity": 59570,
   "chart_momentum": "unknown",
-  "social_strength": 85,
-  "conviction_score": 7,
+  "social_strength": 70,
+  "conviction_score": 5,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760040412.696952,
-  "max_price_seen": 0.0002198,
-  "current_price": 0.0001832,
-  "last_price_update": 1759783232.098181,
-  "current_market_cap": 183290,
+  "monitoring_deadline": 1760043103.7504325,
+  "max_price_seen": 0.0002059,
+  "current_price": 0.0001739,
+  "last_price_update": 1759784062.0768628,
+  "current_market_cap": 173927,
+  "max_market_cap": 205963,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.0005361000000000001,
-      "target_multiplier": 3.0,
+      "target_price": 0.00049416,
+      "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0008935,
-      "target_multiplier": 5.0,
+      "target_price": 0.0008236,
+      "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0014296,
-      "target_multiplier": 8.0,
+      "target_price": 0.00131776,
+      "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
     }
@@ -49,100 +50,32 @@
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759781212.7460651,
+      "timestamp": 1759783903.8224735,
       "roi": 0.0
     },
     {
-      "timestamp": 1759781246.9376185,
-      "roi": -2.1264689423615057
+      "timestamp": 1759783937.90833,
+      "roi": 0.23749847913371458
     },
     {
-      "timestamp": 1759781283.7677703,
-      "roi": -4.42081701175154
+      "timestamp": 1759783974.7169335,
+      "roi": -1.7861053656162549
     },
     {
-      "timestamp": 1759781324.3221369,
-      "roi": -0.7274762171236735
+      "timestamp": 1759784015.2479312,
+      "roi": -2.930770166686945
     },
     {
-      "timestamp": 1759781368.8671324,
-      "roi": 2.574146614437607
+      "timestamp": 1759784026.9868593,
+      "roi": -9.700450176420489
     },
     {
-      "timestamp": 1759781417.7449574,
-      "roi": 5.4280917739227705
+      "timestamp": 1759784053.8627331,
+      "roi": -9.700450176420489
     },
     {
-      "timestamp": 1759781471.4145508,
-      "roi": 0.11191941801902902
-    },
-    {
-      "timestamp": 1759781530.4618924,
-      "roi": -0.33575825405708704
-    },
-    {
-      "timestamp": 1759781595.3706453,
-      "roi": 2.462227196418578
-    },
-    {
-      "timestamp": 1759782648.893475,
-      "roi": 11.863458310016787
-    },
-    {
-      "timestamp": 1759782711.9928222,
-      "roi": 22.9994404029099
-    },
-    {
-      "timestamp": 1759782742.6577132,
-      "roi": 17.795187465025176
-    },
-    {
-      "timestamp": 1759782803.300253,
-      "roi": 18.97034135422495
-    },
-    {
-      "timestamp": 1759782865.8594642,
-      "roi": 18.858421936205936
-    },
-    {
-      "timestamp": 1759782926.4493523,
-      "roi": 18.130945719082263
-    },
-    {
-      "timestamp": 1759782987.1951222,
-      "roi": 5.875769445998872
-    },
-    {
-      "timestamp": 1759783017.913015,
-      "roi": 5.875769445998872
-    },
-    {
-      "timestamp": 1759783048.7092826,
-      "roi": 3.9171796306659097
-    },
-    {
-      "timestamp": 1759783079.4192157,
-      "roi": 4.252937884722996
-    },
-    {
-      "timestamp": 1759783109.9270658,
-      "roi": 3.637381085618352
-    },
-    {
-      "timestamp": 1759783140.4823403,
-      "roi": 4.7006155567990975
-    },
-    {
-      "timestamp": 1759783170.993975,
-      "roi": 4.7006155567990975
-    },
-    {
-      "timestamp": 1759783201.5782065,
-      "roi": 2.518186905428092
-    },
-    {
-      "timestamp": 1759783232.098182,
-      "roi": 2.518186905428092
+      "timestamp": 1759784062.0768642,
+      "roi": -15.35369266334104
     }
   ]
 }

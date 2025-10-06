@@ -2,37 +2,38 @@
   "address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
   "symbol": "ORDA",
   "name": "ORDA FINANCE",
-  "entry_time": 1759780781.3677163,
-  "entry_price": 0.0001165,
-  "entry_market_cap": 117278,
-  "entry_liquidity": 43978,
+  "entry_time": 1759784066.428481,
+  "entry_price": 0.0001696,
+  "entry_market_cap": 170679,
+  "entry_liquidity": 53114,
   "chart_momentum": "unknown",
-  "social_strength": 85,
-  "conviction_score": 4,
+  "social_strength": 70,
+  "conviction_score": 5,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760039981.3677163,
-  "max_price_seen": 0.0001295,
-  "current_price": 0.0001235,
-  "last_price_update": 1759783225.334148,
-  "current_market_cap": 123545,
+  "monitoring_deadline": 1760043266.428481,
+  "max_price_seen": 0.0001696,
+  "current_price": 0.0001696,
+  "last_price_update": 1759784066.4924452,
+  "current_market_cap": 169696,
+  "max_market_cap": 170679,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.0003495,
+      "target_price": 0.0005088,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0005825,
+      "target_price": 0.000848,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.000932,
+      "target_price": 0.0013568,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -49,148 +50,8 @@
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759780781.4305387,
+      "timestamp": 1759784066.4924467,
       "roi": 0.0
-    },
-    {
-      "timestamp": 1759780815.137761,
-      "roi": -2.918454935622319
-    },
-    {
-      "timestamp": 1759780852.074662,
-      "roi": -2.317596566523603
-    },
-    {
-      "timestamp": 1759780892.747791,
-      "roi": 0.8583690987124439
-    },
-    {
-      "timestamp": 1759780937.3016279,
-      "roi": -3.4334763948497873
-    },
-    {
-      "timestamp": 1759780986.322725,
-      "roi": -1.2875536480686658
-    },
-    {
-      "timestamp": 1759781040.128894,
-      "roi": -4.8068669527897
-    },
-    {
-      "timestamp": 1759781099.2876897,
-      "roi": -5.064377682403428
-    },
-    {
-      "timestamp": 1759781164.2250488,
-      "roi": 0.25751072961374016
-    },
-    {
-      "timestamp": 1759781188.2241175,
-      "roi": 0.25751072961374016
-    },
-    {
-      "timestamp": 1759781196.896692,
-      "roi": 1.2875536480686658
-    },
-    {
-      "timestamp": 1759781231.0644326,
-      "roi": 3.86266094420601
-    },
-    {
-      "timestamp": 1759781268.0308628,
-      "roi": 11.158798283261806
-    },
-    {
-      "timestamp": 1759781328.699145,
-      "roi": 8.669527896995698
-    },
-    {
-      "timestamp": 1759781395.3565414,
-      "roi": -7.381974248927044
-    },
-    {
-      "timestamp": 1759781425.9606452,
-      "roi": -6.866952789699575
-    },
-    {
-      "timestamp": 1759781456.4662035,
-      "roi": -11.072961373390559
-    },
-    {
-      "timestamp": 1759781472.0313385,
-      "roi": -13.47639484978541
-    },
-    {
-      "timestamp": 1759781487.560497,
-      "roi": -13.47639484978541
-    },
-    {
-      "timestamp": 1759781503.10095,
-      "roi": -8.755364806866957
-    },
-    {
-      "timestamp": 1759781533.6322858,
-      "roi": -11.673819742489275
-    },
-    {
-      "timestamp": 1759781549.2209225,
-      "roi": -11.673819742489275
-    },
-    {
-      "timestamp": 1759781564.7326932,
-      "roi": -9.699570815450647
-    },
-    {
-      "timestamp": 1759781595.245519,
-      "roi": -10.901287553648066
-    },
-    {
-      "timestamp": 1759782651.186567,
-      "roi": 5.665236051502156
-    },
-    {
-      "timestamp": 1759782685.039494,
-      "roi": 9.012875536480685
-    },
-    {
-      "timestamp": 1759782721.8966312,
-      "roi": 7.46781115879829
-    },
-    {
-      "timestamp": 1759782762.3743165,
-      "roi": 7.381974248927044
-    },
-    {
-      "timestamp": 1759782806.9050868,
-      "roi": 6.1802575107296125
-    },
-    {
-      "timestamp": 1759782855.7823825,
-      "roi": 6.351931330472106
-    },
-    {
-      "timestamp": 1759782909.535969,
-      "roi": 10.557939914163079
-    },
-    {
-      "timestamp": 1759782970.1789143,
-      "roi": 9.44206008583692
-    },
-    {
-      "timestamp": 1759783036.7789764,
-      "roi": 10.643776824034326
-    },
-    {
-      "timestamp": 1759783097.9961953,
-      "roi": 10.386266094420609
-    },
-    {
-      "timestamp": 1759783158.7552176,
-      "roi": 9.785407725321882
-    },
-    {
-      "timestamp": 1759783225.3341484,
-      "roi": 6.00858369098712
     }
   ]
 }

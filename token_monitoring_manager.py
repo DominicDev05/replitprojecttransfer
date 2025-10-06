@@ -193,6 +193,10 @@ class TokenMonitor:
             current_market_cap = data.get('market_cap', 0)
             if current_market_cap > 0:
                 self.state.current_market_cap = int(current_market_cap)
+                # Track peak market cap for accurate ROI/drawdown calculations
+                if self.state.current_market_cap > self.state.max_market_cap:
+                    self.state.max_market_cap = self.state.current_market_cap
+                    logger.debug(f"📈 {self.state.symbol}: New peak MC ${self.state.max_market_cap:,.0f}")
                 logger.debug(f"📊 {self.state.symbol}: Updated market cap to ${current_market_cap:,.0f}")
             
             # **FIX: Update current liquidity for AI rug detection**
@@ -360,6 +364,14 @@ class TokenMonitor:
     
     async def _check_sell_signals(self):
         """Check for sell signal conditions"""
+        # IDEMPOTENT GUARD: Prevent duplicate SELL signals
+        if self.state.status == MonitoringStatus.STOPPED:
+            logger.debug(f"🛑 {self.state.symbol} already stopped, skipping sell checks")
+            return
+        if "SELL" in self.state.signals_sent:
+            logger.debug(f"🛑 {self.state.symbol} SELL already sent, skipping")
+            return
+        
         # Hard stop loss
         if self.state.current_roi_pct <= -self.state.hard_stop_pct:
             # AI LEARNING: Record sell signal outcome
@@ -778,6 +790,10 @@ class TokenMonitoringManager:
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
+            
+            # Mark SELL signal as sent to prevent duplicates
+            state.signals_sent.append("SELL")
+            state.last_signal_time = time.time()
             logger.info(f"✅ SAFE SIGNAL: Sell signal sent for {state.name} (from active monitoring)")
             
             # 📊 LOG TO HOURLY STATS

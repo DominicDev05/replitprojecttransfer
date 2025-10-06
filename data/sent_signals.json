@@ -234,16 +234,16 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
-    "timestamp": 1759780581.5750687,
+    "timestamp": 1759783914.9283507,
     "ttl": 3600,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -20.005667327854926,
-      "reason": "Major Drawdown: 37.1% from peak",
-      "monitoring_hours": 0.5389078234963947
+      "roi_percent": -26.56135611395812,
+      "reason": "Stop Loss: -26.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.6124590767754446e-05
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_buy": {
@@ -354,6 +354,47 @@
       "roi_percent": 10.643776824034326,
       "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.6%",
       "monitoring_hours": 0.6257478592130873
+    }
+  },
+  "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS_sell": {
+    "timestamp": 1759783777.6378798,
+    "ttl": 3600,
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Degen Duel",
+      "roi_percent": -30.187398747756035,
+      "reason": "Stop Loss: -30.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.531094081732962
+    }
+  },
+  "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ_buy": {
+    "timestamp": 1759783784.4024441,
+    "ttl": 86400,
+    "token_address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Pandjak",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Pandjak:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "DATA_COLLECTION"
+    }
+  },
+  "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump_sell": {
+    "timestamp": 1759783963.948464,
+    "ttl": 3600,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "X402 ",
+      "roi_percent": -25.127302326461848,
+      "reason": "Stop Loss: -25.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.8858065144883261
     }
   }
 }
