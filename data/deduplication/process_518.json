@@ -1,0 +1,44 @@
+{
+  "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK_sell": {
+    "timestamp": 1759774530.2676702,
+    "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
+    "token_name": "Cracked.fun",
+    "signal_type": "sell",
+    "process_id": 518,
+    "content_hash": "77486dce57d9fda8",
+    "metadata": {
+      "token_name": "Cracked.fun",
+      "roi_percent": -40.47029702970297,
+      "reason": "Stop Loss: -40.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.654069538778729
+    }
+  },
+  "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump_sell": {
+    "timestamp": 1759774532.5743759,
+    "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
+    "token_name": "GRAB AI",
+    "signal_type": "sell",
+    "process_id": 518,
+    "content_hash": "f40242cd0cdc3599",
+    "metadata": {
+      "token_name": "GRAB AI",
+      "roi_percent": -41.36921624173749,
+      "reason": "Stop Loss: -41.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.785057898428705
+    }
+  },
+  "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump_sell": {
+    "timestamp": 1759774534.7018065,
+    "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+    "token_name": "POOCOIN",
+    "signal_type": "sell",
+    "process_id": 518,
+    "content_hash": "4035ee00efad2552",
+    "metadata": {
+      "token_name": "POOCOIN",
+      "roi_percent": -31.12434847356665,
+      "reason": "Stop Loss: -31.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.447958997355567
+    }
+  }
+}

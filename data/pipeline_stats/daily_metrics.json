@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 111,
+    "total_decisions": 120,
     "high_confidence_bullish": 0,
-    "learning_signals": 111,
-    "avg_ai_confidence": 54.171171171171174,
-    "avg_conviction_score": 5.063063063063063,
-    "confidence_sum": 6013.0,
-    "conviction_sum": 562,
+    "learning_signals": 120,
+    "avg_ai_confidence": 55.016666666666666,
+    "avg_conviction_score": 5.15,
+    "confidence_sum": 6602.0,
+    "conviction_sum": 618,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -330,7 +330,16 @@
       "Degen Duel",
       "X402 ",
       "Degen Duel",
-      "Baby Pandu"
+      "Baby Pandu",
+      "POOCOIN",
+      "GRAB AI",
+      "Degen Duel",
+      "Degen Duel",
+      "Degen Duel",
+      "Degen Duel",
+      "Degen Duel",
+      "Degen Duel",
+      "Degen Duel"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

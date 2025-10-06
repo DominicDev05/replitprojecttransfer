@@ -1,1 +1,33 @@
-{}
+{
+  "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump_buy": {
+    "timestamp": 1759771704.6643517,
+    "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
+    "token_name": "GRAB AI",
+    "signal_type": "buy",
+    "process_id": 2516,
+    "content_hash": "86969f813e8749d0",
+    "metadata": {
+      "token_name": "GRAB AI",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why GRAB AI is a BUY:**\n1. viral social activity\n2. good liquidity 40.1%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 70.0,
+      "signal_category": "HIGH_CONVICTION"
+    }
+  },
+  "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump_take_profit_partial": {
+    "timestamp": 1759771900.7553864,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "take_profit_partial",
+    "process_id": 2516,
+    "content_hash": "0161a125d76c6fd1",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "level": "partial",
+      "roi_percent": 16.647834274952917,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +16.6%",
+      "monitoring_continues": true
+    }
+  }
+}

@@ -598,5 +598,30 @@
     "system_load": 11.76904296875,
     "disk_space_mb": 257618,
     "tracking_version": "2.0"
+  },
+  {
+    "tracking_id": "GRAB AI_1759771704",
+    "timestamp": "2025-10-06T17:28:24.685643",
+    "unix_timestamp": 1759771704,
+    "token_name": "GRAB AI",
+    "token_symbol": "GRAB",
+    "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
+    "signal_type": "HIGH_CONVICTION",
+    "conviction_score": 0,
+    "confidence_percentage": 43,
+    "market_cap_at_signal": 105180.47097020065,
+    "liquidity_at_signal": 42147.77,
+    "volume_5min_at_signal": 3706.0,
+    "volume_24h_at_signal": 185835.66,
+    "price_at_signal": 0.0001059,
+    "age_hours_at_signal": 2.2415892216666666,
+    "social_score": 85,
+    "telegram_sent": true,
+    "sender_type": "unified_sender",
+    "tracking_method": "offline_resistant",
+    "user_online_status": "unknown",
+    "system_load": 8.7431640625,
+    "disk_space_mb": 257611,
+    "tracking_version": "2.0"
   }
 ]

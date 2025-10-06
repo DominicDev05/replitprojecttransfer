@@ -909,8 +909,88 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
       "market_cap": 272572.0937896819,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759771515.2216694,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 222867.73967561385,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759771704.0686202,
+      "token_name": "GRAB AI",
+      "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why GRAB AI is a BUY:**\n1. viral social activity\n2. good liquidity 40.1%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 105180.47097020065,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774550.1090028,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 47232.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774558.1555111,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 47232.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774579.221985,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 47381.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774599.3359408,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 47381.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774616.389622,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 47381.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774643.348087,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 47381.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759771141.3189163,
-  "total_signals": 91
+  "last_updated": 1759774643.3480935,
+  "total_signals": 99
 }

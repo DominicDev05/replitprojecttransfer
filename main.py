@@ -2,6 +2,10 @@ import os
 import threading
 import asyncio
 import json
+import time
+import traceback
+import sys
+from datetime import datetime
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 from simple_signal_tracker import signal_tracker
@@ -25,26 +29,48 @@ class StatusHandler(BaseHTTPRequestHandler):
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
             
+            # Check bot health
+            bot_healthy = is_bot_healthy()
+            bot_uptime = get_bot_uptime()
+            
+            # Format uptime
+            if bot_uptime > 0:
+                uptime_hours = bot_uptime / 3600
+                if uptime_hours < 1:
+                    uptime_str = f"{int(bot_uptime / 60)} minutes"
+                else:
+                    uptime_str = f"{uptime_hours:.1f} hours"
+            else:
+                uptime_str = "N/A"
+            
+            status_emoji = "✅" if bot_healthy else "⚠️"
+            status_text = "Bot Running - CRASH-PROOF MODE" if bot_healthy else "Bot Thread Stopped"
+            status_color = "#48bb78" if bot_healthy else "#f56565"
+            
             # Simple status page HTML
             html = f"""
             <!DOCTYPE html>
             <html>
             <head>
                 <title>Solana Bot Status</title>
+                <meta http-equiv="refresh" content="30">
                 <style>
                     body {{ font-family: Arial; margin: 40px; background: #0f1419; color: white; }}
                     .card {{ background: #1a1f2e; padding: 20px; border-radius: 8px; margin: 20px 0; }}
                     .metric {{ display: inline-block; margin: 10px 20px 10px 0; }}
                     .value {{ font-size: 24px; color: #00d4ff; font-weight: bold; }}
                     .label {{ font-size: 14px; color: #a0aec0; }}
-                    .status {{ color: #48bb78; }}
+                    .status {{ color: {status_color}; }}
                 </style>
             </head>
             <body>
                 <h1>Solana Token Discovery Bot</h1>
                 <div class="card">
                     <h2>System Status</h2>
-                    <p class="status">✅ Bot Running - Telegram Delivery Active</p>
+                    <p class="status">{status_emoji} {status_text}</p>
+                    <p>Uptime: {uptime_str}</p>
+                    <p>Auto-restart: Enabled (50 max retries)</p>
+                    <p>Crash logs: /tmp/bot_crash.log</p>
                     <p>Channel: @coincatcheraibot</p>
                     <p>Discovery Interval: 5 minutes</p>
                 </div>
@@ -91,8 +117,15 @@ class StatusHandler(BaseHTTPRequestHandler):
         """Serve API status JSON"""
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
+            bot_healthy = is_bot_healthy()
+            bot_uptime = get_bot_uptime()
+            
             response = {
-                "status": "running",
+                "status": "healthy" if bot_healthy else "degraded",
+                "bot_thread_alive": bot_healthy,
+                "uptime_seconds": bot_uptime,
+                "crash_proof": True,
+                "max_retries": 50,
                 "telegram_channel": "@coincatcheraibot",
                 "performance": summary
             }
@@ -109,13 +142,83 @@ class StatusHandler(BaseHTTPRequestHandler):
         """Suppress request logging"""
         pass
 
+def log_crash(error_msg, exc_info=None):
+    """Log crashes to a dedicated crash log file"""
+    crash_log_path = '/tmp/bot_crash.log'
+    timestamp = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')
+    
+    with open(crash_log_path, 'a') as f:
+        f.write(f"\n{'='*80}\n")
+        f.write(f"CRASH at {timestamp}\n")
+        f.write(f"{'='*80}\n")
+        f.write(f"{error_msg}\n")
+        if exc_info:
+            f.write("\nFull Stack Trace:\n")
+            f.write(exc_info)
+        f.write(f"\n{'='*80}\n\n")
+    
+    print(f"❌ CRASH LOGGED to {crash_log_path}: {error_msg}")
+
 def start_bot_thread():
-    """Start the token discovery bot in a separate thread"""
-    try:
-        import start_bot
-        asyncio.run(start_bot.main())
-    except Exception as e:
-        print(f"Bot error: {e}")
+    """
+    Start the token discovery bot with auto-restart on crash.
+    
+    Features:
+    - Automatic restart after crashes
+    - Exponential backoff (30s, 60s, 120s, max 300s)
+    - Detailed crash logging to /tmp/bot_crash.log
+    - Max 50 restarts per session to prevent infinite loops
+    """
+    restart_count = 0
+    max_restarts = 50
+    base_delay = 30  # Start with 30 second delay
+    
+    while restart_count < max_restarts:
+        try:
+            if restart_count > 0:
+                # Calculate exponential backoff delay (30s, 60s, 120s, 240s, max 300s)
+                delay = min(base_delay * (2 ** (restart_count - 1)), 300)
+                print(f"⏰ Waiting {delay}s before restart #{restart_count}...")
+                time.sleep(delay)
+            
+            print(f"🚀 Starting bot (attempt #{restart_count + 1})...")
+            import start_bot
+            asyncio.run(start_bot.main())
+            
+            # If we reach here, bot exited cleanly (shouldn't happen in normal operation)
+            print("⚠️ Bot exited cleanly - this shouldn't happen during normal operation")
+            break
+            
+        except KeyboardInterrupt:
+            print("🛑 Bot stopped by user (Ctrl+C)")
+            break
+            
+        except Exception as e:
+            restart_count += 1
+            error_msg = f"Bot crashed (restart #{restart_count}/{max_restarts}): {str(e)}"
+            
+            # Get full stack trace
+            exc_info = ''.join(traceback.format_exception(*sys.exc_info()))
+            
+            # Log to crash file
+            log_crash(error_msg, exc_info)
+            
+            # Print to console
+            print(f"\n{'='*80}")
+            print(f"❌ {error_msg}")
+            print(f"{'='*80}")
+            print("Stack trace:")
+            print(exc_info)
+            print(f"{'='*80}\n")
+            
+            if restart_count >= max_restarts:
+                final_msg = f"🚨 FATAL: Bot crashed {max_restarts} times - giving up"
+                log_crash(final_msg)
+                print(final_msg)
+                print("Check /tmp/bot_crash.log for details")
+                break
+            
+            print(f"♻️ Auto-restarting bot in {min(base_delay * (2 ** restart_count), 300)}s...")
 
 def start_status_server():
     """Start the status web server"""
@@ -132,10 +235,26 @@ import fcntl
 
 # Module-level variable to hold the lock file handle (prevents lock from being released)
 _bot_lock_file = None
+_bot_thread = None
+_bot_start_time = None
+
+def is_bot_healthy():
+    """Check if bot thread is still alive"""
+    global _bot_thread
+    if _bot_thread is None:
+        return False
+    return _bot_thread.is_alive()
+
+def get_bot_uptime():
+    """Get bot uptime in seconds"""
+    global _bot_start_time
+    if _bot_start_time is None:
+        return 0
+    return time.time() - _bot_start_time
 
 def start_bot_with_lock():
     """Start bot only if we can acquire the lock (prevents duplicate instances)"""
-    global _bot_lock_file
+    global _bot_lock_file, _bot_thread, _bot_start_time
     lock_file_path = '/tmp/solana_bot.lock'
     try:
         _bot_lock_file = open(lock_file_path, 'w')
@@ -143,9 +262,11 @@ def start_bot_with_lock():
         fcntl.flock(_bot_lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         
         # We got the lock! Start the bot
-        print("✅ Lock acquired - starting bot (this worker is the master)")
-        bot_thread = threading.Thread(target=start_bot_thread, daemon=True)
-        bot_thread.start()
+        print("✅ Lock acquired - starting CRASH-PROOF bot (this worker is the master)")
+        print("📝 Crash logs will be written to: /tmp/bot_crash.log")
+        _bot_start_time = time.time()
+        _bot_thread = threading.Thread(target=start_bot_thread, daemon=True)
+        _bot_thread.start()
         
         # Keep lock file open by storing in module-level variable
         # Lock will be held until process dies
@@ -163,8 +284,15 @@ class SimpleApp:
         # Simple WSGI application for gunicorn
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
+            bot_healthy = is_bot_healthy()
+            bot_uptime = get_bot_uptime()
+            
             response_body = json.dumps({
-                "status": "running",
+                "status": "healthy" if bot_healthy else "degraded",
+                "bot_thread_alive": bot_healthy,
+                "uptime_seconds": bot_uptime,
+                "crash_proof": True,
+                "max_retries": 50,
                 "telegram_channel": "@coincatcheraibot", 
                 "performance": summary
             })
