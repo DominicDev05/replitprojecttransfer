@@ -9,6 +9,7 @@ import asyncio
 import logging
 import requests
 import math
+import fcntl
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from typing import Dict, List, Optional
@@ -21,6 +22,7 @@ logger = logging.getLogger(__name__)
 
 BERLIN_TZ = ZoneInfo("Europe/Berlin")
 LAST_SENT_FILE = "/tmp/last_hourly_report.json"
+SCHEDULER_LOCK_FILE = "/tmp/berlin_scheduler.lock"
 
 class BerlinHourlyScheduler:
     """Scheduler that sends reports at exact top of hour in Berlin timezone"""
@@ -29,9 +31,6 @@ class BerlinHourlyScheduler:
         self.telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN")
         # Admin channel for hourly reports only
         self.admin_channel = "-1002792384211"
-        
-        # Atomic lock to prevent duplicate sends
-        self.send_lock = threading.Lock()
         
         # Reference to the global state manager (injected to avoid circular imports)
         self.state_manager = state_manager
@@ -124,9 +123,16 @@ class BerlinHourlyScheduler:
                 logger.info(f"📌 Last sent timestamp: {self.last_sent_timestamp}")
                 logger.info("="*80)
                 
-                # Check if we already sent for this hour (atomic lock)
-                with self.send_lock:
-                    # Re-load timestamp from file to catch other scheduler instances
+                # CROSS-PROCESS LOCK: Acquire exclusive lock to prevent duplicate sends
+                # This prevents both old and new bot processes from sending simultaneously
+                lock_file = None
+                try:
+                    lock_file = open(SCHEDULER_LOCK_FILE, 'w')
+                    # Try to acquire exclusive lock (blocks until available)
+                    fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+                    logger.info("🔒 Acquired scheduler lock - checking if report needed")
+                    
+                    # Re-load timestamp from file to catch reports sent by other processes
                     file_timestamp = self._load_last_sent_timestamp()
                     
                     if file_timestamp == current_hour_timestamp:
@@ -146,6 +152,13 @@ class BerlinHourlyScheduler:
                         logger.info(f"✅ Report sent successfully for {current_hour_timestamp}")
                     else:
                         logger.warning(f"⏭️ SKIPPING: Already sent report for {current_hour_timestamp}")
+                    
+                finally:
+                    # Release lock
+                    if lock_file:
+                        fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+                        lock_file.close()
+                        logger.info("🔓 Released scheduler lock")
                 
                 # Sleep until next top of hour
                 sleep_duration = self._seconds_until_next_hour()

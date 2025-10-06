@@ -2022,5 +2022,33 @@
     "pattern_match_count": 531,
     "historical_win_rate": 0.009416195856873822,
     "datetime": "2025-10-06 10:27:24"
+  },
+  {
+    "token_name": "Baby Pandu",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "timestamp": 1759750537.1191819,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 383672.1664915404,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 576,
+    "historical_win_rate": 0.013888888888888888,
+    "datetime": "2025-10-06 11:35:37"
+  },
+  {
+    "token_name": "Baby Pandu",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "timestamp": 1759750538.131714,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 383672.1664915404,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 576,
+    "historical_win_rate": 0.013888888888888888,
+    "datetime": "2025-10-06 11:35:38"
   }
 ]

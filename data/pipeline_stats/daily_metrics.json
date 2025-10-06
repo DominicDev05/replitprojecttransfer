@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 31,
+    "total_decisions": 33,
     "high_confidence_bullish": 0,
-    "learning_signals": 31,
-    "avg_ai_confidence": 53.54838709677419,
-    "avg_conviction_score": 4.774193548387097,
-    "confidence_sum": 1660.0,
-    "conviction_sum": 148,
+    "learning_signals": 33,
+    "avg_ai_confidence": 53.333333333333336,
+    "avg_conviction_score": 4.787878787878788,
+    "confidence_sum": 1760.0,
+    "conviction_sum": 158,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -250,6 +250,8 @@
       "Baby Pandu",
       "Joi Grok Companion",
       "Joi Grok Companion",
+      "Baby Pandu",
+      "Baby Pandu",
       "Baby Pandu"
     ],
     "bullish_ratio": 0.0,
