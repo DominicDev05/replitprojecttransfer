@@ -1252,5 +1252,159 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759713058.6240394,
+    "datetime": "2025-10-06 01:10:58",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714059.691063,
+    "datetime": "2025-10-06 01:27:39",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714067.3116984,
+    "datetime": "2025-10-06 01:27:47",
+    "token_name": "CORGI",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714074.5613554,
+    "datetime": "2025-10-06 01:27:54",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714080.0491128,
+    "datetime": "2025-10-06 01:28:00",
+    "token_name": "CORGI",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714113.678709,
+    "datetime": "2025-10-06 01:28:33",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714120.1592088,
+    "datetime": "2025-10-06 01:28:40",
+    "token_name": "CORGI",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714140.0643373,
+    "datetime": "2025-10-06 01:29:00",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714146.1724303,
+    "datetime": "2025-10-06 01:29:06",
+    "token_name": "CORGI",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714170.0722735,
+    "datetime": "2025-10-06 01:29:30",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714180.2704525,
+    "datetime": "2025-10-06 01:29:40",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714198.4807582,
+    "datetime": "2025-10-06 01:29:58",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714375.394277,
+    "datetime": "2025-10-06 01:32:55",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759714379.0460258,
+    "datetime": "2025-10-06 01:32:59",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

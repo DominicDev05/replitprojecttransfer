@@ -300,8 +300,9 @@ Report Time: {now.strftime('%H:%M')} Berlin
     def log_discovery(self, count: int):
         self.tokens_discovered += count
     
-    def log_volume_passed(self):
-        self.tokens_passed_volume += 1
+    def log_volume_passed(self, count: int = 1):
+        """Log tokens that passed volume screening (supports batch counts)"""
+        self.tokens_passed_volume += count
     
     def log_security_passed(self):
         self.tokens_passed_security += 1

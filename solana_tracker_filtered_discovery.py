@@ -76,6 +76,10 @@ class SolanaTrackerFilteredDiscovery:
             "Connection": "keep-alive"
         }
         
+        # METRICS TRACKING: Track actual discovery counts for accurate hourly reports
+        self.last_discovery_count = 0  # Actual tokens discovered from API (before filtering)
+        self.last_volume_passed_count = 0  # Tokens that passed volume screening
+        
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
     
     def get_timestamp_72h_ago(self) -> int:
@@ -567,6 +571,9 @@ class SolanaTrackerFilteredDiscovery:
         volume_filtered_tokens = self.apply_volume_ratio_prescreening_with_retry(age_filtered_tokens)
         logger.info(f"Volume pre-screening: {len(age_filtered_tokens)} → {len(volume_filtered_tokens)} tokens")
         
+        # METRICS: Track volume passed count for accurate hourly reports
+        self.last_volume_passed_count = len(volume_filtered_tokens)
+        
         normalized_tokens = []
         
         for token in volume_filtered_tokens:
@@ -650,9 +657,14 @@ class SolanaTrackerFilteredDiscovery:
         
         if not raw_tokens:
             logger.warning("No tokens returned from Solana Tracker API")
+            self.last_discovery_count = 0
+            self.last_volume_passed_count = 0
             return []
         
-        # Normalize the data
+        # METRICS: Track actual discovery count (before any filtering)
+        self.last_discovery_count = len(raw_tokens)
+        
+        # Normalize the data (includes age + volume filtering)
         normalized_tokens = self.normalize_token_data(raw_tokens)
         
         # IMPROVED DISCOVERY: Mix new tokens + re-evaluation of old tokens
@@ -673,10 +685,10 @@ class SolanaTrackerFilteredDiscovery:
                 new_tokens.append(token)
             else:
                 # Previously seen token - add to re-evaluation candidates
-                # Re-evaluate 20% of previously seen tokens (metrics may have improved)
-                if len(re_eval_tokens) < max(1, len(normalized_tokens) // 5):
-                    token['is_reevaluation'] = True
-                    re_eval_tokens.append(token)
+                # USER REQUIREMENT: Process ALL tokens in batch - no artificial limits!
+                # This ensures promising tokens like Bjorn aren't skipped
+                token['is_reevaluation'] = True
+                re_eval_tokens.append(token)
         
         # Combine new tokens + re-evaluation tokens
         final_tokens = new_tokens + re_eval_tokens

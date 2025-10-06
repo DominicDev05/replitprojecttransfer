@@ -115,11 +115,16 @@ async def main():
             # Get tokens from discovery
             filtered_tokens = solana_tracker_discovery.discover_tokens()
             
+            # METRICS FIX: Log ACTUAL discovery count EVERY cycle (even if no tokens to process)
+            # This ensures hourly reports are accurate regardless of downstream filtering
+            actual_discovered = solana_tracker_discovery.last_discovery_count
+            actual_volume_passed = solana_tracker_discovery.last_volume_passed_count
+            berlin_scheduler.log_discovery(actual_discovered)
+            berlin_scheduler.log_volume_passed(actual_volume_passed)
+            logger.info(f"📊 METRICS: {actual_discovered} discovered → {actual_volume_passed} passed volume → {len(filtered_tokens)} for processing")
+            
             if filtered_tokens:
                 logger.info(f"✅ Found {len(filtered_tokens)} tokens for processing")
-                
-                # Track discovery statistics
-                berlin_scheduler.log_discovery(len(filtered_tokens))
                 
                 # Sort tokens by market cap descending to process best candidates first
                 filtered_tokens_sorted = sorted(filtered_tokens, 
