@@ -686,7 +686,9 @@ async def main():
                                             entry_liquidity=int(token_data.get('liquidity', 0)),
                                             chart_momentum=token_data.get('trend_direction', 'neutral'),
                                             social_strength=token_data.get('social_score', 50),
-                                            conviction_score=conviction_score
+                                            conviction_score=conviction_score,
+                                            signal_type=signal_type,
+                                            ai_confidence=final_confidence
                                         )
                                         
                                         if monitoring_started:

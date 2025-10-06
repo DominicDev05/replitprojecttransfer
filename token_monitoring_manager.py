@@ -582,7 +582,9 @@ class TokenMonitoringManager:
         entry_liquidity: int = 0,
         chart_momentum: str = "neutral", 
         social_strength: int = 50,
-        conviction_score: int = 8
+        conviction_score: int = 8,
+        signal_type: str = "UNKNOWN",
+        ai_confidence: float = 0
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
@@ -597,7 +599,9 @@ class TokenMonitoringManager:
                 entry_liquidity=entry_liquidity,
                 chart_momentum=chart_momentum,
                 social_strength=social_strength,
-                conviction_score=conviction_score
+                conviction_score=conviction_score,
+                signal_type=signal_type,
+                ai_confidence=ai_confidence
             )
             
             # AI LEARNING: Get AI-adjusted take-profit levels
@@ -758,10 +762,10 @@ class TokenMonitoringManager:
                         entry_timestamp=datetime.fromtimestamp(state.entry_time),
                         entry_price=state.entry_price,
                         entry_market_cap=state.entry_market_cap,
-                        entry_liquidity=getattr(state, 'entry_liquidity', 0),
-                        entry_signal_type=getattr(state, 'signal_type', 'UNKNOWN'),
-                        entry_conviction_score=getattr(state, 'conviction_score', 0),
-                        entry_ai_confidence=getattr(state, 'ai_confidence', 0),
+                        entry_liquidity=state.entry_liquidity,
+                        entry_signal_type=state.signal_type,
+                        entry_conviction_score=state.conviction_score,
+                        entry_ai_confidence=state.ai_confidence,
                         exit_timestamp=datetime.now(),
                         exit_price=state.current_price,
                         exit_market_cap=state.current_market_cap,
@@ -846,10 +850,10 @@ class TokenMonitoringManager:
                         entry_timestamp=datetime.fromtimestamp(state.entry_time),
                         entry_price=state.entry_price,
                         entry_market_cap=state.entry_market_cap,
-                        entry_liquidity=getattr(state, 'entry_liquidity', 0),
-                        entry_signal_type=getattr(state, 'signal_type', 'UNKNOWN'),
-                        entry_conviction_score=getattr(state, 'conviction_score', 0),
-                        entry_ai_confidence=getattr(state, 'ai_confidence', 0),
+                        entry_liquidity=state.entry_liquidity,
+                        entry_signal_type=state.signal_type,
+                        entry_conviction_score=state.conviction_score,
+                        entry_ai_confidence=state.ai_confidence,
                         exit_timestamp=datetime.now(),
                         exit_price=state.current_price,
                         exit_market_cap=state.current_market_cap,

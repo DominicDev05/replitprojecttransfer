@@ -57,6 +57,8 @@ class TrackingState:
     chart_momentum: str = "neutral"  # bullish/neutral/bearish
     social_strength: int = 50  # 0-100 score
     conviction_score: int = 8  # conviction score used for signal
+    signal_type: str = "UNKNOWN"  # SNIPER, EARLY_ENTRY, LEARNING, etc.
+    ai_confidence: float = 0  # AI confidence percentage (0-100)
     
     # Monitoring state
     status: MonitoringStatus = MonitoringStatus.ACTIVE

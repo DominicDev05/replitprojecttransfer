@@ -2647,14 +2647,18 @@
   },
   "3x3XkXXc3vptd2SnZSJx5ZCm5jhH87hcUWEZde6Ekcid": {
     "token_name": "@krakenfx",
-    "attempts": 1,
-    "last_attempt_time": 1759784853.7255032,
+    "attempts": 2,
+    "last_attempt_time": 1759785758.4199615,
     "first_attempt_time": 1759784853.7255032,
-    "last_rejection_reason": "5min volume spike 865.0x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 420.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759784853.7255032,
         "reason": "5min volume spike 865.0x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759785758.4199615,
+        "reason": "5min volume spike 420.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -2840,6 +2844,35 @@
       {
         "time": 1759785606.5179412,
         "reason": "5min volume spike 55.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GSD4PJ23frUDhGPuJV52CgUBaFecECTzfccG3t6mVYT1": {
+    "token_name": "WhopperCoin",
+    "attempts": 1,
+    "last_attempt_time": 1759785734.7651243,
+    "first_attempt_time": 1759785734.7651243,
+    "last_rejection_reason": "5min volume spike 53.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785734.7651243,
+        "reason": "5min volume spike 53.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "2mxDq1wViqF3hwZP8fQBDeKdPZ97pusd7dd7Pq6Hpump": {
+    "token_name": "Pumpfun Streamer University",
+    "attempts": 4,
+    "last_attempt_time": 1759785736.179257,
+    "first_attempt_time": 1759785736.179257,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.8x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.8x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759785736.179257,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.8x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
       }
     ]
   }
