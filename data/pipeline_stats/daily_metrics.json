@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 57,
+    "total_decisions": 67,
     "high_confidence_bullish": 0,
-    "learning_signals": 57,
-    "avg_ai_confidence": 51.8421052631579,
-    "avg_conviction_score": 4.7368421052631575,
-    "confidence_sum": 2955.0,
-    "conviction_sum": 270,
+    "learning_signals": 67,
+    "avg_ai_confidence": 52.62686567164179,
+    "avg_conviction_score": 4.835820895522388,
+    "confidence_sum": 3526.0,
+    "conviction_sum": 324,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -276,7 +276,17 @@
       "Cracked.fun",
       "PerpFun DEX",
       "WEN RRARI",
-      "EGOD"
+      "EGOD",
+      "Baby Pandu",
+      "Baby Pandu",
+      "Sora AI Jake Paul",
+      "Sora AI Jake Paul",
+      "Degen Duel",
+      "Degen Duel",
+      "Phants",
+      "Phants",
+      "GRAB AI",
+      "PerpFun DEX"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -1868,5 +1868,115 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767004.767586,
+    "datetime": "2025-10-06 16:10:04",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767007.1621776,
+    "datetime": "2025-10-06 16:10:07",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767011.1546302,
+    "datetime": "2025-10-06 16:10:11",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 70.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767014.058004,
+    "datetime": "2025-10-06 16:10:14",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 62.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767017.345398,
+    "datetime": "2025-10-06 16:10:17",
+    "token_name": "Degen Duel",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767020.6975412,
+    "datetime": "2025-10-06 16:10:20",
+    "token_name": "Degen Duel",
+    "ai_confidence": 73.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767022.8967886,
+    "datetime": "2025-10-06 16:10:22",
+    "token_name": "Phants",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767025.1471035,
+    "datetime": "2025-10-06 16:10:25",
+    "token_name": "Phants",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767034.3316393,
+    "datetime": "2025-10-06 16:10:34",
+    "token_name": "GRAB AI",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767214.2601695,
+    "datetime": "2025-10-06 16:13:34",
+    "token_name": "PerpFun DEX",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]
