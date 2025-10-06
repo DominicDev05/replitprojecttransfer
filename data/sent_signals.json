@@ -234,7 +234,7 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
-    "timestamp": 1759789375.3472435,
+    "timestamp": 1759789503.2222636,
     "ttl": 3600,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "signal_type": "sell",
@@ -243,7 +243,7 @@
       "token_name": "A Blank Canvas",
       "roi_percent": -40.16374003691369,
       "reason": "Stop Loss: -40.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 6.384279992845323e-05
+      "monitoring_hours": 6.030089325375027e-05
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_buy": {

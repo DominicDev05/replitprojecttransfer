@@ -3914,5 +3914,47 @@
         "reason": "5min volume spike 694.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "43o4XVPrWPisSxCW21bG35H5fHtCvD43vxBKv6YGyGsb": {
+    "token_name": "Y U NO",
+    "attempts": 1,
+    "last_attempt_time": 1759789415.9689178,
+    "first_attempt_time": 1759789415.9689178,
+    "last_rejection_reason": "5min volume spike 1426.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759789415.9689178,
+        "reason": "5min volume spike 1426.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5LrRBeup9GmRFgwRRqr4ki7gt9YwZGNWLrVmxkzQvYH3": {
+    "token_name": "froge",
+    "attempts": 1,
+    "last_attempt_time": 1759789416.020223,
+    "first_attempt_time": 1759789416.020223,
+    "last_rejection_reason": "5min volume spike 964.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759789416.020223,
+        "reason": "5min volume spike 964.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "eYnwvxugXYU9n4LWiEvZtUve93YxyFFKRwow1icpump": {
+    "token_name": "CHIGGA ZHAO",
+    "attempts": 4,
+    "last_attempt_time": 1759789497.8801386,
+    "first_attempt_time": 1759789497.8801386,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 42.4x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 42.4x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759789497.8801386,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 42.4x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }

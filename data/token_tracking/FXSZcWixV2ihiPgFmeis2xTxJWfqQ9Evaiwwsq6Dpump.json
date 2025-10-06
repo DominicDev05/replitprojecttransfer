@@ -2,7 +2,7 @@
   "address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
   "symbol": "CANVAS",
   "name": "A Blank Canvas",
-  "entry_time": 1759789374.592383,
+  "entry_time": 1759789502.4954858,
   "entry_price": 5.803e-05,
   "entry_market_cap": 96983,
   "entry_liquidity": 31168,
@@ -12,10 +12,10 @@
   "signal_type": "EARLY_ENTRY",
   "ai_confidence": 68.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1760048574.592383,
+  "monitoring_deadline": 1760048702.4954858,
   "max_price_seen": 5.803e-05,
   "current_price": 5.803e-05,
-  "last_price_update": 1759789374.6684432,
+  "last_price_update": 1759789502.5592637,
   "current_market_cap": 58031,
   "max_market_cap": 96983,
   "take_profit_levels": [
@@ -44,18 +44,18 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1759789376.1656735,
+  "last_signal_time": 1759789504.0316026,
   "signals_sent": [
     "SELL",
     "SELL"
   ],
   "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1759789376.6883755,
+  "stop_time": 1759789504.551426,
   "final_price": 5.803e-05,
   "final_roi_pct": -40.16374003691369,
   "roi_history": [
     {
-      "timestamp": 1759789374.668445,
+      "timestamp": 1759789502.5592651,
       "roi": 0.0
     }
   ]

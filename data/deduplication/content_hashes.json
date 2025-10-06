@@ -321,17 +321,17 @@
     }
   },
   "660cdcec104ecc78": {
-    "timestamp": 1759789375.347258,
+    "timestamp": 1759789503.2222826,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "token_name": "A Blank Canvas",
     "signal_type": "sell",
-    "process_id": 11241,
+    "process_id": 11936,
     "content_hash": "660cdcec104ecc78",
     "metadata": {
       "token_name": "A Blank Canvas",
       "roi_percent": -40.16374003691369,
       "reason": "Stop Loss: -40.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 6.384279992845323e-05
+      "monitoring_hours": 6.030089325375027e-05
     }
   },
   "acd6dec7749ce070": {

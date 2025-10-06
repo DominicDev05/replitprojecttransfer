@@ -3606,5 +3606,60 @@
     "signal_category": "EARLY_ENTRY",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789431.882935,
+    "datetime": "2025-10-06 22:23:51",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789436.3450143,
+    "datetime": "2025-10-06 22:23:56",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789479.4269485,
+    "datetime": "2025-10-06 22:24:39",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789497.0693676,
+    "datetime": "2025-10-06 22:24:57",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759789502.460532,
+    "datetime": "2025-10-06 22:25:02",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

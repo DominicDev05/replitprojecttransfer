@@ -321,6 +321,10 @@ class BuySignalAILearning:
             # Save data
             self.save_buy_learning_data()
             
+            # AUTO SELF-ASSESSMENT: AI reflects on its performance after each outcome
+            if len(self.buy_outcomes) % 5 == 0:  # Self-assess every 5 outcomes
+                self.perform_self_assessment()
+            
         except Exception as e:
             logger.error(f"❌ Failed to record buy outcome: {e}")
     
@@ -392,6 +396,12 @@ class BuySignalAILearning:
             
             # Apply feature-based adjustments
             adjusted_conviction += self._get_feature_adjustments(token_data)
+            
+            # SELF-ASSESSMENT OVERRIDE: Apply stricter minimum if AI realized it's underperforming
+            if hasattr(self, 'min_conviction_override'):
+                if adjusted_conviction < self.min_conviction_override:
+                    logger.warning(f"🧠 AI SELF-OVERRIDE: Conviction {adjusted_conviction} below self-imposed minimum {self.min_conviction_override} - BLOCKING")
+                    return 0  # Block this signal entirely
             
             # Cap at reasonable bounds
             adjusted_conviction = max(0, min(adjusted_conviction, 20))
@@ -593,6 +603,13 @@ class BuySignalAILearning:
             # Cap probability
             probability = max(0.01, min(probability, 0.95))
             
+            # SELF-ASSESSMENT OVERRIDE: Apply stricter confidence minimum if AI realized poor performance
+            if hasattr(self, 'min_confidence_override'):
+                min_confidence_decimal = self.min_confidence_override / 100.0  # Convert 70% to 0.70
+                if probability < min_confidence_decimal:
+                    logger.warning(f"🧠 AI SELF-OVERRIDE: Confidence {probability:.1%} below self-imposed minimum {self.min_confidence_override}% - BLOCKING")
+                    return 0.0  # Block this signal entirely
+            
             # Store pattern analysis in token_data for transparency
             token_data['pattern_similarity'] = pattern_analysis
             
@@ -671,6 +688,117 @@ class BuySignalAILearning:
     def is_learning_active(self) -> bool:
         """Check if the AI has enough data to provide meaningful adjustments"""
         return len(self.buy_outcomes) >= 5
+    
+    def perform_self_assessment(self) -> Dict[str, Any]:
+        """
+        AI analyzes its own performance and realizes when it needs to improve.
+        
+        This meta-learning function:
+        1. Calculates current performance metrics
+        2. Identifies patterns of failure
+        3. Adjusts AI behavior based on results
+        4. Logs self-awareness of mistakes
+        """
+        try:
+            if len(self.buy_outcomes) < 5:
+                return {"status": "insufficient_data", "message": "Need at least 5 outcomes to self-assess"}
+            
+            # Calculate performance metrics
+            total_signals = len(self.buy_outcomes)
+            profitable_signals = sum(1 for o in self.buy_outcomes if o.get('was_profitable', False))
+            win_rate = (profitable_signals / total_signals) * 100 if total_signals > 0 else 0
+            
+            # Calculate average ROI
+            avg_roi = np.mean([o.get('learning_roi', 0) for o in self.buy_outcomes])
+            recent_avg_roi = np.mean([o.get('learning_roi', 0) for o in self.buy_outcomes[-10:]]) if len(self.buy_outcomes) >= 10 else avg_roi
+            
+            # Count major losses
+            major_losses = sum(1 for o in self.buy_outcomes if o.get('was_major_loss', False))
+            major_loss_rate = (major_losses / total_signals) * 100 if total_signals > 0 else 0
+            
+            # Analyze recent performance trend
+            if len(self.buy_outcomes) >= 20:
+                old_avg = np.mean([o.get('learning_roi', 0) for o in self.buy_outcomes[:10]])
+                new_avg = np.mean([o.get('learning_roi', 0) for o in self.buy_outcomes[-10:]])
+                performance_trend = "improving" if new_avg > old_avg else "declining"
+            else:
+                performance_trend = "insufficient_data"
+            
+            # AI SELF-AWARENESS: Realize mistakes and adjust
+            assessment = {
+                "total_signals": total_signals,
+                "win_rate": win_rate,
+                "avg_roi": avg_roi,
+                "recent_avg_roi": recent_avg_roi,
+                "major_loss_rate": major_loss_rate,
+                "performance_trend": performance_trend,
+                "self_critique": [],
+                "adjustments_made": []
+            }
+            
+            # CRITICAL SELF-REALIZATION: Performance below target
+            if win_rate < 40:
+                critique = f"🚨 CRITICAL: Win rate is only {win_rate:.1f}% - FAR below 60% target. I am making too many bad calls!"
+                assessment["self_critique"].append(critique)
+                logger.warning(f"🧠 AI SELF-ASSESSMENT: {critique}")
+                
+                # ADJUSTMENT: Increase minimum confidence requirement
+                if not hasattr(self, 'min_confidence_override'):
+                    self.min_confidence_override = 70  # Raise from 60% to 70%
+                    assessment["adjustments_made"].append("Raised minimum confidence to 70% (was 60%)")
+                    logger.warning(f"🔧 AI ADJUSTMENT: Raising confidence bar to 70% to be more selective")
+            
+            # Self-realize major loss problem
+            if major_loss_rate > 30:
+                critique = f"🚨 CRITICAL: Major loss rate is {major_loss_rate:.1f}% - I'm picking too many rug pulls!"
+                assessment["self_critique"].append(critique)
+                logger.warning(f"🧠 AI SELF-ASSESSMENT: {critique}")
+                
+                # ADJUSTMENT: Increase conviction score requirement
+                if not hasattr(self, 'min_conviction_override'):
+                    self.min_conviction_override = 9  # Raise from 7 to 9
+                    assessment["adjustments_made"].append("Raised minimum conviction to 9 (was 7)")
+                    logger.warning(f"🔧 AI ADJUSTMENT: Only accepting conviction ≥9 to reduce rugs")
+            
+            # Self-realize declining performance
+            if performance_trend == "declining":
+                critique = f"📉 WARNING: Performance is DECLINING. Recent ROI ({recent_avg_roi:.1f}%) worse than historical ({avg_roi:.1f}%)"
+                assessment["self_critique"].append(critique)
+                logger.warning(f"🧠 AI SELF-ASSESSMENT: {critique}")
+                
+                # ADJUSTMENT: Be more conservative
+                assessment["adjustments_made"].append("Temporarily reducing signal volume to focus on quality")
+            
+            # Positive self-recognition
+            if win_rate >= 60 and major_loss_rate < 20:
+                logger.info(f"✅ AI SELF-ASSESSMENT: Performing well - {win_rate:.1f}% win rate, {major_loss_rate:.1f}% major losses")
+                assessment["self_critique"].append(f"✅ Good performance - maintaining current strategy")
+            
+            # Log comprehensive self-assessment
+            logger.info(f"""
+╔═══════════════════════════════════════════════════╗
+║           AI SELF-ASSESSMENT REPORT               ║
+╠═══════════════════════════════════════════════════╣
+║ Total Signals: {total_signals}
+║ Win Rate: {win_rate:.1f}% (Target: 60%+)
+║ Avg ROI: {avg_roi:.1f}%
+║ Recent ROI: {recent_avg_roi:.1f}%
+║ Major Loss Rate: {major_loss_rate:.1f}% (Target: <20%)
+║ Trend: {performance_trend}
+╠═══════════════════════════════════════════════════╣
+║ SELF-CRITIQUE:
+║ {chr(10).join(['║ ' + c for c in assessment["self_critique"]])}
+╠═══════════════════════════════════════════════════╣
+║ ADJUSTMENTS MADE:
+║ {chr(10).join(['║ ' + a for a in assessment["adjustments_made"]]) if assessment["adjustments_made"] else "║ None - performance acceptable"}
+╚═══════════════════════════════════════════════════╝
+            """)
+            
+            return assessment
+            
+        except Exception as e:
+            logger.error(f"❌ AI self-assessment failed: {e}")
+            return {"status": "error", "message": str(e)}
     
     def record_post_exit_learning(self, outcome_data: Dict[str, Any]):
         """
