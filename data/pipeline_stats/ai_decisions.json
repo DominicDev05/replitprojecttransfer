@@ -390,5 +390,61 @@
     "pattern_match_count": 584,
     "historical_win_rate": 0.0136986301369863,
     "datetime": "2025-10-06 16:13:34"
+  },
+  {
+    "token_name": "POOCOIN",
+    "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+    "timestamp": 1759767400.6591723,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 279794.2338201878,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+    "pattern_match_count": 584,
+    "historical_win_rate": 0.0136986301369863,
+    "datetime": "2025-10-06 16:16:40"
+  },
+  {
+    "token_name": "POOCOIN",
+    "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+    "timestamp": 1759767403.1533027,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 280507.2628177361,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+    "pattern_match_count": 584,
+    "historical_win_rate": 0.0136986301369863,
+    "datetime": "2025-10-06 16:16:43"
+  },
+  {
+    "token_name": "WEN RRARI",
+    "token_address": "ExKmHUJNGEqLxHdRKQyrqHDhqYZmoUTrQG843SqQpump",
+    "timestamp": 1759767405.4508283,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 109417.2424519462,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why WEN RRARI is a BUY:**\n1. viral social activity\n2. good liquidity 39.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 534,
+    "historical_win_rate": 0.0056179775280898875,
+    "datetime": "2025-10-06 16:16:45"
+  },
+  {
+    "token_name": "WEN RRARI",
+    "token_address": "ExKmHUJNGEqLxHdRKQyrqHDhqYZmoUTrQG843SqQpump",
+    "timestamp": 1759767406.353136,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 109417.2424519462,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why WEN RRARI is a BUY:**\n1. viral social activity\n2. good liquidity 39.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 534,
+    "historical_win_rate": 0.0056179775280898875,
+    "datetime": "2025-10-06 16:16:46"
   }
 ]

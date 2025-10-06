@@ -78,13 +78,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_signals": 54,
+    "total_signals": 56,
     "bullish_count": 0,
     "learning_count": 0,
     "bullish_ratio": 0.0,
     "learning_ratio": 0.0,
     "today_bullish": 0,
     "today_learning": 0,
-    "last_updated": 1759767214.284429
+    "last_updated": 1759767406.6252358
   }
 }
