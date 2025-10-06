@@ -774,14 +774,16 @@ class TelegramSignalService:
             return {'safe': False, 'reason': 'Fresh liquidity verification failed'}
         
         # EMERGENCY RULE 4: Security verification required
+        # Rely on comprehensive GoPlus risk scoring instead of hard liquidity lock requirement
+        # This allows early memecoins through while still protecting against rugs via risk scores
         security_verified = token_data.get('security_verified', False)
-        has_liquidity_lock = token_data.get('has_liquidity_lock', False)
         
         if not security_verified:
             return {'safe': False, 'reason': 'Security verification not completed'}
         
-        if not has_liquidity_lock:
-            return {'safe': False, 'reason': 'No liquidity lock detected - rug pull risk'}
+        # Risk score already validated during security verification (-3 to +7 acceptable)
+        # No hard liquidity lock requirement - relies on GoPlus comprehensive analysis
+        logger.info(f"✅ [SAFETY_GATE] {token_name} passed all safety checks (security verified, risk score acceptable)")
         
         # All safety checks passed
         return {'safe': True, 'reason': 'All safety checks passed'}

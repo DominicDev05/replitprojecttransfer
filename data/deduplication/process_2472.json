@@ -1,0 +1,18 @@
+{
+  "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS_buy": {
+    "timestamp": 1759768372.5348048,
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "token_name": "Degen Duel",
+    "signal_type": "buy",
+    "process_id": 2472,
+    "content_hash": "e318b577a3189708",
+    "metadata": {
+      "token_name": "Degen Duel",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
+    }
+  }
+}

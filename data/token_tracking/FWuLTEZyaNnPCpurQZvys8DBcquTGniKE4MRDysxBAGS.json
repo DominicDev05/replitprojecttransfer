@@ -1,0 +1,60 @@
+{
+  "address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+  "symbol": "DD",
+  "name": "Degen Duel",
+  "entry_time": 1759768380.4622166,
+  "entry_price": 5.587e-05,
+  "entry_market_cap": 99921,
+  "entry_liquidity": 30952,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760027580.4622166,
+  "max_price_seen": 5.587e-05,
+  "current_price": 5.587e-05,
+  "last_price_update": 1759768414.1277401,
+  "current_market_cap": 55878,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00016761,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00027935,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00044696,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759768380.5542626,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759768414.127742,
+      "roi": 0.0
+    }
+  ]
+}

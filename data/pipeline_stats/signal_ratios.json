@@ -709,8 +709,38 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 30.9%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "market_cap": 99921.88294618147,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768310.6892242,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 254565.21410677448,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768371.8624485,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 99921.88294618147,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768380.4583538,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 68.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 99921.88294618147,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759768116.382901,
-  "total_signals": 71
+  "last_updated": 1759768380.4583597,
+  "total_signals": 74
 }

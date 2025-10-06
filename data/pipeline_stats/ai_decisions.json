@@ -684,5 +684,47 @@
     "pattern_match_count": 588,
     "historical_win_rate": 0.013605442176870748,
     "datetime": "2025-10-06 16:28:36"
+  },
+  {
+    "token_name": "POOCOIN",
+    "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+    "timestamp": 1759768310.6517153,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 254565.21410677448,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+    "pattern_match_count": 588,
+    "historical_win_rate": 0.013605442176870748,
+    "datetime": "2025-10-06 16:31:50"
+  },
+  {
+    "token_name": "Degen Duel",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "timestamp": 1759768371.7908707,
+    "ai_confidence": 60.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 99921.88294618147,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+    "pattern_match_count": 588,
+    "historical_win_rate": 0.013605442176870748,
+    "datetime": "2025-10-06 16:32:51"
+  },
+  {
+    "token_name": "Degen Duel",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "timestamp": 1759768380.4263737,
+    "ai_confidence": 68.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 99921.88294618147,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 534,
+    "historical_win_rate": 0.0056179775280898875,
+    "datetime": "2025-10-06 16:33:00"
   }
 ]

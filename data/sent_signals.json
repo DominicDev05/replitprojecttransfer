@@ -1,30 +1,17 @@
 {
-  "TEST123456789_take_profit_TEST": {
-    "timestamp": 1759628585.765705,
+  "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS_buy": {
+    "timestamp": 1759768372.5347908,
     "ttl": 86400,
-    "token_address": "TEST123456789",
-    "signal_type": "take_profit",
-    "level": "TEST",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "signal_type": "buy",
+    "level": null,
     "metadata": {
-      "token_name": "Test Token",
-      "level": "TEST",
-      "roi_percent": 25.5,
-      "reason": "Test Signal - Please Ignore (from active monitoring)",
-      "monitoring_continues": false
-    }
-  },
-  "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL_take_profit_partial": {
-    "timestamp": 1759663214.403898,
-    "ttl": 86400,
-    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "Hoot Hoot",
-      "level": "partial",
-      "roi_percent": 30.079787234042566,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +30.1%",
-      "monitoring_continues": true
+      "token_name": "Degen Duel",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
     }
   }
 }

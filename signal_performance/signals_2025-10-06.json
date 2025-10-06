@@ -473,5 +473,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "tracking_id": "Degen Duel_1759768372",
+    "timestamp": "2025-10-06T16:32:52.549440",
+    "unix_timestamp": 1759768372,
+    "token_name": "Degen Duel",
+    "token_symbol": "DD",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "signal_type": "EARLY_ENTRY",
+    "conviction_score": 0,
+    "confidence_percentage": 37,
+    "market_cap_at_signal": 99921.88294618147,
+    "liquidity_at_signal": 30952.0,
+    "volume_5min_at_signal": 10660.0,
+    "volume_24h_at_signal": 152579.87,
+    "price_at_signal": 5.587e-05,
+    "age_hours_at_signal": 21.21609445,
+    "social_score": 70,
+    "telegram_sent": true,
+    "sender_type": "unified_sender",
+    "tracking_method": "offline_resistant",
+    "user_online_status": "unknown",
+    "system_load": 6.3251953125,
+    "disk_space_mb": 257620,
+    "tracking_version": "2.0"
   }
 ]

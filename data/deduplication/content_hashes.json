@@ -1,46 +1,18 @@
 {
-  "0f994c1102ed0429": {
-    "timestamp": 1759628585.76572,
-    "token_address": "TEST123456789",
-    "token_name": "Test Token",
-    "signal_type": "take_profit_TEST",
-    "process_id": 2066,
-    "content_hash": "0f994c1102ed0429",
+  "e318b577a3189708": {
+    "timestamp": 1759768372.5348048,
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "token_name": "Degen Duel",
+    "signal_type": "buy",
+    "process_id": 2472,
+    "content_hash": "e318b577a3189708",
     "metadata": {
-      "token_name": "Test Token",
-      "level": "TEST",
-      "roi_percent": 25.5,
-      "reason": "Test Signal - Please Ignore (from active monitoring)",
-      "monitoring_continues": false
-    }
-  },
-  "39fe6212a3020d7c": {
-    "timestamp": 1759633367.3389473,
-    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
-    "token_name": "Hoot Hoot",
-    "signal_type": "sell",
-    "process_id": 80,
-    "content_hash": "39fe6212a3020d7c",
-    "metadata": {
-      "token_name": "Hoot Hoot",
-      "roi_percent": -30.026595744680844,
-      "reason": "Stop Loss: -30.0% loss exceeds 25.0% limit",
-      "monitoring_hours": 4.640624894499779
-    }
-  },
-  "837e0a9399a8be22": {
-    "timestamp": 1759663214.403914,
-    "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
-    "token_name": "Hoot Hoot",
-    "signal_type": "take_profit_partial",
-    "process_id": 93,
-    "content_hash": "837e0a9399a8be22",
-    "metadata": {
-      "token_name": "Hoot Hoot",
-      "level": "partial",
-      "roi_percent": 30.079787234042566,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +30.1%",
-      "monitoring_continues": true
+      "token_name": "Degen Duel",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
     }
   }
 }
