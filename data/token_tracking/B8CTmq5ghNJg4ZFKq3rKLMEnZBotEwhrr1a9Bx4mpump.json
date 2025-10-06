@@ -9,12 +9,12 @@
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 7,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1760037461.7166188,
   "max_price_seen": 0.0001628,
-  "current_price": 0.0001202,
-  "last_price_update": 1759780948.6816769,
-  "current_market_cap": 120256,
+  "current_price": 0.000103,
+  "last_price_update": 1759781026.8621185,
+  "current_market_cap": 103011,
   "take_profit_levels": [
     {
       "level": 1,
@@ -45,31 +45,11 @@
   "signals_sent": [
     "AI_PARTIAL_20%"
   ],
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1759781029.194723,
+  "final_price": 0.000103,
+  "final_roi_pct": -25.03639010189229,
   "roi_history": [
-    {
-      "timestamp": 1759778825.6870646,
-      "roi": -6.550218340611355
-    },
-    {
-      "timestamp": 1759778841.3051026,
-      "roi": -6.550218340611355
-    },
-    {
-      "timestamp": 1759778856.8009393,
-      "roi": -10.625909752547308
-    },
-    {
-      "timestamp": 1759778872.3024101,
-      "roi": -10.625909752547308
-    },
-    {
-      "timestamp": 1759778887.8329418,
-      "roi": -11.208151382823878
-    },
     {
       "timestamp": 1759778903.4052873,
       "roi": -11.208151382823878
@@ -289,6 +269,26 @@
     {
       "timestamp": 1759780948.6816778,
       "roi": -12.51819505094615
+    },
+    {
+      "timestamp": 1759780964.4472203,
+      "roi": -12.590975254730713
+    },
+    {
+      "timestamp": 1759780979.993091,
+      "roi": -12.590975254730713
+    },
+    {
+      "timestamp": 1759780995.6280444,
+      "roi": -12.445414847161578
+    },
+    {
+      "timestamp": 1759781011.1648054,
+      "roi": -12.445414847161578
+    },
+    {
+      "timestamp": 1759781026.8621194,
+      "roi": -25.03639010189229
     }
   ]
 }

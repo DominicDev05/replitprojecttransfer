@@ -1454,5 +1454,33 @@
     "pattern_match_count": 557,
     "historical_win_rate": 0.005385996409335727,
     "datetime": "2025-10-06 19:59:45"
+  },
+  {
+    "token_name": "Sora AI Jake Paul",
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "timestamp": 1759781158.5995495,
+    "ai_confidence": 70.0,
+    "signal_category": "HIGH_CONVICTION",
+    "signal_type": "BUY",
+    "conviction_score": 7,
+    "market_cap": 178557.04332847954,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 31.2%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+    "pattern_match_count": 583,
+    "historical_win_rate": 0.00686106346483705,
+    "datetime": "2025-10-06 20:05:58"
+  },
+  {
+    "token_name": "PerpFun DEX",
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "timestamp": 1759781200.7864187,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 264255.66695343883,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 618,
+    "historical_win_rate": 0.012944983818770227,
+    "datetime": "2025-10-06 20:06:40"
   }
 ]

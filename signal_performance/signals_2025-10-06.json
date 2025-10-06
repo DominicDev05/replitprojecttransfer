@@ -848,5 +848,30 @@
     "system_load": 10.4609375,
     "disk_space_mb": 257606,
     "tracking_version": "2.0"
+  },
+  {
+    "tracking_id": "Sora AI Jake Paul_1759781159",
+    "timestamp": "2025-10-06T20:05:59.252106",
+    "unix_timestamp": 1759781159,
+    "token_name": "Sora AI Jake Paul",
+    "token_symbol": "FAKEPAUL",
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "signal_type": "HIGH_CONVICTION",
+    "conviction_score": 0,
+    "confidence_percentage": 43,
+    "market_cap_at_signal": 178557.04332847954,
+    "liquidity_at_signal": 55663.99,
+    "volume_5min_at_signal": 3768.0,
+    "volume_24h_at_signal": 601124.96,
+    "price_at_signal": 0.0001788,
+    "age_hours_at_signal": 5.435262309166666,
+    "social_score": 85,
+    "telegram_sent": true,
+    "sender_type": "unified_sender",
+    "tracking_method": "offline_resistant",
+    "user_online_status": "unknown",
+    "system_load": 6.01708984375,
+    "disk_space_mb": 257599,
+    "tracking_version": "2.0"
   }
 ]

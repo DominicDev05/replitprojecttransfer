@@ -414,21 +414,14 @@ class TelegramSignalService:
                 await self._track_signal(token_data, success, "unified_sender")
                 
                 # Track in hourly metrics for accurate reporting
+                # NOTE: buy_signals and learning_signals are already incremented by log_ai_analyzed()
+                # We only track telegram delivery success here
                 if self.metrics_db:
                     try:
-                        # Check signal_category to determine if it's a learning signal
-                        # signal_category can be "DATA_COLLECTION" for learning, or "SNIPER"/"HIGH_CONVICTION"/"EARLY_ENTRY" for buys
-                        is_learning = signal_category in ["DATA_COLLECTION", "LEARNING_SIGNAL"] or "DATA" in str(signal_category).upper()
-                        if is_learning:
-                            self.metrics_db.increment_counter('learning_signals')
-                            logger.info(f"📊 Metrics: Tracked LEARNING signal for {token_name}")
-                        else:
-                            self.metrics_db.increment_counter('buy_signals')
-                            logger.info(f"📊 Metrics: Tracked BUY signal for {token_name}")
-                        
                         self.metrics_db.increment_counter('total_signals')
                         self.metrics_db.increment_counter('telegram_sent')
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
+                        logger.info(f"📊 Metrics: Tracked telegram delivery for {token_name}")
                     except Exception as e:
                         logger.error(f"⚠️ Failed to track metrics for {token_name}: {e}")
                 

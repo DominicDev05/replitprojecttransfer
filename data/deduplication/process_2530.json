@@ -14,5 +14,49 @@
       "ai_confidence": 45.0,
       "signal_category": "DATA_COLLECTION"
     }
+  },
+  "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump_sell": {
+    "timestamp": 1759781027.4571714,
+    "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
+    "token_name": "GRAB AI",
+    "signal_type": "sell",
+    "process_id": 2530,
+    "content_hash": "d5eb2eddca558de2",
+    "metadata": {
+      "token_name": "GRAB AI",
+      "roi_percent": -25.03639010189229,
+      "reason": "Stop Loss: -25.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.768099021712939
+    }
+  },
+  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_buy": {
+    "timestamp": 1759781159.2436388,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "token_name": "Sora AI Jake Paul",
+    "signal_type": "buy",
+    "process_id": 2530,
+    "content_hash": "49dcbc8bdc22ac8a",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 31.2%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 70.0,
+      "signal_category": "HIGH_CONVICTION"
+    }
+  },
+  "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump_sell": {
+    "timestamp": 1759781172.1505754,
+    "token_address": "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump",
+    "token_name": "PumpFun Doge",
+    "signal_type": "sell",
+    "process_id": 2530,
+    "content_hash": "025ab735451dcf75",
+    "metadata": {
+      "token_name": "PumpFun Doge",
+      "roi_percent": -35.381429064549536,
+      "reason": "Stop Loss: -35.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.7544305056995816
+    }
   }
 }
