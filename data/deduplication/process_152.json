@@ -1,0 +1,31 @@
+{
+  "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_take_profit_partial": {
+    "timestamp": 1759782776.4829462,
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "token_name": "A Blank Canvas",
+    "signal_type": "take_profit_partial",
+    "process_id": 152,
+    "content_hash": "ac3909a6b3bd8d71",
+    "metadata": {
+      "token_name": "A Blank Canvas",
+      "level": "partial",
+      "roi_percent": 31.242180518319945,
+      "reason": "AI Partial Exit (30%): Take 30% profits: prudent risk management. Current ROI: +31.2%",
+      "monitoring_continues": true
+    }
+  },
+  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
+    "timestamp": 1759782903.6562798,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "sell",
+    "process_id": 152,
+    "content_hash": "3f342a8a779c9327",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -26.420454545454554,
+      "reason": "Stop Loss: -26.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5925660618808535
+    }
+  }
+}

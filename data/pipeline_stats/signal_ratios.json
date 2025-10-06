@@ -1,16 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759696192.5149736,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 262031.2279804247,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759697459.4852777,
       "token_name": "Calvin",
       "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
@@ -1149,8 +1139,68 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 33.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 96983.256633321,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759781600.2948232,
+      "token_name": "Tikihakamiki",
+      "token_address": "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Tikihakamiki is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 116120.35572232585,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759782658.6035736,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. positive name signals\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
+      "market_cap": 220034.92803210334,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759782664.245439,
+      "token_name": "ORDA FINANCE",
+      "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 37.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 127531.01542329918,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759782680.7658281,
+      "token_name": "A Blank Canvas",
+      "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 96983.256633321,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783057.7529757,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on X402 :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 236100.91781355403,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759783062.117071,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 198191.3152389887,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759781222.7378001,
-  "total_signals": 115
+  "last_updated": 1759783062.1170769,
+  "total_signals": 120
 }

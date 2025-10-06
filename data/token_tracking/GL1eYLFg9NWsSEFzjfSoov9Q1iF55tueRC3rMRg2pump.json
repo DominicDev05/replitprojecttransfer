@@ -1,0 +1,100 @@
+{
+  "address": "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump",
+  "symbol": "TIKI",
+  "name": "Tikihakamiki",
+  "entry_time": 1759781601.7570033,
+  "entry_price": 0.0001105,
+  "entry_market_cap": 116120,
+  "entry_liquidity": 43116,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 6,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760040801.7570033,
+  "max_price_seen": 0.0001154,
+  "current_price": 0.0001144,
+  "last_price_update": 1759783182.9929473,
+  "current_market_cap": 114452,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003315,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005525,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.000884,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759781601.818272,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759782648.486307,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759782684.9779263,
+      "roi": 2.986425339366515
+    },
+    {
+      "timestamp": 1759782721.8156257,
+      "roi": 4.434389140271491
+    },
+    {
+      "timestamp": 1759782762.2990296,
+      "roi": 4.434389140271491
+    },
+    {
+      "timestamp": 1759782806.7492404,
+      "roi": 1.538461538461539
+    },
+    {
+      "timestamp": 1759782855.6611643,
+      "roi": 1.538461538461539
+    },
+    {
+      "timestamp": 1759782909.3185341,
+      "roi": 1.538461538461539
+    },
+    {
+      "timestamp": 1759782968.4390988,
+      "roi": 1.7194570135746534
+    },
+    {
+      "timestamp": 1759783033.2549438,
+      "roi": 0.9049773755656083
+    },
+    {
+      "timestamp": 1759783104.5819683,
+      "roi": 2.986425339366515
+    },
+    {
+      "timestamp": 1759783182.9929483,
+      "roi": 3.5294117647058822
+    }
+  ]
+}

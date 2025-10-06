@@ -1,0 +1,59 @@
+{
+  "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_take_profit_partial": {
+    "timestamp": 1759782773.0956848,
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "token_name": "A Blank Canvas",
+    "signal_type": "take_profit_partial",
+    "process_id": 132,
+    "content_hash": "ac3909a6b3bd8d71",
+    "metadata": {
+      "token_name": "A Blank Canvas",
+      "level": "partial",
+      "roi_percent": 31.242180518319945,
+      "reason": "AI Partial Exit (30%): Take 30% profits: prudent risk management. Current ROI: +31.2%",
+      "monitoring_continues": true
+    }
+  },
+  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
+    "timestamp": 1759782916.1761541,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "sell",
+    "process_id": 132,
+    "content_hash": "3f342a8a779c9327",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -26.420454545454554,
+      "reason": "Stop Loss: -26.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5960409889618555
+    }
+  },
+  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
+    "timestamp": 1759782951.3613825,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "token_name": "Sora AI Jake Paul",
+    "signal_type": "sell",
+    "process_id": 132,
+    "content_hash": "a82689d9cc8bb026",
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "roi_percent": 10.296586457750411,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.3%",
+      "monitoring_hours": 0.48282175309128234
+    }
+  },
+  "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_sell": {
+    "timestamp": 1759783034.5806518,
+    "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+    "token_name": "ORDA FINANCE",
+    "signal_type": "sell",
+    "process_id": 132,
+    "content_hash": "b866cfb4529e8af7",
+    "metadata": {
+      "token_name": "ORDA FINANCE",
+      "roi_percent": 10.643776824034326,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.6%",
+      "monitoring_hours": 0.6257478592130873
+    }
+  }
+}

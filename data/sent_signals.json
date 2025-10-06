@@ -220,7 +220,7 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_take_profit_partial": {
-    "timestamp": 1759778942.9295394,
+    "timestamp": 1759782776.482921,
     "ttl": 86400,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "signal_type": "take_profit",
@@ -228,8 +228,8 @@
     "metadata": {
       "token_name": "A Blank Canvas",
       "level": "partial",
-      "roi_percent": 42.043155765340515,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +42.0%",
+      "roi_percent": 31.242180518319945,
+      "reason": "AI Partial Exit (30%): Take 30% profits: prudent risk management. Current ROI: +31.2%",
       "monitoring_continues": true
     }
   },
@@ -300,6 +300,60 @@
       "roi_percent": -35.381429064549536,
       "reason": "Stop Loss: -35.4% loss exceeds 25.0% limit",
       "monitoring_hours": 0.7544305056995816
+    }
+  },
+  "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump_buy": {
+    "timestamp": 1759781600.869905,
+    "ttl": 86400,
+    "token_address": "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Tikihakamiki",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Tikihakamiki is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
+    }
+  },
+  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
+    "timestamp": 1759782916.1761386,
+    "ttl": 3600,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -26.420454545454554,
+      "reason": "Stop Loss: -26.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5960409889618555
+    }
+  },
+  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
+    "timestamp": 1759782951.361358,
+    "ttl": 3600,
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Sora AI Jake Paul",
+      "roi_percent": 10.296586457750411,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.3%",
+      "monitoring_hours": 0.48282175309128234
+    }
+  },
+  "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_sell": {
+    "timestamp": 1759783034.5806363,
+    "ttl": 3600,
+    "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "ORDA FINANCE",
+      "roi_percent": 10.643776824034326,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +10.6%",
+      "monitoring_hours": 0.6257478592130873
     }
   }
 }

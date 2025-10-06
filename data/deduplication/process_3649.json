@@ -1,1 +1,18 @@
-{}
+{
+  "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump_buy": {
+    "timestamp": 1759781600.8699205,
+    "token_address": "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump",
+    "token_name": "Tikihakamiki",
+    "signal_type": "buy",
+    "process_id": 3649,
+    "content_hash": "f7045d64359c696f",
+    "metadata": {
+      "token_name": "Tikihakamiki",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Tikihakamiki is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
+    }
+  }
+}
