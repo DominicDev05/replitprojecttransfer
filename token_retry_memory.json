@@ -588,5 +588,21 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "EokRU9T5biRKBArWervpYdeG1kmLLQUet3CJnaW8pump": {
+    "token_name": "Clowndia Sheinbaum",
+    "attempts": 4,
+    "last_attempt_time": 1759741866.2088137,
+    "first_attempt_time": 1759741866.2088137,
+    "last_rejection_reason": "Volume manipulation: VOLUME MANIPULATION: 12.9x volume/MC ratio (Max for mature token: 12.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: VOLUME MANIPULATION: 12.9x volume/MC ratio (Max for mature token: 12.0x)",
+    "rejection_history": [
+      {
+        "time": 1759741866.2088137,
+        "reason": "Volume manipulation: VOLUME MANIPULATION: 12.9x volume/MC ratio (Max for mature token: 12.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
