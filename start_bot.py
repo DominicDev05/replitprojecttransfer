@@ -383,6 +383,9 @@ async def main():
                             risk_score = security_details.get("risk_score", 0)
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10)")
                             
+                            # Track security pass for hourly metrics
+                            berlin_scheduler.log_security_passed()
+                            
                         except Exception as e:
                             logger.error(f"❌ Security verification error for {token_name}: {e}")
                             
@@ -427,6 +430,9 @@ async def main():
                         if is_socially_viable:
                             logger.info(f"✅ Social verification PASSED for {token_name}")
                             rejection_tracker.log_success(token_data, "SOCIAL_VERIFICATION")
+                            
+                            # Track social pass for hourly metrics
+                            berlin_scheduler.log_social_passed()
                             
                             # Map data for conviction scoring
                             token_data.update({
@@ -493,6 +499,7 @@ async def main():
                                 logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
                                 
                                 # Track AI analysis statistics
+                                berlin_scheduler.log_ai_analyzed()
                                 
                                 # Handle signal types
                                 if signal_type_decision == "REJECT":
