@@ -1588,5 +1588,19 @@
     "pattern_match_count": 545,
     "historical_win_rate": 0.009174311926605505,
     "datetime": "2025-10-05 20:50:59"
+  },
+  {
+    "token_name": "Bjorn to be Alive",
+    "token_address": "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump",
+    "timestamp": 1759712655.0478256,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 101640.26997201849,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Bjorn to be Alive:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
+    "pattern_match_count": 569,
+    "historical_win_rate": 0.014059753954305799,
+    "datetime": "2025-10-06 01:04:15"
   }
 ]

@@ -1874,5 +1874,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump": {
+    "token_address": "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump",
+    "token_name": "Bjorn to be Alive",
+    "token_symbol": "BJORN",
+    "signal_timestamp": "2025-10-06T01:04:15.112298",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 9.01e-05,
+    "entry_market_cap": 101640.26997201849,
+    "entry_liquidity": 38108.04,
+    "entry_volume_24h": 189731.41,
+    "age_hours_at_signal": 2.6791277819444446,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 9.01e-05,
+    "worst_price": 9.01e-05,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

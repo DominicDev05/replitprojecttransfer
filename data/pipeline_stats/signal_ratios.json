@@ -289,8 +289,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
       "market_cap": 209764.02942454492,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759712655.1176362,
+      "token_name": "Bjorn to be Alive",
+      "token_address": "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Bjorn to be Alive:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
+      "market_cap": 101640.26997201849,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759697459.485284,
-  "total_signals": 29
+  "last_updated": 1759712655.117641,
+  "total_signals": 30
 }

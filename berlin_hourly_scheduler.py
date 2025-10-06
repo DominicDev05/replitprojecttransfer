@@ -69,10 +69,14 @@ class BerlinHourlyScheduler:
         return None
     
     def _save_last_sent_timestamp(self, timestamp_str: str):
-        """Save the timestamp we just sent a report (ISO format)"""
+        """Save the timestamp we just sent a report (ISO format) - atomic operation"""
         try:
-            with open(LAST_SENT_FILE, 'w') as f:
+            # Write to temp file first, then atomically rename
+            temp_file = LAST_SENT_FILE + ".tmp"
+            with open(temp_file, 'w') as f:
                 json.dump({'last_sent_timestamp': timestamp_str}, f)
+            # Atomic rename - this prevents race conditions
+            os.replace(temp_file, LAST_SENT_FILE)
             logger.info(f"💾 Saved last sent timestamp: {timestamp_str}")
         except Exception as e:
             logger.error(f"Failed to save last sent timestamp: {e}")
@@ -119,12 +123,19 @@ class BerlinHourlyScheduler:
                 
                 # Check if we already sent for this hour (atomic lock)
                 with self.send_lock:
-                    if current_hour_timestamp != self.last_sent_timestamp:
+                    # Re-load timestamp from file to catch other scheduler instances
+                    file_timestamp = self._load_last_sent_timestamp()
+                    
+                    if file_timestamp == current_hour_timestamp:
+                        logger.warning(f"⏭️ SKIPPING: Another scheduler already sent report for {current_hour_timestamp}")
+                        # Update our in-memory timestamp
+                        self.last_sent_timestamp = file_timestamp
+                    elif current_hour_timestamp != self.last_sent_timestamp:
                         logger.info(f"📊 SENDING REPORT: {now.strftime('%H:%M')} Berlin")
                         
                         await self.send_report()
                         
-                        # Save AFTER successful send
+                        # Save AFTER successful send - atomic operation
                         self.last_sent_timestamp = current_hour_timestamp
                         self._save_last_sent_timestamp(current_hour_timestamp)
                         self.reset_counters()

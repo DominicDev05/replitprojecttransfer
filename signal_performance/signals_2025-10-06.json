@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-10-06T01:04:15.117080",
+    "token_name": "Bjorn to be Alive",
+    "token_symbol": "BJORN",
+    "token_address": "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "confidence_percentage": 57.0,
+    "market_cap_at_signal": 101640.26997201849,
+    "liquidity_at_signal": 38108.04,
+    "volume_5min_at_signal": 3249.0,
+    "volume_24h_at_signal": 189731.41,
+    "price_at_signal": 9.01e-05,
+    "age_hours_at_signal": 2.6791277819444446,
+    "social_score": 70,
+    "tweet_count": 20,
+    "unique_users": 16,
+    "avg_engagement": 200.55,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]
