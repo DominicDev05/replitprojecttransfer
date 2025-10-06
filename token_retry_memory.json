@@ -1079,5 +1079,31 @@
         "reason": "5min volume spike 244.5x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "9cj8WNYmTRqJmDgAjNd4cxstRw2U2b82n4jJze9GbUx5": {
+    "token_name": "TOKEN2049",
+    "attempts": 1,
+    "last_attempt_time": 1759745347.3329794,
+    "first_attempt_time": 1759745347.3329794,
+    "last_rejection_reason": "5min volume spike 778.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759745347.3329794,
+        "reason": "5min volume spike 778.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "J3Sk9RodHWD27U8Yvqfzyqtwoh1SjWk9rFk1D3H6aLQG": {
+    "token_name": "MoonBullX-SOL",
+    "attempts": 1,
+    "last_attempt_time": 1759745347.3372698,
+    "first_attempt_time": 1759745347.3372698,
+    "last_rejection_reason": "5min volume spike 173.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759745347.3372698,
+        "reason": "5min volume spike 173.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
