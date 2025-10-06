@@ -6399,5 +6399,86 @@
         "permanent": true
       }
     ]
+  },
+  "J4iATR8nknVvQBuKVbGKH7iDYXKYE8sH8kGwnvghnPgy": {
+    "token_name": "Binance Super Smart Chain",
+    "attempts": 1,
+    "last_attempt_time": 1759716851.4579327,
+    "first_attempt_time": 1759716851.4579327,
+    "last_rejection_reason": "5min volume spike 172.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759716851.4579327,
+        "reason": "5min volume spike 172.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HuLmWSj8rmQR6xfDBVgKzWf41uThiS4ubtkogH7bcSxX": {
+    "token_name": "aPriori",
+    "attempts": 1,
+    "last_attempt_time": 1759716851.4728925,
+    "first_attempt_time": 1759716851.4728925,
+    "last_rejection_reason": "Volume/MC ratio 165.2x exceeds 50.0x limit (STANDARD, 116.5m old)",
+    "rejection_history": [
+      {
+        "time": 1759716851.4728925,
+        "reason": "Volume/MC ratio 165.2x exceeds 50.0x limit (STANDARD, 116.5m old)"
+      }
+    ]
+  },
+  "82A1RMTbAew18fibKmLjf98d85r7p6q8v3bgKdKspump": {
+    "token_name": "Chatgpt Coin Analysis",
+    "attempts": 1,
+    "last_attempt_time": 1759716851.5409791,
+    "first_attempt_time": 1759716851.5409791,
+    "last_rejection_reason": "5min volume spike 162.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759716851.5409791,
+        "reason": "5min volume spike 162.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BwJBiCMpG1NfJmjF5yozEZHCgWJDPnM79MoGbVhApump": {
+    "token_name": "\u7bb1\u5ead hakoniwa",
+    "attempts": 1,
+    "last_attempt_time": 1759716851.5657787,
+    "first_attempt_time": 1759716851.5657787,
+    "last_rejection_reason": "5min volume spike 55.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759716851.5657787,
+        "reason": "5min volume spike 55.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "AGE4fauJ5DsYLq4JbdzrnkwE1ZZ2sC3WCX7neZtxEQw": {
+    "token_name": "App51",
+    "attempts": 1,
+    "last_attempt_time": 1759716851.5796463,
+    "first_attempt_time": 1759716851.5796463,
+    "last_rejection_reason": "5min volume spike 58.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759716851.5796463,
+        "reason": "5min volume spike 58.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "AxhWqFqVU6kZdbLTiVJw4puwpJiv2kwA4rji6ktUpump": {
+    "token_name": "Justin Bieber Meme Template",
+    "attempts": 4,
+    "last_attempt_time": 1759716852.172724,
+    "first_attempt_time": 1759716852.172724,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 36.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 36.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759716852.172724,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 36.0x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
