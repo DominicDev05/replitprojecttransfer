@@ -339,8 +339,38 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
       "market_cap": 322884.41595403105,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759744608.9462452,
+      "token_name": "SYNQ",
+      "token_address": "HN8myre5U1wRvffZjSYtkc5p3ajh6h2kpj9g4YWxpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on SYNQ:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historic...",
+      "market_cap": 240166.23737543804,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759744613.0370328,
+      "token_name": "Poocoin",
+      "token_address": "3JWt9amQyizNKnt7tiPEzXAWfZnooG2GniWbaAasQtDH",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Poocoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 196588.33728719462,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759744984.686914,
+      "token_name": "Joi Grok Companion",
+      "token_address": "yP6X3NxYUAFsoiNdfKoCXPZXfUyYjDxVoA1spg7pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 37.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on Joi Grok Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+      "market_cap": 109709.50922374593,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759741676.6695848,
-  "total_signals": 34
+  "last_updated": 1759744984.686922,
+  "total_signals": 37
 }
