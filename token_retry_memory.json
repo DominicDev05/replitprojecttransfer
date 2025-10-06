@@ -4816,10 +4816,10 @@
   },
   "6T8a49mmnj7PSK7MkSkr5uxGrCxSzwZbxYp9g9DGTgPi": {
     "token_name": "Everlyn",
-    "attempts": 2,
-    "last_attempt_time": 1759713421.8682022,
+    "attempts": 3,
+    "last_attempt_time": 1759717032.8876398,
     "first_attempt_time": 1759712467.4041803,
-    "last_rejection_reason": "5min volume spike 138.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 100.2x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759712467.4041803,
@@ -4828,6 +4828,10 @@
       {
         "time": 1759713421.8682022,
         "reason": "5min volume spike 138.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759717032.8876398,
+        "reason": "5min volume spike 100.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -4846,10 +4850,10 @@
   },
   "9khY2GEnbjmmtBzHrpnnpoi6jc3maPCFH9Ws2uDex3Fu": {
     "token_name": "GOLD-SOL\ud83d\udd25\ud83d\udd25\ud83d\udd25",
-    "attempts": 2,
-    "last_attempt_time": 1759713421.8543851,
+    "attempts": 3,
+    "last_attempt_time": 1759717032.9161391,
     "first_attempt_time": 1759712467.4220624,
-    "last_rejection_reason": "5min volume spike 117.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 86.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759712467.4220624,
@@ -4858,6 +4862,10 @@
       {
         "time": 1759713421.8543851,
         "reason": "5min volume spike 117.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759717032.9161391,
+        "reason": "5min volume spike 86.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -6175,14 +6183,18 @@
   },
   "FrctW9odc8wbDTHWSu597n1wnMLTPFHfBFCF7xRNUjX1": {
     "token_name": "Test",
-    "attempts": 1,
-    "last_attempt_time": 1759716064.521571,
+    "attempts": 2,
+    "last_attempt_time": 1759717032.9647338,
     "first_attempt_time": 1759716064.521571,
-    "last_rejection_reason": "5min volume spike 170.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 175.0x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759716064.521571,
         "reason": "5min volume spike 170.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759717032.9647338,
+        "reason": "5min volume spike 175.0x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -6478,6 +6490,71 @@
         "time": 1759716852.172724,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 36.0x extrapolated ratio (Max for very_young token: 20.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "3EfMTBXVb7o6yaaVoZAevVjrJJjSz1rsn1tsofkGBcq1": {
+    "token_name": "4",
+    "attempts": 1,
+    "last_attempt_time": 1759717032.8677351,
+    "first_attempt_time": 1759717032.8677351,
+    "last_rejection_reason": "5min volume spike 384.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759717032.8677351,
+        "reason": "5min volume spike 384.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6UjDaAArkYSsBkyWgp5zNCqDR5ZCq3fQwc1Mv9Urbf8e": {
+    "token_name": "TOKEN2049",
+    "attempts": 1,
+    "last_attempt_time": 1759717032.902127,
+    "first_attempt_time": 1759717032.902127,
+    "last_rejection_reason": "5min volume spike 1849.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759717032.902127,
+        "reason": "5min volume spike 1849.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DqTbL2cPm5F7NgkGcsWVi2bEh492gWSPdZg2tYoZYBEx": {
+    "token_name": "Meta  Mask   Coin",
+    "attempts": 1,
+    "last_attempt_time": 1759717032.9516203,
+    "first_attempt_time": 1759717032.9516203,
+    "last_rejection_reason": "5min volume spike 210.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759717032.9516203,
+        "reason": "5min volume spike 210.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3ogpgEEknRmifkNgCtkb3DeiiQiixZHZsHQ2WgjtuHaf": {
+    "token_name": "Niggafuel Technology",
+    "attempts": 1,
+    "last_attempt_time": 1759717032.9798203,
+    "first_attempt_time": 1759717032.9798203,
+    "last_rejection_reason": "5min volume spike 904.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759717032.9798203,
+        "reason": "5min volume spike 904.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "LQ1gEmsUsY6WAU9GWydf4XNWRzVFiH7xzEL8mFbdaos": {
+    "token_name": "1",
+    "attempts": 1,
+    "last_attempt_time": 1759717033.0417652,
+    "first_attempt_time": 1759717033.0417652,
+    "last_rejection_reason": "5min volume spike 72.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759717033.0417652,
+        "reason": "5min volume spike 72.0x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
