@@ -193,5 +193,135 @@
       "drawdown": 0.0
     },
     "decision_timestamp": 1759768380.5557935
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +0.6%",
+      "confidence": 0.84,
+      "technical_context": {
+        "current_roi": 0.55485949525685,
+        "max_roi_achieved": 0.55485949525685,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.02107537971602546,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "roi_velocity_5min": 26.358690188672416,
+        "roi_velocity_15min": 26.35868861303677,
+        "roi_velocity_30min": 26.358687949611284,
+        "roi_acceleration": 4.14640890511464e-07,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 26.327367741568146,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1759768448.4498394
+    },
+    "token_context": {
+      "symbol": "DD",
+      "address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "entry_price": 5.587e-05,
+      "current_price": 5.618e-05,
+      "market_cap": 56190,
+      "entry_market_cap": 99921,
+      "liquidity": 31064,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759768372.578332,
+      "current_roi": 0.55485949525685,
+      "max_roi": 0.55485949525685,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1759768448.449972
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +0.6%",
+      "confidence": 0.84,
+      "technical_context": {
+        "current_roi": 0.55485949525685,
+        "max_roi_achieved": 0.55485949525685,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.019579893350601195,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "roi_velocity_5min": 28.375278315005403,
+        "roi_velocity_15min": 28.375276489057402,
+        "roi_velocity_30min": 28.375275720237262,
+        "roi_acceleration": 7.688200653888089e-07,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 28.338213916670174,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1759768450.9500098
+    },
+    "token_context": {
+      "symbol": "DD",
+      "address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "entry_price": 5.587e-05,
+      "current_price": 5.618e-05,
+      "market_cap": 56190,
+      "entry_market_cap": 99921,
+      "liquidity": 31064,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759768380.4622166,
+      "current_roi": 0.55485949525685,
+      "max_roi": 0.55485949525685,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1759768450.9501834
   }
 ]
