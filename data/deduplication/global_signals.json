@@ -14,5 +14,69 @@
       "ai_confidence": 60.0,
       "signal_category": "EARLY_ENTRY"
     }
+  },
+  "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK_buy": {
+    "timestamp": 1759768574.984987,
+    "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
+    "token_name": "Cracked.fun",
+    "signal_type": "buy",
+    "process_id": 2569,
+    "content_hash": "43d1e042a450bd12",
+    "metadata": {
+      "token_name": "Cracked.fun",
+      "signal_type": "LEARNING",
+      "conviction_score": 4,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on Cracked.fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 40.0,
+      "signal_category": "DATA_COLLECTION"
+    }
+  },
+  "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump_buy": {
+    "timestamp": 1759769132.3139694,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "buy",
+    "process_id": 2569,
+    "content_hash": "b6fe2b0c693308c1",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "DATA_COLLECTION"
+    }
+  },
+  "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump_buy": {
+    "timestamp": 1759769321.5249884,
+    "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+    "token_name": "POOCOIN",
+    "signal_type": "buy",
+    "process_id": 2569,
+    "content_hash": "8a5a016eca62d039",
+    "metadata": {
+      "token_name": "POOCOIN",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "DATA_COLLECTION"
+    }
+  },
+  "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump_buy": {
+    "timestamp": 1759770632.8940065,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_name": "X402 ",
+    "signal_type": "buy",
+    "process_id": 185,
+    "content_hash": "65c55c41f9f671dd",
+    "metadata": {
+      "token_name": "X402 ",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 33.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
+    }
   }
 }

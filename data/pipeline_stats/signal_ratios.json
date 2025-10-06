@@ -1,16 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759683681.0861378,
-      "token_name": "$1 Trump Coin",
-      "token_address": "5rQMkZh7eYD1biRJHvWCh9EfGFTSfzE5qyX64uFU3DCA",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 45.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on $1 Trump Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
-      "market_cap": 150836.36696082604,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759688683.9249086,
       "token_name": "FUTARCHY",
       "token_address": "5Vys8TwynP6GCoS9TsbomZvbhm8s8hqxwgB7RGPppump",
@@ -739,8 +729,178 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. good liquidity 31.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 99921.88294618147,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768574.3080604,
+      "token_name": "Cracked.fun",
+      "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on Cracked.fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 243220.4766910991,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759769131.658143,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 293710.1483274522,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759769320.9527612,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 230518.9575999678,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770070.5590785,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Degen Duel:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 99921.88294618147,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770632.1520975,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 33.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 147716.59828126163,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770640.921019,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 31.7%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 154944.66392600856,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770644.0741537,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 59.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 49792.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770666.9676867,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 32.7%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 158327.37426202386,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770670.031504,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 59.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 49695.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770698.4440825,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 32.6%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 158701.01588218237,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770701.7196395,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 60.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 48417.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770714.5007987,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 32.6%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 158701.01588218237,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770717.3428986,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 60.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 48417.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770775.3550014,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 31.5%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 168745.41799474077,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770778.6652038,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 60.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 48417.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770947.1027756,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 30.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 172887.17967472613,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759770951.1007836,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 47157.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759768380.4583597,
-  "total_signals": 74
+  "last_updated": 1759770951.1007903,
+  "total_signals": 90
 }

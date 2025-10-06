@@ -1,1 +1,18 @@
-{}
+{
+  "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump_buy": {
+    "timestamp": 1759770632.8940065,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_name": "X402 ",
+    "signal_type": "buy",
+    "process_id": 185,
+    "content_hash": "65c55c41f9f671dd",
+    "metadata": {
+      "token_name": "X402 ",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 33.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "EARLY_ENTRY"
+    }
+  }
+}

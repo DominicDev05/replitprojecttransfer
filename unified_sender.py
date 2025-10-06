@@ -15,6 +15,7 @@ from datetime import datetime, timedelta
 from typing import Dict, Any, Optional, Literal
 from pathlib import Path
 from utils.debug_trace import debug_trace
+from hourly_metrics_db import HourlyMetricsDB
 
 logger = logging.getLogger(__name__)
 
@@ -171,6 +172,14 @@ class TelegramSignalService:
         
         # Memory-based deduplication as failsafe  
         self._memory_signals = {}
+        
+        # Initialize metrics tracking for hourly reports
+        try:
+            self.metrics_db = HourlyMetricsDB()
+            logger.info("✅ HourlyMetricsDB initialized in UnifiedSender")
+        except Exception as e:
+            logger.error(f"⚠️ Failed to initialize HourlyMetricsDB: {e}")
+            self.metrics_db = None
         
         # Idempotency policies (TTL in seconds)
         self.policies = {
@@ -404,9 +413,34 @@ class TelegramSignalService:
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")
                 
+                # Track in hourly metrics for accurate reporting
+                if self.metrics_db:
+                    try:
+                        # Check signal_category to determine if it's a learning signal
+                        # signal_category can be "DATA_COLLECTION" for learning, or "SNIPER"/"HIGH_CONVICTION"/"EARLY_ENTRY" for buys
+                        is_learning = signal_category in ["DATA_COLLECTION", "LEARNING_SIGNAL"] or "DATA" in str(signal_category).upper()
+                        if is_learning:
+                            self.metrics_db.increment_counter('learning_signals')
+                            logger.info(f"📊 Metrics: Tracked LEARNING signal for {token_name}")
+                        else:
+                            self.metrics_db.increment_counter('buy_signals')
+                            logger.info(f"📊 Metrics: Tracked BUY signal for {token_name}")
+                        
+                        self.metrics_db.increment_counter('total_signals')
+                        self.metrics_db.increment_counter('telegram_sent')
+                        self.metrics_db.add_unique_token(token_data.get('address', ''))
+                    except Exception as e:
+                        logger.error(f"⚠️ Failed to track metrics for {token_name}: {e}")
+                
                 logger.info(f"✅ [UnifiedSender] Enhanced buy signal sent: {token_name} ({signal_type}, Score: {conviction_score}, AI: {ai_confidence:.1f}%, Category: {signal_category})")
             else:
                 logger.error(f"❌ [UnifiedSender] Failed to send enhanced buy signal: {token_name}")
+                # Track failed telegram send
+                if self.metrics_db:
+                    try:
+                        self.metrics_db.increment_counter('telegram_failed')
+                    except Exception as e:
+                        logger.error(f"⚠️ Failed to track telegram failure: {e}")
             
             return success
             
@@ -549,9 +583,26 @@ class TelegramSignalService:
                 }
                 self._mark_as_sent(token_data, "take_profit", level, metadata)
                 
+                # Track in hourly metrics for accurate reporting
+                if self.metrics_db:
+                    try:
+                        self.metrics_db.increment_counter('tp_signals')
+                        self.metrics_db.increment_counter('total_signals')
+                        self.metrics_db.increment_counter('telegram_sent')
+                        self.metrics_db.add_unique_token(token_data.get('address', ''))
+                        logger.info(f"📊 Metrics: Tracked TP signal for {token_name}")
+                    except Exception as e:
+                        logger.error(f"⚠️ Failed to track TP metrics: {e}")
+                
                 logger.info(f"✅ [UnifiedSender] Take-profit sent: {token_name} at +{roi_percent:.1f}% ({level})")
             else:
                 logger.error(f"❌ [UnifiedSender] Failed to send take-profit: {token_name}")
+                # Track failed telegram send
+                if self.metrics_db:
+                    try:
+                        self.metrics_db.increment_counter('telegram_failed')
+                    except Exception as e:
+                        logger.error(f"⚠️ Failed to track telegram failure: {e}")
             
             return success
             
@@ -636,9 +687,26 @@ class TelegramSignalService:
                 }
                 self._mark_as_sent(token_data, "sell", None, metadata)
                 
+                # Track in hourly metrics for accurate reporting
+                if self.metrics_db:
+                    try:
+                        self.metrics_db.increment_counter('sell_signals')
+                        self.metrics_db.increment_counter('total_signals')
+                        self.metrics_db.increment_counter('telegram_sent')
+                        self.metrics_db.add_unique_token(token_data.get('address', ''))
+                        logger.info(f"📊 Metrics: Tracked SELL signal for {token_name}")
+                    except Exception as e:
+                        logger.error(f"⚠️ Failed to track SELL metrics: {e}")
+                
                 logger.info(f"✅ [UnifiedSender] Full exit sent: {token_name} at {roi_display} ({reason})")
             else:
                 logger.error(f"❌ [UnifiedSender] Failed to send exit signal: {token_name}")
+                # Track failed telegram send
+                if self.metrics_db:
+                    try:
+                        self.metrics_db.increment_counter('telegram_failed')
+                    except Exception as e:
+                        logger.error(f"⚠️ Failed to track telegram failure: {e}")
             
             return success
             
