@@ -15,7 +15,8 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - **NO SAFETY FILTERS FOR ACTIVE POSITIONS** - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
-- **2025-10-06 (Latest)**: Fixed two critical pipeline bugs ensuring complete batch processing and accurate metrics:
+- **2025-10-06 (Latest)**: Fixed duplicate hourly reports bug - User received THREE identical hourly reports at 03:59. Root cause: Gunicorn spawns multiple worker processes, each importing main.py and starting a bot thread with its own berlin_scheduler. Solution: Implemented file-based lock mechanism in main.py using fcntl with module-level variable `_bot_lock_file` to preserve lock for process lifetime. Only ONE worker can acquire the lock and start the bot. Architect-reviewed and approved. Next hourly report (04:59) will verify only ONE report is sent.
+- **2025-10-06**: Fixed two critical pipeline bugs ensuring complete batch processing and accurate metrics:
   1. **BATCH PROCESSING FIX**: Removed artificial 20% re-evaluation limit in solana_tracker_filtered_discovery.py (lines 677-682) - ALL tokens in discovery batch now fully processed before next cycle. Prevents token skipping (e.g., Bjorn case where tokens beyond 20% limit were discarded). User requirement "Must process ALL tokens in batch" now enforced.
   2. **METRICS ACCURACY FIX**: Moved hourly metrics logging outside conditional block in start_bot.py (lines 121-127) - Metrics now logged EVERY discovery cycle regardless of downstream filtering. Hourly reports now show actual discovery counts (e.g., "43 discovered → 9 passed volume → 4 for processing") instead of just final processed count. Zero-reset logic verified to prevent stale metrics when API returns no tokens.
   Architect-reviewed and approved with no remaining edge cases. Ensures sustainable 24/7 operation with accurate funnel reporting.
