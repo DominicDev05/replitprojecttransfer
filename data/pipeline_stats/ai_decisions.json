@@ -1798,5 +1798,33 @@
     "pattern_match_count": 572,
     "historical_win_rate": 0.013986013986013986,
     "datetime": "2025-10-06 01:32:59"
+  },
+  {
+    "token_name": "Baby Pandu",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "timestamp": 1759715336.8276544,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 159389.9727820929,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 572,
+    "historical_win_rate": 0.013986013986013986,
+    "datetime": "2025-10-06 01:48:56"
+  },
+  {
+    "token_name": "Baby Pandu",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "timestamp": 1759715338.852736,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 159389.9727820929,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Baby Pandu is a BUY:**\n1. viral social activity\n2. good liquidity 32.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 542,
+    "historical_win_rate": 0.007380073800738007,
+    "datetime": "2025-10-06 01:48:58"
   }
 ]

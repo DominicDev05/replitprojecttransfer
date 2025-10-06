@@ -369,8 +369,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
       "market_cap": 228417.51665647785,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759715338.8768225,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Baby Pandu is a BUY:**\n1. viral social activity\n2. good liquidity 32.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 159389.9727820929,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759714379.078298,
-  "total_signals": 37
+  "last_updated": 1759715338.8768282,
+  "total_signals": 38
 }

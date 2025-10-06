@@ -126,9 +126,32 @@ def start_status_server():
     except Exception as e:
         print(f"Status server error: {e}")
 
-# Start bot in separate thread
-bot_thread = threading.Thread(target=start_bot_thread, daemon=True)
-bot_thread.start()
+# CRITICAL FIX: Ensure only ONE bot instance runs (prevents duplicate hourly reports)
+# Gunicorn spawns multiple workers, each importing this file - use lock to start bot only once
+import fcntl
+
+def start_bot_with_lock():
+    """Start bot only if we can acquire the lock (prevents duplicate instances)"""
+    lock_file_path = '/tmp/solana_bot.lock'
+    try:
+        lock_file = open(lock_file_path, 'w')
+        # Try to acquire exclusive lock (non-blocking)
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        
+        # We got the lock! Start the bot
+        print("✅ Lock acquired - starting bot (this worker is the master)")
+        bot_thread = threading.Thread(target=start_bot_thread, daemon=True)
+        bot_thread.start()
+        
+        # Keep lock file open to maintain the lock
+        # Don't close it - when process dies, lock is released
+        
+    except IOError:
+        # Another worker already has the lock - don't start bot
+        print("⏭️ Lock held by another worker - skipping bot start (prevents duplicates)")
+
+# Start bot with lock protection
+start_bot_with_lock()
 
 # Create a simple app object for gunicorn compatibility
 class SimpleApp:
