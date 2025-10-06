@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 50,
+    "total_decisions": 57,
     "high_confidence_bullish": 0,
-    "learning_signals": 50,
-    "avg_ai_confidence": 52.5,
-    "avg_conviction_score": 4.78,
-    "confidence_sum": 2625.0,
-    "conviction_sum": 239,
+    "learning_signals": 57,
+    "avg_ai_confidence": 51.8421052631579,
+    "avg_conviction_score": 4.7368421052631575,
+    "confidence_sum": 2955.0,
+    "conviction_sum": 270,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -269,7 +269,14 @@
       "POOCOIN",
       "PerpFun DEX",
       "PerpFun DEX",
-      "X402 "
+      "X402 ",
+      "X402 ",
+      "POOCOIN",
+      "POOCOIN",
+      "Cracked.fun",
+      "PerpFun DEX",
+      "WEN RRARI",
+      "EGOD"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -1,16 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759675194.9524417,
-      "token_name": "Salahuddin2004",
-      "token_address": "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 30.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (30% confidence)\n\n**Why collecting data on Salahuddin2004:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
-      "market_cap": 109381.37462695187,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759683681.0861378,
       "token_name": "$1 Trump Coin",
       "token_address": "5rQMkZh7eYD1biRJHvWCh9EfGFTSfzE5qyX64uFU3DCA",
@@ -411,27 +401,27 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759761461.7467413,
+      "timestamp": 1759761459.7602437,
       "token_name": "POOCOIN",
       "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
       "category": "DATA_COLLECTION",
       "ai_confidence": 50.0,
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
-      "market_cap": 293404.4456416902,
+      "market_cap": 293404.5109147771,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759761464.9839544,
+      "timestamp": 1759761463.403448,
       "token_name": "PerpFun DEX",
       "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
       "category": "DATA_COLLECTION",
       "ai_confidence": 47.0,
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
-      "market_cap": 230195.4350755569,
+      "market_cap": 229177.62417212807,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759761479.169907,
+      "timestamp": 1759761485.0555246,
       "token_name": "X402 ",
       "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
       "category": "EARLY_ENTRY",
@@ -439,8 +429,68 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why X402  is a BUY:**\n1. strong social presence\n2. good liquidity 39.3%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "market_cap": 108679.77044433194,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759761578.5944338,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 293904.35733898036,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759761592.1638517,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 287264.7690183886,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759761594.8823106,
+      "token_name": "Cracked.fun",
+      "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 33.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (33% confidence)\n\n**Why collecting data on Cracked.fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 280604.2382608763,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759761604.6286788,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 236181.92889736246,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759761608.4277186,
+      "token_name": "WEN RRARI",
+      "token_address": "ExKmHUJNGEqLxHdRKQyrqHDhqYZmoUTrQG843SqQpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 45.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on WEN RRARI:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 168259.44660761612,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759761616.4132104,
+      "token_name": "EGOD",
+      "token_address": "BzaEbCj3esGAVV1Qh5H8Sb3dDKDyVjwet8mTxvWopump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 45.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on EGOD:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historic...",
+      "market_cap": 34479.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759761479.169913,
-  "total_signals": 44
+  "last_updated": 1759761616.4132156,
+  "total_signals": 49
 }

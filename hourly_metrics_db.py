@@ -73,11 +73,12 @@ class HourlyMetricsDB:
     
     def increment_counter(self, counter_name: str, amount: int = 1):
         """
-        Increment a counter in the database.
-        Thread-safe with PostgreSQL row locking.
+        Atomically increment a counter in the database.
+        Uses SELECT FOR UPDATE to prevent race conditions.
         """
         with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+            # Use SELECT FOR UPDATE to lock the row for this transaction
+            stats = session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 current_value = getattr(stats, counter_name, 0)
                 setattr(stats, counter_name, current_value + amount)
@@ -85,9 +86,10 @@ class HourlyMetricsDB:
                 logger.debug(f"Incremented {counter_name}: {current_value} -> {current_value + amount}")
     
     def add_unique_token(self, token_address: str):
-        """Add a token to the unique tokens list."""
+        """Add a token to the unique tokens list with row locking."""
         with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+            # Lock row to prevent concurrent JSON updates
+            stats = session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 try:
                     unique_tokens = json.loads(stats.unique_tokens)
@@ -101,9 +103,10 @@ class HourlyMetricsDB:
                     logger.debug(f"Added unique token: {token_address}")
     
     def add_rejection_reason(self, reason: str):
-        """Track rejection reasons."""
+        """Track rejection reasons with row locking."""
         with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+            # Lock row to prevent concurrent JSON updates
+            stats = session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 try:
                     rejected_reasons = json.loads(stats.rejected_reasons)
@@ -115,9 +118,10 @@ class HourlyMetricsDB:
                 stats.updated_at = datetime.utcnow()
     
     def add_top_performer(self, token_data: Dict):
-        """Add a token to the top performers list."""
+        """Add a token to the top performers list with row locking."""
         with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+            # Lock row to prevent concurrent JSON updates
+            stats = session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 try:
                     top_performers = json.loads(stats.top_performers)

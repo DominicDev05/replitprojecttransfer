@@ -285,6 +285,18 @@ Report Time: {now.strftime('%H:%M')} Berlin
                     )
             except Exception as e:
                 logger.error(f"❌ Failed to send report: {e}", exc_info=True)
+                
+                # Log exception to audit table
+                current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
+                metrics_db.log_telegram_send(
+                    message_type='HOURLY_REPORT',
+                    channel_id=self.admin_channel,
+                    message_text=report if 'report' in locals() else 'Report generation failed',
+                    status_code=None,
+                    success=False,
+                    error_message=str(e),
+                    report_hour_slot=current_hour_dt
+                )
         else:
             logger.error("⚠️ Missing Telegram credentials!")
             logger.error(f"   Token present: {bool(self.telegram_token)}")
