@@ -223,3 +223,42 @@ class HourlyStatistics(db.Model):
     last_report_slot = db.Column(db.DateTime, default=datetime.utcnow)  # Hour-slot for deduplication
     start_time = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+class TelegramAuditLog(db.Model):
+    """
+    Audit trail for all Telegram messages sent by the bot.
+    Enables historical queries and duplicate verification.
+    """
+    __tablename__ = 'telegram_audit_log'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Message identification
+    message_type = db.Column(db.String(50), nullable=False, index=True)  # HOURLY_REPORT, BUY_SIGNAL, TP_SIGNAL, SELL_SIGNAL
+    channel_id = db.Column(db.String(50), nullable=False, index=True)
+    
+    # Message content
+    message_text = db.Column(db.Text, nullable=False)
+    message_length = db.Column(db.Integer)
+    
+    # Token context (for signals)
+    token_address = db.Column(db.String(64), index=True)
+    token_name = db.Column(db.String(200))
+    token_symbol = db.Column(db.String(50))
+    
+    # Delivery status
+    status_code = db.Column(db.Integer)  # HTTP status
+    success = db.Column(db.Boolean, default=False)
+    error_message = db.Column(db.Text)
+    
+    # Timing
+    sent_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    report_hour_slot = db.Column(db.DateTime, index=True)  # For hourly reports, the hour slot (e.g., 2025-10-06 14:00:00)
+    
+    # Response metadata
+    telegram_response = db.Column(db.Text)  # JSON response from Telegram API
+    
+    __table_args__ = (
+        Index('idx_message_type_sent_at', 'message_type', 'sent_at'),
+        Index('idx_report_slot', 'report_hour_slot'),
+    )

@@ -1,6 +1,7 @@
 """
 Durable PostgreSQL persistence layer for hourly metrics.
 Ensures all statistics survive deployments and restarts.
+Also provides Telegram audit logging for historical queries.
 """
 import json
 import logging
@@ -8,7 +9,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 from contextlib import contextmanager
 from sqlalchemy.orm import Session
-from models import db, HourlyStatistics
+from models import db, HourlyStatistics, TelegramAuditLog
 
 logger = logging.getLogger(__name__)
 
@@ -259,5 +260,59 @@ class HourlyMetricsDB:
             if stats:
                 return stats.last_report_slot
         return None
+    
+    def log_telegram_send(
+        self,
+        message_type: str,
+        channel_id: str,
+        message_text: str,
+        status_code: int = None,
+        success: bool = False,
+        error_message: str = None,
+        token_address: str = None,
+        token_name: str = None,
+        token_symbol: str = None,
+        report_hour_slot: datetime = None,
+        telegram_response: str = None
+    ):
+        """
+        Log all Telegram message sends to audit table for historical queries.
+        This creates a permanent record of what was sent when.
+        """
+        with self._get_session() as session:
+            audit_log = TelegramAuditLog(
+                message_type=message_type,
+                channel_id=channel_id,
+                message_text=message_text,
+                message_length=len(message_text),
+                status_code=status_code,
+                success=success,
+                error_message=error_message,
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                sent_at=datetime.utcnow(),
+                report_hour_slot=report_hour_slot,
+                telegram_response=telegram_response
+            )
+            session.add(audit_log)
+            logger.info(f"Logged Telegram send to audit: {message_type} to {channel_id} (success={success})")
+    
+    def get_hourly_reports_for_slot(self, hour_slot: datetime) -> List[Dict]:
+        """Query all hourly reports sent for a specific hour slot."""
+        with self._get_session() as session:
+            reports = session.query(TelegramAuditLog).filter(
+                TelegramAuditLog.message_type == 'HOURLY_REPORT',
+                TelegramAuditLog.report_hour_slot == hour_slot
+            ).order_by(TelegramAuditLog.sent_at).all()
+            
+            return [{
+                'id': r.id,
+                'channel_id': r.channel_id,
+                'sent_at': r.sent_at,
+                'success': r.success,
+                'message_length': r.message_length,
+                'message_text': r.message_text
+            } for r in reports]
 
 metrics_db = HourlyMetricsDB()

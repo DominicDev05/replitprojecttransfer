@@ -248,9 +248,23 @@ Report Time: {now.strftime('%H:%M')} Berlin
                 
                 logger.info(f"📡 Telegram response status: {response.status_code}")
                 
+                # Create hour slot for audit logging
+                current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
+                
                 if response.status_code == 200:
                     logger.info(f"✅ REPORT SENT SUCCESSFULLY to ADMIN channel at {now.strftime('%H:%M')} Berlin time")
                     logger.info(f"✅ Message delivered to channel {self.admin_channel}")
+                    
+                    # Log successful send to audit table
+                    metrics_db.log_telegram_send(
+                        message_type='HOURLY_REPORT',
+                        channel_id=self.admin_channel,
+                        message_text=report,
+                        status_code=response.status_code,
+                        success=True,
+                        report_hour_slot=current_hour_dt,
+                        telegram_response=response.text[:500]  # Truncate response
+                    )
                     
                     # Reset database counters after successful send
                     metrics_db.reset_hourly_stats()
@@ -258,6 +272,17 @@ Report Time: {now.strftime('%H:%M')} Berlin
                 else:
                     logger.error(f"❌ Telegram API error: {response.status_code}")
                     logger.error(f"❌ Response: {response.text}")
+                    
+                    # Log failed send to audit table
+                    metrics_db.log_telegram_send(
+                        message_type='HOURLY_REPORT',
+                        channel_id=self.admin_channel,
+                        message_text=report,
+                        status_code=response.status_code,
+                        success=False,
+                        error_message=response.text[:500],
+                        report_hour_slot=current_hour_dt
+                    )
             except Exception as e:
                 logger.error(f"❌ Failed to send report: {e}", exc_info=True)
         else:
