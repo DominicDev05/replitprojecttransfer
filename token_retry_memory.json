@@ -1986,5 +1986,44 @@
         "permanent": true
       }
     ]
+  },
+  "AVuXWnTiE9U486xaz8hq298afepbN9dqxmqVovpP8XVC": {
+    "token_name": "Klink Finance Pre-sale",
+    "attempts": 1,
+    "last_attempt_time": 1759750938.144359,
+    "first_attempt_time": 1759750938.144359,
+    "last_rejection_reason": "5min volume spike 828.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759750938.144359,
+        "reason": "5min volume spike 828.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HVKywjKZiSN9JRus9tCxHQjfs9ymnZWdp67ptyYsB4zy": {
+    "token_name": "klinkfinance",
+    "attempts": 1,
+    "last_attempt_time": 1759750938.1546729,
+    "first_attempt_time": 1759750938.1546729,
+    "last_rejection_reason": "5min volume spike 1061.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759750938.1546729,
+        "reason": "5min volume spike 1061.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8BW1HTXWcTBmdNpJYFZToDRxACogLrWikLxU7sGUN6ZH": {
+    "token_name": "trippy.fun",
+    "attempts": 1,
+    "last_attempt_time": 1759750938.182227,
+    "first_attempt_time": 1759750938.182227,
+    "last_rejection_reason": "5min volume spike 166.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759750938.182227,
+        "reason": "5min volume spike 166.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
