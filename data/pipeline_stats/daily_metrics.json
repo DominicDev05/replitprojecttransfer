@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 72,
+    "total_decisions": 79,
     "high_confidence_bullish": 0,
-    "learning_signals": 72,
-    "avg_ai_confidence": 52.97222222222222,
-    "avg_conviction_score": 4.875,
-    "confidence_sum": 3814.0,
-    "conviction_sum": 351,
+    "learning_signals": 79,
+    "avg_ai_confidence": 53.151898734177216,
+    "avg_conviction_score": 4.9113924050632916,
+    "confidence_sum": 4199.0,
+    "conviction_sum": 388,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -291,7 +291,14 @@
       "POOCOIN",
       "WEN RRARI",
       "WEN RRARI",
-      "Baby Pandu"
+      "Baby Pandu",
+      "POOCOIN",
+      "Tony Hawking",
+      "Sora AI Jake Paul",
+      "Degen Duel",
+      "Phants",
+      "Cracked.fun",
+      "Tony Hawking"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
