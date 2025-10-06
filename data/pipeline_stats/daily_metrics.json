@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 145,
+    "total_decisions": 148,
     "high_confidence_bullish": 0,
-    "learning_signals": 145,
-    "avg_ai_confidence": 55.36551724137931,
-    "avg_conviction_score": 5.1931034482758625,
-    "confidence_sum": 8028.0,
-    "conviction_sum": 753,
+    "learning_signals": 148,
+    "avg_ai_confidence": 55.4054054054054,
+    "avg_conviction_score": 5.195945945945946,
+    "confidence_sum": 8200.0,
+    "conviction_sum": 769,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -364,7 +364,10 @@
       "ORDA FINANCE",
       "A Blank Canvas",
       "Sora AI Jake Paul",
-      "PerpFun DEX"
+      "PerpFun DEX",
+      "Sora AI Jake Paul",
+      "ORDA FINANCE",
+      "A Blank Canvas"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

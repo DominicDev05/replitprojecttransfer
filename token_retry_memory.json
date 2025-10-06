@@ -1676,5 +1676,18 @@
         "reason": "No Solana trading pairs found"
       }
     ]
+  },
+  "JDeKT2CDhKBDN2M3zkQtWc1s9dRzPW6Cms7M6uKtpump": {
+    "token_name": " Default PFP Cult",
+    "attempts": 1,
+    "last_attempt_time": 1759781224.7464395,
+    "first_attempt_time": 1759781224.7464395,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759781224.7464395,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }

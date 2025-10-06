@@ -11,10 +11,10 @@
   "conviction_score": 4,
   "status": "ACTIVE",
   "monitoring_deadline": 1760039981.3677163,
-  "max_price_seen": 0.000118,
-  "current_price": 0.000118,
-  "last_price_update": 1759781196.8966904,
-  "current_market_cap": 118030,
+  "max_price_seen": 0.0001295,
+  "current_price": 0.0001295,
+  "last_price_update": 1759781268.0308614,
+  "current_market_cap": 129588,
   "take_profit_levels": [
     {
       "level": 1,
@@ -91,6 +91,14 @@
     {
       "timestamp": 1759781196.896692,
       "roi": 1.2875536480686658
+    },
+    {
+      "timestamp": 1759781231.0644326,
+      "roi": 3.86266094420601
+    },
+    {
+      "timestamp": 1759781268.0308628,
+      "roi": 11.158798283261806
     }
   ]
 }

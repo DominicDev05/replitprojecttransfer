@@ -1482,5 +1482,47 @@
     "pattern_match_count": 618,
     "historical_win_rate": 0.012944983818770227,
     "datetime": "2025-10-06 20:06:40"
+  },
+  {
+    "token_name": "Sora AI Jake Paul",
+    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+    "timestamp": 1759781212.643679,
+    "ai_confidence": 70.0,
+    "signal_category": "HIGH_CONVICTION",
+    "signal_type": "BUY",
+    "conviction_score": 7,
+    "market_cap": 177077.36932677546,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 31.4%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+    "pattern_match_count": 588,
+    "historical_win_rate": 0.006802721088435374,
+    "datetime": "2025-10-06 20:06:52"
+  },
+  {
+    "token_name": "ORDA FINANCE",
+    "token_address": "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump",
+    "timestamp": 1759781217.0913768,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 121942.02849590403,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on ORDA FINANCE:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+    "pattern_match_count": 618,
+    "historical_win_rate": 0.012944983818770227,
+    "datetime": "2025-10-06 20:06:57"
+  },
+  {
+    "token_name": "A Blank Canvas",
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "timestamp": 1759781222.6967354,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 96983.256633321,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 33.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 562,
+    "historical_win_rate": 0.005338078291814947,
+    "datetime": "2025-10-06 20:07:02"
   }
 ]
