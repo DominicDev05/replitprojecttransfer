@@ -1558,5 +1558,135 @@
       "drawdown": 0.0
     },
     "decision_timestamp": 1759771021.5436728
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-12.4%",
+      "confidence": 0.1366666666666666,
+      "technical_context": {
+        "current_roi": -12.397617274758012,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 12.397617274758012,
+        "time_in_trade_hours": 0.4846804694334666,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "roi_velocity_5min": -50.91084727632296,
+        "roi_velocity_15min": -17.566901000191372,
+        "roi_velocity_30min": -25.57968739063856,
+        "roi_acceleration": -33.34394353071734,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 1,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -25.57894893330572,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1759771066.4001436
+    },
+    "token_context": {
+      "symbol": "POOCOIN",
+      "address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "entry_price": 0.0002686,
+      "current_price": 0.0002353,
+      "market_cap": 225516,
+      "entry_market_cap": 230518,
+      "liquidity": 65175,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759769321.5502143,
+      "current_roi": -12.397617274758012,
+      "max_roi": 0.0,
+      "drawdown": 12.397617274758012
+    },
+    "decision_timestamp": 1759771066.4003425
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-18.0%",
+      "confidence": 0,
+      "technical_context": {
+        "current_roi": -18.043899289864427,
+        "max_roi_achieved": 6.455777921239508,
+        "drawdown_from_peak": 23.01394784718011,
+        "time_in_trade_hours": 0.5378599305947621,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -84.18403136641489,
+        "roi_velocity_15min": -16.060014830629335,
+        "roi_velocity_30min": -46.24179947311606,
+        "roi_acceleration": -68.1240114593938,
+        "volatility_regime": "high",
+        "reversal_signals": {
+          "bearish_signals": 2,
+          "bullish_signals": 0,
+          "reversal_risk": "moderate"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -33.5475797842547,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1759771068.6327481
+    },
+    "token_context": {
+      "symbol": "PANDOO",
+      "address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "entry_price": 0.0003098,
+      "current_price": 0.0002539,
+      "market_cap": 253970,
+      "entry_market_cap": 293710,
+      "liquidity": 67415,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759769132.3367918,
+      "current_roi": -18.043899289864427,
+      "max_roi": 6.455777921239508,
+      "drawdown": 23.01394784718011
+    },
+    "decision_timestamp": 1759771068.6328714
   }
 ]

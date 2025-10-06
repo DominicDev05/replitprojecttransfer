@@ -13,7 +13,7 @@
   "monitoring_deadline": 1760030151.1041064,
   "max_price_seen": 4.715e-05,
   "current_price": 4.715e-05,
-  "last_price_update": 1759771021.5433834,
+  "last_price_update": 1759771062.035552,
   "current_market_cap": 47157,
   "take_profit_levels": [
     {
@@ -58,6 +58,10 @@
     },
     {
       "timestamp": 1759771021.543384,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759771062.0355527,
       "roi": 0.0
     }
   ]
