@@ -331,17 +331,25 @@ class TrackingStateManager:
         active_states = []
         
         try:
-            for filename in os.listdir(self.storage_dir):
+            logger.info(f"🔍 Searching for active states in {self.storage_dir}")
+            files = os.listdir(self.storage_dir)
+            logger.info(f"🔍 Found {len(files)} tracking files")
+            
+            for filename in files:
                 if filename.endswith('.json'):
                     address = filename[:-5]  # Remove .json extension
                     state = self.load_state(address)
                     
-                    if state and state.status == MonitoringStatus.ACTIVE:
-                        active_states.append(state)
+                    if state:
+                        logger.debug(f"📄 Loaded {state.symbol} ({state.name}) - status: {state.status.value}")
+                        if state.status == MonitoringStatus.ACTIVE:
+                            active_states.append(state)
+                            logger.info(f"✅ Active position found: {state.symbol} at {state.current_roi_pct:+.1f}% ROI")
                         
         except Exception as e:
-            logger.error(f"❌ Failed to load active states: {e}")
+            logger.error(f"❌ Failed to load active states: {e}", exc_info=True)
         
+        logger.info(f"📊 Total active positions: {len(active_states)}")
         return active_states
     
     def cleanup_old_states(self, max_age_days: int = 7):

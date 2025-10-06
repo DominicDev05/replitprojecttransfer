@@ -304,5 +304,20 @@
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +42.0%",
       "monitoring_continues": true
     }
+  },
+  "e3072af905aa2415": {
+    "timestamp": 1759780350.781161,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_name": "X402 ",
+    "signal_type": "take_profit_partial",
+    "process_id": 1274,
+    "content_hash": "e3072af905aa2415",
+    "metadata": {
+      "token_name": "X402 ",
+      "level": "partial",
+      "roi_percent": 25.423728813559322,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +25.4%",
+      "monitoring_continues": true
+    }
   }
 }

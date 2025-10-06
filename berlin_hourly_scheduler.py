@@ -158,9 +158,13 @@ class BerlinHourlyScheduler:
         active_positions = []
         if self.state_manager:
             try:
+                logger.info(f"📊 Fetching active positions from state_manager...")
                 active_positions = self.state_manager.get_all_active_states()
+                logger.info(f"📊 Retrieved {len(active_positions)} active positions")
+                for pos in active_positions:
+                    logger.info(f"   - {pos.symbol}: {pos.current_roi_pct:+.1f}% ROI")
             except Exception as e:
-                logger.error(f"Failed to get active positions: {e}")
+                logger.error(f"Failed to get active positions: {e}", exc_info=True)
         else:
             logger.warning("⚠️ No state manager available - cannot show active positions")
         

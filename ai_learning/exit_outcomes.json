@@ -5843,5 +5843,49 @@
     "liquidity": 66180,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1759780346.4577334,
+    "token_symbol": "X402",
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 25.423728813559322,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +25.4%",
+    "market_cap": 251692,
+    "liquidity": 65391,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759780350.271251,
+    "token_symbol": "X402",
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 25.423728813559322,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +25.4%",
+    "market_cap": 251692,
+    "liquidity": 65391,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-06T19:52:32.862447",
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_symbol": "X402",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 25.423728813559322,
+    "max_roi_achieved": 30.707876370887327,
+    "hours_held": 0.47310853872034286,
+    "opportunity_size": "minimal",
+    "outcome_category": "excellent",
+    "entry_market_cap": 200431,
+    "entry_liquidity": 65391,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

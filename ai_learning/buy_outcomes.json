@@ -3044,5 +3044,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "unknown"
+  },
+  {
+    "timestamp": 1759780352.8697867,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_symbol": "X402",
+    "token_name": "X402 ",
+    "entry_market_cap": 200431,
+    "entry_liquidity": 58314,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": 25.423728813559322,
+    "learning_roi": -30,
+    "max_roi": 30.707876370887327,
+    "hours_held": 0.47310853872034286,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "unknown"
   }
 ]
