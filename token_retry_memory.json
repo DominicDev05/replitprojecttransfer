@@ -3087,18 +3087,17 @@
   },
   "9ccLaaUfqeLp5qjJbtAGtQbYRRwmWDt5JWucehyABAGS": {
     "token_name": "YUNO",
-    "attempts": 2,
-    "last_attempt_time": 1759787202.4358504,
-    "first_attempt_time": 1759786271.2910311,
-    "last_rejection_reason": "5min volume spike 106.8x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1759792602.21847,
+    "first_attempt_time": 1759792602.21847,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 20.2x extrapolated ratio (Max for young token: 15.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 20.2x extrapolated ratio (Max for young token: 15.0x)",
     "rejection_history": [
       {
-        "time": 1759786271.2910311,
-        "reason": "5min volume spike 468.8x exceeds 50.0x limit (STANDARD)"
-      },
-      {
-        "time": 1759787202.4358504,
-        "reason": "5min volume spike 106.8x exceeds 50.0x limit (STANDARD)"
+        "time": 1759792602.21847,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 20.2x extrapolated ratio (Max for young token: 15.0x)",
+        "permanent": true
       }
     ]
   },
@@ -3467,18 +3466,17 @@
   },
   "7VqnVYukGo9HsBoKLSN41WyDFUNR1LYtFuKA8vp7objy": {
     "token_name": "PIPE NETWORK\u2728",
-    "attempts": 2,
-    "last_attempt_time": 1759788800.1470082,
-    "first_attempt_time": 1759787887.4157002,
-    "last_rejection_reason": "5min volume spike 553.9x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1759792535.1835034,
+    "first_attempt_time": 1759792535.1835034,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 205.6x extrapolated ratio (Max for young token: 15.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 205.6x extrapolated ratio (Max for young token: 15.0x)",
     "rejection_history": [
       {
-        "time": 1759787887.4157002,
-        "reason": "5min volume spike 697.3x exceeds 50.0x limit (STANDARD)"
-      },
-      {
-        "time": 1759788800.1470082,
-        "reason": "5min volume spike 553.9x exceeds 50.0x limit (STANDARD)"
+        "time": 1759792535.1835034,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 205.6x extrapolated ratio (Max for young token: 15.0x)",
+        "permanent": true
       }
     ]
   },
@@ -3497,10 +3495,10 @@
   },
   "HVxKp8JB1awL5ud3LAHmSBAYGxhXoQ9zGPbB5ALATYmf": {
     "token_name": "Chinese PFP Cult",
-    "attempts": 2,
-    "last_attempt_time": 1759788983.0736153,
+    "attempts": 3,
+    "last_attempt_time": 1759792600.3835845,
     "first_attempt_time": 1759787952.9166903,
-    "last_rejection_reason": "5min volume spike 170.4x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 185.7x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759787952.9166903,
@@ -3509,6 +3507,10 @@
       {
         "time": 1759788983.0736153,
         "reason": "5min volume spike 170.4x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759792600.3835845,
+        "reason": "5min volume spike 185.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -4617,14 +4619,18 @@
   },
   "G4kx7gW1anhvjGSuoPDg5LZvkN1oMAx7R4cch5jRpump": {
     "token_name": "ICY",
-    "attempts": 1,
-    "last_attempt_time": 1759791547.6815784,
+    "attempts": 2,
+    "last_attempt_time": 1759792600.4752192,
     "first_attempt_time": 1759791547.6815784,
-    "last_rejection_reason": "5min volume spike 198.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 54.8x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759791547.6815784,
         "reason": "5min volume spike 198.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759792600.4752192,
+        "reason": "5min volume spike 54.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -4857,6 +4863,19 @@
         "time": 1759792210.7423604,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 112.2x extrapolated ratio (Max for very_young token: 20.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "2BYyT7PKcz1UXGMMzCZ2urcdPVwRJjgsCWD2BG3rBoSk": {
+    "token_name": "BNB-CZ",
+    "attempts": 1,
+    "last_attempt_time": 1759792533.1321502,
+    "first_attempt_time": 1759792533.1321502,
+    "last_rejection_reason": "5min volume spike 62.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759792533.1321502,
+        "reason": "5min volume spike 62.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
