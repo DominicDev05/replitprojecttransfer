@@ -306,17 +306,17 @@
     }
   },
   "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump_sell": {
-    "timestamp": 1759783914.9283645,
+    "timestamp": 1759784481.8173096,
     "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
     "token_name": "A Blank Canvas",
     "signal_type": "sell",
-    "process_id": 1510,
+    "process_id": 2725,
     "content_hash": "ac3909a6b3bd8d71",
     "metadata": {
       "token_name": "A Blank Canvas",
-      "roi_percent": -26.56135611395812,
-      "reason": "Stop Loss: -26.6% loss exceeds 25.0% limit",
-      "monitoring_hours": 4.6124590767754446e-05
+      "roi_percent": -28.542115628512217,
+      "reason": "Stop Loss: -28.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 5.177683300442166e-05
     }
   },
   "7Ecn8hzyz3MxLN3C1JAtubiVDQycb8dewVPTYXpZpump_buy": {
@@ -451,6 +451,20 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Pandjak:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
       "ai_confidence": 57.0,
       "signal_category": "DATA_COLLECTION"
+    }
+  },
+  "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump_sell": {
+    "timestamp": 1759784094.689854,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "sell",
+    "process_id": 1711,
+    "content_hash": "9eb8f53921832211",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "roi_percent": -30.54227677830893,
+      "reason": "Stop Loss: -30.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.9246662998861737
     }
   }
 }

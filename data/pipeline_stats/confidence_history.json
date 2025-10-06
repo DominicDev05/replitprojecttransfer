@@ -3155,5 +3155,148 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784092.6806066,
+    "datetime": "2025-10-06 20:54:52",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784172.8320968,
+    "datetime": "2025-10-06 20:56:12",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784187.3711445,
+    "datetime": "2025-10-06 20:56:27",
+    "token_name": "ORDA FINANCE",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784193.4583178,
+    "datetime": "2025-10-06 20:56:33",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784279.460562,
+    "datetime": "2025-10-06 20:57:59",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784285.9596446,
+    "datetime": "2025-10-06 20:58:05",
+    "token_name": "Sora AI Jake Paul",
+    "ai_confidence": 73.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784293.1510167,
+    "datetime": "2025-10-06 20:58:13",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784359.3065054,
+    "datetime": "2025-10-06 20:59:19",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 48.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784376.6848059,
+    "datetime": "2025-10-06 20:59:36",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 48.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784388.412733,
+    "datetime": "2025-10-06 20:59:48",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784433.8458617,
+    "datetime": "2025-10-06 21:00:33",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784467.748587,
+    "datetime": "2025-10-06 21:01:07",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759784481.056591,
+    "datetime": "2025-10-06 21:01:21",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

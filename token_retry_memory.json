@@ -2451,5 +2451,112 @@
         "permanent": true
       }
     ]
+  },
+  "sNpfGpDYZZiVWcUARZxrCpXxLQLYdpnuGnfNszAfs1W": {
+    "token_name": "Little Pepe-sol",
+    "attempts": 1,
+    "last_attempt_time": 1759784262.544781,
+    "first_attempt_time": 1759784262.544781,
+    "last_rejection_reason": "5min volume spike 387.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759784262.544781,
+        "reason": "5min volume spike 387.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "2fKRR4sCqdr3LHe2kFkYevVVwRiQC69HyRxRsNMgnLUv": {
+    "token_name": "Konnex",
+    "attempts": 1,
+    "last_attempt_time": 1759784262.578937,
+    "first_attempt_time": 1759784262.578937,
+    "last_rejection_reason": "5min volume spike 88.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759784262.578937,
+        "reason": "5min volume spike 88.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6ZPDcEe7g87gPXZoGV8NfzaWVe5oGrnP23Hde7Z8pump": {
+    "token_name": "Retard Finder Coin",
+    "attempts": 4,
+    "last_attempt_time": 1759784288.464362,
+    "first_attempt_time": 1759784288.464362,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 44.4x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 44.4x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759784288.464362,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 44.4x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "EpG8FjfWKxEoX7rXoq48Jy6uz8uX6zNt16umQ1RYufbD": {
+    "token_name": "Claude Max",
+    "attempts": 1,
+    "last_attempt_time": 1759784354.340264,
+    "first_attempt_time": 1759784354.340264,
+    "last_rejection_reason": "5min volume spike 174.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759784354.340264,
+        "reason": "5min volume spike 174.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5jWCDXzQiiSZSmZuydhSeCWcUvrq8kQi6kc77WFfWVXg": {
+    "token_name": "MafiaBits",
+    "attempts": 1,
+    "last_attempt_time": 1759784377.847876,
+    "first_attempt_time": 1759784377.847876,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759784377.847876,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "9fCWjCFAEGqXZSm8DCFhqmrNbEmbWr5RLZhoMoZTKqSR": {
+    "token_name": "CaughtCats",
+    "attempts": 1,
+    "last_attempt_time": 1759784428.9909499,
+    "first_attempt_time": 1759784428.9909499,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1759784428.9909499,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "Czs3Z1YriAjAD6UG8SzmJvkJuytbbWgXCJvkihXppump": {
+    "token_name": "Steven Hawking X Games",
+    "attempts": 1,
+    "last_attempt_time": 1759784444.5975003,
+    "first_attempt_time": 1759784444.5975003,
+    "last_rejection_reason": "5min volume spike 234.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759784444.5975003,
+        "reason": "5min volume spike 234.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DtYVDJTvcfPTq52iRdx4Swn7xEnHLmJhR28rjASMtbdA": {
+    "token_name": "Tape",
+    "attempts": 1,
+    "last_attempt_time": 1759784475.0324988,
+    "first_attempt_time": 1759784475.0324988,
+    "last_rejection_reason": "5min volume spike 932.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759784475.0324988,
+        "reason": "5min volume spike 932.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }

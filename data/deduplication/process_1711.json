@@ -1,1 +1,16 @@
-{}
+{
+  "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump_sell": {
+    "timestamp": 1759784094.689854,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "sell",
+    "process_id": 1711,
+    "content_hash": "9eb8f53921832211",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "roi_percent": -30.54227677830893,
+      "reason": "Stop Loss: -30.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.9246662998861737
+    }
+  }
+}

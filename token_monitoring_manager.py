@@ -48,6 +48,7 @@ class TokenMonitor:
         self.poll_interval = 30  # Start with 30 seconds
         self.min_poll_interval = 15  # Minimum 15 seconds
         self.max_poll_interval = 300  # Maximum 5 minutes
+        self._stop_called = False  # Prevent double-stop
         
     async def start_monitoring(self):
         """Start the monitoring task"""
@@ -59,6 +60,12 @@ class TokenMonitor:
     
     async def stop_monitoring(self, reason: StopReason, notify: bool = True):
         """Stop monitoring and cleanup"""
+        # Prevent double-stop (e.g., SELL_SIGNAL then ERROR from task cancellation)
+        if self._stop_called:
+            logger.debug(f"🛑 {self.state.symbol} stop_monitoring already called, skipping")
+            return
+        self._stop_called = True
+        
         if self.monitoring_task:
             self.monitoring_task.cancel()
             try:
@@ -66,31 +73,33 @@ class TokenMonitor:
             except asyncio.CancelledError:
                 pass
         
-        # AI LEARNING: Record both exit strategy and buy signal outcomes
-        try:
-            hours_held = (time.time() - self.state.entry_time) / 3600
-            token_data = build_enriched_token_data(self.state)
-            
-            # Record exit strategy outcome
-            exit_strategy_ai.record_monitoring_complete(
-                token_data=token_data,
-                final_roi=self.state.current_roi_pct,
-                max_roi_achieved=self.state.max_roi_pct,
-                hours_held=hours_held,
-                stop_reason=reason.value
-            )
-            
-            # Record buy signal outcome for AI learning
-            buy_signal_ai.record_buy_signal_outcome(
-                token_data=token_data,
-                final_roi=self.state.current_roi_pct,
-                max_roi=self.state.max_roi_pct,
-                hours_held=hours_held,
-                conviction_score=getattr(self.state, 'conviction_score', 8)
-            )
-            
-        except Exception as e:
-            logger.error(f"❌ Failed to record AI learning outcomes: {e}")
+        # AI LEARNING: Record outcomes (skip if already recorded by sell/TP handlers)
+        # SELL_SIGNAL and MAX_TAKE_PROFITS already record their outcomes before calling stop_monitoring
+        if reason not in [StopReason.SELL_SIGNAL, StopReason.MAX_TAKE_PROFITS]:
+            try:
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                token_data = build_enriched_token_data(self.state)
+                
+                # Record exit strategy outcome
+                exit_strategy_ai.record_monitoring_complete(
+                    token_data=token_data,
+                    final_roi=self.state.current_roi_pct,
+                    max_roi_achieved=self.state.max_roi_pct,
+                    hours_held=hours_held,
+                    stop_reason=reason.value
+                )
+                
+                # Record buy signal outcome for AI learning
+                buy_signal_ai.record_buy_signal_outcome(
+                    token_data=token_data,
+                    final_roi=self.state.current_roi_pct,
+                    max_roi=self.state.max_roi_pct,
+                    hours_held=hours_held,
+                    conviction_score=getattr(self.state, 'conviction_score', 8)
+                )
+                
+            except Exception as e:
+                logger.error(f"❌ Failed to record AI learning outcomes: {e}")
         
         # PASSIVE LEARNING: Start post-exit tracking to learn if we sold too early/late
         try:
@@ -374,6 +383,9 @@ class TokenMonitor:
         
         # Hard stop loss
         if self.state.current_roi_pct <= -self.state.hard_stop_pct:
+            # MARK SELL FIRST to prevent duplicate execution
+            self.state.signals_sent.append("SELL")
+            
             # AI LEARNING: Record sell signal outcome
             try:
                 hours_held = (time.time() - self.state.entry_time) / 3600
@@ -409,6 +421,9 @@ class TokenMonitor:
             
             # Death spiral detection
             if chart_result.get('trend_direction') == 'death_spiral':
+                # MARK SELL FIRST to prevent duplicate execution
+                self.state.signals_sent.append("SELL")
+                
                 # AI LEARNING: Record death spiral sell outcome
                 try:
                     hours_held = (time.time() - self.state.entry_time) / 3600
@@ -432,6 +447,9 @@ class TokenMonitor:
             # Extremely bearish trend
             trend_score = chart_result.get('trend_score', 0)
             if trend_score <= -4:
+                # MARK SELL FIRST to prevent duplicate execution
+                self.state.signals_sent.append("SELL")
+                
                 await self.manager._send_sell_signal(
                     self.state, 
                     f"Extremely Bearish Trend (score: {trend_score})"
@@ -441,6 +459,9 @@ class TokenMonitor:
             
             # Major drawdown from peak
             if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
+                # MARK SELL FIRST to prevent duplicate execution
+                self.state.signals_sent.append("SELL")
+                
                 # AI LEARNING: Record major drawdown sell outcome
                 try:
                     hours_held = (time.time() - self.state.entry_time) / 3600
