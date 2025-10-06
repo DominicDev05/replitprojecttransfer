@@ -1,46 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759663222.952997,
-      "token_name": "Gnobi",
-      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Gnobi:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
-      "market_cap": 203882.0929234053,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759664135.779581,
-      "token_name": "Non Binary Eco Terrorist",
-      "token_address": "26Dm3ZP2mw6XQE1uPhZMbHDceAr9iBPvatTU1LunGP9e",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Non Binary Eco Terrorist:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will...",
-      "market_cap": 151118.58124556017,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759665652.207307,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 68.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 34.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 186535.10905314842,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759671089.0618913,
-      "token_name": "Feed The Pump",
-      "token_address": "4EaMC1DSMJa9zaetDjeGRD7ud6aGPFyfEMsWtboYpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 52.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on Feed The Pump:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
-      "market_cap": 194482.2751802291,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759675194.9524417,
       "token_name": "Salahuddin2004",
       "token_address": "B7e7WzU7pZvbMYFdMw8NSQN3XKfHVGDGesBCfjh6pump",
@@ -389,8 +349,68 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
       "market_cap": 383672.1664915404,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759756272.421328,
+      "token_name": "MLSTRATEGY",
+      "token_address": "Mh8vJ7x4vYqutvrq2Cs5QWY5h2febeqsxfhEWGEFSTR",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 37.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on MLSTRATEGY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 217618.09819739958,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759756277.5619233,
+      "token_name": "Agent Builder By OpenAI",
+      "token_address": "ADbAN2QDu9mdDm4tyucmCYn5UuJtkcJimWJoU95Npump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Agent Builder By OpenAI:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will ...",
+      "market_cap": 112040.70387461889,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759759510.5791962,
+      "token_name": "Cracked.fun",
+      "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 43.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (43% confidence)\n\n**Why collecting data on Cracked.fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 215466.28549986394,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759759515.6011505,
+      "token_name": "Tony Hawking",
+      "token_address": "N7fuLMcCyYcLcrUAKt8MidPWAykxXo9fL8Fu7XHpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Tony Hawking:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 122702.66227155252,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759759528.6881845,
+      "token_name": "Agent Builder By OpenAI",
+      "token_address": "ADbAN2QDu9mdDm4tyucmCYn5UuJtkcJimWJoU95Npump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 75.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (75% confidence)\n\n**Why Agent Builder By OpenAI is a BUY:**\n1. viral social activity\n2. excellent liquidity 53.0%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates...",
+      "market_cap": 67898.41855137037,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759759720.098022,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 304521.9412424782,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759750538.1555028,
-  "total_signals": 39
+  "last_updated": 1759759720.0980275,
+  "total_signals": 41
 }

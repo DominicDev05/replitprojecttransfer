@@ -1604,5 +1604,137 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759756272.1499262,
+    "datetime": "2025-10-06 13:11:12",
+    "token_name": "MLSTRATEGY",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759756272.3957374,
+    "datetime": "2025-10-06 13:11:12",
+    "token_name": "MLSTRATEGY",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759756277.38506,
+    "datetime": "2025-10-06 13:11:17",
+    "token_name": "Agent Builder By OpenAI",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759756277.521774,
+    "datetime": "2025-10-06 13:11:17",
+    "token_name": "Agent Builder By OpenAI",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759510.5208697,
+    "datetime": "2025-10-06 14:05:10",
+    "token_name": "Cracked.fun",
+    "ai_confidence": 43.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759510.5213366,
+    "datetime": "2025-10-06 14:05:10",
+    "token_name": "Cracked.fun",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759515.5533347,
+    "datetime": "2025-10-06 14:05:15",
+    "token_name": "Tony Hawking",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759516.585249,
+    "datetime": "2025-10-06 14:05:16",
+    "token_name": "Tony Hawking",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759522.6024663,
+    "datetime": "2025-10-06 14:05:22",
+    "token_name": "Agent Builder By OpenAI",
+    "ai_confidence": 75.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759528.6344655,
+    "datetime": "2025-10-06 14:05:28",
+    "token_name": "Agent Builder By OpenAI",
+    "ai_confidence": 75.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759707.4243503,
+    "datetime": "2025-10-06 14:08:27",
+    "token_name": "POOCOIN",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759759720.0444818,
+    "datetime": "2025-10-06 14:08:40",
+    "token_name": "POOCOIN",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]
