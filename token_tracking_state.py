@@ -120,24 +120,26 @@ class TrackingState:
     
     @property
     def current_roi_pct(self) -> float:
-        """Calculate current ROI percentage"""
-        if self.entry_price == 0:
+        """Calculate current ROI percentage using market cap (more reliable for elastic-supply tokens)"""
+        if self.entry_market_cap == 0:
             return 0.0
-        return ((self.current_price - self.entry_price) / self.entry_price) * 100
+        return ((self.current_market_cap - self.entry_market_cap) / self.entry_market_cap) * 100
     
     @property
     def max_roi_pct(self) -> float:
-        """Calculate maximum ROI seen"""
-        if self.entry_price == 0:
+        """Calculate maximum ROI seen using market cap"""
+        if self.entry_market_cap == 0:
             return 0.0
-        return ((self.max_price_seen - self.entry_price) / self.entry_price) * 100
+        max_mc = max(self.current_market_cap, self.entry_market_cap)
+        return ((max_mc - self.entry_market_cap) / self.entry_market_cap) * 100
     
     @property
     def drawdown_from_peak_pct(self) -> float:
-        """Calculate current drawdown from peak"""
-        if self.max_price_seen == 0:
+        """Calculate current drawdown from peak using market cap"""
+        max_mc = max(self.current_market_cap, self.entry_market_cap)
+        if max_mc == 0:
             return 0.0
-        return ((self.max_price_seen - self.current_price) / self.max_price_seen) * 100
+        return ((max_mc - self.current_market_cap) / max_mc) * 100
     
     @property
     def is_expired(self) -> bool:
@@ -243,12 +245,14 @@ class TrackingState:
         self.stop_reason = reason
         self.stop_time = time.time()
         
+        # Keep final price for display, but use market cap for ROI
         if final_price:
             self.final_price = final_price
-            self.final_roi_pct = ((final_price - self.entry_price) / self.entry_price) * 100
         else:
             self.final_price = self.current_price
-            self.final_roi_pct = self.current_roi_pct
+        
+        # Final ROI is always calculated using current market cap (already set via current_roi_pct property)
+        self.final_roi_pct = self.current_roi_pct
 
 class TrackingStateManager:
     """Manages persistence and retrieval of tracking states"""
