@@ -2022,5 +2022,16 @@
     "signal_category": "EARLY_ENTRY",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759767554.6149442,
+    "datetime": "2025-10-06 16:19:14",
+    "token_name": "Baby Pandu",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

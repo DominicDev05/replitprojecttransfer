@@ -559,8 +559,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why WEN RRARI is a BUY:**\n1. viral social activity\n2. good liquidity 39.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 109417.2424519462,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767554.6923888,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 384725.16344543634,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759767406.6237233,
-  "total_signals": 56
+  "last_updated": 1759767554.692394,
+  "total_signals": 57
 }

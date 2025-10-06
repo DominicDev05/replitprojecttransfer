@@ -273,14 +273,14 @@ class HourlyMetricsDB:
         message_type: str,
         channel_id: str,
         message_text: str,
-        status_code: int = None,
+        status_code: Optional[int] = None,
         success: bool = False,
-        error_message: str = None,
-        token_address: str = None,
-        token_name: str = None,
-        token_symbol: str = None,
-        report_hour_slot: datetime = None,
-        telegram_response: str = None
+        error_message: Optional[str] = None,
+        token_address: Optional[str] = None,
+        token_name: Optional[str] = None,
+        token_symbol: Optional[str] = None,
+        report_hour_slot: Optional[datetime] = None,
+        telegram_response: Optional[str] = None
     ):
         """
         Log all Telegram message sends to audit table for historical queries.

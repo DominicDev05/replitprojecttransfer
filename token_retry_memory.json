@@ -1253,5 +1253,57 @@
         "permanent": true
       }
     ]
+  },
+  "EbDEQGMUXUvVB86MxzR9PkTFYSYCq2Rd77nEho9QidJp": {
+    "token_name": "khole trade",
+    "attempts": 1,
+    "last_attempt_time": 1759767539.8756857,
+    "first_attempt_time": 1759767539.8756857,
+    "last_rejection_reason": "5min volume spike 1591.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759767539.8756857,
+        "reason": "5min volume spike 1591.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6fQBj8qCkruu88pWu2veSsa87StXGcsYo9t4TjQNuhyp": {
+    "token_name": "Cypher - Crypto Card \ud83d\udcb3",
+    "attempts": 1,
+    "last_attempt_time": 1759767539.8798552,
+    "first_attempt_time": 1759767539.8798552,
+    "last_rejection_reason": "5min volume spike 852.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759767539.8798552,
+        "reason": "5min volume spike 852.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3TyQHxFZATJx1aVxvR2uEC2erLS3tfKC1N25zn41b2su": {
+    "token_name": "Charlie Kirk",
+    "attempts": 1,
+    "last_attempt_time": 1759767539.8943937,
+    "first_attempt_time": 1759767539.8943937,
+    "last_rejection_reason": "5min volume spike 758.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759767539.8943937,
+        "reason": "5min volume spike 758.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8HE9LKnXrHuqZpmSR3Jx8adUZvzaYmcSKKt2af8UMrkK": {
+    "token_name": "currency of/",
+    "attempts": 1,
+    "last_attempt_time": 1759767539.9053645,
+    "first_attempt_time": 1759767539.9053645,
+    "last_rejection_reason": "5min volume spike 85.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759767539.9053645,
+        "reason": "5min volume spike 85.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
