@@ -2392,5 +2392,19 @@
     "pattern_match_count": 585,
     "historical_win_rate": 0.005128205128205128,
     "datetime": "2025-10-06 22:05:38"
+  },
+  {
+    "token_name": "A Blank Canvas",
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "timestamp": 1759788429.2996106,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 96983.256633321,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on A Blank Canvas:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 586,
+    "historical_win_rate": 0.005119453924914676,
+    "datetime": "2025-10-06 22:07:09"
   }
 ]

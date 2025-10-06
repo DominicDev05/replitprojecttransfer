@@ -3,71 +3,6 @@
     "decision": {
       "action_type": "hold",
       "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-19.6%",
-      "confidence": 0.27,
-      "technical_context": {
-        "current_roi": -19.58302308265079,
-        "max_roi_achieved": 0.0,
-        "drawdown_from_peak": 19.58302308265079,
-        "time_in_trade_hours": 0.6728177166647381,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0.4,
-        "roi_velocity_5min": -65.5304756835942,
-        "roi_velocity_15min": -41.83575798936544,
-        "roi_velocity_30min": -29.106590871818593,
-        "roi_acceleration": -23.694713950941527,
-        "volatility_regime": "high",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -29.105985582269536,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0.4,
-      "decision_timestamp": 1759771743.6942856
-    },
-    "token_context": {
-      "symbol": "POOCOIN",
-      "address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
-      "entry_price": 0.0002686,
-      "current_price": 0.000216,
-      "market_cap": 207060,
-      "entry_market_cap": 230518,
-      "liquidity": 62669,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1759769321.5502143,
-      "current_roi": -19.58302308265079,
-      "max_roi": 0.0,
-      "drawdown": 19.58302308265079
-    },
-    "decision_timestamp": 1759771743.6944013
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
       "reasoning": "Hold position: early in potential move. ROI: +-15.3%",
       "confidence": 0.57,
       "technical_context": {
@@ -65078,5 +65013,70 @@
       "drawdown": 15.003481894150417
     },
     "decision_timestamp": 1759788421.1929595
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-48.8%",
+      "confidence": 0.77,
+      "technical_context": {
+        "current_roi": -48.8467050926451,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 48.8467050926451,
+        "time_in_trade_hours": 2.059969637129042e-05,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "roi_velocity_5min": null,
+        "roi_velocity_15min": null,
+        "roi_velocity_30min": null,
+        "roi_acceleration": null,
+        "volatility_regime": "high",
+        "reversal_signals": {
+          "bearish_signals": 2,
+          "bullish_signals": 0,
+          "reversal_risk": "moderate"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -2370350.236709762,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1759788430.629214
+    },
+    "token_context": {
+      "symbol": "CANVAS",
+      "address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+      "entry_price": 4.96e-05,
+      "current_price": 4.96e-05,
+      "market_cap": 49610,
+      "entry_market_cap": 96983,
+      "liquidity": 28765,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759788430.5546398,
+      "current_roi": -48.8467050926451,
+      "max_roi": 0.0,
+      "drawdown": 48.8467050926451
+    },
+    "decision_timestamp": 1759788430.629357
   }
 ]
