@@ -151,5 +151,21 @@
       "reason": "Stop Loss: -31.1% loss exceeds 25.0% limit",
       "monitoring_hours": 1.447958997355567
     }
+  },
+  "50ab95141cd32657": {
+    "timestamp": 1759774824.8614848,
+    "token_address": "J4UBm5kvMSHeUwbNgZW4ySpCHBvS7LXknZ7rqQR9pump",
+    "token_name": "khole trade",
+    "signal_type": "buy",
+    "process_id": 1558,
+    "content_hash": "50ab95141cd32657",
+    "metadata": {
+      "token_name": "khole trade",
+      "signal_type": "LEARNING",
+      "conviction_score": 3,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on khole trade:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 37.0,
+      "signal_category": "DATA_COLLECTION"
+    }
   }
 }

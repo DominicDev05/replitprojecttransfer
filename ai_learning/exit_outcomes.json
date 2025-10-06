@@ -5385,5 +5385,70 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1759774848.2272537,
+    "token_symbol": "PANDOO",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 63.49257585539058,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +63.5%",
+    "market_cap": 506592,
+    "liquidity": 95432,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759774852.5918105,
+    "token_symbol": "PANDOO",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 63.49257585539058,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +63.5%",
+    "market_cap": 506592,
+    "liquidity": 95432,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759774856.7327807,
+    "token_symbol": "PANDOO",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 63.49257585539058,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +63.5%",
+    "market_cap": 506592,
+    "liquidity": 95432,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759774861.304656,
+    "token_symbol": "PANDOO",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "decision_type": "partial",
+    "percent_exit": 20,
+    "roi_at_decision": 63.49257585539058,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +63.5%",
+    "market_cap": 506592,
+    "liquidity": 95432,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759774925.421094,
+    "token_symbol": "PANDOO",
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "decision_type": "partial",
+    "percent_exit": 30.0,
+    "roi_at_decision": 45.093608779857966,
+    "reasoning": "Take 30% profits: prudent risk management. Current ROI: +45.1%",
+    "market_cap": 449545,
+    "liquidity": 89908,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

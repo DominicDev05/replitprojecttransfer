@@ -989,8 +989,38 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 47381.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774663.6384988,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 47381.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774824.2098377,
+      "token_name": "khole trade",
+      "token_address": "J4UBm5kvMSHeUwbNgZW4ySpCHBvS7LXknZ7rqQR9pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 37.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on khole trade:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 389089.22537791776,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759774873.305089,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 62.5%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 45449.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759774643.3480935,
-  "total_signals": 99
+  "last_updated": 1759774873.3050957,
+  "total_signals": 102
 }

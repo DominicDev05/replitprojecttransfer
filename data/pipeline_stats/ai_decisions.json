@@ -1132,5 +1132,61 @@
     "pattern_match_count": 504,
     "historical_win_rate": 0.0,
     "datetime": "2025-10-06 18:17:22"
+  },
+  {
+    "token_name": "Degen Duel",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "timestamp": 1759774663.5833187,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 47381.0,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 61.1%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+    "pattern_match_count": 597,
+    "historical_win_rate": 0.01340033500837521,
+    "datetime": "2025-10-06 18:17:43"
+  },
+  {
+    "token_name": "khole trade",
+    "token_address": "J4UBm5kvMSHeUwbNgZW4ySpCHBvS7LXknZ7rqQR9pump",
+    "timestamp": 1759774824.1372244,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 389089.22537791776,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on khole trade:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 597,
+    "historical_win_rate": 0.01340033500837521,
+    "datetime": "2025-10-06 18:20:24"
+  },
+  {
+    "token_name": "Degen Duel",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "timestamp": 1759774864.8250344,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 45449.0,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 62.5%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+    "pattern_match_count": 599,
+    "historical_win_rate": 0.01335559265442404,
+    "datetime": "2025-10-06 18:21:04"
+  },
+  {
+    "token_name": "Degen Duel",
+    "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+    "timestamp": 1759774873.130177,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 45449.0,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 62.5%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+    "pattern_match_count": 599,
+    "historical_win_rate": 0.01335559265442404,
+    "datetime": "2025-10-06 18:21:13"
   }
 ]

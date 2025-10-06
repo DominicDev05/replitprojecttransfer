@@ -29,9 +29,10 @@ class StatusHandler(BaseHTTPRequestHandler):
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
             
-            # Check bot health
+            # Get detailed bot status
+            bot_status = get_bot_status()
             bot_healthy = is_bot_healthy()
-            bot_uptime = get_bot_uptime()
+            bot_uptime = bot_status['uptime_seconds']
             
             # Format uptime
             if bot_uptime > 0:
@@ -43,9 +44,19 @@ class StatusHandler(BaseHTTPRequestHandler):
             else:
                 uptime_str = "N/A"
             
-            status_emoji = "✅" if bot_healthy else "⚠️"
-            status_text = "Bot Running - CRASH-PROOF MODE" if bot_healthy else "Bot Thread Stopped"
-            status_color = "#48bb78" if bot_healthy else "#f56565"
+            # Status text based on actual bot state
+            if bot_healthy:
+                status_emoji = "✅"
+                status_text = "Bot Running - CRASH-PROOF MODE"
+                status_color = "#48bb78"
+            elif bot_status['thread_alive'] and not bot_status['running']:
+                status_emoji = "⏳"
+                status_text = f"Bot Restarting (attempt #{bot_status['crash_count']})"
+                status_color = "#f59e0b"
+            else:
+                status_emoji = "⚠️"
+                status_text = "Bot Stopped"
+                status_color = "#f56565"
             
             # Simple status page HTML
             html = f"""
@@ -69,6 +80,7 @@ class StatusHandler(BaseHTTPRequestHandler):
                     <h2>System Status</h2>
                     <p class="status">{status_emoji} {status_text}</p>
                     <p>Uptime: {uptime_str}</p>
+                    <p>Crashes this session: {bot_status['crash_count']}</p>
                     <p>Auto-restart: Enabled (50 max retries)</p>
                     <p>Crash logs: /tmp/bot_crash.log</p>
                     <p>Channel: @coincatcheraibot</p>
@@ -117,13 +129,16 @@ class StatusHandler(BaseHTTPRequestHandler):
         """Serve API status JSON"""
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
+            bot_status = get_bot_status()
             bot_healthy = is_bot_healthy()
-            bot_uptime = get_bot_uptime()
             
             response = {
-                "status": "healthy" if bot_healthy else "degraded",
-                "bot_thread_alive": bot_healthy,
-                "uptime_seconds": bot_uptime,
+                "status": "healthy" if bot_healthy else ("degraded" if bot_status['thread_alive'] else "stopped"),
+                "bot_running": bot_status['running'],
+                "bot_thread_alive": bot_status['thread_alive'],
+                "uptime_seconds": bot_status['uptime_seconds'],
+                "crash_count": bot_status['crash_count'],
+                "last_crash_timestamp": bot_status['last_crash'],
                 "crash_proof": True,
                 "max_retries": 50,
                 "telegram_channel": "@coincatcheraibot",
@@ -169,6 +184,7 @@ def start_bot_thread():
     - Detailed crash logging to /tmp/bot_crash.log
     - Max 50 restarts per session to prevent infinite loops
     """
+    global _bot_actually_running, _last_crash_time, _crash_count
     restart_count = 0
     max_restarts = 50
     base_delay = 30  # Start with 30 second delay
@@ -176,25 +192,33 @@ def start_bot_thread():
     while restart_count < max_restarts:
         try:
             if restart_count > 0:
+                # Bot is NOT running during backoff
+                _bot_actually_running = False
                 # Calculate exponential backoff delay (30s, 60s, 120s, 240s, max 300s)
                 delay = min(base_delay * (2 ** (restart_count - 1)), 300)
                 print(f"⏰ Waiting {delay}s before restart #{restart_count}...")
                 time.sleep(delay)
             
             print(f"🚀 Starting bot (attempt #{restart_count + 1})...")
+            _bot_actually_running = True  # Mark as running
             import start_bot
             asyncio.run(start_bot.main())
             
             # If we reach here, bot exited cleanly (shouldn't happen in normal operation)
+            _bot_actually_running = False
             print("⚠️ Bot exited cleanly - this shouldn't happen during normal operation")
             break
             
         except KeyboardInterrupt:
+            _bot_actually_running = False
             print("🛑 Bot stopped by user (Ctrl+C)")
             break
             
         except Exception as e:
+            _bot_actually_running = False  # Mark as NOT running after crash
             restart_count += 1
+            _crash_count = restart_count
+            _last_crash_time = time.time()
             error_msg = f"Bot crashed (restart #{restart_count}/{max_restarts}): {str(e)}"
             
             # Get full stack trace
@@ -237,13 +261,17 @@ import fcntl
 _bot_lock_file = None
 _bot_thread = None
 _bot_start_time = None
+_bot_actually_running = False  # Tracks if asyncio.run() is actively running
+_last_crash_time = None
+_crash_count = 0
 
 def is_bot_healthy():
-    """Check if bot thread is still alive"""
-    global _bot_thread
+    """Check if bot is actually running (not just thread alive)"""
+    global _bot_thread, _bot_actually_running
     if _bot_thread is None:
         return False
-    return _bot_thread.is_alive()
+    # Thread must be alive AND bot must be actually running (not in backoff)
+    return _bot_thread.is_alive() and _bot_actually_running
 
 def get_bot_uptime():
     """Get bot uptime in seconds"""
@@ -251,6 +279,17 @@ def get_bot_uptime():
     if _bot_start_time is None:
         return 0
     return time.time() - _bot_start_time
+
+def get_bot_status():
+    """Get detailed bot status"""
+    global _last_crash_time, _crash_count, _bot_actually_running
+    return {
+        'running': _bot_actually_running,
+        'thread_alive': _bot_thread.is_alive() if _bot_thread else False,
+        'crash_count': _crash_count,
+        'last_crash': _last_crash_time,
+        'uptime_seconds': get_bot_uptime()
+    }
 
 def start_bot_with_lock():
     """Start bot only if we can acquire the lock (prevents duplicate instances)"""
@@ -284,13 +323,16 @@ class SimpleApp:
         # Simple WSGI application for gunicorn
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
+            bot_status = get_bot_status()
             bot_healthy = is_bot_healthy()
-            bot_uptime = get_bot_uptime()
             
             response_body = json.dumps({
-                "status": "healthy" if bot_healthy else "degraded",
-                "bot_thread_alive": bot_healthy,
-                "uptime_seconds": bot_uptime,
+                "status": "healthy" if bot_healthy else ("degraded" if bot_status['thread_alive'] else "stopped"),
+                "bot_running": bot_status['running'],
+                "bot_thread_alive": bot_status['thread_alive'],
+                "uptime_seconds": bot_status['uptime_seconds'],
+                "crash_count": bot_status['crash_count'],
+                "last_crash_timestamp": bot_status['last_crash'],
                 "crash_proof": True,
                 "max_retries": 50,
                 "telegram_channel": "@coincatcheraibot", 

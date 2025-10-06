@@ -34,6 +34,7 @@ The system utilizes a multi-stage pipeline:
 -   **Self-Healing System**: Automatically detects and fixes API failures using circuit breaker patterns.
 -   **Caching Layer**: Employs LRU eviction for memory management and API call reduction.
 -   **Offline-Resistant Operation**: Leverages persistent storage, append-only logging, and background sync.
+-   **Crash-Proof Auto-Restart**: Bot automatically restarts on crashes with exponential backoff (30s to 300s), max 50 retries per session, detailed crash logging to `/tmp/bot_crash.log`.
 
 ### Data Storage & Tracking
 -   **JSON-based Storage**: Token memory system with 24-hour tracking for deduplication.
