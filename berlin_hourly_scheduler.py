@@ -2,6 +2,7 @@
 Berlin Timezone Hourly Report Scheduler
 Sends reports EXACTLY at XX:00 Berlin time, once per hour only
 Shows overall bot performance and all currently tracked positions
+DURABLE PERSISTENCE: All metrics stored in PostgreSQL database
 """
 import os
 import time
@@ -16,12 +17,12 @@ from typing import Dict, List, Optional
 import json
 import threading
 from token_tracking_state import TrackingStateManager, MonitoringStatus
+from hourly_metrics_db import metrics_db
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 BERLIN_TZ = ZoneInfo("Europe/Berlin")
-LAST_SENT_FILE = "/tmp/last_hourly_report.json"
 SCHEDULER_LOCK_FILE = "/tmp/berlin_scheduler.lock"
 
 class BerlinHourlyScheduler:
@@ -35,51 +36,19 @@ class BerlinHourlyScheduler:
         # Reference to the global state manager (injected to avoid circular imports)
         self.state_manager = state_manager
         
-        # Metrics counters
-        self.tokens_discovered = 0
-        self.tokens_passed_volume = 0
-        self.tokens_passed_security = 0
-        self.tokens_passed_social = 0
-        self.tokens_ai_analyzed = 0
-        self.signals_sent = 0
-        self.buy_signals = 0
-        self.learning_signals = 0
-        self.tp_signals = 0
-        self.sell_signals = 0
+        # DURABLE METRICS: All counters now persisted in PostgreSQL via metrics_db
+        # No more in-memory counters - everything survives restarts
         
-        # TOP 3 tokens tracking
-        self.token_rois: Dict[str, float] = {}  # {token_name: roi_percent}
-        
-        # Load last sent timestamp
-        self.last_sent_timestamp = self._load_last_sent_timestamp()
-        
-        logger.info("✅ Berlin Hourly Scheduler initialized")
+        logger.info("✅ Berlin Hourly Scheduler initialized with DURABLE PostgreSQL persistence")
         logger.info(f"   Timezone: Europe/Berlin")
-        logger.info(f"   Last sent: {self.last_sent_timestamp}")
     
-    def _load_last_sent_timestamp(self) -> Optional[str]:
-        """Load the last timestamp we sent a report (ISO format with date+hour)"""
-        try:
-            if os.path.exists(LAST_SENT_FILE):
-                with open(LAST_SENT_FILE, 'r') as f:
-                    data = json.load(f)
-                    return data.get('last_sent_timestamp')
-        except Exception as e:
-            logger.error(f"Failed to load last sent timestamp: {e}")
-        return None
+    def _get_last_report_slot_from_db(self) -> Optional[datetime]:
+        """Load the last report slot from PostgreSQL database"""
+        return metrics_db.get_last_report_slot()
     
-    def _save_last_sent_timestamp(self, timestamp_str: str):
-        """Save the timestamp we just sent a report (ISO format) - atomic operation"""
-        try:
-            # Write to temp file first, then atomically rename
-            temp_file = LAST_SENT_FILE + ".tmp"
-            with open(temp_file, 'w') as f:
-                json.dump({'last_sent_timestamp': timestamp_str}, f)
-            # Atomic rename - this prevents race conditions
-            os.replace(temp_file, LAST_SENT_FILE)
-            logger.info(f"💾 Saved last sent timestamp: {timestamp_str}")
-        except Exception as e:
-            logger.error(f"Failed to save last sent timestamp: {e}")
+    def _save_report_timestamp_to_db(self, report_slot: datetime):
+        """Save the report timestamp to PostgreSQL database"""
+        metrics_db.update_last_report_time(report_slot)
     
     def _get_current_hour_timestamp(self) -> str:
         """Get current hour timestamp in format: YYYY-MM-DD-HH (e.g., 2025-10-04-18)"""
@@ -120,7 +89,6 @@ class BerlinHourlyScheduler:
                 logger.info("="*80)
                 logger.info(f"🕐 TOP OF HOUR CHECK: {now.strftime('%Y-%m-%d %H:%M:%S')} Berlin")
                 logger.info(f"📌 Current hour timestamp: {current_hour_timestamp}")
-                logger.info(f"📌 Last sent timestamp: {self.last_sent_timestamp}")
                 logger.info("="*80)
                 
                 # CROSS-PROCESS LOCK: Acquire exclusive lock to prevent duplicate sends
@@ -132,26 +100,23 @@ class BerlinHourlyScheduler:
                     fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
                     logger.info("🔒 Acquired scheduler lock - checking if report needed")
                     
-                    # Re-load timestamp from file to catch reports sent by other processes
-                    file_timestamp = self._load_last_sent_timestamp()
+                    # Create datetime object for this hour slot (for database comparison)
+                    current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
                     
-                    if file_timestamp == current_hour_timestamp:
+                    # Re-load timestamp from DATABASE to catch reports sent by other processes
+                    last_report_slot = self._get_last_report_slot_from_db()
+                    
+                    # Compare datetime objects (database-based deduplication)
+                    if last_report_slot and last_report_slot == current_hour_dt:
                         logger.warning(f"⏭️ SKIPPING: Another scheduler already sent report for {current_hour_timestamp}")
-                        # Update our in-memory timestamp
-                        self.last_sent_timestamp = file_timestamp
-                    elif current_hour_timestamp != self.last_sent_timestamp:
+                    else:
                         logger.info(f"📊 SENDING REPORT: {now.strftime('%H:%M')} Berlin")
                         
                         await self.send_report()
                         
-                        # Save AFTER successful send - atomic operation
-                        self.last_sent_timestamp = current_hour_timestamp
-                        self._save_last_sent_timestamp(current_hour_timestamp)
-                        self.reset_counters()
-                        
+                        # Save AFTER successful send - database-atomic operation
+                        self._save_report_timestamp_to_db(current_hour_dt)
                         logger.info(f"✅ Report sent successfully for {current_hour_timestamp}")
-                    else:
-                        logger.warning(f"⏭️ SKIPPING: Already sent report for {current_hour_timestamp}")
                     
                 finally:
                     # Release lock
@@ -178,9 +143,13 @@ class BerlinHourlyScheduler:
                 await asyncio.sleep(60)
     
     async def send_report(self):
-        """Generate and send hourly report in funnel format"""
+        """Generate and send hourly report in funnel format - reads from PostgreSQL"""
         now = datetime.now(BERLIN_TZ)
         logger.info(f"📝 Generating report for {now.strftime('%H:%M')} Berlin...")
+        
+        # Get all accumulated statistics from database
+        stats = metrics_db.get_current_stats()
+        logger.info(f"📊 Retrieved stats from database: {stats['discovered']} discovered, {stats['buy_signals']} buy signals")
         
         # Calculate hours since last report (default 1.0)
         period_hours = 1.0
@@ -225,7 +194,7 @@ class BerlinHourlyScheduler:
         next_hour = (now + timedelta(hours=1, minutes=1)).replace(minute=0, second=0, microsecond=0)
         next_report_time = next_hour.strftime('%H:%M:%S')
         
-        # Build funnel-based report
+        # Build funnel-based report using DATABASE stats
         report = f"""📊 HOURLY PIPELINE REPORT
 ⏰ {now.strftime('%Y-%m-%d %H:%M')}
 ⏱️ Period: {period_hours} hours
@@ -234,25 +203,25 @@ class BerlinHourlyScheduler:
 
 📈 TOKEN FUNNEL (Passing Only):
 
-🔍 Discovered: {self.tokens_discovered} tokens
+🔍 Discovered: {stats['discovered']} tokens
     ↓
-✅ Passed Volume: {self.tokens_passed_volume} tokens
+✅ Passed Volume: {stats['validation_passed']} tokens
     ↓
-🔒 Passed Security: {self.tokens_passed_security} tokens
+🔒 Passed Security: {stats['security_passed']} tokens
     ↓
-🐦 Passed Social: {self.tokens_passed_social} tokens
+🐦 Passed Social: {stats['social_passed']} tokens
     ↓
-🤖 AI Analyzed: {self.tokens_ai_analyzed} tokens
+🤖 AI Analyzed: {stats['ai_analyzed']} tokens
     ↓
-📤 Signals Sent: {self.signals_sent} signals
+📤 Signals Sent: {stats['total_signals']} signals
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 🚀 SIGNAL BREAKDOWN:
-• BUY Signals: {self.buy_signals}
-• LEARNING Signals: {self.learning_signals}
-• TP Signals: {self.tp_signals}
-• Sell Signals: {self.sell_signals}
+• BUY Signals: {stats['buy_signals']}
+• LEARNING Signals: {stats['learning_signals']}
+• TP Signals: {stats['tp_signals']}
+• Sell Signals: {stats['sell_signals']}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -282,6 +251,10 @@ Report Time: {now.strftime('%H:%M')} Berlin
                 if response.status_code == 200:
                     logger.info(f"✅ REPORT SENT SUCCESSFULLY to ADMIN channel at {now.strftime('%H:%M')} Berlin time")
                     logger.info(f"✅ Message delivered to channel {self.admin_channel}")
+                    
+                    # Reset database counters after successful send
+                    metrics_db.reset_hourly_stats()
+                    logger.info("🔄 Database hourly statistics reset")
                 else:
                     logger.error(f"❌ Telegram API error: {response.status_code}")
                     logger.error(f"❌ Response: {response.text}")
@@ -292,59 +265,44 @@ Report Time: {now.strftime('%H:%M')} Berlin
             logger.error(f"   Token present: {bool(self.telegram_token)}")
             logger.error(f"   Channel ID: {self.admin_channel}")
     
-    def _get_top_3_tokens(self) -> List[tuple]:
-        """Get top 3 tokens by ROI"""
-        sorted_tokens = sorted(self.token_rois.items(), key=lambda x: x[1], reverse=True)
-        return sorted_tokens[:3]
+    # ===== DATABASE LOGGING METHODS =====
+    # All metrics now persisted in PostgreSQL for durability
     
-    def reset_counters(self):
-        """Reset all counters for next hour"""
-        self.tokens_discovered = 0
-        self.tokens_passed_volume = 0
-        self.tokens_passed_security = 0
-        self.tokens_passed_social = 0
-        self.tokens_ai_analyzed = 0
-        self.signals_sent = 0
-        self.buy_signals = 0
-        self.learning_signals = 0
-        self.tp_signals = 0
-        self.sell_signals = 0
-        self.token_rois = {}
-        logger.info("🔄 Hourly counters reset")
-    
-    # Logging methods
     def log_discovery(self, count: int):
-        self.tokens_discovered += count
+        """Log discovered tokens count to PostgreSQL"""
+        metrics_db.increment_counter('discovered', count)
     
     def log_volume_passed(self, count: int = 1):
-        """Log tokens that passed volume screening (supports batch counts)"""
-        self.tokens_passed_volume += count
+        """Log tokens that passed volume screening to PostgreSQL"""
+        metrics_db.increment_counter('validation_passed', count)
     
     def log_security_passed(self):
-        self.tokens_passed_security += 1
+        """Log security verification passed to PostgreSQL"""
+        metrics_db.increment_counter('security_passed', 1)
     
     def log_social_passed(self):
-        self.tokens_passed_social += 1
+        """Log social verification passed to PostgreSQL"""
+        metrics_db.increment_counter('social_passed', 1)
     
     def log_ai_analyzed(self, signal_type: str):
-        self.tokens_ai_analyzed += 1
+        """Log AI analysis and signal types to PostgreSQL"""
+        metrics_db.increment_counter('ai_analyzed', 1)
         if signal_type in ['SNIPER', 'HIGH_CONVICTION', 'EARLY_ENTRY']:
-            self.buy_signals += 1
+            metrics_db.increment_counter('buy_signals', 1)
         elif signal_type == 'LEARNING':
-            self.learning_signals += 1
+            metrics_db.increment_counter('learning_signals', 1)
     
     def log_signal_sent(self):
-        self.signals_sent += 1
+        """Log signal sent to PostgreSQL"""
+        metrics_db.increment_counter('total_signals', 1)
     
     def log_tp_signal(self):
-        self.tp_signals += 1
+        """Log take-profit signal to PostgreSQL"""
+        metrics_db.increment_counter('tp_signals', 1)
     
     def log_sell_signal(self):
-        self.sell_signals += 1
-    
-    def log_token_roi(self, token_name: str, roi_percent: float):
-        """Track token ROI for TOP 3 leaderboard"""
-        self.token_rois[token_name] = roi_percent
+        """Log sell signal to PostgreSQL"""
+        metrics_db.increment_counter('sell_signals', 1)
 
 
 # Global instance - state_manager will be injected after initialization in start_bot.py

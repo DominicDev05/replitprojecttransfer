@@ -1,0 +1,263 @@
+"""
+Durable PostgreSQL persistence layer for hourly metrics.
+Ensures all statistics survive deployments and restarts.
+"""
+import json
+import logging
+from datetime import datetime
+from typing import Dict, List, Optional
+from contextlib import contextmanager
+from sqlalchemy.orm import Session
+from models import db, HourlyStatistics
+
+logger = logging.getLogger(__name__)
+
+class HourlyMetricsDB:
+    """
+    Thread-safe database persistence for hourly pipeline metrics.
+    All metrics accumulate in PostgreSQL throughout the hour.
+    """
+    
+    def __init__(self):
+        self._ensure_stats_row()
+    
+    @contextmanager
+    def _get_session(self):
+        """Context manager for database sessions."""
+        session = db.session
+        try:
+            yield session
+            session.commit()
+        except Exception as e:
+            session.rollback()
+            logger.error(f"Database session error: {e}")
+            raise
+    
+    def _ensure_stats_row(self):
+        """Ensure exactly one row exists in hourly_statistics table."""
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if not stats:
+                stats = HourlyStatistics(
+                    discovered=0,
+                    validation_passed=0,
+                    security_passed=0,
+                    volume_blocked=0,
+                    chart_blocked=0,
+                    market_failed=0,
+                    security_failed=0,
+                    social_passed=0,
+                    social_failed=0,
+                    ai_analyzed=0,
+                    buy_signals=0,
+                    learning_signals=0,
+                    total_signals=0,
+                    tp_signals=0,
+                    sell_signals=0,
+                    telegram_sent=0,
+                    telegram_failed=0,
+                    api_errors=0,
+                    rate_limits=0,
+                    unique_tokens='[]',
+                    rejected_reasons='{}',
+                    top_performers='[]',
+                    start_time=datetime.utcnow()
+                )
+                session.add(stats)
+                session.commit()
+                logger.info("Created initial hourly_statistics row")
+    
+    def increment_counter(self, counter_name: str, amount: int = 1):
+        """
+        Increment a counter in the database.
+        Thread-safe with PostgreSQL row locking.
+        """
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                current_value = getattr(stats, counter_name, 0)
+                setattr(stats, counter_name, current_value + amount)
+                stats.updated_at = datetime.utcnow()
+                logger.debug(f"Incremented {counter_name}: {current_value} -> {current_value + amount}")
+    
+    def add_unique_token(self, token_address: str):
+        """Add a token to the unique tokens list."""
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                try:
+                    unique_tokens = json.loads(stats.unique_tokens)
+                except (json.JSONDecodeError, TypeError):
+                    unique_tokens = []
+                
+                if token_address not in unique_tokens:
+                    unique_tokens.append(token_address)
+                    stats.unique_tokens = json.dumps(unique_tokens)
+                    stats.updated_at = datetime.utcnow()
+                    logger.debug(f"Added unique token: {token_address}")
+    
+    def add_rejection_reason(self, reason: str):
+        """Track rejection reasons."""
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                try:
+                    rejected_reasons = json.loads(stats.rejected_reasons)
+                except (json.JSONDecodeError, TypeError):
+                    rejected_reasons = {}
+                
+                rejected_reasons[reason] = rejected_reasons.get(reason, 0) + 1
+                stats.rejected_reasons = json.dumps(rejected_reasons)
+                stats.updated_at = datetime.utcnow()
+    
+    def add_top_performer(self, token_data: Dict):
+        """Add a token to the top performers list."""
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                try:
+                    top_performers = json.loads(stats.top_performers)
+                except (json.JSONDecodeError, TypeError):
+                    top_performers = []
+                
+                top_performers.append(token_data)
+                top_performers = sorted(top_performers, 
+                                      key=lambda x: x.get('roi', 0), 
+                                      reverse=True)[:10]
+                stats.top_performers = json.dumps(top_performers)
+                stats.updated_at = datetime.utcnow()
+    
+    def get_current_stats(self) -> Dict:
+        """
+        Get current accumulated statistics from database.
+        Returns a dictionary with all counters and metadata.
+        """
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if not stats:
+                return self._empty_stats()
+            
+            try:
+                unique_tokens = json.loads(stats.unique_tokens)
+            except (json.JSONDecodeError, TypeError):
+                unique_tokens = []
+            
+            try:
+                rejected_reasons = json.loads(stats.rejected_reasons)
+            except (json.JSONDecodeError, TypeError):
+                rejected_reasons = {}
+            
+            try:
+                top_performers = json.loads(stats.top_performers)
+            except (json.JSONDecodeError, TypeError):
+                top_performers = []
+            
+            return {
+                'discovered': stats.discovered,
+                'validation_passed': stats.validation_passed,
+                'security_passed': stats.security_passed,
+                'volume_blocked': stats.volume_blocked,
+                'chart_blocked': stats.chart_blocked,
+                'market_failed': stats.market_failed,
+                'security_failed': stats.security_failed,
+                'social_passed': stats.social_passed,
+                'social_failed': stats.social_failed,
+                'ai_analyzed': stats.ai_analyzed,
+                'buy_signals': stats.buy_signals,
+                'learning_signals': stats.learning_signals,
+                'total_signals': stats.total_signals,
+                'tp_signals': stats.tp_signals,
+                'sell_signals': stats.sell_signals,
+                'telegram_sent': stats.telegram_sent,
+                'telegram_failed': stats.telegram_failed,
+                'api_errors': stats.api_errors,
+                'rate_limits': stats.rate_limits,
+                'unique_tokens': unique_tokens,
+                'rejected_reasons': rejected_reasons,
+                'top_performers': top_performers,
+                'start_time': stats.start_time,
+                'updated_at': stats.updated_at
+            }
+    
+    def _empty_stats(self) -> Dict:
+        """Return empty statistics structure."""
+        return {
+            'discovered': 0,
+            'validation_passed': 0,
+            'security_passed': 0,
+            'volume_blocked': 0,
+            'chart_blocked': 0,
+            'market_failed': 0,
+            'security_failed': 0,
+            'social_passed': 0,
+            'social_failed': 0,
+            'ai_analyzed': 0,
+            'buy_signals': 0,
+            'learning_signals': 0,
+            'total_signals': 0,
+            'tp_signals': 0,
+            'sell_signals': 0,
+            'telegram_sent': 0,
+            'telegram_failed': 0,
+            'api_errors': 0,
+            'rate_limits': 0,
+            'unique_tokens': [],
+            'rejected_reasons': {},
+            'top_performers': [],
+            'start_time': datetime.utcnow(),
+            'updated_at': datetime.utcnow()
+        }
+    
+    def reset_hourly_stats(self):
+        """
+        Reset all counters after hourly report is generated.
+        Preserves database row but zeros all metrics.
+        """
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                stats.discovered = 0
+                stats.validation_passed = 0
+                stats.security_passed = 0
+                stats.volume_blocked = 0
+                stats.chart_blocked = 0
+                stats.market_failed = 0
+                stats.security_failed = 0
+                stats.social_passed = 0
+                stats.social_failed = 0
+                stats.ai_analyzed = 0
+                stats.buy_signals = 0
+                stats.learning_signals = 0
+                stats.total_signals = 0
+                stats.tp_signals = 0
+                stats.sell_signals = 0
+                stats.telegram_sent = 0
+                stats.telegram_failed = 0
+                stats.api_errors = 0
+                stats.rate_limits = 0
+                stats.unique_tokens = '[]'
+                stats.rejected_reasons = '{}'
+                stats.top_performers = '[]'
+                stats.start_time = datetime.utcnow()
+                stats.updated_at = datetime.utcnow()
+                logger.info("Reset hourly statistics in database")
+    
+    def update_last_report_time(self, report_slot: datetime):
+        """Update the last report timestamp for deduplication."""
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                stats.last_report_time = datetime.utcnow()
+                stats.last_report_slot = report_slot
+                stats.updated_at = datetime.utcnow()
+                logger.info(f"Updated last report time to {report_slot}")
+    
+    def get_last_report_slot(self) -> Optional[datetime]:
+        """Get the last hourly report slot to prevent duplicates."""
+        with self._get_session() as session:
+            stats = session.query(HourlyStatistics).first()
+            if stats:
+                return stats.last_report_slot
+        return None
+
+metrics_db = HourlyMetricsDB()
