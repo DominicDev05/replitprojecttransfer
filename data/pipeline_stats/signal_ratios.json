@@ -1,106 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759628404.3595145,
-      "token_name": "Gnobi",
-      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 60.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Gnobi is a BUY:**\n1. strong social presence\n2. good liquidity 30.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 173716.29892846433,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759628412.677975,
-      "token_name": "Gnobi",
-      "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 60.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Gnobi is a BUY:**\n1. strong social presence\n2. good liquidity 30.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 173716.29892846433,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759628672.0808508,
-      "token_name": "PUMPFUN OFFICE ORGY",
-      "token_address": "F42reUtaCxm3bNGjNQxTa3fKEJNyriHM23Ln3vBpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 40.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on PUMPFUN OFFICE ORGY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help...",
-      "market_cap": 179360.13916943915,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759628680.8725176,
-      "token_name": "PUMPFUN OFFICE ORGY",
-      "token_address": "F42reUtaCxm3bNGjNQxTa3fKEJNyriHM23Ln3vBpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 47.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on PUMPFUN OFFICE ORGY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help...",
-      "market_cap": 179889.42767654627,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759629288.7338462,
-      "token_name": "Hoot Hoot",
-      "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Hoot Hoot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
-      "market_cap": 374422.06493131665,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759633481.6591513,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Calvin is a BUY:**\n1. viral social activity\n2. good liquidity 31.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 207717.09864677422,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759634135.4849002,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 223701.34438761204,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759634741.2661514,
-      "token_name": "Hoot Hoot",
-      "token_address": "Bxd36ZZdKeQ95u8Q3rCQQF5UvYM3aMmzCayoj28ndLzL",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Hoot Hoot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
-      "market_cap": 378279.4166859598,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759634745.0367396,
-      "token_name": "One Meme",
-      "token_address": "2L7zBZsKLJFMqQH2w7rUwiM6eKKg52w3iyeu37fMpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on One Meme:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 160952.39020668942,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759636496.4945743,
-      "token_name": "Calvin",
-      "token_address": "CigZ6CQpM4Vk8Fo92XAEQGLWtauXYNe5LEVt849Gdoge",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Calvin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 250578.89137665136,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759663222.952997,
       "token_name": "Gnobi",
       "token_address": "7MQCNmfxL2f3d5tbi6H9ZWESP833nPvS3NrjHuQ1pump",
@@ -379,8 +279,68 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Baby Pandu is a BUY:**\n1. viral social activity\n2. good liquidity 32.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 159389.9727820929,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759741541.0643082,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 315198.74516233243,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759741553.3965201,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 315708.3930187652,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759741556.9814746,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on X402 :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 150685.61886312484,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759741630.2637868,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 318513.1225413201,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759741643.081095,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 318589.51943665097,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759741676.669578,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 322884.41595403105,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759715338.8768282,
-  "total_signals": 38
+  "last_updated": 1759741676.6695848,
+  "total_signals": 34
 }

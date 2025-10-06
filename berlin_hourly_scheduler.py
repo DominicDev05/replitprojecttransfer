@@ -8,6 +8,7 @@ import time
 import asyncio
 import logging
 import requests
+import math
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from typing import Dict, List, Optional
@@ -91,7 +92,9 @@ class BerlinHourlyScheduler:
         now = datetime.now(BERLIN_TZ)
         next_hour = (now + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
         delta = (next_hour - now).total_seconds()
-        return int(delta)
+        # Use ceil() to round up - ensures we wake AFTER hour boundary, not before
+        # Prevents early wake-ups (e.g., 10:59:59 → waits until 11:00:00+)
+        return math.ceil(delta)
     
     async def run(self):
         """Main scheduler loop - sleeps until XX:00 then sends report"""
