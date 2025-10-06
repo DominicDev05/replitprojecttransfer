@@ -580,7 +580,7 @@ class TelegramSignalService:
                 if self.metrics_db:
                     try:
                         self.metrics_db.increment_counter('tp_signals')
-                        self.metrics_db.increment_counter('total_signals')
+                        # Note: total_signals only counts BUY+LEARNING signals, not TP
                         self.metrics_db.increment_counter('telegram_sent')
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
                         logger.info(f"📊 Metrics: Tracked TP signal for {token_name}")
@@ -684,7 +684,7 @@ class TelegramSignalService:
                 if self.metrics_db:
                     try:
                         self.metrics_db.increment_counter('sell_signals')
-                        self.metrics_db.increment_counter('total_signals')
+                        # Note: total_signals only counts BUY+LEARNING signals, not SELL
                         self.metrics_db.increment_counter('telegram_sent')
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
                         logger.info(f"📊 Metrics: Tracked SELL signal for {token_name}")

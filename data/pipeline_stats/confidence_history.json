@@ -3331,5 +3331,27 @@
     "signal_category": "HIGH_CONVICTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759785612.8694043,
+    "datetime": "2025-10-06 21:20:12",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759785624.523755,
+    "datetime": "2025-10-06 21:20:24",
+    "token_name": "A Blank Canvas",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

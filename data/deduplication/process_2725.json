@@ -43,7 +43,7 @@
     }
   },
   "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ_take_profit_partial": {
-    "timestamp": 1759785534.0629988,
+    "timestamp": 1759785598.2693658,
     "token_address": "9zc7gA9ijHNq8obgeMap9aVFxaK1zER3Us25WNpc4NQ",
     "token_name": "Pandjak",
     "signal_type": "take_profit_partial",
@@ -52,8 +52,8 @@
     "metadata": {
       "token_name": "Pandjak",
       "level": "partial",
-      "roi_percent": 29.550500659832757,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +29.6%",
+      "roi_percent": 30.24660858470564,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +30.2%",
       "monitoring_continues": true
     }
   }

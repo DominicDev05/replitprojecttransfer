@@ -2630,14 +2630,18 @@
   },
   "5TQPLaFGpz1dND2gy9vzKasPqp5ctRCHB8eqjZY5Jds6": {
     "token_name": "C-R-I-M-E",
-    "attempts": 1,
-    "last_attempt_time": 1759784665.0245416,
+    "attempts": 2,
+    "last_attempt_time": 1759785606.5011773,
     "first_attempt_time": 1759784665.0245416,
-    "last_rejection_reason": "5min volume spike 489.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 59.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1759784665.0245416,
         "reason": "5min volume spike 489.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1759785606.5011773,
+        "reason": "5min volume spike 59.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -2810,6 +2814,32 @@
       {
         "time": 1759785436.8063457,
         "reason": "liquidity $50 < $20,000 minimum"
+      }
+    ]
+  },
+  "4frQaAMfBzUefFL6HvhgC8fhp5hXfUajEPLgxo1vgq2A": {
+    "token_name": "OrbiDEX.\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1759785606.464339,
+    "first_attempt_time": 1759785606.464339,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759785606.464339,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "9sWhXxyD7RtTeEkhSyB15cFBs5QBDgBf5cg4Rh6Cpump": {
+    "token_name": "Slombo",
+    "attempts": 1,
+    "last_attempt_time": 1759785606.5179412,
+    "first_attempt_time": 1759785606.5179412,
+    "last_rejection_reason": "5min volume spike 55.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785606.5179412,
+        "reason": "5min volume spike 55.1x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }

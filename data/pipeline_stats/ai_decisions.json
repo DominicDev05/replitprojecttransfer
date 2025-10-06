@@ -2112,5 +2112,33 @@
     "pattern_match_count": 597,
     "historical_win_rate": 0.006700167504187605,
     "datetime": "2025-10-06 21:17:16"
+  },
+  {
+    "token_name": "A Blank Canvas",
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "timestamp": 1759785612.8694043,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 96983.256633321,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 30.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 574,
+    "historical_win_rate": 0.005226480836236934,
+    "datetime": "2025-10-06 21:20:12"
+  },
+  {
+    "token_name": "A Blank Canvas",
+    "token_address": "FXSZcWixV2ihiPgFmeis2xTxJWfqQ9Evaiwwsq6Dpump",
+    "timestamp": 1759785624.523755,
+    "ai_confidence": 65.0,
+    "signal_category": "EARLY_ENTRY",
+    "signal_type": "BUY",
+    "conviction_score": 6,
+    "market_cap": 96983.256633321,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why A Blank Canvas is a BUY:**\n1. viral social activity\n2. good liquidity 30.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 574,
+    "historical_win_rate": 0.005226480836236934,
+    "datetime": "2025-10-06 21:20:24"
   }
 ]
