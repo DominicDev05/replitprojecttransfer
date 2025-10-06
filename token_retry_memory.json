@@ -1084,14 +1084,17 @@
   },
   "HbWFkXduiGqStQJXKY9iVpesoAtqs7KP1TTT2yxDpump": {
     "token_name": "Agentkit by OpenAI",
-    "attempts": 1,
-    "last_attempt_time": 1759779005.7592099,
-    "first_attempt_time": 1759779005.7592099,
-    "last_rejection_reason": "5min volume spike 66.8x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1759780428.8746977,
+    "first_attempt_time": 1759780428.8746977,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 26.2x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 26.2x extrapolated ratio (Max for very_young token: 20.0x)",
     "rejection_history": [
       {
-        "time": 1759779005.7592099,
-        "reason": "5min volume spike 66.8x exceeds 50.0x limit (STANDARD)"
+        "time": 1759780428.8746977,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 26.2x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
       }
     ]
   },
@@ -1405,6 +1408,22 @@
       {
         "time": 1759780406.925799,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 12.0x extrapolated ratio (Max for mature token: 12.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "WYBx91tKC2aZW6oNvNSEbzgwUbRAZ9mibFrLwqdpump": {
+    "token_name": "PumpFun Doge",
+    "attempts": 4,
+    "last_attempt_time": 1759780508.1131768,
+    "first_attempt_time": 1759780508.1131768,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 16.6x extrapolated ratio (Max for young token: 15.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 16.6x extrapolated ratio (Max for young token: 15.0x)",
+    "rejection_history": [
+      {
+        "time": 1759780508.1131768,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 16.6x extrapolated ratio (Max for young token: 15.0x)",
         "permanent": true
       }
     ]

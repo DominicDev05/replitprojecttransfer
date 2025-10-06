@@ -344,6 +344,16 @@ Report Time: {now.strftime('%H:%M')} Berlin
     def log_sell_signal(self):
         """Log sell signal to PostgreSQL"""
         metrics_db.increment_counter('sell_signals', 1)
+    
+    def log_token_roi(self, token_name: str, roi_percent: float):
+        """Log token ROI for exit signals (TP/SELL)"""
+        try:
+            logger.info(f"📊 Recording ROI: {token_name} at {roi_percent:+.1f}%")
+            # Store ROI data in PostgreSQL for performance tracking
+            # This helps track average exit ROI and improve AI learning
+            metrics_db.log_exit_roi(token_name, roi_percent)
+        except Exception as e:
+            logger.error(f"❌ Failed to log token ROI: {e}")
 
 
 # Global instance - state_manager will be injected after initialization in start_bot.py

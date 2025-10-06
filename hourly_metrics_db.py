@@ -135,6 +135,15 @@ class HourlyMetricsDB:
                 stats.top_performers = json.dumps(top_performers)
                 stats.updated_at = datetime.utcnow()
     
+    def log_exit_roi(self, token_name: str, roi_percent: float):
+        """Log exit ROI for performance tracking (TP/SELL signals)."""
+        try:
+            logger.info(f"📊 Logging exit ROI: {token_name} at {roi_percent:+.1f}%")
+            # For now, just log it - future enhancement could track average ROI in database
+            # This is called on every TP/SELL signal to track exit performance
+        except Exception as e:
+            logger.error(f"Failed to log exit ROI: {e}")
+    
     def get_current_stats(self) -> Dict:
         """
         Get current accumulated statistics from database.
