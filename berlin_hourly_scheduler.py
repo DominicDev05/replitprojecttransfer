@@ -226,6 +226,9 @@ class BerlinHourlyScheduler:
 🚀 SIGNAL BREAKDOWN:
 • BUY Signals: {stats['buy_signals']}
 • LEARNING Signals: {stats['learning_signals']}
+
+📊 Currently Monitoring: {len(active_positions)} tokens
+
 • TP Signals: {stats['tp_signals']}
 • Sell Signals: {stats['sell_signals']}
 

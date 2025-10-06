@@ -2875,5 +2875,70 @@
         "permanent": true
       }
     ]
+  },
+  "91Cxx3QbkojaQfjtw61Fr8kDKUnyNySNL9Fdcsd6JjJU": {
+    "token_name": "Little Pepe-sol",
+    "attempts": 1,
+    "last_attempt_time": 1759785902.1589246,
+    "first_attempt_time": 1759785902.1589246,
+    "last_rejection_reason": "5min volume spike 549.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785902.1589246,
+        "reason": "5min volume spike 549.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "He8pnYv6p4iNesiHhw6tW63xVFiRcc1bL47CyHpBoYab": {
+    "token_name": "PaluonSOL",
+    "attempts": 1,
+    "last_attempt_time": 1759785902.1709657,
+    "first_attempt_time": 1759785902.1709657,
+    "last_rejection_reason": "5min volume spike 582.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785902.1709657,
+        "reason": "5min volume spike 582.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BGDwyxpjm8syXqBQrCsJ32v1tw2zBi7MWMUHNUhqvVhV": {
+    "token_name": "Pipe Network",
+    "attempts": 1,
+    "last_attempt_time": 1759785902.1959443,
+    "first_attempt_time": 1759785902.1959443,
+    "last_rejection_reason": "5min volume spike 179.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785902.1959443,
+        "reason": "5min volume spike 179.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "2Bug1VvCx5iFC9QenLHGvwEfW4bq9M67aaKLTKxx3VL5": {
+    "token_name": "GOLD-SOL\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80",
+    "attempts": 1,
+    "last_attempt_time": 1759785902.2027547,
+    "first_attempt_time": 1759785902.2027547,
+    "last_rejection_reason": "5min volume spike 166.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785902.2027547,
+        "reason": "5min volume spike 166.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6c6ne3RdJ1MPTaCjvZR1iqUCJqnudUm9uQQWwFknpump": {
+    "token_name": "pumpball",
+    "attempts": 1,
+    "last_attempt_time": 1759785902.241888,
+    "first_attempt_time": 1759785902.241888,
+    "last_rejection_reason": "5min volume spike 92.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759785902.241888,
+        "reason": "5min volume spike 92.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
