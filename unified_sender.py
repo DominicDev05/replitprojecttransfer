@@ -712,16 +712,33 @@ class TelegramSignalService:
             logger.error(f"🚫 [BULLETPROOF_ERROR] {token_name}: Volume check failed - {e}")
             return {'safe': False, 'reason': f'Volume safety check error: {str(e)}'}
         
-        # EMERGENCY RULE 1: Minimum 60% confidence requirement for ALL signals
-        # No signals sent with less than 60% AI confidence
+        # EMERGENCY RULE 1: Confidence thresholds by signal type
+        # BUY/HIGH_CONVICTION signals: 60% minimum (trading protection)
+        # LEARNING signals: 30% minimum (data collection - designed for 30-59% range)
         ai_confidence = token_data.get('ai_confidence', 0)
-        if ai_confidence < 60:
-            logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below 60% minimum")
-            return {
-                'safe': False,
-                'reason': f'All signals require minimum 60% AI confidence (got {ai_confidence:.1f}%) - protects against low-quality signals'
-            }
-        logger.info(f"✅ [CONFIDENCE_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes 60% threshold")
+        signal_type = token_data.get('signal_type', 'UNKNOWN')
+        
+        # Different thresholds for different purposes
+        if signal_category == 'DATA_COLLECTION' or signal_type == 'LEARNING':
+            # LEARNING signals designed for 30-59% confidence range
+            min_confidence = 30
+            if ai_confidence < min_confidence:
+                logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below {min_confidence}% minimum for LEARNING signals")
+                return {
+                    'safe': False,
+                    'reason': f'LEARNING signals require minimum {min_confidence}% AI confidence (got {ai_confidence:.1f}%)'
+                }
+            logger.info(f"✅ [LEARNING_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes {min_confidence}% threshold for data collection")
+        else:
+            # BUY/HIGH_CONVICTION signals require higher confidence
+            min_confidence = 60
+            if ai_confidence < min_confidence:
+                logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below {min_confidence}% minimum for BUY signals")
+                return {
+                    'safe': False,
+                    'reason': f'BUY signals require minimum {min_confidence}% AI confidence (got {ai_confidence:.1f}%) - protects against low-quality signals'
+                }
+            logger.info(f"✅ [BUY_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes {min_confidence}% threshold for trading")
         
         # EMERGENCY RULE 2: Fresh liquidity verification (within 30 seconds)
         try:

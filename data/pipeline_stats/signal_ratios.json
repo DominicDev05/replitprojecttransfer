@@ -491,7 +491,7 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767007.230841,
+      "timestamp": 1759767005.1370952,
       "token_name": "Baby Pandu",
       "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
       "category": "DATA_COLLECTION",
@@ -501,27 +501,27 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767011.1728714,
+      "timestamp": 1759767014.0798647,
       "token_name": "Sora AI Jake Paul",
       "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
-      "category": "HIGH_CONVICTION",
-      "ai_confidence": 70.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 35.4%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 62.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. strong social presence\n2. good liquidity 35.4%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral pot...",
       "market_cap": 134538.6208737766,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767020.720026,
+      "timestamp": 1759767017.3697405,
       "token_name": "Degen Duel",
       "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
-      "category": "HIGH_CONVICTION",
-      "ai_confidence": 73.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. excellent liquidity 59.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. excellent liquidity 59.5%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "market_cap": 49386.0,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767025.1656635,
+      "timestamp": 1759767022.9592662,
       "token_name": "Phants",
       "token_address": "8gbn1B9PPpqyvQicwtehb8cjhoEt48EcRpuKNZbVpump",
       "category": "DATA_COLLECTION",
@@ -531,27 +531,27 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767214.2831564,
-      "token_name": "PerpFun DEX",
-      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "timestamp": 1759767034.3545218,
+      "token_name": "GRAB AI",
+      "token_address": "B8CTmq5ghNJg4ZFKq3rKLMEnZBotEwhrr1a9Bx4mpump",
       "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
-      "market_cap": 181330.6721079418,
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GRAB AI:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 84226.27790690269,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767400.7248032,
+      "timestamp": 1759767403.1763654,
       "token_name": "POOCOIN",
       "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
       "category": "DATA_COLLECTION",
       "ai_confidence": 50.0,
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
-      "market_cap": 279794.2338201878,
+      "market_cap": 280507.2628177361,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767405.4781785,
+      "timestamp": 1759767406.6237168,
       "token_name": "WEN RRARI",
       "token_address": "ExKmHUJNGEqLxHdRKQyrqHDhqYZmoUTrQG843SqQpump",
       "category": "EARLY_ENTRY",
@@ -561,26 +561,156 @@
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767591.9467983,
+      "timestamp": 1759767554.6923888,
+      "token_name": "Baby Pandu",
+      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 384725.16344543634,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767563.6723266,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 281678.90322202834,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767568.207517,
+      "token_name": "Tony Hawking",
+      "token_address": "N7fuLMcCyYcLcrUAKt8MidPWAykxXo9fL8Fu7XHpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Tony Hawking is a BUY:**\n1. strong social presence\n2. good liquidity 31.2%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 175249.67339581912,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767571.782127,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. viral social activity\n2. good liquidity 37.8%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+      "market_cap": 119371.29767975684,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767575.4986956,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 68.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. good liquidity 30.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 99921.88294618147,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767587.640174,
+      "token_name": "Phants",
+      "token_address": "8gbn1B9PPpqyvQicwtehb8cjhoEt48EcRpuKNZbVpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Phants:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+      "market_cap": 79801.51280050584,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759767773.2273,
       "token_name": "Cracked.fun",
       "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
       "category": "DATA_COLLECTION",
       "ai_confidence": 40.0,
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on Cracked.fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
-      "market_cap": 213649.50622194257,
+      "market_cap": 218000.25665016385,
       "conviction_score": 0
     },
     {
-      "timestamp": 1759767595.483328,
-      "token_name": "Tony Hawking",
-      "token_address": "N7fuLMcCyYcLcrUAKt8MidPWAykxXo9fL8Fu7XHpump",
+      "timestamp": 1759768026.0026217,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
       "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Tony Hawking:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
-      "market_cap": 172163.52907613665,
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 201836.92247750817,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768030.5540254,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 62.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. strong social presence\n2. good liquidity 35.4%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral pot...",
+      "market_cap": 133735.8549425472,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768034.511531,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 68.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Degen Duel is a BUY:**\n1. viral social activity\n2. good liquidity 30.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 99921.88294618147,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768090.5903206,
+      "token_name": "POOCOIN",
+      "token_address": "vBGQWwdjxWsxqFGaTCSdnS4rYoM3GcNopViY6vtpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on POOCOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 255667.5376338201,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768100.3456306,
+      "token_name": "Cracked.fun",
+      "token_address": "3Rp2VqGHeNsxpDskgZtDDDqD86ETd93SBfvMR4XCRACK",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on Cracked.fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 207936.9993111656,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768109.0274534,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 47.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 201436.54398129042,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768112.847989,
+      "token_name": "Sora AI Jake Paul",
+      "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 62.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Sora AI Jake Paul is a BUY:**\n1. strong social presence\n2. good liquidity 35.4%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral pot...",
+      "market_cap": 135861.68876449365,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759768116.382895,
+      "token_name": "Degen Duel",
+      "token_address": "FWuLTEZyaNnPCpurQZvys8DBcquTGniKE4MRDysxBAGS",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Degen Duel is a BUY:**\n1. strong social presence\n2. good liquidity 30.9%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 99921.88294618147,
       "conviction_score": 0
     }
   ],
-  "last_updated": 1759767595.4833326,
-  "total_signals": 58
+  "last_updated": 1759768116.382901,
+  "total_signals": 71
 }

@@ -379,6 +379,7 @@ async def main():
                             
                             # Add security data to token profile
                             token_data['security_verification'] = security_details
+                            token_data['security_verified'] = True  # Flag required by emergency safety gate
                             risk_score = security_details.get("risk_score", 0)
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10)")
                             

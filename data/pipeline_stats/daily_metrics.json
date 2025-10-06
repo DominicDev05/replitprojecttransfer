@@ -212,13 +212,13 @@
   },
   "2025-10-06": {
     "date": "2025-10-06",
-    "total_decisions": 79,
+    "total_decisions": 88,
     "high_confidence_bullish": 0,
-    "learning_signals": 79,
-    "avg_ai_confidence": 53.151898734177216,
-    "avg_conviction_score": 4.9113924050632916,
-    "confidence_sum": 4199.0,
-    "conviction_sum": 388,
+    "learning_signals": 88,
+    "avg_ai_confidence": 53.01136363636363,
+    "avg_conviction_score": 4.909090909090909,
+    "confidence_sum": 4665.0,
+    "conviction_sum": 432,
     "tokens_processed": [
       "Bjorn to be Alive",
       "Baby Pandu",
@@ -298,7 +298,16 @@
       "Degen Duel",
       "Phants",
       "Cracked.fun",
-      "Tony Hawking"
+      "Tony Hawking",
+      "Cracked.fun",
+      "PerpFun DEX",
+      "Sora AI Jake Paul",
+      "Degen Duel",
+      "POOCOIN",
+      "Cracked.fun",
+      "PerpFun DEX",
+      "Sora AI Jake Paul",
+      "Degen Duel"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
