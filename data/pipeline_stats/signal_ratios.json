@@ -1819,8 +1819,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
       "market_cap": 285736.27145799366,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759794273.9211998,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on X402 :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 227338.31037768288,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759791739.3979304,
-  "total_signals": 182
+  "last_updated": 1759794273.9212067,
+  "total_signals": 183
 }

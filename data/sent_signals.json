@@ -148,7 +148,7 @@
     }
   },
   "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump_take_profit_partial": {
-    "timestamp": 1759780350.7804878,
+    "timestamp": 1759794646.6367211,
     "ttl": 86400,
     "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
     "signal_type": "take_profit",
@@ -156,8 +156,8 @@
     "metadata": {
       "token_name": "X402 ",
       "level": "partial",
-      "roi_percent": 25.423728813559322,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +25.4%",
+      "roi_percent": 15.090237992799077,
+      "reason": "AI Partial Exit (30%): Take 30% profits: prudent risk management. Current ROI: +15.1%",
       "monitoring_continues": true
     }
   },
@@ -320,19 +320,6 @@
       "monitoring_continues": true
     }
   },
-  "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_sell": {
-    "timestamp": 1759789921.124331,
-    "ttl": 3600,
-    "token_address": "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Sora AI Jake Paul",
-      "roi_percent": 14.233025419728945,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +14.2%",
-      "monitoring_hours": 0.7016124324003855
-    }
-  },
   "6XKxpikbqL36GHdsNC8QUYSRFJRLA7cjeRPp72PZpump_take_profit_partial": {
     "timestamp": 1759791090.101457,
     "ttl": 86400,
@@ -358,6 +345,32 @@
       "roi_percent": -26.301952118900505,
       "reason": "Stop Loss: -26.3% loss exceeds 25.0% limit",
       "monitoring_hours": 0.5900826203160816
+    }
+  },
+  "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump_sell": {
+    "timestamp": 1759794205.162313,
+    "ttl": 3600,
+    "token_address": "GL1eYLFg9NWsSEFzjfSoov9Q1iF55tueRC3rMRg2pump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Tikihakamiki",
+      "roi_percent": -29.802790217016877,
+      "reason": "Stop Loss: -29.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 3.500799466835128
+    }
+  },
+  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
+    "timestamp": 1759794449.4781227,
+    "ttl": 3600,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -25.124881819597846,
+      "reason": "Stop Loss: -25.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.2686059684223598
     }
   }
 }
