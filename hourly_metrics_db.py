@@ -196,6 +196,95 @@ class HourlyMetricsDB:
                 'updated_at': stats.updated_at
             }
     
+    def get_and_reset_stats(self) -> Dict:
+        """
+        ATOMIC: Get current stats snapshot and reset counters in single transaction.
+        Prevents race condition where discovery thread increments counters between read and reset.
+        Uses SELECT FOR UPDATE to lock the row during the entire operation.
+        Returns: Dictionary with snapshot of stats before reset.
+        """
+        with self._get_session() as session:
+            # Lock row for exclusive access during this transaction
+            stats = session.query(HourlyStatistics).with_for_update().first()
+            if not stats:
+                return self._empty_stats()
+            
+            # Parse JSON fields
+            try:
+                unique_tokens = json.loads(stats.unique_tokens)
+            except (json.JSONDecodeError, TypeError):
+                unique_tokens = []
+            
+            try:
+                rejected_reasons = json.loads(stats.rejected_reasons)
+            except (json.JSONDecodeError, TypeError):
+                rejected_reasons = {}
+            
+            try:
+                top_performers = json.loads(stats.top_performers)
+            except (json.JSONDecodeError, TypeError):
+                top_performers = []
+            
+            # Create snapshot of current stats
+            snapshot = {
+                'discovered': stats.discovered,
+                'validation_passed': stats.validation_passed,
+                'security_passed': stats.security_passed,
+                'volume_blocked': stats.volume_blocked,
+                'chart_blocked': stats.chart_blocked,
+                'market_failed': stats.market_failed,
+                'security_failed': stats.security_failed,
+                'social_passed': stats.social_passed,
+                'social_failed': stats.social_failed,
+                'ai_analyzed': stats.ai_analyzed,
+                'buy_signals': stats.buy_signals,
+                'learning_signals': stats.learning_signals,
+                'total_signals': stats.total_signals,
+                'tp_signals': stats.tp_signals,
+                'sell_signals': stats.sell_signals,
+                'telegram_sent': stats.telegram_sent,
+                'telegram_failed': stats.telegram_failed,
+                'api_errors': stats.api_errors,
+                'rate_limits': stats.rate_limits,
+                'unique_tokens': unique_tokens,
+                'rejected_reasons': rejected_reasons,
+                'top_performers': top_performers,
+                'start_time': stats.start_time,
+                'updated_at': stats.updated_at
+            }
+            
+            # Reset all counters to zero (while row is still locked)
+            stats.discovered = 0
+            stats.validation_passed = 0
+            stats.security_passed = 0
+            stats.volume_blocked = 0
+            stats.chart_blocked = 0
+            stats.market_failed = 0
+            stats.security_failed = 0
+            stats.social_passed = 0
+            stats.social_failed = 0
+            stats.ai_analyzed = 0
+            stats.buy_signals = 0
+            stats.learning_signals = 0
+            stats.total_signals = 0
+            stats.tp_signals = 0
+            stats.sell_signals = 0
+            stats.telegram_sent = 0
+            stats.telegram_failed = 0
+            stats.api_errors = 0
+            stats.rate_limits = 0
+            stats.unique_tokens = '[]'
+            stats.rejected_reasons = '{}'
+            stats.top_performers = '[]'
+            stats.start_time = datetime.utcnow()
+            stats.updated_at = datetime.utcnow()
+            
+            logger.info(f"🔒 ATOMIC snapshot+reset: captured {snapshot['discovered']} discovered tokens, reset to 0")
+            
+            # Transaction commits here (session.commit() called by context manager)
+            # Row lock released after commit
+            return snapshot
+    
     def _empty_stats(self) -> Dict:
         """Return empty statistics structure."""
         return {

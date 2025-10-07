@@ -1,0 +1,16 @@
+{
+  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
+    "timestamp": 1759835619.6631992,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "sell",
+    "process_id": 199,
+    "content_hash": "003e5a04f7689cdf",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -39.69392163848189,
+      "reason": "Stop Loss: -39.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 9.483284442491001
+    }
+  }
+}

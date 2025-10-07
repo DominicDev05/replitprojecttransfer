@@ -1,26 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759712655.1176362,
-      "token_name": "Bjorn to be Alive",
-      "token_address": "CkxuU3tYBbzVCw1jdUmrYmmeCsNWEBzXJmyyVkmUpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Bjorn to be Alive:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
-      "market_cap": 101640.26997201849,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759713058.6492517,
-      "token_name": "Baby Pandu",
-      "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Baby Pandu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
-      "market_cap": 202504.00618969253,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759714059.7530346,
       "token_name": "Baby Pandu",
       "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
@@ -1829,8 +1809,38 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on X402 :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 227338.31037768288,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759797954.372691,
+      "token_name": "Fallenchungus pinheads",
+      "token_address": "6mgqeeGHE5GrVk9fYdeJSjKTFZV1TVNAQTMYdHjfpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Fallenchungus pinheads:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will h...",
+      "market_cap": 333729.965739622,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759800184.51821,
+      "token_name": "X402 ",
+      "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on X402 :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 186085.50759893094,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759801479.3013573,
+      "token_name": "PerpFun DEX",
+      "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PerpFun DEX:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 263854.8868729699,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759794273.9212067,
-  "total_signals": 183
+  "last_updated": 1759801479.3013644,
+  "total_signals": 184
 }

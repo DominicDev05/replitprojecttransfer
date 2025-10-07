@@ -450,5 +450,24 @@
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
+  },
+  "2025-10-07": {
+    "date": "2025-10-07",
+    "total_decisions": 5,
+    "high_confidence_bullish": 0,
+    "learning_signals": 5,
+    "avg_ai_confidence": 49.4,
+    "avg_conviction_score": 4.6,
+    "confidence_sum": 247.0,
+    "conviction_sum": 23,
+    "tokens_processed": [
+      "Fallenchungus pinheads",
+      "Sora Bodycam",
+      "Fallenchungus pinheads",
+      "X402 ",
+      "PerpFun DEX"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
   }
 }

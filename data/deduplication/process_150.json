@@ -1,0 +1,30 @@
+{
+  "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump_sell": {
+    "timestamp": 1759835615.7651026,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_name": "X402 ",
+    "signal_type": "sell",
+    "process_id": 150,
+    "content_hash": "ae5af518e8ce9fe4",
+    "metadata": {
+      "token_name": "X402 ",
+      "roi_percent": -36.17486632452911,
+      "reason": "Stop Loss: -36.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 9.841858880387413
+    }
+  },
+  "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump_sell": {
+    "timestamp": 1759835617.863502,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "sell",
+    "process_id": 150,
+    "content_hash": "003e5a04f7689cdf",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -39.69392163848189,
+      "reason": "Stop Loss: -39.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 9.482783704135153
+    }
+  }
+}

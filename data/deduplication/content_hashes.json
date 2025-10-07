@@ -169,17 +169,17 @@
     }
   },
   "ae5af518e8ce9fe4": {
-    "timestamp": 1759775223.7339032,
+    "timestamp": 1759835615.7651026,
     "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
     "token_name": "X402 ",
     "signal_type": "sell",
-    "process_id": 1858,
+    "process_id": 150,
     "content_hash": "ae5af518e8ce9fe4",
     "metadata": {
       "token_name": "X402 ",
-      "roi_percent": -26.523297491039422,
-      "reason": "Stop Loss: -26.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 1.2355083204640283
+      "roi_percent": -36.17486632452911,
+      "reason": "Stop Loss: -36.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 9.841858880387413
     }
   },
   "88b6b4cf0a8d020b": {
@@ -755,6 +755,110 @@
       "roi_percent": 24.298589252960756,
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +24.3%",
       "monitoring_continues": true
+    }
+  },
+  "cb5c4fe5b9179aeb": {
+    "timestamp": 1759797954.9456398,
+    "token_address": "6mgqeeGHE5GrVk9fYdeJSjKTFZV1TVNAQTMYdHjfpump",
+    "token_name": "Fallenchungus pinheads",
+    "signal_type": "buy",
+    "process_id": 14470,
+    "content_hash": "cb5c4fe5b9179aeb",
+    "metadata": {
+      "token_name": "Fallenchungus pinheads",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Fallenchungus pinheads:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "9a53a6652c91174c": {
+    "timestamp": 1759799956.954863,
+    "token_address": "2MnQod8Qeb4uRTzMhsdLGGRUcLcKsVwEePV9ctEUpump",
+    "token_name": "X402 ",
+    "signal_type": "sell",
+    "process_id": 14470,
+    "content_hash": "9a53a6652c91174c",
+    "metadata": {
+      "token_name": "X402 ",
+      "roi_percent": -25.039368693311282,
+      "reason": "Stop Loss: -25.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.5784753102726405
+    }
+  },
+  "fb86845096322fcf": {
+    "timestamp": 1759800966.3270416,
+    "token_address": "6mgqeeGHE5GrVk9fYdeJSjKTFZV1TVNAQTMYdHjfpump",
+    "token_name": "Fallenchungus pinheads",
+    "signal_type": "take_profit_partial",
+    "process_id": 14470,
+    "content_hash": "fb86845096322fcf",
+    "metadata": {
+      "token_name": "Fallenchungus pinheads",
+      "level": "partial",
+      "roi_percent": 82.02074137998197,
+      "reason": "AI Partial Exit (20%): Take 20% profits: approaching significant resistance. Current ROI: +82.0%",
+      "monitoring_continues": true
+    }
+  },
+  "3c57e5f7f0b51912": {
+    "timestamp": 1759801095.34148,
+    "token_address": "6mgqeeGHE5GrVk9fYdeJSjKTFZV1TVNAQTMYdHjfpump",
+    "token_name": "Fallenchungus pinheads",
+    "signal_type": "take_profit_partial",
+    "process_id": 14470,
+    "content_hash": "3c57e5f7f0b51912",
+    "metadata": {
+      "token_name": "Fallenchungus pinheads",
+      "level": "partial",
+      "roi_percent": 73.85153822412795,
+      "reason": "AI Partial Exit (25%): Take 25% profits: prudent risk management. Current ROI: +73.9%",
+      "monitoring_continues": true
+    }
+  },
+  "d550c280427be3d8": {
+    "timestamp": 1759801637.2403188,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "take_profit_partial",
+    "process_id": 14470,
+    "content_hash": "d550c280427be3d8",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "level": "partial",
+      "roi_percent": 20.610983565249043,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +20.6%",
+      "monitoring_continues": true
+    }
+  },
+  "6f0b0ba44d8cd33d": {
+    "timestamp": 1759801762.86374,
+    "token_address": "AKCqbFbq6qzPRPdio6nnrDaAo1EZDaBBo1SKf4tJpump",
+    "token_name": "Baby Pandu",
+    "signal_type": "take_profit_partial",
+    "process_id": 14470,
+    "content_hash": "6f0b0ba44d8cd33d",
+    "metadata": {
+      "token_name": "Baby Pandu",
+      "level": "partial",
+      "roi_percent": 22.370649830612873,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +22.4%",
+      "monitoring_continues": true
+    }
+  },
+  "003e5a04f7689cdf": {
+    "timestamp": 1759835619.6631992,
+    "token_address": "5boZ6nTgg5ez4ZESbhFmfdmzumytFmNjt9NwJiBJpump",
+    "token_name": "PerpFun DEX",
+    "signal_type": "sell",
+    "process_id": 199,
+    "content_hash": "003e5a04f7689cdf",
+    "metadata": {
+      "token_name": "PerpFun DEX",
+      "roi_percent": -39.69392163848189,
+      "reason": "Stop Loss: -39.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 9.483284442491001
     }
   }
 }

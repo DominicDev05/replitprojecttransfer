@@ -82,9 +82,19 @@ class BerlinHourlyScheduler:
         
         while True:
             try:
-                # We're now at or just past top of hour in Berlin time
-                current_hour_timestamp = self._get_current_hour_timestamp()
+                # SAFETY CHECK: Ensure we're truly at or past the hour boundary
+                # Prevents 04:59:XX wake-ups from being treated as 05:00:00
                 now = datetime.now(BERLIN_TZ)
+                if now.minute > 0:
+                    # We woke up BEFORE the hour boundary (e.g., 04:59:30) - sleep to next hour
+                    next_hour_boundary = (now + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+                    seconds_to_sleep = (next_hour_boundary - now).total_seconds()
+                    logger.warning(f"⚠️ EARLY WAKE-UP: {now.strftime('%H:%M:%S')} - sleeping {seconds_to_sleep:.1f}s more to reach {next_hour_boundary.strftime('%H:%M')}")
+                    await asyncio.sleep(seconds_to_sleep + 0.1)  # Add 100ms buffer
+                    now = datetime.now(BERLIN_TZ)
+                
+                # Now we're guaranteed to be at or past the hour boundary
+                current_hour_timestamp = self._get_current_hour_timestamp()
                 
                 logger.info("="*80)
                 logger.info(f"🕐 TOP OF HOUR CHECK: {now.strftime('%Y-%m-%d %H:%M:%S')} Berlin")
@@ -101,6 +111,7 @@ class BerlinHourlyScheduler:
                     logger.info("🔒 Acquired file lock - performing atomic DB check-and-set")
                     
                     # Create datetime object for this hour slot (for database comparison)
+                    # Now safe because we're guaranteed to be at XX:00:YY or later
                     current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
                     
                     # 🚀 ATOMIC DATABASE CHECK-AND-SET: Prevents ALL race conditions
@@ -108,11 +119,11 @@ class BerlinHourlyScheduler:
                     should_send = metrics_db.check_and_set_report_slot(current_hour_dt)
                     
                     if should_send:
-                        logger.info(f"📊 SENDING REPORT: {now.strftime('%H:%M')} Berlin")
+                        logger.info(f"📊 SENDING REPORT: {current_hour_dt.strftime('%H:%M')} Berlin")
                         logger.info(f"   [AUDIT] Report slot {current_hour_timestamp} atomically reserved")
                         
-                        # Send the report
-                        await self.send_report()
+                        # Send the report with exact hour slot (prevents 04:59 vs 05:00 display bugs)
+                        await self.send_report(hour_slot=current_hour_dt)
                         
                         logger.info(f"✅ Report sent successfully for {current_hour_timestamp}")
                     else:
@@ -144,14 +155,17 @@ class BerlinHourlyScheduler:
                 logger.info("⏰ Error recovery: sleeping 60s then retrying...")
                 await asyncio.sleep(60)
     
-    async def send_report(self):
+    async def send_report(self, hour_slot: datetime = None):
         """Generate and send hourly report in funnel format - reads from PostgreSQL"""
-        now = datetime.now(BERLIN_TZ)
-        logger.info(f"📝 Generating report for {now.strftime('%H:%M')} Berlin...")
+        # Use hour slot for accurate report time (not current time which could be 04:59 or 05:01)
+        if hour_slot is None:
+            hour_slot = datetime.now(BERLIN_TZ).replace(minute=0, second=0, microsecond=0)
         
-        # Get all accumulated statistics from database
-        stats = metrics_db.get_current_stats()
-        logger.info(f"📊 Retrieved stats from database: {stats['discovered']} discovered, {stats['buy_signals']} buy signals")
+        logger.info(f"📝 Generating report for hour slot: {hour_slot.strftime('%H:%M')} Berlin...")
+        
+        # ATOMIC: Get stats snapshot and reset in single transaction (prevents race condition)
+        stats = metrics_db.get_and_reset_stats()
+        logger.info(f"📊 Atomic snapshot: {stats['discovered']} discovered, {stats['buy_signals']} buy signals (stats now reset)")
         
         # Calculate hours since last report (default 1.0)
         period_hours = 1.0
@@ -195,14 +209,13 @@ class BerlinHourlyScheduler:
         if not top_3_text:
             top_3_text = "No active positions yet\n"
         
-        # Calculate next report time (always at least 1 hour from now, rounded to top of hour)
-        # Add 1 hour + 1 minute to ensure we always get the NEXT hourly boundary
-        next_hour = (now + timedelta(hours=1, minutes=1)).replace(minute=0, second=0, microsecond=0)
+        # Calculate next report time (always 1 hour from this hour slot)
+        next_hour = (hour_slot + timedelta(hours=1))
         next_report_time = next_hour.strftime('%H:%M:%S')
         
-        # Build funnel-based report using DATABASE stats
+        # Build funnel-based report using DATABASE stats and HOUR SLOT time
         report = f"""📊 HOURLY PIPELINE REPORT
-⏰ {now.strftime('%Y-%m-%d %H:%M')}
+⏰ {hour_slot.strftime('%Y-%m-%d %H:%M')}
 ⏱️ Period: {period_hours} hours
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -236,7 +249,7 @@ class BerlinHourlyScheduler:
 
 🏆 TOP 3 TOKENS:
 {top_3_text}
-Report Time: {now.strftime('%H:%M')} Berlin
+Report Time: {hour_slot.strftime('%H:%M')} Berlin
 
 ⏱️ NEXT REPORT: {next_report_time}
 """
@@ -257,11 +270,8 @@ Report Time: {now.strftime('%H:%M')} Berlin
                 
                 logger.info(f"📡 Telegram response status: {response.status_code}")
                 
-                # Create hour slot for audit logging
-                current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
-                
                 if response.status_code == 200:
-                    logger.info(f"✅ REPORT SENT SUCCESSFULLY to ADMIN channel at {now.strftime('%H:%M')} Berlin time")
+                    logger.info(f"✅ REPORT SENT SUCCESSFULLY to ADMIN channel at {hour_slot.strftime('%H:%M')} Berlin time")
                     logger.info(f"✅ Message delivered to channel {self.admin_channel}")
                     
                     # Log successful send to audit table
@@ -271,13 +281,12 @@ Report Time: {now.strftime('%H:%M')} Berlin
                         message_text=report,
                         status_code=response.status_code,
                         success=True,
-                        report_hour_slot=current_hour_dt,
+                        report_hour_slot=hour_slot,
                         telegram_response=response.text[:500]  # Truncate response
                     )
                     
-                    # Reset database counters after successful send
-                    metrics_db.reset_hourly_stats()
-                    logger.info("🔄 Database hourly statistics reset")
+                    # Stats already reset atomically by get_and_reset_stats() - no separate reset needed
+                    logger.info("✅ Report sent and stats reset atomically")
                 else:
                     logger.error(f"❌ Telegram API error: {response.status_code}")
                     logger.error(f"❌ Response: {response.text}")
@@ -290,13 +299,12 @@ Report Time: {now.strftime('%H:%M')} Berlin
                         status_code=response.status_code,
                         success=False,
                         error_message=response.text[:500],
-                        report_hour_slot=current_hour_dt
+                        report_hour_slot=hour_slot
                     )
             except Exception as e:
                 logger.error(f"❌ Failed to send report: {e}", exc_info=True)
                 
                 # Log exception to audit table
-                current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
                 metrics_db.log_telegram_send(
                     message_type='HOURLY_REPORT',
                     channel_id=self.admin_channel,
@@ -304,7 +312,7 @@ Report Time: {now.strftime('%H:%M')} Berlin
                     status_code=None,
                     success=False,
                     error_message=str(e),
-                    report_hour_slot=current_hour_dt
+                    report_hour_slot=hour_slot
                 )
         else:
             logger.error("⚠️ Missing Telegram credentials!")
