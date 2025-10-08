@@ -109,8 +109,28 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why \ud83d\udeabCryingNTheCasino is a BUY:**\n1. viral social activity\n2. excellent liquidity 55.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral pot...",
       "market_cap": 48732.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759923391.319179,
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on \ud83d\udeabCryingNTheCasino:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
+      "market_cap": 102244.76149076277,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759923455.3182652,
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 73.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why \ud83d\udeabCryingNTheCasino is a BUY:**\n1. viral social activity\n2. excellent liquidity 54.6%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral pot...",
+      "market_cap": 51014.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759922401.4725852,
-  "total_signals": 11
+  "last_updated": 1759923455.3182747,
+  "total_signals": 13
 }

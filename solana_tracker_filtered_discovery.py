@@ -12,6 +12,7 @@ import json
 import asyncio
 import logging
 import requests
+import cloudscraper
 import aiohttp
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional, Tuple
@@ -65,7 +66,17 @@ class SolanaTrackerFilteredDiscovery:
             "max_volume_mc_ratio": 50.0  # USER: Increased to 50x to allow more tokens through to AI stage
         }
         
-        # DexScreener fallback configuration
+        # DexScreener fallback configuration with Cloudflare bypass
+        # Create cloudscraper session for bypassing Cloudflare protection
+        self.dex_scraper = cloudscraper.create_scraper(
+            browser={
+                'browser': 'chrome',
+                'platform': 'windows',
+                'mobile': False
+            }
+        )
+        
+        # Keep headers for reference (cloudscraper handles most automatically)
         self.dexscreener_headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             "Accept": "application/json, text/plain, */*",
@@ -817,11 +828,12 @@ class SolanaTrackerFilteredDiscovery:
         """
         try:
             logger.info("🔄 FALLBACK: Using DexScreener trending API for token discovery")
+            logger.info("🛡️ Using Cloudscraper to bypass Cloudflare protection")
             
-            # Get trending tokens from DexScreener
+            # Get trending tokens from DexScreener using cloudscraper (bypasses Cloudflare)
             trending_url = "https://api.dexscreener.com/latest/dex/trending"
             
-            response = requests.get(trending_url, headers=self.dexscreener_headers, timeout=30)
+            response = self.dex_scraper.get(trending_url, timeout=30)
             
             if response.status_code != 200:
                 logger.error(f"DexScreener trending API error {response.status_code}: {response.text}")

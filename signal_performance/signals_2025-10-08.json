@@ -48,5 +48,30 @@
     "system_load": 3.42236328125,
     "disk_space_mb": 257576,
     "tracking_version": "2.0"
+  },
+  {
+    "timestamp": "2025-10-08T11:35:21.843718",
+    "token_name": "TROLLOWEEN",
+    "token_symbol": "TROLLOWEEN",
+    "token_address": "DG1Sos2qR8Ut7c2JRsNGydt99NNV5VKuSjZNbjXepump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 40.0,
+    "market_cap_at_signal": 386425.81660621095,
+    "liquidity_at_signal": 81845.34,
+    "volume_5min_at_signal": 3619.0,
+    "volume_24h_at_signal": 2506150.13,
+    "price_at_signal": 0.0003791,
+    "age_hours_at_signal": 12.815510672222223,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 15,
+    "avg_engagement": 83.89473684210526,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

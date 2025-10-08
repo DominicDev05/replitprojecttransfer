@@ -165,5 +165,34 @@
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +31.8%",
       "monitoring_continues": true
     }
+  },
+  "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon_take_profit_partial": {
+    "timestamp": 1759923356.1581361,
+    "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+    "token_name": "\ud83d\udeabCryingNTheCasino",
+    "signal_type": "take_profit_partial",
+    "process_id": 837,
+    "content_hash": "42526249b11f6c04",
+    "metadata": {
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "level": "partial",
+      "roi_percent": 22.044343376918704,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +22.0%",
+      "monitoring_continues": true
+    }
+  },
+  "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon_sell": {
+    "timestamp": 1759923391.9295304,
+    "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+    "token_name": "\ud83d\udeabCryingNTheCasino",
+    "signal_type": "sell",
+    "process_id": 1038,
+    "content_hash": "42526249b11f6c04",
+    "metadata": {
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "roi_percent": -47.508900277766905,
+      "reason": "Stop Loss: -47.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.345157994164361e-05
+    }
   }
 }

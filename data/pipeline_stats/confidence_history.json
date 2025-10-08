@@ -4079,5 +4079,82 @@
     "signal_category": "HIGH_CONVICTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923321.7512112,
+    "datetime": "2025-10-08 11:35:21",
+    "token_name": "TROLLOWEEN",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923343.9785826,
+    "datetime": "2025-10-08 11:35:43",
+    "token_name": "TROLLOWEEN",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923367.1977391,
+    "datetime": "2025-10-08 11:36:07",
+    "token_name": "TROLLOWEEN",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923380.4119606,
+    "datetime": "2025-10-08 11:36:20",
+    "token_name": "TROLLOWEEN",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923391.2209146,
+    "datetime": "2025-10-08 11:36:31",
+    "token_name": "\ud83d\udeabCryingNTheCasino",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923443.8518245,
+    "datetime": "2025-10-08 11:37:23",
+    "token_name": "TROLLOWEEN",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759923455.1408794,
+    "datetime": "2025-10-08 11:37:35",
+    "token_name": "\ud83d\udeabCryingNTheCasino",
+    "ai_confidence": 73.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]
