@@ -293,6 +293,31 @@ class TelegramSignalService:
             
             return False
     
+    def _is_duplicate_exit_signal(self, token_data: Dict, signal_type: str, level: Optional[str] = None, cooldown_seconds: int = 30) -> bool:
+        """Check if exit signal (TP/SELL) is duplicate with SHORT cooldown to prevent spam"""
+        token_address = token_data.get('address', '')
+        token_name = token_data.get('name', 'Unknown')
+        
+        if not token_address:
+            logger.error(f"❌ No address for {token_name} - blocking signal")
+            return True
+        
+        current_time = time.time()
+        key = f"{token_address}_{signal_type}"
+        if level is not None:
+            key += f"_{level}"
+        
+        # Check memory for recent exit signals
+        if key in self._memory_signals:
+            time_since = current_time - self._memory_signals[key]
+            if time_since < cooldown_seconds:
+                logger.warning(f"🚫 EXIT DUPLICATE: {signal_type} for {token_name} sent {time_since:.1f}s ago (cooldown: {cooldown_seconds}s)")
+                return True
+        
+        # Not a duplicate - mark as sent
+        self._memory_signals[key] = current_time
+        return False
+    
     def _mark_as_sent(self, token_data: Dict, signal_type: str, level: Optional[str] = None, metadata: Optional[Dict] = None):
         """Mark signal as sent using bulletproof cross-process tracking"""
         token_address = token_data.get('address', '')
@@ -511,10 +536,11 @@ class TelegramSignalService:
         logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         
-        # 🚨 CRITICAL: TP SIGNALS NEVER CHECK DUPLICATES - USER LOSSES PREVENTION 🚨
-        # TP is an exit signal that MUST always be delivered regardless of any state
-        # This is based on signal type (TP), not metadata flags
-        logger.info(f"✅ [EXIT SIGNAL] TP signals always bypass duplicate checks - USER SAFETY PRIORITY")
+        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown)
+        # Use shorter cooldown for exit signals to prevent spam while ensuring delivery
+        if self._is_duplicate_exit_signal(token_data, "take_profit", level, cooldown_seconds=30):
+            logger.warning(f"🚫 [DUPLICATE_BLOCKED] TP signal for {token_name} sent within last 30s - preventing spam")
+            return True  # Return success to not trigger retries
         
         # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
         # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring
@@ -611,10 +637,11 @@ class TelegramSignalService:
         logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         
-        # 🚨 CRITICAL: SELL SIGNALS NEVER CHECK DUPLICATES - USER LOSSES PREVENTION 🚨
-        # SELL is an exit signal that MUST always be delivered regardless of any state
-        # This is based on signal type (SELL), not metadata flags
-        logger.info(f"✅ [EXIT SIGNAL] SELL signals always bypass duplicate checks - USER SAFETY PRIORITY")
+        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown)
+        # Use shorter cooldown for exit signals to prevent spam while ensuring delivery
+        if self._is_duplicate_exit_signal(token_data, "sell", None, cooldown_seconds=30):
+            logger.warning(f"🚫 [DUPLICATE_BLOCKED] SELL signal for {token_name} sent within last 30s - preventing spam")
+            return True  # Return success to not trigger retries
         
         # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
         # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring

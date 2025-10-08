@@ -1632,39 +1632,51 @@
   },
   "E3tx9KAtpgofxFVjfUmhz786iaCnaWsmYkDkt7ybKVZZ": {
     "token_name": "Official XBOX",
-    "attempts": 1,
-    "last_attempt_time": 1759949380.006003,
+    "attempts": 2,
+    "last_attempt_time": 1759950943.4426367,
     "first_attempt_time": 1759949380.006003,
     "last_rejection_reason": "liquidity $3 < $20,000 minimum",
     "rejection_history": [
       {
         "time": 1759949380.006003,
         "reason": "liquidity $3 < $20,000 minimum"
+      },
+      {
+        "time": 1759950943.4426367,
+        "reason": "liquidity $3 < $20,000 minimum"
       }
     ]
   },
   "8xZ7DQQ76HvQ3H4Tnqs3amH6471mwq6wc1QAp5hQpump": {
     "token_name": "i need u",
-    "attempts": 1,
-    "last_attempt_time": 1759949386.1772988,
+    "attempts": 2,
+    "last_attempt_time": 1759950959.9310572,
     "first_attempt_time": 1759949386.1772988,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
       {
         "time": 1759949386.1772988,
         "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1759950959.9310572,
+        "reason": "No Solana trading pairs found"
       }
     ]
   },
   "CQbB2EQEP4fBMCWgHTNxxN7UqciUksXKnkRWMPwXpump": {
     "token_name": "Just buy 1 solana",
-    "attempts": 1,
-    "last_attempt_time": 1759949389.0313973,
+    "attempts": 2,
+    "last_attempt_time": 1759950962.6171687,
     "first_attempt_time": 1759949389.0313973,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
       {
         "time": 1759949389.0313973,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1759950962.6171687,
         "reason": "No Solana trading pairs found"
       }
     ]

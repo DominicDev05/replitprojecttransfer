@@ -2,40 +2,40 @@
   "address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
   "symbol": "PEPECOIN",
   "name": "PEPECOIN",
-  "entry_time": 1759949386.54645,
-  "entry_price": 0.0002327,
+  "entry_time": 1759950959.1446717,
+  "entry_price": 0.0001981,
   "entry_market_cap": 202874,
-  "entry_liquidity": 63266,
+  "entry_liquidity": 58438,
   "chart_momentum": "unknown",
   "social_strength": 70,
-  "conviction_score": 6,
-  "signal_type": "EARLY_ENTRY",
-  "ai_confidence": 60.0,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760208586.54645,
-  "max_price_seen": 0.0002379,
-  "current_price": 0.0002379,
-  "last_price_update": 1759949708.6127784,
-  "current_market_cap": 237947,
-  "max_market_cap": 237947,
+  "monitoring_deadline": 1760210159.1446717,
+  "max_price_seen": 0.0001993,
+  "current_price": 0.0001993,
+  "last_price_update": 1759951041.1474996,
+  "current_market_cap": 199337,
+  "max_market_cap": 202874,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00055848,
+      "target_price": 0.00047543999999999993,
       "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0009308,
+      "target_price": 0.0007924,
       "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00148928,
+      "target_price": 0.0012678400000000001,
       "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
@@ -52,28 +52,20 @@
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759949386.6077611,
+      "timestamp": 1759950959.2263207,
       "roi": 0.0
     },
     {
-      "timestamp": 1759949447.2241569,
-      "roi": 14.727367725780532
+      "timestamp": 1759950969.7316904,
+      "roi": -2.353184735352978
     },
     {
-      "timestamp": 1759949507.8451045,
-      "roi": 10.314776659404359
+      "timestamp": 1759951004.1163483,
+      "roi": -4.317458126719047
     },
     {
-      "timestamp": 1759949574.5043497,
-      "roi": 3.66483630233544
-    },
-    {
-      "timestamp": 1759949647.74239,
-      "roi": 5.326951704013329
-    },
-    {
-      "timestamp": 1759949708.6127796,
-      "roi": 11.597839052811103
+      "timestamp": 1759951041.1475008,
+      "roi": -3.328667054427872
     }
   ]
 }

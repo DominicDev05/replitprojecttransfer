@@ -672,6 +672,11 @@ class TokenMonitoringManager:
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
+            # 🛡️ FIX: Prevent duplicate monitoring - check if already being monitored
+            if address in self.monitors:
+                logger.warning(f"⚠️ {symbol} ({address[:8]}...) is already being monitored - skipping duplicate")
+                return True  # Return success since it's already monitored
+            
             # Create tracking state with enhanced AI context
             state = TrackingState(
                 address=address,

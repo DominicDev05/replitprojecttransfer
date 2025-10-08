@@ -1,0 +1,16 @@
+{
+  "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
+    "timestamp": 1759950941.6567128,
+    "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
+    "token_name": "Flip Strategies",
+    "signal_type": "sell",
+    "process_id": 1128,
+    "content_hash": "f1b728eb2c86b2c0",
+    "metadata": {
+      "token_name": "Flip Strategies",
+      "roi_percent": -29.837140419658176,
+      "reason": "Stop Loss: -29.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 8.702238400777181e-05
+    }
+  }
+}

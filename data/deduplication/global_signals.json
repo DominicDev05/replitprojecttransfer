@@ -391,31 +391,31 @@
     }
   },
   "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
-    "timestamp": 1759949783.355466,
+    "timestamp": 1759951000.9141526,
     "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
     "token_name": "memories",
     "signal_type": "sell",
-    "process_id": 114,
-    "content_hash": "72062c37ba6d5854",
+    "process_id": 1268,
+    "content_hash": "03d3dbd7b377bb9c",
     "metadata": {
       "token_name": "memories",
-      "roi_percent": -41.543611323641926,
-      "reason": "Stop Loss: -41.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 8.0718994140625e-05
+      "roi_percent": -29.473986228003064,
+      "reason": "Stop Loss: -29.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 5.8134992917378745e-05
     }
   },
   "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
-    "timestamp": 1759950673.1611564,
+    "timestamp": 1759950981.1254096,
     "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
     "token_name": "Flip Strategies",
     "signal_type": "sell",
-    "process_id": 97,
+    "process_id": 1268,
     "content_hash": "2170dd18a1c7ba3f",
     "metadata": {
       "token_name": "Flip Strategies",
-      "roi_percent": -27.83822039882544,
-      "reason": "Stop Loss: -27.8% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.30427539858553143
+      "roi_percent": -26.950912071163597,
+      "reason": "Stop Loss: -27.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 7.91078143649631e-05
     }
   }
 }
