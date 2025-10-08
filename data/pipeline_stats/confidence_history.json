@@ -5432,5 +5432,49 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1759965903.9677734,
+    "datetime": "2025-10-08 23:25:03",
+    "token_name": "Opanarchy",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759965909.860654,
+    "datetime": "2025-10-08 23:25:09",
+    "token_name": "memories",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759966015.069391,
+    "datetime": "2025-10-08 23:26:55",
+    "token_name": "Opanarchy",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759966019.459763,
+    "datetime": "2025-10-08 23:26:59",
+    "token_name": "memories",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

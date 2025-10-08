@@ -1,0 +1,31 @@
+{
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_take_profit_partial": {
+    "timestamp": 1759965896.7939043,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "token_name": "SOL\u4eba\u751f",
+    "signal_type": "take_profit_partial",
+    "process_id": 5163,
+    "content_hash": "ee3dbf607a81b8eb",
+    "metadata": {
+      "token_name": "SOL\u4eba\u751f",
+      "level": "partial",
+      "roi_percent": 47.07491127421674,
+      "reason": "AI Partial Exit (10%): Take 10% profits: prudent risk management. Current ROI: +47.1%",
+      "monitoring_continues": true
+    }
+  },
+  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
+    "timestamp": 1759965910.7424223,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_name": "memories",
+    "signal_type": "sell",
+    "process_id": 5163,
+    "content_hash": "03d3dbd7b377bb9c",
+    "metadata": {
+      "token_name": "memories",
+      "roi_percent": -32.84238714613619,
+      "reason": "Stop Loss: -32.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 5.560437838236491e-05
+    }
+  }
+}

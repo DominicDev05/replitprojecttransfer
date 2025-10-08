@@ -1,0 +1,16 @@
+{
+  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
+    "timestamp": 1759966020.2139082,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_name": "memories",
+    "signal_type": "sell",
+    "process_id": 5410,
+    "content_hash": "03d3dbd7b377bb9c",
+    "metadata": {
+      "token_name": "memories",
+      "roi_percent": -31.46327467482785,
+      "reason": "Stop Loss: -31.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 5.477733082241482e-05
+    }
+  }
+}

@@ -22,7 +22,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543855",
-    "learning_roi": -71.072618254497
+    "learning_roi": -71.072618254497,
+    "reclassification_reason": "loss_-71%",
+    "reclassified_at": "2025-10-08T23:25:48.704282"
   },
   {
     "timestamp": 1757862214.4788733,
@@ -47,7 +49,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543873",
-    "learning_roi": -93.77514792899409
+    "learning_roi": -93.77514792899409,
+    "reclassification_reason": "loss_-94%",
+    "reclassified_at": "2025-10-08T23:25:48.704294"
   },
   {
     "timestamp": 1757862347.8902657,
@@ -72,7 +76,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543879",
-    "learning_roi": -30
+    "learning_roi": -27.64227642276423,
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.704300"
   },
   {
     "timestamp": 1757862636.3195758,
@@ -97,9 +103,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543889",
-    "learning_roi": -30,
+    "learning_roi": 20.375865479723046,
     "reclassification_reason": "modest_profit_20%",
-    "reclassified_at": "2025-10-08T23:19:14.630572"
+    "reclassified_at": "2025-10-08T23:25:48.704305"
   },
   {
     "timestamp": 1757865865.359968,
@@ -124,7 +130,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543894",
-    "learning_roi": -50.8939292861908
+    "learning_roi": -50.8939292861908,
+    "reclassification_reason": "loss_-51%",
+    "reclassified_at": "2025-10-08T23:25:48.704310"
   },
   {
     "timestamp": 1757866062.793232,
@@ -149,7 +157,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543904",
-    "learning_roi": 96.87387711103128
+    "learning_roi": 96.87387711103128,
+    "reclassification_reason": "profitable_97%",
+    "reclassified_at": "2025-10-08T23:25:48.704314"
   },
   {
     "timestamp": 1757866839.049095,
@@ -174,7 +184,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543907",
-    "learning_roi": -30
+    "learning_roi": -28.365611714690598,
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.704319"
   },
   {
     "timestamp": 1757867056.3089592,
@@ -199,9 +211,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T12:39:20.662255",
-    "learning_roi": -86.05324074074075,
+    "learning_roi": 86.05324074074075,
     "reclassification_reason": "profitable_86%",
-    "reclassified_at": "2025-10-08T23:19:14.631021"
+    "reclassified_at": "2025-10-08T23:25:48.704330"
   },
   {
     "timestamp": 1757867625.771478,
@@ -226,7 +238,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543925",
-    "learning_roi": -30.548672566371675
+    "learning_roi": -30.548672566371675,
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.704336"
   },
   {
     "timestamp": 1757867625.800989,
@@ -251,7 +265,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543930",
-    "learning_roi": -33.44594594594595
+    "learning_roi": -33.44594594594595,
+    "reclassification_reason": "loss_-33%",
+    "reclassified_at": "2025-10-08T23:25:48.704340"
   },
   {
     "timestamp": 1757867849.3072023,
@@ -276,7 +292,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543935",
-    "learning_roi": -30
+    "learning_roi": -28.331637843336726,
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.704344"
   },
   {
     "timestamp": 1757867997.1103256,
@@ -301,7 +319,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543942",
-    "learning_roi": -30
+    "learning_roi": -25.473981444130704,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704348"
   },
   {
     "timestamp": 1757868074.7133431,
@@ -326,9 +346,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543951",
-    "learning_roi": -30,
+    "learning_roi": 24.12903225806451,
     "reclassification_reason": "modest_profit_24%",
-    "reclassified_at": "2025-10-08T23:19:14.631188"
+    "reclassified_at": "2025-10-08T23:25:48.704352"
   },
   {
     "timestamp": 1757872285.5874488,
@@ -353,7 +373,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543955",
-    "learning_roi": -30
+    "learning_roi": -25.342163355408392,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704356"
   },
   {
     "timestamp": 1757876166.7678428,
@@ -378,9 +400,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543959",
-    "learning_roi": -30,
+    "learning_roi": 24.507296524747996,
     "reclassification_reason": "modest_profit_25%",
-    "reclassified_at": "2025-10-08T23:19:14.631265"
+    "reclassified_at": "2025-10-08T23:25:48.704361"
   },
   {
     "timestamp": 1757878199.5674858,
@@ -405,9 +427,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543963",
-    "learning_roi": -30,
+    "learning_roi": 26.408651109846343,
     "reclassification_reason": "modest_profit_26%",
-    "reclassified_at": "2025-10-08T23:19:14.631362"
+    "reclassified_at": "2025-10-08T23:25:48.704366"
   },
   {
     "timestamp": 1757888920.738692,
@@ -432,7 +454,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543967",
-    "learning_roi": -30
+    "learning_roi": -28.673408685306363,
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.704371"
   },
   {
     "timestamp": 1757888920.775362,
@@ -457,7 +481,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543970",
-    "learning_roi": -60.32163742690059
+    "learning_roi": -60.32163742690059,
+    "reclassification_reason": "loss_-60%",
+    "reclassified_at": "2025-10-08T23:25:48.704376"
   },
   {
     "timestamp": 1757888920.7835863,
@@ -482,7 +508,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543974",
-    "learning_roi": -30
+    "learning_roi": -29.999999999999993,
+    "reclassification_reason": "loss_-30%",
+    "reclassified_at": "2025-10-08T23:25:48.704380"
   },
   {
     "timestamp": 1757889225.9894757,
@@ -507,9 +535,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.543978",
-    "learning_roi": -30,
+    "learning_roi": 27.95198432141106,
     "reclassification_reason": "modest_profit_28%",
-    "reclassified_at": "2025-10-08T23:19:14.631428"
+    "reclassified_at": "2025-10-08T23:25:48.704385"
   },
   {
     "timestamp": 1757933307.3211913,
@@ -534,7 +562,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543982",
-    "learning_roi": -61.05576208178438
+    "learning_roi": -61.05576208178438,
+    "reclassification_reason": "loss_-61%",
+    "reclassified_at": "2025-10-08T23:25:48.704389"
   },
   {
     "timestamp": 1757933307.3328843,
@@ -559,7 +589,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543985",
-    "learning_roi": -35.85770750988143
+    "learning_roi": -35.85770750988143,
+    "reclassification_reason": "loss_-36%",
+    "reclassified_at": "2025-10-08T23:25:48.704393"
   },
   {
     "timestamp": 1757938536.8273585,
@@ -584,7 +616,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543988",
-    "learning_roi": -60.41846419327007
+    "learning_roi": -60.41846419327007,
+    "reclassification_reason": "loss_-60%",
+    "reclassified_at": "2025-10-08T23:25:48.704396"
   },
   {
     "timestamp": 1757938536.9928212,
@@ -609,7 +643,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543991",
-    "learning_roi": -30.578976953344572
+    "learning_roi": -30.578976953344572,
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.704400"
   },
   {
     "timestamp": 1757938537.0020306,
@@ -634,7 +670,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543994",
-    "learning_roi": -37.70421324161651
+    "learning_roi": -37.70421324161651,
+    "reclassification_reason": "loss_-38%",
+    "reclassified_at": "2025-10-08T23:25:48.704404"
   },
   {
     "timestamp": 1757939297.5861638,
@@ -659,7 +697,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.543997",
-    "learning_roi": -35.59644670050762
+    "learning_roi": -35.59644670050762,
+    "reclassification_reason": "loss_-36%",
+    "reclassified_at": "2025-10-08T23:25:48.704408"
   },
   {
     "timestamp": 1757939314.9097848,
@@ -684,9 +724,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T12:39:20.662351",
-    "learning_roi": -45.24380495603516,
+    "learning_roi": 45.24380495603516,
     "reclassification_reason": "profitable_45%",
-    "reclassified_at": "2025-10-08T23:19:14.631489"
+    "reclassified_at": "2025-10-08T23:25:48.704412"
   },
   {
     "timestamp": 1757939314.9378302,
@@ -711,7 +751,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544005",
-    "learning_roi": 100.42462845010616
+    "learning_roi": 100.42462845010616,
+    "reclassification_reason": "profitable_100%",
+    "reclassified_at": "2025-10-08T23:25:48.704416"
   },
   {
     "timestamp": 1757939716.9357977,
@@ -736,7 +778,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544009",
-    "learning_roi": 211.2773302646721
+    "learning_roi": 211.2773302646721,
+    "reclassification_reason": "profitable_211%",
+    "reclassified_at": "2025-10-08T23:25:48.704419"
   },
   {
     "timestamp": 1757940214.516731,
@@ -761,7 +805,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544012",
-    "learning_roi": 87.61080404630306
+    "learning_roi": 87.61080404630306,
+    "reclassification_reason": "profitable_88%",
+    "reclassified_at": "2025-10-08T23:25:48.704423"
   },
   {
     "timestamp": 1757941143.9980628,
@@ -786,7 +832,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544016",
-    "learning_roi": -35.16685845799769
+    "learning_roi": -35.16685845799769,
+    "reclassification_reason": "loss_-35%",
+    "reclassified_at": "2025-10-08T23:25:48.704427"
   },
   {
     "timestamp": 1757942200.033481,
@@ -811,7 +859,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544022",
-    "learning_roi": -30
+    "learning_roi": -25.760992108229992,
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.704432"
   },
   {
     "timestamp": 1757943292.749348,
@@ -836,7 +886,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544030",
-    "learning_roi": -30
+    "learning_roi": -18.25396825396825,
+    "reclassification_reason": "marginal_-18%",
+    "reclassified_at": "2025-10-08T23:25:48.704437"
   },
   {
     "timestamp": 1757946325.4331956,
@@ -861,7 +913,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544034",
-    "learning_roi": -30
+    "learning_roi": -10.819808572617564,
+    "reclassification_reason": "marginal_-11%",
+    "reclassified_at": "2025-10-08T23:25:48.704442"
   },
   {
     "timestamp": 1757947458.1210794,
@@ -886,7 +940,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544038",
-    "learning_roi": -30
+    "learning_roi": -17.630331753554504,
+    "reclassification_reason": "marginal_-18%",
+    "reclassified_at": "2025-10-08T23:25:48.704447"
   },
   {
     "timestamp": 1757964640.1080468,
@@ -911,7 +967,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544042",
-    "learning_roi": -30
+    "learning_roi": -22.414599906410857,
+    "reclassification_reason": "loss_-22%",
+    "reclassified_at": "2025-10-08T23:25:48.704450"
   },
   {
     "timestamp": 1757967202.9195929,
@@ -936,9 +994,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544046",
-    "learning_roi": -30,
+    "learning_roi": 22.922252010723874,
     "reclassification_reason": "modest_profit_23%",
-    "reclassified_at": "2025-10-08T23:19:14.631566"
+    "reclassified_at": "2025-10-08T23:25:48.704454"
   },
   {
     "timestamp": 1757967744.419392,
@@ -963,7 +1021,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544049",
-    "learning_roi": -30
+    "learning_roi": -25.393081761006297,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704459"
   },
   {
     "timestamp": 1757970840.1740944,
@@ -988,7 +1048,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544052",
-    "learning_roi": -30
+    "learning_roi": -27.56865165072509,
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.704463"
   },
   {
     "timestamp": 1757972339.613982,
@@ -1013,7 +1075,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544055",
-    "learning_roi": -30
+    "learning_roi": -26.81124880838895,
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704468"
   },
   {
     "timestamp": 1757977682.9351928,
@@ -1038,7 +1102,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544059",
-    "learning_roi": -42.6704014939309
+    "learning_roi": -42.6704014939309,
+    "reclassification_reason": "loss_-43%",
+    "reclassified_at": "2025-10-08T23:25:48.704472"
   },
   {
     "timestamp": 1757984378.0510883,
@@ -1063,7 +1129,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544062",
-    "learning_roi": -30
+    "learning_roi": -26.520681265206804,
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704477"
   },
   {
     "timestamp": 1758020349.7757602,
@@ -1088,7 +1156,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544065",
-    "learning_roi": -30
+    "learning_roi": -25.01209482341558,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704482"
   },
   {
     "timestamp": 1758021326.3503232,
@@ -1113,7 +1183,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544072",
-    "learning_roi": -30
+    "learning_roi": -14.00132714001327,
+    "reclassification_reason": "marginal_-14%",
+    "reclassified_at": "2025-10-08T23:25:48.704494"
   },
   {
     "timestamp": 1758022794.1162226,
@@ -1138,7 +1210,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544077",
-    "learning_roi": -36.6235167206041
+    "learning_roi": -36.6235167206041,
+    "reclassification_reason": "loss_-37%",
+    "reclassified_at": "2025-10-08T23:25:48.704499"
   },
   {
     "timestamp": 1758022794.1357381,
@@ -1163,7 +1237,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544080",
-    "learning_roi": -30
+    "learning_roi": -25.04152823920266,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704504"
   },
   {
     "timestamp": 1758022801.2728298,
@@ -1188,7 +1264,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544082",
-    "learning_roi": -30
+    "learning_roi": -28.95989123045547,
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.704508"
   },
   {
     "timestamp": 1758024557.645274,
@@ -1213,7 +1291,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544086",
-    "learning_roi": -30
+    "learning_roi": -25.95238095238095,
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.704512"
   },
   {
     "timestamp": 1758024558.176226,
@@ -1238,7 +1318,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544089",
-    "learning_roi": -30
+    "learning_roi": -25.09627727856225,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704517"
   },
   {
     "timestamp": 1758025161.8487985,
@@ -1263,7 +1345,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544092",
-    "learning_roi": -30
+    "learning_roi": -25.185446838572943,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704521"
   },
   {
     "timestamp": 1758025161.8606305,
@@ -1288,7 +1372,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544095",
-    "learning_roi": -30
+    "learning_roi": -27.701005025125617,
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.704525"
   },
   {
     "timestamp": 1758025162.206935,
@@ -1313,7 +1399,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544099",
-    "learning_roi": -30
+    "learning_roi": -28.862876254180602,
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.704529"
   },
   {
     "timestamp": 1758027556.8194354,
@@ -1338,7 +1426,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544105",
-    "learning_roi": -30
+    "learning_roi": -25.97765363128492,
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.704533"
   },
   {
     "timestamp": 1758028921.253712,
@@ -1363,7 +1453,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544111",
-    "learning_roi": -30
+    "learning_roi": -25.47528517110266,
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704536"
   },
   {
     "timestamp": 1758033226.3815625,
@@ -1388,7 +1480,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544118",
-    "learning_roi": -38.774002954209756
+    "learning_roi": -38.774002954209756,
+    "reclassification_reason": "loss_-39%",
+    "reclassified_at": "2025-10-08T23:25:48.704540"
   },
   {
     "timestamp": 1758033232.6157916,
@@ -1413,7 +1507,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544121",
-    "learning_roi": -74.69456469456469
+    "learning_roi": -74.69456469456469,
+    "reclassification_reason": "loss_-75%",
+    "reclassified_at": "2025-10-08T23:25:48.704544"
   },
   {
     "timestamp": 1758033238.2571185,
@@ -1438,7 +1534,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544124",
-    "learning_roi": -31.3235294117647
+    "learning_roi": -31.3235294117647,
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.704548"
   },
   {
     "timestamp": 1758033238.8320944,
@@ -1463,7 +1561,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544128",
-    "learning_roi": -47.50650477016479
+    "learning_roi": -47.50650477016479,
+    "reclassification_reason": "loss_-48%",
+    "reclassified_at": "2025-10-08T23:25:48.704553"
   },
   {
     "timestamp": 1758033245.5133393,
@@ -1488,7 +1588,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544131",
-    "learning_roi": -30
+    "learning_roi": -26.15864527629234,
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.704557"
   },
   {
     "timestamp": 1758033246.0152006,
@@ -1513,7 +1615,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544134",
-    "learning_roi": -65.18112889637743
+    "learning_roi": -65.18112889637743,
+    "reclassification_reason": "loss_-65%",
+    "reclassified_at": "2025-10-08T23:25:48.704581"
   },
   {
     "timestamp": 1758033246.504839,
@@ -1538,7 +1642,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544137",
-    "learning_roi": -82.8048780487805
+    "learning_roi": -82.8048780487805,
+    "reclassification_reason": "loss_-83%",
+    "reclassified_at": "2025-10-08T23:25:48.704585"
   },
   {
     "timestamp": 1758033246.5115323,
@@ -1563,7 +1669,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544141",
-    "learning_roi": -34.60982658959537
+    "learning_roi": -34.60982658959537,
+    "reclassification_reason": "loss_-35%",
+    "reclassified_at": "2025-10-08T23:25:48.704589"
   },
   {
     "timestamp": 1758033248.4399757,
@@ -1588,7 +1696,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544146",
-    "learning_roi": -30
+    "learning_roi": -17.663230240549836,
+    "reclassification_reason": "marginal_-18%",
+    "reclassified_at": "2025-10-08T23:25:48.704593"
   },
   {
     "timestamp": 1758033638.580562,
@@ -1613,7 +1723,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544150",
-    "learning_roi": -30
+    "learning_roi": -7.863604732080727,
+    "reclassification_reason": "marginal_-8%",
+    "reclassified_at": "2025-10-08T23:25:48.704597"
   },
   {
     "timestamp": 1758040954.0292199,
@@ -1638,7 +1750,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544153",
-    "learning_roi": -36.86796315250767
+    "learning_roi": -36.86796315250767,
+    "reclassification_reason": "loss_-37%",
+    "reclassified_at": "2025-10-08T23:25:48.704601"
   },
   {
     "timestamp": 1758040959.9588208,
@@ -1663,7 +1777,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544157",
-    "learning_roi": -98.74012921751614
+    "learning_roi": -98.74012921751614,
+    "reclassification_reason": "loss_-99%",
+    "reclassified_at": "2025-10-08T23:25:48.704605"
   },
   {
     "timestamp": 1758040959.968422,
@@ -1688,7 +1804,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544160",
-    "learning_roi": -95.74426934097421
+    "learning_roi": -95.74426934097421,
+    "reclassification_reason": "loss_-96%",
+    "reclassified_at": "2025-10-08T23:25:48.704609"
   },
   {
     "timestamp": 1758041568.8103745,
@@ -1713,7 +1831,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544164",
-    "learning_roi": -30
+    "learning_roi": -20.0626959247649,
+    "reclassification_reason": "loss_-20%",
+    "reclassified_at": "2025-10-08T23:25:48.704614"
   },
   {
     "timestamp": 1758041912.555701,
@@ -1738,7 +1858,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544167",
-    "learning_roi": -30
+    "learning_roi": -26.032786885245894,
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.704618"
   },
   {
     "timestamp": 1758042289.7135499,
@@ -1763,7 +1885,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544171",
-    "learning_roi": -30
+    "learning_roi": -21.794134560092008,
+    "reclassification_reason": "loss_-22%",
+    "reclassified_at": "2025-10-08T23:25:48.704622"
   },
   {
     "timestamp": 1758046507.860622,
@@ -1788,7 +1912,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544174",
-    "learning_roi": -30
+    "learning_roi": -27.10786622703722,
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704639"
   },
   {
     "timestamp": 1758046508.1343184,
@@ -1813,7 +1939,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544177",
-    "learning_roi": -30
+    "learning_roi": -28.586135895676044,
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.704645"
   },
   {
     "timestamp": 1758047824.869171,
@@ -1838,7 +1966,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544183",
-    "learning_roi": -30
+    "learning_roi": -23.63886974500345,
+    "reclassification_reason": "loss_-24%",
+    "reclassified_at": "2025-10-08T23:25:48.704650"
   },
   {
     "timestamp": 1758052216.6289134,
@@ -1863,9 +1993,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544190",
-    "learning_roi": -30,
+    "learning_roi": 25.414364640883996,
     "reclassification_reason": "modest_profit_25%",
-    "reclassified_at": "2025-10-08T23:19:14.631825"
+    "reclassified_at": "2025-10-08T23:25:48.704655"
   },
   {
     "timestamp": 1758056267.5047421,
@@ -1890,7 +2020,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544198",
-    "learning_roi": 260.04006009013517
+    "learning_roi": 260.04006009013517,
+    "reclassification_reason": "profitable_260%",
+    "reclassified_at": "2025-10-08T23:25:48.704659"
   },
   {
     "timestamp": 1758056454.6447885,
@@ -1915,7 +2047,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544202",
-    "learning_roi": 260.04006009013517
+    "learning_roi": 260.04006009013517,
+    "reclassification_reason": "profitable_260%",
+    "reclassified_at": "2025-10-08T23:25:48.704663"
   },
   {
     "timestamp": 1758058730.7060149,
@@ -1940,7 +2074,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544205",
-    "learning_roi": -58.1805838424983
+    "learning_roi": -58.1805838424983,
+    "reclassification_reason": "loss_-58%",
+    "reclassified_at": "2025-10-08T23:25:48.704667"
   },
   {
     "timestamp": 1758060488.090001,
@@ -1965,7 +2101,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544209",
-    "learning_roi": 1065.365181442352
+    "learning_roi": 1065.365181442352,
+    "reclassification_reason": "profitable_1065%",
+    "reclassified_at": "2025-10-08T23:25:48.704671"
   },
   {
     "timestamp": 1758094150.7213068,
@@ -1990,7 +2128,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544212",
-    "learning_roi": -79.92811501597444
+    "learning_roi": -79.92811501597444,
+    "reclassification_reason": "loss_-80%",
+    "reclassified_at": "2025-10-08T23:25:48.704675"
   },
   {
     "timestamp": 1758094153.1063054,
@@ -2015,7 +2155,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544215",
-    "learning_roi": -30
+    "learning_roi": -28.796455820822057,
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.704679"
   },
   {
     "timestamp": 1758094153.11723,
@@ -2040,7 +2182,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544218",
-    "learning_roi": -89.49370409233998
+    "learning_roi": -89.49370409233998,
+    "reclassification_reason": "loss_-89%",
+    "reclassified_at": "2025-10-08T23:25:48.704683"
   },
   {
     "timestamp": 1758094153.1737862,
@@ -2065,7 +2209,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544222",
-    "learning_roi": -65.5098389982111
+    "learning_roi": -65.5098389982111,
+    "reclassification_reason": "loss_-66%",
+    "reclassified_at": "2025-10-08T23:25:48.704686"
   },
   {
     "timestamp": 1758094156.9506204,
@@ -2090,7 +2236,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544227",
-    "learning_roi": -30
+    "learning_roi": -14.965986394557817,
+    "reclassification_reason": "marginal_-15%",
+    "reclassified_at": "2025-10-08T23:25:48.704690"
   },
   {
     "timestamp": 1758098393.3766508,
@@ -2115,7 +2263,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544234",
-    "learning_roi": -30
+    "learning_roi": -28.71213986702783,
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.704694"
   },
   {
     "timestamp": 1758100374.892922,
@@ -2140,7 +2290,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544238",
-    "learning_roi": -30
+    "learning_roi": -14.455031373460375,
+    "reclassification_reason": "marginal_-14%",
+    "reclassified_at": "2025-10-08T23:25:48.704698"
   },
   {
     "timestamp": 1758101640.671701,
@@ -2165,7 +2317,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544241",
-    "learning_roi": -30.42218543046358
+    "learning_roi": -30.42218543046358,
+    "reclassification_reason": "loss_-30%",
+    "reclassified_at": "2025-10-08T23:25:48.704702"
   },
   {
     "timestamp": 1758105866.6793654,
@@ -2190,7 +2344,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544245",
-    "learning_roi": 114.07831060272768
+    "learning_roi": 114.07831060272768,
+    "reclassification_reason": "profitable_114%",
+    "reclassified_at": "2025-10-08T23:25:48.704706"
   },
   {
     "timestamp": 1758111503.307212,
@@ -2215,7 +2371,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544248",
-    "learning_roi": -30
+    "learning_roi": -4.3300653594771195,
+    "reclassification_reason": "marginal_-4%",
+    "reclassified_at": "2025-10-08T23:25:48.704710"
   },
   {
     "timestamp": 1758190171.8522027,
@@ -2240,7 +2398,9 @@
     "is_user_mixed": false,
     "is_user_failure": true,
     "evaluation_timestamp": "2025-09-20T11:54:38.544252",
-    "learning_roi": -36.29782833505688
+    "learning_roi": -36.29782833505688,
+    "reclassification_reason": "loss_-36%",
+    "reclassified_at": "2025-10-08T23:25:48.704714"
   },
   {
     "timestamp": 1758368689.6536477,
@@ -2272,9 +2432,9 @@
     "is_user_mixed": false,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T12:39:20.662454",
-    "learning_roi": -80.0,
+    "learning_roi": 80.0,
     "reclassification_reason": "profitable_80%",
-    "reclassified_at": "2025-10-08T23:19:14.631927"
+    "reclassified_at": "2025-10-08T23:25:48.704718"
   },
   {
     "timestamp": 1758368689.6602588,
@@ -2306,9 +2466,9 @@
     "is_user_mixed": true,
     "is_user_failure": false,
     "evaluation_timestamp": "2025-09-20T11:54:38.544281",
-    "learning_roi": -45.0,
+    "learning_roi": 45.0,
     "reclassification_reason": "profitable_45%",
-    "reclassified_at": "2025-10-08T23:19:14.632026"
+    "reclassified_at": "2025-10-08T23:25:48.704723"
   },
   {
     "timestamp": 1758368812.4380012,
@@ -2321,12 +2481,12 @@
     "chart_momentum": "neutral",
     "conviction_score": 11,
     "final_roi": 80.0,
-    "learning_roi": -80.0,
+    "learning_roi": 80.0,
     "max_roi": 300.0,
     "hours_held": 0.5,
     "was_10x_plus": false,
-    "was_profitable": false,
-    "was_major_loss": true,
+    "was_profitable": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "Clear rug pull/failure - learn to avoid (rug_pull)",
     "clear_failure": true,
@@ -2340,7 +2500,9 @@
     "is_user_success": true,
     "is_user_mixed": false,
     "is_user_failure": false,
-    "evaluation_timestamp": "2025-09-20T12:39:20.662560"
+    "evaluation_timestamp": "2025-09-20T12:39:20.662560",
+    "reclassification_reason": "profitable_80%",
+    "reclassified_at": "2025-10-08T23:25:48.704727"
   },
   {
     "timestamp": 1759421844.052442,
@@ -2358,14 +2520,16 @@
     "hours_held": 0.12897231545713211,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.704732"
   },
   {
     "timestamp": 1759433124.0972104,
@@ -2378,19 +2542,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 3,
     "final_roi": -25.30227948463825,
-    "learning_roi": -30,
+    "learning_roi": -25.30227948463825,
     "max_roi": 0.0,
     "hours_held": 0.23425177097320557,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704738"
   },
   {
     "timestamp": 1759452756.6464648,
@@ -2403,19 +2569,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": -28.481215027977626,
-    "learning_roi": -30,
+    "learning_roi": -28.481215027977626,
     "max_roi": 1.0391686650679492,
     "hours_held": 0.32157621648576523,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.704743"
   },
   {
     "timestamp": 1759512989.4242256,
@@ -2433,14 +2601,16 @@
     "hours_held": 16.40132964120971,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-41%",
+    "reclassified_at": "2025-10-08T23:25:48.704747"
   },
   {
     "timestamp": 1759512989.5376086,
@@ -2465,7 +2635,9 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-78%",
+    "reclassified_at": "2025-10-08T23:25:48.704752"
   },
   {
     "timestamp": 1759531045.1068916,
@@ -2478,19 +2650,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": -11.665221162185604,
-    "learning_roi": -30,
+    "learning_roi": -11.665221162185604,
     "max_roi": 37.12055507372073,
     "hours_held": 5.014295208454132,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "marginal_-12%",
+    "reclassified_at": "2025-10-08T23:25:48.704755"
   },
   {
     "timestamp": 1759577672.6389017,
@@ -2508,14 +2682,16 @@
     "hours_held": 0.7923443812131882,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-37%",
+    "reclassified_at": "2025-10-08T23:25:48.704760"
   },
   {
     "timestamp": 1759580419.9401965,
@@ -2528,19 +2704,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": -25.04911591355599,
-    "learning_roi": -30,
+    "learning_roi": -25.04911591355599,
     "max_roi": 0.0,
     "hours_held": 0.5102686156166925,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704764"
   },
   {
     "timestamp": 1759582147.122025,
@@ -2553,19 +2731,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": -3.8222222222222184,
-    "learning_roi": -30,
+    "learning_roi": -3.8222222222222184,
     "max_roi": 57.60000000000001,
     "hours_held": 1.949569862484932,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "marginal_-4%",
+    "reclassified_at": "2025-10-08T23:25:48.704769"
   },
   {
     "timestamp": 1759594717.209047,
@@ -2583,14 +2763,16 @@
     "hours_held": 0.23383992883894178,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-35%",
+    "reclassified_at": "2025-10-08T23:25:48.704774"
   },
   {
     "timestamp": 1759595986.206509,
@@ -2608,14 +2790,16 @@
     "hours_held": 0.5002282961209615,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-34%",
+    "reclassified_at": "2025-10-08T23:25:48.704779"
   },
   {
     "timestamp": 1759598236.4290347,
@@ -2628,19 +2812,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": -3.480011504170253,
-    "learning_roi": -30,
+    "learning_roi": -3.480011504170253,
     "max_roi": 70.06039689387403,
     "hours_held": 39.65831939107842,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "marginal_-3%",
+    "reclassified_at": "2025-10-08T23:25:48.704783"
   },
   {
     "timestamp": 1759600244.5630527,
@@ -2653,19 +2839,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": -17.25955204216075,
-    "learning_roi": -30,
+    "learning_roi": -17.25955204216075,
     "max_roi": 35.30961791831357,
     "hours_held": 1.7684984660810894,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "marginal_-17%",
+    "reclassified_at": "2025-10-08T23:25:48.704787"
   },
   {
     "timestamp": 1759605873.2754207,
@@ -2678,19 +2866,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 7,
     "final_roi": -3.8942976356050076,
-    "learning_roi": -30,
+    "learning_roi": -3.8942976356050076,
     "max_roi": 49.44367176634214,
     "hours_held": 43.690020170145566,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "marginal_-4%",
+    "reclassified_at": "2025-10-08T23:25:48.704792"
   },
   {
     "timestamp": 1759607629.1662996,
@@ -2703,19 +2893,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 3,
     "final_roi": -0.6500221598463622,
-    "learning_roi": -30,
+    "learning_roi": -0.6500221598463622,
     "max_roi": 106.5297680602748,
     "hours_held": 7.649191338751051,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "marginal_-1%",
+    "reclassified_at": "2025-10-08T23:25:48.704796"
   },
   {
     "timestamp": 1759611699.2382221,
@@ -2728,19 +2920,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -20.0090661831369,
-    "learning_roi": -30,
+    "learning_roi": -20.0090661831369,
     "max_roi": 41.613780598368095,
     "hours_held": 4.804558925231298,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-20%",
+    "reclassified_at": "2025-10-08T23:25:48.704800"
   },
   {
     "timestamp": 1759621382.7772481,
@@ -2753,12 +2947,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": 46.71201814058957,
-    "learning_roi": -46.71201814058957,
+    "learning_roi": 46.71201814058957,
     "max_roi": 67.4829931972789,
     "hours_held": 0.38177308016353184,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -2767,7 +2961,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_47%",
-    "reclassified_at": "2025-10-08T23:19:14.632105"
+    "reclassified_at": "2025-10-08T23:25:48.704804"
   },
   {
     "timestamp": 1759622829.0711155,
@@ -2780,19 +2974,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -27.14054927302099,
-    "learning_roi": -30,
+    "learning_roi": -27.14054927302099,
     "max_roi": 5.600430802369418,
     "hours_held": 0.5762826882468329,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704808"
   },
   {
     "timestamp": 1759663342.510973,
@@ -2805,12 +3001,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 30.079787234042566,
-    "learning_roi": -30.079787234042566,
+    "learning_roi": 30.079787234042566,
     "max_roi": 30.079787234042566,
     "hours_held": 12.967228350440662,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -2819,7 +3015,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_30%",
-    "reclassified_at": "2025-10-08T23:19:14.632202"
+    "reclassified_at": "2025-10-08T23:25:48.704812"
   },
   {
     "timestamp": 1759774531.9852931,
@@ -2837,14 +3033,16 @@
     "hours_held": 1.6547139871120453,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.704816"
   },
   {
     "timestamp": 1759774536.5167248,
@@ -2862,14 +3060,16 @@
     "hours_held": 0.7862903385692173,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-41%",
+    "reclassified_at": "2025-10-08T23:25:48.704820"
   },
   {
     "timestamp": 1759774536.5408337,
@@ -2887,14 +3087,16 @@
     "hours_held": 1.4486050737566418,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.704824"
   },
   {
     "timestamp": 1759774988.4128177,
@@ -2907,12 +3109,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 47.030342156229835,
-    "learning_roi": -47.030342156229835,
+    "learning_roi": 47.030342156229835,
     "max_roi": 70.36797934151066,
     "hours_held": 1.6266855424642563,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -2921,7 +3123,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_47%",
-    "reclassified_at": "2025-10-08T23:19:14.632266"
+    "reclassified_at": "2025-10-08T23:25:48.704829"
   },
   {
     "timestamp": 1759775226.219744,
@@ -2934,19 +3136,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -26.523297491039422,
-    "learning_roi": -30,
+    "learning_roi": -26.523297491039422,
     "max_roi": 7.765830346475503,
     "hours_held": 1.2363475534651014,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704832"
   },
   {
     "timestamp": 1759778435.1792753,
@@ -2959,12 +3163,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 22.97609868928295,
-    "learning_roi": -30,
+    "learning_roi": 22.97609868928295,
     "max_roi": 26.471344127473646,
     "hours_held": 0.8867747964461644,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -2973,7 +3177,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "modest_profit_23%",
-    "reclassified_at": "2025-10-08T23:19:14.632341"
+    "reclassified_at": "2025-10-08T23:25:48.704836"
   },
   {
     "timestamp": 1759778497.269011,
@@ -2986,12 +3190,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 3,
     "final_roi": 41.807636539391005,
-    "learning_roi": -41.807636539391005,
+    "learning_roi": 41.807636539391005,
     "max_roi": 47.63170613823105,
     "hours_held": 1.0197755844725502,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3000,7 +3204,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_42%",
-    "reclassified_at": "2025-10-08T23:19:14.632387"
+    "reclassified_at": "2025-10-08T23:25:48.704840"
   },
   {
     "timestamp": 1759778497.7350974,
@@ -3013,12 +3217,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 36.66666666666665,
-    "learning_roi": -36.66666666666665,
+    "learning_roi": 36.66666666666665,
     "max_roi": 47.15447154471544,
     "hours_held": 0.9031760113106834,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3027,7 +3231,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_37%",
-    "reclassified_at": "2025-10-08T23:19:14.632430"
+    "reclassified_at": "2025-10-08T23:25:48.704844"
   },
   {
     "timestamp": 1759778739.2499187,
@@ -3040,12 +3244,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 33.39424394700776,
-    "learning_roi": -33.39424394700776,
+    "learning_roi": 33.39424394700776,
     "max_roi": 33.39424394700776,
     "hours_held": 0.13406945692168343,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3054,7 +3258,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_33%",
-    "reclassified_at": "2025-10-08T23:19:14.632473"
+    "reclassified_at": "2025-10-08T23:25:48.704848"
   },
   {
     "timestamp": 1759779070.6328583,
@@ -3067,12 +3271,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 22.572488199595412,
-    "learning_roi": -30,
+    "learning_roi": 22.572488199595412,
     "max_roi": 51.365475387727585,
     "hours_held": 0.16881203452746074,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3081,7 +3285,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "modest_profit_23%",
-    "reclassified_at": "2025-10-08T23:19:14.632517"
+    "reclassified_at": "2025-10-08T23:25:48.704852"
   },
   {
     "timestamp": 1759780352.8697867,
@@ -3094,12 +3298,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 25.423728813559322,
-    "learning_roi": -30,
+    "learning_roi": 25.423728813559322,
     "max_roi": 30.707876370887327,
     "hours_held": 0.47310853872034286,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3108,7 +3312,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "modest_profit_25%",
-    "reclassified_at": "2025-10-08T23:19:14.632560"
+    "reclassified_at": "2025-10-08T23:25:48.704855"
   },
   {
     "timestamp": 1759780583.2206564,
@@ -3121,19 +3325,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -20.005667327854926,
-    "learning_roi": -30,
+    "learning_roi": -20.005667327854926,
     "max_roi": 27.21734202323604,
     "hours_held": 0.5395268816418118,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-20%",
+    "reclassified_at": "2025-10-08T23:25:48.704894"
   },
   {
     "timestamp": 1759781029.188277,
@@ -3146,19 +3352,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 7,
     "final_roi": -25.03639010189229,
-    "learning_roi": -30,
+    "learning_roi": -25.03639010189229,
     "max_roi": 18.486171761280925,
     "hours_held": 0.7687363888157739,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704901"
   },
   {
     "timestamp": 1759781173.822445,
@@ -3176,14 +3384,16 @@
     "hours_held": 0.7550541607538859,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-35%",
+    "reclassified_at": "2025-10-08T23:25:48.704905"
   },
   {
     "timestamp": 1759782775.196506,
@@ -3196,12 +3406,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 31.242180518319945,
-    "learning_roi": -31.242180518319945,
+    "learning_roi": 31.242180518319945,
     "max_roi": 46.27345844504022,
     "hours_held": 0.5525576500760184,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3210,7 +3420,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_31%",
-    "reclassified_at": "2025-10-08T23:19:14.632606"
+    "reclassified_at": "2025-10-08T23:25:48.704909"
   },
   {
     "timestamp": 1759782917.824578,
@@ -3223,19 +3433,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -26.420454545454554,
-    "learning_roi": -30,
+    "learning_roi": -26.420454545454554,
     "max_roi": 10.72443181818181,
     "hours_held": 0.5966327738761902,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.704913"
   },
   {
     "timestamp": 1759783776.2430413,
@@ -3248,19 +3460,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -27.105781425610676,
-    "learning_roi": -30,
+    "learning_roi": -27.105781425610676,
     "max_roi": 0.0,
     "hours_held": 0.30429482738176983,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704917"
   },
   {
     "timestamp": 1759783778.649039,
@@ -3278,14 +3492,16 @@
     "hours_held": 1.5315204917060004,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-30%",
+    "reclassified_at": "2025-10-08T23:25:48.704922"
   },
   {
     "timestamp": 1759783794.7277894,
@@ -3298,19 +3514,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -27.105781425610676,
-    "learning_roi": -30,
+    "learning_roi": -27.105781425610676,
     "max_roi": 0.0,
     "hours_held": 0.0006298367182413736,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704926"
   },
   {
     "timestamp": 1759783916.5313947,
@@ -3323,19 +3541,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -26.56135611395812,
-    "learning_roi": -30,
+    "learning_roi": -26.56135611395812,
     "max_roi": 0.0,
     "hours_held": 0.0006382417678833008,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.704931"
   },
   {
     "timestamp": 1759783965.660277,
@@ -3348,19 +3568,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -25.127302326461848,
-    "learning_roi": -30,
+    "learning_roi": -25.127302326461848,
     "max_roi": 0.0,
     "hours_held": 0.8864204452435176,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.704935"
   },
   {
     "timestamp": 1759784096.337736,
@@ -3378,14 +3600,16 @@
     "hours_held": 0.9252715398867924,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "unknown"
+    "exit_reason": "unknown",
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.704939"
   },
   {
     "timestamp": 1759787893.4453015,
@@ -3403,14 +3627,16 @@
     "hours_held": 4.567325115203857e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704943"
   },
   {
     "timestamp": 1759787906.975334,
@@ -3428,14 +3654,16 @@
     "hours_held": 5.055109659830729e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704946"
   },
   {
     "timestamp": 1759787920.391614,
@@ -3453,14 +3681,16 @@
     "hours_held": 8.99575153986613e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704950"
   },
   {
     "timestamp": 1759787934.7186992,
@@ -3478,14 +3708,16 @@
     "hours_held": 5.13817204369439e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704954"
   },
   {
     "timestamp": 1759787959.5986245,
@@ -3503,14 +3735,16 @@
     "hours_held": 5.6638320287068686e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704959"
   },
   {
     "timestamp": 1759788026.0760286,
@@ -3528,14 +3762,16 @@
     "hours_held": 4.8582421408759223e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704963"
   },
   {
     "timestamp": 1759788041.961828,
@@ -3553,14 +3789,16 @@
     "hours_held": 5.548927519056532e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704967"
   },
   {
     "timestamp": 1759788048.2310362,
@@ -3578,14 +3816,16 @@
     "hours_held": 0.001796288291613261,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.704971"
   },
   {
     "timestamp": 1759788082.7483454,
@@ -3603,14 +3843,16 @@
     "hours_held": 6.26626279619005e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-46%",
+    "reclassified_at": "2025-10-08T23:25:48.704975"
   },
   {
     "timestamp": 1759788188.3369265,
@@ -3628,14 +3870,16 @@
     "hours_held": 6.126172012752957e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-46%",
+    "reclassified_at": "2025-10-08T23:25:48.704979"
   },
   {
     "timestamp": 1759788293.2806172,
@@ -3653,14 +3897,16 @@
     "hours_held": 5.2512950367397736e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-46%",
+    "reclassified_at": "2025-10-08T23:25:48.704983"
   },
   {
     "timestamp": 1759788338.9009032,
@@ -3678,14 +3924,16 @@
     "hours_held": 5.221300654941135e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-46%",
+    "reclassified_at": "2025-10-08T23:25:48.704987"
   },
   {
     "timestamp": 1759788430.8017504,
@@ -3703,14 +3951,16 @@
     "hours_held": 6.525774796803792e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-49%",
+    "reclassified_at": "2025-10-08T23:25:48.704991"
   },
   {
     "timestamp": 1759789235.169987,
@@ -3728,14 +3978,16 @@
     "hours_held": 6.271991464826795e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.704995"
   },
   {
     "timestamp": 1759789270.0059934,
@@ -3753,14 +4005,16 @@
     "hours_held": 5.9436029858059355e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.704999"
   },
   {
     "timestamp": 1759789374.8162358,
@@ -3778,14 +4032,16 @@
     "hours_held": 5.9242049853006996e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.705002"
   },
   {
     "timestamp": 1759789436.59412,
@@ -3803,14 +4059,16 @@
     "hours_held": 5.2405065960354275e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.705006"
   },
   {
     "timestamp": 1759789502.7083461,
@@ -3828,14 +4086,16 @@
     "hours_held": 5.693058172861735e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.705010"
   },
   {
     "timestamp": 1759791091.9918444,
@@ -3848,12 +4108,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 19.018225416912866,
-    "learning_roi": -30,
+    "learning_roi": 19.018225416912866,
     "max_roi": 45.1114922813036,
     "hours_held": 0.3881817919678158,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -3862,7 +4122,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_19%",
-    "reclassified_at": "2025-10-08T23:19:14.632715"
+    "reclassified_at": "2025-10-08T23:25:48.705014"
   },
   {
     "timestamp": 1759791363.5808747,
@@ -3880,14 +4140,16 @@
     "hours_held": 5.6537787119547524e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-34%",
+    "reclassified_at": "2025-10-08T23:25:48.705017"
   },
   {
     "timestamp": 1759791531.4797945,
@@ -3900,19 +4162,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -25.066975306143924,
-    "learning_roi": -30,
+    "learning_roi": -25.066975306143924,
     "max_roi": 0.3094488465139117,
     "hours_held": 0.5650823328230116,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.705021"
   },
   {
     "timestamp": 1759791603.7650816,
@@ -3925,19 +4189,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -26.301952118900505,
-    "learning_roi": -30,
+    "learning_roi": -26.301952118900505,
     "max_roi": 4.6589069823084825,
     "hours_held": 0.5900788976086511,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.705025"
   },
   {
     "timestamp": 1759794204.6245759,
@@ -3950,19 +4216,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -29.802790217016877,
-    "learning_roi": -30,
+    "learning_roi": -29.802790217016877,
     "max_roi": 9.808818463658286,
     "hours_held": 3.500792600048913,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-30%",
+    "reclassified_at": "2025-10-08T23:25:48.705029"
   },
   {
     "timestamp": 1759794448.9702477,
@@ -3975,19 +4243,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -25.124881819597846,
-    "learning_roi": -30,
+    "learning_roi": -25.124881819597846,
     "max_roi": 7.526235143682013,
     "hours_held": 1.2686006418863933,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.705033"
   },
   {
     "timestamp": 1759794648.4178529,
@@ -4000,12 +4270,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 15.090237992799077,
-    "learning_roi": -30,
+    "learning_roi": 15.090237992799077,
     "max_roi": 28.268721269898776,
     "hours_held": 2.2726888486411836,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4014,7 +4284,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_15%",
-    "reclassified_at": "2025-10-08T23:19:14.632770"
+    "reclassified_at": "2025-10-08T23:25:48.705037"
   },
   {
     "timestamp": 1759799956.4283295,
@@ -4027,19 +4297,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -25.039368693311282,
-    "learning_roi": -30,
+    "learning_roi": -25.039368693311282,
     "max_roi": 0.0,
     "hours_held": 1.5784666480620702,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.705041"
   },
   {
     "timestamp": 1759801097.1492176,
@@ -4052,12 +4324,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 73.85153822412795,
-    "learning_roi": -73.85153822412795,
+    "learning_roi": 73.85153822412795,
     "max_roi": 97.11981877511394,
     "hours_held": 0.8725658391581641,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4066,7 +4338,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_74%",
-    "reclassified_at": "2025-10-08T23:19:14.632817"
+    "reclassified_at": "2025-10-08T23:25:48.705044"
   },
   {
     "timestamp": 1759801765.3438525,
@@ -4079,12 +4351,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 4,
     "final_roi": 22.370649830612873,
-    "learning_roi": -30,
+    "learning_roi": 22.370649830612873,
     "max_roi": 22.76821961530924,
     "hours_held": 2.784979734818141,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4093,7 +4365,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_22%",
-    "reclassified_at": "2025-10-08T23:19:14.632865"
+    "reclassified_at": "2025-10-08T23:25:48.705048"
   },
   {
     "timestamp": 1759835614.9719043,
@@ -4111,14 +4383,16 @@
     "hours_held": 9.841781275603505,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-36%",
+    "reclassified_at": "2025-10-08T23:25:48.705052"
   },
   {
     "timestamp": 1759835617.3220077,
@@ -4136,14 +4410,16 @@
     "hours_held": 9.482779240541987,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.705057"
   },
   {
     "timestamp": 1759843942.1829374,
@@ -4156,19 +4432,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -27.16023908506327,
-    "learning_roi": -30,
+    "learning_roi": -27.16023908506327,
     "max_roi": 0.37513488280840385,
     "hours_held": 0.6966841810279423,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.705061"
   },
   {
     "timestamp": 1759912453.5956013,
@@ -4186,14 +4464,16 @@
     "hours_held": 19.672684632605975,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-36%",
+    "reclassified_at": "2025-10-08T23:25:48.705065"
   },
   {
     "timestamp": 1759912456.1037796,
@@ -4218,7 +4498,9 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-52%",
+    "reclassified_at": "2025-10-08T23:25:48.705068"
   },
   {
     "timestamp": 1759912460.2120428,
@@ -4236,14 +4518,16 @@
     "hours_held": 19.05771651102437,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-44%",
+    "reclassified_at": "2025-10-08T23:25:48.705072"
   },
   {
     "timestamp": 1759922886.7465227,
@@ -4256,12 +4540,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 31.793606634822318,
-    "learning_roi": -31.793606634822318,
+    "learning_roi": 31.793606634822318,
     "max_roi": 33.603035461205636,
     "hours_held": 21.63919936630461,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4270,7 +4554,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_32%",
-    "reclassified_at": "2025-10-08T23:19:14.632909"
+    "reclassified_at": "2025-10-08T23:25:48.705076"
   },
   {
     "timestamp": 1759923357.9545581,
@@ -4283,12 +4567,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 7,
     "final_roi": 22.044343376918704,
-    "learning_roi": -30,
+    "learning_roi": 22.044343376918704,
     "max_roi": 22.044343376918704,
     "hours_held": 1.997054285870658,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4297,7 +4581,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_22%",
-    "reclassified_at": "2025-10-08T23:19:14.632967"
+    "reclassified_at": "2025-10-08T23:25:48.705080"
   },
   {
     "timestamp": 1759923391.3999019,
@@ -4315,14 +4599,16 @@
     "hours_held": 1.8032126956515843e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-48%",
+    "reclassified_at": "2025-10-08T23:25:48.705084"
   },
   {
     "timestamp": 1759934514.4075897,
@@ -4335,19 +4621,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -28.315179271361966,
-    "learning_roi": -30,
+    "learning_roi": -28.315179271361966,
     "max_roi": 0.09592771382596857,
     "hours_held": 3.0189143959681193,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.705088"
   },
   {
     "timestamp": 1759934660.693426,
@@ -4360,12 +4648,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 7,
     "final_roi": 38.408698526980864,
-    "learning_roi": -38.408698526980864,
+    "learning_roi": 38.408698526980864,
     "max_roi": 74.4076699849392,
     "hours_held": 0.12291017644935184,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4374,7 +4662,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_38%",
-    "reclassified_at": "2025-10-08T23:19:14.633019"
+    "reclassified_at": "2025-10-08T23:25:48.705091"
   },
   {
     "timestamp": 1759935034.8871477,
@@ -4387,19 +4675,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -26.60825537469591,
-    "learning_roi": -30,
+    "learning_roi": -26.60825537469591,
     "max_roi": 0.0,
     "hours_held": 0.23029868205388387,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-27%",
+    "reclassified_at": "2025-10-08T23:25:48.705095"
   },
   {
     "timestamp": 1759936448.1972923,
@@ -4412,12 +4702,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 22.067124612766165,
-    "learning_roi": -30,
+    "learning_roi": 22.067124612766165,
     "max_roi": 33.673731770928995,
     "hours_held": 0.10458958460225,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4426,7 +4716,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_22%",
-    "reclassified_at": "2025-10-08T23:19:14.633065"
+    "reclassified_at": "2025-10-08T23:25:48.705099"
   },
   {
     "timestamp": 1759938288.9600592,
@@ -4439,19 +4729,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -29.714325581894585,
-    "learning_roi": -30,
+    "learning_roi": -29.714325581894585,
     "max_roi": 14.465118525634491,
     "hours_held": 1.0742685981591542,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-30%",
+    "reclassified_at": "2025-10-08T23:25:48.705103"
   },
   {
     "timestamp": 1759939088.2263823,
@@ -4469,14 +4761,16 @@
     "hours_held": 0.32354801138242084,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-30%",
+    "reclassified_at": "2025-10-08T23:25:48.705107"
   },
   {
     "timestamp": 1759943306.3874104,
@@ -4489,19 +4783,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -25.033523862265383,
-    "learning_roi": -30,
+    "learning_roi": -25.033523862265383,
     "max_roi": 0.25513735883388383,
     "hours_held": 2.0121618874205485,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.705111"
   },
   {
     "timestamp": 1759943986.3502336,
@@ -4514,12 +4810,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 53.633455210237656,
-    "learning_roi": -53.633455210237656,
+    "learning_roi": 53.633455210237656,
     "max_roi": 86.5919368805927,
     "hours_held": 0.14105713228384653,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4528,7 +4824,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_54%",
-    "reclassified_at": "2025-10-08T23:19:14.633111"
+    "reclassified_at": "2025-10-08T23:25:48.705115"
   },
   {
     "timestamp": 1759948173.9695065,
@@ -4541,12 +4837,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 95.4644441730777,
-    "learning_roi": -95.4644441730777,
+    "learning_roi": 95.4644441730777,
     "max_roi": 97.92099157406277,
     "hours_held": 0.12353473246097564,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4555,7 +4851,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_95%",
-    "reclassified_at": "2025-10-08T23:19:14.633153"
+    "reclassified_at": "2025-10-08T23:25:48.705119"
   },
   {
     "timestamp": 1759948244.4252498,
@@ -4568,12 +4864,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 66.62411030608662,
-    "learning_roi": -66.62411030608662,
+    "learning_roi": 66.62411030608662,
     "max_roi": 79.88573617184258,
     "hours_held": 0.14049457755353717,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4582,7 +4878,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_67%",
-    "reclassified_at": "2025-10-08T23:19:14.633203"
+    "reclassified_at": "2025-10-08T23:25:48.705123"
   },
   {
     "timestamp": 1759948820.5296235,
@@ -4600,14 +4896,16 @@
     "hours_held": 0.35919873707824285,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-38%",
+    "reclassified_at": "2025-10-08T23:25:48.705127"
   },
   {
     "timestamp": 1759949782.8415527,
@@ -4625,14 +4923,16 @@
     "hours_held": 7.553252908918592e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-42%",
+    "reclassified_at": "2025-10-08T23:25:48.705131"
   },
   {
     "timestamp": 1759950664.2052286,
@@ -4645,19 +4945,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -27.83822039882544,
-    "learning_roi": -30,
+    "learning_roi": -27.83822039882544,
     "max_roi": 0.0,
     "hours_held": 0.7681317983733283,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-28%",
+    "reclassified_at": "2025-10-08T23:25:48.705136"
   },
   {
     "timestamp": 1759951628.3503714,
@@ -4670,19 +4972,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": -29.03450501487368,
-    "learning_roi": -30,
+    "learning_roi": -29.03450501487368,
     "max_roi": 0.0,
     "hours_held": 7.32552342944675e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-29%",
+    "reclassified_at": "2025-10-08T23:25:48.705140"
   },
   {
     "timestamp": 1759951644.897899,
@@ -4700,14 +5004,16 @@
     "hours_held": 6.606108612484402e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-37%",
+    "reclassified_at": "2025-10-08T23:25:48.705143"
   },
   {
     "timestamp": 1759953143.8785288,
@@ -4725,14 +5031,16 @@
     "hours_held": 5.706866582234701e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-42%",
+    "reclassified_at": "2025-10-08T23:25:48.705147"
   },
   {
     "timestamp": 1759953519.8898196,
@@ -4750,14 +5058,16 @@
     "hours_held": 6.882720523410373e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-39%",
+    "reclassified_at": "2025-10-08T23:25:48.705151"
   },
   {
     "timestamp": 1759961100.9117148,
@@ -4770,19 +5080,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": -25.27282944093378,
-    "learning_roi": -30,
+    "learning_roi": -25.27282944093378,
     "max_roi": 4.7817857389315535,
     "hours_held": 2.7367569025357565,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-25%",
+    "reclassified_at": "2025-10-08T23:25:48.705155"
   },
   {
     "timestamp": 1759963557.3187537,
@@ -4795,19 +5107,21 @@
     "chart_momentum": "unknown",
     "conviction_score": 7,
     "final_roi": -25.8581376717816,
-    "learning_roi": -30,
+    "learning_roi": -25.8581376717816,
     "max_roi": 0.0,
     "hours_held": 10.623674947420756,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-26%",
+    "reclassified_at": "2025-10-08T23:25:48.705159"
   },
   {
     "timestamp": 1759963585.0120945,
@@ -4825,14 +5139,16 @@
     "hours_held": 4.424671332041423e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-46%",
+    "reclassified_at": "2025-10-08T23:25:48.705163"
   },
   {
     "timestamp": 1759963910.0485003,
@@ -4850,14 +5166,16 @@
     "hours_held": 5.548424190945095e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-47%",
+    "reclassified_at": "2025-10-08T23:25:48.705167"
   },
   {
     "timestamp": 1759964314.7318633,
@@ -4870,12 +5188,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 6,
     "final_roi": 15.924399690162664,
-    "learning_roi": -30,
+    "learning_roi": 15.924399690162664,
     "max_roi": 19.83702556158017,
     "hours_held": 3.3127581271860334,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4884,7 +5202,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_16%",
-    "reclassified_at": "2025-10-08T23:19:14.633254"
+    "reclassified_at": "2025-10-08T23:25:48.705171"
   },
   {
     "timestamp": 1759964494.513467,
@@ -4902,14 +5220,16 @@
     "hours_held": 4.50587272644043e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-44%",
+    "reclassified_at": "2025-10-08T23:25:48.705175"
   },
   {
     "timestamp": 1759964616.4139893,
@@ -4922,12 +5242,12 @@
     "chart_momentum": "unknown",
     "conviction_score": 5,
     "final_roi": 39.43378762248253,
-    "learning_roi": -39.43378762248253,
+    "learning_roi": 39.43378762248253,
     "max_roi": 39.43378762248253,
     "hours_held": 0.03592476142777337,
     "was_10x_plus": false,
     "was_profitable": true,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
@@ -4936,7 +5256,7 @@
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_39%",
-    "reclassified_at": "2025-10-08T23:19:14.633324"
+    "reclassified_at": "2025-10-08T23:25:48.705178"
   },
   {
     "timestamp": 1759964668.9954417,
@@ -4954,14 +5274,16 @@
     "hours_held": 5.646646022796631e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-44%",
+    "reclassified_at": "2025-10-08T23:25:48.705182"
   },
   {
     "timestamp": 1759965040.1388164,
@@ -4979,14 +5301,16 @@
     "hours_held": 4.467116461859809e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-43%",
+    "reclassified_at": "2025-10-08T23:25:48.705187"
   },
   {
     "timestamp": 1759965398.4888067,
@@ -5004,14 +5328,16 @@
     "hours_held": 5.685422155592177e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-40%",
+    "reclassified_at": "2025-10-08T23:25:48.705191"
   },
   {
     "timestamp": 1759965542.8418643,
@@ -5029,14 +5355,16 @@
     "hours_held": 5.3122970792982315e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "Clear loss: -31.8%",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-32%",
+    "reclassified_at": "2025-10-08T23:25:48.705195"
   },
   {
     "timestamp": 1759965579.7922888,
@@ -5054,14 +5382,16 @@
     "hours_held": 5.450831519232856e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "Clear loss: -31.8%",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-32%",
+    "reclassified_at": "2025-10-08T23:25:48.705199"
   },
   {
     "timestamp": 1759965679.2175276,
@@ -5079,14 +5409,16 @@
     "hours_held": 5.407015482584635e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "Clear loss: -31.2%",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-31%",
+    "reclassified_at": "2025-10-08T23:25:48.705203"
   },
   {
     "timestamp": 1759965727.7690768,
@@ -5104,9 +5436,90 @@
     "hours_held": 5.736463599734836e-05,
     "was_10x_plus": false,
     "was_profitable": false,
-    "was_major_loss": true,
+    "was_major_loss": false,
     "is_sustainable": false,
     "sustainable_reason": "Clear loss: -34.0%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-34%",
+    "reclassified_at": "2025-10-08T23:25:48.705206"
+  },
+  {
+    "timestamp": 1759965898.6349614,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "token_symbol": "SOL\u4eba\u751f",
+    "token_name": "SOL\u4eba\u751f",
+    "entry_market_cap": 314452,
+    "entry_liquidity": 70109,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": 47.07491127421674,
+    "learning_roi": 47.07491127421674,
+    "max_roi": 47.3458588274204,
+    "hours_held": 0.6182348175843557,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Profitable: 47.1% ROI in 37min",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "reclassification_reason": "profitable_47%",
+    "reclassified_at": "2025-10-08T23:25:48.705211"
+  },
+  {
+    "timestamp": 1759965910.2245665,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_symbol": "memories",
+    "token_name": "memories",
+    "entry_market_cap": 52280,
+    "entry_liquidity": 23923,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -32.84238714613619,
+    "learning_roi": -32.84238714613619,
+    "max_roi": 0.0,
+    "hours_held": 4.99517387813992e-05,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -32.8%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss",
+    "reclassification_reason": "loss_-33%",
+    "reclassified_at": "2025-10-08T23:25:48.705215"
+  },
+  {
+    "timestamp": 1759966019.6923804,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_symbol": "memories",
+    "token_name": "memories",
+    "entry_market_cap": 52280,
+    "entry_liquidity": 24172,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -31.46327467482785,
+    "learning_roi": -31.46327467482785,
+    "max_roi": 0.0,
+    "hours_held": 4.901733663347032e-05,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -31.5%",
     "clear_failure": true,
     "has_liquidity_lock": false,
     "is_mintable": true,
