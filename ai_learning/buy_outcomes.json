@@ -4769,5 +4769,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "stop_loss"
+  },
+  {
+    "timestamp": 1759963910.0485003,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_symbol": "memories",
+    "token_name": "memories",
+    "entry_market_cap": 52280,
+    "entry_liquidity": 21296,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -46.92425401683244,
+    "learning_roi": -46.92425401683244,
+    "max_roi": 0.0,
+    "hours_held": 5.548424190945095e-05,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "No liquidity lock - rug pull risk (learn to avoid)",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss"
   }
 ]

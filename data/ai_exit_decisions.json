@@ -64784,5 +64784,70 @@
       "drawdown": 1.3592867478877841
     },
     "decision_timestamp": 1759963899.9748733
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-46.9%",
+      "confidence": 0.77,
+      "technical_context": {
+        "current_roi": -46.92425401683244,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 46.92425401683244,
+        "time_in_trade_hours": 1.8260214063856337e-05,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "roi_velocity_5min": null,
+        "roi_velocity_15min": null,
+        "roi_velocity_30min": null,
+        "roi_acceleration": null,
+        "volatility_regime": "high",
+        "reversal_signals": {
+          "bearish_signals": 2,
+          "bullish_signals": 0,
+          "reversal_risk": "moderate"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -2568719.653524582,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1759963909.9038882
+    },
+    "token_context": {
+      "symbol": "memories",
+      "address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+      "entry_price": 2.774e-05,
+      "current_price": 2.774e-05,
+      "market_cap": 27748,
+      "entry_market_cap": 52280,
+      "liquidity": 21296,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759963909.8377438,
+      "current_roi": -46.92425401683244,
+      "max_roi": 0.0,
+      "drawdown": 46.92425401683244
+    },
+    "decision_timestamp": 1759963909.9040532
   }
 ]

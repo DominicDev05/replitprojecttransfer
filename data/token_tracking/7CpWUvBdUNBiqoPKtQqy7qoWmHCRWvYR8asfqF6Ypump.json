@@ -11,12 +11,12 @@
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 58.0,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1760223109.8377438,
   "max_price_seen": 2.774e-05,
   "current_price": 2.774e-05,
-  "last_price_update": 1759963909.8377438,
-  "current_market_cap": 52280,
+  "last_price_update": 1759963909.9033303,
+  "current_market_cap": 27748,
   "max_market_cap": 52280,
   "take_profit_levels": [
     {
@@ -44,11 +44,19 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 0,
-  "signals_sent": [],
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
-  "roi_history": []
+  "last_signal_time": 1759963911.3872194,
+  "signals_sent": [
+    "SELL",
+    "SELL"
+  ],
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1759963911.9311204,
+  "final_price": 2.774e-05,
+  "final_roi_pct": -46.92425401683244,
+  "roi_history": [
+    {
+      "timestamp": 1759963909.9033322,
+      "roi": 0.0
+    }
+  ]
 }
