@@ -2673,5 +2673,70 @@
       "drawdown": 0.0
     },
     "decision_timestamp": 1759923455.3866222
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +0.0%",
+      "confidence": 0.47,
+      "technical_context": {
+        "current_roi": 0.0,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.019624716175927055,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "roi_velocity_5min": 0.0,
+        "roi_velocity_15min": 0.0,
+        "roi_velocity_30min": 0.0,
+        "roi_acceleration": 0.0,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 0.0,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1759923525.9727418
+    },
+    "token_context": {
+      "symbol": "Teary",
+      "address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+      "entry_price": 5.113e-05,
+      "current_price": 5.113e-05,
+      "market_cap": 51014,
+      "entry_market_cap": 51014,
+      "liquidity": 27857,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1759923455.3234937,
+      "current_roi": 0.0,
+      "max_roi": 0.0,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1759923525.9729111
   }
 ]
