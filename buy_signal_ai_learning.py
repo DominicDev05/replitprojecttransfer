@@ -120,87 +120,69 @@ class BuySignalAILearning:
             logger.warning("⚠️  Using fallback criteria")
     
     def _evaluate_sustainable_roi(self, token_data: Dict[str, Any], roi_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Evaluate if an outcome represents sustainable ROI or pump-and-dump pattern"""
+        """
+        🔧 FIXED: Evaluate profitability based on ACTUAL ROI, not security criteria
+        
+        CRITICAL FIX: Security flags (liquidity lock, mintable) are tracked separately
+        but DO NOT determine profitability. A token with +90% ROI is PROFITABLE, period.
+        """
         
         final_roi = roi_data.get("final_roi", 0)
         max_roi = roi_data.get("max_roi", 0)
         holding_time_minutes = roi_data.get("holding_time_minutes", 0)
         exit_reason = roi_data.get("exit_reason", "")
         
-        # Security checks
+        # Track security info separately (for analysis, not profitability)
         has_liquidity_lock = token_data.get("has_liquidity_lock", False)
         is_mintable = token_data.get("is_mintable", True)
         top_holder_percentage = token_data.get("top_holder_percentage", 0)
         
-        # Clear failure cases (learn from these)
+        # Only TRUE failures (rug pulls, token death)
         if exit_reason in ["rug_pull", "liquidity_removed", "token_dead"]:
             return {
                 "sustainable": False,
                 "clear_failure": True,
-                "reason": f"Clear rug pull/failure - learn to avoid ({exit_reason})"
+                "is_profitable": False,
+                "reason": f"Actual rug pull/failure - {exit_reason}"
             }
         
-        # Security red flags indicate rug pull risk
-        if not has_liquidity_lock:
+        # 🎯 SIMPLE PROFITABILITY LOGIC (based on ACTUAL ROI)
+        
+        # Clear profits: +30% or higher = PROFITABLE (regardless of security)
+        if final_roi >= 30:
+            # Check if it's sustainable (held gains) or just a spike
+            is_sustainable = holding_time_minutes >= 60  # At least 1 hour
             return {
-                "sustainable": False,
-                "clear_failure": True,
-                "reason": "No liquidity lock - rug pull risk (learn to avoid)"
+                "sustainable": is_sustainable,
+                "clear_failure": False,
+                "is_profitable": True,  # ✅ This is the key fix!
+                "reason": f"Profitable: {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min"
             }
         
-        if is_mintable:
-            return {
-                "sustainable": False,
-                "clear_failure": True,
-                "reason": "Mintable token - dilution risk (learn to avoid)"
-            }
-        
-        if top_holder_percentage > 35:
-            return {
-                "sustainable": False,
-                "clear_failure": True,
-                "reason": f"High concentration {top_holder_percentage:.1f}% - whale dump risk"
-            }
-        
-        # Sustainable success criteria
-        if final_roi >= 30 and holding_time_minutes >= 120:  # 30%+ gains held for 2+ hours
-            sustainability_ratio = final_roi / max(max_roi, final_roi) if max_roi > 0 else 1.0
-            if sustainability_ratio >= 0.5:  # Final ROI is at least 50% of peak
-                return {
-                    "sustainable": True,
-                    "clear_failure": False,
-                    "reason": f"Sustainable {final_roi:.1f}% gains held {holding_time_minutes:.0f}min"
-                }
-        
-        # Pump-and-dump patterns (don't learn from these)
-        if max_roi > 50 and final_roi < max_roi * 0.3:  # Big spike then crash
+        # Moderate profits: +10% to +29% = PROFITABLE (but lower quality)
+        if final_roi >= 10:
             return {
                 "sustainable": False,
                 "clear_failure": False,
-                "reason": f"Pump-dump: {max_roi:.1f}% peak crashed to {final_roi:.1f}%"
+                "is_profitable": True,
+                "reason": f"Modest profit: {final_roi:.1f}% ROI"
             }
         
-        # Brief spikes (not sustainable)
-        if final_roi > 0 and holding_time_minutes < 60:  # Less than 1 hour
-            return {
-                "sustainable": False,
-                "clear_failure": False,
-                "reason": f"Brief spike: {final_roi:.1f}% for only {holding_time_minutes:.0f}min"
-            }
-        
-        # Clear losses (learn from these)
-        if final_roi < -20:
+        # Clear losses: -20% or worse = UNPROFITABLE
+        if final_roi <= -20:
             return {
                 "sustainable": False,
                 "clear_failure": True,
-                "reason": f"Clear loss {final_roi:.1f}% - learn to avoid pattern"
+                "is_profitable": False,
+                "reason": f"Clear loss: {final_roi:.1f}%"
             }
         
-        # Marginal cases - don't learn from unclear patterns
+        # Marginal cases (-20% to +10%): Don't learn from these
         return {
             "sustainable": False,
             "clear_failure": False,
-            "reason": f"Unclear pattern: {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min"
+            "is_profitable": False,
+            "reason": f"Marginal outcome: {final_roi:.1f}% ROI (too small to learn from)"
         }
     
     def save_buy_learning_data(self):
@@ -255,14 +237,14 @@ class BuySignalAILearning:
             # Evaluate if this outcome represents sustainable ROI
             sustainable_assessment = self._evaluate_sustainable_roi(token_data, roi_data)
             
-            # CORRECT PROFITABILITY CLASSIFICATION FOR LEARNING
-            # If it's a clear failure (rug pull risk), treat as unprofitable regardless of actual ROI
+            # 🔧 FIXED: Use ACTUAL profitability from assessment
             is_sustainable_success = sustainable_assessment.get("sustainable", False)
             is_clear_failure = sustainable_assessment.get("clear_failure", False)
+            is_actually_profitable = sustainable_assessment.get("is_profitable", final_roi > 0)
             
-            # For learning purposes: only sustainable successes count as profitable
-            learning_was_profitable = is_sustainable_success  # Only true sustainable successes
-            learning_roi = final_roi if is_sustainable_success else min(-30, -abs(final_roi))  # Failures get negative learning ROI
+            # For learning purposes: use ACTUAL profitability, not arbitrary criteria
+            learning_was_profitable = is_actually_profitable
+            learning_roi = final_roi  # Use actual ROI for learning
             
             outcome = {
                 "timestamp": time.time(),
@@ -291,8 +273,15 @@ class BuySignalAILearning:
                 "exit_reason": exit_reason
             }
             
-            # ONLY LEARN FROM SUSTAINABLE PATTERNS OR CLEAR FAILURES
-            if sustainable_assessment.get("sustainable", False) or sustainable_assessment.get("clear_failure", False):
+            # 🔧 FIXED: Learn from CLEAR outcomes (profitable OR clear failures)
+            # Don't filter out profits just because of security flags!
+            should_learn = (
+                is_actually_profitable or  # Learn from all profitable outcomes
+                is_clear_failure or        # Learn from clear failures
+                abs(final_roi) >= 10       # Learn from significant outcomes (±10%)
+            )
+            
+            if should_learn:
                 # DEDUPLICATION: Check if we already recorded this exact outcome recently
                 token_addr = token_data.get("address")
                 current_time = time.time()
@@ -314,9 +303,9 @@ class BuySignalAILearning:
                     self._update_learning_models(outcome)
                     
                     roi_status = "🚀 10x+" if outcome["was_10x_plus"] else "📈 Profitable" if outcome["was_profitable"] else "📉 Loss"
-                    logger.info(f"📚 SUSTAINABLE LEARNING: {token_data.get('symbol')} - {roi_status} ({sustainable_assessment['reason']})")
+                    logger.info(f"📚 AI LEARNING: {token_data.get('symbol')} - {roi_status} ({sustainable_assessment['reason']})")
             else:
-                logger.warning(f"🚫 FILTERED OUT: {token_data.get('symbol')} - {sustainable_assessment['reason']} (not learning from unclear patterns)")
+                logger.warning(f"🚫 FILTERED OUT: {token_data.get('symbol')} - {sustainable_assessment['reason']} (marginal outcome, not learning)")
             
             # Save data
             self.save_buy_learning_data()
