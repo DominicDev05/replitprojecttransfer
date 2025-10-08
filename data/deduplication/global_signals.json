@@ -391,17 +391,17 @@
     }
   },
   "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
-    "timestamp": 1759965040.669067,
+    "timestamp": 1759965399.0073524,
     "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
     "token_name": "memories",
     "signal_type": "sell",
-    "process_id": 2731,
+    "process_id": 3277,
     "content_hash": "72062c37ba6d5854",
     "metadata": {
       "token_name": "memories",
-      "roi_percent": -43.39900535577659,
-      "reason": "Stop Loss: -43.4% loss exceeds 25.0% limit",
-      "monitoring_hours": 4.886368910471598e-05
+      "roi_percent": -39.699693955623566,
+      "reason": "Stop Loss: -39.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.337973806593154e-05
     }
   },
   "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {

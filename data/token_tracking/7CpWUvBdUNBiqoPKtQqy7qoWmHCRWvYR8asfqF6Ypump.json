@@ -2,40 +2,40 @@
   "address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
   "symbol": "memories",
   "name": "memories",
-  "entry_time": 1759965039.9681623,
-  "entry_price": 2.959e-05,
+  "entry_time": 1759965398.2697928,
+  "entry_price": 3.152e-05,
   "entry_market_cap": 52280,
-  "entry_liquidity": 21943,
+  "entry_liquidity": 22657,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 58.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1760224239.9681623,
-  "max_price_seen": 2.959e-05,
-  "current_price": 2.959e-05,
-  "last_price_update": 1759965040.037536,
-  "current_market_cap": 29591,
+  "monitoring_deadline": 1760224598.2697928,
+  "max_price_seen": 3.152e-05,
+  "current_price": 3.152e-05,
+  "last_price_update": 1759965398.3271246,
+  "current_market_cap": 31525,
   "max_market_cap": 52280,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 8.877e-05,
+      "target_price": 9.456000000000002e-05,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.00014795,
+      "target_price": 0.0001576,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00023672,
+      "target_price": 0.00025216,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -44,18 +44,18 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1759965041.4826086,
+  "last_signal_time": 1759965399.8113332,
   "signals_sent": [
     "SELL",
     "SELL"
   ],
   "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1759965042.0322402,
-  "final_price": 2.959e-05,
-  "final_roi_pct": -43.39900535577659,
+  "stop_time": 1759965400.3490376,
+  "final_price": 3.152e-05,
+  "final_roi_pct": -39.699693955623566,
   "roi_history": [
     {
-      "timestamp": 1759965040.0375376,
+      "timestamp": 1759965398.3271267,
       "roi": 0.0
     }
   ]
