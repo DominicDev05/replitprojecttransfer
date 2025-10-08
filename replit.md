@@ -14,6 +14,34 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - **Buy Signal System LOCKED** - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval
 - **NO SAFETY FILTERS FOR ACTIVE POSITIONS** - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
+## Recent Critical Fixes (Oct 8, 2025)
+
+### AI Learning Data Corruption Fixed
+**Problem:** Bot success rate crashed from 80% (Oct 4) to <10% (Oct 6-8) due to systematic AI learning data corruption.
+
+**Root Cause:** "Sustainable ROI" logic incorrectly rejected 34 profitable tokens (30-95% ROI) based on security flags (liquidity lock, mintability) instead of actual ROI performance.
+
+**Complete Solution:**
+1. **Profitability Logic Fixed** (`buy_signal_ai_learning.py`):
+   - Changed from security-based to ROI-based classification
+   - Simple rule: ROI ≥30% = profitable (regardless of security flags)
+   - Security flags now tracked separately, not used for profitability determination
+
+2. **Data Reclassification** (`fix_corrupted_ai_data.py`):
+   - Fixed `was_profitable` field for 34 misclassified tokens
+   - Fixed `learning_roi` field to use actual ROI (not inverted negative values)
+   - Result: 44 profitable outcomes (21.7%) with +81.9% avg learning ROI
+   - Unprofitable: 159 outcomes (78.3%) with -35.3% avg learning ROI
+
+3. **Pattern Matching Restored**:
+   - AI now learns from ALL 44 profitable outcomes (was only learning from 1)
+   - +4300% increase in available learning data
+   - Conviction adjustments rebuilt with correct statistics
+
+4. **Data Protection**:
+   - Snapshots created: `ai_learning/snapshots/buy_outcomes_corrected_*.json`
+   - Backup files preserved for audit trail
+
 ## System Architecture
 
 ### Core Pipeline Architecture
