@@ -1,0 +1,102 @@
+{
+  "8": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -36.29782833505688,
+    "max_roi_seen": 11.306446053085137,
+    "ten_x_count": 0,
+    "avg_roi": -36.29782833505688,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "10": {
+    "total_signals": 1,
+    "profitable_signals": 1,
+    "total_roi": 80.0,
+    "max_roi_seen": 300.0,
+    "ten_x_count": 0,
+    "avg_roi": 80.0,
+    "success_rate": 1.0,
+    "adjustment_factor": 1.0
+  },
+  "9": {
+    "total_signals": 1,
+    "profitable_signals": 1,
+    "total_roi": 45.0,
+    "max_roi_seen": 50.0,
+    "ten_x_count": 0,
+    "avg_roi": 45.0,
+    "success_rate": 1.0,
+    "adjustment_factor": 1.0
+  },
+  "11": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -80.0,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -80.0,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "4": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -30,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -30.0,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "3": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -41.807636539391005,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -41.807636539391005,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "7": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -30,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -30.0,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "5": {
+    "total_signals": 2,
+    "profitable_signals": 1,
+    "total_roi": 14.232524128080549,
+    "max_roi_seen": 47.3458588274204,
+    "ten_x_count": 0,
+    "avg_roi": 7.116262064040274,
+    "success_rate": 0.5,
+    "adjustment_factor": 1.0
+  },
+  "6": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -30,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -30.0,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "5": {
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -31.46327467482785,
+    "max_roi_seen": 0,
+    "ten_x_count": 0,
+    "avg_roi": -31.46327467482785,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  }
+}
