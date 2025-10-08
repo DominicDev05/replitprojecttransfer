@@ -2,40 +2,40 @@
   "address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
   "symbol": "memories",
   "name": "memories",
-  "entry_time": 1759965579.5816908,
-  "entry_price": 3.564e-05,
+  "entry_time": 1759965727.54835,
+  "entry_price": 3.449e-05,
   "entry_market_cap": 52280,
-  "entry_liquidity": 24096,
+  "entry_liquidity": 23694,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 58.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1760224779.5816908,
-  "max_price_seen": 3.564e-05,
-  "current_price": 3.564e-05,
-  "last_price_update": 1759965579.6423826,
-  "current_market_cap": 35644,
+  "monitoring_deadline": 1760224927.54835,
+  "max_price_seen": 3.449e-05,
+  "current_price": 3.449e-05,
+  "last_price_update": 1759965727.598081,
+  "current_market_cap": 34492,
   "max_market_cap": 52280,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00010691999999999999,
+      "target_price": 0.00010346999999999998,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0001782,
+      "target_price": 0.00017245,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00028512,
+      "target_price": 0.00027592,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -44,18 +44,18 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1759965581.111181,
+  "last_signal_time": 1759965729.0833685,
   "signals_sent": [
     "SELL",
     "SELL"
   ],
   "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1759965581.6283946,
-  "final_price": 3.564e-05,
-  "final_roi_pct": -31.82096403978577,
+  "stop_time": 1759965729.5955606,
+  "final_price": 3.449e-05,
+  "final_roi_pct": -34.024483550114766,
   "roi_history": [
     {
-      "timestamp": 1759965579.642385,
+      "timestamp": 1759965727.598083,
       "roi": 0.0
     }
   ]

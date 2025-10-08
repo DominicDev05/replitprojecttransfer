@@ -339,12 +339,13 @@ class BuySignalAILearning:
             adj = self.conviction_adjustments[conviction_score]
             adj["total_signals"] += 1
             adj["total_roi"] += learning_roi  # Use learning ROI (negative for failures)
-            adj["max_roi_seen"] = max(adj["max_roi_seen"], outcome["max_roi"]) if outcome["is_sustainable"] else adj["max_roi_seen"]
+            # 🔧 FIXED: Track max ROI from ALL outcomes, not just sustainable
+            adj["max_roi_seen"] = max(adj["max_roi_seen"], outcome["max_roi"])
             
-            if outcome["was_profitable"]:  # Only sustainable successes count as profitable
+            if outcome["was_profitable"]:  # Profitable based on actual ROI
                 adj["profitable_signals"] += 1
             
-            if outcome["was_10x_plus"]:  # Only sustainable 10x count
+            if outcome["was_10x_plus"]:  # Track all 10x outcomes
                 adj["ten_x_count"] += 1
             
             # Calculate metrics using corrected data
@@ -445,8 +446,9 @@ class BuySignalAILearning:
             if len(self.buy_outcomes) < 5:
                 return {"similarity_score": 0.5, "matched_patterns": 0, "confidence": "low"}
             
-            # Get historical winners (sustainable successes)
-            winners = [o for o in self.buy_outcomes if o.get("is_sustainable", False) and o.get("was_profitable", False)]
+            # 🔧 FIXED: Get historical winners (ALL profitable outcomes)
+            # Don't require "sustainable" flag - just actual profitability
+            winners = [o for o in self.buy_outcomes if o.get("was_profitable", False)]
             
             if not winners:
                 return {"similarity_score": 0.5, "matched_patterns": 0, "confidence": "low"}

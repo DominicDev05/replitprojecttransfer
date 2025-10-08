@@ -4730,5 +4730,61 @@
     "pattern_match_count": 647,
     "historical_win_rate": 0.04173106646058733,
     "datetime": "2025-10-08 23:19:39"
+  },
+  {
+    "token_name": "Opanarchy",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "timestamp": 1759965674.5531464,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 62662.72754163427,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 737,
+    "historical_win_rate": 0.05698778833107191,
+    "datetime": "2025-10-08 23:21:14"
+  },
+  {
+    "token_name": "memories",
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "timestamp": 1759965678.9594417,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 52280.8425115509,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 648,
+    "historical_win_rate": 0.041666666666666664,
+    "datetime": "2025-10-08 23:21:18"
+  },
+  {
+    "token_name": "Opanarchy",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "timestamp": 1759965723.1479585,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 62662.72754163427,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 738,
+    "historical_win_rate": 0.056910569105691054,
+    "datetime": "2025-10-08 23:22:03"
+  },
+  {
+    "token_name": "memories",
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "timestamp": 1759965727.496576,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 52280.8425115509,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 649,
+    "historical_win_rate": 0.04160246533127889,
+    "datetime": "2025-10-08 23:22:07"
   }
 ]
