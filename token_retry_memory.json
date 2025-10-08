@@ -3062,5 +3062,92 @@
         "permanent": true
       }
     ]
+  },
+  "91gBsQv8juGf5xpbcYJnvBMkEX88dxGcgXTFEUBFKqcq": {
+    "token_name": "Konnex",
+    "attempts": 1,
+    "last_attempt_time": 1759966390.0975237,
+    "first_attempt_time": 1759966390.0975237,
+    "last_rejection_reason": "5min volume spike 203.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759966390.0975237,
+        "reason": "5min volume spike 203.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9tVFvuWWnVT31ycqjiTYmnRk1pW5EcZRTJtk2W1LF6qa": {
+    "token_name": "Protest Pill",
+    "attempts": 1,
+    "last_attempt_time": 1759966390.122917,
+    "first_attempt_time": 1759966390.122917,
+    "last_rejection_reason": "5min volume spike 192.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759966390.122917,
+        "reason": "5min volume spike 192.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9h1TzbvhFYhVJk4riPmKzKSAJboi9CZKxmEbANF3SVh9": {
+    "token_name": "DJ PEPE",
+    "attempts": 1,
+    "last_attempt_time": 1759966390.15389,
+    "first_attempt_time": 1759966390.15389,
+    "last_rejection_reason": "5min volume spike 129.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759966390.15389,
+        "reason": "5min volume spike 129.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HDh2Ztybj5moaiircb8jXkCwtmsAUvtYgYEqYAYZpump": {
+    "token_name": "PepeWeen",
+    "attempts": 4,
+    "last_attempt_time": 1759966392.1859229,
+    "first_attempt_time": 1759966392.1859229,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.8x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.8x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759966392.1859229,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.8x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "GekGkFX7uuSDWeVmBNi71JTjDDq8xFQAj6mVBMEHpump": {
+    "token_name": "Michael Jordan GIF",
+    "attempts": 4,
+    "last_attempt_time": 1759966392.843553,
+    "first_attempt_time": 1759966392.843553,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 26.7x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 26.7x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759966392.843553,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 26.7x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "7nN8WBccaXuRam8ynhsakbvKATuXCc9Men8VFZUNpump": {
+    "token_name": "The Solana Resurrection ",
+    "attempts": 4,
+    "last_attempt_time": 1759966393.3828473,
+    "first_attempt_time": 1759966393.3828473,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 31.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 31.0x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1759966393.3828473,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 31.0x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
