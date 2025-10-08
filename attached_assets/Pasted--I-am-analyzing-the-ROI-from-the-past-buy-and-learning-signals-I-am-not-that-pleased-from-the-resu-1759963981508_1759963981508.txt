@@ -1,0 +1,113 @@
+
+
+I am analyzing the ROI from the past buy and learning signals. I am not that pleased from the results, I think we have a below 10% profitable success rate. That was because the take profit and sell signals were low quality, but more importantly… the buy signals, didn’t pump. Returns were very minor or mostly unprofitable. I am starting the analysis from the 6th of October. 
+
+1st token: 
+
+$DD, called at $100k MarketCap at 18:32 Berlin Time. The token was called at an All time high. It’s now at a 19K MarketCap, meaning it never even slightly recovered. It instantly dumped. In general bad timing for the entry, there was one pump to all the way to 100k, but that’s it. We came in late and lost money. The token seemed dead. 
+
+2nd token: 
+
+$CRACK, called at 243K Marketcap at 18:36. The token was called out and after that it fell around 30% and the bot send a sell signal, but around 1 hour later, the token pumped from 120k to 320k, which is alright, the only problem we invested before the dump, so we bought for high prices. The stop loss was good, it would have been better to get the token called out at 120K and sell at 320K. Still the token died down after the 320K, meaning it never recovered and fell to 140K MarketCap till today. Conclusion, bad timing, not that strong of a token. 
+
+
+3rd token: 
+
+$Pandoo called at 294K Marketcap at 18:45. The token was missed, it had run up before to 800k, we bought only after at 294k and then it went to 500K, which is good, the best return so far. But the token should have been discovered earlier, we missed the big rally, we were somewhat lucky that we still got in some profits at the end. Now the token is at 140K MarketCap. Conclusion, missed entry, lucky for small second pump, but after that instantly dumped and didn’t recover. 
+
+4th token: 
+
+$POOCOIN called at 231k, at 18:48. Perfect entry, near the lows and right after investing it pumped to 600k! That’s exactly what we are searching for! A pump AFTER we invest. The user would have had enough time to take profits and significant profits, so it’s a good signal! 
+
+
+5th token: 
+
+$X402 called at 148K Marketcap, at 19:10. Good call, after the buy signal, it went down to 120k, which is no problem and then pumped to 300k. Users would have had enough time to take significant profits, good buy signal! 
+
+
+6th token: 
+
+$GRAB called at 105K at 19:28. After the call out the token went down to 60k so stop loss would have hit, like it should, right after that the token pumped to 200k. Meaning we invested in a good token, just at the wrong time, because it dumped and the pumped! 
+
+
+7th token: 
+
+$KHOLE called at 389K Marketcap at 20:20. Entry was good, near local bottom at that time, after that it pumped to 1M Marketcap, good entry and good exit opportunity. Good signal. 
+
+8th token: 
+
+$PERP called at 218K Marketcap, at 21:17. The token was bought, near the top of 230k and then it never recovered, very bad investment. 
+
+9th token: 
+
+$PFD called at 293K Marketcap, at 21:20, the token slowly climbed up to 400K Marketcap at the top, gains are a bit low and the time to take profit was there just a bit low, users wouldn’t take 30/40% profits, they would wait for more upside, but then the token carshed. Conclusion: Profitabke, just not the special. 
+
+10th token: 
+
+$CANVAS, called at 97K MarketCap at 21:21, terrible entry, after second highest top, after entry would dump 50% and never recovered.
+
+
+11th token: 
+
+$ORDA, called at $117K at 21:59, token was kinda rug, after buying it dumped in minutes to 5K marketcap. 
+
+12th token: 
+
+$FAKEPAUL, called at 179k Marketcap, at 22:05. The token went up to 300k, good gains, but not that much time to take profits, users would probably lose money. 
+
+13th token: 
+ 
+$TIKI, called at 116K at 22:13. The buy signal came at the second top, no recovery, very bad call. 
+
+14th token: 
+
+$PANDJAK, called at 160K Marketcap, at 22:49. The liquidity got removed, it was a rug. 
+
+15th token:  (7th October tokens) 
+
+$pinheads, called at 334K at 02:45. Good entry, the token went to a 700K marketcap, significant gains, but just for a small time. Decent signal.
+
+
+16th token: 
+
+$Purple called at 296K Marketcap, at 14:50. Bought at the very top and never recovered, very bad signal. 
+
+17th token: 
+
+$SMBSTRAT called at 391k Marketcap, at 14:53. Missed the initial pump from zero to 1 Mil, then entered at 391k, but never recovered. Bad signal. 
+
+18th token:
+
+$Predict called at 288k Marketcap, at 15:30. Bought at a very bad time, dumped instantly after buying. Bad signal. 
+
+19th token: 
+
+$KEYCAt called at 181k Marketcap, at 15:46.  Went up to 350K Marketcap, but just for very slim period of time, hard to take profits, bad signal. 
+
+20th token: 
+
+$WIWI called at 133k Marketcap at 15:49. Bought at the top, bad timing, never was in profit, very bad signal. 
+
+21th token:  (8th of October) 
+
+$Teary called at 45K Marketcap, at 10:34. Bought after pump, never recovered, bad timing. 
+
+22st token: 
+
+$PEPECOIN called at 194K Marketcap, at 13:40. After the entry it dumped to 130k, bad signal. 
+
+23rd token: 
+
+$GLEEBO called at 235K Marketcap at 16:36. Bought at local high and never recovered, bad signal. 
+
+24th token:
+
+$PIK called at 82k Marketcap, at 16:36. Very good signal, invest right before the big pump, now at 260k Marketcap! Best performing tokens for the past days! 
+
+25th token: 
+
+$SOUL called at 186K Marketcap, at 16:40. Bought and then dumped to 24k Marketcap. Very bad buy signal. 
+
+
+
+We can see the bot has been performing poorly. I want you to investigate why. Is it our AI being weak? What do you think is the reason for the bad performance? Can you investigate? I belive, it’s because, we invest in tokens that have already pumped. Goal is to get into the token BEFORE the pump. I am curious to know more about the AI. For these 25 tokens what did it pay attention too? Read the AI data and tell me. For these tokens did it really always find similar historical tokens per pattern and data? Did we have maybe any possible quality leak? 
