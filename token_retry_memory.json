@@ -2904,13 +2904,17 @@
   },
   "83znzt7hqqgeYDven6H5DzajN4Tbc8my6T9Gn1FzB777": {
     "token_name": "Bull Shit Chain",
-    "attempts": 1,
-    "last_attempt_time": 1759965669.6755338,
+    "attempts": 2,
+    "last_attempt_time": 1759966578.3715544,
     "first_attempt_time": 1759965669.6755338,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
       {
         "time": 1759965669.6755338,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1759966578.3715544,
         "reason": "No Solana trading pairs found"
       }
     ]
@@ -3147,6 +3151,58 @@
         "time": 1759966393.3828473,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 31.0x extrapolated ratio (Max for very_young token: 20.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "DVuhL7upcRMAwW7zGp95J26aE9vQb4gh5tCmyXREqPAt": {
+    "token_name": "\u5e01\u5b89\u732b\u2b55",
+    "attempts": 1,
+    "last_attempt_time": 1759966574.3040302,
+    "first_attempt_time": 1759966574.3040302,
+    "last_rejection_reason": "5min volume spike 352.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759966574.3040302,
+        "reason": "5min volume spike 352.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "999H6D8ZEHPQKVHYjnRHLt2g6A8h5EeyNHAH3EzLUDHL": {
+    "token_name": "\u72d0\u72f8\u94b1",
+    "attempts": 1,
+    "last_attempt_time": 1759966574.3333225,
+    "first_attempt_time": 1759966574.3333225,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1759966574.3333225,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "2WZ73537N3mBHU3v2pyJvb6CvBHiBKE6EX4s3CNtHhwp": {
+    "token_name": "BN\u4eba\u751f",
+    "attempts": 1,
+    "last_attempt_time": 1759966574.3451335,
+    "first_attempt_time": 1759966574.3451335,
+    "last_rejection_reason": "5min volume spike 687.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759966574.3451335,
+        "reason": "5min volume spike 687.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "CNMHyDHK8gk4f7afA5knopNv1ymtpW8wMNzAK4dzkRwb": {
+    "token_name": "\u8d75\u957f\u9e4f-BNB",
+    "attempts": 1,
+    "last_attempt_time": 1759966574.3670592,
+    "first_attempt_time": 1759966574.3670592,
+    "last_rejection_reason": "5min volume spike 124.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759966574.3670592,
+        "reason": "5min volume spike 124.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
