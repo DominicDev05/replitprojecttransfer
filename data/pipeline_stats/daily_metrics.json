@@ -488,13 +488,13 @@
   },
   "2025-10-08": {
     "date": "2025-10-08",
-    "total_decisions": 139,
+    "total_decisions": 141,
     "high_confidence_bullish": 0,
-    "learning_signals": 139,
-    "avg_ai_confidence": 55.2589928057554,
-    "avg_conviction_score": 5.100719424460432,
-    "confidence_sum": 7681.0,
-    "conviction_sum": 709,
+    "learning_signals": 141,
+    "avg_ai_confidence": 55.11347517730496,
+    "avg_conviction_score": 5.085106382978723,
+    "confidence_sum": 7771.0,
+    "conviction_sum": 717,
     "tokens_processed": [
       "\ud83d\udeabCryingNTheCasino",
       "\ud83d\udeabCryingNTheCasino",
@@ -634,6 +634,8 @@
       "Opanarchy",
       "memories",
       "SOL\u4eba\u751f",
+      "Opanarchy",
+      "Opanarchy",
       "Opanarchy"
     ],
     "bullish_ratio": 0.0,

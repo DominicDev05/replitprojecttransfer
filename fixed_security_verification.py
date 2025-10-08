@@ -328,12 +328,17 @@ class SecureTokenVerifier:
     
     def verify_signal_confidence(self, bot_confidence: float, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
-        Verify signal confidence using FIXED THRESHOLDS (no AI self-imposed limits)
+        Verify signal confidence using FIXED THRESHOLDS + 3-TIER PATTERN MATCHING
         
-        SIMPLE SYSTEM:
+        GOLDEN RULES (NEW):
+        1. Token MUST match successful (50%+ ROI) historical patterns for BUY
+        2. Normal + Successful matches must outweigh Failure matches
+        3. If rules fail → LEARNING signal only (even with 65%+ confidence)
+        
+        CONFIDENCE SYSTEM:
         - Below 50% confidence → BLOCKED (too risky)
         - 50-65% confidence → LEARNING SIGNAL (experimental)
-        - Above 65% confidence → BUY SIGNAL (confident)
+        - Above 65% confidence → Check pattern matching for BUY eligibility
         
         Args:
             bot_confidence: Bot confidence percentage (0-100)
@@ -350,19 +355,49 @@ class SecureTokenVerifier:
             logger.warning(f"🚫 CONFIDENCE BLOCK: {token_name} - {reason}")
             return False, reason
         
-        # LEARNING SIGNAL: 50-65% confidence (experimental)
+        # 50-65% confidence → LEARNING SIGNAL (experimental)
         elif bot_confidence < 65:
             token_data['signal_category'] = 'LEARNING_SIGNAL'
             reason = f"LEARNING SIGNAL: {bot_confidence:.1f}% confidence (experimental, 50-65% range)"
             logger.info(f"🧪 LEARNING SIGNAL: {token_name} - {reason}")
             return True, reason
         
-        # BUY SIGNAL: 65%+ confidence (confident)
+        # 65%+ confidence → Apply 3-TIER PATTERN MATCHING (GOLDEN RULES)
         else:
-            token_data['signal_category'] = 'BUY_SIGNAL'
-            reason = f"BUY SIGNAL: {bot_confidence:.1f}% confidence (confident, 65%+ range)"
-            logger.info(f"✅ BUY SIGNAL: {token_name} - {reason}")
-            return True, reason
+            try:
+                from buy_signal_ai_learning import buy_signal_ai
+                
+                # Check 3-tier pattern matching
+                pattern_analysis = buy_signal_ai.calculate_three_tier_pattern_matching(token_data)
+                recommendation = pattern_analysis.get('recommendation', 'LEARNING_ONLY')
+                
+                # Store pattern analysis in token data for transparency
+                token_data['pattern_analysis'] = pattern_analysis
+                
+                # GOLDEN RULE CHECK: Only BUY if passes pattern matching
+                if recommendation == "BUY_ELIGIBLE":
+                    token_data['signal_category'] = 'BUY_SIGNAL'
+                    successful_matches = pattern_analysis.get('successful_matches', 0)
+                    reason = f"BUY SIGNAL: {bot_confidence:.1f}% confidence + {successful_matches} successful pattern matches"
+                    logger.info(f"✅ BUY SIGNAL: {token_name} - {reason}")
+                    logger.info(f"   Pattern: {pattern_analysis.get('positive_matches', 0)} positive vs {pattern_analysis.get('failure_matches', 0)} failure matches")
+                    return True, reason
+                else:
+                    # Failed golden rules → downgrade to LEARNING even with high confidence
+                    token_data['signal_category'] = 'LEARNING_SIGNAL'
+                    failure_reason = "No successful pattern matches" if pattern_analysis.get('successful_matches', 0) == 0 else "Failure patterns outweigh successes"
+                    reason = f"LEARNING SIGNAL: {bot_confidence:.1f}% confidence but {failure_reason}"
+                    logger.warning(f"🧪 DOWNGRADE TO LEARNING: {token_name} - {reason}")
+                    logger.warning(f"   Pattern: {pattern_analysis.get('successful_matches', 0)} successful, {pattern_analysis.get('normal_matches', 0)} normal, {pattern_analysis.get('failure_matches', 0)} failures")
+                    return True, reason
+                    
+            except Exception as e:
+                logger.error(f"❌ Pattern matching failed: {e}, falling back to confidence-only")
+                # Fallback to old logic if pattern matching fails
+                token_data['signal_category'] = 'BUY_SIGNAL'
+                reason = f"BUY SIGNAL: {bot_confidence:.1f}% confidence (pattern matching unavailable)"
+                logger.info(f"✅ BUY SIGNAL (fallback): {token_name} - {reason}")
+                return True, reason
 
 
 # Global instance

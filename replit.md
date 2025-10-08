@@ -16,7 +16,33 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 
 ## Recent Critical Fixes (Oct 8, 2025)
 
-### AI Learning Data Corruption Fixed
+### 3-Tier Classification System with Golden Rules (Latest)
+**Problem:** 66 duplicate token entries corrupting AI learning data, no distinction between mediocre and exceptional outcomes.
+
+**Complete Solution:**
+1. **Deduplication** (`reclassify_three_tier_system.py`):
+   - Removed 66 duplicate entries (same token address counted multiple times)
+   - From 204 entries → 138 unique tokens
+   - CANVAS had 25 duplicates, memories had 15 duplicates removed
+
+2. **3-Tier Classification System**:
+   - **FAILURES** (ROI < 0%): 105 tokens (76%) - Patterns to AVOID
+   - **NORMAL** (ROI 0-50%): 20 tokens (14%) - Okay but not our goal
+   - **SUCCESSFUL** (ROI 50%+): 13 tokens (9%) - Our TARGET patterns
+   
+3. **Golden Rules for Buy Signals** (NEW):
+   - ✅ **Rule #1**: Token MUST match at least 1 SUCCESSFUL (50%+ ROI) historical pattern
+   - ✅ **Rule #2**: Normal + Successful pattern matches MUST outweigh Failure matches (by quantity)
+   - 🚫 **If rules fail**: LEARNING signal only (even with 65%+ confidence)
+
+4. **Implementation**:
+   - `buy_signal_ai_learning.py`: New `calculate_three_tier_pattern_matching()` function
+   - `fixed_security_verification.py`: Updated `verify_signal_confidence()` to enforce golden rules
+   - Pattern matching analyzes similarity across market cap, liquidity, social score, chart momentum, conviction
+
+**Result:** AI now only generates BUY signals for tokens matching proven 50%+ ROI patterns, protecting against mediocre outcomes.
+
+### AI Learning Data Corruption Fixed (Earlier)
 **Problem:** Bot success rate crashed from 80% (Oct 4) to <10% (Oct 6-8) due to systematic AI learning data corruption.
 
 **Root Cause:** "Sustainable ROI" logic incorrectly rejected 34 profitable tokens (30-95% ROI) based on security flags (liquidity lock, mintability) instead of actual ROI performance.

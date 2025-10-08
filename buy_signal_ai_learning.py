@@ -437,6 +437,150 @@ class BuySignalAILearning:
             logger.error(f"❌ Failed to calculate feature adjustments: {e}")
             return 0
     
+    def calculate_three_tier_pattern_matching(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        🆕 3-TIER PATTERN MATCHING WITH GOLDEN RULES
+        
+        Analyzes token similarity to 3 tiers of historical outcomes:
+        - FAILURES (ROI < 0%): Patterns to avoid
+        - NORMAL (0-50% ROI): Okay but not our goal
+        - SUCCESSFUL (50%+ ROI): Target patterns
+        
+        GOLDEN RULES for BUY signals:
+        1. MUST match at least 1 SUCCESSFUL pattern (no successful match = LEARNING only)
+        2. Normal + Successful matches MUST outweigh Failure matches (by quantity)
+        3. Otherwise: LEARNING signal only
+        """
+        try:
+            # Load 3-tier data
+            failures_file = os.path.join(self.learning_data_dir, "failures.json")
+            normal_file = os.path.join(self.learning_data_dir, "normal_outcomes.json")
+            successful_file = os.path.join(self.learning_data_dir, "successful_outcomes.json")
+            
+            failures = []
+            normal = []
+            successful = []
+            
+            if os.path.exists(failures_file):
+                with open(failures_file, 'r') as f:
+                    failures = json.load(f)
+            
+            if os.path.exists(normal_file):
+                with open(normal_file, 'r') as f:
+                    normal = json.load(f)
+            
+            if os.path.exists(successful_file):
+                with open(successful_file, 'r') as f:
+                    successful = json.load(f)
+            
+            # Extract current token features
+            current_features = {
+                "market_cap": token_data.get("entry_market_cap", 0),
+                "liquidity": token_data.get("entry_liquidity", 0),
+                "social_score": token_data.get("social_strength", 50),
+                "chart_momentum": token_data.get("chart_momentum", "neutral"),
+                "conviction": token_data.get("conviction_score", 0)
+            }
+            
+            # Helper function to calculate similarity to a single outcome
+            def calc_similarity(outcome):
+                feature_matches = 0
+                total_features = 0
+                
+                # Market cap similarity (±50%)
+                if outcome.get("entry_market_cap", 0) > 0:
+                    mc_ratio = current_features["market_cap"] / outcome["entry_market_cap"]
+                    if 0.5 <= mc_ratio <= 2.0:
+                        feature_matches += 1
+                    total_features += 1
+                
+                # Liquidity similarity (±50%)
+                if outcome.get("entry_liquidity", 0) > 0:
+                    liq_ratio = current_features["liquidity"] / outcome["entry_liquidity"]
+                    if 0.5 <= liq_ratio <= 2.0:
+                        feature_matches += 1
+                    total_features += 1
+                
+                # Social score similarity (±20 points)
+                outcome_social = outcome.get("social_score", 50)
+                if abs(current_features["social_score"] - outcome_social) <= 20:
+                    feature_matches += 1
+                total_features += 1
+                
+                # Chart momentum match
+                if current_features["chart_momentum"] == outcome.get("chart_momentum", "neutral"):
+                    feature_matches += 1
+                total_features += 1
+                
+                # Conviction score similarity (±2 points)
+                outcome_conviction = outcome.get("conviction_score", 0)
+                if abs(current_features["conviction"] - outcome_conviction) <= 2:
+                    feature_matches += 1
+                total_features += 1
+                
+                return feature_matches / total_features if total_features > 0 else 0
+            
+            # Calculate matches for each tier (60%+ similarity = match)
+            failure_matches = sum(1 for f in failures if calc_similarity(f) >= 0.6)
+            normal_matches = sum(1 for n in normal if calc_similarity(n) >= 0.6)
+            successful_matches = sum(1 for s in successful if calc_similarity(s) >= 0.6)
+            
+            # GOLDEN RULE #1: Must have at least 1 successful pattern match for BUY
+            has_successful_match = successful_matches > 0
+            
+            # GOLDEN RULE #2: Normal + Successful must outweigh Failures (by quantity)
+            positive_matches = normal_matches + successful_matches
+            passes_golden_rules = has_successful_match and (positive_matches > failure_matches)
+            
+            # Determine recommendation
+            if passes_golden_rules:
+                recommendation = "BUY_ELIGIBLE"
+                confidence = "high" if successful_matches >= 2 else "medium"
+            elif has_successful_match:
+                recommendation = "LEARNING_ONLY"
+                confidence = "low"
+                reason = f"Failed Rule #2: Positive matches ({positive_matches}) don't outweigh failures ({failure_matches})"
+            else:
+                recommendation = "LEARNING_ONLY"
+                confidence = "blocked"
+                reason = "Failed Rule #1: No successful pattern matches found"
+            
+            result = {
+                "recommendation": recommendation,
+                "confidence": confidence,
+                "failure_matches": failure_matches,
+                "normal_matches": normal_matches,
+                "successful_matches": successful_matches,
+                "positive_matches": positive_matches,
+                "passes_golden_rules": passes_golden_rules,
+                "total_failures": len(failures),
+                "total_normal": len(normal),
+                "total_successful": len(successful)
+            }
+            
+            # Log analysis
+            logger.info(f"🎯 3-TIER PATTERN ANALYSIS:")
+            logger.info(f"   ❌ Failure matches: {failure_matches}/{len(failures)}")
+            logger.info(f"   ⚪ Normal matches: {normal_matches}/{len(normal)}")
+            logger.info(f"   ✅ Successful matches: {successful_matches}/{len(successful)}")
+            logger.info(f"   📊 Recommendation: {recommendation} ({confidence} confidence)")
+            
+            if not passes_golden_rules:
+                logger.warning(f"   🚫 GOLDEN RULES FAILED: {reason if 'reason' in locals() else 'Unknown reason'}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error in 3-tier pattern matching: {e}")
+            return {
+                "recommendation": "LEARNING_ONLY",
+                "confidence": "error",
+                "failure_matches": 0,
+                "normal_matches": 0,
+                "successful_matches": 0,
+                "passes_golden_rules": False
+            }
+    
     def calculate_pattern_similarity(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         EXPERT: Calculate probabilistic pattern similarity to historical winners
