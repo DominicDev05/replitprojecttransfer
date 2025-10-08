@@ -1,0 +1,34 @@
+{
+  "3Q7DNDtj5MbfbLaz3BhT1ZpKnhmvBsQTo5FYyXkFpump_buy": {
+    "timestamp": 1759841433.2130804,
+    "token_address": "3Q7DNDtj5MbfbLaz3BhT1ZpKnhmvBsQTo5FYyXkFpump",
+    "token_name": "Purple Coin",
+    "signal_type": "buy",
+    "process_id": 3663,
+    "content_hash": "c9fe292c4eaf69b4",
+    "metadata": {
+      "token_name": "Purple Coin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Purple Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "D1ikgFCGSHVqurwPdWfoV37fMbALPTs9kaWwn2khyjeM_buy": {
+    "timestamp": 1759841631.0261624,
+    "token_address": "D1ikgFCGSHVqurwPdWfoV37fMbALPTs9kaWwn2khyjeM",
+    "token_name": "Solana Monkey Business",
+    "signal_type": "buy",
+    "process_id": 3663,
+    "content_hash": "8aa488da4d0c01e9",
+    "metadata": {
+      "token_name": "Solana Monkey Business",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Solana Monkey Business:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "3Q7DNDtj5MbfbLaz3BhT1ZpKnhmvBsQTo5FYyXkFpump_sell": {
+    "timestamp": 1759843942.707427,
+    "token_address": "3Q7DNDtj5MbfbLaz3BhT1ZpKnhmvBsQTo5FYyXkFpump",
+    "token_name": "Purple Coin",
+    "signal_type": "sell",
+    "process_id": 115,
+    "content_hash": "7b1c69af356d34e8",
+    "metadata": {
+      "token_name": "Purple Coin",
+      "roi_percent": -27.16023908506327,
+      "reason": "Stop Loss: -27.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.6966886897219552
+    }
+  },
+  "2Ym52b6yfsjxHtMCC9C4Un8jYS5zeSFr8GFzbEHHdoge_buy": {
+    "timestamp": 1759844797.6233053,
+    "token_address": "2Ym52b6yfsjxHtMCC9C4Un8jYS5zeSFr8GFzbEHHdoge",
+    "token_name": "Keyboard Cat",
+    "signal_type": "buy",
+    "process_id": 115,
+    "content_hash": "0bb97b692373b791",
+    "metadata": {
+      "token_name": "Keyboard Cat",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Keyboard Cat:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

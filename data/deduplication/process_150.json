@@ -26,5 +26,47 @@
       "reason": "Stop Loss: -39.7% loss exceeds 25.0% limit",
       "monitoring_hours": 9.482783704135153
     }
+  },
+  "D1ikgFCGSHVqurwPdWfoV37fMbALPTs9kaWwn2khyjeM_sell": {
+    "timestamp": 1759912454.1338818,
+    "token_address": "D1ikgFCGSHVqurwPdWfoV37fMbALPTs9kaWwn2khyjeM",
+    "token_name": "Solana Monkey Business",
+    "signal_type": "sell",
+    "process_id": 150,
+    "content_hash": "91953a5269b32d90",
+    "metadata": {
+      "token_name": "Solana Monkey Business",
+      "roi_percent": -36.03649420513935,
+      "reason": "Stop Loss: -36.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 19.6726892888546
+    }
+  },
+  "Hod59o9CMW38h2wqBRobAMEZZfCvQE4oGuPEJMjJtBLV_sell": {
+    "timestamp": 1759912456.2430515,
+    "token_address": "Hod59o9CMW38h2wqBRobAMEZZfCvQE4oGuPEJMjJtBLV",
+    "token_name": "Prediction Market Leaderboard",
+    "signal_type": "sell",
+    "process_id": 150,
+    "content_hash": "d660afba18feaedf",
+    "metadata": {
+      "token_name": "Prediction Market Leaderboard",
+      "roi_percent": -44.366055160711554,
+      "reason": "Stop Loss: -44.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 19.056478419701257
+    }
+  },
+  "2Ym52b6yfsjxHtMCC9C4Un8jYS5zeSFr8GFzbEHHdoge_sell": {
+    "timestamp": 1759912458.4085722,
+    "token_address": "2Ym52b6yfsjxHtMCC9C4Un8jYS5zeSFr8GFzbEHHdoge",
+    "token_name": "Keyboard Cat",
+    "signal_type": "sell",
+    "process_id": 150,
+    "content_hash": "5909112639d8811c",
+    "metadata": {
+      "token_name": "Keyboard Cat",
+      "roi_percent": -52.268694550063366,
+      "reason": "Stop Loss: -52.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 18.7942788110839
+    }
   }
 }

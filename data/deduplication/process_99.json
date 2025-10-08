@@ -1,1 +1,48 @@
-{}
+{
+  "Hod59o9CMW38h2wqBRobAMEZZfCvQE4oGuPEJMjJtBLV_buy": {
+    "timestamp": 1759843851.553429,
+    "token_address": "Hod59o9CMW38h2wqBRobAMEZZfCvQE4oGuPEJMjJtBLV",
+    "token_name": "Prediction Market Leaderboard",
+    "signal_type": "buy",
+    "process_id": 99,
+    "content_hash": "caf718a583805c7f",
+    "metadata": {
+      "token_name": "Prediction Market Leaderboard",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Prediction Market Leaderboard is a BUY:**\n1. viral social activity\n2. excellent liquidity 51.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 73.0,
+      "signal_category": "BUY_SIGNAL"
+    }
+  },
+  "3Q7DNDtj5MbfbLaz3BhT1ZpKnhmvBsQTo5FYyXkFpump_sell": {
+    "timestamp": 1759843940.8039253,
+    "token_address": "3Q7DNDtj5MbfbLaz3BhT1ZpKnhmvBsQTo5FYyXkFpump",
+    "token_name": "Purple Coin",
+    "signal_type": "sell",
+    "process_id": 99,
+    "content_hash": "7b1c69af356d34e8",
+    "metadata": {
+      "token_name": "Purple Coin",
+      "roi_percent": -27.16023908506327,
+      "reason": "Stop Loss: -27.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.696141070259942
+    }
+  },
+  "ETJbLY46z2m1tdDrPCHock5VSG1Zf6ZsspGnnou2pump_buy": {
+    "timestamp": 1759844984.2574725,
+    "token_address": "ETJbLY46z2m1tdDrPCHock5VSG1Zf6ZsspGnnou2pump",
+    "token_name": "El Wiwi",
+    "signal_type": "buy",
+    "process_id": 99,
+    "content_hash": "0749350fd48ba089",
+    "metadata": {
+      "token_name": "El Wiwi",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why El Wiwi is a BUY:**\n1. viral social activity\n2. good liquidity 34.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "BUY_SIGNAL"
+    }
+  }
+}

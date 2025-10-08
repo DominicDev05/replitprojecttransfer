@@ -1,0 +1,17 @@
+{
+  "ETJbLY46z2m1tdDrPCHock5VSG1Zf6ZsspGnnou2pump_take_profit_partial": {
+    "timestamp": 1759922827.9132464,
+    "token_address": "ETJbLY46z2m1tdDrPCHock5VSG1Zf6ZsspGnnou2pump",
+    "token_name": "El Wiwi",
+    "signal_type": "take_profit_partial",
+    "process_id": 113,
+    "content_hash": "0f3dac8ff5d1ddd7",
+    "metadata": {
+      "token_name": "El Wiwi",
+      "level": "partial",
+      "roi_percent": 31.793606634822318,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +31.8%",
+      "monitoring_continues": true
+    }
+  }
+}

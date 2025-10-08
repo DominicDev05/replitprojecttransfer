@@ -1,0 +1,60 @@
+{
+  "2Ym52b6yfsjxHtMCC9C4Un8jYS5zeSFr8GFzbEHHdoge_sell": {
+    "timestamp": 1759912456.6127918,
+    "token_address": "2Ym52b6yfsjxHtMCC9C4Un8jYS5zeSFr8GFzbEHHdoge",
+    "token_name": "Keyboard Cat",
+    "signal_type": "sell",
+    "process_id": 206,
+    "content_hash": "5909112639d8811c",
+    "metadata": {
+      "token_name": "Keyboard Cat",
+      "roi_percent": -52.268694550063366,
+      "reason": "Stop Loss: -52.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 18.793776169816653
+    }
+  },
+  "D1ikgFCGSHVqurwPdWfoV37fMbALPTs9kaWwn2khyjeM_sell": {
+    "timestamp": 1759912458.7775753,
+    "token_address": "D1ikgFCGSHVqurwPdWfoV37fMbALPTs9kaWwn2khyjeM",
+    "token_name": "Solana Monkey Business",
+    "signal_type": "sell",
+    "process_id": 206,
+    "content_hash": "91953a5269b32d90",
+    "metadata": {
+      "token_name": "Solana Monkey Business",
+      "roi_percent": -36.03649420513935,
+      "reason": "Stop Loss: -36.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 19.67398467739423
+    }
+  },
+  "Hod59o9CMW38h2wqBRobAMEZZfCvQE4oGuPEJMjJtBLV_sell": {
+    "timestamp": 1759912460.7181773,
+    "token_address": "Hod59o9CMW38h2wqBRobAMEZZfCvQE4oGuPEJMjJtBLV",
+    "token_name": "Prediction Market Leaderboard",
+    "signal_type": "sell",
+    "process_id": 206,
+    "content_hash": "d660afba18feaedf",
+    "metadata": {
+      "token_name": "Prediction Market Leaderboard",
+      "roi_percent": -44.366055160711554,
+      "reason": "Stop Loss: -44.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 19.057721536490654
+    }
+  },
+  "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon_buy": {
+    "timestamp": 1759912472.0208354,
+    "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+    "token_name": "\ud83d\udeabCryingNTheCasino",
+    "signal_type": "buy",
+    "process_id": 206,
+    "content_hash": "da2b445b0c98a404",
+    "metadata": {
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why \ud83d\udeabCryingNTheCasino is a BUY:**\n1. viral social activity\n2. excellent liquidity 58.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 73.0,
+      "signal_category": "BUY_SIGNAL"
+    }
+  }
+}
