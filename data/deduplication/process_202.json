@@ -1,0 +1,16 @@
+{
+  "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_sell": {
+    "timestamp": 1759961101.416657,
+    "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
+    "token_name": "PEPECOIN",
+    "signal_type": "sell",
+    "process_id": 202,
+    "content_hash": "2ac747c999419270",
+    "metadata": {
+      "token_name": "PEPECOIN",
+      "roi_percent": -25.27282944093378,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.73676348845164
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
+    "timestamp": 1759951053.3418872,
+    "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
+    "token_name": "Flip Strategies",
+    "signal_type": "sell",
+    "process_id": 1408,
+    "content_hash": "f1b728eb2c86b2c0",
+    "metadata": {
+      "token_name": "Flip Strategies",
+      "roi_percent": -29.846086992641446,
+      "reason": "Stop Loss: -29.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 7.385677761501736e-05
+    }
+  },
+  "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump_take_profit_partial": {
+    "timestamp": 1759951204.7975426,
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "token_name": "Opanarchy",
+    "signal_type": "take_profit_partial",
+    "process_id": 1408,
+    "content_hash": "0fb25882116b6065",
+    "metadata": {
+      "token_name": "Opanarchy",
+      "level": "partial",
+      "roi_percent": 40.26044492674987,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +40.3%",
+      "monitoring_continues": true
+    }
+  },
+  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
+    "timestamp": 1759951084.860305,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_name": "memories",
+    "signal_type": "sell",
+    "process_id": 1408,
+    "content_hash": "72062c37ba6d5854",
+    "metadata": {
+      "token_name": "memories",
+      "roi_percent": -33.314843152257076,
+      "reason": "Stop Loss: -33.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.00010552267233530681
+    }
+  },
+  "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_take_profit_partial": {
+    "timestamp": 1759952890.021267,
+    "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
+    "token_name": "Pik",
+    "signal_type": "take_profit_partial",
+    "process_id": 1408,
+    "content_hash": "ceca09ab28fa172a",
+    "metadata": {
+      "token_name": "Pik",
+      "level": "partial",
+      "roi_percent": 17.20340821068939,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +17.2%",
+      "monitoring_continues": true
+    }
+  },
+  "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_sell": {
+    "timestamp": 1759952954.996847,
+    "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
+    "token_name": "Pik",
+    "signal_type": "sell",
+    "process_id": 1408,
+    "content_hash": "a5dcc436b7ac836a",
+    "metadata": {
+      "token_name": "Pik",
+      "roi_percent": 13.489697908597986,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +13.5%",
+      "monitoring_hours": 0.15989794386757744
+    }
+  },
+  "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump_sell": {
+    "timestamp": 1759953144.3855467,
+    "token_address": "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump",
+    "token_name": "DigiFrens",
+    "signal_type": "sell",
+    "process_id": 1408,
+    "content_hash": "ab44d0fdd8159a5b",
+    "metadata": {
+      "token_name": "DigiFrens",
+      "roi_percent": -42.259420552833724,
+      "reason": "Stop Loss: -42.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.402499145931667e-05
+    }
+  }
+}

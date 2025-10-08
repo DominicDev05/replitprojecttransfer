@@ -1,0 +1,18 @@
+{
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_buy": {
+    "timestamp": 1759963672.0908673,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "token_name": "SOL\u4eba\u751f",
+    "signal_type": "buy",
+    "process_id": 682,
+    "content_hash": "767cf7be51257ac2",
+    "metadata": {
+      "token_name": "SOL\u4eba\u751f",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on SOL\u4eba\u751f:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

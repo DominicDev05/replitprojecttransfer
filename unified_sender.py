@@ -303,9 +303,18 @@ class TelegramSignalService:
             return True
         
         current_time = time.time()
-        key = f"{token_address}_{signal_type}"
-        if level is not None:
-            key += f"_{level}"
+        
+        # 🛡️ FIX: For AI partial exits, ignore the level to deduplicate properly
+        # AI partial exits have varying percentages, but we want to block ANY partial exit within cooldown
+        if signal_type == "take_profit" and level and ("AI" in level or "Partial" in level or "%" in level):
+            # Deduplicate based on token + signal type only, ignore specific percentage
+            key = f"{token_address}_{signal_type}_AI_PARTIAL"
+            logger.debug(f"🔍 AI partial exit detected - using generic dedup key: {key}")
+        else:
+            # Normal deduplication with level
+            key = f"{token_address}_{signal_type}"
+            if level is not None:
+                key += f"_{level}"
         
         # Check memory for recent exit signals
         if key in self._memory_signals:

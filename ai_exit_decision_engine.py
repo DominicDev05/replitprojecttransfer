@@ -677,6 +677,10 @@ class AIExitDecisionEngine:
         resistance = context.get('resistance_proximity', 'clear')
         time_hours = context.get('time_in_trade_hours', 0)
         
+        # 🛡️ FIX: Dynamic base that responds to upside potential
+        # Higher upside potential (strong momentum) = SMALLER exit percentage
+        # Lower upside potential (weak momentum) = LARGER exit percentage
+        
         # Start with dynamic base based on ROI magnitude
         if current_roi > 200:      # >3x - be very aggressive
             base_percent = 65.0
@@ -688,8 +692,12 @@ class AIExitDecisionEngine:
             base_percent = 35.0
         elif current_roi > 50:     # >1.5x - minimal profit taking
             base_percent = 25.0
-        else:                      # <1.5x - very conservative
+        elif current_roi > 30:     # >1.3x - very light profit taking
             base_percent = 20.0
+        elif current_roi > 15:     # >1.15x - minimal touch
+            base_percent = 15.0
+        else:                      # <1.15x - only exit if conditions are bad
+            base_percent = 15.0  # Start lower for early exits
         
         # Risk-based adjustments (Improvement #3: Risk-Adjusted Position Sizing)
         if reversal_risk == 'high':
@@ -699,13 +707,21 @@ class AIExitDecisionEngine:
         elif reversal_risk == 'low':
             base_percent -= 5   # Hold more
             
-        # Momentum adjustments
-        if momentum > 0.8:      # Very strong momentum
-            base_percent -= 15  # Hold more, ride the wave
+        # 🛡️ FIX: Enhanced momentum-based adjustments
+        # Strong momentum (high upside) = REDUCE exit percentage (keep more for gains)
+        # Weak momentum (low upside) = INCREASE exit percentage (protect profits)
+        if momentum > 0.9:      # Exceptional momentum - massive upside potential
+            base_percent -= 25  # Hold much more, this could run
+        elif momentum > 0.8:    # Very strong momentum
+            base_percent -= 20  # Hold more, ride the wave
         elif momentum > 0.6:    # Good momentum
-            base_percent -= 10
-        elif momentum < 0.3:    # Weak momentum
-            base_percent += 15  # Exit more
+            base_percent -= 15  # Still bullish, hold more
+        elif momentum > 0.4:    # Moderate momentum
+            base_percent -= 5   # Slight reduction
+        elif momentum < 0.3:    # Weak momentum - limited upside
+            base_percent += 20  # Exit more aggressively
+        elif momentum < 0.4:    # Below average momentum
+            base_percent += 10  # Exit more
             
         # Volatility adjustments (Improvement #3)
         if volatility == 'high':
@@ -744,8 +760,10 @@ class AIExitDecisionEngine:
         elif time_hours > 24:
             base_percent += 5
             
-        # Ensure within bounds (20-80% for partial exits)
-        return max(20, min(80, base_percent))
+        # 🛡️ FIX: Allow smaller percentages for high-upside scenarios
+        # Lower minimum from 20% to 10% to truly respect momentum signals
+        # Clamp: 10-85% for partial exits
+        return max(10, min(85, base_percent))
     
     def _generate_hold_reasoning(self, context: Dict[str, Any]) -> str:
         """Generate reasoning for hold decision"""

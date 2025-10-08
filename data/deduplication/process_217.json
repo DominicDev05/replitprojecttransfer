@@ -1,0 +1,30 @@
+{
+  "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon_sell": {
+    "timestamp": 1759963555.506624,
+    "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+    "token_name": "\ud83d\udeabCryingNTheCasino",
+    "signal_type": "sell",
+    "process_id": 217,
+    "content_hash": "da2b445b0c98a404",
+    "metadata": {
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "roi_percent": -25.8581376717816,
+      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 10.623020058340497
+    }
+  },
+  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
+    "timestamp": 1759963581.0971901,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_name": "memories",
+    "signal_type": "sell",
+    "process_id": 217,
+    "content_hash": "72062c37ba6d5854",
+    "metadata": {
+      "token_name": "memories",
+      "roi_percent": -46.352333588370314,
+      "reason": "Stop Loss: -46.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.55580817328559e-05
+    }
+  }
+}

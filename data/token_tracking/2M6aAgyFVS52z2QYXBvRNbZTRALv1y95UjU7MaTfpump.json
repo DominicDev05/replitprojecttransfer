@@ -1,0 +1,79 @@
+{
+  "address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+  "symbol": "SOL\u4eba\u751f",
+  "name": "SOL\u4eba\u751f",
+  "entry_time": 1759963672.9764664,
+  "entry_price": 0.0002931,
+  "entry_market_cap": 314452,
+  "entry_liquidity": 70109,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760222872.9764664,
+  "max_price_seen": 0.0003148,
+  "current_price": 0.0003136,
+  "last_price_update": 1759963810.1187205,
+  "current_market_cap": 313693,
+  "max_market_cap": 314848,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0007034400000000001,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0011724,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0018758400000000001,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759963673.03917,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759963706.7682748,
+      "roi": -6.787363413175938
+    },
+    {
+      "timestamp": 1759963743.698919,
+      "roi": 0.12593336979888822
+    },
+    {
+      "timestamp": 1759963760.2355056,
+      "roi": 0.12593336979888822
+    },
+    {
+      "timestamp": 1759963776.3767245,
+      "roi": 0.12593336979888822
+    },
+    {
+      "timestamp": 1759963810.118722,
+      "roi": 0.12593336979888822
+    }
+  ]
+}

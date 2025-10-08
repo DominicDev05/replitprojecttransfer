@@ -337,17 +337,29 @@ class TokenMonitor:
                 reasoning=decision.reasoning
             )
             
-            # Send full exit signal (monitoring stops)
-            await self.manager._send_sell_signal(
-                self.state,
-                f"AI Full Exit: {decision.reasoning}"
-            )
+            # 🛡️ FIX: Send correct signal type based on ROI
+            # If ROI is positive, send as TAKE PROFIT (100% exit)
+            # If ROI is negative, send as SELL signal
+            if self.state.current_roi_pct >= 0:
+                # Positive ROI - send as 100% take profit, not SELL
+                await self.manager._send_take_profit_signal(
+                    self.state,
+                    "100%",  # Full exit level
+                    f"AI Full Exit (100%): {decision.reasoning}. Final ROI: +{self.state.current_roi_pct:.1f}%",
+                    will_stop_monitoring=True  # Stop after this
+                )
+                logger.info(f"🧠 AI Full Exit (Profit): {self.state.symbol} at +{self.state.current_roi_pct:.1f}% - {decision.reasoning}")
+            else:
+                # Negative ROI - send as SELL signal
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"AI Full Exit: {decision.reasoning}"
+                )
+                logger.info(f"🧠 AI Full Exit (Loss): {self.state.symbol} at {self.state.current_roi_pct:.1f}% - {decision.reasoning}")
             
             # Mark as stopped
             self.state.stop_reason = "AI_FULL_EXIT"
             self.state.signals_sent.append("AI_FULL_EXIT")
-            
-            logger.info(f"🧠 AI Full Exit: {self.state.symbol} - {decision.reasoning}")
             
         except Exception as e:
             logger.error(f"❌ Failed to execute full exit: {e}")

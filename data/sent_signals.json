@@ -88,7 +88,7 @@
     }
   },
   "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_take_profit_partial": {
-    "timestamp": 1759943984.2732973,
+    "timestamp": 1759952897.3795056,
     "ttl": 86400,
     "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
     "signal_type": "take_profit",
@@ -96,8 +96,8 @@
     "metadata": {
       "token_name": "Pik",
       "level": "partial",
-      "roi_percent": 53.633455210237656,
-      "reason": "AI Partial Exit (50%): Take 50% profits: high volatility regime. Current ROI: +53.6%",
+      "roi_percent": 17.20340821068939,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +17.2%",
       "monitoring_continues": true
     }
   },
@@ -128,19 +128,6 @@
       "roi_percent": 15.314609086903078,
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +15.3%",
       "monitoring_continues": true
-    }
-  },
-  "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_sell": {
-    "timestamp": 1759949770.7816749,
-    "ttl": 3600,
-    "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "PEPECOIN",
-      "roi_percent": 16.994784940406362,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +17.0%",
-      "monitoring_hours": 0.1065496873193317
     }
   },
   "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_take_profit_partial": {
@@ -232,7 +219,7 @@
     }
   },
   "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump_take_profit_partial": {
-    "timestamp": 1759948428.7821429,
+    "timestamp": 1759951204.7975185,
     "ttl": 86400,
     "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
     "signal_type": "take_profit",
@@ -240,22 +227,9 @@
     "metadata": {
       "token_name": "Opanarchy",
       "level": "partial",
-      "roi_percent": 51.477769621142,
-      "reason": "AI Partial Exit (50%): Take 50% profits: high volatility regime. Current ROI: +51.5%",
+      "roi_percent": 40.26044492674987,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +40.3%",
       "monitoring_continues": true
-    }
-  },
-  "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump_sell": {
-    "timestamp": 1759948821.0993567,
-    "ttl": 3600,
-    "token_address": "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "DigiFrens",
-      "roi_percent": -37.80166938849573,
-      "reason": "Stop Loss: -37.8% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.35920284503036076
     }
   },
   "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_buy": {
@@ -273,30 +247,58 @@
       "signal_category": "LEARNING_SIGNAL"
     }
   },
+  "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_sell": {
+    "timestamp": 1759961101.4157562,
+    "ttl": 3600,
+    "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "PEPECOIN",
+      "roi_percent": -25.27282944093378,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.73676348845164
+    }
+  },
+  "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon_sell": {
+    "timestamp": 1759963557.8398783,
+    "ttl": 3600,
+    "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "\ud83d\udeabCryingNTheCasino",
+      "roi_percent": -25.8581376717816,
+      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 10.623680360184775
+    }
+  },
   "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
-    "timestamp": 1759951000.9141395,
+    "timestamp": 1759963585.6171494,
     "ttl": 3600,
     "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "memories",
-      "roi_percent": -29.473986228003064,
-      "reason": "Stop Loss: -29.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 5.8134992917378745e-05
+      "roi_percent": -46.352333588370314,
+      "reason": "Stop Loss: -46.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.866951041751438e-05
     }
   },
-  "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
-    "timestamp": 1759950981.1253958,
-    "ttl": 3600,
-    "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
-    "signal_type": "sell",
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_buy": {
+    "timestamp": 1759963672.0908532,
+    "ttl": 86400,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "Flip Strategies",
-      "roi_percent": -26.950912071163597,
-      "reason": "Stop Loss: -27.0% loss exceeds 25.0% limit",
-      "monitoring_hours": 7.91078143649631e-05
+      "token_name": "SOL\u4eba\u751f",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on SOL\u4eba\u751f:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
     }
   }
 }

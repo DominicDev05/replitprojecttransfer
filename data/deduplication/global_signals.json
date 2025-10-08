@@ -88,17 +88,17 @@
     }
   },
   "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon_sell": {
-    "timestamp": 1759923391.9295304,
+    "timestamp": 1759963557.8404584,
     "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
     "token_name": "\ud83d\udeabCryingNTheCasino",
     "signal_type": "sell",
-    "process_id": 1038,
-    "content_hash": "42526249b11f6c04",
+    "process_id": 314,
+    "content_hash": "da2b445b0c98a404",
     "metadata": {
       "token_name": "\ud83d\udeabCryingNTheCasino",
-      "roi_percent": -47.508900277766905,
-      "reason": "Stop Loss: -47.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 2.345157994164361e-05
+      "roi_percent": -25.8581376717816,
+      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 10.623680360184775
     }
   },
   "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_buy": {
@@ -150,17 +150,17 @@
     }
   },
   "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_take_profit_partial": {
-    "timestamp": 1759943984.2733204,
+    "timestamp": 1759952897.379517,
     "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
     "token_name": "Pik",
     "signal_type": "take_profit_partial",
-    "process_id": 204,
-    "content_hash": "e9bebefaca751ee2",
+    "process_id": 114,
+    "content_hash": "ceca09ab28fa172a",
     "metadata": {
       "token_name": "Pik",
       "level": "partial",
-      "roi_percent": 53.633455210237656,
-      "reason": "AI Partial Exit (50%): Take 50% profits: high volatility regime. Current ROI: +53.6%",
+      "roi_percent": 17.20340821068939,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +17.2%",
       "monitoring_continues": true
     }
   },
@@ -181,17 +181,17 @@
     }
   },
   "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_sell": {
-    "timestamp": 1759949770.781689,
+    "timestamp": 1759961101.416657,
     "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
     "token_name": "PEPECOIN",
     "signal_type": "sell",
-    "process_id": 97,
-    "content_hash": "3898c83adb955eb3",
+    "process_id": 202,
+    "content_hash": "2ac747c999419270",
     "metadata": {
       "token_name": "PEPECOIN",
-      "roi_percent": 16.994784940406362,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +17.0%",
-      "monitoring_hours": 0.1065496873193317
+      "roi_percent": -25.27282944093378,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.73676348845164
     }
   },
   "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump_sell": {
@@ -223,17 +223,17 @@
     }
   },
   "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_sell": {
-    "timestamp": 1759942155.470493,
+    "timestamp": 1759952960.2690115,
     "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
     "token_name": "Pik",
     "signal_type": "sell",
-    "process_id": 204,
-    "content_hash": "2d718f3c70b9855f",
+    "process_id": 114,
+    "content_hash": "a5dcc436b7ac836a",
     "metadata": {
       "token_name": "Pik",
-      "roi_percent": 22.544020013470607,
-      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +22.5%",
-      "monitoring_hours": 0.14435514873928493
+      "roi_percent": 13.489697908597986,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +13.5%",
+      "monitoring_hours": 0.15857708791891734
     }
   },
   "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump_take_profit_partial": {
@@ -346,32 +346,32 @@
     }
   },
   "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump_take_profit_partial": {
-    "timestamp": 1759948428.7821555,
+    "timestamp": 1759951204.7975426,
     "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
     "token_name": "Opanarchy",
     "signal_type": "take_profit_partial",
-    "process_id": 114,
+    "process_id": 1408,
     "content_hash": "0fb25882116b6065",
     "metadata": {
       "token_name": "Opanarchy",
       "level": "partial",
-      "roi_percent": 51.477769621142,
-      "reason": "AI Partial Exit (50%): Take 50% profits: high volatility regime. Current ROI: +51.5%",
+      "roi_percent": 40.26044492674987,
+      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +40.3%",
       "monitoring_continues": true
     }
   },
   "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump_sell": {
-    "timestamp": 1759948821.099367,
+    "timestamp": 1759953144.3855467,
     "token_address": "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump",
     "token_name": "DigiFrens",
     "signal_type": "sell",
-    "process_id": 97,
+    "process_id": 1408,
     "content_hash": "ab44d0fdd8159a5b",
     "metadata": {
       "token_name": "DigiFrens",
-      "roi_percent": -37.80166938849573,
-      "reason": "Stop Loss: -37.8% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.35920284503036076
+      "roi_percent": -42.259420552833724,
+      "reason": "Stop Loss: -42.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.402499145931667e-05
     }
   },
   "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_buy": {
@@ -391,31 +391,47 @@
     }
   },
   "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
-    "timestamp": 1759951000.9141526,
+    "timestamp": 1759963585.6171687,
     "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
     "token_name": "memories",
     "signal_type": "sell",
-    "process_id": 1268,
-    "content_hash": "03d3dbd7b377bb9c",
+    "process_id": 314,
+    "content_hash": "72062c37ba6d5854",
     "metadata": {
       "token_name": "memories",
-      "roi_percent": -29.473986228003064,
-      "reason": "Stop Loss: -29.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 5.8134992917378745e-05
+      "roi_percent": -46.352333588370314,
+      "reason": "Stop Loss: -46.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.866951041751438e-05
     }
   },
   "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
-    "timestamp": 1759950981.1254096,
+    "timestamp": 1759951628.8937726,
     "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
     "token_name": "Flip Strategies",
     "signal_type": "sell",
-    "process_id": 1268,
-    "content_hash": "2170dd18a1c7ba3f",
+    "process_id": 114,
+    "content_hash": "f1b728eb2c86b2c0",
     "metadata": {
       "token_name": "Flip Strategies",
-      "roi_percent": -26.950912071163597,
-      "reason": "Stop Loss: -27.0% loss exceeds 25.0% limit",
-      "monitoring_hours": 7.91078143649631e-05
+      "roi_percent": -29.03450501487368,
+      "reason": "Stop Loss: -29.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 7.929888036515977e-05
+    }
+  },
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_buy": {
+    "timestamp": 1759963672.0908673,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "token_name": "SOL\u4eba\u751f",
+    "signal_type": "buy",
+    "process_id": 682,
+    "content_hash": "767cf7be51257ac2",
+    "metadata": {
+      "token_name": "SOL\u4eba\u751f",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on SOL\u4eba\u751f:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
     }
   }
 }

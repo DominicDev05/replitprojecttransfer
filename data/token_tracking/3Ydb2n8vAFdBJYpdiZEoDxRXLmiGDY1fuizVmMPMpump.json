@@ -2,40 +2,40 @@
   "address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
   "symbol": "OPAN",
   "name": "Opanarchy",
-  "entry_time": 1759947911.0229704,
-  "entry_price": 0.0001068,
+  "entry_time": 1759951077.4071589,
+  "entry_price": 8.824e-05,
   "entry_market_cap": 62662,
-  "entry_liquidity": 42284,
+  "entry_liquidity": 38451,
   "chart_momentum": "unknown",
-  "social_strength": 70,
+  "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
-  "ai_confidence": 52.0,
+  "ai_confidence": 53.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1760207111.0229704,
-  "max_price_seen": 0.0001127,
-  "current_price": 9.491e-05,
-  "last_price_update": 1759948428.181538,
-  "current_market_cap": 94919,
-  "max_market_cap": 112720,
+  "monitoring_deadline": 1760210277.4071589,
+  "max_price_seen": 8.824e-05,
+  "current_price": 8.789e-05,
+  "last_price_update": 1759951204.133236,
+  "current_market_cap": 87890,
+  "max_market_cap": 88246,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.0003204,
+      "target_price": 0.00026471999999999997,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.000534,
+      "target_price": 0.0004412,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0008544,
+      "target_price": 0.00070592,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -46,138 +46,34 @@
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
   "signals_sent": [
-    "AI_PARTIAL_25%",
-    "AI_PARTIAL_45%",
-    "AI_PARTIAL_50%"
+    "AI_PARTIAL_20%",
+    "AI_PARTIAL_20%",
+    "AI_PARTIAL_20%"
   ],
   "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1759948430.674123,
-  "final_price": 9.491e-05,
-  "final_roi_pct": 51.477769621142,
+  "stop_time": 1759951206.6559808,
+  "final_price": 8.789e-05,
+  "final_roi_pct": 40.26044492674987,
   "roi_history": [
     {
-      "timestamp": 1759947911.0836973,
+      "timestamp": 1759951077.5054114,
       "roi": 0.0
     },
     {
-      "timestamp": 1759947926.7127364,
-      "roi": 70.4414158501165
+      "timestamp": 1759951110.2202652,
+      "roi": 40.82857234049344
     },
     {
-      "timestamp": 1759947942.2619758,
-      "roi": 79.88573617184258
+      "timestamp": 1759951140.755587,
+      "roi": 40.82857234049344
     },
     {
-      "timestamp": 1759947957.9462428,
-      "roi": 79.88573617184258
+      "timestamp": 1759951173.441324,
+      "roi": 40.82857234049344
     },
     {
-      "timestamp": 1759947973.4949703,
-      "roi": 74.02412945644889
-    },
-    {
-      "timestamp": 1759947989.1096237,
-      "roi": 74.02412945644889
-    },
-    {
-      "timestamp": 1759948004.6216748,
-      "roi": 73.7991126998819
-    },
-    {
-      "timestamp": 1759948020.1389947,
-      "roi": 73.7991126998819
-    },
-    {
-      "timestamp": 1759948035.6914306,
-      "roi": 73.02511889183238
-    },
-    {
-      "timestamp": 1759948051.285411,
-      "roi": 73.02511889183238
-    },
-    {
-      "timestamp": 1759948066.8179307,
-      "roi": 76.1115189429
-    },
-    {
-      "timestamp": 1759948082.3501189,
-      "roi": 76.1115189429
-    },
-    {
-      "timestamp": 1759948097.888153,
-      "roi": 77.6291851520858
-    },
-    {
-      "timestamp": 1759948113.5719378,
-      "roi": 77.6291851520858
-    },
-    {
-      "timestamp": 1759948129.1059608,
-      "roi": 73.52143244709713
-    },
-    {
-      "timestamp": 1759948144.7773035,
-      "roi": 73.52143244709713
-    },
-    {
-      "timestamp": 1759948160.3161185,
-      "roi": 73.8852893300565
-    },
-    {
-      "timestamp": 1759948176.017959,
-      "roi": 73.8852893300565
-    },
-    {
-      "timestamp": 1759948191.5277276,
-      "roi": 73.95869905205707
-    },
-    {
-      "timestamp": 1759948207.1677847,
-      "roi": 73.95869905205707
-    },
-    {
-      "timestamp": 1759948222.6946478,
-      "roi": 66.62411030608662
-    },
-    {
-      "timestamp": 1759948238.3772779,
-      "roi": 66.62411030608662
-    },
-    {
-      "timestamp": 1759948253.9493494,
-      "roi": 66.62411030608662
-    },
-    {
-      "timestamp": 1759948269.633828,
-      "roi": 66.62411030608662
-    },
-    {
-      "timestamp": 1759948285.164408,
-      "roi": 63.248858957581945
-    },
-    {
-      "timestamp": 1759948302.9029005,
-      "roi": 63.248858957581945
-    },
-    {
-      "timestamp": 1759948318.458252,
-      "roi": 65.05378060068303
-    },
-    {
-      "timestamp": 1759948334.0669456,
-      "roi": 65.05378060068303
-    },
-    {
-      "timestamp": 1759948364.5967278,
-      "roi": 45.89703488557659
-    },
-    {
-      "timestamp": 1759948397.5564857,
-      "roi": 45.89703488557659
-    },
-    {
-      "timestamp": 1759948428.1815386,
-      "roi": 45.99597842392519
+      "timestamp": 1759951204.133238,
+      "roi": 40.82857234049344
     }
   ]
 }
