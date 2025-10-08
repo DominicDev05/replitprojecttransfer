@@ -2,40 +2,40 @@
   "address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
   "symbol": "memories",
   "name": "memories",
-  "entry_time": 1759963584.8427045,
-  "entry_price": 2.804e-05,
+  "entry_time": 1759963909.8377438,
+  "entry_price": 2.774e-05,
   "entry_market_cap": 52280,
-  "entry_liquidity": 21404,
+  "entry_liquidity": 21296,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 58.0,
-  "status": "STOPPED",
-  "monitoring_deadline": 1760222784.8427045,
-  "max_price_seen": 2.804e-05,
-  "current_price": 2.804e-05,
-  "last_price_update": 1759963584.9055688,
-  "current_market_cap": 28047,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760223109.8377438,
+  "max_price_seen": 2.774e-05,
+  "current_price": 2.774e-05,
+  "last_price_update": 1759963909.8377438,
+  "current_market_cap": 52280,
   "max_market_cap": 52280,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 8.412e-05,
+      "target_price": 8.321999999999999e-05,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0001402,
+      "target_price": 0.00013869999999999998,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00022432,
+      "target_price": 0.00022192,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -44,19 +44,11 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1759963586.4152784,
-  "signals_sent": [
-    "SELL",
-    "SELL"
-  ],
-  "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1759963586.9334948,
-  "final_price": 2.804e-05,
-  "final_roi_pct": -46.352333588370314,
-  "roi_history": [
-    {
-      "timestamp": 1759963584.9055698,
-      "roi": 0.0
-    }
-  ]
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": []
 }

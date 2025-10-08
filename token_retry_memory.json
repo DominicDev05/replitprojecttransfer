@@ -1739,5 +1739,18 @@
         "reason": "5min volume spike 78.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "7JkCxZ5U9pq31pk6YcLkKuEymLS7tNnNQthCqB7tpump": {
+    "token_name": "MILTY",
+    "attempts": 1,
+    "last_attempt_time": 1759963883.2055066,
+    "first_attempt_time": 1759963883.2055066,
+    "last_rejection_reason": "5min volume spike 180.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1759963883.2055066,
+        "reason": "5min volume spike 180.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }

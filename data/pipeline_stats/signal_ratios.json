@@ -399,8 +399,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on SOL\u4eba\u751f:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 314452.79711477645,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759963899.8973672,
+      "token_name": "Justice for Kaya",
+      "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Justice for Kaya:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 214230.57350202734,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1759963909.8356886,
+      "token_name": "memories",
+      "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 52280.8425115509,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759963671.448689,
-  "total_signals": 40
+  "last_updated": 1759963909.8356972,
+  "total_signals": 42
 }

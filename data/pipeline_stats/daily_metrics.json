@@ -488,13 +488,13 @@
   },
   "2025-10-08": {
     "date": "2025-10-08",
-    "total_decisions": 107,
+    "total_decisions": 110,
     "high_confidence_bullish": 0,
-    "learning_signals": 107,
-    "avg_ai_confidence": 55.71028037383178,
-    "avg_conviction_score": 5.214953271028038,
-    "confidence_sum": 5961.0,
-    "conviction_sum": 558,
+    "learning_signals": 110,
+    "avg_ai_confidence": 55.654545454545456,
+    "avg_conviction_score": 5.2,
+    "confidence_sum": 6122.0,
+    "conviction_sum": 572,
     "tokens_processed": [
       "\ud83d\udeabCryingNTheCasino",
       "\ud83d\udeabCryingNTheCasino",
@@ -602,7 +602,10 @@
       "SOL\u4eba\u751f",
       "Opanarchy",
       "Opanarchy",
-      "Opanarchy"
+      "Opanarchy",
+      "Justice for Kaya",
+      "Opanarchy",
+      "memories"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

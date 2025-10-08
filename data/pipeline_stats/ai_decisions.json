@@ -4422,5 +4422,47 @@
     "pattern_match_count": 728,
     "historical_win_rate": 0.01098901098901099,
     "datetime": "2025-10-08 22:49:41"
+  },
+  {
+    "token_name": "Justice for Kaya",
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "timestamp": 1759963899.7846148,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 214230.57350202734,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Justice for Kaya:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+    "pattern_match_count": 705,
+    "historical_win_rate": 0.0070921985815602835,
+    "datetime": "2025-10-08 22:51:39"
+  },
+  {
+    "token_name": "Opanarchy",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "timestamp": 1759963905.4861724,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 62662.72754163427,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 728,
+    "historical_win_rate": 0.01098901098901099,
+    "datetime": "2025-10-08 22:51:45"
+  },
+  {
+    "token_name": "memories",
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "timestamp": 1759963909.784301,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 52280.8425115509,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 638,
+    "historical_win_rate": 0.001567398119122257,
+    "datetime": "2025-10-08 22:51:49"
   }
 ]
