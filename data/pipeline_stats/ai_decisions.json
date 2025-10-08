@@ -4856,5 +4856,19 @@
     "pattern_match_count": 741,
     "historical_win_rate": 0.059379217273954114,
     "datetime": "2025-10-08 23:30:08"
+  },
+  {
+    "token_name": "Opanarchy",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "timestamp": 1759967209.5217433,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 62662.72754163427,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 742,
+    "historical_win_rate": 0.05929919137466307,
+    "datetime": "2025-10-08 23:46:49"
   }
 ]
