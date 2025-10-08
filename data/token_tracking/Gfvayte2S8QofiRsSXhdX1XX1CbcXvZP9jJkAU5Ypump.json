@@ -1,0 +1,191 @@
+{
+  "address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
+  "symbol": "PIK",
+  "name": "Pik",
+  "entry_time": 1759943478.5346665,
+  "entry_price": 0.0001316,
+  "entry_market_cap": 83144,
+  "entry_liquidity": 45992,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 63.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760202678.5346665,
+  "max_price_seen": 0.0001566,
+  "current_price": 0.0001289,
+  "last_price_update": 1759943983.6448903,
+  "current_market_cap": 127737,
+  "max_market_cap": 155140,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003948,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000658,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0010528,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_50%",
+    "AI_PARTIAL_50%",
+    "AI_PARTIAL_50%"
+  ],
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1759943986.35647,
+  "final_price": 0.0001289,
+  "final_roi_pct": 53.633455210237656,
+  "roi_history": [
+    {
+      "timestamp": 1759943478.5904517,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759943494.1736326,
+      "roi": 56.821899355335326
+    },
+    {
+      "timestamp": 1759943509.8470817,
+      "roi": 56.821899355335326
+    },
+    {
+      "timestamp": 1759943525.4488983,
+      "roi": 78.88602905801983
+    },
+    {
+      "timestamp": 1759943541.9468944,
+      "roi": 78.88602905801983
+    },
+    {
+      "timestamp": 1759943557.598378,
+      "roi": 86.5919368805927
+    },
+    {
+      "timestamp": 1759943573.242875,
+      "roi": 86.5919368805927
+    },
+    {
+      "timestamp": 1759943588.7804925,
+      "roi": 75.36923891080535
+    },
+    {
+      "timestamp": 1759943604.432684,
+      "roi": 75.36923891080535
+    },
+    {
+      "timestamp": 1759943620.0661721,
+      "roi": 72.46343692870201
+    },
+    {
+      "timestamp": 1759943635.7423947,
+      "roi": 72.46343692870201
+    },
+    {
+      "timestamp": 1759943651.277822,
+      "roi": 72.46343692870201
+    },
+    {
+      "timestamp": 1759943667.143625,
+      "roi": 72.46343692870201
+    },
+    {
+      "timestamp": 1759943682.7613986,
+      "roi": 64.48811700182814
+    },
+    {
+      "timestamp": 1759943698.284474,
+      "roi": 64.48811700182814
+    },
+    {
+      "timestamp": 1759943713.9271379,
+      "roi": 64.48811700182814
+    },
+    {
+      "timestamp": 1759943729.4943204,
+      "roi": 64.48811700182814
+    },
+    {
+      "timestamp": 1759943745.1458595,
+      "roi": 66.90200134706052
+    },
+    {
+      "timestamp": 1759943760.8274968,
+      "roi": 66.90200134706052
+    },
+    {
+      "timestamp": 1759943776.4107885,
+      "roi": 65.38054459732511
+    },
+    {
+      "timestamp": 1759943792.0881064,
+      "roi": 65.38054459732511
+    },
+    {
+      "timestamp": 1759943807.7524064,
+      "roi": 65.38054459732511
+    },
+    {
+      "timestamp": 1759943823.4141002,
+      "roi": 65.38054459732511
+    },
+    {
+      "timestamp": 1759943838.9915533,
+      "roi": 63.29500625420956
+    },
+    {
+      "timestamp": 1759943854.644699,
+      "roi": 63.29500625420956
+    },
+    {
+      "timestamp": 1759943872.439592,
+      "roi": 55.63119407293371
+    },
+    {
+      "timestamp": 1759943888.0886722,
+      "roi": 55.63119407293371
+    },
+    {
+      "timestamp": 1759943903.6827126,
+      "roi": 55.575868372943326
+    },
+    {
+      "timestamp": 1759943919.2762399,
+      "roi": 55.575868372943326
+    },
+    {
+      "timestamp": 1759943936.9399989,
+      "roi": 55.575868372943326
+    },
+    {
+      "timestamp": 1759943952.4876492,
+      "roi": 55.575868372943326
+    },
+    {
+      "timestamp": 1759943968.0598714,
+      "roi": 55.575868372943326
+    },
+    {
+      "timestamp": 1759943983.6448908,
+      "roi": 55.575868372943326
+    }
+  ]
+}

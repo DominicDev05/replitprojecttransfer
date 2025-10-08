@@ -1,0 +1,91 @@
+There is an issue, with our take profit and sell signals. We have three issues. 1. The signals get kinda spammed… meaning in like 3 minutes I get 5 take profit signals for the one coin. Then the second issue is that, I noticed it always wants me to take exactly 20% profits, not more not less… why? Is it fixed? If yes it shouldn’t be, the AI should think of its own how much to take out, the higher the potential is fore more upside, the less we should take out. Does that make sense? The third issue is that after a signal says that it’s gonna stop monitoring the token and there will be no further signals it for some reason keeps sending signals… Also when we have profits, it’s never a sell signal, it can only be a take profit signal! Let me show you real example of the problems. We will analyze the PEPECOIN. 
+
+First here is the buy signal: 
+
+📚 LEARNING SIGNAL - DATA COLLECTION 📚
+✅ CODE v2.0 ACTIVE
+
+🪙 PEPECOIN ($PEPECOIN)
+📐 BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump
+
+💎 Market Cap: $194K
+🕙 Created: 16 hours ago
+📈 5min Vol: $6K
+💧 Liquidity: $57K
+
+🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (50% confidence)
+
+Why collecting data on PEPECOIN:
+• Passes basic security checks (not a rug pull)
+• Has measurable social activity for tracking
+• Will help build historical pattern database
+• Borderline metrics make it perfect for learning
+
+Note: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 50%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium
+
+
+The token is decent, currently it sits at a market cap of 230k. Meaning we are in profits, BUT when we invested the token dropped like 40% from the beginning, meaning timing was bad. Let’s have a look what our Bot did. Here comes the first signal: 
+
+
+🚨 SELL SIGNAL 🚨
+
+📉 PEPECOIN (PEPECOIN)
+📊 Final ROI: -28.3% (0.7x)
+🔻 Reason: Stop Loss: -28.3% loss exceeds 25.0% limit
+⏱️ Monitored: 3.0 hours
+
+🔗 Contract: BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump
+📈 Final MC: $139K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped - No further signals for this token.
+
+
+It’s a sell signal, that okay, some tokens can be losers, totally normal. The signal format is correct! There are no issues and yeah it’s supposed to say, Monitoring stopped, because the User is advices to SELL EVERYTHING. So perfect, but that’s when the problem is coming… in the same minute we got the exact same message again, have a look: 
+
+🚨 SELL SIGNAL 🚨
+
+📉 PEPECOIN (PEPECOIN)
+📊 Final ROI: -28.3% (0.7x)
+🔻 Reason: Stop Loss: -28.3% loss exceeds 25.0% limit
+⏱️ Monitored: 3.0 hours
+
+🔗 Contract: BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump
+📈 Final MC: $139K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped - No further signals for this token.
+
+
+So the issue is the same message got send twice, it’s spam. Next two issue: The monitoring didn’t stop… have a look here, some hours later this message was send. 
+
+💰 SELL SIGNAL 💰
+
+📉 PEPECOIN (PEPECOIN)
+📊 Final ROI: +10.6% (1.1x)
+🔻 Reason: AI Full Exit: Full exit: risk management. Final ROI: +10.6%
+⏱️ Monitored: 0.1 hours
+
+🔗 Contract: BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump
+📈 Final MC: $182K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped - No further signals for this token.
+
+
+This message makes no sense, because the User exited with all the money on that token. So it’s irrelevant! Next this message says the token is up 10%, it should be saying take profits! Not SELL… Sadly the message kept getting send for an entire 12 more times till now. That’s just spam and since the bot advices to fully exit, there shouldn’t be any more signals about that token! 
+
+Do you understand all the issues? I need you to summaries the issues we are having and then create a full plan on how to figure out why they are happening and then build and fix it. Please start doing that. 

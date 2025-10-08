@@ -1,0 +1,104 @@
+{
+  "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_sell": {
+    "timestamp": 1759949770.6506813,
+    "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
+    "token_name": "PEPECOIN",
+    "signal_type": "sell",
+    "process_id": 114,
+    "content_hash": "3898c83adb955eb3",
+    "metadata": {
+      "token_name": "PEPECOIN",
+      "roi_percent": 16.994784940406362,
+      "reason": "AI Full Exit: Full exit: risk management. Final ROI: +17.0%",
+      "monitoring_hours": 0.10682448585828146
+    }
+  },
+  "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump_take_profit_partial": {
+    "timestamp": 1759948410.3088794,
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "token_name": "Justice for Kaya",
+    "signal_type": "take_profit_partial",
+    "process_id": 114,
+    "content_hash": "b632e11bb81d7565",
+    "metadata": {
+      "token_name": "Justice for Kaya",
+      "level": "partial",
+      "roi_percent": 85.45202914478772,
+      "reason": "AI Partial Exit (45%): Take 45% profits: approaching significant resistance. Current ROI: +85.5%",
+      "monitoring_continues": true
+    }
+  },
+  "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump_take_profit_partial": {
+    "timestamp": 1759948428.7821555,
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "token_name": "Opanarchy",
+    "signal_type": "take_profit_partial",
+    "process_id": 114,
+    "content_hash": "0fb25882116b6065",
+    "metadata": {
+      "token_name": "Opanarchy",
+      "level": "partial",
+      "roi_percent": 51.477769621142,
+      "reason": "AI Partial Exit (50%): Take 50% profits: high volatility regime. Current ROI: +51.5%",
+      "monitoring_continues": true
+    }
+  },
+  "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump_sell": {
+    "timestamp": 1759948809.2967231,
+    "token_address": "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump",
+    "token_name": "DigiFrens",
+    "signal_type": "sell",
+    "process_id": 114,
+    "content_hash": "ab44d0fdd8159a5b",
+    "metadata": {
+      "token_name": "DigiFrens",
+      "roi_percent": -37.80166938849573,
+      "reason": "Stop Loss: -37.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.35588157614072163
+    }
+  },
+  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_buy": {
+    "timestamp": 1759949781.673272,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_name": "memories",
+    "signal_type": "buy",
+    "process_id": 114,
+    "content_hash": "c836a3b43dfb6069",
+    "metadata": {
+      "token_name": "memories",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
+    "timestamp": 1759949783.355466,
+    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
+    "token_name": "memories",
+    "signal_type": "sell",
+    "process_id": 114,
+    "content_hash": "72062c37ba6d5854",
+    "metadata": {
+      "token_name": "memories",
+      "roi_percent": -41.543611323641926,
+      "reason": "Stop Loss: -41.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 8.0718994140625e-05
+    }
+  },
+  "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
+    "timestamp": 1759950669.9054828,
+    "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
+    "token_name": "Flip Strategies",
+    "signal_type": "sell",
+    "process_id": 114,
+    "content_hash": "2170dd18a1c7ba3f",
+    "metadata": {
+      "token_name": "Flip Strategies",
+      "roi_percent": -27.83822039882544,
+      "reason": "Stop Loss: -27.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.24992711855305566
+    }
+  }
+}

@@ -1,1 +1,18 @@
-{}
+{
+  "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_buy": {
+    "timestamp": 1759923645.4340672,
+    "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
+    "token_name": "PEPECOIN",
+    "signal_type": "buy",
+    "process_id": 1163,
+    "content_hash": "86dce79c8835e685",
+    "metadata": {
+      "token_name": "PEPECOIN",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}
