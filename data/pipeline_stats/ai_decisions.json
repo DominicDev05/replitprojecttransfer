@@ -5976,5 +5976,61 @@
     "pattern_match_count": 707,
     "historical_win_rate": 0.03253182461103253,
     "datetime": "2025-10-09 12:36:20"
+  },
+  {
+    "token_name": "6mths to live",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "timestamp": 1760013727.611889,
+    "ai_confidence": 48.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 193275.0,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 681,
+    "historical_win_rate": 0.030837004405286344,
+    "datetime": "2025-10-09 12:42:07"
+  },
+  {
+    "token_name": "6mths to live",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "timestamp": 1760013733.0295048,
+    "ai_confidence": 48.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 193275.0,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (48% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 681,
+    "historical_win_rate": 0.030837004405286344,
+    "datetime": "2025-10-09 12:42:13"
+  },
+  {
+    "token_name": "we are brob",
+    "token_address": "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk",
+    "timestamp": 1760013733.1900547,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 60538.92755535836,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on we are brob:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 708,
+    "historical_win_rate": 0.03389830508474576,
+    "datetime": "2025-10-09 12:42:13"
+  },
+  {
+    "token_name": "we are brob",
+    "token_address": "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk",
+    "timestamp": 1760013738.3483195,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 60538.92755535836,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on we are brob:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 708,
+    "historical_win_rate": 0.03389830508474576,
+    "datetime": "2025-10-09 12:42:18"
   }
 ]

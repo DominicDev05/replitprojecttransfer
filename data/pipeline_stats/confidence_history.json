@@ -1,49 +1,5 @@
 [
   {
-    "timestamp": 1759628672.0238035,
-    "datetime": "2025-10-05 01:44:32",
-    "token_name": "PUMPFUN OFFICE ORGY",
-    "ai_confidence": 40.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759628680.6014078,
-    "datetime": "2025-10-05 01:44:40",
-    "token_name": "PUMPFUN OFFICE ORGY",
-    "ai_confidence": 47.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759629288.666912,
-    "datetime": "2025-10-05 01:54:48",
-    "token_name": "Hoot Hoot",
-    "ai_confidence": 58.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759633478.0393999,
-    "datetime": "2025-10-05 03:04:38",
-    "token_name": "cat wif fish",
-    "ai_confidence": 47.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759633481.526956,
     "datetime": "2025-10-05 03:04:41",
     "token_name": "Calvin",
@@ -5491,6 +5447,50 @@
   {
     "timestamp": 1760013380.7480068,
     "datetime": "2025-10-09 12:36:20",
+    "token_name": "we are brob",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760013727.611889,
+    "datetime": "2025-10-09 12:42:07",
+    "token_name": "6mths to live",
+    "ai_confidence": 48.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760013733.0295048,
+    "datetime": "2025-10-09 12:42:13",
+    "token_name": "6mths to live",
+    "ai_confidence": 48.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760013733.1900547,
+    "datetime": "2025-10-09 12:42:13",
+    "token_name": "we are brob",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760013738.3483195,
+    "datetime": "2025-10-09 12:42:18",
     "token_name": "we are brob",
     "ai_confidence": 40.0,
     "confidence_analyzer_score": 0,

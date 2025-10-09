@@ -16,6 +16,25 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 
 ## Recent Critical Fixes
 
+### Critical Pattern Matching Fix (Oct 9, 2025 - Latest)
+**Problem:** AI picking tokens about to crash (e.g., DBULL at 140k → crashed to 100k in 5min). Tier files used for pattern matching were STALE!
+
+**Root Cause:** When 16 tokens were reclassified from normal/successful → failure, the main database was updated but the separate tier files (`failures.json`, `normal_outcomes.json`, `successful_outcomes.json`) the AI uses for pattern matching were NOT updated. AI was matching against OUTDATED successful patterns that should be failures!
+
+**Complete Solution:**
+1. **Regenerated Tier Files** (`regenerate_tier_files.py`):
+   - Failures: 105 → 121 (+16 bad patterns now avoided) ✅
+   - Normal: 20 → 11 (-9 removed)
+   - Successful: 13 → 6 (-7 removed)
+   - Backups created before changes
+
+2. **Pattern Matching Now Correct**:
+   - AI matches against only **6 truly successful patterns** (not 13 fake ones)
+   - Avoids **16 bad patterns** that crashed >20% from peak
+   - Has **121 failure patterns** to avoid (instead of 105)
+
+**Result:** AI now uses CORRECT, UPDATED pattern matching. Won't pick tokens matching failure patterns disguised as successful ones.
+
 ### Intelligent 3-TP Exit System (Oct 9, 2025)
 **Problem:** Need intelligent timing and sizing for 3 take-profit signals per token to maximize returns while securing profits.
 
@@ -45,6 +64,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
    - `ai_exit_decision_engine.py`: Position-aware context, percentage ranges, moon bag detection
    - `unified_sender.py`: TP position extraction and warning messages
    - `reclassify_drawdown_tokens.py`: Database cleanup with backup snapshots
+   - `regenerate_tier_files.py`: Sync tier files with updated classifications
 
 **Result:** AI now intelligently times and sizes 3 TPs to maximize profits, with clear user communication and clean learning data.
 
