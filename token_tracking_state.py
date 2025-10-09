@@ -69,6 +69,11 @@ class TrackingState:
     current_price: float = 0
     last_price_update: float = 0
     
+    # ATH (All-Time High) Tracking
+    ath_price: float = 0  # All-time high price
+    ath_timestamp: float = 0  # When ATH was hit
+    ath_market_cap: int = 0  # Market cap at ATH
+    
     # Market cap tracking (for AI decisions and telegram signals)
     current_market_cap: int = 0
     max_market_cap: int = 0  # Track peak market cap for accurate ROI/drawdown calculations
@@ -107,6 +112,14 @@ class TrackingState:
             
         if self.last_price_update == 0:
             self.last_price_update = self.entry_time
+        
+        # Initialize ATH to entry values
+        if self.ath_price == 0:
+            self.ath_price = self.entry_price
+        if self.ath_timestamp == 0:
+            self.ath_timestamp = self.entry_time
+        if self.ath_market_cap == 0:
+            self.ath_market_cap = self.entry_market_cap
             
         # Initialize current market cap to entry market cap if not set
         if self.current_market_cap == 0:
@@ -145,6 +158,43 @@ class TrackingState:
         if self.max_market_cap == 0:
             return 0.0
         return ((self.max_market_cap - self.current_market_cap) / self.max_market_cap) * 100
+    
+    @property
+    def ath_roi_pct(self) -> float:
+        """Calculate ATH ROI percentage"""
+        if self.entry_market_cap == 0 or self.ath_market_cap == 0:
+            return 0.0
+        return ((self.ath_market_cap - self.entry_market_cap) / self.entry_market_cap) * 100
+    
+    @property
+    def dump_from_ath_pct(self) -> float:
+        """Calculate dump percentage from ATH"""
+        if self.ath_market_cap == 0:
+            return 0.0
+        return ((self.ath_market_cap - self.current_market_cap) / self.ath_market_cap) * 100
+    
+    @property
+    def time_since_ath_minutes(self) -> float:
+        """Calculate minutes since ATH was hit"""
+        if self.ath_timestamp == 0:
+            return 0.0
+        return (time.time() - self.ath_timestamp) / 60
+    
+    @property
+    def is_dumping_from_ath(self) -> bool:
+        """Detect if token is dumping from ATH (>15% dump in < 10 minutes)"""
+        dump_pct = self.dump_from_ath_pct
+        time_since_ath = self.time_since_ath_minutes
+        
+        # Rapid dump: >15% down from ATH within 10 minutes
+        if dump_pct > 15 and time_since_ath < 10:
+            return True
+        
+        # Severe dump: >25% down from ATH within 30 minutes
+        if dump_pct > 25 and time_since_ath < 30:
+            return True
+        
+        return False
     
     @property
     def is_expired(self) -> bool:

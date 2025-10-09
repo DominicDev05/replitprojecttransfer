@@ -1,0 +1,182 @@
+{
+  "address": "HxyFShgky6wi1TZMtfcadxKEq5haXAU4hjiBaSbQsU2A",
+  "symbol": "PKMSTRAT",
+  "name": "Pokemon",
+  "entry_time": 1759968498.6063137,
+  "entry_price": 0.0001725,
+  "entry_market_cap": 164191,
+  "entry_liquidity": 144210,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 7,
+  "signal_type": "HIGH_CONVICTION",
+  "ai_confidence": 73.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760227698.6063137,
+  "max_price_seen": 0.0001725,
+  "current_price": 0.0001619,
+  "last_price_update": 1759969569.4437704,
+  "ath_price": 0.0001725,
+  "ath_timestamp": 1759969189.1336212,
+  "ath_market_cap": 172581,
+  "current_market_cap": 161959,
+  "max_market_cap": 172581,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005175,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008625,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00138,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1759968498.6635687,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1759968532.7100785,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968569.6578567,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968610.3431673,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968654.951491,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968703.9980347,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968757.7925763,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968817.0092075,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968882.0150535,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759968953.6156898,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969032.2470329,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969118.9128606,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969144.4175725,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969163.941206,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969177.021138,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969189.1336114,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969214.383428,
+      "roi": 5.109902491610381
+    },
+    {
+      "timestamp": 1759969248.269154,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969256.9583209,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969270.3992128,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969306.4965017,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969320.0523481,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969344.2455435,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969378.9409523,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969415.888587,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969421.4243731,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969431.3265812,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969465.7149673,
+      "roi": 0.2350920574209305
+    },
+    {
+      "timestamp": 1759969497.802841,
+      "roi": 0.17966880036055569
+    },
+    {
+      "timestamp": 1759969532.4340956,
+      "roi": 0.17966880036055569
+    },
+    {
+      "timestamp": 1759969569.4437718,
+      "roi": -1.359392414931391
+    }
+  ]
+}

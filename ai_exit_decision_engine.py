@@ -48,6 +48,12 @@ class TechnicalContextAggregator:
                 'drawdown_from_peak': drawdown_from_peak,
                 'time_in_trade_hours': time_in_trade,
                 
+                # ATH (All-Time High) Tracking
+                'ath_roi': tracking_state.ath_roi_pct,
+                'dump_from_ath_pct': tracking_state.dump_from_ath_pct,
+                'time_since_ath_minutes': tracking_state.time_since_ath_minutes,
+                'is_dumping_from_ath': tracking_state.is_dumping_from_ath,
+                
                 # Trend analysis - use chart_momentum from token_data
                 'trend_direction': token_data.get('chart_momentum', 'unknown'),
                 'trend_strength': self._assess_trend_strength(token_data),
@@ -561,6 +567,22 @@ class AIExitDecisionEngine:
             # Moderate confluence = take some profit
             score += 0.15
         
+        # ATH Dump Detection (Anti-Dump System)
+        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
+        time_since_ath = context.get('time_since_ath_minutes', 999)
+        
+        if is_dumping_from_ath:
+            # Rapid dump from ATH detected - boost partial exit urgency
+            score += 0.4
+            logger.warning(f"🚨 ATH DUMP DETECTED: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes from ATH")
+        elif dump_from_ath_pct > 10 and time_since_ath < 15:
+            # Moderate dump from recent ATH
+            score += 0.25
+        elif dump_from_ath_pct > 5 and time_since_ath < 5:
+            # Early dump signals
+            score += 0.15
+        
         # Market Correlation Analysis (Improvement #5)
         market_corr = context.get('market_correlation', {})
         if market_corr.get('sector_bearish', False):
@@ -627,6 +649,25 @@ class AIExitDecisionEngine:
         elif confluence_strength > 0.5:
             score += 0.2
         
+        # ATH Dump Detection (Anti-Dump System) - Severe dumps trigger full exit
+        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
+        time_since_ath = context.get('time_since_ath_minutes', 999)
+        
+        if is_dumping_from_ath:
+            # Rapid dump from ATH - STRONG full exit signal
+            if dump_from_ath_pct > 25:
+                # Severe dump (>25%) - exit NOW
+                score += 0.6
+                logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED")
+            else:
+                # Moderate ATH dump (15-25%)
+                score += 0.45
+                logger.warning(f"⚠️ ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - consider full exit")
+        elif dump_from_ath_pct > 20 and time_since_ath < 30:
+            # Significant dump from ATH
+            score += 0.35
+        
         # Market Correlation Analysis (Improvement #5)
         market_corr = context.get('market_correlation', {})
         if market_corr.get('sector_bearish', False):
@@ -677,12 +718,27 @@ class AIExitDecisionEngine:
         resistance = context.get('resistance_proximity', 'clear')
         time_hours = context.get('time_in_trade_hours', 0)
         
-        # 🛡️ FIX: Dynamic base that responds to upside potential
-        # Higher upside potential (strong momentum) = SMALLER exit percentage
-        # Lower upside potential (weak momentum) = LARGER exit percentage
+        # 🚨 ATH DUMP OVERRIDE - Immediate aggressive exit on severe dumps
+        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         
-        # Start with dynamic base based on ROI magnitude
-        if current_roi > 200:      # >3x - be very aggressive
+        if is_dumping_from_ath:
+            # Severe ATH dump detected - override with large exit percentage
+            if dump_from_ath_pct > 25:
+                # Critical dump (>25%) - exit 80-100% immediately
+                return 85.0
+            elif dump_from_ath_pct > 20:
+                # Major dump (>20%) - exit 65-80%
+                return 70.0
+            else:
+                # Significant dump (>15%) - exit 50-65%
+                return 55.0
+        
+        # Initialize base_percent based on ATH dump status or ROI
+        if dump_from_ath_pct > 10:
+            # Moderate dump from ATH - start with higher base
+            base_percent = 60.0
+        elif current_roi > 200:      # >3x - be very aggressive
             base_percent = 65.0
         elif current_roi > 150:    # >2.5x - aggressive profit taking
             base_percent = 55.0
@@ -792,7 +848,18 @@ class AIExitDecisionEngine:
         volatility = context.get('volatility_regime', 'low')
         resistance = context.get('resistance_proximity', 'clear')
         
+        # ATH metrics
+        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
+        ath_roi = context.get('ath_roi', 0)
+        
         reasons = []
+        
+        # ATH dump detection
+        if is_dumping_from_ath:
+            reasons.append(f"🚨 ATH DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+        elif dump_from_ath_pct > 10:
+            reasons.append(f"dump from ATH: -{dump_from_ath_pct:.1f}%")
         
         if reversal_risk in ['moderate', 'high']:
             reasons.append(f"{reversal_risk} reversal risk")
@@ -813,7 +880,18 @@ class AIExitDecisionEngine:
         current_roi = context.get('current_roi', 0)
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         
+        # ATH metrics
+        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
+        ath_roi = context.get('ath_roi', 0)
+        
         reasons = []
+        
+        # ATH dump detection - priority
+        if is_dumping_from_ath:
+            reasons.append(f"🚨 SEVERE ATH DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+        elif dump_from_ath_pct > 20:
+            reasons.append(f"major dump from ATH: -{dump_from_ath_pct:.1f}%")
         
         if reversal_risk == 'high':
             reasons.append("high reversal risk detected")

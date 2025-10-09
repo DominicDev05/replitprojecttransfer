@@ -210,6 +210,14 @@ class TokenMonitor:
                 if self.state.current_market_cap > self.state.max_market_cap:
                     self.state.max_market_cap = self.state.current_market_cap
                     logger.debug(f"📈 {self.state.symbol}: New peak MC ${self.state.max_market_cap:,.0f}")
+                
+                # **ATH TRACKING: Update ATH when new high is reached**
+                if self.state.current_market_cap > self.state.ath_market_cap:
+                    self.state.ath_market_cap = self.state.current_market_cap
+                    self.state.ath_price = new_price
+                    self.state.ath_timestamp = time.time()
+                    logger.info(f"🏆 {self.state.symbol}: NEW ATH - Price: ${new_price:.8f}, MC: ${current_market_cap:,.0f}")
+                
                 logger.debug(f"📊 {self.state.symbol}: Updated market cap to ${current_market_cap:,.0f}")
             
             # **FIX: Update current liquidity for AI rug detection**
