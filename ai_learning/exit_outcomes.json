@@ -9097,5 +9097,18 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1759968103.3063896,
+    "token_symbol": "OPAN",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "decision_type": "partial",
+    "percent_exit": 10,
+    "roi_at_decision": 64.63406849446235,
+    "reasoning": "Take 10% profits: prudent risk management. Current ROI: +64.6%",
+    "market_cap": 103163,
+    "liquidity": 41690,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

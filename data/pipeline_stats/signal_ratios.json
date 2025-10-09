@@ -609,8 +609,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on SOL\u4eba\u751f:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 397935.93528666673,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1759968103.0903447,
+      "token_name": "Opanarchy",
+      "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 62662.72754163427,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1759966208.2687078,
-  "total_signals": 61
+  "last_updated": 1759968103.0903502,
+  "total_signals": 62
 }

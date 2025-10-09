@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-10-09T00:01:43.089626",
+    "token_name": "Opanarchy",
+    "token_symbol": "OPAN",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "confidence_percentage": 53.0,
+    "market_cap_at_signal": 62662.72754163427,
+    "liquidity_at_signal": 41690.21,
+    "volume_5min_at_signal": 4431.0,
+    "volume_24h_at_signal": 674665.21,
+    "price_at_signal": 0.0001031,
+    "age_hours_at_signal": 11.372434742777779,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 15,
+    "avg_engagement": 640.1052631578947,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]

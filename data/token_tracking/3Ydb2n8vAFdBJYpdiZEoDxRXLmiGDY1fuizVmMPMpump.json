@@ -2,78 +2,68 @@
   "address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
   "symbol": "OPAN",
   "name": "Opanarchy",
-  "entry_time": 1759964487.0684419,
-  "entry_price": 8.737e-05,
+  "entry_time": 1759968103.0938962,
+  "entry_price": 0.0001031,
   "entry_market_cap": 62662,
-  "entry_liquidity": 38335,
+  "entry_liquidity": 41690,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 53.0,
-  "status": "STOPPED",
-  "monitoring_deadline": 1760223687.0684419,
-  "max_price_seen": 8.737e-05,
-  "current_price": 8.737e-05,
-  "last_price_update": 1759964613.6860683,
-  "current_market_cap": 87372,
-  "max_market_cap": 87372,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760227303.0938962,
+  "max_price_seen": 0.0001031,
+  "current_price": 0.0001031,
+  "last_price_update": 1759968136.6964567,
+  "current_market_cap": 103163,
+  "max_market_cap": 103163,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00026210999999999997,
+      "target_price": 0.0003093,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.00043685,
+      "target_price": 0.0005155,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00069896,
+      "target_price": 0.0008248,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
     }
   ],
-  "take_profits_hit": 3,
+  "take_profits_hit": 1,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
   "signals_sent": [
-    "AI_PARTIAL_10%",
-    "AI_PARTIAL_10%",
     "AI_PARTIAL_10%"
   ],
-  "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1759964616.4218454,
-  "final_price": 8.737e-05,
-  "final_roi_pct": 39.43378762248253,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759964487.143944,
+      "timestamp": 1759968103.1795926,
       "roi": 0.0
     },
     {
-      "timestamp": 1759964519.8873043,
-      "roi": 39.43378762248253
+      "timestamp": 1759968121.0869465,
+      "roi": 64.63406849446235
     },
     {
-      "timestamp": 1759964550.5028877,
-      "roi": 39.43378762248253
-    },
-    {
-      "timestamp": 1759964583.149243,
-      "roi": 39.43378762248253
-    },
-    {
-      "timestamp": 1759964613.6860697,
-      "roi": 39.43378762248253
+      "timestamp": 1759968136.6964574,
+      "roi": 64.63406849446235
     }
   ]
 }
