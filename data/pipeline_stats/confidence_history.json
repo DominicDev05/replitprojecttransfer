@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": 1759714059.691063,
-    "datetime": "2025-10-06 01:27:39",
-    "token_name": "Baby Pandu",
-    "ai_confidence": 55.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759714067.3116984,
-    "datetime": "2025-10-06 01:27:47",
-    "token_name": "CORGI",
-    "ai_confidence": 65.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759714074.5613554,
-    "datetime": "2025-10-06 01:27:54",
-    "token_name": "Baby Pandu",
-    "ai_confidence": 47.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759714080.0491128,
     "datetime": "2025-10-06 01:28:00",
     "token_name": "CORGI",
@@ -5493,6 +5460,39 @@
     "datetime": "2025-10-09 16:39:43",
     "token_name": "Maili",
     "ai_confidence": 42.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760028026.6731715,
+    "datetime": "2025-10-09 16:40:26",
+    "token_name": "Maili",
+    "ai_confidence": 42.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760028031.1337502,
+    "datetime": "2025-10-09 16:40:31",
+    "token_name": "ni hao fine shyt",
+    "ai_confidence": 53.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760028037.5668426,
+    "datetime": "2025-10-09 16:40:37",
+    "token_name": "we are brob",
+    "ai_confidence": 40.0,
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "DATA_COLLECTION",

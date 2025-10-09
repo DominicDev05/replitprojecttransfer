@@ -643,13 +643,13 @@
   },
   "2025-10-09": {
     "date": "2025-10-09",
-    "total_decisions": 113,
+    "total_decisions": 116,
     "high_confidence_bullish": 0,
-    "learning_signals": 113,
-    "avg_ai_confidence": 49.469026548672566,
-    "avg_conviction_score": 4.601769911504425,
-    "confidence_sum": 5590.0,
-    "conviction_sum": 520,
+    "learning_signals": 116,
+    "avg_ai_confidence": 49.35344827586207,
+    "avg_conviction_score": 4.594827586206897,
+    "confidence_sum": 5725.0,
+    "conviction_sum": 533,
     "tokens_processed": [
       "Opanarchy",
       "SOL\u4eba\u751f",
@@ -763,7 +763,10 @@
       "we are brob",
       "ni hao fine shyt",
       "we are brob",
-      "Maili"
+      "Maili",
+      "Maili",
+      "ni hao fine shyt",
+      "we are brob"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

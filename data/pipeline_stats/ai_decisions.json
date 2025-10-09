@@ -6480,5 +6480,47 @@
     "pattern_match_count": 715,
     "historical_win_rate": 0.03496503496503497,
     "datetime": "2025-10-09 16:39:43"
+  },
+  {
+    "token_name": "Maili",
+    "token_address": "2hJ2NbRU3bE3YxN8nmvohcqKwk6P7ZcvvkWEyeispump",
+    "timestamp": 1760028026.6731715,
+    "ai_confidence": 42.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 92722.41923621582,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (42% confidence)\n\n**Why collecting data on Maili:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 698,
+    "historical_win_rate": 0.024355300859598854,
+    "datetime": "2025-10-09 16:40:26"
+  },
+  {
+    "token_name": "ni hao fine shyt",
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "timestamp": 1760028031.1337502,
+    "ai_confidence": 53.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 34411.0,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+    "pattern_match_count": 605,
+    "historical_win_rate": 0.023140495867768594,
+    "datetime": "2025-10-09 16:40:31"
+  },
+  {
+    "token_name": "we are brob",
+    "token_address": "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk",
+    "timestamp": 1760028037.5668426,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 60538.92755535836,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on we are brob:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 698,
+    "historical_win_rate": 0.024355300859598854,
+    "datetime": "2025-10-09 16:40:37"
   }
 ]
