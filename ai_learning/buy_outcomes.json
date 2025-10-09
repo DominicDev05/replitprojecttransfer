@@ -3876,5 +3876,30 @@
     "reclassification_reason": "profitable_47%",
     "reclassified_at": "2025-10-08T23:25:48.705211",
     "outcome_tier": "NORMAL"
+  },
+  {
+    "timestamp": 1759968234.5627067,
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "token_symbol": "OPAN",
+    "token_name": "Opanarchy",
+    "entry_market_cap": 62662,
+    "entry_liquidity": 41690,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": 64.63406849446235,
+    "learning_roi": 64.63406849446235,
+    "max_roi": 64.63406849446235,
+    "hours_held": 0.036516160170237226,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Profitable: 64.6% ROI in 2min",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "MAX_TAKE_PROFITS"
   }
 ]

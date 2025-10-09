@@ -14,9 +14,9 @@
   "status": "ACTIVE",
   "monitoring_deadline": 1760223099.9100912,
   "max_price_seen": 0.0002434,
-  "current_price": 0.0002189,
-  "last_price_update": 1759968169.780123,
-  "current_market_cap": 218969,
+  "current_price": 0.0002123,
+  "last_price_update": 1759968234.2724144,
+  "current_market_cap": 212370,
   "max_market_cap": 243451,
   "take_profit_levels": [
     {
@@ -51,14 +51,6 @@
   "final_price": null,
   "final_roi_pct": null,
   "roi_history": [
-    {
-      "timestamp": 1759965748.8058207,
-      "roi": -3.817859310087289
-    },
-    {
-      "timestamp": 1759965781.3867362,
-      "roi": -5.483825794706624
-    },
     {
       "timestamp": 1759965812.172246,
       "roi": -5.793306259627503
@@ -290,6 +282,14 @@
     {
       "timestamp": 1759968169.780124,
       "roi": 2.9393642347010225
+    },
+    {
+      "timestamp": 1759968202.6279528,
+      "roi": 2.2121084815385337
+    },
+    {
+      "timestamp": 1759968234.2724156,
+      "roi": 2.2121084815385337
     }
   ]
 }

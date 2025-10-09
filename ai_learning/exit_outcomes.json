@@ -9136,5 +9136,49 @@
     "liquidity": 41690,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1759968222.936292,
+    "token_symbol": "SOL\u4eba\u751f",
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "decision_type": "full",
+    "percent_exit": 100.0,
+    "roi_at_decision": 13.4315905864023,
+    "reasoning": "Full exit: risk management. Final ROI: +13.4%",
+    "market_cap": 451384,
+    "liquidity": 87102,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759968232.2420514,
+    "token_symbol": "OPAN",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "decision_type": "partial",
+    "percent_exit": 10,
+    "roi_at_decision": 64.63406849446235,
+    "reasoning": "Take 10% profits: prudent risk management. Current ROI: +64.6%",
+    "market_cap": 103163,
+    "liquidity": 41690,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-09T00:03:54.552086",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "token_symbol": "OPAN",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 64.63406849446235,
+    "max_roi_achieved": 64.63406849446235,
+    "hours_held": 0.036516160170237226,
+    "opportunity_size": "small",
+    "outcome_category": "excellent",
+    "entry_market_cap": 62662,
+    "entry_liquidity": 41690,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

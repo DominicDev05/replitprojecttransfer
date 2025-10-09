@@ -219,7 +219,7 @@
     }
   },
   "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump_take_profit_partial": {
-    "timestamp": 1759968168.4434552,
+    "timestamp": 1759968232.7728992,
     "ttl": 86400,
     "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
     "signal_type": "take_profit",
@@ -287,6 +287,20 @@
       "roi_percent": 16.966338723660897,
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +17.0%",
       "monitoring_continues": true
+    }
+  },
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_take_profit_100%": {
+    "timestamp": 1759968223.4759662,
+    "ttl": 86400,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "signal_type": "take_profit",
+    "level": "100%",
+    "metadata": {
+      "token_name": "SOL\u4eba\u751f",
+      "level": "100%",
+      "roi_percent": 13.4315905864023,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.4%. Final ROI: +13.4% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }
