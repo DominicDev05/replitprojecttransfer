@@ -1,16 +1,5 @@
 [
   {
-    "timestamp": 1759435302.085055,
-    "datetime": "2025-10-02 20:01:42",
-    "token_name": "Meme Season",
-    "ai_confidence": 35.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759448578.4895537,
     "datetime": "2025-10-02 23:42:58",
     "token_name": "Talentedwavyiconicnonchalant",
@@ -5491,6 +5480,17 @@
   {
     "timestamp": 1760009961.9141665,
     "datetime": "2025-10-09 11:39:21",
+    "token_name": "6mths to live",
+    "ai_confidence": 53.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760010086.8809083,
+    "datetime": "2025-10-09 11:41:26",
     "token_name": "6mths to live",
     "ai_confidence": 53.0,
     "confidence_analyzer_score": 0,

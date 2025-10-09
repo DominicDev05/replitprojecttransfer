@@ -4151,5 +4151,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "stop_loss"
+  },
+  {
+    "timestamp": 1760010080.6166654,
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "token_symbol": "FCANCER",
+    "token_name": "6mths to live",
+    "entry_market_cap": 89342,
+    "entry_liquidity": 48929,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": 70.64762373799557,
+    "learning_roi": 70.64762373799557,
+    "max_roi": 72.27955496854783,
+    "hours_held": 0.11661986609299978,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Profitable: 70.6% ROI in 6min (Worst: 0.0%)",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "MAX_TAKE_PROFITS"
   }
 ]

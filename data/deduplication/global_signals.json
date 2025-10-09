@@ -13,22 +13,6 @@
       "monitoring_hours": 10.623680360184775
     }
   },
-  "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_buy": {
-    "timestamp": 1759923645.4340672,
-    "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-    "token_name": "PEPECOIN",
-    "signal_type": "buy",
-    "process_id": 1163,
-    "content_hash": "86dce79c8835e685",
-    "metadata": {
-      "token_name": "PEPECOIN",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
   "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump_buy": {
     "timestamp": 1759934204.9018998,
     "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
@@ -511,11 +495,11 @@
     }
   },
   "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump_take_profit_partial": {
-    "timestamp": 1760010016.5191705,
+    "timestamp": 1760010079.2677,
     "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
     "token_name": "6mths to live",
     "signal_type": "take_profit_partial",
-    "process_id": 2755,
+    "process_id": 3109,
     "content_hash": "5e21ee085fdf49ca",
     "metadata": {
       "token_name": "6mths to live",

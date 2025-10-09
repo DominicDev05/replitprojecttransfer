@@ -889,8 +889,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
       "market_cap": 89342.86187949135,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760010086.9491594,
+      "token_name": "6mths to live",
+      "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+      "market_cap": 89342.86187949135,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760009961.9727378,
-  "total_signals": 89
+  "last_updated": 1760010086.9491649,
+  "total_signals": 90
 }

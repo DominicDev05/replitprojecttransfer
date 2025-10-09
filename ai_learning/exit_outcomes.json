@@ -9530,5 +9530,49 @@
     "liquidity": 50739,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1760010078.759252,
+    "token_symbol": "FCANCER",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "decision_type": "partial",
+    "percent_exit": 10,
+    "roi_at_decision": 70.64762373799557,
+    "reasoning": "Take 10% profits: prudent risk management. Current ROI: +70.6%",
+    "market_cap": 152460,
+    "liquidity": 50739,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-09T11:41:20.605879",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "token_symbol": "FCANCER",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 70.64762373799557,
+    "max_roi_achieved": 72.27955496854783,
+    "hours_held": 0.11661986609299978,
+    "opportunity_size": "small",
+    "outcome_category": "excellent",
+    "entry_market_cap": 89342,
+    "entry_liquidity": 50739,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": 1760010087.5667243,
+    "token_symbol": "FCANCER",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "decision_type": "partial",
+    "percent_exit": 10,
+    "roi_at_decision": 70.64762373799557,
+    "reasoning": "Take 10% profits: prudent risk management. Current ROI: +70.6%",
+    "market_cap": 152460,
+    "liquidity": 50739,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

@@ -5570,5 +5570,19 @@
     "pattern_match_count": 641,
     "historical_win_rate": 0.0405616224648986,
     "datetime": "2025-10-09 11:39:21"
+  },
+  {
+    "token_name": "6mths to live",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "timestamp": 1760010086.8809083,
+    "ai_confidence": 53.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 89342.86187949135,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 642,
+    "historical_win_rate": 0.040498442367601244,
+    "datetime": "2025-10-09 11:41:26"
   }
 ]

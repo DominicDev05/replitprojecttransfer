@@ -643,13 +643,13 @@
   },
   "2025-10-09": {
     "date": "2025-10-09",
-    "total_decisions": 48,
+    "total_decisions": 49,
     "high_confidence_bullish": 0,
-    "learning_signals": 48,
-    "avg_ai_confidence": 52.1875,
-    "avg_conviction_score": 4.875,
-    "confidence_sum": 2505.0,
-    "conviction_sum": 234,
+    "learning_signals": 49,
+    "avg_ai_confidence": 52.204081632653065,
+    "avg_conviction_score": 4.877551020408164,
+    "confidence_sum": 2558.0,
+    "conviction_sum": 239,
     "tokens_processed": [
       "Opanarchy",
       "SOL\u4eba\u751f",
@@ -696,6 +696,7 @@
       "6mths to live",
       "6mths to live",
       "Justice for Kaya",
+      "6mths to live",
       "6mths to live",
       "6mths to live",
       "6mths to live"
