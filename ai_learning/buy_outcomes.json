@@ -4298,5 +4298,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "stop_loss"
+  },
+  {
+    "timestamp": 1760013359.8628047,
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "token_symbol": "OPAN",
+    "token_name": "Opanarchy",
+    "entry_market_cap": 62662,
+    "entry_liquidity": 36300,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": 26.880725160384284,
+    "learning_roi": 26.880725160384284,
+    "max_roi": 27.322779355909482,
+    "hours_held": 0.12901942630608876,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Modest profit: 26.9% ROI",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "MAX_TAKE_PROFITS"
   }
 ]

@@ -843,17 +843,17 @@
     }
   },
   "a9b0d5f92eaac36c": {
-    "timestamp": 1760013296.6366005,
+    "timestamp": 1760013358.511365,
     "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
     "token_name": "Opanarchy",
     "signal_type": "take_profit_partial",
-    "process_id": 4917,
+    "process_id": 5376,
     "content_hash": "a9b0d5f92eaac36c",
     "metadata": {
       "token_name": "Opanarchy",
       "level": "partial",
       "roi_percent": 26.880725160384284,
-      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +26.9%",
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +26.9%",
       "monitoring_continues": true
     }
   }
