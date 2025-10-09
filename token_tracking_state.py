@@ -89,6 +89,8 @@ class TrackingState:
     # Signal tracking
     last_signal_time: float = 0
     signals_sent: List[str] = None  # Track what signals were sent
+    tp_signals_count: int = 0  # Count of TP signals sent (max 3 allowed)
+    worst_drawdown_pct: float = 0.0  # Track worst drawdown from entry for learning classification
     
     # Stop tracking
     stop_reason: Optional[StopReason] = None
@@ -222,6 +224,11 @@ class TrackingState:
         
         # Track ROI history for velocity calculations
         self._record_roi_snapshot()
+        
+        # Track worst drawdown from entry for learning classification
+        current_roi = self.current_roi_pct
+        if current_roi < self.worst_drawdown_pct:
+            self.worst_drawdown_pct = current_roi
         
         if new_price > self.max_price_seen:
             self.max_price_seen = new_price

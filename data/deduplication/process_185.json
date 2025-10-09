@@ -14,5 +14,33 @@
       "ai_confidence": 60.0,
       "signal_category": "EARLY_ENTRY"
     }
+  },
+  "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump_sell": {
+    "timestamp": 1759993272.2934241,
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "token_name": "Justice for Kaya",
+    "signal_type": "sell",
+    "process_id": 185,
+    "content_hash": "1820bc2039c4b99a",
+    "metadata": {
+      "token_name": "Justice for Kaya",
+      "roi_percent": -41.11012356554637,
+      "reason": "Stop Loss: -41.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.6441645289129685
+    }
+  },
+  "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk_sell": {
+    "timestamp": 1759993719.7532742,
+    "token_address": "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk",
+    "token_name": "we are brob",
+    "signal_type": "sell",
+    "process_id": 185,
+    "content_hash": "ad2e8edb36782012",
+    "metadata": {
+      "token_name": "we are brob",
+      "roi_percent": -25.33452347806148,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.11369024084673987
+    }
   }
 }

@@ -1,1 +1,62 @@
-{}
+{
+  "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump_sell": {
+    "timestamp": 1759993272.145837,
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "token_name": "Justice for Kaya",
+    "signal_type": "sell",
+    "process_id": 175,
+    "content_hash": "1820bc2039c4b99a",
+    "metadata": {
+      "token_name": "Justice for Kaya",
+      "roi_percent": -41.11012356554637,
+      "reason": "Stop Loss: -41.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 6.644116820096969
+    }
+  },
+  "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump_buy": {
+    "timestamp": 1759993280.595464,
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "token_name": "6mths to live",
+    "signal_type": "buy",
+    "process_id": 175,
+    "content_hash": "1548fa86ff32b19d",
+    "metadata": {
+      "token_name": "6mths to live",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk_buy": {
+    "timestamp": 1759993306.147226,
+    "token_address": "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk",
+    "token_name": "we are brob",
+    "signal_type": "buy",
+    "process_id": 175,
+    "content_hash": "ca55b7f39d05fc4e",
+    "metadata": {
+      "token_name": "we are brob",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on we are brob:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk_sell": {
+    "timestamp": 1759993749.010774,
+    "token_address": "Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk",
+    "token_name": "we are brob",
+    "signal_type": "sell",
+    "process_id": 175,
+    "content_hash": "ad2e8edb36782012",
+    "metadata": {
+      "token_name": "we are brob",
+      "roi_percent": -25.33452347806148,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.12260733438862695
+    }
+  }
+}

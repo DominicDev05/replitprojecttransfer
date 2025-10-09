@@ -35,7 +35,8 @@ def build_enriched_token_data(state: TrackingState) -> dict:
         "liquidity": getattr(state, 'current_liquidity', 0),  # **FIX: Add current liquidity for AI rug detection**
         "chart_momentum": getattr(state, 'chart_momentum', 'neutral'),
         "social_strength": getattr(state, 'social_strength', 50),
-        "conviction_score": getattr(state, 'conviction_score', 8)
+        "conviction_score": getattr(state, 'conviction_score', 8),
+        "worst_drawdown_pct": state.worst_drawdown_pct  # 🚨 CRITICAL: For learning classification - tokens that dip >25% are NOT successful
     }
 
 class TokenMonitor:
@@ -249,14 +250,25 @@ class TokenMonitor:
         """Analyze current conditions for take-profit and sell signals"""
         try:
             # CRITICAL GUARD: Skip ALL signal analysis if already stopped/sold
-            if self.state.status == MonitoringStatus.STOPPED or "SELL" in self.state.signals_sent:
+            if self.state.status == MonitoringStatus.STOPPED:
+                logger.info(f"⏸️ Skipping signal analysis for {self.state.symbol} - monitoring stopped")
+                return
+            
+            # 🚨 CRITICAL: If SELL signal was sent, STOP IMMEDIATELY - no more signals!
+            if "SELL" in self.state.signals_sent:
+                logger.warning(f"🛑 {self.state.symbol} has SELL signal - stopping all monitoring immediately")
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
+            
+            # Check sell signal conditions FIRST (higher priority than TP)
+            await self._check_sell_signals()
+            
+            # If SELL was just sent, don't check TP
+            if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
                 return
             
             # Check take-profit conditions
             await self._check_take_profit_signals()
-            
-            # Check sell signal conditions
-            await self._check_sell_signals()
             
         except Exception as e:
             logger.error(f"❌ Signal analysis error for {self.state.symbol}: {e}")
@@ -307,6 +319,16 @@ class TokenMonitor:
     async def _execute_partial_exit(self, decision, token_data):
         """Execute AI-recommended partial exit"""
         try:
+            # 🚨 CRITICAL: Check TP limit (max 3 TP signals per token)
+            if self.state.tp_signals_count >= 3:
+                logger.warning(f"⏸️ {self.state.symbol} reached max 3 TP signals - no more TP allowed")
+                return
+            
+            # 🚨 CRITICAL: Check if SELL was already sent
+            if "SELL" in self.state.signals_sent:
+                logger.error(f"🚫 BLOCKED TP for {self.state.symbol} - SELL signal already sent!")
+                return
+            
             # Record the AI decision
             exit_strategy_ai.record_ai_exit_decision(
                 token_data=token_data,
@@ -326,9 +348,10 @@ class TokenMonitor:
             
             # Update position tracking
             self.state.take_profits_hit += 1
+            self.state.tp_signals_count += 1  # Increment TP signal counter
             self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
             
-            logger.info(f"🧠 AI Partial Exit: {self.state.symbol} - {decision.reasoning}")
+            logger.info(f"🧠 AI Partial Exit: {self.state.symbol} - {decision.reasoning} (TP #{self.state.tp_signals_count}/3)")
             
         except Exception as e:
             logger.error(f"❌ Failed to execute partial exit: {e}")
@@ -364,8 +387,12 @@ class TokenMonitor:
                     f"AI Full Exit: {decision.reasoning}"
                 )
                 logger.info(f"🧠 AI Full Exit (Loss): {self.state.symbol} at {self.state.current_roi_pct:.1f}% - {decision.reasoning}")
+                
+                # 🚨 CRITICAL FIX: STOP MONITORING IMMEDIATELY after SELL signal!
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return  # Exit immediately, no more signals
             
-            # Mark as stopped
+            # Mark as stopped (for positive ROI path only)
             self.state.stop_reason = "AI_FULL_EXIT"
             self.state.signals_sent.append("AI_FULL_EXIT")
             

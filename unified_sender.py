@@ -545,8 +545,16 @@ class TelegramSignalService:
         logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         
-        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown)
-        # Use shorter cooldown for exit signals to prevent spam while ensuring delivery
+        # 🚨 CRITICAL: Strict deduplication - Check if EXACT same ROI signal sent within 5 seconds
+        dedup_key = f"{token_address}:TP:{roi_percent:.1f}"
+        current_time = time.time()
+        if dedup_key in self._memory_signals:
+            last_send_time = self._memory_signals[dedup_key]
+            if current_time - last_send_time < 5:  # 5 second window for exact duplicates
+                logger.warning(f"🚫 [EXACT_DUPLICATE] Blocking identical TP signal for {token_name} at {roi_percent:.1f}% (sent {current_time - last_send_time:.1f}s ago)")
+                return True
+        
+        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown for different ROIs)
         if self._is_duplicate_exit_signal(token_data, "take_profit", level, cooldown_seconds=30):
             logger.warning(f"🚫 [DUPLICATE_BLOCKED] TP signal for {token_name} sent within last 30s - preventing spam")
             return True  # Return success to not trigger retries
@@ -646,8 +654,16 @@ class TelegramSignalService:
         logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         
-        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown)
-        # Use shorter cooldown for exit signals to prevent spam while ensuring delivery
+        # 🚨 CRITICAL: Strict deduplication - Check if EXACT same ROI SELL signal sent within 5 seconds
+        dedup_key = f"{token_address}:SELL:{roi_percent:.1f}"
+        current_time = time.time()
+        if dedup_key in self._memory_signals:
+            last_send_time = self._memory_signals[dedup_key]
+            if current_time - last_send_time < 5:  # 5 second window for exact duplicates
+                logger.warning(f"🚫 [EXACT_DUPLICATE] Blocking identical SELL signal for {token_name} at {roi_percent:.1f}% (sent {current_time - last_send_time:.1f}s ago)")
+                return True
+        
+        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown for different ROIs)
         if self._is_duplicate_exit_signal(token_data, "sell", None, cooldown_seconds=30):
             logger.warning(f"🚫 [DUPLICATE_BLOCKED] SELL signal for {token_name} sent within last 30s - preventing spam")
             return True  # Return success to not trigger retries

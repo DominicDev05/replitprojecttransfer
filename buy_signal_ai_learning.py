@@ -148,7 +148,19 @@ class BuySignalAILearning:
         
         # 🎯 SIMPLE PROFITABILITY LOGIC (based on ACTUAL ROI)
         
-        # Clear profits: +30% or higher = PROFITABLE (regardless of security)
+        # 🚨 CRITICAL FIX: Check worst drawdown - tokens that dipped >25% are NOT successful
+        # Even if they later recovered to profit!
+        worst_drawdown = token_data.get("worst_drawdown_pct", 0)
+        if worst_drawdown < -25:
+            # Token dipped below -25% stop loss threshold - NOT A SUCCESS
+            return {
+                "sustainable": False,
+                "clear_failure": True,
+                "is_profitable": False,
+                "reason": f"Hit stop loss ({worst_drawdown:.1f}% worst drawdown) - even though final ROI was {final_roi:.1f}%"
+            }
+        
+        # Clear profits: +30% or higher = PROFITABLE (if didn't hit stop loss)
         if final_roi >= 30:
             # Check if it's sustainable (held gains) or just a spike
             is_sustainable = holding_time_minutes >= 60  # At least 1 hour
@@ -156,7 +168,7 @@ class BuySignalAILearning:
                 "sustainable": is_sustainable,
                 "clear_failure": False,
                 "is_profitable": True,  # ✅ This is the key fix!
-                "reason": f"Profitable: {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min"
+                "reason": f"Profitable: {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min (Worst: {worst_drawdown:.1f}%)"
             }
         
         # Moderate profits: +10% to +29% = PROFITABLE (but lower quality)

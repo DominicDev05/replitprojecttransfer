@@ -1,0 +1,45 @@
+{
+  "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV_sell": {
+    "timestamp": 1760008397.0973074,
+    "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
+    "token_name": "Flip Strategies",
+    "signal_type": "sell",
+    "process_id": 98,
+    "content_hash": "f1b728eb2c86b2c0",
+    "metadata": {
+      "token_name": "Flip Strategies",
+      "roi_percent": -31.70534045106966,
+      "reason": "Stop Loss: -31.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 12.253580095569292
+    }
+  },
+  "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump_sell": {
+    "timestamp": 1760008399.6674685,
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "token_name": "6mths to live",
+    "signal_type": "sell",
+    "process_id": 98,
+    "content_hash": "3fc5052f21476173",
+    "metadata": {
+      "token_name": "6mths to live",
+      "roi_percent": -27.796312148624576,
+      "reason": "Stop Loss: -27.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.196946921282344
+    }
+  },
+  "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump_take_profit_partial": {
+    "timestamp": 1760008757.004477,
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "token_name": "6mths to live",
+    "signal_type": "take_profit_partial",
+    "process_id": 98,
+    "content_hash": "5e21ee085fdf49ca",
+    "metadata": {
+      "token_name": "6mths to live",
+      "level": "partial",
+      "roi_percent": 65.80219829419534,
+      "reason": "AI Partial Exit (10%): Take 10% profits: prudent risk management. Current ROI: +65.8%",
+      "monitoring_continues": true
+    }
+  }
+}
