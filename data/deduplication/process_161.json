@@ -1,0 +1,106 @@
+{
+  "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump_buy": {
+    "timestamp": 1760035727.468607,
+    "token_address": "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump",
+    "token_name": "Spark",
+    "signal_type": "buy",
+    "process_id": 161,
+    "content_hash": "32057825474374c3",
+    "metadata": {
+      "token_name": "Spark",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Spark:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump_sell": {
+    "timestamp": 1760038423.3072834,
+    "token_address": "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump",
+    "token_name": "Spark",
+    "signal_type": "sell",
+    "process_id": 161,
+    "content_hash": "61038af8e12172fa",
+    "metadata": {
+      "token_name": "Spark",
+      "roi_percent": -25.936094862918306,
+      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.7484322981039683
+    }
+  },
+  "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_sell": {
+    "timestamp": 1760039527.4594202,
+    "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+    "token_name": "Delusional Bull",
+    "signal_type": "sell",
+    "process_id": 161,
+    "content_hash": "3320b0180f7a49f2",
+    "metadata": {
+      "token_name": "Delusional Bull",
+      "roi_percent": -30.97004534966982,
+      "reason": "Stop Loss: -31.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.37954798817634583
+    }
+  },
+  "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump_buy": {
+    "timestamp": 1760040244.3587468,
+    "token_address": "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump",
+    "token_name": "\u05d7\u05d9",
+    "signal_type": "buy",
+    "process_id": 161,
+    "content_hash": "a4381a0091f84063",
+    "metadata": {
+      "token_name": "\u05d7\u05d9",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on \u05d7\u05d9:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump_buy": {
+    "timestamp": 1760040435.867001,
+    "token_address": "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump",
+    "token_name": "Solana Is My Home",
+    "signal_type": "buy",
+    "process_id": 161,
+    "content_hash": "ccde98d1658f6a62",
+    "metadata": {
+      "token_name": "Solana Is My Home",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Solana Is My Home:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump_sell": {
+    "timestamp": 1760041260.1363664,
+    "token_address": "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump",
+    "token_name": "\u05d7\u05d9",
+    "signal_type": "sell",
+    "process_id": 161,
+    "content_hash": "26fd902e625ebbea",
+    "metadata": {
+      "token_name": "\u05d7\u05d9",
+      "roi_percent": -25.370825731736335,
+      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.28178367495536805
+    }
+  },
+  "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump_sell": {
+    "timestamp": 1760041928.012585,
+    "token_address": "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump",
+    "token_name": "Solana Is My Home",
+    "signal_type": "sell",
+    "process_id": 161,
+    "content_hash": "bf89ca210695517d",
+    "metadata": {
+      "token_name": "Solana Is My Home",
+      "roi_percent": -25.74710814349685,
+      "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.41410098916954463
+    }
+  }
+}

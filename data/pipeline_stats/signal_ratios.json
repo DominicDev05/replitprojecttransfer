@@ -1,226 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759938303.1990159,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 174474.40372510263,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759938491.9011552,
-      "token_name": "GLEEBO",
-      "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GLEEBO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 215585.28180922038,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759939783.4370594,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Pik:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historica...",
-      "market_cap": 83144.0929525704,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759940153.981011,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 164856.73512644687,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759941633.0265582,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Pik:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historica...",
-      "market_cap": 83144.0929525704,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759942008.354753,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 164856.73512644687,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759943479.6626785,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 63.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (63% confidence)\n\n**Why Pik is a BUY:**\n1. viral social activity\n2. excellent liquidity 55.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 83144.0929525704,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759944033.6713462,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 164856.73512644687,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759947517.065395,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 202874.69234708435,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759947527.61579,
-      "token_name": "DigiFrens",
-      "token_address": "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 62.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why DigiFrens is a BUY:**\n1. strong social presence\n2. excellent liquidity 50.7%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 66132.98317849546,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759947898.918668,
-      "token_name": "Flip Strategies",
-      "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Flip Strategies is a BUY:**\n1. viral social activity\n2. good liquidity 47.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 312969.4626467194,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759947905.2773128,
-      "token_name": "Justice for Kaya",
-      "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
-      "category": "HIGH_CONVICTION",
-      "ai_confidence": 70.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Justice for Kaya is a BUY:**\n1. viral social activity\n2. excellent liquidity 51.2%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
-      "market_cap": 98268.45374913183,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759947911.020906,
-      "token_name": "Opanarchy",
-      "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 52.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
-      "market_cap": 62662.72754163427,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759949385.4292264,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 60.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why PEPECOIN is a BUY:**\n1. strong social presence\n2. good liquidity 31.2%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 202874.69234708435,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759949769.6522896,
-      "token_name": "Flip Strategies",
-      "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Flip Strategies is a BUY:**\n1. viral social activity\n2. good liquidity 45.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 312969.4626467194,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759949781.0612283,
-      "token_name": "memories",
-      "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 52280.8425115509,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759951248.5705922,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 202874.69234708435,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759951628.0707324,
-      "token_name": "Flip Strategies",
-      "token_address": "8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Flip Strategies is a BUY:**\n1. viral social activity\n2. good liquidity 40.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 312969.4626467194,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759951644.6364975,
-      "token_name": "memories",
-      "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 52280.8425115509,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759952388.7870917,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 68.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Pik is a BUY:**\n1. viral social activity\n2. good liquidity 31.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 161375.60173558118,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759953143.0950015,
-      "token_name": "DigiFrens",
-      "token_address": "Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on DigiFrens:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
-      "market_cap": 66132.98317849546,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759953519.6243134,
-      "token_name": "memories",
-      "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on memories:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 52280.8425115509,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759963584.840228,
       "token_name": "memories",
       "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
@@ -1009,8 +789,38 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
       "market_cap": 34411.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760038170.7790797,
+      "token_name": "Delusional Bull",
+      "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Delusional Bull:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bui...",
+      "market_cap": 100552.33155955044,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760040260.2981505,
+      "token_name": "\u05d7\u05d9",
+      "token_address": "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on \u05d7\u05d9:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical...",
+      "market_cap": 50428.59756989103,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760040829.901887,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 36877.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760028031.197283,
-  "total_signals": 101
+  "last_updated": 1760040829.9018939,
+  "total_signals": 82
 }

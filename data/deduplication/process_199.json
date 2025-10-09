@@ -12,5 +12,33 @@
       "reason": "Stop Loss: -39.7% loss exceeds 25.0% limit",
       "monitoring_hours": 9.483284442491001
     }
+  },
+  "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_sell": {
+    "timestamp": 1760039515.3309324,
+    "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+    "token_name": "Delusional Bull",
+    "signal_type": "sell",
+    "process_id": 199,
+    "content_hash": "3320b0180f7a49f2",
+    "metadata": {
+      "token_name": "Delusional Bull",
+      "roi_percent": -30.97004534966982,
+      "reason": "Stop Loss: -31.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.3733500164747238
+    }
+  },
+  "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump_sell": {
+    "timestamp": 1760041267.024506,
+    "token_address": "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump",
+    "token_name": "\u05d7\u05d9",
+    "signal_type": "sell",
+    "process_id": 199,
+    "content_hash": "26fd902e625ebbea",
+    "metadata": {
+      "token_name": "\u05d7\u05d9",
+      "roi_percent": -25.370825731736335,
+      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.2794706149895986
+    }
   }
 }
