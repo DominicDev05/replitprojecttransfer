@@ -306,19 +306,6 @@
       "monitoring_continues": true
     }
   },
-  "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump_sell": {
-    "timestamp": 1760009985.8843694,
-    "ttl": 3600,
-    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Justice for Kaya",
-      "roi_percent": -26.44671243246065,
-      "reason": "Stop Loss: -26.4% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.0949982973602083
-    }
-  },
   "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_buy": {
     "timestamp": 1760012162.4440267,
     "ttl": 86400,
@@ -335,16 +322,16 @@
     }
   },
   "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
-    "timestamp": 1760012805.8047273,
+    "timestamp": 1760014136.1310117,
     "ttl": 3600,
     "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "ni hao fine shyt",
-      "roi_percent": -37.26976662477534,
-      "reason": "Stop Loss: -37.3% loss exceeds 25.0% limit",
-      "monitoring_hours": 3.360536363389757e-05
+      "roi_percent": -49.61959973513871,
+      "reason": "Stop Loss: -49.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.109772629208035e-05
     }
   },
   "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_buy": {

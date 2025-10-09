@@ -939,8 +939,28 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Delusional Bull is a BUY:**\n1. strong social presence\n2. good liquidity 35.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
       "market_cap": 131308.20294185018,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760014126.5030894,
+      "token_name": "Justice for Kaya",
+      "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Justice for Kaya:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 126606.85156236075,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760014135.4704113,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 74001.8126341205,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760012907.0326083,
-  "total_signals": 94
+  "last_updated": 1760014135.4704163,
+  "total_signals": 96
 }

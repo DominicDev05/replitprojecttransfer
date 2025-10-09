@@ -4323,5 +4323,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS"
+  },
+  {
+    "timestamp": 1760014135.5426629,
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "token_symbol": "NIHAO",
+    "token_name": "ni hao fine shyt",
+    "entry_market_cap": 74001,
+    "entry_liquidity": 22690,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -49.61959973513871,
+    "learning_roi": -49.61959973513871,
+    "max_roi": 0.0,
+    "hours_held": 1.4953811963399251e-05,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -49.6%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss"
   }
 ]

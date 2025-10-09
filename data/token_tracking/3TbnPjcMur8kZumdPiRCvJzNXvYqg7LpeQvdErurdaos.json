@@ -2,43 +2,43 @@
   "address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
   "symbol": "NIHAO",
   "name": "ni hao fine shyt",
-  "entry_time": 1760012805.1714268,
-  "entry_price": 4.642e-05,
+  "entry_time": 1760014135.4742804,
+  "entry_price": 3.728e-05,
   "entry_market_cap": 74001,
-  "entry_liquidity": 25069,
+  "entry_liquidity": 22690,
   "chart_momentum": "unknown",
   "social_strength": 70,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 50.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1760272005.1714268,
-  "max_price_seen": 4.642e-05,
-  "current_price": 4.642e-05,
-  "last_price_update": 1760012805.2337036,
-  "ath_price": 4.642e-05,
-  "ath_timestamp": 1760012805.1714268,
+  "monitoring_deadline": 1760273335.4742804,
+  "max_price_seen": 3.728e-05,
+  "current_price": 3.728e-05,
+  "last_price_update": 1760014135.5279381,
+  "ath_price": 3.728e-05,
+  "ath_timestamp": 1760014135.4742804,
   "ath_market_cap": 74001,
-  "current_market_cap": 46421,
+  "current_market_cap": 37282,
   "max_market_cap": 74001,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00013926,
+      "target_price": 0.00011184000000000001,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0002321,
+      "target_price": 0.0001864,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00037136,
+      "target_price": 0.00029824,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -47,7 +47,7 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1760012806.6030972,
+  "last_signal_time": 1760014136.9494586,
   "signals_sent": [
     "SELL",
     "SELL"
@@ -55,12 +55,12 @@
   "tp_signals_count": 0,
   "worst_drawdown_pct": 0.0,
   "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1760012807.1209135,
-  "final_price": 4.642e-05,
-  "final_roi_pct": -37.26976662477534,
+  "stop_time": 1760014137.4986837,
+  "final_price": 3.728e-05,
+  "final_roi_pct": -49.61959973513871,
   "roi_history": [
     {
-      "timestamp": 1760012805.2337055,
+      "timestamp": 1760014135.527939,
       "roi": 0.0
     }
   ]

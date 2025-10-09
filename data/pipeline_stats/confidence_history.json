@@ -1,27 +1,5 @@
 [
   {
-    "timestamp": 1759633481.526956,
-    "datetime": "2025-10-05 03:04:41",
-    "token_name": "Calvin",
-    "ai_confidence": 65.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759633481.6117406,
-    "datetime": "2025-10-05 03:04:41",
-    "token_name": "Calvin",
-    "ai_confidence": 65.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759634135.4393635,
     "datetime": "2025-10-05 03:15:35",
     "token_name": "Calvin",
@@ -5493,6 +5471,28 @@
     "datetime": "2025-10-09 12:42:18",
     "token_name": "we are brob",
     "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760014126.3427238,
+    "datetime": "2025-10-09 12:48:46",
+    "token_name": "Justice for Kaya",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760014135.4186943,
+    "datetime": "2025-10-09 12:48:55",
+    "token_name": "ni hao fine shyt",
+    "ai_confidence": 50.0,
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "DATA_COLLECTION",

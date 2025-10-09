@@ -526,17 +526,17 @@
     }
   },
   "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
-    "timestamp": 1760012805.8047512,
+    "timestamp": 1760014136.131025,
     "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
     "token_name": "ni hao fine shyt",
     "signal_type": "sell",
-    "process_id": 3960,
-    "content_hash": "90f9fe028b68179a",
+    "process_id": 6033,
+    "content_hash": "5cc9ee5caafd65c1",
     "metadata": {
       "token_name": "ni hao fine shyt",
-      "roi_percent": -37.26976662477534,
-      "reason": "Stop Loss: -37.3% loss exceeds 25.0% limit",
-      "monitoring_hours": 3.360536363389757e-05
+      "roi_percent": -49.61959973513871,
+      "reason": "Stop Loss: -49.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.109772629208035e-05
     }
   },
   "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_buy": {

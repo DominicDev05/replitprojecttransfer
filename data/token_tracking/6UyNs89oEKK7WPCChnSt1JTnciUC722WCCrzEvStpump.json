@@ -2,43 +2,43 @@
   "address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
   "symbol": "Kaya",
   "name": "Justice for Kaya",
-  "entry_time": 1760009643.388868,
-  "entry_price": 0.0001454,
-  "entry_market_cap": 153244,
-  "entry_liquidity": 49860,
+  "entry_time": 1760014126.5094125,
+  "entry_price": 0.0001249,
+  "entry_market_cap": 126606,
+  "entry_liquidity": 46516,
   "chart_momentum": "unknown",
   "social_strength": 70,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 50.0,
-  "status": "STOPPED",
-  "monitoring_deadline": 1760268843.388868,
-  "max_price_seen": 0.0001454,
-  "current_price": 0.0001127,
-  "last_price_update": 1760009985.3631773,
-  "ath_price": 0.0001454,
-  "ath_timestamp": 1760009643.388868,
-  "ath_market_cap": 153244,
-  "current_market_cap": 112716,
-  "max_market_cap": 153244,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760273326.5094125,
+  "max_price_seen": 0.0001266,
+  "current_price": 0.000125,
+  "last_price_update": 1760014238.0301094,
+  "ath_price": 0.0001266,
+  "ath_timestamp": 1760014197.303468,
+  "ath_market_cap": 126666,
+  "current_market_cap": 125084,
+  "max_market_cap": 126666,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00043620000000000003,
+      "target_price": 0.0003747,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.000727,
+      "target_price": 0.0006245000000000001,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0011632,
+      "target_price": 0.0009992,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -47,77 +47,30 @@
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1760009986.8053076,
-  "signals_sent": [
-    "SELL",
-    "SELL"
-  ],
+  "last_signal_time": 0,
+  "signals_sent": [],
   "tp_signals_count": 0,
-  "worst_drawdown_pct": -24.328521834460076,
-  "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1760009987.3443944,
-  "final_price": 0.0001127,
-  "final_roi_pct": -26.44671243246065,
+  "worst_drawdown_pct": -1.3767120041704184,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1760009643.450882,
+      "timestamp": 1760014126.5701942,
       "roi": 0.0
     },
     {
-      "timestamp": 1760009677.1996572,
-      "roi": -5.078175980788807
+      "timestamp": 1760014160.3376546,
+      "roi": -1.3348498491382714
     },
     {
-      "timestamp": 1760009714.1211252,
-      "roi": -9.379812586463418
+      "timestamp": 1760014197.3034556,
+      "roi": -1.3767120041704184
     },
     {
-      "timestamp": 1760009744.7417161,
-      "roi": -14.606118347210984
-    },
-    {
-      "timestamp": 1760009767.4375043,
-      "roi": -14.606118347210984
-    },
-    {
-      "timestamp": 1760009798.414715,
-      "roi": -14.548041032601603
-    },
-    {
-      "timestamp": 1760009828.9254866,
-      "roi": -15.56472031531414
-    },
-    {
-      "timestamp": 1760009859.7058551,
-      "roi": -15.56472031531414
-    },
-    {
-      "timestamp": 1760009890.3618717,
-      "roi": -15.639764036438622
-    },
-    {
-      "timestamp": 1760009906.3728633,
-      "roi": -21.91602933883219
-    },
-    {
-      "timestamp": 1760009921.8914008,
-      "roi": -21.902325702800763
-    },
-    {
-      "timestamp": 1760009938.1051674,
-      "roi": -21.902325702800763
-    },
-    {
-      "timestamp": 1760009953.0340734,
-      "roi": -24.328521834460076
-    },
-    {
-      "timestamp": 1760009968.9259508,
-      "roi": -24.328521834460076
-    },
-    {
-      "timestamp": 1760009985.3631778,
-      "roi": -24.328521834460076
+      "timestamp": 1760014238.03011,
+      "roi": 0.04739111890431733
     }
   ]
 }

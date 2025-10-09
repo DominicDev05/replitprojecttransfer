@@ -6032,5 +6032,33 @@
     "pattern_match_count": 708,
     "historical_win_rate": 0.03389830508474576,
     "datetime": "2025-10-09 12:42:18"
+  },
+  {
+    "token_name": "Justice for Kaya",
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "timestamp": 1760014126.3427238,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 126606.85156236075,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Justice for Kaya:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+    "pattern_match_count": 708,
+    "historical_win_rate": 0.03389830508474576,
+    "datetime": "2025-10-09 12:48:46"
+  },
+  {
+    "token_name": "ni hao fine shyt",
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "timestamp": 1760014135.4186943,
+    "ai_confidence": 50.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 74001.8126341205,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+    "pattern_match_count": 708,
+    "historical_win_rate": 0.03389830508474576,
+    "datetime": "2025-10-09 12:48:55"
   }
 ]
