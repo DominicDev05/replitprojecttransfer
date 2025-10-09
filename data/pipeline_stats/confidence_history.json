@@ -1,16 +1,5 @@
 [
   {
-    "timestamp": 1759338072.438817,
-    "datetime": "2025-10-01 17:01:12",
-    "token_name": "Niggafun",
-    "ai_confidence": 45.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759338377.2178729,
     "datetime": "2025-10-01 17:06:17",
     "token_name": "WooF! \ud83d\udc36 Coin",
@@ -5491,6 +5480,17 @@
   {
     "timestamp": 1759969508.0737603,
     "datetime": "2025-10-09 00:25:08",
+    "token_name": "Opanarchy",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1759969829.943993,
+    "datetime": "2025-10-09 00:30:29",
     "token_name": "Opanarchy",
     "ai_confidence": 45.0,
     "confidence_analyzer_score": 0,

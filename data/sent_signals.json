@@ -247,19 +247,6 @@
       "signal_category": "LEARNING_SIGNAL"
     }
   },
-  "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump_sell": {
-    "timestamp": 1759966020.2138932,
-    "ttl": 3600,
-    "token_address": "7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "memories",
-      "roi_percent": -31.46327467482785,
-      "reason": "Stop Loss: -31.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 5.477733082241482e-05
-    }
-  },
   "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_buy": {
     "timestamp": 1759963672.0908532,
     "ttl": 86400,
@@ -344,6 +331,19 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Pokemon is a BUY:**\n1. viral social activity\n2. excellent liquidity 87.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "ai_confidence": 73.0,
       "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_sell": {
+    "timestamp": 1759969818.3060422,
+    "ttl": 3600,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "SOL\u4eba\u751f",
+      "roi_percent": -30.825027828833264,
+      "reason": "Stop Loss: -30.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.4232270398404863
     }
   }
 }

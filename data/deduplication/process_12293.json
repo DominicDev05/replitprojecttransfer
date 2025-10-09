@@ -1,0 +1,16 @@
+{
+  "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump_sell": {
+    "timestamp": 1759969818.3066902,
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "token_name": "SOL\u4eba\u751f",
+    "signal_type": "sell",
+    "process_id": 12293,
+    "content_hash": "b435750fb74b1294",
+    "metadata": {
+      "token_name": "SOL\u4eba\u751f",
+      "roi_percent": -30.825027828833264,
+      "reason": "Stop Loss: -30.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.4232270398404863
+    }
+  }
+}
