@@ -1,76 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759934204.2508025,
-      "token_name": "GLEEBO",
-      "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GLEEBO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 252805.75087608316,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759934218.1916127,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "HIGH_CONVICTION",
-      "ai_confidence": 73.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Pik is a BUY:**\n1. viral social activity\n2. excellent liquidity 58.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 81669.61769325266,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759934420.051809,
-      "token_name": "Sol Our Unshaken Loyalty",
-      "token_address": "HFF8f7xsGzW7CSLRYDKwEWKraLDTVKquRV6FtKUNpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Sol Our Unshaken Loyalty:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will...",
-      "market_cap": 186331.38449315654,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759936066.7696447,
-      "token_name": "GLEEBO",
-      "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GLEEBO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 252805.75087608316,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759936071.6582496,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Pik:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historica...",
-      "market_cap": 81669.61769325266,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759936442.4085736,
-      "token_name": "Sol Our Unshaken Loyalty",
-      "token_address": "HFF8f7xsGzW7CSLRYDKwEWKraLDTVKquRV6FtKUNpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Sol Our Unshaken Loyalty:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will...",
-      "market_cap": 186331.38449315654,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759937921.5800712,
-      "token_name": "Pik",
-      "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 68.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Pik is a BUY:**\n1. viral social activity\n2. good liquidity 36.6%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 119662.16211831673,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759938303.1990159,
       "token_name": "PEPECOIN",
       "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
@@ -979,8 +909,98 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
       "market_cap": 35021.0,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760024362.381037,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 74001.8126341205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760026409.7042952,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 74001.8126341205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027594.9187603,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027619.3937287,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027655.5033872,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027678.6405423,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027713.6568198,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027758.4535437,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760027786.3701205,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 34411.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760019689.981387,
-  "total_signals": 98
+  "last_updated": 1760027786.3701284,
+  "total_signals": 100
 }

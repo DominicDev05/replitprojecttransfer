@@ -1,0 +1,31 @@
+{
+  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_take_profit_partial": {
+    "timestamp": 1760023054.541173,
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "token_name": "ni hao fine shyt",
+    "signal_type": "take_profit_partial",
+    "process_id": 755,
+    "content_hash": "5cc9ee5caafd65c1",
+    "metadata": {
+      "token_name": "ni hao fine shyt",
+      "level": "partial",
+      "roi_percent": 18.024531592865582,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +18.0%",
+      "monitoring_continues": true
+    }
+  },
+  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
+    "timestamp": 1760026410.3723738,
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "token_name": "ni hao fine shyt",
+    "signal_type": "sell",
+    "process_id": 755,
+    "content_hash": "5cc9ee5caafd65c1",
+    "metadata": {
+      "token_name": "ni hao fine shyt",
+      "roi_percent": -45.42100782421859,
+      "reason": "Stop Loss: -45.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.839505672454834e-05
+    }
+  }
+}

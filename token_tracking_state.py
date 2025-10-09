@@ -210,7 +210,9 @@ class TrackingState:
             return True
         if self.is_expired:
             return True
-        if self.take_profits_hit >= 3:
+        if self.tp_signals_count >= 3:
+            return True
+        if any("SELL" in signal for signal in self.signals_sent):
             return True
         if self.stop_reason is not None:
             return True

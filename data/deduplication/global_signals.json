@@ -13,38 +13,6 @@
       "monitoring_hours": 10.623680360184775
     }
   },
-  "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump_buy": {
-    "timestamp": 1759934204.9018998,
-    "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
-    "token_name": "GLEEBO",
-    "signal_type": "buy",
-    "process_id": 152,
-    "content_hash": "db570fc2c97a0b7e",
-    "metadata": {
-      "token_name": "GLEEBO",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GLEEBO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_buy": {
-    "timestamp": 1759934218.1725118,
-    "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
-    "token_name": "Pik",
-    "signal_type": "buy",
-    "process_id": 204,
-    "content_hash": "37c4b05effc6a5d8",
-    "metadata": {
-      "token_name": "Pik",
-      "signal_type": "HIGH_CONVICTION",
-      "conviction_score": 7,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why Pik is a BUY:**\n1. viral social activity\n2. excellent liquidity 58.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 73.0,
-      "signal_category": "BUY_SIGNAL"
-    }
-  },
   "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_take_profit_partial": {
     "timestamp": 1759964312.9432826,
     "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
@@ -58,22 +26,6 @@
       "roi_percent": 15.924399690162664,
       "reason": "AI Partial Exit (10%): Take 10% profits: prudent risk management. Current ROI: +15.9%",
       "monitoring_continues": true
-    }
-  },
-  "HFF8f7xsGzW7CSLRYDKwEWKraLDTVKquRV6FtKUNpump_buy": {
-    "timestamp": 1759934420.698489,
-    "token_address": "HFF8f7xsGzW7CSLRYDKwEWKraLDTVKquRV6FtKUNpump",
-    "token_name": "Sol Our Unshaken Loyalty",
-    "signal_type": "buy",
-    "process_id": 152,
-    "content_hash": "2f2378fd2e74aef1",
-    "metadata": {
-      "token_name": "Sol Our Unshaken Loyalty",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Sol Our Unshaken Loyalty:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
     }
   },
   "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_sell": {
@@ -104,20 +56,6 @@
       "monitoring_hours": 2.013832362294197
     }
   },
-  "HFF8f7xsGzW7CSLRYDKwEWKraLDTVKquRV6FtKUNpump_sell": {
-    "timestamp": 1759938291.6034117,
-    "token_address": "HFF8f7xsGzW7CSLRYDKwEWKraLDTVKquRV6FtKUNpump",
-    "token_name": "Sol Our Unshaken Loyalty",
-    "signal_type": "sell",
-    "process_id": 152,
-    "content_hash": "998d0241570970ac",
-    "metadata": {
-      "token_name": "Sol Our Unshaken Loyalty",
-      "roi_percent": -29.714325581894585,
-      "reason": "Stop Loss: -29.7% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.5135088972250621
-    }
-  },
   "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump_sell": {
     "timestamp": 1759952960.2690115,
     "token_address": "Gfvayte2S8QofiRsSXhdX1XX1CbcXvZP9jJkAU5Ypump",
@@ -130,21 +68,6 @@
       "roi_percent": 13.489697908597986,
       "reason": "AI Full Exit: Full exit: risk management. Final ROI: +13.5%",
       "monitoring_hours": 0.15857708791891734
-    }
-  },
-  "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump_take_profit_partial": {
-    "timestamp": 1759939635.7949667,
-    "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
-    "token_name": "GLEEBO",
-    "signal_type": "take_profit_partial",
-    "process_id": 204,
-    "content_hash": "db570fc2c97a0b7e",
-    "metadata": {
-      "token_name": "GLEEBO",
-      "level": "partial",
-      "roi_percent": 15.314609086903078,
-      "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +15.3%",
-      "monitoring_continues": true
     }
   },
   "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump_take_profit_partial": {
@@ -526,17 +449,17 @@
     }
   },
   "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
-    "timestamp": 1760014136.131025,
+    "timestamp": 1760026410.3723738,
     "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
     "token_name": "ni hao fine shyt",
     "signal_type": "sell",
-    "process_id": 6033,
+    "process_id": 755,
     "content_hash": "5cc9ee5caafd65c1",
     "metadata": {
       "token_name": "ni hao fine shyt",
-      "roi_percent": -49.61959973513871,
-      "reason": "Stop Loss: -49.6% loss exceeds 25.0% limit",
-      "monitoring_hours": 2.109772629208035e-05
+      "roi_percent": -45.42100782421859,
+      "reason": "Stop Loss: -45.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.839505672454834e-05
     }
   },
   "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_buy": {
@@ -567,6 +490,21 @@
       "roi_percent": -25.660016378117096,
       "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
       "monitoring_hours": 0.07344102607833014
+    }
+  },
+  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_take_profit_partial": {
+    "timestamp": 1760023055.6565065,
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "token_name": "ni hao fine shyt",
+    "signal_type": "take_profit_partial",
+    "process_id": 745,
+    "content_hash": "5cc9ee5caafd65c1",
+    "metadata": {
+      "token_name": "ni hao fine shyt",
+      "level": "partial",
+      "roi_percent": 18.024531592865582,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +18.0%",
+      "monitoring_continues": true
     }
   }
 }

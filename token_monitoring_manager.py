@@ -338,17 +338,21 @@ class TokenMonitor:
                 reasoning=decision.reasoning
             )
             
-            # Send partial take-profit signal with AI reasoning (monitoring continues)
+            # Update position tracking BEFORE sending signal (so TP count is accurate)
+            self.state.take_profits_hit += 1
+            self.state.tp_signals_count += 1  # Increment TP signal counter
+            
+            # Check if this is the 3rd TP (final one)
+            is_final_tp = (self.state.tp_signals_count >= 3)
+            
+            # Send partial take-profit signal with AI reasoning
             await self.manager._send_take_profit_signal(
                 self.state, 
                 None,  # No fixed TP level for AI decisions
                 f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
-                will_stop_monitoring=False  # Partial exits continue monitoring
+                will_stop_monitoring=is_final_tp  # Stop monitoring after 3rd TP
             )
             
-            # Update position tracking
-            self.state.take_profits_hit += 1
-            self.state.tp_signals_count += 1  # Increment TP signal counter
             self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
             
             logger.info(f"🧠 AI Partial Exit: {self.state.symbol} - {decision.reasoning} (TP #{self.state.tp_signals_count}/3)")
@@ -423,6 +427,7 @@ class TokenMonitor:
                 will_stop_monitoring=False  # Trailing stops continue monitoring
             )
             self.state.take_profits_hit += 1
+            self.state.tp_signals_count += 1  # Keep both fields in sync
             self.state.signals_sent.append("FALLBACK_TP")
             logger.info(f"📉 Fallback TP for {self.state.symbol}: {self.state.drawdown_from_peak_pct:.1f}% retracement")
     
@@ -642,29 +647,10 @@ class TokenMonitor:
             return self.state.stop_reason
         elif self.state.is_expired:
             return StopReason.TIME_EXPIRED
-        # FIXED: Never stop monitoring just for hitting take-profit levels!
-        # Continue monitoring for moon bag potential even after 3/3 TP hits
-        # Only stop for real exit signals (sell, death spiral, etc.)
-        elif self.state.take_profits_hit >= 3:
-            # AI DECISION: Should we continue monitoring for moon potential?
-            try:
-                token_data = build_enriched_token_data(self.state)
-                
-                # Check if token has continued moon potential
-                # Fallback moon potential assessment (method not available in current AI)
-                moon_potential = 0.5  # Default moon potential when AI method unavailable
-                
-                if moon_potential > 0.5:  # High moon potential - keep monitoring!
-                    logger.info(f"🚀 MOON BAG MODE: {self.state.symbol} has {moon_potential:.1%} moon potential - extending monitoring")
-                    return None  # Don't stop monitoring yet
-                else:
-                    logger.info(f"✅ MONITORING COMPLETE: {self.state.symbol} moon potential {moon_potential:.1%} - stopping monitoring")
-                    return StopReason.MAX_TAKE_PROFITS
-                    
-            except Exception as e:
-                logger.error(f"❌ Failed moon potential assessment: {e}")
-                # Fallback: extend monitoring time for safety
-                return None
+        # Stop monitoring after 3 TP signals (max allowed)
+        elif self.state.tp_signals_count >= 3:
+            logger.info(f"✅ MONITORING COMPLETE: {self.state.symbol} reached max 3 TP signals - stopping monitoring")
+            return StopReason.MAX_TAKE_PROFITS
         else:
             return StopReason.NO_ACTIVITY
 
@@ -841,6 +827,13 @@ class TokenMonitoringManager:
         logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
         print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
         try:
+            # 🚨 DUPLICATE PREVENTION: Block if signal sent within last 30 seconds
+            current_time = time.time()
+            if state.last_signal_time and (current_time - state.last_signal_time) < 30:
+                time_since = current_time - state.last_signal_time
+                logger.warning(f"🚫 DUPLICATE BLOCKED: TP signal for {state.name} sent {time_since:.1f}s ago (< 30s cooldown)")
+                return
+            
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
@@ -867,6 +860,9 @@ class TokenMonitoringManager:
             monitoring_continues = not will_stop_monitoring
             
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
+            
+            # Mark signal as sent and update timestamp
+            state.last_signal_time = time.time()
             logger.info(f"✅ SAFE SIGNAL: Take-profit sent for {state.name} (from active monitoring)")
             
             # 📊 LOG TO HOURLY STATS
@@ -930,6 +926,13 @@ class TokenMonitoringManager:
         logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         try:
+            # 🚨 DUPLICATE PREVENTION: Block if signal sent within last 30 seconds
+            current_time = time.time()
+            if state.last_signal_time and (current_time - state.last_signal_time) < 30:
+                time_since = current_time - state.last_signal_time
+                logger.warning(f"🚫 DUPLICATE BLOCKED: SELL signal for {state.name} sent {time_since:.1f}s ago (< 30s cooldown)")
+                return
+            
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
