@@ -14,9 +14,41 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - **Buy Signal System LOCKED** - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval
 - **NO SAFETY FILTERS FOR ACTIVE POSITIONS** - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
-## Recent Critical Fixes (Oct 8, 2025)
+## Recent Critical Fixes
 
-### 3-Tier Classification System with Golden Rules (Latest)
+### Intelligent 3-TP Exit System (Oct 9, 2025)
+**Problem:** Need intelligent timing and sizing for 3 take-profit signals per token to maximize returns while securing profits.
+
+**Complete Solution:**
+1. **Position-Aware Percentage Sizing**:
+   - **TP 1/3 (15-25%)**: Secure early profits, prevent total loss
+   - **TP 2/3 (30-50%)**: Capture momentum on strong runs
+   - **TP 3/3 (40-70%)**: Maximize peak capture, larger exit at tops
+   - AI dynamically adjusts within ranges based on ROI, momentum, risk factors
+
+2. **Moon Bag Advisory** (3rd TP only):
+   - Detects high upside potential: momentum >0.7, social >70, trend >0.7, velocity >5
+   - Suggests keeping remainder for "moonshot" if 2+ indicators strong
+   - Included in AI reasoning: "💼 MOON BAG: Consider keeping remainder for potential moonshot"
+
+3. **Clear Position Messaging**:
+   - Headers show "TAKE PROFIT #1", "TAKE PROFIT #2", "TAKE PROFIT #3"
+   - Monitoring status shows position: "Still monitoring (TP 1/3)"
+   - Final TP warning: "⚠️ FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN"
+
+4. **Database Cleanup**:
+   - Reclassified 16 tokens with >20% drawdown violations from NORMAL/SUCCESSFUL → FAILURE
+   - New distribution: 121 failures (79.1%), 11 normal (7.2%), 6 successful (3.9%)
+   - Ensures AI only learns from truly successful patterns
+
+**Implementation**:
+   - `ai_exit_decision_engine.py`: Position-aware context, percentage ranges, moon bag detection
+   - `unified_sender.py`: TP position extraction and warning messages
+   - `reclassify_drawdown_tokens.py`: Database cleanup with backup snapshots
+
+**Result:** AI now intelligently times and sizes 3 TPs to maximize profits, with clear user communication and clean learning data.
+
+### 3-Tier Classification System with Golden Rules (Oct 8, 2025)
 **Problem:** 66 duplicate token entries corrupting AI learning data, no distinction between mediocre and exceptional outcomes.
 
 **Complete Solution:**

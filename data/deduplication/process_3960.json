@@ -1,0 +1,16 @@
+{
+  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
+    "timestamp": 1760012805.8047512,
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "token_name": "ni hao fine shyt",
+    "signal_type": "sell",
+    "process_id": 3960,
+    "content_hash": "90f9fe028b68179a",
+    "metadata": {
+      "token_name": "ni hao fine shyt",
+      "roi_percent": -37.26976662477534,
+      "reason": "Stop Loss: -37.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 3.360536363389757e-05
+    }
+  }
+}

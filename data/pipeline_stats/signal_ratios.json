@@ -1,46 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1759923391.319179,
-      "token_name": "\ud83d\udeabCryingNTheCasino",
-      "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on \ud83d\udeabCryingNTheCasino:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help b...",
-      "market_cap": 102244.76149076277,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759923455.3182652,
-      "token_name": "\ud83d\udeabCryingNTheCasino",
-      "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
-      "category": "HIGH_CONVICTION",
-      "ai_confidence": 73.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why \ud83d\udeabCryingNTheCasino is a BUY:**\n1. viral social activity\n2. excellent liquidity 54.6%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral pot...",
-      "market_cap": 51014.0,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759923644.7220137,
-      "token_name": "PEPECOIN",
-      "token_address": "BCmpLG9wsbTCy5DxBM92SFHSSeLoXQxqgm9papiipump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on PEPECOIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 193896.1893696863,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1759925312.075452,
-      "token_name": "\ud83d\udeabCryingNTheCasino",
-      "token_address": "DbVhWYxBv9jyQdARFbjw7Vktbps9L6f9813JQC8xmoon",
-      "category": "HIGH_CONVICTION",
-      "ai_confidence": 73.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why \ud83d\udeabCryingNTheCasino is a BUY:**\n1. viral social activity\n2. excellent liquidity 55.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral pot...",
-      "market_cap": 48681.0,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1759934204.2508025,
       "token_name": "GLEEBO",
       "token_address": "75sZdJdJY8UPmeBFDMX3QzSBMgU9CzX4fTWJ7ToApump",
@@ -899,8 +859,88 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
       "market_cap": 89342.86187949135,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012161.8346467,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 74001.8126341205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012776.5042233,
+      "token_name": "6mths to live",
+      "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+      "market_cap": 216176.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012787.2329996,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 74001.8126341205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012800.6958961,
+      "token_name": "6mths to live",
+      "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on 6mths to live:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+      "market_cap": 216176.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012805.1677363,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 74001.8126341205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012871.2829273,
+      "token_name": "Delusional Bull",
+      "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Delusional Bull is a BUY:**\n1. strong social presence\n2. good liquidity 34.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 137989.69923993567,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012895.371409,
+      "token_name": "Opanarchy",
+      "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on Opanarchy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 62662.72754163427,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760012907.0326018,
+      "token_name": "Delusional Bull",
+      "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 60.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Delusional Bull is a BUY:**\n1. strong social presence\n2. good liquidity 35.8%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 131308.20294185018,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760010086.9491649,
-  "total_signals": 90
+  "last_updated": 1760012907.0326083,
+  "total_signals": 94
 }

@@ -1,0 +1,16 @@
+{
+  "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_sell": {
+    "timestamp": 1760013137.693815,
+    "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+    "token_name": "Delusional Bull",
+    "signal_type": "sell",
+    "process_id": 4652,
+    "content_hash": "814d779673496b90",
+    "metadata": {
+      "token_name": "Delusional Bull",
+      "roi_percent": -25.660016378117096,
+      "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.07344102607833014
+    }
+  }
+}

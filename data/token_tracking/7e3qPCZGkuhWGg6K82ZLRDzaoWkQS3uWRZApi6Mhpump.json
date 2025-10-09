@@ -1,0 +1,103 @@
+{
+  "address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+  "symbol": "DBULL",
+  "name": "Delusional Bull",
+  "entry_time": 1760012872.7220829,
+  "entry_price": 0.0001381,
+  "entry_market_cap": 137989,
+  "entry_liquidity": 47458,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 60.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760272072.7220829,
+  "max_price_seen": 0.0001381,
+  "current_price": 0.0001025,
+  "last_price_update": 1760013137.083425,
+  "ath_price": 0.0001381,
+  "ath_timestamp": 1760012872.7851043,
+  "ath_market_cap": 138099,
+  "current_market_cap": 102581,
+  "max_market_cap": 138099,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004143,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0006904999999999999,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0011048,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 1760013141.1488311,
+  "signals_sent": [
+    "SELL",
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -19.879845494930755,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760013141.6804976,
+  "final_price": 0.0001025,
+  "final_roi_pct": -25.660016378117096,
+  "roi_history": [
+    {
+      "timestamp": 1760012872.78509,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760012900.9258597,
+      "roi": 0.0797164991412359
+    },
+    {
+      "timestamp": 1760012936.329796,
+      "roi": -2.047989332483024
+    },
+    {
+      "timestamp": 1760012966.8610013,
+      "roi": -9.981230387929472
+    },
+    {
+      "timestamp": 1760012997.656578,
+      "roi": -9.981230387929472
+    },
+    {
+      "timestamp": 1760013013.231856,
+      "roi": -12.264021045155774
+    },
+    {
+      "timestamp": 1760013045.1149905,
+      "roi": -18.23551152628108
+    },
+    {
+      "timestamp": 1760013075.6109755,
+      "roi": -19.62112922044511
+    },
+    {
+      "timestamp": 1760013106.474708,
+      "roi": -19.62112922044511
+    },
+    {
+      "timestamp": 1760013137.0834258,
+      "roi": -19.879845494930755
+    }
+  ]
+}

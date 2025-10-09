@@ -585,15 +585,26 @@ class TelegramSignalService:
                 else:
                     return f"{market_cap:.0f}"
             
-            # Add monitoring status info
+            # Extract TP position from reason (AI includes "TP 1/3", "TP 2/3", etc.)
+            tp_position = "1/3"  # Default
+            if reason and "TP " in reason:
+                import re
+                match = re.search(r'TP (\d/\d)', reason)
+                if match:
+                    tp_position = match.group(1)
+            
+            # Add monitoring status info with position awareness
             monitoring_status = ""
-            if monitoring_continues:
-                monitoring_status = "\n🔄 **Still monitoring** for additional opportunities"
+            if tp_position == "3/3":
+                # Final TP - warn no more updates
+                monitoring_status = "\n⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**"
+            elif monitoring_continues:
+                monitoring_status = f"\n🔄 **Still monitoring** for additional opportunities (TP {tp_position})"
             else:
                 monitoring_status = "\n🛑 **Monitoring stopped** - No further signals for this token"
             
             # Create take-profit message with proper formatting
-            message = f"""🎯 **TAKE PROFIT ALERT** 🎯
+            message = f"""🎯 **TAKE PROFIT #{tp_position.split('/')[0]}** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📈 **ROI**: +{roi_percent:.1f}% ({_format_multiplier(roi_percent)})

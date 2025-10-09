@@ -40,6 +40,10 @@ class TechnicalContextAggregator:
             drawdown_from_peak = tracking_state.drawdown_from_peak_pct
             time_in_trade = (time.time() - tracking_state.entry_time) / 3600  # hours
             
+            # TP Position Tracking (for intelligent 3-signal strategy)
+            tp_signals_sent = getattr(tracking_state, 'tp_signals_count', 0)
+            remaining_tp_slots = 3 - tp_signals_sent
+            
             # Technical indicators
             context = {
                 # Performance metrics
@@ -47,6 +51,11 @@ class TechnicalContextAggregator:
                 'max_roi_achieved': max_roi,
                 'drawdown_from_peak': drawdown_from_peak,
                 'time_in_trade_hours': time_in_trade,
+                
+                # TP Position Context (NEW)
+                'tp_signals_sent': tp_signals_sent,
+                'remaining_tp_slots': remaining_tp_slots,
+                'tp_position': f"{tp_signals_sent + 1}/3" if tp_signals_sent < 3 else "3/3",
                 
                 # ATH (All-Time High) Tracking
                 'ath_roi': tracking_state.ath_roi_pct,
@@ -710,13 +719,17 @@ class AIExitDecisionEngine:
         return best_action
     
     def _calculate_optimal_partial_percent(self, context: Dict[str, Any]) -> float:
-        """Calculate optimal percentage for partial exit based on RISK-ADJUSTED dynamic conditions"""
+        """Calculate POSITION-AWARE optimal percentage for 3-TP strategy"""
         current_roi = context.get('current_roi', 0)
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         momentum = context.get('momentum_score', 0.5)
         volatility = context.get('volatility_regime', 'low')
         resistance = context.get('resistance_proximity', 'clear')
         time_hours = context.get('time_in_trade_hours', 0)
+        
+        # 🎯 NEW: TP Position Awareness
+        tp_signals_sent = context.get('tp_signals_sent', 0)
+        remaining_slots = context.get('remaining_tp_slots', 3)
         
         # 🚨 ATH DUMP OVERRIDE - Immediate aggressive exit on severe dumps
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
@@ -734,26 +747,43 @@ class AIExitDecisionEngine:
                 # Significant dump (>15%) - exit 50-65%
                 return 55.0
         
-        # Initialize base_percent based on ATH dump status or ROI
-        if dump_from_ath_pct > 10:
-            # Moderate dump from ATH - start with higher base
-            base_percent = 60.0
-        elif current_roi > 200:      # >3x - be very aggressive
-            base_percent = 65.0
-        elif current_roi > 150:    # >2.5x - aggressive profit taking
-            base_percent = 55.0
-        elif current_roi > 100:    # >2x - moderate profit taking  
-            base_percent = 45.0
-        elif current_roi > 75:     # >1.75x - cautious profit taking
-            base_percent = 35.0
-        elif current_roi > 50:     # >1.5x - minimal profit taking
-            base_percent = 25.0
-        elif current_roi > 30:     # >1.3x - very light profit taking
-            base_percent = 20.0
-        elif current_roi > 15:     # >1.15x - minimal touch
-            base_percent = 15.0
-        else:                      # <1.15x - only exit if conditions are bad
-            base_percent = 15.0  # Start lower for early exits
+        # 🎯 POSITION-AWARE BASE PERCENTAGE (Progressive Strategy)
+        if tp_signals_sent == 0:
+            # TP 1/3: SECURE EARLY PROFITS (Conservative)
+            # Goal: Lock in gains, prevent total loss
+            if current_roi > 100:
+                base_percent = 25.0  # Take 25% on huge gains
+            elif current_roi > 50:
+                base_percent = 20.0  # Take 20% on good gains
+            else:
+                base_percent = 15.0  # Take 15% on modest gains
+                
+        elif tp_signals_sent == 1:
+            # TP 2/3: CAPTURE MOMENTUM (Moderate)
+            # Goal: Take advantage of strong runs
+            if current_roi > 150:
+                base_percent = 50.0  # Take 50% on massive gains
+            elif current_roi > 100:
+                base_percent = 40.0  # Take 40% on large gains
+            elif current_roi > 50:
+                base_percent = 30.0  # Take 30% on good gains
+            else:
+                base_percent = 25.0  # Take 25% minimum
+                
+        else:  # tp_signals_sent == 2 (Final TP)
+            # TP 3/3: MAXIMIZE PEAK CAPTURE (Aggressive)
+            # Goal: Take most profit at top, suggest moon bag if warranted
+            if dump_from_ath_pct > 10:
+                # Dumping - take more
+                base_percent = 70.0
+            elif current_roi > 200:
+                base_percent = 65.0  # Big exit at peaks
+            elif current_roi > 100:
+                base_percent = 55.0  # Moderate exit
+            elif current_roi > 50:
+                base_percent = 45.0  # Conservative exit
+            else:
+                base_percent = 40.0  # Minimum final exit
         
         # Risk-based adjustments (Improvement #3: Risk-Adjusted Position Sizing)
         if reversal_risk == 'high':
@@ -816,10 +846,21 @@ class AIExitDecisionEngine:
         elif time_hours > 24:
             base_percent += 5
             
-        # 🛡️ FIX: Allow smaller percentages for high-upside scenarios
-        # Lower minimum from 20% to 10% to truly respect momentum signals
-        # Clamp: 10-85% for partial exits
-        return max(10, min(85, base_percent))
+        # 🎯 ENFORCE TP POSITION-SPECIFIC RANGES (Critical for 3-TP strategy)
+        if tp_signals_sent == 0:
+            # TP 1/3: MUST stay in 15-25% range
+            final_percent = max(15, min(25, base_percent))
+        elif tp_signals_sent == 1:
+            # TP 2/3: MUST stay in 30-50% range  
+            final_percent = max(30, min(50, base_percent))
+        elif tp_signals_sent == 2:
+            # TP 3/3: MUST stay in 40-70% range (higher for final exit)
+            final_percent = max(40, min(70, base_percent))
+        else:
+            # Fallback for safety (shouldn't hit this)
+            final_percent = max(10, min(85, base_percent))
+            
+        return final_percent
     
     def _generate_hold_reasoning(self, context: Dict[str, Any]) -> str:
         """Generate reasoning for hold decision"""
@@ -841,12 +882,42 @@ class AIExitDecisionEngine:
             
         return f"Hold position: {', '.join(reasons)}. ROI: +{current_roi:.1f}%"
     
+    def _should_suggest_moon_bag(self, context: Dict[str, Any]) -> bool:
+        """Detect if moon bag strategy is warranted on final TP"""
+        tp_signals_sent = context.get('tp_signals_sent', 0)
+        
+        # Only consider moon bag on 3rd TP
+        if tp_signals_sent != 2:
+            return False
+            
+        # Check upside indicators
+        momentum = context.get('momentum_score', 0)
+        social_momentum = context.get('social_momentum', 0)
+        trend_strength = context.get('trend_strength', 0)
+        roi_velocity_5min = context.get('roi_velocity_5min', 0)
+        
+        # Strong upside indicators suggest moon bag
+        strong_indicators = 0
+        
+        if momentum > 0.7:  # Strong momentum
+            strong_indicators += 1
+        if social_momentum > 70:  # High social activity
+            strong_indicators += 1
+        if trend_strength > 0.7:  # Strong bullish trend
+            strong_indicators += 1
+        if roi_velocity_5min and roi_velocity_5min > 5:  # Positive velocity
+            strong_indicators += 1
+            
+        # Suggest moon bag if 2+ strong indicators
+        return strong_indicators >= 2
+    
     def _generate_partial_exit_reasoning(self, context: Dict[str, Any], percent: float) -> str:
         """Generate reasoning for partial exit"""
         current_roi = context.get('current_roi', 0)
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
         volatility = context.get('volatility_regime', 'low')
         resistance = context.get('resistance_proximity', 'clear')
+        tp_position = context.get('tp_position', '1/3')
         
         # ATH metrics
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
@@ -854,6 +925,13 @@ class AIExitDecisionEngine:
         ath_roi = context.get('ath_roi', 0)
         
         reasons = []
+        
+        # 🎯 TP Position Context
+        reasons.append(f"TP {tp_position}")
+        
+        # 🌙 Moon Bag Advisory (Only on 3rd TP)
+        if self._should_suggest_moon_bag(context):
+            reasons.append("💼 MOON BAG: Consider keeping remainder for potential moonshot")
         
         # ATH dump detection
         if is_dumping_from_ath:
@@ -870,7 +948,7 @@ class AIExitDecisionEngine:
         if current_roi > 100:
             reasons.append("substantial gains achieved")
             
-        if not reasons:
+        if len(reasons) == 1:  # Only TP position, add generic reason
             reasons.append("prudent risk management")
             
         return f"Take {percent:.0f}% profits: {', '.join(reasons)}. Current ROI: +{current_roi:.1f}%"

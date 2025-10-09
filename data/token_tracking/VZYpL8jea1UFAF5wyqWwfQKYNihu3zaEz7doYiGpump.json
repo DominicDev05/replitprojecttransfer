@@ -2,89 +2,135 @@
   "address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
   "symbol": "FCANCER",
   "name": "6mths to live",
-  "entry_time": 1760010086.952001,
-  "entry_price": 0.0001524,
-  "entry_market_cap": 89342,
-  "entry_liquidity": 50739,
+  "entry_time": 1760012776.5093086,
+  "entry_price": 0.0002161,
+  "entry_market_cap": 216176,
+  "entry_liquidity": 60645,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
-  "ai_confidence": 53.0,
+  "ai_confidence": 58.0,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760269286.952001,
-  "max_price_seen": 0.0001541,
-  "current_price": 0.0001541,
-  "last_price_update": 1760010182.2407377,
-  "ath_price": 0.0001541,
-  "ath_timestamp": 1760010166.716663,
-  "ath_market_cap": 154171,
-  "current_market_cap": 154171,
-  "max_market_cap": 154171,
+  "monitoring_deadline": 1760271976.5093086,
+  "max_price_seen": 0.0002184,
+  "current_price": 0.0001946,
+  "last_price_update": 1760013330.524042,
+  "ath_price": 0.0002184,
+  "ath_timestamp": 1760012829.0800903,
+  "ath_market_cap": 218441,
+  "current_market_cap": 194600,
+  "max_market_cap": 218441,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00045719999999999995,
-      "target_multiplier": 3.0,
+      "target_price": 0.00051864,
+      "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.000762,
-      "target_multiplier": 5.0,
+      "target_price": 0.0008644,
+      "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0012192,
-      "target_multiplier": 8.0,
+      "target_price": 0.00138304,
+      "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
     }
   ],
-  "take_profits_hit": 1,
+  "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [
-    "AI_PARTIAL_10%"
-  ],
-  "tp_signals_count": 1,
-  "worst_drawdown_pct": 0.0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -11.85191695655392,
   "stop_reason": null,
   "stop_time": null,
   "final_price": null,
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1760010087.0071433,
+      "timestamp": 1760012776.5950282,
       "roi": 0.0
     },
     {
-      "timestamp": 1760010104.1611812,
-      "roi": 70.64762373799557
+      "timestamp": 1760012795.2667658,
+      "roi": 0.0
     },
     {
-      "timestamp": 1760010119.664663,
-      "roi": 70.15401490900136
+      "timestamp": 1760012829.0800722,
+      "roi": 0.0
     },
     {
-      "timestamp": 1760010135.3629534,
-      "roi": 70.15401490900136
+      "timestamp": 1760012861.5422294,
+      "roi": 1.0477573828732145
     },
     {
-      "timestamp": 1760010150.902458,
-      "roi": 70.11931678270018
+      "timestamp": 1760012900.9329054,
+      "roi": -7.034083339501147
     },
     {
-      "timestamp": 1760010166.7166517,
-      "roi": 70.11931678270018
+      "timestamp": 1760012932.9295855,
+      "roi": -9.796647176374805
     },
     {
-      "timestamp": 1760010182.2407389,
-      "roi": 72.56273645094133
+      "timestamp": 1760012966.5527313,
+      "roi": -6.331415143216638
+    },
+    {
+      "timestamp": 1760013003.6315463,
+      "roi": -7.837595292724448
+    },
+    {
+      "timestamp": 1760013013.2430458,
+      "roi": -9.458959366442159
+    },
+    {
+      "timestamp": 1760013045.3447278,
+      "roi": -9.458959366442159
+    },
+    {
+      "timestamp": 1760013075.9787185,
+      "roi": -9.817926134260972
+    },
+    {
+      "timestamp": 1760013106.6522312,
+      "roi": -9.817926134260972
+    },
+    {
+      "timestamp": 1760013146.4523828,
+      "roi": -10.941547627858782
+    },
+    {
+      "timestamp": 1760013171.0673695,
+      "roi": -11.424950040707571
+    },
+    {
+      "timestamp": 1760013202.1422982,
+      "roi": -11.85191695655392
+    },
+    {
+      "timestamp": 1760013232.6617408,
+      "roi": -10.65937014284657
+    },
+    {
+      "timestamp": 1760013265.3188221,
+      "roi": -10.65937014284657
+    },
+    {
+      "timestamp": 1760013295.8185382,
+      "roi": -9.909980756420694
+    },
+    {
+      "timestamp": 1760013330.5240426,
+      "roi": -9.909980756420694
     }
   ]
 }

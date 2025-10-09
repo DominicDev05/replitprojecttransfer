@@ -2,94 +2,122 @@
   "address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
   "symbol": "OPAN",
   "name": "Opanarchy",
-  "entry_time": 1759968103.0938962,
-  "entry_price": 0.0001031,
+  "entry_time": 1760012895.3744779,
+  "entry_price": 7.978e-05,
   "entry_market_cap": 62662,
-  "entry_liquidity": 41690,
+  "entry_liquidity": 36300,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 53.0,
-  "status": "STOPPED",
-  "monitoring_deadline": 1760227303.0938962,
-  "max_price_seen": 0.0001031,
-  "current_price": 0.0001031,
-  "last_price_update": 1759968232.1345522,
-  "current_market_cap": 103163,
-  "max_market_cap": 103163,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760272095.3744779,
+  "max_price_seen": 7.978e-05,
+  "current_price": 7.95e-05,
+  "last_price_update": 1760013328.1360054,
+  "ath_price": 7.978e-05,
+  "ath_timestamp": 1760012900.8540697,
+  "ath_market_cap": 79783,
+  "current_market_cap": 79506,
+  "max_market_cap": 79783,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.0003093,
+      "target_price": 0.00023934,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0005155,
+      "target_price": 0.0003989,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0008248,
+      "target_price": 0.00063824,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
     }
   ],
-  "take_profits_hit": 3,
+  "take_profits_hit": 2,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
   "signals_sent": [
-    "AI_PARTIAL_10%",
-    "AI_PARTIAL_10%",
-    "AI_PARTIAL_10%"
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%"
   ],
-  "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1759968234.5679343,
-  "final_price": 0.0001031,
-  "final_roi_pct": 64.63406849446235,
+  "tp_signals_count": 2,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1759968103.1795926,
+      "timestamp": 1760012900.854052,
       "roi": 0.0
     },
     {
-      "timestamp": 1759968121.0869465,
-      "roi": 64.63406849446235
+      "timestamp": 1760012932.0216343,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968136.6964574,
-      "roi": 64.63406849446235
+      "timestamp": 1760012962.6356835,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968152.2198992,
-      "roi": 64.63406849446235
+      "timestamp": 1760012993.4677532,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968167.8093908,
-      "roi": 64.63406849446235
+      "timestamp": 1760013013.2245967,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968185.3747873,
-      "roi": 64.63406849446235
+      "timestamp": 1760013044.7754965,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968200.9730923,
-      "roi": 64.63406849446235
+      "timestamp": 1760013075.4006588,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968216.4941704,
-      "roi": 64.63406849446235
+      "timestamp": 1760013106.1355295,
+      "roi": 27.322779355909482
     },
     {
-      "timestamp": 1759968232.1345527,
-      "roi": 64.63406849446235
+      "timestamp": 1760013136.6600478,
+      "roi": 27.322779355909482
+    },
+    {
+      "timestamp": 1760013170.9587321,
+      "roi": 27.322779355909482
+    },
+    {
+      "timestamp": 1760013201.6360505,
+      "roi": 26.880725160384284
+    },
+    {
+      "timestamp": 1760013232.2858496,
+      "roi": 26.880725160384284
+    },
+    {
+      "timestamp": 1760013264.9440277,
+      "roi": 26.880725160384284
+    },
+    {
+      "timestamp": 1760013295.5581222,
+      "roi": 26.880725160384284
+    },
+    {
+      "timestamp": 1760013328.136006,
+      "roi": 26.880725160384284
     }
   ]
 }
