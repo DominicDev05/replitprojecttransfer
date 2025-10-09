@@ -125,6 +125,7 @@ The system utilizes a multi-stage pipeline:
 -   **Passive Learning Tracker**: Tracks tokens after exit for up to 7 days to learn if sold too early/late, feeding data to exit AI.
 -   **Market Correlation Detection**: Detects sector-wide dumps and boosts exit urgency.
 -   **Exit Success Rate Tracking**: Records exit decisions, evaluates outcomes, and builds historical data for AI improvement.
+-   **ATH Tracking & Anti-Dump System** (Oct 9, 2025): Tracks all-time high price/market cap/timestamp during monitoring. Detects rapid dumps from ATH with severity thresholds: (1) Critical dumps >25% in <30min trigger 85% immediate exit, (2) Major dumps >20% in <30min trigger 70% exit, (3) Significant dumps >15% in <10min trigger 55% exit. Moderate dumps >10% from ATH boost base exit percentage to protect profits.
 
 ## External Dependencies
 
