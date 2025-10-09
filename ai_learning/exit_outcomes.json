@@ -9110,5 +9110,31 @@
     "liquidity": 41690,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1759968159.6486638,
+    "token_symbol": "SOL\u4eba\u751f",
+    "token_address": "2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump",
+    "decision_type": "partial",
+    "percent_exit": 20.0,
+    "roi_at_decision": 16.966338723660897,
+    "reasoning": "Take 20% profits: prudent risk management. Current ROI: +17.0%",
+    "market_cap": 465450,
+    "liquidity": 88472,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1759968167.9173567,
+    "token_symbol": "OPAN",
+    "token_address": "3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump",
+    "decision_type": "partial",
+    "percent_exit": 10,
+    "roi_at_decision": 64.63406849446235,
+    "reasoning": "Take 10% profits: prudent risk management. Current ROI: +64.6%",
+    "market_cap": 103163,
+    "liquidity": 41690,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]
