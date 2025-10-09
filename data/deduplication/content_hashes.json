@@ -754,18 +754,17 @@
     }
   },
   "422037dde746c143": {
-    "timestamp": 1760009633.3003104,
+    "timestamp": 1760017410.5467157,
     "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
     "token_name": "6mths to live",
-    "signal_type": "take_profit_partial",
-    "process_id": 2131,
+    "signal_type": "sell",
+    "process_id": 6875,
     "content_hash": "422037dde746c143",
     "metadata": {
       "token_name": "6mths to live",
-      "level": "partial",
-      "roi_percent": 59.02375142710036,
-      "reason": "AI Partial Exit (15%): Take 15% profits: prudent risk management. Current ROI: +59.0%",
-      "monitoring_continues": true
+      "roi_percent": -37.549034120346384,
+      "reason": "Stop Loss: -37.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.2870937721596825
     }
   },
   "b70806c76c2a70f2": {
@@ -869,6 +868,20 @@
       "roi_percent": -49.61959973513871,
       "reason": "Stop Loss: -49.6% loss exceeds 25.0% limit",
       "monitoring_hours": 2.109772629208035e-05
+    }
+  },
+  "c891a61fd12cf23a": {
+    "timestamp": 1760018030.8306217,
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "token_name": "Justice for Kaya",
+    "signal_type": "sell",
+    "process_id": 6875,
+    "content_hash": "c891a61fd12cf23a",
+    "metadata": {
+      "token_name": "Justice for Kaya",
+      "roi_percent": -27.730913226861286,
+      "reason": "Stop Loss: -27.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.0843789479467605
     }
   }
 }

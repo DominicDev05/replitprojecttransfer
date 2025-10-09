@@ -959,8 +959,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
       "market_cap": 74001.8126341205,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760017441.622877,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 35546.0,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760019689.9813795,
+      "token_name": "ni hao fine shyt",
+      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+      "market_cap": 35021.0,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760014135.4704163,
-  "total_signals": 96
+  "last_updated": 1760019689.981387,
+  "total_signals": 98
 }

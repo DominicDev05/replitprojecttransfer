@@ -321,19 +321,6 @@
       "signal_category": "LEARNING_SIGNAL"
     }
   },
-  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
-    "timestamp": 1760014136.1310117,
-    "ttl": 3600,
-    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "ni hao fine shyt",
-      "roi_percent": -49.61959973513871,
-      "reason": "Stop Loss: -49.6% loss exceeds 25.0% limit",
-      "monitoring_hours": 2.109772629208035e-05
-    }
-  },
   "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_buy": {
     "timestamp": 1760012871.8535416,
     "ttl": 86400,
@@ -349,17 +336,30 @@
       "signal_category": "LEARNING_SIGNAL"
     }
   },
-  "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_sell": {
-    "timestamp": 1760013137.6925924,
+  "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump_sell": {
+    "timestamp": 1760017410.5459347,
     "ttl": 3600,
-    "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
-      "token_name": "Delusional Bull",
-      "roi_percent": -25.660016378117096,
-      "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.07344102607833014
+      "token_name": "6mths to live",
+      "roi_percent": -37.549034120346384,
+      "reason": "Stop Loss: -37.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.2870937721596825
+    }
+  },
+  "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump_sell": {
+    "timestamp": 1760018030.8305967,
+    "ttl": 3600,
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Justice for Kaya",
+      "roi_percent": -27.730913226861286,
+      "reason": "Stop Loss: -27.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.0843789479467605
     }
   }
 }

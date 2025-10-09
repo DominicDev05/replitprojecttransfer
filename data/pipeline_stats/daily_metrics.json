@@ -643,13 +643,13 @@
   },
   "2025-10-09": {
     "date": "2025-10-09",
-    "total_decisions": 83,
+    "total_decisions": 89,
     "high_confidence_bullish": 0,
-    "learning_signals": 83,
-    "avg_ai_confidence": 50.28915662650602,
-    "avg_conviction_score": 4.662650602409639,
-    "confidence_sum": 4174.0,
-    "conviction_sum": 387,
+    "learning_signals": 89,
+    "avg_ai_confidence": 50.20224719101124,
+    "avg_conviction_score": 4.651685393258427,
+    "confidence_sum": 4468.0,
+    "conviction_sum": 414,
     "tokens_processed": [
       "Opanarchy",
       "SOL\u4eba\u751f",
@@ -733,7 +733,13 @@
       "we are brob",
       "we are brob",
       "Justice for Kaya",
-      "ni hao fine shyt"
+      "ni hao fine shyt",
+      "ni hao fine shyt",
+      "ni hao fine shyt",
+      "ni hao fine shyt",
+      "ni hao fine shyt",
+      "we are brob",
+      "we are brob"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

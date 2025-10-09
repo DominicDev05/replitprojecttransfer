@@ -1,0 +1,30 @@
+{
+  "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump_sell": {
+    "timestamp": 1760017410.5467157,
+    "token_address": "VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump",
+    "token_name": "6mths to live",
+    "signal_type": "sell",
+    "process_id": 6875,
+    "content_hash": "422037dde746c143",
+    "metadata": {
+      "token_name": "6mths to live",
+      "roi_percent": -37.549034120346384,
+      "reason": "Stop Loss: -37.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.2870937721596825
+    }
+  },
+  "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump_sell": {
+    "timestamp": 1760018030.8306217,
+    "token_address": "6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump",
+    "token_name": "Justice for Kaya",
+    "signal_type": "sell",
+    "process_id": 6875,
+    "content_hash": "c891a61fd12cf23a",
+    "metadata": {
+      "token_name": "Justice for Kaya",
+      "roi_percent": -27.730913226861286,
+      "reason": "Stop Loss: -27.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.0843789479467605
+    }
+  }
+}
