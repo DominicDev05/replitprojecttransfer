@@ -1,27 +1,5 @@
 [
   {
-    "timestamp": 1759767591.4707282,
-    "datetime": "2025-10-06 16:19:51",
-    "token_name": "Cracked.fun",
-    "ai_confidence": 40.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759767595.4567654,
-    "datetime": "2025-10-06 16:19:55",
-    "token_name": "Tony Hawking",
-    "ai_confidence": 50.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759767773.1743026,
     "datetime": "2025-10-06 16:22:53",
     "token_name": "Cracked.fun",
@@ -5493,6 +5471,28 @@
     "datetime": "2025-10-10 15:21:52",
     "token_name": "Housewife Olympics",
     "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760109790.9162686,
+    "datetime": "2025-10-10 15:23:10",
+    "token_name": "Housewife Olympics",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760109825.2343566,
+    "datetime": "2025-10-10 15:23:45",
+    "token_name": "Housewife Olympics",
+    "ai_confidence": 50.0,
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "DATA_COLLECTION",

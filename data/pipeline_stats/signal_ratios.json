@@ -319,8 +319,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
       "market_cap": 150635.548943499,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760109791.0095825,
+      "token_name": "Housewife Olympics",
+      "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+      "market_cap": 150635.548943499,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760109825.3292,
+      "token_name": "Housewife Olympics",
+      "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+      "market_cap": 150635.548943499,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760109712.8187156,
-  "total_signals": 32
+  "last_updated": 1760109825.3292077,
+  "total_signals": 34
 }
