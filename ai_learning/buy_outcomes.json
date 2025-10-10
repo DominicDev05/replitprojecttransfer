@@ -4580,5 +4580,30 @@
     },
     "peak_market_cap": 3000000,
     "notes": "10M+ runner - manually added for AI training"
+  },
+  {
+    "timestamp": 1760112250.3191812,
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_symbol": "BSA",
+    "token_name": "BEST SUPER AGENTS",
+    "entry_market_cap": 63254,
+    "entry_liquidity": 21050,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 7,
+    "final_roi": 15.355550637113858,
+    "learning_roi": 15.355550637113858,
+    "max_roi": 32.36317070857179,
+    "hours_held": 0.517645740310351,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Modest profit: 15.4% ROI",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "MAX_TAKE_PROFITS"
   }
 ]

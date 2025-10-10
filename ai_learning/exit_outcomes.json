@@ -10407,5 +10407,36 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1760112247.4897544,
+    "token_symbol": "BSA",
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "decision_type": "partial",
+    "percent_exit": 70,
+    "roi_at_decision": 15.355550637113858,
+    "reasoning": "Take 70% profits: TP 3/3, dump from ATH: -12.8%. Current ROI: +15.4%",
+    "market_cap": 72967,
+    "liquidity": 20608,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-10T16:04:10.307164",
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_symbol": "BSA",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 15.355550637113858,
+    "max_roi_achieved": 32.36317070857179,
+    "hours_held": 0.517645740310351,
+    "opportunity_size": "minimal",
+    "outcome_category": "break_even",
+    "entry_market_cap": 63254,
+    "entry_liquidity": 20608,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 7
   }
 ]

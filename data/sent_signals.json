@@ -177,7 +177,7 @@
     }
   },
   "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_take_profit_partial": {
-    "timestamp": 1760111469.9512486,
+    "timestamp": 1760112248.611808,
     "ttl": 86400,
     "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
     "signal_type": "take_profit",
@@ -185,9 +185,9 @@
     "metadata": {
       "token_name": "BEST SUPER AGENTS",
       "level": "partial",
-      "roi_percent": 30.454990988712176,
-      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +30.5%",
-      "monitoring_continues": true
+      "roi_percent": 15.355550637113858,
+      "reason": "AI Partial Exit (70%): Take 70% profits: TP 3/3, dump from ATH: -12.8%. Current ROI: +15.4% - Monitoring will stop",
+      "monitoring_continues": false
     }
   },
   "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_take_profit_partial": {

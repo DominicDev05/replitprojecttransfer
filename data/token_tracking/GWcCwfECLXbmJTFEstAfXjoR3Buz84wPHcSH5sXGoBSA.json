@@ -11,11 +11,11 @@
   "conviction_score": 7,
   "signal_type": "HIGH_CONVICTION",
   "ai_confidence": 70.0,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1760369586.782484,
   "max_price_seen": 8.372e-05,
   "current_price": 7.296e-05,
-  "last_price_update": 1760112215.9197752,
+  "last_price_update": 1760112246.8768747,
   "ath_price": 8.372e-05,
   "ath_timestamp": 1760112094.4126635,
   "ath_market_cap": 83725,
@@ -44,20 +44,21 @@
       "hit_time": null
     }
   ],
-  "take_profits_hit": 2,
+  "take_profits_hit": 3,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
-  "last_signal_time": 1760111471.0248754,
+  "last_signal_time": 1760112249.7820528,
   "signals_sent": [
     "AI_PARTIAL_15%",
-    "AI_PARTIAL_30%"
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_70%"
   ],
-  "tp_signals_count": 2,
+  "tp_signals_count": 3,
   "worst_drawdown_pct": -10.460998513927972,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760112250.3263705,
+  "final_price": 7.296e-05,
+  "final_roi_pct": 15.355550637113858,
   "roi_history": [
     {
       "timestamp": 1760110387.1172915,
@@ -254,6 +255,10 @@
     {
       "timestamp": 1760112215.919776,
       "roi": 32.36317070857179
+    },
+    {
+      "timestamp": 1760112246.8768752,
+      "roi": 15.355550637113858
     }
   ]
 }
