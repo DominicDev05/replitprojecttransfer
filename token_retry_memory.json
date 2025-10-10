@@ -2592,8 +2592,8 @@
   },
   "sPXFMm6uF2BhYozoVLHkVPVZEhY2PZnAAtUCsYRpump": {
     "token_name": "Internet Capital Memes",
-    "attempts": 2,
-    "last_attempt_time": 1760108231.612124,
+    "attempts": 3,
+    "last_attempt_time": 1760111908.0433161,
     "first_attempt_time": 1760107283.6601808,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
@@ -2603,6 +2603,10 @@
       },
       {
         "time": 1760108231.612124,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1760111908.0433161,
         "reason": "No Solana trading pairs found"
       }
     ]
@@ -4447,14 +4451,18 @@
   },
   "2q8D6B7rGDWe5XrHXxY7J622PC3S4kqvieHog61q6fhp": {
     "token_name": "\u4fee\u4ed9",
-    "attempts": 1,
-    "last_attempt_time": 1760110935.3401778,
+    "attempts": 2,
+    "last_attempt_time": 1760111905.3439863,
     "first_attempt_time": 1760110935.3401778,
-    "last_rejection_reason": "5min volume spike 584.4x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 539.2x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760110935.3401778,
         "reason": "5min volume spike 584.4x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760111905.3439863,
+        "reason": "5min volume spike 539.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -4473,14 +4481,17 @@
   },
   "F2k82EcxLtzekq1bfoGVdgp6EXZ5dLT1jE7g3LvQpump": {
     "token_name": "PETRO PENGUINS",
-    "attempts": 1,
-    "last_attempt_time": 1760110935.5955143,
-    "first_attempt_time": 1760110935.5955143,
-    "last_rejection_reason": "5min volume spike 59.8x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1760111906.7041771,
+    "first_attempt_time": 1760111906.7041771,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 21.3x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 21.3x extrapolated ratio (Max for very_young token: 20.0x)",
     "rejection_history": [
       {
-        "time": 1760110935.5955143,
-        "reason": "5min volume spike 59.8x exceeds 50.0x limit (STANDARD)"
+        "time": 1760111906.7041771,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 21.3x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
       }
     ]
   },
@@ -4945,6 +4956,48 @@
       {
         "time": 1760111723.8877158,
         "reason": "liquidity $349 < $20,000 minimum"
+      }
+    ]
+  },
+  "VPgV7HudhKkMJHoikKTBqU4w1z96qkAWeh5hjG6RU9S": {
+    "token_name": "\ud83c\udf10\ud83c\udf10\u4ed9\u4fee\u4ed9",
+    "attempts": 1,
+    "last_attempt_time": 1760111905.290118,
+    "first_attempt_time": 1760111905.290118,
+    "last_rejection_reason": "5min volume spike 795.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760111905.290118,
+        "reason": "5min volume spike 795.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FVMfyJbxmDiHz5GeRx6hGBo6vnL7fifMN8uJBvrdfw2F": {
+    "token_name": "Coral Finance CORL\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1760111905.3795807,
+    "first_attempt_time": 1760111905.3795807,
+    "last_rejection_reason": "5min volume spike 65.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760111905.3795807,
+        "reason": "5min volume spike 65.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8o9XMj2nnfC1SwtG2isX3GE9DSii1wnYKAZkLFLGvVpW": {
+    "token_name": "\u4eac\u4e1c",
+    "attempts": 4,
+    "last_attempt_time": 1760111907.2872458,
+    "first_attempt_time": 1760111907.2872458,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.3x extrapolated ratio (Max for very_young token: 20.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.3x extrapolated ratio (Max for very_young token: 20.0x)",
+    "rejection_history": [
+      {
+        "time": 1760111907.2872458,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.3x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
       }
     ]
   }
