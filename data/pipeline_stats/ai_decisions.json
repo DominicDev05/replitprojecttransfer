@@ -7600,5 +7600,19 @@
     "pattern_match_count": 742,
     "historical_win_rate": 0.025606469002695417,
     "datetime": "2025-10-10 15:55:18"
+  },
+  {
+    "token_name": "ohler55/ojg",
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "timestamp": 1760112135.237313,
+    "ai_confidence": 52.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 136768.49143600426,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 752,
+    "historical_win_rate": 0.03324468085106383,
+    "datetime": "2025-10-10 16:02:15"
   }
 ]

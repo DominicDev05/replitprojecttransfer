@@ -807,13 +807,13 @@
   },
   "2025-10-10": {
     "date": "2025-10-10",
-    "total_decisions": 43,
+    "total_decisions": 44,
     "high_confidence_bullish": 0,
-    "learning_signals": 43,
-    "avg_ai_confidence": 53.627906976744185,
-    "avg_conviction_score": 4.8604651162790695,
-    "confidence_sum": 2306.0,
-    "conviction_sum": 209,
+    "learning_signals": 44,
+    "avg_ai_confidence": 53.59090909090909,
+    "avg_conviction_score": 4.863636363636363,
+    "confidence_sum": 2358.0,
+    "conviction_sum": 214,
     "tokens_processed": [
       "Housewife Olympics",
       "Housewife Olympics",
@@ -857,6 +857,7 @@
       "Housewife Olympics",
       "BEST SUPER AGENTS",
       "Housewife Olympics",
+      "ohler55/ojg",
       "ohler55/ojg"
     ],
     "bullish_ratio": 0.0,

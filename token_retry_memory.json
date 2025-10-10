@@ -1,8 +1,8 @@
 {
   "8KAyLspjLekFcDD9K5JTR7TAMH4xQjsUxukTimgJpump": {
     "token_name": "Time to study Hebrew",
-    "attempts": 2,
-    "last_attempt_time": 1760108414.9799643,
+    "attempts": 3,
+    "last_attempt_time": 1760112107.8870568,
     "first_attempt_time": 1760106532.9876287,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
@@ -12,6 +12,10 @@
       },
       {
         "time": 1760108414.9799643,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1760112107.8870568,
         "reason": "No Solana trading pairs found"
       }
     ]
@@ -4513,27 +4517,35 @@
   },
   "3YvBzbyfcKtq2Bcefmsok84GMvJ9KgKrjNgXSJCFThGq": {
     "token_name": "AMA\ud83d\udd25",
-    "attempts": 1,
-    "last_attempt_time": 1760111118.7059953,
+    "attempts": 2,
+    "last_attempt_time": 1760112091.552482,
     "first_attempt_time": 1760111118.7059953,
-    "last_rejection_reason": "5min volume spike 504.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 452.7x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760111118.7059953,
         "reason": "5min volume spike 504.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760112091.552482,
+        "reason": "5min volume spike 452.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
   "EkKK6zsvrr8k6jgjh9r1DGwZaAJQB1aYBu5QQn9AQywa": {
     "token_name": "PHI.\u2728",
-    "attempts": 1,
-    "last_attempt_time": 1760111118.7405984,
+    "attempts": 2,
+    "last_attempt_time": 1760112091.6434197,
     "first_attempt_time": 1760111118.7405984,
-    "last_rejection_reason": "5min volume spike 500.9x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 461.4x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760111118.7405984,
         "reason": "5min volume spike 500.9x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760112091.6434197,
+        "reason": "5min volume spike 461.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -4997,6 +5009,48 @@
       {
         "time": 1760111907.2872458,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.3x extrapolated ratio (Max for very_young token: 20.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "5UwwjXLFxe4ioC97ZbXAHVhkJdZytCUtpWGDzN3Jqo7j": {
+    "token_name": "Winternomics TV",
+    "attempts": 1,
+    "last_attempt_time": 1760112091.54288,
+    "first_attempt_time": 1760112091.54288,
+    "last_rejection_reason": "5min volume spike 473.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760112091.54288,
+        "reason": "5min volume spike 473.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "H14BshjcJS2h91VFcEJWx3fkUWEqitgQf4EvZr8Apump": {
+    "token_name": "INTERNET CONNECTION LOST ",
+    "attempts": 1,
+    "last_attempt_time": 1760112118.3188465,
+    "first_attempt_time": 1760112118.3188465,
+    "last_rejection_reason": "5min volume spike 140.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760112118.3188465,
+        "reason": "5min volume spike 140.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4yWUDaLb8z6nGs4Zjag7BLMULFep7BPoKXJsPL5p7dQo": {
+    "token_name": "TIKTOK",
+    "attempts": 4,
+    "last_attempt_time": 1760112137.4696963,
+    "first_attempt_time": 1760112137.4696963,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.5x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.5x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1760112137.4696963,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.5x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
       }
     ]

@@ -21,10 +21,11 @@ class BulletproofVolumeGuard:
     def __init__(self):
         # DYNAMIC AGE-BASED THRESHOLDS - More lenient for young tokens (expect volatility)
         # Early stage tokens are naturally volatile, so we use graduated thresholds
+        # UPDATED: Increased limits to catch viral winners (based on 10M+ token analysis)
         self.AGE_BASED_THRESHOLDS = {
-            'very_young': {'age_hours': 1.0, 'max_ratio': 20.0},   # < 1h: Allow 20x (very early, high volatility expected)
-            'young': {'age_hours': 6.0, 'max_ratio': 15.0},         # 1-6h: Allow 15x (settling down)
-            'mature': {'age_hours': 24.0, 'max_ratio': 12.0}        # 6-24h: Allow 12x (should be stable)
+            'very_young': {'age_hours': 1.0, 'max_ratio': 45.0},   # < 1h: Allow 45x (viral momentum detection)
+            'young': {'age_hours': 6.0, 'max_ratio': 35.0},         # 1-6h: Allow 35x (early growth phase)
+            'mature': {'age_hours': 24.0, 'max_ratio': 25.0}        # 6-24h: Allow 25x (settling phase)
         }
         
         # Fallback for tokens without age data
@@ -64,10 +65,10 @@ class BulletproofVolumeGuard:
         DYNAMIC volume manipulation check with age-based thresholds.
         Returns: (is_manipulated, reason, detailed_analysis)
         
-        Uses graduated thresholds based on token age:
-        - < 1h: 20x ratio (very volatile, early stage)
-        - 1-6h: 15x ratio (settling down)
-        - 6-24h: 12x ratio (should be stable)
+        Uses graduated thresholds based on token age (UPDATED for viral detection):
+        - < 1h: 45x ratio (viral momentum - catch 10M runners)
+        - 1-6h: 35x ratio (early growth phase)
+        - 6-24h: 25x ratio (settling phase)
         """
         try:
             token_name = token_data.get('name', 'Unknown Token')
