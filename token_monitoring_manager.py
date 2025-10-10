@@ -47,43 +47,60 @@ def check_signal_already_sent(token_address: str, signal_type: str) -> bool:
         logger.error(f"❌ Error checking signal history: {e}")
         return False  # On error, allow (fail-open)
 
-def check_monitoring_should_stop(token_address: str) -> bool:
+def check_monitoring_should_stop(token_address: str, session_id: str = None, session_start_time: datetime = None) -> tuple:
     """
     Check database to see if monitoring should be stopped for this token.
-    Returns True if SELL was sent OR 3 TPs were sent.
+    Returns tuple: (should_stop: bool, reason: StopReason)
+    
+    Session-aware: Only considers signals from current session or after session start time.
+    This prevents stale signals from previous sessions triggering premature stops.
     """
     try:
         from models import app, db, SignalHistory
         with app.app_context():
-            # Check if SELL signal was sent
-            sell_signal = SignalHistory.query.filter_by(
-                token_address=token_address,
-                signal_type='SELL'
-            ).first()
-            if sell_signal:
-                logger.info(f"🛑 MONITORING STOP: {token_address[:8]}... - SELL signal was sent")
-                return True
+            # Build base query filters
+            base_filters = [SignalHistory.token_address == token_address]
             
-            # Check if 3 TP signals were sent
+            # Session-aware filtering: only check signals from this session or after session start
+            if session_id:
+                # Prefer session_id match (most precise)
+                base_filters.append(SignalHistory.monitoring_session_id == session_id)
+            elif session_start_time:
+                # Fallback to timestamp check if session_id not available
+                base_filters.append(SignalHistory.signal_timestamp >= session_start_time)
+            
+            # Check if SELL signal was sent in this session
+            sell_signal = SignalHistory.query.filter(
+                *base_filters,
+                SignalHistory.signal_type == 'SELL'
+            ).first()
+            
+            if sell_signal:
+                logger.info(f"🛑 SESSION STOP: {token_address[:8]}... - SELL signal sent in current session")
+                return True, StopReason.SELL_SIGNAL
+            
+            # Check if 3 TP signals were sent in this session
             tp_count = SignalHistory.query.filter(
-                SignalHistory.token_address == token_address,
+                *base_filters,
                 SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3'])
             ).count()
             
             if tp_count >= 3:
-                logger.info(f"🛑 MONITORING STOP: {token_address[:8]}... - 3 TP signals already sent")
-                return True
+                logger.info(f"🛑 SESSION STOP: {token_address[:8]}... - 3 TP signals sent in current session")
+                return True, StopReason.MAX_TAKE_PROFITS
             
-            return False
+            return False, None
     except Exception as e:
         logger.error(f"❌ Error checking monitoring status: {e}")
-        return False
+        return False, None
 
 def record_signal_sent(token_address: str, token_name: str, token_symbol: str, 
-                       signal_type: str, roi_pct: float, price: float, market_cap: float):
+                       signal_type: str, roi_pct: float, price: float, market_cap: float,
+                       session_id: str = None, session_start: datetime = None):
     """
     Persist signal to database (survives restarts).
     Updates monitoring_active status if needed.
+    Includes session tracking to prevent stale signal checks.
     """
     try:
         from models import app, db, SignalHistory
@@ -99,7 +116,7 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
             is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3'] and (tp_count + 1) >= 3
             monitoring_active = not (is_sell or is_third_tp)
             
-            # Create signal record
+            # Create signal record with session tracking
             signal = SignalHistory(
                 token_address=token_address,
                 token_name=token_name,
@@ -109,14 +126,17 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
                 price_at_signal=price,
                 market_cap_at_signal=market_cap,
                 monitoring_active=monitoring_active,
-                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3'] else 0
+                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3'] else 0,
+                monitoring_session_id=session_id,
+                monitoring_session_start=session_start
             )
             
             db.session.add(signal)
             db.session.commit()
             
             status = "🛑 STOP" if not monitoring_active else "✅ CONTINUE"
-            logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring)")
+            session_info = f" [Session: {session_id[:8]}...]" if session_id else ""
+            logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring){session_info}")
             
     except Exception as e:
         logger.error(f"❌ Error recording signal: {e}")
@@ -245,10 +265,19 @@ class TokenMonitor:
         """Main monitoring loop with adaptive polling"""
         try:
             while not self.state.should_stop_monitoring:
-                # 🔒 DATABASE CHECK: Should monitoring stop? (SELL or 3 TPs sent)
-                if check_monitoring_should_stop(self.state.address):
-                    logger.info(f"🛑 DATABASE STOP: {self.state.symbol} - monitoring ended (SELL or 3 TPs sent)")
-                    await self.stop_monitoring(StopReason.MAX_TAKE_PROFITS, notify=False)
+                # 🔒 SESSION-AWARE DATABASE CHECK: Should monitoring stop? (SELL or 3 TPs sent in THIS session)
+                from datetime import datetime as dt
+                session_start_dt = dt.fromtimestamp(self.state.monitoring_session_start_time) if self.state.monitoring_session_start_time else None
+                
+                should_stop, stop_reason = check_monitoring_should_stop(
+                    self.state.address,
+                    session_id=self.state.monitoring_session_id,
+                    session_start_time=session_start_dt
+                )
+                
+                if should_stop:
+                    logger.info(f"🛑 SESSION-AWARE STOP: {self.state.symbol} - {stop_reason.value}")
+                    await self.stop_monitoring(stop_reason, notify=False)
                     break
                 
                 # SAFETY: Double-check status hasn't changed (prevent race conditions)
@@ -814,7 +843,13 @@ class TokenMonitoringManager:
                 logger.warning(f"⚠️ {symbol} ({address[:8]}...) is already being monitored - skipping duplicate")
                 return True  # Return success since it's already monitored
             
-            # Create tracking state with enhanced AI context
+            # Generate session ID for this monitoring session (prevents stale signal checks)
+            import uuid
+            from datetime import datetime as dt
+            session_id = str(uuid.uuid4())
+            session_start_time = time.time()
+            
+            # Create tracking state with enhanced AI context and session tracking
             state = TrackingState(
                 address=address,
                 symbol=symbol,
@@ -827,8 +862,12 @@ class TokenMonitoringManager:
                 social_strength=social_strength,
                 conviction_score=conviction_score,
                 signal_type=signal_type,
-                ai_confidence=ai_confidence
+                ai_confidence=ai_confidence,
+                monitoring_session_id=session_id,
+                monitoring_session_start_time=session_start_time
             )
+            
+            logger.info(f"🆔 Started monitoring session {session_id[:8]}... for {symbol}")
             
             # AI LEARNING: Get AI-adjusted take-profit levels
             try:
@@ -973,10 +1012,15 @@ class TokenMonitoringManager:
             
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
             
-            # 💾 RECORD TO DATABASE (Persistent tracking)
+            # 💾 RECORD TO DATABASE (Persistent tracking with session info)
+            from datetime import datetime as dt
+            session_start_dt = dt.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
+            
             record_signal_sent(
                 state.address, state.name, state.symbol,
-                signal_type, roi_percent, state.current_price, state.current_market_cap
+                signal_type, roi_percent, state.current_price, state.current_market_cap,
+                session_id=state.monitoring_session_id,
+                session_start=session_start_dt
             )
             
             # Update in-memory state
@@ -1071,10 +1115,15 @@ class TokenMonitoringManager:
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
             
-            # 💾 RECORD TO DATABASE (Persistent tracking)
+            # 💾 RECORD TO DATABASE (Persistent tracking with session info)
+            from datetime import datetime as dt
+            session_start_dt = dt.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
+            
             record_signal_sent(
                 state.address, state.name, state.symbol,
-                'SELL', roi_percent, state.current_price, state.current_market_cap
+                'SELL', roi_percent, state.current_price, state.current_market_cap,
+                session_id=state.monitoring_session_id,
+                session_start=session_start_dt
             )
             
             # Update in-memory state

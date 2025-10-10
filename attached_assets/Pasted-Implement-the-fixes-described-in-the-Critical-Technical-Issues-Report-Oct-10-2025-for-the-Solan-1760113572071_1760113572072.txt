@@ -1,0 +1,46 @@
+Implement the fixes described in the "Critical Technical Issues Report (Oct 10, 2025)" for the Solana Memecoin Discovery Bot:
+
+1. **Add Session Tracking**
+   - In `models.py`, extend the `SignalHistory` table with:
+     - `monitoring_session_id: String(64), indexed`
+     - `monitoring_session_start: DateTime`
+   - Create and apply an Alembic or SQL migration for these columns.
+
+2. **Session-Aware Monitoring**
+   - In `token_monitoring_manager.py`:
+     - When starting token monitoring, generate and assign a `monitoring_session_id = uuid4()` and `monitoring_session_start = datetime.utcnow()`.
+     - Pass both values to `check_monitoring_should_stop()`.
+     - Replace the current function with a new version that:
+       - Only considers SELL or TP signals from the same session or newer than the session_start timestamp.
+       - Returns `(should_stop, StopReason)` instead of a single boolean.
+     - Update the monitoring loop to call:
+       ```python
+       should_stop, reason = check_monitoring_should_stop(self.state.address, self.state.monitoring_session_id, self.state.monitoring_session_start)
+       if should_stop:
+           await self.stop_monitoring(reason, notify=False)
+       ```
+     - This prevents premature stop due to stale `SignalHistory` data and ensures the correct StopReason is used.
+
+3. **Fix Double Telegram Logging**
+   - In `unified_sender.py`:
+     - Move all `print()` and logging statements like “TELEGRAM SEND PATH TRIGGERED” **after** the duplicate check.
+     - Ensure `_is_duplicate()` runs first, and if it returns True, exit early with a concise log:
+       ```python
+       if self._is_duplicate(token_data, "buy"):
+           logger.info(f"⏭️ Duplicate blocked: {token_name} ({token_address[:8]})")
+           return True
+       ```
+     - Only log “TELEGRAM SEND PATH TRIGGERED” when the message will actually be sent.
+   - In `start_bot.py`, change the debug print to:
+     ```python
+     print(f">>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token={token_address[:16]}... decision={signal_type}")
+     ```
+     to clarify that it’s a preparation step, not a second send.
+
+4. **Testing**
+   - Add unit tests verifying:
+     - Old `SignalHistory` entries don’t trigger premature stop.
+     - SELL and TP counts are session-isolated.
+     - No duplicate “TELEGRAM SEND PATH TRIGGERED” log appears when a duplicate signal is blocked.
+
+Deliver all code updates, migrations, and test files cleanly, following PEP8 and existing repo conventions.

@@ -64,6 +64,10 @@ class TrackingState:
     status: MonitoringStatus = MonitoringStatus.ACTIVE
     monitoring_deadline: float = 0  # Unix timestamp (entry + 72h)
     
+    # Session tracking (prevents stale signal checks)
+    monitoring_session_id: str = ""  # UUID for this monitoring session
+    monitoring_session_start_time: float = 0  # Unix timestamp when session started
+    
     # Price tracking
     max_price_seen: float = 0
     current_price: float = 0

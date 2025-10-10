@@ -2,43 +2,45 @@
   "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
   "symbol": "OJG",
   "name": "ohler55/ojg",
-  "entry_time": 1760111720.580137,
-  "entry_price": 0.01401,
-  "entry_market_cap": 138246,
-  "entry_liquidity": 76206,
+  "entry_time": 1760113732.569985,
+  "entry_price": 0.02045,
+  "entry_market_cap": 191218,
+  "entry_liquidity": 91042,
   "chart_momentum": "unknown",
   "social_strength": 70,
   "conviction_score": 5,
   "signal_type": "LEARNING",
-  "ai_confidence": 52.0,
+  "ai_confidence": 57.0,
   "status": "ACTIVE",
-  "monitoring_deadline": 1760370920.580137,
-  "max_price_seen": 0.0159,
-  "current_price": 0.01485,
-  "last_price_update": 1760112666.3153532,
-  "ath_price": 0.0159,
-  "ath_timestamp": 1760112464.542337,
-  "ath_market_cap": 159003,
-  "current_market_cap": 148500,
-  "max_market_cap": 159003,
+  "monitoring_deadline": 1760372932.569985,
+  "monitoring_session_id": "ebc32ae3-0653-4a95-8706-286830cfa25b",
+  "monitoring_session_start_time": 1760113732.5699842,
+  "max_price_seen": 0.02045,
+  "current_price": 0.01969,
+  "last_price_update": 1760113805.369945,
+  "ath_price": 0.02045,
+  "ath_timestamp": 1760113732.9734664,
+  "ath_market_cap": 204580,
+  "current_market_cap": 196961,
+  "max_market_cap": 204580,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.04203,
+      "target_price": 0.06135,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.07005,
+      "target_price": 0.10225,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.11208,
+      "target_price": 0.1636,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -50,103 +52,35 @@
   "last_signal_time": 0,
   "signals_sent": [],
   "tp_signals_count": 0,
-  "worst_drawdown_pct": -9.814388843076834,
+  "worst_drawdown_pct": 0.0,
   "stop_reason": null,
   "stop_time": null,
   "final_price": null,
   "final_roi_pct": null,
   "roi_history": [
     {
-      "timestamp": 1760111721.2251086,
+      "timestamp": 1760113732.9734285,
       "roi": 0.0
     },
     {
-      "timestamp": 1760111755.6776354,
-      "roi": 1.341810974639411
+      "timestamp": 1760113749.7164896,
+      "roi": 6.987835873191854
     },
     {
-      "timestamp": 1760111792.8762834,
-      "roi": 1.9798041172981495
+      "timestamp": 1760113767.7273626,
+      "roi": 2.1247999665303476
     },
     {
-      "timestamp": 1760111833.871816,
-      "roi": 1.9798041172981495
+      "timestamp": 1760113775.9909065,
+      "roi": 2.1247999665303476
     },
     {
-      "timestamp": 1760111878.7321212,
-      "roi": -2.659751457546692
+      "timestamp": 1760113794.288382,
+      "roi": 2.1247999665303476
     },
     {
-      "timestamp": 1760111910.2388387,
-      "roi": -9.814388843076834
-    },
-    {
-      "timestamp": 1760111944.2710633,
-      "roi": -5.1835134470436754
-    },
-    {
-      "timestamp": 1760111981.6330106,
-      "roi": -1.7013150470899698
-    },
-    {
-      "timestamp": 1760112022.45766,
-      "roi": -1.141443513736383
-    },
-    {
-      "timestamp": 1760112067.920627,
-      "roi": 0.32695340190674593
-    },
-    {
-      "timestamp": 1760112094.2838068,
-      "roi": 0.8311271212186971
-    },
-    {
-      "timestamp": 1760112106.5269406,
-      "roi": 0.8311271212186971
-    },
-    {
-      "timestamp": 1760112120.9635057,
-      "roi": -1.3642347699029267
-    },
-    {
-      "timestamp": 1760112156.1860213,
-      "roi": -1.3642347699029267
-    },
-    {
-      "timestamp": 1760112193.6994,
-      "roi": 0.5902521591944795
-    },
-    {
-      "timestamp": 1760112234.6746147,
-      "roi": 0.5902521591944795
-    },
-    {
-      "timestamp": 1760112280.5491605,
-      "roi": 2.0420120654485485
-    },
-    {
-      "timestamp": 1760112341.6041887,
-      "roi": 11.26904214226813
-    },
-    {
-      "timestamp": 1760112403.504297,
-      "roi": 12.509584364104567
-    },
-    {
-      "timestamp": 1760112464.542325,
-      "roi": 12.682464592103932
-    },
-    {
-      "timestamp": 1760112525.5823371,
-      "roi": 15.014539299509568
-    },
-    {
-      "timestamp": 1760112592.5999975,
-      "roi": 6.918825861146074
-    },
-    {
-      "timestamp": 1760112666.3153539,
-      "roi": 5.964729540095193
+      "timestamp": 1760113805.3699467,
+      "roi": 3.003378343043019
     }
   ]
 }

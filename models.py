@@ -251,10 +251,15 @@ class SignalHistory(db.Model):
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals
     
+    # Session tracking (prevents stale signal checks across restarts)
+    monitoring_session_id = db.Column(db.String(64), index=True)  # UUID for each monitoring session
+    monitoring_session_start = db.Column(db.DateTime)  # When monitoring session started
+    
     # Indexes for fast lookups
     __table_args__ = (
         Index('idx_token_signal_time', 'token_address', 'signal_timestamp'),
         Index('idx_token_monitoring', 'token_address', 'monitoring_active'),
+        Index('idx_session_id', 'monitoring_session_id'),
     )
 
 class TelegramAuditLog(db.Model):

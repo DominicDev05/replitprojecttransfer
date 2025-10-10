@@ -388,16 +388,17 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        # >>> TRACE LOGGING: Entry point for buy signal
+        # Check for duplicate FIRST using bulletproof cross-process protection
+        if self._is_duplicate(token_data, "buy"):
+            logger.info(f"⏭️ Duplicate blocked: {token_name} ({token_address[:8]}...)")
+            return True  # Already handled
+        
+        # >>> TRACE LOGGING: Only log if signal will actually be sent (after duplicate check)
         print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [send_buy_signal] token={token_address[:16]}... decision=BUY_REQUEST")
         print(f">>> SIGNAL DATA: signal_type={signal_type}, conviction_score={conviction_score}")
         print(f">>> AI REASONING: {ai_reasoning[:100] if ai_reasoning else 'None'}...")
         print(f">>> TOKEN DATA KEYS: {list(token_data.keys())}\n")
         logger.info(f">>> TELEGRAM SEND PATH: [send_buy_signal] signal_type={signal_type}, token={token_name}")
-        
-        # Check for duplicate using bulletproof cross-process protection
-        if self._is_duplicate(token_data, "buy"):
-            return True  # Already handled
         
         # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
         safety_check = await self._emergency_safety_verification(token_data)
