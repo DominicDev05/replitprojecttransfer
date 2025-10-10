@@ -1,36 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1760026409.7042952,
-      "token_name": "ni hao fine shyt",
-      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
-      "market_cap": 74001.8126341205,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1760027594.9187603,
-      "token_name": "ni hao fine shyt",
-      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 53.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
-      "market_cap": 34411.0,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1760027619.3937287,
-      "token_name": "ni hao fine shyt",
-      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 53.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
-      "market_cap": 34411.0,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1760027655.5033872,
       "token_name": "ni hao fine shyt",
       "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
@@ -409,8 +379,58 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
       "market_cap": 191218.30297354583,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760113816.7672703,
+      "token_name": "ohler55/ojg",
+      "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 194058.015997104,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760113874.4875827,
+      "token_name": "ohler55/ojg",
+      "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 185797.32129278503,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760113976.7873926,
+      "token_name": "ohler55/ojg",
+      "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 199980.35395711378,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760114053.7561111,
+      "token_name": "ohler55/ojg",
+      "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 201772.4440695205,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760114065.1474373,
+      "token_name": "Banter Royale",
+      "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Banter Royale is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 142530.38608689106,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760113732.5647867,
-  "total_signals": 41
+  "last_updated": 1760114065.1474426,
+  "total_signals": 43
 }

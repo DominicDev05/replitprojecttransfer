@@ -807,13 +807,13 @@
   },
   "2025-10-10": {
     "date": "2025-10-10",
-    "total_decisions": 58,
+    "total_decisions": 68,
     "high_confidence_bullish": 0,
-    "learning_signals": 58,
-    "avg_ai_confidence": 51.39655172413793,
-    "avg_conviction_score": 4.603448275862069,
-    "confidence_sum": 2981.0,
-    "conviction_sum": 267,
+    "learning_signals": 68,
+    "avg_ai_confidence": 50.98529411764706,
+    "avg_conviction_score": 4.544117647058823,
+    "confidence_sum": 3467.0,
+    "conviction_sum": 309,
     "tokens_processed": [
       "Housewife Olympics",
       "Housewife Olympics",
@@ -872,7 +872,17 @@
       "End Of Free Internet",
       "End Of Free Internet",
       "End Of Free Internet",
-      "End Of Free Internet"
+      "End Of Free Internet",
+      "ohler55/ojg",
+      "End Of Free Internet",
+      "ohler55/ojg",
+      "End Of Free Internet",
+      "ohler55/ojg",
+      "Umbra",
+      "End Of Free Internet",
+      "ohler55/ojg",
+      "Banter Royale",
+      "Umbra"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -5579,5 +5579,99 @@
         "reason": "5min volume spike 158.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "3ZzdUWWWNyGhzHW5EVaxVwvUYfKeBatA5ZpPaZ5Jws1W": {
+    "token_name": "Hero Suicide Companion",
+    "attempts": 1,
+    "last_attempt_time": 1760113859.8287344,
+    "first_attempt_time": 1760113859.8287344,
+    "last_rejection_reason": "5min volume spike 165.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760113859.8287344,
+        "reason": "5min volume spike 165.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8QBq5m7qNuc5mPdCveUByjzkj3yAA3zgDxkdHeZjbonk": {
+    "token_name": "Open Game Protocol",
+    "attempts": 1,
+    "last_attempt_time": 1760113879.6862588,
+    "first_attempt_time": 1760113879.6862588,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1760113879.6862588,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "9NPb69Jqz5vtGbxDgceBF9EuBJD5VkqCx93hqeWXC64y": {
+    "token_name": "\ud83d\udc0bEtherchain",
+    "attempts": 1,
+    "last_attempt_time": 1760114033.76916,
+    "first_attempt_time": 1760114033.76916,
+    "last_rejection_reason": "5min volume spike 1317.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760114033.76916,
+        "reason": "5min volume spike 1317.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GrvaK59TmaAbKT4XKkD4zcguPAP3g1583YP8pNBwnw8K": {
+    "token_name": "Anomaly Token",
+    "attempts": 1,
+    "last_attempt_time": 1760114033.8280535,
+    "first_attempt_time": 1760114033.8280535,
+    "last_rejection_reason": "5min volume spike 475.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760114033.8280535,
+        "reason": "5min volume spike 475.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BvNiqfmXMzq9YbUc1EeDzfbzaNApmC2Fiyn1K275YrZC": {
+    "token_name": "PancakeSwap",
+    "attempts": 1,
+    "last_attempt_time": 1760114033.9137323,
+    "first_attempt_time": 1760114033.9137323,
+    "last_rejection_reason": "5min volume spike 448.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760114033.9137323,
+        "reason": "5min volume spike 448.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8774BzY4uNQDg3bHKzHYvx22TLvXueeMoooV2HcJHxff": {
+    "token_name": "CADO",
+    "attempts": 1,
+    "last_attempt_time": 1760114034.0735326,
+    "first_attempt_time": 1760114034.0735326,
+    "last_rejection_reason": "5min volume spike 58.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760114034.0735326,
+        "reason": "5min volume spike 58.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BJ8yhiVjQJBZGpvTmMzoWgkvhhhk9PmVsy9uYmjNMWcs": {
+    "token_name": "Not A Chill Guy",
+    "attempts": 4,
+    "last_attempt_time": 1760114041.0554376,
+    "first_attempt_time": 1760114041.0554376,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 92.0x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 92.0x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1760114041.0554376,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 92.0x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }

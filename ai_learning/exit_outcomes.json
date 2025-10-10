@@ -10561,5 +10561,18 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1760114068.3624806,
+    "token_symbol": "BR",
+    "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+    "decision_type": "full",
+    "percent_exit": 100.0,
+    "roi_at_decision": 14.74566757875535,
+    "reasoning": "Full exit: risk management. Final ROI: +14.7%",
+    "market_cap": 163547,
+    "liquidity": 49835,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

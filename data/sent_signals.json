@@ -245,5 +245,20 @@
       "reason": "Stop Loss: -26.7% loss exceeds 25.0% limit",
       "monitoring_hours": 0.3533701811234156
     }
+  },
+  "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump_buy": {
+    "timestamp": 1760114065.8720112,
+    "ttl": 86400,
+    "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Banter Royale",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Banter Royale is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

@@ -8,6 +8,7 @@ coordinating multiple token monitors with rate limiting and intelligent lifecycl
 import asyncio
 import time
 import logging
+import uuid
 from typing import Dict, List, Set, Optional, Tuple, Union
 from datetime import datetime, timedelta
 
@@ -105,11 +106,19 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
     try:
         from models import app, db, SignalHistory
         with app.app_context():
-            # Get current TP count
-            tp_count = SignalHistory.query.filter(
+            # SESSION-AWARE TP COUNT: Only count TP signals from current session
+            base_filters = [
                 SignalHistory.token_address == token_address,
                 SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3'])
-            ).count()
+            ]
+            
+            # Filter by current session (same logic as check_monitoring_should_stop)
+            if session_id:
+                base_filters.append(SignalHistory.monitoring_session_id == session_id)
+            elif session_start:
+                base_filters.append(SignalHistory.monitoring_session_start >= session_start)
+            
+            tp_count = SignalHistory.query.filter(*base_filters).count()
             
             # Determine if monitoring should stop after this signal
             is_sell = signal_type == 'SELL'
@@ -844,8 +853,6 @@ class TokenMonitoringManager:
                 return True  # Return success since it's already monitored
             
             # Generate session ID for this monitoring session (prevents stale signal checks)
-            import uuid
-            from datetime import datetime as dt
             session_id = str(uuid.uuid4())
             session_start_time = time.time()
             
@@ -1013,8 +1020,7 @@ class TokenMonitoringManager:
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
             
             # 💾 RECORD TO DATABASE (Persistent tracking with session info)
-            from datetime import datetime as dt
-            session_start_dt = dt.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
+            session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
             
             record_signal_sent(
                 state.address, state.name, state.symbol,
@@ -1116,8 +1122,7 @@ class TokenMonitoringManager:
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
             
             # 💾 RECORD TO DATABASE (Persistent tracking with session info)
-            from datetime import datetime as dt
-            session_start_dt = dt.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
+            session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
             
             record_signal_sent(
                 state.address, state.name, state.symbol,

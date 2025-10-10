@@ -1,0 +1,61 @@
+{
+  "address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+  "symbol": "BR",
+  "name": "Banter Royale",
+  "entry_time": 1760114066.7601678,
+  "entry_price": 0.0001635,
+  "entry_market_cap": 142530,
+  "entry_liquidity": 49835,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 65.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760373266.7601678,
+  "monitoring_session_id": "cdc8f190-11f8-466c-9d17-3fd18f311567",
+  "monitoring_session_start_time": 1760114066.7601674,
+  "max_price_seen": 0.0001635,
+  "current_price": 0.0001635,
+  "last_price_update": 1760114066.7601678,
+  "ath_price": 0.0001635,
+  "ath_timestamp": 1760114066.7601678,
+  "ath_market_cap": 142530,
+  "current_market_cap": 142530,
+  "max_market_cap": 142530,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004904999999999999,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008175,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.001308,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": []
+}

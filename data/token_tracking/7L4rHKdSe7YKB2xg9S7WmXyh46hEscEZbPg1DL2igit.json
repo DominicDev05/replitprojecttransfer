@@ -15,14 +15,14 @@
   "monitoring_deadline": 1760372932.569985,
   "monitoring_session_id": "ebc32ae3-0653-4a95-8706-286830cfa25b",
   "monitoring_session_start_time": 1760113732.5699842,
-  "max_price_seen": 0.02045,
-  "current_price": 0.01969,
-  "last_price_update": 1760113805.369945,
-  "ath_price": 0.02045,
-  "ath_timestamp": 1760113732.9734664,
-  "ath_market_cap": 204580,
-  "current_market_cap": 196961,
-  "max_market_cap": 204580,
+  "max_price_seen": 0.02062,
+  "current_price": 0.02018,
+  "last_price_update": 1760114111.507134,
+  "ath_price": 0.02062,
+  "ath_timestamp": 1760114021.3831522,
+  "ath_market_cap": 206247,
+  "current_market_cap": 201803,
+  "max_market_cap": 206247,
   "take_profit_levels": [
     {
       "level": 1,
@@ -52,7 +52,7 @@
   "last_signal_time": 0,
   "signals_sent": [],
   "tp_signals_count": 0,
-  "worst_drawdown_pct": 0.0,
+  "worst_drawdown_pct": -0.9381961949188883,
   "stop_reason": null,
   "stop_time": null,
   "final_price": null,
@@ -81,6 +81,50 @@
     {
       "timestamp": 1760113805.3699467,
       "roi": 3.003378343043019
+    },
+    {
+      "timestamp": 1760113840.0408971,
+      "roi": 3.003378343043019
+    },
+    {
+      "timestamp": 1760113860.99071,
+      "roi": -0.9381961949188883
+    },
+    {
+      "timestamp": 1760113895.1206644,
+      "roi": -0.9381961949188883
+    },
+    {
+      "timestamp": 1760113928.177797,
+      "roi": 4.526247528998316
+    },
+    {
+      "timestamp": 1760113936.6473088,
+      "roi": 5.792341725151398
+    },
+    {
+      "timestamp": 1760113950.1640072,
+      "roi": 5.792341725151398
+    },
+    {
+      "timestamp": 1760113984.1585984,
+      "roi": 5.792341725151398
+    },
+    {
+      "timestamp": 1760114021.3831322,
+      "roi": 6.519260739051763
+    },
+    {
+      "timestamp": 1760114040.3386428,
+      "roi": 7.859615726552939
+    },
+    {
+      "timestamp": 1760114074.3336663,
+      "roi": 7.859615726552939
+    },
+    {
+      "timestamp": 1760114111.507135,
+      "roi": 5.535566735349183
     }
   ]
 }

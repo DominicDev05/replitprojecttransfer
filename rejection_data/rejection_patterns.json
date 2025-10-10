@@ -1,21 +1,21 @@
 {
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
-    "count": 591,
-    "avg_market_cap": 155058.45169797374,
-    "avg_liquidity": 68487.76232125743,
-    "avg_volume_24h": 357268.70214890013,
+    "count": 592,
+    "avg_market_cap": 155229.58448294157,
+    "avg_liquidity": 68755.75078907401,
+    "avg_volume_24h": 356814.9789189189,
     "first_seen": "2025-10-09T18:45:36.722558",
-    "last_seen": "2025-10-10T16:28:25.303004"
+    "last_seen": "2025-10-10T16:34:01.051871"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 774,
-    "avg_market_cap": 149718.41380603446,
-    "avg_liquidity": 51037.16104553712,
-    "avg_volume_24h": 46502.95133074945,
+    "count": 775,
+    "avg_market_cap": 149678.43055866554,
+    "avg_liquidity": 51035.69956675358,
+    "avg_volume_24h": 46510.456141935574,
     "first_seen": "2025-10-09T18:54:50.700445",
-    "last_seen": "2025-10-10T16:17:47.241653"
+    "last_seen": "2025-10-10T16:31:19.683433"
   },
   "CHART_SAFETY_FILTER_OTHER": {
     "rejection_pattern": "CHART_SAFETY_FILTER_OTHER",
@@ -28,21 +28,21 @@
   },
   "LOW_CONFIDENCE_OTHER": {
     "rejection_pattern": "LOW_CONFIDENCE_OTHER",
-    "count": 33,
-    "avg_market_cap": 167630.7968070196,
-    "avg_liquidity": 49147.92242424242,
-    "avg_volume_24h": 852136.5406060608,
+    "count": 38,
+    "avg_market_cap": 168238.71515453796,
+    "avg_liquidity": 49581.88552631579,
+    "avg_volume_24h": 901612.2844736843,
     "first_seen": "2025-10-09T18:54:59.235125",
-    "last_seen": "2025-10-10T16:30:10.001565"
+    "last_seen": "2025-10-10T16:34:37.918233"
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 96,
-    "avg_market_cap": 186599.80788689386,
-    "avg_liquidity": 63764.60125,
-    "avg_volume_24h": 28224.504166666662,
+    "count": 118,
+    "avg_market_cap": 182213.92793658382,
+    "avg_liquidity": 62033.24711864408,
+    "avg_volume_24h": 29823.707966101698,
     "first_seen": "2025-10-09T19:19:52.611143",
-    "last_seen": "2025-10-10T16:28:57.754957"
+    "last_seen": "2025-10-10T16:34:20.316784"
   },
   "SUPER_AI_REJECT_SECURITY_RISK": {
     "rejection_pattern": "SUPER_AI_REJECT_SECURITY_RISK",
