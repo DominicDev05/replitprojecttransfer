@@ -7558,5 +7558,47 @@
     "pattern_match_count": 742,
     "historical_win_rate": 0.025606469002695417,
     "datetime": "2025-10-10 15:23:45"
+  },
+  {
+    "token_name": "BEST SUPER AGENTS",
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "timestamp": 1760110385.1577766,
+    "ai_confidence": 70.0,
+    "signal_category": "HIGH_CONVICTION",
+    "signal_type": "BUY",
+    "conviction_score": 7,
+    "market_cap": 63254.15501126086,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why BEST SUPER AGENTS is a BUY:**\n1. viral social activity\n2. good liquidity 33.3%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+    "pattern_match_count": 661,
+    "historical_win_rate": 0.024205748865355523,
+    "datetime": "2025-10-10 15:33:05"
+  },
+  {
+    "token_name": "Housewife Olympics",
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "timestamp": 1760111705.3084908,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 171047.22355387674,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+    "pattern_match_count": 711,
+    "historical_win_rate": 0.02250351617440225,
+    "datetime": "2025-10-10 15:55:05"
+  },
+  {
+    "token_name": "ohler55/ojg",
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "timestamp": 1760111718.9240115,
+    "ai_confidence": 52.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 138246.221819504,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+    "pattern_match_count": 742,
+    "historical_win_rate": 0.025606469002695417,
+    "datetime": "2025-10-10 15:55:18"
   }
 ]

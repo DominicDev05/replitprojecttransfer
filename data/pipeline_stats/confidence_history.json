@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": 1759767773.1743026,
-    "datetime": "2025-10-06 16:22:53",
-    "token_name": "Cracked.fun",
-    "ai_confidence": 40.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759768025.943878,
-    "datetime": "2025-10-06 16:27:05",
-    "token_name": "PerpFun DEX",
-    "ai_confidence": 47.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759768030.4808772,
-    "datetime": "2025-10-06 16:27:10",
-    "token_name": "Sora AI Jake Paul",
-    "ai_confidence": 62.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759768034.471942,
     "datetime": "2025-10-06 16:27:14",
     "token_name": "Degen Duel",
@@ -5493,6 +5460,39 @@
     "datetime": "2025-10-10 15:23:45",
     "token_name": "Housewife Olympics",
     "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760110385.1577766,
+    "datetime": "2025-10-10 15:33:05",
+    "token_name": "BEST SUPER AGENTS",
+    "ai_confidence": 70.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760111705.3084908,
+    "datetime": "2025-10-10 15:55:05",
+    "token_name": "Housewife Olympics",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760111718.9240115,
+    "datetime": "2025-10-10 15:55:18",
+    "token_name": "ohler55/ojg",
+    "ai_confidence": 52.0,
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "DATA_COLLECTION",

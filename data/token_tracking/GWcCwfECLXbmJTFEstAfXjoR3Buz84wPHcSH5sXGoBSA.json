@@ -1,0 +1,235 @@
+{
+  "address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+  "symbol": "BSA",
+  "name": "BEST SUPER AGENTS",
+  "entry_time": 1760110386.782484,
+  "entry_price": 7.789e-05,
+  "entry_market_cap": 63254,
+  "entry_liquidity": 21050,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 7,
+  "signal_type": "HIGH_CONVICTION",
+  "ai_confidence": 70.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760369586.782484,
+  "max_price_seen": 8.3e-05,
+  "current_price": 7.024e-05,
+  "last_price_update": 1760111502.0934365,
+  "ath_price": 8.3e-05,
+  "ath_timestamp": 1760111337.7506359,
+  "ath_market_cap": 83008,
+  "current_market_cap": 70242,
+  "max_market_cap": 83008,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00023367,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00038945,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00062312,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 2,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 1760111471.0248754,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%"
+  ],
+  "tp_signals_count": 2,
+  "worst_drawdown_pct": -10.460998513927972,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760110387.1172915,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760110418.1688383,
+      "roi": 23.152685996142537
+    },
+    {
+      "timestamp": 1760110448.9884784,
+      "roi": 3.375280614664685
+    },
+    {
+      "timestamp": 1760110480.1756244,
+      "roi": 3.375280614664685
+    },
+    {
+      "timestamp": 1760110496.0087438,
+      "roi": -6.933948841180005
+    },
+    {
+      "timestamp": 1760110511.9535027,
+      "roi": -6.933948841180005
+    },
+    {
+      "timestamp": 1760110543.0461974,
+      "roi": -1.4007019318936351
+    },
+    {
+      "timestamp": 1760110558.851997,
+      "roi": -10.460998513927972
+    },
+    {
+      "timestamp": 1760110574.7631817,
+      "roi": -10.460998513927972
+    },
+    {
+      "timestamp": 1760110605.8095229,
+      "roi": 1.350112245865874
+    },
+    {
+      "timestamp": 1760110636.7687793,
+      "roi": 2.7571378885129794
+    },
+    {
+      "timestamp": 1760110667.9203734,
+      "roi": 2.7571378885129794
+    },
+    {
+      "timestamp": 1760110698.8861184,
+      "roi": 4.6558320422423884
+    },
+    {
+      "timestamp": 1760110715.1015055,
+      "roi": -7.3924178708065895
+    },
+    {
+      "timestamp": 1760110731.023548,
+      "roi": -7.3924178708065895
+    },
+    {
+      "timestamp": 1760110747.135343,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110763.136302,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110779.0885644,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110795.0294921,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110811.003521,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110830.1249058,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110846.3483768,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110862.2896554,
+      "roi": -6.96240553957062
+    },
+    {
+      "timestamp": 1760110893.2657452,
+      "roi": 5.779871628671705
+    },
+    {
+      "timestamp": 1760110924.4098768,
+      "roi": 5.779871628671705
+    },
+    {
+      "timestamp": 1760110955.9614275,
+      "roi": 22.683150472697378
+    },
+    {
+      "timestamp": 1760110987.1986055,
+      "roi": 22.683150472697378
+    },
+    {
+      "timestamp": 1760111018.4924312,
+      "roi": 10.280772757454073
+    },
+    {
+      "timestamp": 1760111049.5660782,
+      "roi": 10.280772757454073
+    },
+    {
+      "timestamp": 1760111080.4796586,
+      "roi": 10.280772757454073
+    },
+    {
+      "timestamp": 1760111111.6354532,
+      "roi": 27.66465361874348
+    },
+    {
+      "timestamp": 1760111142.5644321,
+      "roi": 27.66465361874348
+    },
+    {
+      "timestamp": 1760111173.6354914,
+      "roi": 30.891327030701614
+    },
+    {
+      "timestamp": 1760111204.540195,
+      "roi": 30.81228064628324
+    },
+    {
+      "timestamp": 1760111236.0651789,
+      "roi": 30.924526512157335
+    },
+    {
+      "timestamp": 1760111266.8723128,
+      "roi": 30.924526512157335
+    },
+    {
+      "timestamp": 1760111301.04075,
+      "roi": 30.924526512157335
+    },
+    {
+      "timestamp": 1760111337.7506204,
+      "roi": 16.22664179340437
+    },
+    {
+      "timestamp": 1760111375.2918966,
+      "roi": 31.22964555601227
+    },
+    {
+      "timestamp": 1760111406.2367902,
+      "roi": 15.575299585796945
+    },
+    {
+      "timestamp": 1760111437.3559027,
+      "roi": 30.454990988712176
+    },
+    {
+      "timestamp": 1760111468.2744231,
+      "roi": 30.454990988712176
+    },
+    {
+      "timestamp": 1760111502.0934372,
+      "roi": 30.454990988712176
+    }
+  ]
+}

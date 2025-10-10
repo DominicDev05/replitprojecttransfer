@@ -397,5 +397,97 @@
       "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +12.8%. Final ROI: +12.8% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "79926e302913e815": {
+    "timestamp": 1760110385.872959,
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_name": "BEST SUPER AGENTS",
+    "signal_type": "buy",
+    "process_id": 1771,
+    "content_hash": "79926e302913e815",
+    "metadata": {
+      "token_name": "BEST SUPER AGENTS",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why BEST SUPER AGENTS is a BUY:**\n1. viral social activity\n2. good liquidity 33.3%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 70.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "3022e82ad7067127": {
+    "timestamp": 1760111469.9512646,
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_name": "BEST SUPER AGENTS",
+    "signal_type": "take_profit_partial",
+    "process_id": 1771,
+    "content_hash": "3022e82ad7067127",
+    "metadata": {
+      "token_name": "BEST SUPER AGENTS",
+      "level": "partial",
+      "roi_percent": 30.454990988712176,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +30.5%",
+      "monitoring_continues": true
+    }
+  },
+  "5f20cf5e866fd77e": {
+    "timestamp": 1760111434.677562,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "take_profit_partial",
+    "process_id": 1771,
+    "content_hash": "5f20cf5e866fd77e",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "level": "partial",
+      "roi_percent": 43.17522488133568,
+      "reason": "AI Partial Exit (15%): Take 15% profits: TP 1/3, prudent risk management. Current ROI: +43.2%",
+      "monitoring_continues": true
+    }
+  },
+  "6c3255116d2e162d": {
+    "timestamp": 1760111500.0193048,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "take_profit_partial",
+    "process_id": 1771,
+    "content_hash": "6c3255116d2e162d",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "level": "partial",
+      "roi_percent": 26.428120954625417,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, dump from ATH: -11.7%. Current ROI: +26.4%",
+      "monitoring_continues": true
+    }
+  },
+  "617a6def863547ea": {
+    "timestamp": 1760111565.0772188,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "take_profit_partial",
+    "process_id": 1771,
+    "content_hash": "617a6def863547ea",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "level": "partial",
+      "roi_percent": 15.793142363992432,
+      "reason": "AI Partial Exit (55%): Take 55% profits: TP 3/3, \ud83d\udea8 ATH DUMP: -19.1% from ATH (43%), high volatility regime. Current ROI: +15.8% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "28064631b9724067": {
+    "timestamp": 1760111719.6844382,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "token_name": "ohler55/ojg",
+    "signal_type": "buy",
+    "process_id": 1771,
+    "content_hash": "28064631b9724067",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 52.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

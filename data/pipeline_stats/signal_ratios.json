@@ -1,26 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1760019689.9813795,
-      "token_name": "ni hao fine shyt",
-      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 53.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
-      "market_cap": 35021.0,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1760024362.381037,
-      "token_name": "ni hao fine shyt",
-      "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on ni hao fine shyt:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
-      "market_cap": 74001.8126341205,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1760026409.7042952,
       "token_name": "ni hao fine shyt",
       "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
@@ -339,8 +319,38 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
       "market_cap": 150635.548943499,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760110385.228358,
+      "token_name": "BEST SUPER AGENTS",
+      "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why BEST SUPER AGENTS is a BUY:**\n1. viral social activity\n2. good liquidity 33.3%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral pote...",
+      "market_cap": 63254.15501126086,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760111705.40225,
+      "token_name": "Housewife Olympics",
+      "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+      "market_cap": 171047.22355387674,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760111719.0404027,
+      "token_name": "ohler55/ojg",
+      "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 52.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 138246.221819504,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760109825.3292077,
-  "total_signals": 34
+  "last_updated": 1760111719.0404112,
+  "total_signals": 35
 }
