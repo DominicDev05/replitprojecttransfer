@@ -4605,5 +4605,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS"
+  },
+  {
+    "timestamp": 1760112977.5310297,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_symbol": "HOUSEWIFE",
+    "token_name": "Housewife Olympics",
+    "entry_market_cap": 171047,
+    "entry_liquidity": 52365,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -26.7300800364812,
+    "learning_roi": -26.7300800364812,
+    "max_roi": 0.28588633533473257,
+    "hours_held": 0.3533651712205675,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -26.7%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss"
   }
 ]

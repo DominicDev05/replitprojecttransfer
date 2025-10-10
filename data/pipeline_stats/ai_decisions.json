@@ -7614,5 +7614,61 @@
     "pattern_match_count": 752,
     "historical_win_rate": 0.03324468085106383,
     "datetime": "2025-10-10 16:02:15"
+  },
+  {
+    "token_name": "End Of Free Internet",
+    "token_address": "39s1k9SZ13NZDGZwmTv3g1zFtspAvF1pQKtxXPp5pump",
+    "timestamp": 1760112880.76232,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 247602.5049312293,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on End Of Free Internet:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will hel...",
+    "pattern_match_count": 752,
+    "historical_win_rate": 0.03324468085106383,
+    "datetime": "2025-10-10 16:14:40"
+  },
+  {
+    "token_name": "everyone understands",
+    "token_address": "8Aynp57kGTMdeSnSTuzHxsuSbbjmpc5G2wp7GKQqpump",
+    "timestamp": 1760113072.1951785,
+    "ai_confidence": 35.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 162481.19674352906,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (35% confidence)\n\n**Why collecting data on everyone understands:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will hel...",
+    "pattern_match_count": 721,
+    "historical_win_rate": 0.030513176144244106,
+    "datetime": "2025-10-10 16:17:52"
+  },
+  {
+    "token_name": "can't back out now",
+    "token_address": "MFCPcNnuyPziKvv9h64VpBeChyGusv5BKiAH2Pupump",
+    "timestamp": 1760113082.5354757,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 135709.45684061045,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on can't back out now:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+    "pattern_match_count": 710,
+    "historical_win_rate": 0.030985915492957747,
+    "datetime": "2025-10-10 16:18:02"
+  },
+  {
+    "token_name": "Housewife Olympics",
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "timestamp": 1760113087.019007,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 134073.68086434802,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+    "pattern_match_count": 709,
+    "historical_win_rate": 0.031029619181946404,
+    "datetime": "2025-10-10 16:18:07"
   }
 ]

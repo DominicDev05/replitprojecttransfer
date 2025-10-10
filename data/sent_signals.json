@@ -218,5 +218,32 @@
       "ai_confidence": 52.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_take_profit_100%": {
+    "timestamp": 1760112749.5399973,
+    "ttl": 86400,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "signal_type": "take_profit",
+    "level": "100%",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "level": "100%",
+      "roi_percent": 10.531226943275032,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.5%. Final ROI: +10.5% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
+    "timestamp": 1760112978.2871504,
+    "ttl": 3600,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "roi_percent": -26.7300800364812,
+      "reason": "Stop Loss: -26.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.3533701811234156
+    }
   }
 }

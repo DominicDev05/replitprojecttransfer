@@ -1,49 +1,5 @@
 [
   {
-    "timestamp": 1759768090.524224,
-    "datetime": "2025-10-06 16:28:10",
-    "token_name": "POOCOIN",
-    "ai_confidence": 40.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759768100.3081968,
-    "datetime": "2025-10-06 16:28:20",
-    "token_name": "Cracked.fun",
-    "ai_confidence": 40.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759768108.949202,
-    "datetime": "2025-10-06 16:28:28",
-    "token_name": "PerpFun DEX",
-    "ai_confidence": 47.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759768112.823073,
-    "datetime": "2025-10-06 16:28:32",
-    "token_name": "Sora AI Jake Paul",
-    "ai_confidence": 62.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759768116.2698686,
     "datetime": "2025-10-06 16:28:36",
     "token_name": "Degen Duel",
@@ -5493,6 +5449,50 @@
     "datetime": "2025-10-10 16:02:15",
     "token_name": "ohler55/ojg",
     "ai_confidence": 52.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760112880.76232,
+    "datetime": "2025-10-10 16:14:40",
+    "token_name": "End Of Free Internet",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760113072.1951785,
+    "datetime": "2025-10-10 16:17:52",
+    "token_name": "everyone understands",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760113082.5354757,
+    "datetime": "2025-10-10 16:18:02",
+    "token_name": "can't back out now",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760113087.019007,
+    "datetime": "2025-10-10 16:18:07",
+    "token_name": "Housewife Olympics",
+    "ai_confidence": 58.0,
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "DATA_COLLECTION",

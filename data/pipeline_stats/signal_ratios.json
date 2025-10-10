@@ -359,8 +359,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
       "market_cap": 136768.49143600426,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760113087.1055775,
+      "token_name": "Housewife Olympics",
+      "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+      "market_cap": 134073.68086434802,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760112135.3168275,
-  "total_signals": 36
+  "last_updated": 1760113087.1055849,
+  "total_signals": 37
 }

@@ -2,43 +2,43 @@
   "address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
   "symbol": "HOUSEWIFE",
   "name": "Housewife Olympics",
-  "entry_time": 1760111705.4045887,
-  "entry_price": 0.0001709,
-  "entry_market_cap": 171047,
-  "entry_liquidity": 52365,
+  "entry_time": 1760113087.1081686,
+  "entry_price": 0.0001343,
+  "entry_market_cap": 134073,
+  "entry_liquidity": 46388,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 58.0,
-  "status": "ACTIVE",
-  "monitoring_deadline": 1760370905.4045887,
-  "max_price_seen": 0.0001715,
-  "current_price": 0.0001645,
-  "last_price_update": 1760112280.115868,
-  "ath_price": 0.0001715,
-  "ath_timestamp": 1760111740.2190628,
-  "ath_market_cap": 171536,
-  "current_market_cap": 164517,
-  "max_market_cap": 171536,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760372287.1081686,
+  "max_price_seen": 0.0001343,
+  "current_price": 0.0001343,
+  "last_price_update": 1760113087.1081686,
+  "ath_price": 0.0001343,
+  "ath_timestamp": 1760113087.1081686,
+  "ath_market_cap": 134073,
+  "current_market_cap": 134073,
+  "max_market_cap": 134073,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.0005127,
+      "target_price": 0.00040290000000000004,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0008545,
+      "target_price": 0.0006715,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.0013672,
+      "target_price": 0.0010744,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -50,79 +50,10 @@
   "last_signal_time": 0,
   "signals_sent": [],
   "tp_signals_count": 0,
-  "worst_drawdown_pct": -12.418224230766981,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
-  "roi_history": [
-    {
-      "timestamp": 1760111705.761156,
-      "roi": 0.0
-    },
-    {
-      "timestamp": 1760111740.2190502,
-      "roi": -0.06255590568674106
-    },
-    {
-      "timestamp": 1760111781.1440525,
-      "roi": 0.28588633533473257
-    },
-    {
-      "timestamp": 1760111822.1103399,
-      "roi": -6.857764240238064
-    },
-    {
-      "timestamp": 1760111866.9744017,
-      "roi": -7.926476348605939
-    },
-    {
-      "timestamp": 1760111898.034821,
-      "roi": -12.418224230766981
-    },
-    {
-      "timestamp": 1760111932.0292068,
-      "roi": -8.800505124322555
-    },
-    {
-      "timestamp": 1760111969.4642847,
-      "roi": -4.769449332639567
-    },
-    {
-      "timestamp": 1760112010.3795338,
-      "roi": -2.7822762164785115
-    },
-    {
-      "timestamp": 1760112055.9895568,
-      "roi": -3.3417715598636635
-    },
-    {
-      "timestamp": 1760112094.3991642,
-      "roi": -4.630306290084012
-    },
-    {
-      "timestamp": 1760112106.4013548,
-      "roi": -2.614486076926225
-    },
-    {
-      "timestamp": 1760112120.7170615,
-      "roi": -2.614486076926225
-    },
-    {
-      "timestamp": 1760112155.1977391,
-      "roi": -2.614486076926225
-    },
-    {
-      "timestamp": 1760112192.5021098,
-      "roi": -2.063175618397283
-    },
-    {
-      "timestamp": 1760112233.9588716,
-      "roi": -5.1769396715522635
-    },
-    {
-      "timestamp": 1760112280.115869,
-      "roi": -5.381561792957491
-    }
-  ]
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760113087.3621082,
+  "final_price": 0.0001343,
+  "final_roi_pct": 0.0,
+  "roi_history": []
 }

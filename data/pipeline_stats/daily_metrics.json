@@ -807,13 +807,13 @@
   },
   "2025-10-10": {
     "date": "2025-10-10",
-    "total_decisions": 44,
+    "total_decisions": 48,
     "high_confidence_bullish": 0,
-    "learning_signals": 44,
-    "avg_ai_confidence": 53.59090909090909,
-    "avg_conviction_score": 4.863636363636363,
-    "confidence_sum": 2358.0,
-    "conviction_sum": 214,
+    "learning_signals": 48,
+    "avg_ai_confidence": 52.770833333333336,
+    "avg_conviction_score": 4.770833333333333,
+    "confidence_sum": 2533.0,
+    "conviction_sum": 229,
     "tokens_processed": [
       "Housewife Olympics",
       "Housewife Olympics",
@@ -858,7 +858,11 @@
       "BEST SUPER AGENTS",
       "Housewife Olympics",
       "ohler55/ojg",
-      "ohler55/ojg"
+      "ohler55/ojg",
+      "End Of Free Internet",
+      "everyone understands",
+      "can't back out now",
+      "Housewife Olympics"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

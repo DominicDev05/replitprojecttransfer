@@ -134,17 +134,17 @@
     }
   },
   "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
-    "timestamp": 1760104893.3710792,
+    "timestamp": 1760112978.2871664,
     "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
     "token_name": "Housewife Olympics",
     "signal_type": "sell",
-    "process_id": 86,
-    "content_hash": "47e200f314949190",
+    "process_id": 3929,
+    "content_hash": "dfe9b0769d048b7d",
     "metadata": {
       "token_name": "Housewife Olympics",
-      "roi_percent": -27.6972749580266,
-      "reason": "Stop Loss: -27.7% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.630111759768592
+      "roi_percent": -26.7300800364812,
+      "reason": "Stop Loss: -26.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.3533701811234156
     }
   },
   "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_buy": {
@@ -358,6 +358,21 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
       "ai_confidence": 52.0,
       "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_take_profit_100%": {
+    "timestamp": 1760112749.5400124,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "token_name": "ohler55/ojg",
+    "signal_type": "take_profit_100%",
+    "process_id": 3929,
+    "content_hash": "fbc4e7a7e8c6b449",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "level": "100%",
+      "roi_percent": 10.531226943275032,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.5%. Final ROI: +10.5% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }

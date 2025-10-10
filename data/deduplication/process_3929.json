@@ -13,5 +13,34 @@
       "reason": "AI Partial Exit (70%): Take 70% profits: TP 3/3, dump from ATH: -12.8%. Current ROI: +15.4% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_take_profit_100%": {
+    "timestamp": 1760112749.5400124,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "token_name": "ohler55/ojg",
+    "signal_type": "take_profit_100%",
+    "process_id": 3929,
+    "content_hash": "fbc4e7a7e8c6b449",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "level": "100%",
+      "roi_percent": 10.531226943275032,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.5%. Final ROI: +10.5% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
+    "timestamp": 1760112978.2871664,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "sell",
+    "process_id": 3929,
+    "content_hash": "dfe9b0769d048b7d",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "roi_percent": -26.7300800364812,
+      "reason": "Stop Loss: -26.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.3533701811234156
+    }
   }
 }
