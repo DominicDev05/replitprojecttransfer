@@ -119,5 +119,16 @@
     "today_bullish": 0,
     "today_learning": 0,
     "last_updated": 1760040829.903687
+  },
+  "2025-10-10": {
+    "date": "2025-10-10",
+    "total_signals": 28,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1760109598.5331738
   }
 }

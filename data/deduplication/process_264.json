@@ -1,0 +1,77 @@
+{
+  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
+    "timestamp": 1760085876.8066373,
+    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
+    "token_name": "ni hao fine shyt",
+    "signal_type": "sell",
+    "process_id": 264,
+    "content_hash": "0435d454d7a26058",
+    "metadata": {
+      "token_name": "ni hao fine shyt",
+      "roi_percent": -69.23948737322367,
+      "reason": "Stop Loss: -69.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 16.18926865392261
+    }
+  },
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_buy": {
+    "timestamp": 1760087207.0691962,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "buy",
+    "process_id": 264,
+    "content_hash": "9cc431b6c53b52ad",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
+    "timestamp": 1760088100.2010555,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "sell",
+    "process_id": 264,
+    "content_hash": "4a8877d33dbf9da0",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "roi_percent": -25.09460872872492,
+      "reason": "Stop Loss: -25.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.2477047446038988
+    }
+  },
+  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_buy": {
+    "timestamp": 1760088706.9785495,
+    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
+    "token_name": "the same coin",
+    "signal_type": "buy",
+    "process_id": 264,
+    "content_hash": "46d1a8003c22467e",
+    "metadata": {
+      "token_name": "the same coin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on the same coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_take_profit_partial": {
+    "timestamp": 1760089757.0712125,
+    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
+    "token_name": "the same coin",
+    "signal_type": "take_profit_partial",
+    "process_id": 264,
+    "content_hash": "6fc560f9ec9ff86f",
+    "metadata": {
+      "token_name": "the same coin",
+      "level": "partial",
+      "roi_percent": 24.77773976696164,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +24.8% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

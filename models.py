@@ -224,6 +224,39 @@ class HourlyStatistics(db.Model):
     start_time = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
+class SignalHistory(db.Model):
+    """
+    Persistent tracking of ALL signals sent (buy/sell/TP) - survives restarts.
+    Single source of truth for duplicate prevention and monitoring state.
+    """
+    __tablename__ = 'signal_history'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200), nullable=False)
+    token_symbol = db.Column(db.String(50))
+    
+    # Signal details
+    signal_type = db.Column(db.String(50), nullable=False, index=True)  # BUY, LEARNING, TP_1, TP_2, TP_3, SELL
+    signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    
+    # Signal metrics
+    roi_at_signal = db.Column(db.Float)  # ROI when signal was sent
+    price_at_signal = db.Column(db.Float)
+    market_cap_at_signal = db.Column(db.Float)
+    
+    # Monitoring state
+    monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
+    tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals
+    
+    # Indexes for fast lookups
+    __table_args__ = (
+        Index('idx_token_signal_time', 'token_address', 'signal_timestamp'),
+        Index('idx_token_monitoring', 'token_address', 'monitoring_active'),
+    )
+
 class TelegramAuditLog(db.Model):
     """
     Audit trail for all Telegram messages sent by the bot.

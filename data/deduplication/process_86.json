@@ -1,1 +1,105 @@
-{}
+{
+  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_take_profit_partial": {
+    "timestamp": 1760092883.7353308,
+    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
+    "token_name": "the same coin",
+    "signal_type": "take_profit_partial",
+    "process_id": 86,
+    "content_hash": "6fc560f9ec9ff86f",
+    "metadata": {
+      "token_name": "the same coin",
+      "level": "partial",
+      "roi_percent": 15.985539679807195,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +16.0% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_sell": {
+    "timestamp": 1760106803.3951485,
+    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
+    "token_name": "the same coin",
+    "signal_type": "sell",
+    "process_id": 86,
+    "content_hash": "3788c0a253322ea9",
+    "metadata": {
+      "token_name": "the same coin",
+      "roi_percent": -25.93608193958252,
+      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.588391221165657
+    }
+  },
+  "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump_buy": {
+    "timestamp": 1760094574.827403,
+    "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
+    "token_name": "The Last Trencher",
+    "signal_type": "buy",
+    "process_id": 86,
+    "content_hash": "22e5dcd8e84334cb",
+    "metadata": {
+      "token_name": "The Last Trencher",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on The Last Trencher:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "iux7FHupegweeFzKdWNKcPdkXU6YPk1ACSsfxZ9B2Ce_buy": {
+    "timestamp": 1760099429.5846508,
+    "token_address": "iux7FHupegweeFzKdWNKcPdkXU6YPk1ACSsfxZ9B2Ce",
+    "token_name": "@america_dot_fun",
+    "signal_type": "buy",
+    "process_id": 86,
+    "content_hash": "ac25fa3879f7a2f8",
+    "metadata": {
+      "token_name": "@america_dot_fun",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on @america_dot_fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump_sell": {
+    "timestamp": 1760103434.6334102,
+    "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
+    "token_name": "The Last Trencher",
+    "signal_type": "sell",
+    "process_id": 86,
+    "content_hash": "a771e11faba4d603",
+    "metadata": {
+      "token_name": "The Last Trencher",
+      "roi_percent": -25.62562230335214,
+      "reason": "Stop Loss: -25.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.460657374329037
+    }
+  },
+  "ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump_sell": {
+    "timestamp": 1760103953.7286773,
+    "token_address": "ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump",
+    "token_name": "Nobel Peace Winner 2025",
+    "signal_type": "sell",
+    "process_id": 86,
+    "content_hash": "bd66890c8694d8bb",
+    "metadata": {
+      "token_name": "Nobel Peace Winner 2025",
+      "roi_percent": -25.36194018381336,
+      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.10563593374358284
+    }
+  },
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
+    "timestamp": 1760104893.3710792,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "sell",
+    "process_id": 86,
+    "content_hash": "47e200f314949190",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "roi_percent": -27.6972749580266,
+      "reason": "Stop Loss: -27.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.630111759768592
+    }
+  }
+}

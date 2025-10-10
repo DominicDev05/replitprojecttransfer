@@ -1,0 +1,17 @@
+{
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_take_profit_100%": {
+    "timestamp": 1760109592.2371042,
+    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+    "token_name": "Housewife Olympics",
+    "signal_type": "take_profit_100%",
+    "process_id": 756,
+    "content_hash": "7fee2550319e71bd",
+    "metadata": {
+      "token_name": "Housewife Olympics",
+      "level": "100%",
+      "roi_percent": 12.836822019197411,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +12.8%. Final ROI: +12.8% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

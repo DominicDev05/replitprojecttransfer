@@ -1,0 +1,64 @@
+{
+  "address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
+  "symbol": "HOUSEWIFE",
+  "name": "Housewife Olympics",
+  "entry_time": 1760109598.5342422,
+  "entry_price": 0.0001463,
+  "entry_market_cap": 150635,
+  "entry_liquidity": 49035,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 58.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760368798.5342422,
+  "max_price_seen": 0.0001463,
+  "current_price": 0.0001463,
+  "last_price_update": 1760109598.610768,
+  "ath_price": 0.0001463,
+  "ath_timestamp": 1760109598.5342422,
+  "ath_market_cap": 150635,
+  "current_market_cap": 146355,
+  "max_market_cap": 150635,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004389,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007315,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0011704,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760109598.6107712,
+      "roi": 0.0
+    }
+  ]
+}
