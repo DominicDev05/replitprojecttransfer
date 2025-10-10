@@ -23,6 +23,104 @@ from market_correlation_detector import market_correlation_detector
 
 logger = logging.getLogger(__name__)
 
+# 🔒 DATABASE-BACKED SIGNAL TRACKING (Restart-Proof)
+def check_signal_already_sent(token_address: str, signal_type: str) -> bool:
+    """
+    Check if a signal was already sent for this token (survives restarts).
+    Returns True if duplicate, False if safe to send.
+    """
+    try:
+        from models import app, db, SignalHistory
+        with app.app_context():
+            # Check if this exact signal type was already sent
+            existing = SignalHistory.query.filter_by(
+                token_address=token_address,
+                signal_type=signal_type
+            ).first()
+            
+            if existing:
+                time_since = (datetime.utcnow() - existing.signal_timestamp).total_seconds()
+                logger.warning(f"🚫 DUPLICATE BLOCKED: {signal_type} for {token_address[:8]}... already sent {time_since:.0f}s ago")
+                return True
+            return False
+    except Exception as e:
+        logger.error(f"❌ Error checking signal history: {e}")
+        return False  # On error, allow (fail-open)
+
+def check_monitoring_should_stop(token_address: str) -> bool:
+    """
+    Check database to see if monitoring should be stopped for this token.
+    Returns True if SELL was sent OR 3 TPs were sent.
+    """
+    try:
+        from models import app, db, SignalHistory
+        with app.app_context():
+            # Check if SELL signal was sent
+            sell_signal = SignalHistory.query.filter_by(
+                token_address=token_address,
+                signal_type='SELL'
+            ).first()
+            if sell_signal:
+                logger.info(f"🛑 MONITORING STOP: {token_address[:8]}... - SELL signal was sent")
+                return True
+            
+            # Check if 3 TP signals were sent
+            tp_count = SignalHistory.query.filter(
+                SignalHistory.token_address == token_address,
+                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3'])
+            ).count()
+            
+            if tp_count >= 3:
+                logger.info(f"🛑 MONITORING STOP: {token_address[:8]}... - 3 TP signals already sent")
+                return True
+            
+            return False
+    except Exception as e:
+        logger.error(f"❌ Error checking monitoring status: {e}")
+        return False
+
+def record_signal_sent(token_address: str, token_name: str, token_symbol: str, 
+                       signal_type: str, roi_pct: float, price: float, market_cap: float):
+    """
+    Persist signal to database (survives restarts).
+    Updates monitoring_active status if needed.
+    """
+    try:
+        from models import app, db, SignalHistory
+        with app.app_context():
+            # Get current TP count
+            tp_count = SignalHistory.query.filter(
+                SignalHistory.token_address == token_address,
+                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3'])
+            ).count()
+            
+            # Determine if monitoring should stop after this signal
+            is_sell = signal_type == 'SELL'
+            is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3'] and (tp_count + 1) >= 3
+            monitoring_active = not (is_sell or is_third_tp)
+            
+            # Create signal record
+            signal = SignalHistory(
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                signal_type=signal_type,
+                roi_at_signal=roi_pct,
+                price_at_signal=price,
+                market_cap_at_signal=market_cap,
+                monitoring_active=monitoring_active,
+                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3'] else 0
+            )
+            
+            db.session.add(signal)
+            db.session.commit()
+            
+            status = "🛑 STOP" if not monitoring_active else "✅ CONTINUE"
+            logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring)")
+            
+    except Exception as e:
+        logger.error(f"❌ Error recording signal: {e}")
+
 def build_enriched_token_data(state: TrackingState) -> dict:
     """Build enriched token data for AI learning with all context"""
     return {
@@ -147,6 +245,12 @@ class TokenMonitor:
         """Main monitoring loop with adaptive polling"""
         try:
             while not self.state.should_stop_monitoring:
+                # 🔒 DATABASE CHECK: Should monitoring stop? (SELL or 3 TPs sent)
+                if check_monitoring_should_stop(self.state.address):
+                    logger.info(f"🛑 DATABASE STOP: {self.state.symbol} - monitoring ended (SELL or 3 TPs sent)")
+                    await self.stop_monitoring(StopReason.MAX_TAKE_PROFITS, notify=False)
+                    break
+                
                 # SAFETY: Double-check status hasn't changed (prevent race conditions)
                 if self.state.status == MonitoringStatus.STOPPED:
                     logger.debug(f"🛑 {self.state.symbol} already stopped, exiting loop")
@@ -827,11 +931,19 @@ class TokenMonitoringManager:
         logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
         print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
         try:
-            # 🚨 DUPLICATE PREVENTION: Block if signal sent within last 30 seconds
-            current_time = time.time()
-            if state.last_signal_time and (current_time - state.last_signal_time) < 30:
-                time_since = current_time - state.last_signal_time
-                logger.warning(f"🚫 DUPLICATE BLOCKED: TP signal for {state.name} sent {time_since:.1f}s ago (< 30s cooldown)")
+            # 🔒 DATABASE DUPLICATE PREVENTION (Restart-proof)
+            # Determine which TP number this is (TP_1, TP_2, or TP_3)
+            tp_number = state.tp_signals_count + 1
+            signal_type = f"TP_{tp_number}"
+            
+            # Check database if this exact TP was already sent
+            if check_signal_already_sent(state.address, signal_type):
+                logger.warning(f"🚫 DATABASE BLOCK: {signal_type} already sent for {state.name}")
+                return
+            
+            # Check if monitoring should have stopped (SELL or 3 TPs already sent)
+            if check_monitoring_should_stop(state.address):
+                logger.warning(f"🛑 MONITORING STOPPED: Cannot send {signal_type} for {state.name} - monitoring already ended")
                 return
             
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
@@ -861,9 +973,15 @@ class TokenMonitoringManager:
             
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
             
-            # Mark signal as sent and update timestamp
+            # 💾 RECORD TO DATABASE (Persistent tracking)
+            record_signal_sent(
+                state.address, state.name, state.symbol,
+                signal_type, roi_percent, state.current_price, state.current_market_cap
+            )
+            
+            # Update in-memory state
             state.last_signal_time = time.time()
-            logger.info(f"✅ SAFE SIGNAL: Take-profit sent for {state.name} (from active monitoring)")
+            logger.info(f"✅ SAFE SIGNAL: {signal_type} sent for {state.name} (from active monitoring)")
             
             # 📊 LOG TO HOURLY STATS
             try:
@@ -926,11 +1044,9 @@ class TokenMonitoringManager:
         logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         try:
-            # 🚨 DUPLICATE PREVENTION: Block if signal sent within last 30 seconds
-            current_time = time.time()
-            if state.last_signal_time and (current_time - state.last_signal_time) < 30:
-                time_since = current_time - state.last_signal_time
-                logger.warning(f"🚫 DUPLICATE BLOCKED: SELL signal for {state.name} sent {time_since:.1f}s ago (< 30s cooldown)")
+            # 🔒 DATABASE DUPLICATE PREVENTION (Restart-proof)
+            if check_signal_already_sent(state.address, 'SELL'):
+                logger.warning(f"🚫 DATABASE BLOCK: SELL already sent for {state.name}")
                 return
             
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
@@ -955,10 +1071,16 @@ class TokenMonitoringManager:
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
             
-            # Mark SELL signal as sent to prevent duplicates
+            # 💾 RECORD TO DATABASE (Persistent tracking)
+            record_signal_sent(
+                state.address, state.name, state.symbol,
+                'SELL', roi_percent, state.current_price, state.current_market_cap
+            )
+            
+            # Update in-memory state
             state.signals_sent.append("SELL")
             state.last_signal_time = time.time()
-            logger.info(f"✅ SAFE SIGNAL: Sell signal sent for {state.name} (from active monitoring)")
+            logger.info(f"✅ SAFE SIGNAL: SELL signal sent for {state.name} (from active monitoring)")
             
             # 📊 LOG TO HOURLY STATS
             try:

@@ -3126,14 +3126,18 @@
   },
   "FZnyGCtfc67Wgd92YsAXytEHbdeY2GWfEeE9VS8opump": {
     "token_name": "back",
-    "attempts": 1,
-    "last_attempt_time": 1760108777.6172235,
+    "attempts": 2,
+    "last_attempt_time": 1760109681.8627095,
     "first_attempt_time": 1760108777.6172235,
-    "last_rejection_reason": "5min volume spike 125.9x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 87.1x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760108777.6172235,
         "reason": "5min volume spike 125.9x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760109681.8627095,
+        "reason": "5min volume spike 87.1x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -3586,6 +3590,71 @@
         "time": 1760109599.2139897,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 42.5x extrapolated ratio (Max for very_young token: 20.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "Ht3cAGoSPRurADriCCWi996BaCK1uhftdfJhGpZuV1Ye": {
+    "token_name": "@MeteoraAG",
+    "attempts": 1,
+    "last_attempt_time": 1760109647.126276,
+    "first_attempt_time": 1760109647.126276,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1760109647.126276,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
+      }
+    ]
+  },
+  "DGXb4jFjth1debxZAvqxS5K8wfbEZukFhTSzgfySnDJj": {
+    "token_name": "Pump Guy",
+    "attempts": 1,
+    "last_attempt_time": 1760109647.1483154,
+    "first_attempt_time": 1760109647.1483154,
+    "last_rejection_reason": "5min volume spike 107.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760109647.1483154,
+        "reason": "5min volume spike 107.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "CcQTnVGQWrUxcBFRa4zDKSmTe3dP2aohpE5ZKdcxxHF1": {
+    "token_name": "\u652f\u4ed8\u5b9d",
+    "attempts": 1,
+    "last_attempt_time": 1760109654.8410163,
+    "first_attempt_time": 1760109654.8410163,
+    "last_rejection_reason": "liquidity $13 < $20,000 minimum",
+    "rejection_history": [
+      {
+        "time": 1760109654.8410163,
+        "reason": "liquidity $13 < $20,000 minimum"
+      }
+    ]
+  },
+  "8UwNkkjv1xmnS1bNwHN21Px4mqHw9fWWE3wezYsym2dd": {
+    "token_name": "Greatest Of All Dogs",
+    "attempts": 1,
+    "last_attempt_time": 1760109700.6214154,
+    "first_attempt_time": 1760109700.6214154,
+    "last_rejection_reason": "5min volume spike 61.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760109700.6214154,
+        "reason": "5min volume spike 61.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "7HC5EZBhmu37poRWhxCMimiPLsJsnRMs8KNpTpbXiTmp": {
+    "token_name": "Justice for Dr. Julie Schnuelle",
+    "attempts": 1,
+    "last_attempt_time": 1760109700.6391582,
+    "first_attempt_time": 1760109700.6391582,
+    "last_rejection_reason": "Liquidity/MC ratio 1.9% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1760109700.6391582,
+        "reason": "Liquidity/MC ratio 1.9% too high (max 100%)"
       }
     ]
   }
