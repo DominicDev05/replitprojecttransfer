@@ -11284,5 +11284,18 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1760202839.5228302,
+    "token_symbol": "Workcoin",
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "decision_type": "full",
+    "percent_exit": 100.0,
+    "roi_at_decision": 10.4180523335983,
+    "reasoning": "Full exit: risk management. Final ROI: +10.4%",
+    "market_cap": 68065,
+    "liquidity": 29812,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]
