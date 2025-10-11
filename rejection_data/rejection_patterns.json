@@ -1,21 +1,21 @@
 {
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
-    "count": 707,
-    "avg_market_cap": 156292.74930134523,
-    "avg_liquidity": 74370.27401959994,
-    "avg_volume_24h": 393411.58801980177,
+    "count": 708,
+    "avg_market_cap": 156228.23952169353,
+    "avg_liquidity": 74308.28134443102,
+    "avg_volume_24h": 392891.1255367229,
     "first_seen": "2025-10-09T18:45:36.722558",
-    "last_seen": "2025-10-11T17:06:25.327489"
+    "last_seen": "2025-10-11T17:09:37.163192"
   },
   "MARKET_VALIDATION_NO_TRADING_ACTIVITY": {
     "rejection_pattern": "MARKET_VALIDATION_NO_TRADING_ACTIVITY",
-    "count": 926,
-    "avg_market_cap": 147256.80856435778,
-    "avg_liquidity": 51485.923928708056,
-    "avg_volume_24h": 45971.177872570246,
+    "count": 927,
+    "avg_market_cap": 147162.24886679646,
+    "avg_liquidity": 51470.86198585058,
+    "avg_volume_24h": 46016.234250269736,
     "first_seen": "2025-10-09T18:54:50.700445",
-    "last_seen": "2025-10-11T16:56:59.247778"
+    "last_seen": "2025-10-11T17:09:38.388115"
   },
   "CHART_SAFETY_FILTER_OTHER": {
     "rejection_pattern": "CHART_SAFETY_FILTER_OTHER",
@@ -28,21 +28,21 @@
   },
   "LOW_CONFIDENCE_OTHER": {
     "rejection_pattern": "LOW_CONFIDENCE_OTHER",
-    "count": 93,
-    "avg_market_cap": 156293.06613266518,
-    "avg_liquidity": 47175.89096774192,
-    "avg_volume_24h": 567130.6282795701,
+    "count": 94,
+    "avg_market_cap": 156152.73330127867,
+    "avg_liquidity": 47129.85787234041,
+    "avg_volume_24h": 562062.6447872343,
     "first_seen": "2025-10-09T18:54:59.235125",
-    "last_seen": "2025-10-11T17:00:14.161162"
+    "last_seen": "2025-10-11T17:09:32.357672"
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 405,
-    "avg_market_cap": 154684.0787668206,
-    "avg_liquidity": 52424.949135802475,
-    "avg_volume_24h": 29146.385950617296,
+    "count": 410,
+    "avg_market_cap": 154722.9335157478,
+    "avg_liquidity": 52403.03914634147,
+    "avg_volume_24h": 29134.81417073172,
     "first_seen": "2025-10-09T19:19:52.611143",
-    "last_seen": "2025-10-11T17:03:18.984282"
+    "last_seen": "2025-10-11T17:09:36.550862"
   },
   "SUPER_AI_REJECT_SECURITY_RISK": {
     "rejection_pattern": "SUPER_AI_REJECT_SECURITY_RISK",

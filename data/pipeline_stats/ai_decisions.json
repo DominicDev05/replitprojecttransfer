@@ -9308,5 +9308,19 @@
     "pattern_match_count": 804,
     "historical_win_rate": 0.03482587064676617,
     "datetime": "2025-10-11 17:06:24"
+  },
+  {
+    "token_name": "Harry Pepe",
+    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+    "timestamp": 1760202572.2858539,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 143101.77998233304,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Harry Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 835,
+    "historical_win_rate": 0.037125748502994015,
+    "datetime": "2025-10-11 17:09:32"
   }
 ]

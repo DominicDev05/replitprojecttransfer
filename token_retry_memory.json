@@ -2629,10 +2629,10 @@
   },
   "HnHbck3g4XaFumw2hwfAhahAzrKiBpKa8gxGWGFVNoxp": {
     "token_name": "Coral CORL coin",
-    "attempts": 2,
-    "last_attempt_time": 1760198839.8454633,
+    "attempts": 3,
+    "last_attempt_time": 1760202566.4019878,
     "first_attempt_time": 1760197909.532581,
-    "last_rejection_reason": "5min volume spike 259.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 81.5x exceeds 50.0x limit (STANDARD, 83.8m old)",
     "rejection_history": [
       {
         "time": 1760197909.532581,
@@ -2641,6 +2641,10 @@
       {
         "time": 1760198839.8454633,
         "reason": "5min volume spike 259.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760202566.4019878,
+        "reason": "Volume/MC ratio 81.5x exceeds 50.0x limit (STANDARD, 83.8m old)"
       }
     ]
   },
@@ -3383,6 +3387,87 @@
         "time": 1760202385.3295088,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 45.6x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "2Zoar8tWFcyFmpbxTVVYGT7ZQ8WbMKRESzgCPEpBYyzX": {
+    "token_name": "JUSTICE FOR KOSTYA KUDO",
+    "attempts": 1,
+    "last_attempt_time": 1760202566.4571934,
+    "first_attempt_time": 1760202566.4571934,
+    "last_rejection_reason": "5min volume spike 895.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760202566.4571934,
+        "reason": "5min volume spike 895.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "2sLWHyXsnojMzrJQCprANthVVfbyyiN3VufNydMbmK7c": {
+    "token_name": "\u9ed1\u8272\u661f\u671f\u516d",
+    "attempts": 1,
+    "last_attempt_time": 1760202566.4938877,
+    "first_attempt_time": 1760202566.4938877,
+    "last_rejection_reason": "5min volume spike 428.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760202566.4938877,
+        "reason": "5min volume spike 428.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HSbGLgSZAjrc1C1DQrA2dArp8eY1tkZevexrd1LZNfEa": {
+    "token_name": "hajimi_CTO_BNBMEME",
+    "attempts": 1,
+    "last_attempt_time": 1760202566.5327094,
+    "first_attempt_time": 1760202566.5327094,
+    "last_rejection_reason": "5min volume spike 583.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760202566.5327094,
+        "reason": "5min volume spike 583.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5kaiwZd7iw3sGqVatUEv98zaN7VNvF18DEz4DdHEcgkQ": {
+    "token_name": "\u8c46\u5305AI\u2728.",
+    "attempts": 1,
+    "last_attempt_time": 1760202566.5629418,
+    "first_attempt_time": 1760202566.5629418,
+    "last_rejection_reason": "5min volume spike 816.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760202566.5629418,
+        "reason": "5min volume spike 816.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8u8uUJ4ZiGL1vULhL7fhUnXMrPMREL5hDRinCKgNLf8S": {
+    "token_name": "\u8d75\u957f\u9e4f",
+    "attempts": 4,
+    "last_attempt_time": 1760202577.1692746,
+    "first_attempt_time": 1760202577.1692746,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 48.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 48.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1760202577.1692746,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 48.2x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "DKpp6dRn1Wnsaatjr5MXeH1ZWYKj4kxKs5tdgZefpump": {
+    "token_name": "Lovecoin",
+    "attempts": 1,
+    "last_attempt_time": 1760202578.3908446,
+    "first_attempt_time": 1760202578.3908446,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1760202578.3908446,
+        "reason": "No Solana trading pairs found"
       }
     ]
   }
