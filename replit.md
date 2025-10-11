@@ -54,6 +54,7 @@ The system uses a multi-stage progressive token reprocessing pipeline including:
 - **Dual Signal Types**: SNIPER mode (≥9 points) and EARLY_ENTRY mode (≥7 points).
 - **Quality Over Quantity**: Strict thresholds for 1-3 high-quality signals daily.
 - **ML Predictions**: Provides 3.5x - 8.0x multiplier predictions.
+- **4-Tier Take-Profit System**: TP_1, TP_2, TP_3, TP_4 with max 3 signals per token. Monitoring stops after 3 TPs OR 1 SELL signal.
 
 ### Intelligent AI Exit System
 - **Pattern Learning**: Learns from 1,600+ historical exit decisions, comparing current charts to past successful exits.
@@ -89,3 +90,15 @@ The system uses a multi-stage progressive token reprocessing pipeline including:
 - **AsyncIO**: Asynchronous processing and queue management.
 - **Requests Library**: Handles HTTP client operations.
 - **PostgreSQL**: Database for persistent storage.
+
+## Recent Changes
+
+### October 11, 2025 - Critical TP_4 Signal Fix
+**Fixed critical bug in TP signal counting:**
+- **Problem**: System only checked TP_1, TP_2, TP_3 in filters, missing TP_4. This caused positions with 3 TPs (e.g., TP_2, TP_3, TP_4) to NOT be marked as completed.
+- **Files Updated**: 
+  - `token_monitoring_manager.py`: Fixed 4 filter locations to include TP_4
+  - `models.py`: Updated signal_type comment to include TP_4
+  - `analyze_bot_performance.py`: Enhanced to recognize positions completed via 3 TPs (not just SELL signals)
+- **Database Corrections**: Backfilled monitoring_active flags for BSA and HOUSEWIFE tokens
+- **Verification**: Performance analysis now correctly shows 2 completed positions in last 48 hours (50% win rate, -5.69% avg ROI)
