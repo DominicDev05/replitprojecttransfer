@@ -14,5 +14,159 @@
       "ai_confidence": 65.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump_buy": {
+    "timestamp": 1760119208.1371026,
+    "token_address": "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump",
+    "token_name": "peace in the middle east",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "5607cd3208319cd6",
+    "metadata": {
+      "token_name": "peace in the middle east",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why peace in the middle east is a BUY:**\n1. viral social activity\n2. good liquidity 48.6%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump_buy": {
+    "timestamp": 1760119586.0135958,
+    "token_address": "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump",
+    "token_name": "mntdotfun",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "28e24df96ac47439",
+    "metadata": {
+      "token_name": "mntdotfun",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on mntdotfun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 52.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump_sell": {
+    "timestamp": 1760119753.9422488,
+    "token_address": "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump",
+    "token_name": "mntdotfun",
+    "signal_type": "sell",
+    "process_id": 7157,
+    "content_hash": "ab1016653afc054a",
+    "metadata": {
+      "token_name": "mntdotfun",
+      "roi_percent": -25.379759321365157,
+      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.046177653074264524
+    }
+  },
+  "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump_sell": {
+    "timestamp": 1760121440.3703606,
+    "token_address": "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump",
+    "token_name": "peace in the middle east",
+    "signal_type": "sell",
+    "process_id": 7157,
+    "content_hash": "bca329e37c631c03",
+    "metadata": {
+      "token_name": "peace in the middle east",
+      "roi_percent": -24.912519302421128,
+      "reason": "Major Drawdown: 36.7% from peak",
+      "monitoring_hours": 0.6195918816328049
+    }
+  },
+  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game_buy": {
+    "timestamp": 1760121666.914324,
+    "token_address": "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game",
+    "token_name": "Cheese Gamecoin",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "da448f344fb15a0c",
+    "metadata": {
+      "token_name": "Cheese Gamecoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Cheese Gamecoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump_sell": {
+    "timestamp": 1760121812.749195,
+    "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
+    "token_name": "The Last Trencher",
+    "signal_type": "sell",
+    "process_id": 7157,
+    "content_hash": "489104b2b6d58234",
+    "metadata": {
+      "token_name": "The Last Trencher",
+      "roi_percent": -37.50192624554,
+      "reason": "Stop Loss: -37.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.4635754081275727
+    }
+  },
+  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump_buy": {
+    "timestamp": 1760121858.7598526,
+    "token_address": "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump",
+    "token_name": "KNIGHT",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "3b308be728de23cc",
+    "metadata": {
+      "token_name": "KNIGHT",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why KNIGHT is a BUY:**\n1. viral social activity\n2. good liquidity 44.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp_buy": {
+    "timestamp": 1760123212.3829615,
+    "token_address": "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp",
+    "token_name": "Binance Alpha",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "b93a6314dbd26c18",
+    "metadata": {
+      "token_name": "Binance Alpha",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Binance Alpha:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "DWRkwm4EMSjKzC69vkytD411xQuXjSx28jTa3nPipump_buy": {
+    "timestamp": 1760128908.317319,
+    "token_address": "DWRkwm4EMSjKzC69vkytD411xQuXjSx28jTa3nPipump",
+    "token_name": "World Record Raid",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "3a55145057f3456d",
+    "metadata": {
+      "token_name": "World Record Raid",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on World Record Raid:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump_buy": {
+    "timestamp": 1760130258.5699522,
+    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
+    "token_name": "SKRT COIN",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "89e91ddc27bf2e58",
+    "metadata": {
+      "token_name": "SKRT COIN",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on SKRT COIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

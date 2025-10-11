@@ -1,0 +1,186 @@
+{
+  "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+  "symbol": "Furbies",
+  "name": "Furbu Furbies",
+  "entry_time": 1760196987.3419855,
+  "entry_price": 0.0001638,
+  "entry_market_cap": 163483,
+  "entry_liquidity": 46198,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760456187.3419855,
+  "monitoring_session_id": "bcdaaeae-1cb8-455d-985f-c8ebca6014ec",
+  "monitoring_session_start_time": 1760196987.341985,
+  "max_price_seen": 0.0001638,
+  "current_price": 0.0001461,
+  "last_price_update": 1760198623.2236323,
+  "ath_price": 0.0001638,
+  "ath_timestamp": 1760196987.6820343,
+  "ath_market_cap": 163829,
+  "current_market_cap": 146166,
+  "max_market_cap": 163829,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004914,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000819,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013104,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -11.16018179260229,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760196987.682025,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760197021.6129398,
+      "roi": 0.2116428007805093
+    },
+    {
+      "timestamp": 1760197060.112515,
+      "roi": -9.609561850467632
+    },
+    {
+      "timestamp": 1760197101.3596714,
+      "roi": -8.331753148645426
+    },
+    {
+      "timestamp": 1760197146.225452,
+      "roi": -1.861967299352226
+    },
+    {
+      "timestamp": 1760197195.6293497,
+      "roi": -2.155575809105534
+    },
+    {
+      "timestamp": 1760197249.6686394,
+      "roi": -3.4174807166494374
+    },
+    {
+      "timestamp": 1760197309.329836,
+      "roi": -1.900503416257348
+    },
+    {
+      "timestamp": 1760197374.523556,
+      "roi": -6.0672975171730394
+    },
+    {
+      "timestamp": 1760197446.4154658,
+      "roi": -7.079023507031312
+    },
+    {
+      "timestamp": 1760197525.2805092,
+      "roi": -4.834141776209147
+    },
+    {
+      "timestamp": 1760197611.9066048,
+      "roi": -5.848926188044016
+    },
+    {
+      "timestamp": 1760197708.7283237,
+      "roi": -7.170776166329221
+    },
+    {
+      "timestamp": 1760197813.2756295,
+      "roi": -6.771957940580978
+    },
+    {
+      "timestamp": 1760197928.1817842,
+      "roi": -7.119394677122393
+    },
+    {
+      "timestamp": 1760198054.5352933,
+      "roi": -8.92875711847715
+    },
+    {
+      "timestamp": 1760198085.6533267,
+      "roi": -9.946599952288619
+    },
+    {
+      "timestamp": 1760198116.5551503,
+      "roi": -9.946599952288619
+    },
+    {
+      "timestamp": 1760198147.6608262,
+      "roi": -10.40536324877816
+    },
+    {
+      "timestamp": 1760198178.5879955,
+      "roi": -11.16018179260229
+    },
+    {
+      "timestamp": 1760198209.7665668,
+      "roi": -9.919685838894564
+    },
+    {
+      "timestamp": 1760198240.6523666,
+      "roi": -9.919685838894564
+    },
+    {
+      "timestamp": 1760198274.723965,
+      "roi": -9.460310858009702
+    },
+    {
+      "timestamp": 1760198311.9567254,
+      "roi": -9.460310858009702
+    },
+    {
+      "timestamp": 1760198353.016165,
+      "roi": -9.460310858009702
+    },
+    {
+      "timestamp": 1760198397.794882,
+      "roi": -9.266406904693454
+    },
+    {
+      "timestamp": 1760198447.30663,
+      "roi": -9.266406904693454
+    },
+    {
+      "timestamp": 1760198501.3412793,
+      "roi": -8.956282916266522
+    },
+    {
+      "timestamp": 1760198560.843418,
+      "roi": -8.956282916266522
+    },
+    {
+      "timestamp": 1760198591.8098872,
+      "roi": -10.592538673745894
+    },
+    {
+      "timestamp": 1760198623.2236338,
+      "roi": -10.592538673745894
+    }
+  ]
+}

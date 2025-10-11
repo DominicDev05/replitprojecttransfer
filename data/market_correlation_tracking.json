@@ -1,0 +1,5740 @@
+{
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit": {
+    "snapshots": [
+      {
+        "timestamp": 1760114040.338663,
+        "market_cap": 206247.0,
+        "price": 0.02062,
+        "liquidity": 91480.21
+      },
+      {
+        "timestamp": 1760114074.3336852,
+        "market_cap": 201803.0,
+        "price": 0.02018,
+        "liquidity": 90650.02
+      },
+      {
+        "timestamp": 1760114111.507151,
+        "market_cap": 201803.0,
+        "price": 0.02018,
+        "liquidity": 90650.02
+      },
+      {
+        "timestamp": 1760114152.5255013,
+        "market_cap": 201803.0,
+        "price": 0.02018,
+        "liquidity": 90650.02
+      },
+      {
+        "timestamp": 1760114197.4581108,
+        "market_cap": 207732.0,
+        "price": 0.02077,
+        "liquidity": 91820.24
+      },
+      {
+        "timestamp": 1760114247.0082405,
+        "market_cap": 171884.0,
+        "price": 0.01718,
+        "liquidity": 84584.96
+      },
+      {
+        "timestamp": 1760114277.903238,
+        "market_cap": 178740.0,
+        "price": 0.01787,
+        "liquidity": 86070.58
+      },
+      {
+        "timestamp": 1760114309.0027332,
+        "market_cap": 179121.0,
+        "price": 0.01791,
+        "liquidity": 86188.2
+      },
+      {
+        "timestamp": 1760114340.2348344,
+        "market_cap": 179066.0,
+        "price": 0.0179,
+        "liquidity": 86176.52
+      },
+      {
+        "timestamp": 1760114371.3232088,
+        "market_cap": 179710.0,
+        "price": 0.01797,
+        "liquidity": 86314.49
+      },
+      {
+        "timestamp": 1760114402.301264,
+        "market_cap": 180328.0,
+        "price": 0.01803,
+        "liquidity": 86453.25
+      },
+      {
+        "timestamp": 1760114433.3664753,
+        "market_cap": 180861.0,
+        "price": 0.01808,
+        "liquidity": 86566.9
+      },
+      {
+        "timestamp": 1760114464.2698827,
+        "market_cap": 180861.0,
+        "price": 0.01808,
+        "liquidity": 86566.9
+      },
+      {
+        "timestamp": 1760114495.404154,
+        "market_cap": 180991.0,
+        "price": 0.01809,
+        "liquidity": 86497.61
+      },
+      {
+        "timestamp": 1760114526.3315432,
+        "market_cap": 177314.0,
+        "price": 0.01773,
+        "liquidity": 85715.31
+      },
+      {
+        "timestamp": 1760114557.407635,
+        "market_cap": 176957.0,
+        "price": 0.01769,
+        "liquidity": 85639.1
+      },
+      {
+        "timestamp": 1760114588.3745131,
+        "market_cap": 179499.0,
+        "price": 0.01794,
+        "liquidity": 86096.84
+      },
+      {
+        "timestamp": 1760114619.4485354,
+        "market_cap": 176229.0,
+        "price": 0.01762,
+        "liquidity": 85379.34
+      },
+      {
+        "timestamp": 1760114650.7237127,
+        "market_cap": 174944.0,
+        "price": 0.01749,
+        "liquidity": 85151.67
+      },
+      {
+        "timestamp": 1760114681.8029768,
+        "market_cap": 177091.0,
+        "price": 0.0177,
+        "liquidity": 85552.76
+      },
+      {
+        "timestamp": 1760114712.8159854,
+        "market_cap": 177091.0,
+        "price": 0.0177,
+        "liquidity": 85552.76
+      },
+      {
+        "timestamp": 1760114743.951818,
+        "market_cap": 177091.0,
+        "price": 0.0177,
+        "liquidity": 85552.76
+      },
+      {
+        "timestamp": 1760114774.904974,
+        "market_cap": 177800.0,
+        "price": 0.01777,
+        "liquidity": 85655.62
+      },
+      {
+        "timestamp": 1760114805.9838696,
+        "market_cap": 174794.0,
+        "price": 0.01747,
+        "liquidity": 85027.78
+      },
+      {
+        "timestamp": 1760114836.941267,
+        "market_cap": 180759.0,
+        "price": 0.01807,
+        "liquidity": 86303.37
+      },
+      {
+        "timestamp": 1760114868.048216,
+        "market_cap": 181738.0,
+        "price": 0.01817,
+        "liquidity": 86511.41
+      },
+      {
+        "timestamp": 1760114898.911097,
+        "market_cap": 181738.0,
+        "price": 0.01817,
+        "liquidity": 86511.41
+      },
+      {
+        "timestamp": 1760114930.1452334,
+        "market_cap": 180686.0,
+        "price": 0.01806,
+        "liquidity": 86307.85
+      },
+      {
+        "timestamp": 1760114961.3776507,
+        "market_cap": 184336.0,
+        "price": 0.01843,
+        "liquidity": 87164.47
+      },
+      {
+        "timestamp": 1760114993.9909065,
+        "market_cap": 184336.0,
+        "price": 0.01843,
+        "liquidity": 87164.47
+      },
+      {
+        "timestamp": 1760115024.879443,
+        "market_cap": 179902.0,
+        "price": 0.01799,
+        "liquidity": 86060.64
+      },
+      {
+        "timestamp": 1760115055.9866574,
+        "market_cap": 188667.0,
+        "price": 0.01886,
+        "liquidity": 87902.29
+      },
+      {
+        "timestamp": 1760115089.9045112,
+        "market_cap": 188667.0,
+        "price": 0.01886,
+        "liquidity": 87902.29
+      },
+      {
+        "timestamp": 1760115127.3534846,
+        "market_cap": 190853.0,
+        "price": 0.01908,
+        "liquidity": 88353.57
+      },
+      {
+        "timestamp": 1760115168.2651207,
+        "market_cap": 180382.0,
+        "price": 0.01803,
+        "liquidity": 86264.36
+      },
+      {
+        "timestamp": 1760115199.4290183,
+        "market_cap": 175426.0,
+        "price": 0.01754,
+        "liquidity": 85208.38
+      },
+      {
+        "timestamp": 1760115230.333287,
+        "market_cap": 177931.0,
+        "price": 0.01779,
+        "liquidity": 85777.58
+      },
+      {
+        "timestamp": 1760115261.736561,
+        "market_cap": 180773.0,
+        "price": 0.01807,
+        "liquidity": 86384.89
+      },
+      {
+        "timestamp": 1760115292.6556432,
+        "market_cap": 177424.0,
+        "price": 0.01774,
+        "liquidity": 85569.52
+      },
+      {
+        "timestamp": 1760115323.7517684,
+        "market_cap": 176226.0,
+        "price": 0.01762,
+        "liquidity": 85314.64
+      },
+      {
+        "timestamp": 1760115354.6612341,
+        "market_cap": 176226.0,
+        "price": 0.01762,
+        "liquidity": 85314.64
+      },
+      {
+        "timestamp": 1760115385.7595599,
+        "market_cap": 175525.0,
+        "price": 0.01755,
+        "liquidity": 85225.73
+      },
+      {
+        "timestamp": 1760115418.9461637,
+        "market_cap": 175436.0,
+        "price": 0.01754,
+        "liquidity": 85199.9
+      },
+      {
+        "timestamp": 1760115450.1786506,
+        "market_cap": 179336.0,
+        "price": 0.01793,
+        "liquidity": 85966.04
+      },
+      {
+        "timestamp": 1760115481.1455362,
+        "market_cap": 179336.0,
+        "price": 0.01793,
+        "liquidity": 85966.04
+      },
+      {
+        "timestamp": 1760115512.2794988,
+        "market_cap": 175155.0,
+        "price": 0.01751,
+        "liquidity": 85105.64
+      },
+      {
+        "timestamp": 1760115543.1835885,
+        "market_cap": 175396.0,
+        "price": 0.01753,
+        "liquidity": 85158.05
+      },
+      {
+        "timestamp": 1760115574.691137,
+        "market_cap": 179022.0,
+        "price": 0.0179,
+        "liquidity": 85969.26
+      },
+      {
+        "timestamp": 1760115605.600368,
+        "market_cap": 179022.0,
+        "price": 0.0179,
+        "liquidity": 85969.26
+      },
+      {
+        "timestamp": 1760115636.702039,
+        "market_cap": 175378.0,
+        "price": 0.01753,
+        "liquidity": 85192.67
+      },
+      {
+        "timestamp": 1760115667.7301805,
+        "market_cap": 175378.0,
+        "price": 0.01753,
+        "liquidity": 85192.67
+      },
+      {
+        "timestamp": 1760115698.8089118,
+        "market_cap": 175378.0,
+        "price": 0.01753,
+        "liquidity": 85192.67
+      },
+      {
+        "timestamp": 1760115729.7851439,
+        "market_cap": 174444.0,
+        "price": 0.01744,
+        "liquidity": 85008.59
+      },
+      {
+        "timestamp": 1760115760.8367078,
+        "market_cap": 177422.0,
+        "price": 0.01774,
+        "liquidity": 85633.12
+      },
+      {
+        "timestamp": 1760115791.7759504,
+        "market_cap": 177422.0,
+        "price": 0.01774,
+        "liquidity": 85633.12
+      },
+      {
+        "timestamp": 1760115822.8692582,
+        "market_cap": 177250.0,
+        "price": 0.01772,
+        "liquidity": 85494.92
+      },
+      {
+        "timestamp": 1760115853.803322,
+        "market_cap": 177309.0,
+        "price": 0.01773,
+        "liquidity": 85507.48
+      },
+      {
+        "timestamp": 1760115885.2963085,
+        "market_cap": 177309.0,
+        "price": 0.01773,
+        "liquidity": 85507.48
+      },
+      {
+        "timestamp": 1760115916.2133996,
+        "market_cap": 177309.0,
+        "price": 0.01773,
+        "liquidity": 85507.48
+      },
+      {
+        "timestamp": 1760115947.2951314,
+        "market_cap": 177276.0,
+        "price": 0.01772,
+        "liquidity": 85363.02
+      },
+      {
+        "timestamp": 1760115978.205782,
+        "market_cap": 177276.0,
+        "price": 0.01772,
+        "liquidity": 85363.02
+      },
+      {
+        "timestamp": 1760116009.4204757,
+        "market_cap": 172503.0,
+        "price": 0.01725,
+        "liquidity": 84338.44
+      },
+      {
+        "timestamp": 1760116040.3221157,
+        "market_cap": 172503.0,
+        "price": 0.01725,
+        "liquidity": 84338.44
+      },
+      {
+        "timestamp": 1760116071.4613628,
+        "market_cap": 175873.0,
+        "price": 0.01758,
+        "liquidity": 85172.73
+      },
+      {
+        "timestamp": 1760116102.4188504,
+        "market_cap": 175873.0,
+        "price": 0.01758,
+        "liquidity": 85172.73
+      },
+      {
+        "timestamp": 1760116133.665205,
+        "market_cap": 178950.0,
+        "price": 0.01789,
+        "liquidity": 85720.15
+      },
+      {
+        "timestamp": 1760116164.605803,
+        "market_cap": 180300.0,
+        "price": 0.01802,
+        "liquidity": 86009.42
+      },
+      {
+        "timestamp": 1760116196.0822382,
+        "market_cap": 184284.0,
+        "price": 0.01842,
+        "liquidity": 86916.18
+      },
+      {
+        "timestamp": 1760116226.9297564,
+        "market_cap": 184284.0,
+        "price": 0.01842,
+        "liquidity": 86916.18
+      },
+      {
+        "timestamp": 1760116258.150396,
+        "market_cap": 210497.0,
+        "price": 0.02104,
+        "liquidity": 92173.43
+      },
+      {
+        "timestamp": 1760116319.0721476,
+        "market_cap": 216108.0,
+        "price": 0.02161,
+        "liquidity": 93225.41
+      },
+      {
+        "timestamp": 1760116380.1356182,
+        "market_cap": 216597.0,
+        "price": 0.02165,
+        "liquidity": 93408.19
+      },
+      {
+        "timestamp": 1760116441.2306511,
+        "market_cap": 217154.0,
+        "price": 0.02171,
+        "liquidity": 93577.34
+      },
+      {
+        "timestamp": 1760116502.7007124,
+        "market_cap": 217852.0,
+        "price": 0.02178,
+        "liquidity": 93607.23
+      },
+      {
+        "timestamp": 1760116563.7266517,
+        "market_cap": 218247.0,
+        "price": 0.02182,
+        "liquidity": 93641.89
+      },
+      {
+        "timestamp": 1760116624.7555764,
+        "market_cap": 214705.0,
+        "price": 0.02147,
+        "liquidity": 93035.31
+      },
+      {
+        "timestamp": 1760118440.9292428,
+        "market_cap": 157290.0,
+        "price": 0.01572,
+        "liquidity": 80952.45
+      },
+      {
+        "timestamp": 1760118475.5817144,
+        "market_cap": 157424.0,
+        "price": 0.01574,
+        "liquidity": 80984.71
+      },
+      {
+        "timestamp": 1760118512.7776878,
+        "market_cap": 157049.0,
+        "price": 0.0157,
+        "liquidity": 80976.92
+      },
+      {
+        "timestamp": 1760118553.694394,
+        "market_cap": 155018.0,
+        "price": 0.0155,
+        "liquidity": 80518.17
+      },
+      {
+        "timestamp": 1760118598.5397642,
+        "market_cap": 135776.0,
+        "price": 0.01357,
+        "liquidity": 76018.44
+      },
+      {
+        "timestamp": 1760118629.9653254,
+        "market_cap": 134783.0,
+        "price": 0.01347,
+        "liquidity": 75722.56
+      },
+      {
+        "timestamp": 1760118661.1835866,
+        "market_cap": 134783.0,
+        "price": 0.01347,
+        "liquidity": 75722.56
+      },
+      {
+        "timestamp": 1760118692.534595,
+        "market_cap": 126070.0,
+        "price": 0.0126,
+        "liquidity": 73567.43
+      },
+      {
+        "timestamp": 1760118708.4981692,
+        "market_cap": 126070.0,
+        "price": 0.0126,
+        "liquidity": 73567.43
+      },
+      {
+        "timestamp": 1760118724.4203782,
+        "market_cap": 126070.0,
+        "price": 0.0126,
+        "liquidity": 73567.43
+      },
+      {
+        "timestamp": 1760118740.3980627,
+        "market_cap": 126070.0,
+        "price": 0.0126,
+        "liquidity": 73567.43
+      },
+      {
+        "timestamp": 1760118756.3064263,
+        "market_cap": 126070.0,
+        "price": 0.0126,
+        "liquidity": 73567.43
+      },
+      {
+        "timestamp": 1760118772.1236308,
+        "market_cap": 126070.0,
+        "price": 0.0126,
+        "liquidity": 73567.43
+      },
+      {
+        "timestamp": 1760118788.063147,
+        "market_cap": 125973.0,
+        "price": 0.01259,
+        "liquidity": 73540.87
+      },
+      {
+        "timestamp": 1760118804.0295305,
+        "market_cap": 125973.0,
+        "price": 0.01259,
+        "liquidity": 73540.87
+      },
+      {
+        "timestamp": 1760118820.0447817,
+        "market_cap": 123873.0,
+        "price": 0.01238,
+        "liquidity": 72910.81
+      },
+      {
+        "timestamp": 1760118835.8692262,
+        "market_cap": 123873.0,
+        "price": 0.01238,
+        "liquidity": 72910.81
+      },
+      {
+        "timestamp": 1760118851.9472492,
+        "market_cap": 123873.0,
+        "price": 0.01238,
+        "liquidity": 72910.81
+      },
+      {
+        "timestamp": 1760118867.942425,
+        "market_cap": 123873.0,
+        "price": 0.01238,
+        "liquidity": 72910.81
+      },
+      {
+        "timestamp": 1760118883.8758922,
+        "market_cap": 124020.0,
+        "price": 0.0124,
+        "liquidity": 72993.78
+      },
+      {
+        "timestamp": 1760118899.6820097,
+        "market_cap": 124020.0,
+        "price": 0.0124,
+        "liquidity": 72993.78
+      },
+      {
+        "timestamp": 1760118915.5716743,
+        "market_cap": 122359.0,
+        "price": 0.01223,
+        "liquidity": 72573.67
+      },
+      {
+        "timestamp": 1760118931.5813966,
+        "market_cap": 122359.0,
+        "price": 0.01223,
+        "liquidity": 72573.67
+      },
+      {
+        "timestamp": 1760118947.5645752,
+        "market_cap": 124353.0,
+        "price": 0.01243,
+        "liquidity": 73037.31
+      },
+      {
+        "timestamp": 1760118963.7106202,
+        "market_cap": 124353.0,
+        "price": 0.01243,
+        "liquidity": 73037.31
+      },
+      {
+        "timestamp": 1760118979.6121252,
+        "market_cap": 123925.0,
+        "price": 0.01239,
+        "liquidity": 72929.12
+      },
+      {
+        "timestamp": 1760118995.614365,
+        "market_cap": 123925.0,
+        "price": 0.01239,
+        "liquidity": 72929.12
+      },
+      {
+        "timestamp": 1760119011.5305893,
+        "market_cap": 123925.0,
+        "price": 0.01239,
+        "liquidity": 72929.12
+      },
+      {
+        "timestamp": 1760119027.3440776,
+        "market_cap": 123925.0,
+        "price": 0.01239,
+        "liquidity": 72929.12
+      },
+      {
+        "timestamp": 1760119043.2431774,
+        "market_cap": 123925.0,
+        "price": 0.01239,
+        "liquidity": 72929.12
+      },
+      {
+        "timestamp": 1760119059.2090387,
+        "market_cap": 123925.0,
+        "price": 0.01239,
+        "liquidity": 72929.12
+      },
+      {
+        "timestamp": 1760119075.1062796,
+        "market_cap": 129442.0,
+        "price": 0.01294,
+        "liquidity": 74337.46
+      },
+      {
+        "timestamp": 1760119105.956572,
+        "market_cap": 129442.0,
+        "price": 0.01294,
+        "liquidity": 74337.46
+      },
+      {
+        "timestamp": 1760119137.1220152,
+        "market_cap": 131563.0,
+        "price": 0.01315,
+        "liquidity": 74853.46
+      },
+      {
+        "timestamp": 1760119167.9393468,
+        "market_cap": 131563.0,
+        "price": 0.01315,
+        "liquidity": 74853.46
+      },
+      {
+        "timestamp": 1760119199.5032504,
+        "market_cap": 131563.0,
+        "price": 0.01315,
+        "liquidity": 74853.46
+      },
+      {
+        "timestamp": 1760119230.836398,
+        "market_cap": 131563.0,
+        "price": 0.01315,
+        "liquidity": 74853.46
+      },
+      {
+        "timestamp": 1760119261.9484925,
+        "market_cap": 131563.0,
+        "price": 0.01315,
+        "liquidity": 74853.46
+      },
+      {
+        "timestamp": 1760119292.8667476,
+        "market_cap": 132309.0,
+        "price": 0.01323,
+        "liquidity": 75088.8
+      },
+      {
+        "timestamp": 1760119323.9223406,
+        "market_cap": 132309.0,
+        "price": 0.01323,
+        "liquidity": 75088.8
+      },
+      {
+        "timestamp": 1760119354.8296335,
+        "market_cap": 132309.0,
+        "price": 0.01323,
+        "liquidity": 75088.8
+      },
+      {
+        "timestamp": 1760119385.899537,
+        "market_cap": 168218.0,
+        "price": 0.01682,
+        "liquidity": 83297.83
+      },
+      {
+        "timestamp": 1760119419.7880712,
+        "market_cap": 173894.0,
+        "price": 0.01738,
+        "liquidity": 84524.83
+      },
+      {
+        "timestamp": 1760119481.0841684,
+        "market_cap": 167349.0,
+        "price": 0.01673,
+        "liquidity": 83209.37
+      },
+      {
+        "timestamp": 1760119548.2424266,
+        "market_cap": 157555.0,
+        "price": 0.01575,
+        "liquidity": 80966.09
+      },
+      {
+        "timestamp": 1760119622.3558774,
+        "market_cap": 155758.0,
+        "price": 0.01557,
+        "liquidity": 80561.85
+      },
+      {
+        "timestamp": 1760119653.8806472,
+        "market_cap": 155758.0,
+        "price": 0.01557,
+        "liquidity": 80561.85
+      },
+      {
+        "timestamp": 1760119685.1433074,
+        "market_cap": 155758.0,
+        "price": 0.01557,
+        "liquidity": 80561.85
+      },
+      {
+        "timestamp": 1760119716.595016,
+        "market_cap": 155758.0,
+        "price": 0.01557,
+        "liquidity": 80561.85
+      },
+      {
+        "timestamp": 1760119747.8886867,
+        "market_cap": 158877.0,
+        "price": 0.01588,
+        "liquidity": 81259.32
+      },
+      {
+        "timestamp": 1760119782.0645802,
+        "market_cap": 155887.0,
+        "price": 0.01558,
+        "liquidity": 80549.41
+      },
+      {
+        "timestamp": 1760119812.9809973,
+        "market_cap": 155887.0,
+        "price": 0.01558,
+        "liquidity": 80549.41
+      },
+      {
+        "timestamp": 1760119844.4897504,
+        "market_cap": 159368.0,
+        "price": 0.01593,
+        "liquidity": 81333.34
+      },
+      {
+        "timestamp": 1760119878.7898808,
+        "market_cap": 159368.0,
+        "price": 0.01593,
+        "liquidity": 81333.34
+      },
+      {
+        "timestamp": 1760119916.2529867,
+        "market_cap": 159368.0,
+        "price": 0.01593,
+        "liquidity": 81333.34
+      },
+      {
+        "timestamp": 1760119957.5446959,
+        "market_cap": 183711.0,
+        "price": 0.01837,
+        "liquidity": 86631.71
+      },
+      {
+        "timestamp": 1760120019.087217,
+        "market_cap": 179465.0,
+        "price": 0.01794,
+        "liquidity": 85711.8
+      },
+      {
+        "timestamp": 1760120080.1984336,
+        "market_cap": 179465.0,
+        "price": 0.01794,
+        "liquidity": 85711.8
+      },
+      {
+        "timestamp": 1760120143.3174357,
+        "market_cap": 183690.0,
+        "price": 0.01836,
+        "liquidity": 86505.17
+      },
+      {
+        "timestamp": 1760120205.1817362,
+        "market_cap": 175935.0,
+        "price": 0.01759,
+        "liquidity": 84920.9
+      },
+      {
+        "timestamp": 1760120266.2925658,
+        "market_cap": 175935.0,
+        "price": 0.01759,
+        "liquidity": 84920.9
+      },
+      {
+        "timestamp": 1760120327.6982782,
+        "market_cap": 171672.0,
+        "price": 0.01716,
+        "liquidity": 84105.76
+      },
+      {
+        "timestamp": 1760120394.7293506,
+        "market_cap": 174230.0,
+        "price": 0.01742,
+        "liquidity": 84581.32
+      },
+      {
+        "timestamp": 1760121282.383114,
+        "market_cap": 249709.0,
+        "price": 0.02497,
+        "liquidity": 99521.84
+      },
+      {
+        "timestamp": 1760121316.6389418,
+        "market_cap": 272974.0,
+        "price": 0.02729,
+        "liquidity": 103616.11
+      },
+      {
+        "timestamp": 1760121377.5442126,
+        "market_cap": 300578.0,
+        "price": 0.03005,
+        "liquidity": 108136.0
+      },
+      {
+        "timestamp": 1760121408.7030237,
+        "market_cap": 309688.0,
+        "price": 0.03096,
+        "liquidity": 109580.78
+      },
+      {
+        "timestamp": 1760121441.2031932,
+        "market_cap": 235852.0,
+        "price": 0.02358,
+        "liquidity": 97010.25
+      },
+      {
+        "timestamp": 1760121457.1485167,
+        "market_cap": 235852.0,
+        "price": 0.02358,
+        "liquidity": 97010.25
+      },
+      {
+        "timestamp": 1760121473.7062569,
+        "market_cap": 251520.0,
+        "price": 0.02515,
+        "liquidity": 99836.77
+      },
+      {
+        "timestamp": 1760121505.1541057,
+        "market_cap": 262351.0,
+        "price": 0.02623,
+        "liquidity": 101755.62
+      },
+      {
+        "timestamp": 1760121536.2599883,
+        "market_cap": 263182.0,
+        "price": 0.02631,
+        "liquidity": 101879.66
+      },
+      {
+        "timestamp": 1760121567.2017202,
+        "market_cap": 256462.0,
+        "price": 0.02564,
+        "liquidity": 100705.72
+      },
+      {
+        "timestamp": 1760121598.2541578,
+        "market_cap": 255108.0,
+        "price": 0.02551,
+        "liquidity": 100464.59
+      },
+      {
+        "timestamp": 1760121629.2457802,
+        "market_cap": 259757.0,
+        "price": 0.02597,
+        "liquidity": 101255.87
+      },
+      {
+        "timestamp": 1760121661.3682816,
+        "market_cap": 263350.0,
+        "price": 0.02633,
+        "liquidity": 101885.14
+      },
+      {
+        "timestamp": 1760121692.2768443,
+        "market_cap": 248256.0,
+        "price": 0.02482,
+        "liquidity": 99230.42
+      },
+      {
+        "timestamp": 1760121723.9815013,
+        "market_cap": 264167.0,
+        "price": 0.02641,
+        "liquidity": 102078.04
+      },
+      {
+        "timestamp": 1760121754.87871,
+        "market_cap": 263810.0,
+        "price": 0.02638,
+        "liquidity": 102018.1
+      },
+      {
+        "timestamp": 1760121785.9631374,
+        "market_cap": 257769.0,
+        "price": 0.02577,
+        "liquidity": 100925.55
+      },
+      {
+        "timestamp": 1760121816.8608835,
+        "market_cap": 268538.0,
+        "price": 0.02685,
+        "liquidity": 102878.01
+      },
+      {
+        "timestamp": 1760121847.9491186,
+        "market_cap": 268538.0,
+        "price": 0.02685,
+        "liquidity": 102878.01
+      },
+      {
+        "timestamp": 1760121878.9507215,
+        "market_cap": 269281.0,
+        "price": 0.02692,
+        "liquidity": 103028.16
+      }
+    ],
+    "market_cap_range": "small"
+  },
+  "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump": {
+    "snapshots": [
+      {
+        "timestamp": 1760114067.1054137,
+        "market_cap": 163547.0,
+        "price": 0.0001635,
+        "liquidity": 49835.95
+      },
+      {
+        "timestamp": 1760115949.4977198,
+        "market_cap": 191166.0,
+        "price": 0.0001911,
+        "liquidity": 53616.47
+      },
+      {
+        "timestamp": 1760115985.00395,
+        "market_cap": 191166.0,
+        "price": 0.0001911,
+        "liquidity": 53616.47
+      },
+      {
+        "timestamp": 1760116022.2210279,
+        "market_cap": 194939.0,
+        "price": 0.0001949,
+        "liquidity": 54193.93
+      },
+      {
+        "timestamp": 1760116063.280403,
+        "market_cap": 194939.0,
+        "price": 0.0001949,
+        "liquidity": 54193.93
+      },
+      {
+        "timestamp": 1760116108.114253,
+        "market_cap": 187056.0,
+        "price": 0.000187,
+        "liquidity": 53051.78
+      },
+      {
+        "timestamp": 1760116157.8341055,
+        "market_cap": 199466.0,
+        "price": 0.0001994,
+        "liquidity": 54825.84
+      },
+      {
+        "timestamp": 1760116211.901674,
+        "market_cap": 201703.0,
+        "price": 0.0002017,
+        "liquidity": 55090.86
+      },
+      {
+        "timestamp": 1760116271.5763202,
+        "market_cap": 202987.0,
+        "price": 0.0002029,
+        "liquidity": 55244.92
+      },
+      {
+        "timestamp": 1760116336.797638,
+        "market_cap": 204564.0,
+        "price": 0.0002045,
+        "liquidity": 55509.53
+      },
+      {
+        "timestamp": 1760116408.8835084,
+        "market_cap": 209080.0,
+        "price": 0.000209,
+        "liquidity": 56162.26
+      },
+      {
+        "timestamp": 1760116487.8248184,
+        "market_cap": 210699.0,
+        "price": 0.0002106,
+        "liquidity": 56317.14
+      },
+      {
+        "timestamp": 1760116574.470371,
+        "market_cap": 213945.0,
+        "price": 0.0002139,
+        "liquidity": 56792.9
+      },
+      {
+        "timestamp": 1760116635.5846586,
+        "market_cap": 214180.0,
+        "price": 0.0002141,
+        "liquidity": 56805.23
+      },
+      {
+        "timestamp": 1760116696.9057975,
+        "market_cap": 214071.0,
+        "price": 0.000214,
+        "liquidity": 56831.42
+      },
+      {
+        "timestamp": 1760116758.3825974,
+        "market_cap": 211443.0,
+        "price": 0.0002114,
+        "liquidity": 56506.68
+      },
+      {
+        "timestamp": 1760116825.5684383,
+        "market_cap": 216429.0,
+        "price": 0.0002164,
+        "liquidity": 57107.33
+      },
+      {
+        "timestamp": 1760116886.8257442,
+        "market_cap": 197086.0,
+        "price": 0.000197,
+        "liquidity": 54458.49
+      },
+      {
+        "timestamp": 1760116953.947289,
+        "market_cap": 197043.0,
+        "price": 0.000197,
+        "liquidity": 54474.65
+      },
+      {
+        "timestamp": 1760117027.6016364,
+        "market_cap": 197648.0,
+        "price": 0.0001976,
+        "liquidity": 54650.35
+      },
+      {
+        "timestamp": 1760117108.9551437,
+        "market_cap": 197648.0,
+        "price": 0.0001976,
+        "liquidity": 54650.35
+      },
+      {
+        "timestamp": 1760117197.8398838,
+        "market_cap": 190431.0,
+        "price": 0.0001904,
+        "liquidity": 53609.95
+      },
+      {
+        "timestamp": 1760117228.902007,
+        "market_cap": 190431.0,
+        "price": 0.0001904,
+        "liquidity": 53609.95
+      },
+      {
+        "timestamp": 1760117259.8310525,
+        "market_cap": 190431.0,
+        "price": 0.0001904,
+        "liquidity": 53609.95
+      },
+      {
+        "timestamp": 1760117290.9345593,
+        "market_cap": 190431.0,
+        "price": 0.0001904,
+        "liquidity": 53609.95
+      },
+      {
+        "timestamp": 1760117321.8836942,
+        "market_cap": 193621.0,
+        "price": 0.0001936,
+        "liquidity": 54105.01
+      },
+      {
+        "timestamp": 1760117352.9488554,
+        "market_cap": 193621.0,
+        "price": 0.0001936,
+        "liquidity": 54105.01
+      },
+      {
+        "timestamp": 1760117384.3840563,
+        "market_cap": 194231.0,
+        "price": 0.0001942,
+        "liquidity": 54178.72
+      },
+      {
+        "timestamp": 1760117415.7694519,
+        "market_cap": 194231.0,
+        "price": 0.0001942,
+        "liquidity": 54178.72
+      },
+      {
+        "timestamp": 1760117446.6951177,
+        "market_cap": 194231.0,
+        "price": 0.0001942,
+        "liquidity": 54178.72
+      },
+      {
+        "timestamp": 1760117478.3289652,
+        "market_cap": 194231.0,
+        "price": 0.0001942,
+        "liquidity": 54178.72
+      },
+      {
+        "timestamp": 1760117509.306727,
+        "market_cap": 194844.0,
+        "price": 0.0001948,
+        "liquidity": 54246.17
+      },
+      {
+        "timestamp": 1760117543.52894,
+        "market_cap": 195523.0,
+        "price": 0.0001955,
+        "liquidity": 54326.5
+      },
+      {
+        "timestamp": 1760117580.7641943,
+        "market_cap": 196275.0,
+        "price": 0.0001962,
+        "liquidity": 54431.01
+      },
+      {
+        "timestamp": 1760117621.8959947,
+        "market_cap": 196275.0,
+        "price": 0.0001962,
+        "liquidity": 54431.01
+      },
+      {
+        "timestamp": 1760117666.7867024,
+        "market_cap": 191893.0,
+        "price": 0.0001918,
+        "liquidity": 53794.22
+      },
+      {
+        "timestamp": 1760117697.8472779,
+        "market_cap": 191893.0,
+        "price": 0.0001918,
+        "liquidity": 53794.22
+      },
+      {
+        "timestamp": 1760117728.874941,
+        "market_cap": 187776.0,
+        "price": 0.0001877,
+        "liquidity": 53204.54
+      },
+      {
+        "timestamp": 1760117760.3024135,
+        "market_cap": 187192.0,
+        "price": 0.0001871,
+        "liquidity": 53122.87
+      },
+      {
+        "timestamp": 1760117791.2068412,
+        "market_cap": 187192.0,
+        "price": 0.0001871,
+        "liquidity": 53122.87
+      },
+      {
+        "timestamp": 1760117823.5950205,
+        "market_cap": 187192.0,
+        "price": 0.0001871,
+        "liquidity": 53122.87
+      },
+      {
+        "timestamp": 1760117854.5203285,
+        "market_cap": 184698.0,
+        "price": 0.0001846,
+        "liquidity": 52737.29
+      },
+      {
+        "timestamp": 1760117885.6015365,
+        "market_cap": 184752.0,
+        "price": 0.0001847,
+        "liquidity": 52770.14
+      },
+      {
+        "timestamp": 1760117916.5521834,
+        "market_cap": 184479.0,
+        "price": 0.0001844,
+        "liquidity": 52694.82
+      },
+      {
+        "timestamp": 1760117947.675545,
+        "market_cap": 183747.0,
+        "price": 0.0001837,
+        "liquidity": 52574.89
+      },
+      {
+        "timestamp": 1760117978.629955,
+        "market_cap": 183747.0,
+        "price": 0.0001837,
+        "liquidity": 52574.89
+      },
+      {
+        "timestamp": 1760118009.6621811,
+        "market_cap": 185623.0,
+        "price": 0.0001856,
+        "liquidity": 52826.95
+      },
+      {
+        "timestamp": 1760118040.5464535,
+        "market_cap": 185623.0,
+        "price": 0.0001856,
+        "liquidity": 52826.95
+      },
+      {
+        "timestamp": 1760118071.5787628,
+        "market_cap": 183207.0,
+        "price": 0.0001832,
+        "liquidity": 52446.71
+      },
+      {
+        "timestamp": 1760118102.7133627,
+        "market_cap": 185988.0,
+        "price": 0.0001859,
+        "liquidity": 52870.11
+      },
+      {
+        "timestamp": 1760118134.1546297,
+        "market_cap": 185988.0,
+        "price": 0.0001859,
+        "liquidity": 52870.11
+      },
+      {
+        "timestamp": 1760118164.9818869,
+        "market_cap": 185988.0,
+        "price": 0.0001859,
+        "liquidity": 52870.11
+      },
+      {
+        "timestamp": 1760118196.2718391,
+        "market_cap": 181996.0,
+        "price": 0.0001819,
+        "liquidity": 52289.63
+      },
+      {
+        "timestamp": 1760118227.3673117,
+        "market_cap": 181996.0,
+        "price": 0.0001819,
+        "liquidity": 52289.63
+      },
+      {
+        "timestamp": 1760118258.4872084,
+        "market_cap": 184465.0,
+        "price": 0.0001844,
+        "liquidity": 52628.39
+      },
+      {
+        "timestamp": 1760118289.3896616,
+        "market_cap": 184465.0,
+        "price": 0.0001844,
+        "liquidity": 52628.39
+      },
+      {
+        "timestamp": 1760118320.4585278,
+        "market_cap": 184465.0,
+        "price": 0.0001844,
+        "liquidity": 52628.39
+      },
+      {
+        "timestamp": 1760118351.3670433,
+        "market_cap": 184465.0,
+        "price": 0.0001844,
+        "liquidity": 52628.39
+      },
+      {
+        "timestamp": 1760118382.4431272,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118413.3768516,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118444.454426,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118475.5862796,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118506.91249,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118537.8198547,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118568.8558424,
+        "market_cap": 185106.0,
+        "price": 0.0001851,
+        "liquidity": 52714.8
+      },
+      {
+        "timestamp": 1760118599.7556784,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118631.1334321,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118662.081621,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118693.209486,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118724.4293609,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118755.6541307,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118786.9246075,
+        "market_cap": 186214.0,
+        "price": 0.0001862,
+        "liquidity": 52926.59
+      },
+      {
+        "timestamp": 1760118820.0348825,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760118850.8435824,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760118882.254328,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760118913.2048988,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760118944.4658062,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760118975.4423747,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760119006.559028,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760119037.5020876,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760119068.5705917,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760119099.4810765,
+        "market_cap": 183288.0,
+        "price": 0.0001832,
+        "liquidity": 52457.53
+      },
+      {
+        "timestamp": 1760119130.5773394,
+        "market_cap": 182783.0,
+        "price": 0.0001827,
+        "liquidity": 52408.72
+      },
+      {
+        "timestamp": 1760119161.4965749,
+        "market_cap": 182783.0,
+        "price": 0.0001827,
+        "liquidity": 52408.72
+      },
+      {
+        "timestamp": 1760119192.5310285,
+        "market_cap": 182783.0,
+        "price": 0.0001827,
+        "liquidity": 52408.72
+      },
+      {
+        "timestamp": 1760119223.4597867,
+        "market_cap": 188342.0,
+        "price": 0.0001883,
+        "liquidity": 53197.29
+      },
+      {
+        "timestamp": 1760119254.4576871,
+        "market_cap": 186191.0,
+        "price": 0.0001861,
+        "liquidity": 52861.98
+      },
+      {
+        "timestamp": 1760119285.3607018,
+        "market_cap": 186191.0,
+        "price": 0.0001861,
+        "liquidity": 52861.98
+      },
+      {
+        "timestamp": 1760119316.3940978,
+        "market_cap": 186191.0,
+        "price": 0.0001861,
+        "liquidity": 52861.98
+      },
+      {
+        "timestamp": 1760119347.3280718,
+        "market_cap": 186191.0,
+        "price": 0.0001861,
+        "liquidity": 52861.98
+      },
+      {
+        "timestamp": 1760119378.348946,
+        "market_cap": 186191.0,
+        "price": 0.0001861,
+        "liquidity": 52861.98
+      },
+      {
+        "timestamp": 1760119409.235817,
+        "market_cap": 189568.0,
+        "price": 0.0001895,
+        "liquidity": 53343.62
+      },
+      {
+        "timestamp": 1760119440.226099,
+        "market_cap": 189568.0,
+        "price": 0.0001895,
+        "liquidity": 53343.62
+      },
+      {
+        "timestamp": 1760119471.2457907,
+        "market_cap": 201044.0,
+        "price": 0.000201,
+        "liquidity": 54874.46
+      },
+      {
+        "timestamp": 1760119505.35031,
+        "market_cap": 201044.0,
+        "price": 0.000201,
+        "liquidity": 54874.46
+      },
+      {
+        "timestamp": 1760119542.5534298,
+        "market_cap": 201692.0,
+        "price": 0.0002016,
+        "liquidity": 54984.03
+      },
+      {
+        "timestamp": 1760119583.528762,
+        "market_cap": 202378.0,
+        "price": 0.0002023,
+        "liquidity": 55086.62
+      },
+      {
+        "timestamp": 1760119628.3944201,
+        "market_cap": 202378.0,
+        "price": 0.0002023,
+        "liquidity": 55086.62
+      },
+      {
+        "timestamp": 1760119677.819581,
+        "market_cap": 202378.0,
+        "price": 0.0002023,
+        "liquidity": 55086.62
+      },
+      {
+        "timestamp": 1760119731.9141965,
+        "market_cap": 202378.0,
+        "price": 0.0002023,
+        "liquidity": 55086.62
+      },
+      {
+        "timestamp": 1760119791.5685763,
+        "market_cap": 202378.0,
+        "price": 0.0002023,
+        "liquidity": 55086.62
+      },
+      {
+        "timestamp": 1760119856.8063612,
+        "market_cap": 202378.0,
+        "price": 0.0002023,
+        "liquidity": 55086.62
+      },
+      {
+        "timestamp": 1760119928.661215,
+        "market_cap": 199195.0,
+        "price": 0.0001991,
+        "liquidity": 54596.49
+      },
+      {
+        "timestamp": 1760120007.6026409,
+        "market_cap": 199195.0,
+        "price": 0.0001991,
+        "liquidity": 54596.49
+      },
+      {
+        "timestamp": 1760120094.4828267,
+        "market_cap": 204033.0,
+        "price": 0.000204,
+        "liquidity": 55202.24
+      },
+      {
+        "timestamp": 1760120189.998304,
+        "market_cap": 204033.0,
+        "price": 0.000204,
+        "liquidity": 55202.24
+      },
+      {
+        "timestamp": 1760120294.7887342,
+        "market_cap": 204504.0,
+        "price": 0.0002045,
+        "liquidity": 55308.33
+      },
+      {
+        "timestamp": 1760120409.7730973,
+        "market_cap": 204504.0,
+        "price": 0.0002045,
+        "liquidity": 55308.33
+      },
+      {
+        "timestamp": 1760120536.1793165,
+        "market_cap": 201047.0,
+        "price": 0.000201,
+        "liquidity": 54893.2
+      },
+      {
+        "timestamp": 1760120675.1405454,
+        "market_cap": 202798.0,
+        "price": 0.0002027,
+        "liquidity": 55192.79
+      },
+      {
+        "timestamp": 1760120827.9686804,
+        "market_cap": 205390.0,
+        "price": 0.0002053,
+        "liquidity": 55571.14
+      },
+      {
+        "timestamp": 1760120995.799138,
+        "market_cap": 215976.0,
+        "price": 0.0002159,
+        "liquidity": 56918.82
+      },
+      {
+        "timestamp": 1760121056.7905447,
+        "market_cap": 215140.0,
+        "price": 0.0002151,
+        "liquidity": 56793.79
+      },
+      {
+        "timestamp": 1760121118.0558476,
+        "market_cap": 212050.0,
+        "price": 0.000212,
+        "liquidity": 56390.7
+      },
+      {
+        "timestamp": 1760121185.3226528,
+        "market_cap": 212460.0,
+        "price": 0.0002124,
+        "liquidity": 56409.09
+      },
+      {
+        "timestamp": 1760121258.904218,
+        "market_cap": 217605.0,
+        "price": 0.0002176,
+        "liquidity": 57130.47
+      },
+      {
+        "timestamp": 1760121319.9464412,
+        "market_cap": 220510.0,
+        "price": 0.0002205,
+        "liquidity": 57462.86
+      },
+      {
+        "timestamp": 1760121381.1709168,
+        "market_cap": 221184.0,
+        "price": 0.0002211,
+        "liquidity": 57531.42
+      },
+      {
+        "timestamp": 1760121442.5417693,
+        "market_cap": 221184.0,
+        "price": 0.0002211,
+        "liquidity": 57531.42
+      },
+      {
+        "timestamp": 1760121503.6289146,
+        "market_cap": 217823.0,
+        "price": 0.0002178,
+        "liquidity": 57045.53
+      },
+      {
+        "timestamp": 1760121564.7724864,
+        "market_cap": 219081.0,
+        "price": 0.000219,
+        "liquidity": 57259.77
+      },
+      {
+        "timestamp": 1760121625.837647,
+        "market_cap": 220917.0,
+        "price": 0.0002209,
+        "liquidity": 57445.11
+      },
+      {
+        "timestamp": 1760146987.6701498,
+        "market_cap": 151858.0,
+        "price": 0.0001518,
+        "liquidity": 44862.85
+      }
+    ],
+    "market_cap_range": "small"
+  },
+  "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump": {
+    "snapshots": [
+      {
+        "timestamp": 1760116543.4624252,
+        "market_cap": 168701.0,
+        "price": 0.00017,
+        "liquidity": 50700.59
+      },
+      {
+        "timestamp": 1760116578.013005,
+        "market_cap": 167015.0,
+        "price": 0.0001683,
+        "liquidity": 50503.95
+      },
+      {
+        "timestamp": 1760116615.4452777,
+        "market_cap": 169294.0,
+        "price": 0.0001706,
+        "liquidity": 50827.26
+      },
+      {
+        "timestamp": 1760116656.5099401,
+        "market_cap": 169714.0,
+        "price": 0.000171,
+        "liquidity": 50936.21
+      },
+      {
+        "timestamp": 1760116701.4332209,
+        "market_cap": 169714.0,
+        "price": 0.000171,
+        "liquidity": 50936.21
+      },
+      {
+        "timestamp": 1760116751.4049582,
+        "market_cap": 169714.0,
+        "price": 0.000171,
+        "liquidity": 50936.21
+      },
+      {
+        "timestamp": 1760116806.5431473,
+        "market_cap": 169714.0,
+        "price": 0.000171,
+        "liquidity": 50936.21
+      },
+      {
+        "timestamp": 1760116866.1196213,
+        "market_cap": 169714.0,
+        "price": 0.000171,
+        "liquidity": 50936.21
+      },
+      {
+        "timestamp": 1760116931.3751495,
+        "market_cap": 163519.0,
+        "price": 0.0001648,
+        "liquidity": 49929.13
+      },
+      {
+        "timestamp": 1760117003.319027,
+        "market_cap": 163519.0,
+        "price": 0.0001648,
+        "liquidity": 49929.13
+      },
+      {
+        "timestamp": 1760117082.2285986,
+        "market_cap": 163519.0,
+        "price": 0.0001648,
+        "liquidity": 49929.13
+      },
+      {
+        "timestamp": 1760117168.8844619,
+        "market_cap": 163980.0,
+        "price": 0.0001653,
+        "liquidity": 50128.94
+      },
+      {
+        "timestamp": 1760117264.1901069,
+        "market_cap": 163980.0,
+        "price": 0.0001653,
+        "liquidity": 50128.94
+      },
+      {
+        "timestamp": 1760117368.8093545,
+        "market_cap": 163364.0,
+        "price": 0.0001646,
+        "liquidity": 49988.75
+      },
+      {
+        "timestamp": 1760117483.7342896,
+        "market_cap": 163364.0,
+        "price": 0.0001646,
+        "liquidity": 49988.75
+      },
+      {
+        "timestamp": 1760117610.122982,
+        "market_cap": 163364.0,
+        "price": 0.0001646,
+        "liquidity": 49988.75
+      },
+      {
+        "timestamp": 1760117749.1534429,
+        "market_cap": 163364.0,
+        "price": 0.0001646,
+        "liquidity": 49988.75
+      },
+      {
+        "timestamp": 1760117901.85085,
+        "market_cap": 162032.0,
+        "price": 0.0001633,
+        "liquidity": 49709.77
+      },
+      {
+        "timestamp": 1760118069.8009596,
+        "market_cap": 163490.0,
+        "price": 0.0001648,
+        "liquidity": 49880.32
+      },
+      {
+        "timestamp": 1760118254.3327446,
+        "market_cap": 179487.0,
+        "price": 0.0001809,
+        "liquidity": 52273.63
+      },
+      {
+        "timestamp": 1760118457.5585182,
+        "market_cap": 171056.0,
+        "price": 0.0001724,
+        "liquidity": 51021.45
+      },
+      {
+        "timestamp": 1760118680.6294942,
+        "market_cap": 153018.0,
+        "price": 0.0001542,
+        "liquidity": 48273.46
+      },
+      {
+        "timestamp": 1760118711.717237,
+        "market_cap": 150818.0,
+        "price": 0.000152,
+        "liquidity": 47952.3
+      },
+      {
+        "timestamp": 1760118742.6602194,
+        "market_cap": 150818.0,
+        "price": 0.000152,
+        "liquidity": 47952.3
+      },
+      {
+        "timestamp": 1760118773.7214222,
+        "market_cap": 150485.0,
+        "price": 0.0001517,
+        "liquidity": 47861.72
+      },
+      {
+        "timestamp": 1760118804.6186118,
+        "market_cap": 150485.0,
+        "price": 0.0001517,
+        "liquidity": 47861.72
+      },
+      {
+        "timestamp": 1760118835.9463017,
+        "market_cap": 150485.0,
+        "price": 0.0001517,
+        "liquidity": 47861.72
+      },
+      {
+        "timestamp": 1760118866.9455419,
+        "market_cap": 150485.0,
+        "price": 0.0001517,
+        "liquidity": 47861.72
+      },
+      {
+        "timestamp": 1760118898.0473864,
+        "market_cap": 152556.0,
+        "price": 0.0001537,
+        "liquidity": 48166.17
+      },
+      {
+        "timestamp": 1760118928.88668,
+        "market_cap": 152556.0,
+        "price": 0.0001537,
+        "liquidity": 48166.17
+      },
+      {
+        "timestamp": 1760118961.330371,
+        "market_cap": 153572.0,
+        "price": 0.0001548,
+        "liquidity": 48371.54
+      },
+      {
+        "timestamp": 1760118992.26807,
+        "market_cap": 153572.0,
+        "price": 0.0001548,
+        "liquidity": 48371.54
+      },
+      {
+        "timestamp": 1760119023.3446627,
+        "market_cap": 151761.0,
+        "price": 0.0001529,
+        "liquidity": 48047.34
+      },
+      {
+        "timestamp": 1760119054.2696445,
+        "market_cap": 151761.0,
+        "price": 0.0001529,
+        "liquidity": 48047.34
+      },
+      {
+        "timestamp": 1760119085.4670994,
+        "market_cap": 151761.0,
+        "price": 0.0001529,
+        "liquidity": 48047.34
+      },
+      {
+        "timestamp": 1760119116.376713,
+        "market_cap": 151761.0,
+        "price": 0.0001529,
+        "liquidity": 48047.34
+      },
+      {
+        "timestamp": 1760119149.235514,
+        "market_cap": 151327.0,
+        "price": 0.0001525,
+        "liquidity": 48002.5
+      },
+      {
+        "timestamp": 1760119180.137972,
+        "market_cap": 151327.0,
+        "price": 0.0001525,
+        "liquidity": 48002.5
+      },
+      {
+        "timestamp": 1760119211.2756453,
+        "market_cap": 151327.0,
+        "price": 0.0001525,
+        "liquidity": 48002.5
+      },
+      {
+        "timestamp": 1760119242.188955,
+        "market_cap": 151327.0,
+        "price": 0.0001525,
+        "liquidity": 48002.5
+      },
+      {
+        "timestamp": 1760119273.6323104,
+        "market_cap": 151327.0,
+        "price": 0.0001525,
+        "liquidity": 48002.5
+      },
+      {
+        "timestamp": 1760119304.825781,
+        "market_cap": 150619.0,
+        "price": 0.0001518,
+        "liquidity": 47842.23
+      },
+      {
+        "timestamp": 1760119335.940409,
+        "market_cap": 150619.0,
+        "price": 0.0001518,
+        "liquidity": 47842.23
+      },
+      {
+        "timestamp": 1760119367.6904728,
+        "market_cap": 150619.0,
+        "price": 0.0001518,
+        "liquidity": 47842.23
+      },
+      {
+        "timestamp": 1760119398.7359786,
+        "market_cap": 150619.0,
+        "price": 0.0001518,
+        "liquidity": 47842.23
+      },
+      {
+        "timestamp": 1760119429.6377876,
+        "market_cap": 150619.0,
+        "price": 0.0001518,
+        "liquidity": 47842.23
+      },
+      {
+        "timestamp": 1760119460.7431004,
+        "market_cap": 150619.0,
+        "price": 0.0001518,
+        "liquidity": 47842.23
+      },
+      {
+        "timestamp": 1760119491.664859,
+        "market_cap": 149292.0,
+        "price": 0.0001504,
+        "liquidity": 47610.71
+      },
+      {
+        "timestamp": 1760119522.9720542,
+        "market_cap": 149292.0,
+        "price": 0.0001504,
+        "liquidity": 47610.71
+      },
+      {
+        "timestamp": 1760119555.658506,
+        "market_cap": 149292.0,
+        "price": 0.0001504,
+        "liquidity": 47610.71
+      },
+      {
+        "timestamp": 1760119587.6988661,
+        "market_cap": 149292.0,
+        "price": 0.0001504,
+        "liquidity": 47610.71
+      },
+      {
+        "timestamp": 1760119618.7305677,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119650.077136,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119680.9758995,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119712.2591724,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119743.2053251,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119774.4928322,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119805.492895,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119836.718532,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119867.672837,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119898.8535488,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119929.8501952,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119961.0559387,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760119991.9240255,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760120023.1744394,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760120054.1272275,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760120085.308409,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760120116.3151567,
+        "market_cap": 149221.0,
+        "price": 0.0001504,
+        "liquidity": 47631.26
+      },
+      {
+        "timestamp": 1760120147.7574475,
+        "market_cap": 148648.0,
+        "price": 0.0001498,
+        "liquidity": 47480.88
+      },
+      {
+        "timestamp": 1760120178.9809968,
+        "market_cap": 148648.0,
+        "price": 0.0001498,
+        "liquidity": 47480.88
+      },
+      {
+        "timestamp": 1760120210.0552063,
+        "market_cap": 148648.0,
+        "price": 0.0001498,
+        "liquidity": 47480.88
+      },
+      {
+        "timestamp": 1760120240.9047067,
+        "market_cap": 148648.0,
+        "price": 0.0001498,
+        "liquidity": 47480.88
+      },
+      {
+        "timestamp": 1760120272.2337933,
+        "market_cap": 148648.0,
+        "price": 0.0001498,
+        "liquidity": 47480.88
+      },
+      {
+        "timestamp": 1760120303.1531475,
+        "market_cap": 145308.0,
+        "price": 0.0001464,
+        "liquidity": 46932.82
+      },
+      {
+        "timestamp": 1760120334.3466198,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120350.1622,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120366.328639,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120382.2987363,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120398.590014,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120414.4024425,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120430.3189642,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120446.463201,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120462.3988466,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120478.2076576,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120494.190541,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120510.1771793,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120528.2717786,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120544.1354933,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120560.6419768,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120576.6475563,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120592.6244512,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120608.4254122,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120624.3744504,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120640.3430505,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120656.2476473,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120672.0592515,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120688.058386,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120704.28612,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120720.472245,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120736.3123367,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120752.2059789,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120768.1465843,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120784.0766058,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120799.891733,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120815.8926482,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120831.8166683,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120847.7680194,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120863.5677764,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120879.748369,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120895.7435913,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120911.7904546,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120927.5826442,
+        "market_cap": 141995.0,
+        "price": 0.0001431,
+        "liquidity": 46364.87
+      },
+      {
+        "timestamp": 1760120943.5074687,
+        "market_cap": 142141.0,
+        "price": 0.0001432,
+        "liquidity": 46503.25
+      },
+      {
+        "timestamp": 1760120959.532417,
+        "market_cap": 142141.0,
+        "price": 0.0001432,
+        "liquidity": 46503.25
+      },
+      {
+        "timestamp": 1760120975.4328914,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760120991.2283158,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121007.1391816,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121023.0861387,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121038.9720962,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121054.7791324,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121073.98457,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121090.0052688,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121106.031467,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121121.837438,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121137.9418678,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121154.023994,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121169.9064157,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121185.711266,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121201.8350346,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121217.7583592,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121233.7165854,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121249.5109084,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121265.6444957,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121282.3930352,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121298.7044604,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121314.5053666,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121331.1302805,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121347.1150272,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121363.0136092,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121378.817124,
+        "market_cap": 140661.0,
+        "price": 0.0001417,
+        "liquidity": 46242.49
+      },
+      {
+        "timestamp": 1760121394.7500353,
+        "market_cap": 136606.0,
+        "price": 0.0001377,
+        "liquidity": 45502.37
+      },
+      {
+        "timestamp": 1760121410.7506022,
+        "market_cap": 136606.0,
+        "price": 0.0001377,
+        "liquidity": 45502.37
+      },
+      {
+        "timestamp": 1760121426.672233,
+        "market_cap": 136606.0,
+        "price": 0.0001377,
+        "liquidity": 45502.37
+      },
+      {
+        "timestamp": 1760121442.4952078,
+        "market_cap": 136606.0,
+        "price": 0.0001377,
+        "liquidity": 45502.37
+      },
+      {
+        "timestamp": 1760121458.410853,
+        "market_cap": 136606.0,
+        "price": 0.0001377,
+        "liquidity": 45502.37
+      },
+      {
+        "timestamp": 1760121474.709064,
+        "market_cap": 136606.0,
+        "price": 0.0001377,
+        "liquidity": 45502.37
+      },
+      {
+        "timestamp": 1760121490.6601954,
+        "market_cap": 134143.0,
+        "price": 0.0001352,
+        "liquidity": 45070.41
+      },
+      {
+        "timestamp": 1760121506.515918,
+        "market_cap": 134143.0,
+        "price": 0.0001352,
+        "liquidity": 45070.41
+      },
+      {
+        "timestamp": 1760121522.450732,
+        "market_cap": 133353.0,
+        "price": 0.0001344,
+        "liquidity": 44934.16
+      },
+      {
+        "timestamp": 1760121538.378137,
+        "market_cap": 133353.0,
+        "price": 0.0001344,
+        "liquidity": 44934.16
+      },
+      {
+        "timestamp": 1760121554.3081234,
+        "market_cap": 133353.0,
+        "price": 0.0001344,
+        "liquidity": 44934.16
+      },
+      {
+        "timestamp": 1760121570.0964851,
+        "market_cap": 133353.0,
+        "price": 0.0001344,
+        "liquidity": 44934.16
+      },
+      {
+        "timestamp": 1760121585.9945083,
+        "market_cap": 133353.0,
+        "price": 0.0001344,
+        "liquidity": 44934.16
+      },
+      {
+        "timestamp": 1760121602.0194712,
+        "market_cap": 133353.0,
+        "price": 0.0001344,
+        "liquidity": 44934.16
+      },
+      {
+        "timestamp": 1760121617.930306,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121633.7463717,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121649.664497,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121668.1557415,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121684.2792637,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121700.118006,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121716.3434198,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121732.4025517,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121748.3188112,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121764.1152108,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121780.0738122,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121796.0378435,
+        "market_cap": 132409.0,
+        "price": 0.0001334,
+        "liquidity": 44764.28
+      },
+      {
+        "timestamp": 1760121811.9463656,
+        "market_cap": 105448.0,
+        "price": 0.0001062,
+        "liquidity": 39984.84
+      }
+    ],
+    "market_cap_range": "small"
+  },
+  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump": {
+    "snapshots": [
+      {
+        "timestamp": 1760116751.2914197,
+        "market_cap": 167239.0,
+        "price": 0.0001672,
+        "liquidity": 51843.78
+      },
+      {
+        "timestamp": 1760116785.3627398,
+        "market_cap": 167587.0,
+        "price": 0.0001675,
+        "liquidity": 51901.72
+      },
+      {
+        "timestamp": 1760116822.582485,
+        "market_cap": 167246.0,
+        "price": 0.0001672,
+        "liquidity": 51838.83
+      },
+      {
+        "timestamp": 1760116863.7001162,
+        "market_cap": 165826.0,
+        "price": 0.0001658,
+        "liquidity": 51553.68
+      },
+      {
+        "timestamp": 1760116908.5906806,
+        "market_cap": 165855.0,
+        "price": 0.0001658,
+        "liquidity": 51579.18
+      },
+      {
+        "timestamp": 1760116958.2100892,
+        "market_cap": 168370.0,
+        "price": 0.0001683,
+        "liquidity": 52022.34
+      },
+      {
+        "timestamp": 1760117012.315281,
+        "market_cap": 163895.0,
+        "price": 0.0001638,
+        "liquidity": 51385.6
+      },
+      {
+        "timestamp": 1760117071.9124773,
+        "market_cap": 167459.0,
+        "price": 0.0001674,
+        "liquidity": 51963.88
+      },
+      {
+        "timestamp": 1760117137.1787643,
+        "market_cap": 167287.0,
+        "price": 0.0001672,
+        "liquidity": 51879.35
+      },
+      {
+        "timestamp": 1760117209.064855,
+        "market_cap": 165999.0,
+        "price": 0.000166,
+        "liquidity": 51672.01
+      },
+      {
+        "timestamp": 1760117288.0018024,
+        "market_cap": 160308.0,
+        "price": 0.0001603,
+        "liquidity": 50770.53
+      },
+      {
+        "timestamp": 1760117374.7412734,
+        "market_cap": 157494.0,
+        "price": 0.0001574,
+        "liquidity": 50352.78
+      },
+      {
+        "timestamp": 1760117469.9678404,
+        "market_cap": 147883.0,
+        "price": 0.0001478,
+        "liquidity": 48789.62
+      },
+      {
+        "timestamp": 1760117501.0853548,
+        "market_cap": 144852.0,
+        "price": 0.0001448,
+        "liquidity": 48271.29
+      },
+      {
+        "timestamp": 1760117531.9260626,
+        "market_cap": 144852.0,
+        "price": 0.0001448,
+        "liquidity": 48271.29
+      },
+      {
+        "timestamp": 1760117563.4692497,
+        "market_cap": 147007.0,
+        "price": 0.000147,
+        "liquidity": 48621.98
+      },
+      {
+        "timestamp": 1760117594.3829722,
+        "market_cap": 145097.0,
+        "price": 0.0001451,
+        "liquidity": 48287.67
+      },
+      {
+        "timestamp": 1760117625.4917803,
+        "market_cap": 148524.0,
+        "price": 0.0001485,
+        "liquidity": 48872.6
+      },
+      {
+        "timestamp": 1760117656.4101167,
+        "market_cap": 150039.0,
+        "price": 0.00015,
+        "liquidity": 49097.06
+      },
+      {
+        "timestamp": 1760117687.4457674,
+        "market_cap": 149266.0,
+        "price": 0.0001492,
+        "liquidity": 48979.57
+      },
+      {
+        "timestamp": 1760117718.7707324,
+        "market_cap": 161694.0,
+        "price": 0.0001616,
+        "liquidity": 50976.25
+      },
+      {
+        "timestamp": 1760117752.802326,
+        "market_cap": 162043.0,
+        "price": 0.000162,
+        "liquidity": 51016.82
+      },
+      {
+        "timestamp": 1760117790.0640805,
+        "market_cap": 164170.0,
+        "price": 0.0001641,
+        "liquidity": 51334.94
+      },
+      {
+        "timestamp": 1760117831.0944126,
+        "market_cap": 162441.0,
+        "price": 0.0001624,
+        "liquidity": 51049.22
+      },
+      {
+        "timestamp": 1760117876.000307,
+        "market_cap": 160372.0,
+        "price": 0.0001603,
+        "liquidity": 50745.51
+      },
+      {
+        "timestamp": 1760117925.471111,
+        "market_cap": 160334.0,
+        "price": 0.0001603,
+        "liquidity": 50707.02
+      },
+      {
+        "timestamp": 1760117979.6612513,
+        "market_cap": 159955.0,
+        "price": 0.0001599,
+        "liquidity": 50627.95
+      },
+      {
+        "timestamp": 1760118039.5160408,
+        "market_cap": 164853.0,
+        "price": 0.0001648,
+        "liquidity": 51372.47
+      },
+      {
+        "timestamp": 1760118104.7550704,
+        "market_cap": 169096.0,
+        "price": 0.000169,
+        "liquidity": 52068.5
+      },
+      {
+        "timestamp": 1760118176.839446,
+        "market_cap": 165646.0,
+        "price": 0.0001656,
+        "liquidity": 51496.48
+      },
+      {
+        "timestamp": 1760118255.7453008,
+        "market_cap": 166000.0,
+        "price": 0.000166,
+        "liquidity": 51550.46
+      },
+      {
+        "timestamp": 1760118342.7703264,
+        "market_cap": 179892.0,
+        "price": 0.0001798,
+        "liquidity": 53669.84
+      },
+      {
+        "timestamp": 1760118437.946738,
+        "market_cap": 183319.0,
+        "price": 0.0001833,
+        "liquidity": 54087.87
+      },
+      {
+        "timestamp": 1760118542.687072,
+        "market_cap": 196778.0,
+        "price": 0.0001967,
+        "liquidity": 56177.84
+      },
+      {
+        "timestamp": 1760118603.8754227,
+        "market_cap": 191821.0,
+        "price": 0.0001918,
+        "liquidity": 55477.13
+      },
+      {
+        "timestamp": 1760118664.8773673,
+        "market_cap": 189417.0,
+        "price": 0.0001894,
+        "liquidity": 55103.75
+      },
+      {
+        "timestamp": 1760118726.0270014,
+        "market_cap": 194599.0,
+        "price": 0.0001946,
+        "liquidity": 55866.02
+      },
+      {
+        "timestamp": 1760118787.1130276,
+        "market_cap": 194844.0,
+        "price": 0.0001948,
+        "liquidity": 55849.18
+      },
+      {
+        "timestamp": 1760118848.5263097,
+        "market_cap": 194110.0,
+        "price": 0.0001941,
+        "liquidity": 55742.04
+      },
+      {
+        "timestamp": 1760118909.6389523,
+        "market_cap": 192875.0,
+        "price": 0.0001928,
+        "liquidity": 55554.01
+      },
+      {
+        "timestamp": 1760118971.069247,
+        "market_cap": 189660.0,
+        "price": 0.0001896,
+        "liquidity": 55147.68
+      },
+      {
+        "timestamp": 1760123960.5483966,
+        "market_cap": 141380.0,
+        "price": 0.0001413,
+        "liquidity": 47279.2
+      },
+      {
+        "timestamp": 1760123994.7459812,
+        "market_cap": 141524.0,
+        "price": 0.0001415,
+        "liquidity": 47293.05
+      },
+      {
+        "timestamp": 1760124032.0778832,
+        "market_cap": 139186.0,
+        "price": 0.0001391,
+        "liquidity": 46900.36
+      },
+      {
+        "timestamp": 1760124073.1194131,
+        "market_cap": 139186.0,
+        "price": 0.0001391,
+        "liquidity": 46900.36
+      },
+      {
+        "timestamp": 1760124194.6313007,
+        "market_cap": 130349.0,
+        "price": 0.0001303,
+        "liquidity": 45346.99
+      },
+      {
+        "timestamp": 1760124268.2581935,
+        "market_cap": 132090.0,
+        "price": 0.000132,
+        "liquidity": 45592.77
+      },
+      {
+        "timestamp": 1760124349.2391458,
+        "market_cap": 129998.0,
+        "price": 0.00013,
+        "liquidity": 45331.81
+      },
+      {
+        "timestamp": 1760124438.1396506,
+        "market_cap": 132487.0,
+        "price": 0.0001324,
+        "liquidity": 45755.24
+      },
+      {
+        "timestamp": 1760124537.0065103,
+        "market_cap": 131662.0,
+        "price": 0.0001316,
+        "liquidity": 45551.78
+      },
+      {
+        "timestamp": 1760124644.2670152,
+        "market_cap": 116057.0,
+        "price": 0.000116,
+        "liquidity": 42640.26
+      },
+      {
+        "timestamp": 1760124675.5151076,
+        "market_cap": 117909.0,
+        "price": 0.0001179,
+        "liquidity": 43007.72
+      },
+      {
+        "timestamp": 1760124706.83144,
+        "market_cap": 117909.0,
+        "price": 0.0001179,
+        "liquidity": 43007.72
+      },
+      {
+        "timestamp": 1760124738.0276148,
+        "market_cap": 115645.0,
+        "price": 0.0001156,
+        "liquidity": 42596.46
+      },
+      {
+        "timestamp": 1760124768.8799484,
+        "market_cap": 115645.0,
+        "price": 0.0001156,
+        "liquidity": 42596.46
+      },
+      {
+        "timestamp": 1760124799.9673293,
+        "market_cap": 117723.0,
+        "price": 0.0001177,
+        "liquidity": 43012.54
+      },
+      {
+        "timestamp": 1760124830.8772376,
+        "market_cap": 117723.0,
+        "price": 0.0001177,
+        "liquidity": 43012.54
+      },
+      {
+        "timestamp": 1760124862.0042431,
+        "market_cap": 122230.0,
+        "price": 0.0001222,
+        "liquidity": 43747.68
+      },
+      {
+        "timestamp": 1760124893.2122421,
+        "market_cap": 122151.0,
+        "price": 0.0001221,
+        "liquidity": 43708.91
+      },
+      {
+        "timestamp": 1760124924.3818629,
+        "market_cap": 120595.0,
+        "price": 0.0001205,
+        "liquidity": 43471.76
+      },
+      {
+        "timestamp": 1760124957.4664547,
+        "market_cap": 120321.0,
+        "price": 0.0001203,
+        "liquidity": 43398.17
+      },
+      {
+        "timestamp": 1760124988.5588663,
+        "market_cap": 120321.0,
+        "price": 0.0001203,
+        "liquidity": 43398.17
+      },
+      {
+        "timestamp": 1760125019.5619886,
+        "market_cap": 120321.0,
+        "price": 0.0001203,
+        "liquidity": 43398.17
+      },
+      {
+        "timestamp": 1760125050.6541514,
+        "market_cap": 120321.0,
+        "price": 0.0001203,
+        "liquidity": 43398.17
+      },
+      {
+        "timestamp": 1760125081.6716597,
+        "market_cap": 122663.0,
+        "price": 0.0001226,
+        "liquidity": 43860.73
+      },
+      {
+        "timestamp": 1760125114.7468746,
+        "market_cap": 122663.0,
+        "price": 0.0001226,
+        "liquidity": 43860.73
+      },
+      {
+        "timestamp": 1760125145.8005562,
+        "market_cap": 122153.0,
+        "price": 0.0001221,
+        "liquidity": 43812.28
+      },
+      {
+        "timestamp": 1760125176.998645,
+        "market_cap": 122307.0,
+        "price": 0.0001223,
+        "liquidity": 43847.43
+      },
+      {
+        "timestamp": 1760125208.0442336,
+        "market_cap": 118828.0,
+        "price": 0.0001188,
+        "liquidity": 43170.26
+      },
+      {
+        "timestamp": 1760125239.1260743,
+        "market_cap": 119067.0,
+        "price": 0.000119,
+        "liquidity": 43246.63
+      },
+      {
+        "timestamp": 1760125269.973997,
+        "market_cap": 119067.0,
+        "price": 0.000119,
+        "liquidity": 43246.63
+      },
+      {
+        "timestamp": 1760125301.2737868,
+        "market_cap": 119479.0,
+        "price": 0.0001194,
+        "liquidity": 43322.58
+      },
+      {
+        "timestamp": 1760125332.2223797,
+        "market_cap": 117544.0,
+        "price": 0.0001175,
+        "liquidity": 43003.29
+      },
+      {
+        "timestamp": 1760125363.3389692,
+        "market_cap": 117544.0,
+        "price": 0.0001175,
+        "liquidity": 43003.29
+      },
+      {
+        "timestamp": 1760125394.2832778,
+        "market_cap": 117544.0,
+        "price": 0.0001175,
+        "liquidity": 43003.29
+      },
+      {
+        "timestamp": 1760125425.446284,
+        "market_cap": 118986.0,
+        "price": 0.0001189,
+        "liquidity": 43326.36
+      },
+      {
+        "timestamp": 1760125456.4635997,
+        "market_cap": 119859.0,
+        "price": 0.0001198,
+        "liquidity": 43506.5
+      },
+      {
+        "timestamp": 1760125487.93232,
+        "market_cap": 118848.0,
+        "price": 0.0001188,
+        "liquidity": 43310.54
+      },
+      {
+        "timestamp": 1760125518.864245,
+        "market_cap": 118282.0,
+        "price": 0.0001182,
+        "liquidity": 43254.35
+      },
+      {
+        "timestamp": 1760125550.231832,
+        "market_cap": 117467.0,
+        "price": 0.0001174,
+        "liquidity": 43130.47
+      },
+      {
+        "timestamp": 1760125581.16877,
+        "market_cap": 117467.0,
+        "price": 0.0001174,
+        "liquidity": 43130.47
+      },
+      {
+        "timestamp": 1760125612.3400915,
+        "market_cap": 116970.0,
+        "price": 0.0001169,
+        "liquidity": 42998.69
+      },
+      {
+        "timestamp": 1760125643.287683,
+        "market_cap": 116970.0,
+        "price": 0.0001169,
+        "liquidity": 42998.69
+      },
+      {
+        "timestamp": 1760125674.6456833,
+        "market_cap": 116970.0,
+        "price": 0.0001169,
+        "liquidity": 42998.69
+      },
+      {
+        "timestamp": 1760125705.611898,
+        "market_cap": 116970.0,
+        "price": 0.0001169,
+        "liquidity": 42998.69
+      },
+      {
+        "timestamp": 1760125736.7625673,
+        "market_cap": 116870.0,
+        "price": 0.0001168,
+        "liquidity": 43029.08
+      },
+      {
+        "timestamp": 1760125767.7051048,
+        "market_cap": 116591.0,
+        "price": 0.0001165,
+        "liquidity": 43002.96
+      },
+      {
+        "timestamp": 1760125798.8378282,
+        "market_cap": 116591.0,
+        "price": 0.0001165,
+        "liquidity": 43002.96
+      },
+      {
+        "timestamp": 1760125829.8111737,
+        "market_cap": 116591.0,
+        "price": 0.0001165,
+        "liquidity": 43002.96
+      },
+      {
+        "timestamp": 1760125861.0327885,
+        "market_cap": 118083.0,
+        "price": 0.000118,
+        "liquidity": 43246.18
+      },
+      {
+        "timestamp": 1760125891.8706994,
+        "market_cap": 118083.0,
+        "price": 0.000118,
+        "liquidity": 43246.18
+      },
+      {
+        "timestamp": 1760125922.9518175,
+        "market_cap": 118083.0,
+        "price": 0.000118,
+        "liquidity": 43246.18
+      },
+      {
+        "timestamp": 1760125953.920316,
+        "market_cap": 116273.0,
+        "price": 0.0001162,
+        "liquidity": 42882.05
+      },
+      {
+        "timestamp": 1760125985.5958788,
+        "market_cap": 117572.0,
+        "price": 0.0001175,
+        "liquidity": 43110.29
+      },
+      {
+        "timestamp": 1760126016.589375,
+        "market_cap": 119058.0,
+        "price": 0.000119,
+        "liquidity": 43410.29
+      },
+      {
+        "timestamp": 1760126047.6930401,
+        "market_cap": 117942.0,
+        "price": 0.0001179,
+        "liquidity": 43233.23
+      },
+      {
+        "timestamp": 1760126078.6610165,
+        "market_cap": 121827.0,
+        "price": 0.0001218,
+        "liquidity": 43879.65
+      },
+      {
+        "timestamp": 1760126110.1778045,
+        "market_cap": 120407.0,
+        "price": 0.0001204,
+        "liquidity": 43594.53
+      },
+      {
+        "timestamp": 1760126140.9854677,
+        "market_cap": 120407.0,
+        "price": 0.0001204,
+        "liquidity": 43594.53
+      },
+      {
+        "timestamp": 1760126174.5495613,
+        "market_cap": 120407.0,
+        "price": 0.0001204,
+        "liquidity": 43594.53
+      },
+      {
+        "timestamp": 1760126205.4953053,
+        "market_cap": 120407.0,
+        "price": 0.0001204,
+        "liquidity": 43594.53
+      },
+      {
+        "timestamp": 1760126236.581545,
+        "market_cap": 121094.0,
+        "price": 0.000121,
+        "liquidity": 43717.7
+      },
+      {
+        "timestamp": 1760126267.5158582,
+        "market_cap": 121094.0,
+        "price": 0.000121,
+        "liquidity": 43717.7
+      },
+      {
+        "timestamp": 1760126298.6436303,
+        "market_cap": 121094.0,
+        "price": 0.000121,
+        "liquidity": 43717.7
+      },
+      {
+        "timestamp": 1760126329.6092114,
+        "market_cap": 118900.0,
+        "price": 0.0001189,
+        "liquidity": 43308.67
+      },
+      {
+        "timestamp": 1760126360.7252898,
+        "market_cap": 96185.0,
+        "price": 9.618e-05,
+        "liquidity": 38975.72
+      }
+    ],
+    "market_cap_range": "small"
+  },
+  "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump": {
+    "snapshots": [
+      {
+        "timestamp": 1760119209.3928401,
+        "market_cap": 67618.0,
+        "price": 7.874e-05,
+        "liquidity": 34274.56
+      },
+      {
+        "timestamp": 1760119243.5035686,
+        "market_cap": 83685.0,
+        "price": 9.745e-05,
+        "liquidity": 38136.92
+      },
+      {
+        "timestamp": 1760119304.7034945,
+        "market_cap": 75521.0,
+        "price": 8.795e-05,
+        "liquidity": 36180.69
+      },
+      {
+        "timestamp": 1760119371.9138474,
+        "market_cap": 70492.0,
+        "price": 8.209e-05,
+        "liquidity": 34964.76
+      },
+      {
+        "timestamp": 1760119402.9903972,
+        "market_cap": 70079.0,
+        "price": 8.161e-05,
+        "liquidity": 34875.79
+      },
+      {
+        "timestamp": 1760119433.9072232,
+        "market_cap": 69292.0,
+        "price": 8.069e-05,
+        "liquidity": 34653.3
+      },
+      {
+        "timestamp": 1760119465.0566761,
+        "market_cap": 65904.0,
+        "price": 7.675e-05,
+        "liquidity": 33796.41
+      },
+      {
+        "timestamp": 1760119481.0165968,
+        "market_cap": 65904.0,
+        "price": 7.675e-05,
+        "liquidity": 33796.41
+      },
+      {
+        "timestamp": 1760119496.922935,
+        "market_cap": 65904.0,
+        "price": 7.675e-05,
+        "liquidity": 33796.41
+      },
+      {
+        "timestamp": 1760119512.8898342,
+        "market_cap": 65904.0,
+        "price": 7.675e-05,
+        "liquidity": 33796.41
+      },
+      {
+        "timestamp": 1760119528.7946203,
+        "market_cap": 73727.0,
+        "price": 8.586e-05,
+        "liquidity": 35754.97
+      },
+      {
+        "timestamp": 1760119559.757038,
+        "market_cap": 74325.0,
+        "price": 8.655e-05,
+        "liquidity": 35901.36
+      },
+      {
+        "timestamp": 1760119590.9888027,
+        "market_cap": 68211.0,
+        "price": 7.943e-05,
+        "liquidity": 34397.09
+      },
+      {
+        "timestamp": 1760119622.479539,
+        "market_cap": 74876.0,
+        "price": 8.72e-05,
+        "liquidity": 36052.24
+      },
+      {
+        "timestamp": 1760119654.0511138,
+        "market_cap": 69738.0,
+        "price": 8.121e-05,
+        "liquidity": 34765.47
+      },
+      {
+        "timestamp": 1760119685.180701,
+        "market_cap": 68886.0,
+        "price": 8.022e-05,
+        "liquidity": 34512.6
+      },
+      {
+        "timestamp": 1760119716.6309197,
+        "market_cap": 68886.0,
+        "price": 8.022e-05,
+        "liquidity": 34512.6
+      },
+      {
+        "timestamp": 1760119747.9050415,
+        "market_cap": 70143.0,
+        "price": 8.168e-05,
+        "liquidity": 34857.15
+      },
+      {
+        "timestamp": 1760119779.3381038,
+        "market_cap": 70143.0,
+        "price": 8.168e-05,
+        "liquidity": 34857.15
+      },
+      {
+        "timestamp": 1760119810.296133,
+        "market_cap": 71084.0,
+        "price": 8.278e-05,
+        "liquidity": 35072.67
+      },
+      {
+        "timestamp": 1760119841.7073822,
+        "market_cap": 71323.0,
+        "price": 8.306e-05,
+        "liquidity": 35125.57
+      },
+      {
+        "timestamp": 1760119873.0598183,
+        "market_cap": 73616.0,
+        "price": 8.573e-05,
+        "liquidity": 35699.62
+      },
+      {
+        "timestamp": 1760119904.6286101,
+        "market_cap": 72243.0,
+        "price": 8.413e-05,
+        "liquidity": 35363.86
+      },
+      {
+        "timestamp": 1760119935.6427178,
+        "market_cap": 71703.0,
+        "price": 8.35e-05,
+        "liquidity": 35231.3
+      },
+      {
+        "timestamp": 1760119967.163158,
+        "market_cap": 71703.0,
+        "price": 8.35e-05,
+        "liquidity": 35231.3
+      },
+      {
+        "timestamp": 1760119998.1599188,
+        "market_cap": 69487.0,
+        "price": 8.092e-05,
+        "liquidity": 34658.52
+      },
+      {
+        "timestamp": 1760120029.409876,
+        "market_cap": 69487.0,
+        "price": 8.092e-05,
+        "liquidity": 34658.52
+      },
+      {
+        "timestamp": 1760120060.4033916,
+        "market_cap": 68823.0,
+        "price": 8.015e-05,
+        "liquidity": 34483.56
+      },
+      {
+        "timestamp": 1760120091.724551,
+        "market_cap": 69569.0,
+        "price": 8.102e-05,
+        "liquidity": 34692.21
+      },
+      {
+        "timestamp": 1760120122.700507,
+        "market_cap": 61480.0,
+        "price": 7.159e-05,
+        "liquidity": 32628.31
+      },
+      {
+        "timestamp": 1760120139.3371072,
+        "market_cap": 61480.0,
+        "price": 7.159e-05,
+        "liquidity": 32628.31
+      },
+      {
+        "timestamp": 1760120155.3012307,
+        "market_cap": 65623.0,
+        "price": 7.642e-05,
+        "liquidity": 33697.68
+      },
+      {
+        "timestamp": 1760120171.2240727,
+        "market_cap": 65623.0,
+        "price": 7.642e-05,
+        "liquidity": 33697.68
+      },
+      {
+        "timestamp": 1760120188.2886093,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120204.2502065,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120220.1901054,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120236.0398877,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120251.9773717,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120268.0524056,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120283.9794226,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120299.792946,
+        "market_cap": 66190.0,
+        "price": 7.708e-05,
+        "liquidity": 33829.61
+      },
+      {
+        "timestamp": 1760120315.7227926,
+        "market_cap": 65294.0,
+        "price": 7.604e-05,
+        "liquidity": 33616.76
+      },
+      {
+        "timestamp": 1760120331.6854255,
+        "market_cap": 65294.0,
+        "price": 7.604e-05,
+        "liquidity": 33616.76
+      },
+      {
+        "timestamp": 1760120348.8869803,
+        "market_cap": 65294.0,
+        "price": 7.604e-05,
+        "liquidity": 33616.76
+      },
+      {
+        "timestamp": 1760120364.7109125,
+        "market_cap": 65294.0,
+        "price": 7.604e-05,
+        "liquidity": 33616.76
+      },
+      {
+        "timestamp": 1760120380.6532784,
+        "market_cap": 65294.0,
+        "price": 7.604e-05,
+        "liquidity": 33616.76
+      },
+      {
+        "timestamp": 1760120396.6471167,
+        "market_cap": 65294.0,
+        "price": 7.604e-05,
+        "liquidity": 33616.76
+      },
+      {
+        "timestamp": 1760120412.8021033,
+        "market_cap": 64689.0,
+        "price": 7.533e-05,
+        "liquidity": 33428.89
+      },
+      {
+        "timestamp": 1760120428.6561327,
+        "market_cap": 64689.0,
+        "price": 7.533e-05,
+        "liquidity": 33428.89
+      },
+      {
+        "timestamp": 1760120445.7896156,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120461.8355348,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120477.8407822,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120494.0547087,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120510.1267014,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120526.4941957,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120542.4260664,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120558.2605734,
+        "market_cap": 64060.0,
+        "price": 7.46e-05,
+        "liquidity": 33294.81
+      },
+      {
+        "timestamp": 1760120574.2160647,
+        "market_cap": 64755.0,
+        "price": 7.541e-05,
+        "liquidity": 33518.86
+      },
+      {
+        "timestamp": 1760120590.2484016,
+        "market_cap": 64755.0,
+        "price": 7.541e-05,
+        "liquidity": 33518.86
+      },
+      {
+        "timestamp": 1760120606.1764174,
+        "market_cap": 67877.0,
+        "price": 7.904e-05,
+        "liquidity": 34358.23
+      },
+      {
+        "timestamp": 1760120636.9830353,
+        "market_cap": 67877.0,
+        "price": 7.904e-05,
+        "liquidity": 34358.23
+      },
+      {
+        "timestamp": 1760120668.2353954,
+        "market_cap": 66929.0,
+        "price": 7.794e-05,
+        "liquidity": 34096.1
+      },
+      {
+        "timestamp": 1760120684.0936453,
+        "market_cap": 66929.0,
+        "price": 7.794e-05,
+        "liquidity": 34096.1
+      },
+      {
+        "timestamp": 1760120700.0605438,
+        "market_cap": 66929.0,
+        "price": 7.794e-05,
+        "liquidity": 34096.1
+      },
+      {
+        "timestamp": 1760120716.025332,
+        "market_cap": 66929.0,
+        "price": 7.794e-05,
+        "liquidity": 34096.1
+      },
+      {
+        "timestamp": 1760120731.9670467,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120747.7696197,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120763.690021,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120779.696682,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120795.970614,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120811.796251,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120827.9842906,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120844.0818715,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120860.0646448,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120875.8608823,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120891.9401853,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120907.9040663,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120923.8262146,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120939.6378908,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120955.5570502,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120971.5485518,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760120990.00457,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760121005.816153,
+        "market_cap": 65952.0,
+        "price": 7.68e-05,
+        "liquidity": 33861.94
+      },
+      {
+        "timestamp": 1760121021.7498517,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121037.727682,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121053.6423192,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121069.4535425,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121085.3661652,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121102.2829964,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121118.2332966,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121134.311375,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121150.3836231,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121166.3572152,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121182.321816,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121198.1196663,
+        "market_cap": 61750.0,
+        "price": 7.191e-05,
+        "liquidity": 32723.89
+      },
+      {
+        "timestamp": 1760121214.2686503,
+        "market_cap": 61704.0,
+        "price": 7.186e-05,
+        "liquidity": 32707.15
+      },
+      {
+        "timestamp": 1760121230.2906466,
+        "market_cap": 61704.0,
+        "price": 7.186e-05,
+        "liquidity": 32707.15
+      },
+      {
+        "timestamp": 1760121246.231787,
+        "market_cap": 61704.0,
+        "price": 7.186e-05,
+        "liquidity": 32707.15
+      },
+      {
+        "timestamp": 1760121262.0255983,
+        "market_cap": 61704.0,
+        "price": 7.186e-05,
+        "liquidity": 32707.15
+      },
+      {
+        "timestamp": 1760121277.9874105,
+        "market_cap": 61704.0,
+        "price": 7.186e-05,
+        "liquidity": 32707.15
+      },
+      {
+        "timestamp": 1760121293.9504714,
+        "market_cap": 61704.0,
+        "price": 7.186e-05,
+        "liquidity": 32707.15
+      },
+      {
+        "timestamp": 1760121309.983111,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121325.819968,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121343.0568755,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121359.0204096,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121375.008833,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121390.8258631,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121407.0631542,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121423.058187,
+        "market_cap": 61245.0,
+        "price": 7.132e-05,
+        "liquidity": 32574.6
+      },
+      {
+        "timestamp": 1760121438.9909458,
+        "market_cap": 53002.0,
+        "price": 6.172e-05,
+        "liquidity": 30278.22
+      }
+    ],
+    "market_cap_range": "micro"
+  },
+  "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump": {
+    "snapshots": [
+      {
+        "timestamp": 1760119587.5456257,
+        "market_cap": 51263.0,
+        "price": 5.126e-05,
+        "liquidity": 27611.03
+      },
+      {
+        "timestamp": 1760119622.3241813,
+        "market_cap": 50846.0,
+        "price": 5.084e-05,
+        "liquidity": 27510.13
+      },
+      {
+        "timestamp": 1760119659.611372,
+        "market_cap": 43510.0,
+        "price": 4.351e-05,
+        "liquidity": 25406.35
+      },
+      {
+        "timestamp": 1760119690.902912,
+        "market_cap": 43824.0,
+        "price": 4.382e-05,
+        "liquidity": 25496.61
+      },
+      {
+        "timestamp": 1760119721.9984403,
+        "market_cap": 41352.0,
+        "price": 4.135e-05,
+        "liquidity": 24797.48
+      },
+      {
+        "timestamp": 1760119753.1028168,
+        "market_cap": 37825.0,
+        "price": 3.782e-05,
+        "liquidity": 23699.92
+      }
+    ],
+    "market_cap_range": "micro"
+  },
+  "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA": {
+    "snapshots": [
+      {
+        "timestamp": 1760120333.3281581,
+        "market_cap": 110859.0,
+        "price": 0.0001108,
+        "liquidity": 28182.32
+      },
+      {
+        "timestamp": 1760120370.0214124,
+        "market_cap": 109989.0,
+        "price": 0.0001099,
+        "liquidity": 28511.99
+      },
+      {
+        "timestamp": 1760120407.25292,
+        "market_cap": 110948.0,
+        "price": 0.0001109,
+        "liquidity": 28592.37
+      },
+      {
+        "timestamp": 1760120448.4334345,
+        "market_cap": 110083.0,
+        "price": 0.00011,
+        "liquidity": 28504.75
+      },
+      {
+        "timestamp": 1760120494.4633672,
+        "market_cap": 122748.0,
+        "price": 0.0001227,
+        "liquidity": 29805.97
+      },
+      {
+        "timestamp": 1760120544.2971241,
+        "market_cap": 114596.0,
+        "price": 0.0001145,
+        "liquidity": 29075.66
+      },
+      {
+        "timestamp": 1760120598.3745844,
+        "market_cap": 127814.0,
+        "price": 0.0001278,
+        "liquidity": 30400.61
+      },
+      {
+        "timestamp": 1760120659.5577016,
+        "market_cap": 127814.0,
+        "price": 0.0001278,
+        "liquidity": 30400.61
+      },
+      {
+        "timestamp": 1760120720.6384459,
+        "market_cap": 117904.0,
+        "price": 0.0001179,
+        "liquidity": 29385.93
+      },
+      {
+        "timestamp": 1760120787.7592833,
+        "market_cap": 132866.0,
+        "price": 0.0001328,
+        "liquidity": 30884.06
+      },
+      {
+        "timestamp": 1760120848.8690913,
+        "market_cap": 117165.0,
+        "price": 0.0001171,
+        "liquidity": 29336.98
+      },
+      {
+        "timestamp": 1760120879.9583123,
+        "market_cap": 116853.0,
+        "price": 0.0001168,
+        "liquidity": 29313.78
+      },
+      {
+        "timestamp": 1760120910.972948,
+        "market_cap": 132063.0,
+        "price": 0.000132,
+        "liquidity": 30805.36
+      },
+      {
+        "timestamp": 1760120972.2100952,
+        "market_cap": 132063.0,
+        "price": 0.000132,
+        "liquidity": 30805.36
+      }
+    ],
+    "market_cap_range": "small"
+  },
+  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game": {
+    "snapshots": [
+      {
+        "timestamp": 1760121668.1572475,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121702.2751186,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121739.5325236,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121780.6677153,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121825.5165956,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121874.9294322,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121929.0422466,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760121988.6136596,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122053.846422,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122125.7200809,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122204.5725813,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122291.2413554,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122386.4815006,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122491.1251807,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122606.2309806,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122732.6153104,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760122871.6207018,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760123024.3216128,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760123194.1326208,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760123378.7415602,
+        "market_cap": 85459.0,
+        "price": 8.545e-05,
+        "liquidity": 42939.54
+      },
+      {
+        "timestamp": 1760123581.6311078,
+        "market_cap": 82594.0,
+        "price": 8.259e-05,
+        "liquidity": 42160.3
+      },
+      {
+        "timestamp": 1760123804.6793556,
+        "market_cap": 82594.0,
+        "price": 8.259e-05,
+        "liquidity": 42160.3
+      },
+      {
+        "timestamp": 1760124049.9207063,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760124319.6215184,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760124616.2180922,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760124917.3603728,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760125218.5150142,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760125519.7510052,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760125821.0957208,
+        "market_cap": 80947.0,
+        "price": 8.094e-05,
+        "liquidity": 41726.19
+      },
+      {
+        "timestamp": 1760126122.5365522,
+        "market_cap": 78433.0,
+        "price": 7.843e-05,
+        "liquidity": 40757.69
+      },
+      {
+        "timestamp": 1760126153.64668,
+        "market_cap": 81482.0,
+        "price": 8.148e-05,
+        "liquidity": 41837.91
+      },
+      {
+        "timestamp": 1760126187.5777833,
+        "market_cap": 81482.0,
+        "price": 8.148e-05,
+        "liquidity": 41837.91
+      },
+      {
+        "timestamp": 1760126224.9554431,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126265.802124,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126310.7983696,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126360.060979,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126414.690382,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126474.2412796,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126539.7034347,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126611.6000903,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126690.5362332,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126777.4961479,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126872.8533611,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760126978.6324577,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760127093.6941648,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760127220.198289,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760127359.196248,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760127512.733728,
+        "market_cap": 81485.0,
+        "price": 8.148e-05,
+        "liquidity": 41781.95
+      },
+      {
+        "timestamp": 1760127680.8047101,
+        "market_cap": 78371.0,
+        "price": 7.837e-05,
+        "liquidity": 41073.37
+      },
+      {
+        "timestamp": 1760127711.8649175,
+        "market_cap": 78371.0,
+        "price": 7.837e-05,
+        "liquidity": 41073.37
+      },
+      {
+        "timestamp": 1760127742.8151848,
+        "market_cap": 78371.0,
+        "price": 7.837e-05,
+        "liquidity": 41073.37
+      },
+      {
+        "timestamp": 1760127774.1695335,
+        "market_cap": 78371.0,
+        "price": 7.837e-05,
+        "liquidity": 41073.37
+      },
+      {
+        "timestamp": 1760127804.9842196,
+        "market_cap": 78371.0,
+        "price": 7.837e-05,
+        "liquidity": 41073.37
+      },
+      {
+        "timestamp": 1760127836.224056,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760127867.1366155,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760127898.4778976,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760127929.4133673,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760127960.5841777,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760127991.5178392,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128022.6332784,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128053.5630934,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128084.644894,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128115.5801148,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128146.654476,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128177.5943308,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128208.639756,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128239.6167042,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128270.6906219,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128301.6123636,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128332.8766987,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128363.856339,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128394.9573216,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128425.9266403,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128457.0847218,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128487.9012117,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128519.2474732,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128550.3467412,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128581.5485039,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128612.7827895,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128643.9200783,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128674.8414133,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128705.999428,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128736.9985178,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128768.1272953,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128798.9438806,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128830.3467565,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128861.3188953,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      },
+      {
+        "timestamp": 1760128892.3903754,
+        "market_cap": 77320.0,
+        "price": 7.732e-05,
+        "liquidity": 40857.05
+      }
+    ],
+    "market_cap_range": "micro"
+  },
+  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump": {
+    "snapshots": [
+      {
+        "timestamp": 1760121859.9965014,
+        "market_cap": 74131.0,
+        "price": 7.413e-05,
+        "liquidity": 33030.96
+      },
+      {
+        "timestamp": 1760121894.051116,
+        "market_cap": 75809.0,
+        "price": 7.581e-05,
+        "liquidity": 33395.96
+      },
+      {
+        "timestamp": 1760121931.2302828,
+        "market_cap": 81541.0,
+        "price": 8.154e-05,
+        "liquidity": 34613.39
+      },
+      {
+        "timestamp": 1760121972.200439,
+        "market_cap": 79276.0,
+        "price": 7.927e-05,
+        "liquidity": 34143.99
+      },
+      {
+        "timestamp": 1760122017.3923132,
+        "market_cap": 79276.0,
+        "price": 7.927e-05,
+        "liquidity": 34143.99
+      },
+      {
+        "timestamp": 1760122067.0367222,
+        "market_cap": 79276.0,
+        "price": 7.927e-05,
+        "liquidity": 34143.99
+      },
+      {
+        "timestamp": 1760122121.113918,
+        "market_cap": 79276.0,
+        "price": 7.927e-05,
+        "liquidity": 34143.99
+      },
+      {
+        "timestamp": 1760122180.683113,
+        "market_cap": 65026.0,
+        "price": 6.502e-05,
+        "liquidity": 30857.11
+      },
+      {
+        "timestamp": 1760122196.5043802,
+        "market_cap": 65026.0,
+        "price": 6.502e-05,
+        "liquidity": 30857.11
+      },
+      {
+        "timestamp": 1760122212.5971477,
+        "market_cap": 64515.0,
+        "price": 6.451e-05,
+        "liquidity": 30736.68
+      },
+      {
+        "timestamp": 1760122228.4615035,
+        "market_cap": 64515.0,
+        "price": 6.451e-05,
+        "liquidity": 30736.68
+      },
+      {
+        "timestamp": 1760122244.439043,
+        "market_cap": 66171.0,
+        "price": 6.617e-05,
+        "liquidity": 31148.44
+      },
+      {
+        "timestamp": 1760122275.395759,
+        "market_cap": 66171.0,
+        "price": 6.617e-05,
+        "liquidity": 31148.44
+      },
+      {
+        "timestamp": 1760122306.4768329,
+        "market_cap": 67886.0,
+        "price": 6.788e-05,
+        "liquidity": 31538.87
+      },
+      {
+        "timestamp": 1760122337.7027535,
+        "market_cap": 67886.0,
+        "price": 6.788e-05,
+        "liquidity": 31538.87
+      },
+      {
+        "timestamp": 1760122368.725114,
+        "market_cap": 67886.0,
+        "price": 6.788e-05,
+        "liquidity": 31538.87
+      },
+      {
+        "timestamp": 1760122399.6301553,
+        "market_cap": 68987.0,
+        "price": 6.898e-05,
+        "liquidity": 31818.1
+      },
+      {
+        "timestamp": 1760122430.7307181,
+        "market_cap": 68432.0,
+        "price": 6.843e-05,
+        "liquidity": 31661.7
+      },
+      {
+        "timestamp": 1760122461.6112752,
+        "market_cap": 68432.0,
+        "price": 6.843e-05,
+        "liquidity": 31661.7
+      },
+      {
+        "timestamp": 1760122492.682084,
+        "market_cap": 68432.0,
+        "price": 6.843e-05,
+        "liquidity": 31661.7
+      },
+      {
+        "timestamp": 1760122523.615422,
+        "market_cap": 68432.0,
+        "price": 6.843e-05,
+        "liquidity": 31661.7
+      },
+      {
+        "timestamp": 1760122554.8222282,
+        "market_cap": 68432.0,
+        "price": 6.843e-05,
+        "liquidity": 31661.7
+      },
+      {
+        "timestamp": 1760122585.7588577,
+        "market_cap": 69349.0,
+        "price": 6.935e-05,
+        "liquidity": 31872.45
+      },
+      {
+        "timestamp": 1760122616.9133613,
+        "market_cap": 69349.0,
+        "price": 6.935e-05,
+        "liquidity": 31872.45
+      },
+      {
+        "timestamp": 1760122647.9210503,
+        "market_cap": 69349.0,
+        "price": 6.935e-05,
+        "liquidity": 31872.45
+      },
+      {
+        "timestamp": 1760122678.9710763,
+        "market_cap": 69349.0,
+        "price": 6.935e-05,
+        "liquidity": 31872.45
+      },
+      {
+        "timestamp": 1760122709.9579167,
+        "market_cap": 68442.0,
+        "price": 6.844e-05,
+        "liquidity": 31655.5
+      },
+      {
+        "timestamp": 1760122741.1306782,
+        "market_cap": 68442.0,
+        "price": 6.844e-05,
+        "liquidity": 31655.5
+      },
+      {
+        "timestamp": 1760122771.956743,
+        "market_cap": 68442.0,
+        "price": 6.844e-05,
+        "liquidity": 31655.5
+      },
+      {
+        "timestamp": 1760122803.1672964,
+        "market_cap": 75223.0,
+        "price": 7.522e-05,
+        "liquidity": 33166.96
+      },
+      {
+        "timestamp": 1760122837.0946147,
+        "market_cap": 75799.0,
+        "price": 7.58e-05,
+        "liquidity": 33308.41
+      },
+      {
+        "timestamp": 1760122874.4262016,
+        "market_cap": 77251.0,
+        "price": 7.725e-05,
+        "liquidity": 33636.99
+      },
+      {
+        "timestamp": 1760122915.292793,
+        "market_cap": 77251.0,
+        "price": 7.725e-05,
+        "liquidity": 33636.99
+      },
+      {
+        "timestamp": 1760122960.6398466,
+        "market_cap": 77251.0,
+        "price": 7.725e-05,
+        "liquidity": 33636.99
+      },
+      {
+        "timestamp": 1760123009.8432238,
+        "market_cap": 77251.0,
+        "price": 7.725e-05,
+        "liquidity": 33636.99
+      },
+      {
+        "timestamp": 1760123064.1408134,
+        "market_cap": 82223.0,
+        "price": 8.222e-05,
+        "liquidity": 34707.77
+      },
+      {
+        "timestamp": 1760123125.1185226,
+        "market_cap": 81193.0,
+        "price": 8.119e-05,
+        "liquidity": 34488.88
+      },
+      {
+        "timestamp": 1760123194.1312275,
+        "market_cap": 81193.0,
+        "price": 8.119e-05,
+        "liquidity": 34488.88
+      },
+      {
+        "timestamp": 1760123268.2877643,
+        "market_cap": 81193.0,
+        "price": 8.119e-05,
+        "liquidity": 34488.88
+      },
+      {
+        "timestamp": 1760123349.2621531,
+        "market_cap": 81193.0,
+        "price": 8.119e-05,
+        "liquidity": 34488.88
+      },
+      {
+        "timestamp": 1760123438.1739426,
+        "market_cap": 82198.0,
+        "price": 8.219e-05,
+        "liquidity": 34683.36
+      },
+      {
+        "timestamp": 1760124787.0353565,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760124821.089097,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760124858.6131148,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760124899.6676476,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760124944.5413964,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760124994.0217097,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760125048.1520875,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760125107.841728,
+        "market_cap": 68151.0,
+        "price": 6.815e-05,
+        "liquidity": 31370.36
+      },
+      {
+        "timestamp": 1760125173.0713055,
+        "market_cap": 66016.0,
+        "price": 6.601e-05,
+        "liquidity": 30911.64
+      },
+      {
+        "timestamp": 1760125244.8767953,
+        "market_cap": 66016.0,
+        "price": 6.601e-05,
+        "liquidity": 30911.64
+      },
+      {
+        "timestamp": 1760125323.9178143,
+        "market_cap": 66016.0,
+        "price": 6.601e-05,
+        "liquidity": 30911.64
+      },
+      {
+        "timestamp": 1760125410.7291842,
+        "market_cap": 66016.0,
+        "price": 6.601e-05,
+        "liquidity": 30911.64
+      },
+      {
+        "timestamp": 1760125505.9982445,
+        "market_cap": 65538.0,
+        "price": 6.553e-05,
+        "liquidity": 30884.23
+      },
+      {
+        "timestamp": 1760125610.6462395,
+        "market_cap": 61130.0,
+        "price": 6.113e-05,
+        "liquidity": 29816.65
+      },
+      {
+        "timestamp": 1760125641.9042213,
+        "market_cap": 61130.0,
+        "price": 6.113e-05,
+        "liquidity": 29816.65
+      },
+      {
+        "timestamp": 1760125672.86568,
+        "market_cap": 61130.0,
+        "price": 6.113e-05,
+        "liquidity": 29816.65
+      },
+      {
+        "timestamp": 1760125704.1173542,
+        "market_cap": 61130.0,
+        "price": 6.113e-05,
+        "liquidity": 29816.65
+      },
+      {
+        "timestamp": 1760125734.964672,
+        "market_cap": 61130.0,
+        "price": 6.113e-05,
+        "liquidity": 29816.65
+      },
+      {
+        "timestamp": 1760125766.1290464,
+        "market_cap": 61130.0,
+        "price": 6.113e-05,
+        "liquidity": 29816.65
+      },
+      {
+        "timestamp": 1760125797.4180899,
+        "market_cap": 62222.0,
+        "price": 6.222e-05,
+        "liquidity": 30127.43
+      },
+      {
+        "timestamp": 1760125831.6104333,
+        "market_cap": 62222.0,
+        "price": 6.222e-05,
+        "liquidity": 30127.43
+      },
+      {
+        "timestamp": 1760125868.8994012,
+        "market_cap": 62222.0,
+        "price": 6.222e-05,
+        "liquidity": 30127.43
+      },
+      {
+        "timestamp": 1760125909.8881052,
+        "market_cap": 62222.0,
+        "price": 6.222e-05,
+        "liquidity": 30127.43
+      },
+      {
+        "timestamp": 1760125954.782383,
+        "market_cap": 70768.0,
+        "price": 7.076e-05,
+        "liquidity": 32086.44
+      },
+      {
+        "timestamp": 1760126004.2890186,
+        "market_cap": 69574.0,
+        "price": 6.957e-05,
+        "liquidity": 31821.47
+      },
+      {
+        "timestamp": 1760126058.3425786,
+        "market_cap": 72815.0,
+        "price": 7.281e-05,
+        "liquidity": 32538.98
+      },
+      {
+        "timestamp": 1760126118.4176636,
+        "market_cap": 72815.0,
+        "price": 7.281e-05,
+        "liquidity": 32538.98
+      },
+      {
+        "timestamp": 1760126183.7755177,
+        "market_cap": 72412.0,
+        "price": 7.241e-05,
+        "liquidity": 32435.89
+      },
+      {
+        "timestamp": 1760126255.7865388,
+        "market_cap": 70308.0,
+        "price": 7.03e-05,
+        "liquidity": 31945.79
+      },
+      {
+        "timestamp": 1760126334.655564,
+        "market_cap": 71997.0,
+        "price": 7.199e-05,
+        "liquidity": 32325.2
+      },
+      {
+        "timestamp": 1760126421.2875473,
+        "market_cap": 71491.0,
+        "price": 7.149e-05,
+        "liquidity": 32171.41
+      },
+      {
+        "timestamp": 1760126516.5821106,
+        "market_cap": 71741.0,
+        "price": 7.174e-05,
+        "liquidity": 32213.51
+      },
+      {
+        "timestamp": 1760126621.2276433,
+        "market_cap": 71352.0,
+        "price": 7.135e-05,
+        "liquidity": 32150.51
+      },
+      {
+        "timestamp": 1760126736.6717908,
+        "market_cap": 70955.0,
+        "price": 7.095e-05,
+        "liquidity": 32103.31
+      },
+      {
+        "timestamp": 1760126864.3730278,
+        "market_cap": 68981.0,
+        "price": 6.898e-05,
+        "liquidity": 31662.88
+      },
+      {
+        "timestamp": 1760127003.4682312,
+        "market_cap": 69308.0,
+        "price": 6.93e-05,
+        "liquidity": 31735.04
+      },
+      {
+        "timestamp": 1760127156.3397813,
+        "market_cap": 68464.0,
+        "price": 6.846e-05,
+        "liquidity": 31561.78
+      },
+      {
+        "timestamp": 1760127325.1233869,
+        "market_cap": 68464.0,
+        "price": 6.846e-05,
+        "liquidity": 31561.78
+      },
+      {
+        "timestamp": 1760127512.6976254,
+        "market_cap": 61542.0,
+        "price": 6.154e-05,
+        "liquidity": 29929.05
+      },
+      {
+        "timestamp": 1760127543.796319,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127574.7281609,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127605.8036518,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127636.744742,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127667.8850348,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127698.7987387,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127729.890315,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127760.8404143,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127792.0358932,
+        "market_cap": 61012.0,
+        "price": 6.101e-05,
+        "liquidity": 29786.37
+      },
+      {
+        "timestamp": 1760127823.5715725,
+        "market_cap": 59494.0,
+        "price": 5.949e-05,
+        "liquidity": 29466.32
+      },
+      {
+        "timestamp": 1760127855.0476887,
+        "market_cap": 59494.0,
+        "price": 5.949e-05,
+        "liquidity": 29466.32
+      },
+      {
+        "timestamp": 1760127885.9463022,
+        "market_cap": 59494.0,
+        "price": 5.949e-05,
+        "liquidity": 29466.32
+      },
+      {
+        "timestamp": 1760127917.5098279,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760127948.5026157,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760127980.9868157,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128012.285598,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128043.6445384,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128074.6109922,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128105.7421775,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128136.9893658,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128167.994272,
+        "market_cap": 60301.0,
+        "price": 6.03e-05,
+        "liquidity": 29684.28
+      },
+      {
+        "timestamp": 1760128198.8787882,
+        "market_cap": 59066.0,
+        "price": 5.906e-05,
+        "liquidity": 29380.86
+      },
+      {
+        "timestamp": 1760128229.9795547,
+        "market_cap": 59591.0,
+        "price": 5.959e-05,
+        "liquidity": 29521.78
+      },
+      {
+        "timestamp": 1760128261.0217884,
+        "market_cap": 58582.0,
+        "price": 5.858e-05,
+        "liquidity": 29257.69
+      },
+      {
+        "timestamp": 1760128292.1411688,
+        "market_cap": 58097.0,
+        "price": 5.809e-05,
+        "liquidity": 29135.77
+      },
+      {
+        "timestamp": 1760128307.9755502,
+        "market_cap": 58097.0,
+        "price": 5.809e-05,
+        "liquidity": 29135.77
+      },
+      {
+        "timestamp": 1760128323.8958995,
+        "market_cap": 57276.0,
+        "price": 5.727e-05,
+        "liquidity": 28917.1
+      },
+      {
+        "timestamp": 1760128339.9822922,
+        "market_cap": 57276.0,
+        "price": 5.727e-05,
+        "liquidity": 28917.1
+      },
+      {
+        "timestamp": 1760128355.902324,
+        "market_cap": 56431.0,
+        "price": 5.643e-05,
+        "liquidity": 28692.07
+      },
+      {
+        "timestamp": 1760128371.7401416,
+        "market_cap": 56431.0,
+        "price": 5.643e-05,
+        "liquidity": 28692.07
+      },
+      {
+        "timestamp": 1760128389.990481,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128406.0036888,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128421.972649,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128438.1220465,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128454.0332446,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128470.0144248,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128485.9604664,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128501.79745,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128518.6405473,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128534.581574,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128550.500716,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128566.482039,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128582.3950393,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128598.3265638,
+        "market_cap": 58004.0,
+        "price": 5.8e-05,
+        "liquidity": 29078.55
+      },
+      {
+        "timestamp": 1760128614.2901404,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128630.13781,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128646.0656776,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128662.0457215,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128677.9550605,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128693.7924442,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128712.567873,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128728.567786,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128744.7683816,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128760.6314895,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128776.5813887,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128792.8532786,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128808.7776377,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128824.6518526,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128840.5817387,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128856.5456414,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128872.5410607,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128888.3677616,
+        "market_cap": 57500.0,
+        "price": 5.75e-05,
+        "liquidity": 28977.59
+      },
+      {
+        "timestamp": 1760128904.3391266,
+        "market_cap": 57438.0,
+        "price": 5.743e-05,
+        "liquidity": 28975.27
+      },
+      {
+        "timestamp": 1760135372.3815832,
+        "market_cap": 20614.0,
+        "price": 2.061e-05,
+        "liquidity": 16518.14
+      }
+    ],
+    "market_cap_range": "micro"
+  },
+  "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp": {
+    "snapshots": [
+      {
+        "timestamp": 1760123213.646074,
+        "market_cap": 235785.0,
+        "price": 0.0002357,
+        "liquidity": 59971.0
+      },
+      {
+        "timestamp": 1760123248.1970024,
+        "market_cap": 241044.0,
+        "price": 0.000241,
+        "liquidity": 60647.23
+      },
+      {
+        "timestamp": 1760123285.4365678,
+        "market_cap": 245421.0,
+        "price": 0.0002454,
+        "liquidity": 61196.2
+      },
+      {
+        "timestamp": 1760123326.478385,
+        "market_cap": 249999.0,
+        "price": 0.0002499,
+        "liquidity": 61778.47
+      },
+      {
+        "timestamp": 1760123371.3424082,
+        "market_cap": 254364.0,
+        "price": 0.0002543,
+        "liquidity": 62219.0
+      },
+      {
+        "timestamp": 1760123420.7914078,
+        "market_cap": 260916.0,
+        "price": 0.0002609,
+        "liquidity": 63042.18
+      },
+      {
+        "timestamp": 1760123481.7405214,
+        "market_cap": 268743.0,
+        "price": 0.0002687,
+        "liquidity": 63962.17
+      },
+      {
+        "timestamp": 1760123543.3375869,
+        "market_cap": 275826.0,
+        "price": 0.0002758,
+        "liquidity": 64702.51
+      },
+      {
+        "timestamp": 1760123604.453839,
+        "market_cap": 284904.0,
+        "price": 0.0002849,
+        "liquidity": 65831.58
+      },
+      {
+        "timestamp": 1760123635.5793734,
+        "market_cap": 289059.0,
+        "price": 0.000289,
+        "liquidity": 66310.71
+      },
+      {
+        "timestamp": 1760123666.5478985,
+        "market_cap": 294650.0,
+        "price": 0.0002946,
+        "liquidity": 66961.29
+      },
+      {
+        "timestamp": 1760123697.7073474,
+        "market_cap": 299221.0,
+        "price": 0.0002992,
+        "liquidity": 67479.44
+      },
+      {
+        "timestamp": 1760123728.72212,
+        "market_cap": 303126.0,
+        "price": 0.0003031,
+        "liquidity": 67861.75
+      },
+      {
+        "timestamp": 1760123759.825481,
+        "market_cap": 307571.0,
+        "price": 0.0003075,
+        "liquidity": 68358.32
+      },
+      {
+        "timestamp": 1760123790.843024,
+        "market_cap": 312536.0,
+        "price": 0.0003125,
+        "liquidity": 68915.37
+      },
+      {
+        "timestamp": 1760123821.9929075,
+        "market_cap": 317059.0,
+        "price": 0.000317,
+        "liquidity": 69413.14
+      },
+      {
+        "timestamp": 1760123853.2635806,
+        "market_cap": 321293.0,
+        "price": 0.0003212,
+        "liquidity": 69835.32
+      },
+      {
+        "timestamp": 1760123884.406164,
+        "market_cap": 326290.0,
+        "price": 0.0003262,
+        "liquidity": 70377.31
+      },
+      {
+        "timestamp": 1760123915.3498197,
+        "market_cap": 330661.0,
+        "price": 0.0003306,
+        "liquidity": 70839.37
+      },
+      {
+        "timestamp": 1760123946.501109,
+        "market_cap": 335341.0,
+        "price": 0.0003353,
+        "liquidity": 71339.73
+      },
+      {
+        "timestamp": 1760123977.4143333,
+        "market_cap": 338985.0,
+        "price": 0.0003389,
+        "liquidity": 71687.15
+      },
+      {
+        "timestamp": 1760124008.664371,
+        "market_cap": 344304.0,
+        "price": 0.0003443,
+        "liquidity": 72248.35
+      },
+      {
+        "timestamp": 1760124039.650732,
+        "market_cap": 348472.0,
+        "price": 0.0003484,
+        "liquidity": 72676.32
+      },
+      {
+        "timestamp": 1760124070.7368965,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124101.7072814,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124132.8951278,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124164.1234293,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124195.9233687,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124226.9013543,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124258.574257,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      },
+      {
+        "timestamp": 1760124289.5127935,
+        "market_cap": 348757.0,
+        "price": 0.0003487,
+        "liquidity": 72706.08
+      }
+    ],
+    "market_cap_range": "small"
+  }
+}

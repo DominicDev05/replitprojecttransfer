@@ -2,45 +2,45 @@
   "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
   "symbol": "OJG",
   "name": "ohler55/ojg",
-  "entry_time": 1760113732.569985,
-  "entry_price": 0.02045,
-  "entry_market_cap": 191218,
-  "entry_liquidity": 91042,
+  "entry_time": 1760130246.913434,
+  "entry_price": 0.01111,
+  "entry_market_cap": 109376,
+  "entry_liquidity": 68161,
   "chart_momentum": "unknown",
   "social_strength": 70,
   "conviction_score": 5,
   "signal_type": "LEARNING",
-  "ai_confidence": 57.0,
-  "status": "ACTIVE",
-  "monitoring_deadline": 1760372932.569985,
-  "monitoring_session_id": "ebc32ae3-0653-4a95-8706-286830cfa25b",
-  "monitoring_session_start_time": 1760113732.5699842,
-  "max_price_seen": 0.02077,
-  "current_price": 0.01718,
-  "last_price_update": 1760114247.0082252,
-  "ath_price": 0.02077,
-  "ath_timestamp": 1760114197.4580438,
-  "ath_market_cap": 207732,
-  "current_market_cap": 171884,
-  "max_market_cap": 207732,
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760389446.913434,
+  "monitoring_session_id": "d949fea8-cb11-4fa8-af94-1ac8c7d68761",
+  "monitoring_session_start_time": 1760130246.9134338,
+  "max_price_seen": 0.01133,
+  "current_price": 0.005961,
+  "last_price_update": 1760135376.0049155,
+  "ath_price": 0.01133,
+  "ath_timestamp": 1760130360.3389359,
+  "ath_market_cap": 113381,
+  "current_market_cap": 59614,
+  "max_market_cap": 113381,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.06135,
+      "target_price": 0.03333,
       "target_multiplier": 3.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.10225,
+      "target_price": 0.05555,
       "target_multiplier": 5.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.1636,
+      "target_price": 0.08888,
       "target_multiplier": 8.0,
       "hit": false,
       "hit_time": null
@@ -50,93 +50,35 @@
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [],
+  "signals_sent": [
+    "SELL"
+  ],
   "tp_signals_count": 0,
-  "worst_drawdown_pct": -0.9381961949188883,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760135379.4245584,
+  "final_price": 0.005961,
+  "final_roi_pct": -45.49626974839087,
   "roi_history": [
     {
-      "timestamp": 1760113732.9734285,
+      "timestamp": 1760130247.2645345,
       "roi": 0.0
     },
     {
-      "timestamp": 1760113749.7164896,
-      "roi": 6.987835873191854
+      "timestamp": 1760130282.088569,
+      "roi": 1.6630705090696314
     },
     {
-      "timestamp": 1760113767.7273626,
-      "roi": 2.1247999665303476
+      "timestamp": 1760130319.2815993,
+      "roi": 1.6630705090696314
     },
     {
-      "timestamp": 1760113775.9909065,
-      "roi": 2.1247999665303476
+      "timestamp": 1760130360.3389108,
+      "roi": 2.7437463428905793
     },
     {
-      "timestamp": 1760113794.288382,
-      "roi": 2.1247999665303476
-    },
-    {
-      "timestamp": 1760113805.3699467,
-      "roi": 3.003378343043019
-    },
-    {
-      "timestamp": 1760113840.0408971,
-      "roi": 3.003378343043019
-    },
-    {
-      "timestamp": 1760113860.99071,
-      "roi": -0.9381961949188883
-    },
-    {
-      "timestamp": 1760113895.1206644,
-      "roi": -0.9381961949188883
-    },
-    {
-      "timestamp": 1760113928.177797,
-      "roi": 4.526247528998316
-    },
-    {
-      "timestamp": 1760113936.6473088,
-      "roi": 5.792341725151398
-    },
-    {
-      "timestamp": 1760113950.1640072,
-      "roi": 5.792341725151398
-    },
-    {
-      "timestamp": 1760113984.1585984,
-      "roi": 5.792341725151398
-    },
-    {
-      "timestamp": 1760114021.3831322,
-      "roi": 6.519260739051763
-    },
-    {
-      "timestamp": 1760114040.3386428,
-      "roi": 7.859615726552939
-    },
-    {
-      "timestamp": 1760114074.3336663,
-      "roi": 7.859615726552939
-    },
-    {
-      "timestamp": 1760114111.507135,
-      "roi": 5.535566735349183
-    },
-    {
-      "timestamp": 1760114152.5254812,
-      "roi": 5.535566735349183
-    },
-    {
-      "timestamp": 1760114197.4580288,
-      "roi": 5.535566735349183
-    },
-    {
-      "timestamp": 1760114247.0082264,
-      "roi": 8.636216255791819
+      "timestamp": 1760135376.0049171,
+      "roi": 3.6616808074897604
     }
   ]
 }

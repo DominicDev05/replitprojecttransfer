@@ -58,5 +58,21 @@
       "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
       "monitoring_hours": 0.12260733438862695
     }
+  },
+  "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump_buy": {
+    "timestamp": 1760147006.2998774,
+    "token_address": "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump",
+    "token_name": "OctOVER",
+    "signal_type": "buy",
+    "process_id": 175,
+    "content_hash": "e977a65ef3a5a81d",
+    "metadata": {
+      "token_name": "OctOVER",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on OctOVER:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

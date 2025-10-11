@@ -1,0 +1,102 @@
+{
+  "address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+  "symbol": "PWTV",
+  "name": "PumpWatch TV",
+  "entry_time": 1760198119.401803,
+  "entry_price": 6.283e-05,
+  "entry_market_cap": 62972,
+  "entry_liquidity": 28551,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 62.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760457319.401803,
+  "monitoring_session_id": "c9b70ae4-9444-47cf-a990-feb5edce2a0c",
+  "monitoring_session_start_time": 1760198119.4018028,
+  "max_price_seen": 6.504e-05,
+  "current_price": 6.117e-05,
+  "last_price_update": 1760198576.2802656,
+  "ath_price": 6.504e-05,
+  "ath_timestamp": 1760198325.8263772,
+  "ath_market_cap": 65048,
+  "current_market_cap": 61175,
+  "max_market_cap": 65048,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00018849000000000003,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00031415,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00050264,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -1.9707171441275488,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760198119.7465687,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760198153.7250407,
+      "roi": -0.21279298735946134
+    },
+    {
+      "timestamp": 1760198190.8294752,
+      "roi": -0.6145588515530712
+    },
+    {
+      "timestamp": 1760198231.747349,
+      "roi": -0.6145588515530712
+    },
+    {
+      "timestamp": 1760198276.485878,
+      "roi": 1.2561138283681637
+    },
+    {
+      "timestamp": 1760198325.8263612,
+      "roi": 1.2561138283681637
+    },
+    {
+      "timestamp": 1760198379.9833171,
+      "roi": 3.296703296703297
+    },
+    {
+      "timestamp": 1760198439.3840113,
+      "roi": 2.443943339897097
+    },
+    {
+      "timestamp": 1760198504.5093722,
+      "roi": -1.9707171441275488
+    },
+    {
+      "timestamp": 1760198576.2802665,
+      "roi": -1.0290287746935145
+    }
+  ]
+}

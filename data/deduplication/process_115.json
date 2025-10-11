@@ -28,5 +28,63 @@
       "ai_confidence": 58.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump_sell": {
+    "timestamp": 1760193761.6515508,
+    "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+    "token_name": "Banter Royale",
+    "signal_type": "sell",
+    "process_id": 115,
+    "content_hash": "5a84fe4e450df1da",
+    "metadata": {
+      "token_name": "Banter Royale",
+      "roi_percent": -33.07313192263184,
+      "reason": "Stop Loss: -33.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 21.614372916486527
+    }
+  },
+  "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump_sell": {
+    "timestamp": 1760196777.7913365,
+    "token_address": "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump",
+    "token_name": "OctOVER",
+    "signal_type": "sell",
+    "process_id": 115,
+    "content_hash": "d99e369faeba8ca9",
+    "metadata": {
+      "token_name": "OctOVER",
+      "roi_percent": -25.39628736067633,
+      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.6222079261144002
+    }
+  },
+  "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho_sell": {
+    "timestamp": 1760196291.7208936,
+    "token_address": "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho",
+    "token_name": "\u80d6\u4e1c\u6765",
+    "signal_type": "sell",
+    "process_id": 115,
+    "content_hash": "a1f9749b0eb65b72",
+    "metadata": {
+      "token_name": "\u80d6\u4e1c\u6765",
+      "roi_percent": -20.992377474422515,
+      "reason": "Major Drawdown: 47.8% from peak",
+      "monitoring_hours": 0.1735344774855508
+    }
+  },
+  "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump_buy": {
+    "timestamp": 1760198106.73906,
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "token_name": "PumpWatch TV",
+    "signal_type": "buy",
+    "process_id": 115,
+    "content_hash": "2a4c6e8c1114f9e3",
+    "metadata": {
+      "token_name": "PumpWatch TV",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why PumpWatch TV is a BUY:**\n1. viral social activity\n2. good liquidity 45.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 62.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

@@ -1,1 +1,92 @@
-{}
+{
+  "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump_sell": {
+    "timestamp": 1760193759.6089518,
+    "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+    "token_name": "Banter Royale",
+    "signal_type": "sell",
+    "process_id": 54,
+    "content_hash": "5a84fe4e450df1da",
+    "metadata": {
+      "token_name": "Banter Royale",
+      "roi_percent": -33.07313192263184,
+      "reason": "Stop Loss: -33.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 21.613800462616815
+    }
+  },
+  "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho_buy": {
+    "timestamp": 1760193790.9879854,
+    "token_address": "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho",
+    "token_name": "\u80d6\u4e1c\u6765",
+    "signal_type": "buy",
+    "process_id": 54,
+    "content_hash": "66781c9a63d502d0",
+    "metadata": {
+      "token_name": "\u80d6\u4e1c\u6765",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why \u80d6\u4e1c\u6765 is a BUY:**\n1. viral social activity\n2. good liquidity 34.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump_buy": {
+    "timestamp": 1760193990.3569813,
+    "token_address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+    "token_name": "Furbu Furbies",
+    "signal_type": "buy",
+    "process_id": 54,
+    "content_hash": "901b59c1c3bcc3d6",
+    "metadata": {
+      "token_name": "Furbu Furbies",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Furbu Furbies is a BUY:**\n1. viral social activity\n2. good liquidity 32.2%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump_sell": {
+    "timestamp": 1760196777.850256,
+    "token_address": "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump",
+    "token_name": "OctOVER",
+    "signal_type": "sell",
+    "process_id": 54,
+    "content_hash": "d99e369faeba8ca9",
+    "metadata": {
+      "token_name": "OctOVER",
+      "roi_percent": -26.087471850183714,
+      "reason": "Stop Loss: -26.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.6191014105743832
+    }
+  },
+  "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump_buy": {
+    "timestamp": 1760195665.4338534,
+    "token_address": "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump",
+    "token_name": "JUSTICE FOR KOSTYA KUDO",
+    "signal_type": "buy",
+    "process_id": 54,
+    "content_hash": "7b17e122755215e7",
+    "metadata": {
+      "token_name": "JUSTICE FOR KOSTYA KUDO",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on JUSTICE FOR KOSTYA KUDO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho_sell": {
+    "timestamp": 1760196305.419854,
+    "token_address": "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho",
+    "token_name": "\u80d6\u4e1c\u6765",
+    "signal_type": "sell",
+    "process_id": 54,
+    "content_hash": "a1f9749b0eb65b72",
+    "metadata": {
+      "token_name": "\u80d6\u4e1c\u6765",
+      "roi_percent": -20.992377474422515,
+      "reason": "Major Drawdown: 47.8% from peak",
+      "monitoring_hours": 0.17250801649358538
+    }
+  }
+}

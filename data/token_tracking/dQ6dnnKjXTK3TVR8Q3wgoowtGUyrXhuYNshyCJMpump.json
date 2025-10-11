@@ -1,0 +1,188 @@
+{
+  "address": "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump",
+  "symbol": "Kostya",
+  "name": "JUSTICE FOR KOSTYA KUDO",
+  "entry_time": 1760195666.5267453,
+  "entry_price": 0.0001593,
+  "entry_market_cap": 173967,
+  "entry_liquidity": 46798,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760454866.5267453,
+  "monitoring_session_id": "7fd4e0da-37b6-42f5-84f7-49770f9a866f",
+  "monitoring_session_start_time": 1760195666.5267448,
+  "max_price_seen": 0.0002324,
+  "current_price": 0.0001927,
+  "last_price_update": 1760196856.470383,
+  "ath_price": 0.0002324,
+  "ath_timestamp": 1760196544.7088559,
+  "ath_market_cap": 232373,
+  "current_market_cap": 192626,
+  "max_market_cap": 232373,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00047789999999999996,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007965,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0012744,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 1,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%"
+  ],
+  "tp_signals_count": 1,
+  "worst_drawdown_pct": -11.143492731380089,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760195667.1657305,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760195701.8797457,
+      "roi": -8.464823788419643
+    },
+    {
+      "timestamp": 1760195732.7894049,
+      "roi": -10.6301769875896
+    },
+    {
+      "timestamp": 1760195766.9717274,
+      "roi": -7.965303764507062
+    },
+    {
+      "timestamp": 1760195804.1890638,
+      "roi": -5.848235584909782
+    },
+    {
+      "timestamp": 1760195845.1751747,
+      "roi": -1.3491064397270747
+    },
+    {
+      "timestamp": 1760195890.3090622,
+      "roi": -2.7855857720142327
+    },
+    {
+      "timestamp": 1760195939.7255006,
+      "roi": 0.620232572844275
+    },
+    {
+      "timestamp": 1760195994.0975518,
+      "roi": -3.3914478033190205
+    },
+    {
+      "timestamp": 1760196053.6755583,
+      "roi": -5.256744095144481
+    },
+    {
+      "timestamp": 1760196118.9068043,
+      "roi": -3.4518040777848675
+    },
+    {
+      "timestamp": 1760196190.8126523,
+      "roi": -2.948835123902809
+    },
+    {
+      "timestamp": 1760196221.8767571,
+      "roi": -10.406571361235176
+    },
+    {
+      "timestamp": 1760196252.8147678,
+      "roi": -11.143492731380089
+    },
+    {
+      "timestamp": 1760196286.9675357,
+      "roi": -9.180476757086115
+    },
+    {
+      "timestamp": 1760196324.2002294,
+      "roi": -8.164766881075145
+    },
+    {
+      "timestamp": 1760196365.1897738,
+      "roi": -7.9905959176165595
+    },
+    {
+      "timestamp": 1760196410.014876,
+      "roi": -1.8894388016118
+    },
+    {
+      "timestamp": 1760196459.348381,
+      "roi": -0.1258859438859094
+    },
+    {
+      "timestamp": 1760196513.4242275,
+      "roi": 6.132772307391631
+    },
+    {
+      "timestamp": 1760196544.7088459,
+      "roi": 24.385084527525336
+    },
+    {
+      "timestamp": 1760196575.6913152,
+      "roi": 33.57303396621199
+    },
+    {
+      "timestamp": 1760196606.822582,
+      "roi": 30.05857432731495
+    },
+    {
+      "timestamp": 1760196638.4445727,
+      "roi": 30.03673110417493
+    },
+    {
+      "timestamp": 1760196669.5544038,
+      "roi": 29.588945029804503
+    },
+    {
+      "timestamp": 1760196700.552483,
+      "roi": 27.04133542568418
+    },
+    {
+      "timestamp": 1760196731.8876088,
+      "roi": 25.128328935947625
+    },
+    {
+      "timestamp": 1760196762.903791,
+      "roi": 19.867561089172085
+    },
+    {
+      "timestamp": 1760196794.4641938,
+      "roi": 17.333172383268092
+    },
+    {
+      "timestamp": 1760196825.4036436,
+      "roi": 14.430322992291641
+    },
+    {
+      "timestamp": 1760196856.4703836,
+      "roi": 13.2231975029747
+    }
+  ]
+}

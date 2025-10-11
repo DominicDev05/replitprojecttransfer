@@ -61,36 +61,6 @@
   },
   "7": {
     "total_signals": 1,
-    "profitable_signals": 1,
-    "total_roi": 15.355550637113858,
-    "max_roi_seen": 32.36317070857179,
-    "ten_x_count": 0,
-    "avg_roi": 15.355550637113858,
-    "success_rate": 1.0,
-    "adjustment_factor": 1.0
-  },
-  "5": {
-    "total_signals": 1,
-    "profitable_signals": 0,
-    "total_roi": -26.7300800364812,
-    "max_roi_seen": 0.28588633533473257,
-    "ten_x_count": 0,
-    "avg_roi": -26.7300800364812,
-    "success_rate": 0.0,
-    "adjustment_factor": 1.0
-  },
-  "6": {
-    "total_signals": 1,
-    "profitable_signals": 0,
-    "total_roi": -25.36194018381336,
-    "max_roi_seen": 0,
-    "ten_x_count": 0,
-    "avg_roi": -25.36194018381336,
-    "success_rate": 0.0,
-    "adjustment_factor": 1.0
-  },
-  "7": {
-    "total_signals": 1,
     "profitable_signals": 0,
     "total_roi": -18.77691225463028,
     "max_roi_seen": 5.109902491610381,
@@ -100,13 +70,43 @@
     "adjustment_factor": 1.0
   },
   "5": {
-    "total_signals": 3,
-    "profitable_signals": 1,
-    "total_roi": 24.50506977912781,
-    "max_roi_seen": 70.9206776326259,
+    "total_signals": 2,
+    "profitable_signals": 0,
+    "total_roi": -93.60863311702654,
+    "max_roi_seen": 3.6616808074897604,
     "ten_x_count": 0,
-    "avg_roi": 8.168356593042603,
-    "success_rate": 0.3333333333333333,
+    "avg_roi": -46.80431655851327,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "6": {
+    "total_signals": 2,
+    "profitable_signals": 0,
+    "total_roi": -135.78067455816068,
+    "max_roi_seen": 15.386151855422106,
+    "ten_x_count": 0,
+    "avg_roi": -67.89033727908034,
+    "success_rate": 0.0,
+    "adjustment_factor": 1.0
+  },
+  "5": {
+    "total_signals": 3,
+    "profitable_signals": 0,
+    "total_roi": -86.16878591440218,
+    "max_roi_seen": 16.22767698327997,
+    "ten_x_count": 0,
+    "avg_roi": -28.72292863813406,
+    "success_rate": 0.0,
+    "adjustment_factor": 0.7
+  },
+  "6": {
+    "total_signals": 3,
+    "profitable_signals": 2,
+    "total_roi": 20.95591938217283,
+    "max_roi_seen": 99.37304630424964,
+    "ten_x_count": 0,
+    "avg_roi": 6.985306460724277,
+    "success_rate": 0.6666666666666666,
     "adjustment_factor": 1.0
   }
 }

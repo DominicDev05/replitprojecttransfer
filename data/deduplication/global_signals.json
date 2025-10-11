@@ -1,138 +1,4 @@
 {
-  "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos_sell": {
-    "timestamp": 1760085876.9312875,
-    "token_address": "3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos",
-    "token_name": "ni hao fine shyt",
-    "signal_type": "sell",
-    "process_id": 193,
-    "content_hash": "0435d454d7a26058",
-    "metadata": {
-      "token_name": "ni hao fine shyt",
-      "roi_percent": -69.23948737322367,
-      "reason": "Stop Loss: -69.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 16.189306730296877
-    }
-  },
-  "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump_sell": {
-    "timestamp": 1760039527.4594202,
-    "token_address": "7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump",
-    "token_name": "Delusional Bull",
-    "signal_type": "sell",
-    "process_id": 161,
-    "content_hash": "3320b0180f7a49f2",
-    "metadata": {
-      "token_name": "Delusional Bull",
-      "roi_percent": -30.97004534966982,
-      "reason": "Stop Loss: -31.0% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.37954798817634583
-    }
-  },
-  "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump_buy": {
-    "timestamp": 1760035727.468607,
-    "token_address": "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump",
-    "token_name": "Spark",
-    "signal_type": "buy",
-    "process_id": 161,
-    "content_hash": "32057825474374c3",
-    "metadata": {
-      "token_name": "Spark",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Spark:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump_sell": {
-    "timestamp": 1760038423.3072834,
-    "token_address": "2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump",
-    "token_name": "Spark",
-    "signal_type": "sell",
-    "process_id": 161,
-    "content_hash": "61038af8e12172fa",
-    "metadata": {
-      "token_name": "Spark",
-      "roi_percent": -25.936094862918306,
-      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.7484322981039683
-    }
-  },
-  "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump_buy": {
-    "timestamp": 1760040244.3587468,
-    "token_address": "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump",
-    "token_name": "\u05d7\u05d9",
-    "signal_type": "buy",
-    "process_id": 161,
-    "content_hash": "a4381a0091f84063",
-    "metadata": {
-      "token_name": "\u05d7\u05d9",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on \u05d7\u05d9:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump_buy": {
-    "timestamp": 1760040435.867001,
-    "token_address": "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump",
-    "token_name": "Solana Is My Home",
-    "signal_type": "buy",
-    "process_id": 161,
-    "content_hash": "ccde98d1658f6a62",
-    "metadata": {
-      "token_name": "Solana Is My Home",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Solana Is My Home:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump_sell": {
-    "timestamp": 1760041267.024506,
-    "token_address": "FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump",
-    "token_name": "\u05d7\u05d9",
-    "signal_type": "sell",
-    "process_id": 199,
-    "content_hash": "26fd902e625ebbea",
-    "metadata": {
-      "token_name": "\u05d7\u05d9",
-      "roi_percent": -25.370825731736335,
-      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.2794706149895986
-    }
-  },
-  "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump_sell": {
-    "timestamp": 1760041928.012585,
-    "token_address": "Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump",
-    "token_name": "Solana Is My Home",
-    "signal_type": "sell",
-    "process_id": 161,
-    "content_hash": "bf89ca210695517d",
-    "metadata": {
-      "token_name": "Solana Is My Home",
-      "roi_percent": -25.74710814349685,
-      "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.41410098916954463
-    }
-  },
-  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_buy": {
-    "timestamp": 1760087207.131999,
-    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
-    "token_name": "Housewife Olympics",
-    "signal_type": "buy",
-    "process_id": 193,
-    "content_hash": "9cc431b6c53b52ad",
-    "metadata": {
-      "token_name": "Housewife Olympics",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
   "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
     "timestamp": 1760112978.2871664,
     "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
@@ -147,171 +13,18 @@
       "monitoring_hours": 0.3533701811234156
     }
   },
-  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_buy": {
-    "timestamp": 1760088706.9785495,
-    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
-    "token_name": "the same coin",
-    "signal_type": "buy",
-    "process_id": 264,
-    "content_hash": "46d1a8003c22467e",
-    "metadata": {
-      "token_name": "the same coin",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on the same coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_take_profit_partial": {
-    "timestamp": 1760104552.2839723,
-    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
-    "token_name": "the same coin",
-    "signal_type": "take_profit_partial",
-    "process_id": 110,
-    "content_hash": "28ce8a0d3249cd49",
-    "metadata": {
-      "token_name": "the same coin",
-      "level": "partial",
-      "roi_percent": 28.096212896622312,
-      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +28.1%",
-      "monitoring_continues": true
-    }
-  },
-  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_sell": {
-    "timestamp": 1760106803.3951485,
-    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
-    "token_name": "the same coin",
-    "signal_type": "sell",
-    "process_id": 86,
-    "content_hash": "3788c0a253322ea9",
-    "metadata": {
-      "token_name": "the same coin",
-      "roi_percent": -25.93608193958252,
-      "reason": "Stop Loss: -25.9% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.588391221165657
-    }
-  },
-  "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump_buy": {
-    "timestamp": 1760094574.827403,
-    "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
-    "token_name": "The Last Trencher",
-    "signal_type": "buy",
-    "process_id": 86,
-    "content_hash": "22e5dcd8e84334cb",
-    "metadata": {
-      "token_name": "The Last Trencher",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on The Last Trencher:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "iux7FHupegweeFzKdWNKcPdkXU6YPk1ACSsfxZ9B2Ce_buy": {
-    "timestamp": 1760099429.9521272,
-    "token_address": "iux7FHupegweeFzKdWNKcPdkXU6YPk1ACSsfxZ9B2Ce",
-    "token_name": "@america_dot_fun",
-    "signal_type": "buy",
-    "process_id": 110,
-    "content_hash": "ac25fa3879f7a2f8",
-    "metadata": {
-      "token_name": "@america_dot_fun",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on @america_dot_fun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
   "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump_sell": {
-    "timestamp": 1760103434.6334102,
+    "timestamp": 1760121812.749195,
     "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
     "token_name": "The Last Trencher",
     "signal_type": "sell",
-    "process_id": 86,
-    "content_hash": "a771e11faba4d603",
+    "process_id": 7157,
+    "content_hash": "489104b2b6d58234",
     "metadata": {
       "token_name": "The Last Trencher",
-      "roi_percent": -25.62562230335214,
-      "reason": "Stop Loss: -25.6% loss exceeds 25.0% limit",
-      "monitoring_hours": 2.460657374329037
-    }
-  },
-  "ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump_buy": {
-    "timestamp": 1760103562.2281232,
-    "token_address": "ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump",
-    "token_name": "Nobel Peace Winner 2025",
-    "signal_type": "buy",
-    "process_id": 110,
-    "content_hash": "532f5f2b7d2ae535",
-    "metadata": {
-      "token_name": "Nobel Peace Winner 2025",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Nobel Peace Winner 2025 is a BUY:**\n1. viral social activity\n2. good liquidity 49.1%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump_sell": {
-    "timestamp": 1760103958.9220998,
-    "token_address": "ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump",
-    "token_name": "Nobel Peace Winner 2025",
-    "signal_type": "sell",
-    "process_id": 110,
-    "content_hash": "bd66890c8694d8bb",
-    "metadata": {
-      "token_name": "Nobel Peace Winner 2025",
-      "roi_percent": -25.36194018381336,
-      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.10980504585636987
-    }
-  },
-  "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump_take_profit_100%": {
-    "timestamp": 1760104738.5537841,
-    "token_address": "4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump",
-    "token_name": "the same coin",
-    "signal_type": "take_profit_100%",
-    "process_id": 110,
-    "content_hash": "5fb78609f9ada899",
-    "metadata": {
-      "token_name": "the same coin",
-      "level": "100%",
-      "roi_percent": 12.081393169662807,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +12.1%. Final ROI: +12.1% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_take_profit_100%": {
-    "timestamp": 1760109592.2371042,
-    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
-    "token_name": "Housewife Olympics",
-    "signal_type": "take_profit_100%",
-    "process_id": 756,
-    "content_hash": "7fee2550319e71bd",
-    "metadata": {
-      "token_name": "Housewife Olympics",
-      "level": "100%",
-      "roi_percent": 12.836822019197411,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +12.8%. Final ROI: +12.8% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_buy": {
-    "timestamp": 1760110385.872959,
-    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
-    "token_name": "BEST SUPER AGENTS",
-    "signal_type": "buy",
-    "process_id": 1771,
-    "content_hash": "79926e302913e815",
-    "metadata": {
-      "token_name": "BEST SUPER AGENTS",
-      "signal_type": "HIGH_CONVICTION",
-      "conviction_score": 7,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why BEST SUPER AGENTS is a BUY:**\n1. viral social activity\n2. good liquidity 33.3%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 70.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "roi_percent": -37.50192624554,
+      "reason": "Stop Loss: -37.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.4635754081275727
     }
   },
   "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_take_profit_partial": {
@@ -326,21 +39,6 @@
       "level": "partial",
       "roi_percent": 15.355550637113858,
       "reason": "AI Partial Exit (70%): Take 70% profits: TP 3/3, dump from ATH: -12.8%. Current ROI: +15.4% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_take_profit_partial": {
-    "timestamp": 1760111565.0772188,
-    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
-    "token_name": "Housewife Olympics",
-    "signal_type": "take_profit_partial",
-    "process_id": 1771,
-    "content_hash": "617a6def863547ea",
-    "metadata": {
-      "token_name": "Housewife Olympics",
-      "level": "partial",
-      "roi_percent": 15.793142363992432,
-      "reason": "AI Partial Exit (55%): Take 55% profits: TP 3/3, \ud83d\udea8 ATH DUMP: -19.1% from ATH (43%), high volatility regime. Current ROI: +15.8% - Monitoring will stop",
       "monitoring_continues": false
     }
   },
@@ -388,6 +86,324 @@
       "conviction_score": 6,
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Banter Royale is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump_buy": {
+    "timestamp": 1760119208.1371026,
+    "token_address": "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump",
+    "token_name": "peace in the middle east",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "5607cd3208319cd6",
+    "metadata": {
+      "token_name": "peace in the middle east",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why peace in the middle east is a BUY:**\n1. viral social activity\n2. good liquidity 48.6%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump_buy": {
+    "timestamp": 1760119586.0135958,
+    "token_address": "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump",
+    "token_name": "mntdotfun",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "28e24df96ac47439",
+    "metadata": {
+      "token_name": "mntdotfun",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on mntdotfun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 52.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump_sell": {
+    "timestamp": 1760119753.9422488,
+    "token_address": "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump",
+    "token_name": "mntdotfun",
+    "signal_type": "sell",
+    "process_id": 7157,
+    "content_hash": "ab1016653afc054a",
+    "metadata": {
+      "token_name": "mntdotfun",
+      "roi_percent": -25.379759321365157,
+      "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.046177653074264524
+    }
+  },
+  "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump_sell": {
+    "timestamp": 1760121440.3703606,
+    "token_address": "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump",
+    "token_name": "peace in the middle east",
+    "signal_type": "sell",
+    "process_id": 7157,
+    "content_hash": "bca329e37c631c03",
+    "metadata": {
+      "token_name": "peace in the middle east",
+      "roi_percent": -24.912519302421128,
+      "reason": "Major Drawdown: 36.7% from peak",
+      "monitoring_hours": 0.6195918816328049
+    }
+  },
+  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game_buy": {
+    "timestamp": 1760121666.914324,
+    "token_address": "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game",
+    "token_name": "Cheese Gamecoin",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "da448f344fb15a0c",
+    "metadata": {
+      "token_name": "Cheese Gamecoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Cheese Gamecoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump_buy": {
+    "timestamp": 1760121858.7598526,
+    "token_address": "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump",
+    "token_name": "KNIGHT",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "3b308be728de23cc",
+    "metadata": {
+      "token_name": "KNIGHT",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why KNIGHT is a BUY:**\n1. viral social activity\n2. good liquidity 44.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp_buy": {
+    "timestamp": 1760123212.3829615,
+    "token_address": "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp",
+    "token_name": "Binance Alpha",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "b93a6314dbd26c18",
+    "metadata": {
+      "token_name": "Binance Alpha",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Binance Alpha:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "DWRkwm4EMSjKzC69vkytD411xQuXjSx28jTa3nPipump_buy": {
+    "timestamp": 1760128908.317319,
+    "token_address": "DWRkwm4EMSjKzC69vkytD411xQuXjSx28jTa3nPipump",
+    "token_name": "World Record Raid",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "3a55145057f3456d",
+    "metadata": {
+      "token_name": "World Record Raid",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on World Record Raid:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump_buy": {
+    "timestamp": 1760130258.5699522,
+    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
+    "token_name": "SKRT COIN",
+    "signal_type": "buy",
+    "process_id": 7157,
+    "content_hash": "89e91ddc27bf2e58",
+    "metadata": {
+      "token_name": "SKRT COIN",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on SKRT COIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump_sell": {
+    "timestamp": 1760135379.0030754,
+    "token_address": "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump",
+    "token_name": "KNIGHT",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "33f67d44a4ea666a",
+    "metadata": {
+      "token_name": "KNIGHT",
+      "roi_percent": -69.89734079060734,
+      "reason": "Stop Loss: -69.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.9420794823434617
+    }
+  },
+  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game_sell": {
+    "timestamp": 1760135375.571248,
+    "token_address": "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game",
+    "token_name": "Cheese Gamecoin",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "15d31809ab2b5d7b",
+    "metadata": {
+      "token_name": "Cheese Gamecoin",
+      "roi_percent": -48.11236336863567,
+      "reason": "Stop Loss: -48.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 3.807504042387009
+    }
+  },
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_sell": {
+    "timestamp": 1760135377.2628436,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "token_name": "ohler55/ojg",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "2a120078c8fa42ed",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "roi_percent": -45.49626974839087,
+      "reason": "Stop Loss: -45.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.4248718226618238
+    }
+  },
+  "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_sell": {
+    "timestamp": 1760135380.5816302,
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_name": "BEST SUPER AGENTS",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "2adaca42bc25f195",
+    "metadata": {
+      "token_name": "BEST SUPER AGENTS",
+      "roi_percent": -65.88333376755334,
+      "reason": "Stop Loss: -65.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.179691166943974
+    }
+  },
+  "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump_buy": {
+    "timestamp": 1760147006.2998774,
+    "token_address": "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump",
+    "token_name": "OctOVER",
+    "signal_type": "buy",
+    "process_id": 175,
+    "content_hash": "e977a65ef3a5a81d",
+    "metadata": {
+      "token_name": "OctOVER",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on OctOVER:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump_sell": {
+    "timestamp": 1760193761.6515508,
+    "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
+    "token_name": "Banter Royale",
+    "signal_type": "sell",
+    "process_id": 115,
+    "content_hash": "5a84fe4e450df1da",
+    "metadata": {
+      "token_name": "Banter Royale",
+      "roi_percent": -33.07313192263184,
+      "reason": "Stop Loss: -33.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 21.614372916486527
+    }
+  },
+  "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho_buy": {
+    "timestamp": 1760193790.9879854,
+    "token_address": "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho",
+    "token_name": "\u80d6\u4e1c\u6765",
+    "signal_type": "buy",
+    "process_id": 54,
+    "content_hash": "66781c9a63d502d0",
+    "metadata": {
+      "token_name": "\u80d6\u4e1c\u6765",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why \u80d6\u4e1c\u6765 is a BUY:**\n1. viral social activity\n2. good liquidity 34.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump_buy": {
+    "timestamp": 1760193990.3569813,
+    "token_address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+    "token_name": "Furbu Furbies",
+    "signal_type": "buy",
+    "process_id": 54,
+    "content_hash": "901b59c1c3bcc3d6",
+    "metadata": {
+      "token_name": "Furbu Furbies",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Furbu Furbies is a BUY:**\n1. viral social activity\n2. good liquidity 32.2%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump_sell": {
+    "timestamp": 1760196777.850256,
+    "token_address": "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump",
+    "token_name": "OctOVER",
+    "signal_type": "sell",
+    "process_id": 54,
+    "content_hash": "d99e369faeba8ca9",
+    "metadata": {
+      "token_name": "OctOVER",
+      "roi_percent": -26.087471850183714,
+      "reason": "Stop Loss: -26.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.6191014105743832
+    }
+  },
+  "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump_buy": {
+    "timestamp": 1760195665.4338534,
+    "token_address": "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump",
+    "token_name": "JUSTICE FOR KOSTYA KUDO",
+    "signal_type": "buy",
+    "process_id": 54,
+    "content_hash": "7b17e122755215e7",
+    "metadata": {
+      "token_name": "JUSTICE FOR KOSTYA KUDO",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on JUSTICE FOR KOSTYA KUDO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho_sell": {
+    "timestamp": 1760196305.419854,
+    "token_address": "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho",
+    "token_name": "\u80d6\u4e1c\u6765",
+    "signal_type": "sell",
+    "process_id": 54,
+    "content_hash": "a1f9749b0eb65b72",
+    "metadata": {
+      "token_name": "\u80d6\u4e1c\u6765",
+      "roi_percent": -20.992377474422515,
+      "reason": "Major Drawdown: 47.8% from peak",
+      "monitoring_hours": 0.17250801649358538
+    }
+  },
+  "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump_buy": {
+    "timestamp": 1760198106.73906,
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "token_name": "PumpWatch TV",
+    "signal_type": "buy",
+    "process_id": 115,
+    "content_hash": "2a4c6e8c1114f9e3",
+    "metadata": {
+      "token_name": "PumpWatch TV",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why PumpWatch TV is a BUY:**\n1. viral social activity\n2. good liquidity 45.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 62.0,
       "signal_category": "LEARNING_SIGNAL"
     }
   }

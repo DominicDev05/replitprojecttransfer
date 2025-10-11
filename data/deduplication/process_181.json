@@ -44,5 +44,61 @@
       "reason": "AI Partial Exit (20%): Take 20% profits: prudent risk management. Current ROI: +32.5%",
       "monitoring_continues": true
     }
+  },
+  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game_sell": {
+    "timestamp": 1760135375.571248,
+    "token_address": "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game",
+    "token_name": "Cheese Gamecoin",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "15d31809ab2b5d7b",
+    "metadata": {
+      "token_name": "Cheese Gamecoin",
+      "roi_percent": -48.11236336863567,
+      "reason": "Stop Loss: -48.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 3.807504042387009
+    }
+  },
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_sell": {
+    "timestamp": 1760135377.2628436,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "token_name": "ohler55/ojg",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "2a120078c8fa42ed",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "roi_percent": -45.49626974839087,
+      "reason": "Stop Loss: -45.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.4248718226618238
+    }
+  },
+  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump_sell": {
+    "timestamp": 1760135379.0030754,
+    "token_address": "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump",
+    "token_name": "KNIGHT",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "33f67d44a4ea666a",
+    "metadata": {
+      "token_name": "KNIGHT",
+      "roi_percent": -69.89734079060734,
+      "reason": "Stop Loss: -69.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.9420794823434617
+    }
+  },
+  "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_sell": {
+    "timestamp": 1760135380.5816302,
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_name": "BEST SUPER AGENTS",
+    "signal_type": "sell",
+    "process_id": 181,
+    "content_hash": "2adaca42bc25f195",
+    "metadata": {
+      "token_name": "BEST SUPER AGENTS",
+      "roi_percent": -65.88333376755334,
+      "reason": "Stop Loss: -65.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.179691166943974
+    }
   }
 }

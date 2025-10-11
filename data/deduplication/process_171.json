@@ -12,5 +12,61 @@
       "reason": "Stop Loss: -36.3% loss exceeds 25.0% limit",
       "monitoring_hours": 26.66659042901463
     }
+  },
+  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump_sell": {
+    "timestamp": 1760135373.2089906,
+    "token_address": "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump",
+    "token_name": "KNIGHT",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "33f67d44a4ea666a",
+    "metadata": {
+      "token_name": "KNIGHT",
+      "roi_percent": -69.89734079060734,
+      "reason": "Stop Loss: -69.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.9404862107170953
+    }
+  },
+  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game_sell": {
+    "timestamp": 1760135375.0835648,
+    "token_address": "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game",
+    "token_name": "Cheese Gamecoin",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "15d31809ab2b5d7b",
+    "metadata": {
+      "token_name": "Cheese Gamecoin",
+      "roi_percent": -48.11236336863567,
+      "reason": "Stop Loss: -48.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 3.807370895544688
+    }
+  },
+  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_sell": {
+    "timestamp": 1760135376.778826,
+    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
+    "token_name": "ohler55/ojg",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "2a120078c8fa42ed",
+    "metadata": {
+      "token_name": "ohler55/ojg",
+      "roi_percent": -45.49626974839087,
+      "reason": "Stop Loss: -45.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.4247567792071236
+    }
+  },
+  "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_sell": {
+    "timestamp": 1760135378.4759967,
+    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
+    "token_name": "BEST SUPER AGENTS",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "2adaca42bc25f195",
+    "metadata": {
+      "token_name": "BEST SUPER AGENTS",
+      "roi_percent": -65.88333376755334,
+      "reason": "Stop Loss: -65.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 4.17909358965026
+    }
   }
 }
