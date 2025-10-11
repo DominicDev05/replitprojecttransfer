@@ -1,0 +1,74 @@
+{
+  "address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+  "symbol": "HARRY",
+  "name": "Harry Pepe",
+  "entry_time": 1760199099.557638,
+  "entry_price": 0.0001527,
+  "entry_market_cap": 149987,
+  "entry_liquidity": 44545,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760458299.557638,
+  "monitoring_session_id": "2e95d2dd-3072-4e4a-9b6f-3c0c080dacf3",
+  "monitoring_session_start_time": 1760199099.5576375,
+  "max_price_seen": 0.0001557,
+  "current_price": 0.0001557,
+  "last_price_update": 1760199148.772705,
+  "ath_price": 0.0001557,
+  "ath_timestamp": 1760199134.2214003,
+  "ath_market_cap": 155796,
+  "current_market_cap": 155796,
+  "max_market_cap": 155796,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004581,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007635,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0012216,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760199099.8925204,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760199134.2213864,
+      "roi": 1.8294918892970726
+    },
+    {
+      "timestamp": 1760199148.7727063,
+      "roi": 3.8730023268683285
+    }
+  ]
+}

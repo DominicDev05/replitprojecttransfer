@@ -27,37 +27,6 @@
       "monitoring_hours": 1.4635754081275727
     }
   },
-  "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA_take_profit_partial": {
-    "timestamp": 1760112248.6118243,
-    "token_address": "GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA",
-    "token_name": "BEST SUPER AGENTS",
-    "signal_type": "take_profit_partial",
-    "process_id": 3929,
-    "content_hash": "b240789f7dbc878d",
-    "metadata": {
-      "token_name": "BEST SUPER AGENTS",
-      "level": "partial",
-      "roi_percent": 15.355550637113858,
-      "reason": "AI Partial Exit (70%): Take 70% profits: TP 3/3, dump from ATH: -12.8%. Current ROI: +15.4% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_buy": {
-    "timestamp": 1760111719.6844382,
-    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-    "token_name": "ohler55/ojg",
-    "signal_type": "buy",
-    "process_id": 1771,
-    "content_hash": "28064631b9724067",
-    "metadata": {
-      "token_name": "ohler55/ojg",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 52.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
   "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_take_profit_100%": {
     "timestamp": 1760112749.5400124,
     "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
@@ -404,6 +373,22 @@
       "conviction_score": 6,
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why PumpWatch TV is a BUY:**\n1. viral social activity\n2. good liquidity 45.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "ai_confidence": 62.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump_buy": {
+    "timestamp": 1760199098.661464,
+    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+    "token_name": "Harry Pepe",
+    "signal_type": "buy",
+    "process_id": 1669,
+    "content_hash": "2b3349f07332213e",
+    "metadata": {
+      "token_name": "Harry Pepe",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Harry Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
       "signal_category": "LEARNING_SIGNAL"
     }
   }

@@ -83,7 +83,7 @@ def check_monitoring_should_stop(token_address: str, session_id: str = None, ses
             # Check if 3 TP signals were sent in this session
             tp_count = SignalHistory.query.filter(
                 *base_filters,
-                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3'])
+                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
             ).count()
             
             if tp_count >= 3:
@@ -109,7 +109,7 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
             # SESSION-AWARE TP COUNT: Only count TP signals from current session
             base_filters = [
                 SignalHistory.token_address == token_address,
-                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3'])
+                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
             ]
             
             # Filter by current session (same logic as check_monitoring_should_stop)
@@ -122,7 +122,7 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
             
             # Determine if monitoring should stop after this signal
             is_sell = signal_type == 'SELL'
-            is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3'] and (tp_count + 1) >= 3
+            is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 3
             monitoring_active = not (is_sell or is_third_tp)
             
             # Create signal record with session tracking
@@ -135,7 +135,7 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
                 price_at_signal=price,
                 market_cap_at_signal=market_cap,
                 monitoring_active=monitoring_active,
-                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3'] else 0,
+                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] else 0,
                 monitoring_session_id=session_id,
                 monitoring_session_start=session_start
             )

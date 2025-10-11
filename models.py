@@ -239,7 +239,7 @@ class SignalHistory(db.Model):
     token_symbol = db.Column(db.String(50))
     
     # Signal details
-    signal_type = db.Column(db.String(50), nullable=False, index=True)  # BUY, LEARNING, TP_1, TP_2, TP_3, SELL
+    signal_type = db.Column(db.String(50), nullable=False, index=True)  # BUY, LEARNING, TP_1, TP_2, TP_3, TP_4, SELL
     signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     
     # Signal metrics
