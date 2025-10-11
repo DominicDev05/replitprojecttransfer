@@ -1621,8 +1621,8 @@
   },
   "MtoU7VqdQ5Ajz8jfvEyQyDm5h6ScRDrZBhfgyDspump": {
     "token_name": "CoT Backrooms",
-    "attempts": 2,
-    "last_attempt_time": 1760194907.3817854,
+    "attempts": 3,
+    "last_attempt_time": 1760198657.5986328,
     "first_attempt_time": 1760193976.8525314,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
@@ -1632,6 +1632,10 @@
       },
       {
         "time": 1760194907.3817854,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1760198657.5986328,
         "reason": "No Solana trading pairs found"
       }
     ]
@@ -2698,6 +2702,19 @@
         "time": 1760198290.5402663,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 54.9x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "C5SmfEHUENCqB6Ptrw2U535uFiSf6Q2M4h5eGsY5X2P5": {
+    "token_name": "\u52a0\u591a\u5bf6\u6dbc\u8336",
+    "attempts": 1,
+    "last_attempt_time": 1760198655.1036382,
+    "first_attempt_time": 1760198655.1036382,
+    "last_rejection_reason": "5min volume spike 804.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760198655.1036382,
+        "reason": "5min volume spike 804.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
