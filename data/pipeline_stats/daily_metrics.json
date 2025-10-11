@@ -928,13 +928,13 @@
   },
   "2025-10-11": {
     "date": "2025-10-11",
-    "total_decisions": 52,
+    "total_decisions": 56,
     "high_confidence_bullish": 0,
-    "learning_signals": 52,
-    "avg_ai_confidence": 49.38461538461539,
-    "avg_conviction_score": 4.4423076923076925,
-    "confidence_sum": 2568.0,
-    "conviction_sum": 231,
+    "learning_signals": 56,
+    "avg_ai_confidence": 49.357142857142854,
+    "avg_conviction_score": 4.428571428571429,
+    "confidence_sum": 2764.0,
+    "conviction_sum": 248,
     "tokens_processed": [
       "OctOVER",
       "OctOVER",
@@ -987,7 +987,11 @@
       "Radar",
       "PumpWatch TV",
       "CoT Backrooms",
-      "CoT Backrooms"
+      "CoT Backrooms",
+      "Harry Pepe",
+      "Workcoin",
+      "OKX Life",
+      "Workcoin"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

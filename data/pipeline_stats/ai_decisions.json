@@ -9224,5 +9224,61 @@
     "pattern_match_count": 829,
     "historical_win_rate": 0.03618817852834741,
     "datetime": "2025-10-11 16:19:35"
+  },
+  {
+    "token_name": "Harry Pepe",
+    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+    "timestamp": 1760199949.379283,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 177279.7880820936,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Harry Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 829,
+    "historical_win_rate": 0.03618817852834741,
+    "datetime": "2025-10-11 16:25:49"
+  },
+  {
+    "token_name": "Workcoin",
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "timestamp": 1760199955.0715802,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 61643.56815883235,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 829,
+    "historical_win_rate": 0.03618817852834741,
+    "datetime": "2025-10-11 16:25:55"
+  },
+  {
+    "token_name": "OKX Life",
+    "token_address": "HQH21rVWK65JVopyey1xDg4HNgNmVh5cbVXrRThWpump",
+    "timestamp": 1760200696.5365767,
+    "ai_confidence": 35.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 144042.26735550622,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (35% confidence)\n\n**Why collecting data on OKX Life:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 791,
+    "historical_win_rate": 0.03413400758533502,
+    "datetime": "2025-10-11 16:38:16"
+  },
+  {
+    "token_name": "Workcoin",
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "timestamp": 1760201452.4435863,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 58102.074777895534,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 835,
+    "historical_win_rate": 0.037125748502994015,
+    "datetime": "2025-10-11 16:50:52"
   }
 ]

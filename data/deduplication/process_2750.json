@@ -1,0 +1,46 @@
+{
+  "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump_sell": {
+    "timestamp": 1760199929.8124025,
+    "token_address": "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump",
+    "token_name": "JUSTICE FOR KOSTYA KUDO",
+    "signal_type": "sell",
+    "process_id": 2750,
+    "content_hash": "6634bfea56bd005a",
+    "metadata": {
+      "token_name": "JUSTICE FOR KOSTYA KUDO",
+      "roi_percent": -14.28431829025045,
+      "reason": "Major Drawdown: 35.8% from peak",
+      "monitoring_hours": 1.1840125704473918
+    }
+  },
+  "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump_buy": {
+    "timestamp": 1760199955.8000555,
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "token_name": "Workcoin",
+    "signal_type": "buy",
+    "process_id": 2750,
+    "content_hash": "814535ebb68469d0",
+    "metadata": {
+      "token_name": "Workcoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump_sell": {
+    "timestamp": 1760201136.8585544,
+    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+    "token_name": "Harry Pepe",
+    "signal_type": "sell",
+    "process_id": 2750,
+    "content_hash": "e4cba872ce393062",
+    "metadata": {
+      "token_name": "Harry Pepe",
+      "roi_percent": -28.162440744864554,
+      "reason": "Stop Loss: -28.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5657066073682573
+    }
+  }
+}

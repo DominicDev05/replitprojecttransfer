@@ -409,8 +409,28 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why PumpWatch TV is a BUY:**\n1. viral social activity\n2. good liquidity 38.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 86068.30034455264,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760199955.2248845,
+      "token_name": "Workcoin",
+      "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 61643.56815883235,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760201452.541983,
+      "token_name": "Workcoin",
+      "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 58102.074777895534,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760199170.1532803,
-  "total_signals": 41
+  "last_updated": 1760201452.5419898,
+  "total_signals": 43
 }

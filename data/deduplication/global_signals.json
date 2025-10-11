@@ -1,18 +1,4 @@
 {
-  "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump_sell": {
-    "timestamp": 1760112978.2871664,
-    "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
-    "token_name": "Housewife Olympics",
-    "signal_type": "sell",
-    "process_id": 3929,
-    "content_hash": "dfe9b0769d048b7d",
-    "metadata": {
-      "token_name": "Housewife Olympics",
-      "roi_percent": -26.7300800364812,
-      "reason": "Stop Loss: -26.7% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.3533701811234156
-    }
-  },
   "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump_sell": {
     "timestamp": 1760121812.749195,
     "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
@@ -25,37 +11,6 @@
       "roi_percent": -37.50192624554,
       "reason": "Stop Loss: -37.5% loss exceeds 25.0% limit",
       "monitoring_hours": 1.4635754081275727
-    }
-  },
-  "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit_take_profit_100%": {
-    "timestamp": 1760112749.5400124,
-    "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-    "token_name": "ohler55/ojg",
-    "signal_type": "take_profit_100%",
-    "process_id": 3929,
-    "content_hash": "fbc4e7a7e8c6b449",
-    "metadata": {
-      "token_name": "ohler55/ojg",
-      "level": "100%",
-      "roi_percent": 10.531226943275032,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.5%. Final ROI: +10.5% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump_buy": {
-    "timestamp": 1760114065.872051,
-    "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
-    "token_name": "Banter Royale",
-    "signal_type": "buy",
-    "process_id": 7157,
-    "content_hash": "b547a1f79dab5fcc",
-    "metadata": {
-      "token_name": "Banter Royale",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Banter Royale is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
     }
   },
   "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump_buy": {
@@ -390,6 +345,50 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Harry Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
       "ai_confidence": 55.0,
       "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump_sell": {
+    "timestamp": 1760199929.8124025,
+    "token_address": "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump",
+    "token_name": "JUSTICE FOR KOSTYA KUDO",
+    "signal_type": "sell",
+    "process_id": 2750,
+    "content_hash": "6634bfea56bd005a",
+    "metadata": {
+      "token_name": "JUSTICE FOR KOSTYA KUDO",
+      "roi_percent": -14.28431829025045,
+      "reason": "Major Drawdown: 35.8% from peak",
+      "monitoring_hours": 1.1840125704473918
+    }
+  },
+  "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump_buy": {
+    "timestamp": 1760199955.8000555,
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "token_name": "Workcoin",
+    "signal_type": "buy",
+    "process_id": 2750,
+    "content_hash": "814535ebb68469d0",
+    "metadata": {
+      "token_name": "Workcoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump_sell": {
+    "timestamp": 1760201136.8585544,
+    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+    "token_name": "Harry Pepe",
+    "signal_type": "sell",
+    "process_id": 2750,
+    "content_hash": "e4cba872ce393062",
+    "metadata": {
+      "token_name": "Harry Pepe",
+      "roi_percent": -28.162440744864554,
+      "reason": "Stop Loss: -28.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5657066073682573
     }
   }
 }
