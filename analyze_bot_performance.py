@@ -14,12 +14,20 @@ def analyze_bot_performance():
     Returns detailed metrics on win rate, ROI, signal efficiency, etc.
     """
     with app.app_context():
-        # Get all completed positions (tokens with SELL signals)
-        completed_tokens = db.session.query(SignalHistory.token_address).filter(
+        # Get all completed positions (tokens with SELL signals OR 3+ TP signals)
+        sell_tokens = db.session.query(SignalHistory.token_address).filter(
             SignalHistory.signal_type == 'SELL'
         ).distinct().all()
         
-        completed_addresses = [t[0] for t in completed_tokens]
+        # Also get tokens with 3+ TP signals (even without SELL)
+        tp_tokens = db.session.query(SignalHistory.token_address).filter(
+            SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
+        ).group_by(SignalHistory.token_address).having(
+            func.count(SignalHistory.id) >= 3
+        ).all()
+        
+        # Combine both sets
+        completed_addresses = list(set([t[0] for t in sell_tokens] + [t[0] for t in tp_tokens]))
         
         if not completed_addresses:
             print("=" * 80)
@@ -66,13 +74,24 @@ def analyze_bot_performance():
             
             # Find entry and exit
             entry_signal = signals[0]
-            exit_signal = next((s for s in signals if s.signal_type == 'SELL'), None)
-            
-            if not exit_signal:
-                continue
             
             # Count TP signals
             tp_signals = [s for s in signals if s.signal_type.startswith('TP_')]
+            
+            # Exit can be either SELL signal or last TP if 3+ TPs were sent
+            sell_signal = next((s for s in signals if s.signal_type == 'SELL'), None)
+            
+            if sell_signal:
+                # Normal exit via SELL
+                exit_signal = sell_signal
+                exit_type = 'SELL'
+            elif len(tp_signals) >= 3:
+                # Position completed via 3 TP signals
+                exit_signal = tp_signals[-1]  # Last TP signal
+                exit_type = 'TP_MAX'
+            else:
+                # Position not truly complete, skip it
+                continue
             
             position_data.append({
                 'token_name': exit_signal.token_name,
@@ -82,7 +101,8 @@ def analyze_bot_performance():
                 'final_roi': exit_signal.roi_at_signal,
                 'tp_count': len(tp_signals),
                 'max_roi': max([s.roi_at_signal for s in tp_signals]) if tp_signals else 0,
-                'duration_hours': (exit_signal.signal_timestamp - entry_signal.signal_timestamp).total_seconds() / 3600
+                'duration_hours': (exit_signal.signal_timestamp - entry_signal.signal_timestamp).total_seconds() / 3600,
+                'exit_type': exit_type
             })
         
         # Calculate metrics
@@ -143,9 +163,10 @@ def analyze_bot_performance():
         
         for i, pos in enumerate(sorted(position_data, key=lambda x: x['exit_time'], reverse=True), 1):
             outcome = "🏆" if pos['final_roi'] >= 30 else "✅" if pos['final_roi'] > 0 else "⚠️" if pos['final_roi'] >= -50 else "❌"
+            exit_label = "SELL" if pos['exit_type'] == 'SELL' else "3 TPs"
             print(f"\n{i}. {outcome} {pos['token_symbol']} ({pos['token_name']})")
             print(f"   ROI: {pos['final_roi']:.2f}% | Max ROI: {pos['max_roi']:.2f}% | TP Signals: {pos['tp_count']}")
-            print(f"   Duration: {pos['duration_hours']:.1f}h | Exit: {pos['exit_time'].strftime('%Y-%m-%d %H:%M')}")
+            print(f"   Duration: {pos['duration_hours']:.1f}h | Exit: {exit_label} @ {pos['exit_time'].strftime('%Y-%m-%d %H:%M')}")
         
         # Signal efficiency analysis
         print("\n" + "=" * 80)

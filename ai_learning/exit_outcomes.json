@@ -11128,5 +11128,62 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 6
+  },
+  {
+    "timestamp": 1760199460.2666214,
+    "token_symbol": "PWTV",
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "decision_type": "partial",
+    "percent_exit": 20.0,
+    "roi_at_decision": 24.85231531474306,
+    "reasoning": "Take 20% profits: TP 1/3, dump from ATH: -12.3%. Current ROI: +24.9%",
+    "market_cap": 78622,
+    "liquidity": 31958,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1760199522.950951,
+    "token_symbol": "PWTV",
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "decision_type": "partial",
+    "percent_exit": 30,
+    "roi_at_decision": 24.58553007685956,
+    "reasoning": "Take 30% profits: TP 2/3, dump from ATH: -12.5%. Current ROI: +24.6%",
+    "market_cap": 78454,
+    "liquidity": 31904,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1760199571.8007247,
+    "token_symbol": "PWTV",
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "decision_type": "partial",
+    "percent_exit": 70,
+    "roi_at_decision": 23.083275106396496,
+    "reasoning": "Take 70% profits: TP 3/3, dump from ATH: -13.5%. Current ROI: +23.1%",
+    "market_cap": 77508,
+    "liquidity": 31708,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-11T16:19:32.353753",
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "token_symbol": "PWTV",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 23.083275106396496,
+    "max_roi_achieved": 42.314044337165726,
+    "hours_held": 0.40359775801499687,
+    "opportunity_size": "minimal",
+    "outcome_category": "good",
+    "entry_market_cap": 62972,
+    "entry_liquidity": 31708,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 6
   }
 ]

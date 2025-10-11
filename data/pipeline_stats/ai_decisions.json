@@ -9196,5 +9196,33 @@
     "pattern_match_count": 768,
     "historical_win_rate": 0.03515625,
     "datetime": "2025-10-11 16:12:50"
+  },
+  {
+    "token_name": "CoT Backrooms",
+    "token_address": "2TEy8cA4bmYSrA5Y2VbifUuzbeS764K6YtbibHAspump",
+    "timestamp": 1760199546.6774385,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 335623.4703985414,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on CoT Backrooms:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 829,
+    "historical_win_rate": 0.03618817852834741,
+    "datetime": "2025-10-11 16:19:06"
+  },
+  {
+    "token_name": "CoT Backrooms",
+    "token_address": "2TEy8cA4bmYSrA5Y2VbifUuzbeS764K6YtbibHAspump",
+    "timestamp": 1760199575.6255362,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 336504.9271602403,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on CoT Backrooms:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 829,
+    "historical_win_rate": 0.03618817852834741,
+    "datetime": "2025-10-11 16:19:35"
   }
 ]

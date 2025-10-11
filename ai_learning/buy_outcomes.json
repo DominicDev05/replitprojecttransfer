@@ -5105,5 +5105,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS"
+  },
+  {
+    "timestamp": 1760199572.3724809,
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "token_symbol": "PWTV",
+    "token_name": "PumpWatch TV",
+    "entry_market_cap": 62972,
+    "entry_liquidity": 28551,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 6,
+    "final_roi": 23.083275106396496,
+    "learning_roi": 23.083275106396496,
+    "max_roi": 42.314044337165726,
+    "hours_held": 0.40359775801499687,
+    "was_10x_plus": false,
+    "was_profitable": true,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Modest profit: 23.1% ROI",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "MAX_TAKE_PROFITS"
   }
 ]

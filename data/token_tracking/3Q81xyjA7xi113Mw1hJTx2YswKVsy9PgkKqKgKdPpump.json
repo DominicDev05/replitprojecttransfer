@@ -11,17 +11,17 @@
   "conviction_score": 6,
   "signal_type": "EARLY_ENTRY",
   "ai_confidence": 62.0,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1760457319.401803,
   "monitoring_session_id": "c9b70ae4-9444-47cf-a990-feb5edce2a0c",
   "monitoring_session_start_time": 1760198119.4018028,
   "max_price_seen": 8.961e-05,
-  "current_price": 8.891e-05,
-  "last_price_update": 1760199242.6002817,
+  "current_price": 7.75e-05,
+  "last_price_update": 1760199570.1690054,
   "ath_price": 8.961e-05,
   "ath_timestamp": 1760199180.3284526,
   "ath_market_cap": 89618,
-  "current_market_cap": 88911,
+  "current_market_cap": 77508,
   "max_market_cap": 89618,
   "take_profit_levels": [
     {
@@ -46,17 +46,21 @@
       "hit_time": null
     }
   ],
-  "take_profits_hit": 0,
+  "take_profits_hit": 3,
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [],
-  "tp_signals_count": 0,
+  "signals_sent": [
+    "AI_PARTIAL_20%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_70%"
+  ],
+  "tp_signals_count": 3,
   "worst_drawdown_pct": -9.834529632217494,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760199572.380829,
+  "final_price": 7.75e-05,
+  "final_roi_pct": 23.083275106396496,
   "roi_history": [
     {
       "timestamp": 1760198119.7465687,
@@ -153,6 +157,50 @@
     {
       "timestamp": 1760199242.6002824,
       "roi": 40.80067331512418
+    },
+    {
+      "timestamp": 1760199273.5225458,
+      "roi": 41.19132312773932
+    },
+    {
+      "timestamp": 1760199304.5607226,
+      "roi": 32.28895382074573
+    },
+    {
+      "timestamp": 1760199335.4855452,
+      "roi": 27.78218890935654
+    },
+    {
+      "timestamp": 1760199366.5843003,
+      "roi": 29.59728133138538
+    },
+    {
+      "timestamp": 1760199397.491841,
+      "roi": 26.337102204154228
+    },
+    {
+      "timestamp": 1760199428.6838932,
+      "roi": 24.23775646318999
+    },
+    {
+      "timestamp": 1760199459.6612098,
+      "roi": 24.926951661055707
+    },
+    {
+      "timestamp": 1760199491.4070456,
+      "roi": 24.85231531474306
+    },
+    {
+      "timestamp": 1760199522.3330736,
+      "roi": 24.58553007685956
+    },
+    {
+      "timestamp": 1760199553.9895008,
+      "roi": 24.58553007685956
+    },
+    {
+      "timestamp": 1760199570.1690068,
+      "roi": 23.083275106396496
     }
   ]
 }

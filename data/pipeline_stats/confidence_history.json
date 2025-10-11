@@ -1,27 +1,5 @@
 [
   {
-    "timestamp": 1759786466.5770135,
-    "datetime": "2025-10-06 21:34:26",
-    "token_name": "X402 ",
-    "ai_confidence": 60.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759786838.2268891,
-    "datetime": "2025-10-06 21:40:38",
-    "token_name": "PerpFun DEX",
-    "ai_confidence": 50.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "DATA_COLLECTION",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759787394.7529104,
     "datetime": "2025-10-06 21:49:54",
     "token_name": "Sora AI Jake Paul",
@@ -5496,6 +5474,28 @@
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760199546.6774385,
+    "datetime": "2025-10-11 16:19:06",
+    "token_name": "CoT Backrooms",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760199575.6255362,
+    "datetime": "2025-10-11 16:19:35",
+    "token_name": "CoT Backrooms",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
   }

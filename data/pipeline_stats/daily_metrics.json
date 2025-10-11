@@ -928,13 +928,13 @@
   },
   "2025-10-11": {
     "date": "2025-10-11",
-    "total_decisions": 50,
+    "total_decisions": 52,
     "high_confidence_bullish": 0,
-    "learning_signals": 50,
-    "avg_ai_confidence": 49.76,
-    "avg_conviction_score": 4.46,
-    "confidence_sum": 2488.0,
-    "conviction_sum": 223,
+    "learning_signals": 52,
+    "avg_ai_confidence": 49.38461538461539,
+    "avg_conviction_score": 4.4423076923076925,
+    "confidence_sum": 2568.0,
+    "conviction_sum": 231,
     "tokens_processed": [
       "OctOVER",
       "OctOVER",
@@ -985,7 +985,9 @@
       "PumpWatch TV",
       "Harry Pepe",
       "Radar",
-      "PumpWatch TV"
+      "PumpWatch TV",
+      "CoT Backrooms",
+      "CoT Backrooms"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
