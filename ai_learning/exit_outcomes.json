@@ -11264,5 +11264,25 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-11T16:59:49.835297",
+    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
+    "token_symbol": "SKRT",
+    "exit_type": "sell_signal",
+    "sell_reason": "stop_loss",
+    "roi_at_exit": -25.66984870765933,
+    "max_roi_achieved": 1.68988808853219,
+    "final_roi": null,
+    "hours_held": 19.925098493099213,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 80242,
+    "entry_liquidity": 28596,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

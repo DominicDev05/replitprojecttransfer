@@ -5180,5 +5180,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "stop_loss"
+  },
+  {
+    "timestamp": 1760201989.8482888,
+    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
+    "token_symbol": "SKRT",
+    "token_name": "SKRT COIN",
+    "entry_market_cap": 80242,
+    "entry_liquidity": 33551,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -25.66984870765933,
+    "learning_roi": -25.66984870765933,
+    "max_roi": 1.68988808853219,
+    "hours_held": 19.925098493099213,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -25.7%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss"
   }
 ]

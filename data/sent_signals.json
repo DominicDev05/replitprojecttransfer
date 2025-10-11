@@ -234,5 +234,18 @@
       "reason": "Stop Loss: -28.2% loss exceeds 25.0% limit",
       "monitoring_hours": 0.5657066073682573
     }
+  },
+  "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump_sell": {
+    "timestamp": 1760201990.7350981,
+    "ttl": 3600,
+    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "SKRT COIN",
+      "roi_percent": -25.66984870765933,
+      "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 19.925103836523164
+    }
   }
 }

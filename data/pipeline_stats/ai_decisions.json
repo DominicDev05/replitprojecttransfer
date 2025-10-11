@@ -9280,5 +9280,33 @@
     "pattern_match_count": 835,
     "historical_win_rate": 0.037125748502994015,
     "datetime": "2025-10-11 16:50:52"
+  },
+  {
+    "token_name": "Uranus",
+    "token_address": "JCokJNSpHLowQzYZR8kp7oxjaUNYam2uVdeq3HKDjups",
+    "timestamp": 1760202014.0328922,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 116526.4922702847,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Uranus:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 790,
+    "historical_win_rate": 0.035443037974683546,
+    "datetime": "2025-10-11 17:00:14"
+  },
+  {
+    "token_name": "Furbu Furbies",
+    "token_address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+    "timestamp": 1760202384.4058266,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 165733.7015685253,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Furbu Furbies:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
+    "pattern_match_count": 804,
+    "historical_win_rate": 0.03482587064676617,
+    "datetime": "2025-10-11 17:06:24"
   }
 ]

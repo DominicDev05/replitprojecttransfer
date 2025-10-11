@@ -928,13 +928,13 @@
   },
   "2025-10-11": {
     "date": "2025-10-11",
-    "total_decisions": 56,
+    "total_decisions": 58,
     "high_confidence_bullish": 0,
-    "learning_signals": 56,
-    "avg_ai_confidence": 49.357142857142854,
-    "avg_conviction_score": 4.428571428571429,
-    "confidence_sum": 2764.0,
-    "conviction_sum": 248,
+    "learning_signals": 58,
+    "avg_ai_confidence": 49.43103448275862,
+    "avg_conviction_score": 4.431034482758621,
+    "confidence_sum": 2867.0,
+    "conviction_sum": 257,
     "tokens_processed": [
       "OctOVER",
       "OctOVER",
@@ -991,7 +991,9 @@
       "Harry Pepe",
       "Workcoin",
       "OKX Life",
-      "Workcoin"
+      "Workcoin",
+      "Uranus",
+      "Furbu Furbies"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

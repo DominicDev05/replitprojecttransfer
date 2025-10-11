@@ -1,27 +1,5 @@
 [
   {
-    "timestamp": 1759787919.975727,
-    "datetime": "2025-10-06 21:58:39",
-    "token_name": "A Blank Canvas",
-    "ai_confidence": 65.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
-    "timestamp": 1759787934.4549503,
-    "datetime": "2025-10-06 21:58:54",
-    "token_name": "A Blank Canvas",
-    "ai_confidence": 65.0,
-    "confidence_analyzer_score": 0,
-    "learning_ai_score": 0,
-    "signal_category": "EARLY_ENTRY",
-    "historical_sample_size": 0,
-    "pattern_score": 0
-  },
-  {
     "timestamp": 1759787959.3201349,
     "datetime": "2025-10-06 21:59:19",
     "token_name": "A Blank Canvas",
@@ -5493,6 +5471,28 @@
     "datetime": "2025-10-11 16:50:52",
     "token_name": "Workcoin",
     "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760202014.0328922,
+    "datetime": "2025-10-11 17:00:14",
+    "token_name": "Uranus",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1760202384.4058266,
+    "datetime": "2025-10-11 17:06:24",
+    "token_name": "Furbu Furbies",
+    "ai_confidence": 58.0,
     "confidence_analyzer_score": 0,
     "learning_ai_score": 0,
     "signal_category": "DATA_COLLECTION",
